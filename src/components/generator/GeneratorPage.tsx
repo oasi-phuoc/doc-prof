@@ -333,7 +333,8 @@ export function GeneratorPage({
   const inlineArithmetic = isInlineArithmetic(activePage.domain, activeBlock.exerciseType)
   const activeProfile = liveEditorProfile(activePage.domain, activeBlock.exerciseType, sheetFormat, activeBlock.grammarPresentation)
   const spacingKey = spacingPreferenceKey(draftOwner, activePage.domain, activeBlock.exerciseType, sheetFormat)
-  const spacingForType = (type: string) => readSpacingPreferences(spacingPreferenceKey(draftOwner, activePage.domain, type, sheetFormat))
+  const spacingForType = (type: string, domain = activePage.domain) =>
+    readSpacingPreferences(spacingPreferenceKey(draftOwner, domain, type, sheetFormat))
   const arithmetic = isCalculationProfile(activeProfile)
   const liveArithmetic = libreMode && arithmetic
   const liveTcf = libreMode && isTcfLiveProfile(activeProfile)
@@ -850,7 +851,6 @@ export function GeneratorPage({
     onCopyAssessment: assessment && !assessment.custom && libreMode ? () => copyAssessment() : undefined,
     onChooseAssessmentActivity: frenchAssessmentStatus === 'standard' && libreMode ? copyAssessment : undefined,
     liveCoordQuestions: libreMode && activeProfile === 'questions-de-reperage',
-    supportsBlockSpacing: libreMode && (arithmetic || isFigureMeasureProfile(activeProfile)) && !isA5DoubleFormat(sheetFormat),
     spacingPreferenceKey: spacingKey,
     recovery: draftOwner ? (
       <DraftRecovery
@@ -1221,7 +1221,7 @@ export function GeneratorPage({
                 evalMode={evalMode}
                 livePhrase={activeProfile === 'phrase'}
                 liveAcm={activeProfile === 'activite-manuelle'}
-                liveSante={activeProfile === 'activite-sante'}
+                liveSante={activeProfile === 'activite-sante' && activeBlock.santeListeningTrack !== 'phrases'}
                 liveSociete={activeProfile === 'activite-societe'}
                 liveTcfInformation={activeProfile === 'informations-tcf'}
                 grammarWordVocab={activeProfile === 'vocabulaire-illustre' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}

@@ -1328,6 +1328,13 @@ export type ExerciseBlock = {
   /** Espacements de la grille de l’activité, en pixels CSS. */
   questionGapPx?: number
   columnGapPx?: number
+  santeMatchEdits?: Record<string, import('@/sante/pratique-types').SanteMatchEdit>
+  santeDefinitionFormat?: import('@/sante/pratique-types').SanteDefinitionFormat
+  santeBodyGameLevel?: import('@/sante/jeu-corps').BodyGameLevel
+  santeBodyGameFormat?: import('@/sante/jeu-corps').BodyGameFormat
+  santeListeningFormat?: import('@/sante/pratique-types').SanteListeningFormat
+  santeListeningTrack?: import('@/sante/pratique-types').SanteListeningTrack
+  santeListeningPhrases?: string[]
   /** TCM CSC : espace supplémentaire entre les exercices d’une même page, en pixels. */
   exerciseGapPx?: number
   /** TCM CSC suites graphiques : identifiants choisis (vide = tirage). */

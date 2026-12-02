@@ -81,7 +81,7 @@ export function ZoneEcriture({
     <div className={`tcf-ecriture${fillPage ? ' is-fill' : ''}`}>
       {showConsigne ? (
         <p className="tcf-consigne-supp">
-          <SheetCopy text={consigneSupplementaire ?? ''} />
+          <SheetCopy text={consigneSupplementaire ?? ''} boldVerbs />
         </p>
       ) : null}
       {cadre === 'message' ? (

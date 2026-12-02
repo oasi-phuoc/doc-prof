@@ -242,7 +242,8 @@ export function ItemView({
     : tcfPageBreakBefore
       ? 'Remettre cette question et les suivantes sur la page précédente'
       : 'Passer cette question et les suivantes sur une nouvelle page'
-  const santeImageLine = item.santePractice?.kind === 'line' && Boolean(item.santePractice.image)
+  const santeNumberInside = item.santePractice?.kind === 'image-phrase' || item.santePractice?.kind === 'draw' ||
+    item.santePractice?.kind === 'line' && Boolean(item.santePractice.image)
   const hideNumber =
     hideNumberOverride ||
     Boolean(item.spatialReasoning) ||
@@ -379,7 +380,7 @@ export function ItemView({
         </button>
       ) : null}
       </WorksheetSettings>
-      {item.coordScene || santeImageLine || (hideNumber && itemLabel===undefined) || seriesNumber!==undefined ? null : <div className="item-number">{itemLabel ?? (grammarPart?.kind==='question'?grammarPart.number:index + 1)}.</div>}
+      {item.coordScene || santeNumberInside || (hideNumber && itemLabel===undefined) || seriesNumber!==undefined ? null : <div className="item-number">{itemLabel ?? (grammarPart?.kind==='question'?grammarPart.number:index + 1)}.</div>}
       <div className="item-content">
         {item.logistiqueNarrative && <p className="logistique-narrative-passage">{item.logistiqueNarrative}</p>}
         {assessmentPoints && <p className="logistique-assessment-points">{assessmentPoints}</p>}

@@ -33,7 +33,9 @@ import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/dom
 import { logistiqueEligibleCount } from '@/logistique/generate'
 import { LogistiqueEvaluationFields } from './LogistiqueEvaluationFields'
 import { exerciseTypeById } from '@/math/catalog'
-import { santeActivityByType, santeActivityLevel, santeLevelsForTopic } from '@/sante/catalog'
+import { SANTE_BODY_LISTEN_TYPE, santeActivityByType, santeActivityLevel, santeLevelsForTopic, santePracticeForType } from '@/sante/catalog'
+import { anatomyLabel, anatomyVocabulary } from '@/sante/anatomie'
+import { BODY_GAME_TYPE } from '@/sante/jeu-corps'
 import { AcmActivityPicker } from '@/acm/AcmActivityPicker'
 import {
   centeredOrigin,
@@ -181,10 +183,20 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
       .filter(item => item.grammar?.readingPart?.kind === 'question').length
     : undefined
   const santeLevels = activePage.domain === 'santé' ? santeLevelsForTopic(activeBlock.topic) : []
-  const santeLevel = santeLevels.length === 1 ? santeLevels[0] : santeActivityLevel(activeBlock.exerciseType) ?? santeLevels[0]
-  const visibleTypeChoices = santeLevel
-    ? typeChoices.filter((type) => type.id === activeBlock.exerciseType || santeActivityLevel(type.id) === santeLevel)
+  const santeMenuLevel = santeLevels.length === 1 ? santeLevels[0] : santeActivityLevel(activeBlock.exerciseType) ?? santeLevels[0]
+  const santeBodyGame = activeBlock.exerciseType === BODY_GAME_TYPE
+  const santeLevel = santeBodyGame ? activeBlock.santeBodyGameLevel ?? 'A1' : santeMenuLevel
+  const visibleTypeChoices = santeMenuLevel
+    ? typeChoices.filter((type) => type.id === activeBlock.exerciseType || santeActivityLevel(type.id) === santeMenuLevel)
     : typeChoices
+  const santeDefinition = santePracticeForType(activeBlock.exerciseType)?.kind === 'definition'
+  const definitionFormat = activeBlock.santeDefinitionFormat ?? 'definition'
+  const definitionMode = definitionFormat === 'definition-images' ? 'definition-qcm' : definitionFormat
+  const santeBodyListen = activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE
+  const listeningTrack = activeBlock.santeListeningTrack ?? 'echauffement'
+  const listeningPractice = santePracticeForType(activeBlock.exerciseType)
+  const listeningTopic = santeBodyListen && listeningTrack === 'phrases' ? 'corps'
+    : listeningPractice?.kind === 'ecouter' ? listeningPractice.anatomy : undefined
   const showTcfBank = isTcf && (!frenchAssessment || (libreMode && frenchAssessment === 'custom'))
   const shownTcf = isTcf && libreMode ? tcfExerciseOnConfig(worksheets, pageIndex, safeBlockIndex) ?? activeBlock.tcfExercise : undefined
   function changeTcfSource(patch: Partial<ExerciseBlock>) {
@@ -367,7 +379,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 >
                   {available.map((topic) => {
                     const levels = santeLevel ? santeLevelsForTopic(topic.id) : []
-                    const level = levels.length === 1 ? levels[0] : topic.id === activeBlock.topic ? santeLevel : undefined
+                    const level = topic.id === activeBlock.topic ? santeLevel : levels.length === 1 ? levels[0] : undefined
                     return <option value={topic.id} key={topic.id}>{level ? `${topic.label} (${level})` : topic.label}</option>
                   })}
                 </SelectBox>
@@ -596,6 +608,84 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     )
                   })}
               </SelectBox>
+              )}
+              {santeBodyListen && (
+                <SelectBox label="Piste audio" value={listeningTrack} onChange={(track) => {
+                  if (track !== 'echauffement' && track !== 'stand' && track !== 'phrases') return
+                  if (track !== listeningTrack) updatePage({ santeListeningTrack: track,
+                    count: track === 'phrases' ? 5 : 3, tcfExercise: undefined, libreItems: undefined, tcfFormModes: undefined,
+                  })
+                }}>
+                  <option value="echauffement">Les gestes de l’échauffement</option>
+                  <option value="stand">La visite du stand du corps</option>
+                  <option value="phrases">Phrases sur les parties du corps</option>
+                </SelectBox>
+              )}
+              {listeningTopic && (
+                <SelectBox label="Pistes à inclure (facultatif)" multipleValues={activeBlock.santeListeningPhrases ?? []}
+                  onChange={(id) => {
+                    const selected = activeBlock.santeListeningPhrases ?? []
+                    const pistes = selected.includes(id) ? selected.filter((entry) => entry !== id) : [...selected, id]
+                    updatePage({ santeListeningPhrases: pistes.length ? pistes : undefined,
+                      count: pistes.length || Math.min(5, anatomyVocabulary[listeningTopic].filter(({ audio }) => audio).length),
+                    })
+                  }}>
+                  {anatomyVocabulary[listeningTopic].filter(({ audio }) => audio).map((term) => (
+                    <option key={term.id} value={term.id}>{anatomyLabel(term)}</option>
+                  ))}
+                </SelectBox>
+              )}
+              {(santeBodyListen || listeningTopic) && (
+                <SelectBox label="Réponses de compréhension orale" value={activeBlock.santeListeningFormat ?? (listeningTopic ? 'images' : 'texte')}
+                  onChange={(format) => {
+                    if (format === 'images' || format === 'texte') updatePage({ santeListeningFormat: format })
+                  }}>
+                  <option value="texte">Texte</option>
+                  <option value="images">{listeningTopic ? 'Images' : 'Images quand possible'}</option>
+                </SelectBox>
+              )}
+              {santeBodyGame && (
+                <>
+                  <div className="mode-toggle-block">
+                    <b>Niveau de lecture</b>
+                    <div className="mode-toggle is-2" role="group" aria-label="Niveau de lecture">
+                      {(['A1', 'A2'] as const).map((level) => <button key={level} type="button"
+                        aria-pressed={santeLevel === level} className={santeLevel === level ? 'active' : undefined}
+                        onClick={() => {
+                          if (santeLevel !== level) updatePage({ santeBodyGameLevel: level, tcfExercise: undefined, libreItems: undefined })
+                        }}>{level}</button>)}
+                    </div>
+                  </div>
+                  <SelectBox label="Format des questions" value={activeBlock.santeBodyGameFormat ?? 'qcm_texte'} onChange={(format) => {
+                    if (format === 'qcm_texte' || format === 'qcm_image') updatePage({ santeBodyGameFormat: format })
+                  }}>
+                    <option value="qcm_texte">QCM texte</option>
+                    <option value="qcm_image">QCM images quand possible</option>
+                  </SelectBox>
+                </>
+              )}
+              {santeDefinition && (
+                <div className="mode-toggle-block">
+                  <b>Format des définitions</b>
+                  <div className="mode-toggle is-3" role="group" aria-label="Format des définitions">
+                    {([['definition', 'Écrire le mot'], ['definition-qcm', 'QCM'], ['definition-relier', 'Relier des images']] as const)
+                      .map(([format, label]) => <button key={format} type="button" aria-pressed={definitionMode === format}
+                        className={definitionMode === format ? 'active' : undefined}
+                        onClick={() => {
+                          if (definitionMode !== format) updatePage({ santeDefinitionFormat: format,
+                            ...(format === 'definition-relier' && activeBlock.count > 8 ? { count: 8 } : {}),
+                          })
+                        }}>{label}</button>)}
+                  </div>
+                  {definitionMode === 'definition-qcm' && (
+                    <SelectBox label="Réponses du QCM" value={definitionFormat} onChange={(format) => {
+                      if (format === 'definition-qcm' || format === 'definition-images') updatePage({ santeDefinitionFormat: format })
+                    }}>
+                      <option value="definition-qcm">Texte</option>
+                      <option value="definition-images">Images</option>
+                    </SelectBox>
+                  )}
+                </div>
               )}
               </div>
               {isGrammaireDomain && showGrammarCoLevel ? (

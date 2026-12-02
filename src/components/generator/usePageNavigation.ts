@@ -79,7 +79,7 @@ export type UsePageNavigationParams = {
   activeBlock: ExerciseBlock
   pageIndex: number
   pageExerciseBlocks: ExerciseBlock[]
-  spacingForType: (type: string) => SpacingPreferences
+  spacingForType: (type: string, domain?: Domain) => SpacingPreferences
   worksheets: WorksheetPage[]
   soutienSelection: ReadingSeriesSelection | null
   updatePage: (patch: Partial<PageConfig>) => void
@@ -124,7 +124,7 @@ export function usePageNavigation({
     setMode('student')
     setLibreSnapshot(null)
     setInstitutional((current) => ({ ...current, course: 'Français', documentTitle: series.title }))
-    setPages(series.pages)
+    setPages(series.pages.map((page) => ({ ...page, ...spacingForType(page.exerciseType, page.domain) })))
   }
 
   function selectReadingSeries(selection: ReadingSeriesSelection): boolean {
@@ -403,7 +403,7 @@ export function usePageNavigation({
       : firstTypeFor(next)
     if (replacesDocument) {
       setSheetIndex(0)
-      setPages([{ ...defaultPage(next), ...applyType(type), domain: next }])
+      setPages([{ ...defaultPage(next), ...applyType(type), ...spacingForType(type.id, next), domain: next }])
     } else {
       updatePage({ domain: next, ...applyType(type) })
     }

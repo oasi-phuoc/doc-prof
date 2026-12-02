@@ -1,6 +1,7 @@
 import { logistiqueType } from '@/logistique/catalog'
 import { isSanteType } from '@/sante/types'
-import { santePracticeForType } from '@/sante/catalog'
+import { SANTE_BODY_LISTEN_TYPE, santePracticeForType } from '@/sante/catalog'
+import { BODY_GAME_QUESTION_COUNT, BODY_GAME_TYPE } from '@/sante/jeu-corps'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
 import { isSocieteCoType } from '@/societe/types'
 import { logistiqueEligibleCount } from '@/logistique/generate'
@@ -80,6 +81,7 @@ export function clearLibreContentFreeze(): Partial<ExerciseBlock> {
     libreItems: undefined,
     a5RightLibre: undefined,
     libreInstruction: undefined,
+    santeMatchEdits: undefined,
     tcfExercise: undefined,
     grammarScenarioExercises: undefined,
     grammarCoStatementSelection: undefined,
@@ -269,6 +271,12 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     ...(grammarUsesGradedDefault(type.id) ? defaultGrammarPilot(type.id) : {}),
     columns: type.preferredColumns ?? 2,
     ...clearLibreContentFreeze(),
+    santeDefinitionFormat: undefined,
+    santeBodyGameLevel: type.id === BODY_GAME_TYPE ? 'A1' : undefined,
+    santeBodyGameFormat: undefined,
+    santeListeningTrack: undefined,
+    santeListeningFormat: undefined,
+    santeListeningPhrases: undefined,
     ...(type.preferredCount != null
       ? { count: type.preferredCount }
       : logisticsKind
@@ -560,6 +568,8 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
       ? { tcfFormModes: undefined, tcfPageBreakAfter: undefined, tcfQuestionPageBreakBefore: undefined }
       : {}),
     ...(santePractice && type.id !== prev?.exerciseType ? { count: santePractice.defaultCount, columns: 1 } : {}),
+    ...(type.id === BODY_GAME_TYPE && type.id !== prev?.exerciseType ? { count: BODY_GAME_QUESTION_COUNT } : {}),
+    ...(type.id === SANTE_BODY_LISTEN_TYPE && type.id !== prev?.exerciseType ? { count: 3 } : {}),
     oralAnswerModes: type.id.includes('-com-orale')
       ? resizeOralAnswerModes(prev?.oralAnswerModes, 4)
       : undefined,

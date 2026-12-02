@@ -50,6 +50,10 @@ import {
 import { DIFFICULTY_OPTIONS } from '@/math/difficulty'
 import { isCfrGuidedType } from '@/math/cfr-guided-practice'
 import { exerciseTypeById, isQuadExercise } from '@/math/catalog'
+import { SANTE_BODY_LISTEN_TYPE, santePracticeForType } from '@/sante/catalog'
+import { anatomyVocabulary } from '@/sante/anatomie'
+import { santePracticeMaxCount } from '@/sante/pratique'
+import { BODY_GAME_QUESTION_COUNT, BODY_GAME_TYPE } from '@/sante/jeu-corps'
 import {
   AREA_QUAD_FIGURES,
   PERI_QUAD_FIGURES,
@@ -167,6 +171,7 @@ const isAlphaSyllabeTableCols =
 const isAlphaPrononcerCols = isAlphabetisation && soutienKind === 'syllabes-prononcer'
 /** Types sans option colonnes (lettre / souligner). */
 const hideColumnsOption =
+  activePage.domain === 'santé' ||
   isPhraseDomain ||
   isTransformationExercise(activeBlock.exerciseType) ||
   Boolean(isGrammaireDomain && activeBlock.grammarLevel) ||
@@ -273,7 +278,12 @@ const alphaWordBankCap = (soutienKind === 'dictee-mots' || soutienKind === 'ordr
   soutienKind === 'lire-grille' || soutienKind === 'lire-cursive') && bankQuestionCap !== undefined
   ? Math.max(1, Math.min(baseMaxQuestions, bankQuestionCap)) : undefined
 const audioSeriesCap = soutienBank && audioOrderKind(soutienKind) ? Math.max(1, defaultAudioOrderCapacity(soutienBank, soutienKind)) : undefined
+const santePractice = santePracticeForType(activeBlock.exerciseType)
 const maxQuestions = (logisticsCap === undefined ? undefined : Math.max(1, logisticsCap))
+  ?? (activeBlock.exerciseType === BODY_GAME_TYPE ? BODY_GAME_QUESTION_COUNT : undefined)
+  ?? (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? (activeBlock.santeListeningTrack === 'phrases' ? anatomyVocabulary.corps.length : 3) : undefined)
+  ?? (santePractice ? santePracticeMaxCount({ ...santePractice, kind: santePractice.kind === 'definition'
+    ? activeBlock.santeDefinitionFormat ?? santePractice.kind : santePractice.kind }) : undefined)
   ?? exerciseTypeById[activeBlock.exerciseType]?.maxCount
   ?? cscQuestionLimit(activeBlock.exerciseType)
   ?? audioSeriesCap

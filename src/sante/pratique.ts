@@ -2,15 +2,23 @@ import { pick, shuffle, type Rng } from '@/math/rng'
 import type { MathItem } from '@/math/types'
 import { ANATOMY_IMAGES, anatomyLabel, anatomyPainArticle, anatomyPainPlace, anatomyVocabulary,
   extraPainTerms, type AnatomyTerm, type AnatomyTopic } from './anatomie'
-import { anatomyModels } from './anatomie-modeles'
-import { anatomyTexts, painComprehension, painContractions, painNumber, painPronouns, painScenes, painSituations, painVerb } from './anatomie-textes'
-import type { SanteChoice, SanteGap, SantePracticeActivity, SantePracticeItem } from './pratique-types'
+import { anatomyModels, type AnatomyModel } from './anatomie-modeles'
+import { anatomyArticlePhrases } from './anatomie-articles'
+import { actionPronouns, anatomyActions, conjugateAnatomyAction } from './anatomie-actions'
+import { anatomyReadings, painComprehension, painContractions, painNumber, painPronouns, painScenes, painSituations, painVerb } from './anatomie-textes'
+import type { SanteChoice, SanteGap, SanteListeningFormat, SanteMatchEdit, SantePracticeActivity, SantePracticeItem } from './pratique-types'
 
 const allTerms = new Map([...Object.values(anatomyVocabulary).flat(), ...extraPainTerms].map((term) => [term.id, term]))
 const painTerms = [...allTerms.values()].filter(({ id }) => [
   'tete', 'epaule', 'bras', 'coude', 'main', 'ventre', 'dos', 'jambe', 'genou', 'pied',
   'nez', 'yeux', 'oreilles', 'dents', 'bouche', 'visage', 'cou', 'poignet', 'cheville', 'gorge',
 ].includes(id))
+const faceVerbs = [
+  ['cheveux', 'brosser'], ['yeux', 'voir'], ['oreilles', 'écouter'], ['nez', 'sentir'],
+  ['bouche', 'parler'], ['levres', 'sourire'], ['dents', 'mordre'], ['langue', 'goûter'],
+] as const
+const painImageTerms = painTerms.filter(({ id }) => id !== 'gorge')
+const painAudioTerms = painTerms.filter(({ audio }) => audio)
 
 const glossaryImage = (term: AnatomyTerm) => ({ src: term.image, alt: anatomyLabel(term) })
 const select = <T>(rng: Rng, array: readonly T[], count: number): T[] => shuffle(rng, [...array]).slice(0, count)
@@ -53,27 +61,35 @@ function vocabulary(terms: readonly AnatomyTerm[], cardsPerPage: number): MathIt
   return cards
 }
 
-function match(left: readonly { text?: string; image?: ReturnType<typeof glossaryImage> }[], answers: readonly string[], rng: Rng) {
+function match(left: Extract<SantePracticeItem, { kind: 'match' }>['left'], answers: readonly string[], rng: Rng) {
   const order = shuffle(rng, answers.map((_, index) => index))
   if (order.length > 1 && order.every((value, index) => value === index)) order.push(order.shift()!)
   const links = answers.map((_, index) => order.indexOf(index))
   return item({ kind: 'match', left, right: order.map((index) => answers[index]!), links }, answers.join(' · '), true)
 }
 
-function diagram(topic: AnatomyTopic, count: number, qcm: boolean, rng: Rng) {
-  const model = pick(rng, [...anatomyModels[topic]])
-  const markers: { x: number; y: number; label: string; choices?: SanteChoice[] }[] = []
-  for (const [id, x, y] of shuffle(rng, [...model.points])) {
-    if (markers.length >= Math.min(8, count)) break
-    if (markers.some((marker) => Math.hypot(marker.x - x, marker.y - y) < 10)) continue
-    const term = allTerms.get(id)!
-    markers.push({ x, y, label: anatomyLabel(term), ...(qcm ? { choices: chooseWords(term, anatomyVocabulary[topic], rng) } : {}) })
+function spacedPoints(points: AnatomyModel['points']) {
+  const selected: AnatomyModel['points'][number][] = []
+  for (const point of points) {
+    const [, x, y] = point
+    if (selected.every(([, left, top]) => Math.hypot(left - x, top - y) >= 10)) selected.push(point)
   }
+  return selected
+}
+
+function diagram(topic: AnatomyTopic, count: number, qcm: boolean, rng: Rng) {
+  const model = pick(rng, anatomyModels[topic].filter(({ points }) => spacedPoints(points).length >= count))
+  const shuffled = spacedPoints(shuffle(rng, [...model.points]))
+  const points = shuffled.length >= count ? shuffled : shuffle(rng, spacedPoints(model.points))
+  const markers = points.slice(0, count).map(([id, x, y]) => {
+    const term = allTerms.get(id)!
+    return { x, y, label: anatomyLabel(term), ...(qcm ? { choices: chooseWords(term, anatomyVocabulary[topic], rng) } : {}) }
+  })
   return item({ kind: 'diagram', image: model.image, markers }, markers.map(({ label }) => label).join(' · '), true)
 }
 
 function readingGap(topic: AnatomyTopic, rng: Rng) {
-  const passage = pick(rng, [...anatomyTexts[topic]])
+  const [passage, image] = pick(rng, [...anatomyReadings[topic]])
   const parts: SanteGap[] = []
   let cursor = 0
   for (const found of passage.matchAll(/\{([a-z:-]+)\}/g)) {
@@ -83,35 +99,53 @@ function readingGap(topic: AnatomyTopic, rng: Rng) {
   }
   parts.push({ text: passage.slice(cursor) })
   const answers = parts.flatMap(({ blank }) => blank ?? [])
-  return item({ kind: 'gaps', parts, wordBank: shuffle(rng, [...new Set(answers)]) }, answers.join(' · '), true)
+  return item({ kind: 'gaps', parts, image, wordBank: shuffle(rng, [...new Set(answers)]) }, answers.join(' · '), true)
 }
 
 function articleExercise(term: AnatomyTerm, rng: Rng): MathItem {
-  const plural = rng() < .45
+  const phrase = pick(rng, [...anatomyArticlePhrases[term.id === 'oeil' ? 'yeux' : term.id]!])
+  const plural = phrase.includes('#')
   const noun = plural ? term.plural : term.singular
   const article = plural ? 'les' : term.article
-  // Cinq cadres par mot et par nombre, sans contractions qui changeraient l’article attendu.
-  const [before, after] = pick(rng, [
-    ['Sur le dessin, je montre ', ' pour expliquer.'],
-    ['Pour répondre, l’élève indique ', ' avec son doigt.'],
-    ['Sur la fiche de sciences, je colorie ', ' en jaune.'],
-    ['Avec une flèche, la professeure repère ', ' sur le schéma.'],
-    ['Dans le manuel, nous cherchons ', ' sur l’illustration.'],
-  ])
+  const [before, after] = phrase.split(/[@#]/)
   return item({ kind: 'gaps', parts: [{ text: before!, blank: article }, {
     text: (article === 'l’' ? '' : ' ') + noun + after,
   }] }, article)
 }
 
-function anatomyExercises(activity: SantePracticeActivity, topic: AnatomyTopic, count: number, rng: Rng): MathItem[] {
+function anatomyPhrase(term: AnatomyTerm, rng: Rng): MathItem {
+  const [verb, before, after] = pick(rng, [...anatomyActions[term.id]!])
+  const person = Math.floor(rng() * actionPronouns.length)
+  const verbForm = conjugateAnatomyAction(verb, person)
+  const pronoun = actionPronouns[person]!
+  const start = pronoun === 'Je' && /^[aeiouéèêëîïôù]/i.test(verbForm) ? 'J’' : pronoun + ' '
+  const noun = term.shownPlural ? term.plural : term.singular
+  const article = term.shownPlural ? 'les' : term.article
+  const link = ` ${before ? before + ' ' : ''}${article}${article === 'l’' ? '' : ' '}`
+  const end = after ? ` ${after}.` : '.'
+  const image = term.id === 'dents' ? { src: ANATOMY_IMAGES + 'bouche.webp', alt: 'Une bouche ouverte laisse voir les dents.' }
+    : glossaryImage(term)
+  return item({ kind: 'image-phrase', image, verb, parts: [{ text: start, blank: verbForm },
+    { text: link, blank: noun }, { text: end }],
+  }, start + verbForm + link + noun + end)
+}
+
+function anatomyExercises(activity: SantePracticeActivity, topic: AnatomyTopic, count: number, rng: Rng,
+  matchEdits?: Record<string, SanteMatchEdit>,
+): MathItem[] {
   const pool = anatomyVocabulary[topic]
   const concepts = [...new Map(pool.map((term) => [term.singular, term])).values()]
   const terms = select(rng, activity.kind === 'genre' || activity.kind === 'articles' ? concepts : pool, count)
   switch (activity.kind) {
     case 'vocabulaire':
       return vocabulary(pool, topic === 'corps' ? 12 : 6)
-    case 'relier':
-      return [match(terms.map((term) => ({ image: glossaryImage(term) })), terms.map((term) => anatomyLabel(term)), rng)]
+    case 'relier': {
+      const answers = terms.map((term) => matchEdits?.[term.id]?.label ?? anatomyLabel(term))
+      const images = terms.map((term, index) => ({
+        id: term.id, image: { src: matchEdits?.[term.id]?.imageSrc || term.image, alt: answers[index]! },
+      }))
+      return [match(images, answers, rng)]
+    }
     case 'genre': {
       const entries = terms.map((term) => ({ label: term.shownPlural ? term.plural : term.singular, gender: term.gender }))
       return [item({ kind: 'gender', entries }, entries.map(({ label, gender }) => `${label} (${gender})`).join(' · '), true)]
@@ -124,43 +158,35 @@ function anatomyExercises(activity: SantePracticeActivity, topic: AnatomyTopic, 
     case 'singulier':
     case 'pluriel': {
       const plural = activity.kind === 'pluriel'
-      return select(rng, concepts, count).map((term) => {
-        const answer = anatomyLabel(term, plural)
-        return item({ kind: 'line', prompt: anatomyLabel(term, !plural), answer }, answer)
-      })
+      const rows = select(rng, concepts, count).map((term) => ({ source: anatomyLabel(term, !plural), answer: anatomyLabel(term, plural) }))
+      return [item({ kind: 'number-table', plural, rows }, rows.map(({ answer }) => answer).join(' · '), true)]
     }
     case 'articles':
       return terms.map((term) => articleExercise(term, rng))
     case 'definition':
     case 'definition-qcm':
     case 'definition-images':
-      return terms.map((term) => {
-        const prompt = pick(rng, [...term.definitions])
+    case 'definition-relier': {
+      const definitions = terms.map((term) => ({ term, prompt: pick(rng, [...term.definitions]) }))
+      if (activity.kind === 'definition-relier') {
+        return [match(terms.map((term) => ({ image: glossaryImage(term) })), definitions.map(({ prompt }) => prompt), rng)]
+      }
+      return definitions.map(({ term, prompt }) => {
         const answer = anatomyLabel(term)
         if (activity.kind === 'definition') return item({ kind: 'line', prompt, answer }, answer)
         return item({ kind: 'choice', prompt, choices: chooseWords(term, pool, rng, activity.kind === 'definition-images') }, answer)
       })
+    }
     case 'phrases':
-    case 'phrases-orale':
-      return terms.map((term) => {
-        const [prefix, completion] = term.action.split('|')
-        const answer = `${prefix} ${completion}`
-        return item({ kind: 'line', image: glossaryImage(term), prefix, answer }, answer)
-      })
+      return terms.map((term) => anatomyPhrase(term, rng))
     case 'dessiner':
       return terms.map((term) => item({ kind: 'draw', label: anatomyLabel(term), image: glossaryImage(term) }, anatomyLabel(term)))
     case 'verbes': {
-      const pairs = [
-        ['cheveux', 'brosser'], ['yeux', 'voir'], ['oreilles', 'écouter'], ['nez', 'sentir'],
-        ['bouche', 'parler'], ['levres', 'sourire'], ['dents', 'mordre'], ['langue', 'goûter'],
-      ] as const
-      const selected = select(rng, pairs, count)
+      const selected = select(rng, faceVerbs, count)
       return [match(selected.map(([key]) => ({ text: anatomyLabel(allTerms.get(key)!) })), selected.map(([, verb]) => verb), rng)]
     }
     case 'ecouter':
-      return select(rng, pool.filter(({ audio }) => audio), count).map((term) => item({
-        kind: 'choice', audio: term.audio, prompt: 'Quel mot entendez-vous ?', choices: chooseWords(term, pool, rng, true),
-      }, anatomyLabel(term)))
+      return generateSanteListening(topic, count, rng)
     default:
       return []
   }
@@ -198,7 +224,7 @@ function painExercises(activity: SantePracticeActivity, count: number, rng: Rng)
         return item({ kind: 'line', prompt: painAnswer(from, first), prefix: to, answer }, answer)
       })
     case 'mal-image':
-      return select(rng, painTerms.filter(({ id }) => id !== 'gorge'), count).map((term) => {
+      return select(rng, painImageTerms, count).map((term) => {
         const answer = `J’ai mal ${anatomyPainPlace(term)}.`
         return item({ kind: 'line', image: glossaryImage(term), answer }, answer)
       })
@@ -208,7 +234,7 @@ function painExercises(activity: SantePracticeActivity, count: number, rng: Rng)
         return item({ kind: 'choice', passage: text, prompt: question, choices: plainChoices(choices, choices[0]!, rng) }, choices[0]!)
       })
     case 'mal-ecouter':
-      return select(rng, painTerms.filter(({ audio }) => audio), count).map((term) => {
+      return select(rng, painAudioTerms, count).map((term) => {
         const choices = [term, ...select(rng, painTerms.filter(({ id }) => id !== term.id), 2)]
           .map((choice) => `J’ai mal ${anatomyPainPlace(choice)}.`)
         return item({
@@ -231,7 +257,57 @@ function painExercises(activity: SantePracticeActivity, count: number, rng: Rng)
   }
 }
 
-export function generateSantePractice(activity: SantePracticeActivity, count: number, rng: Rng): MathItem[] {
-  const size = Number.isFinite(count) && count > 0 ? Math.max(1, Math.min(20, Math.floor(count))) : activity.defaultCount
-  return activity.anatomy ? anatomyExercises(activity, activity.anatomy, size, rng) : painExercises(activity, size, rng)
+export function santePracticeMaxCount({ kind, anatomy }: SantePracticeActivity): number {
+  const terms = anatomy ? anatomyVocabulary[anatomy] : []
+  switch (kind) {
+    case 'vocabulaire':
+    case 'texte': return 1
+    case 'relier':
+    case 'definition-relier': return 8
+    case 'reperes':
+    case 'reperes-qcm': return Math.min(8, Math.max(...anatomyModels[anatomy!].map(({ points }) => spacedPoints(points).length)))
+    case 'genre':
+    case 'articles':
+    case 'singulier':
+    case 'pluriel': return new Set(terms.map(({ singular }) => singular)).size
+    case 'ecouter': return terms.filter(({ audio }) => audio).length
+    case 'verbes': return faceVerbs.length
+    case 'mal-preposition':
+    case 'mal-preposition-qcm': return painContractions.length
+    case 'mal-personne': return painPronouns.length
+    case 'mal-nombre': return painNumber.length
+    case 'mal-image': return painImageTerms.length
+    case 'mal-ecouter': return painAudioTerms.length
+    case 'mal-comprendre': return painComprehension.length
+    case 'mal-situation': return painSituations.length
+    case 'mal-scene': return painScenes.length
+    default: return terms.length
+  }
+}
+
+export function generateSanteListening(topic: AnatomyTopic, count: number, rng: Rng,
+  format: SanteListeningFormat = 'images', tracks?: readonly string[],
+): MathItem[] {
+  const pool = anatomyVocabulary[topic]
+  const spokenTerms = pool.filter(({ audio }) => audio)
+  const chosenTracks = tracks?.length ? spokenTerms.filter(({ id }) => tracks.includes(id)) : []
+  const selected = chosenTracks.length ? chosenTracks : select(rng, spokenTerms, count)
+  const rows = selected.map((term) => {
+    const article = term.shownPlural ? 'des' : term.gender === 'f' ? 'une' : 'un'
+    const word = term.shownPlural ? term.plural : term.singular
+    return {
+      audio: topic === 'organes' ? term.audio! : `/lib/audio/sante/anatomie/phrase-${term.id}.mp3`,
+      transcript: topic === 'organes' ? word : `Sur l’image, on voit ${article} ${word}.`,
+      choices: chooseWords(term, pool, rng, format === 'images'),
+    }
+  })
+  return [item({ kind: 'listening-table', rows }, selected.map((term) => anatomyLabel(term)).join(' · '), true)]
+}
+
+export function generateSantePractice(activity: SantePracticeActivity, count: number, rng: Rng,
+  matchEdits?: Record<string, SanteMatchEdit>,
+): MathItem[] {
+  const requested = Number.isFinite(count) && count > 0 ? Math.floor(count) : activity.defaultCount
+  const size = Math.max(1, Math.min(santePracticeMaxCount(activity), requested))
+  return activity.anatomy ? anatomyExercises(activity, activity.anatomy, size, rng, matchEdits) : painExercises(activity, size, rng)
 }

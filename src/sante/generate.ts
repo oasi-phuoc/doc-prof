@@ -7,9 +7,11 @@ import { tcfExerciseItems } from '@/tcf/generate'
 import { tcfExerciseById } from '@/tcf/loader'
 import { peEvaluation } from '@/tcf/pe-evaluation'
 import type { TcfExercise } from '@/tcf/types'
-import { normalizeLegacySanteBlock, santeActivityByType } from './catalog'
+import { normalizeLegacySanteBlock, SANTE_BODY_LISTEN_TYPE, santeActivityByType } from './catalog'
 import { santeLinkedPrompts, santeSpecialistQuestions, santeTheory } from './content'
-import { generateSantePractice } from './pratique'
+import { generateSanteListening, generateSantePractice } from './pratique'
+import { santeDefinitionInstructions } from './pratique-catalogue'
+import { BODY_GAME_QUESTION_COUNT, BODY_GAME_TYPE, drawBodyGame } from './jeu-corps'
 
 export function santeExerciseForType(typeId: string): TcfExercise | undefined {
   const activity = santeActivityByType.get(typeId)
@@ -56,9 +58,33 @@ export function tryGenerateSanteBlock(
   const selected = normalizeLegacySanteBlock(config)
   const activity = santeActivityByType.get(selected.exerciseType)
   if (!activity) return null
-  if (activity.practice) return {
-    instruction: activity.instruction ?? '',
-    items: generateSantePractice(activity.practice, selected.count, rng),
+  const bodyListening = selected.exerciseType === SANTE_BODY_LISTEN_TYPE
+  const listeningTopic = bodyListening && selected.santeListeningTrack === 'phrases' ? 'corps'
+    : activity.practice?.kind === 'ecouter' ? activity.practice.anatomy : undefined
+  if (listeningTopic) {
+    return { instruction: 'Écoutez chaque piste. Cochez la partie du corps correspondante.',
+      items: generateSanteListening(listeningTopic, selected.count, rng, selected.santeListeningFormat, selected.santeListeningPhrases),
+    }
+  }
+  if (selected.exerciseType === BODY_GAME_TYPE && selected.tcfExercise?.id !== BODY_GAME_TYPE) {
+    const configured = selected.tcfExercise
+    const source = drawBodyGame(selected.santeBodyGameLevel ?? 'A1', rng, configured?.id)
+    const exercise = configured?.id === source.id && configured.type_exercice === 'annonce' ? configured : source
+    const count = Math.max(1, Math.min(BODY_GAME_QUESTION_COUNT, selected.count || BODY_GAME_QUESTION_COUNT))
+    const support = { ...exercise, questions: exercise.questions.slice(0, count) }
+    const forms = support.questions.map((question) => selected.santeBodyGameFormat === 'qcm_image' && question.formes?.qcm_image
+      ? 'qcm_image' as const : 'qcm_texte' as const)
+    return { instruction: 'Lisez le texte. Cochez la bonne réponse pour chaque question.',
+      items: tcfExerciseItems(support, rng, [undefined, ...forms]).map((item) => ({ ...item, tcfExerciseId: support.id })),
+    }
+  }
+  if (activity.practice) {
+    const format = activity.practice.kind === 'definition' ? selected.santeDefinitionFormat ?? 'definition' : undefined
+    const practice = format ? { ...activity.practice, kind: format } : activity.practice
+    return {
+      instruction: selected.libreInstruction ?? (format ? santeDefinitionInstructions[format] : activity.instruction) ?? '',
+      items: generateSantePractice(practice, selected.count, rng, selected.santeMatchEdits),
+    }
   }
 
   const blocks = activity.theory ?? santeTheory[activity.id]
@@ -77,7 +103,8 @@ export function tryGenerateSanteBlock(
     }
   }
 
-  const source = santeExerciseForType(selected.exerciseType)
+  const source = santeExerciseForType(bodyListening && selected.santeListeningTrack === 'stand'
+    ? 'sante-corps-co-a2' : selected.exerciseType)
   if (!source) {
     return {
       instruction: '',
@@ -88,8 +115,13 @@ export function tryGenerateSanteBlock(
   const exercise = edited?.id === source.id && edited.competence === source.competence &&
     edited.type_exercice === source.type_exercice ? edited : source
   const instruction = exercise.consigne === source.consigne ? activity.instruction : exercise.consigne
-  const items = tcfExerciseItems(exercise, rng, config.tcfFormModes).map((item) => ({
+  const audioExercise = bodyListening && !edited ? { ...exercise, questions: exercise.questions.slice(0, selected.count) } : exercise
+  const forms = bodyListening && selected.santeListeningFormat ? [undefined, ...audioExercise.questions.map((question) =>
+    selected.santeListeningFormat === 'images' && question.formes?.qcm_image ? 'qcm_image' as const : 'qcm_texte' as const,
+  )] : config.tcfFormModes
+  const items = tcfExerciseItems(audioExercise, rng, forms).map((item) => ({
     ...item,
+    ...(bodyListening && item.tcf?.kind === 'audio_cadre' ? { tcf: { ...item.tcf, showAudioInStudent: true } } : {}),
     tcfExerciseId: exercise.id,
   }))
   const last = items.at(-1)

@@ -25,7 +25,17 @@ const EM_ITEM =
   /^\[\[em\]\](\d{1,3}[.)]|\(\d{1,3}\)|[•·]|[-–—])\[\[\/em\]\]\s*([\s\S]*)$/
 const PLAIN_NUM = /^(\d{1,3}[.)]|\(\d{1,3}\))\s+([\s\S]*)$/
 const PLAIN_BULLET = /^([•·]|[-–—])\s+([\s\S]*)$/
-const LITERACY_VERBS = /(?<!\p{L})(associez|cherchez|choisissez|classez|cochez|commence|complétez|comptez|contient|copiez|écoutez|écrivez|entend(?:ez)?|entourez|faites|formez|indiquez|lisez|mettez|nommez|observez|prononcez|regardez|reliez|remettez|répétez|répondez|séparez|soulignez|trouvez|utilisez|vient)(?!\p{L})/giu
+const instructionVerbs = [
+  'accordez', 'ajoutez', 'associez', 'barrez', 'calculez', 'changez', 'cherchez', 'choisissez', 'classez',
+  'cochez', 'coloriez', 'commence', 'comparez', 'complétez', 'comptez', 'conjuguez', 'construisez', 'contient',
+  'convertissez', 'copiez', 'corrigez', 'décomposez', 'décrivez', 'dessinez', 'dites', 'écoutez', 'écrivez',
+  'entend(?:ez)?', 'entourez', 'estimez', 'évaluez', 'expliquez', 'faites', 'formez', 'identifiez', 'indiquez',
+  'justifiez', 'légendez', 'lisez', 'mesurez', 'mettez', 'nommez', 'notez', 'observez', 'ordonnez', 'placez',
+  'posez', 'préparez', 'prononcez', 'racontez', 'rangez', 'réécrivez', 'regardez', 'reliez', 'remettez',
+  'remplacez', 'remplissez', 'repérez', 'répétez', 'répondez', 'reproduisez', 'résolvez', 'séparez',
+  'simplifiez', 'soulignez', 'tracez', 'transformez', 'trouvez', 'utilisez', 'vérifiez', 'vient',
+]
+const INSTRUCTION_VERBS = new RegExp(`(?<!\\p{L})(${instructionVerbs.join('|')})(?!\\p{L})`, 'giu')
 
 /** Ligne qui commence par une puce ou une numérotation (`1.` , `(2)`, `[[em]]3.[[/em]]`). */
 export function parseListLine(line: string): ListLine | null {
@@ -40,7 +50,7 @@ export function parseListLine(line: string): ListLine | null {
 
 /** Marqueurs `[[em]]` et `[[bell]]` dans une consigne ou un texte. */
 function renderInline(text: string, boldVerbs = false): ReactNode {
-  const plain = (value: string) => boldVerbs ? value.split(LITERACY_VERBS).map((part, index) =>
+  const plain = (value: string) => boldVerbs ? value.split(INSTRUCTION_VERBS).map((part, index) =>
     index % 2 ? <strong key={index}>{part}</strong> : part) : value
   if (!text.includes('[[')) return plain(text)
   const parts: ReactNode[] = []
@@ -124,6 +134,6 @@ export function renderSheetCopy(text: string, boldVerbs = false): ReactNode {
   return <Fragment>{out}</Fragment>
 }
 
-export function SheetCopy({ text }: { text: string }) {
-  return <>{renderSheetCopy(text)}</>
+export function SheetCopy({ text, boldVerbs }: { text: string; boldVerbs?: boolean }) {
+  return <>{renderSheetCopy(text, boldVerbs)}</>
 }

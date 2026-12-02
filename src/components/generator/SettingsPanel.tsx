@@ -30,7 +30,6 @@ import type {
 
 export type SettingsPanelProps = {
   recovery?: ReactNode
-  supportsBlockSpacing?: boolean
   spacingPreferenceKey?: string
   liveCoordQuestions?: boolean
   worksheets: WorksheetPage[]
@@ -181,9 +180,7 @@ export function SettingsPanel({ settings, header, presentation, children }: {
 function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) {
   const libre = p.libreMode
   const rendered = p.activeSheet?.blocks.find((block, index) => (block.sourceBlockIndex ?? index) === p.safeBlockIndex)
-  const itemCount = rendered?.items.length ?? 0
   const columns = rendered?.columns ?? 1
-  const spacing = p.supportsBlockSpacing && itemCount > 1
   return (
     <>
       {p.recovery}
@@ -366,16 +363,16 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
       </div>
       {libre && (
         <div className="libre-sheet-settings">
-          {spacing && (
+          {rendered && (
             <details className="libre-theory-block" key={p.spacingPreferenceKey}
               open={spacingSectionOpen(p.spacingPreferenceKey)}
               onToggle={(event) => rememberSpacingSection(p.spacingPreferenceKey, event.currentTarget.open)}>
               <summary>Espacement de l’activité</summary>
-              {itemCount > columns && <SpacingField name="Entre les lignes de questions" value={p.activeBlock.questionGapPx}
+              <SpacingField name="Entre les lignes de questions" value={p.activeBlock.questionGapPx}
                 onChange={(questionGapPx) => {
                   p.updatePage({ questionGapPx })
                   rememberSpacingPreferences(p.spacingPreferenceKey, { questionGapPx })
-                }} />}
+                }} />
               {columns > 1 && <SpacingField name="Entre les colonnes" value={p.activeBlock.columnGapPx}
                 onChange={(columnGapPx) => {
                   p.updatePage({ columnGapPx })
@@ -395,7 +392,7 @@ function SpacingField({ name, value, onChange }: {
   value?: number
   onChange: (value: number | undefined) => void
 }) {
-  const values = [...new Set([0, 4, 8, 12, 16, 20, 24, 28, 32, ...(value === undefined ? [] : [value])])].sort((a, b) => a - b)
+  const values = Array.from({ length: 33 }, (_, pixels) => pixels)
   return (
     <label className="libre-field is-line">
       <span>{name}</span>

@@ -98,13 +98,13 @@ const ALPHABET_LETTER: SoutienLetterOption = {
 }
 
 export const ALPHA_THEMES: readonly AlphaThemeDef[] = [
+  mapTheme('alpha-voyelles', 'Voyelles', 'soutien-voyelles'),
   {
     id: 'alpha-alphabet',
     label: 'L’alphabet',
     mode: 'special',
     letters: [ALPHABET_LETTER],
   },
-  mapTheme('alpha-voyelles', 'Voyelles', 'soutien-voyelles'),
   mapTheme('alpha-consonnes-i', 'Consonnes qui claquent', 'soutien-consonnes-i'),
   mapTheme('alpha-consonnes-ii', 'Consonnes qui sifflent', 'soutien-consonnes-ii'),
   mapTheme('alpha-consonnes-iii', 'Consonnes spéciales', 'soutien-consonnes-iii'),

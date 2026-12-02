@@ -68,6 +68,7 @@ import { isTcmCfrDomain } from '@/tcm-cfr/test'
 import type { TcfTypeReponse } from '@/tcf/types'
 import type {
   ExerciseBlock,
+  Domain,
   MathItem,
   PageConfig,
   WorksheetPage,
@@ -90,7 +91,7 @@ export type UsePageConfigParams = {
   fixedFrenchAssessment?: boolean
   preserveTcfFormModes?: boolean
   resizeMathAssessment?: boolean
-  spacingForType: (type: string) => SpacingPreferences
+  spacingForType: (type: string, domain?: Domain) => SpacingPreferences
   isPhraseDomain: boolean
   isCalliDomain: boolean
   isJeuxDomain: boolean
@@ -383,7 +384,7 @@ export function usePageConfig({
             ...(patch.exerciseType != null ? {
               ...clearLibreContentFreeze(), libreId: undefined, questionGapPx: undefined, columnGapPx: undefined,
               coordSymmetryAxis: undefined,
-              ...spacingForType(patch.exerciseType),
+              ...spacingForType(patch.exerciseType, patch.domain),
             } : {}),
             phraseItems: patch.phraseItems!==undefined ? patch.phraseItems : undefined,
             phraseInstruction:

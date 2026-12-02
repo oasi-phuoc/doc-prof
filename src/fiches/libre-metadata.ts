@@ -113,6 +113,18 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
     for (const gap of [block.questionGapPx, block.columnGapPx]) {
       if (gap !== undefined && (typeof gap !== 'number' || !Number.isInteger(gap) || gap < 0 || gap > 32)) return false
     }
+    if (block.santeMatchEdits !== undefined && (!record(block.santeMatchEdits) ||
+      Object.entries(block.santeMatchEdits).some(([id, edit]) => !validId(id) || !record(edit) ||
+        typeof edit.label !== 'string' || typeof edit.imageSrc !== 'string' ||
+        /^\s*(blob:|data:)/i.test(edit.imageSrc) && !validLibreRaster(edit.imageSrc)))) return false
+    if (block.santeDefinitionFormat !== undefined && !['definition', 'definition-qcm', 'definition-images', 'definition-relier']
+      .some((format) => format === block.santeDefinitionFormat)) return false
+    if (block.santeBodyGameLevel !== undefined && block.santeBodyGameLevel !== 'A1' && block.santeBodyGameLevel !== 'A2') return false
+    if (block.santeBodyGameFormat !== undefined && block.santeBodyGameFormat !== 'qcm_texte' && block.santeBodyGameFormat !== 'qcm_image') return false
+    if (block.santeListeningFormat !== undefined && block.santeListeningFormat !== 'images' && block.santeListeningFormat !== 'texte') return false
+    if (block.santeListeningTrack !== undefined && !['echauffement', 'stand', 'phrases'].some((track) => track === block.santeListeningTrack)) return false
+    if (block.santeListeningPhrases !== undefined && (!Array.isArray(block.santeListeningPhrases) ||
+      block.santeListeningPhrases.length > 20 || !block.santeListeningPhrases.every(validId))) return false
     if (Array.isArray(block.coordQuestionsLibre)) {
       const questions = new Set<string>()
       for (const question of block.coordQuestionsLibre as unknown[]) {

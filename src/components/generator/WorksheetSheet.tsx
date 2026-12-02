@@ -286,7 +286,8 @@ export function WorksheetSheet({
     : page.columns
   const isSoutienFr = page.domain === 'soutien-fr'
   const isAlphabetisation = page.domain === 'alphabetisation'
-  const compactHeader = asHalf && (page.domain === 'acm' || page.domain === 'grammaire' || page.domain === 'société' || page.domain === 'vie-scolaire' || isTpfFamilyDomain(page.domain))
+  const compactHeader = asHalf && (page.domain === 'acm' || page.domain === 'grammaire' || page.domain === 'société' ||
+    page.domain === 'vie-scolaire' || page.domain === 'santé' || isTpfFamilyDomain(page.domain))
   const hasLogistiqueStory = isLogistiqueDomain(page.domain) && page.blocks.some((block) =>
     block.logistiqueDetachedNarratives?.length || block.items.some((item) => item.logistiqueNarrative))
   const hasCompactLogistiqueActivity = Boolean(asHalf && (page.logistiqueCompactWording || page.items.some(({ logistiqueTable }) =>
@@ -425,7 +426,7 @@ export function WorksheetSheet({
               {continuedSlice && page.domain === 'tpf' && block.exerciseType.startsWith('tpf-ce-') ? (
                 <header className="exercise-heading">
                   <div className="exercise-heading-main">
-                    <h3>{page.title} (suite)</h3>
+                    <div className="exercise-heading-title-row"><h3>{page.title} (suite)</h3></div>
                   </div>
                 </header>
               ) : null}
@@ -511,7 +512,7 @@ export function WorksheetSheet({
                   </div>
                   {mode==='answers' && hasMathAudioPrompts(block.exerciseType) && <MathExerciseAudio block={block}/>}
                   {instructionText ? (
-                    <p className="exercise-instruction">{renderSheetCopy(instructionText, isSoutienFr || isAlphabetisation)}</p>
+                    <p className="exercise-instruction">{renderSheetCopy(instructionText, true)}</p>
                   ) : null}
                   {cscCopy?.example ? <p className="csc-decompose-example">{cscCopy.example}</p> : null}
                   {block.exerciseType === 'addition-decompose' ? <DecomposeExample op="+" /> : null}
@@ -553,7 +554,7 @@ export function WorksheetSheet({
               {!evalMode && !block.itemOffset && shortProblem && <ShortProblemExample problem={shortProblem} />}
               <WorksheetItems
                 groupedOperations={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)}
-                className={`exercise-grid${block.exerciseType === 'transformations-tracer-axes' ? ' coord-grid-columns' : ''}${
+                className={`exercise-grid${block.questionGapPx == null ? '' : ' has-question-gap'}${block.exerciseType === 'transformations-tracer-axes' ? ' coord-grid-columns' : ''}${
                   block.items.every((item) => item.layout === 'algebra')
                     ? ' algebra-grid'
                     : block.items.every((item) => item.layout === 'theory')
@@ -565,6 +566,7 @@ export function WorksheetSheet({
                 style={
                   {
                     rowGap: block.questionGapPx,
+                    '--question-gap': block.questionGapPx == null ? undefined : `${block.questionGapPx}px`,
                     columnGap: block.columns > 1 ? block.columnGapPx : undefined,
                     /* Soutien FR : Colonnes = grille interne ; la feuille reste 1 col. */
                     '--sheet-columns': isSingleColumnPractice(block.exerciseType) ||

@@ -12,6 +12,8 @@ import { FieldHelp } from './FieldHelp'
 import { supportsActivityQuestionCount } from './activity-settings'
 import { isSocieteType } from '@/societe/types'
 import { isSanteType } from '@/sante/types'
+import { SANTE_BODY_LISTEN_TYPE, santePracticeForType } from '@/sante/catalog'
+import { BODY_GAME_TYPE } from '@/sante/jeu-corps'
 import { isAcmType } from '@/acm/types'
 import {
   blockPointsTotal,
@@ -219,7 +221,9 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     sheetTotalPoints,
   } = props
   const quantityId = useId()
-  if (isAcmType(activeBlock.exerciseType) || isSanteType(activeBlock.exerciseType)) return null
+  if (isAcmType(activeBlock.exerciseType) ||
+    isSanteType(activeBlock.exerciseType) && activeBlock.exerciseType !== BODY_GAME_TYPE && activeBlock.exerciseType !== SANTE_BODY_LISTEN_TYPE &&
+      !santePracticeForType(activeBlock.exerciseType)) return null
   const grammarAudioOnly = isAudioOnlyGrammarCo(activeBlock.exerciseType,activeBlock.grammarCoLevel,activeBlock.grammarCoAudioId)
   const questionMin = isTransform ? 3 : activeBlock.exerciseType === 'tcm-csc-ex14' ? 2 : 1
   const cscQuestionHint = activeBlock.exerciseType === 'tcm-csc-ex03' ? 'Nombres à entourer, 1 point chacun.'
@@ -366,6 +370,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 <option value="falc">FALC</option>
               </SelectBox>}
               {mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
+              (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? activeBlock.santeListeningTrack === 'phrases'
+                : santePracticeForType(activeBlock.exerciseType)?.kind === 'ecouter') && Boolean(activeBlock.santeListeningPhrases?.length) ||
               activeBlock.grammarPresentation==='document-set' || activeBlock.grammarSupportId || grammarAudioOnly || isPhraseChart ||
               (canChooseGrammarStatements && (libreMode || activeBlock.grammarCoStatementSelection)) ||
               isVocabLearn ||

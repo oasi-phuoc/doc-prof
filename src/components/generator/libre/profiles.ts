@@ -17,7 +17,7 @@ import { isProtectedGrammarCo, type GrammarPresentation } from '@/grammaire/curr
 import { isLogistiqueReferenceType, logistiqueTypeForDomain } from '@/logistique/catalog'
 import { isVieScolaireTheoryType, isVieScolaireType } from '@/vie-scolaire/types'
 import { isSocieteTheoryType, isSocieteType, isSocieteVocabType } from '@/societe/types'
-import { isSanteExerciseType, isSanteTheoryType } from '@/sante/catalog'
+import { isSanteExerciseType, isSanteTheoryType, santePracticeForType } from '@/sante/catalog'
 import { isLogiqueType } from '@/logique/types'
 import { isReperageCadrans, isReperageConstruire, isReperageDroites, isReperageFormes } from '@/math/coord-reperage'
 import { isTransformationExercise } from '@/math/coord-transformations'
@@ -99,6 +99,7 @@ export function isInlineArithmetic(domain: Domain, exerciseType: string): boolea
 
 export function liveEditorProfile(domain: Domain, exerciseType: string, format: SheetFormat, grammarPresentation?: GrammarPresentation) {
   if (domain === 'acm' && format === 'a4-portrait' && getAcmActivity(exerciseType)) return 'activite-manuelle'
+  if (domain === 'santé' && santePracticeForType(exerciseType)?.kind === 'relier') return 'association-sante'
   if (domain === 'santé' && format === 'a4-portrait' && isSanteExerciseType(exerciseType)) return 'activite-sante'
   if (domain === 'société' && format === 'a4-portrait') {
     if (/^societe-.+-(ce|co|po|pe)$/.test(exerciseType)) return 'activite-societe'
@@ -222,7 +223,7 @@ export function opensWithoutOverlay(profile: LiveEditorProfile): boolean {
     profile === 'question-simple' || profile === 'grammaire-graduee' || profile === 'questions-de-reperage' || profile === 'mots-dans-l-ordre' ||
     isIndependentListProfile(profile) || profile === 'association-audio' || profile === 'symetrie' ||
     profile === 'points-de-reperage' || profile === 'tableau-gattegno' || profile === 'activite-manuelle' ||
-    profile === 'parcours-grammaire' || profile === 'informations-tcf'
+    profile === 'parcours-grammaire' || profile === 'informations-tcf' || profile === 'association-sante'
 }
 
 export function isWordListProfile(profile: LiveEditorProfile): boolean {

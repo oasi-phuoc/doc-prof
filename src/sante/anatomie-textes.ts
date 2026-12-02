@@ -1,14 +1,16 @@
 import type { AnatomyTopic } from './anatomie'
+import { extraAnatomyReadings, originalReadingImages } from './anatomie-lectures'
+import type { SanteImage } from './pratique-types'
 
 /** Chaque accolade désigne le mot attendu. Le suffixe :p ou :s impose le nombre. */
-export const anatomyTexts: Record<AnatomyTopic, readonly string[]> = {
+const originalTexts: Record<AnatomyTopic, readonly string[]> = {
   visage: [
     'Salut, Katherine. Je te présente ma professeure. Elle a un {visage} rond, de grands {yeux} marron et un petit {nez}. Ses {cheveux} sont longs et bruns. Elle porte du rouge sur les {levres}. Quand elle sourit, on voit bien ses {dents}. Elle ne porte pas de boucles aux {oreilles}.',
     'Noé se regarde dans le miroir. Une mèche de {cheveux} tombe sur son {front}. Il ouvre les {yeux}, lève les {sourcils} et gonfle les {joues}. Puis il essuie son {menton}.',
     'Pour dessiner un portrait, je trace d’abord la {tete} et le {cou}. J’ajoute un {nez} au milieu du {visage}, puis les {oreilles} sur les côtés. Je dessine la {bouche} au-dessous du nez.',
     'Il fait froid dehors. Mila met une écharpe autour du {cou} et un bonnet sur les {cheveux}. Le bonnet couvre le {front} et les {oreilles}. Ses {joues} deviennent roses.',
     'Au café, Sara boit du chocolat. Une goutte reste sur sa {levres:s}. Elle passe la {langue} sur ses lèvres. Puis elle essuie sa {bouche} et son {menton} avec une serviette.',
-    'Lina regarde la photo de son grand-père. Il a les {cheveux} gris et les {sourcils} épais. Ses {yeux} sont bleus. Au-dessus des yeux, on voit les rides du {front}. Il sourit et montre ses {dents}.',
+    'Lina regarde la photo de sa grand-mère. Elle a les {cheveux} gris. On voit ses {sourcils} au-dessus des {yeux} et de fines rides sur son {front}. Elle sourit et montre ses {dents}.',
     'Au spectacle, Amir met du maquillage. Il colore ses {levres} en rouge et trace un trait sous un {oeil}. Il ajoute du rose sur ses {joues}. Sous ses {sourcils}, il recourbe doucement ses {cils}.',
     'Une odeur sort de la cuisine. Inès la sent avec son {nez}. Elle goûte la soupe avec sa {langue}. Elle ouvre la {bouche} et prend un morceau de pain entre ses {dents}.',
     'Pour prendre une photo, le photographe dit de tourner la {tete}. Ana relève le {menton} et dégage ses {cheveux}. Il lui demande d’ouvrir les {yeux} et de sourire. Ses {levres} s’écartent.',
@@ -38,6 +40,14 @@ export const anatomyTexts: Record<AnatomyTopic, readonly string[]> = {
     'Je prends une grande inspiration. Mes {poumons} se remplissent. J’écoute mon {coeur} battre. Mon {cerveau} traite les sons et permet de comprendre ce que j’entends.',
     'Dans l’ordre du trajet des aliments, je place l’{estomac} avant l’{intestin-grele}. Le {gros-intestin} vient ensuite. Le {foie} aide à la digestion en produisant de la bile.',
   ],
+}
+
+const readingsFor = (topic: AnatomyTopic): readonly (readonly [string, SanteImage])[] => [
+  ...originalTexts[topic].map((text, index) => [text, originalReadingImages[topic][index]!] as const),
+  ...extraAnatomyReadings[topic],
+]
+export const anatomyReadings = {
+  corps: readingsFor('corps'), visage: readingsFor('visage'), organes: readingsFor('organes'),
 }
 
 export const painContractions = [

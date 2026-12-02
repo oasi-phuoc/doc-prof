@@ -5,6 +5,7 @@ import type { AnatomyTopic } from './anatomie'
 import type { SanteActivity, SanteLevel } from './types'
 
 export const SANTE_DOMAIN = 'santé' as const
+export const SANTE_BODY_LISTEN_TYPE = 'sante-corps-co-a1'
 export const SANTE_TOPICS: Topic[] = [
   { id: 'sante-corps', label: 'Parties du corps', domain: SANTE_DOMAIN },
   { id: 'sante-visage', label: 'Parties du visage', domain: SANTE_DOMAIN },
@@ -59,7 +60,9 @@ const activities: SanteActivity[] = [
     id: 'soins-po-consultation-a2', topic: 'soins', label: 'PO — La consultation', level: 'A2',
     sourceId: 'tcf-a1a2-po-img-medecin', instruction: 'Décrivez l’image. Jouez la consultation à deux.',
   },
-  ...santeSequenceActivities.filter((activity) => activity.id !== 'corps-theorie-a2'),
+  ...santeSequenceActivities.filter((activity) => activity.id !== 'corps-theorie-a2').map((activity) =>
+    activity.id === 'corps-co-a1' ? { ...activity, label: 'CO — Compréhension orale' } : activity,
+  ),
 ]
 
 export const santeActivityByType = new Map(
@@ -70,7 +73,9 @@ function santeAnatomyType(typeId: string): string {
   const match = /^sante-(corps|visage|organes)-([a-z-]+)-a[12]$/.exec(typeId)
   if (!match || santeActivityByType.has(typeId)) return typeId
   const topic = match[1] as AnatomyTopic
-  const kind = topic === 'corps' && match[2] === 'vocabulaire' ? 'theorie' : match[2]
+  const kind = topic === 'corps' && match[2] === 'vocabulaire' ? 'theorie'
+    : match[2] === 'phrases-orale' ? 'phrases'
+    : match[2]?.startsWith('definition-') ? 'definition' : match[2]
   const current = `sante-${topic}-${kind}-${santeAnatomyLevels[topic].toLowerCase()}`
   return santeActivityByType.get(current)?.practice ? current : typeId
 }
@@ -99,8 +104,18 @@ export const SANTE_EXERCISE_TYPES: ExerciseType[] = Array.from(santeActivityByTy
 }))
 
 export function normalizeLegacySanteBlock<T extends ExerciseBlock>(block: T): T {
+  if (/^sante-corps-ecouter-a[12]$/.test(block.exerciseType)) {
+    return { ...block, exerciseType: SANTE_BODY_LISTEN_TYPE, santeListeningTrack: 'phrases' }
+  }
+  if (block.exerciseType === 'sante-corps-co-a2') {
+    return { ...block, exerciseType: SANTE_BODY_LISTEN_TYPE, santeListeningTrack: 'stand' }
+  }
   const type = santeAnatomyType(block.exerciseType)
-  if (type !== block.exerciseType) return { ...block, exerciseType: type }
+  if (type !== block.exerciseType) {
+    const format = /-(definition-qcm|definition-images)-a[12]$/.exec(block.exerciseType)?.[1]
+    return { ...block, exerciseType: type, ...(format === 'definition-qcm' || format === 'definition-images'
+      ? { santeDefinitionFormat: format } : {}) }
+  }
   if (block.exerciseType !== 'sante-placeholder') return block
   return {
     ...block,

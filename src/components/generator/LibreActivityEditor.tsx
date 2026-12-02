@@ -39,6 +39,7 @@ import { GattegnoLibreEditor } from '@/components/generator/libre/GattegnoLibreE
 import { AcmLibreEditor } from '@/acm/AcmLibreEditor'
 import { getAcmActivity } from '@/acm/catalog'
 import { santeExerciseForType } from '@/sante/generate'
+import { ImageField, TextField } from '@/tcf/fields'
 import { societeExerciseForType } from '@/societe/generate'
 import { listeningStatements } from '@/societe/ecoute'
 import { isSocieteVocabType } from '@/societe/types'
@@ -50,7 +51,6 @@ import { grammarCutIds, grammarRequestKey } from '@/grammaire/curriculum/generat
 import { wordVocabCandidates } from '@/grammaire/exercises/word-vocab'
 import { GrammarWordVocabEditor } from './libre/GrammarWordVocabEditor'
 import { SelectBox } from './SelectBox'
-import { TextField } from '@/tcf/fields'
 import { tcfInformationParts } from '@/components/tcf/TcfInformations'
 import { SyllableEditor } from '@/components/generator/libre/SyllableEditor'
 import { ListenCheckEditor } from '@/components/generator/libre/ListenCheckEditor'
@@ -253,6 +253,9 @@ export function LibreActivityEditor({
     },
   } : undefined
   const renderedBlock = activeSheet?.blocks.find((block, position) => (block.sourceBlockIndex ?? position) === safeBlockIndex)
+  const santeMatch = renderedBlock?.items.find(({ santePractice }) =>
+    santePractice?.kind === 'match' && santePractice.left.some(({ id }) => id),
+  )?.santePractice
   const activeItems = activeBlock.libreItems ?? renderedBlock?.items ?? []
   const phraseItems = activeBlock.phraseItems ?? activeSheet?.blocks[safeBlockIndex]?.items ?? []
   const rightHalf = halfEditor?.value === 'right'
@@ -340,6 +343,28 @@ export function LibreActivityEditor({
     })) : undefined
   return (
     <>
+      {santeMatch?.kind === 'match' && (
+        <div className="quad-libre-block" aria-label="Paires à relier">
+          <TextField label="Consigne" value={activeBlock.libreInstruction ?? renderedBlock?.instruction ?? ''} multiline rows={2}
+            onChange={(libreInstruction) => updatePage({ libreInstruction, libreItems: undefined })} />
+          {santeMatch.left.map(({ id, image }, index) => {
+            if (!id || !image) return null
+            const number = (santeMatch.offset ?? 0) + index + 1
+            const label = santeMatch.right[santeMatch.links[index]!] ?? ''
+            const updatePair = (nextLabel: string, imageSrc: string) => updatePage({
+              santeMatchEdits: { ...activeBlock.santeMatchEdits, [id]: { label: nextLabel, imageSrc } },
+              libreItems: undefined,
+            })
+            return (
+              <details className="libre-theory-block" key={id} name={`sante-paire-${editedActivityId}`}>
+                <summary>{number}. {label}</summary>
+                <ImageField durable label={`Image ${number}`} value={image.src} onChange={(src) => updatePair(label, src)} />
+                <TextField label={`Énoncé ${number}`} value={label} onChange={(next) => updatePair(next, image.src)} />
+              </details>
+            )
+          })}
+        </div>
+      )}
       {acm && <AcmLibreEditor key={`${editedActivityId}:${acm.id}`} activity={{
         ...acm, description: activeBlock.libreInstruction ?? acm.description,
       }} id={`${editedActivityId}:${acm.id}`} fields={transientFields} writeField={onTransientField}
@@ -787,6 +812,7 @@ export function LibreActivityEditor({
       !isPhraseDomain &&
       !liveAcm &&
       !liveSante &&
+      !santeMatch &&
       !communication &&
       !liveGrammarScenario &&
       !grammarWordVocab &&

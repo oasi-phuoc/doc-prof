@@ -2214,10 +2214,11 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .exercise-heading-title-row{
   display:flex;align-items:flex-end;justify-content:flex-start;gap:8px;flex-wrap:wrap
 }
+.exercise-heading-title-row:has(h3){border-bottom:.5pt solid var(--purple);padding-bottom:2px}
 .exercise-heading-audio{
   width:min(260px,100%);height:32px;margin:0 0 1px;flex:1 1 180px;max-width:280px
 }
-.exercise-heading h3{margin:0;font-size:calc(16pt * var(--app-font-scale, 1));font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.exercise-heading h3{margin:0;font-size:calc(16pt * var(--app-font-scale, 1));font-weight:800;letter-spacing:-.02em;color:var(--purple)}
 .exercise-heading p{margin:3px 0 0;font-size:calc(13pt * var(--app-font-scale, 1));line-height:1.45;text-align:justify;white-space:pre-line}
 /* Consigne pleine largeur (points dans la title-row, plus de retrait à droite). */
 .exercise-heading .exercise-instruction{width:100%;max-width:100%;text-align:justify;white-space:pre-line}
@@ -2228,7 +2229,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   display:grid;grid-template-columns:2.4em minmax(0,1fr);column-gap:.45em;align-items:baseline
 }
 .sheet-num-marker{
-  text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap
+  text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--purple);font-weight:700
 }
 .sheet-num-text{min-width:0;text-align:justify}
 .exercise-heading .exercise-instruction .tcf-bell-icon{
@@ -2639,7 +2640,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .vocab-match-grid{
   display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;align-items:start
 }
-.vocab-match-col{display:flex;flex-direction:column;gap:8px}
+.vocab-match-col{display:flex;flex-direction:column;gap:var(--question-gap,8px)}
 .vocab-match-item{
   display:flex;align-items:center;gap:8px;min-height:2.4em;
   padding:4px 0;border-bottom:1px solid #d8dde6
@@ -2690,6 +2691,14 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   font-weight:400;
   line-height:1.3;
   color:var(--ink);
+}
+.has-question-gap :is(.syllable-match-table,.read-phrases-table,.audio-match-table,.determinant-fill-table,.dictee-grid-table,.phrase-scramble-table) tr + tr td,
+.has-question-gap .count-sound-phrase-row + .count-sound-prompt-row td{
+  padding-top:var(--question-gap)
+}
+.has-question-gap :is(.letter-grid,.syllable-complete-grid,.syllable-sound-grid,.listen-check-grid,.mark-letter-grid,
+  .vocab-table,.calli-sheet,.game-card-grid,.tcf-images-cocher,.acm-steps,.tcf-assoc-docs,.coord-questions){
+  row-gap:var(--question-gap)
 }
 /* Spécificité > `.syllable-match-table td` (sinon reste en --ink). */
 .syllable-match-table td.syllable-match-num{
@@ -4591,7 +4600,7 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-question.is-audio-frame .tcf-qcm-texte{gap:3px}
 .tcf-question.is-audio-frame .tcf-qcm-texte li{gap:6px;font-size:.92em;line-height:1.25}
 /* Plusieurs questions partageant le même audio. */
-.tcf-audio-cadre-body{gap:23px}
+.tcf-audio-cadre-body{gap:var(--question-gap,23px)}
 .tcf-audio-cadre-q{position:relative;display:flex;flex-direction:column;gap:4px}
 /* Plusieurs questions : les 3 formats à gauche, alignés sur le haut des lettres. */
 .a4-frame .worksheet-sheet .tcf-audio-cadre-q > .draft-grid-chip-margin.tcf-margin-form-icons{
@@ -6223,10 +6232,6 @@ textarea.pill-input,
 .coord-grid.is-fixed-mm .axis-tick{stroke:#111;stroke-width:0.32}
 
 /* Soutien FR : consignes + mots en 14 pt */
-:is(.is-soutien-fr,.is-alphabetisation) .exercise-heading-title-row{
-  border-bottom:.5pt solid var(--purple);padding-bottom:2px
-}
-:is(.is-soutien-fr,.is-alphabetisation) .exercise-heading h3{color:var(--purple)}
 :is(.worksheet-sheet,.a5-half):is(.is-soutien-fr,.is-alphabetisation) .vocab-card-qr{
   width:12mm;height:12mm
 }
@@ -6678,10 +6683,10 @@ textarea.pill-input,
 @media print{.is-editable-word-image{outline:none!important}.tcf-vocab-picker-backdrop{display:none!important}}
 
 /* CO situations : même bandeau que les mini-audios, ensemble sur une A4. */
-.tcf-situations{row-gap:6mm;column-gap:3mm;--situation-image-height:42mm}
+.tcf-situations{row-gap:var(--question-gap,6mm);column-gap:3mm;--situation-image-height:42mm}
 .tcf-situations.is-many{--situation-image-height:32mm}
 /* L'en-tête institutionnel doit laisser visibles les six scènes sur la première page. */
-.worksheet-sheet:has(.doc-header) .tcf-situations{row-gap:2mm;--situation-image-height:22mm}
+.worksheet-sheet:has(.doc-header) .tcf-situations{row-gap:var(--question-gap,2mm);--situation-image-height:22mm}
 .tcf-situations>li.tcf-situation-frame{margin:0;padding:0;gap:0;border-color:var(--purple);break-inside:avoid}
 .tcf-situation-body{display:grid;grid-template-columns:minmax(0,1fr) 26mm;align-items:center;gap:3mm;padding:2mm;min-width:0}
 .tcf-situations .tcf-situation-body .tcf-image{width:100%;height:var(--situation-image-height);max-height:var(--situation-image-height);object-fit:contain}
@@ -6993,7 +6998,7 @@ textarea.pill-input,
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px 12px;
 }
-.a5-half .is-grammar-scenario .tcf-audio-cadre-body { gap: 8px; }
+.a5-half .is-grammar-scenario .tcf-audio-cadre-body { gap: var(--question-gap,8px); }
 .a5-half .is-grammar-scenario .tcf-annonce { padding: 4px 8px; line-height: 1.4; }
 .a5-half .is-grammar-scenario .tcf-annonce-body p { margin-block: 0; }
 .a5-half .is-grammar-scenario .exercise-heading { margin-bottom: 4px; }
@@ -7003,7 +7008,7 @@ textarea.pill-input,
 .a5-half [data-exercise-type^="vie-scolaire-"][data-exercise-type$="-theorie"] .theory-table :is(th, td) { padding: 2px 6px; }
 .a5-half [data-exercise-type^="vie-scolaire-"] .grammar-word-vocab img { height: 25mm; }
 .a5-half [data-exercise-type^="vie-scolaire-"] .tcf-po-images.is-1 .tcf-image { height: 48mm; }
-.a5-half [data-exercise-type^="vie-scolaire-"] .tcf-audio-cadre-body { gap: 8px; }
+.a5-half [data-exercise-type^="vie-scolaire-"] .tcf-audio-cadre-body { gap: var(--question-gap,8px); }
 .a5-half [data-exercise-type^="vie-scolaire-"] .tcf-qcm-texte {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

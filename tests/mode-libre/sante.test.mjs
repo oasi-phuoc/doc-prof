@@ -20,7 +20,8 @@ test('les 90 exercices Santé reprennent leur support édité et leur pagination
       assert(source, id)
       competences.add(source.competence)
       const config = { ...math.defaultPage('santé'), exerciseType: id, topic }
-      const defaultPages = generation.buildWorksheets([config], 42)
+      const prepared = id === 'sante-corps-ce-a1' ? { ...config, tcfExercise: source } : config
+      const defaultPages = generation.buildWorksheets([prepared], 42)
       const modified = { ...source, consigne: 'Consigne personnalisée' }
       const saved = JSON.parse(JSON.stringify({ ...config, tcfExercise: modified }))
       const pages = generation.buildWorksheets([saved], 42)

@@ -361,7 +361,7 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceTextFon
           )}
           {ex.support.consigne.trim() ? (
             <p className="tcf-question-text">
-              <SheetCopy text={ex.support.consigne} />
+              <SheetCopy text={ex.support.consigne} boldVerbs />
             </p>
           ) : null}
         </div>
@@ -372,7 +372,7 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceTextFon
         <div>
           <SmsBubble from={ex.support.expediteur} text={ex.support.sms_recu} />
           <p className="tcf-question-text">
-            <SheetCopy text={ex.support.consigne} />
+            <SheetCopy text={ex.support.consigne} boldVerbs />
           </p>
         </div>
       )
@@ -381,14 +381,14 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceTextFon
         <div>
           <EmailBox {...ex.support.email_recu} />
           <p className="tcf-question-text">
-            <SheetCopy text={ex.support.consigne} />
+            <SheetCopy text={ex.support.consigne} boldVerbs />
           </p>
         </div>
       )
     case 'question_texte':
       return (
         <p className="tcf-question-text is-large">
-          <SheetCopy text={ex.support.consigne} />
+          <SheetCopy text={ex.support.consigne} boldVerbs />
         </p>
       )
     case 'lecture_progressive':

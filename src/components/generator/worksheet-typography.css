@@ -524,7 +524,7 @@
   position: relative;
   align-content: center;
   min-height: 2.75em;
-  padding: .32em .65em;
+  padding: calc(.32em + var(--question-gap,0px) / 2) .65em;
   overflow-wrap: anywhere;
 }
 

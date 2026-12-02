@@ -123,9 +123,12 @@ Le lot commence par six sous-thèmes de soins. Chacun propose dix sujets, dont c
 
 ### Anatomie et expression de la douleur du 2 décembre
 
-- Le générateur ouvre « Parties du corps (A1) ». Viennent ensuite « Parties du visage (A1) » et « Organes et tissus (A2) ». Les douze cartes de vocabulaire illustré du corps tiennent sur une page. Chaque sous-thème comprend dix textes à compléter, des images à relier, des repères numérotés, le genre, le nombre, les articles, trois formats de définitions et des activités d’écoute, d’expression et de dessin.
+- Le générateur ouvre « Parties du corps (A1) ». Viennent ensuite « Parties du visage (A1) » et « Organes et tissus (A2) ». Les douze cartes de vocabulaire illustré du corps tiennent sur une page. Chaque sous-thème comprend 25 textes à compléter avec une illustration de scène. La banque d’articles propose dix phrases par mot. La production écrite propose cinq verbes par terme avec un sujet tiré au sort.
+- « Le jeu du corps » propose 25 textes A1 et 25 textes A2, avec huit questions par texte. Le QCM utilise les images lorsqu’elles correspondent aux réponses proposées. Les autres activités du corps restent au niveau A1.
+- Les exercices à relier s’éditent paire par paire en mode libre. Les activités de genre et de nombre utilisent des tableaux. Les repères présentent l’image et les réponses sur deux colonnes. Le dessin prévoit six cadres par page. Les définitions se règlent dans le même type d’exercice avec trois formats. Le QCM accepte les réponses en texte ou en images.
 - « Blessures et douleurs » ajoute des exercices sur « avoir mal à », dont huit mises en situation à lire et huit illustrations individuelles à décrire. Une activité distincte fait écouter un mot pour choisir la phrase correspondante.
-- Les enregistrements disponibles réutilisent la voix `fr-FR-DeniseNeural` à `-25 %`. Il reste à enregistrer « foie », « intestin grêle », « gros intestin », « vessie », « rate » et les huit mises en situation de douleur en audio. L’accès à `speech.platform.bing.com` est bloqué dans le cloud de développement.
+- Dans « CO — Compréhension orale » du corps, le choix de la piste associe « Les gestes de l’échauffement », « La visite du stand du corps » ou les phrases courtes aux QCM correspondants. Les 28 phrases distinctes du corps et du visage réutilisent des phrases du Soutien FR ou assemblent des segments de cette banque et du vocabulaire. Les sources audio sont en `fr-FR-DeniseNeural` à `-25 %`. Le tableau de CO affiche les QR et les réponses en texte ou en images.
+- L’enregistrement de « foie », « intestin grêle », « gros intestin », « vessie », « rate » et des huit mises en situation de douleur reste une étape du lot précédent. L’accès à `speech.platform.bing.com` est bloqué dans le cloud de développement.
 
 ### Nouvelles séquences du 29 novembre
 

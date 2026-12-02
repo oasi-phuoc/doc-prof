@@ -13,12 +13,17 @@ let buildPage
 let buildWorksheets
 let validateTcfExercise
 let anatomyVocabulary
-let anatomyTexts
+let anatomyReadings
+let anatomyArticlePhrases
+let anatomyActions
+let conjugateAnatomyAction
+let bodyGameBank
+let readingSeries
 let applyType
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' })
-  const [sante, math, generate, validator, anatomy, passages, pageHelpers, access] = await Promise.all([
+  const [sante, math, generate, validator, anatomy, passages, pageHelpers, access, articles, actions, bodyGame, reading] = await Promise.all([
     server.ssrLoadModule('/src/sante/catalog.ts'),
     server.ssrLoadModule('/src/math/catalog.ts'),
     server.ssrLoadModule('/src/math/generate.ts'),
@@ -27,6 +32,10 @@ before(async () => {
     server.ssrLoadModule('/src/sante/anatomie-textes.ts'),
     server.ssrLoadModule('/src/components/generator/page-helpers.ts'),
     server.ssrLoadModule('/src/access.ts'),
+    server.ssrLoadModule('/src/sante/anatomie-articles.ts'),
+    server.ssrLoadModule('/src/sante/anatomie-actions.ts'),
+    server.ssrLoadModule('/src/sante/jeu-corps.ts'),
+    server.ssrLoadModule('/src/components/generator/reading-series.ts'),
   ])
   catalog = sante
   defaultPage = math.defaultPage
@@ -36,7 +45,12 @@ before(async () => {
   buildWorksheets = generate.buildWorksheets
   validateTcfExercise = validator.validateTcfExercise
   anatomyVocabulary = anatomy.anatomyVocabulary
-  anatomyTexts = passages.anatomyTexts
+  anatomyReadings = passages.anatomyReadings
+  anatomyArticlePhrases = articles.anatomyArticlePhrases
+  anatomyActions = actions.anatomyActions
+  conjugateAnatomyAction = actions.conjugateAnatomyAction
+  bodyGameBank = bodyGame.bodyGameBank
+  readingSeries = reading.readingSeries
   applyType = pageHelpers.applyType
 })
 
@@ -44,7 +58,7 @@ after(() => server?.close())
 
 test('le domaine s’ouvre sur le premier thème et les douze cartes du corps tiennent sur une fiche', async () => {
   for (const { id } of activeDomains) {
-    const page = defaultPage(id)
+    const page = readingSeries(id)?.pages[0] ?? defaultPage(id)
     assert.equal(page.topic, topicsForDomain(id, page.exerciseType)[0]?.id, id)
   }
   const config = defaultPage('santé')
@@ -66,7 +80,7 @@ test('le domaine s’ouvre sur le premier thème et les douze cartes du corps ti
   }
 })
 
-test('Sciences et santé has all four competencies at every selectable topic and level', async () => {
+test('Sciences et santé propose des activités exploitables à chaque niveau', async () => {
   const { SANTE_TOPICS, SANTE_EXERCISE_TYPES, santeLevelsForTopic, santeActivityByType } = catalog
   assert.equal(SANTE_TOPICS.length, 12)
   assert.deepEqual(SANTE_TOPICS.slice(0, 4).map(({ id }) => id),
@@ -79,7 +93,9 @@ test('Sciences et santé has all four competencies at every selectable topic and
     for (const level of santeLevelsForTopic(topic)) {
       const group = types.filter(({ id }) => santeActivityByType.get(id).level === level)
       const skills = group.filter(({ label }) => /^(CE|CO|PE|PO) —/.test(label)).map(({ label }) => label.slice(0, 2))
-      assert.deepEqual([...new Set(skills)].sort(), ['CE', 'CO', 'PE', 'PO'], `${topic} ${level}`)
+      const expected = topic === 'sante-organes' ? ['CE', 'CO', 'PE'] : ['CE', 'CO', 'PE', 'PO']
+      assert.deepEqual([...new Set(skills)].sort(), expected, `${topic} ${level}`)
+      assert(!group.some(({ id }) => id.includes('-phrases-orale-')))
     }
   }
   for (const { id, topic } of SANTE_EXERCISE_TYPES) {
@@ -108,36 +124,100 @@ test('l’anatomie garde les médias, les valeurs par défaut et les corrigés d
     const topic = 'sante-' + family
     const level = family === 'organes' ? 'A2' : 'A1'
     assert.deepEqual(catalog.santeLevelsForTopic(topic), [level])
-    assert.equal(anatomyTexts[family].length, 10)
+    assert.equal(anatomyReadings[family].length, 25)
+    for (const [passage, image] of anatomyReadings[family]) {
+      assert([...passage.matchAll(/\{([^}:]+)/g)].every(([, id]) => terms.some((term) => term.id === id)), passage)
+      await access(join('public', image.src))
+    }
     for (const term of terms) {
       assert.equal(new Set(term.definitions).size, 3)
       await access(join('public', term.image))
       if (term.audio) await access(join('public', term.audio))
+      const bank = anatomyArticlePhrases[term.id === 'oeil' ? 'yeux' : term.id]
+      assert.equal(new Set(bank).size, 10, term.id)
+      assert(bank.every((phrase) => phrase.match(/[@#]/g)?.length === 1), term.id)
+      assert.equal(new Set(anatomyActions[term.id].map(([verb]) => verb)).size, 5, term.id)
     }
-    {
-      const draw = (kind, seed = 29) => {
-        const id = `${topic}-${kind}-${level.toLowerCase()}`
-        const type = catalog.SANTE_EXERCISE_TYPES.find((type) => type.id === id)
-        const page = { ...defaultPage('santé'), ...applyType(type), topic, exerciseType: id }
-        return buildPage(page, seed).items.map((item) => item.santePractice)
+    const configFor = (kind, patch = {}) => {
+      const id = `${topic}-${kind}-${level.toLowerCase()}`
+      const type = catalog.SANTE_EXERCISE_TYPES.find((type) => type.id === id)
+      assert(type, id)
+      return { ...defaultPage('santé'), ...applyType(type), ...patch, topic, exerciseType: id }
+    }
+    const draw = (kind, patch, seed = 29) => buildPage(configFor(kind, patch), seed).items.map((item) => item.santePractice)
+    const [matching] = draw('relier')
+    assert.equal(matching.left.length, 6)
+    assert.equal(new Set(matching.links).size, 6)
+    assert(matching.links.some((value, index) => value !== index))
+    const { id, image } = matching.left[0]
+    for (const count of [2, 8]) {
+      const [edited] = draw('relier', { count,
+        santeMatchEdits: { [id]: { label: 'Mot personnalisé', imageSrc: image.src } },
+      })
+      assert.equal(edited.left.length, count)
+      assert.equal(edited.right[edited.links[0]], 'Mot personnalisé')
+    }
+    const [gender] = draw('genre')
+    assert.equal(gender.entries.length, 10)
+    assert.equal(new Set(gender.entries.map(({ label }) => label)).size, 10)
+    for (const kind of ['singulier', 'pluriel']) assert.equal(draw(kind)[0].rows.length, 5)
+    const plain = draw('definition').map(({ prompt }) => prompt)
+    const qcm = draw('definition', { santeDefinitionFormat: 'definition-images' })
+    assert.deepEqual(qcm.map(({ prompt }) => prompt), plain)
+    for (const task of qcm) {
+      assert.equal(task.choices.filter((choice) => choice.correct).length, 1)
+      assert.equal(new Set(task.choices.map(({ image }) => image.src)).size, 3)
+    }
+    const [links] = draw('definition', { santeDefinitionFormat: 'definition-relier' })
+    assert.deepEqual(links.links.map((index) => links.right[index]), plain)
+    const [diagram] = draw('reperes-qcm')
+    assert.equal(diagram.markers.length, 6)
+    assert(diagram.markers.every((marker) => marker.choices.filter(({ correct }) => correct).length === 1))
+    assert.equal(new Set(Array.from({ length: 250 }, (_, seed) => JSON.stringify(draw('texte', undefined, seed * 1009 + 29)[0].parts))).size, 25)
+    assert(draw('phrases').every(({ verb, image, parts }) => verb && image.src && parts.filter(({ blank }) => blank).length === 2))
+    const drawings = buildWorksheets([configFor('dessiner', { count: 8 })], 29, 1, { a5: true })
+    assert.deepEqual(drawings.map(({ items }) => items.length), [6, 2])
+    assert(drawings.every(({ blocks }) => blocks[0].columns === 2))
+  }
+  assert.equal(conjugateAnatomyAction('mordre', 2), 'mord')
+})
+
+test('le jeu du corps varie le texte par niveau et la compréhension orale suit la piste choisie', async () => {
+  for (const [level, bank] of Object.entries(bodyGameBank)) {
+    assert.equal(new Set(bank.map(({ support }) => support.texte)).size, 25)
+    for (const exercise of bank) {
+      assert.equal(exercise.questions.length, 8)
+      assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
+    }
+    const config = { ...defaultPage('santé'), topic: 'sante-corps', exerciseType: 'sante-corps-ce-a1', count: 8,
+      santeBodyGameLevel: level, santeBodyGameFormat: 'qcm_image',
+    }
+    const pages = buildWorksheets([config], 42)
+    assert.equal(pages[0].title, `Parties du corps (${level})`)
+    const questions = pages.flatMap(({ items }) => items.filter(({ tcf }) => tcf?.kind === 'qcm'))
+    assert.equal(questions.length, 8)
+    assert(questions.some(({ tcf }) => tcf.choix.some(({ image }) => image)))
+  }
+  const base = { ...defaultPage('santé'), topic: 'sante-corps', exerciseType: 'sante-corps-co-a1', count: 3 }
+  for (const [track, text] of [['echauffement', 'Quel bras lever ?'], ['stand', 'Quel organe est présenté en premier ?']]) {
+    const sheet = buildPage({ ...base, santeListeningTrack: track }, 42)
+    assert(JSON.stringify(sheet.items).includes(text))
+  }
+  for (const topic of ['corps', 'visage']) {
+    const config = topic === 'corps' ? { ...base, santeListeningTrack: 'phrases' }
+      : { ...base, topic: 'sante-visage', exerciseType: 'sante-visage-ecouter-a1' }
+    for (const format of ['images', 'texte']) {
+      const ids = anatomyVocabulary[topic].map(({ id }) => id)
+      const pages = buildWorksheets([{ ...config, santeListeningFormat: format, santeListeningPhrases: ids }], 42, 1, { a5: true })
+      const rows = pages.flatMap(({ items }) => items[0].santePractice.rows)
+      assert.equal(rows.length, ids.length)
+      for (const row of rows) {
+        assert.match(row.transcript, /^Sur l’image, on voit .+\.$/)
+        assert.equal(row.choices.length, 3)
+        assert.equal(row.choices.filter(({ correct }) => correct).length, 1)
+        assert(row.choices.every(({ image }) => Boolean(image) === (format === 'images')))
+        await access(join('public', row.audio))
       }
-      const [matching] = draw('relier')
-      assert.equal(matching.left.length, 6)
-      assert.equal(new Set(matching.links).size, 6)
-      assert(matching.links.some((value, index) => value !== index))
-      const [gender] = draw('genre')
-      assert.equal(gender.entries.length, 10)
-      assert.equal(new Set(gender.entries.map(({ label }) => label)).size, 10)
-      assert.equal(draw('singulier').length, 5)
-      assert.equal(draw('pluriel').length, 5)
-      for (const task of draw('definition-images')) {
-        assert.equal(task.choices.filter((choice) => choice.correct).length, 1)
-        assert.equal(new Set(task.choices.map(({ image }) => image.src)).size, 3)
-      }
-      const [diagram] = draw('reperes-qcm')
-      assert(diagram.markers.length >= 2)
-      assert(diagram.markers.every((marker) => marker.choices.filter(({ correct }) => correct).length === 1))
-      assert.equal(new Set(Array.from({ length: 80 }, (_, seed) => JSON.stringify(draw('texte', seed * 1009 + 29)[0].parts))).size, 10)
     }
   }
 })

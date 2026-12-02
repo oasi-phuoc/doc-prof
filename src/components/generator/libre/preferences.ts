@@ -5,10 +5,11 @@ import type { SheetFormat } from '../sheet-format'
 export type SpacingPreferences = Pick<ExerciseBlock, 'questionGapPx' | 'columnGapPx'>
 
 export function spacingPreferenceKey(owner: string | undefined, domain: Domain, type: string, format: SheetFormat): string | undefined {
-  if (!owner || format !== 'a4-portrait' || !['algèbre', 'géométrie'].includes(domain)) return undefined
-  const profile = liveEditorProfile(domain, type, format)
-  if (!isCalculationProfile(profile)) return undefined
-  return `doc-prof:libre:espacement:v1:${encodeURIComponent(owner)}:${profile}`
+  if (!owner) return undefined
+  const profile = format === 'a4-portrait' && (domain === 'algèbre' || domain === 'géométrie')
+    ? liveEditorProfile(domain, type, format) : null
+  const activity = isCalculationProfile(profile) ? profile : `${format}:${domain}:${type}`
+  return `doc-prof:libre:espacement:v1:${encodeURIComponent(owner)}:${activity}`
 }
 
 const validGap = (value: unknown): value is number => typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 32

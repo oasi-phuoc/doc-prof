@@ -1,8 +1,15 @@
 import type { SanteActivity, SanteLevel } from './types'
 import type { AnatomyTopic } from './anatomie'
-import type { SantePracticeKind } from './pratique-types'
+import type { SanteDefinitionFormat, SantePracticeKind } from './pratique-types'
 
 type Entry = readonly [SantePracticeKind, string, string, number]
+
+export const santeDefinitionInstructions: Record<SanteDefinitionFormat, string> = {
+  definition: 'Lisez chaque définition. Écrivez le mot avec son article.',
+  'definition-qcm': 'Cochez la bonne réponse à côté de chaque définition.',
+  'definition-images': 'Cochez l’image qui correspond à la définition.',
+  'definition-relier': 'Reliez chaque image à la bonne définition.',
+}
 
 const anatomyActivities: readonly Entry[] = [
   ['vocabulaire', 'Vocabulaire illustré', 'Lisez le mot avec son article. Écoutez l’enregistrement lorsqu’il est proposé.', 1],
@@ -14,13 +21,10 @@ const anatomyActivities: readonly Entry[] = [
   ['singulier', 'Mettre les mots au singulier', 'Réécrivez chaque mot au singulier avec son article défini.', 5],
   ['pluriel', 'Mettre les mots au pluriel', 'Réécrivez chaque mot au pluriel avec l’article « les ».', 5],
   ['articles', 'Choisir le, la, l’ ou les', 'Complétez les phrases avec « le », « la », « l’ » ou « les ».', 10],
-  ['definition', 'Définitions — Écrire le mot', 'Lisez chaque définition. Écrivez le mot avec son article.', 6],
-  ['definition-qcm', 'Définitions — QCM texte', 'Cochez la bonne réponse à côté de chaque définition.', 6],
-  ['definition-images', 'Définitions — QCM images', 'Cochez l’image qui correspond à la définition.', 6],
-  ['phrases', 'PE — Écrire une phrase avec l’image', 'Regardez l’image. Écrivez la phrase en utilisant le début proposé.', 5],
-  ['phrases-orale', 'PO — Dire une phrase avec l’image', 'Regardez l’image. Dites une phrase avec le début proposé. Vous pouvez préparer votre phrase sur la ligne.', 4],
-  ['dessiner', 'Dessiner la partie nommée', 'Dessinez dans chaque cadre la partie du corps ou l’organe indiqué.', 4],
-  ['ecouter', 'CO — Écouter et reconnaître le mot', 'Écoutez l’enregistrement. Cochez l’image correspondante.', 5],
+  ['definition', 'Définitions', santeDefinitionInstructions.definition, 6],
+  ['phrases', 'PE — Écrire une phrase avec l’image', 'Regardez l’image. Conjuguez le verbe proposé. Complétez avec le mot illustré.', 5],
+  ['dessiner', 'Dessiner la partie nommée', 'Dessinez dans chaque cadre la partie du corps ou l’organe indiqué.', 6],
+  ['ecouter', 'CO — Compréhension orale', 'Écoutez chaque piste. Cochez la partie du corps correspondante.', 5],
 ]
 
 const verbs: Entry = ['verbes', 'PO — Relier les mots et les verbes', 'Reliez chaque partie du visage à son verbe. Puis dites une phrase avec chaque paire.', 8]
@@ -42,10 +46,11 @@ export const santeAnatomyLevels: Record<AnatomyTopic, SanteLevel> = { corps: 'A1
 export const santePracticeActivities: SanteActivity[] = [
   ...(Object.keys(santeAnatomyLevels) as AnatomyTopic[]).flatMap((topic) => {
     const level = santeAnatomyLevels[topic]
-    return [...anatomyActivities, ...(topic === 'visage' ? [verbs] : [])].map(([kind, label, instruction, defaultCount]) => ({
+    return [...anatomyActivities, ...(topic === 'visage' ? [verbs] : [])].filter(([kind]) => kind !== 'ecouter' || topic !== 'corps')
+      .map(([kind, label, instruction, defaultCount]) => ({
       id: topic === 'corps' && kind === 'vocabulaire' && level === 'A1' ? 'corps-theorie-a1' : `${topic}-${kind}-${level.toLowerCase()}`,
       topic, label, level, instruction, practice: { kind, anatomy: topic, defaultCount },
-    }))
+      }))
   }),
   ...(['A1', 'A2'] as const).flatMap((level) =>
     painActivities.map(([kind, label, instruction, defaultCount]) => ({
