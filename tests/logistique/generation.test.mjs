@@ -2447,3 +2447,31 @@ test('les visuels métier révisés remplacent les dessins dans la publication a
   assert.equal(revised.length, 15)
   assert.equal(photos.size, 16)
 })
+
+test('le lot v100 conserve les cinq activités, les plans de contrôle et les réponses ajustables', () => {
+  const units = validateHistoricalLot('v099', 'v100', 182)
+  const cases = units.filter(({ kind }) => kind === 'situation')
+  assert.deepEqual(cases.map(({ table }) => table.questions.length), [15, 4, 7, 3, 4])
+  assert.deepEqual(cases.map(({ table }) => table.questions.reduce((total, { points }) => total + points, 0)), [20, 6, 11, 4.5, 5.5])
+  assert(cases.every(({ table }) => table.questions.every(({ assessment }) => assessment?.criteria.length)))
+  assert(units.filter(({ kind }) => kind !== 'situation').every(({ assessment }) => assessment?.points))
+
+  const find = (ref) => units.find(({ id }) => id.includes(`pdf-${ref}-`))
+  assert.deepEqual([1842, 1851, 1867, 1870].map((ref) => find(ref).answer), [
+    'Lot accepté après 150 pièces contrôlées.',
+    'Lot refusé après 120 pièces contrôlées.',
+    'Lot accepté après 60 pièces contrôlées.',
+    'Lot refusé après 90 pièces contrôlées.',
+  ])
+  assert.deepEqual(find(1849).table.rows.map(([, cell]) => cell.answer), [
+    '75 · Refusé', '35 · Accepté', '15 · Refusé',
+  ])
+  assert.equal(find(1838).numberedLinesPerAnswer, 2)
+  assert.equal(find(1841).options.length, 6)
+  assert.equal(find(1841).choice.correct.length, 3)
+  assert.equal(find(2054).orderedAnswers, true)
+  assert.equal(find(2050).numberedAnswers.length, 6)
+  assert.equal(find(2050).assessment.points, 3)
+  assert.match(cases[1].table.questions[3].answer, /25\.03\.2020, commande 2366/)
+  assert.match(cases[4].table.questions[2].answer, /Douze vases.*sept ensembles/)
+})

@@ -374,6 +374,11 @@ import { casDomainesV099, fondementsV099 } from './banks/ancienne-banque-fondeme
 import { casCamionV099, forcesV099 } from './banks/ancienne-banque-forces-v099'
 import { interfacesV099 } from './banks/ancienne-banque-interfaces-v099'
 import { visuelsHistoriquesV099 } from './banks/ancienne-banque-visuels-v099'
+import { casChaisesV100, casVasesV100, communicationV100 } from './banks/ancienne-banque-communication-v100'
+import { fondementsV100 } from './banks/ancienne-banque-fondements-v100'
+import { marcheV100 } from './banks/ancienne-banque-marche-v100'
+import { casControleLotsV100, qualiteV100 } from './banks/ancienne-banque-qualite-v100'
+import { casCaroV100, casTeleviseurV100, serviceV100 } from './banks/ancienne-banque-service-v100'
 import { reviewLogistiquePrompts } from './banks/relecture-formulations'
 import { illustrateLogistiqueLists } from './banks/theory-list-illustrations'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
@@ -1214,6 +1219,12 @@ const ancienneBanqueV099Publication = reviewedIllustrationPublication(ancienneBa
   ...visuelsHistoriquesV099(ancienneBanqueV098Publication.units), ...interfacesV099, casPortV099, casPalettesV099, ...cerclageV099, casCamionV099, ...forcesV099, casDomainesV099, ...fondementsV099,
 ])
 
+const ancienneBanqueV100Publication: LogistiquePublication = {
+  revision: 'logistique-ancienne-banque-v100',
+  units: [...ancienneBanqueV099Publication.units, ...fondementsV100, ...qualiteV100, ...serviceV100,
+    ...communicationV100, ...marcheV100, casCaroV100, casTeleviseurV100, casControleLotsV100, casChaisesV100, casVasesV100],
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1392,6 +1403,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   ancienneBanqueV097Publication,
   ancienneBanqueV098Publication,
   ancienneBanqueV099Publication,
+  ancienneBanqueV100Publication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!
