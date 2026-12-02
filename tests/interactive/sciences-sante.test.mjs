@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { access } from 'node:fs/promises'
+import { access, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 import { createServer } from 'vite'
@@ -14,6 +14,7 @@ let buildWorksheets
 let validateTcfExercise
 let anatomyVocabulary
 let anatomyReadings
+let transparentScenes
 let anatomyArticlePhrases
 let anatomyActions
 let conjugateAnatomyAction
@@ -25,7 +26,7 @@ let applyType
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' })
-  const [sante, math, generate, validator, anatomy, passages, pageHelpers, access, articles, actions, bodyGame, reading, writing, speaking] = await Promise.all([
+  const [sante, math, generate, validator, anatomy, passages, pageHelpers, access, articles, actions, bodyGame, reading, writing, speaking, scenes] = await Promise.all([
     server.ssrLoadModule('/src/sante/catalog.ts'),
     server.ssrLoadModule('/src/math/catalog.ts'),
     server.ssrLoadModule('/src/math/generate.ts'),
@@ -40,6 +41,7 @@ before(async () => {
     server.ssrLoadModule('/src/components/generator/reading-series.ts'),
     server.ssrLoadModule('/src/sante/production-corps.ts'),
     server.ssrLoadModule('/src/sante/oral-corps.ts'),
+    server.ssrLoadModule('/src/sante/anatomie-scenes.json'),
   ])
   catalog = sante
   defaultPage = math.defaultPage
@@ -50,6 +52,7 @@ before(async () => {
   validateTcfExercise = validator.validateTcfExercise
   anatomyVocabulary = anatomy.anatomyVocabulary
   anatomyReadings = passages.anatomyReadings
+  transparentScenes = scenes.default
   anatomyArticlePhrases = articles.anatomyArticlePhrases
   anatomyActions = actions.anatomyActions
   conjugateAnatomyAction = actions.conjugateAnatomyAction
@@ -143,16 +146,23 @@ test('l’anatomie garde les médias, les valeurs par défaut et les corrigés d
     const topic = 'sante-' + family
     const level = family === 'organes' ? 'A2' : 'A1'
     assert.deepEqual(catalog.santeLevelsForTopic(topic), [level])
-    assert.equal(anatomyReadings[family].length, 25)
-    for (const reading of anatomyReadings[family]) {
-      assert.equal(new Set(reading.map(({ image }) => image.src)).size, 4)
-      for (const { sentence, image } of reading) {
-        const [[, id]] = [...sentence.matchAll(/\{([^}:]+)/g)]
-        assert(terms.some((term) => term.id === id), sentence)
-        await access(join('public', image.src))
-      }
-    }
     for (const term of terms) {
+      const planned = transparentScenes.phrases[term.id]
+      assert.equal(planned.length, 10, term.id)
+      assert.equal(new Set(planned.map(([sentence]) => sentence)).size, 10, term.id)
+      assert(planned.every(([sentence, alt]) => sentence.match(/___/g)?.length === 1 && alt.trim()), term.id)
+      const readings = anatomyReadings[term.id]
+      const pending = transparentScenes.missingIllustrations.filter((id) => id.slice(0, -3) === term.id)
+      assert.equal(readings.length + pending.length, 10, term.id)
+      assert(readings.length > 0, term.id)
+      assert.equal(new Set(readings.map(({ image }) => image.src)).size, readings.length, term.id)
+      for (const { sentence, image } of readings) {
+        const [[, id]] = [...sentence.matchAll(/\{([^}:]+)/g)]
+        assert.equal(id, term.id)
+        const media = await readFile(join('public', image.src))
+        assert.equal(media.toString('ascii', 8, 16), 'WEBPVP8X', image.src)
+        assert(media[20] & 0x10, image.src)
+      }
       assert.equal(new Set(term.definitions).size, 3)
       await access(join('public', term.image))
       if (term.audio) await access(join('public', term.audio))
@@ -202,7 +212,12 @@ test('l’anatomie garde les médias, les valeurs par défaut et les corrigés d
     const legacy = { ...configFor('reperes'), exerciseType: `${topic}-reperes-qcm-${level.toLowerCase()}` }
     assert.equal(catalog.normalizeLegacySanteBlock(legacy).exerciseType, configFor('reperes').exerciseType)
     assert.deepEqual(buildPage(legacy, 29).items[0].santePractice, diagram)
-    assert.equal(new Set(Array.from({ length: 250 }, (_, seed) => JSON.stringify(draw('texte', undefined, seed * 1009 + 29)[0].rows))).size, 25)
+    const readingVariants = Array.from({ length: 250 }, (_, seed) => draw('texte', undefined, seed * 1009 + 29)[0])
+    for (const { rows, wordBank } of readingVariants) {
+      assert.equal(new Set(rows.map(({ image }) => image.src)).size, 4)
+      assert.deepEqual([...wordBank].sort(), rows.map(({ parts }) => parts[0].blank).sort())
+    }
+    assert(new Set(readingVariants.map(({ rows }) => JSON.stringify(rows))).size > 25)
     assert(draw('phrases').every(({ verb, image, parts }) => verb && image.src && parts.filter(({ blank }) => blank).length === 2))
     const drawings = buildWorksheets([configFor('dessiner', { count: 8 })], 29, 1, { a5: true })
     assert.deepEqual(drawings.map(({ items }) => items.length), [6, 2])

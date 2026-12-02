@@ -6,7 +6,7 @@ import { ANATOMY_IMAGES, anatomyLabel, anatomyPainArticle, anatomyPainPlace, ana
 import { anatomyModels, type AnatomyModel } from './anatomie-modeles'
 import { anatomyArticlePhrases } from './anatomie-articles'
 import { actionPronouns, anatomyActions, conjugateAnatomyAction } from './anatomie-actions'
-import { anatomyReadings } from './anatomie-lectures'
+import { drawAnatomyReading } from './anatomie-lectures'
 import { painComprehension, painContractions, painNumber, painPronouns, painScenes, painSituations, painVerb } from './anatomie-textes'
 import type { SanteChoice, SanteMatchEdit, SantePracticeActivity, SantePracticeItem } from './pratique-types'
 
@@ -91,7 +91,7 @@ function diagram(topic: AnatomyTopic, count: number, qcm: boolean, rng: Rng) {
 }
 
 function readingGap(topic: AnatomyTopic, rng: Rng) {
-  const rows = pick(rng, anatomyReadings[topic]).map(({ sentence, image }) => {
+  const rows = drawAnatomyReading(topic, rng).map(({ sentence, image }) => {
     const [before, key, after] = sentence.split(/\{([a-z:-]+)\}/)
     return { image, parts: [{ text: before!, blank: interpret(key!).word }, { text: after! }] }
   })

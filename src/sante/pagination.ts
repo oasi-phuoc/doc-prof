@@ -70,7 +70,7 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, f
     const table = first?.santePractice
     if (first && table?.kind === 'gender') {
       const rowHeight = (a5 ? 34 : 38) * Math.max(1, fontScale) + (block.questionGapPx ?? 25)
-      const capacity = Math.max(1, Math.floor((a5 ? 365 : 570) / rowHeight))
+      const capacity = Math.max(1, Math.floor((a5 ? 365 : 485) / rowHeight))
       const groups: (typeof table.entries[number])[][] = [[]]
       let totals = { m: 0, f: 0 }
       for (const entry of table.entries) {
