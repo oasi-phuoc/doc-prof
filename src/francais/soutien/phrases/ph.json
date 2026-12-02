@@ -426,107 +426,84 @@
       ]
     },
     {
-      "word": "cerf volant",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Philippe et Stéphane ont un cerf volant.",
-            "Sophie photographie le cerf volant de Philippe.",
-            "Joseph lance un cerf volant au phare.",
-            "Stéphanie photographie son cerf volant bleu.",
-            "Christophe répare le cerf volant de Delphine.",
-            "Ophélie offre un cerf volant à Raphaël.",
-            "Joséphine suit le cerf volant du photographe.",
-            "Théophile prend le cerf volant en photo.",
-            "Daphné photographie un cerf volant jaune.",
-            "Séraphin perd son cerf volant au phare."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Stéphane fait une photo du cerf volant de Sophie avec son téléphone.",
-            "Joseph apprend à Ophélie à photographier un cerf volant.",
-            "Sur la photo de Daphné, le dauphin tient un cerf volant.",
-            "Raphaël emporte son cerf volant au phare avec Christophe.",
-            "Le photographe attend le vent pour photographier le cerf volant de Joséphine.",
-            "Théophile écrit un paragraphe sur l’histoire du cerf volant en physique.",
-            "Stéphanie téléphone à Séraphin pour réparer son cerf volant.",
-            "La pharmacienne Ophélie regarde un cerf volant en forme de phoque.",
-            "L’orphelin photographie un cerf volant avec le téléphone de Stéphane.",
-            "Delphine offre un cerf volant à Christophe et à Raphaël."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Quand le cerf volant monte, Philippe prend une photo et Stéphane filme avec son téléphone.",
-            "Quand le cerf volant s’élève, Joseph le photographie et Ophélie téléphone au grand photographe.",
-            "Théophile a fabriqué un cerf volant pour Daphné, qui le photographie près du phare.",
-            "Christophe lit un paragraphe sur le cerf volant et l’explique à Séraphin en physique.",
-            "Le vent pousse le cerf volant vers le phare, mais Joséphine et Stéphane le photographient.",
-            "Pendant que Stéphanie lance son cerf volant, le photographe prend une photo du phare.",
-            "Quand le cerf volant tombe, Ophélie crie, Séraphin court et le photographe prend une photo.",
-            "Sur la photo, le cerf volant de Raphaël ressemble à un dauphin près du phare.",
-            "Delphine apprend à Christophe à fabriquer un cerf volant, puis elle téléphone à Joseph.",
-            "Joséphine garde le cerf volant d’un pharmacien qui aimait la philosophie et la physique."
-          ]
-        }
-      ]
-    },
-    {
       "word": "cerf-volant",
       "variants": [
         {
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Philippe et Stéphane ont un cerf-volant.",
-            "Sophie photographie le cerf-volant de Philippe.",
-            "Joseph lance un cerf-volant au phare.",
-            "Stéphanie photographie son cerf-volant bleu.",
-            "Christophe répare le cerf-volant de Delphine.",
-            "Ophélie offre un cerf-volant à Raphaël.",
-            "Joséphine suit le cerf-volant du photographe.",
-            "Théophile prend le cerf-volant en photo.",
-            "Daphné photographie un cerf-volant jaune.",
-            "Séraphin perd son cerf-volant au phare."
+            "Sophie lance le cerf-volant de Daphné.",
+            "Philippe tient le cerf-volant de Raphaël.",
+            "Le cerf-volant de Sophie longe le phare.",
+            "Sophie photographie le cerf-volant rouge.",
+            "Le cerf-volant de Stéphanie frôle Philippe.",
+            "Joseph montre son cerf-volant en photo.",
+            "Ophélie trouve le cerf-volant du photographe.",
+            "Daphné décore le cerf-volant de Christophe.",
+            "Stéphane pose son cerf-volant près du phare.",
+            "Delphine répare le cerf-volant de Sophie.",
+            "Delphine déplie son cerf-volant devant Stéphane.",
+            "Ophélie colle une photo au cerf-volant.",
+            "Daphné retrouve son cerf-volant chez Joséphine.",
+            "Le cerf-volant de Sophie touche le phare.",
+            "Christophe rapporte le cerf-volant à Philippe.",
+            "Stéphanie prête son cerf-volant à Joseph.",
+            "Raphaël peint un dauphin sur le cerf-volant.",
+            "Joséphine déroule le cerf-volant de Sophie.",
+            "Le photographe admire le cerf-volant de Daphné.",
+            "Philippe photographie son cerf-volant en papier."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Stéphane fait une photo du cerf-volant de Sophie avec son téléphone.",
-            "Joseph apprend à Ophélie à photographier un cerf-volant.",
-            "Sur la photo de Daphné, le dauphin tient un cerf-volant.",
-            "Raphaël emporte son cerf-volant au phare avec Christophe.",
-            "Le photographe attend le vent pour photographier le cerf-volant de Joséphine.",
-            "Théophile écrit un paragraphe sur l’histoire du cerf-volant en physique.",
-            "Stéphanie téléphone à Séraphin pour réparer son cerf-volant.",
-            "La pharmacienne Ophélie regarde un cerf-volant en forme de phoque.",
-            "L’orphelin photographie un cerf-volant avec le téléphone de Stéphane.",
-            "Delphine offre un cerf-volant à Christophe et à Raphaël."
+            "Sophie tient la ficelle du cerf-volant pendant que Philippe photographie le ciel.",
+            "Raphaël choisit un cerf-volant bleu avec Daphné et son frère Christophe.",
+            "La photo de Joseph montre le cerf-volant qui passe devant le phare.",
+            "Stéphanie range son cerf-volant quand Delphine téléphone depuis le parking.",
+            "Le photographe aide Ophélie à sortir le cerf-volant de son sac.",
+            "Daphné déplie le cerf-volant quand Stéphane revient du phare à pied.",
+            "Joséphine dessine un phoque sur le cerf-volant de Philippe.",
+            "Christophe demande à Sophie une photo du cerf-volant avant le départ.",
+            "Ophélie regarde le cerf-volant en forme de dauphin sur la photo.",
+            "Delphine attache la ficelle au cerf-volant pendant que Raphaël téléphone.",
+            "Le cerf-volant de Stéphane tombe pendant que Joséphine prend une photo.",
+            "Daphné raccourcit la ficelle du cerf-volant selon les conseils du photographe Raphaël.",
+            "Sur la photo, Sophie tient un cerf-volant rouge décoré par Philippe.",
+            "Joséphine rapporte le cerf-volant de Joseph après sa marche près du phare.",
+            "Philippe colle un ruban sur le cerf-volant pendant que Sophie téléphone.",
+            "Christophe dessine un dauphin sur le cerf-volant avant de photographier le résultat.",
+            "Sophie attend près du phare que Daphné retrouve son cerf-volant.",
+            "Delphine prend une photo du cerf-volant de Raphaël quand il décolle.",
+            "Le photographe demande à Stéphane de tourner son cerf-volant vers le phare.",
+            "Ophélie s’éloigne du phare pour lancer le cerf-volant avec Christophe."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand le cerf-volant monte, Philippe prend une photo et Stéphane filme avec son téléphone.",
-            "Quand le cerf-volant s’élève, Joseph le photographie et Ophélie téléphone au grand photographe.",
-            "Théophile a fabriqué un cerf-volant pour Daphné, qui le photographie près du phare.",
-            "Christophe lit un paragraphe sur le cerf-volant et l’explique à Séraphin en physique.",
-            "Le vent pousse le cerf-volant vers le phare, mais Joséphine et Stéphane le photographient.",
-            "Pendant que Stéphanie lance son cerf-volant, le photographe prend une photo du phare.",
-            "Quand le cerf-volant tombe, Ophélie crie, Séraphin court et le photographe prend une photo.",
-            "Sur la photo, le cerf-volant de Raphaël ressemble à un dauphin près du phare.",
-            "Delphine apprend à Christophe à fabriquer un cerf-volant, puis elle téléphone à Joseph.",
-            "Joséphine garde le cerf-volant d’un pharmacien qui aimait la philosophie et la physique."
+            "Sophie photographie le cerf-volant de Daphné quand il passe devant la fenêtre du phare.",
+            "Philippe serre la ficelle du cerf-volant quand Delphine prend une photo au pied du phare.",
+            "Raphaël répare le cerf-volant de Stéphanie pendant que Sophie téléphone pour vérifier la météo.",
+            "Le photographe choisit une photo où le cerf-volant passe au-dessus du phare près du port.",
+            "Daphné prête son cerf-volant à Joseph et photographie ses rubans près du phare de Brest.",
+            "Delphine baisse son cerf-volant pour laisser le photographe photographier le phare et la mer.",
+            "Ophélie décore le cerf-volant de Raphaël avec un dauphin copié sur la photo du port.",
+            "Christophe demande à Philippe de tenir le cerf-volant pour photographier la ficelle avec son téléphone.",
+            "Joséphine range son cerf-volant quand Sophie téléphone pour lui dire que Stéphane quitte la plage.",
+            "Stéphane trouve le cerf-volant de Delphine dans sa voiture et appelle Ophélie près du phare.",
+            "Raphaël ramasse la queue du cerf-volant pendant que Joseph photographie le dessin du dauphin.",
+            "Daphné montre à Philippe sa photo du cerf-volant coincé dans les herbes près du phare.",
+            "Ophélie démêle la ficelle du cerf-volant avec Christophe avant que Sophie photographie leur travail.",
+            "Stéphanie téléphone à Delphine pour lui demander de rapporter le cerf-volant oublié près du phare.",
+            "Le photographe baisse son appareil quand le cerf-volant de Philippe passe derrière le phare.",
+            "Joséphine demande au photographe de filmer son cerf-volant quand Stéphane le lance vers le phare.",
+            "Sur la photo de Raphaël, le cerf-volant peint par Sophie ressemble à un phoque.",
+            "Sophie rend son cerf-volant à Daphné avant que Christophe le photographie sur le sable mouillé.",
+            "Joseph photographie le cerf-volant de Stéphanie pour montrer à Philippe où le tissu est déchiré.",
+            "Le cerf-volant de Christophe retombe près du phare alors que Delphine prend sa dernière photo."
           ]
         }
       ]
@@ -538,101 +515,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sophie est chauffeuse chez Philippe.",
-            "La chauffeuse photographie Sophie et Philippe.",
-            "Joséphine est chauffeuse chez Christophe.",
-            "Joseph téléphone à la chauffeuse.",
-            "Ophélie salue la chauffeuse du photographe.",
-            "Ici, la chauffeuse photographie le phare.",
-            "Delphine photographie la chauffeuse du bus.",
-            "Stéphane aide la chauffeuse de Stéphanie.",
-            "Raphaëlle est chauffeuse à la pharmacie.",
-            "La chauffeuse écoute une symphonie de Théophile."
+            "Sophie appelle la chauffeuse de Philippe.",
+            "La chauffeuse attend Daphné devant la pharmacie.",
+            "Delphine remercie la chauffeuse devant le phare.",
+            "La chauffeuse guide Stéphane et Sophie.",
+            "Ophélie salue la chauffeuse au téléphone.",
+            "Joséphine photographie la chauffeuse du bus.",
+            "La chauffeuse rejoint Christophe et Raphaël.",
+            "Daphné écoute la chauffeuse de Théophile.",
+            "Le photographe attend la chauffeuse Stéphanie.",
+            "La chauffeuse attend Sophie et Philippe."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "La chauffeuse prend une photo de l’éléphant avec son téléphone.",
-            "La chauffeuse Sophie fait le trajet avec Philippe et Delphine.",
-            "La chauffeuse téléphone à Philippe et à Stéphane après la photo.",
-            "Joséphine est chauffeuse et elle téléphone à Christophe chaque matin.",
-            "Ophélie, la chauffeuse, écoute une symphonie à la radio de Séraphin.",
-            "Raphaëlle remercie la chauffeuse qui photographie la falaise avec Daphné.",
-            "Théophile et Stéphanie vont à la pharmacie avec la chauffeuse.",
-            "Stéphane offre un trophée à la chauffeuse de Joséphine.",
-            "Le photographe attend la chauffeuse devant le phare avec Raphaël.",
-            "Christophe écoute la chauffeuse lire un paragraphe de géographie."
+            "La chauffeuse attend devant la pharmacie pendant que Stéphane téléphone au groupe.",
+            "Sophie écoute la chauffeuse expliquer comment rejoindre le phare avec Philippe.",
+            "La chauffeuse reconnaît Joseph et Delphine sur la photo du groupe.",
+            "Raphaël aide la chauffeuse à charger les sacs de Sophie et Philippe.",
+            "Daphné montre la photo du point de départ à la chauffeuse Stéphanie.",
+            "La chauffeuse dépose Ophélie devant la pharmacie que Christophe lui indique.",
+            "Le photographe montre à Joseph la chauffeuse qui conduit près du phare.",
+            "Sophie présente à la chauffeuse le groupe de Raphaël et Stéphane.",
+            "La chauffeuse attend le départ pendant que Joséphine photographie le phare.",
+            "Théophile demande à la chauffeuse où retrouver Philippe et Christophe."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand la chauffeuse arrive, Philippe donne son téléphone à Stéphane et lit la phrase.",
-            "Quand la chauffeuse arrive au phare, Stéphanie la remercie et Delphine prend une photo.",
-            "La chauffeuse téléphone à Sophie parce que Philippe oublie sa photo à la pharmacie.",
-            "Lorsque la chauffeuse arrive au phare, Joseph prend une photo et téléphone à Ophélie.",
-            "La chauffeuse Joséphine écoute une symphonie de Théophile en conduisant et chante avec Christophe.",
-            "Comme la chauffeuse est malade, Raphaël téléphone à Daphné et photographie le phare.",
-            "Stéphane regarde la photo de la fille de la chauffeuse, Stéphanie, qui joue du saxophone.",
-            "Lorsque la chauffeuse s’arrête, le photographe monte et téléphone à Séraphin à la pharmacie.",
-            "La chauffeuse freine devant un éléphant du cirque, et Théophile photographie la scène avec Delphine.",
-            "Joséphine a été chauffeuse avant de devenir photographe, puis elle a téléphoné à Christophe."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "chou fleur",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Sophie cuit le chou fleur de Philippe.",
-            "Joseph photographie un chou fleur blanc.",
-            "Delphine cuit le chou fleur de Stéphane.",
-            "Christophe achète un chou fleur à Joséphine.",
-            "Ophélie râpe un chou fleur pour Théophile.",
-            "Le pharmacien photographie un chou fleur.",
-            "Raphaël lave le chou fleur de Daphné.",
-            "Séraphin prend un chou fleur en photo.",
-            "Stéphanie sert du chou fleur à Raphaëlle.",
-            "Joseph goûte le chou fleur du photographe."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Stéphane photographie le chou fleur de Sophie avec son téléphone.",
-            "Joseph cuit un chou fleur au four avec Ophélie et Christophe.",
-            "Le photographe prend une photo du chou fleur de Delphine.",
-            "Théophile lit une phrase de la recette du chou fleur au téléphone.",
-            "Raphaëlle offre un chou fleur à la pharmacienne Joséphine.",
-            "Séraphin coupe le chou fleur pendant que Daphné joue du saxophone.",
-            "Stéphanie photographie un chou fleur dans le jardin de Joseph.",
-            "Christophe achète un chou fleur au marché et téléphone à Ophélie.",
-            "Un chou fleur pousse près du phare où habite Stéphane avec Joséphine.",
-            "Le chou fleur du pharmacien pousse près du phare de Raphaël."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Sophie cuit le chou fleur parce que Philippe téléphone à Stéphane pour une photo.",
-            "Joseph cuisine le chou fleur pendant que Daphné lit lentement la phrase à Théophile.",
-            "Stéphanie photographie le chou fleur de son jardin, puis elle téléphone à son ami Séraphin.",
-            "Le pharmacien cuit un chou fleur pendant que Raphaël photographie la table de Daphné.",
-            "Ophélie raconte que son chou fleur a gagné un trophée, et Christophe prend une photo.",
-            "Le chou fleur de Théophile est énorme, mais le photographe préfère photographier le phare.",
-            "Joséphine montre à Stéphane la belle photo du chou fleur et téléphone à Delphine.",
-            "Delphine déteste le chou fleur, mais Raphaëlle le cuisine et le photographie pour le pharmacien.",
-            "Séraphin achète un chou fleur pour le dîner, puis il téléphone à Joséphine et Christophe.",
-            "Dans le potager du phare, le chou fleur pousse et l’orphelin Raphaël le photographie."
+            "La chauffeuse dépose Sophie près du phare, puis elle appelle Philippe pour retrouver Stéphane.",
+            "Joséphine téléphone à la chauffeuse car le groupe de Daphné attend devant la pharmacie.",
+            "Stéphane montre à la chauffeuse la photo du parking où Joseph attend près du phare.",
+            "La chauffeuse attend Philippe devant la pharmacie pendant que Christophe téléphone à son groupe.",
+            "Sophie demande à la chauffeuse de déposer Delphine au parking du phare après la pharmacie.",
+            "La chauffeuse reconnaît le photographe quand Raphaël lui montre sa photo sur son téléphone.",
+            "Daphné remercie la chauffeuse d’avoir retrouvé le téléphone de Philippe sur la route du phare.",
+            "Ophélie appelle la chauffeuse pour savoir si Sophie est descendue avec Philippe près du phare.",
+            "La chauffeuse ferme le coffre quand Théophile envoie à Delphine une photo du phare.",
+            "Le photographe remercie la chauffeuse qui a attendu Stéphanie et Joseph devant la pharmacie."
           ]
         }
       ]
@@ -644,48 +568,78 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sophie cuit le chou-fleur de Philippe.",
-            "Joseph photographie un chou-fleur blanc.",
-            "Delphine cuit le chou-fleur de Stéphane.",
-            "Christophe achète un chou-fleur à Joséphine.",
-            "Ophélie râpe un chou-fleur pour Théophile.",
-            "Le pharmacien photographie un chou-fleur.",
-            "Raphaël lave le chou-fleur de Daphné.",
-            "Séraphin prend un chou-fleur en photo.",
-            "Stéphanie sert du chou-fleur à Raphaëlle.",
-            "Joseph goûte le chou-fleur du photographe."
+            "Sophie apporte le chou-fleur à Philippe.",
+            "Daphné lave le chou-fleur de Joséphine.",
+            "Delphine photographie un chou-fleur violet.",
+            "Christophe coupe le chou-fleur pour Ophélie.",
+            "Le chou-fleur de Stéphane est pour Joseph.",
+            "Raphaël pèse le chou-fleur de Sophie.",
+            "Joséphine montre un chou-fleur en photo.",
+            "Sophie protège le chou-fleur de Delphine.",
+            "Le photographe pose le chou-fleur devant Philippe.",
+            "Stéphane sert le chou-fleur à Raphaëlle.",
+            "Stéphanie offre un chou-fleur à Ophélie.",
+            "Le chou-fleur de Théophile plaît à Delphine.",
+            "Raphaël rince le chou-fleur avec Philippe.",
+            "Sophie montre la photo du chou-fleur.",
+            "Joseph cherche un chou-fleur pour Daphné.",
+            "Le photographe choisit le chou-fleur de Raphaël.",
+            "Joséphine apporte son chou-fleur à Stéphane.",
+            "Delphine emballe le chou-fleur pour Christophe.",
+            "Daphné dessine le chou-fleur sur la photo.",
+            "Ophélie photographie le chou-fleur du marché."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Stéphane photographie le chou-fleur de Sophie avec son téléphone.",
-            "Joseph cuit un chou-fleur au four avec Ophélie et Christophe.",
-            "Le photographe prend une photo du chou-fleur de Delphine.",
-            "Théophile lit une phrase de la recette du chou-fleur au téléphone.",
-            "Raphaëlle offre un chou-fleur à la pharmacienne Joséphine.",
-            "Séraphin coupe le chou-fleur pendant que Daphné joue du saxophone.",
-            "Stéphanie photographie un chou-fleur dans le jardin de Joseph.",
-            "Christophe achète un chou-fleur au marché et téléphone à Ophélie.",
-            "Un chou-fleur pousse près du phare où habite Stéphane avec Joséphine.",
-            "Le chou-fleur du pharmacien pousse près du phare de Raphaël."
+            "Sophie et Ophélie rangent le chou-fleur cueilli par Delphine au potager.",
+            "La photo de Raphaël montre un chou-fleur violet cultivé par Stéphane.",
+            "Daphné étale le chou-fleur sur la plaque pendant que Joseph téléphone.",
+            "Philippe montre à Sophie la photo du chou-fleur qu’il cherche.",
+            "Joséphine cuisine le chou-fleur de Daphné en suivant la recette de Théophile.",
+            "Le photographe demande à Christophe de poser le chou-fleur près du téléphone.",
+            "Ophélie téléphone à Raphaëlle pour demander comment laver le chou-fleur.",
+            "Sur la photo du jardin de Stéphane, Delphine repère le chou-fleur.",
+            "Christophe découpe le chou-fleur pendant que Sophie lit la phrase suivante.",
+            "Joseph attend que le chou-fleur refroidisse, puis il photographie son assiette.",
+            "Daphné propose un chou-fleur rôti à Philippe quand Sophie prépare le riz.",
+            "Raphaël envoie une photo du chou-fleur à Ophélie après les courses.",
+            "Sophie pose le chou-fleur sur la balance, puis Delphine le photographie.",
+            "Stéphane et Joseph plantent un chou-fleur dans le potager de Christophe.",
+            "La photo de Delphine aide Joséphine à retrouver le chou-fleur violet.",
+            "Philippe tient le chou-fleur pendant que Raphaëlle photographie ses feuilles.",
+            "Christophe râpe le chou-fleur en suivant les conseils de Sophie au téléphone.",
+            "Ophélie recopie la phrase de la recette du chou-fleur pour Daphné.",
+            "Le pharmacien prépare un chou-fleur quand Stéphanie téléphone pour proposer son aide.",
+            "Théophile montre à Sophie le chou-fleur qui ressemble à la photo."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Sophie cuit le chou-fleur parce que Philippe téléphone à Stéphane pour une photo.",
-            "Joseph cuisine le chou-fleur pendant que Daphné lit lentement la phrase à Théophile.",
-            "Stéphanie photographie le chou-fleur de son jardin, puis elle téléphone à son ami Séraphin.",
-            "Le pharmacien cuit un chou-fleur pendant que Raphaël photographie la table de Daphné.",
-            "Ophélie raconte que son chou-fleur a gagné un trophée, et Christophe prend une photo.",
-            "Le chou-fleur de Théophile est énorme, mais le photographe préfère photographier le phare.",
-            "Joséphine montre à Stéphane la belle photo du chou-fleur et téléphone à Delphine.",
-            "Delphine déteste le chou-fleur, mais Raphaëlle le cuisine et le photographie pour le pharmacien.",
-            "Séraphin achète un chou-fleur pour le dîner, puis il téléphone à Joséphine et Christophe.",
-            "Dans le potager du phare, le chou-fleur pousse et l’orphelin Raphaël le photographie."
+            "Stéphane cuisine le chou-fleur en suivant la phrase que Delphine lui lit au téléphone.",
+            "Le photographe prend le chou-fleur en photo quand Sophie retire les grandes feuilles avec Philippe.",
+            "Sophie demande à Daphné de peser le chou-fleur avant que Raphaël photographie le résultat.",
+            "Joséphine téléphone à Delphine pour lui lire la recette du chou-fleur cuisiné par Christophe.",
+            "Raphaël montre un chou-fleur violet à Ophélie et le photographie pour la fiche du potager.",
+            "Daphné pèse le chou-fleur et lit à Joseph la phrase de la recette de Sophie.",
+            "Philippe explique à Stéphanie comment laver le chou-fleur que Delphine vient de photographier.",
+            "Le chou-fleur de Joséphine gagne un prix, alors Christophe photographie le légume près du trophée.",
+            "Ophélie remercie Sophie pour le chou-fleur et photographie la soupe avant que Joseph la serve.",
+            "Delphine prend une photo du chou-fleur près du téléphone pour montrer sa taille à Philippe.",
+            "Delphine photographie son chou-fleur coupé pour montrer à Ophélie les morceaux que Philippe fait rôtir.",
+            "Sophie téléphone à Raphaël pour savoir si Christophe veut du chou-fleur avec sa soupe.",
+            "Le photographe montre son chou-fleur à Daphné, qui prend une photo pour Sophie et Stéphane.",
+            "Joseph goûte le chou-fleur quand Stéphanie photographie le plat posé sur la table de Philippe.",
+            "Ophélie lit une phrase de la recette à Stéphane, qui coupe le chou-fleur avec Delphine.",
+            "Joséphine photographie le chou-fleur sur la balance pour montrer son poids à Sophie et Théophile.",
+            "Christophe aide Delphine à préparer le chou-fleur quand Sophie parle au téléphone avec sa mère.",
+            "Raphaëlle laisse le chou-fleur refroidir avant de le photographier pour la recette écrite par Philippe.",
+            "Daphné téléphone à Christophe pour lui dire que le chou-fleur de Stéphanie est prêt.",
+            "Philippe retrouve le chou-fleur de Sophie sur une photo du marché prise par Joseph."
           ]
         }
       ]
@@ -697,48 +651,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Philippe ouvre le coffre de Stéphane.",
-            "Sophie ouvre le coffre de Philippe.",
-            "Joseph ferme le coffre de Joséphine.",
-            "Delphine range sa photo dans le coffre.",
-            "Christophe cherche un téléphone dans le coffre.",
-            "Le photographe et Ophélie ouvrent le coffre.",
-            "Raphaël cache un trophée dans le coffre.",
-            "Stéphanie trouve un microphone dans le coffre.",
-            "Séraphin pose un saxophone dans le coffre.",
-            "Théophile ferme le coffre près du phare."
+            "Sophie range la photo dans le coffre.",
+            "Philippe ferme le coffre de Joséphine.",
+            "Le coffre de Daphné contient un saxophone.",
+            "Joseph porte le coffre jusqu’au phare.",
+            "Ophélie cherche son téléphone dans le coffre.",
+            "Stéphane vide le coffre du photographe.",
+            "Raphaël dépose le trophée dans le coffre.",
+            "Delphine nettoie le coffre de Théophile.",
+            "Christophe laisse le coffre près du microphone.",
+            "Le photographe sort la photo du coffre."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Delphine ferme le coffre de Philippe et de Sophie.",
-            "Philippe cherche son téléphone dans le coffre de Sophie.",
-            "Joseph range l’appareil photo et le téléphone dans le coffre.",
-            "Le pharmacien met une grande photo dans le coffre de Stéphane.",
-            "Christophe sort un saxophone du coffre pour Ophélie.",
-            "Raphaëlle cache un trophée de Daphné dans le coffre.",
-            "La photographe ferme le coffre de la voiture de Séraphin et Théophile.",
-            "Stéphanie trouve un vieux microphone dans le coffre de Joséphine.",
-            "Le dauphin et le phoque dorment dans le coffre de Delphine.",
-            "Théophile range un phare miniature et une photo dans le coffre."
+            "Sophie ouvre le coffre pendant que Philippe rapporte le sac du photographe.",
+            "Joseph retrouve la photo de classe dans le coffre de Delphine.",
+            "Daphné range son téléphone et sa montre dans le coffre de Raphaël.",
+            "Ophélie demande à Christophe d’ouvrir le coffre pour sortir son saxophone.",
+            "Le coffre du photographe est plein, alors Sophie téléphone à sa sœur.",
+            "Stéphanie retrouve le coffre près de la porte du phare de Christophe.",
+            "Théophile retire le microphone du coffre avant que Delphine ferme la voiture.",
+            "Joséphine nettoie le coffre où Sophie met les photos de famille.",
+            "Le photographe met les photos à plat dans le coffre de Stéphane.",
+            "Philippe laisse le coffre ouvert pour que Daphné range son trophée."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Philippe ouvre le coffre, il trouve une photo et la phrase de Stéphane.",
-            "Raphaël offre un coffre à Philippe, mais Delphine et Sophie préfèrent le coffre fort.",
-            "Quand Joseph ouvre le coffre, il découvre un microphone, une photo et un vieux saxophone.",
-            "Ophélie cache le coffre au phare, mais le photographe trouve la clé grâce à Séraphin.",
-            "Comme le coffre est très lourd, Christophe téléphone à Théophile et à Stéphane.",
-            "Daphné range une photo de dauphin dans le coffre avant de partir au phare.",
-            "Raphaëlle ouvre le coffre et lit un paragraphe sur la philosophie écrit par le pharmacien.",
-            "Si le coffre reste fermé, Stéphanie photographie la serrure et envoie la photo à Joséphine.",
-            "L’orphelin trouve un trophée de physique et un disque de symphonie dans le coffre.",
-            "Séraphin ferme le coffre pendant que Joseph photographie la falaise et le phare."
+            "Sophie ferme le coffre du photographe après avoir rangé le microphone et le trépied.",
+            "Joséphine trouve une photo dans le coffre de Delphine et téléphone à sa mère.",
+            "Joseph aide Philippe à porter le coffre où sont rangées les photos du phare.",
+            "Christophe demande à Sophie de vérifier si le saxophone de Daphné est dans le coffre.",
+            "Daphné ouvre le coffre pour prendre le trophée avant que Stéphane photographie son équipe.",
+            "Le photographe met son téléphone dans le coffre avec les photos triées par Stéphanie.",
+            "Théophile sort le microphone du coffre quand Raphaël explique à Philippe comment faire le branchement.",
+            "Stéphane soulève le coffre vide et Delphine s’écarte pour que Sophie puisse photographier le meuble.",
+            "Ophélie tourne la clé du coffre quand Daphné téléphone à Joseph pour prévenir du départ.",
+            "Philippe pose le coffre près du phare et attend que Joséphine photographie la vieille serrure."
           ]
         }
       ]
@@ -750,48 +704,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sophie est coiffeuse chez Philippe.",
-            "La coiffeuse téléphone à Sophie.",
-            "Philippe parle à la coiffeuse Stéphanie.",
-            "Joséphine est coiffeuse chez Christophe.",
-            "Raphaëlle est la coiffeuse de Joseph.",
-            "Ophélie téléphone à la coiffeuse.",
-            "Daphné prend la coiffeuse en photo.",
-            "Théophile salue la coiffeuse du pharmacien.",
-            "Joseph joue du saxophone avec la coiffeuse.",
-            "Stéphane offre un trophée à la coiffeuse."
+            "Sophie remercie la coiffeuse de Philippe.",
+            "La coiffeuse montre la photo à Joseph.",
+            "Delphine appelle la coiffeuse de Daphné.",
+            "Ophélie attend la coiffeuse au téléphone.",
+            "La coiffeuse photographie la coupe de Stéphane.",
+            "La coiffeuse reçoit Christophe et Sophie.",
+            "Théophile retrouve la coiffeuse de Joséphine.",
+            "Daphné demande conseil à la coiffeuse Stéphanie.",
+            "La coiffeuse accueille Raphaël et Philippe.",
+            "La coiffeuse écoute Delphine et Sophie."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "La coiffeuse prend une photo de Stéphane avec le téléphone de Philippe.",
-            "La coiffeuse Sophie fait une coupe à Philippe et à Delphine.",
-            "Joséphine est coiffeuse, et Christophe lui téléphone chaque lundi.",
-            "Théophile range un microphone et un saxophone chez la coiffeuse.",
-            "Ophélie photographie la coiffeuse devant le phare de Raphaëlle.",
-            "Séraphin lit un paragraphe sur la physique à la coiffeuse.",
-            "Daphné remercie la coiffeuse qui photographie la coiffure de Joseph.",
-            "Le pharmacien invite la coiffeuse Stéphanie à la symphonie.",
-            "Christophe écoute une symphonie et téléphone à la coiffeuse.",
-            "Raphaël et Stéphane achètent un trophée pour la coiffeuse."
+            "La coiffeuse regarde la photo que Sophie lui montre sur son téléphone.",
+            "Daphné téléphone à la coiffeuse pour déplacer le rendez-vous de Christophe.",
+            "Philippe téléphone à la coiffeuse pour prendre rendez-vous pour Joseph.",
+            "Ophélie trouve la coiffeuse Stéphanie en regardant la photo du salon.",
+            "Delphine demande à Raphaël la photo de sa coupe chez la coiffeuse.",
+            "La coiffeuse de Sophie prend une photo avec Joséphine après la coupe.",
+            "Stéphane et Théophile montrent à la coiffeuse une photo de leur père.",
+            "Christophe aide Sophie à expliquer la coupe à la coiffeuse au téléphone.",
+            "Le photographe Philippe attend que la coiffeuse termine la coupe de Daphné.",
+            "La coiffeuse téléphone à Delphine quand la place se libère pour Sophie."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand la coiffeuse a terminé, Stéphanie regarde la photo et envoie la phrase à Philippe.",
-            "Raphaël félicite la coiffeuse Sophie, car elle fait de belles coupes pour Philippe et Delphine.",
-            "Quand la coiffeuse a fini, Joseph prend une photo et téléphone à Ophélie.",
-            "Joséphine la coiffeuse écoute une symphonie pendant qu’elle coiffe bien Théophile, le photographe.",
-            "Daphné offre un trophée à la coiffeuse parce que Christophe photographie sa nouvelle coiffure.",
-            "La coiffeuse du phare raconte à Séraphin que Stéphane joue du saxophone le soir.",
-            "Raphaëlle téléphone à la pharmacienne pour dire que la coiffeuse a oublié le microphone.",
-            "Si la coiffeuse photographie ta coiffure, demande-lui une photo pour Stéphanie et Delphine.",
-            "Le photographe suit la coiffeuse jusqu’au phare et lui demande une photo avec Joseph.",
-            "La coiffeuse apprend à Ophélie la coiffure des pharaons dans un paragraphe de géographie."
+            "La coiffeuse compare la photo de Sophie avec la coupe que Philippe montre au téléphone.",
+            "Ophélie remercie la coiffeuse et envoie la photo de sa frange à Stéphanie par téléphone.",
+            "Delphine photographie la coupe de Joseph pendant que la coiffeuse range le peigne de Philippe.",
+            "La coiffeuse montre une photo à Daphné pour choisir la coupe avec Sophie et Stéphane.",
+            "Christophe téléphone à Théophile pour dire que la coiffeuse peut recevoir Delphine avant le déjeuner.",
+            "Sophie montre à la coiffeuse une photo de la coupe que sa sœur Stéphanie photographie.",
+            "La coiffeuse attend Raphaël au salon quand Joséphine téléphone à Daphné au sujet du rendez-vous.",
+            "La coiffeuse explique la coupe à Philippe et la photographie pour la montrer à Stéphane.",
+            "Daphné demande à la coiffeuse d’attendre que Raphaël montre la photo que Sophie lui prête.",
+            "Le photographe laisse la coiffeuse terminer les cheveux de Christophe avant la photo de Philippe."
           ]
         }
       ]
@@ -803,48 +757,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Stéphane et Philippe mangent de la confiture.",
-            "Sophie fait la confiture de Philippe.",
-            "Joseph étale la confiture de Joséphine.",
-            "Ophélie photographie un pot de confiture.",
-            "Christophe goûte la confiture de Théophile.",
-            "Daphné cuit la confiture au téléphone.",
-            "Le pharmacien et Raphaël goûtent la confiture.",
-            "Séraphin prend la confiture en photo.",
-            "Raphaëlle apporte la confiture de Delphine.",
-            "Le photographe mange la confiture d’Ophélie."
+            "Sophie apporte la confiture à Philippe.",
+            "Joseph range la confiture de Delphine.",
+            "Stéphane choisit la confiture de Joséphine.",
+            "Daphné photographie le pot de confiture.",
+            "Ophélie sert la confiture à Raphaël.",
+            "Christophe pose la confiture devant Sophie.",
+            "Raphaëlle étiquette la confiture de Théophile.",
+            "Delphine montre la confiture du photographe.",
+            "La confiture de Joseph plaît à Stéphanie.",
+            "Philippe retrouve la confiture de Daphné."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Delphine fait de la confiture pour Philippe et pour Sophie.",
-            "Stéphane photographie la confiture de Sophie avec son téléphone.",
-            "Stéphanie prépare la confiture avec la photo de la recette de Joseph.",
-            "Le pharmacien vend de la confiture maison à Christophe et à Daphné.",
-            "Ophélie lit la phrase écrite sur le pot de confiture de Raphaëlle.",
-            "Théophile écoute un saxophone en préparant la confiture de Séraphin.",
-            "La photographe de Delphine met un pot de confiture chez Joséphine.",
-            "Daphné étale la confiture sur du pain pendant que Stéphane téléphone.",
-            "Raphaël offre un pot de confiture au photographe du phare.",
-            "L’orphelin goûte la confiture et dessine un dauphin pour Ophélie."
+            "Sophie lit la phrase sur le pot de confiture que Philippe ouvre.",
+            "Joseph photographie les pots de confiture préparés par Delphine pour le marché.",
+            "Raphaël goûte la confiture que Stéphanie a offerte à sa sœur Ophélie.",
+            "La photo de Théophile montre les pots de confiture de Joséphine.",
+            "Christophe apporte la confiture pendant que Daphné téléphone au vendeur.",
+            "Philippe choisit une confiture de poires pour le photographe et Sophie.",
+            "Delphine chauffe la confiture comme Raphaëlle le lui explique au téléphone.",
+            "Ophélie colle une photo sur le pot de confiture pour Stéphane.",
+            "Daphné propose sa confiture de fraises à Sophie et à Christophe.",
+            "Stéphane photographie le pot de confiture que Joseph vient de remplir."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Philippe fait de la confiture, Stéphane lit la phrase et prend une photo.",
-            "Raphaël offre un pot de confiture à Philippe, mais Delphine et Sophie préfèrent le miel.",
-            "Quand Joseph fait la confiture, Ophélie lit la phrase et photographie les pots.",
-            "Daphné achète de la confiture à la pharmacie bio, puis elle téléphone à Christophe.",
-            "Séraphin offre un pot de confiture au photographe pendant que Stéphanie joue du saxophone.",
-            "Le pharmacien Raphaël étale la confiture sur le pain de Théophile et écoute une symphonie.",
-            "Joséphine photographie les pots de confiture dans le coffre et appelle Delphine au téléphone.",
-            "La confiture de Raphaëlle gagne un trophée, mais le photographe oublie de prendre une photo.",
-            "Ophélie lit un paragraphe sur la géographie, mange de la confiture et téléphone à Stéphane.",
-            "Au phare, Séraphin goûte la confiture de Daphné et prend une photo du dauphin."
+            "Philippe prépare la confiture quand Sophie lit la phrase envoyée par Delphine sur son téléphone.",
+            "Daphné donne sa confiture à Joseph, qui photographie l’étiquette pour la montrer à Stéphane.",
+            "Le photographe prend une photo de la confiture que Raphaël a préparée pour Sophie.",
+            "Delphine téléphone à Joséphine pour savoir quelle confiture Philippe a mise dans le pot rouge.",
+            "Ophélie lit la phrase de la recette pendant que Christophe et Stéphane préparent la confiture.",
+            "Sophie offre sa confiture à Raphaël et photographie la tartine que Philippe vient de préparer.",
+            "Joséphine garde la confiture au frais pendant que Stéphanie téléphone à Daphné pour le marché.",
+            "Joseph remplit le pot de confiture puis Delphine photographie l’étiquette pour la montrer à Philippe.",
+            "Daphné lit la phrase écrite par Théophile sur le pot de confiture acheté à Christophe.",
+            "Stéphanie pose sa confiture à côté de la photo du fruit que Raphaëlle a photographié."
           ]
         }
       ]
@@ -856,48 +810,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Le dauphin nage avec Philippe.",
-            "Philippe photographie un joli dauphin.",
-            "Joseph regarde un dauphin au phare.",
-            "Ophélie photographie le dauphin de Delphine.",
-            "Christophe dessine un dauphin sur la photo.",
-            "Le dauphin saute près du phare.",
-            "Stéphane offre un dauphin à Joséphine.",
-            "Raphaël aime le dauphin du photographe.",
-            "Théophile entend le dauphin au téléphone.",
-            "Daphné voit un dauphin et un phoque."
+            "Sophie voit le dauphin avec Daphné.",
+            "Le dauphin longe le bateau de Philippe.",
+            "Joseph filme un dauphin au loin.",
+            "Stéphane dessine la queue du dauphin.",
+            "Le dauphin nage près du phare.",
+            "Ophélie montre le dauphin sur l’affiche.",
+            "Christophe voit un dauphin en photo.",
+            "Daphné cherche le dauphin près du port.",
+            "Raphaël regarde le dauphin respirer.",
+            "Joséphine observe un dauphin depuis le pont."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Delphine regarde un dauphin avec Philippe et Sophie en mer.",
-            "Stéphane photographie un dauphin avec le téléphone de Sophie.",
-            "Joseph regarde un dauphin avec Ophélie depuis le phare.",
-            "Le photographe suit le dauphin en bateau et prend une photo.",
-            "Christophe lit un paragraphe sur le dauphin dans son livre de géographie.",
-            "Raphaëlle téléphone à Séraphin quand le dauphin saute près du phare.",
-            "Stéphanie photographie un dauphin et un phoque avec Théophile.",
-            "Joséphine écrit la phrase sur le dauphin dans son cahier de physique.",
-            "Un dauphin joue autour du bateau de Stéphane et de Daphné.",
-            "Le pharmacien raconte qu’un dauphin a sauté devant le phare."
+            "Sophie photographie le dauphin qui sort de l’eau derrière le bateau.",
+            "Ophélie écoute Joseph raconter comment le dauphin a dépassé leur bateau.",
+            "Philippe voit le dos du dauphin depuis la fenêtre du phare.",
+            "Le dauphin plonge pendant que Stéphane prend une photo du port.",
+            "Daphné montre un dauphin et son petit sur la photo du guide.",
+            "Raphaël regarde le dauphin suivre le bateau près du phare.",
+            "Joséphine dessine un dauphin en suivant la photo du photographe.",
+            "Sur la photo de Delphine, le dauphin nage près des rochers.",
+            "Le photographe montre à Christophe le dauphin qui remonte respirer.",
+            "Stéphanie appelle Sophie pour lui signaler un dauphin près des vagues."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand le dauphin saute près du phare, Philippe prend une photo et Stéphane applaudit.",
-            "Raphaël photographie un dauphin, mais Delphine et Sophie préfèrent regarder la baleine avec Philippe.",
-            "Quand le dauphin saute, Delphine crie, Joseph le filme et Raphaël le félicite.",
-            "Quand le dauphin apparaît, Ophélie crie, Christophe prend une photo et Joséphine téléphone.",
-            "Le photographe suit le dauphin pendant que Séraphin lit un paragraphe sur le phoque.",
-            "Théophile apprend en géographie et en physique que le dauphin est un mammifère.",
-            "Daphné dessine un dauphin sur l’affiche du phare et Stéphane la photographie ensuite.",
-            "Le pharmacien offre un dauphin en peluche à Joséphine, puis Raphaëlle lui téléphone.",
-            "Christophe regarde le dauphin sur la photo de Séraphin, mais Ophélie préfère le phoque.",
-            "Si le dauphin approche du phare, Stéphanie le photographie et Joseph filme la scène."
+            "Sophie photographie le dauphin pendant que Daphné montre à Philippe la direction du vieux phare.",
+            "Christophe voit un dauphin depuis le phare et téléphone à Raphaël pour le prévenir.",
+            "Sur la photo du photographe, Ophélie repère le dauphin qui remonte à côté du bateau.",
+            "Le dauphin suit le bateau et Joseph aide Stéphanie à le filmer avec son téléphone.",
+            "Daphné regarde le dauphin plonger alors que Raphaël photographie le mouvement de sa queue.",
+            "Le photographe attend que le dauphin saute devant le phare pour prendre sa photo.",
+            "Philippe entoure le dauphin sur la photo de Delphine pour que Sophie le repère.",
+            "Joséphine voit le dauphin juste avant que Sophie téléphone à Christophe depuis le bateau.",
+            "Stéphane compare la tête du dauphin avec celle du phoque sur la photo de Joseph.",
+            "Daphné repère la queue du dauphin et indique à Ophélie où photographier la prochaine vague."
           ]
         }
       ]
@@ -909,48 +863,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sophie achète le dentifrice à la pharmacie.",
-            "Joseph achète du dentifrice à Joséphine.",
-            "Ophélie photographie le tube de dentifrice.",
-            "Christophe cherche le dentifrice de Théophile.",
-            "Le pharmacien vend du dentifrice à Daphné.",
-            "Delphine téléphone pour du dentifrice.",
-            "Stéphane et Raphaël rangent le dentifrice.",
-            "Séraphin prend le dentifrice en photo.",
-            "Le photographe et Stéphanie utilisent ce dentifrice.",
-            "Raphaëlle achète du dentifrice à la pharmacie."
+            "Sophie montre le dentifrice à Philippe.",
+            "Joseph pose le dentifrice chez Ophélie.",
+            "Le pharmacien conseille le dentifrice à Stéphane.",
+            "Daphné photographie le dentifrice bleu.",
+            "Delphine range le dentifrice de Sophie.",
+            "Raphaël prend son dentifrice à la pharmacie.",
+            "Ophélie retrouve le dentifrice de Théophile.",
+            "Christophe achète du dentifrice chez Joseph.",
+            "La photographe laisse son dentifrice chez Joséphine.",
+            "Stéphanie cherche le dentifrice de Raphaëlle."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Delphine offre du dentifrice à Philippe et à Sophie.",
-            "Philippe cherche le dentifrice de Sophie à la pharmacie de Stéphane.",
-            "Joseph choisit un dentifrice à la menthe pour Ophélie à la pharmacie.",
-            "Le pharmacien conseille un dentifrice fluoré à Christophe et à Daphné.",
-            "Stéphanie téléphone à Théophile pour acheter du dentifrice.",
-            "La photographe de Raphaël oublie son dentifrice chez Joséphine.",
-            "Séraphin lit la phrase sur le tube de dentifrice de Raphaëlle.",
-            "Ophélie prend une photo du dentifrice et l’envoie à Stéphane.",
-            "Le dauphin dessiné sur ce dentifrice plaît à Joséphine et à Théophile.",
-            "Christophe oublie le dentifrice, alors le pharmacien lui téléphone."
+            "Philippe lit la phrase écrite sur le tube de dentifrice de Sophie.",
+            "Le pharmacien montre à Delphine et Stéphane le dentifrice à la menthe.",
+            "Ophélie photographie le tube de dentifrice pour retrouver le même plus tard.",
+            "Joseph choisit le dentifrice sur la photo que Daphné lui envoie.",
+            "Sophie téléphone à Philippe pour vérifier le nom du dentifrice demandé.",
+            "Christophe montre le dentifrice de voyage à Joséphine à la pharmacie.",
+            "Delphine range le dentifrice pendant que Raphaël photographie la trousse.",
+            "La photo de Stéphanie montre le dentifrice dans la trousse de Daphné.",
+            "Ophélie demande au pharmacien le dentifrice que Théophile a déjà acheté.",
+            "Joséphine cherche le dentifrice de Sophie pendant que Joseph téléphone."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Raphaël fait ranger le dentifrice par Philippe, mais Delphine et Sophie préfèrent le leur.",
-            "Sophie téléphone à Philippe parce que le dentifrice de la pharmacie est trop cher.",
-            "Quand Joseph oublie le dentifrice, Ophélie lui téléphone et lui envoie une photo.",
-            "Le pharmacien dit à Théophile, au photographe et à Daphné que ce dentifrice protège bien.",
-            "Séraphin lit un paragraphe sur le dentifrice puis il téléphone à Raphaëlle et à Christophe.",
-            "Daphné photographie le tube de dentifrice pendant que Stéphanie parle à la pharmacienne.",
-            "Joséphine a acheté du dentifrice à la pharmacie, mais Christophe préfère celui du photographe.",
-            "Le dauphin de la publicité sourit, et Delphine photographie le dentifrice avec son téléphone.",
-            "Ophélie pose le dentifrice près du microphone, puis Stéphane enregistre sa phrase pour la classe.",
-            "Raphaël ne trouve plus son dentifrice, alors Joseph téléphone au pharmacien pour en commander un."
+            "Le pharmacien montre le dentifrice à Raphaël, puis Sophie lit la phrase sur le tube.",
+            "Daphné repère le dentifrice de voyage avant que Philippe photographie les produits de la pharmacie.",
+            "Sophie téléphone à Delphine pour savoir si Stéphane a mis le dentifrice dans sa trousse.",
+            "Joseph lit la phrase sur le dentifrice pendant que Stéphanie photographie la boîte pour Ophélie.",
+            "La pharmacienne montre à Christophe une photo du dentifrice que Philippe cherche depuis ce matin.",
+            "Delphine remet le dentifrice de Joséphine dans sa trousse et envoie une photo à Raphaël.",
+            "Théophile cherche un dentifrice comme celui de Sophie, alors Christophe téléphone à la pharmacie.",
+            "Daphné ferme le dentifrice de Philippe pendant que le photographe prépare la photo du produit.",
+            "La photo du dentifrice aide Joséphine à montrer à Ophélie quel tube le pharmacien conseille.",
+            "Stéphane note le dentifrice sur la liste pendant que Sophie téléphone à Joseph, le pharmacien."
           ]
         }
       ]
@@ -962,48 +916,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Philippe photographie un éléphant fort.",
-            "Joseph photographie un éléphant gris.",
-            "Ophélie offre un éléphant à Delphine.",
-            "L’éléphant de Christophe aime le saxophone.",
-            "Théophile prend l’éléphant en photo.",
-            "Le pharmacien regarde un éléphant.",
-            "Séraphin montre l’éléphant au photographe.",
-            "Daphné entend l’éléphant au téléphone.",
-            "Un éléphant dort près du phare.",
-            "Joséphine dessine un éléphant et un dauphin."
+            "Philippe voit un éléphant au zoo.",
+            "L’éléphant lève sa trompe devant Sophie.",
+            "Delphine dessine un éléphant dans l’eau.",
+            "Théophile voit l’éléphant sur la photo.",
+            "L’éléphant avance lentement vers Stéphane.",
+            "Raphaël montre un éléphant en photo.",
+            "Joséphine regarde l’éléphant prendre son bain.",
+            "Joseph photographie un éléphant qui marche.",
+            "Daphné dessine la trompe de l’éléphant.",
+            "Ophélie montre l’éléphant à Christophe."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Delphine regarde l’éléphant avec Philippe et Sophie au zoo.",
-            "Joseph prend une photo de l’éléphant avec son téléphone.",
-            "Le photographe suit l’éléphant pendant que Christophe filme.",
-            "Ophélie lit un paragraphe sur l’éléphant en géographie.",
-            "Raphaëlle téléphone à Théophile quand l’éléphant s’approche du phare.",
-            "Stéphanie photographie un éléphant et un phoque au zoo.",
-            "Un éléphant joue dans l’eau devant Séraphin et Daphné.",
-            "Le pharmacien offre une photo d’éléphant à Joséphine.",
-            "Delphine écrit une phrase sur l’éléphant de Stéphane.",
-            "L’orphelin dessine un éléphant pour le photographe de Raphaël."
+            "Sophie photographie l’éléphant au moment où il boit avec sa trompe.",
+            "Joseph montre à Philippe la photo de l’éléphant et de son petit.",
+            "Sur la photo de Daphné, l’éléphant reste à l’ombre sous un arbre.",
+            "Christophe dessine l’éléphant d’après une photo de sa sœur Ophélie.",
+            "Le photographe montre à Delphine l’éléphant qui lance du sable.",
+            "Raphaël observe l’éléphant pendant que Stéphane le photographie de loin.",
+            "Joséphine explique à Sophie pourquoi l’éléphant prend de l’eau avec sa trompe.",
+            "Daphné regarde le petit éléphant traverser l’enclos près du photographe.",
+            "Le photographe attend que l’éléphant avance pour prendre une photo de profil.",
+            "Sur l’affiche, Delphine entoure l’éléphant que Théophile a photographié."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Raphaël photographie un éléphant, mais Delphine et Sophie préfèrent regarder la girafe avec Philippe.",
-            "L’éléphant boit près du phare, Joseph prend une photo et téléphone à Ophélie.",
-            "Le photographe attend que l’éléphant sorte du bain, puis il téléphone à Christophe.",
-            "Théophile apprend l’alphabet grâce à un livre où un éléphant joue du saxophone.",
-            "Séraphin lit un paragraphe sur la physique, puis il dessine un éléphant pour Daphné.",
-            "Le pharmacien raconte qu’un éléphant a gagné un trophée au cirque de Stéphane.",
-            "Joséphine photographie l’éléphant du zoo, mais Raphaël préfère le phoque et le dauphin.",
-            "Stéphanie a une belle photo d’éléphant, et elle l’envoie à Raphaëlle par téléphone.",
-            "Delphine déteste l’éléphant du cirque, mais elle adore la symphonie et le saxophone.",
-            "Si l’éléphant reste immobile, le photographe prend une photo et Christophe la photocopie."
+            "Sophie photographie l’éléphant qui sort de l’eau, puis Philippe montre la photo à sa fille.",
+            "Le photographe filme l’éléphant et Raphaël téléphone à Daphné pour l’inviter à regarder le bain.",
+            "Stéphane compare les empreintes du petit éléphant avec les traces photographiées par Joséphine au zoo.",
+            "Christophe écoute Sophie expliquer pourquoi l’éléphant remue les oreilles sur la photo de Joseph.",
+            "Ophélie suit l’éléphant des yeux pendant que Raphaël photographie la trompe qui dépasse de l’enclos.",
+            "Joséphine dessine l’éléphant d’après la photographie de Philippe pour montrer la taille de ses oreilles.",
+            "Daphné garde une photo de l’éléphant qui soulève du sable pendant la visite de Stéphane.",
+            "Delphine explique à Joseph comment l’éléphant prend de l’eau et Christophe écoute près du groupe.",
+            "La photo de Sophie montre un éléphant à côté de son petit que Stéphanie dessine.",
+            "Théophile pose son téléphone après avoir photographié l’éléphant qui vient de sortir du bassin."
           ]
         }
       ]
@@ -1015,48 +969,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Philippe étudie un insecte éphémère.",
-            "Joseph visite une boutique éphémère.",
-            "Ophélie photographie une fleur éphémère.",
-            "Le bonheur de Christophe reste éphémère.",
-            "Cette photo montre un succès éphémère.",
-            "Daphné adore ce tatouage éphémère.",
-            "Le pharmacien ouvre une boutique éphémère.",
-            "Théophile trouve la gloire éphémère.",
-            "Séraphin dessine un nuage éphémère.",
-            "Stéphanie voit un insecte éphémère."
+            "Sophie visite un magasin éphémère.",
+            "Cette exposition éphémère intéresse Daphné.",
+            "Joseph explore le marché éphémère.",
+            "Stéphane ouvre une boutique éphémère.",
+            "Une photo garde ce moment éphémère.",
+            "Raphaël montre un décor éphémère.",
+            "Ophélie visite le café éphémère.",
+            "Joséphine choisit un tatouage éphémère.",
+            "Le photographe montre un reflet éphémère.",
+            "Philippe participe à l’atelier éphémère."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Delphine admire une vie éphémère avec Philippe et Sophie.",
-            "Joseph prend une photo de la neige éphémère devant le phare.",
-            "Ophélie visite une boutique éphémère avec Christophe et Raphaëlle.",
-            "Le photographe attend la fleur éphémère pour la prendre en photo.",
-            "Daphné écrit un paragraphe sur la beauté éphémère des nénuphars.",
-            "Stéphane téléphone au pharmacien pour son tatouage éphémère.",
-            "Théophile lit une phrase sur la gloire éphémère du pharaon.",
-            "Séraphin joue du saxophone dans une boutique éphémère.",
-            "Joséphine étudie en physique un phénomène éphémère de la nature.",
-            "Raphaël garde la photo d’un nuage éphémère près du phare."
+            "Sophie photographie le magasin éphémère avant qu’il ferme.",
+            "Joseph visite le café éphémère de Daphné pour son dernier jour.",
+            "Raphaël montre sa photo du reflet éphémère à toute la classe.",
+            "Stéphane ouvre la boutique éphémère pendant que Delphine prépare la vitrine.",
+            "Sur la photo, Ophélie porte un tatouage éphémère en forme d’étoile.",
+            "Le photographe retrouve une photo du marché éphémère qui venait chaque été.",
+            "Daphné téléphone à Philippe pour l’inviter au spectacle éphémère de ce soir.",
+            "Joséphine installe son stand éphémère près de la pharmacie de la place.",
+            "Delphine montre à Christophe un reflet éphémère sur la vitre du bus.",
+            "Le photographe explique à Sophie que l’exposition éphémère ferme ce dimanche."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Raphaël trouve la beauté éphémère, mais Delphine et Sophie préfèrent photographier la fleur avec Philippe.",
-            "Quand Joseph regarde la neige éphémère, Ophélie prend une photo et téléphone à Christophe.",
-            "Le photographe adore la beauté éphémère des fleurs, donc il photographie le phare chaque soir.",
-            "Daphné lit un paragraphe sur la gloire éphémère du pharaon, puis elle téléphone à Théophile.",
-            "Stéphane ouvre une boutique éphémère près du phare et le pharmacien lui offre un trophée.",
-            "Joséphine voit un phénomène éphémère en physique, alors Séraphin le photographie avec son téléphone.",
-            "Si le succès de Raphaël reste éphémère, il garde une photo et un autographe.",
-            "Ce tatouage éphémère plaît à Ophélie, mais Christophe préfère le dauphin dessiné sur la photo.",
-            "Delphine sait que le bonheur est éphémère, alors elle photographie chaque phase du voyage.",
-            "Un nuage éphémère couvre le phare, alors Raphaëlle téléphone au photographe de Stéphanie."
+            "Sophie téléphone à Philippe pour visiter le marché éphémère avant que Daphné range son stand.",
+            "Joseph photographie le reflet éphémère du phare pour montrer à Sophie les couleurs de l’eau.",
+            "Ophélie visite le marché éphémère et envoie une photo à Christophe pour montrer son stand.",
+            "Raphaël ouvre un magasin éphémère pour vendre les photos de Philippe pendant deux semaines.",
+            "Delphine photographie le décor éphémère avant que Stéphanie démonte la scène du spectacle de danse.",
+            "Le café éphémère ferme dimanche, alors Sophie y retrouve Joséphine pour revoir la photo.",
+            "Christophe filme le reflet éphémère au pied du phare et envoie la vidéo à Raphaël.",
+            "Daphné montre à Théophile un tatouage éphémère qu’elle a choisi sur une photo.",
+            "Le photographe explique à Sophie que l’atelier éphémère ferme après la fête du phare.",
+            "Philippe lit à Delphine la phrase qui annonce que le marché éphémère ferme dimanche."
           ]
         }
       ]
@@ -1068,48 +1022,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sophie est factrice chez Philippe.",
-            "La factrice photographie Sophie et Philippe.",
-            "Joséphine photographie la factrice du quartier.",
-            "Christophe téléphone à la factrice.",
-            "Ophélie attend la factrice près du phare.",
-            "Théophile offre un trophée à la factrice.",
-            "Daphné reçoit une photo de la factrice.",
-            "Le pharmacien parle à la factrice Raphaëlle.",
-            "Séraphin salue la factrice de Stéphane.",
-            "La factrice de Joseph apporte un téléphone."
+            "Sophie attend la factrice devant la pharmacie.",
+            "La factrice apporte le téléphone à Philippe.",
+            "Stéphane remercie la factrice de Daphné.",
+            "Ophélie photographie le vélo de la factrice.",
+            "La factrice retrouve Christophe chez Sophie.",
+            "Delphine salue la factrice près du phare.",
+            "La factrice remet la photo à Joseph.",
+            "Raphaël attend la factrice avec Philippe.",
+            "La factrice salue Joséphine et Stéphanie.",
+            "Le photographe attend la factrice de Théophile."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "La factrice de Philippe prend une photo avec son téléphone.",
-            "La factrice Sophie fait la tournée avec Philippe et Delphine.",
-            "Delphine reçoit un téléphone et une photo de la factrice.",
-            "Joseph attend la factrice près du phare avec Stéphanie.",
-            "Raphaël remercie la factrice qui livre le téléphone du photographe.",
-            "Ophélie lit la phrase sur la carte de la factrice de Théophile.",
-            "Daphné offre un trophée à la factrice de Séraphin.",
-            "Joséphine, la factrice, écoute une symphonie de Christophe.",
-            "Le pharmacien donne un microphone à la factrice de Stéphane.",
-            "Stéphanie photographie la factrice devant la pharmacie de Raphaëlle."
+            "Sophie signe quand la factrice remet le colis à Philippe et Daphné.",
+            "La factrice téléphone à Joseph pour savoir où se trouve la pharmacie.",
+            "Raphaël montre la photo du paquet à la factrice qui aide Delphine.",
+            "La factrice dit à Christophe que Stéphane doit signer pour le téléphone.",
+            "Daphné ouvre la porte à la factrice pendant que Sophie téléphone.",
+            "La factrice donne à Joséphine une carte avec la photo du phare.",
+            "Stéphanie rend à la factrice la lettre destinée à Théophile et Joseph.",
+            "La factrice laisse un avis à Philippe pendant que Raphaëlle téléphone.",
+            "Le photographe montre à Delphine où la factrice dépose les photos.",
+            "Sophie attend la factrice près de la pharmacie où travaille Ophélie."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand la factrice apporte un colis, Philippe prend une photo avec son téléphone pour Stéphanie.",
-            "La factrice dépose la lettre chez Sophie parce que Philippe téléphone à Stéphane.",
-            "Quand la factrice arrive enfin, Joseph prend une photo et téléphone à Ophélie.",
-            "La factrice livre un paquet au phare, puis Christophe la photographie avec Daphné.",
-            "Théophile attend la factrice parce qu’il commande un saxophone et un microphone à Séraphin.",
-            "Si la factrice apporte le trophée de Raphaëlle, le photographe prend une photo du pharmacien.",
-            "Stéphanie lit un paragraphe sur le métier de factrice, puis elle téléphone à Joséphine.",
-            "La factrice de Stéphane dépose une carte avec la photo du phare et du dauphin.",
-            "Daphné attend la factrice et téléphone à la pharmacie pour savoir si Christophe est passé.",
-            "Raphaël photographie la factrice sur le vélo jaune pendant que Delphine joue au xylophone."
+            "La factrice dépose le colis pendant que Sophie téléphone à Philippe pour prévenir le photographe.",
+            "Daphné reconnaît la factrice grâce à la photo du vélo que Christophe envoie à Philippe.",
+            "La factrice remet à Raphaël une carte avec la photo du phare prise par Joséphine.",
+            "Stéphanie téléphone à Sophie pour lui indiquer où la factrice laisse le colis de Philippe.",
+            "La factrice donne le colis à Joseph, qui photographie le carton avant de prévenir Delphine.",
+            "Ophélie remercie la factrice qui a livré le téléphone de Daphné à la pharmacie voisine.",
+            "Le photographe attend la factrice pendant que Christophe montre à Stéphane la photo du paquet.",
+            "La factrice reconnaît le phare sur la carte que Raphaëlle apporte pour Théophile et Philippe.",
+            "Joséphine montre la photo de la factrice à Stéphanie pour lui dire qui a téléphoné.",
+            "La factrice montre à Delphine la photo des colis à remettre à Daphné et Sophie."
           ]
         }
       ]
@@ -1121,48 +1075,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Philippe et Stéphane regardent la falaise.",
-            "Sophie photographie la falaise avec Philippe.",
-            "Joseph photographie la falaise blanche.",
-            "Ophélie regarde la falaise du phare.",
-            "Christophe grimpe la falaise avec Théophile.",
-            "Daphné prend la falaise en photo.",
-            "Le pharmacien photographie la falaise.",
-            "Séraphin entend un phoque sous la falaise.",
-            "Stéphanie téléphone depuis la falaise.",
-            "Raphaël lit une phrase sur la falaise."
+            "Sophie observe la falaise du phare.",
+            "Joseph montre la falaise sur sa photo.",
+            "Delphine longe la falaise avec Ophélie.",
+            "Daphné photographie la falaise au soleil.",
+            "La photo de Philippe montre la falaise.",
+            "Raphaël regarde la falaise de Christophe.",
+            "Le photographe cherche la falaise du phare.",
+            "Stéphane dessine la falaise pour Joséphine.",
+            "Ophélie aperçoit un phoque sous la falaise.",
+            "Théophile découvre la falaise en photo."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Delphine marche près de la falaise avec Philippe et Sophie.",
-            "Stéphanie fait une photo de la falaise avec Joseph.",
-            "Stéphane prend une photo de la falaise avec le téléphone de Sophie.",
-            "Joseph prend une photo de la falaise avec son téléphone.",
-            "Le photographe monte sur la falaise près du phare de Delphine.",
-            "Ophélie lit un paragraphe sur la falaise dans son livre de géographie.",
-            "Christophe regarde un phoque sous la falaise avec Raphaëlle.",
-            "Un dauphin nage au pied de la falaise de Stéphane et Daphné.",
-            "Théophile écrit une phrase sur la falaise pour Séraphin.",
-            "Le pharmacien photographie la falaise et le phare avec Joséphine."
+            "Sophie observe la falaise où Philippe photographie les oiseaux marins.",
+            "La photo de Stéphanie montre une falaise que le phare éclaire.",
+            "Joseph dessine au pied de la falaise quand Delphine photographie les rochers.",
+            "Raphaël guide Daphné vers la falaise qu’ils ont vue sur la photo.",
+            "La falaise se trouve devant le phare où Christophe attend le photographe.",
+            "Ophélie téléphone à Théophile pour décrire la falaise qu’elle a photographiée.",
+            "Le photographe montre à Sophie la falaise qui domine le phare.",
+            "La photo de Joseph montre un phoque sous la falaise.",
+            "Joséphine rapporte une photo de la falaise pour Stéphane et Raphaël.",
+            "Philippe garde une photo de la falaise qui domine le phare."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Philippe longe la falaise, il prend une photo du phare avec son téléphone.",
-            "Raphaël photographie la falaise, mais Delphine et Sophie préfèrent regarder la forêt avec Philippe.",
-            "Quand Joseph arrive sur la falaise, il photographie le phare et téléphone à Ophélie.",
-            "Le photographe se tient sur la falaise pendant que Christophe prend une photo du dauphin.",
-            "Daphné lit un paragraphe sur la falaise blanche puis elle téléphone à Théophile.",
-            "Séraphin craint la falaise, mais Stéphanie le rassure et photographie le phare avec lui.",
-            "Le pharmacien raconte qu’un phoque dort sous la falaise, et Joséphine le photographie.",
-            "La falaise est dangereuse, alors Raphaëlle téléphone à Stéphane avant de prendre une photo.",
-            "Sur la falaise, l’orphelin lit l’alphabet pendant que Christophe joue doucement du saxophone.",
-            "Théophile dessine la falaise et le phare sur une photocopie que Delphine a trouvée."
+            "Sophie photographie la falaise quand Philippe lui montre le phare qui domine le port.",
+            "Daphné montre à Raphaël la photo de la falaise prise par Joseph depuis le bateau.",
+            "Le photographe quitte la falaise et téléphone à Christophe pour indiquer le sentier du phare.",
+            "Ophélie repère un phoque au pied de la falaise pendant que Delphine prend une photo.",
+            "Stéphane montre à Daphné la photo où l’ombre du phare atteint la falaise.",
+            "Le photographe s’installe près de la falaise pour observer le vol avec Théophile et Sophie.",
+            "Raphaëlle téléphone à Daphné pour savoir quel sentier mène à la falaise sur sa photo.",
+            "Joseph regarde la falaise sur la photo et montre à Stéphanie le phare en haut.",
+            "Delphine indique à Philippe le chemin du phare pour photographier la falaise depuis le sentier.",
+            "Christophe compare une photo de la falaise avec le dessin de Sophie près du phare."
           ]
         }
       ]
@@ -1174,48 +1128,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Stéphane et Philippe achètent de la farine.",
-            "Sophie photographie la farine de Philippe.",
-            "Joseph achète la farine à Joséphine.",
-            "Ophélie photographie un sac de farine.",
-            "Christophe mélange la farine de Théophile.",
-            "Daphné prend la farine en photo.",
-            "Le pharmacien photographie la farine.",
-            "Séraphin range la farine de Stéphane.",
-            "Raphaëlle téléphone pour acheter de la farine.",
-            "Stéphanie pèse la farine du photographe."
+            "Sophie pèse la farine pour Philippe.",
+            "Joseph demande la farine à Daphné.",
+            "Delphine montre la farine à Joséphine.",
+            "Stéphane verse la farine devant Ophélie.",
+            "Raphaël photographie la farine sur la table.",
+            "Le photographe prépare la farine de Sophie.",
+            "Théophile tamise la farine de Stéphanie.",
+            "Christophe trouve la farine de Delphine.",
+            "Daphné pose la farine près du téléphone.",
+            "La farine manque à Raphaëlle et Philippe."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Delphine verse la farine pour Philippe et pour Sophie.",
-            "Stéphane téléphone à Sophie pour la farine et la photo de Philippe.",
-            "Joseph achète un sac de farine et téléphone à Ophélie.",
-            "Le pharmacien offre un sac de farine à Christophe et à Daphné.",
-            "Théophile lit la phrase sur l’étiquette de la farine de Séraphin.",
-            "Stéphanie photographie la farine renversée par Raphaël dans la cuisine.",
-            "Raphaëlle mélange la farine et les œufs pendant que Joséphine téléphone.",
-            "Delphine verse la farine pendant que le photographe prend une photo.",
-            "La farine tombe sur le saxophone de Stéphane et Daphné.",
-            "Christophe lit un paragraphe sur la farine dans son livre de physique."
+            "Sophie pèse la farine pendant que Joseph photographie les autres ingrédients.",
+            "Daphné montre la photo de la farine que Philippe doit acheter.",
+            "Stéphane verse la farine après la phrase que Delphine lit.",
+            "Raphaël verse la farine dans le bol pendant qu’Ophélie téléphone.",
+            "Le photographe demande à Christophe de retirer la farine avant la photo.",
+            "Sur la photo de Théophile, la farine est à côté du téléphone.",
+            "Stéphanie cherche la farine que Joséphine a montrée au téléphone.",
+            "La farine reste sur la balance pendant que Daphné photographie le résultat.",
+            "Christophe tend la farine à Raphaëlle quand Philippe lit la phrase suivante.",
+            "Delphine téléphone à Sophie pour savoir combien de farine met Stéphane."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Philippe pèse la farine, Stéphane lit la phrase de la recette sur son téléphone.",
-            "Raphaël offre un sac de farine à Philippe, mais Delphine et Sophie préfèrent la fine.",
-            "Quand Joseph verse la farine, Ophélie prend une photo et téléphone à Théophile.",
-            "Le pharmacien explique à Christophe que la farine complète plaît à Daphné et Séraphin.",
-            "Stéphanie renverse la farine sur le tapis, et Raphaëlle photographie la scène avec son téléphone.",
-            "Séraphin lit une phrase, puis il pèse la farine pour Joséphine et Delphine.",
-            "Le photographe oublie le sac de farine au phare, alors Théophile lui téléphone.",
-            "Daphné cherche de la farine sans gluten donc elle téléphone au pharmacien Stéphane.",
-            "L’orphelin Raphaël lit sa phrase préférée pendant que Joséphine tamise toute la farine.",
-            "Ophélie photographie le sac de farine sur le piano et envoie la photo à Christophe."
+            "Le photographe prend une photo de la farine quand Sophie lit la recette à Philippe.",
+            "Joseph pèse la farine après avoir lu la phrase que Daphné a envoyée par téléphone.",
+            "Stéphane verse la farine dans le saladier pendant que Christophe photographie la préparation de Delphine.",
+            "Raphaël téléphone à Ophélie pour lui dire où Philippe a posé le sac de farine.",
+            "Delphine prend une photo de la farine versée par Stéphanie et la montre à Sophie.",
+            "Théophile ajoute la farine après que Joséphine lui a lu la phrase envoyée par Christophe.",
+            "Daphné range la farine quand Raphaël photographie la balance que Stéphane vient de nettoyer.",
+            "La photo de Sophie montre la farine pesée par Philippe et Delphine pour la pâte.",
+            "Stéphane sort la farine quand Christophe montre la quantité à Joseph sur la photo.",
+            "Sophie téléphone à Daphné et lui lit la phrase qui indique combien de farine mettre."
           ]
         }
       ]
@@ -1227,48 +1181,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Philippe photographie un faucon fier.",
-            "Joseph photographie un faucon gris.",
-            "Ophélie regarde le faucon du phare.",
-            "Christophe dessine un faucon sur la photo.",
-            "Daphné entend le faucon au téléphone.",
-            "Le pharmacien photographie un faucon.",
-            "Théophile offre un faucon à Joséphine.",
-            "Séraphin lit une phrase sur le faucon.",
-            "Stéphane et Raphaël observent le faucon.",
-            "Le faucon de Stéphanie quitte le phare."
+            "Philippe observe le faucon du phare.",
+            "Sophie dessine un faucon sur la photo.",
+            "Joseph voit le faucon avec Delphine.",
+            "Daphné photographie le faucon en vol.",
+            "Raphaël suit le faucon du photographe.",
+            "Stéphane montre le faucon à Joséphine.",
+            "Christophe montre le faucon à Ophélie.",
+            "Théophile regarde le faucon en photo.",
+            "Delphine retrouve le faucon près du phare.",
+            "Le photographe attend le faucon avec Stéphanie."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Delphine regarde le faucon avec Philippe et Sophie en forêt.",
-            "Joseph prend une photo du faucon avec son téléphone.",
-            "Le photographe suit le faucon près du phare avec Ophélie.",
-            "Christophe lit un paragraphe sur le faucon dans son livre de géographie.",
-            "Raphaëlle téléphone à Théophile quand le faucon se pose sur le phare.",
-            "Stéphanie photographie un faucon et un éléphant au zoo.",
-            "Un faucon se pose près de Séraphin, de Daphné et du photographe.",
-            "Le pharmacien raconte à Joséphine une phrase sur le faucon.",
-            "Delphine dessine un faucon et un dauphin pour Stéphane.",
-            "L’orphelin regarde un faucon pendant que Raphaël photographie le ciel."
+            "Sophie photographie le faucon de loin pendant que Philippe regarde ses ailes.",
+            "Joseph montre à Raphaël sa photo du faucon au-dessus du pré.",
+            "Delphine suit le vol du faucon, puis Daphné le photographie.",
+            "Le faucon se pose sur le phare pendant que Christophe téléphone.",
+            "Ophélie regarde la photographie du faucon et dessine la forme des ailes.",
+            "Stéphane indique au photographe où le faucon passe derrière le phare.",
+            "La photo de Joséphine montre un faucon près du pigeon de Théophile.",
+            "Raphaël lit la phrase du guide qui décrit le faucon à Daphné.",
+            "Christophe désigne à Sophie le faucon qui tourne devant le phare.",
+            "Le photographe garde sa photo du faucon pour la montrer à Philippe."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Raphaël photographie un faucon, mais Delphine et Sophie préfèrent regarder la forêt avec Philippe.",
-            "Quand le faucon se pose, Joseph prend une photo et Ophélie téléphone à Christophe.",
-            "Le photographe attend le faucon puis Daphné lui envoie une photo par téléphone.",
-            "Théophile lit un paragraphe sur le faucon, puis il dessine un phare et un dauphin.",
-            "Séraphin entend le faucon crier au phare, alors Stéphanie prend une photo avec son téléphone.",
-            "Le pharmacien dit que le faucon de Raphaël a gagné un trophée et une photo.",
-            "Joséphine apprend l’alphabet à Théophile pendant que le faucon dort près du phare.",
-            "Delphine regarde le faucon avec le photographe, mais Christophe préfère le phoque et le dauphin.",
-            "Stéphane écrit une phrase sur le faucon pendant que Daphné photographie la classe.",
-            "L’orphelin voit le faucon sur la photo de Raphaëlle et téléphone à la pharmacienne."
+            "Sophie montre le faucon à Philippe, puis Daphné prend une photo devant le phare.",
+            "Christophe observe le faucon près du phare pendant que Delphine photographie les ailes de l’oiseau.",
+            "Sur la photo de Stéphane, Raphaël et Joseph regardent le faucon qui vole au loin.",
+            "Le photographe attend que le faucon se pose pour prendre une photo destinée à Ophélie.",
+            "Delphine demande à Théophile de retrouver la photo du faucon qu’il a envoyée à Stéphanie.",
+            "Raphaël montre le bec du faucon sur la photo, puis Sophie lit la phrase.",
+            "Joséphine dessine le vol du faucon pendant que Joseph photographie le nid près du phare.",
+            "Daphné téléphone à Sophie pour lui dire que le faucon est passé devant le phare.",
+            "Christophe montre à Philippe la photo du faucon dont Delphine a dessiné les ailes.",
+            "Philippe observe le faucon près du phare et demande au photographe une photo pour Stéphane."
           ]
         }
       ]
@@ -1280,48 +1234,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Joseph répare le fauteuil de Joséphine.",
-            "Ophélie photographie un fauteuil rouge.",
-            "Christophe achète un fauteuil à Théophile.",
-            "Daphné dort au phare, dans un fauteuil.",
-            "Le pharmacien et Séraphin portent un fauteuil.",
-            "Stéphane prend le fauteuil en photo.",
-            "Raphaëlle téléphone depuis son fauteuil.",
-            "Le photographe prend le fauteuil en photo.",
-            "Stéphanie range le saxophone sous le fauteuil.",
-            "Delphine lit un paragraphe dans le fauteuil."
+            "Sophie déplace le fauteuil de Philippe.",
+            "Joseph installe le fauteuil près du téléphone.",
+            "Delphine photographie le fauteuil vert.",
+            "Daphné répare le fauteuil de Stéphane.",
+            "Raphaël avance le fauteuil d’Ophélie.",
+            "Le photographe essuie le fauteuil de Sophie.",
+            "Christophe cherche un fauteuil pour Joséphine.",
+            "Théophile pose sa photo sur le fauteuil.",
+            "Stéphanie s’assoit dans le fauteuil de Philippe.",
+            "Le fauteuil de Delphine est au phare."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Delphine offre un fauteuil à Philippe et à Sophie en famille.",
-            "Joseph lit un paragraphe sur la photographie dans son fauteuil.",
-            "Ophélie écoute une symphonie dans le fauteuil de Théophile.",
-            "Le photographe pose son microphone sur le fauteuil de Christophe.",
-            "Daphné téléphone à Séraphin depuis son fauteuil près du phare.",
-            "Stéphanie photographie le fauteuil du pharmacien avec son téléphone.",
-            "Raphaël installe un fauteuil devant la pharmacie de Joséphine.",
-            "Delphine range un trophée et une photo sous le fauteuil.",
-            "Théophile dessine un dauphin sur le dossier du fauteuil de Stéphane.",
-            "Le chat de Raphaëlle dort dans le fauteuil du photographe Séraphin."
+            "Sophie photographie le fauteuil que Philippe a réparé pour son père.",
+            "Joseph pousse le fauteuil vers la fenêtre pendant que Delphine téléphone.",
+            "Raphaël retrouve la photo dans le fauteuil où Stéphane s’est assis.",
+            "Ophélie montre le fauteuil du photographe à Daphné avant la pause.",
+            "Le photographe déplace le fauteuil pour laisser passer Joséphine et Christophe.",
+            "Théophile attend dans son fauteuil pendant que Sophie prend une photo.",
+            "Sur la photo de Stéphanie, le fauteuil est près du microphone.",
+            "Christophe déplace le fauteuil de Delphine pour que Philippe puisse passer.",
+            "Joséphine pose son téléphone sur le fauteuil de Raphaëlle avant de sortir.",
+            "Daphné montre à Sophie le fauteuil que le photographe laisse au fond."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Raphaël fait réparer le fauteuil de Philippe, mais Delphine et Sophie préfèrent le canapé.",
-            "Joseph s’assoit dans le fauteuil, Ophélie prend une photo et téléphone à Christophe.",
-            "Le pharmacien offre un fauteuil à Théophile, et Daphné prend une photo de la scène.",
-            "Séraphin lit un paragraphe sur la philosophie dans son fauteuil pendant que Raphaëlle téléphone.",
-            "Stéphanie restaure le fauteuil de sa grand-mère et photographie chaque phase avec Joséphine.",
-            "Le photographe installe un fauteuil près du phare et Delphine joue du saxophone.",
-            "Raphaël choisit le fauteuil le plus confortable à la pharmacie, puis il téléphone à Stéphane.",
-            "Ce fauteuil appartient à Théophile, mais Christophe y lit un paragraphe de physique.",
-            "Daphné cache un trophée sous le fauteuil avant que le photographe arrive au phare.",
-            "Joséphine vend son fauteuil à Raphaëlle, qui paie par téléphone et envoie une photo."
+            "Sophie photographie le fauteuil pour montrer à Philippe la petite tache que Delphine doit nettoyer.",
+            "Joseph ferme le coffre après avoir chargé le fauteuil que Stéphane a photographié pour Joséphine.",
+            "Le photographe demande à Daphné de déplacer le fauteuil avant que Christophe prenne la photo.",
+            "Raphaël téléphone à Ophélie pour lui dire que Philippe a réparé le fauteuil ce matin.",
+            "Delphine cherche la place du fauteuil sur la photo avant que Théophile et Sophie arrivent.",
+            "Théophile pose le microphone sur le fauteuil pendant que Joséphine photographie le matériel du spectacle.",
+            "Ophélie nettoie le fauteuil, puis Stéphanie y remet son téléphone et la photo de Philippe.",
+            "Stéphanie déplace le fauteuil devant le phare et Sophie photographie la vue depuis le siège.",
+            "Daphné retrouve le téléphone du photographe sous le coussin du fauteuil où Christophe était assis.",
+            "Sur la photo de Christophe, le fauteuil de Delphine est devant la porte du phare."
           ]
         }
       ]
@@ -1333,48 +1287,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Philippe envoie un fax à Sophie.",
-            "Joseph envoie un fax à Joséphine.",
-            "Ophélie reçoit un fax du photographe.",
-            "Christophe téléphone avant le fax.",
-            "Daphné lit le fax de Théophile.",
-            "Le pharmacien et Raphaël utilisent le fax.",
-            "Séraphin photographie le fax de Stéphane.",
-            "Stéphanie copie le fax avec la photocopieuse.",
-            "Raphaëlle envoie une photo par fax.",
-            "Delphine répare le fax de Raphaël."
+            "Sophie récupère le fax de Philippe.",
+            "Joseph montre le fax à Ophélie.",
+            "Daphné lit le fax de la pharmacie.",
+            "Delphine photographie le fax froissé.",
+            "Raphaël cherche le fax de Christophe.",
+            "Le photographe reçoit le fax de Stéphane.",
+            "Théophile dépose le fax près du téléphone.",
+            "Ophélie attend le fax de Joséphine.",
+            "Stéphanie transmet le fax du pharmacien.",
+            "Christophe range un fax de Delphine."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Delphine envoie un fax à Philippe et à Sophie en février.",
-            "Joseph envoie un fax au pharmacien avec l’ordonnance d’Ophélie.",
-            "Christophe téléphone à Théophile pour recevoir le fax du photographe.",
-            "Daphné lit la phrase du fax pendant que Séraphin photocopie la page.",
-            "Stéphanie envoie une photo et un fax à Raphaëlle.",
-            "Raphaël cherche le fax de la pharmacie dans le tiroir de Joséphine.",
-            "Delphine fait un fax du paragraphe pour Stéphane.",
-            "Le photographe de Joseph préfère le fax au téléphone.",
-            "Théophile reçoit un fax avec un graphique sur la physique.",
-            "L’orphelin Séraphin dessine un dauphin sur le fax de Daphné."
+            "Sophie téléphone à Philippe pour savoir si le fax est arrivé.",
+            "Joseph montre le fax à Delphine qui vérifie la phrase imprimée.",
+            "Daphné envoie le fax à la pharmacie de Raphaël après les courses.",
+            "Christophe retrouve le fax de Stéphanie sur une photo de son bureau.",
+            "Le photographe photographie le fax avant que Joséphine range le dossier.",
+            "Ophélie lit à la pharmacienne la phrase du fax en bas.",
+            "Stéphane demande à Joseph de vérifier le numéro de fax par téléphone.",
+            "Le fax de Théophile contient une photo envoyée par Raphaëlle hier.",
+            "La pharmacienne téléphone à Sophie car une ligne du fax manque.",
+            "Delphine remet le fax au photographe avant que Philippe quitte le bureau."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Raphaël fait un fax pour Philippe, mais Delphine et Sophie préfèrent le téléphone.",
-            "Quand le fax sonne chez le pharmacien, Joseph prend la photo et téléphone à Ophélie.",
-            "Christophe envoie un fax au photographe, puis il téléphone à Théophile pour confirmer.",
-            "Daphné lit un paragraphe sur le fax, mais Séraphin préfère le téléphone de la pharmacie.",
-            "Stéphanie photocopie le fax de Raphaëlle, puis elle photographie la page pour Joséphine.",
-            "Le fax du pharmacien contient une phrase en grec que Théophile traduit avec l’alphabet.",
-            "Raphaël oublie le fax au phare, alors Delphine lui téléphone et prend une photo.",
-            "Si le fax est illisible, le photographe écrit à Stéphane pour une photocopie du phare.",
-            "Joséphine reçoit un fax du phare avec une photo de dauphin et une phrase.",
-            "L’orphelin Séraphin range le fax et le microphone dans le coffre du pharmacien."
+            "Sophie téléphone à Philippe pour expliquer que le fax de la pharmacie est arrivé illisible.",
+            "Joseph pose le fax devant Delphine qui photographie le numéro et l’envoie au pharmacien.",
+            "Christophe explique à Stéphane que le fax de Daphné est resté près du téléphone.",
+            "Le photographe prend une photo du fax de Raphaël pour montrer la déchirure à Ophélie.",
+            "Joséphine envoie le fax et téléphone à Sophie pour vérifier que le pharmacien le reçoit.",
+            "Daphné reçoit le fax et lit la dernière phrase à Philippe pendant que Raphaëlle écoute.",
+            "Stéphanie montre à Joseph le fax et la photo reçus hier de la pharmacie.",
+            "La pharmacienne explique à Ophélie au téléphone pourquoi le fax n’imprime plus la photo.",
+            "Théophile recopie le numéro de fax quand Christophe téléphone à Delphine au sujet du dossier.",
+            "Delphine distingue la bonne phrase sur le fax grâce à la photo envoyée par Sophie."
           ]
         }
       ]
@@ -1386,48 +1340,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Philippe aide la femme de Sophie.",
-            "Joseph aide la femme du pharmacien.",
-            "Ophélie photographie une femme heureuse.",
-            "La femme de Christophe joue du saxophone.",
-            "Daphné parle à cette femme au téléphone.",
-            "Théophile offre une photo à la femme.",
-            "La femme de Séraphin habite au phare.",
-            "Stéphane écoute la femme du photographe.",
-            "Raphaëlle est la femme du pharmacien.",
-            "Cette femme lit l’alphabet à Joséphine."
+            "La femme sourit à Sophie et Philippe.",
+            "Joseph salue la femme du photographe.",
+            "Daphné montre la photo à cette femme.",
+            "La femme rejoint Christophe devant la pharmacie.",
+            "Delphine aide la femme au téléphone.",
+            "Ophélie parle à la femme de Stéphane.",
+            "Raphaël photographie la femme au travail.",
+            "La femme répond à Théophile et Stéphanie.",
+            "Christophe montre le phare à cette femme.",
+            "La femme rapporte le téléphone à Joséphine."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Delphine parle à une femme avec Philippe et Sophie en forêt.",
-            "Joseph téléphone à la femme de Christophe pour une photo.",
-            "La femme du pharmacien lit un paragraphe sur la philosophie.",
-            "Ophélie photographie une femme qui joue du saxophone devant le phare.",
-            "Cette femme écoute une symphonie avec Théophile et Daphné.",
-            "Séraphin offre un trophée à la femme de Stéphane.",
-            "Une femme apprend l’alphabet grec avec Raphaëlle au téléphone.",
-            "La femme du photographe range un microphone et un téléphone.",
-            "Delphine regarde la femme du phare avec Joséphine.",
-            "Une femme pose devant le dauphin pendant que Stéphanie prend une photo."
+            "Sophie demande à la femme qui tient le téléphone si Philippe arrive.",
+            "Joseph montre à la femme la photo du chemin vers le phare.",
+            "Daphné présente la femme à Christophe qui prend une photo du groupe.",
+            "La femme donne son téléphone à Delphine pour montrer la photo.",
+            "Le photographe demande à cette femme où Ophélie a trouvé le microphone.",
+            "Sur la photo, la femme salue Joséphine devant la pharmacie.",
+            "Théophile raconte à Sophie comment la femme lui a rendu son téléphone.",
+            "Stéphanie aide une femme à trouver la pharmacie près du phare.",
+            "Raphaël donne à cette femme la photographie que Christophe a prise.",
+            "La femme montre à Stéphane la photo que Daphné vient d’imprimer."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Raphaël photographie une femme fière, mais Delphine et Sophie préfèrent regarder la forêt avec Philippe.",
-            "Quand la femme arrive au phare, Joseph prend une photo et téléphone à Ophélie.",
-            "Cette femme lit un paragraphe sur la physique et téléphone à Christophe pour en parler.",
-            "La femme du pharmacien aime la photographie et photographie le phare avec Daphné.",
-            "Séraphin offre un trophée à la femme de Stéphane, qui joue du xylophone.",
-            "Une femme écrit une phrase sur l’alphabet pendant que Raphaëlle photographie le tableau.",
-            "Delphine rencontre souvent une femme au phare qui apprend le saxophone avec Théophile.",
-            "La femme de Raphaël est photographe et elle téléphone souvent à Joséphine à Paris.",
-            "Stéphanie montre à la femme du pharmacien une photo de dauphin et un autographe.",
-            "Joséphine, la femme du phare, reçoit un fax du pharmacien avec une photo."
+            "Sophie téléphone à Daphné car une femme a retrouvé le téléphone de Philippe au parc.",
+            "Le photographe montre à une femme la photo où Delphine attend devant le phare.",
+            "Joséphine accueille la femme pendant que Stéphane téléphone à la pharmacie au sujet du rendez-vous.",
+            "La femme reconnaît Raphaël sur la photo et demande à Christophe où joindre le photographe.",
+            "Daphné pose une question à la femme qui photographie le phare pendant que Joseph l’écoute.",
+            "Ophélie regarde la femme jouer du saxophone et demande à Sophie de préparer une photo.",
+            "La femme remet à Philippe le téléphone que Delphine avait oublié dans la pharmacie.",
+            "Sur la photo du photographe, la femme montre à Stéphanie comment régler le microphone.",
+            "Théophile aide la femme à retrouver le phare grâce à la photo de Daphné.",
+            "Sophie monte dans le bus quand Joséphine aide la femme à appeler Christophe au téléphone."
           ]
         }
       ]
@@ -1439,48 +1393,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Philippe achète du dentifrice à la pharmacie.",
-            "Joseph entre dans la pharmacie.",
-            "Ophélie téléphone à la pharmacie.",
-            "Christophe photographie la pharmacie du quartier.",
-            "Daphné attend devant la pharmacie.",
-            "Théophile ferme la pharmacie ce soir.",
-            "Séraphin travaille à la pharmacie de Stéphane.",
-            "Raphaëlle cherche la pharmacie près du phare.",
-            "La pharmacie de Joséphine vend du dentifrice.",
-            "Stéphanie prend une photo de la pharmacie."
+            "Sophie attend devant la pharmacie.",
+            "Philippe ouvre la porte de la pharmacie.",
+            "La pharmacie de Joseph est ouverte.",
+            "Daphné montre la pharmacie du quartier.",
+            "Stéphane rejoint Delphine à la pharmacie.",
+            "Ophélie ferme la pharmacie le lundi.",
+            "Raphaël entre dans la pharmacie du centre.",
+            "Joséphine lit l’horaire de la pharmacie.",
+            "Christophe cherche la pharmacie de garde.",
+            "La pharmacie téléphone à Théophile."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Joseph téléphone à la pharmacie pour commander un sirop.",
-            "Ophélie photographie la vitrine de la pharmacie avec Christophe.",
-            "Le photographe attend devant la pharmacie de Théophile.",
-            "Daphné lit un paragraphe affiché sur la porte de la pharmacie.",
-            "La pharmacie de Séraphin vend un appareil photo à Raphaëlle.",
-            "Stéphanie écoute une symphonie en attendant à la pharmacie.",
-            "Raphaël achète du dentifrice à la pharmacie de Joséphine.",
-            "Delphine range un microphone dans la pharmacie de Stéphane.",
-            "Un dauphin dessiné décore la vitrine de la pharmacie de Daphné.",
-            "Le pharmacien ferme la pharmacie et photographie le phare."
+            "Sophie trouve la pharmacie en suivant la photo envoyée par Philippe.",
+            "Daphné téléphone à la pharmacie pour connaître les heures de fermeture.",
+            "Joseph montre à Ophélie la pharmacie de garde près du phare.",
+            "Raphaël compare la photo de la pharmacie avec celle du panneau.",
+            "Christophe téléphone à Stéphane pour demander si la pharmacie est ouverte.",
+            "Delphine attend près de la pharmacie que Joséphine apporte son ordonnance.",
+            "Le photographe indique à Sophie la pharmacie située en face du marché.",
+            "Théophile regarde le plan sur son téléphone pour trouver la pharmacie.",
+            "La pharmacie montre à Philippe une photo du produit que Daphné cherche.",
+            "Stéphanie téléphone depuis la pharmacie pour que Raphaëlle puisse la rejoindre."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Joseph arrive à la pharmacie, Ophélie prend une photo et téléphone à Christophe.",
-            "Théophile attend devant la pharmacie pendant que Daphné photographie la longue file d’attente.",
-            "Le photographe entre dans la pharmacie, puis il téléphone à Séraphin et à Stéphanie.",
-            "Raphaëlle lit un paragraphe sur la pharmacie de garde pendant que Stéphane téléphone.",
-            "La pharmacie de Joséphine expose un trophée et une photo du phare près du buffet.",
-            "Delphine joue du saxophone devant la pharmacie, alors Raphaël prend une photo de la scène.",
-            "Si la pharmacie est fermée, Christophe téléphone au pharmacien et photographie la grande affiche.",
-            "Séraphin écrit une phrase sur la pharmacie dans son cahier d’alphabet avec Ophélie.",
-            "Stéphanie dessine un dauphin sur la vitrine de la pharmacie, et le photographe l’applaudit.",
-            "Théophile travaille à la pharmacie le samedi et joue du xylophone le dimanche chez Joseph."
+            "Sophie téléphone à la pharmacie pour demander quand Philippe peut apporter son ordonnance à Joseph.",
+            "Ophélie cherche la pharmacie sur la photo que Stéphane a prise devant le phare.",
+            "Daphné lit à Christophe la phrase écrite sur la porte de la pharmacie de garde.",
+            "Devant la pharmacie, Raphaël téléphone à Delphine qui attend encore des nouvelles de Joséphine.",
+            "Le photographe montre à Théophile une photo pour indiquer précisément où se trouve la pharmacie.",
+            "Stéphanie s’arrête à la pharmacie après avoir téléphoné à Sophie au sujet de son rendez-vous.",
+            "Philippe demande à Daphné quelle pharmacie est ouverte et reçoit la réponse sur son téléphone.",
+            "Joseph ouvre la pharmacie pendant que Christophe remet à Delphine la photo de son ordonnance.",
+            "La pharmacie de Raphaëlle ferme tôt, donc Sophie demande à Stéphane de vérifier les horaires.",
+            "Delphine attend devant la pharmacie avec Philippe quand Sophie téléphone pour prévenir de leur arrivée."
           ]
         }
       ]
@@ -1492,48 +1446,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Joseph salue le pharmacien du quartier.",
-            "Ophélie téléphone au pharmacien de Daphné.",
-            "Christophe photographie le pharmacien de Joséphine.",
-            "Le pharmacien de Théophile joue du saxophone.",
-            "Séraphin aide le pharmacien et Stéphane.",
-            "Raphaëlle remercie le pharmacien du phare.",
-            "Le pharmacien prend une photo du dauphin.",
-            "Stéphanie écoute le pharmacien au téléphone.",
-            "Delphine cherche le pharmacien de Raphaël.",
-            "Le pharmacien lit l’alphabet à Ophélie."
+            "Sophie salue le pharmacien Philippe.",
+            "Joseph attend le pharmacien au comptoir.",
+            "Le pharmacien accueille Daphné au comptoir.",
+            "Christophe écoute le pharmacien du quartier.",
+            "Le pharmacien remet le sac à Ophélie.",
+            "Delphine appelle le pharmacien de garde.",
+            "Raphaël montre l’ordonnance au pharmacien.",
+            "Le pharmacien parle avec Joséphine.",
+            "Stéphane remercie le pharmacien du quartier.",
+            "Le pharmacien écrit le nom de Théophile."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Joseph téléphone au pharmacien pour acheter du dentifrice à Ophélie.",
-            "Le pharmacien de Christophe photographie le phare chaque matin.",
-            "Daphné lit un paragraphe sur le métier de pharmacien à Théophile.",
-            "Séraphin prend une photo du pharmacien devant la pharmacie.",
-            "Le pharmacien écoute une symphonie et joue du saxophone.",
-            "Stéphanie offre un trophée au pharmacien de Raphaëlle.",
-            "Raphaël dessine un dauphin pour le pharmacien de Joséphine.",
-            "Delphine montre une phrase au pharmacien et à Stéphane.",
-            "Le pharmacien apprend l’alphabet grec avec le photographe.",
-            "Un orphelin donne une photo au pharmacien et au photographe."
+            "Sophie demande au pharmacien de lire la phrase notée par Philippe.",
+            "Le pharmacien Joseph explique à Daphné comment garder le produit au frais.",
+            "Raphaël téléphone au pharmacien pour demander si la pharmacie est ouverte.",
+            "Le pharmacien montre à Ophélie la photo du produit sur la boîte.",
+            "Christophe laisse son numéro au pharmacien qui doit téléphoner à son médecin.",
+            "Le pharmacien montre à Delphine comment fermer le flacon de Joséphine.",
+            "Stéphane demande conseil au pharmacien pendant que Sophie attend dehors.",
+            "Le pharmacien explique à Théophile la phrase en haut de son ordonnance.",
+            "Joséphine montre la photo de l’emballage au pharmacien qui cherche le produit.",
+            "Le pharmacien indique sur le téléphone de Daphné l’adresse de la pharmacie."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand le pharmacien conseille un dentifrice, Philippe écrit le nom au téléphone pour Stéphanie.",
-            "Quand le pharmacien ferme, Joseph téléphone à Ophélie et prend une photo du phare.",
-            "Le pharmacien raconte à Christophe qu’il a photographié un dauphin près du phare.",
-            "Daphné lit un paragraphe sur la philosophie, puis elle téléphone au pharmacien de Théophile.",
-            "Séraphin joue du saxophone devant le pharmacien, qui applaudit et prend une photo.",
-            "Le pharmacien offre un trophée à Stéphanie, qui apprend l’alphabet à Raphaëlle chaque jour.",
-            "Delphine écrit une phrase au pharmacien et lui envoie la photo par téléphone.",
-            "Le photographe suit le pharmacien jusqu’au phare et prend une photo de la falaise.",
-            "Joséphine téléphone au pharmacien, mais Christophe préfère lui envoyer une photo du médicament.",
-            "Dans le livre de géographie, l’orphelin voit un pharmacien qui photographie un éléphant."
+            "Sophie téléphone au pharmacien pour savoir si Philippe peut venir chercher le produit ce matin.",
+            "Le pharmacien explique à Joseph la phrase sur la boîte que Delphine vient de prendre.",
+            "Christophe retrouve le nom du pharmacien sur la photo du comptoir envoyée par Daphné.",
+            "Le pharmacien montre le produit à Raphaël quand Théophile vérifie sa liste au téléphone.",
+            "Ophélie demande au pharmacien où écrire son adresse, puis elle photographie le formulaire pour Sophie.",
+            "Le pharmacien parle avec Stéphane quand Joséphine lit l’horaire de la pharmacie sur la porte.",
+            "Delphine écoute le pharmacien qui répète la phrase notée par Christophe sur son ordonnance.",
+            "Le pharmacien donne son numéro à Stéphanie, qui le note dans le téléphone de Philippe.",
+            "Daphné demande au pharmacien de montrer à Joseph la photo de l’emballage qu’elle cherche.",
+            "Le pharmacien appelle Sophie au téléphone quand Philippe apporte sa commande à l’accueil."
           ]
         }
       ]
@@ -1545,48 +1499,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Philippe et Stéphane mangent du chou-fleur.",
-            "Philippe photographie le phare de Brest.",
-            "Au téléphone, Philippe parle à Joséphine.",
-            "Joseph aime la photo de Philippe.",
-            "Le pharmacien salue Philippe et Théophile.",
-            "Philippe joue du saxophone au phare.",
-            "Ophélie écoute Philippe au microphone.",
-            "Philippe offre un trophée à Daphné.",
-            "Un éléphant suit Philippe et Séraphin.",
-            "Stéphanie regarde la phrase de Philippe."
+            "Philippe range les photos de Sophie.",
+            "Philippe salue Joseph à la porte.",
+            "Philippe montre le phare à Daphné.",
+            "Philippe porte le sac de Raphaël.",
+            "Philippe rapporte le téléphone au bureau.",
+            "Philippe montre un dessin à Delphine.",
+            "Philippe joue du saxophone chez lui.",
+            "Philippe écoute une phrase courte.",
+            "Philippe cherche Stéphanie depuis ce matin.",
+            "Philippe attend devant la pharmacie."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Sophie joue du xylophone avec son ami Philippe.",
-            "Philippe prend une photo du phare avec le téléphone de Joseph.",
-            "Le pharmacien invite Philippe et Ophélie à la symphonie.",
-            "Christophe écoute Philippe lire un paragraphe de géographie.",
-            "Philippe dessine un dauphin et un phoque pour Théophile.",
-            "Daphné photographie Philippe devant le trophée du saxophoniste.",
-            "Séraphin téléphone à Philippe depuis la pharmacie de Raphaëlle.",
-            "Philippe apprend l’alphabet grec avec Stéphanie et Delphine.",
-            "Le photographe attend Philippe près du phare avec un microphone.",
-            "Raphaël lit la biographie de Philippe, un physicien célèbre."
+            "Philippe prend son téléphone avant de rejoindre Sophie au bout du quai.",
+            "Philippe note une phrase dans le cahier pendant que Daphné dessine.",
+            "Philippe montre à Joseph la photo de leur groupe devant le phare.",
+            "Philippe aide Ophélie à régler le microphone pour préparer la fête.",
+            "Philippe attend Stéphane devant la pharmacie où travaille son frère.",
+            "Philippe montre à Stéphanie comment nettoyer le saxophone après la répétition.",
+            "Philippe téléphone à Delphine pour lui demander où poser les sacs.",
+            "Philippe dessine un éléphant pendant que Raphaël découpe une feuille.",
+            "Philippe photographie un phoque qui nage le long des rochers.",
+            "Philippe pose le téléphone près de la photographie de son équipe."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Philippe arrive au phare, Joseph prend une photo et téléphone à Ophélie.",
-            "Le pharmacien raconte que Philippe a gagné un trophée de saxophone avec Christophe.",
-            "Daphné lit un paragraphe sur Philippe, puis elle téléphone à Théophile pour en parler.",
-            "Philippe photographie la falaise pendant que Séraphin joue du xylophone près du phare.",
-            "Stéphanie envoie à Philippe une photo du dauphin et une phrase de Raphaëlle.",
-            "Philippe apprend l’alphabet à Delphine, puis il lui téléphone pour vérifier chaque phrase.",
-            "L’orphelin Joseph admire Philippe, le photographe qui joue du saxophone près du phare.",
-            "Joséphine offre un autographe de Philippe à Christophe, qui l’affiche devant la pharmacie.",
-            "Le dauphin du livre de physique ressemble à Philippe sur la photo de Stéphane.",
-            "Si Philippe oublie son microphone, Ophélie lui téléphone et lui envoie une photographie."
+            "Philippe cherche une photo du phare pour montrer à Sophie où ils se retrouvent demain.",
+            "Philippe aide Delphine à brancher le microphone quand Joseph apporte les chaises pour le spectacle.",
+            "Philippe montre à Daphné la phrase écrite derrière la photo de leur école.",
+            "Philippe écoute Stéphane jouer du saxophone pendant que Raphaël règle le son dans la salle.",
+            "Philippe téléphone à Joséphine pour raconter comment le dauphin a suivi leur bateau.",
+            "Philippe accompagne Sophie à la pharmacie avant de retrouver Ophélie près du marché.",
+            "Philippe photographie le groupe pendant que Stéphanie demande à Théophile de se rapprocher des autres.",
+            "Philippe prépare son saxophone et le microphone pendant que Christophe ouvre la porte au public.",
+            "Philippe relit l’alphabet avec Delphine puis entoure la lettre près du dessin de l’éléphant.",
+            "Philippe téléphone à Daphné quand le photographe apporte les tirages à la salle de classe."
           ]
         }
       ]
@@ -1598,48 +1552,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Stéphane pose une photo sur le buffet.",
-            "Joseph prend une photo du phare.",
-            "Ophélie colle une photo dans son cahier.",
-            "Christophe envoie une photo à Théophile.",
-            "Daphné regarde la photo du dauphin.",
-            "Séraphin cherche la photo de Joséphine.",
-            "Le pharmacien garde cette photo.",
-            "Raphaëlle range la photo dans le coffre.",
-            "Stéphanie montre une photo au photographe.",
-            "Delphine imprime une photo de l’éléphant."
+            "Sophie colle sa photo au mur.",
+            "Joseph choisit une photo du port.",
+            "La photo montre le phare rouge.",
+            "Daphné pose la photo devant son cahier.",
+            "Philippe range la photo dans l’album.",
+            "Raphaël ouvre l’album à cette photo.",
+            "Delphine accroche la photo du groupe.",
+            "Christophe montre sa photo au guide.",
+            "La photo de Joséphine est nette.",
+            "Stéphanie garde la photo en souvenir."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Stéphane prend une photo de l’éléphant avec son appareil photo.",
-            "Stéphanie met une photo et un téléphone dans le coffre.",
-            "Stéphanie prend une photo de la falaise avec le téléphone de Philippe.",
-            "Joseph colle la photo du phare sur la page du cahier.",
-            "Le photographe vend une photo de dauphin à Ophélie.",
-            "Christophe envoie la photo de Théophile par téléphone.",
-            "Daphné lit une phrase écrite derrière la photo ancienne.",
-            "Séraphin regarde la photo d’un éléphant et d’un phoque.",
-            "Le pharmacien accroche la photo de Raphaëlle près du microphone.",
-            "Sophie cache une photo et un trophée dans le coffre."
+            "Sophie cherche la photo du phare pour retrouver le nom du port.",
+            "Sur la photo de Joseph, le dauphin apparaît derrière le bateau.",
+            "Philippe retrouve la photo de Daphné dans l’album des vacances.",
+            "Stéphane montre la photo de sa classe à son frère Christophe.",
+            "Ophélie prend une photo du numéro affiché près de la pharmacie.",
+            "Delphine envoie la photo à Raphaël pour vérifier la date.",
+            "La photo du photographe montre un phoque près des rochers.",
+            "Théophile choisit une photo du saxophone pour l’affiche du spectacle.",
+            "Joséphine garde la photo que Stéphanie lui a envoyée depuis le train.",
+            "Christophe prend une photo du phare pour le carnet de Sophie."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Joseph regarde la photo, il reconnaît le phare, le dauphin et l’éléphant.",
-            "Ophélie envoie la photo à Christophe par téléphone et écrit une phrase pour Daphné.",
-            "Le photographe prend une photo du phare, mais le microphone de Théophile tombe.",
-            "Séraphin colle une photo dans son cahier de géographie et lit un paragraphe.",
-            "La pharmacienne garde une photo de Stéphane qui joue du saxophone devant la falaise.",
-            "Raphaëlle montre la photo d’un trophée au pharmacien, puis elle téléphone à Joséphine.",
-            "Delphine déteste cette photo de dauphin, mais Philippe la trouve bonne pour le cahier.",
-            "Si la photo est floue, Christophe téléphone au photographe et Daphné recommence au phare.",
-            "L’orphelin garde une vieille photo de Joséphine qui apprend l’alphabet grec à Séraphin.",
-            "Le pharmacien affiche la photo de Raphaël, qui joue du xylophone devant la pharmacie."
+            "Sophie regarde la photo du phare et demande à Philippe de lui indiquer le sentier.",
+            "Joseph colle la photo dans son cahier et copie la phrase dictée par Daphné.",
+            "La photo montre le dauphin quand Delphine et Ophélie se retournent au bout du bateau.",
+            "Le photographe imprime la photo du groupe pour que Stéphane puisse la donner à Joséphine.",
+            "Daphné se sert de la photo pour expliquer à Christophe où trouver la pharmacie.",
+            "Raphaël montre sa photo du phare à Théophile puis glisse le téléphone dans sa poche.",
+            "Stéphanie choisit la photo où Philippe tient son saxophone près du microphone de la salle.",
+            "Ophélie regarde la photo de l’éléphant et téléphone à Sophie pour retrouver le zoo.",
+            "La photo montre Delphine devant le phare avec le petit drapeau que Christophe a dessiné.",
+            "Joséphine envoie la photo du cours de saxophone à Stéphane, puis elle appelle Raphaëlle."
           ]
         }
       ]
@@ -1651,48 +1605,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Joseph lit une phrase à Ophélie.",
-            "Christophe écrit une phrase au téléphone.",
-            "Daphné copie la phrase du photographe.",
-            "Théophile répète la phrase de Séraphin.",
-            "Le pharmacien lit cette phrase.",
-            "Stéphanie dessine un dauphin sous la phrase.",
-            "Raphaëlle lit une phrase sur le phare.",
-            "Delphine écrit la phrase de l’alphabet.",
-            "La photo montre une phrase courte.",
-            "Joséphine tape une phrase sur son téléphone."
+            "Sophie souligne la phrase de Philippe.",
+            "Joseph coupe la phrase en deux.",
+            "Daphné répète la phrase à voix haute.",
+            "Stéphane lit sa phrase au groupe.",
+            "La phrase est sous la photo.",
+            "Raphaël copie une phrase du tableau.",
+            "Ophélie commence sa phrase ici.",
+            "Delphine entoure les mots de la phrase.",
+            "Christophe ajoute un point à la phrase.",
+            "La phrase aide Joséphine à répondre."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Joseph écrit une phrase sur la photo de Théophile.",
-            "Ophélie lit la phrase écrite sur le trophée de Christophe.",
-            "Le pharmacien répète la phrase au microphone devant Daphné.",
-            "Séraphin envoie une phrase par téléphone à Raphaëlle.",
-            "Stéphanie traduit la phrase en grec avec l’alphabet.",
-            "Delphine copie la phrase dans son paragraphe de physique.",
-            "Le photographe lit la phrase gravée sur le phare.",
-            "Une phrase de philosophie décore la pharmacie de Stéphane.",
-            "Joséphine chante une phrase avec un saxophone et un xylophone.",
-            "L’orphelin recopie la phrase de Raphaël sur le tableau."
+            "Sophie relit la phrase que Philippe a écrite sous la photo.",
+            "Joseph demande à Ophélie de retrouver le dernier mot de la phrase.",
+            "Daphné écrit une phrase, puis Théophile la lit au groupe.",
+            "La phrase présente le phare que Stéphane a dessiné au tableau.",
+            "Raphaël copie la phrase qui décrit le dauphin dans la vidéo.",
+            "Joséphine écrit une phrase sur sa visite de la pharmacie.",
+            "Christophe lit sa phrase dans le microphone avant de passer la parole.",
+            "Sophie montre à Delphine la phrase courte écrite pour son fils.",
+            "La phrase de Stéphanie explique quand Philippe doit retourner au port.",
+            "Ophélie corrige la phrase en regardant la photo envoyée par Raphaël."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Philippe boit son café, il lit une phrase de Stéphane au téléphone.",
-            "Quand Joseph lit la phrase, Ophélie prend une photo et téléphone à Christophe.",
-            "Théophile écrit une phrase sur le dauphin, puis Daphné la photographie avec Séraphin.",
-            "Le pharmacien répète la phrase de Stéphanie au microphone pendant que Raphaëlle filme la scène.",
-            "Delphine lit la phrase écrite sur le phare et la photographie avec son téléphone.",
-            "La phrase de ce paragraphe est difficile, alors Philippe demande l’aide du pharmacien.",
-            "Christophe écrit une très belle phrase en grec sur la photo de l’alphabet.",
-            "Séraphin chante la phrase préférée de Stéphane et joue du saxophone devant le phare.",
-            "Une phrase du pharaon est gravée sur le trophée que Joséphine photographie au musée.",
-            "L’orphelin Raphaël relit la phrase au phare et téléphone à Stéphanie pour la corriger."
+            "Sophie relit la phrase avec Philippe quand Delphine la recopie au bas de la photo.",
+            "Joseph souligne le verbe de la phrase que Daphné présente dans la classe de Stéphane.",
+            "La phrase commence par le mot phare et Ophélie montre ce qu’il désigne en photo.",
+            "Raphaël lit une phrase au microphone pour annoncer à Joséphine et au public le départ.",
+            "Le photographe et Théophile choisissent la phrase qui explique où le groupe observe le dauphin.",
+            "Stéphanie change un mot de la phrase que Christophe lui a envoyée sur son téléphone.",
+            "Sophie copie la phrase de Philippe dans le cahier où Ophélie a collé une photo.",
+            "Delphine écrit une phrase sur le saxophone après avoir écouté Christophe jouer dans la salle.",
+            "La photo de Stéphane aide Daphné à retrouver la phrase qu’elle a lue.",
+            "Joséphine montre à Sophie où faire une pause en lisant la phrase de Raphaëlle."
           ]
         }
       ]
@@ -1704,48 +1658,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Quand Joseph téléphone, Ophélie répond.",
-            "Quand Christophe chante, Daphné applaudit.",
-            "Quand Théophile arrive, Séraphin photographie tout.",
-            "Joséphine sourit quand Stéphane téléphone.",
-            "Quand Raphaëlle lit, Delphine écoute.",
-            "Le photographe sourit quand Joseph arrive.",
-            "Quand le pharmacien ferme, Ophélie téléphone.",
-            "Stéphanie joue du saxophone quand Théophile écoute.",
-            "Daphné prend une photo quand Raphaël chante.",
-            "Quand le dauphin saute, Christophe photographie."
+            "Sophie sourit quand Philippe arrive.",
+            "Joseph écoute quand Daphné parle.",
+            "Quand la photo arrive, Stéphane regarde.",
+            "Raphaël se lève quand Sophie appelle.",
+            "Ophélie sort quand le téléphone sonne.",
+            "Delphine rit quand Christophe danse.",
+            "Quand Joséphine joue, Théophile écoute.",
+            "Le phare brille quand Sophie veille.",
+            "Quand Stéphanie arrive, Philippe ouvre.",
+            "Daphné écrit quand Joseph parle."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Quand Joseph prend une photo, Ophélie sourit devant le phare.",
-            "Quand Daphné téléphone à Séraphin, il écoute la symphonie.",
-            "Christophe lit un paragraphe quand Théophile joue du saxophone.",
-            "Quand le photographe arrive, Joséphine range le microphone.",
-            "Raphaëlle écrit une phrase quand Stéphane téléphone au pharmacien.",
-            "Quand Delphine dessine un dauphin, Philippe prend une photo.",
-            "Stéphanie apprend l’alphabet grec quand Joseph téléphone à Ophélie.",
-            "Quand l’éléphant boit près du phare, Séraphin le photographie.",
-            "Quand la pharmacie ferme, Daphné téléphone au photographe.",
-            "Quand Théophile écoute une symphonie, Raphaël joue du xylophone."
+            "Sophie attend la photo quand Philippe rejoint le groupe sur le quai.",
+            "Quand Joseph rentre, Daphné lui montre la photo sur la table.",
+            "Quand Stéphane arrive au phare, Delphine lui indique les marches du bas.",
+            "Raphaël sourit quand Théophile lui montre la photo de leur père.",
+            "Quand Ophélie retrouve le téléphone, Sophie écrit un mot à son frère.",
+            "Delphine prépare l’instrument quand Christophe teste le son du microphone.",
+            "Quand Stéphanie termine sa phrase, Joséphine répond à la question suivante.",
+            "Sophie sort son téléphone quand le dauphin passe devant le bateau.",
+            "Quand Philippe ouvre la pharmacie, Ophélie entre avec son ordonnance.",
+            "Daphné coupe la musique quand le photographe demande de regarder l’objectif."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Philippe voyage, il emporte son appareil photo pour photographier chaque phare breton.",
-            "Quand Joseph arrive au phare, Ophélie prend une photo et téléphone à Christophe.",
-            "Quand le pharmacien lit un paragraphe, Daphné écrit la phrase et photographie le tableau.",
-            "Quand Séraphin joue du saxophone, Théophile chante et Stéphanie prend une jolie photo.",
-            "Quand Raphaëlle apprend l’alphabet, Delphine lui téléphone et lui envoie une belle photo.",
-            "Quand le dauphin saute près de la falaise, Joséphine photographie le phare avec Stéphane.",
-            "Quand Christophe dessine un éléphant, le photographe lui offre un trophée et un autographe.",
-            "Quand Daphné lit une phrase de philosophie, Joseph écoute et téléphone au pharmacien.",
-            "Quand Ophélie ouvre la pharmacie, Raphaël lui apporte un microphone et une photocopie.",
-            "Quand Théophile voit le phoque, il le photographie et téléphone vite à Séraphin."
+            "Quand Philippe retrouve la photo du phare, Sophie peut situer le village sur la carte.",
+            "Joseph attend devant la pharmacie quand Daphné téléphone pour dire que son rendez-vous est terminé.",
+            "Quand Stéphane lit la phrase, Delphine relève le mot que Philippe a mis en couleur.",
+            "Raphaël regarde la photo quand Ophélie lui montre le phoque caché derrière les rochers.",
+            "Quand le microphone grésille, Christophe téléphone à Delphine pour lui demander de vérifier le câble.",
+            "Quand Joséphine retourne au phare, Stéphanie photographie la vue depuis les marches devant le port.",
+            "Quand Sophie relit sa phrase, Théophile montre à Raphaël les mots à prononcer plus lentement.",
+            "Daphné apporte un câble quand Philippe veut enregistrer son saxophone avec le microphone.",
+            "Quand Christophe aperçoit le dauphin, Ophélie téléphone à Stéphane pour lui montrer où se placer.",
+            "Joséphine apporte la photo quand Philippe veut montrer comment l’éléphant boit à sa sœur Sophie."
           ]
         }
       ]
@@ -1757,48 +1711,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Joseph cherche son téléphone dans le coffre.",
-            "Ophélie prête son téléphone à Christophe.",
-            "Daphné prend le téléphone du photographe.",
-            "Théophile répare un vieux téléphone.",
-            "Séraphin range son téléphone près du phare.",
-            "Le pharmacien répond au téléphone.",
-            "Stéphanie photographie le téléphone de Raphaëlle.",
-            "Delphine écrit une phrase au téléphone.",
-            "Joséphine oublie le téléphone de Stéphane.",
-            "Raphaël écoute un saxophone au téléphone."
+            "Sophie coupe le son du téléphone.",
+            "Joseph allume son téléphone avant midi.",
+            "Daphné range le téléphone au sec.",
+            "Stéphane éteint son téléphone en cours.",
+            "Raphaël nettoie l’écran du téléphone.",
+            "Ophélie prête son téléphone au guide.",
+            "Delphine pose le téléphone sur la table.",
+            "Christophe lit sur son téléphone.",
+            "Le téléphone de Joséphine est chargé.",
+            "Théophile entend son téléphone dans l’entrée."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Philippe pose le téléphone et une photo de Stéphanie sur le buffet.",
-            "Joseph prend une photo avec le téléphone de Théophile.",
-            "Ophélie écoute une symphonie sur son téléphone dans la pharmacie.",
-            "Le photographe pose le téléphone près du microphone de Daphné.",
-            "Christophe lit un paragraphe sur son téléphone à Séraphin.",
-            "Stéphanie oublie le téléphone dans le coffre de Joséphine.",
-            "Raphaëlle répond au téléphone et note une phrase sur la photo.",
-            "Le pharmacien répare le téléphone de Delphine et de Stéphane.",
-            "Un dauphin apparaît sur l’écran du téléphone de Raphaël.",
-            "L’orphelin téléphone à Philippe depuis le phare de Théophile."
+            "Sophie montre sur son téléphone la photo du phare à son frère.",
+            "Joseph baisse le son du téléphone pendant que Daphné lit sa phrase.",
+            "Stéphane retrouve le téléphone sous la photo que Delphine vient de déplacer.",
+            "Raphaël pose le téléphone près du microphone avant que Sophie appelle.",
+            "Ophélie prend le téléphone pour montrer l’horaire de la pharmacie.",
+            "Delphine note sur son téléphone une phrase que Christophe vient de dire.",
+            "Joséphine éteint le téléphone pendant que Stéphanie joue du saxophone.",
+            "Sophie règle le téléphone du photographe pour envoyer les photos au groupe.",
+            "Daphné rassemble le téléphone et les photos pour le retour de Théophile.",
+            "Christophe regarde au téléphone la photo du dauphin que Joseph a prise."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Joseph oublie son téléphone, Ophélie lui envoie une photo et une phrase.",
-            "Christophe écoute une symphonie sur son téléphone pendant que Daphné photographie le phare.",
-            "Le photographe pose son téléphone sur le trophée de Théophile et prend une photo.",
-            "Séraphin lit un paragraphe sur son téléphone, puis il appelle Stéphanie à la pharmacie.",
-            "Raphaëlle perd son téléphone près de la falaise, alors Delphine photographie le dauphin.",
-            "Le pharmacien répond au téléphone, note la phrase du client et téléphone à Joséphine.",
-            "Stéphane apprend l’alphabet grec avec son téléphone pendant que Philippe joue du saxophone.",
-            "Dans la pharmacie de Théophile, un vieux téléphone sonne près d’une photo ancienne.",
-            "L’orphelin utilise le téléphone de Christophe pour lire la phrase écrite sur le phare.",
-            "Le microphone grésille, donc Daphné téléphone au pharmacien Raphaël pour parler du saxophone."
+            "Sophie demande à Joseph de régler le téléphone avant qu’Ophélie montre la photo au groupe.",
+            "Daphné met son téléphone à charger pour prendre une photo du phare avec Philippe.",
+            "Stéphane sort le téléphone de son sac pendant que Delphine cherche la photo du spectacle.",
+            "Raphaël allume son téléphone pour indiquer à Sophie le chemin qui passe devant la pharmacie.",
+            "Ophélie coupe le son du téléphone pour écouter la phrase lue par Christophe en classe.",
+            "Delphine utilise son téléphone pour envoyer la photo de l’éléphant à Stéphanie depuis le train.",
+            "Le photographe confie son téléphone à Théophile pour filmer Sophie pendant le concert de saxophone.",
+            "Joséphine montre sur le téléphone la photo du phoque que Philippe veut dessiner au tableau.",
+            "Christophe prend le téléphone pour appeler la pharmacie quand Raphaël retrouve la boîte du produit.",
+            "Philippe prête son téléphone à Daphné qui veut photographier le phare du quai."
           ]
         }
       ]
