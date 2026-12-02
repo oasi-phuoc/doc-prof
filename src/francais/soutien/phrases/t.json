@@ -385,10 +385,16 @@
             "Tina trouve une allumette sur la table.",
             "Théo craque une allumette tout doucement.",
             "Tatiana éteint l’allumette très vite.",
-            "Tess range les allumettes dans un tiroir.",
             "Tristan tend une allumette à Tina.",
             "Antoine jette l’allumette dans le feu.",
             "Thomas allume la bougie avec une allumette."
+          ]
+        },
+        {
+          "level": "a1",
+          "number": "plur",
+          "sentences": [
+            "Tess range les allumettes dans un tiroir."
           ]
         },
         {
@@ -400,11 +406,17 @@
             "Tatiana tient une allumette au-dessus de la bougie du gâteau.",
             "Théo trouve une allumette sur la table de la cuisine.",
             "Tom craque une allumette pour allumer toutes les bougies du gâteau.",
-            "Tina trouve une boîte d’allumettes dans le tiroir de la cuisine.",
             "Théo tient une allumette entre ses doigts et attend un peu.",
             "Colette éteint l’allumette avant qu’elle brûle ses doigts.",
-            "Tess range toutes les allumettes hors de portée des petits enfants.",
             "Tristan craque l’allumette tout près du poêle pour allumer le bois."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Tina trouve une boîte d’allumettes dans le tiroir de la cuisine.",
+            "Tess range toutes les allumettes hors de portée des petits enfants."
           ]
         },
         {
@@ -415,12 +427,18 @@
             "Quand Tristan frotte l’allumette, Tina attend, Tom éteint la lumière et Théo chante.",
             "Tina frotte une allumette pour allumer la bougie parce que le briquet est tombé.",
             "Quand Patrick craque une allumette, la flamme tremble un peu et s’éteint très vite.",
-            "Betty trouve une boîte d’allumettes au fond du tiroir et la tend à Théo.",
             "Gaëtan tient une allumette entre ses doigts, puis il allume tout doucement la bougie.",
             "Tatiana éteint l’allumette avant qu’elle touche ses doigts, car elle brûle très vite.",
-            "Tess range toutes les allumettes en haut de l’armoire, tout près du plafond.",
             "Tristan craque l’allumette tout près du poêle et attend que le bois s’enflamme.",
             "Antoine jette l’allumette dans la cheminée et regarde le feu monter tout doucement."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "plur",
+          "sentences": [
+            "Betty trouve une boîte d’allumettes au fond du tiroir et la tend à Théo.",
+            "Tess range toutes les allumettes en haut de l’armoire, tout près du plafond."
           ]
         }
       ]
@@ -614,9 +632,15 @@
             "Tristan prépare un artichaut très tendre avec une sauce tiède.",
             "Antoine cuit l’artichaut pendant trente minutes dans de l’eau.",
             "Thomas trouve que l’artichaut est trop long à éplucher.",
-            "Nathan coupe tous les artichauts et en garde trois pour demain.",
             "Mathilde mange un artichaut tout seul en regardant la télé.",
             "Victor trempe chaque feuille de l’artichaut dans une sauce citron."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Nathan coupe tous les artichauts et en garde trois pour demain."
           ]
         },
         {
@@ -628,11 +652,17 @@
             "Quand Tristan prépare un artichaut, il coupe la tige et retire toutes les feuilles dures.",
             "Antoine cuit l’artichaut pendant trente minutes, puis il attend qu’il soit tout tiède.",
             "Thomas trouve que l’artichaut est très bon, mais il tarde toujours à tout éplucher.",
-            "Nathan coupe tous les artichauts et les trempe dans l’eau tout de suite.",
             "Mathilde mange un artichaut tout seul en regardant la télé, tranquillement installée sur son fauteuil.",
             "Victor trempe chaque feuille de l’artichaut dans une sauce tiède et termine tout.",
             "Étienne goûte un artichaut tout chaud, puis il trouve que la sauce est trop acide.",
             "Natalie sert un artichaut tout frais à ses invités et attend leur avis avec attention."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "plur",
+          "sentences": [
+            "Nathan coupe tous les artichauts et les trempe dans l’eau tout de suite."
           ]
         }
       ]
@@ -2440,54 +2470,54 @@
       ]
     },
     {
-      "word": "tour eiffel",
+      "word": "tour Eiffel",
       "variants": [
         {
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Mathieu admire la tour Eiffel.",
-            "Tanguy photographie la tour Eiffel.",
-            "Timothée trouve la tour Eiffel très haute.",
-            "Tiago monte à la tour Eiffel.",
-            "Christian visite la tour Eiffel tout seul.",
-            "Patrick dessine la tour Eiffel très tôt.",
-            "Victor attend devant la tour Eiffel.",
-            "Gaëtan grimpe sur la tour Eiffel.",
-            "Étienne regarde la tour Eiffel tout près.",
-            "Nathalie visite la tour Eiffel tôt."
+            "Tania dessine la tour Eiffel.",
+            "Théo photographie la tour Eiffel.",
+            "Tess regarde la tour Eiffel.",
+            "Antoine montre la tour Eiffel.",
+            "Mathieu visite la tour Eiffel.",
+            "Tom situe la tour Eiffel.",
+            "Tatiana filme la tour Eiffel.",
+            "Tina découpe la tour Eiffel.",
+            "Victor atteint la tour Eiffel.",
+            "Tess colorie la tour Eiffel."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Mathieu admire la tour Eiffel tout en mangeant un sandwich.",
-            "Tanguy photographie la tour Eiffel tous les soirs depuis sa terrasse.",
-            "Timothée trouve que la tour Eiffel est très haute et très belle.",
-            "Tiago monte à la tour Eiffel avec trois amis tout excités.",
-            "Christian visite la tour Eiffel tout seul avant de prendre le train.",
-            "Patrick dessine la tour Eiffel très tôt le matin sur son carnet.",
-            "Victor attend devant la tour Eiffel pendant trente minutes sous la pluie.",
-            "Gaëtan grimpe sur la tour Eiffel tout en tenant sa petite sœur.",
-            "Étienne regarde la tour Eiffel briller tout près du pont.",
-            "Nathalie visite la tour Eiffel tôt pour éviter toute la foule."
+            "Tania achète un ticket pour visiter la tour Eiffel demain.",
+            "Théo attend son frère devant la tour Eiffel après la visite.",
+            "Tess place la tour Eiffel au centre de son petit dessin.",
+            "Antoine filme la tour Eiffel pendant que Tania tient le sac.",
+            "Mathieu montre la tour Eiffel à son petit frère sur la carte.",
+            "Tom dessine la tour Eiffel pour illustrer son texte de voyage.",
+            "Tatiana note le trajet jusqu’à la tour Eiffel dans son carnet.",
+            "Tina choisit une carte de la tour Eiffel pour son petit frère.",
+            "Victor regarde la tour Eiffel en attendant son tour derrière le portail.",
+            "Tess apporte un petit dessin de la tour Eiffel à Théo."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Mathieu monte à la tour Eiffel, il traverse toute la ville du regard.",
-            "Tanguy photographie la tour Eiffel tous les soirs depuis sa terrasse et trouve un angle.",
-            "Timothée trouve que la tour Eiffel est très haute, mais il tient à monter.",
-            "Tiago monte à la tour Eiffel avec trois amis tout excités et prend une photo.",
-            "Christian visite la tour Eiffel tout seul, puis il prend le train pour Tours.",
-            "Patrick dessine la tour Eiffel très tôt le matin et trouve que le trait tremble.",
-            "Victor attend devant la tour Eiffel pendant trente minutes, mais ses amis arrivent très tard.",
-            "Gaëtan grimpe sur la tour Eiffel tout en tenant sa petite sœur par la main.",
-            "Étienne regarde la tour Eiffel briller tout près du pont et attend le feu.",
-            "Nathalie visite la tour Eiffel tôt le matin pour éviter toute la foule."
+            "Tania achète un ticket pour la tour Eiffel avant de retrouver Théo sur le trottoir.",
+            "Théo montre la tour Eiffel à Tess et attend la fin de la photo.",
+            "Tess dessine la tour Eiffel pour raconter sa visite à sa tante demain matin.",
+            "Antoine attend près de la tour Eiffel car Tania prend des photos depuis le trottoir.",
+            "Mathieu montre la tour Eiffel à son frère qui tient les tickets de la visite.",
+            "Tom regarde le plan pour retrouver la tour Eiffel après un trajet en métro.",
+            "Tatiana note le trajet vers la tour Eiffel en attendant la réponse de sa tante.",
+            "Tina attend devant la tour Eiffel puis tient son ticket prêt pour le contrôle.",
+            "Victor choisit une photo de la tour Eiffel pour l’ajouter à son carnet de voyage.",
+            "Tess vérifie le titre de son dessin avant de présenter la tour Eiffel."
           ]
         }
       ]
@@ -2546,7 +2576,7 @@
       ]
     },
     {
-      "word": "agent d'entretien",
+      "word": "agent d’entretien",
       "variants": [
         {
           "level": "a1",

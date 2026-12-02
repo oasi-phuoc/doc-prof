@@ -210,7 +210,7 @@ export const SOUTIEN_THEMES: readonly SoutienThemeDef[] = [
     letters: [
       complex('ch', '/ʃ/', ['ch'], 'ch', 'CH', 'ch'),
       complex('ph', '/f/', ['ph'], 'ph', 'PH', 'ph'),
-      complex('ou', '/u/', ['ou'], 'ou', 'OU', 'ou'),
+      complex('ou', '/u/', ['ou', 'oû', 'où'], 'ou', 'OU', 'ou'),
       complex('oi', '/wa/', ['oi'], 'oi', 'OI', 'oi'),
       complex('an', '/ɑ̃/', ['an', 'en', 'am', 'em'], 'an-en', 'AN', 'an'),
       complex('in', '/ɛ̃/', ['in', 'ain', 'ein', 'im'], 'in-ain', 'IN', 'in'),

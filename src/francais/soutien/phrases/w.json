@@ -212,12 +212,12 @@
       ]
     },
     {
-      "word": "cow boy",
+      "word": "cow-boy",
       "variants": [
         {
           "level": "a1",
           "sentences": [
-            "Walter déguise William en cow boy.",
+            "Walter déguise William en cow-boy.",
             "Walter joue le cow-boy au cinéma.",
             "Wendy regarde un cow-boy dans un western.",
             "William porte un chapeau de cow-boy.",
@@ -233,7 +233,7 @@
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Wendy porte un chapeau de cow boy avec William et Walter.",
+            "Wendy porte un chapeau de cow-boy avec William et Walter.",
             "Walter regarde un western avec un cow-boy et William.",
             "Wendy se déguise en cow-boy pour le week-end de Willy.",
             "Wanda trouve un costume de cow-boy sur le web pour Wesley.",
@@ -249,7 +249,7 @@
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "William regarde un western avec un cow boy, mais Wendy et Walter préfèrent le walkman.",
+            "William regarde un western avec un cow-boy, mais Wendy et Walter préfèrent le walkman.",
             "Quand Walter porte son costume de cow-boy, Wendy rit et William prend une photo.",
             "Pendant le week-end, Wanda regarde un western avec Willy, où un cow-boy traverse Washington.",
             "Edwige commande un costume de cow-boy sur le web pour Wesley et Marwan.",
@@ -1055,13 +1055,13 @@
       ]
     },
     {
-      "word": "walkie talkie",
+      "word": "walkie-talkie",
       "variants": [
         {
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Walter prend le walkie talkie ce week-end.",
+            "Walter prend le walkie-talkie ce week-end.",
             "Walter prend le walkie-talkie de William.",
             "Wendy teste un walkie-talkie ce week-end.",
             "Willy achète un walkie-talkie pour Wesley.",
@@ -1077,7 +1077,7 @@
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Wendy utilise le walkie talkie avec William et Walter ce week-end.",
+            "Wendy utilise le walkie-talkie avec William et Walter ce week-end.",
             "Walter teste le walkie-talkie de William pendant le week-end.",
             "Wendy achète un walkie-talkie sur le web pour Wanda.",
             "Willy utilise le walkie-talkie dans le wagon avec Wesley.",
@@ -1093,7 +1093,7 @@
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "William perd le walkie talkie, mais Wendy et Walter préfèrent la webcam ce week-end.",
+            "William perd le walkie-talkie, mais Wendy et Walter préfèrent la webcam ce week-end.",
             "Quand Wendy parle au walkie-talkie, Walter répond et William vérifie le wifi du wagon.",
             "Pendant le week-end, Wanda teste un walkie-talkie avec Willy, Wesley et Edwige ici.",
             "Si le walkie-talkie de Walter grésille, William appelle Wendy et Wanda dans le tramway.",
@@ -1476,13 +1476,13 @@
       ]
     },
     {
-      "word": "water polo",
+      "word": "water-polo",
       "variants": [
         {
           "level": "a1",
           "sentences": [
-            "Walter joue au water polo ce week-end.",
             "Walter joue au water-polo ce week-end.",
+            "Walter reprend le water-polo samedi.",
             "Wendy regarde le water-polo avec William.",
             "Willy apprend le water-polo à Washington.",
             "Wanda filme un match de water-polo.",
@@ -1496,7 +1496,7 @@
         {
           "level": "a2",
           "sentences": [
-            "Wendy joue au water polo avec William et Walter ce week-end.",
+            "Wendy joue au water-polo avec William et Walter ce week-end.",
             "Walter et Wendy jouent au water-polo pendant le week-end.",
             "William regarde un match de water-polo avec Wanda sur le web.",
             "Willy mange un sandwich avant le water-polo avec Wesley.",
@@ -1512,7 +1512,7 @@
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "William gagne au water polo, mais Wendy et Walter préfèrent le wakeboard ce week-end.",
+            "William gagne au water-polo, mais Wendy et Walter préfèrent le wakeboard ce week-end.",
             "Quand Walter joue au water-polo, Wendy filme avec sa webcam et William applaudit.",
             "Pendant le week-end, Wanda regarde le water-polo avec Willy, Wesley et Edwige ici.",
             "Marwan cherche un match de water-polo sur le web, puis Howard lui prête son wifi.",

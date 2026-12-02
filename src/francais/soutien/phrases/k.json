@@ -137,13 +137,19 @@
             "Karim achète un cookie pour Kim et un kiwi pour Kévin.",
             "Karine achète un cookie et un milkshake pour le week-end.",
             "Katia cuit un cookie géant dans la cuisine de Kamel.",
-            "Kevin prépare des cookies pour Karim et Kim ce week-end.",
             "Kassim prépare un cookie géant pour l’anniversaire de Karima.",
             "Kenny mange un cookie avec un milkshake au kiosque du parc.",
             "Kofi trempe un cookie dans son lait après le karaté.",
             "Kathy glisse un cookie dans le sac de Klaus à la kermesse.",
             "Kurt trouve un cookie au fond de son anorak.",
             "Keira vend chaque cookie à un franc pendant le week-end."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Kevin prépare des cookies pour Karim et Kim ce week-end."
           ]
         },
         {
@@ -640,7 +646,7 @@
       ]
     },
     {
-      "word": "karate",
+      "word": "karaté",
       "variants": [
         {
           "level": "a1",
@@ -696,7 +702,7 @@
         {
           "level": "a1",
           "sentences": [
-            "Karim joue au basketball avec Kevin."
+            "Karim invite Kevin au basketball."
           ]
         },
         {
@@ -953,7 +959,7 @@
       ]
     },
     {
-      "word": "kepi",
+      "word": "képi",
       "variants": [
         {
           "level": "a1",
@@ -1059,7 +1065,7 @@
       ]
     },
     {
-      "word": "kerosene",
+      "word": "kérosène",
       "variants": [
         {
           "level": "a1",
@@ -1273,7 +1279,7 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Karim et Dominique ont un kimono blanc.",
+            "Karim prête son kimono à Dominique.",
             "Kim porte un kimono blanc.",
             "Kenza lave son kimono blanc.",
             "Le kimono de Kofi est noir.",
@@ -1360,7 +1366,6 @@
           "sentences": [
             "Kévin pèse un kiwi sur la balance, mais Kim et Karim préfèrent manger un kaki.",
             "Quand Kévin pèle le kiwi, Karine goûte un morceau et Kader en veut un autre.",
-            "Kim achète un kilo de kiwis au kiosque parce que Karim adore les fruits frais.",
             "Quand Kenza coupe le kiwi, Kofi sort les assiettes et Karima prépare le yaourt.",
             "Kurt déteste le kiwi, mais Klaus en mange un chaque matin avant le karaté.",
             "Kilian vend un kiwi à deux francs au kiosque, mais Kassim le trouve cher.",
@@ -1368,6 +1373,13 @@
             "Kamal cherche un kiwi dans la cuisine, mais Kiara et Kosta l’ont déjà mangé.",
             "Kirsten prépare un milkshake au kiwi, mais Kasper préfère celui à la banane.",
             "Kenny et Karl cultivent un kiwi dans le jardin, mais Kahina le trouve fragile."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "plur",
+          "sentences": [
+            "Kim achète un kilo de kiwis au kiosque parce que Karim adore les fruits frais."
           ]
         }
       ]
@@ -1398,7 +1410,7 @@
             "Kader appuie sur le klaxon quand la voiture arrive au parking.",
             "Karim appuie sur le klaxon pour saluer Kim et Kévin.",
             "Le klaxon de Kamel sonne devant le kiosque de Kévin.",
-            "Kevin klaxonne devant le kiosque pour dire bonjour à Kim.",
+            "Kevin entend le klaxon de Kim près du kiosque.",
             "Kathy appuie sur le klaxon devant la maison de Kyle.",
             "Le klaxon de Karl retentit dans le parking du kiosque.",
             "Kayla recule en entendant le klaxon d’un kart.",

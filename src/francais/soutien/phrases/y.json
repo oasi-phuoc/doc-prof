@@ -2996,7 +2996,7 @@
             "Le soir, Sylvie roule sur un tricycle avec Yvette et Sylvain.",
             "Le soir, Sylvestre roule à bicyclette avec Sylvie et Yvette.",
             "Hier, Yvonne roule sur un tricycle avec Sylvie au lycée.",
-            "Yvonne et Cyril roulent sur le chemin du lycée."
+            "Yvonne roule vers le lycée avec son ami Cyril."
           ]
         },
         {
@@ -3097,9 +3097,9 @@
             "Lydie et Yvonne regardent l’hydravion garé au gymnase.",
             "Lydie nettoie l’hydravion garé pendant que Cyril et Yves parlent.",
             "Sylvie regarde le kayak garé de Sylvestre avant d’aller au gymnase.",
-            "Avec Sylvain, Sylvestre photographie la moto garée au lycée.",
-            "Yvette trouve la moto garée avec Yvonne au gymnase.",
-            "Le soir, Sylvestre répare la moto garée avec Sylvain et Mylène.",
+            "Avec Sylvain, Sylvestre photographie le scooter garé au lycée.",
+            "Yvette trouve le scooter garé avec Yvonne au gymnase.",
+            "Le soir, Sylvestre répare le scooter garé avec Sylvain et Mylène.",
             "Sylvain photographie le vélo garé de Mylène avant d’aller au gymnase.",
             "Pour Sylvie, Mylène cherche le tricycle garé avant la gymnastique.",
             "Sylvie répare le vélo garé d’Yvette avant d’aller au gymnase."
@@ -3111,11 +3111,11 @@
           "sentences": [
             "Avec Sylvie et Lydie, Yves regarde l’hydravion garé au lycée, puis Sylvain appelle.",
             "Sylvestre nettoie le kayak garé avec Mylène au gymnase, pendant que Yves et Cyril discutent.",
-            "Sylvie trouve la moto garée au gymnase, puis Mylène et Yvette appellent Lydie.",
-            "Avec Sylvie et Sylvain, Lydie photographie la moto garée au lycée, puis Sylvestre appelle.",
+            "Sylvie trouve le scooter garé au gymnase, puis Mylène et Yvette appellent Lydie.",
+            "Avec Sylvie et Sylvain, Lydie photographie le scooter garé au lycée, puis Sylvestre appelle.",
             "Avec Lydie et Mylène, Cyril surveille l’hydravion garé au lycée, puis Yves appelle.",
             "Lydie surveille le kayak garé avec Sylvestre au lycée, pendant que Sylvie et Sylvain discutent.",
-            "Lydie photographie la moto garée au lycée, puis Sylvie et Sylvain appellent Sylvestre.",
+            "Lydie photographie le scooter garé au lycée, puis Sylvie et Sylvain appellent Sylvestre.",
             "Avec Sylvain et Yves, Yvette trouve le kayak garé dans le parc, puis Cyril appelle.",
             "Yves répare le kayak garé avec Yvonne au gymnase, pendant que Sylvie et Sylvain discutent.",
             "Lydie cherche le kayak garé avec Yves au lycée, pendant que Sylvestre et Sylvie discutent."
@@ -3556,7 +3556,7 @@
           "sentences": [
             "Yves range son stylo dans le pyjama.",
             "Yvette range un cylindre avec Yvonne.",
-            "Sylvie et Yvonne rangent la dynamo.",
+            "Sylvie range la dynamo chez Yvonne.",
             "Yves range un tricycle au lycée.",
             "Sylvestre range sa bicyclette avec Sylvie.",
             "Yves range un cylindre dans le gymnase.",

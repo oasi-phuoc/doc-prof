@@ -46,6 +46,8 @@ const COMPLEX: ReadonlyArray<{ g: string; tone: AlphaTone }> = [
   { g: 'œu', tone: 'eu' },
   { g: 'oeu', tone: 'eu' },
   { g: 'ou', tone: 'ou' },
+  { g: 'oû', tone: 'ou' },
+  { g: 'où', tone: 'ou' },
   { g: 'oi', tone: 'oi' },
   { g: 'ai', tone: 'ai' },
   { g: 'ei', tone: 'ai' },
@@ -65,6 +67,8 @@ function isVowelChar(ch: string): boolean {
 
 /** Nasale seulement en fin de mot ou devant une consonne (pas devant voyelle / double m|n). */
 function nasalAllowed(word: string, start: number, len: number): boolean {
+  // « gymnase » et « hymne » se lisent avec un Y oral.
+  if (startsWithInsensitive(word, start, 'ymn')) return false
   const after = word.slice(start + len)
   if (!after) return true
   const next = after[0]!

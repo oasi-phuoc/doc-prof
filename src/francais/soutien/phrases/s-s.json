@@ -78,7 +78,6 @@
           "number": "sing",
           "sentences": [
             "Simon sert une asperge sautée à Sophie et à Sacha samedi.",
-            "Simon sert des asperges avec une sauce pour Sandra.",
             "Sam cuit une asperge dans la casserole sans sel ni sucre.",
             "Sonia sert une asperge avec une sauce simple sur la table.",
             "Salim cherche une asperge fraîche au stand du samedi.",
@@ -87,6 +86,13 @@
             "Sylvie sent l’odeur d’une asperge sur la plaque chaude.",
             "Sébastien range une asperge restante sous la salade.",
             "Serge sépare chaque asperge et sert la soupe aux invités."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Simon sert des asperges avec une sauce pour Sandra."
           ]
         },
         {
@@ -518,7 +524,7 @@
           "number": "sing",
           "sentences": [
             "Quand il fait chaud, Simon choisit une boisson fraîche sans sucre et sans alcool.",
-            "Quand Sacha sert la boisson, Sam sourit et Sonia lui dit « Sympa ».",
+            "Sam sert la boisson au sirop puis Sonia sort les verres de sa salle.",
             "Sophie choisit une boisson sans sucre parce que sa sœur Suzanne surveille son poids.",
             "Quand Sam verse une boisson, Sonia sort les verres et Salim passe les serviettes.",
             "Suzanne choisit une boisson sans sucre parce que sa sœur suit un régime strict.",
@@ -532,7 +538,7 @@
       ]
     },
     {
-      "word": "boucles d'oreilles",
+      "word": "boucles d’oreilles",
       "variants": [
         {
           "level": "a1",
@@ -1036,11 +1042,17 @@
             "Sonia pose une cerise sur le dessus du gâteau de Salim.",
             "Salim cueille une cerise sans sa casquette sous le soleil.",
             "Suzanne sert une glace avec une cerise sur le sommet.",
-            "Samira range les cerises sur l’étagère dans son salon.",
             "Sacha sème un noyau de cerise sur son terrain samedi.",
             "Solène goûte une cerise sauvage sur le sentier de la station.",
             "Sébastien sort la cerise du frigo pour la servir à ses invités.",
             "Stella choisit une cerise bien mûre au stand du supermarché."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Samira range les cerises sur l’étagère dans son salon."
           ]
         },
         {
@@ -1302,10 +1314,16 @@
             "Salim passe le classeur à Suzanne avant la fin du cours.",
             "Samira achète un classeur solide au supermarché de Sierre.",
             "Sacha sort son classeur du sac pour noter la leçon.",
-            "Solène range six classeurs sur l’étagère de la salle.",
             "Sébastien oublie son classeur sur le sol de la salle.",
             "Stella étiquette son classeur avec un stylo rouge sans se tromper.",
             "Serge classe ses notes dans un classeur selon la matière."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Solène range six classeurs sur l’étagère de la salle."
           ]
         },
         {
@@ -1546,7 +1564,7 @@
           "number": "sing",
           "sentences": [
             "Sam est astronaute à Sion.",
-            "Sam joue au basketball samedi.",
+            "Sam joue au basketball dans la salle.",
             "Sam met ses baskets sales.",
             "Sam sort sa moto sous la pluie.",
             "Sonia salue Sam sur la station.",
@@ -1577,7 +1595,7 @@
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Sam sort de la station, il salue Sonia et suit le sentier sans stress.",
+            "Sam passe devant la station et demande à Sonia si elle suit le sentier.",
             "Salim sait que Sam sourit toujours quand sa sœur sert le dessert le samedi soir.",
             "Sam passe sa semaine sur son sofa, mais ce soir il sort avec ses amis.",
             "Suzanne explique à Sam que sa moto sera prête samedi, sans aucun supplément.",
@@ -2126,50 +2144,50 @@
       "variants": [
         {
           "level": "a1",
-          "number": "sing",
+          "number": "plur",
           "sentences": [
-            "Sophie perd ses boucles d’oreilles.",
-            "Sophie cherche ses boucles d’oreilles seule.",
-            "Sam sort des boucles d’oreilles.",
-            "Salim sèche ses boucles d’oreilles.",
-            "Sacha achète des boucles d’oreilles sympas.",
-            "Suzanne perd ses boucles d’oreilles hier.",
-            "Sabine range ses boucles d’oreilles.",
-            "Stéphane trouve des boucles d’oreilles sales.",
-            "Soraya lave ses boucles d’oreilles.",
-            "Serge cache les boucles d’oreilles sales."
+            "Samira suspend ses boucles d’oreilles.",
+            "Sonia sort ses boucles d’oreilles.",
+            "Sofia serre ses boucles d’oreilles.",
+            "Solène essuie ses boucles d’oreilles.",
+            "Sarah nettoie ses boucles d’oreilles.",
+            "Salim retrouve ses boucles d’oreilles.",
+            "Samira classe ses boucles d’oreilles.",
+            "Sonia porte ses boucles d’oreilles.",
+            "Sofia passe ses boucles d’oreilles.",
+            "Sonia essaie ses boucles d’oreilles."
           ]
         },
         {
           "level": "a2",
-          "number": "sing",
+          "number": "plur",
           "sentences": [
-            "Simon cherche les boucles d’oreilles de Sophie sur la chaise.",
-            "Suzanne offre des boucles d’oreilles à Sophie samedi soir.",
-            "Sam offre des boucles d’oreilles en argent à sa sœur samedi.",
-            "Sonia cherche ses boucles d’oreilles sous le canapé du salon.",
-            "Salim achète des boucles d’oreilles sympas au supermarché pour Suzanne.",
-            "Samira range ses boucles d’oreilles dans une boîte sur son bureau.",
-            "Sacha trouve ses boucles d’oreilles sous le siège de l’autobus.",
-            "Solène essaie des boucles d’oreilles sophistiquées chez la bijoutière.",
-            "Sébastien emballe des boucles d’oreilles pour la fête de sa sœur.",
-            "Stella porte ses boucles d’oreilles préférées pendant la soirée."
+            "Samira cherche ses boucles d’oreilles sous le siège de sa voiture.",
+            "Sonia pose ses boucles d’oreilles dans une assiette après la fête.",
+            "Sofia garde les boucles d’oreilles de sa sœur dans son sac.",
+            "Solène remet ses boucles d’oreilles après avoir sorti son casque.",
+            "Sarah essuie les boucles d’oreilles avant de les ranger dans sa trousse.",
+            "Salim cherche ses boucles d’oreilles près du tapis de la salle.",
+            "Samira montre deux boucles d’oreilles à Sonia devant sa caisse.",
+            "Sonia choisit les boucles d’oreilles assorties à son sac de soirée.",
+            "Sofia remet ses boucles d’oreilles sur la tablette du salon.",
+            "Sarah offre des boucles d’oreilles à sa sœur après la sortie."
           ]
         },
         {
           "level": "b1",
-          "number": "sing",
+          "number": "plur",
           "sentences": [
-            "Samuel trouve les boucles d’oreilles de Sophie, mais Simon sait qu’elles sont sales.",
-            "Sophie range ses boucles d’oreilles sur son bureau parce que Suzanne les a oubliées.",
-            "Quand Sam offre des boucles d’oreilles à Sonia, elle sourit et le serre fort.",
-            "Salim cherche ses boucles d’oreilles sous le sofa, mais Suzanne les a rangées.",
-            "Samira porte ses boucles d’oreilles argentées pour la soirée de samedi chez ses cousins.",
-            "Sacha explique que ses boucles d’oreilles sont sensibles au sel et à la sueur.",
-            "Sabine passe samedi au supermarché pour acheter des boucles d’oreilles simples et sympas.",
-            "Stéphane emballe des boucles d’oreilles sophistiquées pour la fête de sa sœur Sandrine.",
-            "Soraya essaie six boucles d’oreilles avant de choisir celles qui sont assorties ce soir.",
-            "Serge sait que les boucles d’oreilles de sa sœur sont fragiles et précieuses."
+            "Samira retrouve ses boucles d’oreilles sous le tapis quand elle aide sa sœur à nettoyer.",
+            "Sonia utilise une petite trousse pour éviter de perdre ses boucles d’oreilles dans son sac.",
+            "Sofia nettoie ses boucles d’oreilles puis les laisse sécher sur une assiette près du salon.",
+            "Solène apporte ses boucles d’oreilles à Sarah car une attache commence à se casser.",
+            "Sarah choisit ses boucles d’oreilles avant de sortir au spectacle avec sa sœur Sonia.",
+            "Salim cherche ses boucles d’oreilles sous le siège avant que sa sœur rejoigne la salle.",
+            "Samira laisse ses boucles d’oreilles sur la table pour pouvoir les essayer après sa sortie.",
+            "Sonia compare ses boucles d’oreilles pour choisir celles qui vont avec sa veste de scène.",
+            "Sofia serre ses boucles d’oreilles pour éviter qu’elles se détachent pendant la danse avec Sarah.",
+            "Sarah montre ses boucles d’oreilles à sa sœur avant de les ranger sous son foulard."
           ]
         }
       ]

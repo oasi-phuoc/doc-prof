@@ -52,6 +52,10 @@ node tests/soutien/series-browser.mjs
 
 Le script vérifie la présence du mot cible, les doublons, la longueur et le compteur de la leçon. Le compteur et le surlignage distinguent le C prononcé /k/ du C prononcé /s/. Ils tiennent aussi compte du C muet dans des mots comme « blanc ». La banque `eu` est accessible dans la banque commune. Son phonème se vérifie à la lecture, car le catalogue actuel ne propose pas de leçon dédiée. [Critères des phrases](../../.claude/skills/soutien-phrases/SKILL.md)
 
+## Corrections transversales
+
+Les 41 banques passent le contrôle du format, des niveaux, du mot cible et des doublons. Les libellés ont été harmonisés et les variantes dont le nombre était incohérent ont été corrigées. Trois groupes de 30 doublons ont été remplacés par de nouvelles phrases pour « pâquerette », « boucles d’oreilles » et « tour Eiffel ». Le compteur reconnaît Y dans « gymnase » et « hymne » ainsi que /u/ dans « coûte » et « où ».
+
 ## Relecture à poursuivre
 
 - [ ] **Voyelles** — `y`.

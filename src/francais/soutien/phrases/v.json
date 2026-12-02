@@ -376,13 +376,13 @@
       ]
     },
     {
-      "word": "cerf volant",
+      "word": "cerf-volant",
       "variants": [
         {
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor lance un cerf volant.",
+            "Victor lance un cerf-volant vert.",
             "Victor fait voler un cerf-volant.",
             "Valérie achète un cerf-volant vert.",
             "Vincent vend le cerf-volant de Vanessa.",
@@ -398,7 +398,7 @@
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Vanessa vérifie le cerf volant de Victor et de Valentin vendredi.",
+            "Vanessa vérifie le cerf-volant de Victor et de Valentin vendredi.",
             "Victor fait voler un cerf-volant dans la vallée avec Valérie.",
             "Vanessa achète un cerf-volant vert pour Vincent vendredi.",
             "Valentin voit le cerf-volant de Viviane vers la ville.",
@@ -414,7 +414,7 @@
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Vincent lance un cerf volant avec Victor, mais Vanessa et Eva préfèrent le vélo.",
+            "Vincent lance un cerf-volant avec Victor, mais Vanessa et Eva préfèrent le vélo.",
             "Quand le vent arrive, Victor fait voler son cerf-volant devant Valérie et Vincent.",
             "Vanessa vérifie le vent, lève le cerf-volant vert et avertit vite Valentin et Viviane.",
             "Si le cerf-volant d’Yves vole vers la vallée, Olivier avertit Vladimir et Éva.",
@@ -984,7 +984,6 @@
           "number": "sing",
           "sentences": [
             "Vanessa cuit la crevette de Victor avec Valentin vendredi.",
-            "Valérie sert des crevettes avec du riz à Victor vendredi.",
             "Victor mange une crevette avec Valérie avant vingt heures.",
             "Vanessa cuit la crevette avec du vin pour Vincent.",
             "Valentin achète une crevette au marché de Valence vendredi.",
@@ -996,12 +995,17 @@
           ]
         },
         {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Valérie sert des crevettes avec du riz à Victor vendredi."
+          ]
+        },
+        {
           "level": "b1",
           "number": "sing",
           "sentences": [
             "Vincent vend une crevette fraîche, mais Victor et Vanessa préfèrent le poisson vendredi.",
-            "Quand Vanessa sert les crevettes, Valentin en savoure une et Viviane en réclame.",
-            "Victor achète des crevettes au village parce que Valérie veut un plat léger vendredi soir.",
             "Quand Victor cuit la crevette, Valérie prépare la salade et Vincent ouvre le vin.",
             "Vanessa vend sa crevette au marché, mais Valentin préfère celle de Viviane vendredi.",
             "Si la crevette est vieille, Olivier la vend vite et Yves avertit Vladimir.",
@@ -1009,6 +1013,14 @@
             "Vincent cuit la crevette vendredi, vérifie la sauce et avertit vite Vanessa et Valentin.",
             "Viviane lave la crevette, observe la vapeur et sert vite Olivier avec Yves.",
             "Vladimir livre la crevette à Éva avant vendredi, mais Victor veut vérifier le prix."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "plur",
+          "sentences": [
+            "Quand Vanessa sert les crevettes, Valentin en savoure une et Viviane en réclame.",
+            "Victor achète des crevettes au village parce que Valérie veut un plat léger vendredi soir."
           ]
         }
       ]
@@ -1197,7 +1209,6 @@
           "sentences": [
             "Valérie achète une goyave au marché de Vevey avec ses voisins.",
             "Vanessa coupe la goyave de Victor avec Valentin vendredi.",
-            "Victor vend des goyaves sur le marché de Vincent.",
             "Valérie achète une goyave au village avec Victor vendredi.",
             "Victor mange une goyave avec Valérie avant vingt heures.",
             "Vanessa coupe la goyave avec un couteau neuf vendredi.",
@@ -1205,6 +1216,13 @@
             "Viviane lave la goyave avant l’arrivée d’Olivier et Yves.",
             "Vladimir vend une goyave fraîche à Éva avant vendredi.",
             "Vous avez vu la goyave de Vanessa avant vendredi ?"
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Victor vend des goyaves sur le marché de Vincent."
           ]
         },
         {
@@ -1543,13 +1561,13 @@
       ]
     },
     {
-      "word": "lave vaisselle",
+      "word": "lave-vaisselle",
       "variants": [
         {
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor ouvre le lave vaisselle.",
+            "Victor vide le lave-vaisselle vendredi.",
             "Victor charge le lave-vaisselle vendredi.",
             "Valérie vide le lave-vaisselle de Vincent.",
             "Vanessa vend un lave-vaisselle à Valentin.",
@@ -1565,7 +1583,7 @@
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Vanessa vide le lave vaisselle de Victor avec Valentin vendredi.",
+            "Vanessa vide le lave-vaisselle de Victor avec Valentin vendredi.",
             "Victor vide le lave-vaisselle avec Valérie avant vendredi soir.",
             "Vanessa vend un lave-vaisselle neuf à Vincent avant les vacances.",
             "Valentin vérifie le lave-vaisselle de Viviane avant l’arrivée d’Olivier.",
@@ -1581,7 +1599,7 @@
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Vincent a un lave vaisselle neuf, mais Victor et Vanessa préfèrent laver à la main.",
+            "Vincent a un lave-vaisselle neuf, mais Victor et Vanessa préfèrent laver à la main.",
             "Quand Victor vide le lave-vaisselle, Valérie vérifie les verres et Vincent avertit Vanessa ici.",
             "Valentin vend son lave-vaisselle vendredi, mais Viviane veut vérifier tout le moteur avant.",
             "Si le lave-vaisselle d’Olivier arrive vendredi, Yves avertit Vladimir et Éva avec Victor ici.",

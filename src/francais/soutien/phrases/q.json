@@ -472,8 +472,14 @@
             "Monique raconte que le coquelicot est la fleur du quartier quand les champs sont magnifiques.",
             "Véronique dessine un coquelicot et quatre pâquerettes pour décorer la boutique de Karim.",
             "Quelqu’un a laissé un coquelicot sur la banquette du bus, alors Quitterie le rapporte.",
-            "Angélique achète un bouquet de coquelicots quand elle quitte le kiosque de Marc.",
             "Quand Jacqueline regarde le coquelicot au microscope, elle remarque une structure unique et magnifique."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "plur",
+          "sentences": [
+            "Angélique achète un bouquet de coquelicots quand elle quitte le kiosque de Marc."
           ]
         }
       ]
@@ -509,8 +515,14 @@
             "Un criquet chante chaque soir près de la boutique de Marc.",
             "Véronique raconte que le criquet quitte le jardin quand il fait froid.",
             "Léa dessine un criquet unique pour le kiosque de Quitterie.",
-            "Angélique remarque quelques criquets sous la banquette du jardin.",
             "Quand Karim attrape un criquet unique, il le pose dans une boîte."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Angélique remarque quelques criquets sous la banquette du jardin."
           ]
         },
         {
@@ -843,7 +855,13 @@
             "Chaque printemps, Enrique cueille une jonquille et la pose sur la banquette de Pasquale.",
             "Monique raconte que la jonquille est la fleur du quartier quand le printemps arrive.",
             "Véronique dessine une jonquille et quatre pâquerettes pour décorer la boutique de Karim.",
-            "Quelqu’un a laissé une jonquille sur la banquette du bus, alors Quitterie la rapporte.",
+            "Quelqu’un a laissé une jonquille sur la banquette du bus, alors Quitterie la rapporte."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "plur",
+          "sentences": [
             "Angélique achète un bouquet de jonquilles quand elle quitte le kiosque de Marc."
           ]
         }
@@ -999,11 +1017,17 @@
             "Quand Léa regarde la flamme olympique, elle rêve quelquefois de devenir un champion unique.",
             "Marc dit que la piscine olympique de Québec est magnifique, mais Karim préfère le stade.",
             "Pasquale achète un masque et un casque pour nager à la piscine olympique avec Quitterie.",
-            "Chaque quatre ans, Dominique regarde les jeux olympiques avec Jacquot et quelques amis.",
             "Enrique porte la torche olympique quand il traverse le quartier, mais Frédérique l’applaudit.",
-            "Quelqu’un a dessiné les anneaux olympiques sur la plaque de la boutique de Véronique.",
             "Angélique raconte que le champion olympique a quitté le stade quand la foule applaudit.",
             "Karim lit un article sur la technique olympique que Léa trouve unique et vraiment pratique."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "plur",
+          "sentences": [
+            "Chaque quatre ans, Dominique regarde les jeux olympiques avec Jacquot et quelques amis.",
+            "Quelqu’un a dessiné les anneaux olympiques sur la plaque de la boutique de Véronique."
           ]
         }
       ]
@@ -1062,59 +1086,6 @@
       ]
     },
     {
-      "word": "paquerette",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Quentin cueille une pâquerette jaune.",
-            "Léa regarde une pâquerette unique.",
-            "Marc trouve une pâquerette quelque part.",
-            "Une pâquerette pousse près du kiosque.",
-            "Karim offre une pâquerette à Monique.",
-            "Pasquale dessine une pâquerette magnifique.",
-            "Cette pâquerette quitte le bouquet.",
-            "Quelqu’un a cueilli une pâquerette.",
-            "La pâquerette de Frédérique est rose.",
-            "Enrique compte quatre pâquerettes blanches."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Quand Jacqueline arrive au parc, elle voit une pâquerette dans l’herbe.",
-            "Quentin offre une pâquerette à Jacqueline dans le parc.",
-            "Quand Pasquale marche, elle cueille une pâquerette dans le pré.",
-            "Quand Dominique traverse le parc, elle cueille une pâquerette pour Quitterie.",
-            "Marc pose une pâquerette sur la banquette du kiosque.",
-            "Karim photographie une pâquerette quand il quitte le quartier.",
-            "Véronique presse une pâquerette dans un livre de technique.",
-            "Angélique remarque que cette pâquerette est magnifique et unique.",
-            "Jacquot glisse une pâquerette dans le paquet de Léa.",
-            "Enrique regarde la pâquerette quand le coq chante."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Comme la pâquerette pousse partout, Quentin en cueille quelques-unes pour faire un joli bouquet.",
-            "Quentin offre une pâquerette à Pasquale quand il quitte le jardin car elle adore ça.",
-            "Quand Pasquale cueille une pâquerette, elle la montre à Quitterie sans jamais la casser.",
-            "Marc dit que la pâquerette pousse chaque printemps, mais Karim l’ignore dans le quartier.",
-            "Chaque matin, Dominique cueille une pâquerette et la pose sur la banquette de Jacquot.",
-            "Frédérique raconte que la pâquerette ferme ses pétales quand le soir arrive à Québec.",
-            "Véronique dessine une pâquerette et quatre coquelicots pour décorer la boutique de Léa.",
-            "Quelqu’un a laissé une pâquerette sur la banquette du bus, alors Enrique la rapporte.",
-            "Angélique achète un bouquet de pâquerettes quand elle quitte le kiosque de Marc.",
-            "Karim lit un article sur la pâquerette, une fleur unique que Léa trouve magnifique."
-          ]
-        }
-      ]
-    },
-    {
       "word": "pâquerette",
       "variants": [
         {
@@ -1129,7 +1100,13 @@
             "Pasquale dessine une pâquerette magnifique.",
             "Cette pâquerette quitte le bouquet.",
             "Quelqu’un a cueilli une pâquerette.",
-            "La pâquerette de Frédérique est rose.",
+            "La pâquerette de Frédérique est rose."
+          ]
+        },
+        {
+          "level": "a1",
+          "number": "plur",
+          "sentences": [
             "Enrique compte quatre pâquerettes blanches."
           ]
         },
@@ -1161,8 +1138,73 @@
             "Frédérique raconte que la pâquerette ferme ses pétales quand le soir arrive à Québec.",
             "Véronique dessine une pâquerette et quatre coquelicots pour décorer la boutique de Léa.",
             "Quelqu’un a laissé une pâquerette sur la banquette du bus, alors Enrique la rapporte.",
-            "Angélique achète un bouquet de pâquerettes quand elle quitte le kiosque de Marc.",
             "Karim lit un article sur la pâquerette, une fleur unique que Léa trouve magnifique."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "plur",
+          "sentences": [
+            "Angélique achète un bouquet de pâquerettes quand elle quitte le kiosque de Marc."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "pâquerette",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Quentin observe une pâquerette blanche.",
+            "Jacques dessine une pâquerette jaune.",
+            "Monique trouve une pâquerette ici.",
+            "Véronique plante une pâquerette blanche.",
+            "Quitterie peint une petite pâquerette.",
+            "Dominique montre une pâquerette jaune.",
+            "Je découpe une pâquerette que je colle.",
+            "La pâquerette dépasse du bouquet.",
+            "Jacqueline regarde une pâquerette fanée."
+          ]
+        },
+        {
+          "level": "a1",
+          "number": "plur",
+          "sentences": [
+            "Je cueille quatre pâquerettes blanches."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Quentin glisse une pâquerette dans le cahier que Monique ouvre.",
+            "Jacques cueille une pâquerette à côté du kiosque avec Monique.",
+            "Véronique dessine une pâquerette pour décorer la carte de Jacqueline.",
+            "Monique observe la pâquerette qui se ferme quand le jour baisse.",
+            "Quitterie touche une pâquerette après avoir quitté le chemin humide.",
+            "Jacqueline plante une pâquerette dans un pot marqué par Quentin.",
+            "Le bouquet contient une pâquerette que Dominique a trouvée dehors.",
+            "Dominique sèche la pâquerette qu’il a cueillie près du kiosque.",
+            "Quentin offre une pâquerette à la voisine qui garde ses quatre chats.",
+            "Véronique dessine une pâquerette au crayon et montre chaque pétale."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Quentin laisse la pâquerette dans le pré pour que Jacques la dessine quand il revient.",
+            "Monique observe une pâquerette près du kiosque avant de rejoindre Jacqueline qui l’attend dehors.",
+            "Véronique colle une pâquerette sur la carte parce qu’elle veut préparer un bouquet pour Quentin.",
+            "Dominique mesure chaque pétale de la pâquerette que Quentin a rapportée pour le cours.",
+            "Quitterie pose la pâquerette sur une feuille avant que Monique quitte le kiosque.",
+            "Jacqueline propose un bouquet avec une pâquerette pour décorer la table près du kiosque.",
+            "Quentin dessine la pâquerette que Véronique a trouvée quand elle cherchait son vélo.",
+            "Monique garde la pâquerette entre quatre feuilles pour que chaque pétale sèche avant de décorer.",
+            "Angélique achète une pâquerette au kiosque puis la glisse dans le bouquet pour sa voisine.",
+            "Dominique attend près du kiosque parce que Jacqueline veut photographier la pâquerette avant de rentrer."
           ]
         }
       ]

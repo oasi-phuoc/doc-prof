@@ -33,7 +33,7 @@
             "Raphaël offre l’autre fleur à sa femme pour leur fête.",
             "Fabienne range l’autre frigo dans le fond du garage.",
             "Fouad ferme l’autre fenêtre parce qu’il fait froid.",
-            "Stéphanie prend l’autre fruit avec un peu de fromage."
+            "Fatima prend l’autre fruit et un peu de fromage frais."
           ]
         },
         {
@@ -45,7 +45,7 @@
             "François regarde l’autre film, parce que la fin du premier était vraiment faible.",
             "Fadila prépare un gâteau pour la fête, mais l’autre fille apporte la farine.",
             "Farid porte l’autre valise, pendant que Fiona fouille son sac pour trouver ses fiches.",
-            "Philomène a fini son livre et prend l’autre pour la fin de la fête.",
+            "Fiona finit son livre et prend l’autre avant la fin de la fête du quartier.",
             "Fabrice ferme une fenêtre mais l’autre s’ouvre, alors Fatima fait un gros effort.",
             "Fleur trouve l’autre fourchette dans le frigo, mais Florent a déjà fini son fromage.",
             "Fernand envoie réparer l’autre four parce que la fumée sent mauvais dans la ferme.",
@@ -134,10 +134,10 @@
             "Fanny prend un café avec une amie à la fin du cours.",
             "Fiona offre un café à Fabrice à la fin de la fête.",
             "Fanny offre un café à Fabien avec un fruit frais.",
-            "Philippe boit un café fort avant de prendre le train.",
+            "Farid boit un café fort avant de prendre le train.",
             "Fadila fait un café pour sa famille chaque matin.",
             "Le café de la gare est froid et le chef est fâché.",
-            "Stéphane sert le café et un gâteau à la fraise.",
+            "Fatima sert le café avec un gâteau à la fraise.",
             "Fred oublie son café sur le feu de la cuisine.",
             "Fabrice offre un café à Frédérique avant la fin du travail."
           ]
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "word": "cerf volant",
+      "word": "cerf-volant",
       "variants": [
         {
           "level": "a1",
@@ -236,7 +236,7 @@
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Fanny fabrique un cerf volant pour Fabien et pour Félix.",
+            "Fanny fabrique un cerf-volant pour Fabien et pour Félix.",
             "Philippe fait voler le cerf-volant de sa fille sur la falaise.",
             "Florence offre un cerf-volant à son fils pour sa fête.",
             "Fabrice fabrique un cerf-volant en papier fin et en fil.",
@@ -333,7 +333,7 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "La chauffeuse fait un effort.",
+            "La chauffeuse freine devant la foule.",
             "Fanny parle à la chauffeuse.",
             "La chauffeuse de Félix arrive.",
             "Fiona félicite la chauffeuse du bus.",
@@ -378,12 +378,12 @@
       ]
     },
     {
-      "word": "chou fleur",
+      "word": "chou-fleur",
       "variants": [
         {
           "level": "a1",
           "sentences": [
-            "Fabien mange du chou fleur.",
+            "Fabien goûte du chou-fleur frais.",
             "Fanny cuit un chou-fleur frais.",
             "Félix coupe le chou-fleur fin.",
             "Le chou-fleur de Fiona est gros.",
@@ -399,7 +399,7 @@
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Fanny fait cuire le chou fleur pour Fabien et pour Félix.",
+            "Fanny fait cuire le chou-fleur pour Fabien et pour Félix.",
             "Philippe prépare un gratin de chou-fleur et de fromage fondu.",
             "Fanny fait cuire le chou-fleur avec un filet d’huile.",
             "Fabrice achète un chou-fleur à la ferme de Fiona.",
@@ -415,7 +415,7 @@
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Félix coupe le chou fleur en fines tranches, mais Fanny et Fabien préfèrent le brocoli.",
+            "Félix coupe le chou-fleur en fines tranches, mais Fanny et Fabien préfèrent le brocoli.",
             "Quand Fanny coupe le chou-fleur, Félix prépare bien la sauce au fromage fondu.",
             "Fabien déteste le chou-fleur, mais sa femme en prépare un gratin que la famille adore.",
             "Farid achète un chou-fleur à la foire, parce que la fermière le vend bien.",
@@ -461,7 +461,7 @@
             "Le chou-fleur de la ferme de Firmin pèse deux kilos.",
             "Frédérique mélange du fromage et du chou-fleur dans un plat.",
             "Fadi fait la liste : un chou-fleur, du fenouil et des fraises.",
-            "Philomène oublie le chou-fleur sur le feu pendant une heure."
+            "Farid retire le chou-fleur du feu après avoir vérifié la cuisson."
           ]
         },
         {
@@ -620,7 +620,7 @@
             "Fanny fait de la confiture de fraises pour Fabien et pour Félix.",
             "Fabien étale la confiture sur le pain de Félix.",
             "Fabien offre un pot de confiture de fraises à Félix.",
-            "Philippe étale la confiture sur du pain frais.",
+            "Fanny étale la confiture sur une tranche de pain frais.",
             "Fatima fait cuire la confiture de figues pendant une heure.",
             "Frédéric offre un pot de confiture à sa femme pour sa fête.",
             "La fermière vend de la confiture de fraises au marché de Fribourg.",
@@ -639,7 +639,7 @@
             "Farid déteste la confiture de figues, mais sa femme en achète une fois par mois.",
             "Fabien fait la confiture avec les fruits de la forêt, mais Fiona préfère la fraise.",
             "Françoise offre un pot de confiture à Fred, mais il n’a plus faim.",
-            "Quand la confiture refroidit, Philippe la verse dans les pots et Fatima colle les étiquettes.",
+            "Quand la confiture refroidit, Farid remplit les pots et Fatima colle une étiquette sur chacun.",
             "Florent fouille le frigo pour trouver la confiture, mais Françoise l’a finie hier.",
             "Stéphanie prépare une confiture de fraises, mais le feu est trop fort et elle brûle."
           ]
@@ -671,8 +671,8 @@
             "Fanny range le dentifrice de Fabien dans le tiroir de Félix.",
             "Fanny oublie le dentifrice de Félix dans la salle de bains.",
             "Fanny finit le dentifrice de Fabien avant de faire les courses.",
-            "Philippe met du dentifrice sur sa brosse avant de finir.",
-            "Fanny achète un tube de dentifrice à la pharmacie du village.",
+            "Fiona referme le dentifrice avant de ranger sa brosse à dents.",
+            "Fanny achète un tube de dentifrice et du fil dentaire.",
             "Le dentifrice de Fabrice a un goût fort de menthe fraîche.",
             "Fiona range le dentifrice dans le buffet de la salle de bain.",
             "Florent presse le dentifrice du fond jusqu’à la fin du tube.",
@@ -691,9 +691,9 @@
             "Farid oublie son dentifrice à la ferme, alors Fiona lui prête le sien.",
             "Fabien préfère le dentifrice fort, mais sa fille trouve le goût trop fort.",
             "Françoise met du dentifrice sur la brosse de Florent, parce qu’il a la fièvre.",
-            "Philippe achète un dentifrice à la pharmacie, mais la facture est vraiment folle.",
+            "Farid compare le prix du dentifrice avant de vérifier la facture pour sa fille Fatima.",
             "Quand le dentifrice est fini, Fadila fait la liste et Fred part à la pharmacie.",
-            "Stéphanie fouille la salle de bain, mais elle ne trouve que le dentifrice de Firmin."
+            "Fatima cherche son dentifrice dans le fond du meuble et trouve le tube de Firmin."
           ]
         }
       ]
@@ -730,12 +730,12 @@
             "Fanny félicite la factrice qui lui fait une belle surprise.",
             "La factrice de Fanny dépose une lettre pour Félix.",
             "La factrice apporte une lettre de France à Fanny.",
-            "Philippe remercie la factrice pour le colis de sa fille.",
+            "Fiona remercie la factrice pour le colis destiné à sa fille.",
             "La factrice fait sa tournée en vélo même par grand froid.",
             "Fabrice offre un café fort à la factrice chaque matin.",
             "La factrice de Fribourg dépose la facture chez Fatima.",
             "Florence attend la factrice devant la fenêtre de la ferme.",
-            "Stéphane fouille son sac pour signer le reçu de la factrice."
+            "Farid fouille son sac pour retrouver le reçu de la factrice."
           ]
         },
         {
@@ -782,7 +782,7 @@
             "Fanny marche près de la falaise avec Fabien et Félix.",
             "Fanny fait une photo de la falaise avec Fabien.",
             "Félix fait une photo de la falaise avec Fabien.",
-            "Philippe prend une photo de la falaise avec sa fille.",
+            "Fabien montre la falaise à sa fille depuis le chemin.",
             "Florence fait une promenade au bord de la falaise froide.",
             "Un faucon fait son nid dans la falaise de Fribourg.",
             "La falaise est fragile, alors Fabrice reste loin du bord.",
@@ -801,10 +801,10 @@
             "Quand Fanny arrive sur la falaise, Félix lui montre le fleuve et la forêt.",
             "Farid fixe la corde à la falaise, mais Fiona a peur du vide.",
             "Un faucon fond sur sa proie depuis la falaise, mais Fabien le suit.",
-            "Philippe photographie la falaise, mais le vent froid fait trembler l’appareil de Sophie.",
+            "Farid photographie la falaise pendant que sa fille Fanny regarde la mer depuis le sentier.",
             "Françoise marche sur la falaise, malgré la fatigue et la fièvre de son fils.",
             "Quand la falaise s’effondre, Florent fuit avec Fadila et prévient la ferme voisine.",
-            "Stéphanie photographie la falaise au coucher du soleil, parce que la lumière est formidable."
+            "Fatima ferme son sac avant de photographier la falaise depuis le petit phare du fond."
           ]
         }
       ]
@@ -836,7 +836,7 @@
             "Fanny offre un fauteuil à sa fille pour ses seize ans.",
             "Fanny finit sa feuille de calcul avant la fin du travail.",
             "Fanny frotte la fenêtre avec un chiffon frais et propre.",
-            "Fanny fouille son sac pour trouver ses clés et son téléphone.",
+            "Fanny fouille son sac pour retrouver sa fiche de cours.",
             "Fanny fait la queue au buffet de la gare avec Florent.",
             "Fanny range la farine et la confiture dans le buffet.",
             "Fanny prend un café fort avec Fatima avant la fête."
@@ -886,7 +886,7 @@
             "Félix mélange la farine fine et le sucre dans un saladier.",
             "Fabien verse la farine dans le saladier de Félix.",
             "Fabien mélange la farine et le sucre pour faire un gâteau.",
-            "Philippe mélange la farine et le sucre pour faire un gâteau.",
+            "Fiona met de la farine au fond de son moule.",
             "Fatima achète un kilo de farine à la ferme de Fribourg.",
             "La farine fine de Florent fait de bonnes crêpes.",
             "Fabrice fouille le buffet pour trouver la farine de maïs.",
@@ -904,9 +904,9 @@
             "Farid fait du pain avec de la farine fine, mais le four est trop froid.",
             "Fabien oublie la farine sur le feu, alors la fumée envahit toute la cuisine.",
             "Françoise achète la farine à la ferme, parce que la fermière la moud elle-même.",
-            "Philippe renverse la farine sur le sol, mais Sophie fait un fou rire.",
+            "Fabien ramasse la farine tandis que Fanny referme le paquet pour éviter de le renverser.",
             "Quand la farine manque, Fatima fouille le buffet et Florent file à la fruiterie.",
-            "Stéphane mesure la farine avec soin, parce que la recette de sa femme est fragile.",
+            "Fatima vérifie le poids de la farine pour refaire la recette préférée de sa famille.",
             "Frédéric tamise la farine, mais le vent fort entre par la fenêtre ouverte."
           ]
         }
@@ -991,7 +991,7 @@
             "Fanny achète un fauteuil pour Fabien et pour Félix.",
             "Fanny fait glisser le fauteuil de Fabien devant la fenêtre.",
             "Fabien offre un fauteuil confortable à Félix pour sa fête.",
-            "Philippe lit son journal dans le fauteuil près de la fenêtre.",
+            "Farid lit dans le fauteuil près de la fenêtre ouverte.",
             "Fatima offre un fauteuil confortable à sa famille pour la fête.",
             "Fabrice change le tissu du fauteuil avec l’aide de Fiona.",
             "Le fauteuil de la ferme est vieux mais très confortable.",
@@ -1045,7 +1045,7 @@
             "Fanny reçoit un fax de la firme avant la fin du jour.",
             "Fanny reçoit un fax de Félix au bureau.",
             "Félix reçoit un fax de la firme de Fanny.",
-            "Philippe envoie un fax à la banque avant la fin du jour.",
+            "Fiona envoie le fax avant la fermeture de la banque.",
             "Fatima reçoit un fax de sa famille après la fête.",
             "Le fax de la ferme fait un bruit fou chaque matin.",
             "Fabrice fouille le bureau pour trouver le fax de Fanchon.",
@@ -1064,7 +1064,7 @@
             "Quand le fax sonne, Fanny court au bureau et Félix finit sa phrase en vitesse.",
             "Farid envoie un fax à Fiona, mais elle préfère un message sur son téléphone.",
             "Fabien oublie le fax sur le buffet, alors Françoise le fouille pour trouver la facture.",
-            "Philippe envoie un fax chaque fin de mois, parce que la banque le demande fermement.",
+            "Fabien envoie le fax avant la fermeture pour que Fiona puisse vérifier la facture demain.",
             "Quand le fax tombe en panne, Fatima fait réparer la machine et Florent fouille.",
             "Stéphanie reçoit un fax de Fribourg, mais le papier est fin et l’encre fond."
           ]
@@ -1146,13 +1146,13 @@
           "sentences": [
             "Fanny parle à la femme de Fabien et de Félix.",
             "Une femme offre des fruits frais aux enfants de la ferme.",
-            "Philippe attend sa femme devant la fontaine de la gare.",
+            "Farid attend sa femme près de la fontaine du village.",
             "La femme de Fabrice fait du football avec sa fille.",
             "Fatima est une femme forte qui finit toujours son effort.",
             "Une femme fatiguée s’assoit sur le fauteuil de la gare.",
             "Frédéric offre un café à sa femme avant la fin du film.",
             "La femme de Florent fouille le frigo pour trouver du fromage.",
-            "Stéphane félicite sa femme pour son diplôme de physique.",
+            "Félix félicite sa femme qui a terminé ses études de physique.",
             "Une femme frappe à la fenêtre du café fermé."
           ]
         },
@@ -1204,7 +1204,7 @@
             "Fiona frotte la fenêtre avec un chiffon et du vinaigre.",
             "Le faucon se pose sur la fenêtre de la ferme.",
             "Florent fixe un rideau fin à la fenêtre du salon.",
-            "Stéphane peint la fenêtre en blanc avec l’aide de François.",
+            "Fatima ferme la fenêtre du salon pour aider François à travailler.",
             "Un chat fouille derrière la fenêtre de la fermière.",
             "Fatima offre des fleurs pour la fenêtre de sa fille."
           ]
@@ -1375,7 +1375,7 @@
             "Farid rate le ferry, parce que la file devant le bureau fermé est longue.",
             "Fabien préfère le ferry au train, mais Françoise a très peur du froid.",
             "Fiona fait la traversée en ferry, malgré la fièvre et la fatigue de février.",
-            "Philippe photographie le ferry, mais la brume floue gâche malheureusement toutes ses photos.",
+            "Fatima ferme sa fenêtre parce que le vent froid souffle pendant la traversée en ferry.",
             "Quand le ferry freine, Fatima fouille son sac et Florent fixe le quai.",
             "Stéphane félicite le chef du ferry, parce que la traversée finit sans effort.",
             "Frédéric prend le ferry de la fin d’après-midi, mais la fatigue le gagne.",
@@ -1481,7 +1481,7 @@
             "Farid allume le feu, mais la fumée entre par la fenêtre et Fiona tousse.",
             "Fabien surveille le feu, parce que le vent fort agite les flammes ce soir.",
             "Françoise cuit une fondue sur le feu, mais le fromage fond trop vite.",
-            "Philippe éteint le feu avec de l’eau, mais la forêt reste chaude et fragile.",
+            "Fabien vérifie avec sa fille que le feu est éteint au fond de la cheminée.",
             "Quand le feu craque, Fatima fixe les flammes et Florent offre un fruit.",
             "Stéphane fait un feu de camp, mais la fumée fait pleurer la petite Fanchon.",
             "Frédéric prépare le feu pour la fête, mais le froid fort l’empêche de finir.",
@@ -1514,7 +1514,7 @@
           "number": "sing",
           "sentences": [
             "Fanny colle une feuille sur le cahier de Fabien et de Félix.",
-            "Philippe écrit son nom sur la feuille de papier fin.",
+            "Fanny écrit son prénom sur la feuille de papier fin.",
             "Fanny fait un dessin sur la feuille avec un feutre rouge.",
             "Fabrice ramasse une feuille morte dans la forêt de Fribourg.",
             "Fiona plie la feuille de calcul avant la fin du cours.",
@@ -1533,7 +1533,7 @@
             "Quand Fanny lit la feuille, Félix fronce les sourcils et Fiona fait une remarque.",
             "Farid finit la feuille de calcul, mais la fatigue lui fait faire des fautes.",
             "Fabien trouve une feuille jaune sur le fauteuil, alors Françoise la range dans un dossier.",
-            "Philippe fixe la feuille au mur, mais le vent fort la décolle vite.",
+            "Fabien fixe la feuille au mur avant de fermer la fenêtre pour éviter le vent.",
             "Quand la feuille flotte sur le fleuve, Fatima la suit et Florent filme.",
             "Stéphane froisse la feuille de la facture, parce que le prix final est fou.",
             "Frédérique écrit sur la feuille avec un feutre, mais l’encre fond sous la pluie.",
@@ -1571,7 +1571,7 @@
             "Fanny écrit son nom au feutre sur le coffre de Fiona.",
             "Fabrice fait un chapeau en feutre pour sa fille.",
             "Le feutre fin de Fatima fait de beaux traits.",
-            "Stéphane range le feutre dans le fond de la trousse.",
+            "Félix range le feutre rouge au fond de sa trousse.",
             "Frédéric fouille son sac pour retrouver son feutre rouge.",
             "Florence offre un feutre à François pour la fête.",
             "Un feutre fuit sur la feuille de Fanchon.",
@@ -1672,11 +1672,11 @@
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Philippe prépare une tarte à la fraise pour la fête.",
+            "Farid prépare une tarte à la fraise pour la fête.",
             "Fanny achète une fraise fraîche chez la fermière de Fribourg.",
             "Fabrice fait de la confiture de fraise avec Fiona.",
             "Fatima met une fraise sur le gâteau avant la fin.",
-            "Stéphane boit un milkshake à la fraise près de la fontaine.",
+            "Fatima boit du lait à la fraise près de la fontaine.",
             "Frédéric offre une fraise enrobée de chocolat à sa femme.",
             "Florence cueille une fraise dans le fond du jardin de François.",
             "Une fraise fond sur la langue de la petite Fanchon.",
@@ -1835,7 +1835,7 @@
             "Fanny fait un gâteau à la fraise avec de la farine fine.",
             "Fabrice offre un gâteau fait maison à sa fille Fiona.",
             "Fatima met le gâteau au four et fixe la minuterie.",
-            "Stéphane décore le gâteau avec des fruits frais et du chocolat.",
+            "Fatima décore le gâteau avec des fruits frais avant le goûter.",
             "Frédéric fouille le frigo pour trouver le gâteau de Fanchon.",
             "Florence félicite François pour son gâteau formidable à la fraise.",
             "Fred offre un gâteau fondant à sa femme pour la fête.",
@@ -1851,7 +1851,7 @@
             "Quand Fanny sort le gâteau du four, Félix félicite Fiona et fait la fête.",
             "Farid prépare un gâteau à la fraise, mais la farine manque et il file.",
             "Fabien offre un gâteau à Françoise, mais elle préfère toujours le fromage fermier.",
-            "Philippe fixe une bougie sur le gâteau, mais le vent fort la fait tomber.",
+            "Fiona ferme la fenêtre pour éviter que le vent froid éteigne la bougie du gâteau.",
             "Quand le gâteau refroidit, Fatima fouille le buffet et Florent frotte la fourchette.",
             "Stéphane finit le gâteau trop vite, alors la fatigue le force à faire une sieste.",
             "Frédéric apporte le gâteau à la fête, mais Fanchon a oublié les fourchettes.",
@@ -1903,7 +1903,7 @@
             "Quand Fanny ouvre le livre, une feuille tombe et Félix la ramasse fièrement.",
             "Farid lit le livre sans effort, mais la fin est triste et Fiona frissonne.",
             "Fabien offre un livre à Françoise, mais elle préfère un film pour la fête.",
-            "Philippe fouille la bibliothèque, mais le livre fantastique de Sophie est fermé à clé.",
+            "Farid fouille son sac et retrouve le livre fantastique que sa fille cherche depuis hier.",
             "Quand le livre tombe, Fatima fait un bond et Florent fronce les sourcils.",
             "Stéphane finit le livre avant la fin du film, mais il a un peu faim.",
             "Frédéric relit le livre sur la falaise, malgré le froid et la fatigue.",
@@ -1991,10 +1991,10 @@
           "number": "sing",
           "sentences": [
             "Félix met la valise dans le coffre de la voiture familiale.",
-            "Philippe fait sa valise pour le voyage de février.",
+            "Fatima ferme sa valise avant le voyage de février.",
             "Fanny range ses affaires fraîches dans la valise de Félix.",
             "Fabrice porte la valise de Fatima jusqu’au ferry.",
-            "Fiona fouille sa valise pour trouver son téléphone.",
+            "Fiona fouille sa valise pour retrouver son foulard bleu.",
             "Stéphane ferme la valise avec un fil fort.",
             "Frédéric offre une valise à sa fille pour la fête.",
             "Florence oublie sa valise sur le fauteuil froid de la gare.",
@@ -2007,12 +2007,12 @@
           "number": "sing",
           "sentences": [
             "Quand Fanny fait sa valise, Félix l’aide et Fiona prépare des fruits frais.",
-            "Farid fouille sa valise, mais il a oublié son téléphone et sa fourchette.",
+            "Farid fouille la valise pour retrouver le foulard que sa fille souhaite mettre pour sortir.",
             "Fabien ferme la valise avec effort, mais la fermeture fragile finit par céder.",
             "Françoise offre une valise à Fred, parce qu’il part en février avec sa famille.",
-            "Philippe porte la valise de Sophie, mais la fatigue fait trembler ses bras.",
+            "Fabien porte la valise de sa fille jusqu’au fond du hall avant la fermeture.",
             "Quand la valise tombe, Fatima frotte la tache et Florent fouille le sac fendu.",
-            "Stéphanie fixe la valise sur le vélo, mais le vent fort la secoue fortement.",
+            "Fatima fixe sa valise sur le vélo parce que sa fille doit porter le foulard.",
             "Frédéric achète une valise à la foire, mais la facture est trop forte.",
             "Fanchon trouve une feuille dans la valise, alors Firmin fronce fort les sourcils.",
             "Fiorella finit sa valise à la fin du jour, mais le ferry part déjà."
@@ -2049,7 +2049,7 @@
             "Le vent souffle fort sur la falaise de Fribourg.",
             "Fatima sent le vent frais sur son front.",
             "Le vent fait flotter le drapeau devant la ferme.",
-            "Stéphane fixe le toit fragile pour protéger la grange du vent.",
+            "Fatima ferme la fenêtre de la grange pour arrêter le vent.",
             "Frédéric affronte le vent sur son vélo fatigué et fragile.",
             "Florence s’enfuit dans le vent pour retrouver François.",
             "Un vent froid glace la petite Fanchon près du fleuve."
@@ -2066,7 +2066,7 @@
             "Françoise fatiguée marche sur la falaise, mais le vent froid la glace jusqu’aux os.",
             "Philippe aime le vent fort, mais Sophie préfère rester près du feu avec un fauteuil.",
             "Quand le vent tombe, Fatima file au fleuve et Florent fait voler son cerf-volant.",
-            "Stéphane fixe les volets de la ferme, parce que le vent fort annonce une tempête.",
+            "Farid ferme les volets de la ferme parce que le vent fort pousse la pluie.",
             "Frédéric fatigué lit son livre dehors, mais le vent feuillette les pages sans fin.",
             "Fiorella se réfugie près du feu, car le vent claque contre la fenêtre fermée."
           ]
@@ -2096,7 +2096,7 @@
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Philippe lit un conte de fées à sa fille avant le dîner.",
+            "Félix lit un conte de fées à sa fille avant le dîner.",
             "Fanny dessine des fées avec un feutre fin sur la feuille.",
             "Les fées de la forêt font fleurir les fleurs de Fiona.",
             "Fabrice fabrique des fées en papier pour la fête de Fatima.",

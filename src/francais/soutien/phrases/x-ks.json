@@ -875,7 +875,7 @@
             "Alexis appuie sur le klaxon du taxi devant l’annexe de Max.",
             "Xavier appuie sur le klaxon pour saluer Maxime et Alex.",
             "Alexis entend le klaxon du taxi de Félix.",
-            "Alex klaxonne dans le taxi pour prévenir Max.",
+            "Max entend le klaxon du taxi à la sortie.",
             "Le klaxon du taxi express réveille Max et Alex dans la rue.",
             "Félix explique à Maxime comment réparer le klaxon de son vélo.",
             "Alexis fixe un klaxon excellent sur le mur de l’annexe.",
@@ -1330,7 +1330,7 @@
       ]
     },
     {
-      "word": "oxygene",
+      "word": "oxygène",
       "variants": [
         {
           "level": "a1",
@@ -1489,7 +1489,7 @@
       ]
     },
     {
-      "word": "prefixe",
+      "word": "préfixe",
       "variants": [
         {
           "level": "a1",
