@@ -1,5 +1,6 @@
 import type { ExerciseBlock, ExerciseType, Topic } from '@/math/types'
 import { santeSequenceActivities } from './sequences'
+import { santePracticeActivities } from './pratique-catalogue'
 import type { SanteActivity, SanteLevel } from './types'
 
 export const SANTE_DOMAIN = 'santé' as const
@@ -8,6 +9,8 @@ const DEFAULT_TYPE = 'sante-soins-theorie-a1'
 
 export const SANTE_TOPICS: Topic[] = [
   { id: 'sante-corps', label: 'Parties du corps', domain: SANTE_DOMAIN },
+  { id: 'sante-visage', label: 'Parties du visage', domain: SANTE_DOMAIN },
+  { id: 'sante-organes', label: 'Les organes', domain: SANTE_DOMAIN },
   { id: 'sante-douleurs', label: 'Blessures et douleurs', domain: SANTE_DOMAIN },
   { id: 'sante-maladies', label: 'Maladies, virus et symptômes', domain: SANTE_DOMAIN },
   { id: 'sante-specialistes', label: 'Spécialistes de la santé', domain: SANTE_DOMAIN },
@@ -20,7 +23,7 @@ export const SANTE_TOPICS: Topic[] = [
 ]
 
 const activities: SanteActivity[] = [
-  { id: 'corps-theorie-a1', topic: 'corps', label: 'Théorie — Les parties du corps', level: 'A1' },
+  ...santePracticeActivities,
   { id: 'douleurs-theorie-a1', topic: 'douleurs', label: 'Théorie — Dire où j’ai mal', level: 'A1' },
   {
     id: 'douleurs-co-ventre-a1', topic: 'douleurs', label: 'CO — Le mal de ventre', level: 'A1',
@@ -58,7 +61,7 @@ const activities: SanteActivity[] = [
     id: 'soins-po-consultation-a2', topic: 'soins', label: 'PO — La consultation', level: 'A2',
     sourceId: 'tcf-a1a2-po-img-medecin', instruction: 'Décrivez l’image. Jouez la consultation à deux.',
   },
-  ...santeSequenceActivities,
+  ...santeSequenceActivities.filter((activity) => activity.id !== 'corps-theorie-a2'),
 ]
 
 export const santeActivityByType = new Map(
@@ -66,7 +69,7 @@ export const santeActivityByType = new Map(
 )
 
 export function isSanteTheoryType(typeId: string): boolean {
-  return /-theorie-(?:a1|a2|b1)$/.test(typeId) && santeActivityByType.has(typeId)
+  return /-theorie-(?:a1|a2|b1)$/.test(typeId) && santeActivityByType.has(typeId) && !santeActivityByType.get(typeId)?.practice
 }
 
 export function isSanteExerciseType(typeId: string): boolean {
@@ -85,6 +88,9 @@ export const SANTE_EXERCISE_TYPES: ExerciseType[] = Array.from(santeActivityByTy
 }))
 
 export function normalizeLegacySanteBlock<T extends ExerciseBlock>(block: T): T {
+  if (block.exerciseType === 'sante-corps-theorie-a2') {
+    return { ...block, exerciseType: 'sante-corps-vocabulaire-a2' }
+  }
   if (block.exerciseType !== 'sante-placeholder') return block
   return {
     ...block,
@@ -93,6 +99,10 @@ export function normalizeLegacySanteBlock<T extends ExerciseBlock>(block: T): T 
     count: 1,
     columns: 1,
   }
+}
+
+export function santePracticeForType(typeId: string) {
+  return santeActivityByType.get(typeId)?.practice
 }
 
 export function santeLevelsForTopic(topic: string): SanteLevel[] {

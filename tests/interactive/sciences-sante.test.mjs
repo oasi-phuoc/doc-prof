@@ -10,31 +10,43 @@ let defaultPage
 let buildPage
 let buildWorksheets
 let validateTcfExercise
+let anatomyVocabulary
+let anatomyTexts
+let applyType
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' })
-  const [sante, math, generate, validator] = await Promise.all([
+  const [sante, math, generate, validator, anatomy, passages, pageHelpers] = await Promise.all([
     server.ssrLoadModule('/src/sante/catalog.ts'),
     server.ssrLoadModule('/src/math/catalog.ts'),
     server.ssrLoadModule('/src/math/generate.ts'),
     server.ssrLoadModule('/src/tcf/validate.ts'),
+    server.ssrLoadModule('/src/sante/anatomie.ts'),
+    server.ssrLoadModule('/src/sante/anatomie-textes.ts'),
+    server.ssrLoadModule('/src/components/generator/page-helpers.ts'),
   ])
   catalog = sante
   defaultPage = math.defaultPage
   buildPage = generate.buildPage
   buildWorksheets = generate.buildWorksheets
   validateTcfExercise = validator.validateTcfExercise
+  anatomyVocabulary = anatomy.anatomyVocabulary
+  anatomyTexts = passages.anatomyTexts
+  applyType = pageHelpers.applyType
 })
 
 after(() => server?.close())
 
 test('Sciences et santé has all four competencies at every selectable topic and level', async () => {
   const { SANTE_TOPICS, SANTE_EXERCISE_TYPES, santeLevelsForTopic, santeActivityByType } = catalog
-  assert.equal(SANTE_TOPICS.length, 10)
+  assert.equal(SANTE_TOPICS.length, 12)
+  assert.deepEqual(SANTE_TOPICS.slice(0, 4).map(({ id }) => id),
+    ['sante-corps', 'sante-visage', 'sante-organes', 'sante-douleurs'])
   assert.equal(new Set(SANTE_EXERCISE_TYPES.map(({ id }) => id)).size, SANTE_EXERCISE_TYPES.length)
   for (const { id: topic } of SANTE_TOPICS) {
     const types = SANTE_EXERCISE_TYPES.filter((type) => type.topic === topic)
-    assert.ok(types.some(({ label }) => label.startsWith('Théorie')), topic)
+    assert.ok(types.some(({ label }) => label.startsWith(
+      ['sante-corps', 'sante-visage', 'sante-organes'].includes(topic) ? 'Vocabulaire' : 'Théorie')), topic)
     for (const level of santeLevelsForTopic(topic)) {
       const group = types.filter(({ id }) => santeActivityByType.get(id).level === level)
       const skills = group.filter(({ label }) => /^(CE|CO|PE|PO) —/.test(label)).map(({ label }) => label.slice(0, 2))
@@ -58,6 +70,44 @@ test('Sciences et santé has all four competencies at every selectable topic and
     }
     for (const path of sheet.blocks.flatMap((block) => block.corrigeAudios ?? [])) {
       await access(join('public', decodeURI(path)))
+    }
+  }
+})
+
+test('l’anatomie garde les médias, les valeurs par défaut et les corrigés dans les trois sous-thèmes', async () => {
+  for (const [family, terms] of Object.entries(anatomyVocabulary)) {
+    const topic = 'sante-' + family
+    assert.deepEqual(catalog.santeLevelsForTopic(topic), ['A1', 'A2'])
+    assert.equal(anatomyTexts[family].length, 10)
+    for (const term of terms) {
+      assert.equal(new Set(term.definitions).size, 3)
+      await access(join('public', term.image))
+      if (term.audio) await access(join('public', term.audio))
+    }
+    for (const level of ['a1', 'a2']) {
+      const draw = (kind, seed = 29) => {
+        const id = `${topic}-${kind}-${level}`
+        const type = catalog.SANTE_EXERCISE_TYPES.find((type) => type.id === id)
+        const page = { ...defaultPage('santé'), ...applyType(type), topic, exerciseType: id }
+        return buildPage(page, seed).items.map((item) => item.santePractice)
+      }
+      const [matching] = draw('relier')
+      assert.equal(matching.left.length, 6)
+      assert.equal(new Set(matching.links).size, 6)
+      assert(matching.links.some((value, index) => value !== index))
+      const [gender] = draw('genre')
+      assert.equal(gender.entries.length, 10)
+      assert.equal(new Set(gender.entries.map(({ label }) => label)).size, 10)
+      assert.equal(draw('singulier').length, 5)
+      assert.equal(draw('pluriel').length, 5)
+      for (const task of draw('definition-images')) {
+        assert.equal(task.choices.filter((choice) => choice.correct).length, 1)
+        assert.equal(new Set(task.choices.map(({ image }) => image.src)).size, 3)
+      }
+      const [diagram] = draw('reperes-qcm')
+      assert(diagram.markers.length >= 2)
+      assert(diagram.markers.every((marker) => marker.choices.filter(({ correct }) => correct).length === 1))
+      assert.equal(new Set(Array.from({ length: 80 }, (_, seed) => JSON.stringify(draw('texte', seed * 1009 + 29)[0].parts))).size, 10)
     }
   }
 })

@@ -384,7 +384,7 @@ async function removeTheoryParts(context) {
     { domain: 'logistique-afp', topic: 'log-afp-theme-100', exerciseType: 'log-afp-101-theorie' },
     { domain: 'logistique-cfc', topic: 'log-cfc-theme-100', exerciseType: 'log-cfc-101-theorie' },
     { domain: 'société', topic: 'societe-voisins', exerciseType: 'societe-voisins-theorie' },
-    { domain: 'santé', topic: 'sante-corps', exerciseType: 'sante-corps-theorie-a1' },
+    { domain: 'santé', topic: 'sante-douleurs', exerciseType: 'sante-douleurs-theorie-a1' },
   ]) {
     const page = await context.newPage()
     await openFiche(page, theoryRecipe({ ...config, libreItems: items }), false)

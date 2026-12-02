@@ -1,5 +1,6 @@
 import { logistiqueType } from '@/logistique/catalog'
 import { isSanteType } from '@/sante/types'
+import { santePracticeForType } from '@/sante/catalog'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
 import { isSocieteCoType } from '@/societe/types'
 import { logistiqueEligibleCount } from '@/logistique/generate'
@@ -96,6 +97,7 @@ export function clearLibreContentFreeze(): Partial<ExerciseBlock> {
 }
 
 export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<ExerciseBlock> {
+  const santePractice = santePracticeForType(type.id)
   const logisticsKind = logistiqueType(type.id)?.kind
   const isProblem = type.id.includes('problemes') || logisticsKind === 'maths'
   const isOpTable =
@@ -557,6 +559,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     ...(isSanteType(type.id) && type.id !== prev?.exerciseType
       ? { tcfFormModes: undefined, tcfPageBreakAfter: undefined, tcfQuestionPageBreakBefore: undefined }
       : {}),
+    ...(santePractice && type.id !== prev?.exerciseType ? { count: santePractice.defaultCount, columns: 1 } : {}),
     oralAnswerModes: type.id.includes('-com-orale')
       ? resizeOralAnswerModes(prev?.oralAnswerModes, 4)
       : undefined,

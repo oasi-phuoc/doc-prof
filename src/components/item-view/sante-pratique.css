@@ -1,0 +1,59 @@
+.layout-sante-practice .item-content { min-width: 0; width: 100%; }
+.layout-sante-practice p { margin: 0 0 4px; }
+.sante-match-row { display: grid; grid-template-columns: 1fr 1fr; gap: min(20%, 100px); }
+.sante-match-left, .sante-match-right { display: flex; align-items: center; gap: 8px; min-height: 33px; }
+.sante-match-left { justify-content: space-between; }
+.sante-match-right { justify-content: flex-end; text-align: right; }
+.sante-match-right .sante-match-dot { margin-right: auto; }
+.sante-match-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; flex: 0 0 6px; background: var(--ink, #202029); }
+.sante-match-left img { width: 96px; height: 58px; object-fit: contain; margin-right: auto; }
+.sante-word-bank { padding: 4px 7px; margin-bottom: 7px !important; border: 1px solid #b8b5bd; border-radius: 4px; }
+.sante-gender table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.sante-gender :is(td, th) { border: 1px solid #b8b5bd; padding: 3px 8px; text-align: left; }
+.sante-gender td { height: 22px; }
+.sante-anatomy-figure { position: relative; width: fit-content; margin: 0 auto 7px; }
+.sante-anatomy-figure img { display: block; max-width: 100%; height: 240px; width: auto; object-fit: contain; }
+.sante-anatomy-marker {
+  display: grid; place-items: center; position: absolute; transform: translate(-50%, -50%);
+  height: 20px; min-width: 20px; border: 1.5px solid #201b35; border-radius: 50%;
+  font: 700 12px/1 'DM Sans', sans-serif; background: #fff; color: #201b35;
+}
+.sante-anatomy ol { margin: 0; padding-left: 25px; }
+.sante-anatomy li { padding: 2px 0; }
+.sante-anatomy li > .answer-line-field { display: inline-block; width: min(98%, 26em); }
+.sante-gaps p { line-height: 1.65; }
+.sante-gaps .answer-line-field { display: inline-block; width: 7em; vertical-align: baseline; }
+.sante-gaps .answer-line-field.filled { width: auto; min-width: 2em; padding-inline: .2em; }
+.sante-choices { display: inline-flex; flex-wrap: wrap; vertical-align: baseline; gap: .25em .8em; }
+.sante-choice { display: inline-flex; align-items: center; gap: .3em; }
+.sante-choice .oral-qcm-box { flex: 0 0 auto; }
+.sante-choices-images { align-items: flex-end; gap: 4px 10px; }
+.sante-choices-images img { width: 66px; height: 49px; object-fit: contain; }
+.sante-line-response { display: flex; align-items: baseline; gap: .45em; }
+.sante-line-response > span:not(.answer-line-field) { flex: 0 0 auto; }
+.sante-line-response .answer-line-field { width: 100%; }
+.sante-line-image { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; }
+.sante-line-image img { width: 100%; height: 70px; object-fit: contain; }
+.sante-draw-box { min-height: 92px; border: 1px solid #8e8a96; border-radius: 2px; display: grid; place-items: center; }
+.sante-draw-box img { width: 110px; height: 86px; object-fit: contain; }
+.sante-passage { background: #f5f4f7; padding: 3px 6px; }
+.sante-listen { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+.sante-listen audio { width: min(250px, 75%); height: 32px; }
+.sante-listen .print-audio-qr { width: 44px; height: 44px; }
+.a5-half .exercise-item.layout-sante-practice { padding-block: 3px; }
+.a5-half .exercise-grid:has(.layout-sante-practice) { row-gap: 6px; }
+.a5-half .layout-sante-practice .item-content { font-size: calc(11pt * var(--app-font-scale, 1)); line-height: 1.3; }
+.a5-half :is(.sante-match-left, .sante-match-right) { min-height: 25px; }
+.a5-half .sante-match-left img { height: 39px; width: 72px; }
+.a5-half .sante-match-row { gap: min(16%, 54px); }
+.a5-half .sante-gender :is(td, th) { height: 18px; padding: 1px 5px; line-height: 1.25; }
+.a5-half .sante-anatomy-figure img { height: 138px; }
+.a5-half .sante-anatomy-marker { height: 15px; min-width: 15px; font-size: 10px; }
+.a5-half .sante-anatomy li { padding: 0; }
+.a5-half .sante-anatomy .answer-line-field { min-height: 15px; margin: 0; }
+.a5-half .sante-anatomy .sante-choices { gap: .15em .55em; }
+.a5-half .sante-choices-images img { width: 48px; height: 38px; }
+.a5-half .sante-line-image { grid-template-columns: 64px minmax(0, 1fr); }
+.a5-half .sante-line-image img { height: 58px; }
+.a5-half .sante-draw-box { min-height: 72px; }
+.a5-half .sante-draw-box img { height: 66px; }

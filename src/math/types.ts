@@ -109,6 +109,7 @@ export type Layout =
   | 'gattegno-chart'
   | 'vocab-table'
   | 'vocab-match'
+  | 'sante-practice'
   | 'vocab-write'
   | 'syllable-complete'
   | 'listen-check'
@@ -482,6 +483,7 @@ export type SpatialPractice =
   }
 
 export type MathItem = {
+  santePractice?: import('@/sante/pratique-types').SantePracticeItem
   societeSupport?: import('@/societe/types').SocieteSupport
   logistiqueSource?: { id: string; module: string; revision: string }
   /** Module choisi pour une question rédigée dans la fiche. */

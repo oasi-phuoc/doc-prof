@@ -1,5 +1,6 @@
 import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
 import type { TcfExercise } from '@/tcf/types'
+import type { SantePracticeActivity } from './pratique-types'
 
 export type SanteLevel = 'A1' | 'A2' | 'B1'
 
@@ -14,6 +15,7 @@ export type SanteActivity = {
   grammarCoSource?: 'medecin'
   theory?: GrammarTheoryBlock[]
   exercise?: TcfExercise
+  practice?: SantePracticeActivity
 }
 
 /** Type d’exercice du domaine Sciences et santé. */

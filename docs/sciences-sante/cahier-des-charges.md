@@ -18,13 +18,15 @@ Les niveaux décrivent une tâche de langue. La théorie reste accessible et con
 
 Le parcours se travaille dans l’ordre qui convient à la situation. Un enseignant peut présenter la théorie, faire observer une annonce, passer à l’écoute, puis alterner l’oral et l’écrit. Au terme du scénario, l’élève vérifie qu’il peut réaliser l’action avec un nouveau nom, un autre horaire ou une autre proposition.
 
-## Progression des dix thèmes
+## Progression des thèmes
 
 Le tableau décrit la progression possible de chaque thème. Les niveaux disponibles dans le générateur sont détaillés dans les lots de réalisation. Les fiches de théorie des derniers thèmes fournissent un lexique simple pour préparer les productions argumentées B1.
 
 | Thème | Niveaux | Notions et actes de parole | CE et CO | PE et PO |
 |---|---|---|---|---|
 | Parties du corps | A1, A2 | Nommer les parties du corps, trouver leur article, indiquer un endroit ou un côté | Lire des légendes et écouter une consigne qui nomme une partie du corps | Légender un dessin. Montrer et nommer une partie, puis préciser gauche ou droite. |
+| Parties du visage | A1, A2 | Nommer les parties du visage, reconnaître leur genre et leur nombre, les associer à une action | Compléter un portrait écrit, écouter un mot et reconnaître l’image | Légender un portrait numéroté. Utiliser les verbes « voir », « sentir », « entendre » ou « parler » dans une phrase. |
+| Les organes | A1, A2 | Nommer les organes, les situer et comprendre leur rôle | Compléter un texte, reconnaître une définition et écouter un mot du vocabulaire | Légender une illustration anatomique. Dire où se trouve un organe ou à quoi il sert. |
 | Blessures et douleurs | A1, A2 | Dire « J’ai mal au genou », « à la tête », « à l’épaule » ou « aux dents ». Situer un événement avec « depuis » et « hier ». | Lire un message d’absence et écouter le récit d’une chute ordinaire | Écrire un mot d’absence. Expliquer où et depuis quand un personnage a mal. |
 | Maladies, virus et symptômes | A1, A2, B1 | Nommer des symptômes fréquents. Distinguer ce que l’on ressent, le mot qui désigne une maladie et la cause évoquée dans un document. | Lire une fiche de vocabulaire ou un message de prévention et écouter un dialogue qui décrit deux symptômes | Décrire les symptômes d’un personnage. En B1, reformuler une information et distinguer un fait d’un avis dans la situation. |
 | Spécialistes de la santé | A1, A2 | Reconnaître les rôles du médecin généraliste, du dentiste, de la pédiatre, de l’ophtalmologue, de l’opticien et d’autres professionnels. Comparer l’examen des yeux et le choix de lunettes. | Lire l’annuaire d’un centre et écouter un appel d’orientation avec un motif explicite. | Présenter le motif d’un rendez-vous et demander une précision adaptée à chaque profession. [Dix sujets de PO A1 et A2](po-illustree-autres-themes.md#specialistes) |
@@ -119,6 +121,12 @@ Le premier lot a commencé avec les fiches du dépôt. Les documents transmis on
 
 Le lot commence par six sous-thèmes de soins. Chacun propose dix sujets, dont cinq à raconter en quatre images A1 et cinq à jouer à partir d’une scène A2. Neuf lots de dix sujets couvrent le reste de Sciences et santé. Les situations précisent les actions à illustrer, le rôle à jouer et les supports TCF à réemployer quand ils correspondent. [Médecin, urgences et pharmacie](po-illustree-soins.md) · [Autres thèmes](po-illustree-autres-themes.md) · [Format et critères](../grammaire/implementation/po-illustree/cahier-des-charges.md) · [Suivi des lots](../grammaire/implementation/po-illustree/suivi.md#sciences-et-santé)
 
+### Anatomie et expression de la douleur du 2 décembre
+
+- Le générateur propose dans l’ordre « Parties du corps », « Parties du visage » et « Les organes », avec les boutons A1 et A2. La fiche de vocabulaire illustré remplace l’ancienne fiche de théorie du corps. Chaque sous-thème comprend dix textes à compléter, des images à relier, des repères numérotés, le genre, le nombre, les articles, trois formats de définitions et des activités d’écoute, d’expression et de dessin.
+- « Blessures et douleurs » ajoute des exercices sur « avoir mal à », dont huit mises en situation à lire et huit illustrations individuelles à décrire. Une activité distincte fait écouter un mot pour choisir la phrase correspondante.
+- Les enregistrements disponibles réutilisent la voix `fr-FR-DeniseNeural` à `-25 %`. Il reste à enregistrer « foie », « intestin grêle », « gros intestin », « vessie », « rate » et les huit mises en situation de douleur en audio. L’accès à `speech.platform.bing.com` est bloqué dans le cloud de développement.
+
 ### Nouvelles séquences du 29 novembre
 
 Les neuf séquences ci-dessous ajoutent chacune une fiche de théorie et une activité dans chaque compétence. Les supports travaillent le même scénario. Les consignes de production donnent les informations nécessaires pour utiliser les fiches seules.
@@ -149,7 +157,7 @@ Objectif proposé pour un premier ensemble complet après inventaire. **Dix ense
 
 ## Critères de réception
 
-- Les dix thèmes sont présents et les niveaux suivent la difficulté réelle des tâches. Une option ne peut être choisie que si une fiche exploitable lui correspond.
+- Les douze thèmes sont présents et les niveaux suivent la difficulté réelle des tâches. Une option ne peut être choisie que si une fiche exploitable lui correspond.
 - Chaque fiche de théorie part d’un exemple concret et passe la relecture FALC. Les illustrations et la mise en page aident à comprendre la notion.
 - Les questions de compréhension renvoient à un indice vérifiable dans le texte ou dans la piste. Les réponses en images et en phrases sont proposées quand elles évaluent la même information. Le corrigé est cohérent avec chaque forme.
 - Les enregistrements sélectionnés se lisent de bout en bout. Le nom du fichier permet de reconnaître le sujet et la transcription correspond à l’audio et à son découpage.

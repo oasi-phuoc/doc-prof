@@ -9,6 +9,7 @@ import { peEvaluation } from '@/tcf/pe-evaluation'
 import type { TcfExercise } from '@/tcf/types'
 import { normalizeLegacySanteBlock, santeActivityByType } from './catalog'
 import { santeLinkedPrompts, santeSpecialistQuestions, santeTheory } from './content'
+import { generateSantePractice } from './pratique'
 
 export function santeExerciseForType(typeId: string): TcfExercise | undefined {
   const activity = santeActivityByType.get(typeId)
@@ -55,6 +56,10 @@ export function tryGenerateSanteBlock(
   const selected = normalizeLegacySanteBlock(config)
   const activity = santeActivityByType.get(selected.exerciseType)
   if (!activity) return null
+  if (activity.practice) return {
+    instruction: activity.instruction ?? '',
+    items: generateSantePractice(activity.practice, selected.count, rng),
+  }
 
   const blocks = activity.theory ?? santeTheory[activity.id]
   if (blocks) {

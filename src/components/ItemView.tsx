@@ -1,4 +1,5 @@
 import { AcmActivityView } from '@/acm/AcmActivityView'
+import { SantePracticeView } from './item-view/sante-pratique'
 import {PhraseSvcBlock} from './item-view/phrase-svc'
 import type { CoordShape, MathItem, PreviewMode } from '@/math/types'
 import { isWrittenProblem } from '@/math/problem-help'
@@ -241,6 +242,7 @@ export function ItemView({
     : tcfPageBreakBefore
       ? 'Remettre cette question et les suivantes sur la page précédente'
       : 'Passer cette question et les suivantes sur une nouvelle page'
+  const santeImageLine = item.santePractice?.kind === 'line' && Boolean(item.santePractice.image)
   const hideNumber =
     hideNumberOverride ||
     Boolean(item.spatialReasoning) ||
@@ -377,7 +379,7 @@ export function ItemView({
         </button>
       ) : null}
       </WorksheetSettings>
-      {item.coordScene || (hideNumber && itemLabel===undefined) || seriesNumber!==undefined ? null : <div className="item-number">{itemLabel ?? (grammarPart?.kind==='question'?grammarPart.number:index + 1)}.</div>}
+      {item.coordScene || santeImageLine || (hideNumber && itemLabel===undefined) || seriesNumber!==undefined ? null : <div className="item-number">{itemLabel ?? (grammarPart?.kind==='question'?grammarPart.number:index + 1)}.</div>}
       <div className="item-content">
         {item.logistiqueNarrative && <p className="logistique-narrative-passage">{item.logistiqueNarrative}</p>}
         {assessmentPoints && <p className="logistique-assessment-points">{assessmentPoints}</p>}
@@ -435,6 +437,7 @@ export function ItemView({
         {item.layout === 'phrase-images' && <PhraseImagesBlock item={item} mode={mode} />}
         {item.layout === 'gattegno-chart' && <GattegnoChart mode={item.chartMode} cells={item.chartCells} />}
         {item.layout === 'vocab-table' && <VocabTable item={item} />}
+        {item.santePractice && <SantePracticeView task={item.santePractice} mode={mode} number={itemLabel ?? index + 1} />}
         {item.layout === 'vocab-match' && <VocabMatch item={item} mode={mode} />}
         {item.layout === 'vocab-write' && <VocabWrite item={item} mode={mode} />}
         {item.layout === 'syllable-complete' && (

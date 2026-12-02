@@ -495,17 +495,23 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               ) : null}
               {isPhraseDomain&&activeBlock.exerciseType.endsWith('-images')&&<PhraseImageLabelControls labels={activeBlock.phraseImageLabels} shown={activeBlock.phraseImageShownCategories} onLabels={phraseImageLabels=>updatePage({phraseImageLabels})} onShown={phraseImageShownCategories=>updatePage({phraseImageShownCategories})}/>}
               {santeLevels.length > 0 ? (
-                <SelectBox
-                  label="Niveau"
-                  value={santeLevel ?? ''}
-                  onChange={(level) => {
-                    const next = typeChoices.find((type) => santeActivityLevel(type.id) === level)
-                    const type = next && exerciseTypeById[next.id]
-                    if (type) updatePage(applyType(type, activeBlock))
-                  }}
-                >
-                  {santeLevels.map((level) => <option key={level} value={level}>{level}</option>)}
-                </SelectBox>
+                <div className="mode-toggle-block">
+                  <b>Niveau</b>
+                  <div className={`mode-toggle is-${santeLevels.length}`} role="group" aria-label="Niveau">
+                    {santeLevels.map((level) => (
+                      <button key={level} type="button" aria-pressed={santeLevel === level}
+                        className={santeLevel === level ? 'active' : ''}
+                        onClick={() => {
+                          if (santeLevel === level) return
+                          const family = activeBlock.exerciseType.replace(/-(?:a1|a2|b1)$/, '')
+                          const matching = typeChoices.filter((type) => santeActivityLevel(type.id) === level)
+                          const next = matching.find((type) => type.id.replace(/-(?:a1|a2|b1)$/, '') === family) ?? matching[0]
+                          const type = next && exerciseTypeById[next.id]
+                          if (type) updatePage(applyType(type, activeBlock))
+                        }}>{level}</button>
+                    ))}
+                  </div>
+                </div>
               ) : null}
               {activePage.domain === 'acm' ? (
                 <AcmActivityPicker

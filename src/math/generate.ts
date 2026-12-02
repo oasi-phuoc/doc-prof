@@ -906,7 +906,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
     }
 
     if (page.domain === 'santé') {
-      out.push(...paginateSanteWorksheet(worksheet).map((sheet) => ({ ...sheet, configIndex: index })))
+      out.push(...paginateSanteWorksheet(worksheet, logisticsLayout).map((sheet) => ({ ...sheet, configIndex: index })))
       return
     }
 
