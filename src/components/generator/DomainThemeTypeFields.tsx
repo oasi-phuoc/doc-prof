@@ -621,22 +621,13 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   onChange={(id) => {
                     const selected = activeBlock.santeListeningPhrases ?? []
                     const pistes = selected.includes(id) ? selected.filter((entry) => entry !== id) : [...selected, id]
-                    updatePage({ santeListeningPhrases: pistes.length ? pistes : undefined,
+                    updatePage({ santeListeningPhrases: pistes.length ? pistes : undefined, tcfFormModes: undefined,
                       count: pistes.length || Math.min(5, anatomyVocabulary[listeningTopic].filter(({ audio }) => audio).length),
                     })
                   }}>
                   {anatomyVocabulary[listeningTopic].filter(({ audio }) => audio).map((term) => (
                     <option key={term.id} value={term.id}>{anatomyLabel(term)}</option>
                   ))}
-                </SelectBox>
-              )}
-              {(santeBodyListen || listeningTopic) && (
-                <SelectBox label="Réponses de compréhension orale" value={activeBlock.santeListeningFormat ?? (listeningTopic ? 'images' : 'texte')}
-                  onChange={(format) => {
-                    if (format === 'images' || format === 'texte') updatePage({ santeListeningFormat: format })
-                  }}>
-                  <option value="texte">Texte</option>
-                  <option value="images">{listeningTopic ? 'Images' : 'Images quand possible'}</option>
                 </SelectBox>
               )}
               {santeBodyGame && (
@@ -647,16 +638,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                       {(['A1', 'A2'] as const).map((level) => <button key={level} type="button"
                         aria-pressed={santeLevel === level} className={santeLevel === level ? 'active' : undefined}
                         onClick={() => {
-                          if (santeLevel !== level) updatePage({ santeBodyGameLevel: level, tcfExercise: undefined, libreItems: undefined })
+                          if (santeLevel !== level) updatePage({ santeBodyGameLevel: level, santeBodyTextId: undefined,
+                            tcfExercise: undefined, libreItems: undefined, tcfFormModes: undefined })
                         }}>{level}</button>)}
                     </div>
                   </div>
-                  <SelectBox label="Format des questions" value={activeBlock.santeBodyGameFormat ?? 'qcm_texte'} onChange={(format) => {
-                    if (format === 'qcm_texte' || format === 'qcm_image') updatePage({ santeBodyGameFormat: format })
-                  }}>
-                    <option value="qcm_texte">QCM texte</option>
-                    <option value="qcm_image">QCM images quand possible</option>
-                  </SelectBox>
                 </>
               )}
               {santePractice?.kind === 'reperes' && (

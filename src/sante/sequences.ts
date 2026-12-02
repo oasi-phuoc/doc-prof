@@ -49,6 +49,12 @@ const bodyImages = {
   'Le poignet': 'corps/poignet',
   'Le genou': 'corps/genou',
   'Le ventre': 'corps/ventre',
+  'Sur la tête': 'corps/tête',
+  'Sur l’épaule': 'corps/épaule',
+  'Sur le ventre': 'corps/ventre',
+  'Le bras gauche': '/lib/images/sante/anatomie/co/bras-gauche.webp',
+  'Le bras droit': '/lib/images/sante/anatomie/co/bras-droit.webp',
+  'Les deux bras': '/lib/images/sante/anatomie/co/deux-bras.webp',
 }
 
 const choiceImagesByTopic: Partial<Record<string, Record<string, string>>> = {
@@ -97,7 +103,7 @@ function comprehensionQuestions(resource: Comprehension, topic: string): TcfQues
             melanger: true,
             choix: choices.map(({ id, texte, correct }) => ({
               id,
-              image: `/lib/images/vocabulaire/${imageBank[texte]}.webp`,
+              image: imageBank[texte]!.startsWith('/') ? imageBank[texte]! : `/lib/images/vocabulaire/${imageBank[texte]}.webp`,
               correct,
             })),
           },

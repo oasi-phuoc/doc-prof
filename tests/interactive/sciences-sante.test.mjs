@@ -18,12 +18,14 @@ let anatomyArticlePhrases
 let anatomyActions
 let conjugateAnatomyAction
 let bodyGameBank
+let bodyWritingBank
+let bodySpeakingBank
 let readingSeries
 let applyType
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' })
-  const [sante, math, generate, validator, anatomy, passages, pageHelpers, access, articles, actions, bodyGame, reading] = await Promise.all([
+  const [sante, math, generate, validator, anatomy, passages, pageHelpers, access, articles, actions, bodyGame, reading, writing, speaking] = await Promise.all([
     server.ssrLoadModule('/src/sante/catalog.ts'),
     server.ssrLoadModule('/src/math/catalog.ts'),
     server.ssrLoadModule('/src/math/generate.ts'),
@@ -36,6 +38,8 @@ before(async () => {
     server.ssrLoadModule('/src/sante/anatomie-actions.ts'),
     server.ssrLoadModule('/src/sante/jeu-corps.ts'),
     server.ssrLoadModule('/src/components/generator/reading-series.ts'),
+    server.ssrLoadModule('/src/sante/production-corps.ts'),
+    server.ssrLoadModule('/src/sante/oral-corps.ts'),
   ])
   catalog = sante
   defaultPage = math.defaultPage
@@ -50,6 +54,8 @@ before(async () => {
   anatomyActions = actions.anatomyActions
   conjugateAnatomyAction = actions.conjugateAnatomyAction
   bodyGameBank = bodyGame.bodyGameBank
+  bodyWritingBank = writing.bodyWritingBank
+  bodySpeakingBank = speaking.bodySpeakingBank
   readingSeries = reading.readingSeries
   applyType = pageHelpers.applyType
 })
@@ -78,6 +84,13 @@ test('le domaine s’ouvre sur le premier thème et les douze cartes du corps ti
       }
     }
   }
+  for (const a5 of [false, true]) {
+    const face = buildWorksheets([{ ...config, topic: 'sante-visage', exerciseType: 'sante-visage-vocabulaire-a1' }], 42, 1, { a5 })
+    const organs = buildWorksheets([{ ...config, topic: 'sante-organes', exerciseType: 'sante-organes-vocabulaire-a2' }], 42, 1, { a5 })
+    assert.deepEqual(face.map(({ items }) => items[0].vocabEntries.length), [12, 5])
+    assert.deepEqual(organs.map(({ items }) => items[0].vocabEntries.length), [10])
+    assert([...face, ...organs].every(({ items }) => items[0].vocabCols === 3))
+  }
 })
 
 test('Sciences et santé propose des activités exploitables à chaque niveau', async () => {
@@ -92,8 +105,12 @@ test('Sciences et santé propose des activités exploitables à chaque niveau', 
       ['sante-corps', 'sante-visage', 'sante-organes'].includes(topic) ? 'Vocabulaire' : 'Théorie')), topic)
     for (const level of santeLevelsForTopic(topic)) {
       const group = types.filter(({ id }) => santeActivityByType.get(id).level === level)
-      const skills = group.flatMap(({ id, label }) => santeActivityByType.get(id).practice?.kind === 'texte'
-        ? ['CE'] : /^(CE|CO|PE|PO) —/.test(label) ? [label.slice(0, 2)] : [])
+      const skills = group.flatMap(({ id, label }) => {
+        const activity = santeActivityByType.get(id)
+        const skill = activity.exercise?.competence ?? (activity.practice?.kind === 'texte' ? 'CE'
+          : activity.practice?.kind === 'phrases' ? 'PE' : /^(CE|CO|PE|PO) —/.test(label) ? label.slice(0, 2) : undefined)
+        return skill ? [skill] : []
+      })
       const expected = topic === 'sante-organes' ? ['CE', 'CO', 'PE'] : ['CE', 'CO', 'PE', 'PO']
       assert.deepEqual([...new Set(skills)].sort(), expected, `${topic} ${level}`)
       assert(!group.some(({ id }) => id.includes('-phrases-orale-')))
@@ -193,42 +210,82 @@ test('l’anatomie garde les médias, les valeurs par défaut et les corrigés d
   assert.equal(conjugateAnatomyAction('mordre', 2), 'mord')
 })
 
-test('le jeu du corps varie le texte par niveau et la compréhension orale suit la piste choisie', async () => {
-  for (const [level, bank] of Object.entries(bodyGameBank)) {
-    assert.equal(new Set(bank.map(({ support }) => support.texte)).size, 25)
-    for (const exercise of bank) {
-      assert.equal(exercise.questions.length, 8)
-      assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
+test('la compréhension écrite propose 25 textes différents et garde les formes par question', async () => {
+  const bank = Object.values(bodyGameBank).flat()
+  assert.equal(bank.length, 25)
+  assert.equal(new Set(bank.map(({ support }) => support.texte)).size, 25)
+  assert.equal(bank.filter(({ support }) => support.titre === 'Le jeu du corps').length, 1)
+  const base = { ...defaultPage('santé'), topic: 'sante-corps', exerciseType: 'sante-corps-ce-a1', count: 8 }
+  for (const exercise of bank) {
+    assert.equal(exercise.questions.length, 8)
+    assert.equal(new Set(exercise.questions.map(({ enonce }) => enonce)).size, 8)
+    assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
+    assert(exercise.questions.every(({ formes }) => formes.lignes.reponse_modele))
+    const pages = buildWorksheets([{ ...base, santeBodyTextId: exercise.id, tcfFormModes: [undefined, 'lignes'] }], 42)
+    assert.equal(pages[0].title, `Parties du corps (${exercise.niveau === 'A1-A2' ? 'A2' : 'A1'})`)
+    const items = pages.flatMap(({ items }) => items)
+    assert.equal(items[0].tcf.exercise.id, exercise.id)
+    assert.equal(items[1].tcf.kind, 'lignes')
+    assert.equal(items.filter(({ tcf }) => tcf.kind === 'qcm').length, 7)
+    for (const question of exercise.questions) {
+      for (const choice of question.formes.qcm_image?.choix ?? []) await access(join('public', choice.image))
     }
-    const config = { ...defaultPage('santé'), topic: 'sante-corps', exerciseType: 'sante-corps-ce-a1', count: 8,
-      santeBodyGameLevel: level, santeBodyGameFormat: 'qcm_image',
-    }
-    const pages = buildWorksheets([config], 42)
-    assert.equal(pages[0].title, `Parties du corps (${level})`)
-    const questions = pages.flatMap(({ items }) => items.filter(({ tcf }) => tcf?.kind === 'qcm'))
-    assert.equal(questions.length, 8)
-    assert(questions.some(({ tcf }) => tcf.choix.some(({ image }) => image)))
   }
+})
+
+test('la production écrite et la production orale chargent le support choisi', async () => {
+  const bank = Object.values(bodyWritingBank).flat()
+  assert.equal(bank.length, 25)
+  assert.equal(new Set(bank.map(({ scene }) => scene)).size, 25)
+  assert.deepEqual(new Set(bank.map(({ type_exercice }) => type_exercice)), new Set(['question_texte', 'formulaire', 'sms_reponse', 'email_reponse']))
+  const base = { ...defaultPage('santé'), topic: 'sante-corps', count: 1 }
+  for (const exercise of bank) {
+    assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
+    const sheet = buildPage({ ...base, exerciseType: 'sante-corps-pe-a1', santeBodyTextId: exercise.id }, 42)
+    assert(sheet.items.every(({ tcfExerciseId }) => tcfExerciseId === exercise.id))
+    assert(sheet.items.at(-1).tcfPeEvaluation)
+  }
+  assert.equal(bodySpeakingBank.length, 5)
+  for (const exercise of bodySpeakingBank) {
+    assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
+    assert.equal(new Set(exercise.support.images).size, 4)
+    for (const image of exercise.support.images) await access(join('public', image))
+    const sheet = buildPage({ ...base, exerciseType: 'sante-corps-po-illustree-a1', santeBodyTextId: exercise.id }, 42)
+    assert(sheet.items.every(({ tcfExerciseId }) => tcfExerciseId === exercise.id))
+  }
+})
+
+test('la compréhension orale garde les pistes choisies et trois formes par question', async () => {
   const base = { ...defaultPage('santé'), topic: 'sante-corps', exerciseType: 'sante-corps-co-a1', count: 3 }
+  const frames = (items) => items.flatMap(({ tcf }) => tcf?.kind === 'audio_cadre' ? [tcf] : [])
   for (const [track, text] of [['echauffement', 'Quel bras lever ?'], ['stand', 'Quel organe est présenté en premier ?']]) {
-    const sheet = buildPage({ ...base, santeListeningTrack: track }, 42)
-    assert(JSON.stringify(sheet.items).includes(text))
+    const sheet = buildPage({ ...base, santeListeningTrack: track, tcfFormModes: [undefined, 'lignes', 'qcm_image'] }, 42)
+    const [frame] = frames(sheet.items)
+    assert.equal(frame.santeListening, 'document')
+    assert.equal(frame.questions[0].enonce, text)
+    assert.equal(frame.questions[0].kind, 'lignes')
+    assert.equal(frame.questions[1].mode, 'image')
+    assert(frame.questions.every(({ formSelect }) => formSelect.filled.length === 3))
+    await access(join('public', frame.audioSrc))
   }
-  for (const topic of ['corps', 'visage']) {
+  for (const topic of ['corps', 'visage', 'organes']) {
     const config = topic === 'corps' ? { ...base, santeListeningTrack: 'phrases' }
-      : { ...base, topic: 'sante-visage', exerciseType: 'sante-visage-ecouter-a1' }
-    for (const format of ['images', 'texte']) {
-      const ids = anatomyVocabulary[topic].map(({ id }) => id)
-      const pages = buildWorksheets([{ ...config, santeListeningFormat: format, santeListeningPhrases: ids }], 42, 1, { a5: true })
-      const rows = pages.flatMap(({ items }) => items[0].santePractice.rows)
-      assert.equal(rows.length, ids.length)
-      for (const row of rows) {
-        assert.match(row.transcript, /^Sur l’image, on voit .+\.$/)
-        assert.equal(row.choices.length, 3)
-        assert.equal(row.choices.filter(({ correct }) => correct).length, 1)
-        assert(row.choices.every(({ image }) => Boolean(image) === (format === 'images')))
-        await access(join('public', row.audio))
-      }
+      : { ...base, topic: 'sante-' + topic, exerciseType: `sante-${topic}-ecouter-${topic === 'organes' ? 'a2' : 'a1'}` }
+    const ids = anatomyVocabulary[topic].filter(({ audio }) => audio).map(({ id }) => id)
+    const pages = buildWorksheets([{ ...config, tcfFormModes: [undefined, 'qcm_texte', 'lignes'], santeListeningPhrases: ids }], 42, 1, { a5: true })
+    const rows = frames(pages.flatMap(({ items }) => items))
+    assert.equal(rows.length, ids.length)
+    for (const [index, row] of rows.entries()) {
+      assert.equal(row.santeListening, 'phrases')
+      const [question] = row.questions
+      assert.equal(question.formModeIndex, index + 1)
+      assert.equal(question.formSelect.filled.length, 3)
+      assert.equal(question.formSelect.active, ['qcm_texte', 'lignes'][index] ?? 'qcm_image')
+      await access(join('public', row.audioSrc))
+    }
+    if (topic !== 'organes') {
+      const support = pages[0].items[0].tcf.exercise.support
+      assert(support.transcription.every((text) => /^Sur l’image, on voit .+\.$/.test(text)))
     }
   }
 })

@@ -6,12 +6,24 @@ import { tcfBankQuestionKey } from '@/tcf/ce-questions'
 import { tcfExerciseItems } from '@/tcf/generate'
 import { tcfExerciseById } from '@/tcf/loader'
 import { peEvaluation } from '@/tcf/pe-evaluation'
-import type { TcfExercise } from '@/tcf/types'
+import type { TcfCoComplet, TcfExercise } from '@/tcf/types'
 import { normalizeLegacySanteBlock, SANTE_BODY_LISTEN_TYPE, santeActivityByType } from './catalog'
 import { santeLinkedPrompts, santeSpecialistQuestions, santeTheory } from './content'
-import { generateSanteListening, generateSantePractice } from './pratique'
+import { santeListeningExercise, generateSantePractice } from './pratique'
 import { santeDefinitionInstructions } from './pratique-catalogue'
 import { BODY_GAME_QUESTION_COUNT, BODY_GAME_TYPE, drawBodyGame } from './jeu-corps'
+import { BODY_WRITING_TYPE, drawBodyWriting } from './production-corps'
+import { BODY_SPEAKING_TYPE, drawBodySpeaking } from './oral-corps'
+
+function listeningItems(exercise: TcfCoComplet, rng: Rng, config: PageConfig, phrases = false): MathItem[] {
+  const forms = exercise.questions.map((question, index) => config.tcfFormModes?.[index + 1] ??
+    (config.santeListeningFormat === 'texte' ? 'qcm_texte' as const
+      : config.santeListeningFormat === 'images' && question.formes?.qcm_image ? 'qcm_image' as const : undefined))
+  return tcfExerciseItems(exercise, rng, [undefined, ...forms]).map((item) => ({
+    ...item, tcfExerciseId: exercise.id,
+    ...(item.tcf?.kind === 'audio_cadre' ? { tcf: { ...item.tcf, santeListening: phrases ? 'phrases' as const : 'document' as const } } : {}),
+  }))
+}
 
 export function santeExerciseForType(typeId: string): TcfExercise | undefined {
   const activity = santeActivityByType.get(typeId)
@@ -62,19 +74,21 @@ export function tryGenerateSanteBlock(
   const listeningTopic = bodyListening && selected.santeListeningTrack === 'phrases' ? 'corps'
     : activity.practice?.kind === 'ecouter' ? activity.practice.anatomy : undefined
   if (listeningTopic) {
-    return { instruction: 'Écoutez chaque piste. Cochez la partie du corps correspondante.',
-      items: generateSanteListening(listeningTopic, selected.count, rng, selected.santeListeningFormat, selected.santeListeningPhrases),
+    const exercise = santeListeningExercise(listeningTopic, selected.count, rng, selected.santeListeningPhrases)
+    return { instruction: 'Écoutez chaque piste. Identifiez la partie du corps.',
+      items: listeningItems(exercise, rng, selected, true),
     }
   }
-  if (selected.exerciseType === BODY_GAME_TYPE && selected.tcfExercise?.id !== BODY_GAME_TYPE) {
+  if (selected.exerciseType === BODY_GAME_TYPE) {
     const configured = selected.tcfExercise
-    const source = drawBodyGame(selected.santeBodyGameLevel ?? 'A1', rng, configured?.id)
-    const exercise = configured?.id === source.id && configured.type_exercice === 'annonce' ? configured : source
+    const source = drawBodyGame(selected.santeBodyGameLevel ?? 'A1', rng, selected.santeBodyTextId)
+    const exercise = configured?.competence === 'CE' && configured.type_exercice === 'annonce' &&
+      (!selected.santeBodyTextId || configured.id === source.id) ? configured : source
     const count = Math.max(1, Math.min(BODY_GAME_QUESTION_COUNT, selected.count || BODY_GAME_QUESTION_COUNT))
-    const support = { ...exercise, questions: exercise.questions.slice(0, count) }
-    const forms = support.questions.map((question) => selected.santeBodyGameFormat === 'qcm_image' && question.formes?.qcm_image
-      ? 'qcm_image' as const : 'qcm_texte' as const)
-    return { instruction: 'Lisez le texte. Cochez la bonne réponse pour chaque question.',
+    const support = exercise === configured ? exercise : { ...exercise, questions: exercise.questions.slice(0, count) }
+    const forms = support.questions.map((question, index) => selected.tcfFormModes?.[index + 1] ??
+      (selected.santeBodyGameFormat === 'qcm_image' && question.formes?.qcm_image ? 'qcm_image' as const : undefined))
+    return { instruction: selected.libreInstruction ?? exercise.consigne ?? activity.instruction ?? '',
       items: tcfExerciseItems(support, rng, [undefined, ...forms]).map((item) => ({ ...item, tcfExerciseId: support.id })),
     }
   }
@@ -106,8 +120,10 @@ export function tryGenerateSanteBlock(
     }
   }
 
-  const source = santeExerciseForType(bodyListening && selected.santeListeningTrack === 'stand'
-    ? 'sante-corps-co-a2' : selected.exerciseType)
+  const source = selected.exerciseType === BODY_WRITING_TYPE
+    ? drawBodyWriting(selected.santeBodyGameLevel ?? 'A1', rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
+    : selected.exerciseType === BODY_SPEAKING_TYPE ? drawBodySpeaking(rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
+    : santeExerciseForType(bodyListening && selected.santeListeningTrack === 'stand' ? 'sante-corps-co-a2' : selected.exerciseType)
   if (!source) {
     return {
       instruction: '',
@@ -118,13 +134,12 @@ export function tryGenerateSanteBlock(
   const exercise = edited?.id === source.id && edited.competence === source.competence &&
     edited.type_exercice === source.type_exercice ? edited : source
   const instruction = exercise.consigne === source.consigne ? activity.instruction : exercise.consigne
-  const audioExercise = bodyListening && !edited ? { ...exercise, questions: exercise.questions.slice(0, selected.count) } : exercise
-  const forms = bodyListening && selected.santeListeningFormat ? [undefined, ...audioExercise.questions.map((question) =>
-    selected.santeListeningFormat === 'images' && question.formes?.qcm_image ? 'qcm_image' as const : 'qcm_texte' as const,
-  )] : config.tcfFormModes
-  const items = tcfExerciseItems(audioExercise, rng, forms).map((item) => ({
+  if (bodyListening && exercise.type_exercice === 'complet') {
+    const audioExercise = edited?.id === exercise.id ? exercise : { ...exercise, questions: exercise.questions.slice(0, selected.count) }
+    return { instruction: instruction ?? '', items: listeningItems(audioExercise, rng, selected) }
+  }
+  const items = tcfExerciseItems(exercise, rng, config.tcfFormModes).map((item) => ({
     ...item,
-    ...(bodyListening && item.tcf?.kind === 'audio_cadre' ? { tcf: { ...item.tcf, showAudioInStudent: true } } : {}),
     tcfExerciseId: exercise.id,
   }))
   const last = items.at(-1)

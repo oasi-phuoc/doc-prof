@@ -1,5 +1,6 @@
 import { pick, shuffle, type Rng } from '@/math/rng'
 import type { MathItem } from '@/math/types'
+import type { TcfCoComplet, TcfQuestion } from '@/tcf/types'
 import { ANATOMY_IMAGES, anatomyLabel, anatomyPainArticle, anatomyPainPlace, anatomyVocabulary,
   extraPainTerms, type AnatomyTerm, type AnatomyTopic } from './anatomie'
 import { anatomyModels, type AnatomyModel } from './anatomie-modeles'
@@ -7,7 +8,7 @@ import { anatomyArticlePhrases } from './anatomie-articles'
 import { actionPronouns, anatomyActions, conjugateAnatomyAction } from './anatomie-actions'
 import { anatomyReadings } from './anatomie-lectures'
 import { painComprehension, painContractions, painNumber, painPronouns, painScenes, painSituations, painVerb } from './anatomie-textes'
-import type { SanteChoice, SanteListeningFormat, SanteMatchEdit, SantePracticeActivity, SantePracticeItem } from './pratique-types'
+import type { SanteChoice, SanteMatchEdit, SantePracticeActivity, SantePracticeItem } from './pratique-types'
 
 const allTerms = new Map([...Object.values(anatomyVocabulary).flat(), ...extraPainTerms].map((term) => [term.id, term]))
 const painTerms = [...allTerms.values()].filter(({ id }) => [
@@ -134,7 +135,7 @@ function anatomyExercises(activity: SantePracticeActivity, topic: AnatomyTopic, 
   const terms = select(rng, activity.kind === 'genre' || activity.kind === 'articles' ? concepts : pool, count)
   switch (activity.kind) {
     case 'vocabulaire':
-      return vocabulary(pool, topic === 'corps' ? 12 : 6)
+      return vocabulary(pool, 12)
     case 'relier': {
       const answers = terms.map((term) => matchEdits?.[term.id]?.label ?? anatomyLabel(term))
       const images = terms.map((term, index) => ({
@@ -181,8 +182,6 @@ function anatomyExercises(activity: SantePracticeActivity, topic: AnatomyTopic, 
       const selected = select(rng, faceVerbs, count)
       return [match(selected.map(([key]) => ({ text: anatomyLabel(allTerms.get(key)!) })), selected.map(([, verb]) => verb), rng)]
     }
-    case 'ecouter':
-      return generateSanteListening(topic, count, rng)
     default:
       return []
   }
@@ -281,23 +280,30 @@ export function santePracticeMaxCount({ kind, anatomy }: SantePracticeActivity):
   }
 }
 
-export function generateSanteListening(topic: AnatomyTopic, count: number, rng: Rng,
-  format: SanteListeningFormat = 'images', tracks?: readonly string[],
-): MathItem[] {
+export function santeListeningExercise(topic: AnatomyTopic, count: number, rng: Rng, tracks?: readonly string[]): TcfCoComplet {
   const pool = anatomyVocabulary[topic]
   const spokenTerms = pool.filter(({ audio }) => audio)
   const chosenTracks = tracks?.length ? spokenTerms.filter(({ id }) => tracks.includes(id)) : []
   const selected = chosenTracks.length ? chosenTracks : select(rng, spokenTerms, count)
-  const rows = selected.map((term) => {
+  const transcription = selected.map((term) => {
     const article = term.shownPlural ? 'des' : term.gender === 'f' ? 'une' : 'un'
     const word = term.shownPlural ? term.plural : term.singular
+    return topic === 'organes' ? word : `Sur l’image, on voit ${article} ${word}.`
+  })
+  const audios = selected.map((term) => topic === 'organes' ? term.audio! : `/lib/audio/sante/anatomie/phrase-${term.id}.mp3`)
+  const questions = selected.map((term, index): TcfQuestion => {
+    const terms = [term, ...select(rng, pool.filter((candidate) => candidate.singular !== term.singular), 2)]
     return {
-      audio: topic === 'organes' ? term.audio! : `/lib/audio/sante/anatomie/phrase-${term.id}.mp3`,
-      transcript: topic === 'organes' ? word : `Sur l’image, on voit ${article} ${word}.`,
-      choices: chooseWords(term, pool, rng, format === 'images'),
+      audio: index + 1, enonce: 'Identifiez la partie du corps.', type_reponse: 'qcm_image', melanger: true, points: 1,
+      choix: terms.map(({ image }, i) => ({ id: String(i + 1), image, correct: i === 0 })),
+      formes: {
+        qcm_texte: { melanger: true, choix: terms.map((candidate, i) => ({ id: String(i + 1), texte: anatomyLabel(candidate), correct: i === 0 })) },
+        lignes: { nb_lignes: 1, reponse_modele: anatomyLabel(term) },
+      },
     }
   })
-  return [item({ kind: 'listening-table', rows }, selected.map((term) => anatomyLabel(term)).join(' · '), true)]
+  return { id: `sante-${topic}-pistes-anatomie`, niveau: topic === 'organes' ? 'A1-A2' : 'A0-A1',
+    competence: 'CO', type_exercice: 'complet', support: { audios, transcription }, questions }
 }
 
 export function generateSantePractice(activity: SantePracticeActivity, count: number, rng: Rng,

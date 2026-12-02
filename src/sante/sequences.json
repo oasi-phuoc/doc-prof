@@ -2,16 +2,6 @@
   {
     "topic": "corps",
     "level": "A1",
-    "ce": {
-      "title": "Le jeu du corps",
-      "text": "Lina guide le jeu. Elle montre son nez et touche son menton. Sami lève le bras droit. Puis il pose sa main gauche sur sa tête. À la fin du jeu, les deux élèves plient les genoux.",
-      "questions": [
-        ["Qui guide le jeu ?", "Lina", "Sami", "Le professeur"],
-        ["Quelle partie du visage est-ce que Lina touche ?", "Le menton", "Le front", "L’oreille"],
-        ["Quel bras est-ce que Sami lève ?", "Le bras droit", "Le bras gauche", "Les deux bras"],
-        ["Que font les élèves à la fin ?", "Ils plient les genoux.", "Ils touchent leurs pieds.", "Ils ferment les yeux."]
-      ]
-    },
     "co": {
       "title": "Les gestes de l’échauffement",
       "slug": "les-gestes-de-l-echauffement",
@@ -21,12 +11,6 @@
         ["Où poser la main droite ?", "Sur la tête", "Sur l’épaule", "Sur le ventre"],
         ["Qu’est-ce qu’il faut toucher à la fin ?", "Le nez", "Le front", "Le menton"]
       ]
-    },
-    "pe": {
-      "title": "Trois consignes pour le jeu",
-      "prompt": "Vous préparez un jeu pour la classe.\nÉcrivez trois petites consignes.\nNommez une partie du visage.\nNommez une partie du bras ou de la main.\nNommez une partie de la jambe.",
-      "words": [12, 25],
-      "model": "Touchez votre nez. Levez la main droite. Maintenant, pliez les deux genoux."
     },
     "po": {
       "title": "Montrez et nommez",
@@ -60,8 +44,8 @@
       "text": "Bienvenue au stand sur le corps. Nous commençons par une carte sur les poumons. Les poumons nous permettent de respirer. À droite, vous trouverez une carte sur l’estomac. Elle explique la digestion. Pour finir, demandez à Maya la carte sur le cœur. Elle vous dira comment le sang circule.",
       "questions": [
         ["Quel organe est présenté en premier ?", "Les poumons", "Le cœur", "L’estomac"],
-        ["De quoi parle la carte située à droite ?", "De la digestion", "De la respiration", "Du sommeil"],
-        ["À qui demander la carte sur le cœur ?", "À Maya", "À Lina", "À la classe entière"]
+        ["Quel organe est sur la carte à droite ?", "L’estomac", "Les poumons", "Le cerveau"],
+        ["Sur quel organe Maya donne-t-elle des explications ?", "Le cœur", "L’estomac", "Les poumons"]
       ]
     },
     "pe": {

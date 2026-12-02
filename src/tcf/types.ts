@@ -470,6 +470,7 @@ export type TcfSheetItem =
       /** Piste du bandeau, lue dans le corrigé par défaut. */
       audioSrc?: string
       showAudioInStudent?: boolean
+      santeListening?: 'phrases' | 'document'
       questions: TcfCadreQuestion[]
     }
   | {

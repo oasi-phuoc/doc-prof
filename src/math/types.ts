@@ -1332,6 +1332,7 @@ export type ExerciseBlock = {
   santeDefinitionFormat?: import('@/sante/pratique-types').SanteDefinitionFormat
   santeDiagramFormat?: import('@/sante/pratique-types').SanteDiagramFormat
   santeBodyGameLevel?: import('@/sante/jeu-corps').BodyGameLevel
+  santeBodyTextId?: string
   santeBodyGameFormat?: import('@/sante/jeu-corps').BodyGameFormat
   santeListeningFormat?: import('@/sante/pratique-types').SanteListeningFormat
   santeListeningTrack?: import('@/sante/pratique-types').SanteListeningTrack

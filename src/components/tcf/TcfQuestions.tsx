@@ -17,6 +17,7 @@ import { TcfFormMarginIcons } from './TcfFormIcons'
 import { TcfImage } from './TexteSupport'
 import { PlayerAudio } from './PlayerAudio'
 import { WorksheetSettings } from '@/components/generator/WorksheetSettings'
+import { AudioQr } from '@/components/item-view/AudioQr'
 
 const INLINE_BLANK_RE = /_{3,}|_ _ _/g
 
@@ -395,11 +396,40 @@ export function QuestionLignes({
   )
 }
 
+function SanteListeningTable({ question, numero, audioSrc, withPrompt, mode }: {
+  question: TcfCadreQuestion; numero: number; audioSrc?: string; withPrompt: boolean; mode: PreviewMode
+}) {
+  const show = mode === 'answers'
+  const count = question.kind === 'qcm' ? question.choix.length : 3
+  const answers = question.kind === 'qcm' ? question.choix.map(({ lettre, texte, image, correct }) => (
+    <td key={lettre}><span className="sante-listening-choice">
+      {image ? <TcfImage src={image} alt={`Choix ${lettre}`} /> : texte}
+      <span aria-hidden className={`oral-qcm-box${show && correct ? ' checked' : ''}`} />
+    </span></td>
+  )) : <td className="sante-listening-write" colSpan={count}>
+    <LignesReponse nbLignes={question.nbLignes} texte={show ? question.reponseModele : undefined} />
+  </td>
+  return <table className="sante-listening-table sante-listening-question" aria-label={`Question ${numero}`}>
+    <colgroup><col className="sante-listening-number-col" /><col className="sante-listening-qr-col" /><col span={count} /></colgroup>
+    <tbody>
+      <tr>
+        <th scope="row" rowSpan={withPrompt ? 2 : 1} className="sante-listening-number">{numero}.</th>
+        <td rowSpan={withPrompt ? 2 : 1}>
+          <AudioQr src={audioSrc} label={`Piste ${numero} · QR audio`} placeholder="sante-audio-empty" />
+        </td>
+        {withPrompt ? <td className="sante-listening-prompt" colSpan={count}>{question.enonce}</td> : answers}
+      </tr>
+      {withPrompt && <tr>{answers}</tr>}
+    </tbody>
+  </table>
+}
+
 /** Cadre Audio N contenant plusieurs questions (trois audios moyens). */
 export function AudioCadre({
   audioLabel,
   audioSrc,
   showAudioInStudent,
+  santeListening,
   questions,
   children,
   mode,
@@ -413,6 +443,7 @@ export function AudioCadre({
   audioLabel: string
   audioSrc?: string
   showAudioInStudent?: boolean
+  santeListening?: 'phrases' | 'document'
   questions: TcfCadreQuestion[]
   children?: ReactNode
   mode: PreviewMode
@@ -421,6 +452,22 @@ export function AudioCadre({
   framePageBreakBefore?: boolean
   onTogglePageBreak?: (modeIndex: number) => void
 }) {
+  if (santeListening) {
+    return <div className="sante-listening-tables">
+      {questions.map((question) => {
+        const numero = question.formModeIndex ?? question.numero
+        const forms = question.formSelect
+        return <div key={numero} className="tcf-audio-cadre-q" data-tcf-question-index={numero}>
+          {forms && onSelectForm && <WorksheetSettings label={`Question ${numero}`}>
+            <TcfFormMarginIcons filled={forms.filled} active={forms.active} layout="cadre" onSelect={(form) => onSelectForm(numero, form)} />
+          </WorksheetSettings>}
+          <SanteListeningTable question={question} numero={numero} audioSrc={audioSrc} withPrompt={santeListening === 'document'} mode={mode} />
+        </div>
+      })}
+      {mode === 'answers' && audioSrc && <audio className="sante-listening-player no-print" controls preload="none" src={audioSrc}
+        aria-label={`Écouter · ${audioLabel}`} />}
+    </div>
+  }
   return (
     <div className="tcf-question is-audio-frame is-audio-cadre">
       <AudioFrameHead label={audioLabel} audioSrc={mode === 'answers' || showAudioInStudent ? audioSrc : undefined} withQr={showAudioInStudent} />

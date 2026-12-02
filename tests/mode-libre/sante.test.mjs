@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createServer } from 'vite'
 
-test('les 90 exercices Santé reprennent leur support édité et leur pagination', async () => {
+test('les exercices Santé reprennent leur support édité et leur pagination', async () => {
   const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
     const [catalogue, math, generation, sante, profile] = await Promise.all([
@@ -13,14 +13,14 @@ test('les 90 exercices Santé reprennent leur support édité et leur pagination
       server.ssrLoadModule('/src/components/generator/libre/profiles.ts'),
     ])
     const linked = catalogue.SANTE_EXERCISE_TYPES.filter(({ id }) => profile.liveEditorProfile('santé', id, 'a4-portrait') === 'activite-sante')
-    assert.equal(linked.length, 90)
+    assert.equal(linked.length, 91)
     const competences = new Set()
     for (const { id, topic } of linked) {
       const source = sante.santeExerciseForType(id)
       assert(source, id)
       competences.add(source.competence)
       const config = { ...math.defaultPage('santé'), exerciseType: id, topic }
-      const prepared = id === 'sante-corps-ce-a1' ? { ...config, tcfExercise: source } : config
+      const prepared = { ...config, tcfExercise: source }
       const defaultPages = generation.buildWorksheets([prepared], 42)
       const modified = { ...source, consigne: 'Consigne personnalisée' }
       const saved = JSON.parse(JSON.stringify({ ...config, tcfExercise: modified }))

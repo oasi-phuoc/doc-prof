@@ -1,7 +1,7 @@
 import type { WorksheetBlock, WorksheetPage } from '@/math/types'
 import { splitTcfAudioQuestionPages } from '@/tcf/audio-question-pages'
 import { headingForSlice } from '@/math/page-break-heading'
-import { SANTE_BODY_LISTEN_TYPE, SANTE_TOPICS, santeActivityForType } from './catalog'
+import { SANTE_TOPICS, santeActivityForType } from './catalog'
 import { BODY_GAME_TYPE } from './jeu-corps'
 
 function withSantePageBreaks(block: WorksheetBlock): WorksheetBlock {
@@ -27,13 +27,13 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, f
   const pages = worksheet.blocks.flatMap((source, sourceBlockIndex) => {
     const activity = santeActivityForType(source.exerciseType)
     const practice = activity?.practice
-    const bodyVocabulary = activity && practice?.kind === 'vocabulaire' && practice.anatomy === 'corps'
+    const vocabulary = practice?.kind === 'vocabulaire'
     const bodyGame = source.exerciseType === BODY_GAME_TYPE
-    const topic = (bodyVocabulary || bodyGame) && SANTE_TOPICS.find(({ id }) => id === 'sante-corps')
+    const topic = (vocabulary || bodyGame) && SANTE_TOPICS.find(({ id }) => id === `sante-${activity?.topic}`)
     const reading = bodyGame ? source.items.find(({ tcf }) => tcf?.kind === 'support')?.tcf : undefined
     const level = reading?.kind === 'support' && reading.exercise.niveau === 'A1-A2' ? 'A2' : activity?.level
     const drawing = practice?.kind === 'dessiner'
-    let block = withSantePageBreaks({ ...source, sourceBlockIndex, title: bodyVocabulary ? activity.label : source.title,
+    let block = withSantePageBreaks({ ...source, sourceBlockIndex, title: vocabulary && activity ? activity.label : source.title,
       ...(drawing ? { columns: 2 } : {}),
     })
     if (bodyGame && (a5 || (block.questionGapPx ?? 0) > 20 || fontScale > 1.1)) {
@@ -42,16 +42,27 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, f
       block = { ...block, tcfPageBreakAfter: block.items.map((_, index) =>
         index >= first && (index - first) % step === 0) }
     }
-    if (source.exerciseType === SANTE_BODY_LISTEN_TYPE && a5) {
-      const audio = block.items.find(({ tcf }) => tcf?.kind === 'audio_cadre')?.tcf
-      const cut = audio?.kind === 'audio_cadre' && ((block.questionGapPx ?? 0) > 12 || fontScale > 1.1 ||
-        audio.questions.some((question) => question.kind === 'qcm' && question.choix.some(({ image }) => image)))
-        ? audio.questions[2]?.formModeIndex : undefined
-      if (cut != null) block = { ...block, tcfQuestionPageBreakBefore: [cut] }
+    const audioQuestions = block.items.flatMap(({ tcf }) => tcf?.kind === 'audio_cadre' && tcf.santeListening ? tcf.questions : [])
+    if (audioQuestions.length) {
+      const cuts = new Set(block.tcfQuestionPageBreakBefore)
+      const budget = a5 ? 370 : 630
+      const gap = block.questionGapPx ?? 25
+      let used = 0
+      for (const question of audioQuestions) {
+        const size = question.kind === 'qcm' && question.mode === 'image' ? (a5 ? 113 : 135) : (a5 ? 83 : 95)
+        const required = size * Math.max(1, fontScale) + gap
+        if (used && used + required > budget && question.formModeIndex != null) {
+          cuts.add(question.formModeIndex)
+          used = 0
+        }
+        used += required
+      }
+      block = { ...block, tcfQuestionPageBreakBefore: [...cuts] }
     }
     const page = { ...worksheet, blocks: [block], items: block.items,
       title: topic && level ? `${topic.label} (${level})` : worksheet.title,
     }
+    if (audioQuestions.length) return splitTcfAudioQuestionPages(page, true) ?? [page]
     const first = block.items[0]
     const table = first?.santePractice
     if (first && table?.kind === 'match' && table.left.some(({ image }) => image)) {
@@ -76,7 +87,7 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, f
     }
     if (first && table?.kind === 'listening-table') {
       const baseHeight = table.rows.some(({ choices }) => choices[0]?.image) ? (a5 ? 93 : 112) : (a5 ? 86 : 98)
-      const rowHeight = baseHeight * Math.max(1, fontScale) + (block.questionGapPx ?? 0)
+      const rowHeight = baseHeight * Math.max(1, fontScale) + (block.questionGapPx ?? 25)
       const rowsPerPage = Math.max(1, Math.floor((a5 ? 403 : 648) / rowHeight))
       return Array.from({ length: Math.ceil(table.rows.length / rowsPerPage) }, (_, index) => {
         const offset = index * rowsPerPage

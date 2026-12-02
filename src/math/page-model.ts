@@ -23,6 +23,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     santeDefinitionFormat: page.santeDefinitionFormat,
     santeDiagramFormat: page.santeDiagramFormat,
     santeBodyGameLevel: page.santeBodyGameLevel,
+    santeBodyTextId: page.santeBodyTextId,
     santeBodyGameFormat: page.santeBodyGameFormat,
     santeListeningFormat: page.santeListeningFormat,
     santeListeningTrack: page.santeListeningTrack,

@@ -21,7 +21,7 @@ const anatomyActivities: readonly Entry[] = [
   ['pluriel', 'Mettre les mots au pluriel', 'Réécrivez chaque mot au pluriel avec l’article « les ».', 5],
   ['articles', 'Choisir l’article', 'Complétez les phrases avec « le », « la », « l’ » ou « les ».', 10],
   ['definition', 'Définitions', santeDefinitionInstructions['definition-qcm'], 6],
-  ['phrases', 'PE — Écrire une phrase avec l’image', 'Regardez l’image. Conjuguez le verbe proposé. Complétez avec le mot illustré.', 5],
+  ['phrases', 'Écrire une phrase avec l’image', 'Regardez l’image. Conjuguez le verbe proposé. Complétez avec le mot illustré.', 5],
   ['dessiner', 'Dessiner la partie nommée', 'Dessinez dans chaque cadre la partie du corps ou l’organe indiqué.', 6],
   ['ecouter', 'CO — Compréhension orale', 'Écoutez chaque piste. Cochez la partie du corps correspondante.', 5],
 ]

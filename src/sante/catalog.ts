@@ -3,6 +3,9 @@ import { santeSequenceActivities } from './sequences'
 import { santeAnatomyLevels, santePracticeActivities } from './pratique-catalogue'
 import type { AnatomyTopic } from './anatomie'
 import type { SanteActivity, SanteLevel } from './types'
+import { bodyGameBank } from './jeu-corps'
+import { bodyWritingBank } from './production-corps'
+import { bodySpeakingBank } from './oral-corps'
 
 export const SANTE_DOMAIN = 'santé' as const
 export const SANTE_BODY_LISTEN_TYPE = 'sante-corps-co-a1'
@@ -23,6 +26,10 @@ export const SANTE_TOPICS: Topic[] = [
 
 const activities: SanteActivity[] = [
   ...santePracticeActivities,
+  { id: 'corps-ce-a1', topic: 'corps', label: 'Compréhension écrite', level: 'A1', exercise: bodyGameBank.A1[0],
+    instruction: 'Lisez le texte. Répondez aux questions.' },
+  { id: 'corps-pe-a1', topic: 'corps', label: 'Production écrite', level: 'A1', exercise: bodyWritingBank.A1[0] },
+  { id: 'corps-po-illustree-a1', topic: 'corps', label: 'PO — Raconter en quatre images', level: 'A1', exercise: bodySpeakingBank[0] },
   { id: 'douleurs-theorie-a1', topic: 'douleurs', label: 'Théorie — Dire où j’ai mal', level: 'A1' },
   {
     id: 'douleurs-co-ventre-a1', topic: 'douleurs', label: 'CO — Le mal de ventre', level: 'A1',
@@ -97,7 +104,8 @@ export function isSanteExerciseType(typeId: string): boolean {
 export const SANTE_EXERCISE_TYPES: ExerciseType[] = Array.from(santeActivityByType, ([id, activity]) => ({
   id,
   topic: `sante-${activity.topic}`,
-  label: `${activity.label} (${activity.level})`,
+  label: activity.practice?.kind === 'phrases' || id === 'sante-corps-ce-a1' || id === 'sante-corps-pe-a1'
+    ? activity.label : `${activity.label} (${activity.level})`,
   description: activity.label,
   instruction: activity.instruction ?? '',
   visual: 'texte',

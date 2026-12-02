@@ -87,25 +87,28 @@ export function SantePracticeView({ task, mode, number }: {
         </tr>)}</tbody>
       </table>
     case 'listening-table':
-      return <table className="sante-listening-table" aria-label="Pistes et réponses">
-        <thead><tr><th scope="col">N°</th><th scope="col">Audio</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
-        <tbody>{task.rows.map(({ audio, choices, transcript }, index) => {
+      return <div className="sante-listening-tables">
+        {task.rows.map(({ audio, choices, transcript }, index) => {
           const rowNumber = (task.offset ?? 0) + index + 1
-          return <tr key={audio}>
-            <th scope="row" className="sante-match-number">{rowNumber}.</th>
-            <td><div className="sante-listening-audio">
-              <AudioQr src={audio} label={`Piste ${rowNumber} · QR audio`} placeholder="sante-audio-empty" />
-              <audio className="no-print" controls preload="none" src={audio} aria-label={`Écouter la piste ${rowNumber}`} />
-            </div>{show && <small>{transcript}</small>}</td>
-            {choices.map(({ image, value, correct }, choice) => <td key={value}>
-              <span className="sante-listening-choice">
-                {image ? <WorksheetImage src={image.src} alt={show ? image.alt : `Image ${String.fromCharCode(65 + choice)}`} /> : value}
-                <span aria-hidden className={`oral-qcm-box${show && correct ? ' checked' : ''}`} />
-              </span>
-            </td>)}
-          </tr>
-        })}</tbody>
-      </table>
+          return <div key={audio}>
+            <table className="sante-listening-table sante-listening-question" aria-label={`Question ${rowNumber}`}>
+              <colgroup><col className="sante-listening-number-col" /><col className="sante-listening-qr-col" /><col span={choices.length} /></colgroup>
+              <tbody><tr>
+                <th scope="row" className="sante-listening-number">{rowNumber}.</th>
+                <td><AudioQr src={audio} label={`Piste ${rowNumber} · QR audio`} placeholder="sante-audio-empty" /></td>
+                {choices.map(({ image, value, correct }, choice) => <td key={value}>
+                  <span className="sante-listening-choice">
+                    {image ? <WorksheetImage src={image.src} alt={show ? image.alt : `Image ${String.fromCharCode(65 + choice)}`} /> : value}
+                    <span aria-hidden className={`oral-qcm-box${show && correct ? ' checked' : ''}`} />
+                  </span>
+                </td>)}
+              </tr></tbody>
+            </table>
+            {show && <><audio className="sante-listening-player no-print" controls preload="none" src={audio} aria-label={`Écouter la piste ${rowNumber}`} />
+              <small>{transcript}</small></>}
+          </div>
+        })}
+      </div>
     case 'diagram': {
       const offset = task.offset ?? 0
       return <table className="sante-anatomy" role="presentation">

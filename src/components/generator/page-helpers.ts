@@ -274,6 +274,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     santeDefinitionFormat: undefined,
     santeDiagramFormat: undefined,
     santeBodyGameLevel: type.id === BODY_GAME_TYPE ? 'A1' : undefined,
+    santeBodyTextId: undefined,
     santeBodyGameFormat: undefined,
     santeListeningTrack: undefined,
     santeListeningFormat: undefined,

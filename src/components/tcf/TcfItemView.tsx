@@ -151,6 +151,7 @@ export function TcfItemView({
           audioLabel={tcf.audioLabel}
           audioSrc={tcf.audioSrc}
           showAudioInStudent={tcf.showAudioInStudent}
+          santeListening={tcf.santeListening}
           blankStyle={blankStyle}
           questions={questions}
           pageBreakBefore={tcfQuestionPageBreakBefore}
