@@ -1,0 +1,430 @@
+{
+  "lot": "b2",
+  "date": "2026-12-02",
+  "referencesDeStyle": [
+    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "gram-po-b2-01",
+      "niveau": "A1",
+      "titre": "Arriver au marché le matin",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-01-01.webp",
+          "alt": "Un maraîcher installe ses pommes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "34e25841fbc6b5d17dec5a94ba404e66037a33c6aef701031b1dceb5ddafd730"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-01-02.webp",
+          "alt": "Une cliente arrive et salue.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c972132fe76301aad2923101ba37b864f0e45c2997caaa4e77b9b1548170b9a8"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-01-03.webp",
+          "alt": "Elle choisit des fruits.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6fd511aac522933250ff7c7c0b9262bfaa4fc8f8c8fd21329e8d1344a7def179"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-01-04.webp",
+          "alt": "Elle quitte l’étal avec son sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "002d98e1422beaac9de9b91e44c75a768298d1fb24b1808e42410f9f1ab25567"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-02",
+      "niveau": "A1",
+      "titre": "Prendre congé après un cours du soir",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-02-01.webp",
+          "alt": "Deux personnes rangent des cahiers.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "78cee089645d3a822820c0a2679a3a371545cf64c25a98669f80927f0b4b838d"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-02-02.webp",
+          "alt": "L’enseignante se lève.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c3275a3e6a42c75599853581f399ea766fc921a951ac3449369893e3503752ed"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-02-03.webp",
+          "alt": "Un élève s’arrête près de la porte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "faa2bf6c227e31d1042b2db160685d11c72a4cc1a7f706b608cd23d58416b44f"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-02-04.webp",
+          "alt": "Il rejoint le couloir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1abbcbb7d431140de96d7cb849c6a6db9ca06cfd28a5701db440ff7f6b879587"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-03",
+      "niveau": "A1",
+      "titre": "Un appel qui commence et finit",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-03-01.webp",
+          "alt": "Une personne compose un numéro.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b5342a95aa0b23818566de2f827929a673f72c52815e87645221f20c2dbf3e9c"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-03-02.webp",
+          "alt": "Un collègue décroche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f10a73fa3530b2d43259de4adc804af20fd24f705203f9ddf97d2e4ad229c651"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-03-03.webp",
+          "alt": "La personne vérifie son agenda pendant l’appel.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8e170a08cbf18e7ffab25f068fd8a30cceac113490998099561c418c4ff30d9f"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-03-04.webp",
+          "alt": "La personne repose le téléphone.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0d3c0851ad34b36a9672550330a883241947f17c00039cd6b00965d2c7f0c439"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-04",
+      "niveau": "A1",
+      "titre": "Retrouver une amie au café",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-04-01.webp",
+          "alt": "Une amie attend à une table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "16b57d7289034d7e83d7e62461957b2e8c1803b06929a0c124064e8a27ef5b26"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-04-02.webp",
+          "alt": "L’autre entre et lui fait signe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "825e50e2479a5dcfefb911c6c8b2f50e0c181962c164a6476ddd4b8ded21250a"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-04-03.webp",
+          "alt": "Elles s’installent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a6541a5ccdcfc2d99bdf11d4b49e4de100fba66a8d4a4780527e702efddd87c4"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-04-04.webp",
+          "alt": "L’une fait un geste d’au revoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1aacf26a9b0772c77c251297a5be80a2f2cfae5b5108a3723440f0237aca042e"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-05",
+      "niveau": "A1",
+      "titre": "Dire à demain à la sortie",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-05-01.webp",
+          "alt": "Une élève ferme son casier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2acccdbb092c0f9aea6ae3b3bc537afe6ea2d6e0abbe57cf94d808c40dad77b0"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-05-02.webp",
+          "alt": "Elle retrouve un camarade.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d50e994f68490a8d5004ed18266183f11e451edfc561fd48681604ac6c5590d0"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-05-03.webp",
+          "alt": "Ils préparent leurs sacs pour le lendemain.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "baaafd55cd7436ae6705007ef337214aa7d29a3958466547a0fb04625cf514d6"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-05-04.webp",
+          "alt": "Ils se séparent au portail.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e93a0dc0c9b6fec755f9b0040d910fcbab7bf2455af69dc86b7c0b663fb4ec9a"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-06",
+      "niveau": "A1",
+      "titre": "Dire bonsoir à l’accueil",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-06-01.webp",
+          "alt": "Une personne arrive devant un cinéma éclairé le soir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4bd2299068a3b028f380f9cebd3389e3407a81474a167f52f1e3a78ebf70f110"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-06-02.webp",
+          "alt": "Elle salue l’employé.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "431e0c4611d8730521f00f40b701aceecdbd791a11d45eb250193a4ceebdb7ce"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-06-03.webp",
+          "alt": "Elle montre un billet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c8a3f7388857ff9030fef20faa24d43766aaf07f52abf5b3afdd98a259ef2c15"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-06-04.webp",
+          "alt": "Elle remercie avant de passer.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7ecb807175f8d9b29880ec39aa61d70e0162fbbea52da77f90eefd43ec5d7677"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-07",
+      "niveau": "A1",
+      "titre": "Une rencontre dans le bus",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-07-01.webp",
+          "alt": "Une jeune personne monte dans le bus.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fc4221efad35e8988360350d1c703513e32d30462d6bc207553f6eb3287280e4"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-07-02.webp",
+          "alt": "Elle voit un voisin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4eec9a3110404b81a5ea0225584f64dc8eec0009608ee79528ce39d3f0fb9336"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-07-03.webp",
+          "alt": "Elle le salue près des sièges.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e05a1c082af305e496e454ab62ee5be15a7fc41f15164cf92ea5b056df3fd294"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-07-04.webp",
+          "alt": "Le voisin descend au prochain arrêt.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "725fe204017aefb9d3d5743d81a12e58b49b716575bb7d05d9dc9ba3b83f8e80"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-08",
+      "niveau": "A1",
+      "titre": "Partir pour le week-end",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-08-01.webp",
+          "alt": "Deux collègues ferment le bureau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "96ad2c6bea46f0e45e163d156187278804c038d68b00b4a75889098e5fa579f6"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-08-02.webp",
+          "alt": "L’un met sa veste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dd896713c1f9f719f3c3d3e20c8cee98eaa95540253f814db62d3848cd04e7cc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-08-03.webp",
+          "alt": "L’autre salue le gardien.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1713c1c8c44339ce261692176509cfddcdcd09b093cc3b4020d094ef846a4800"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-08-04.webp",
+          "alt": "Les collègues quittent le bâtiment.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a47daaf029cddcc3362a25802e5032a55893faa3c6cf74f73ceb9728fb90351c"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-09",
+      "niveau": "A1",
+      "titre": "Saluer au tournoi",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-09-01.webp",
+          "alt": "Une équipe rejoint un terrain.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9d11f14e78c6cd755b5e4a785a76c6ee420008f77c20d7eff030c4640edb56b8"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-09-02.webp",
+          "alt": "Son capitaine salue l’équipe adverse.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7d8b01d80b694187f53ffaca8911f7c990de33a80530e33688a99d70ac50223c"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-09-03.webp",
+          "alt": "Une poignée de main marque la fin du match.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b0e0265392af126b06b1dc12e272752dcd3ddd94d6adcea181955dab746f68ba"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-09-04.webp",
+          "alt": "Les groupes repartent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8b5b62d7e47ed9c66fe967674d6543bca8266e8adada8923251ffdb0c74afab5"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b2-10",
+      "niveau": "A1",
+      "titre": "Accueillir une nouvelle élève",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-10-01.webp",
+          "alt": "Une élève s’arrête à la porte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "04c0af9088d3aa2477903a31db77a4bfacf86e5f25286a95df254c2a204bb829"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-10-02.webp",
+          "alt": "Une camarade lui sourit.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "72dd8d0d29e88118d1a092446c59676a0c598b1b05eab67aa66ba647cff1cff2"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-10-03.webp",
+          "alt": "La camarade montre une place libre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d96511e3a597fa8d1173c230f3d68ca452afc2c16c7d12e40823fd203b9afc19"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b2-10-04.webp",
+          "alt": "Elles se saluent au moment de partir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f2d411b2eceecb6a110b05bd8cd55f278b1f6a5c608f5b93e94e599757b2fd4f"
+        }
+      ]
+    }
+  ]
+}

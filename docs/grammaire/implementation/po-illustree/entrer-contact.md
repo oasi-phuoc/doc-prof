@@ -78,14 +78,55 @@ En A1, chaque ligne donne quatre fichiers à produire ou à vérifier dans l’o
 | --- | --- | --- | --- | --- |
 | `gram-po-b2-01` · A1 | Arriver au marché le matin | 1. Un maraîcher installe ses pommes<br>2. Une cliente arrive et salue<br>3. Elle choisit des fruits<br>4. Elle quitte l’étal avec son sac | Saluez et prenez congé au marché. | — |
 | `gram-po-b2-02` · A1 | Prendre congé après un cours du soir | 1. Deux personnes rangent des cahiers<br>2. L’enseignante se lève<br>3. Un élève s’arrête près de la porte<br>4. Il rejoint le couloir | Choisissez une formule adaptée au départ le soir. | — |
-| `gram-po-b2-03` · A1 | Un appel qui commence et finit | 1. Une personne compose un numéro<br>2. Un collègue décroche<br>3. Les deux consultent leur agenda<br>4. La personne repose le téléphone | Ouvrez et fermez l’appel. | — |
+| `gram-po-b2-03` · A1 | Un appel qui commence et finit | 1. Une personne compose un numéro<br>2. Un collègue décroche<br>3. La personne vérifie son agenda pendant l’appel<br>4. La personne repose le téléphone | Ouvrez et fermez l’appel. | — |
 | `gram-po-b2-04` · A1 | Retrouver une amie au café | 1. Une amie attend à une table<br>2. L’autre entre et lui fait signe<br>3. Elles s’installent<br>4. L’une fait un geste d’au revoir | Utilisez « Salut » au bon moment. | — |
-| `gram-po-b2-05` · A1 | Dire à demain à la sortie | 1. Une élève ferme son casier<br>2. Elle retrouve un camarade<br>3. Ils regardent leurs sacs prêts pour le lendemain<br>4. Ils se séparent au portail | Terminez l’échange en annonçant que vous vous reverrez demain. | — |
+| `gram-po-b2-05` · A1 | Dire à demain à la sortie | 1. Une élève ferme son casier<br>2. Elle retrouve un camarade<br>3. Ils préparent leurs sacs pour le lendemain<br>4. Ils se séparent au portail | Terminez l’échange en annonçant que vous vous reverrez demain. | — |
 | `gram-po-b2-06` · A1 | Dire bonsoir à l’accueil | 1. Une personne arrive devant un cinéma éclairé le soir<br>2. Elle salue l’employé<br>3. Elle montre un billet<br>4. Elle remercie avant de passer | Saluez en tenant compte du moment. | — |
 | `gram-po-b2-07` · A1 | Une rencontre dans le bus | 1. Une jeune personne monte dans le bus<br>2. Elle voit un voisin<br>3. Elle le salue près des sièges<br>4. Le voisin descend au prochain arrêt | Dites bonjour, puis au revoir au moment adapté. | — |
-| `gram-po-b2-08` · A1 | Partir pour le week-end | 1. Deux collègues ferment le bureau<br>2. L’un met sa veste<br>3. L’autre salue le gardien<br>4. Tous quittent le bâtiment | Souhaitez un bon week-end à la fin de l’échange. | — |
+| `gram-po-b2-08` · A1 | Partir pour le week-end | 1. Deux collègues ferment le bureau<br>2. L’un met sa veste<br>3. L’autre salue le gardien<br>4. Les collègues quittent le bâtiment | Souhaitez un bon week-end à la fin de l’échange. | — |
 | `gram-po-b2-09` · A1 | Saluer au tournoi | 1. Une équipe rejoint un terrain<br>2. Son capitaine salue l’équipe adverse<br>3. Une poignée de main marque la fin du match<br>4. Les groupes repartent | Proposez deux salutations, au début et à la fin. | — |
 | `gram-po-b2-10` · A1 | Accueillir une nouvelle élève | 1. Une élève s’arrête à la porte<br>2. Une camarade lui sourit<br>3. La camarade montre une place libre<br>4. Elles se saluent au moment de partir | Accueillez-la et prenez congé. | — |
+
+**Correspondances avec la banque A1.** Les [scénarios existants](../../../../src/grammaire/curriculum/data/b2.json) indiquent déjà la formule ou le moment à travailler. Les nouvelles séries donnent à observer le lieu, l’interlocuteur et les gestes de l’arrivée ou du départ.
+
+| Série illustrée | Scénario proche | Apport à conserver |
+| --- | --- | --- |
+| `gram-po-b2-02` · Prendre congé après un cours du soir | `b2-a1-scenario-003`, `b2-a1-scenario-006` | Le moment visible et le départ de la classe permettent de jouer ensemble l’au revoir et le souhait de bonne soirée. |
+| `gram-po-b2-04` · Retrouver une amie au café | `b2-a1-scenario-002` | Les quatre images permettent d’employer « Salut » à l’arrivée et au départ, selon le geste observé. |
+| `gram-po-b2-05` · Dire à demain à la sortie | `b2-a1-scenario-040` | La carte donne le prochain rendez-vous pour justifier « À demain ». |
+| `gram-po-b2-06` · Dire bonsoir à l’accueil | `b2-a1-scenario-023` | L’horaire fictif et le billet relient « Bonsoir » à l’accueil du public et à une action facile à jouer. |
+
+**Cartes de rôle et réponses modèles.** Les élèves peuvent choisir une formule équivalente adaptée au moment et à la relation.
+
+| Sujet | Information sur les rôles | Échange possible |
+| --- | --- | --- |
+| `gram-po-b2-01` | Vous faites vos courses le matin. Vous vouvoyez le maraîcher. | « Bonjour. » « Bonjour, vous voulez des pommes ? » « Oui, merci. Au revoir, bonne journée. » |
+| `gram-po-b2-02` | Il est vingt heures. Vous quittez le cours et vous vouvoyez votre enseignante. | « Au revoir, bonne soirée ! » « Merci, à la prochaine ! » |
+| `gram-po-b2-03` | Vous téléphonez à un collègue pour confirmer un rendez-vous mardi. Vous vous tutoyez. | « Allô ? » « Bonjour, c’est Lina. Tu es libre mardi ? » « Oui, à dix heures. » « D’accord, merci. À mardi ! » |
+| `gram-po-b2-04` | Vous retrouvez votre amie au café. Vous vous tutoyez. | « Salut, tu vas bien ? » « Oui, et toi ? » Plus tard, « Salut, à bientôt ! » |
+| `gram-po-b2-05` | Vos cours reprennent demain. Vous vous retrouvez à la même heure. | « On se retrouve demain à huit heures ? » « Oui, à demain ! » |
+| `gram-po-b2-06` | Vous arrivez au cinéma le soir et vous vouvoyez l’employé. | « Bonsoir, voici mon billet. » « Merci, la salle est à droite. » « Bonne soirée ! » |
+| `gram-po-b2-07` | Vous croisez votre voisin dans le bus en journée. Vous vous vouvoyez. | « Bonjour, comment allez-vous ? » « Bien, merci. Je descends ici. » « Au revoir, bonne journée. » |
+| `gram-po-b2-08` | Vous partez le vendredi après le travail. Le gardien reste à son poste. | « Au revoir, bon week-end ! » « Merci, à vous aussi ! » |
+| `gram-po-b2-09` | Vous connaissez les joueurs adverses. Vous les saluez au début et quittez le terrain après le match. | « Salut, bon match ! » Après le match, « Bravo, à bientôt ! » |
+| `gram-po-b2-10` | Vous accueillez une nouvelle élève en journée. Montrez-lui la place libre. | « Bonjour, je m’appelle Léa. Tu peux t’asseoir ici. » « Merci ! » Plus tard, « À bientôt, Léa ! » |
+
+**Critères d’observation.** L’élève reconnaît le moment de la salutation, choisit une formule adaptée au destinataire et termine l’échange par une formule de départ.
+
+**Images prêtes.** Dix sujets, 40 images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-b2-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Arriver au marché le matin · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-01-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-01-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-01-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-01-04.webp) |
+| Prendre congé après un cours du soir · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-02-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-02-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-02-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-02-04.webp) |
+| Un appel qui commence et finit · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-03-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-03-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-03-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-03-04.webp) |
+| Retrouver une amie au café · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-04-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-04-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-04-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-04-04.webp) |
+| Dire à demain à la sortie · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-05-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-05-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-05-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-05-04.webp) |
+| Dire bonsoir à l’accueil · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-06-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-06-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-06-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-06-04.webp) |
+| Une rencontre dans le bus · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-07-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-07-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-07-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-07-04.webp) |
+| Partir pour le week-end · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-08-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-08-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-08-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-08-04.webp) |
+| Saluer au tournoi · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-09-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-09-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-09-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-09-04.webp) |
+| Accueillir une nouvelle élève · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-10-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-10-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-10-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b2-10-04.webp) |
 
 <a id="b3"></a>
 
