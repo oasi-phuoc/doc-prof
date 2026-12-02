@@ -1513,5 +1513,383 @@
       "point-de-vue"
     ],
     "points": 5
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-po-entretien-parcours-loisirs",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "entretien",
+    "theme": "DELF B1 junior et scolaire · Épreuve blanche web",
+    "scenario": "ecole",
+    "scene": "Se présenter et parler de ses projets",
+    "support": {
+      "questions": [
+        "Pouvez-vous vous présenter et parler de votre journée habituelle ?",
+        "Qu’aimez-vous faire pendant votre temps libre ?",
+        "Pouvez-vous raconter un événement récent qui vous a marqué ?",
+        "Que voudriez-vous faire plus tard et pour quelle raison ?"
+      ],
+      "echanges": [
+        {
+          "question": "Pouvez-vous vous présenter et parler de votre journée habituelle ?",
+          "reponse": "Je m’appelle Nour. Je suis au lycée. Le matin, je prends le tram avec ma sœur. Le lundi, je reste à l’école après les cours pour préparer le journal du lycée."
+        },
+        {
+          "question": "Qu’aimez-vous faire pendant votre temps libre ?",
+          "reponse": "J’aime faire du vélo et prendre des photos. Le dimanche, je pars souvent avec mon cousin. Nous choisissons un endroit que nous ne connaissons pas encore."
+        },
+        {
+          "question": "Pouvez-vous raconter un événement récent qui vous a marqué ?",
+          "reponse": "Le mois dernier, ma classe a organisé une exposition. J’ai interviewé deux élèves pour notre journal. J’étais un peu nerveuse, puis j’ai vu qu’ils avaient beaucoup de choses à raconter."
+        },
+        {
+          "question": "Que voudriez-vous faire plus tard et pour quelle raison ?",
+          "reponse": "J’aimerais étudier la communication, parce que j’aime rencontrer des gens et expliquer leurs idées avec mes propres mots."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5,
+    "consigne": "Présentez-vous brièvement, puis répondez aux questions de l’examinateur. Développez au moins une réponse."
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-po-interaction-ami",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "DELF B1 junior et scolaire · Épreuve blanche web",
+    "scenario": "vacances",
+    "scene": "Proposer des vacances qui plaisent à son ami",
+    "support": {
+      "situation": "Votre ami francophone passe une semaine chez vous. Depuis son arrivée, il refuse vos idées de sorties et paraît s’ennuyer. Parlez-lui pour comprendre ce qui lui ferait du bien et mettez-vous d’accord sur une activité. L’examinateur joue votre ami.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Qu’est-ce que tu voulais me dire ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "J’ai remarqué que tu n’avais pas envie de sortir avec nous. Je m’inquiète un peu. Est-ce quelque chose dans le programme qui te gêne ?"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "On a fait beaucoup de choses. Je suis fatigué et ma famille me manque."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je comprends. Aujourd’hui, on peut rester à la maison. Veux-tu appeler ta famille au calme dans le salon ?"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Oui. Et demain, je préférerais faire quelque chose dehors."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "On peut se promener au parc près de chez nous et emporter le goûter. Tu voudrais partir après le déjeuner ?"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Oui, ce sera plus tranquille que d’aller en ville."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "D’accord. Je laisse le reste de la journée libre. Tu pourras choisir une autre sortie si tu en as envie."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-po-interaction-piscine",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "DELF B1 junior et scolaire · Épreuve blanche web",
+    "scenario": "vacances",
+    "scene": "Négocier l’organisation d’une fête à l’hôtel",
+    "support": {
+      "situation": "Pour votre dernière soirée à l’hôtel en France, vous voudriez organiser une surprise pour vos parents près de la piscine, avec de la musique et un repas. Demandez l’autorisation à la réception et proposez des solutions quand la personne hésite. L’examinateur joue le réceptionniste.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Bonjour, que puis-je faire pour vous ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Est-ce que je pourrais organiser une petite fête près de la piscine demain ? C’est pour remercier mes parents avant notre départ."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "J’ai peur que le bruit dérange les autres clients."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Nous pouvons écouter de la musique doucement et terminer avant 21 heures. Est-ce qu’une table dans un coin du jardin conviendrait ?"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Le personnel ne pourra pas décorer et servir tout le groupe."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Nous ne serons que cinq. Je peux préparer la table et commander le repas au restaurant de l’hôtel. Je rangerai la décoration après."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Cette solution me semble possible avec un supplément."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Pouvez-vous me dire le prix ? Si mes économies suffisent, je réserve la table et je vous confirme le menu cet après-midi."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-po-interaction-garde-enfants",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "DELF B1 junior et scolaire · Épreuve blanche web",
+    "scenario": "travail",
+    "scene": "Postuler pour garder des enfants pendant l’été",
+    "support": {
+      "situation": "Vous passez l’été dans un pays francophone et vous cherchez un emploi pour garder des enfants. Vous avez un entretien dans une agence. Présentez votre expérience, expliquez comment vous réagiriez dans une situation difficile et précisez vos disponibilités. L’examinateur joue le responsable de l’agence.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Pourquoi souhaitez-vous travailler avec les enfants ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "J’aime proposer des activités simples et je suis à l’aise avec les plus jeunes. Cette année, j’ai gardé deux enfants de six et neuf ans tous les mercredis."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Que faisiez-vous avec eux ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je les aidais à préparer le goûter. Ensuite, selon la météo, nous lisions une histoire ou nous jouions dans le jardin."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Comment réagiriez-vous si l’un des enfants se mettait à pleurer ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je lui demanderais calmement ce qui se passe. Si le problème continue ou si l’enfant est blessé, je suivrais les consignes des parents et je les contacterais."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Quand pouvez-vous commencer ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Dès le début de juillet. Je suis disponible l’après-midi et deux soirs par semaine. Je peux aussi vous donner les coordonnées d’une famille pour laquelle j’ai travaillé."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-po-interaction-sortie-classe",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "DELF B1 junior et scolaire · Épreuve blanche web",
+    "scenario": "ecole",
+    "scene": "Convaincre son professeur d’organiser une sortie",
+    "support": {
+      "situation": "Un élève francophone passe quelques mois dans votre classe. Vous souhaitez organiser une sortie pour lui faire découvrir votre région. Votre professeur hésite à cause du budget et du temps. Comparez deux possibilités et proposez une organisation qui répond à ses objections. L’examinateur joue le professeur.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Nous manquons de temps et une sortie coûterait cher."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je comprends. Nous pourrions visiter le musée municipal en une heure ou faire une promenade historique près du lycée. La promenade serait gratuite."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Qui préparerait l’activité ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Quatre élèves pourraient préparer de courtes présentations à chaque arrêt. Je demanderais ensuite à la classe de choisir l’itinéraire et de vérifier les horaires."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Je ne peux pas supprimer une demi-journée de cours."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Nous pourrions faire la promenade pendant le cours de français de vendredi. Chaque élève parlerait deux minutes."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Et si la météo est mauvaise ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Nous garderions l’idée du musée, qui est à dix minutes à pied. Je peux me renseigner sur le tarif scolaire avant de décider."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-po-avis-alimentation",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "DELF B1 junior et scolaire · Épreuve blanche web",
+    "scenario": "sante",
+    "scene": "Donner son avis sur les habitudes alimentaires",
+    "support": {
+      "situation": "Vous avez dix minutes pour préparer votre exposé.\n\nPrésentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nUn article invite les lecteurs à varier les repas. Il propose notamment de manger plus souvent des légumes et des légumineuses, et de boire moins de boissons sucrées. Les habitudes dépendent aussi des goûts, du temps dont on dispose et du prix des produits.\n\nComment une personne ou une école peut-elle rendre les repas variés plus faciles au quotidien ? Présentez deux idées et donnez un exemple concret.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Le document nous invite à réfléchir à la manière dont nous choisissons nos repas. À mon avis, une première solution est de préparer un menu simple avant de faire les courses. Par exemple, on peut choisir deux recettes différentes qui utilisent les mêmes légumes. Cela évite d’en acheter trop et de les jeter.\n\nEnsuite, l’école peut aider les élèves à découvrir des plats sans les obliger à changer toutes leurs habitudes. La cantine pourrait proposer une petite dégustation et demander aux élèves quels plats ils aimeraient retrouver. Certains produits coûtent cher, mais on peut aussi préparer un repas varié avec des ingrédients simples. Pour moi, il est plus facile de garder une bonne habitude si elle correspond au budget et aux goûts de la famille."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Comment faire si on a peu de temps pour cuisiner ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "On peut prévoir un plat simple et préparer une partie des légumes la veille. Une recette qu’on connaît déjà demande moins de temps."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-po-avis-tourisme-lunaire",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "DELF B1 junior et scolaire · Épreuve blanche web",
+    "scenario": "actualite",
+    "scene": "Débattre du tourisme autour de la Lune",
+    "support": {
+      "situation": "Vous avez dix minutes pour préparer votre exposé.\n\nPrésentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nUne ancienne annonce décrit un projet de voyage autour de la Lune pour deux touristes. La capsule devait être pilotée depuis la Terre. L’article rapporte que des spécialistes doutaient du calendrier annoncé et que, compte tenu du coût, très peu de personnes pourraient acheter un tel voyage.\n\nPensez-vous qu’il faille encourager le tourisme spatial ? Examinez un intérêt et une difficulté, puis donnez votre avis.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Cet article parle d’un projet qui consiste à emmener deux touristes autour de la Lune. Je comprends pourquoi cette idée attire du monde. Elle pourrait donner envie à certains jeunes d’étudier les sciences. Les entreprises pourraient aussi apprendre à mieux organiser des vols.\n\nCependant, un billet serait inaccessible à la plupart des personnes. Je me demande également quel serait l’impact de ces vols si le tourisme spatial devenait plus fréquent. À mon avis, on devrait d’abord savoir à quoi sert le projet. Si un vol permet des recherches utiles, son intérêt est plus facile à expliquer. S’il s’agit surtout d’un voyage privé, les organisateurs devraient rendre publics son coût et ses effets avant de demander un soutien."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Qu’aimeriez-vous découvrir sur l’espace sans quitter la Terre ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "J’aimerais suivre une visite commentée d’un observatoire. On pourrait voir les instruments et poser des questions."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-po-avis-acces-stage",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "DELF B1 junior et scolaire · Épreuve blanche web",
+    "scenario": "travail",
+    "scene": "Proposer des moyens de trouver un stage au collège",
+    "support": {
+      "situation": "Vous avez dix minutes pour préparer votre exposé.\n\nPrésentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nPour beaucoup de collégiens, le stage de découverte est le premier contact avec un métier. Certains trouvent facilement une place grâce à leur entourage. D’autres connaissent peu de personnes à qui demander. La plateforme « Viens voir mon taf » permet à des professionnels de proposer des stages à ces jeunes.\n\nÀ quoi sert ce stage ? Comment aider les élèves qui ont peu de contacts à trouver une place qui les intéresse ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Pour moi, le stage de découverte sert à observer ce que les professionnels font réellement chaque jour. Un élève qui veut travailler dans les médias peut découvrir qu’une équipe ne se compose pas uniquement de journalistes. Il y a aussi des personnes qui s’occupent du son, des images ou de l’organisation.\n\nLes élèves qui connaissent peu d’entreprises peuvent se décourager après plusieurs refus. L’école pourrait aider à écrire une demande et organiser une rencontre avec des professionnels. Une plateforme donne aussi accès à des offres que l’élève n’aurait pas trouvées seul. Je pense que les deux solutions peuvent aller ensemble. La plateforme ouvre des portes et une personne au collège peut aider l’élève à choisir un stage qui lui plaît."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Qu’aimeriez-vous observer pendant un stage ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "J’aimerais passer une semaine dans un atelier de réparation pour comprendre comment on accueille un client, trouve le problème et explique la solution."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-po-avis-cours-en-ligne",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "DELF B1 junior et scolaire · Épreuve blanche web",
+    "scenario": "ecole",
+    "scene": "Évaluer les avantages et les limites des cours en ligne",
+    "support": {
+      "situation": "Vous avez dix minutes pour préparer votre exposé.\n\nPrésentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nLes MOOC sont des cours en ligne ouverts à un grand nombre de personnes. Ils peuvent proposer des vidéos, des questionnaires et un forum. Les participants travaillent souvent à l’heure de leur choix. L’article se demande comment garder leur motivation et tenir compte de niveaux différents.\n\nQue peut-on bien apprendre en suivant un cours en ligne ? Comparez une possibilité et une limite, puis dites dans quelles conditions ce format vous conviendrait.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Les cours en ligne ouverts permettent de commencer une nouvelle matière même si on habite loin d’un centre de formation. Par exemple, une personne qui travaille peut regarder une vidéo le soir et reprendre une explication le lendemain. Les questionnaires lui montrent ce qu’elle a compris.\n\nCependant, la liberté des horaires demande de l’organisation. Sans rendez-vous précis, on peut remettre la séance au lendemain et finir par arrêter. De plus, il est parfois difficile d’avoir une réponse adaptée à une question personnelle. Pour moi, ce format conviendrait si le cours proposait un calendrier simple et un forum actif. Pour apprendre une langue, je compléterais les vidéos par un échange oral avec un autre apprenant."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Préféreriez-vous travailler seul ou avec un groupe ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je regarderais les explications à mon rythme, puis je retrouverais un groupe une fois par semaine pour partager nos questions."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
   }
 ]

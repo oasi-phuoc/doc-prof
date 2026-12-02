@@ -316,5 +316,31 @@
       "message"
     ],
     "points": 25
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-pe-conseiller-justin",
+    "niveau": "A2-B1",
+    "competence": "PE",
+    "type_exercice": "email_reponse",
+    "theme": "DELF B1 junior et scolaire · Épreuve blanche web",
+    "scenario": "ecole",
+    "scene": "Aider Justin à choisir une spécialité au lycée",
+    "support": {
+      "consigne": "Répondez à Justin. Donnez-lui votre avis sur le choix de sa spécialité au lycée. Expliquez comment il peut comparer les deux options qui l’intéressent et proposez-lui des conseils. Écrivez au moins 160 mots.",
+      "nb_mots": {
+        "min": 160
+      },
+      "reponse_modele": "Salut Justin,\n\nJe comprends ton hésitation. Tu aimes le sport, mais tu as aussi envie de parler d’autres langues. À ta place, je demanderais aux deux professeurs de me montrer ce qu’on fait dans leurs cours. Tu verras combien de temps on passe à parler en langues et comment les cours de sport sont organisés.\n\nAvant de décider, pense à ce que tu aimerais faire après le lycée. Si tu veux partir étudier à l’étranger, tu pourras utiliser les langues pour discuter avec les autres étudiants. Si tu rêves de travailler dans un club, renseigne-toi sur ce que la spécialité sport pourrait t’apporter. Tu peux aussi continuer le sport en dehors du lycée. Par exemple, ton club de basket organise des entraînements le mercredi.\n\nAu début de l’année, j’avais peur de parler espagnol parce que je faisais beaucoup d’erreurs. Travailler quelques minutes par jour avec une camarade m’a aidée à prendre confiance. Si tu choisis les langues, on pourrait s’entraîner ensemble.\n\nDis-moi ce que tu as décidé. On peut en parler samedi !\n\nLina",
+      "email_recu": {
+        "de": "Justin",
+        "objet": "Que choisir pour ma dernière année de lycée ?",
+        "texte": "Salut ! Je dois choisir entre sport, langues, littérature et sciences. J’ai surtout envie de prendre langues pour communiquer en voyage. J’adore aussi le sport et j’ai peur que les langues soient trop difficiles. Qu’en penses-tu ?"
+      }
+    },
+    "questions": [],
+    "tags": [
+      "email"
+    ],
+    "points": 25
   }
 ]

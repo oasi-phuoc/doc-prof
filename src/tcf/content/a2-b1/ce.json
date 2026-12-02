@@ -12499,14 +12499,14 @@
     "scene": "Accueillir les visiteurs sur les îles du Ponant",
     "support": {
       "titre": "Accueillir les visiteurs sur les îles du Ponant",
-      "texte": "Les îles du Ponant connaissent une forte affluence pendant les vacances. Selon le maire de l’île d’Houat, les bateaux ont transporté cette année-là 22 % de passagers de plus que lors des années précédentes. En hiver, les visiteurs sont rares. En été, il devient difficile de répondre à la demande de repas et d’hébergement.\n\nLa population permanente diminue. Beaucoup de jeunes partent en raison des perspectives d’emploi et du coût de la vie. Des personnes venues du continent achètent des résidences secondaires à des prix élevés. Les familles qui veulent s’installer à l’année ont alors davantage de mal à trouver un logement à leur portée.",
+      "texte": "Les îles du Ponant connaissent une forte affluence pendant les vacances. Selon le maire de l’île d’Houat, les bateaux ont transporté cette année-là 22 % de passagers de plus que lors des années précédentes. En hiver, les visiteurs sont rares. En été, il devient difficile de répondre à la demande de repas et d’hébergement.\n\nLa population permanente diminue. Beaucoup de jeunes partent en raison des perspectives d’emploi et du coût de la vie. Des personnes venues du continent achètent des résidences secondaires à des prix élevés. Les familles qui veulent s’installer à l’année ont alors davantage de mal à trouver un logement à leur portée.\n\nL’article signale aussi que la pêche et l’agriculture reculent. Sur les îles, quatre habitants sur dix ont plus de 65 ans.",
       "image": null
     },
     "questions": [
       {
         "enonce": "Qu’est-ce qui préoccupe le maire en été ?",
         "type_reponse": "qcm_texte",
-        "points": 1,
+        "points": 1.5,
         "melanger": true,
         "choix": [
           {
@@ -12583,7 +12583,7 @@
       {
         "enonce": "Quel effet ont les achats de résidences secondaires ?",
         "type_reponse": "qcm_texte",
-        "points": 1,
+        "points": 1.5,
         "melanger": true,
         "choix": [
           {
@@ -12606,6 +12606,79 @@
             "reponse_modele": "Ils rendent les logements moins accessibles aux habitants permanents."
           }
         }
+      },
+      {
+        "enonce": "Que remarque-t-on au sujet de l’âge des habitants ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Une part importante de la population a plus de 65 ans.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Les jeunes adultes forment la majorité des habitants."
+          },
+          {
+            "id": "3",
+            "texte": "Les visiteurs les plus âgés s’installent tous sur l’île."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une part importante de la population a plus de 65 ans."
+          }
+        }
+      },
+      {
+        "enonce": "La pêche et l’agriculture occupent une place grandissante dans l’économie locale.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "L’article indique que ces activités sont en recul."
+          }
+        }
+      },
+      {
+        "enonce": "Les bateaux ont transporté moins de passagers que les années précédentes.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le texte indique que les bateaux ont transporté 22 % de passagers en plus."
+          }
+        }
       }
     ],
     "tags": [
@@ -12623,14 +12696,14 @@
     "scene": "Être invité pour un repas chez quelqu’un",
     "support": {
       "titre": "Être invité pour un repas chez quelqu’un",
-      "texte": "Un article donne des conseils aux personnes invitées chez des amis ou des collègues en France. Il recommande de garder du temps, car un apéritif peut se prolonger jusqu’au repas. Une invitation entre amis et un dîner plus formel n’appellent pas les mêmes vêtements. Un petit cadeau peut servir à remercier la personne qui reçoit.\n\nSi vous avez une allergie ou un régime particulier, l’article conseille de le signaler avant le repas. Quand on vous dit de faire comme chez vous, vous pouvez vous détendre tout en demandant avant de vous resservir. Vous pouvez aussi proposer de mettre ou de débarrasser la table.",
+      "texte": "Un article donne des conseils aux personnes invitées chez des amis ou des collègues en France. Il recommande de garder du temps, car un apéritif peut se prolonger jusqu’au repas. Une invitation entre amis et un dîner plus formel n’appellent pas les mêmes vêtements. Un petit cadeau peut servir à remercier la personne qui reçoit.\n\nSi vous avez une allergie ou un régime particulier, l’article conseille de le signaler avant le repas. Quand on vous dit de faire comme chez vous, vous pouvez vous détendre tout en demandant avant de vous resservir. Vous pouvez aussi proposer de mettre ou de débarrasser la table.\n\nL’article rappelle également quelques gestes de politesse. Saluer et remercier l’hôte compte autant que choisir une tenue adaptée. Il est conseillé de passer son téléphone en mode silencieux pendant la soirée.",
       "image": null
     },
     "questions": [
       {
         "enonce": "Pourquoi prévoir assez de temps ?",
         "type_reponse": "qcm_texte",
-        "points": 1,
+        "points": 1.5,
         "melanger": true,
         "choix": [
           {
@@ -12657,7 +12730,7 @@
       {
         "enonce": "Quand l’article conseille-t-il de signaler une allergie ?",
         "type_reponse": "qcm_texte",
-        "points": 1,
+        "points": 1.5,
         "melanger": true,
         "choix": [
           {
@@ -12707,7 +12780,7 @@
       {
         "enonce": "Comment comprendre « faites comme chez vous » dans ce texte ?",
         "type_reponse": "qcm_texte",
-        "points": 1,
+        "points": 1.5,
         "melanger": true,
         "choix": [
           {
@@ -12730,6 +12803,83 @@
             "reponse_modele": "On peut être à l’aise tout en demandant avant de se resservir."
           }
         }
+      },
+      {
+        "enonce": "Quel comportement l’article recommande-t-il vis-à-vis de l’hôte ?",
+        "type_reponse": "qcm_texte",
+        "points": 1.5,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Le saluer et le remercier.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Le laisser faire sans lui adresser la parole."
+          },
+          {
+            "id": "3",
+            "texte": "Attendre qu’il indique le prix du cadeau."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le saluer et le remercier."
+          }
+        }
+      },
+      {
+        "enonce": "L’article conseille de venir systématiquement les mains vides.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Il cite un petit cadeau comme façon de remercier la personne qui invite."
+          }
+        }
+      },
+      {
+        "enonce": "Que conseille l’article au sujet du téléphone ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Le mettre en mode silencieux pendant la soirée.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "L’utiliser pour vérifier la durée du repas."
+          },
+          {
+            "id": "3",
+            "texte": "Le poser devant soi pour lire les messages."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le mettre en mode silencieux pendant la soirée."
+          }
+        }
       }
     ],
     "tags": [
@@ -12747,7 +12897,7 @@
     "scene": "Reprendre confiance dans les transports",
     "support": {
       "titre": "Reprendre confiance dans les transports",
-      "texte": "Nicolas Coccolo, pilote de ligne, voit parfois des passagers très inquiets avant le décollage. Il a créé un site et propose des ateliers sur la peur de l’avion. Il souligne que des personnes de tous âges sont concernées, y compris certaines qui ont déjà beaucoup voyagé.\n\nPour la conduite automobile, le psychiatre présenté dans l’article utilise des simulateurs avec ses patients. Les exercices deviennent progressivement plus difficiles, selon leur rythme. Un accompagnement psychologique complète les séances. Le texte rapproche ces situations par un sentiment commun, la crainte de perdre le contrôle.",
+      "texte": "Nicolas Coccolo, pilote de ligne, voit parfois des passagers très inquiets avant le décollage. Il a créé un site et propose des ateliers sur la peur de l’avion. Il souligne que des personnes de tous âges sont concernées, y compris certaines qui ont déjà beaucoup voyagé.\n\nPour la conduite automobile, le psychiatre présenté dans l’article utilise des simulateurs avec ses patients. Les exercices deviennent progressivement plus difficiles, selon leur rythme. Un accompagnement psychologique complète les séances. Le texte rapproche ces situations par un sentiment commun, la crainte de perdre le contrôle.\n\nPour certains automobilistes, la peur vient de l’idée de provoquer un accident. Le texte précise que des remarques très alarmantes peuvent aussi aggraver le manque de confiance au volant.",
       "image": null
     },
     "questions": [
@@ -12804,7 +12954,7 @@
       {
         "enonce": "Comment les exercices de conduite évoluent-ils ?",
         "type_reponse": "qcm_texte",
-        "points": 1,
+        "points": 1.5,
         "melanger": true,
         "choix": [
           {
@@ -12854,6 +13004,83 @@
             "reponse_modele": "La crainte de perdre le contrôle."
           }
         }
+      },
+      {
+        "enonce": "Quel est le métier de Nicolas Coccolo ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Pilote de ligne.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Moniteur de conduite."
+          },
+          {
+            "id": "3",
+            "texte": "Psychologue dans un aéroport."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Pilote de ligne."
+          }
+        }
+      },
+      {
+        "enonce": "Que redoutent surtout certains automobilistes décrits ici ?",
+        "type_reponse": "qcm_texte",
+        "points": 1.5,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "De provoquer eux-mêmes un accident.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "De ne pas comprendre les informations de vol."
+          },
+          {
+            "id": "3",
+            "texte": "De ne pas pouvoir apprendre à conduire un simulateur."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "De provoquer eux-mêmes un accident."
+          }
+        }
+      },
+      {
+        "enonce": "Les remarques très alarmantes peuvent rendre la conduite plus inquiétante.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le texte les associe à une baisse de confiance au volant."
+          }
+        }
       }
     ],
     "tags": [
@@ -12871,14 +13098,14 @@
     "scene": "Apprendre des langues dès l’enfance",
     "support": {
       "titre": "Apprendre des langues dès l’enfance",
-      "texte": "La directrice d’une école bilingue explique que les jeunes enfants peuvent se familiariser avec une langue en l’entendant et en l’utilisant dans des activités variées. Le temps d’apprentissage dépend notamment de l’intérêt de l’enfant et des occasions d’entendre la langue. Des classes de petite taille et un accompagnement attentif peuvent les aider.\n\nAu début, certains enfants mélangent les langues qu’ils connaissent. Pour la directrice, cela peut montrer qu’ils cherchent des moyens de se faire comprendre. Elle recommande de respecter le rythme de chacun et de créer des occasions plaisantes de communiquer.",
+      "texte": "La directrice d’une école bilingue explique que les jeunes enfants peuvent se familiariser avec une langue en l’entendant et en l’utilisant dans des activités variées. Le temps d’apprentissage dépend notamment de l’intérêt de l’enfant et des occasions d’entendre la langue. Des classes de petite taille et un accompagnement attentif peuvent les aider.\n\nAu début, certains enfants mélangent les langues qu’ils connaissent. Pour la directrice, cela peut montrer qu’ils cherchent des moyens de se faire comprendre. Elle recommande de respecter le rythme de chacun et de créer des occasions plaisantes de communiquer.\n\nLa directrice conseille de commencer tôt. Elle estime qu’il faut souvent un à deux ans pour commencer à reconnaître des mots et des phrases simples. Le délai peut être plus court quand la langue est parlée autour de l’enfant tous les jours.",
       "image": null
     },
     "questions": [
       {
         "enonce": "De quoi dépend notamment le temps d’apprentissage ?",
         "type_reponse": "qcm_texte",
-        "points": 1,
+        "points": 1.5,
         "melanger": true,
         "choix": [
           {
@@ -12905,7 +13132,7 @@
       {
         "enonce": "La directrice voit toujours comme un échec le mélange des langues.",
         "type_reponse": "qcm_texte",
-        "points": 1,
+        "points": 1.5,
         "melanger": false,
         "choix": [
           {
@@ -12928,7 +13155,7 @@
       {
         "enonce": "Qu’est-ce qui peut aider les jeunes enfants à garder leur intérêt ?",
         "type_reponse": "qcm_texte",
-        "points": 1,
+        "points": 1.5,
         "melanger": true,
         "choix": [
           {
@@ -12955,7 +13182,7 @@
       {
         "enonce": "Quel conseil la directrice donne-t-elle pour l’accompagnement ?",
         "type_reponse": "qcm_texte",
-        "points": 1,
+        "points": 1.5,
         "melanger": true,
         "choix": [
           {
@@ -12978,6 +13205,79 @@
             "reponse_modele": "Respecter le rythme de chaque enfant."
           }
         }
+      },
+      {
+        "enonce": "D’après la directrice, il vaut mieux attendre que l’enfant soit plus âgé pour commencer.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Elle conseille de commencer tôt."
+          }
+        }
+      },
+      {
+        "enonce": "Quel délai est donné pour commencer à reconnaître des mots et des phrases simples ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Souvent un à deux ans, selon la situation.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Toujours quatre à six mois."
+          },
+          {
+            "id": "3",
+            "texte": "Au moins trois ans dans tous les cas."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Souvent un à deux ans, selon la situation."
+          }
+        }
+      },
+      {
+        "enonce": "Tous les enfants obtiennent les mêmes résultats dès les premières activités.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le délai varie avec l’intérêt de l’enfant, son rythme et l’exposition à la langue."
+          }
+        }
       }
     ],
     "tags": [
@@ -12995,14 +13295,14 @@
     "scene": "Des journées pour découvrir les bibliothèques",
     "support": {
       "titre": "Des journées pour découvrir les bibliothèques",
-      "texte": "L’événement Biblis en folie invite le public à découvrir les bibliothèques et médiathèques. Les établissements proposent notamment des lectures, des ateliers et des rencontres avec des auteurs. Les activités sont gratuites. Certaines bibliothèques ouvrent le dimanche pour offrir plus de possibilités aux visiteurs.\n\nLa fête met aussi en valeur le travail des professionnels et des bénévoles qui font vivre ces lieux toute l’année. L’article présente un réseau de quelque 15 500 bibliothèques, médiathèques et points de lecture. Pendant ces journées, des animations sont prévues dans des villages comme dans de grandes villes.",
+      "texte": "L’événement Biblis en folie invite le public à découvrir les bibliothèques et médiathèques. Les établissements proposent notamment des lectures, des ateliers et des rencontres avec des auteurs. Les activités sont gratuites. Certaines bibliothèques ouvrent le dimanche pour offrir plus de possibilités aux visiteurs.\n\nLa fête met aussi en valeur le travail des professionnels et des bénévoles qui font vivre ces lieux toute l’année. L’article présente un réseau de quelque 15 500 bibliothèques, médiathèques et points de lecture. Pendant ces journées, des animations sont prévues dans des villages comme dans de grandes villes.\n\nLa première édition annoncée se tient les 28 et 29 septembre. Elle s’inspire notamment de la Fête de la musique et des Journées européennes du patrimoine. Le ministère présente la lecture comme une priorité culturelle.",
       "image": null
     },
     "questions": [
       {
         "enonce": "Quel est le but de l’événement ?",
         "type_reponse": "qcm_texte",
-        "points": 1,
+        "points": 1.5,
         "melanger": true,
         "choix": [
           {
@@ -13102,6 +13402,83 @@
             "reponse_modele": "Dans des communes de différentes tailles."
           }
         }
+      },
+      {
+        "enonce": "Sur combien de jours se déroule l’édition annoncée ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Deux jours.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Une semaine."
+          },
+          {
+            "id": "3",
+            "texte": "Un mois."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Deux jours."
+          }
+        }
+      },
+      {
+        "enonce": "L’organisation de la fête s’inspire d’autres événements culturels.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "L’article cite la Fête de la musique et les Journées européennes du patrimoine."
+          }
+        }
+      },
+      {
+        "enonce": "Quelle activité reste une priorité pour le ministère selon l’article ?",
+        "type_reponse": "qcm_texte",
+        "points": 1.5,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "La lecture.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "L’édition de guides touristiques."
+          },
+          {
+            "id": "3",
+            "texte": "La formation des musiciens."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "La lecture."
+          }
+        }
       }
     ],
     "tags": [
@@ -13119,14 +13496,14 @@
     "scene": "Les anciens étudiants comme mentors",
     "support": {
       "titre": "Les anciens étudiants comme mentors",
-      "texte": "Des universités proposent aux étudiants d’échanger avec des personnes diplômées de leur établissement. Les anciens étudiants connaissent les difficultés de la formation. Ils peuvent expliquer le passage des études au travail et raconter le quotidien dans le secteur qui intéresse l’étudiant.\n\nLe mentorat peut aussi aider les diplômés à élargir leur réseau et à développer leur façon d’accompagner les autres. Des établissements mettent en relation des personnes ayant des intérêts proches. L’article préconise un suivi adapté, avec assez de liberté pour que chacun trouve sa place dans l’échange.",
+      "texte": "Des universités proposent aux étudiants d’échanger avec des personnes diplômées de leur établissement. Les anciens étudiants connaissent les difficultés de la formation. Ils peuvent expliquer le passage des études au travail et raconter le quotidien dans le secteur qui intéresse l’étudiant.\n\nLe mentorat peut aussi aider les diplômés à élargir leur réseau et à développer leur façon d’accompagner les autres. Des établissements mettent en relation des personnes ayant des intérêts proches. L’article préconise un suivi adapté, avec assez de liberté pour que chacun trouve sa place dans l’échange.\n\nLe recours aux diplômés est encore peu fréquent, même si plusieurs établissements ont déjà lancé des programmes. Une relation de confiance aide l’étudiant à poser ses questions et permet à l’ancien élève de rester en contact avec son université.",
       "image": null
     },
     "questions": [
       {
         "enonce": "Quel conseil un ancien étudiant peut-il donner ?",
         "type_reponse": "qcm_texte",
-        "points": 1,
+        "points": 1.5,
         "melanger": true,
         "choix": [
           {
@@ -13176,7 +13553,7 @@
       {
         "enonce": "Comment certaines universités organisent-elles les rencontres ?",
         "type_reponse": "qcm_texte",
-        "points": 1,
+        "points": 1.5,
         "melanger": true,
         "choix": [
           {
@@ -13203,7 +13580,7 @@
       {
         "enonce": "Que recommande l’article pour faire vivre le programme ?",
         "type_reponse": "qcm_texte",
-        "points": 1,
+        "points": 1.5,
         "melanger": true,
         "choix": [
           {
@@ -13224,6 +13601,1255 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un suivi qui laisse de la liberté aux deux personnes."
+          }
+        }
+      },
+      {
+        "enonce": "Le recours à des anciens élèves comme mentors est très répandu d’après le texte.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le texte indique que cette possibilité reste encore peu utilisée."
+          }
+        }
+      },
+      {
+        "enonce": "Le mentorat laisse une place à la confiance dans les deux sens.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "La confiance permet de poser des questions et de faire vivre l’échange."
+          }
+        }
+      },
+      {
+        "enonce": "Quel lien le dispositif permet-il à l’ancien élève d’entretenir ?",
+        "type_reponse": "qcm_texte",
+        "points": 1.5,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Le lien avec l’université où il a étudié.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Le lien avec les seuls étudiants de sa propre promotion."
+          },
+          {
+            "id": "3",
+            "texte": "Le lien avec son ancien employeur uniquement."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le lien avec l’université où il a étudié."
+          }
+        }
+      }
+    ],
+    "tags": [
+      "informations"
+    ],
+    "consigne": "Lisez le texte puis répondez aux questions."
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-ce-restaurant-anniversaire",
+    "niveau": "A2-B1",
+    "competence": "CE",
+    "type_exercice": "annonce",
+    "theme": "DELF B1 junior et scolaire · Épreuve blanche web",
+    "scenario": "loisirs",
+    "scene": "Trouver un restaurant pour un anniversaire à Lyon",
+    "support": {
+      "titre": "Trouver un restaurant pour un anniversaire à Lyon",
+      "texte": "Vous invitez vos amis au restaurant pour fêter votre anniversaire à Lyon.\n\n– Cuisine française\n– Cadre tranquille\n– Ouvert le dimanche\n– Accueille une table de 15 personnes\n\nLes Terrasses de Lyon\nLe chef travaille les produits de la région pour préparer des plats français. La musique est douce. On peut réserver pour quinze personnes. Le restaurant ouvre du mardi au samedi. Les menus commencent à 39 € par personne, hors boissons.\n\nLe Layon\nLe restaurant sert des spécialités lyonnaises dans une salle paisible avec du jazz en fond. Il ouvre tous les jours. Les groupes peuvent réserver pour vingt personnes au maximum. Les menus commencent à 16 € pour le poisson et à 20 € pour la viande.\n\nLe Karachi\nVenez déguster des spécialités indiennes et pakistanaises du lundi au vendredi. Tous les soirs d’ouverture, un groupe joue et des danseuses animent la salle. Les tables de groupe sont limitées à dix personnes.\n\nLa Nonna\nPizzas et spécialités italiennes près du métro Masséna. Les tables sont espacées pour que l’on puisse parler au calme. Ouvert le dimanche midi. L’établissement ne sert que des tables de deux à huit personnes.",
+      "image": null
+    },
+    "questions": [
+      {
+        "enonce": "Les Terrasses de Lyon · Cuisine française ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Non"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Oui"
+          }
+        }
+      },
+      {
+        "enonce": "Le Layon · Cuisine française ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Non"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Oui"
+          }
+        }
+      },
+      {
+        "enonce": "Le Karachi · Cuisine française ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui"
+          },
+          {
+            "id": "2",
+            "texte": "Non",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Non"
+          }
+        }
+      },
+      {
+        "enonce": "La Nonna · Cuisine française ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui"
+          },
+          {
+            "id": "2",
+            "texte": "Non",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Non"
+          }
+        }
+      },
+      {
+        "enonce": "Les Terrasses de Lyon · Cadre tranquille ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Non"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Oui"
+          }
+        }
+      },
+      {
+        "enonce": "Le Layon · Cadre tranquille ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Non"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Oui"
+          }
+        }
+      },
+      {
+        "enonce": "Le Karachi · Cadre tranquille ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui"
+          },
+          {
+            "id": "2",
+            "texte": "Non",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Non"
+          }
+        }
+      },
+      {
+        "enonce": "La Nonna · Cadre tranquille ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Non"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Oui"
+          }
+        }
+      },
+      {
+        "enonce": "Les Terrasses de Lyon · Ouvert le dimanche ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui"
+          },
+          {
+            "id": "2",
+            "texte": "Non",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Non"
+          }
+        }
+      },
+      {
+        "enonce": "Le Layon · Ouvert le dimanche ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Non"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Oui"
+          }
+        }
+      },
+      {
+        "enonce": "Le Karachi · Ouvert le dimanche ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui"
+          },
+          {
+            "id": "2",
+            "texte": "Non",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Non"
+          }
+        }
+      },
+      {
+        "enonce": "La Nonna · Ouvert le dimanche ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Non"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Oui"
+          }
+        }
+      },
+      {
+        "enonce": "Les Terrasses de Lyon · Accueille une table de 15 personnes ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Non"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Oui"
+          }
+        }
+      },
+      {
+        "enonce": "Le Layon · Accueille une table de 15 personnes ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Non"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Oui"
+          }
+        }
+      },
+      {
+        "enonce": "Le Karachi · Accueille une table de 15 personnes ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui"
+          },
+          {
+            "id": "2",
+            "texte": "Non",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Non"
+          }
+        }
+      },
+      {
+        "enonce": "La Nonna · Accueille une table de 15 personnes ?",
+        "type_reponse": "qcm_texte",
+        "points": 0.5,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Oui"
+          },
+          {
+            "id": "2",
+            "texte": "Non",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Non"
+          }
+        }
+      }
+    ],
+    "tags": [
+      "espace"
+    ],
+    "consigne": "Lisez les quatre annonces. Pour chaque critère, répondez Oui si l’annonce confirme qu’il est rempli. Répondez Non dans les autres cas."
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-ce-actualite-hugo",
+    "niveau": "A2-B1",
+    "competence": "CE",
+    "type_exercice": "annonce",
+    "theme": "DELF B1 junior et scolaire · Épreuve blanche web",
+    "scenario": "actualite",
+    "scene": "Des vidéos pour rendre l’actualité accessible",
+    "support": {
+      "titre": "Des vidéos pour rendre l’actualité accessible",
+      "texte": "À 21 ans, Hugo présente l’actualité sur YouTube avec des mots faciles à comprendre. Son intérêt remonte à son enfance. Son grand frère lui expliquait les élections en les présentant comme une histoire. Hugo lisait aussi ce que les internautes disaient de ces élections. Il voulait devenir journaliste dès l’âge de sept ans. Un an plus tard, il préparait un petit journal sur la musique, la télévision et les jeux, qu’il distribuait lui-même dans la rue.\n\nPour Hugo, le journal télévisé est lié à un horaire précis. La vidéo en ligne permet aux jeunes de suivre l’actualité quand ils le souhaitent. Il pensait s’adresser surtout à des lycéens et à des étudiants, puis il a découvert que des collégiens de douze à treize ans participaient aussi aux discussions. Les élections, l’éducation ou l’environnement les intéressent lorsqu’ils comprennent que les décisions politiques peuvent changer leur vie quotidienne. Hugo s’attend à toucher davantage de jeunes qui, dès le collège, ont déjà l’habitude de consulter YouTube.",
+      "image": null
+    },
+    "questions": [
+      {
+        "enonce": "Que montre le succès de la chaîne ?",
+        "type_reponse": "qcm_texte",
+        "points": 1.5,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Un format adapté peut donner à davantage de jeunes envie de suivre l’actualité.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Les jeunes cherchent surtout des nouvelles sur les jeux vidéo."
+          },
+          {
+            "id": "3",
+            "texte": "Les lycéens regardent le journal télévisé plus régulièrement que les adultes."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Un format adapté peut donner à davantage de jeunes envie de suivre l’actualité."
+          }
+        }
+      },
+      {
+        "enonce": "Qui a aidé Hugo à comprendre les élections quand il était enfant ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Son grand frère.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Le professeur qui dirigeait son journal."
+          },
+          {
+            "id": "3",
+            "texte": "Les collégiens qui suivaient sa chaîne."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Son grand frère."
+          }
+        }
+      },
+      {
+        "enonce": "Hugo voulait devenir journaliste dès son enfance.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le texte dit qu’il avait déjà ce projet à sept ans."
+          }
+        }
+      },
+      {
+        "enonce": "Les jeunes suivent de plus en plus le journal télévisé à heure fixe selon Hugo.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Hugo a choisi une plateforme où les jeunes peuvent regarder les vidéos à l’heure de leur choix."
+          }
+        }
+      },
+      {
+        "enonce": "La chaîne d’Hugo reçoit aussi des commentaires de collégiens.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Des jeunes de douze à treize ans prennent part aux discussions."
+          }
+        }
+      },
+      {
+        "enonce": "Pourquoi les sujets politiques intéressent-ils les jeunes d’après Hugo ?",
+        "type_reponse": "qcm_texte",
+        "points": 1.5,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Ils voient les conséquences des décisions dans leur vie.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Ils souhaitent produire eux-mêmes un journal sur les élections."
+          },
+          {
+            "id": "3",
+            "texte": "Ils veulent surtout connaître le fonctionnement des réseaux sociaux."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Ils voient les conséquences des décisions dans leur vie."
+          }
+        }
+      },
+      {
+        "enonce": "Pourquoi la chaîne a-t-elle des chances de gagner de nouveaux jeunes abonnés ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Les collégiens ont déjà l’habitude de regarder YouTube.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Les lycées vont remplacer le journal télévisé par la chaîne."
+          },
+          {
+            "id": "3",
+            "texte": "Les jeunes devront écrire des commentaires pour leur cours."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Les collégiens ont déjà l’habitude de regarder YouTube."
+          }
+        }
+      }
+    ],
+    "tags": [
+      "informations"
+    ],
+    "consigne": "Lisez le texte puis répondez aux questions."
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-ce-voyage-scolaire-etats-unis",
+    "niveau": "A2-B1",
+    "competence": "CE",
+    "type_exercice": "annonce",
+    "theme": "DELF B1 junior et scolaire · Épreuve blanche web",
+    "scenario": "ecole",
+    "scene": "Des lycéens préparent un voyage aux États-Unis",
+    "support": {
+      "titre": "Des lycéens préparent un voyage aux États-Unis",
+      "texte": "Une classe de Boulogne-sur-Mer prépare depuis plusieurs mois un voyage scolaire aux États-Unis. Les élèves passeront d’abord quatre jours à Buffalo. Ils dormiront dans les familles de leurs correspondants et assisteront aux cours dans un lycée. Ils pourront comparer les habitudes scolaires en France et aux États-Unis. Zoé aimerait surtout découvrir comment une jeune Américaine de son âge vit à l’école et à la maison. Ensuite, la classe visitera des sites de New York, dont le siège de l’ONU et un musée d’art.\n\nLes dernières réservations restent à faire. Les élèves veulent participer à des préparatifs que leurs parents prennent généralement en charge. Ils comptent s’occuper des billets, du matériel et de l’hébergement. Ils cherchent aussi des fonds avec des spectacles et des ventes de pâtisseries. Leur objectif est de réunir assez d’argent pour que toute la classe puisse partir.\n\nLes enseignants accompagnent le projet. Les élèves prennent les décisions, expliquent leurs choix et adaptent leur programme au budget. Cette préparation leur apprend à organiser un événement et à travailler avec des partenaires. Après le voyage, ils présenteront leurs photos aux autres élèves.",
+      "image": null
+    },
+    "questions": [
+      {
+        "enonce": "De quoi l’article parle-t-il principalement ?",
+        "type_reponse": "qcm_texte",
+        "points": 1.5,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "De la préparation d’un voyage scolaire français aux États-Unis.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Du séjour des correspondants américains en France."
+          },
+          {
+            "id": "3",
+            "texte": "Du compte rendu d’une visite déjà effectuée à New York."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "De la préparation d’un voyage scolaire français aux États-Unis."
+          }
+        }
+      },
+      {
+        "enonce": "Quel est l’objectif de la visite du lycée de Buffalo ?",
+        "type_reponse": "qcm_texte",
+        "points": 1.5,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Comparer l’école aux États-Unis et en France.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Présenter à des touristes une exposition de photos."
+          },
+          {
+            "id": "3",
+            "texte": "Suivre un cours destiné à obtenir un diplôme américain."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Comparer l’école aux États-Unis et en France."
+          }
+        }
+      },
+      {
+        "enonce": "Zoé veut connaître la vie quotidienne d’une jeune Américaine de son âge.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Elle souhaite découvrir son quotidien à l’école et dans sa famille."
+          }
+        }
+      },
+      {
+        "enonce": "Le groupe a déjà terminé toutes les réservations.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Les dernières réservations restent à faire."
+          }
+        }
+      },
+      {
+        "enonce": "À quelles tâches les élèves veulent-ils prendre part ?",
+        "type_reponse": "qcm_texte",
+        "points": 1.5,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Aux achats des billets et aux réservations.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "À la sélection des professeurs du lycée américain."
+          },
+          {
+            "id": "3",
+            "texte": "Au choix des notes et des matières étudiées à Buffalo."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Aux achats des billets et aux réservations."
+          }
+        }
+      },
+      {
+        "enonce": "Les élèves prévoient de faire partir un groupe plus petit si la somme ne suffit pas.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le projet est de réunir une somme suffisante pour que tous puissent partir."
+          }
+        }
+      },
+      {
+        "enonce": "Qu’apprennent les élèves en préparant le projet ?",
+        "type_reponse": "qcm_texte",
+        "points": 1.5,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "À prendre des décisions et à adapter un programme au budget.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "À demander aux professeurs de tout organiser."
+          },
+          {
+            "id": "3",
+            "texte": "À préparer les mêmes visites indépendamment du coût."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "À prendre des décisions et à adapter un programme au budget."
+          }
+        }
+      }
+    ],
+    "tags": [
+      "informations"
+    ],
+    "consigne": "Lisez le texte puis répondez aux questions."
+  },
+  {
+    "id": "tcf-abc-b1-ce-controle-promotions",
+    "niveau": "A2-B1",
+    "competence": "CE",
+    "type_exercice": "annonce",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "magasins",
+    "scene": "Comprendre les promotions en magasin",
+    "support": {
+      "titre": "Comprendre les promotions en magasin",
+      "texte": "Lorsque les prix augmentent et que le budget disponible diminue, les clients regardent de plus près le montant de leurs courses. Les magasins proposent donc différentes réductions. Certaines, exprimées en pourcentage, ne sont pas toujours faciles à comprendre au premier regard. Les offres comme « un produit acheté, un produit offert » se remarquent davantage et leur principe est facile à expliquer.\n\nLes offres groupées encouragent aussi le client à prendre plusieurs produits de la même marque. Un programme de fidélité permet au magasin de proposer des avantages adaptés aux achats habituels de chaque client. La place des articles dans les rayons joue aussi un rôle. En voyant un produit bien placé, on peut avoir envie de l’acheter même s’il ne figurait pas sur sa liste. Lorsque le pouvoir d’achat baisse, les magasins adaptent leurs promotions pour continuer à attirer des clients et leur donner envie de revenir.",
+      "image": null
+    },
+    "questions": [
+      {
+        "enonce": "Comment les clients réagissent-ils à la hausse des prix ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Ils font plus attention au coût de leurs achats.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Ils abandonnent les magasins pour acheter sur Internet."
+          },
+          {
+            "id": "3",
+            "texte": "Ils passent moins de temps à repérer les promotions."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Ils font plus attention au coût de leurs achats."
+          }
+        }
+      },
+      {
+        "enonce": "Les remises exprimées en pourcentage sont claires pour tous les clients.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Elles ne sont pas toujours faciles à comprendre au premier regard."
+          }
+        }
+      },
+      {
+        "enonce": "Pourquoi les offres « un produit acheté, un produit offert » attirent-elles l’œil ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Leur présentation est visible et facile à comprendre.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Elles dépendent des achats passés de chaque client."
+          },
+          {
+            "id": "3",
+            "texte": "Elles sont réservées aux nouveaux clients."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Leur présentation est visible et facile à comprendre."
+          }
+        }
+      },
+      {
+        "enonce": "Quel est le but des offres groupées décrites dans le texte ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Faire acheter plusieurs produits d’une même marque.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faire essayer une marque différente à chaque passage."
+          },
+          {
+            "id": "3",
+            "texte": "Éviter que les clients achètent plusieurs articles à la fois."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Faire acheter plusieurs produits d’une même marque."
+          }
+        }
+      },
+      {
+        "enonce": "Un programme de fidélité peut proposer des offres différentes selon les achats de chaque client.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le magasin peut adapter les avantages aux habitudes d’achat."
+          }
+        }
+      },
+      {
+        "enonce": "Quel effet peut avoir la disposition d’un article dans un rayon ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Elle peut inciter à acheter un produit qui n’était pas prévu.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Elle empêche les clients de comparer les prix."
+          },
+          {
+            "id": "3",
+            "texte": "Elle remplace les réductions de la carte de fidélité."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Elle peut inciter à acheter un produit qui n’était pas prévu."
+          }
+        }
+      },
+      {
+        "enonce": "En période de baisse du pouvoir d’achat, les magasins renoncent à fidéliser les clients.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Ils adaptent leur façon de proposer les promotions pour donner envie de revenir."
+          }
+        }
+      }
+    ],
+    "tags": [
+      "informations"
+    ],
+    "consigne": "Lisez le texte puis répondez aux questions."
+  },
+  {
+    "id": "tcf-abc-b1-ce-controle-instruction-famille",
+    "niveau": "A2-B1",
+    "competence": "CE",
+    "type_exercice": "annonce",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "ecole",
+    "scene": "L’instruction en famille en France",
+    "support": {
+      "titre": "L’instruction en famille en France",
+      "texte": "L’instruction en famille, souvent abrégée IEF, permet de suivre l’enseignement obligatoire à domicile. C’est la famille qui organise alors l’instruction. D’après les données présentées dans le corrigé, cette pratique concernait moins de 0,5 % des enfants en France. Le nombre d’enfants concernés avait pourtant triplé sur la période de dix ans étudiée.\n\nLes familles choisissent l’instruction à domicile pour plusieurs raisons. Certaines cherchent une autre manière d’accompagner un enfant qui rencontre des difficultés scolaires ou émotionnelles. D’autres ont leurs propres motifs. Le corrigé indique que les conditions sont devenues plus strictes en 2022. Pour mettre en place l’instruction en famille, la famille doit faire une demande et obtenir l’autorisation de la direction académique.",
+      "image": null
+    },
+    "questions": [
+      {
+        "enonce": "Que permet l’instruction en famille ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "De suivre à domicile un enseignement organisé par la famille.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "D’alterner chaque semaine entre deux établissements."
+          },
+          {
+            "id": "3",
+            "texte": "De suivre des cours privés en dehors des heures d’école."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "De suivre à domicile un enseignement organisé par la famille."
+          }
+        }
+      },
+      {
+        "enonce": "Dans les données citées, plus de 5 % des enfants étaient instruits en famille.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "La proportion indiquée est inférieure à 0,5 %."
+          }
+        }
+      },
+      {
+        "enonce": "Le nombre d’enfants concernés avait triplé sur les dix années étudiées.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le texte cite un triplement sur la période étudiée."
+          }
+        }
+      },
+      {
+        "enonce": "Qu’est-ce qui amène les familles à faire ce choix ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Des raisons qui varient selon la situation.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Les mêmes difficultés pour tous les enfants."
+          },
+          {
+            "id": "3",
+            "texte": "L’absence d’école dans le quartier dans tous les cas."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Des raisons qui varient selon la situation."
+          }
+        }
+      },
+      {
+        "enonce": "Quelle difficulté certaines familles cherchent-elles à prendre en compte ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Une difficulté émotionnelle de l’enfant.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Une différence de salaire entre les parents."
+          },
+          {
+            "id": "3",
+            "texte": "Le manque d’activités après les cours."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une difficulté émotionnelle de l’enfant."
+          }
+        }
+      },
+      {
+        "enonce": "En 2022, les conditions ont été assouplies selon le texte.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le corrigé indique que les conditions sont devenues plus strictes."
+          }
+        }
+      },
+      {
+        "enonce": "Quelle démarche est nécessaire d’après le texte ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Demander une autorisation à la direction académique.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Informer uniquement les autres parents."
+          },
+          {
+            "id": "3",
+            "texte": "Inscrire l’enfant à deux écoles."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Demander une autorisation à la direction académique."
           }
         }
       }
