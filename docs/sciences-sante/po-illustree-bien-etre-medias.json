@@ -1,0 +1,190 @@
+{
+  "lot": "bien-etre",
+  "date": "2026-12-02",
+  "referencesDeStyle": [
+    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "ss-po-bien-etre-01",
+      "niveau": "A2",
+      "titre": "Choisir une pause au calme",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-bien-etre-01.webp",
+          "alt": "Dans un centre de formation, deux personnes regardent un banc du jardin et une salle animée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a815af94917268072b25b7afac32b3822b455ea68ba42b7c7ea8a95c3d8b8c2e"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-bien-etre-02",
+      "niveau": "A2",
+      "titre": "Comparaison de deux fins de journée",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-bien-etre-02.webp",
+          "alt": "Deux amis discutent dans un salon, l’un avec un livre, l’autre avec un sac de sport.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b2173b6a34c7fb82a751ee902d3e3541a43024145788d717f9c7b7c72b3d6207"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-bien-etre-03",
+      "niveau": "A2",
+      "titre": "Répartir des moments dans sa semaine",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-bien-etre-03.webp",
+          "alt": "Une personne dessine des blocs sur un planning vierge pendant qu’un ami écoute.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c5f9ca22962ddce1fd2cc6764bb8a4e92203708cfad4b890cf40ccd786bb0fd0"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-bien-etre-04",
+      "niveau": "A2",
+      "titre": "Un voisin propose une promenade",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-bien-etre-04.webp",
+          "alt": "Deux adultes discutent près d’une entrée de parc avec un plan des sentiers.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "31ebff4124b5a7dcfc155b3f2d9777bdf8f3e6a63cef2c4a418692e13aa70149"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-bien-etre-05",
+      "niveau": "A2",
+      "titre": "Dire qu’on souhaite une soirée plus tranquille",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-bien-etre-05.webp",
+          "alt": "Deux colocataires parlent dans le salon. L’un éteint une enceinte portable.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1f0b01b9317186a358df379a31e81fa32cbd09660bde27812f24bd06c70c558c"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-bien-etre-06",
+      "niveau": "A2",
+      "titre": "Choisir entre déjeuner ensemble et pause seul",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-bien-etre-06.webp",
+          "alt": "Au foyer, une personne hésite près d’une table collective et d’un banc dégagé.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "98adaf7d6963ab71cd46dd69e613bf17cfe8a449919247fd5a10f3aa39e94f1d"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-bien-etre-07",
+      "niveau": "A2",
+      "titre": "Trouver un lieu accueillant",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-bien-etre-07.webp",
+          "alt": "Une nouvelle étudiante discute avec un animateur devant deux espaces communs.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f94804d692f9cde11d8f960a515a42556f8c0ea3afd5048b0bf38ef7222007ee"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-bien-etre-08",
+      "niveau": "A2",
+      "titre": "Revenir à une activité après une pause",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-bien-etre-08.webp",
+          "alt": "Deux personnes regardent une fiche d’atelier près d’un établi.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a9c4f46d0a070524c3d3e0a1a2ac8a1f93ef327fd0f01369da6b978b4bb4493f"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-bien-etre-09",
+      "niveau": "A2",
+      "titre": "Décrire un changement de sommeil dans un rôle",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-bien-etre-09.webp",
+          "alt": "Une personne s’assoit le matin avec une tasse et montre deux jours sur son agenda.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "26e2846cbf45cd65a5391d8f219dacb9c64c6dfffc1e07174e2e41f940b1a319"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-bien-etre-10",
+      "niveau": "A2",
+      "titre": "Organiser une pause inclusive",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-bien-etre-10.webp",
+          "alt": "Un petit groupe regarde une cour avec un banc, de l’ombre et un passage accessible.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d6c97d3effe1b55ccd648103899ab9cd50f9a3a93ab50b360ccd2b41bafa15b7"
+        }
+      ]
+    }
+  ]
+}

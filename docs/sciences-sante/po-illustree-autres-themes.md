@@ -279,6 +279,21 @@ L’ophtalmologue est le médecin qui examine les yeux. L’opticien aide à cho
 | `ss-po-bien-etre-09` · A2 | Décrire un changement de sommeil dans un rôle | Une personne s’assoit le matin avec une tasse et montre deux jours sur son agenda | Comparez les habitudes de deux jours et exprimez un ressenti. | — |
 | `ss-po-bien-etre-10` · A2 | Organiser une pause inclusive | Un petit groupe regarde une cour avec un banc, de l’ombre et un passage accessible | Proposez un lieu en tenant compte de deux préférences données par les rôles. | — |
 
+**Images prêtes.** Dix sujets, 10 images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-bien-etre-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Choisir une pause au calme · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-bien-etre-01.webp) |
+| Comparaison de deux fins de journée · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-bien-etre-02.webp) |
+| Répartir des moments dans sa semaine · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-bien-etre-03.webp) |
+| Un voisin propose une promenade · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-bien-etre-04.webp) |
+| Dire qu’on souhaite une soirée plus tranquille · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-bien-etre-05.webp) |
+| Choisir entre déjeuner ensemble et pause seul · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-bien-etre-06.webp) |
+| Trouver un lieu accueillant · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-bien-etre-07.webp) |
+| Revenir à une activité après une pause · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-bien-etre-08.webp) |
+| Décrire un changement de sommeil dans un rôle · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-bien-etre-09.webp) |
+| Organiser une pause inclusive · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-bien-etre-10.webp) |
+
 <a id="stress"></a>
 
 ## Gestion du stress
