@@ -71,7 +71,7 @@ En A1, chaque ligne donne quatre fichiers à produire ou à vérifier dans l’o
 
 | ID · niveau | Situation | Images à produire ou à reprendre | Action à jouer | Réemploi à vérifier |
 | --- | --- | --- | --- | --- |
-| `ss-po-maladies-01` · A1 | Appeler pour expliquer une gêne à la gorge | 1. Un jeune homme prend son téléphone sur le canapé<br>2. Il porte la main à sa gorge<br>3. Il note un mot pendant l’appel<br>4. Il relit ses notes | Dites où vous avez mal et expliquez depuis quand au téléphone. | [TCF · tcf-a0a1-po-img-telephone-docteur](../../src/tcf/content/a0-a1/po.json) |
+| `ss-po-maladies-01` · A1 | Appeler pour expliquer une gêne à la gorge | 1. Un jeune homme téléphone depuis son canapé<br>2. Il porte la main à sa gorge<br>3. Il note un mot pendant l’appel<br>4. Il relit ses notes | Dites où vous avez mal et expliquez depuis quand au téléphone. | [TCF · tcf-a0a1-po-img-telephone-docteur](../../src/tcf/content/a0-a1/po.json) |
 | `ss-po-maladies-02` · A1 | Prévenir l’accueil du cours | 1. Une personne laisse son sac de cours à la maison<br>2. Elle téléphone avec un mouchoir à la main<br>3. Le secrétariat note le nom<br>4. La personne pose son téléphone après l’appel | Annoncez l’absence et donnez le symptôme fourni par la fiche. | — |
 | `ss-po-maladies-03` · A1 | Dire si l’on a de la fièvre | 1. Une personne montre un thermomètre fictif à son colocataire<br>2. Celui-ci lui pose une question<br>3. Elle consulte la carte de rôle<br>4. Elle répond et repose le thermomètre | Répondez avec « J’ai de la fièvre » ou « Je n’ai pas de fièvre », selon la carte. | — |
 | `ss-po-maladies-04` · A1 | Fatigue en cours de français | 1. Une élève pose son cahier<br>2. Elle baille en écoutant une consigne<br>3. L’enseignant approche<br>4. Elle lui explique comment elle se sent | Dites que vous êtes fatigué et depuis quel moment. | — |
@@ -81,6 +81,21 @@ En A1, chaque ligne donne quatre fichiers à produire ou à vérifier dans l’o
 | `ss-po-maladies-08` · A2 | Un changement depuis la veille | Deux adultes se parlent dans un salon. L’un montre son carnet de suivi et l’autre écoute | Distinguez le symptôme qui persiste de celui qui a disparu. | — |
 | `ss-po-maladies-09` · A2 | Expliquer une absence à une collègue | À l’entrée d’une salle de cours, une personne présente un carnet daté à sa collègue | Expliquez ce qui a empêché le personnage de venir puis précisez la date de retour donnée. | — |
 | `ss-po-maladies-10` · A2 | Éviter une conclusion trop rapide | Deux personnes lisent un témoignage fictif sur une tablette. Une personne montre un détail précis | Dites ce que le personnage ressent et indiquez quelle information manque pour nommer une maladie. | — |
+
+**Images prêtes.** Dix sujets, 25 images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-maladies-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Appeler pour expliquer une gêne à la gorge · A1 | [1](../../public/lib/images/tcf/po/a1/telephone-docteur-1.webp) · [2](../../public/lib/images/tcf/po/a1/telephone-docteur-2.webp) · [3](../../public/lib/images/tcf/po/a1/telephone-docteur-3.webp) · [4](../../public/lib/images/tcf/po/a1/telephone-docteur-4.webp) |
+| Prévenir l’accueil du cours · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-maladies-02-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-maladies-02-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-maladies-02-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-maladies-02-04.webp) |
+| Dire si l’on a de la fièvre · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-maladies-03-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-maladies-03-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-maladies-03-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-maladies-03-04.webp) |
+| Fatigue en cours de français · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-maladies-04-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-maladies-04-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-maladies-04-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-maladies-04-04.webp) |
+| Présenter les symptômes de deux personnages · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-maladies-05-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-maladies-05-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-maladies-05-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-maladies-05-04.webp) |
+| Distinguer les symptômes apparus hier et aujourd’hui · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-maladies-06.webp) |
+| Reprendre un appel au cabinet · A2 | [1](../../public/lib/images/tcf/po/a2/telephone.webp) |
+| Un changement depuis la veille · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-maladies-08.webp) |
+| Expliquer une absence à une collègue · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-maladies-09.webp) |
+| Éviter une conclusion trop rapide · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-maladies-10.webp) |
 
 <a id="specialistes"></a>
 
