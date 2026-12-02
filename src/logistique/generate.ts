@@ -31,6 +31,7 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
       logistiquePhotoPresentation: photoPresentation, logistiqueImage: image,
       logistiqueResponseLines: unit.numberedAnswers
         ? { kind: 'numbered', answers: [...unit.numberedAnswers], ordered: unit.orderedAnswers,
+          ...(unit.numberedLinesPerAnswer && { linesPerAnswer: unit.numberedLinesPerAnswer }),
           ...(unit.shortAnswers && { columns: 2 }) }
         : { kind: 'simple', count: lines } }]
   }
@@ -100,6 +101,7 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
       return [{ logistiqueSource, layout: 'text', prompt: unit.prompt, answer: unit.answer,
         ...(unit.numberedAnswers ? { logistiqueResponseLines: {
           kind: 'numbered', answers: [...unit.numberedAnswers], ordered: unit.orderedAnswers,
+          ...(unit.numberedLinesPerAnswer && { linesPerAnswer: unit.numberedLinesPerAnswer }),
           ...(unit.shortAnswers ? { columns: 2 } : {}),
         } } : unit.responseLineCount || presentation === 'lignes-simples'
           ? { logistiqueResponseLines: { kind: 'simple', count: unit.responseLineCount ?? 2 } } : {}),

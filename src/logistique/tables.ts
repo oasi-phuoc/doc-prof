@@ -82,7 +82,7 @@ function isLogistiqueDocumentQuestion(value: unknown, mixed: boolean): value is 
   if (typeof question.prompt !== 'string' || !question.prompt.trim() || typeof question.answer !== 'string' || !question.answer.trim()) return false
   if (question.wording !== undefined && !validLogistiqueWording(question.wording)) return false
   if (question.responseLines !== undefined && (
-    question.kind === 'choix' || question.kind === 'calcul' || question.figure?.correctionSrc ||
+    question.kind === 'choix' || question.kind === 'calcul' ||
     !validLogistiqueResponseLines(question.responseLines)
   )) return false
   const figure = question.figure

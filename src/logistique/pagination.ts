@@ -221,9 +221,9 @@ function height(item: MathItem, a5: boolean, scale: number): number {
   if (table?.questions) {
     const questions = table.questions.reduce((total, question) => {
       const response = 18 * lineCount(question.prompt, width * 1.1) +
-        (question.figure?.correctionSrc ? 0 : question.responseLines
+        (question.responseLines
           ? responseLinesHeight(question.responseLines, question.answer, width * 1.1, 24)
-          : 19 * lineCount(question.answer, width * 1.1))
+          : question.figure?.correctionSrc ? 0 : 19 * lineCount(question.answer, width * 1.1))
       const format = question.kind === 'calcul' ? (a5 ? 97 : 154) + 19 * Math.max(0, lineCount(question.calculation, width) - 2)
         : question.kind === 'choix' ? 24 + 14 * Math.max(0, ...question.options.map((option) => lineCount(option, width * .27) - 1)) : 0
       const figureHeight = question.figure?.compact ? (a5 ? 77 : 120) : (a5 ? 160 : 210)

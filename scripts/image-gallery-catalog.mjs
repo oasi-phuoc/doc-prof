@@ -147,9 +147,11 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
   const schoolFolder = 'public/lib/images/vie-scolaire/'
   const schoolVisuals = read(root, 'src/vie-scolaire/illustrations.json', {})
   const indexedFiles = new Set(files)
+  const archivedLogisticsMedia = new Set(Object.keys(read(root, 'src/logistique/banks/ancienne-banque-visuels-v099.json', {}))
+    .map(file => 'public/assets/logistique/' + file))
   return files.filter(file => {
     if (familyImageCopies.has(file) || ['docs/', 'scripts/', 'tmp/'].some(prefix => file.startsWith(prefix))) return false
-    if (file.startsWith('public/assets/logistique/') && file.endsWith('-archive.webp')) return false
+    if (archivedLogisticsMedia.has(file) || (file.startsWith('public/assets/logistique/') && file.endsWith('-archive.webp'))) return false
     if (!file.startsWith(schoolFolder)) return true
     const visual = schoolVisuals[file.slice(schoolFolder.length, -'.webp'.length)]
     const hasOriginal = visual?.source && indexedFiles.has('public' + visual.source)

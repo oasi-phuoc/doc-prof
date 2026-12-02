@@ -212,7 +212,7 @@ export function LogistiqueTableEditor({ table, onChange }: {
           </select> : <textarea className="libre-line-input is-textarea" rows={2} value={question.answer}
             onChange={(event) => setQuestion({ ...question, answer: event.target.value })} />}
         </label>}
-        {question.kind !== 'choix' && question.kind !== 'calcul' && !question.figure?.correctionSrc &&
+        {question.kind !== 'choix' && question.kind !== 'calcul' && (!question.figure?.correctionSrc || question.responseLines) &&
           <LogistiqueResponseEditor response={question.responseLines ?? { kind: 'simple', count: 1 }}
             onChange={(responseLines) => setQuestion({ ...question, responseLines,
               ...(responseLines.kind === 'numbered' && question.responseLines?.kind === 'numbered' &&

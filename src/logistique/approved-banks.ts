@@ -368,6 +368,12 @@ import { navigationEtAirV098 } from './banks/ancienne-banque-navigation-et-air-v
 import { casPostauxV098 } from './banks/ancienne-banque-poste-cas-v098'
 import { carteDouaniereV098, casTraficCombineV098 } from './banks/ancienne-banque-trafic-combine-v098'
 import { transportsTerrestresV098 } from './banks/ancienne-banque-transports-terrestres-v098'
+import { casPortV099 } from './banks/ancienne-banque-cas-port-v099'
+import { casPalettesV099, cerclageV099 } from './banks/ancienne-banque-cerclage-v099'
+import { casDomainesV099, fondementsV099 } from './banks/ancienne-banque-fondements-v099'
+import { casCamionV099, forcesV099 } from './banks/ancienne-banque-forces-v099'
+import { interfacesV099 } from './banks/ancienne-banque-interfaces-v099'
+import { visuelsHistoriquesV099 } from './banks/ancienne-banque-visuels-v099'
 import { reviewLogistiquePrompts } from './banks/relecture-formulations'
 import { illustrateLogistiqueLists } from './banks/theory-list-illustrations'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
@@ -411,6 +417,7 @@ type UnitContent =
   | { kind: 'verification'; prompt: string; answer: string; options?: readonly string[]; theorySection?: string;
       gaps?: { answers: readonly string[]; distractors?: readonly string[] }; table?: LogistiqueExerciseTable;
       numberedAnswers?: readonly string[]; orderedAnswers?: boolean; responseLineCount?: number; shortAnswers?: true;
+      numberedLinesPerAnswer?: 2 | 3;
       choice?: LogistiqueChoice; pairs?: readonly LogistiquePair[];
       photoTask?: { presentation: LogistiquePhotoPresentation; image: LogistiqueQuestionImage; lines: number };
       visualExercise?: LogistiqueVisualExercise }
@@ -1203,6 +1210,10 @@ const ancienneBanqueV098Publication: LogistiquePublication = {
     ...transportsTerrestresV098, carteDouaniereV098, casTraficCombineV098, ...navigationEtAirV098],
 }
 
+const ancienneBanqueV099Publication = reviewedIllustrationPublication(ancienneBanqueV098Publication, 'logistique-ancienne-banque-v099', [
+  ...visuelsHistoriquesV099(ancienneBanqueV098Publication.units), ...interfacesV099, casPortV099, casPalettesV099, ...cerclageV099, casCamionV099, ...forcesV099, casDomainesV099, ...fondementsV099,
+])
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1380,6 +1391,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   ancienneBanqueV096Publication,
   ancienneBanqueV097Publication,
   ancienneBanqueV098Publication,
+  ancienneBanqueV099Publication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

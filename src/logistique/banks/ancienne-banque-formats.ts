@@ -39,7 +39,7 @@ export function formatsBanqueHistorique(revision: `v${number}`) {
 
   function question(reference: number, module: string, normal: string, falc: string, answer: string,
     format: Partial<Pick<Verification, 'choice' | 'options' | 'table' | 'numberedAnswers' | 'orderedAnswers' |
-      'responseLineCount' | 'shortAnswers' | 'theorySection' | 'photoTask' | 'visualExercise'>> = {},
+      'responseLineCount' | 'shortAnswers' | 'numberedLinesPerAnswer' | 'theorySection' | 'photoTask' | 'visualExercise'>> = {},
     diplomas = deuxDiplomes as LogistiqueUnit['approvedFor']): Verification {
     return { ...source(reference, module, 'verification', normal, falc, diplomas), kind: 'verification', answer, ...format }
   }

@@ -1906,7 +1906,9 @@ test('les nouvelles photos de fondations sont individuelles et ancrées sans mod
 test('la banque historique propose les versions AFP et CFC et conserve les cas en un seul tirage', () => {
   const prior = 'logistique-fondations-chapitres-illustres-v078'
   const previous = logistiquePublications.find(({ revision }) => revision === prior)
-  const imported = currentLogistiquePublication.units.filter(({ revision }) => revision === 'ancienne-banque-v079')
+  const revisionV079 = 'logistique-ancienne-banque-v079'
+  const imported = logistiquePublications.find(({ revision }) => revision === revisionV079)
+    .units.filter(({ revision }) => revision === 'ancienne-banque-v079')
   const ids = new Set(previous.units.map(({ id }) => id))
   assert(imported.length > 60)
   assert(imported.every(({ id }) => !ids.has(id)))
@@ -1918,7 +1920,7 @@ test('la banque historique propose les versions AFP et CFC et conserve les cas e
       const presentation = entry.table?.presentation ??
         (entry.gaps ? 'sans-liste' : entry.choice?.kind === 'multiple' ? 'qcm-multiple' :
           entry.options ? 'qcm' : entry.numberedAnswers ? 'lignes-numerotees' : undefined)
-      const current = logistiqueQuestionItems(type, [entry.module], undefined, presentation)
+      const current = logistiqueQuestionItems(type, [entry.module], revisionV079, presentation)
       const item = current.find(({ logistiqueSource }) => logistiqueSource.id === entry.id)
       assert.equal(item?.prompt, entry.wording[diploma === 'AFP' ? 'falc' : 'normal'], entry.id)
       assert(!logistiqueQuestionItems(type, [entry.module], prior, presentation).some(({ logistiqueSource }) => logistiqueSource.id === entry.id))
@@ -1997,7 +1999,7 @@ test('les longues listes A5 se poursuivent en gardant chaque entrée entière', 
   assert.deepEqual(fragments.flatMap(({ theoryBlock }) => theoryBlock.items), list.items)
 })
 
-function validateHistoricalLot(prior, lot, count, expectedDiplomas = () => ['AFP', 'CFC']) {
+function validateHistoricalLot(prior, lot, count, expectedDiplomas = () => ['AFP', 'CFC'], retainedIds = []) {
   const archived = logistiquePublications.find(({ revision }) => revision === `logistique-ancienne-banque-${prior}`)
   const revision = `logistique-ancienne-banque-${lot}`
   const publication = logistiquePublications.find((entry) => entry.revision === revision)
@@ -2008,7 +2010,7 @@ function validateHistoricalLot(prior, lot, count, expectedDiplomas = () => ['AFP
   assert(sourceRefs.every(Boolean))
   assert.equal(new Set(sourceRefs).size, units.length)
   for (const unit of units) {
-    assert(!publishedIds.has(unit.id), unit.id)
+    assert.equal(publishedIds.has(unit.id), retainedIds.includes(unit.id), unit.id)
     assert.notEqual(unit.wording.normal, unit.wording.falc, unit.id)
     assert.deepEqual(unit.approvedFor, expectedDiplomas(unit.module), unit.id)
     const presentation = unit.table?.presentation ?? unit.photoTask?.presentation ?? unit.visualExercise?.presentation ??
@@ -2385,4 +2387,63 @@ test('le lot v098 conserve les quatre cas, leurs réponses et leurs barèmes en 
     assert(existsSync(root + '/public' + figure.correctionSrc))
   }
   assert(units.filter(({ kind }) => kind !== 'situation').every(({ assessment }) => assessment?.points && assessment.criteria))
+})
+
+test('le lot v099 préserve les cas, les cartes et les deux lignes par définition', () => {
+  const revisedCaseId = 'log-603-cas-palettes-midano-pdf-1602-v079'
+  const units = validateHistoricalLot('v098', 'v099', 199, undefined, [revisedCaseId])
+  const cases = units.filter(({ kind }) => kind === 'situation')
+  assert.deepEqual(cases.map(({ table }) => table.questions.length), [36, 12, 3, 3])
+  assert.deepEqual(cases.map(({ table }) => table.questions.reduce((total, { points }) => total + points, 0)), [53.5, 20, 3.5, 6.5])
+  assert(cases.every(({ table }) => table.questions.every(({ assessment }) => assessment?.criteria.length)))
+  const prior = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v098')
+  const current = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v099')
+  assert.equal(prior.units.find(({ id }) => id === revisedCaseId).revision, 'ancienne-banque-v079')
+  assert.deepEqual(current.units.filter(({ id }) => id.includes('pdf-1602-')), [cases[1]])
+  assert(units.filter(({ kind }) => kind !== 'situation').every(({ assessment }) => assessment?.points))
+  const placement = cases[2].table.questions[1].figure
+  assert.notEqual(placement.src, placement.correctionSrc)
+  assert(existsSync(root + '/public' + placement.correctionSrc))
+  for (const diploma of ['AFP', 'CFC']) {
+    const page = config(diploma, '102', 'verification')
+    const type = catalog.logistiqueType(page.exerciseType)
+    const [item] = logistiqueQuestionItems(type, ['102'], 'logistique-ancienne-banque-v099', 'lignes-numerotees')
+      .filter(({ logistiqueSource }) => logistiqueSource.id.includes('pdf-1798-'))
+    assert.equal(item.points, 2)
+    assert.equal(item.logistiqueResponseLines.answers.length, 2)
+    assert.equal(item.logistiqueResponseLines.linesPerAnswer, 2)
+    assert(reviewableLogistiqueAnswer(item))
+  }
+})
+
+test('les visuels métier révisés remplacent les dessins dans la publication active et préservent les archives', () => {
+  const prior = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v098')
+  const active = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v099')
+  const priorUnits = new Map(prior.units.map((unit) => [unit.id, unit]))
+  const revised = active.units.filter(({ revision }) => revision === 'ancienne-banque-visuels-v099')
+  const paths = (unit) => [
+    ...(unit.photoTask ? [unit.photoTask.image.src] : []),
+    ...(unit.table?.questions ?? []).flatMap(({ figure }) =>
+      figure ? [figure.src, ...(figure.correctionSrc ? [figure.correctionSrc] : [])] : []),
+  ]
+  const photos = new Set()
+  for (const unit of revised) {
+    const original = priorUnits.get(unit.id)
+    assert(original, unit.id)
+    assert.equal(unit.answer, original.answer, unit.id)
+    assert.deepEqual(unit.table?.questions?.map(({ points, answer }) => ({ points, answer })),
+      original.table?.questions?.map(({ points, answer }) => ({ points, answer })), unit.id)
+    const originalPaths = new Set(paths(original))
+    const updatedPaths = paths(unit)
+    assert.equal(updatedPaths.length, originalPaths.size, unit.id)
+    const newPhotos = updatedPaths.filter((src) => !originalPaths.has(src))
+    assert(newPhotos.length > 0, unit.id)
+    for (const src of newPhotos) {
+      assert.match(src, /-photo-v099\.webp$/)
+      assert(existsSync(root + '/public' + src))
+      photos.add(src)
+    }
+  }
+  assert.equal(revised.length, 15)
+  assert.equal(photos.size, 16)
 })

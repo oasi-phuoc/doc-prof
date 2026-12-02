@@ -1,18 +1,18 @@
 # Avancement du cahier des charges Logistique CFC et AFP
 
-**Mis à jour le 1er décembre 2026**
+**Mis à jour le 2 décembre 2026**
 
 Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charges.md). Révision Doc-Prof de départ `0a23f9287`. Révision EPCAS `ac2ceeae3ba7944fb4d24a7de103d41d3da98e1f`.
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-ancienne-banque-v098`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-ancienne-banque-v099`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
 | Illustrations du cours et des glossaires | Les 1 170 notions des neuf thèmes sont illustrées, avec 1 098 photos et 72 exemples pédagogiques. | Conserver les registres d’illustrations pour les prochaines mises à jour. [Détail des glossaires](#glossaires-illustrés) |
 | Théorie illustrée par chapitre | Les listes des thèmes 100 à 400 sont illustrées. Le cours complet de huit modules du thème 100 reçoit 18 nouvelles scènes individuelles en AFP et CFC. | Poursuivre la relecture des passages qui gagneraient à être illustrés. [Tableaux du thème 100](preparation/100-tableaux-illustres-v068.md), [du thème 200](preparation/200-tableaux-illustres-v069.md), [du thème 300](preparation/300-tableaux-illustres-v070.md) et [du thème 400](preparation/400-tableaux-illustres-v071.md) |
-| Banque historique | L’index actif répertorie 2 618 références du PDF. Les lots v079 à v098 couvrent 1 453 références. Le générateur contient 1 098 exercices indépendants et 17 cas. | Reprendre les 1 165 références en attente par lots de 300 et recréer individuellement les supports nécessaires. [Banque historique](preparation/banque-historique-v098.md) |
+| Banque historique | L’index actif répertorie 2 618 références du PDF. Les lots v079 à v099 couvrent 1 753 références. Le générateur contient 1 293 exercices indépendants et 20 cas. | Reprendre les 865 références en attente par lots de 300 et recréer individuellement les supports nécessaires. [Banque historique](preparation/banque-historique-v099.md) |
 | Restitution des connaissances | Les 6B du module 103 sont proposés sur six réponses numérotées, en deux colonnes, sur 3 points. Les prestations postales et les trois cas suivis ont les espaces de réponse adaptés. Le mode Libre permet d’ajuster les lignes et les colonnes. | Appliquer ces formats au fil de la reprise des banques. [Restitution des connaissances](cahier-des-charges.md#restitution-des-connaissances) · [Mise en page des trois cas](preparation/banque-historique-v096.md) |
 | Bloom et barèmes | Les 73 sous-questions des trois cas v091, v093 et v094 et les 44 nouvelles questions postales portent un niveau de Bloom et des critères notés. | Renseigner le niveau de Bloom et les points par critère de chaque question et sous-question au fil de la relecture de la banque historique et de la création de nouvelles questions. [Barème selon Bloom et difficulté réelle](cahier-des-charges.md#3113-barème-selon-bloom-et-difficulté-réelle) |
 | Français clair des exercices | 7 600 énoncés existent en Normal et FALC en CFC, dont 5 852 utilisables en AFP. Il reste 1 024 énoncés distincts à relire, soit 377 calculs, 389 vérifications et 258 mises en situation. La relecture est complète pour les thèmes 100, 200 et 700 à 900. | Reprendre au module 301. Poursuivre par thème complet en conservant les données, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |

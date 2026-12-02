@@ -14,9 +14,14 @@ test('gallery images are indexed once and logistics archives stay outside the ca
   assert.equal(ids.size, catalog.length)
   const logistics = files.filter(file => file.startsWith('public/assets/logistique/'))
   assert(logistics.some(file => file.endsWith('-archive.webp')))
+  const revisions = JSON.parse(readFileSync('src/logistique/banks/ancienne-banque-visuels-v099.json', 'utf8'))
+  for (const [oldFile, newFile] of Object.entries(revisions)) {
+    assert(logistics.includes('public/assets/logistique/' + oldFile), oldFile)
+    assert(ids.has('public/assets/logistique/' + newFile), newFile)
+  }
   for (const file of logistics) {
     assert(!file.endsWith('.svg'), file)
-    assert.equal(ids.has(file), !file.endsWith('-archive.webp'), file)
+    assert.equal(ids.has(file), !file.endsWith('-archive.webp') && !Object.hasOwn(revisions, file.slice('public/assets/logistique/'.length)), file)
   }
   for (const image of catalog) {
     assert(image.label && image.themes.length && image.types.length && image.collection)
