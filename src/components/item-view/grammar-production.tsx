@@ -7,17 +7,18 @@ export function GrammarProductionView({unit:u,mode}:{unit:Extract<GrammarUnit,{k
   const corrected=mode==='answers'
   const [title,...facts]=u.prompt.split('\n')
   const profile=facts.length>0&&u.imageSupports?.length===1
-  return <div className={`grammar-question grammar-production${u.source.typeId.startsWith('gram-ex-description-physique-')?' grammar-production-portrait':''}${(u.imageSupports?.length??0)>1?' grammar-production-paired-images':''}`}>
+  const imageCount = u.imageSupports?.length ?? 0
+  return <div className={`grammar-question grammar-production${u.source.typeId.startsWith('gram-ex-description-physique-')?' grammar-production-portrait':''}${imageCount === 4 ? ' grammar-production-sequence' : imageCount > 1 ? ' grammar-production-paired-images' : ''}`}>
     {profile?<><h3><GrammarTextHints text={title}/></h3><div className="grammar-production-profile">
       <GrammarImageSupports supports={u.imageSupports}/><p className="grammar-profile-facts"><GrammarTextHints text={facts.join('\n')}/></p>
     </div></>:<>
       {facts.length?<><h3><GrammarTextHints text={title}/></h3><p className="grammar-profile-facts"><GrammarTextHints text={facts.join('\n')}/></p></>:<p><GrammarTextHints text={u.prompt}/></p>}
-      <GrammarImageSupports supports={u.imageSupports}/>
+      <GrammarImageSupports supports={u.imageSupports} zoom={imageCount === 4}/>
     </>}
     <p className="grammar-production-task">{u.task}</p>
     {corrected?<>
       <p className="grammar-model-label">Exemple de réponse — d’autres formulations sont possibles.</p>
-      <p className="filled-answer grammar-production-model">{u.answers.join('\n\n')}</p>
+      <p className="filled-answer grammar-production-model">{u.answers.join(imageCount === 4 ? '\n' : '\n\n')}</p>
       <p className="grammar-explanation">{u.explanation}</p>
       <p><b>Repères pour l’enseignant</b></p>
       <ul className="grammar-rubric">{u.rubric.map(r=><li key={r.id}>□ {r.label}</li>)}</ul>

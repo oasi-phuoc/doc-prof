@@ -1,4 +1,6 @@
 const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const { createHash } = require('node:crypto')
 const { load, root } = require('./gattegno-loader.cjs')
 const { GRAMMAIRE_TOPICS } = load(root + '/src/grammaire/catalog.ts')
 const { GRAMMAR_CO_BANK } = load(root + '/src/grammaire/exercises/co-bank.ts')
@@ -11,7 +13,9 @@ const { applyType } = load(root + '/src/components/generator/page-helpers.ts')
 const { grammarSupportChange } = load(root + '/src/components/generator/GrammarSupportPicker.tsx')
 const { tryGenerateGrammaireBlock } = load(root + '/src/grammaire/generate.ts')
 const { generateGrammarSelection, canRerollGrammarSelection } = load(root + '/src/grammaire/curriculum/generate.ts')
+const { grammarBankFor } = load(root + '/src/grammaire/curriculum/registry.ts')
 const { buildFicheRecipe, parseFicheRecipe } = load(root + '/src/fiches/recipe.ts')
+const { convertRecipe } = load(root + '/src/interactive/domain/convert.ts')
 const { blockFromPage, pageAsConfig } = load(root + '/src/math/page-model.ts')
 
 const audioIds = new Set()
@@ -101,5 +105,43 @@ const visualPage = select({ ...base, topic: 'gram-present', ...applyType(oralVis
 const visual = tryGenerateGrammaireBlock(save([visualPage]).pages[0], 109).items[0].tcf.exercise
 assert.equal(visual.scene, sequence.label)
 assert.equal(visual.support.images.length, 4)
+
+const identityType = 'gram-ex-a1-po-images'
+const identityRow = grammarSkillSupports(bySkill('PO')).find(row => row.source.type.id === identityType)
+const identityBase = { ...base, ...applyType(identityRow.source.type) }
+const identityManifest = require('../docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json')
+for (const subject of identityManifest.sujets) {
+  const support = identityRow.supports.find(candidate => candidate.id === subject.id)
+  assert(support, subject.id)
+  assert.equal(support.label, subject.titre)
+  const recipe = save([select(identityBase, identityRow, support)])
+  const page = recipe.pages[0]
+  const unit = page.grammarSnapshot.questions[0].unit
+  assert.equal(page.grammarSupportId, subject.id)
+  assert.equal(unit.id, subject.id)
+  assert.equal(unit.mode, 'oral')
+  assert.equal(unit.answers.length, 2)
+  assert.deepEqual(unit.imageSupports.map(image => image.sha256), subject.images.map(image => image.sha256))
+  const [question] = convertRecipe(recipe).questions
+  assert.equal(question.compatibility, 'teacher-led')
+  assert.deepEqual(question.grammarImages, unit.imageSupports)
+  assert(!('answer' in question) && !('model' in question))
+  for (const image of unit.imageSupports) {
+    const bytes = fs.readFileSync(root + '/public' + image.src)
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), image.sha256)
+    assert.deepEqual(bytes, fs.readFileSync(root + '/public' + image.source.path))
+  }
+}
+for (const subject of identityManifest.sujetsEnCours ?? []) {
+  assert(!identityRow.supports.some(candidate => candidate.id === subject.id), subject.id)
+}
+const previousIdentity = grammarBankFor(identityType, 'A1', 'a1-po-images-2026-11-21.1')
+const previousIdentityPage = save([{
+  ...identityBase,
+  grammarBankRevision: previousIdentity.revision,
+  grammarSupportId: previousIdentity.units[0].id,
+  count: 1,
+}]).pages[0]
+assert.deepEqual(previousIdentityPage.grammarSnapshot.questions[0].unit, previousIdentity.units[0])
 
 console.log(`Grammaire · ${GRAMMAIRE_TOPICS.length} thèmes, ${audioIds.size} audios, choix CE/PE/PO, questions et réouverture vérifiés.`)

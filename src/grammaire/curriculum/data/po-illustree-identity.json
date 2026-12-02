@@ -1,0 +1,275 @@
+[
+  {
+    "prompt": "Un binôme pour le cours\nVous vous appelez Samir. Votre binôme s’appelle Émilie.",
+    "task": "Observez les quatre images. Où sont les deux élèves ? Que font-ils à la fin ? Jouez la rencontre. Demandez le prénom de votre partenaire, donnez le vôtre et vérifiez les prénoms dans vos carnets.",
+    "answers": [
+      "Les deux élèves s’installent à une table. Samir montre sa carte. Émilie se présente. Ensuite, chacun écrit dans son carnet.",
+      "Samir — Tu t’appelles comment ?\nÉmilie — Je m’appelle Émilie. Et toi ?\nSamir — Moi, c’est Samir. Tu peux me montrer comment tu écris ton prénom ?"
+    ],
+    "rubric": [
+      {
+        "id": "ordre",
+        "label": "L’élève décrit au moins deux étapes dans l’ordre."
+      },
+      {
+        "id": "interaction",
+        "label": "Les deux élèves demandent ou donnent leur prénom."
+      },
+      {
+        "id": "precision",
+        "label": "Les élèves vérifient les prénoms dans leurs carnets."
+      }
+    ],
+    "id": "gram-po-a1-02",
+    "kind": "production",
+    "mode": "oral",
+    "writeLines": 0,
+    "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée au rôle et à la situation est recevable.",
+    "source": {
+      "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+      "typeId": "gram-ex-a1-po-images",
+      "position": 50,
+      "partition": "A1 — jeu de rôle avec quatre illustrations"
+    },
+    "imageSupports": [
+      {
+        "id": "gram-po-a1-02-01",
+        "src": "/lib/images/grammaire/curriculum/sha256/efd74c000a8d48cfd2b32dc5c6b12d8f0ac942bc7ce29b412e6f42ff54e68457.webp",
+        "sha256": "efd74c000a8d48cfd2b32dc5c6b12d8f0ac942bc7ce29b412e6f42ff54e68457",
+        "alt": "Les deux élèves tirent leur chaise de chaque côté de la table et se regardent.",
+        "width": 1200,
+        "height": 900,
+        "source": {
+          "path": "/lib/images/grammaire/po/a1/gram-po-a1-02-01.webp",
+          "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+          "rights": "project-generated",
+          "note": "Illustration produite pour cette scène de production orale."
+        }
+      },
+      {
+        "id": "gram-po-a1-02-02",
+        "src": "/lib/images/grammaire/curriculum/sha256/6fbf8c8e55afa903ce1ae0c5d1e3d9ba2155496368f6bdbb9f169ec36b89200d.webp",
+        "sha256": "6fbf8c8e55afa903ce1ae0c5d1e3d9ba2155496368f6bdbb9f169ec36b89200d",
+        "alt": "Un élève montre sa carte de prénom à sa partenaire.",
+        "width": 1200,
+        "height": 900,
+        "source": {
+          "path": "/lib/images/grammaire/po/a1/gram-po-a1-02-02.webp",
+          "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+          "rights": "project-generated",
+          "note": "Illustration produite pour cette scène de production orale."
+        }
+      },
+      {
+        "id": "gram-po-a1-02-03",
+        "src": "/lib/images/grammaire/curriculum/sha256/3103c12b726d25b0f57850535b3b2ce73fa769db349d75cfe60235535307c3fd.webp",
+        "sha256": "3103c12b726d25b0f57850535b3b2ce73fa769db349d75cfe60235535307c3fd",
+        "alt": "Sa partenaire se présente en se désignant du doigt.",
+        "width": 1200,
+        "height": 900,
+        "source": {
+          "path": "/lib/images/grammaire/po/a1/gram-po-a1-02-03.webp",
+          "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+          "rights": "project-generated",
+          "note": "Illustration produite pour cette scène de production orale."
+        }
+      },
+      {
+        "id": "gram-po-a1-02-04",
+        "src": "/lib/images/grammaire/curriculum/sha256/e0e3594617de44f7ca30705c6b695b04344f6012d549306b6b1b28db86ff3203.webp",
+        "sha256": "e0e3594617de44f7ca30705c6b695b04344f6012d549306b6b1b28db86ff3203",
+        "alt": "Les deux élèves écrivent chacun dans leur carnet.",
+        "width": 1200,
+        "height": 900,
+        "source": {
+          "path": "/lib/images/grammaire/po/a1/gram-po-a1-02-04.webp",
+          "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+          "rights": "project-generated",
+          "note": "Illustration produite pour cette scène de production orale."
+        }
+      }
+    ]
+  },
+  {
+    "prompt": "Un nouveau badge d’équipe\nVous êtes bénévole. Votre nom fictif est Nadir Bensaïd. Une employée prépare votre badge.",
+    "task": "Observez les quatre images. Que donne l’employée au bénévole ? Où met-il son badge ? Jouez l’échange. Donnez votre nom, épelez votre nom de famille et dites quel est votre rôle.",
+    "answers": [
+      "Le bénévole arrive à l’accueil. L’employée lui tend un badge. Il épelle son nom, puis il accroche le badge à sa veste.",
+      "Nadir — Bonjour, je m’appelle Nadir Bensaïd. Je suis bénévole.\nL’employée — Vous pouvez épeler votre nom de famille ?\nNadir — B, E, N, S, A, I tréma, D.\nL’employée — Merci. Voici votre badge."
+    ],
+    "rubric": [
+      {
+        "id": "ordre",
+        "label": "L’élève décrit au moins deux étapes dans l’ordre."
+      },
+      {
+        "id": "interaction",
+        "label": "L’élève donne son nom fictif et indique qu’il est bénévole."
+      },
+      {
+        "id": "precision",
+        "label": "L’élève épelle son nom de façon compréhensible."
+      }
+    ],
+    "id": "gram-po-a1-03",
+    "kind": "production",
+    "mode": "oral",
+    "writeLines": 0,
+    "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée au rôle et à la situation est recevable.",
+    "source": {
+      "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+      "typeId": "gram-ex-a1-po-images",
+      "position": 51,
+      "partition": "A1 — jeu de rôle avec quatre illustrations"
+    },
+    "imageSupports": [
+      {
+        "id": "gram-po-a1-03-01",
+        "src": "/lib/images/grammaire/curriculum/sha256/e3c3f91b91a820aaf3d791b683de35dd05024b5d0f8f3659a37ae378dda7c36c.webp",
+        "sha256": "e3c3f91b91a820aaf3d791b683de35dd05024b5d0f8f3659a37ae378dda7c36c",
+        "alt": "Un bénévole avec une sacoche arrive au comptoir de l’association.",
+        "width": 1200,
+        "height": 900,
+        "source": {
+          "path": "/lib/images/grammaire/po/a1/gram-po-a1-03-01.webp",
+          "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+          "rights": "project-generated",
+          "note": "Illustration produite pour cette scène de production orale."
+        }
+      },
+      {
+        "id": "gram-po-a1-03-02",
+        "src": "/lib/images/grammaire/curriculum/sha256/b8e80be1fe455fa5664825ddb1e2638d8b45530173be5066a954369af75279d3.webp",
+        "sha256": "b8e80be1fe455fa5664825ddb1e2638d8b45530173be5066a954369af75279d3",
+        "alt": "L’employée lui tend un badge vierge.",
+        "width": 1200,
+        "height": 900,
+        "source": {
+          "path": "/lib/images/grammaire/po/a1/gram-po-a1-03-02.webp",
+          "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+          "rights": "project-generated",
+          "note": "Illustration produite pour cette scène de production orale."
+        }
+      },
+      {
+        "id": "gram-po-a1-03-03",
+        "src": "/lib/images/grammaire/curriculum/sha256/88faa7f4ab8fe5cef474aca74265ae8e5cd63c567253d92edb462f7ffc586cba.webp",
+        "sha256": "88faa7f4ab8fe5cef474aca74265ae8e5cd63c567253d92edb462f7ffc586cba",
+        "alt": "Le bénévole épelle son nom pendant que l’employée écrit.",
+        "width": 1200,
+        "height": 900,
+        "source": {
+          "path": "/lib/images/grammaire/po/a1/gram-po-a1-03-03.webp",
+          "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+          "rights": "project-generated",
+          "note": "Illustration produite pour cette scène de production orale."
+        }
+      },
+      {
+        "id": "gram-po-a1-03-04",
+        "src": "/lib/images/grammaire/curriculum/sha256/b22ee0297ff54b44b7c876e013166c91e72375544869cfef246b8236a82d4ce4.webp",
+        "sha256": "b22ee0297ff54b44b7c876e013166c91e72375544869cfef246b8236a82d4ce4",
+        "alt": "Le bénévole accroche le badge sur sa veste.",
+        "width": 1200,
+        "height": 900,
+        "source": {
+          "path": "/lib/images/grammaire/po/a1/gram-po-a1-03-04.webp",
+          "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+          "rights": "project-generated",
+          "note": "Illustration produite pour cette scène de production orale."
+        }
+      }
+    ]
+  },
+  {
+    "prompt": "Se présenter à une nouvelle voisine\nVous vous appelez Aïcha. Vous habitez au deuxième étage. Votre nouvelle voisine, Claire, habite au premier.",
+    "task": "Observez les quatre images. Où les deux femmes se rencontrent-elles ? Que montre la visiteuse à la fin ? Jouez la rencontre. Dites votre prénom, indiquez votre étage et demandez où habite votre voisine.",
+    "answers": [
+      "Une femme arrive sur le palier avec des fleurs. Sa voisine lui ouvre la porte. Les deux femmes se présentent. À la fin, la visiteuse montre l’escalier.",
+      "Aïcha — Bonjour, je m’appelle Aïcha. J’habite au deuxième étage. Et vous ?\nClaire — Bonjour, moi, c’est Claire. J’habite ici, au premier.\nAïcha — Enchantée, Claire !"
+    ],
+    "rubric": [
+      {
+        "id": "ordre",
+        "label": "L’élève décrit au moins deux étapes dans l’ordre."
+      },
+      {
+        "id": "interaction",
+        "label": "L’élève donne son prénom fictif."
+      },
+      {
+        "id": "precision",
+        "label": "L’élève indique son étage et pose une question à sa voisine."
+      }
+    ],
+    "id": "gram-po-a1-10",
+    "kind": "production",
+    "mode": "oral",
+    "writeLines": 0,
+    "explanation": "La description et le dialogue sont des exemples. Toute formulation adaptée au rôle et à la situation est recevable.",
+    "source": {
+      "path": "docs/grammaire/implementation/po-illustree/se-presenter.md",
+      "typeId": "gram-ex-a1-po-images",
+      "position": 52,
+      "partition": "A1 — jeu de rôle avec quatre illustrations"
+    },
+    "imageSupports": [
+      {
+        "id": "gram-po-a1-10-01",
+        "src": "/lib/images/grammaire/curriculum/sha256/ef8547918cd05d774b5a56d973dd1542f84c7e53c94a4e9a6a2a0739d26e2e25.webp",
+        "sha256": "ef8547918cd05d774b5a56d973dd1542f84c7e53c94a4e9a6a2a0739d26e2e25",
+        "alt": "La visiteuse arrive sur le palier avec des fleurs. La porte de sa voisine est fermée.",
+        "width": 1200,
+        "height": 900,
+        "source": {
+          "path": "/lib/images/grammaire/po/a1/gram-po-a1-10-01.webp",
+          "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+          "rights": "project-generated",
+          "note": "Illustration produite pour cette scène de production orale."
+        }
+      },
+      {
+        "id": "gram-po-a1-10-02",
+        "src": "/lib/images/grammaire/curriculum/sha256/b8fa8239c787d05114bc3b2c991602c0882cbf5b63172407d7ba06da30c4afda.webp",
+        "sha256": "b8fa8239c787d05114bc3b2c991602c0882cbf5b63172407d7ba06da30c4afda",
+        "alt": "La voisine ouvre la porte et regarde la visiteuse.",
+        "width": 1200,
+        "height": 900,
+        "source": {
+          "path": "/lib/images/grammaire/po/a1/gram-po-a1-10-02.webp",
+          "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+          "rights": "project-generated",
+          "note": "Illustration produite pour cette scène de production orale."
+        }
+      },
+      {
+        "id": "gram-po-a1-10-03",
+        "src": "/lib/images/grammaire/curriculum/sha256/6da333721a5888fc893594f610933913f7feb6325d04e62b70ed2cd04dae68d1.webp",
+        "sha256": "6da333721a5888fc893594f610933913f7feb6325d04e62b70ed2cd04dae68d1",
+        "alt": "Les deux voisines se présentent sur le pas de la porte.",
+        "width": 1200,
+        "height": 900,
+        "source": {
+          "path": "/lib/images/grammaire/po/a1/gram-po-a1-10-03.webp",
+          "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+          "rights": "project-generated",
+          "note": "Illustration produite pour cette scène de production orale."
+        }
+      },
+      {
+        "id": "gram-po-a1-10-04",
+        "src": "/lib/images/grammaire/curriculum/sha256/3d2a67823ca8d7ca2cb9cf271960a4bb54d348e1e7682dd0b758789c145bd8a8.webp",
+        "sha256": "3d2a67823ca8d7ca2cb9cf271960a4bb54d348e1e7682dd0b758789c145bd8a8",
+        "alt": "La visiteuse montre l’escalier qui monte vers son étage.",
+        "width": 1200,
+        "height": 900,
+        "source": {
+          "path": "/lib/images/grammaire/po/a1/gram-po-a1-10-04.webp",
+          "manifest": "docs/grammaire/implementation/po-illustree/po-illustree-a1-medias.json",
+          "rights": "project-generated",
+          "note": "Illustration produite pour cette scène de production orale."
+        }
+      }
+    ]
+  }
+]

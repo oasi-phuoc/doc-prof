@@ -18,6 +18,7 @@ import politeness from './data/b3.json'
 import subjectPronouns from './data/a2.json'
 import origins from './data/a6.json'
 import identities from './data/a1.json'
+import illustratedIdentities from './data/po-illustree-identity.json'
 import nationalities from './data/a3.json'
 import families from './data/famille.json'
 import familyCompletion from './data/famille-completion.json'
@@ -105,7 +106,15 @@ import { isNegativeGrammarOrder, isProtectedGrammarCo, type GrammarBank, type Gr
 
 /** Banques graduées et historique de leurs relectures. */
 const originalBanks = [...raw, ...specialEr, ...pastContrast, ...directObjects, ...subjunctive, ...have, ...go, ...regularEr, ...ir, ...reOir, ...modals, ...reflexive, ...simpleNegation, ...otherNegations, ...addressForms, ...greetings, ...politeness, ...subjectPronouns, ...origins, ...identities, ...nationalities, ...families, ...familyCompletion,...closedQuestions,...openQuestions,...quelQuestions,...exclamations,...activities,...tonicPronouns,...locations,...directions,...locationArticles,...moments,...durations,...frequencies,...chronology,...demonstratives,...requests,...acceptances,...decriref4,...decriref5,...decriref6,...decriref7,...decriref8,...comparisons,...adjectivePosition,...superlatives,...quantityComparisons,...physicalDescriptions,...politeAdvice,...imperatives,...past0,...past1,...past2,...past3,...past4,...past5,...past6,...past7,...pronouni1,...pronouni2,...pronouni3,...pronouni5,...pronouni6,...pronouni7,...pronouni8,...pronouni9,...foodg1,...foodg2,...foodg3,...foodg4,...foodg5,...foodg6,...actionj1,...actionj2,...actionj3,...avenir0,...avenir1,...avenir2,...avenir3,...avenir4,...faitsj6,...faitsj7,...faitsj8,...faitsj9,...faitsj10,...finalk1,...finalk2,...finalk3,...finalk4,...finalk5,...finalk6,...finalk7,...finalk8,...finalk9,...finalk11,...finalk12,...finalk13,...activityDailyBanks(reflexive as GrammarBank[])] as GrammarBank[]
-export const GRAMMAR_PILOT_BANKS = banksWithWordExercises(originalBanks)
+export const GRAMMAR_PILOT_BANKS = banksWithWordExercises(originalBanks).map(bank =>
+  bank.activityId === 'gram-ex-a1-po-images' && bank.level === 'A1'
+    ? {
+        ...bank,
+        revision: `${bank.revision}-illustree-1`,
+        units: [...bank.units, ...illustratedIdentities as GrammarBank['units']],
+      }
+    : bank,
+)
 export const GRAMMAR_ACTIVE_BANKS = [...GRAMMAR_PILOT_BANKS, ...pdfExerciseBanks]
 GRAMMAR_ACTIVE_BANKS.forEach(assertGrammarBank)
 

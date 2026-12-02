@@ -39,7 +39,8 @@ export function validGrammarUnit(value: unknown): value is GrammarUnit {
   if (value.agreementHint!==undefined && (value.kind!=='completion'||!text(value.agreementHint)||value.agreementHint.length>140)) return false
   if (value.reference!==undefined && (!record(value.reference)||!text(value.reference.text)||
     !['masculine','feminine'].includes(String(value.reference.gender))||!['singular','plural'].includes(String(value.reference.number)))) return false
-  if (value.imageSupports!==undefined && (!Array.isArray(value.imageSupports)||!value.imageSupports.length||value.imageSupports.length>3||
+  const maxImages = value.kind === 'production' && value.mode === 'oral' ? 4 : 3
+  if (value.imageSupports!==undefined && (!Array.isArray(value.imageSupports)||!value.imageSupports.length||value.imageSupports.length>maxImages||
     !value.imageSupports.every(validGrammarImage)||!unique(value.imageSupports.map(s=>s.id))||!unique(value.imageSupports.map(s=>s.src)))) return false
   if(value.orderScope!==undefined&&(value.kind!=='order'||value.orderScope!=='noun-group'||value.tokenUnit!==undefined))return false
   if (value.tokenUnit!==undefined && (value.kind!=='order'||value.tokenUnit!=='clause')) return false

@@ -5,7 +5,7 @@ import { acquireGrammarImageUrl } from './verified-image-url'
 import { SafeImage } from '@/interactive/components/Media'
 import { usePreparedMedia } from '@/interactive/media/prepared-context'
 
-function VerifiedImage({support,zoom}:{support:GrammarImageSupport;zoom:boolean}) {
+function VerifiedImage({support,zoom,alt=support.alt}:{support:GrammarImageSupport;zoom:boolean;alt?:string}) {
   const resolve=usePreparedMedia()
   const resolvedSource=resolve(support.src)
   const key=JSON.stringify([support.src,support.sha256,resolvedSource])
@@ -20,17 +20,19 @@ function VerifiedImage({support,zoom}:{support:GrammarImageSupport;zoom:boolean}
     return ()=>{active=false;image.release()}
   },[key,resolvedSource])
   if(state.key!==key||!state.url&&!state.error)return <span className="grammar-media-status" role="status">Chargement de l’image…</span>
-  if(state.error)return <span className="grammar-media-error" role="alert">{state.error} {support.alt}</span>
-  return <SafeImage src={state.url!} alt={support.alt} zoom={zoom} retryable={false}/>
+  if(state.error)return <span className="grammar-media-error" role="alert">{state.error} {alt}</span>
+  return <SafeImage src={state.url!} alt={alt} zoom={zoom} retryable={false}/>
 }
 
 export function GrammarImageSupports({supports,zoom=false}:{supports?:GrammarImageSupport[];zoom?:boolean}) {
   if(!supports?.length)return null
-  return <div className="grammar-support-images" style={{gridTemplateColumns:`repeat(${supports.length}, minmax(0, 1fr))`}}>
-    {supports.map((support) => {
+  const sequence = supports.length === 4
+  return <div className="grammar-support-images" style={{gridTemplateColumns:`repeat(${sequence ? 2 : supports.length}, minmax(0, 1fr))`}}>
+    {supports.map((support, index) => {
       const image = currentGrammarImageSupport(support)
       return <figure className="grammar-support-image" data-support-id={image.id} key={image.id + ':' + image.sha256}>
-        <VerifiedImage support={image} zoom={zoom}/>
+        {sequence && <figcaption className="grammar-support-step" aria-hidden="true">{index + 1}</figcaption>}
+        <VerifiedImage support={image} zoom={zoom} alt={sequence ? `Étape ${index + 1} sur 4. ${image.alt}` : image.alt}/>
       </figure>
     })}
   </div>

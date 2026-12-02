@@ -57,6 +57,8 @@ En A1, chaque ligne donne quatre fichiers à produire ou à vérifier dans l’o
 
 **Critères d’observation.** L’élève donne le prénom demandé et un renseignement simple, adapte sa formule à la situation et écoute la réponse de l’autre personne. Il est possible de dire « Je suis… », « Je m’appelle… » ou « Moi, c’est… » selon le rôle.
 
+**Dans le générateur.** Les sujets « Un binôme pour le cours », « Un nouveau badge d’équipe » et « Se présenter à une nouvelle voisine » sont disponibles dans **Grammaire → Se présenter → Production orale (PO) → Sujet oral**. Chaque sujet affiche quatre images numérotées. Le corrigé propose une description, un dialogue et trois critères d’observation. [Banque illustrée A1](../../../../src/grammaire/curriculum/data/po-illustree-identity.json)
+
 **Images vérifiées.** Trois séries complètes et sept plans de séries en cours. Il reste vingt et un plans à créer. Les entrées en cours du registre précisent les plans manquants. [Registre des médias et descriptions](po-illustree-a1-medias.json)
 
 | Sujet | Images disponibles dans l’ordre | À produire |

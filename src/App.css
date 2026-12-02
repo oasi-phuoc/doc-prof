@@ -6792,6 +6792,11 @@ textarea.pill-input,
 .grammar-support-images { display: grid; gap: 3mm; }
 .grammar-support-image { margin: 2mm 0; min-width: 0; text-align: center; }
 .grammar-support-image img { max-height: 45mm; max-width: 100%; width: auto; object-fit: contain; }
+.grammar-support-step { font-weight: 700; margin-bottom: 1mm; }
+.grammar-support-step + .ci-image-zoom { max-width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.worksheet-sheet .grammar-support-image .ci-image-dialog { width: min(860px, 90vw); border: 1px solid var(--purple); border-radius: 8px; }
+.worksheet-sheet .grammar-support-image .ci-toolbar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .5rem; margin-bottom: .5rem; }
+.worksheet-sheet .grammar-support-image .ci-image-pan { max-height: 72dvh; overflow: auto; }
 .theory-image-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 2mm 0; }
 .theory-image-table td { border: 1px solid #aaa; padding: 1.5mm; vertical-align: top; }
 .theory-image-table figure { margin: 0; }
@@ -6814,6 +6819,18 @@ textarea.pill-input,
 .ci-question .grammar-support-image img { max-height: 240px; }
 .grammar-rubric { list-style: none; padding: 0; margin: 0; }
 .grammar-rubric li { margin: 2mm 0; }
+@media print {
+  .grammar-production-sequence { font-size: 10.5pt; line-height: 1.32; }
+  .grammar-production-sequence p { margin-bottom: 1.5mm; }
+  .grammar-production-sequence .grammar-production-model { line-height: 1.32; }
+  .grammar-production-sequence .grammar-support-images { gap: 2mm; margin: 1.5mm 0; }
+  .grammar-production-sequence .grammar-support-image { margin: 0; }
+  .grammar-production-sequence .grammar-support-image img { max-height: 26mm; }
+  .grammar-production-sequence .grammar-support-step { line-height: 1; }
+  .grammar-production-sequence .ci-image-zoom { display: block; margin-inline: auto; }
+  .grammar-production-sequence .ci-image-dialog { display: none; }
+  .grammar-production-sequence .grammar-rubric li { margin: 0; }
+}
 
 .audio-picker-modal{border:0;border-radius:18px;padding:0;max-width:94vw;max-height:90vh;background:white}
 .audio-picker-modal::backdrop,dialog:has(progress)::backdrop{background:#20163488}
