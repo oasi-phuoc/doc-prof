@@ -190,14 +190,13 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const visibleTypeChoices = santeMenuLevel
     ? typeChoices.filter((type) => type.id === activeBlock.exerciseType || santeActivityLevel(type.id) === santeMenuLevel)
     : typeChoices
-  const santeDefinition = santePracticeForType(activeBlock.exerciseType)?.kind === 'definition'
-  const definitionFormat = activeBlock.santeDefinitionFormat ?? 'definition'
-  const definitionMode = definitionFormat === 'definition-images' ? 'definition-qcm' : definitionFormat
+  const santePractice = santePracticeForType(activeBlock.exerciseType)
+  const definitionFormat = activeBlock.santeDefinitionFormat ?? 'definition-qcm'
+  const diagramFormat = activeBlock.santeDiagramFormat ?? 'texte'
   const santeBodyListen = activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE
   const listeningTrack = activeBlock.santeListeningTrack ?? 'echauffement'
-  const listeningPractice = santePracticeForType(activeBlock.exerciseType)
   const listeningTopic = santeBodyListen && listeningTrack === 'phrases' ? 'corps'
-    : listeningPractice?.kind === 'ecouter' ? listeningPractice.anatomy : undefined
+    : santePractice?.kind === 'ecouter' ? santePractice.anatomy : undefined
   const showTcfBank = isTcf && frenchAssessment !== 'standard'
   const tcfAudioSlotCount = tcfCoAudioSlotCount(activeBlock.exerciseType)
   const shownTcf = isTcf ? tcfExerciseOnConfig(worksheets, pageIndex, safeBlockIndex) ?? activeBlock.tcfExercise : undefined
@@ -660,27 +659,32 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   </SelectBox>
                 </>
               )}
-              {santeDefinition && (
+              {santePractice?.kind === 'reperes' && (
+                <div className="mode-toggle-block">
+                  <b>Format des réponses</b>
+                  <div className="mode-toggle" role="group" aria-label="Format des réponses">
+                    {([['texte', 'Texte à écrire'], ['qcm', 'QCM']] as const)
+                      .map(([format, label]) => <button key={format} type="button" aria-pressed={diagramFormat === format}
+                        className={diagramFormat === format ? 'active' : undefined}
+                        onClick={() => {
+                          if (diagramFormat !== format) updatePage({ santeDiagramFormat: format, libreItems: undefined })
+                        }}>{label}</button>)}
+                  </div>
+                </div>
+              )}
+              {santePractice?.kind === 'definition' && (
                 <div className="mode-toggle-block">
                   <b>Format des définitions</b>
-                  <div className="mode-toggle is-3" role="group" aria-label="Format des définitions">
-                    {([['definition', 'Écrire le mot'], ['definition-qcm', 'QCM'], ['definition-relier', 'Relier des images']] as const)
-                      .map(([format, label]) => <button key={format} type="button" aria-pressed={definitionMode === format}
-                        className={definitionMode === format ? 'active' : undefined}
+                  <div className="mode-toggle is-4" role="group" aria-label="Format des définitions">
+                    {([['definition-qcm', 'QCM'], ['definition-images', 'QCM image'], ['definition', 'Écrire'], ['definition-relier', 'Relier']] as const)
+                      .map(([format, label]) => <button key={format} type="button" aria-pressed={definitionFormat === format}
+                        className={definitionFormat === format ? 'active' : undefined}
                         onClick={() => {
-                          if (definitionMode !== format) updatePage({ santeDefinitionFormat: format,
+                          if (definitionFormat !== format) updatePage({ santeDefinitionFormat: format, libreItems: undefined,
                             ...(format === 'definition-relier' && activeBlock.count > 8 ? { count: 8 } : {}),
                           })
                         }}>{label}</button>)}
                   </div>
-                  {definitionMode === 'definition-qcm' && (
-                    <SelectBox label="Réponses du QCM" value={definitionFormat} onChange={(format) => {
-                      if (format === 'definition-qcm' || format === 'definition-images') updatePage({ santeDefinitionFormat: format })
-                    }}>
-                      <option value="definition-qcm">Texte</option>
-                      <option value="definition-images">Images</option>
-                    </SelectBox>
-                  )}
                 </div>
               )}
               </div>

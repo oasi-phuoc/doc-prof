@@ -21,6 +21,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     columnGapPx: page.columnGapPx,
     santeMatchEdits: page.santeMatchEdits,
     santeDefinitionFormat: page.santeDefinitionFormat,
+    santeDiagramFormat: page.santeDiagramFormat,
     santeBodyGameLevel: page.santeBodyGameLevel,
     santeBodyGameFormat: page.santeBodyGameFormat,
     santeListeningFormat: page.santeListeningFormat,

@@ -1330,6 +1330,7 @@ export type ExerciseBlock = {
   columnGapPx?: number
   santeMatchEdits?: Record<string, import('@/sante/pratique-types').SanteMatchEdit>
   santeDefinitionFormat?: import('@/sante/pratique-types').SanteDefinitionFormat
+  santeDiagramFormat?: import('@/sante/pratique-types').SanteDiagramFormat
   santeBodyGameLevel?: import('@/sante/jeu-corps').BodyGameLevel
   santeBodyGameFormat?: import('@/sante/jeu-corps').BodyGameFormat
   santeListeningFormat?: import('@/sante/pratique-types').SanteListeningFormat

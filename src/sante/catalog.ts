@@ -75,6 +75,7 @@ function santeAnatomyType(typeId: string): string {
   const topic = match[1] as AnatomyTopic
   const kind = topic === 'corps' && match[2] === 'vocabulaire' ? 'theorie'
     : match[2] === 'phrases-orale' ? 'phrases'
+    : match[2] === 'reperes-qcm' ? 'reperes'
     : match[2]?.startsWith('definition-') ? 'definition' : match[2]
   const current = `sante-${topic}-${kind}-${santeAnatomyLevels[topic].toLowerCase()}`
   return santeActivityByType.get(current)?.practice ? current : typeId
@@ -113,8 +114,11 @@ export function normalizeLegacySanteBlock<T extends ExerciseBlock>(block: T): T 
   const type = santeAnatomyType(block.exerciseType)
   if (type !== block.exerciseType) {
     const format = /-(definition-qcm|definition-images)-a[12]$/.exec(block.exerciseType)?.[1]
-    return { ...block, exerciseType: type, ...(format === 'definition-qcm' || format === 'definition-images'
-      ? { santeDefinitionFormat: format } : {}) }
+    return { ...block, exerciseType: type,
+      ...(!block.santeDefinitionFormat && (format === 'definition-qcm' || format === 'definition-images')
+        ? { santeDefinitionFormat: format } : {}),
+      ...(!block.santeDiagramFormat && /-reperes-qcm-a[12]$/.test(block.exerciseType) ? { santeDiagramFormat: 'qcm' } : {}),
+    }
   }
   if (block.exerciseType !== 'sante-placeholder') return block
   return {

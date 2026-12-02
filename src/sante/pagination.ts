@@ -86,7 +86,7 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, f
       })
     }
     if (first && table?.kind === 'number-table') {
-      const rowHeight = (a5 ? 37 : 47) * Math.max(1, fontScale) + (block.questionGapPx ?? 0)
+      const rowHeight = (a5 ? 37 : 47) * Math.max(1, fontScale) + (block.questionGapPx ?? 25)
       const rowsPerPage = Math.max(1, Math.floor((a5 ? 415 : 675) / rowHeight))
       return Array.from({ length: Math.ceil(table.rows.length / rowsPerPage) }, (_, index) => {
         const offset = index * rowsPerPage
@@ -94,6 +94,36 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, f
         const items = [{ ...first, answer: rows.map(({ answer }) => answer).join(' · '), santePractice: { ...table, rows, offset } }]
         return { ...page, items, blocks: [{ ...block, items }] }
       })
+    }
+    if (first && table?.kind === 'diagram') {
+      const qcm = Boolean(table.markers[0]?.choices)
+      const baseHeight = qcm ? (a5 ? 50 : 57) : (a5 ? 22 : 32)
+      const rowHeight = baseHeight * Math.max(1, fontScale) + (block.questionGapPx ?? 25)
+      const perPage = Math.max(1, Math.floor((a5 ? 450 : 675) / rowHeight))
+      if (table.markers.length > perPage) {
+        return Array.from({ length: Math.ceil(table.markers.length / perPage) }, (_, index) => {
+          const offset = index * perPage
+          const markers = table.markers.slice(offset, offset + perPage)
+          const items = [{ ...first, answer: markers.map(({ label }) => label).join(' · '),
+            santePractice: { ...table, offset, markers },
+          }]
+          return { ...page, items, blocks: [{ ...block, items }] }
+        })
+      }
+    }
+    if (first && table?.kind === 'reading-table') {
+      const rowHeight = (a5 ? 76 : 118) * Math.max(1, fontScale) + (block.questionGapPx ?? 0)
+      const perPage = Math.max(1, Math.floor((a5 ? 370 : 620) / rowHeight))
+      if (table.rows.length > perPage) {
+        return Array.from({ length: Math.ceil(table.rows.length / perPage) }, (_, index) => {
+          const offset = index * perPage
+          const rows = table.rows.slice(offset, offset + perPage)
+          const answers = rows.flatMap(({ parts }) => parts.flatMap(({ blank }) => blank ?? []))
+          const wordBank = table.wordBank.filter((word) => answers.includes(word))
+          const items = [{ ...first, answer: answers.join(' · '), santePractice: { ...table, rows, wordBank, offset } }]
+          return { ...page, items, blocks: [{ ...block, items }] }
+        })
+      }
     }
     if (practice && block.items.length > 1) {
       const combined = block.items.some(({ santePractice }) =>

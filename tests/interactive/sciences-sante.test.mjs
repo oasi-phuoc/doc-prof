@@ -29,7 +29,7 @@ before(async () => {
     server.ssrLoadModule('/src/math/generate.ts'),
     server.ssrLoadModule('/src/tcf/validate.ts'),
     server.ssrLoadModule('/src/sante/anatomie.ts'),
-    server.ssrLoadModule('/src/sante/anatomie-textes.ts'),
+    server.ssrLoadModule('/src/sante/anatomie-lectures.ts'),
     server.ssrLoadModule('/src/components/generator/page-helpers.ts'),
     server.ssrLoadModule('/src/access.ts'),
     server.ssrLoadModule('/src/sante/anatomie-articles.ts'),
@@ -92,7 +92,8 @@ test('Sciences et santé propose des activités exploitables à chaque niveau', 
       ['sante-corps', 'sante-visage', 'sante-organes'].includes(topic) ? 'Vocabulaire' : 'Théorie')), topic)
     for (const level of santeLevelsForTopic(topic)) {
       const group = types.filter(({ id }) => santeActivityByType.get(id).level === level)
-      const skills = group.filter(({ label }) => /^(CE|CO|PE|PO) —/.test(label)).map(({ label }) => label.slice(0, 2))
+      const skills = group.flatMap(({ id, label }) => santeActivityByType.get(id).practice?.kind === 'texte'
+        ? ['CE'] : /^(CE|CO|PE|PO) —/.test(label) ? [label.slice(0, 2)] : [])
       const expected = topic === 'sante-organes' ? ['CE', 'CO', 'PE'] : ['CE', 'CO', 'PE', 'PO']
       assert.deepEqual([...new Set(skills)].sort(), expected, `${topic} ${level}`)
       assert(!group.some(({ id }) => id.includes('-phrases-orale-')))
@@ -125,9 +126,13 @@ test('l’anatomie garde les médias, les valeurs par défaut et les corrigés d
     const level = family === 'organes' ? 'A2' : 'A1'
     assert.deepEqual(catalog.santeLevelsForTopic(topic), [level])
     assert.equal(anatomyReadings[family].length, 25)
-    for (const [passage, image] of anatomyReadings[family]) {
-      assert([...passage.matchAll(/\{([^}:]+)/g)].every(([, id]) => terms.some((term) => term.id === id)), passage)
-      await access(join('public', image.src))
+    for (const reading of anatomyReadings[family]) {
+      assert.equal(new Set(reading.map(({ image }) => image.src)).size, 4)
+      for (const { sentence, image } of reading) {
+        const [[, id]] = [...sentence.matchAll(/\{([^}:]+)/g)]
+        assert(terms.some((term) => term.id === id), sentence)
+        await access(join('public', image.src))
+      }
     }
     for (const term of terms) {
       assert.equal(new Set(term.definitions).size, 3)
@@ -162,6 +167,8 @@ test('l’anatomie garde les médias, les valeurs par défaut et les corrigés d
     assert.equal(new Set(gender.entries.map(({ label }) => label)).size, 10)
     for (const kind of ['singulier', 'pluriel']) assert.equal(draw(kind)[0].rows.length, 5)
     const plain = draw('definition').map(({ prompt }) => prompt)
+    assert(draw('definition').every(({ kind, stacked }) => kind === 'choice' && stacked))
+    assert(draw('definition', { santeDefinitionFormat: 'definition' }).every(({ kind }) => kind === 'line'))
     const qcm = draw('definition', { santeDefinitionFormat: 'definition-images' })
     assert.deepEqual(qcm.map(({ prompt }) => prompt), plain)
     for (const task of qcm) {
@@ -170,10 +177,14 @@ test('l’anatomie garde les médias, les valeurs par défaut et les corrigés d
     }
     const [links] = draw('definition', { santeDefinitionFormat: 'definition-relier' })
     assert.deepEqual(links.links.map((index) => links.right[index]), plain)
-    const [diagram] = draw('reperes-qcm')
+    const [diagram] = draw('reperes', { santeDiagramFormat: 'qcm' })
     assert.equal(diagram.markers.length, 6)
     assert(diagram.markers.every((marker) => marker.choices.filter(({ correct }) => correct).length === 1))
-    assert.equal(new Set(Array.from({ length: 250 }, (_, seed) => JSON.stringify(draw('texte', undefined, seed * 1009 + 29)[0].parts))).size, 25)
+    assert.deepEqual(draw('reperes')[0].markers, diagram.markers.map(({ choices, ...marker }) => marker))
+    const legacy = { ...configFor('reperes'), exerciseType: `${topic}-reperes-qcm-${level.toLowerCase()}` }
+    assert.equal(catalog.normalizeLegacySanteBlock(legacy).exerciseType, configFor('reperes').exerciseType)
+    assert.deepEqual(buildPage(legacy, 29).items[0].santePractice, diagram)
+    assert.equal(new Set(Array.from({ length: 250 }, (_, seed) => JSON.stringify(draw('texte', undefined, seed * 1009 + 29)[0].rows))).size, 25)
     assert(draw('phrases').every(({ verb, image, parts }) => verb && image.src && parts.filter(({ blank }) => blank).length === 2))
     const drawings = buildWorksheets([configFor('dessiner', { count: 8 })], 29, 1, { a5: true })
     assert.deepEqual(drawings.map(({ items }) => items.length), [6, 2])

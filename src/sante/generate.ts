@@ -79,11 +79,14 @@ export function tryGenerateSanteBlock(
     }
   }
   if (activity.practice) {
-    const format = activity.practice.kind === 'definition' ? selected.santeDefinitionFormat ?? 'definition' : undefined
-    const practice = format ? { ...activity.practice, kind: format } : activity.practice
+    const format = activity.practice.kind === 'definition' ? selected.santeDefinitionFormat ?? 'definition-qcm' : undefined
+    const diagramQcm = activity.practice.kind === 'reperes' && selected.santeDiagramFormat === 'qcm'
+    const kind = format ?? (diagramQcm ? 'reperes-qcm' : activity.practice.kind)
+    const instruction = format ? santeDefinitionInstructions[format] : diagramQcm
+      ? 'Regardez l’image. Cochez le mot qui correspond à chaque numéro.' : activity.instruction
     return {
-      instruction: selected.libreInstruction ?? (format ? santeDefinitionInstructions[format] : activity.instruction) ?? '',
-      items: generateSantePractice(practice, selected.count, rng, selected.santeMatchEdits),
+      instruction: selected.libreInstruction ?? instruction ?? '',
+      items: generateSantePractice({ ...activity.practice, kind }, selected.count, rng, selected.santeMatchEdits),
     }
   }
 

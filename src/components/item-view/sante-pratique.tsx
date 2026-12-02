@@ -1,23 +1,34 @@
 import { WorksheetImage } from '@/components/WorksheetImage'
 import type { PreviewMode } from '@/math/types'
-import type { SanteChoice, SantePracticeItem } from '@/sante/pratique-types'
+import type { SanteChoice, SanteGap, SantePracticeItem } from '@/sante/pratique-types'
 import { AudioQr } from './AudioQr'
 import './sante-pratique.css'
 
-function Choices({ choices, show }: { choices: readonly SanteChoice[]; show: boolean }) {
+function Choice({ choice: { value, image, correct }, show, index, stacked = false }: {
+  choice: SanteChoice; show: boolean; index: number; stacked?: boolean
+}) {
+  const checkbox = <span aria-hidden className={`oral-qcm-box${show && correct ? ' checked' : ''}`} />
+  return <span className={`sante-choice${stacked ? ' is-stacked' : ''}`}>
+    {!stacked && checkbox}
+    {image ? <WorksheetImage src={image.src} alt={show ? image.alt : `Image ${String.fromCharCode(65 + index)}`} /> : <span>{value}</span>}
+    {stacked && checkbox}
+  </span>
+}
+
+function Choices({ choices, show, stacked = false }: { choices: readonly SanteChoice[]; show: boolean; stacked?: boolean }) {
   const images = choices.some(({ image }) => image)
-  return <span className={`sante-choices${images ? ' sante-choices-images' : ''}`}>
-    {choices.map(({ value, image, correct }, index) => (
-      <span className="sante-choice" key={value}>
-        <span aria-hidden className={`oral-qcm-box${show && correct ? ' checked' : ''}`} />
-        {image ? <WorksheetImage src={image.src} alt={show ? image.alt : `Image ${String.fromCharCode(65 + index)}`} /> : value}
-      </span>
-    ))}
+  return <span className={`sante-choices${images ? ' sante-choices-images' : ''}${stacked ? ' is-stacked' : ''}`}>
+    {choices.map((choice, index) => <Choice key={choice.value} choice={choice} show={show} index={index} stacked={stacked} />)}
   </span>
 }
 
 function Answer({ text, show }: { text: string; show: boolean }) {
   return <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? text : '\u00a0'}</span>
+}
+
+function Gaps({ parts, show }: { parts: readonly SanteGap[]; show: boolean }) {
+  return <>{parts.map(({ text, blank, choices }, index) =>
+    <span key={index}>{text}{choices ? <Choices show={show} choices={choices} /> : blank ? <Answer text={blank} show={show} /> : null}</span>)}</>
 }
 
 function WordBank({ words, emphasized = false }: { words: readonly string[]; emphasized?: boolean }) {
@@ -41,10 +52,10 @@ export function SantePracticeView({ task, mode, number }: {
             <div className="sante-match-left">
               <strong className="sante-match-number">{(task.offset ?? 0) + index + 1}.</strong>
               {image ? <WorksheetImage src={image.src} alt={show ? image.alt : `Image ${index + 1}`} /> : text}
-              <span className="sante-match-dot" aria-hidden />
             </div>
+            <span className="sante-match-dot sante-match-dot-left" aria-hidden />
+            <span className="sante-match-dot sante-match-dot-right" aria-hidden />
             <div className="sante-match-right">
-              <span className="sante-match-dot" aria-hidden />
               <span>{task.right[index]}</span>
               {show && <strong className="sante-match-number">← {(task.offset ?? 0) + task.links.indexOf(index) + 1}</strong>}
             </div>
@@ -55,7 +66,7 @@ export function SantePracticeView({ task, mode, number }: {
       const masculine = task.entries.filter(({ gender }) => gender === 'm')
       const feminine = task.entries.filter(({ gender }) => gender === 'f')
       return <div className="sante-gender">
-        <WordBank words={task.entries.map(({ label }) => label)} />
+        <WordBank words={task.entries.map(({ label }) => label)} emphasized />
         <table className="sante-classification-table">
           <thead><tr><th scope="col">Masculin</th><th scope="col">Féminin</th></tr></thead>
           <tbody>{Array.from({ length: Math.max(masculine.length, feminine.length) }, (_, index) =>
@@ -95,28 +106,51 @@ export function SantePracticeView({ task, mode, number }: {
           </tr>
         })}</tbody>
       </table>
-    case 'diagram':
+    case 'diagram': {
+      const offset = task.offset ?? 0
       return <table className="sante-anatomy" role="presentation">
         <tbody><tr>
           <td className="sante-anatomy-picture">
             <div className="sante-anatomy-figure">
               <WorksheetImage {...task.image} />
               {task.markers.map(({ x, y }, index) =>
-                <span key={index} className="sante-anatomy-marker" style={{ left: `${x}%`, top: `${y}%` }}>{index + 1}</span>)}
+                <span key={index} className="sante-anatomy-marker" style={{ left: `${x}%`, top: `${y}%` }}>{offset + index + 1}</span>)}
             </div>
           </td>
           <td>
-            <ol>{task.markers.map(({ label, choices }, index) =>
-              <li key={index}>{choices ? <Choices choices={choices} show={show} /> : <Answer text={label} show={show} />}</li>)}</ol>
+            <table className="sante-anatomy-answers" aria-label="Réponses par numéro">
+              <colgroup><col className="sante-anatomy-index" />
+                {task.markers[0]?.choices ? <col span={3} /> : <col />}
+              </colgroup>
+              <tbody>{task.markers.map(({ label, choices }, index) => <tr key={index}>
+                <th scope="row" className="sante-match-number">{offset + index + 1}.</th>
+                {choices ? choices.map((choice, option) => <td key={choice.value}>
+                  <Choice choice={choice} index={option} show={show} stacked />
+                </td>) : <td><Answer text={label} show={show} /></td>}
+              </tr>)}</tbody>
+            </table>
           </td>
         </tr></tbody>
       </table>
+    }
+    case 'reading-table':
+      return <div className="sante-reading">
+        <WordBank words={task.wordBank} emphasized />
+        <table className="sante-reading-table" aria-label="Scènes et phrases à compléter">
+          <tbody>{task.rows.map(({ image, parts }, index) => <tr key={image.src}>
+            <td><div className="sante-reading-scene">
+              <strong className="sante-match-number">{(task.offset ?? 0) + index + 1}.</strong>
+              <WorksheetImage {...image} />
+            </div></td>
+            <td className="sante-gaps"><Gaps parts={parts} show={show} /></td>
+          </tr>)}</tbody>
+        </table>
+      </div>
     case 'gaps':
       return <div className="sante-gaps">
         {task.wordBank && <WordBank words={task.wordBank} emphasized />}
         {task.image && <figure className="sante-reading-picture"><WorksheetImage {...task.image} /></figure>}
-        <p className={task.wordBank ? 'sante-reading-text' : undefined}>{task.parts.map(({ text, blank, choices }, index) =>
-          <span key={index}>{text}{choices ? <Choices show={show} choices={choices} /> : blank ? <Answer text={blank} show={show} /> : null}</span>)}</p>
+        <p className={task.wordBank ? 'sante-reading-text' : undefined}><Gaps parts={task.parts} show={show} /></p>
       </div>
     case 'line':
       return <div className={`sante-line${task.image ? ' sante-line-image' : ''}`}>
@@ -151,7 +185,7 @@ export function SantePracticeView({ task, mode, number }: {
           <AudioQr src={task.audio} label="QR de la question audio" placeholder="sante-audio-empty" />
         </div>}
         {task.passage && <p className="sante-passage">{task.passage}</p>}
-        <span>{task.prompt} </span><Choices choices={task.choices} show={show} />
+        <span>{task.prompt} </span><Choices choices={task.choices} show={show} stacked={task.stacked} />
       </div>
   }
 }

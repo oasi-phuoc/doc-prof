@@ -5,8 +5,9 @@ import { ANATOMY_IMAGES, anatomyLabel, anatomyPainArticle, anatomyPainPlace, ana
 import { anatomyModels, type AnatomyModel } from './anatomie-modeles'
 import { anatomyArticlePhrases } from './anatomie-articles'
 import { actionPronouns, anatomyActions, conjugateAnatomyAction } from './anatomie-actions'
-import { anatomyReadings, painComprehension, painContractions, painNumber, painPronouns, painScenes, painSituations, painVerb } from './anatomie-textes'
-import type { SanteChoice, SanteGap, SanteListeningFormat, SanteMatchEdit, SantePracticeActivity, SantePracticeItem } from './pratique-types'
+import { anatomyReadings } from './anatomie-lectures'
+import { painComprehension, painContractions, painNumber, painPronouns, painScenes, painSituations, painVerb } from './anatomie-textes'
+import type { SanteChoice, SanteListeningFormat, SanteMatchEdit, SantePracticeActivity, SantePracticeItem } from './pratique-types'
 
 const allTerms = new Map([...Object.values(anatomyVocabulary).flat(), ...extraPainTerms].map((term) => [term.id, term]))
 const painTerms = [...allTerms.values()].filter(({ id }) => [
@@ -89,17 +90,12 @@ function diagram(topic: AnatomyTopic, count: number, qcm: boolean, rng: Rng) {
 }
 
 function readingGap(topic: AnatomyTopic, rng: Rng) {
-  const [passage, image] = pick(rng, [...anatomyReadings[topic]])
-  const parts: SanteGap[] = []
-  let cursor = 0
-  for (const found of passage.matchAll(/\{([a-z:-]+)\}/g)) {
-    const at = found.index!
-    parts.push({ text: passage.slice(cursor, at), blank: interpret(found[1]!).word })
-    cursor = at + found[0].length
-  }
-  parts.push({ text: passage.slice(cursor) })
-  const answers = parts.flatMap(({ blank }) => blank ?? [])
-  return item({ kind: 'gaps', parts, image, wordBank: shuffle(rng, [...new Set(answers)]) }, answers.join(' · '), true)
+  const rows = pick(rng, anatomyReadings[topic]).map(({ sentence, image }) => {
+    const [before, key, after] = sentence.split(/\{([a-z:-]+)\}/)
+    return { image, parts: [{ text: before!, blank: interpret(key!).word }, { text: after! }] }
+  })
+  const answers = rows.map(({ parts }) => parts[0]!.blank!)
+  return item({ kind: 'reading-table', rows, wordBank: shuffle(rng, [...answers]) }, answers.join(' · '), true)
 }
 
 function articleExercise(term: AnatomyTerm, rng: Rng): MathItem {
@@ -174,7 +170,7 @@ function anatomyExercises(activity: SantePracticeActivity, topic: AnatomyTopic, 
       return definitions.map(({ term, prompt }) => {
         const answer = anatomyLabel(term)
         if (activity.kind === 'definition') return item({ kind: 'line', prompt, answer }, answer)
-        return item({ kind: 'choice', prompt, choices: chooseWords(term, pool, rng, activity.kind === 'definition-images') }, answer)
+        return item({ kind: 'choice', prompt, stacked: true, choices: chooseWords(term, pool, rng, activity.kind === 'definition-images') }, answer)
       })
     }
     case 'phrases':

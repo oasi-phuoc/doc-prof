@@ -1,93 +1,116 @@
-import type { AnatomyTopic } from './anatomie'
+import { ANATOMY_IMAGES, type AnatomyTopic } from './anatomie'
 import type { SanteImage } from './pratique-types'
 
-const image = (path: string, alt: string): SanteImage => ({ src: '/lib/images/' + path + '.webp', alt })
-const anatomy = (name: string, alt: string) => image('sante/anatomie/' + name, alt)
-const scene = (name: string, alt: string) => anatomy('lecture-' + name, alt)
-const action = (name: string, alt: string) => image('tcf/catalogue/actions/' + name, alt)
-const gesture = (name: string, alt: string) => image('gattegno/verbe-' + name, alt)
-
-const teacher = scene('portrait-professeure', 'Une professeure sourit.')
-const mirror = image('grammaire/theorie/kenza-se-prepare-devant-le-miroir', 'Une personne se prépare devant le miroir.')
-const drawing = scene('dessin-visage', 'Une personne esquisse un portrait au crayon.')
-const cold = scene('profil-hiver', 'Une femme porte un bonnet et une écharpe.')
-const cup = scene('boire-tasse', 'Une femme boit dans une tasse.')
-const older = anatomy('visage-age', 'Une femme âgée sourit.')
-const smiling = anatomy('visage-jeune', 'Portrait d’un jeune adulte qui sourit.')
-const face = anatomy('visage-adulte', 'Portrait d’un homme adulte vu de face.')
-const makeup = gesture('se-maquiller', 'Une personne se maquille devant un miroir.')
-const brush = image('tcf/catalogue/ajouts-20261117/actions/se-brosser-les-dents-devant-le-miroir', 'Une personne se brosse les dents devant le miroir.')
-const soup = image('tcf/catalogue/ajouts-20261117/actions/servir-la-soupe-a-la-louche', 'Une personne remplit un bol de soupe.')
-const athlete = scene('sport-samir', 'Un adulte lève un bras et plie un genou.')
-const warmup = scene('echauffement', 'Une sportive s’échauffe debout.')
-const backpack = scene('sac-marche', 'Un homme avec un sac à dos monte une marche.')
-const writing = scene('ecrire-main', 'Une femme écrit à une table.')
-const standing = anatomy('corps-avant', 'Une femme debout, vue de face.')
-const back = anatomy('corps-dos', 'Un homme debout, vu de dos.')
-const olderBody = anatomy('corps-avant-age', 'Un homme âgé debout.')
-const drying = gesture('se-secher', 'Une personne se sèche avec une serviette.')
-const handUp = action('lever-la-main', 'Une personne lève la main.')
-const shoes = image('grammaire/communication/i4-09-une-cliente-essaie-des-chaussures-dans-un-magasin', 'Une personne essaie une chaussure.')
-const running = action('courir', 'Une personne court.')
-const torso = anatomy('organes-modele', 'Illustration anatomique du tronc et de la tête.')
-const kidneys = anatomy('organes-reins', 'Illustration des reins et des voies urinaires.')
-
-export const originalReadingImages: Record<AnatomyTopic, readonly SanteImage[]> = {
-  corps: [athlete, warmup, standing, backpack, writing, drying, warmup, shoes, handUp, backpack],
-  visage: [teacher, mirror, drawing, cold, cup, older, makeup, soup, smiling, drawing],
-  organes: [torso, torso, torso, running, torso, torso, torso, torso, torso, torso],
+type Scene = {
+  image: SanteImage
+  sentences: readonly [first: string, second: string]
 }
 
-export const extraAnatomyReadings: Record<AnatomyTopic, readonly (readonly [string, SanteImage])[]> = {
+function scene(file: string, alt: string, first: string, second: string): Scene {
+  return { image: { src: `${ANATOMY_IMAGES}texte/${file}.webp`, alt }, sentences: [first, second] }
+}
+
+const head = scene('bonnet', 'Une personne enfile un bonnet.',
+  'Lina met le bonnet sur sa {tete}.', 'Le bonnet couvre la {tete} de Lina.')
+
+const scenes: Record<AnatomyTopic, readonly Scene[]> = {
   corps: [
-    ['Dans la classe, Zoé lève la {main}. Son {bras} monte au-dessus de sa {tete}. Elle attend avant de parler.', handUp],
-    ['Je regarde la sportive. Elle écarte les {jambe:p}. Elle garde les {pied:p} au sol et pose une {main} sur chaque {genou}.', warmup],
-    ['Yanis porte un sac. Les bretelles reposent sur ses {epaule:p}. Le sac touche son {dos}. Il le tient avec une {main} quand il monte.', backpack],
-    ['Au magasin, Salomé essaie une chaussure. Elle plie un {genou}. Elle glisse son {pied} dans la chaussure. Il reste de la place devant ses {orteil:p}.', shoes],
-    ['Pour recopier un mot, je pose le {coude} sur la table. Je tiens le stylo avec les {doigt:p}. Ma {main} avance sur le papier.', writing],
-    ['Le modèle se tourne. Je vois son {dos} et ses deux {epaule:p}. Ses {bras:p} pendent le long du corps et ses {pied:p} restent immobiles.', back],
-    ['La personne se tient droite. Sa {tete} est au-dessus des {epaule:p}. Son {ventre} est à l’avant et ses {jambe:p} soutiennent le corps.', standing],
-    ['Le sportif plie un {coude}. Sa {main} est près de la {tete}. Il plie aussi le {genou} de l’autre côté.', athlete],
-    ['À la sortie de la douche, je prends la serviette avec une {main}. Je sèche mes {epaule:p}, mes {bras:p} et mes {jambe:p}.', drying],
-    ['Je dessine la silhouette d’un homme âgé. Les {genou:p} se trouvent au milieu des {jambe:p}. Les {pied:p} sont tout en bas.', olderBody],
-    ['Lina monte sur la pointe des {pied:p}. Elle garde le {dos} droit. Puis elle plie les {genou:p} et repose les talons.', warmup],
-    ['Quand je cours, mes {bras:p} bougent en même temps que mes {jambe:p}. Mon {coude} est plié. À chaque pas, un {pied} touche le sol.', running],
-    ['Milo prend appui sur une {jambe}. Il pose l’autre {pied} sur la marche. Il plie son {genou} pour monter.', backpack],
-    ['Une élève met ses deux {pied:p} sous la table. Elle pose une {main} près du cahier. De l’autre, elle guide le crayon avec ses {doigt:p}.', writing],
-    ['Je montre le corps à une amie. Je désigne le {ventre} à l’avant. Elle montre un {bras}, une {jambe} puis un {pied}.', standing],
+    head,
+    scene('sangle', 'Un randonneur ajuste la bretelle de son sac.',
+      'La bretelle du sac repose sur l’{epaule}.', 'Pour porter son sac, Lina ajuste la sangle sur son {epaule}.'),
+    scene('bras-leve', 'Un élève lève le bras pour participer.',
+      'Ilyas lève le {bras} pour demander la parole.', 'Le {bras} de l’élève monte au-dessus de sa tête.'),
+    scene('coude-table', 'Un élève s’appuie sur une table, le bras plié.',
+      'Mila pose le {coude} sur la table.', 'Le {coude} touche la table et l’avant-bras reste en l’air.'),
+    scene('main-salut', 'Une personne salue en ouvrant la paume.',
+      'Nina agite la {main} pour dire bonjour.', 'Pour saluer, Nina ouvre la {main} et la lève.'),
+    scene('doigt-bouton', 'Une personne appuie sur un bouton avec son index.',
+      'Yanis appuie sur le bouton avec un {doigt}.', 'Pour faire sonner la porte, Yanis pose un {doigt} sur le bouton.'),
+    scene('ventre-respiration', 'Une personne place les mains sur son abdomen.',
+      'Sara pose ses deux mains sur son {ventre} pour sentir son souffle.', 'Quand Sara inspire, son {ventre} se soulève sous ses mains.'),
+    scene('dos-sac', 'Une personne porte un sac à deux bretelles.',
+      'Jade porte son sac sur le {dos}.', 'Le sac de Jade se trouve derrière elle, contre son {dos}.'),
+    scene('jambe-tendue', 'Une personne étend une jambe devant un banc.',
+      'Assise sur le banc, Léa tend la {jambe} devant elle.', 'Léa garde une {jambe} tendue devant le banc.'),
+    scene('genou-marche', 'Une personne monte une marche avec la jambe pliée.',
+      'Pour monter la marche, Sam plie le {genou}.', 'La jambe de Sam se plie au niveau du {genou}.'),
+    scene('pied-chaussure', 'Une personne enfile une basket.',
+      'Hugo glisse son {pied} dans la chaussure.', 'La basket est ouverte pour laisser entrer le {pied}.'),
+    scene('orteils-sandale', 'Les doigts du pied dépassent d’une sandale ouverte.',
+      'Les {orteil:p} dépassent de la sandale.', 'Lina peut bouger ses {orteil:p} dans cette chaussure ouverte.'),
   ],
   visage: [
-    ['Avant de sortir, Hugo se regarde. Un {cheveux:s} tombe sur son {front}. Il le repousse et ouvre grand les {yeux}.', mirror],
-    ['Maya dessine un portrait. Elle place les {yeux} au-dessus du {nez}. La {bouche} est plus bas, juste au-dessus du {menton}.', drawing],
-    ['On voit bien le sourire de la professeure. Ses {levres} s’ouvrent et ses {dents} apparaissent. Ses {joues} remontent un peu.', teacher],
-    ['Un vent froid souffle. L’écharpe protège le {cou}. Le bonnet descend sur les {oreilles}. Le nez et les {joues} restent à l’air.', cold],
-    ['Avant la photo, Adam relève la {tete}. Il ouvre les {yeux} et avance un peu le {menton}. Puis il ferme la {bouche}.', face],
-    ['La femme âgée sourit. Des rides se forment au coin des {yeux} et sur son {front}. Ses {cheveux} sont gris.', older],
-    ['On boit du thé à petites gorgées. Le bord de la tasse touche les {levres}. Quand la tasse descend, on voit le {menton} et la {bouche}.', cup],
-    ['Sam se prépare pour une fête. Il colore ses {levres}. Il met un peu de rose sur les {joues}, puis il brosse ses {sourcils}.', makeup],
-    ['À la salle de bain, je prends une brosse. J’ouvre la {bouche}. Je brosse mes {dents} puis je rince ma {langue}.', brush],
-    ['Au repas, Nino approche le bol de son {visage}. Il sent la soupe avec son {nez}. Sa {langue} lui permet de goûter.', soup],
-    ['Sur une photo, le garçon montre ses {dents} en souriant. Ses {joues} se soulèvent. Ses {levres} restent ouvertes.', smiling],
-    ['Je précise le dessin. Les {sourcils} sont au-dessus des {yeux}. Les {cils} bordent les paupières. Le {front} est plus haut.', drawing],
-    ['La professeure déplace ses {cheveux} derrière les {oreilles}. On voit mieux ses {joues} et la forme de son {visage}.', teacher],
-    ['Dans le miroir, une personne regarde son {oeil}. Elle écoute un bruit avec ses {oreilles}. Puis elle tourne le {cou}.', mirror],
-    ['Pour exprimer la surprise, je lève les {sourcils}. J’ouvre la {bouche}. Le {front} se plisse et les {yeux} s’ouvrent grand.', drawing],
+    head,
+    scene('cheveux-brosse', 'Une personne se coiffe avec une brosse.',
+      'Lina brosse ses {cheveux} pour les démêler.', 'Pour se coiffer, Lina passe la brosse dans ses {cheveux}.'),
+    scene('visage-miroir', 'Une personne se lave au lavabo.',
+      'Nora se lave le {visage} avec de l’eau.', 'Au lavabo, Nora rince tout son {visage}.'),
+    scene('front-main', 'Une personne vérifie la température au-dessus des sourcils.',
+      'La main se pose sur le {front}, au-dessus des sourcils.', 'Pour vérifier la température, on touche le {front}.'),
+    scene('oeil-clin', 'Une personne fait un clin d’œil.',
+      'Nora ferme un {oeil} pour faire un signe.', 'Nora garde un {oeil} ouvert et ferme l’autre.'),
+    scene('yeux-lunettes', 'Une personne met des lunettes.',
+      'Les verres des lunettes sont placés devant les {yeux}.', 'Sam met ses lunettes pour mieux voir avec ses {yeux}.'),
+    scene('cils-mascara', 'Une personne applique du mascara.',
+      'Inès met du mascara sur ses {cils}.', 'Le mascara colore les {cils} au bord de la paupière.'),
+    scene('sourcils-surprise', 'Une personne exprime sa surprise par le regard.',
+      'Mila lève les {sourcils} quand elle est surprise.', 'Les {sourcils} de Mila remontent au-dessus des yeux.'),
+    scene('nez-fleur', 'Une personne sent une fleur.',
+      'Inès sent la fleur avec son {nez}.', 'Inès approche la fleur de son {nez} pour sentir son odeur.'),
+    scene('oreilles-casque', 'Une personne met un casque audio.',
+      'Léa pose le casque sur ses {oreilles}.', 'Le casque couvre les deux {oreilles} de Léa.'),
+    scene('joues-gonflees', 'Une personne retient de l’air dans la bouche.',
+      'Mia garde de l’air dans la bouche et gonfle ses {joues}.', 'Les {joues} de Mia deviennent rondes quand elle garde l’air dans sa bouche.'),
+    scene('bouche-bailler', 'Une personne bâille.',
+      'Sami ouvre grand la {bouche} pour bâiller.', 'Quand Sami bâille, sa {bouche} est ouverte.'),
+    scene('dents-brosse', 'Une personne utilise une brosse à dents.',
+      'Après le repas, Léa se brosse les {dents}.', 'La brosse passe sur les {dents} de Léa.'),
+    scene('langue-gouter', 'Une personne goûte une cuillère de soupe.',
+      'Nora reconnaît le goût de la soupe avec sa {langue}.', 'La pointe de la {langue} touche la soupe.'),
+    scene('levres-baume', 'Une personne applique un baume.',
+      'Jade met du baume sur ses {levres}.', 'Jade passe le baume sur les {levres} pour les protéger.'),
+    scene('cou-echarpe', 'Une personne enroule une écharpe.',
+      'Sara met son écharpe autour du {cou}.', 'Quand il fait froid, l’écharpe protège le {cou} de Sara.'),
+    scene('menton-main', 'Une personne appuie le bas de son visage sur sa main.',
+      'Pour réfléchir, Sam pose le {menton} sur sa main.', 'La main soutient le {menton}, juste sous la bouche.'),
   ],
   organes: [
-    ['Sur le schéma, je pars du cou et je descends. Je vois les {poumons} dans la poitrine, le {coeur} entre eux et le {foie} sous les côtes.', torso],
-    ['La {vessie} garde l’urine. Deux petits tubes y amènent l’urine depuis les {reins}.', kidneys],
-    ['Novak montre le trajet d’un repas. Après l’{estomac}, les aliments arrivent dans l’{intestin-grele}, puis dans le {gros-intestin}.', torso],
-    ['Lina a couru jusqu’au portail. Son {coeur} bat vite et ses {poumons} font entrer de l’air. Son {cerveau} coordonne les pas.', running],
-    ['Pour trouver la {vessie}, regarde le bas de l’image. Repère ensuite les {reins} plus haut, un de chaque côté.', kidneys],
-    ['Les muscles travaillent pendant l’effort. Le {coeur} leur envoie du sang. Les {poumons} aident à fournir de l’oxygène et le {cerveau} commande les mouvements.', running],
-    ['Dans le ventre, le {foie} est surtout à droite. La {rate} est à gauche, près de l’{estomac}.', torso],
-    ['La professeure suit le bord du {gros-intestin}. Elle montre les boucles de l’{intestin-grele} à l’intérieur, puis l’{estomac} plus haut.', torso],
-    ['Le {cerveau} est protégé dans la tête. Plus bas, le {coeur} et les {poumons} se trouvent dans la poitrine.', torso],
-    ['Pendant la digestion, l’{estomac} mélange le repas. Le {foie} produit la bile. L’{intestin-grele} récupère des nutriments.', torso],
-    ['Les {reins} filtrent le sang. L’urine descend dans deux tubes jusqu’à la {vessie}.', kidneys],
-    ['Je montre le chemin de l’air sur le dessin. L’air entre dans les {poumons}. Le {coeur} fait circuler le sang, y compris vers le {cerveau}.', torso],
-    ['Sous les côtes, à gauche, je trouve la {rate}. Plus près du centre, je vois l’{estomac}. Le {foie} occupe une grande place du côté droit.', torso],
-    ['Le {gros-intestin} entoure une partie de l’{intestin-grele}. En haut, je repère l’{estomac}. Il reçoit le repas après l’œsophage.', torso],
-    ['Le médecin compare deux organes en forme de haricot. Ce sont les {reins}. Il montre où arrive l’urine, dans la {vessie}.', kidneys],
+    scene('cerveau-cours', 'Une main montre une maquette rose avec des replis.',
+      'La maquette du {cerveau} montre l’organe qui aide à penser.', 'Sur cette maquette, on voit les replis du {cerveau}.'),
+    scene('coeur-cours', 'Une main présente une maquette rouge avec des vaisseaux.',
+      'Le modèle du {coeur} montre l’organe qui pousse le sang dans le corps.', 'La maquette montre les vaisseaux qui entrent dans le {coeur} ou en sortent.'),
+    scene('poumons-cours', 'Une main montre une paire d’organes reliés à un tube ramifié.',
+      'Sur le modèle, l’air arrive dans les {poumons} par la trachée.', 'Cette maquette des {poumons} aide à comprendre comment on respire.'),
+    scene('foie-cours', 'Une main montre une grande maquette brun rouge.',
+      'Ce modèle représente le {foie}, qui produit la bile.', 'Le {foie} montré ici se trouve surtout à droite, sous les côtes.'),
+    scene('estomac-cours', 'Une main montre une maquette en forme de poche.',
+      'La poche en forme de J représente l’{estomac}.', 'L’{estomac} montré ici mélange les aliments avec des sucs digestifs.'),
+    scene('reins-cours', 'Une main montre deux maquettes en forme de haricot.',
+      'Les deux organes en forme de haricot sont les {reins}.', 'Sur cette maquette des {reins}, on voit les tubes qui emportent l’urine vers la vessie.'),
+    scene('intestin-grele-cours', 'Une main montre une maquette formée de nombreuses boucles fines.',
+      'Les boucles fines de cette maquette représentent l’{intestin-grele}.', 'L’{intestin-grele} montré ici forme un long tube qui absorbe des nutriments.'),
+    scene('gros-intestin-cours', 'Une main montre une maquette en forme de cadre épais.',
+      'Le tube épais forme le cadre du {gros-intestin}.', 'Le {gros-intestin} montré ici récupère une partie de l’eau.'),
+    scene('vessie-cours', 'Une main montre une poche arrondie reliée à de petits tubes.',
+      'La poche ronde au centre de la maquette est la {vessie}.', 'Cette maquette de la {vessie} montre où l’urine est gardée avant d’être évacuée.'),
+    scene('rate-cours', 'Une main montre une petite maquette ovale de couleur violette.',
+      'Cette maquette ovale représente la {rate}.', 'La {rate} présentée ici se trouve à gauche, près de l’estomac.'),
   ],
+}
+
+function readingsFor(topic: AnatomyTopic) {
+  const bank = scenes[topic]
+  return Array.from({ length: 25 }, (_, variant) => {
+    const stride = Math.floor(variant / bank.length) + 1
+    return Array.from({ length: 4 }, (_, row) => {
+      const { image, sentences } = bank[(variant + row * stride) % bank.length]!
+      return { sentence: sentences[(variant + row) % 2]!, image }
+    })
+  })
+}
+
+export const anatomyReadings = {
+  corps: readingsFor('corps'),
+  visage: readingsFor('visage'),
+  organes: readingsFor('organes'),
 }

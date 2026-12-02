@@ -2,28 +2,47 @@
 .layout-sante-practice p { margin: 0 0 4px; }
 .sante-match { display: grid; row-gap: var(--question-gap, 0px); }
 .sante-match.has-images { row-gap: var(--question-gap, 25px); }
-.sante-match-row { display: grid; grid-template-columns: 1fr 1fr; gap: min(20%, 100px); }
+.sante-match-row { display: grid; grid-template-columns: 37% 1fr 1fr 42%; gap: 6px; align-items: center; }
+.sante-match.has-images .sante-match-row { grid-template-columns: max-content 1fr 1fr 42%; }
 .sante-match-left, .sante-match-right { display: flex; align-items: center; gap: 8px; min-height: 33px; }
-.sante-match-left { justify-content: space-between; }
-.sante-match-right { justify-content: flex-end; text-align: right; }
-.sante-match-right .sante-match-dot { margin-right: auto; }
+.sante-match-right { text-align: left; }
+.sante-match-left .sante-match-number { flex: 0 0 2.5ch; }
+.sante-match-dot-left { justify-self: start; }
+.sante-match-dot-right { justify-self: end; }
 .sante-match-number { color: var(--purple); font-weight: 700; }
 .sante-match-dot {
   display: inline-block; width: 6px; height: 6px; border-radius: 50%; flex: 0 0 6px;
   background: var(--purple); print-color-adjust: exact; -webkit-print-color-adjust: exact;
 }
-.sante-match-left img { width: 96px; height: 53px; object-fit: contain; margin-right: auto; }
+.sante-match-left img { width: 96px; height: 53px; object-fit: contain; object-position: right center; }
 .sante-word-grid, .sante-classification-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .sante-word-grid { margin-bottom: 8px; }
 .sante-word-grid td { padding: 3px 4px; text-align: center; overflow-wrap: anywhere; }
 .sante-word-grid.is-emphasized { color: var(--purple); font-weight: 700; }
+.sante-gender .sante-word-grid { margin-bottom: 25px; }
+.sante-gender .sante-word-grid td { padding-top: 1px; }
+.exercise-item.layout-sante-practice:has(.sante-gender) { padding-top: max(0px, calc(var(--ex-pad-y, 8px) - 8px)); }
 .sante-classification-table :is(td, th) { border: 1px solid var(--purple); padding: 3px 8px; }
-.sante-classification-table th { text-align: center; }
+.sante-classification-table th {
+  text-align: center; background: color-mix(in srgb, var(--purple) 12%, white);
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
 .sante-classification-table td { height: 22px; }
-.sante-classification-table tr + tr td { padding-top: calc(3px + var(--question-gap, 0px)); }
+.sante-gender .sante-classification-table tr + tr td { padding-top: calc(3px + var(--question-gap, 0px)); }
 .sante-number-table .answer-line-field { display: block; width: 100%; }
+.sante-number-table .answer-line-field:not(.filled) { min-height: 0; padding: 0; line-height: 0; }
+.sante-classification-table.sante-number-table td {
+  padding-block: calc(3px + var(--question-gap, 25px) / 2); vertical-align: middle;
+}
 .sante-reading-picture { display: flex; justify-content: center; margin: 4px 0 10px; }
 .sante-reading-picture img { display: block; width: auto; max-width: 100%; max-height: 268px; object-fit: contain; }
+.sante-reading-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.sante-reading-table td { padding: 4px 8px; vertical-align: middle; }
+.sante-reading-table td:first-child { width: 33%; }
+.sante-reading-table tr + tr td { padding-top: calc(4px + var(--question-gap, 0px)); }
+.sante-reading-table .sante-gaps { line-height: 1.6; }
+.sante-reading-scene { display: flex; gap: 6px; align-items: center; }
+.sante-reading-scene img { width: min(145px, calc(100% - 24px)); aspect-ratio: 4 / 3; object-fit: contain; }
 .sante-anatomy { width: 100%; table-layout: fixed; border-collapse: collapse; }
 .sante-anatomy td { vertical-align: top; padding: 0; }
 .sante-anatomy .sante-anatomy-picture { width: 47%; padding-right: 12px; }
@@ -34,10 +53,12 @@
   height: 20px; min-width: 20px; border: 1.5px solid currentColor; border-radius: 50%;
   font: 700 12px/1 'DM Sans', sans-serif; background: #fff; color: var(--purple);
 }
-.sante-anatomy ol { display: grid; row-gap: var(--question-gap, 0px); margin: 0; padding-left: 25px; }
-.sante-anatomy li { padding: 2px 0; }
-.sante-anatomy li::marker { color: var(--purple); font-weight: 700; }
-.sante-anatomy li > .answer-line-field { display: block; width: 100%; }
+.sante-anatomy-answers { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.sante-anatomy-index { width: 2em; }
+.sante-anatomy-answers :is(td, th) { padding: 2px 3px; vertical-align: middle; }
+.sante-anatomy-answers th { text-align: left; }
+.sante-anatomy-answers tr + tr :is(th, td) { padding-top: calc(2px + var(--question-gap, 25px)); }
+.sante-anatomy-answers .answer-line-field { display: block; width: 100%; }
 .sante-gaps p { line-height: 1.65; }
 .sante-gaps .sante-reading-text { line-height: max(1.2em, var(--question-gap, 25px)); }
 .sante-gaps .answer-line-field { display: inline-block; width: 7em; vertical-align: baseline; }
@@ -47,6 +68,9 @@
 .sante-choice .oral-qcm-box { flex: 0 0 auto; }
 .sante-choices-images { align-items: flex-end; gap: 4px 10px; }
 .sante-choices-images img { width: 66px; height: 49px; object-fit: contain; }
+.sante-choices.is-stacked { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 5px; }
+.sante-choice.is-stacked { display: flex; flex-direction: column; text-align: center; overflow-wrap: anywhere; height: 100%; }
+.sante-choice.is-stacked .oral-qcm-box { margin: auto 0 0; }
 .sante-line-response { display: flex; align-items: baseline; gap: .45em; }
 .sante-line-response > span:not(.answer-line-field) { flex: 0 0 auto; }
 .sante-line-response .answer-line-field { width: 100%; }
@@ -86,19 +110,26 @@
 .a5-half .layout-sante-practice .item-content { font-size: calc(11pt * var(--app-font-scale, 1)); line-height: 1.3; }
 .a5-half :is(.sante-match-left, .sante-match-right) { min-height: 25px; }
 .a5-half .sante-match-left img { height: 34px; width: 72px; }
-.a5-half .sante-match-row { gap: min(16%, 54px); }
 .a5-half .sante-classification-table :is(td, th) { height: 18px; padding: 1px 5px; line-height: 1.25; }
-.a5-half .sante-classification-table tr + tr td { padding-top: calc(1px + var(--question-gap, 0px)); }
+.a5-half .sante-gender .sante-classification-table tr + tr td { padding-top: calc(1px + var(--question-gap, 0px)); }
+.a5-half .sante-classification-table.sante-number-table td { padding-block: calc(1px + var(--question-gap, 25px) / 2); }
 .a5-half .sante-reading-picture img { max-height: 155px; }
+.a5-half .sante-reading-table td { padding-inline: 4px; }
+.a5-half .sante-reading-scene img { max-width: 88px; }
 .a5-half .sante-anatomy-figure img { max-height: 276px; }
 .a5-half .sante-anatomy-marker { height: 15px; min-width: 15px; font-size: 10px; }
-.a5-half .sante-anatomy li { padding: 0; }
 .a5-half .sante-anatomy .answer-line-field { min-height: 15px; margin: 0; }
-.a5-half .sante-anatomy .sante-choices { gap: .15em .55em; }
+.a5-half .sante-anatomy-answers { font-size: .87em; }
+.a5-half .sante-anatomy-index { width: 1.45em; }
 .a5-half .sante-choices-images img { width: 48px; height: 38px; }
 .a5-half .sante-line-image { grid-template-columns: 64px minmax(0, 1fr); }
 .a5-half .sante-line-image img { height: 58px; }
 .a5-half .sante-draw { --sante-draw-height: max(58px, calc(92px - var(--question-gap, 0px) * 1.2)); }
+[data-exercise-type^="sante-"][data-exercise-type*="-articles-"] .exercise-grid:not(.has-question-gap) { row-gap: 0; }
+[data-exercise-type^="sante-"][data-exercise-type*="-articles-"] .exercise-grid:not(.has-question-gap) .layout-sante-practice {
+  padding-block: max(0px, calc(var(--ex-pad-y, 8px) - 2.5px));
+}
+.a5-half [data-exercise-type^="sante-"][data-exercise-type*="-articles-"] .exercise-grid:not(.has-question-gap) .layout-sante-practice { padding-block: 0; }
 [data-exercise-type="sante-corps-ce-a1"] .tcf-qcm-images .tcf-image { height: 21mm; }
 .a5-half [data-exercise-type="sante-corps-co-a1"] .tcf-qcm-images .tcf-image { height: 17mm; }
 .a5-half [data-exercise-type="sante-corps-co-a1"] .tcf-audio-cadre-body { gap: var(--question-gap, 10px); }

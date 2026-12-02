@@ -9,6 +9,7 @@ export type SantePracticeKind =
 
 export type SantePracticeActivity = { kind: SantePracticeKind; anatomy?: AnatomyTopic; defaultCount: number }
 export type SanteDefinitionFormat = 'definition' | 'definition-qcm' | 'definition-images' | 'definition-relier'
+export type SanteDiagramFormat = 'texte' | 'qcm'
 export type SanteListeningFormat = 'images' | 'texte'
 export type SanteListeningTrack = 'echauffement' | 'stand' | 'phrases'
 export type SanteImage = { src: string; alt: string }
@@ -21,11 +22,12 @@ export type SanteListeningRow = { audio: string; choices: readonly SanteChoice[]
 export type SantePracticeItem =
   | { kind: 'match'; left: readonly MatchValue[]; right: readonly string[]; links: readonly number[]; offset?: number }
   | { kind: 'gender'; entries: readonly { label: string; gender: 'm' | 'f' }[] }
-  | { kind: 'diagram'; image: SanteImage; markers: readonly { x: number; y: number; label: string; choices?: readonly SanteChoice[] }[] }
+  | { kind: 'diagram'; image: SanteImage; markers: readonly { x: number; y: number; label: string; choices?: readonly SanteChoice[] }[]; offset?: number }
+  | { kind: 'reading-table'; rows: readonly { image: SanteImage; parts: readonly SanteGap[] }[]; wordBank: readonly string[]; offset?: number }
   | { kind: 'gaps'; parts: readonly SanteGap[]; wordBank?: readonly string[]; image?: SanteImage }
   | { kind: 'number-table'; plural: boolean; rows: readonly { source: string; answer: string }[]; offset?: number }
   | { kind: 'listening-table'; rows: readonly SanteListeningRow[]; offset?: number }
   | { kind: 'image-phrase'; image: SanteImage; verb: string; parts: readonly SanteGap[] }
   | { kind: 'line'; prompt?: string; image?: SanteImage; prefix?: string; answer: string }
   | { kind: 'draw'; label: string; image: SanteImage }
-  | { kind: 'choice'; prompt: string; passage?: string; audio?: string; choices: readonly SanteChoice[] }
+  | { kind: 'choice'; prompt: string; passage?: string; audio?: string; choices: readonly SanteChoice[]; stacked?: boolean }

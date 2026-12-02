@@ -358,139 +358,144 @@ import asset355 from "/src/math/media/theory/falc/relatifs-soustraction-theorie.
 import asset356 from "/src/math/media/theory/falc/reperage.png?url"
 import asset357 from "/src/math/media/theory/reperage.png?url"
 import asset358 from "/src/math/media/theory/falc/reperage-cases-theorie.png?url"
-import asset359 from "/src/math/media/theory/falc/reperage-droites-theorie.png?url"
-import asset360 from "/src/math/media/theory/falc/reperage-quatre-cadrans.png?url"
-import asset361 from "/src/math/media/theory/falc/reperage-trajet-theorie.png?url"
-import asset362 from "/src/math/media/spatial/swiss/riddes-annotated.webp?url"
-import asset363 from "/src/math/media/spatial/swiss/riddes-photo.webp?url"
-import asset364 from "/src/math/media/spatial/swiss/riddes-simplified.png?url"
-import asset365 from "/src/math/media/spatial/imaginary/rivage-de-l-aube-annotated.webp?url"
-import asset366 from "/src/math/media/spatial/imaginary/rivage-de-l-aube-photo.webp?url"
-import asset367 from "/src/math/media/spatial/imaginary/rivage-de-l-aube-simplified.png?url"
-import asset368 from "/src/math/media/spatial/imaginary/rive-aux-saules-annotated.webp?url"
-import asset369 from "/src/math/media/spatial/imaginary/rive-aux-saules-photo.webp?url"
-import asset370 from "/src/math/media/spatial/imaginary/rive-aux-saules-simplified.png?url"
-import asset371 from "/src/math/media/theory/falc/rotation.png?url"
-import asset372 from "/src/math/media/spatial/swiss/saint-maurice-annotated.webp?url"
-import asset373 from "/src/math/media/spatial/swiss/saint-maurice-photo.webp?url"
-import asset374 from "/src/math/media/spatial/swiss/saint-maurice-simplified.png?url"
-import asset375 from "/src/math/media/spatial/swiss/saxon-annotated.webp?url"
-import asset376 from "/src/math/media/spatial/swiss/saxon-photo.webp?url"
-import asset377 from "/src/math/media/spatial/swiss/saxon-simplified.png?url"
-import asset378 from "/src/math/media/spatial/swiss/sierre-annotated.webp?url"
-import asset379 from "/src/math/media/spatial/swiss/sierre-photo.webp?url"
-import asset380 from "/src/math/media/spatial/swiss/sierre-simplified.png?url"
-import asset381 from "/src/math/media/spatial/swiss/sion-ensemble-annotated.webp?url"
-import asset382 from "/src/math/media/spatial/swiss/sion-ensemble-photo.webp?url"
-import asset383 from "/src/math/media/spatial/swiss/sion-ensemble-simplified.png?url"
-import asset384 from "/src/math/media/spatial/sion-photo-chemins.webp?url"
-import asset385 from "/src/math/media/spatial/sion-plan-simplifie.png?url"
-import asset386 from "/src/math/media/spatial/sion-swissimage.webp?url"
-import asset387 from "/src/math/media/theory/falc/soustraction.png?url"
-import asset388 from "/src/math/media/theory/soustraction.png?url"
-import asset389 from "/src/math/media/theory/falc/soustraction-a-trou.png?url"
-import asset390 from "/src/math/media/theory/falc/soustraction-comparer-differences.png?url"
-import asset391 from "/src/math/media/theory/falc/soustraction-decomposer.png?url"
-import asset392 from "/src/math/media/theory/falc/soustraction-depart-manquant.png?url"
-import asset393 from "/src/math/media/theory/falc/soustraction-en-ligne.png?url"
-import asset394 from "/src/math/media/theory/falc/soustraction-tableau-differences.png?url"
-import asset395 from "/src/math/media/theory/falc/soustraction-zero.png?url"
-import asset396 from "/src/math/media/spatial/stade.png?url"
-import asset397 from "/src/math/media/spatial/stade-A.png?url"
-import asset398 from "/src/math/media/spatial/stade-B.png?url"
-import asset399 from "/src/math/media/spatial/stade-C.png?url"
-import asset400 from "/src/math/media/spatial/stade-D.png?url"
-import asset401 from "/src/math/media/spatial/station.png?url"
-import asset402 from "/src/math/media/spatial/station-A.png?url"
-import asset403 from "/src/math/media/spatial/station-B.png?url"
-import asset404 from "/src/math/media/spatial/station-C.png?url"
-import asset405 from "/src/math/media/spatial/station-D.png?url"
-import asset406 from "/src/math/media/theory/falc/symetrie-axiale.png?url"
-import asset407 from "/src/math/media/theory/falc/symetrie-centrale.png?url"
-import asset408 from "/src/math/media/theory/falc/systeme-addition.png?url"
-import asset409 from "/src/math/media/theory/falc/systeme-addition-preparer.png?url"
-import asset410 from "/src/math/media/theory/falc/systeme-substitution.png?url"
-import asset411 from "/src/math/media/theory/falc/systeme-verifier.png?url"
-import asset412 from "/src/math/media/problem-aids/taille.png?url"
-import asset413 from "/src/math/media/theory/transformations.png?url"
-import asset414 from "/src/math/media/theory/falc/transformations-axes-theorie.png?url"
-import asset415 from "/src/math/media/theory/falc/transformations-coordonnees-theorie.png?url"
-import asset416 from "/src/math/media/theory/falc/translation.png?url"
-import asset417 from "/src/math/media/problem-aids/traversee.png?url"
-import asset418 from "/src/math/media/spatial/imaginary/val-des-hirondelles-annotated.webp?url"
-import asset419 from "/src/math/media/spatial/imaginary/val-des-hirondelles-photo.webp?url"
-import asset420 from "/src/math/media/spatial/imaginary/val-des-hirondelles-simplified.png?url"
-import asset421 from "/src/math/media/spatial/swiss/vetroz-annotated.webp?url"
-import asset422 from "/src/math/media/spatial/swiss/vetroz-photo.webp?url"
-import asset423 from "/src/math/media/spatial/swiss/vetroz-simplified.png?url"
-import asset424 from "/src/math/media/spatial/swiss/viege-annotated.webp?url"
-import asset425 from "/src/math/media/spatial/swiss/viege-photo.webp?url"
-import asset426 from "/src/math/media/spatial/swiss/viege-simplified.png?url"
-import asset427 from "/src/math/media/problem-aids/vignettes.png?url"
-import asset428 from "/src/math/media/problem-aids/village.png?url"
-import asset429 from "/src/math/media/spatial/imaginary/village-des-ardoises-annotated.webp?url"
-import asset430 from "/src/math/media/spatial/imaginary/village-des-ardoises-photo.webp?url"
-import asset431 from "/src/math/media/spatial/imaginary/village-des-ardoises-simplified.png?url"
-import asset432 from "/src/assets/vite.svg?url"
-import asset433 from "/src/math/media/theory/falc/volumes.png?url"
-import asset434 from "/src/math/media/theory/volumes.png?url"
-import asset435 from "/src/math/media/theory/falc/volumes-base-hauteur.png?url"
-import asset436 from "/src/math/media/theory/falc/volumes-cone-theorie.png?url"
-import asset437 from "/src/math/media/theory/falc/volumes-mesure-manquante.png?url"
-import asset438 from "/src/math/media/theory/falc/volumes-sphere-theorie.png?url"
-import asset439 from "/src/math/media/spatial/swiss/zermatt-annotated.webp?url"
-import asset440 from "/src/math/media/spatial/swiss/zermatt-photo.webp?url"
-import asset441 from "/src/math/media/spatial/swiss/zermatt-simplified.png?url"
-import asset442 from "/src/math/media/spatial/zoo.png?url"
-import asset443 from "/src/math/media/spatial/zoo-A.png?url"
-import asset444 from "/src/math/media/spatial/zoo-B.png?url"
-import asset445 from "/src/math/media/spatial/zoo-C.png?url"
-import asset446 from "/src/math/media/spatial/zoo-D.png?url"
-import asset447 from "/src/math/media/spatial/swiss/zurich-annotated.webp?url"
-import asset448 from "/src/math/media/spatial/swiss/zurich-photo.webp?url"
-import asset449 from "/src/math/media/spatial/swiss/zurich-simplified.png?url"
-import asset450 from "/src/math/media/angles/01.png?url"
-import asset451 from "/src/math/media/cube-nets/01.png?url"
-import asset452 from "/src/math/media/angles/02.png?url"
-import asset453 from "/src/math/media/cube-nets/02.png?url"
-import asset454 from "/src/math/media/angles/03.png?url"
-import asset455 from "/src/math/media/cube-nets/03.png?url"
-import asset456 from "/src/math/media/angles/04.png?url"
-import asset457 from "/src/math/media/cube-nets/04.png?url"
-import asset458 from "/src/math/media/angles/05.png?url"
-import asset459 from "/src/math/media/cube-nets/05.png?url"
-import asset460 from "/src/math/media/angles/06.png?url"
-import asset461 from "/src/math/media/cube-nets/06.png?url"
-import asset462 from "/src/math/media/angles/07.png?url"
-import asset463 from "/src/math/media/cube-nets/07.png?url"
-import asset464 from "/src/math/media/angles/08.png?url"
-import asset465 from "/src/math/media/cube-nets/08.png?url"
-import asset466 from "/src/math/media/angles/09.png?url"
-import asset467 from "/src/math/media/cube-nets/09.png?url"
-import asset468 from "/src/math/media/solid-views/1.png?url"
-import asset469 from "/src/math/media/angles/10.png?url"
-import asset470 from "/src/math/media/cube-nets/10.png?url"
-import asset471 from "/src/math/media/solid-views/10.png?url"
-import asset472 from "/src/math/media/angles/11.png?url"
-import asset473 from "/src/math/media/cube-nets/11.png?url"
-import asset474 from "/src/math/media/solid-views/11.png?url"
-import asset475 from "/src/math/media/angles/12.png?url"
-import asset476 from "/src/math/media/cube-nets/12.png?url"
-import asset477 from "/src/math/media/solid-views/12.png?url"
-import asset478 from "/src/math/media/solid-views/13.png?url"
-import asset479 from "/src/math/media/solid-views/14.png?url"
-import asset480 from "/src/math/media/solid-views/15.png?url"
-import asset481 from "/src/math/media/solid-views/16.png?url"
-import asset482 from "/src/math/media/solid-views/17.png?url"
-import asset483 from "/src/math/media/solid-views/18.png?url"
-import asset484 from "/src/math/media/solid-views/2.png?url"
-import asset485 from "/src/math/media/solid-views/3.png?url"
-import asset486 from "/src/math/media/solid-views/4.png?url"
-import asset487 from "/src/math/media/solid-views/5.png?url"
-import asset488 from "/src/math/media/solid-views/6.png?url"
-import asset489 from "/src/math/media/solid-views/7.png?url"
-import asset490 from "/src/math/media/solid-views/8.png?url"
-import asset491 from "/src/math/media/solid-views/9.png?url"
+import asset359 from "/src/math/media/theory/falc/reperage-cercles.png?url"
+import asset360 from "/src/math/media/theory/falc/reperage-droites-theorie.png?url"
+import asset361 from "/src/math/media/theory/falc/reperage-grilles-obliques.png?url"
+import asset362 from "/src/math/media/theory/falc/reperage-quatre-cadrans.png?url"
+import asset363 from "/src/math/media/theory/falc/reperage-trajet-theorie.png?url"
+import asset364 from "/src/math/media/spatial/swiss/riddes-annotated.webp?url"
+import asset365 from "/src/math/media/spatial/swiss/riddes-photo.webp?url"
+import asset366 from "/src/math/media/spatial/swiss/riddes-simplified.png?url"
+import asset367 from "/src/math/media/spatial/imaginary/rivage-de-l-aube-annotated.webp?url"
+import asset368 from "/src/math/media/spatial/imaginary/rivage-de-l-aube-photo.webp?url"
+import asset369 from "/src/math/media/spatial/imaginary/rivage-de-l-aube-simplified.png?url"
+import asset370 from "/src/math/media/spatial/imaginary/rive-aux-saules-annotated.webp?url"
+import asset371 from "/src/math/media/spatial/imaginary/rive-aux-saules-photo.webp?url"
+import asset372 from "/src/math/media/spatial/imaginary/rive-aux-saules-simplified.png?url"
+import asset373 from "/src/math/media/theory/falc/rotation.png?url"
+import asset374 from "/src/math/media/spatial/swiss/saint-maurice-annotated.webp?url"
+import asset375 from "/src/math/media/spatial/swiss/saint-maurice-photo.webp?url"
+import asset376 from "/src/math/media/spatial/swiss/saint-maurice-simplified.png?url"
+import asset377 from "/src/math/media/spatial/swiss/saxon-annotated.webp?url"
+import asset378 from "/src/math/media/spatial/swiss/saxon-photo.webp?url"
+import asset379 from "/src/math/media/spatial/swiss/saxon-simplified.png?url"
+import asset380 from "/src/math/media/spatial/swiss/sierre-annotated.webp?url"
+import asset381 from "/src/math/media/spatial/swiss/sierre-photo.webp?url"
+import asset382 from "/src/math/media/spatial/swiss/sierre-simplified.png?url"
+import asset383 from "/src/math/media/spatial/swiss/sion-ensemble-annotated.webp?url"
+import asset384 from "/src/math/media/spatial/swiss/sion-ensemble-photo.webp?url"
+import asset385 from "/src/math/media/spatial/swiss/sion-ensemble-simplified.png?url"
+import asset386 from "/src/math/media/spatial/sion-photo-chemins.webp?url"
+import asset387 from "/src/math/media/spatial/sion-plan-simplifie.png?url"
+import asset388 from "/src/math/media/spatial/sion-swissimage.webp?url"
+import asset389 from "/src/math/media/theory/falc/soustraction.png?url"
+import asset390 from "/src/math/media/theory/soustraction.png?url"
+import asset391 from "/src/math/media/theory/falc/soustraction-a-trou.png?url"
+import asset392 from "/src/math/media/theory/falc/soustraction-comparer-differences.png?url"
+import asset393 from "/src/math/media/theory/falc/soustraction-decomposer.png?url"
+import asset394 from "/src/math/media/theory/falc/soustraction-depart-manquant.png?url"
+import asset395 from "/src/math/media/theory/falc/soustraction-en-ligne.png?url"
+import asset396 from "/src/math/media/theory/falc/soustraction-tableau-differences.png?url"
+import asset397 from "/src/math/media/theory/falc/soustraction-zero.png?url"
+import asset398 from "/src/math/media/spatial/stade.png?url"
+import asset399 from "/src/math/media/spatial/stade-A.png?url"
+import asset400 from "/src/math/media/spatial/stade-B.png?url"
+import asset401 from "/src/math/media/spatial/stade-C.png?url"
+import asset402 from "/src/math/media/spatial/stade-D.png?url"
+import asset403 from "/src/math/media/spatial/station.png?url"
+import asset404 from "/src/math/media/spatial/station-A.png?url"
+import asset405 from "/src/math/media/spatial/station-B.png?url"
+import asset406 from "/src/math/media/spatial/station-C.png?url"
+import asset407 from "/src/math/media/spatial/station-D.png?url"
+import asset408 from "/src/math/media/theory/falc/symetrie-axiale.png?url"
+import asset409 from "/src/math/media/theory/falc/symetrie-centrale.png?url"
+import asset410 from "/src/math/media/theory/falc/systeme-addition.png?url"
+import asset411 from "/src/math/media/theory/falc/systeme-addition-preparer.png?url"
+import asset412 from "/src/math/media/theory/falc/systeme-substitution.png?url"
+import asset413 from "/src/math/media/theory/falc/systeme-verifier.png?url"
+import asset414 from "/src/math/media/problem-aids/taille.png?url"
+import asset415 from "/src/math/media/theory/transformations.png?url"
+import asset416 from "/src/math/media/theory/falc/transformations-axes-theorie.png?url"
+import asset417 from "/src/math/media/theory/falc/transformations-coordonnees-theorie.png?url"
+import asset418 from "/src/math/media/theory/falc/translation.png?url"
+import asset419 from "/src/math/media/problem-aids/traversee.png?url"
+import asset420 from "/src/math/media/spatial/imaginary/val-des-hirondelles-annotated.webp?url"
+import asset421 from "/src/math/media/spatial/imaginary/val-des-hirondelles-photo.webp?url"
+import asset422 from "/src/math/media/spatial/imaginary/val-des-hirondelles-simplified.png?url"
+import asset423 from "/src/math/media/spatial/swiss/vetroz-annotated.webp?url"
+import asset424 from "/src/math/media/spatial/swiss/vetroz-photo.webp?url"
+import asset425 from "/src/math/media/spatial/swiss/vetroz-simplified.png?url"
+import asset426 from "/src/math/media/spatial/swiss/viege-annotated.webp?url"
+import asset427 from "/src/math/media/spatial/swiss/viege-photo.webp?url"
+import asset428 from "/src/math/media/spatial/swiss/viege-simplified.png?url"
+import asset429 from "/src/math/media/problem-aids/vignettes.png?url"
+import asset430 from "/src/math/media/problem-aids/village.png?url"
+import asset431 from "/src/math/media/spatial/imaginary/village-des-ardoises-annotated.webp?url"
+import asset432 from "/src/math/media/spatial/imaginary/village-des-ardoises-photo.webp?url"
+import asset433 from "/src/math/media/spatial/imaginary/village-des-ardoises-simplified.png?url"
+import asset434 from "/src/assets/vite.svg?url"
+import asset435 from "/src/math/media/theory/falc/volumes.png?url"
+import asset436 from "/src/math/media/theory/volumes.png?url"
+import asset437 from "/src/math/media/theory/falc/volumes-base-hauteur.png?url"
+import asset438 from "/src/math/media/theory/falc/volumes-cone-theorie.png?url"
+import asset439 from "/src/math/media/theory/falc/volumes-mesure-manquante.png?url"
+import asset440 from "/src/math/media/theory/falc/volumes-sphere-theorie.png?url"
+import asset441 from "/src/math/media/theory/falc/vues-solides-cote.png?url"
+import asset442 from "/src/math/media/theory/falc/vues-solides-dessus.png?url"
+import asset443 from "/src/math/media/theory/falc/vues-solides-fleches.png?url"
+import asset444 from "/src/math/media/spatial/swiss/zermatt-annotated.webp?url"
+import asset445 from "/src/math/media/spatial/swiss/zermatt-photo.webp?url"
+import asset446 from "/src/math/media/spatial/swiss/zermatt-simplified.png?url"
+import asset447 from "/src/math/media/spatial/zoo.png?url"
+import asset448 from "/src/math/media/spatial/zoo-A.png?url"
+import asset449 from "/src/math/media/spatial/zoo-B.png?url"
+import asset450 from "/src/math/media/spatial/zoo-C.png?url"
+import asset451 from "/src/math/media/spatial/zoo-D.png?url"
+import asset452 from "/src/math/media/spatial/swiss/zurich-annotated.webp?url"
+import asset453 from "/src/math/media/spatial/swiss/zurich-photo.webp?url"
+import asset454 from "/src/math/media/spatial/swiss/zurich-simplified.png?url"
+import asset455 from "/src/math/media/angles/01.png?url"
+import asset456 from "/src/math/media/cube-nets/01.png?url"
+import asset457 from "/src/math/media/angles/02.png?url"
+import asset458 from "/src/math/media/cube-nets/02.png?url"
+import asset459 from "/src/math/media/angles/03.png?url"
+import asset460 from "/src/math/media/cube-nets/03.png?url"
+import asset461 from "/src/math/media/angles/04.png?url"
+import asset462 from "/src/math/media/cube-nets/04.png?url"
+import asset463 from "/src/math/media/angles/05.png?url"
+import asset464 from "/src/math/media/cube-nets/05.png?url"
+import asset465 from "/src/math/media/angles/06.png?url"
+import asset466 from "/src/math/media/cube-nets/06.png?url"
+import asset467 from "/src/math/media/angles/07.png?url"
+import asset468 from "/src/math/media/cube-nets/07.png?url"
+import asset469 from "/src/math/media/angles/08.png?url"
+import asset470 from "/src/math/media/cube-nets/08.png?url"
+import asset471 from "/src/math/media/angles/09.png?url"
+import asset472 from "/src/math/media/cube-nets/09.png?url"
+import asset473 from "/src/math/media/solid-views/1.png?url"
+import asset474 from "/src/math/media/angles/10.png?url"
+import asset475 from "/src/math/media/cube-nets/10.png?url"
+import asset476 from "/src/math/media/solid-views/10.png?url"
+import asset477 from "/src/math/media/angles/11.png?url"
+import asset478 from "/src/math/media/cube-nets/11.png?url"
+import asset479 from "/src/math/media/solid-views/11.png?url"
+import asset480 from "/src/math/media/angles/12.png?url"
+import asset481 from "/src/math/media/cube-nets/12.png?url"
+import asset482 from "/src/math/media/solid-views/12.png?url"
+import asset483 from "/src/math/media/solid-views/13.png?url"
+import asset484 from "/src/math/media/solid-views/14.png?url"
+import asset485 from "/src/math/media/solid-views/15.png?url"
+import asset486 from "/src/math/media/solid-views/16.png?url"
+import asset487 from "/src/math/media/solid-views/17.png?url"
+import asset488 from "/src/math/media/solid-views/18.png?url"
+import asset489 from "/src/math/media/solid-views/2.png?url"
+import asset490 from "/src/math/media/solid-views/3.png?url"
+import asset491 from "/src/math/media/solid-views/4.png?url"
+import asset492 from "/src/math/media/solid-views/5.png?url"
+import asset493 from "/src/math/media/solid-views/6.png?url"
+import asset494 from "/src/math/media/solid-views/7.png?url"
+import asset495 from "/src/math/media/solid-views/8.png?url"
+import asset496 from "/src/math/media/solid-views/9.png?url"
 export const galleryAssetUrls: Record<string, string> = {
   "src/math/media/theory/addition.png": asset0,
   "src/math/media/theory/falc/addition.png": asset1,
@@ -851,137 +856,142 @@ export const galleryAssetUrls: Record<string, string> = {
   "src/math/media/theory/falc/reperage.png": asset356,
   "src/math/media/theory/reperage.png": asset357,
   "src/math/media/theory/falc/reperage-cases-theorie.png": asset358,
-  "src/math/media/theory/falc/reperage-droites-theorie.png": asset359,
-  "src/math/media/theory/falc/reperage-quatre-cadrans.png": asset360,
-  "src/math/media/theory/falc/reperage-trajet-theorie.png": asset361,
-  "src/math/media/spatial/swiss/riddes-annotated.webp": asset362,
-  "src/math/media/spatial/swiss/riddes-photo.webp": asset363,
-  "src/math/media/spatial/swiss/riddes-simplified.png": asset364,
-  "src/math/media/spatial/imaginary/rivage-de-l-aube-annotated.webp": asset365,
-  "src/math/media/spatial/imaginary/rivage-de-l-aube-photo.webp": asset366,
-  "src/math/media/spatial/imaginary/rivage-de-l-aube-simplified.png": asset367,
-  "src/math/media/spatial/imaginary/rive-aux-saules-annotated.webp": asset368,
-  "src/math/media/spatial/imaginary/rive-aux-saules-photo.webp": asset369,
-  "src/math/media/spatial/imaginary/rive-aux-saules-simplified.png": asset370,
-  "src/math/media/theory/falc/rotation.png": asset371,
-  "src/math/media/spatial/swiss/saint-maurice-annotated.webp": asset372,
-  "src/math/media/spatial/swiss/saint-maurice-photo.webp": asset373,
-  "src/math/media/spatial/swiss/saint-maurice-simplified.png": asset374,
-  "src/math/media/spatial/swiss/saxon-annotated.webp": asset375,
-  "src/math/media/spatial/swiss/saxon-photo.webp": asset376,
-  "src/math/media/spatial/swiss/saxon-simplified.png": asset377,
-  "src/math/media/spatial/swiss/sierre-annotated.webp": asset378,
-  "src/math/media/spatial/swiss/sierre-photo.webp": asset379,
-  "src/math/media/spatial/swiss/sierre-simplified.png": asset380,
-  "src/math/media/spatial/swiss/sion-ensemble-annotated.webp": asset381,
-  "src/math/media/spatial/swiss/sion-ensemble-photo.webp": asset382,
-  "src/math/media/spatial/swiss/sion-ensemble-simplified.png": asset383,
-  "src/math/media/spatial/sion-photo-chemins.webp": asset384,
-  "src/math/media/spatial/sion-plan-simplifie.png": asset385,
-  "src/math/media/spatial/sion-swissimage.webp": asset386,
-  "src/math/media/theory/falc/soustraction.png": asset387,
-  "src/math/media/theory/soustraction.png": asset388,
-  "src/math/media/theory/falc/soustraction-a-trou.png": asset389,
-  "src/math/media/theory/falc/soustraction-comparer-differences.png": asset390,
-  "src/math/media/theory/falc/soustraction-decomposer.png": asset391,
-  "src/math/media/theory/falc/soustraction-depart-manquant.png": asset392,
-  "src/math/media/theory/falc/soustraction-en-ligne.png": asset393,
-  "src/math/media/theory/falc/soustraction-tableau-differences.png": asset394,
-  "src/math/media/theory/falc/soustraction-zero.png": asset395,
-  "src/math/media/spatial/stade.png": asset396,
-  "src/math/media/spatial/stade-A.png": asset397,
-  "src/math/media/spatial/stade-B.png": asset398,
-  "src/math/media/spatial/stade-C.png": asset399,
-  "src/math/media/spatial/stade-D.png": asset400,
-  "src/math/media/spatial/station.png": asset401,
-  "src/math/media/spatial/station-A.png": asset402,
-  "src/math/media/spatial/station-B.png": asset403,
-  "src/math/media/spatial/station-C.png": asset404,
-  "src/math/media/spatial/station-D.png": asset405,
-  "src/math/media/theory/falc/symetrie-axiale.png": asset406,
-  "src/math/media/theory/falc/symetrie-centrale.png": asset407,
-  "src/math/media/theory/falc/systeme-addition.png": asset408,
-  "src/math/media/theory/falc/systeme-addition-preparer.png": asset409,
-  "src/math/media/theory/falc/systeme-substitution.png": asset410,
-  "src/math/media/theory/falc/systeme-verifier.png": asset411,
-  "src/math/media/problem-aids/taille.png": asset412,
-  "src/math/media/theory/transformations.png": asset413,
-  "src/math/media/theory/falc/transformations-axes-theorie.png": asset414,
-  "src/math/media/theory/falc/transformations-coordonnees-theorie.png": asset415,
-  "src/math/media/theory/falc/translation.png": asset416,
-  "src/math/media/problem-aids/traversee.png": asset417,
-  "src/math/media/spatial/imaginary/val-des-hirondelles-annotated.webp": asset418,
-  "src/math/media/spatial/imaginary/val-des-hirondelles-photo.webp": asset419,
-  "src/math/media/spatial/imaginary/val-des-hirondelles-simplified.png": asset420,
-  "src/math/media/spatial/swiss/vetroz-annotated.webp": asset421,
-  "src/math/media/spatial/swiss/vetroz-photo.webp": asset422,
-  "src/math/media/spatial/swiss/vetroz-simplified.png": asset423,
-  "src/math/media/spatial/swiss/viege-annotated.webp": asset424,
-  "src/math/media/spatial/swiss/viege-photo.webp": asset425,
-  "src/math/media/spatial/swiss/viege-simplified.png": asset426,
-  "src/math/media/problem-aids/vignettes.png": asset427,
-  "src/math/media/problem-aids/village.png": asset428,
-  "src/math/media/spatial/imaginary/village-des-ardoises-annotated.webp": asset429,
-  "src/math/media/spatial/imaginary/village-des-ardoises-photo.webp": asset430,
-  "src/math/media/spatial/imaginary/village-des-ardoises-simplified.png": asset431,
-  "src/assets/vite.svg": asset432,
-  "src/math/media/theory/falc/volumes.png": asset433,
-  "src/math/media/theory/volumes.png": asset434,
-  "src/math/media/theory/falc/volumes-base-hauteur.png": asset435,
-  "src/math/media/theory/falc/volumes-cone-theorie.png": asset436,
-  "src/math/media/theory/falc/volumes-mesure-manquante.png": asset437,
-  "src/math/media/theory/falc/volumes-sphere-theorie.png": asset438,
-  "src/math/media/spatial/swiss/zermatt-annotated.webp": asset439,
-  "src/math/media/spatial/swiss/zermatt-photo.webp": asset440,
-  "src/math/media/spatial/swiss/zermatt-simplified.png": asset441,
-  "src/math/media/spatial/zoo.png": asset442,
-  "src/math/media/spatial/zoo-A.png": asset443,
-  "src/math/media/spatial/zoo-B.png": asset444,
-  "src/math/media/spatial/zoo-C.png": asset445,
-  "src/math/media/spatial/zoo-D.png": asset446,
-  "src/math/media/spatial/swiss/zurich-annotated.webp": asset447,
-  "src/math/media/spatial/swiss/zurich-photo.webp": asset448,
-  "src/math/media/spatial/swiss/zurich-simplified.png": asset449,
-  "src/math/media/angles/01.png": asset450,
-  "src/math/media/cube-nets/01.png": asset451,
-  "src/math/media/angles/02.png": asset452,
-  "src/math/media/cube-nets/02.png": asset453,
-  "src/math/media/angles/03.png": asset454,
-  "src/math/media/cube-nets/03.png": asset455,
-  "src/math/media/angles/04.png": asset456,
-  "src/math/media/cube-nets/04.png": asset457,
-  "src/math/media/angles/05.png": asset458,
-  "src/math/media/cube-nets/05.png": asset459,
-  "src/math/media/angles/06.png": asset460,
-  "src/math/media/cube-nets/06.png": asset461,
-  "src/math/media/angles/07.png": asset462,
-  "src/math/media/cube-nets/07.png": asset463,
-  "src/math/media/angles/08.png": asset464,
-  "src/math/media/cube-nets/08.png": asset465,
-  "src/math/media/angles/09.png": asset466,
-  "src/math/media/cube-nets/09.png": asset467,
-  "src/math/media/solid-views/1.png": asset468,
-  "src/math/media/angles/10.png": asset469,
-  "src/math/media/cube-nets/10.png": asset470,
-  "src/math/media/solid-views/10.png": asset471,
-  "src/math/media/angles/11.png": asset472,
-  "src/math/media/cube-nets/11.png": asset473,
-  "src/math/media/solid-views/11.png": asset474,
-  "src/math/media/angles/12.png": asset475,
-  "src/math/media/cube-nets/12.png": asset476,
-  "src/math/media/solid-views/12.png": asset477,
-  "src/math/media/solid-views/13.png": asset478,
-  "src/math/media/solid-views/14.png": asset479,
-  "src/math/media/solid-views/15.png": asset480,
-  "src/math/media/solid-views/16.png": asset481,
-  "src/math/media/solid-views/17.png": asset482,
-  "src/math/media/solid-views/18.png": asset483,
-  "src/math/media/solid-views/2.png": asset484,
-  "src/math/media/solid-views/3.png": asset485,
-  "src/math/media/solid-views/4.png": asset486,
-  "src/math/media/solid-views/5.png": asset487,
-  "src/math/media/solid-views/6.png": asset488,
-  "src/math/media/solid-views/7.png": asset489,
-  "src/math/media/solid-views/8.png": asset490,
-  "src/math/media/solid-views/9.png": asset491,
+  "src/math/media/theory/falc/reperage-cercles.png": asset359,
+  "src/math/media/theory/falc/reperage-droites-theorie.png": asset360,
+  "src/math/media/theory/falc/reperage-grilles-obliques.png": asset361,
+  "src/math/media/theory/falc/reperage-quatre-cadrans.png": asset362,
+  "src/math/media/theory/falc/reperage-trajet-theorie.png": asset363,
+  "src/math/media/spatial/swiss/riddes-annotated.webp": asset364,
+  "src/math/media/spatial/swiss/riddes-photo.webp": asset365,
+  "src/math/media/spatial/swiss/riddes-simplified.png": asset366,
+  "src/math/media/spatial/imaginary/rivage-de-l-aube-annotated.webp": asset367,
+  "src/math/media/spatial/imaginary/rivage-de-l-aube-photo.webp": asset368,
+  "src/math/media/spatial/imaginary/rivage-de-l-aube-simplified.png": asset369,
+  "src/math/media/spatial/imaginary/rive-aux-saules-annotated.webp": asset370,
+  "src/math/media/spatial/imaginary/rive-aux-saules-photo.webp": asset371,
+  "src/math/media/spatial/imaginary/rive-aux-saules-simplified.png": asset372,
+  "src/math/media/theory/falc/rotation.png": asset373,
+  "src/math/media/spatial/swiss/saint-maurice-annotated.webp": asset374,
+  "src/math/media/spatial/swiss/saint-maurice-photo.webp": asset375,
+  "src/math/media/spatial/swiss/saint-maurice-simplified.png": asset376,
+  "src/math/media/spatial/swiss/saxon-annotated.webp": asset377,
+  "src/math/media/spatial/swiss/saxon-photo.webp": asset378,
+  "src/math/media/spatial/swiss/saxon-simplified.png": asset379,
+  "src/math/media/spatial/swiss/sierre-annotated.webp": asset380,
+  "src/math/media/spatial/swiss/sierre-photo.webp": asset381,
+  "src/math/media/spatial/swiss/sierre-simplified.png": asset382,
+  "src/math/media/spatial/swiss/sion-ensemble-annotated.webp": asset383,
+  "src/math/media/spatial/swiss/sion-ensemble-photo.webp": asset384,
+  "src/math/media/spatial/swiss/sion-ensemble-simplified.png": asset385,
+  "src/math/media/spatial/sion-photo-chemins.webp": asset386,
+  "src/math/media/spatial/sion-plan-simplifie.png": asset387,
+  "src/math/media/spatial/sion-swissimage.webp": asset388,
+  "src/math/media/theory/falc/soustraction.png": asset389,
+  "src/math/media/theory/soustraction.png": asset390,
+  "src/math/media/theory/falc/soustraction-a-trou.png": asset391,
+  "src/math/media/theory/falc/soustraction-comparer-differences.png": asset392,
+  "src/math/media/theory/falc/soustraction-decomposer.png": asset393,
+  "src/math/media/theory/falc/soustraction-depart-manquant.png": asset394,
+  "src/math/media/theory/falc/soustraction-en-ligne.png": asset395,
+  "src/math/media/theory/falc/soustraction-tableau-differences.png": asset396,
+  "src/math/media/theory/falc/soustraction-zero.png": asset397,
+  "src/math/media/spatial/stade.png": asset398,
+  "src/math/media/spatial/stade-A.png": asset399,
+  "src/math/media/spatial/stade-B.png": asset400,
+  "src/math/media/spatial/stade-C.png": asset401,
+  "src/math/media/spatial/stade-D.png": asset402,
+  "src/math/media/spatial/station.png": asset403,
+  "src/math/media/spatial/station-A.png": asset404,
+  "src/math/media/spatial/station-B.png": asset405,
+  "src/math/media/spatial/station-C.png": asset406,
+  "src/math/media/spatial/station-D.png": asset407,
+  "src/math/media/theory/falc/symetrie-axiale.png": asset408,
+  "src/math/media/theory/falc/symetrie-centrale.png": asset409,
+  "src/math/media/theory/falc/systeme-addition.png": asset410,
+  "src/math/media/theory/falc/systeme-addition-preparer.png": asset411,
+  "src/math/media/theory/falc/systeme-substitution.png": asset412,
+  "src/math/media/theory/falc/systeme-verifier.png": asset413,
+  "src/math/media/problem-aids/taille.png": asset414,
+  "src/math/media/theory/transformations.png": asset415,
+  "src/math/media/theory/falc/transformations-axes-theorie.png": asset416,
+  "src/math/media/theory/falc/transformations-coordonnees-theorie.png": asset417,
+  "src/math/media/theory/falc/translation.png": asset418,
+  "src/math/media/problem-aids/traversee.png": asset419,
+  "src/math/media/spatial/imaginary/val-des-hirondelles-annotated.webp": asset420,
+  "src/math/media/spatial/imaginary/val-des-hirondelles-photo.webp": asset421,
+  "src/math/media/spatial/imaginary/val-des-hirondelles-simplified.png": asset422,
+  "src/math/media/spatial/swiss/vetroz-annotated.webp": asset423,
+  "src/math/media/spatial/swiss/vetroz-photo.webp": asset424,
+  "src/math/media/spatial/swiss/vetroz-simplified.png": asset425,
+  "src/math/media/spatial/swiss/viege-annotated.webp": asset426,
+  "src/math/media/spatial/swiss/viege-photo.webp": asset427,
+  "src/math/media/spatial/swiss/viege-simplified.png": asset428,
+  "src/math/media/problem-aids/vignettes.png": asset429,
+  "src/math/media/problem-aids/village.png": asset430,
+  "src/math/media/spatial/imaginary/village-des-ardoises-annotated.webp": asset431,
+  "src/math/media/spatial/imaginary/village-des-ardoises-photo.webp": asset432,
+  "src/math/media/spatial/imaginary/village-des-ardoises-simplified.png": asset433,
+  "src/assets/vite.svg": asset434,
+  "src/math/media/theory/falc/volumes.png": asset435,
+  "src/math/media/theory/volumes.png": asset436,
+  "src/math/media/theory/falc/volumes-base-hauteur.png": asset437,
+  "src/math/media/theory/falc/volumes-cone-theorie.png": asset438,
+  "src/math/media/theory/falc/volumes-mesure-manquante.png": asset439,
+  "src/math/media/theory/falc/volumes-sphere-theorie.png": asset440,
+  "src/math/media/theory/falc/vues-solides-cote.png": asset441,
+  "src/math/media/theory/falc/vues-solides-dessus.png": asset442,
+  "src/math/media/theory/falc/vues-solides-fleches.png": asset443,
+  "src/math/media/spatial/swiss/zermatt-annotated.webp": asset444,
+  "src/math/media/spatial/swiss/zermatt-photo.webp": asset445,
+  "src/math/media/spatial/swiss/zermatt-simplified.png": asset446,
+  "src/math/media/spatial/zoo.png": asset447,
+  "src/math/media/spatial/zoo-A.png": asset448,
+  "src/math/media/spatial/zoo-B.png": asset449,
+  "src/math/media/spatial/zoo-C.png": asset450,
+  "src/math/media/spatial/zoo-D.png": asset451,
+  "src/math/media/spatial/swiss/zurich-annotated.webp": asset452,
+  "src/math/media/spatial/swiss/zurich-photo.webp": asset453,
+  "src/math/media/spatial/swiss/zurich-simplified.png": asset454,
+  "src/math/media/angles/01.png": asset455,
+  "src/math/media/cube-nets/01.png": asset456,
+  "src/math/media/angles/02.png": asset457,
+  "src/math/media/cube-nets/02.png": asset458,
+  "src/math/media/angles/03.png": asset459,
+  "src/math/media/cube-nets/03.png": asset460,
+  "src/math/media/angles/04.png": asset461,
+  "src/math/media/cube-nets/04.png": asset462,
+  "src/math/media/angles/05.png": asset463,
+  "src/math/media/cube-nets/05.png": asset464,
+  "src/math/media/angles/06.png": asset465,
+  "src/math/media/cube-nets/06.png": asset466,
+  "src/math/media/angles/07.png": asset467,
+  "src/math/media/cube-nets/07.png": asset468,
+  "src/math/media/angles/08.png": asset469,
+  "src/math/media/cube-nets/08.png": asset470,
+  "src/math/media/angles/09.png": asset471,
+  "src/math/media/cube-nets/09.png": asset472,
+  "src/math/media/solid-views/1.png": asset473,
+  "src/math/media/angles/10.png": asset474,
+  "src/math/media/cube-nets/10.png": asset475,
+  "src/math/media/solid-views/10.png": asset476,
+  "src/math/media/angles/11.png": asset477,
+  "src/math/media/cube-nets/11.png": asset478,
+  "src/math/media/solid-views/11.png": asset479,
+  "src/math/media/angles/12.png": asset480,
+  "src/math/media/cube-nets/12.png": asset481,
+  "src/math/media/solid-views/12.png": asset482,
+  "src/math/media/solid-views/13.png": asset483,
+  "src/math/media/solid-views/14.png": asset484,
+  "src/math/media/solid-views/15.png": asset485,
+  "src/math/media/solid-views/16.png": asset486,
+  "src/math/media/solid-views/17.png": asset487,
+  "src/math/media/solid-views/18.png": asset488,
+  "src/math/media/solid-views/2.png": asset489,
+  "src/math/media/solid-views/3.png": asset490,
+  "src/math/media/solid-views/4.png": asset491,
+  "src/math/media/solid-views/5.png": asset492,
+  "src/math/media/solid-views/6.png": asset493,
+  "src/math/media/solid-views/7.png": asset494,
+  "src/math/media/solid-views/8.png": asset495,
+  "src/math/media/solid-views/9.png": asset496,
 }

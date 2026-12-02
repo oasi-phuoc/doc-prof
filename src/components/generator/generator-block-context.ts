@@ -283,7 +283,7 @@ const maxQuestions = (logisticsCap === undefined ? undefined : Math.max(1, logis
   ?? (activeBlock.exerciseType === BODY_GAME_TYPE ? BODY_GAME_QUESTION_COUNT : undefined)
   ?? (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? (activeBlock.santeListeningTrack === 'phrases' ? anatomyVocabulary.corps.length : 3) : undefined)
   ?? (santePractice ? santePracticeMaxCount({ ...santePractice, kind: santePractice.kind === 'definition'
-    ? activeBlock.santeDefinitionFormat ?? santePractice.kind : santePractice.kind }) : undefined)
+    ? activeBlock.santeDefinitionFormat ?? 'definition-qcm' : santePractice.kind }) : undefined)
   ?? exerciseTypeById[activeBlock.exerciseType]?.maxCount
   ?? cscQuestionLimit(activeBlock.exerciseType)
   ?? audioSeriesCap

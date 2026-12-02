@@ -6,7 +6,7 @@ type Entry = readonly [SantePracticeKind, string, string, number]
 
 export const santeDefinitionInstructions: Record<SanteDefinitionFormat, string> = {
   definition: 'Lisez chaque définition. Écrivez le mot avec son article.',
-  'definition-qcm': 'Cochez la bonne réponse à côté de chaque définition.',
+  'definition-qcm': 'Cochez la bonne réponse sous chaque définition.',
   'definition-images': 'Cochez l’image qui correspond à la définition.',
   'definition-relier': 'Reliez chaque image à la bonne définition.',
 }
@@ -16,12 +16,11 @@ const anatomyActivities: readonly Entry[] = [
   ['relier', 'Relier les images aux mots', 'Reliez avec la règle chaque image au bon mot.', 6],
   ['genre', 'Classer selon le genre', 'Placez les mots dans la colonne Masculin ou Féminin.', 10],
   ['reperes', 'Nommer les parties numérotées', 'Regardez l’image. Écrivez un mot pour chaque numéro.', 6],
-  ['reperes-qcm', 'Identifier les parties numérotées (QCM)', 'Cochez le mot qui correspond à chaque numéro.', 6],
-  ['texte', 'CE — Compléter un texte', 'Lisez le texte. Complétez-le avec les mots proposés.', 1],
+  ['texte', 'Texte à compléter', 'Regardez les images. Complétez chaque phrase avec un mot proposé.', 1],
   ['singulier', 'Mettre les mots au singulier', 'Réécrivez chaque mot au singulier avec son article défini.', 5],
   ['pluriel', 'Mettre les mots au pluriel', 'Réécrivez chaque mot au pluriel avec l’article « les ».', 5],
-  ['articles', 'Choisir le, la, l’ ou les', 'Complétez les phrases avec « le », « la », « l’ » ou « les ».', 10],
-  ['definition', 'Définitions', santeDefinitionInstructions.definition, 6],
+  ['articles', 'Choisir l’article', 'Complétez les phrases avec « le », « la », « l’ » ou « les ».', 10],
+  ['definition', 'Définitions', santeDefinitionInstructions['definition-qcm'], 6],
   ['phrases', 'PE — Écrire une phrase avec l’image', 'Regardez l’image. Conjuguez le verbe proposé. Complétez avec le mot illustré.', 5],
   ['dessiner', 'Dessiner la partie nommée', 'Dessinez dans chaque cadre la partie du corps ou l’organe indiqué.', 6],
   ['ecouter', 'CO — Compréhension orale', 'Écoutez chaque piste. Cochez la partie du corps correspondante.', 5],
