@@ -18,6 +18,7 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 | [d](../../src/francais/soutien/phrases/d.json) | 74 | 76 | 72 | 222 |
 | [e](../../src/francais/soutien/phrases/e.json) | 110 | 106 | 88 | 304 |
 | [eu](../../src/francais/soutien/phrases/eu.json) | 20 | 20 | 20 | 60 |
+| [f](../../src/francais/soutien/phrases/f.json) | 400 | 400 | 400 | 1 200 |
 | [g-g](../../src/francais/soutien/phrases/g-g.json) | 72 | 78 | 70 | 220 |
 | [g-j](../../src/francais/soutien/phrases/g-j.json) | 73 | 74 | 72 | 219 |
 | [gn](../../src/francais/soutien/phrases/gn.json) | 68 | 78 | 72 | 218 |
@@ -37,7 +38,7 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 | [r](../../src/francais/soutien/phrases/r.json) | 76 | 76 | 72 | 224 |
 | [u](../../src/francais/soutien/phrases/u.json) | 116 | 122 | 110 | 348 |
 | [x-gz](../../src/francais/soutien/phrases/x-gz.json) | 210 | 210 | 210 | 630 |
-| **Total des banques partagées** | **3 532** | **3 592** | **3 443** | **10 567** |
+| **Total des banques partagées** | **3 932** | **3 992** | **3 843** | **11 767** |
 
 Les 15 récits du thème « Les phrases » ont aussi été relus. Les 80 phrases servent à la lecture et à la remise en ordre. Les identifiants, les titres et les niveaux des récits sont conservés. [Récits d’Alphabétisation](../../src/alphabetisation/data/stories.ts)
 
@@ -48,7 +49,7 @@ Soutien français et Alphabétisation s’ouvrent sur la série de la lettre A e
 ## Vérifications
 
 ```sh
-node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu g-g g-j gn h i ill in l m n o oi on ou p ph r u x-gz
+node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu f g-g g-j gn h i ill in l m n o oi on ou p ph r u x-gz
 node --test tests/soutien/shared-words.test.mjs
 node tests/soutien/series-browser.mjs
 ```
@@ -63,16 +64,16 @@ Dans la banque PH, « cerf-volant » et « chou-fleur » regroupent chacun 60 ph
 
 Dans la banque OU, les entrées de « chou-fleur », « boucles d’oreilles » et « bouteille d’eau » ont été regroupées par mot. Les phrases sur l’alouette font entendre /u/ dans les mots qui l’accompagnent, car « ou » se prononce /w/ dans « alouette ».
 
+Dans la banque F, « cerf-volant » et « chou-fleur » regroupent chacun 60 phrases distinctes, soit 20 phrases par niveau.
+
 ## Relecture à poursuivre
 
-La banque [F](../../src/francais/soutien/phrases/f.json) est en cours. Les 240 phrases des huit premières entrées ont été relues, soit 80 par niveau. La relecture reprend à la seconde série « chou-fleur ». Il reste 960 phrases dans cette banque.
-
 - [ ] **Voyelles** — `y`.
-- [ ] **Consonnes** — `f`, `j`, `k`, `q`, `s-s`, `s-z`, `t`, `v`, `w`, `x-ks`, `z`.
+- [ ] **Consonnes** — `j`, `k`, `q`, `s-s`, `s-z`, `t`, `v`, `w`, `x-ks`, `z`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **14 370 phrases dans 12 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **13 410 phrases dans 11 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
