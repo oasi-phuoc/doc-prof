@@ -28,7 +28,7 @@ import { isSoutienType1Word, type1WordPool, type1Words } from './type1-words'
 import { syllabifyFr } from './syllabify-fr'
 import type { SoutienBatch, SoutienGenerateOptions } from './generate-options'
 import { generateSoutienOrder, hasSoutienOrderFilters, SOUTIEN_ORDER_INSTRUCTION } from './order-options'
-import { soutienPhrasesForSonOrAll, type SoutienLevelFilter } from './phrases-data'
+import { soutienPhrasesForSonOrAll, type SoutienLevelFilter, type SoutienPhraseLevel } from './phrases-data'
 import { buildType10DetsFromWords } from './det-plurals'
 import {
   AUDIO_ORDER_CLIPS,
@@ -42,6 +42,33 @@ import {
   syllableBlockRows,
 } from './gen-kind-helpers'
 
+const I_SOUND_CONTRASTS: Record<SoutienPhraseLevel, readonly string[]> = {
+  a1: [
+    'Le noyau roule près du banc.',
+    'Yves lit près du crayon.',
+    'Lina prend son stylo pour voyager.',
+    'Nina range la feuille et le crayon.',
+    'Le yoga commence à midi.',
+    'Ce carton contient des noyaux.',
+  ],
+  a2: [
+    'Lina écrit son prénom près du noyau avec son stylo.',
+    'Nina range ses crayons avant de lire son livre de voyage.',
+    'Yves sort du gymnase et retrouve le crayon de sa sœur.',
+    'Le noyau tombe sur la feuille que Nina a posée.',
+    'Au retour du yoga, Iris retrouve son cahier et son stylo.',
+    'On range le noyau et la feuille dans le même carton.',
+  ],
+  b1: [
+    'Yves lit son livre près du banc quand Lina dessine un noyau au crayon.',
+    'Nina sort son stylo pour écrire le titre du carnet de voyage que Lina prépare.',
+    'Après le yoga, Iris cherche son crayon pour finir le dessin du cygne à midi.',
+    'Le noyau reste sur la feuille de Nina pendant que Lina range le matériel.',
+    'Yves dessine le trajet du voyage, puis il donne son crayon et son stylo à Nina.',
+    'On pose le noyau sur la feuille pour que Nina puisse le dessiner au crayon.',
+  ],
+}
+
 /**
  * Types 12 / 14 : banque commune ; phrases avec au moins 3 fois le son de la fiche.
  * Repli : phrases banque locale / countPhrases / readPhrases.
@@ -54,7 +81,10 @@ function curatedPhrases(
 ): string[] | null {
   const minHits = 3
   /** Uniquement le fichier `phrases/<son>.json` de la fiche. */
-  const pool = soutienPhrasesForSonOrAll(bank.id, level)
+  const candidates = soutienPhrasesForSonOrAll(bank.id, level)
+  const pool = bank.sound === '/i/'
+    ? candidates.filter(({ word }) => wordHasLessonLetter(word, bank))
+    : candidates
   const rich = pool.filter((r) => countSoundInPhrase(r.sentence, bank) >= minHits)
   const source = rich.length > 0 ? rich : pool.filter((r) => countSoundInPhrase(r.sentence, bank) >= 1)
   if (source.length === 0) return null
@@ -468,8 +498,7 @@ export function genKind(
       )
       const isTarget = (raw: string) => {
         const word = displayVocabLabel(raw)
-        // Dans « voyage » ou « joyeux », Y ne note pas la voyelle /i/.
-        return isSoutienType1Word(raw) && (bank.id !== 'y' || /y(?![aeiouàâäéèêëîïôöùûüœæ])/iu.test(word)) &&
+        return isSoutienType1Word(raw) &&
           wordHasLessonSound(raw, bank) && wordHasLessonLetter(word, bank) && countLessonPhonemeInText(word, bank) > 0
       }
       type ScrambleRow = { sentence: string; word: string; letters: string }
@@ -612,17 +641,25 @@ export function genKind(
     case 'compter': {
       /** Phrases (9 par défaut) + compter le son (≥ 3 fois le son de la fiche). */
       const want = Math.max(1, Math.min(12, n))
+      const contrastPool = options?.level && options.level !== 'all'
+        ? I_SOUND_CONTRASTS[options.level]
+        : Object.values(I_SOUND_CONTRASTS).flat()
+      const contrasts = bank.sound === '/i/'
+        ? shuffle(rng, [...contrastPool]).slice(0, Math.max(1, Math.floor(want / 3)))
+        : []
+      const regularCount = want - contrasts.length
       const phrases =
-        curatedPhrases(bank, options?.level, rng, want) ??
+        curatedPhrases(bank, options?.level, rng, regularCount) ??
         shuffle(
           rng,
           bank.countPhrases.filter((p) => countSoundInPhrase(p, bank) >= 3),
-        ).slice(0, Math.min(want, bank.countPhrases.length))
+        ).slice(0, regularCount)
       const fallback =
         phrases.length > 0
           ? phrases
-          : shuffle(rng, [...bank.countPhrases]).slice(0, Math.min(want, bank.countPhrases.length))
-      const items = fallback.map((phrase) => ({
+          : shuffle(rng, [...bank.countPhrases]).slice(0, regularCount)
+      const rows = contrasts.length > 0 ? shuffle(rng, [...fallback, ...contrasts]) : fallback
+      const items = rows.map((phrase) => ({
         phrase,
         count: countSoundInPhrase(phrase, bank),
       }))

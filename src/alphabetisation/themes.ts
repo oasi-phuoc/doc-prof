@@ -38,7 +38,7 @@ function vowelSyllable(id: string): SoutienLetterOption {
         id,
         label: `syllabes ${upper}`,
         bankId: `syll-${id}`,
-        phoneme: `/${id === 'u' ? 'y' : id === 'e' ? 'ə' : id}/`,
+        phoneme: `/${id === 'u' ? 'y' : id === 'e' ? 'ə' : id === 'y' ? 'i' : id}/`,
         graphemes: [id],
       },
     ],

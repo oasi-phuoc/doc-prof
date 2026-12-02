@@ -8,7 +8,8 @@ const { buildPage, buildWorksheets } = load(root + '/src/math/generate.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 const { buildSoutienSeriesPages } = load(root + '/src/francais/soutien/series.ts')
 const { soutienBankById } = load(root + '/src/francais/soutien/banks.ts')
-const { lessonPhonemeSegmentsFromGraphemes, wordHasLessonSound } = load(root + '/src/francais/soutien/phoneme.ts')
+const { lessonPhonemeSegmentsFromGraphemes, lessonWordsByLetter, lessonWordsBySound, wordHasLessonSound } =
+  load(root + '/src/francais/soutien/phoneme.ts')
 const { countSoundInPhrase } = load(root + '/src/francais/soutien/gen-kind-helpers.ts')
 const { parseFicheRecipe } = load(root + '/src/fiches/recipe.ts')
 const { buildType10DetsFromWords, pluralizeFrNoun } = load(root + '/src/francais/soutien/det-plurals.ts')
@@ -49,6 +50,45 @@ test('les activités partagées réutilisent les mêmes sources en Alphabétisat
   const pages = [page('mots', 9), page('souligner-maj', 12), page('relier', 12),
     page('completer', 12), page('lettres-phrase', 8), page('determinants', 8)]
   assertDependencies(buildWorksheets(pages, 28), 'alpha-y', true)
+})
+
+test('les leçons I et Y distinguent /i/ des semi-voyelles et des nasales', () => {
+  const wrongY = ['noyau', 'noyaux', 'yoga', 'voyage', 'kayak', 'canyon', 'thym', 'poney', 'tramway']
+  const i = soutienBankById('i')
+  const y = soutienBankById('y')
+  const yWords = lessonWordsByLetter(y)
+  const yAudioWords = lessonWordsBySound(y)
+  const iWords = lessonWordsByLetter(i)
+  for (const word of ['stylo', 'bicyclette', 'gymnase', 'pyjama']) assert(yWords.includes(word))
+  for (const word of wrongY) {
+    assert(!yWords.includes(word), word)
+    assert(!yAudioWords.includes(word), word)
+    assert.equal(countSoundInPhrase(word, y), 0, word)
+  }
+  for (const word of ['pied', 'miel', 'avion', 'chaîne', 'boîte', 'œil', 'grenouille']) {
+    assert(!iWords.includes(word), word)
+    assert.equal(countSoundInPhrase(word, i), 0, word)
+  }
+  const sentence = 'Yves lit un livre près du noyau.'
+  assert.equal(countSoundInPhrase(sentence, y), 3)
+  assert.equal(countSoundInPhrase(sentence, i), 3)
+  assert.equal(countSoundInPhrase('Il y a une fille sur la paille.', y), 2)
+  const segments = lessonPhonemeSegmentsFromGraphemes(sentence, y.graphemes)
+  assert.equal(segments.map(({ text }) => text).join(''), sentence)
+  assert.deepEqual(segments.filter(({ hit }) => hit).map(({ text }) => text), ['Y'])
+})
+
+test('le comptage de /i/ propose des mots de contraste pour I et Y', () => {
+  const contrast = /\b(?:noyaux?|crayons?|voyage|voyager|yoga)\b/i
+  for (const letter of ['i', 'y']) {
+    const page = { domain: 'soutien-fr', topic: 'soutien-voyelles', exerciseType: `soutien-${letter}-compter`,
+      difficulty: 'facile', count: 12 }
+    const [item] = buildPage(page, 23).items
+    assert.equal(item.countSoundItems.length, 12)
+    assert(item.countSoundItems.filter(({ phrase }) => contrast.test(phrase)).length >= 4)
+    const bank = soutienBankById(letter)
+    for (const { phrase, count } of item.countSoundItems) assert.equal(count, countSoundInPhrase(phrase, bank))
+  }
 })
 
 test('le son /s/ de la lettre C est compté et surligné sans les C de « coupe » et « chaise »', () => {

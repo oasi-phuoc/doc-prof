@@ -9,6 +9,7 @@ import {
 } from './lecture-banks'
 import { int, pick, shuffle, type Rng } from '@/math/rng'
 import type { Difficulty, MathItem } from '@/math/types'
+import { iSoundPositions } from './soutien/i-sound'
 
 export type LectureBatch = {
   items: MathItem[]
@@ -49,7 +50,8 @@ function cocherMots(rng: Rng, bank: VowelBank, difficulty: Difficulty): MathItem
   const nCorrect = difficulty === 'facile' ? 2 : 3
   const nWrong = difficulty === 'avance' ? 3 : 2
   const positives = shuffle(rng, [...bank.words]).filter((w) => wordHasGrapheme(w, bank))
-  const negatives = shuffle(rng, otherVowelWords(bank))
+  const negatives = shuffle(rng, otherVowelWords(bank).filter((word) =>
+    bank.sound !== '/i/' || iSoundPositions(word).size === 0))
   const chosenPos = positives.slice(0, Math.min(nCorrect, positives.length))
   const chosenNeg = negatives.slice(0, Math.min(nWrong, negatives.length))
   const options = shuffle(rng, [...chosenPos, ...chosenNeg])

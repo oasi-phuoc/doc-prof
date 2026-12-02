@@ -66,6 +66,8 @@ Dans la banque OU, les entrées de « chou-fleur », « boucles d’oreilles » 
 
 Dans la banque F, « cerf-volant » et « chou-fleur » regroupent chacun 60 phrases distinctes, soit 20 phrases par niveau.
 
+Pour les leçons I et Y, les listes de mots retiennent les marques prononcées /i/. Le compteur du Soutien français compte /i/ avec les deux graphies et propose des phrases de contraste avec « noyau », « crayon », « yoga » ou « voyage ». Les réponses tiennent compte des sons entendus dans le reste de la phrase.
+
 ## Relecture à poursuivre
 
 La banque [J](../../src/francais/soutien/phrases/j.json) est en cours. Les 240 phrases de « bijou » à « jambe » ont été relues, soit 80 phrases par niveau. Il reste 900 phrases, à partir de « jambon ».

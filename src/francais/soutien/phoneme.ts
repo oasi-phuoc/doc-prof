@@ -12,6 +12,7 @@ import { VOCAB_TOPIC_BANKS } from '@/francais/vocab-registry'
 import { tokenizeAlpha } from '@/jeux/alpha-phonics'
 import type { SoutienCompound, SoutienVowelBank } from './banks'
 import { GRAPHEME_WORD_POOLS } from './grapheme-word-pools'
+import { iSoundPositions, isTeachingISpelling } from './i-sound'
 import { LECTURE_WORD_ITEMS, type LectureWordItem } from './lecture-word-items'
 import { LECTURE_WORD_ITEMS_EXTRA } from './lecture-word-items-extra'
 
@@ -89,14 +90,18 @@ function teachingPhonemes(label: string): readonly string[] | null {
 
 /** Le mot porte le phonème de la leçon (données lecture). */
 export function wordHasLessonSound(word: string, bank: SoutienVowelBank): boolean {
+  if (bank.sound === '/i/') return iSoundPositions(displayVocabLabel(word)).size > 0
   const phonemes = teachingPhonemes(word)
   if (!phonemes) return false
   const accepted = lessonPhonemesAccepted(bank)
   return accepted.some((p) => phonemes.includes(p))
 }
 
-/** Le mot contient la lettre écrite de la leçon (o / ô, a / à / â…). */
+/** Le mot contient la graphie travaillée, prononcée /i/ pour les leçons I et Y. */
 export function wordHasLessonLetter(word: string, bank: SoutienVowelBank): boolean {
+  if (bank.sound === '/i/') {
+    return lessonPhonemeSegmentsFromGraphemes(displayVocabLabel(word), bank.graphemes).some(({ hit }) => hit)
+  }
   for (const g of bank.graphemes) {
     if (g.length > 1) {
       if (word.toLowerCase().includes(g.toLowerCase())) return true
@@ -147,6 +152,7 @@ export function isLessonSimpleVowelSegment(
 
 /** Compte les occurrences du son / graphème de la leçon dans un texte. */
 export function countLessonPhonemeInText(text: string, bank: SoutienVowelBank): number {
+  if (bank.sound === '/i/') return iSoundPositions(text).size
   if (isSoutienVowelBank(bank)) {
     let n = 0
     for (const seg of tokenizeAlpha(text)) {
@@ -185,6 +191,7 @@ export function lessonPhonemeSegments(
   text: string,
   bank: SoutienVowelBank,
 ): ReadonlyArray<{ text: string; hit: boolean }> {
+  if (bank.sound === '/i/') return lessonPhonemeSegmentsFromGraphemes(text, bank.graphemes)
   if (isSoutienVowelBank(bank)) {
     return tokenizeAlpha(text).map((seg) => ({
       text: seg.text,
@@ -224,10 +231,18 @@ export function lessonPhonemeSegmentsFromGraphemes(
 
   if (onlySimpleVowels) {
     const targets = new Set(single)
-    return tokenizeAlpha(text).map((seg) => ({
-      text: seg.text,
-      hit: seg.tone === 'vowel' && seg.text.length === 1 && targets.has(normalizeLetter(seg.text)),
-    }))
+    const normalized = text.normalize('NFC')
+    const iPositions = targets.has('i') || targets.has('y') ? iSoundPositions(normalized) : null
+    let offset = 0
+    return tokenizeAlpha(normalized).map((seg) => {
+      const start = offset
+      offset += seg.text.length
+      const letter = normalizeLetter(seg.text)
+      const pronounced = iPositions && (letter === 'i' || letter === 'y')
+        ? iPositions.has(start) && isTeachingISpelling(normalized, start)
+        : seg.tone === 'vowel'
+      return { text: seg.text, hit: seg.text.length === 1 && targets.has(letter) && pronounced }
+    })
   }
 
   // Découpe par graphèmes (longs d’abord), sinon caractère par caractère.
@@ -266,10 +281,13 @@ export function lessonPhonemeSegmentsFromGraphemes(
  */
 function labelsWithPhoneme(bank: SoutienVowelBank): string[] {
   const accepted = new Set(lessonPhonemesAccepted(bank))
+  const hasSound = (item: LectureWordItem) => bank.sound === '/i/'
+    ? wordHasLessonSound(item.label, bank) && (bank.id !== 'y' || wordHasLessonLetter(item.label, bank))
+    : item.phonemes.some((p) => accepted.has(p))
   const seen = new Set<string>()
   const out: string[] = []
   for (const item of ALL_LECTURE_WORD_ITEMS) {
-    if (!item.phonemes.some((p) => accepted.has(p))) continue
+    if (!hasSound(item)) continue
     const key = item.label.toLowerCase()
     if (seen.has(key)) continue
     seen.add(key)
@@ -280,7 +298,7 @@ function labelsWithPhoneme(bank: SoutienVowelBank): string[] {
     const key = label.toLowerCase()
     if (seen.has(key)) continue
     const item = LECTURE_BY_LABEL.get(key)
-    if (!item || !item.phonemes.some((p) => accepted.has(p))) continue
+    if (!item || !hasSound(item)) continue
     seen.add(key)
     out.push(label)
   }
@@ -366,6 +384,7 @@ export function lessonWordsForText(bank: SoutienVowelBank): string[] {
   const push = (w: string) => {
     const key = w.trim().toLowerCase()
     if (!key || seen.has(key)) return
+    if (bank.sound === '/i/' && !wordHasLessonLetter(w, bank)) return
     seen.add(key)
     out.push(w.trim())
   }

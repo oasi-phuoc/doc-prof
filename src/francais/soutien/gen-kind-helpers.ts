@@ -37,7 +37,8 @@ export function otherWords(bank: SoutienVowelBank): string[] {
     'vélo',
   ]
   const pool = ALL_VOCAB_LABELS.length > 0 ? ALL_VOCAB_LABELS : fallback
-  return pool.filter((w) => !own.has(w.toLowerCase()) && !wordHasLessonSound(w, bank))
+  return pool.filter((w) => !own.has(w.toLowerCase()) && !wordHasLessonSound(w, bank) &&
+    (bank.sound !== '/i/' || !/[yÿ]/iu.test(w)))
 }
 
 /** Type 2 : tableau cols×rows ; le nombre de questions = nombre de lignes (max 15). */

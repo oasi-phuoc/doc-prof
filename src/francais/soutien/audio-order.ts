@@ -47,6 +47,7 @@ export function audioOrderWordPool(
   for (const word of source) {
     const key = word.toLowerCase()
     if (seen.has(key) || !soutienAudioFor(word) || (mode === 'images' && !soutienImageFor(word))) continue
+    if (bank.sound === '/i/' && !wordHasLessonLetter(word, bank)) continue
     seen.add(key)
     words.push(word)
   }

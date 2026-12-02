@@ -1,6 +1,7 @@
 /** Banques Soutien FR — voyelles (livret CSC) + auto consonnes / complexes. Images via vocabulaire. */
 import { buildAutoSoutienBank } from './auto-banks'
 import { buildScrambleBank } from './phrase-scramble-build'
+import { wordHasLessonLetter } from './phoneme'
 import { syllableItemFr } from './syllabify-fr'
 import { allSoutienBankDefs, findSoutienByBankId } from './themes'
 
@@ -2310,6 +2311,19 @@ const AUTO_BANK_CACHE = new Map<string, SoutienVowelBank>()
 
 /** Recalcule type 8 (syllabes) + type 9 (phrases illustratives). */
 function withFixedSyllableItems(bank: SoutienVowelBank): SoutienVowelBank {
+  if (bank.sound === '/i/') {
+    const keep = (word: string) => wordHasLessonLetter(word, bank)
+    bank = {
+      ...bank,
+      words: bank.words.filter(keep),
+      compounds: bank.compounds.filter(({ word }) => keep(word)),
+      completes: bank.completes.filter(({ word }) => keep(word)),
+      scrambles: bank.scrambles.filter(({ word }) => keep(word)),
+      syllableItems: bank.syllableItems.filter(({ word }) => keep(word)),
+      wordSearchWords: bank.wordSearchWords.filter(keep),
+      audioPairs: bank.audioPairs.filter(({ word }) => keep(word)),
+    }
+  }
   const seen = new Set<string>()
   const out: SoutienSyllableItem[] = []
   const push = (raw: string) => {
