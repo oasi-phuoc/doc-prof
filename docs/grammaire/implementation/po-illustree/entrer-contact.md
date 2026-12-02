@@ -139,7 +139,7 @@ En A1, chaque ligne donne quatre fichiers à produire ou à vérifier dans l’o
 | ID · niveau | Situation | Images à produire ou à reprendre | Action à jouer | Réemploi à vérifier |
 | --- | --- | --- | --- | --- |
 | `gram-po-b3-01` · A1 | Un objet retrouvé à l’accueil | 1. Une personne fouille sa poche<br>2. Elle se présente au comptoir<br>3. L’agent lui rend un porte-monnaie<br>4. Elle le remercie | Remerciez en nommant l’objet retrouvé. | — |
-| `gram-po-b3-02` · A1 | Une porte tenue avec des cartons | 1. Un livreur arrive les bras chargés<br>2. Une personne ouvre la porte<br>3. Il passe<br>4. Il se tourne pour remercier | Remerciez pour le geste. | — |
+| `gram-po-b3-02` · A1 | Une porte tenue avec des cartons | 1. Un livreur arrive les bras chargés<br>2. Une personne ouvre la porte<br>3. Le livreur franchit le seuil avec ses cartons<br>4. Il se tourne pour remercier | Remerciez pour le geste. | — |
 | `gram-po-b3-03` · A1 | Un camarade explique la consigne | 1. Une élève ne comprend pas la feuille<br>2. Un camarade lui montre le premier exemple<br>3. Elle l’essaie<br>4. Elle le remercie | Dites « Merci pour l’aide » et répondez au remerciement. | — |
 | `gram-po-b3-04` · A1 | Un outil prêté à l’atelier | 1. Une personne cherche de la colle<br>2. Sa voisine lui tend un tube<br>3. Elle colle le papier<br>4. Elle rend la colle | Remerciez au prêt puis au retour. | — |
 | `gram-po-b3-05` · A1 | Un cadeau de départ | 1. Un collègue ouvre un petit paquet<br>2. Il découvre un carnet<br>3. Il le montre au groupe<br>4. Il remercie les personnes autour de la table | Remerciez plusieurs personnes. | — |
@@ -148,3 +148,44 @@ En A1, chaque ligne donne quatre fichiers à produire ou à vérifier dans l’o
 | `gram-po-b3-08` · A1 | Une invitation à la pause | 1. Une collègue désigne une table<br>2. Son collègue apporte une tasse<br>3. Ils partagent la table<br>4. Il la remercie en repartant | Remerciez pour l’invitation. | — |
 | `gram-po-b3-09` · A1 | Le parapluie partagé | 1. Une personne attend sous un auvent<br>2. Un ami arrive avec un parapluie<br>3. Ils traversent ensemble<br>4. La personne remercie en arrivant | Dites ce que vous avez apprécié. | — |
 | `gram-po-b3-10` · A1 | Un sac apporté par une amie | 1. Une personne cherche un sac près des chaises<br>2. Une amie le soulève<br>3. Elle le lui tend<br>4. Les deux se séparent en souriant | Jouez « Merci beaucoup » et « Avec plaisir ». | — |
+
+**Correspondances avec la banque A1.** Les séries prolongent des actions proches de plusieurs [scénarios existants](../../../../src/grammaire/curriculum/data/b3.json). La carte précise le service rendu quand le geste seul peut avoir plusieurs interprétations.
+
+| Série illustrée | Scénario proche | Apport à conserver |
+| --- | --- | --- |
+| `gram-po-b3-02` · Une porte tenue avec des cartons | `b3-a1-scenario-014`, `b3-a1-scenario-022` | Le service consiste à tenir la porte pendant le passage. Le livreur peut dire précisément pourquoi il remercie. |
+| `gram-po-b3-03` · Un camarade explique la consigne | `b3-a1-scenario-038` | La série met en scène l’aide donnée à un camarade, son essai et sa réponse au remerciement. |
+| `gram-po-b3-04` · Un outil prêté à l’atelier | `b3-a1-scenario-001`, `b3-a1-scenario-021` | Le prêt d’un tube de colle permet de remercier quand on reçoit l’objet puis quand on le rend. |
+| `gram-po-b3-07` · Un itinéraire expliqué | `b3-a1-scenario-010` | Enrichir le scénario de la gare avec un plan, une indication de direction et sa reformulation. |
+
+**Cartes de rôle et réponses modèles.** Le rôle indique le service rendu et la relation. Les élèves peuvent remercier et répondre dans leurs propres mots.
+
+| Sujet | Information sur les rôles | Échange possible |
+| --- | --- | --- |
+| `gram-po-b3-01` | Vous avez perdu votre porte-monnaie violet. Une personne de l’accueil l’a retrouvé. Vous la vouvoyez. | « Voilà votre porte-monnaie. » « Merci de l’avoir retrouvé ! » « Je vous en prie. » |
+| `gram-po-b3-02` | Vous portez deux cartons. Une personne que vous ne connaissez pas tient la porte pour vous. | « Merci de me tenir la porte. » « Avec plaisir ! » |
+| `gram-po-b3-03` | Votre camarade vous explique le premier exemple. Vous vous tutoyez. | « Merci pour ton aide. » « De rien. Tu veux essayer le deuxième ? » |
+| `gram-po-b3-04` | Une personne de l’atelier vous prête de la colle. Vous lui rendez le tube après avoir collé votre papier. | « Merci pour la colle. » Puis « Voilà, je te la rends. Merci encore ! » « De rien. » |
+| `gram-po-b3-05` | Vos collègues vous offrent un carnet le dernier jour. Adressez-vous à tout le groupe. | « Merci à tous pour le carnet ! Ça me fait plaisir. » « Avec plaisir. Bonne continuation ! » |
+| `gram-po-b3-06` | Vous avez une valise et vous attendez le tram. Une personne déplace son sac pour vous faire de la place. | « Merci de me faire une place. » « Je vous en prie. » |
+| `gram-po-b3-07` | Vous cherchez la gare. Une personne vous indique de tourner à droite au carrefour. Vous la vouvoyez. | « À droite au carrefour, c’est bien ça ? Merci pour le renseignement. » « Oui, c’est ça. Bonne journée ! » |
+| `gram-po-b3-08` | Votre collègue vous invite à vous asseoir pendant la pause. Remerciez-la en repartant. | « Merci de m’avoir invité à ta table. » « Avec plaisir. À demain ! » |
+| `gram-po-b3-09` | Vous attendiez sous un auvent. Votre ami vous a fait une place sous son parapluie. | « Merci d’avoir partagé ton parapluie avec moi. » « De rien, on est arrivés au sec. » |
+| `gram-po-b3-10` | Votre amie a retrouvé votre sac orange près des chaises et vous l’apporte. | « Voilà ton sac. » « Merci beaucoup ! » « Avec plaisir. » |
+
+**Critères d’observation.** L’élève emploie une formule de remerciement claire, indique le motif quand la consigne le demande et répond avec le registre de la carte.
+
+**Images prêtes.** Dix sujets, 40 images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-b3-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Un objet retrouvé à l’accueil · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-01-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-01-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-01-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-01-04.webp) |
+| Une porte tenue avec des cartons · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-02-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-02-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-02-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-02-04.webp) |
+| Un camarade explique la consigne · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-03-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-03-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-03-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-03-04.webp) |
+| Un outil prêté à l’atelier · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-04-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-04-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-04-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-04-04.webp) |
+| Un cadeau de départ · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-05-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-05-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-05-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-05-04.webp) |
+| Un banc libre à l’arrêt · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-06-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-06-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-06-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-06-04.webp) |
+| Un itinéraire expliqué · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-07-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-07-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-07-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-07-04.webp) |
+| Une invitation à la pause · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-08-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-08-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-08-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-08-04.webp) |
+| Le parapluie partagé · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-09-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-09-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-09-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-09-04.webp) |
+| Un sac apporté par une amie · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-10-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-10-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-10-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b3-10-04.webp) |

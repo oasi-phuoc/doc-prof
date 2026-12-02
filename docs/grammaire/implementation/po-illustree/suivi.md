@@ -40,7 +40,7 @@ Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et p
 | --- | --- | ---: | --- | --- | --- | --- |
 | [Tu et vous](entrer-contact.md#b1) | P2 | 10 / 0 / 0 | Intégrer les sujets dans la banque PO du thème | [Médias contrôlés 10/10](../../../sciences-sante/po-illustree-b1-medias.json) · intégré 0/10 | Tu/vous aligné sur les rôles | [Commits des médias](https://github.com/oasi-phuoc/doc-prof/commits/main/docs/grammaire/implementation/po-illustree/po-illustree-b1-medias.json) |
 | [Les salutations](entrer-contact.md#b2) | P2 | 10 / 0 / 0 | Intégrer les sujets dans la banque PO du thème | [Médias contrôlés 10/10](../../../sciences-sante/po-illustree-b2-medias.json) · intégré 0/10 | Moment et formule de départ | [Commits des médias](https://github.com/oasi-phuoc/doc-prof/commits/main/docs/grammaire/implementation/po-illustree/po-illustree-b2-medias.json) |
-| [Les remerciements](entrer-contact.md#b3) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Motif et réponse au merci | — |
+| [Les remerciements](entrer-contact.md#b3) | P2 | 10 / 0 / 0 | Intégrer les sujets dans la banque PO du thème | [Médias contrôlés 10/10](../../../sciences-sante/po-illustree-b3-medias.json) · intégré 0/10 | Motif et réponse au merci | [Commits des médias](https://github.com/oasi-phuoc/doc-prof/commits/main/docs/grammaire/implementation/po-illustree/po-illustree-b3-medias.json) |
 
 ### [Se présenter](se-presenter.md)
 

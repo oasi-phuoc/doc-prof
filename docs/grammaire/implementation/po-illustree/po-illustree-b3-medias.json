@@ -1,0 +1,430 @@
+{
+  "lot": "b3",
+  "date": "2026-12-02",
+  "referencesDeStyle": [
+    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "gram-po-b3-01",
+      "niveau": "A1",
+      "titre": "Un objet retrouvé à l’accueil",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-01-01.webp",
+          "alt": "Une personne fouille sa poche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8489e95ce8c73ddbce27a1118987440de189a51039854cb8aec3a7b311674484"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-01-02.webp",
+          "alt": "Elle se présente au comptoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b1bed2a00c014dd4e5fd3f3f1c60987aac50fe64a32692efaee2f6a53c3dae47"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-01-03.webp",
+          "alt": "L’agent lui rend un porte-monnaie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a1aa3b000c93a0386e1067809ee1019d702c1390fb60dd4eeedb53444d379e81"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-01-04.webp",
+          "alt": "Elle le remercie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "28ed6844f6ba889a4c9a85f9a480548c907284775fefae0e18223ded8a3abd5c"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-02",
+      "niveau": "A1",
+      "titre": "Une porte tenue avec des cartons",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-02-01.webp",
+          "alt": "Un livreur arrive les bras chargés.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1c81c837677b8a98fc96935cf7b73453d2a0048249cbd96a1af187754d3d345d"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-02-02.webp",
+          "alt": "Une personne ouvre la porte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d54cebcbd197c35da559ee84438addb5043d3d55b5cf2d4a01dd423edc42afaa"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-02-03.webp",
+          "alt": "Le livreur franchit le seuil avec ses cartons.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9aa3f38e8690d4b88fb2915464103fabb8fe81783854a0e00401e26a7e983ace"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-02-04.webp",
+          "alt": "Il se tourne pour remercier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7453c5b54d9641574933ba877893dac7d75ffa0d9ed0e126ad81a337413cdd13"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-03",
+      "niveau": "A1",
+      "titre": "Un camarade explique la consigne",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-03-01.webp",
+          "alt": "Une élève ne comprend pas la feuille.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7f1e4adc32386da070269dc1bfb3a61d90a392ca45f3674a5ed79c9127193707"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-03-02.webp",
+          "alt": "Un camarade lui montre le premier exemple.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e9662664ed5d713b01e072140f7bc0d6d5e53d3a38cf1853062b72e741c81a42"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-03-03.webp",
+          "alt": "Elle l’essaie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0f7e60ef031d1c7bab3859be72f44aa457ee1496ae5a06dbcc1b5dc49daeb3a6"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-03-04.webp",
+          "alt": "Elle le remercie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8a3c6e953bc9974046e2f3a77f3ba8a53b7910834adbe164627ef7b17b87989b"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-04",
+      "niveau": "A1",
+      "titre": "Un outil prêté à l’atelier",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-04-01.webp",
+          "alt": "Une personne cherche de la colle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e8b9d39b055836f3bec4178121afb1ef407cddf3573fa0d8baea0228bcf20448"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-04-02.webp",
+          "alt": "Sa voisine lui tend un tube.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "250df122fd8a09261d67609f08ff1faf6dfb6f1a34015c91bcbdbada95be9272"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-04-03.webp",
+          "alt": "Elle colle le papier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5ed0e7d5176c8087cae8c2beed675b1ec031ac4ceac51ad676c3b5f35ff8fb24"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-04-04.webp",
+          "alt": "Elle rend la colle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a5489b67d2871038d7d58a288a030bfb06815cd4f30d5ec7f5db9d8f7e103def"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-05",
+      "niveau": "A1",
+      "titre": "Un cadeau de départ",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-05-01.webp",
+          "alt": "Un collègue ouvre un petit paquet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b26370174a0c0c4ce01400e5d88cbba26daf1f9bdcd22ef76b2e39b70226bc99"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-05-02.webp",
+          "alt": "Il découvre un carnet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9cbfb52fbcba53f77ea818772e717a13183a79d6d9161c472cca556fda4b01da"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-05-03.webp",
+          "alt": "Il le montre au groupe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "248881e2a65552a427b13a4de93b14e2c3139e3165c5fb5b39fc21b63d283153"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-05-04.webp",
+          "alt": "Il remercie les personnes autour de la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f4afd6a4f26d3504158ce240ac1006e1cce7ce5925443d3021064626d2b2f4ee"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-06",
+      "niveau": "A1",
+      "titre": "Un banc libre à l’arrêt",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-06-01.webp",
+          "alt": "Un usager arrive avec une valise.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "667b07d08a781f93292b62ab41b139661fc3f170695b0cff7f204602c42f95ed"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-06-02.webp",
+          "alt": "Une personne dégage un coin du banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4e1345b31e179070ce9bde27cd4777cd092d3b3a187e75c10388f07bf91c14a2"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-06-03.webp",
+          "alt": "Il s’assoit.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "63b464aa381e898a1df8247b3a1b3934fc6967f90df1d784bb6d84db703f28a5"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-06-04.webp",
+          "alt": "Il la remercie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "72a37b48ac8bd95a7d133a2d11d9e41d32df69c1b50d9b03eb2d7b95b2824fb8"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-07",
+      "niveau": "A1",
+      "titre": "Un itinéraire expliqué",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-07-01.webp",
+          "alt": "Un piéton ouvre un plan.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "46f0130394f186cfd6ac44af7d692d3a95990a1aa8aab0e35c42c1127f6ed252"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-07-02.webp",
+          "alt": "Une passante montre un carrefour.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "38c58d8a6a06f8177aa3c43ae86daac3162035eb9af2a086bfabbdff72fd4421"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-07-03.webp",
+          "alt": "Il répète la direction.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dca85a0f5baf40b548dea21fc06ad4d549834802173dbb35cf5289c142c9b90c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-07-04.webp",
+          "alt": "Il salue et remercie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "267d59a12c43e3a792b816a06994807220c58deba9d4a1e7a21ce7c750c62104"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-08",
+      "niveau": "A1",
+      "titre": "Une invitation à la pause",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-08-01.webp",
+          "alt": "Une collègue désigne une table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f1518a7e9905612f0e0a9f558fdc5e147bc00699182e96f6632a65ba937b2d3c"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-08-02.webp",
+          "alt": "Son collègue apporte une tasse.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "581e7364e2a79fb832bdf1cedd65822e68d7eb46f2080d5d25993cfed4e6b12c"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-08-03.webp",
+          "alt": "Ils partagent la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "630acd856083032ee65a16cd36252cd6fc90a4b7e827f622627fe552d3d63d06"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-08-04.webp",
+          "alt": "Il la remercie en repartant.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fd9bf90fe6e71103208a32f48e69d46717308c81bc2636d7dc1a8bc6d183bdc8"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-09",
+      "niveau": "A1",
+      "titre": "Le parapluie partagé",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-09-01.webp",
+          "alt": "Une personne attend sous un auvent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3002588eaafbdb7d5a67afd1cb9d21018235916f35b09f35b261ac113b02cc62"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-09-02.webp",
+          "alt": "Un ami arrive avec un parapluie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1b3db3c77b5f3bcc5bdc488e067048cc24b9323e8e638dd048faf6f507d47c8d"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-09-03.webp",
+          "alt": "Ils traversent ensemble.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "429aa0d4a59b765570a7364f4954fcce1bc7b0e2f55f6c29387015a9041769e4"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-09-04.webp",
+          "alt": "La personne remercie en arrivant.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bd6d669900bbba584f4ac2545d737354c834308cdf223e6bdeb383a4859adf5c"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b3-10",
+      "niveau": "A1",
+      "titre": "Un sac apporté par une amie",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-10-01.webp",
+          "alt": "Une personne cherche un sac près des chaises.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "16c73b70c59e759c7a3cd3d32a1a07b634f50226616153a19edcd219db61bf79"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-10-02.webp",
+          "alt": "Une amie le soulève.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "debda72a8943a17ec5e29945b9f859677b3b069ca8c7fd5afcf16709051a351f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-10-03.webp",
+          "alt": "Elle le lui tend.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d76408db7543e35199f0674b57b611022c1ff327402c5153b32042e55b27c123"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b3-10-04.webp",
+          "alt": "Les deux se séparent en souriant.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1a7b8ce793a5e88a99f2fbc5cd2f9efb93aa7ee2d2147d980acd6c89798e2576"
+        }
+      ]
+    }
+  ]
+}
