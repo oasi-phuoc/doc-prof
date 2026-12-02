@@ -10,6 +10,7 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 |---|---:|---:|---:|---:|
 | [a](../../src/francais/soutien/phrases/a.json) | 120 | 124 | 110 | 354 |
 | [an](../../src/francais/soutien/phrases/an.json) | 76 | 77 | 72 | 225 |
+| [au](../../src/francais/soutien/phrases/au.json) | 72 | 77 | 72 | 221 |
 | [b](../../src/francais/soutien/phrases/b.json) | 73 | 74 | 72 | 219 |
 | [c-k](../../src/francais/soutien/phrases/c-k.json) | 78 | 80 | 72 | 230 |
 | [c-s](../../src/francais/soutien/phrases/c-s.json) | 71 | 81 | 72 | 224 |
@@ -25,14 +26,14 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 | [oi](../../src/francais/soutien/phrases/oi.json) | 75 | 75 | 72 | 222 |
 | [p](../../src/francais/soutien/phrases/p.json) | 75 | 75 | 72 | 222 |
 | [r](../../src/francais/soutien/phrases/r.json) | 76 | 76 | 72 | 224 |
-| **Total des banques partagées** | **1 248** | **1 297** | **1 208** | **3 753** |
+| **Total des banques partagées** | **1 320** | **1 374** | **1 280** | **3 974** |
 
 Les 15 récits du thème « Les phrases » ont aussi été relus. Les 80 phrases servent à la lecture et à la remise en ordre. Les identifiants, les titres et les niveaux des récits sont conservés. [Récits d’Alphabétisation](../../src/alphabetisation/data/stories.ts)
 
 ## Vérifications
 
 ```sh
-node scripts/check-soutien-phrases.mjs a an b c-k c-s ch d eu g-g g-j gn l m n oi p r
+node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d eu g-g g-j gn l m n oi p r
 node --test tests/soutien/shared-words.test.mjs
 ```
 
@@ -42,8 +43,8 @@ Le script vérifie la présence du mot cible, les doublons, la longueur et le co
 
 - [ ] **Voyelles** — `e`, `i`, `o`, `u`, `y`.
 - [ ] **Consonnes** — `f`, `h`, `j`, `k`, `q`, `s-s`, `s-z`, `t`, `v`, `w`, `x-gz`, `x-ks`, `z`.
-- [ ] **Sons complexes** — `au`, `ill`, `in`, `on`, `ou`, `ph`.
+- [ ] **Sons complexes** — `ill`, `in`, `on`, `ou`, `ph`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **21 424 phrases dans 24 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **21 203 phrases dans 23 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
