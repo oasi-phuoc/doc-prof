@@ -15,15 +15,17 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 | [ch](../../src/francais/soutien/phrases/ch.json) | 76 | 78 | 72 | 226 |
 | [d](../../src/francais/soutien/phrases/d.json) | 74 | 76 | 72 | 222 |
 | [eu](../../src/francais/soutien/phrases/eu.json) | 20 | 20 | 20 | 60 |
+| [g-g](../../src/francais/soutien/phrases/g-g.json) | 72 | 78 | 70 | 220 |
+| [g-j](../../src/francais/soutien/phrases/g-j.json) | 73 | 74 | 72 | 219 |
 | [oi](../../src/francais/soutien/phrases/oi.json) | 75 | 75 | 72 | 222 |
-| **Total des banques partagées** | **587** | **608** | **562** | **1 757** |
+| **Total des banques partagées** | **732** | **760** | **704** | **2 196** |
 
 Les 15 récits du thème « Les phrases » ont aussi été relus. Les 80 phrases servent à la lecture et à la remise en ordre. Les identifiants, les titres et les niveaux des récits sont conservés. [Récits d’Alphabétisation](../../src/alphabetisation/data/stories.ts)
 
 ## Vérifications
 
 ```sh
-node scripts/check-soutien-phrases.mjs a b c-k c-s ch d eu oi
+node scripts/check-soutien-phrases.mjs a b c-k c-s ch d eu g-g g-j oi
 node --test tests/soutien/shared-words.test.mjs
 ```
 
@@ -32,9 +34,9 @@ Le script vérifie la présence du mot cible, les doublons, la longueur et le co
 ## Relecture à poursuivre
 
 - [ ] **Voyelles** — `e`, `i`, `o`, `u`, `y`.
-- [ ] **Consonnes** — `f`, `g-g`, `g-j`, `h`, `j`, `k`, `l`, `m`, `n`, `p`, `q`, `r`, `s-s`, `s-z`, `t`, `v`, `w`, `x-gz`, `x-ks`, `z`.
+- [ ] **Consonnes** — `f`, `h`, `j`, `k`, `l`, `m`, `n`, `p`, `q`, `r`, `s-s`, `s-z`, `t`, `v`, `w`, `x-gz`, `x-ks`, `z`.
 - [ ] **Sons complexes** — `an`, `au`, `gn`, `ill`, `in`, `on`, `ou`, `ph`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **23 420 phrases dans 33 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **22 981 phrases dans 31 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
