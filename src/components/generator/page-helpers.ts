@@ -109,7 +109,10 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
   const isSoutienFr = type.topic.startsWith('soutien-')
   const alphaKind = isAlphabetisation ? parseAlphaType(type.id)?.kind : undefined
   const soutienKind = isSoutienFr ? parseSoutienType(type.id)?.kind : undefined
+  const isSoutienOrder = soutienKind === 'ordre'
+  const wasSoutienOrder = parseSoutienType(prev?.exerciseType ?? '')?.kind === 'ordre'
   const isPhrase = type.topic.startsWith('phrase-')
+  const keepPhraseSettings = wasSoutienOrder ? isSoutienOrder : isPhrase
   const isPhraseChart = type.id.startsWith('phrase-tableau-')
   const isFormes = isReperageFormes(type.id)
   const isCadrans = isReperageCadrans(type.id)
@@ -239,10 +242,12 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     logistiqueWordingMode: undefined,
     topic: type.topic,
     track: type.track,
-    phrasePolarity: isPhrase ? prev?.phrasePolarity : undefined,
-    phraseSentenceType: isPhrase ? prev?.phraseSentenceType : undefined,
-    phraseVoice: isPhrase ? prev?.phraseVoice : undefined,
-    phraseCategories: isPhrase ? prev?.phraseCategories : undefined,
+    ...(isSoutienOrder ? { verbGroup: (wasSoutienOrder ? prev?.verbGroup : undefined) ?? 'mixte' }
+      : wasSoutienOrder ? { verbGroup: undefined } : {}),
+    phrasePolarity: keepPhraseSettings ? prev?.phrasePolarity : undefined,
+    phraseSentenceType: keepPhraseSettings ? prev?.phraseSentenceType : undefined,
+    phraseVoice: keepPhraseSettings ? prev?.phraseVoice : undefined,
+    phraseCategories: keepPhraseSettings ? prev?.phraseCategories : undefined,
     phraseImageLabels: type.id.endsWith('-images') ? prev?.phraseImageLabels : undefined,
     phraseImageShownCategories: type.id.endsWith('-images') ? prev?.phraseImageShownCategories : undefined,
     grammarCoLevel,

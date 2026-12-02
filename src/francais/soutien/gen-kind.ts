@@ -27,6 +27,7 @@ import { resolveGameImageSrc } from '@/jeux/image-resolve'
 import { isSoutienType1Word, type1WordPool, type1Words } from './type1-words'
 import { syllabifyFr } from './syllabify-fr'
 import type { SoutienBatch, SoutienGenerateOptions } from './generate-options'
+import { generateSoutienOrder, hasSoutienOrderFilters, SOUTIEN_ORDER_INSTRUCTION } from './order-options'
 import { soutienPhrasesForSonOrAll, type SoutienLevelFilter } from './phrases-data'
 import { buildType10DetsFromWords } from './det-plurals'
 import {
@@ -640,12 +641,16 @@ export function genKind(
     case 'ordre': {
       /** Pastilles Gattegno uniquement (pas de coloriage des lettres du son). */
       const want = Math.max(1, Math.min(12, n))
+      const filters = options?.orderFilters
+      if (filters && hasSoutienOrderFilters(filters)) {
+        return generateSoutienOrder(bank, want, rng, filters)
+      }
       const rows = shuffle(rng, [...bank.orderSentences]).slice(
         0,
         Math.min(want, bank.orderSentences.length),
       )
       return {
-        instruction: 'Mettez dans l’ordre les mots.',
+        instruction: SOUTIEN_ORDER_INSTRUCTION,
         preferredColumns: 1,
         items: rows.map((taggedParts) => {
           const ordered: PhraseToken[] = tagged(taggedParts.join(' '))

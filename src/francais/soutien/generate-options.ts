@@ -1,5 +1,6 @@
 import type { MathItem } from '@/math/types'
 import type { SoutienLevelFilter } from './phrases-data'
+import type { SoutienOrderFilters } from './order-options'
 
 export type SoutienBatch = {
   items: MathItem[]
@@ -20,6 +21,7 @@ export type SoutienCompleterEntry = {
 }
 
 export type SoutienGenerateOptions = {
+  orderFilters?: SoutienOrderFilters
   /** Type 1 : mode libre (mots / images saisis). */
   soutienMotsLibre?: boolean
   soutienMotsEntries?: ReadonlyArray<{ id: string; label: string; imageSrc?: string; imageHidden?: true }>

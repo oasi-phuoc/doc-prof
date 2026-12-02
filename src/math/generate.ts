@@ -30,6 +30,7 @@ import { tryGenerateReperage } from './coord-reperage'
 import { generateTransformations, isTransformationExercise } from './coord-transformations'
 import { tryGenerateSoutienBatch } from '@/francais/soutien/generate'
 import { parseSoutienType } from '@/francais/soutien/kinds'
+import { hasSoutienOrderFilters } from '@/francais/soutien/order-options'
 import { parseAlphaType } from '@/alphabetisation/kinds'
 import { mathGlossaryBank } from './glossary-banks'
 import { alphaPhraseOrderItem, tryGenerateAlphabetisationBatch } from '@/alphabetisation/generate'
@@ -274,6 +275,13 @@ function buildSingleBlock(
     return { title: fallbackTitle, instruction: reperage.instruction, items: reperage.items }
   }
   const soutien = tryGenerateSoutienBatch(config.exerciseType, config.count, rng, difficulty, {
+    orderFilters: {
+      verbGroup: config.verbGroup,
+      phrasePolarity: config.phrasePolarity,
+      phraseSentenceType: config.phraseSentenceType,
+      phraseVoice: config.phraseVoice,
+      phraseCategories: config.phraseCategories,
+    },
     soutienMotsLibre: config.soutienMotsLibre,
     soutienMotsEntries: config.soutienMotsEntries,
     columns: config.columns,
@@ -711,7 +719,16 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       exerciseNo = Math.max(...scoredBlocks.map((block) => block.exerciseIndex)) + 1
     }
 
+    const soutienOrders = new Set<WorksheetBlock>()
+    if (page.domain === 'soutien-fr') {
+      pageBlocks(page).forEach((block, index) => {
+        const worksheetBlock = worksheet.blocks[index]
+        if (worksheetBlock?.items.length && parseSoutienType(block.exerciseType)?.kind === 'ordre' &&
+            hasSoutienOrderFilters(block)) soutienOrders.add(worksheetBlock)
+      })
+    }
     const hasFullPageContent = (block: WorksheetBlock) =>
+      soutienOrders.has(block) ||
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) ||
       block.problemHelp || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
       block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning) ||
@@ -765,9 +782,13 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           }
           return
         }
-        const capacity = isShortProblemType(block.exerciseType)
-          ? (logisticsLayout?.a5 ? 1 : 2)
-          : (block.problemHelp && block.exerciseType === 'problemes-donnees-utiles' ? 2 : 1)
+        const a5 = logisticsLayout?.a5 ?? page.worksheetPaper === 'a5'
+        const largeText = (logisticsLayout?.fontScale ?? 1) > 1.25
+        const capacity = soutienOrders.has(block)
+          ? (a5 ? (largeText ? 1 : 2) : (largeText ? 2 : 3))
+          : isShortProblemType(block.exerciseType)
+            ? (logisticsLayout?.a5 ? 1 : 2)
+            : (block.problemHelp && block.exerciseType === 'problemes-donnees-utiles' ? 2 : 1)
         for (let offset = 0; offset < block.items.length; offset += capacity) {
           const end = offset + capacity
           append([{

@@ -3362,6 +3362,10 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   width:100%;min-width:0;display:flex;flex-direction:column;gap:8px
 }
 .phrase-order-block{gap:12px}
+.a5-half.is-soutien-fr .phrase-order-block{gap:6px}
+.a5-half.is-soutien-fr .phrase-order-block>p{margin:0}
+.a5-half.is-soutien-fr .phrase-order-block .phrase-bubble-row{gap:6px 8px}
+.a5-half.is-soutien-fr .phrase-order-block .phrase-bubble{padding:4px 8px}
 .phrase-word-row,.phrase-bubble-row,.phrase-pastille-row{
   display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px
 }

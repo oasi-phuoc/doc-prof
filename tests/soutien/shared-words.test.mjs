@@ -4,11 +4,13 @@ import test from 'node:test'
 
 const require = createRequire(import.meta.url)
 const { load, root } = require('../../scripts/gattegno-loader.cjs')
-const { buildWorksheets } = load(root + '/src/math/generate.ts')
+const { buildPage, buildWorksheets } = load(root + '/src/math/generate.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 const { buildSoutienSeriesPages } = load(root + '/src/francais/soutien/series.ts')
 const { soutienBankById } = load(root + '/src/francais/soutien/banks.ts')
 const { wordHasLessonSound } = load(root + '/src/francais/soutien/phoneme.ts')
+const { countSoundInPhrase } = load(root + '/src/francais/soutien/gen-kind-helpers.ts')
+const { parseFicheRecipe } = load(root + '/src/fiches/recipe.ts')
 const { buildType10DetsFromWords, pluralizeFrNoun } = load(root + '/src/francais/soutien/det-plurals.ts')
 
 const lower = (word) => word.toLocaleLowerCase('fr-FR')
@@ -63,4 +65,55 @@ test('un nom ne figure qu’une fois par nombre, même avec plusieurs phrases de
   for (const { sentence } of rows) assert.equal([...sentence.matchAll(/(?<!\p{L})(?:portes?|hôtels?)(?!\p{L})/giu)].length, 1)
   assert.match(rows.find(({ word, number }) => word === 'hôtel' && number === 'singular').sentence, /l’hôtel/i)
   assert.equal(pluralizeFrNoun('pneu'), 'pneus')
+})
+
+test('l’exercice 13 combine les filtres, garde le son et recharge le même tirage', () => {
+  const page = { domain: 'soutien-fr', topic: 'soutien-voyelles', exerciseType: 'soutien-y-ordre',
+    difficulty: 'facile', count: 12, columns: 1, verbGroup: 'ir', phrasePolarity: 'negative',
+    phraseSentenceType: 'interrogative', phraseVoice: 'passive',
+    phraseCategories: { adverbe: false, adjectif: false, conjonction: false, preposition: false } }
+  const { items } = buildPage(page, 42)
+  assert.equal(items.length, 12)
+  assert.equal(new Set(items.map(({ answer }) => answer)).size, 12)
+  const bank = soutienBankById('y')
+  for (const item of items) {
+    assert.equal(item.layout, 'phrase-order')
+    assert.equal(item.phraseQuestion, true)
+    assert.match(item.answer, /\?$/)
+    assert(item.tokens.some(({ verbPart, text }) =>
+      verbPart === 'participle' && /^(?:choisi|fini|nourri|rempli)e?s?$/.test(text)))
+    assert(item.tokens.some(({ text }) => text === 'pas'))
+    assert(item.tokens.every(({ category, text }) => !['adjectif', 'conjonction', 'preposition'].includes(category) &&
+      (category !== 'adverbe' || ['ne', 'n’', 'pas'].includes(text))))
+    assert(countSoundInPhrase(item.answer, bank) > 0, item.answer)
+  }
+  const saved = parseFicheRecipe(JSON.parse(JSON.stringify({
+    version: 1, pages: [page], institutional: {}, seed: 42, evalMode: false,
+    pointsPerQuestion: 1, libreMode: false, libreSnapshot: null,
+  })))
+  assert.deepEqual(buildPage(saved.pages[0], saved.seed).items, items)
+  for (const [a5, capacity] of [[false, 3], [true, 2]]) {
+    const sheets = buildWorksheets([page], 42, 1, { a5 })
+    assert.deepEqual(sheets.flatMap((sheet) => sheet.items), items)
+    assert(sheets.every((sheet) => sheet.items.length === capacity))
+    assert.deepEqual(sheets.map((sheet) => sheet.blocks[0].itemOffset),
+      sheets.map((_, index) => index * capacity))
+  }
+})
+
+test('les réglages mixtes proposent les deux formes et les anciennes fiches gardent la banque de la lettre', () => {
+  const page = { domain: 'soutien-fr', topic: 'soutien-voyelles', exerciseType: 'soutien-a-ordre',
+    difficulty: 'facile', count: 9, columns: 1 }
+  const { items } = buildPage({ ...page, verbGroup: 'mixte', phrasePolarity: 'mixed',
+    phraseSentenceType: 'mixed', phraseVoice: 'mixed' }, 27)
+  assert.equal(items.length, 9)
+  for (const condition of [
+    (item) => item.phraseQuestion,
+    (item) => item.tokens.some(({ text }) => text === 'pas'),
+    (item) => item.tokens.some(({ verbPart }) => verbPart === 'participle'),
+  ]) {
+    assert(items.some(condition))
+    assert(items.some((item) => !condition(item)))
+  }
+  assert(buildPage(page, 27).items.every(({ tokens }) => tokens.every(({ verbPart }) => verbPart === undefined)))
 })

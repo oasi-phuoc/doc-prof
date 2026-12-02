@@ -63,6 +63,7 @@ import type {
 } from '@/math/types'
 import { resolveAlphaSelection } from '@/alphabetisation/themes'
 import { resolveSoutienSelection } from '@/francais/soutien/themes'
+import { parseSoutienType } from '@/francais/soutien/kinds'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import { supportsActivityDifficulty } from './activity-settings'
 import { ceArtFor } from '@/tcf/ce-art'
@@ -254,7 +255,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const selectedSchoolAudio = schoolAudios.find((audio) => audio.id === activeBlock.grammarCoAudioId) ?? schoolAudios[0]
   const grammarOrderBank=activeBlock.grammarLevel?grammarBankFor(activeBlock.exerciseType,activeBlock.grammarLevel):undefined
   const isGrammarOrder = isGrammaireDomain && activeBlock.grammarPresentation==='order' && (!grammarOrderBank||grammarOrderHasSentenceFilters(grammarOrderBank.units))
-  const showPhraseParameters = (isPhraseDomain && !isPhraseChart) || isGrammarOrder
+  const isSoutienOrder = isSoutienFr && parseSoutienType(activeBlock.exerciseType)?.kind === 'ordre'
+  const showVerbAndFormControls = (isPhraseDomain && !isPhraseChart) || isSoutienOrder
+  const showPhraseParameters = showVerbAndFormControls || isGrammarOrder
+  const selectedVerbGroup = activeBlock.verbGroup && activeBlock.verbGroup !== 'libre'
+    ? activeBlock.verbGroup : isSoutienOrder ? 'mixte' : 'er'
   const keepSyntax = isPhraseDomain && activeBlock.exerciseType.endsWith('-svc') && Boolean(activeBlock.libreItems?.length)
   const showGrammarCoLevel = grammarCoTheme && (activeBlock.exerciseType.endsWith('-co-theme') || hasGrammarCoTheme(grammarCoTheme.id))
   const grammarCoLevel = activeBlock.grammarCoLevel ?? (grammarCoTheme ? defaultGrammarCoLevel(grammarCoTheme.id) : 'A1')
@@ -422,38 +427,18 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   </div>
                 </div>
               ) : null}
-              {isPhraseDomain && !isPhraseChart ? (
+              {showVerbAndFormControls ? (
                 <div className="mode-toggle-block">
                   <b>{keepSyntax ? 'Verbes du prochain tirage' : 'Verbes'}</b>
                   <div className="mode-toggle is-4" role="group" aria-label="Groupe de verbes">
-                    <button
-                      type="button"
-                      className={(!activeBlock.verbGroup || activeBlock.verbGroup === 'er' || activeBlock.verbGroup === 'libre') ? 'active' : ''}
-                      onClick={() => setVerbGroup('er')}
-                    >
-                      1er
-                    </button>
-                    <button
-                      type="button"
-                      className={activeBlock.verbGroup === 'ir' ? 'active' : ''}
-                      onClick={() => setVerbGroup('ir')}
-                    >
-                      2e
-                    </button>
-                    <button
-                      type="button"
-                      className={activeBlock.verbGroup === 'autres' ? 'active' : ''}
-                      onClick={() => setVerbGroup('autres')}
-                    >
-                      3e
-                    </button>
-                    <button
-                      type="button"
-                      className={activeBlock.verbGroup === 'mixte' ? 'active' : ''}
-                      onClick={() => setVerbGroup('mixte')}
-                    >
-                      Mixte
-                    </button>
+                    {([['er', '1er'], ['ir', '2e'], ['autres', '3e'], ['mixte', 'Mixte']] as const).map(([group, label]) =>
+                      <button key={group} type="button" aria-pressed={selectedVerbGroup === group}
+                        className={selectedVerbGroup === group ? 'active' : ''}
+                        onClick={() => isSoutienOrder
+                          ? updatePage({ ...clearLibreContentFreeze(), verbGroup: group })
+                          : setVerbGroup(group)}
+                      >{label}</button>,
+                    )}
                   </div>
                 </div>
               ) : null}
@@ -476,7 +461,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   }}
                 />
               ) : null}
-              {isPhraseDomain && !isPhraseChart && <PhraseFormControls
+              {showVerbAndFormControls && <PhraseFormControls
                 sentenceType={activeBlock.phraseSentenceType ?? 'declarative'} voice={activeBlock.phraseVoice ?? 'active'}
                 onSentenceType={(phraseSentenceType) => updatePage(keepSyntax ? { phraseSentenceType } : {
                   ...clearLibreContentFreeze(), phraseSentenceType,

@@ -139,7 +139,7 @@ function typeColor(phrase: BuiltPhrase): MathItem {
   }
 }
 
-function typeOrder(rng: Rng, phrase: BuiltPhrase): MathItem {
+export function phraseOrderItem(rng: Rng, phrase: Pick<BuiltPhrase, 'tokens' | 'sentence'>): MathItem {
   const ordered = phrase.tokens.map(tokenForOrder)
   const scrambled = shuffle(rng, ordered)
   if (scrambled.length > 1 && scrambled.every((token, i) => token.text === ordered[i]!.text)) {
@@ -259,7 +259,7 @@ export function tryGeneratePhraseBatch(
     const question=phrase.question?{phraseQuestion:true,phraseQuestionForm:phrase.questionForm}:{}
     if (kind === 'svc') return {layout:'phrase-svc',tokens:phrase.tokens,phraseSyntaxRoles:phraseSyntaxRoles(phrase.tokens),answer:syntaxModel(phrase.tokens),responseAnswer:phrase.sentence,...question}
     if (kind === 'colorier') return {...typeColor(phrase),...question}
-    if (kind === 'ordre') return {...typeOrder(rng, phrase),...question}
+    if (kind === 'ordre') return {...phraseOrderItem(rng, phrase),...question}
     if (kind === 'construire') return {...typeBuild(phrase),...question}
     return { layout: 'phrase-write', writeLines: 1, answer: phrase.sentence, responseAnswer: phrase.sentence,...question }
   })
