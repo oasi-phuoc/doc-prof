@@ -379,6 +379,11 @@ import { fondementsV100 } from './banks/ancienne-banque-fondements-v100'
 import { marcheV100 } from './banks/ancienne-banque-marche-v100'
 import { casControleLotsV100, qualiteV100 } from './banks/ancienne-banque-qualite-v100'
 import { casCaroV100, casTeleviseurV100, serviceV100 } from './banks/ancienne-banque-service-v100'
+import { casRepasV101, casSilosV101 } from './banks/ancienne-banque-calculs-v101'
+import { marcheV101 } from './banks/ancienne-banque-marche-v101'
+import { casMeubleV101, casPainV101, productionV101 } from './banks/ancienne-banque-production-v101'
+import { etudeMarcheV101, venteV101 } from './banks/ancienne-banque-vente-v101'
+import { casIntentionsV101, casLettreV101, publicitesV101 } from './banks/ancienne-banque-visuels-v101'
 import { reviewLogistiquePrompts } from './banks/relecture-formulations'
 import { illustrateLogistiqueLists } from './banks/theory-list-illustrations'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
@@ -1225,6 +1230,12 @@ const ancienneBanqueV100Publication: LogistiquePublication = {
     ...communicationV100, ...marcheV100, casCaroV100, casTeleviseurV100, casControleLotsV100, casChaisesV100, casVasesV100],
 }
 
+const ancienneBanqueV101Publication: LogistiquePublication = {
+  revision: 'logistique-ancienne-banque-v101',
+  units: [...ancienneBanqueV100Publication.units, ...marcheV101, ...venteV101, ...etudeMarcheV101, ...publicitesV101,
+    ...productionV101, casLettreV101, casIntentionsV101, casMeubleV101, casPainV101, casRepasV101, casSilosV101],
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1404,6 +1415,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   ancienneBanqueV098Publication,
   ancienneBanqueV099Publication,
   ancienneBanqueV100Publication,
+  ancienneBanqueV101Publication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

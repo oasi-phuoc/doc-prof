@@ -37,13 +37,38 @@ export function formatsEvalues(revision: `v${number}`) {
   }
 
   function activite(ref: number, module: string, slug: string, titre: string, normal: string, falc: string,
-    headers: [string, string], rows: [string, string][], questions: LogistiqueDocumentQuestion[]): Extract<LogistiqueUnit, { kind: 'situation' }> {
+    headers: [string, string], rows: [string, string][], questions: LogistiqueDocumentQuestion[],
+    diplomes: LogistiqueUnit['approvedFor'] = deuxDiplomes): Extract<LogistiqueUnit, { kind: 'situation' }> {
     return {
       id: `log-${module}-cas-${slug}-pdf-${ref}-${revision}`, module, revision: `ancienne-banque-${revision}`,
-      kind: 'situation', approvedFor: deuxDiplomes, prompt: normal, wording: { normal, falc }, answer: '',
+      kind: 'situation', approvedFor: diplomes, prompt: normal, wording: { normal, falc }, answer: '',
       table: { presentation: 'cas-mixte', title: titre, supportOnce: true, headers, rows, questions },
     }
   }
 
-  return { formats, notions, activite }
+  function classer(ref: number, module: string, normal: string, falc: string, rows: [string, string][],
+    bloom: Bloom = 'appliquer', diplomes: LogistiqueUnit['approvedFor'] = deuxDiplomes) {
+    const exemples = rows.map(([question], index) => `${index + 1}. ${question}`).join('\n')
+    return notions(module, diplomes).lister(ref, `${normal}\n${exemples}`, `${falc}\n${exemples}`, rows.map(([, type]) => type),
+      { bloom, ordered: true, note: '0,5 point par type exact à la bonne place' })
+  }
+
+  function juger(ref: number, module: string, normal: string, falc: string, rows: [string, boolean][],
+    diplomes: LogistiqueUnit['approvedFor'] = deuxDiplomes) {
+    const options = rows.map(([statement]) => statement)
+    const bonnesReponses = rows.filter(([, correct]) => correct).map(([statement]) => statement)
+    return questionEvaluee(formats.question(ref, module, normal, falc, bonnesReponses.join('\n'), {
+      options, choice: { kind: 'multiple', correct: bonnesReponses },
+    }, diplomes), 'comprendre',
+      [rows.length / 2, 'les propositions correctement traitées, 0,5 point chacune'])
+  }
+
+  function definirPlusieurs(ref: number, module: string, normal: string, falc: string, answers: string[],
+    diplomes: LogistiqueUnit['approvedFor'] = deuxDiplomes) {
+    return questionEvaluee(formats.question(ref, module, normal, falc, answers.join('\n'), {
+      numberedAnswers: answers, numberedLinesPerAnswer: 2, orderedAnswers: true,
+    }, diplomes), 'comprendre', [answers.length, '1 point par définition exacte dans l’ordre demandé'])
+  }
+
+  return { formats, notions, activite, classer, juger, definirPlusieurs }
 }

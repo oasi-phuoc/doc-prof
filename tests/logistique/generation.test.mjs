@@ -1209,7 +1209,8 @@ test('les cas mixtes réunissent les trois réponses et dérivent le barème des
     assert(!validLogistiqueExerciseTable({ ...unit.table, questions: questions.with(0, { ...questions[0], answer: 'Autre choix' }) }))
     assert(!validLogistiqueExerciseTable({ ...unit.table, questions: questions.with(1, { ...questions[1], calculation: '' }) }))
     for (const diploma of unit.approvedFor) {
-      const page = { ...config(diploma, unit.module, 'situation'), logistiquePresentation: 'cas-mixte' }
+      const page = { ...config(diploma, unit.module, 'situation'), logistiquePresentation: 'cas-mixte',
+        logistiqueBankRevision: 'logistique-cas-mixtes-v016' }
       const worksheet = buildPage(page, 40)
       const [item] = worksheet.items
       assert.equal(item.points, 6)
@@ -1552,8 +1553,9 @@ test('le choix Normal ou FALC garde le tirage, les deux moitiés et les changeme
   assert.strictEqual(applyLogistiqueWording(right, 'normal'), right)
   assert(!validLogistiquePages([{ ...frozen, logistiqueWordingMode: 'simplifie' }]))
 
-  const casePage = { ...config('CFC', '308', 'situation'), logistiquePresentation: 'cas-mixte' }
-  const [mixed] = generateLogistique(casePage, 17).items
+  const casePage = { ...config('CFC', '308', 'situation'), logistiquePresentation: 'cas-mixte', count: 2 }
+  const mixed = generateLogistique(casePage, 17).items.find(({ logistiqueSource }) => logistiqueSource.id === 'log-308-cas-masse-v016')
+  assert(mixed)
   const simplified = applyLogistiqueWording(mixed, 'falc')
   assert.notEqual(simplified.prompt, mixed.prompt)
   assert.deepEqual(simplified.logistiqueTable.questions.map(({ prompt, wording, ...question }) => question),
@@ -2474,4 +2476,32 @@ test('le lot v100 conserve les cinq activités, les plans de contrôle et les r�
   assert.equal(find(2050).assessment.points, 3)
   assert.match(cases[1].table.questions[3].answer, /25\.03\.2020, commande 2366/)
   assert.match(cases[4].table.questions[2].answer, /Douze vases.*sept ensembles/)
+})
+
+test('le lot v101 classe les activités par diplôme et corrige les calculs du marché et de la production', () => {
+  const units = validateHistoricalLot('v100', 'v101', 170, (code) => /^50[1-6]$/.test(code) ? ['CFC'] : ['AFP', 'CFC'])
+  const cases = units.filter(({ kind }) => kind === 'situation')
+  assert.deepEqual(cases.map(({ table }) => table.questions.length), [4, 5, 6, 13, 11, 9])
+  assert.deepEqual(cases.map(({ table }) => table.questions.reduce((total, { points }) => total + points, 0)), [6, 3.5, 9.5, 22, 20.5, 16.5])
+  assert(units.every((unit) => unit.kind === 'situation'
+    ? unit.table.questions.every(({ assessment }) => assessment?.criteria.length) : unit.assessment?.points))
+  const find = (ref) => units.find(({ id }) => id.includes(`pdf-${ref}-`))
+  assert.match(find(2128).answer, /^20 % des ventes/)
+  assert.match(find(2226).answer, /^13,75 % du potentiel/)
+  assert.match(find(2246).answer, /^2,51 % du potentiel/)
+  assert.match(find(2250).answer, /^31,33 % du potentiel/)
+  assert.equal(find(2373).table.questions[7].answer, '191,25 m de tapis.')
+  assert.equal(find(2373).table.questions[11].answer, '176,00 m de tapis.')
+  assert.match(find(2380).table.questions[5].answer, /CHF 11,90\.$/)
+  assert.match(find(2380).table.questions[10].answer, /CHF 11,46\.$/)
+  assert.match(find(2385).table.questions[5].calculation, /703,72 m³/)
+  assert.equal(find(2385).table.questions[6].answer, 'Silo rempli à 77,93 %.')
+  assert.equal(find(2385).table.questions[8].answer, '36,56 jours théoriques, soit 36 jours complets.')
+  const photos = units.flatMap((unit) => [
+    ...(unit.photoTask ? [unit.photoTask.image.src] : []),
+    ...(unit.table?.questions ?? []).flatMap(({ figure }) => figure ? [figure.src] : []),
+  ])
+  assert.equal(photos.length, 11)
+  assert.equal(new Set(photos).size, 11)
+  assert(photos.every((src) => src.endsWith('-photo-v101.webp') && existsSync(root + '/public' + src)))
 })
