@@ -1,0 +1,310 @@
+{
+  "lot": "alimentation",
+  "date": "2026-12-02",
+  "referencesDeStyle": [
+    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "ss-po-alimentation-01",
+      "niveau": "A1",
+      "titre": "Composer son petit-déjeuner",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-01-01.webp",
+          "alt": "Deux bols sont posés sur une table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b1d8b30af9c166365fca31f9bd6114d32f8586ace64d0968350d94b461e0fbc3"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-01-02.webp",
+          "alt": "Une personne verse du lait.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b8ebfc04f6cfc67b18b2d661adadd18c241c873690dcc79f27a20fca5a5c476a"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-01-03.webp",
+          "alt": "Elle coupe un fruit.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "412caf6bc5ee443aaf58e78094989c9147464d97aefdc40031411aed551076ca"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-01-04.webp",
+          "alt": "Elle montre son plateau à son binôme.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6fdb685be6ca7fd52b0717a4734ce47231e50462d075b2370801e66ec71e11e4"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-alimentation-02",
+      "niveau": "A1",
+      "titre": "Commander à la cantine",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-02-01.webp",
+          "alt": "Une élève prend un plateau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6e9b00defe6d4abb2f6c1fad05951a7c93832278c8cc8e43d2ee92f98fe459d5"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-02-02.webp",
+          "alt": "Elle regarde deux plats au comptoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cf18cbe1521b6fda247e095a3b0291969f68ebde654cbe786aee1663ab664df8"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-02-03.webp",
+          "alt": "Elle montre son choix à l’employé.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0c0c5d56c0ecf6150c92504591aaa1aabde1fc0e6308efec0413285b48a56edc"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-02-04.webp",
+          "alt": "Elle reçoit l’assiette.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a01f6d3efe8f2f2678e61777189eb86150328be04b68e20a420d44c077a5b03f"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-alimentation-03",
+      "niveau": "A1",
+      "titre": "Décrire son goûter",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-03-01.webp",
+          "alt": "Un adulte ouvre sa boîte à goûter.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7e83c4a0f51bba535bdfda74c27d383a0510f64301ac5f7fb3361f38a7eaa8e4"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-03-02.webp",
+          "alt": "Il sort un fruit et du pain.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "97502ca4e13c217c82f6efa2969ecc304e097df34aa1528f706c6ebbc78f27e5"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-03-03.webp",
+          "alt": "Un collègue lui montre sa gourde.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "445a707e5a6f96d111cf7665c91f77a6591743ffe898be269d18fec47b7da600"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-03-04.webp",
+          "alt": "Ils s’assoient.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "123c68514516d8a7d2c785c954a7ef6b838d5e31ef88bedf264ce4fc373f3991"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-alimentation-04",
+      "niveau": "A1",
+      "titre": "Choisir des fruits au marché",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-04-01.webp",
+          "alt": "Deux personnes s’approchent d’un étal.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f71430504cc7f339b434b3f9794b3f0e6e524db614bb9cbffd336bc69f283d05"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-04-02.webp",
+          "alt": "L’une montre les pommes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7d7578540936e3cfefe517913b82ae45c5c89cc741d18293ebe5ec554fb2e1d5"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-04-03.webp",
+          "alt": "Le vendeur les place dans un sachet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4d513eae9e219a6c808922f362c15c2d6277ac1784ed35cca1d25a11cd4e7c93"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-04-04.webp",
+          "alt": "Elle reçoit le sachet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6eaec84d145cfe604e27870270ca9ff6f8dd982894beb5017a73a4b0ceb6deb2"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-alimentation-05",
+      "niveau": "A1",
+      "titre": "Apporter une boisson au repas",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-05-01.webp",
+          "alt": "Une personne dresse deux couverts.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7354cea5dbd50e434e212bf6d162a9f6647c8408cbbf5b2f12556a325e6800cc"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-05-02.webp",
+          "alt": "Elle ouvre le réfrigérateur.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4adf84f0a567025326d95016c538a1f7d639bf6f31448493cbca44c4a8620425"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-05-03.webp",
+          "alt": "Elle prend une bouteille d’eau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "93324f0a53029bcced2d541d22588fc9901d2089746117a962d5d74e640c16ca"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-alimentation-05-04.webp",
+          "alt": "Elle la propose à son ami.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "43ec18d8b3007d155245ac8750e5a75f19d20e5d65a66aa6e25012edd8747b05"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-alimentation-06",
+      "niveau": "A2",
+      "titre": "Comparer deux petits-déjeuners",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-alimentation-06.webp",
+          "alt": "Deux adultes regardent leurs plateaux différents à une table de cuisine.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b71152562a902ac82cd22fb46f2edda38d212dfe90720fc0e585af2fe8c51439"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-alimentation-07",
+      "niveau": "A2",
+      "titre": "Expliquer pourquoi on préfère un menu",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-alimentation-07.webp",
+          "alt": "Deux personnes se tiennent devant deux plats de cantine clairement différents.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f3cd576efd7609ddcce37aa1513bb92f1c2d36b282ae424c57049766b2bebd5d"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-alimentation-08",
+      "niveau": "A2",
+      "titre": "Organiser un repas pour deux",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-alimentation-08.webp",
+          "alt": "Dans une cuisine, deux personnes consultent des provisions puis un carnet posé sur le plan de travail.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "da92edaa1ddd1c2baba916ca82b02a0d1f0ff187c48163bbc969e2a3eaa7b47c"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-alimentation-09",
+      "niveau": "A2",
+      "titre": "Comprendre une demande à propos d’un ingrédient",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-alimentation-09.webp",
+          "alt": "Un usager demande une précision. L’agent montre la carte des ingrédients à côté d’un plat.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "05a7ae5d074998b8150fc366c32ff34e76b345ae62d6f58b0d5aa06600a33897"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-alimentation-10",
+      "niveau": "A2",
+      "titre": "Expliquer une habitude selon l’emploi du temps",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-alimentation-10.webp",
+          "alt": "Deux collègues déjeunent avec une boîte-repas et un carnet d’horaires fictifs.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dffd28efbd5bbef76310e29d761ee136c4a497a714c5ddd6f840623219ecce90"
+        }
+      ]
+    }
+  ]
+}

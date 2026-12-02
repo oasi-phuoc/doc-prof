@@ -207,6 +207,21 @@ L’ophtalmologue est le médecin qui examine les yeux. L’opticien aide à cho
 | `ss-po-alimentation-09` · A2 | Comprendre une demande à propos d’un ingrédient | Un usager demande une précision. L’agent montre la carte des ingrédients à côté d’un plat | Demandez si le plat contient l’ingrédient du rôle et reformulez la réponse. | — |
 | `ss-po-alimentation-10` · A2 | Expliquer une habitude selon l’emploi du temps | Deux collègues déjeunent avec une boîte-repas et un carnet d’horaires fictifs | Expliquez ce que vous mangez et à quelle heure quand votre emploi du temps change. | — |
 
+**Images prêtes.** Dix sujets, 25 images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-alimentation-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Composer son petit-déjeuner · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-alimentation-01-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-alimentation-01-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-alimentation-01-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-alimentation-01-04.webp) |
+| Commander à la cantine · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-alimentation-02-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-alimentation-02-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-alimentation-02-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-alimentation-02-04.webp) |
+| Décrire son goûter · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-alimentation-03-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-alimentation-03-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-alimentation-03-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-alimentation-03-04.webp) |
+| Choisir des fruits au marché · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-alimentation-04-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-alimentation-04-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-alimentation-04-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-alimentation-04-04.webp) |
+| Apporter une boisson au repas · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-alimentation-05-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-alimentation-05-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-alimentation-05-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-alimentation-05-04.webp) |
+| Comparer deux petits-déjeuners · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-alimentation-06.webp) |
+| Expliquer pourquoi on préfère un menu · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-alimentation-07.webp) |
+| Organiser un repas pour deux · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-alimentation-08.webp) |
+| Comprendre une demande à propos d’un ingrédient · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-alimentation-09.webp) |
+| Expliquer une habitude selon l’emploi du temps · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-alimentation-10.webp) |
+
 <a id="sante-mentale"></a>
 
 ## Santé mentale
