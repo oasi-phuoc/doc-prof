@@ -29,7 +29,10 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
     const { presentation: photoPresentation, image, lines } = unit.photoTask
     return [{ logistiqueSource, layout: 'text', prompt: unit.prompt, answer: unit.answer,
       logistiquePhotoPresentation: photoPresentation, logistiqueImage: image,
-      logistiqueResponseLines: { kind: 'simple', count: lines } }]
+      logistiqueResponseLines: unit.numberedAnswers
+        ? { kind: 'numbered', answers: [...unit.numberedAnswers], ordered: unit.orderedAnswers,
+          ...(unit.shortAnswers && { columns: 2 }) }
+        : { kind: 'simple', count: lines } }]
   }
   switch (unit.kind) {
     case 'objectifs-apercu':

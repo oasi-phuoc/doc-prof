@@ -2327,3 +2327,36 @@ test('les trois cas v096 gardent leurs consignes et leurs barèmes avec les lign
     ...railwayItem.logistiqueTable, questions: railwayItem.logistiqueTable.questions.with(18, unanswered),
   } }))
 })
+
+test('le lot postal v097 publie les corrigés d’adressage et numérote les repères illustrés', () => {
+  const units = validateHistoricalLot('v096', 'v097', 18)
+  assert(units.every(({ module, assessment }) => module === '605' && assessment?.points && assessment?.criteria))
+  const find = (reference) => units.find(({ id }) => id.includes(`pdf-${reference}-`))
+  for (const reference of [1173, 1175]) {
+    const { figure } = find(reference).table.questions.at(-1)
+    assert.notEqual(figure.src, figure.correctionSrc)
+    assert(existsSync(root + '/public' + figure.correctionSrc))
+  }
+  for (const diploma of ['AFP', 'CFC']) {
+    const page = config(diploma, '605', 'verification')
+    const type = catalog.logistiqueType(page.exerciseType)
+    const revision = 'logistique-ancienne-banque-v097'
+    const images = logistiqueQuestionItems(type, ['605'], revision, 'identifier-photo')
+    for (const [reference, count, columns] of [[1180, 5, 2], [1182, 6, 2], [1186, 4, 1]]) {
+      const item = images.find(({ logistiqueSource }) => logistiqueSource.id === find(reference).id)
+      assert.equal(item.logistiqueResponseLines.answers.length, count)
+      assert.equal(item.logistiqueResponseLines.ordered, true)
+      assert.equal(item.logistiqueResponseLines.columns ?? 1, columns)
+      assert.equal(item.points, count / 2)
+      const updated = { ...item, logistiqueResponseLines: { ...item.logistiqueResponseLines, linesPerAnswer: 2 } }
+      const [saved] = freezeLogistiquePages([{ ...page, logistiquePresentation: 'identifier-photo', libreItems: [updated] }])
+      assert(validLogistiquePages([saved]))
+      const [regenerated] = buildPage(saved, 42).items
+      assert.deepEqual(regenerated.logistiqueResponseLines, updated.logistiqueResponseLines)
+      assert.deepEqual(regenerated.logistiqueImage, item.logistiqueImage)
+    }
+  }
+  assert.equal(find(1177).numberedAnswers.length, 6)
+  assert.equal(find(1188).answer, 'Nora Dumas\nCase postale\n1951 Sion')
+  assert.match(find(1204).answer, /adresse de Verbier se trouve dans une zone desservie/)
+})
