@@ -3,7 +3,7 @@ import QRCode from 'qrcode'
 import { soutienAudioAbsoluteUrl } from '@/francais/soutien/audio'
 
 /** Vectoriel et disponible dès le premier rendu, y compris dans la fiche imprimable. */
-export function AudioQr({ src, label, placeholder }: { src?: string; label: string; placeholder: string }) {
+export function AudioQr({ src, label, placeholder, className }: { src?: string; label: string; placeholder: string; className?: string }) {
   const qr = useMemo(() => {
     if (!src) return null
     try {
@@ -22,7 +22,7 @@ export function AudioQr({ src, label, placeholder }: { src?: string; label: stri
   }, [src])
   if (!qr) return <span className={placeholder} aria-hidden />
   // Quatre modules blancs autour du code pour la lecture après impression.
-  return <svg className="print-audio-qr" viewBox={`-4 -4 ${qr.size + 8} ${qr.size + 8}`}
+  return <svg className={className ? `print-audio-qr ${className}` : 'print-audio-qr'} viewBox={`-4 -4 ${qr.size + 8} ${qr.size + 8}`}
     role="img" aria-label={label} data-audio-url={qr.url} shapeRendering="crispEdges">
     <rect x={-4} y={-4} width={qr.size + 8} height={qr.size + 8} fill="#fff" />
     <path d={qr.path} fill="#000" />

@@ -6230,7 +6230,7 @@ textarea.pill-input,
 :is(.worksheet-sheet,.a5-half):is(.is-soutien-fr,.is-alphabetisation) .vocab-card-qr{
   width:12mm;height:12mm
 }
-.print-audio-qr{display:block;width:100%;height:100%}
+:where(.print-audio-qr){display:block;width:100%;height:100%}
 .worksheet-sheet.is-soutien-fr .exercise-heading p,
 .worksheet-sheet.is-soutien-fr .column-prompt,
 .worksheet-sheet.is-soutien-fr .item-content,

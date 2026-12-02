@@ -1,11 +1,16 @@
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
 
 const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:5173'
 const pdfDirectory = process.env.PDF_DIR
 const words = ['sous-sol', 'logement', 'veuf', 'veuve']
+const require = createRequire(import.meta.url)
+const { load, root } = require('../../scripts/gattegno-loader.cjs')
+const { buildSoutienSeriesPages } = load(root + '/src/francais/soutien/series.ts')
+const { buildAlphaLetterSeriesPages } = load(root + '/src/alphabetisation/series.ts')
 const fixtures = [
   { domain: 'soutien-fr', topic: 'soutien-voyelles', prefix: 'soutien-y' },
   { domain: 'alphabetisation', topic: 'alpha-voyelles', prefix: 'alpha-y' },
@@ -62,6 +67,45 @@ try {
       await page.close()
       console.log(`${domain} · ${sheetFormat} · ${qrs.length} QR imprimables`)
     }
+  }
+
+  for (const [domain, pages, expected] of [
+    ['soutien-fr', buildSoutienSeriesPages('a', 'soutien-voyelles'), 212],
+    ['alphabetisation', buildAlphaLetterSeriesPages('a', 'alpha-voyelles'), 276],
+  ]) {
+    const page = await context.newPage()
+    await page.addInitScript((pages) => {
+      localStorage.setItem('clairfle-fiche-sync', 'qr-serie-impression-test')
+      window.print = () => { window.printedWorksheet = document.querySelector('.print-only-sheets').cloneNode(true) }
+      history.replaceState({ ...history.state, clairfleFiche: {
+        id: 'serie-qr', name: 'Série complète avec audios', recipe: {
+          version: 1, seed: 42, institutional: {}, evalMode: false, pointsPerQuestion: 1, libreMode: false,
+          libreSnapshot: null, printCorrections: true, sheetFormat: 'a5-double-landscape', pages,
+        },
+      } }, '')
+    }, pages)
+    await page.goto('/generateur')
+    await page.getByRole('button', { name: 'Imprimer la fiche et le corrigé', exact: true }).click()
+    await page.waitForFunction(() => Boolean(window.printedWorksheet))
+    await page.evaluate(() => document.querySelector('.print-only-sheets').replaceWith(window.printedWorksheet))
+    await page.emulateMedia({ media: 'print' })
+    const result = await page.locator('.print-only-sheets').evaluate(async (sheet) => {
+      await document.fonts.ready
+      const codes = [...sheet.querySelectorAll('.print-audio-qr')]
+      const clipped = codes.filter((code) => {
+        const box = code.getBoundingClientRect()
+        const half = code.closest('.a5-half')
+        const printable = half.querySelector('.sheet-body').getBoundingClientRect()
+        return box.width < 30 || box.height < 30 || box.bottom > printable.bottom ||
+          box.left < printable.left || box.right > printable.right
+      })
+      return { count: codes.length, clipped: clipped.map((code) => code.dataset.audioUrl) }
+    })
+    assert.equal(result.count, expected, domain)
+    assert.deepEqual(result.clipped, [], domain)
+    if (pdfDirectory) await page.pdf({ preferCSSPageSize: true, path: join(pdfDirectory, `${domain}-serie-double-a5.pdf`) })
+    await page.close()
+    console.log(`${domain} · série double A5 · ${result.count} QR dans la zone imprimable`)
   }
 } finally {
   await browser.close()

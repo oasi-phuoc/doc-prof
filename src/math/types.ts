@@ -587,6 +587,8 @@ export type MathItem = {
   optionImages?: string[]
   /** Chemins audio (QR) alignés sur `options` — Soutien FR type 6. */
   optionAudioSrcs?: string[]
+  /** Numérotation des lignes audio après une coupure de page à l’impression. */
+  audioRowOffset?: number
   /** true si un QCM images est possible pour cette question. */
   imagesAvailable?: boolean
   /** Grille vide à remplir (poser soi-même les nombres). */

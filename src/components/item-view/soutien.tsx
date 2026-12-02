@@ -453,11 +453,12 @@ export function SyllableSoundBlock({ item, mode }: { item: MathItem; mode: Previ
       >
         {rows.map((row, index) => {
           if (qrOnly ? !row.audioSrc : !row.imageSrc) return null
+          const number = (item.audioRowOffset ?? 0) + index + 1
           return (
           <div className="syllable-sound-card" key={`ss-${index}-${row.word}`}>
             <div className="syllable-sound-image">
               {qrOnly ? (
-                <AudioQr src={row.audioSrc} label={`Audio ${index + 1}`} placeholder="vocab-card-empty" />
+                <AudioQr src={row.audioSrc} label={`Audio ${number}`} placeholder="vocab-card-empty" />
               ) : row.imageSrc ? (
                 <WorksheetImage src={row.imageSrc} alt="" />
               ) : (
@@ -465,7 +466,7 @@ export function SyllableSoundBlock({ item, mode }: { item: MathItem; mode: Previ
               )}
             </div>
             <div className="syllable-sound-foot">
-              <span className="syllable-sound-num">{index + 1}.</span>
+              <span className="syllable-sound-num">{number}.</span>
               <table className="syllable-mini-table" aria-label={`${row.parts.length} syllabes`}>
                 <tbody>
                   <tr>
@@ -533,6 +534,7 @@ export function ListenCheckBlock({ item, mode }: { item: MathItem; mode: Preview
       >
         {words.map((word, index) => {
           const hit = positives.has(word.toLowerCase())
+          const number = (item.audioRowOffset ?? 0) + index + 1
           if (withImages) {
             return (
               <div
@@ -548,7 +550,7 @@ export function ListenCheckBlock({ item, mode }: { item: MathItem; mode: Preview
                 </div>
                 <div className="listen-check-image-foot">
                   <div className="listen-check-image-controls">
-                    <span className="listen-check-num">{index + 1}.</span>
+                    <span className="listen-check-num">{number}.</span>
                     <span
                       className={`listen-check-box${show && hit ? ' checked' : ''}`}
                       aria-hidden
@@ -574,10 +576,10 @@ export function ListenCheckBlock({ item, mode }: { item: MathItem; mode: Preview
             >
               {withAudio ? (
                 <span className="listen-check-qr">
-                  <AudioQr src={audios[index]} label={`Audio ${index + 1}`} placeholder="listen-check-qr-ph" />
+                  <AudioQr src={audios[index]} label={`Audio ${number}`} placeholder="listen-check-qr-ph" />
                 </span>
               ) : null}
-              <span className="listen-check-num">{index + 1}.</span>
+              <span className="listen-check-num">{number}.</span>
               <span
                 className={`listen-check-box${show && hit ? ' checked' : ''}`}
                 aria-hidden

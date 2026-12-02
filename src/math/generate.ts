@@ -29,6 +29,7 @@ import { generateDroites } from './coord-droites'
 import { tryGenerateReperage } from './coord-reperage'
 import { generateTransformations, isTransformationExercise } from './coord-transformations'
 import { tryGenerateSoutienBatch } from '@/francais/soutien/generate'
+import { paginateSoutienAudioA5 } from '@/francais/soutien/audio-pagination'
 import { parseSoutienType } from '@/francais/soutien/kinds'
 import { hasSoutienOrderFilters } from '@/francais/soutien/order-options'
 import { parseAlphaType } from '@/alphabetisation/kinds'
@@ -873,6 +874,11 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
         pushSheet(cur, kind === 'loto-call' ? 'Lot animateur' : '')
         i += 1
       }
+      return
+    }
+    const soutienAudioPages = paginateSoutienAudioA5(worksheet, logisticsLayout?.fontScale)
+    if (soutienAudioPages) {
+      out.push(...soutienAudioPages.map((sheet) => ({ ...sheet, configIndex: index })))
       return
     }
     const phraseImagePages=splitPhraseImagePages(worksheet,{firstPageHasHeader:out.length===0})

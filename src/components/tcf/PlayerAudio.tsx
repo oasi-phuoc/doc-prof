@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import QRCode from 'qrcode'
-import { soutienAudioAbsoluteUrl } from '@/francais/soutien/audio'
+import { AudioQr } from '@/components/item-view/AudioQr'
 import { tcfAudioSequence, tcfAudioSrc } from '@/tcf/media'
 
 /**
@@ -11,33 +10,12 @@ import { tcfAudioSequence, tcfAudioSrc } from '@/tcf/media'
 export function PlayerAudio({ src, label }: { src: string; label?: string }) {
   const sequence = tcfAudioSequence(src)
   const path = sequence ? '' : tcfAudioSrc(src)
-  const [qr, setQr] = useState('')
   const seqKey = sequence?.join('|') ?? ''
   const [step, setStep] = useState({ key: seqKey, part: 0 })
   const part = step.key === seqKey ? step.part : 0
   const setPart = (next: number) => setStep({ key: seqKey, part: next })
   const playNext = useRef(false)
   const audioRef = useRef<HTMLAudioElement>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    if (!path) return
-    QRCode.toDataURL(soutienAudioAbsoluteUrl(path), {
-      margin: 4,
-      width: 256,
-      errorCorrectionLevel: 'M',
-      color: { dark: '#111111', light: '#ffffff' },
-    })
-      .then((url) => {
-        if (!cancelled) setQr(url)
-      })
-      .catch(() => {
-        if (!cancelled) setQr('')
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [path])
 
   useEffect(() => {
     if (playNext.current) {
@@ -58,11 +36,7 @@ export function PlayerAudio({ src, label }: { src: string; label?: string }) {
 
   return (
     <div className="tcf-audio">
-      {qr && path ? (
-        <img className="tcf-audio-qr" src={qr} alt={`QR code ${label ?? 'audio'}`} />
-      ) : (
-        <span className="tcf-audio-qr is-empty" aria-hidden />
-      )}
+      <AudioQr src={path} className="tcf-audio-qr" placeholder="tcf-audio-qr is-empty" label={`QR code ${label ?? 'audio'}`} />
       <div className="tcf-audio-side">
         {label ? <b className="tcf-audio-label">{label}</b> : null}
         {current ? (
