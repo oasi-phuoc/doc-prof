@@ -9399,7 +9399,7 @@
     "scene": "Échanger son logement pendant les vacances",
     "support": {
       "titre": "Échanger son logement pendant les vacances",
-      "texte": "Le troc de logements existe depuis les années 1950. Il a pris de l’ampleur dans les années 2000. Pour leurs vacances, de plus en plus de Français proposent leur maison ou leur appartement sur des sites spécialisés. Ces sites donnent accès à des annonces dans plus de 130 pays. L’abonnement coûte souvent entre 100 et 160 € par an.\n\nLe système de points permet de recevoir une famille chez soi et de réserver plus tard le logement d’un autre membre. Romain et Lou, qui ont expérimenté le système avec leurs enfants, ont séjourné en Bretagne, à Marseille et en Italie. Ils ont apprécié les économies et les liens noués avec les personnes rencontrées.",
+      "texte": "Le troc de logements existe depuis les années 1950. Il a pris de l’ampleur dans les années 2000. Pour leurs vacances, de plus en plus de Français proposent leur maison ou leur appartement sur des sites spécialisés. Ces sites donnent accès à des annonces dans plus de 130 pays. L’abonnement coûte souvent entre 100 et 160 € par an.\n\nLe système de points permet de recevoir une famille chez soi et de réserver plus tard le logement d’un autre membre. Romain et Lou, qui ont expérimenté le système avec leurs enfants, ont séjourné en Bretagne, à Marseille et en Italie. Ils ont apprécié les économies et les liens noués avec les personnes rencontrées.\n\nLes annonces concernent aussi bien le centre des villes que des lieux en pleine nature. D’après l’article, les voyageurs découvrent les habitudes locales parce qu’ils vivent quelques jours comme des habitants. Il arrive que les familles restent en contact après leur séjour.",
       "image": null
     },
     "questions": [
@@ -9506,6 +9506,83 @@
             "reponse_modele": "Les économies et les rencontres."
           }
         }
+      },
+      {
+        "enonce": "Dans quels endroits peut-on chercher un logement ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "En ville ou en pleine nature.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Dans les capitales seulement."
+          },
+          {
+            "id": "3",
+            "texte": "Uniquement dans des villages éloignés."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "En ville ou en pleine nature."
+          }
+        }
+      },
+      {
+        "enonce": "Quand quelqu’un accueille une famille, la plateforme lui verse un loyer.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Les échanges passent par un système de points."
+          }
+        }
+      },
+      {
+        "enonce": "Que se passe-t-il parfois après le séjour ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Les personnes rencontrées restent en contact.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Les membres doivent rendre leur abonnement."
+          },
+          {
+            "id": "3",
+            "texte": "Les participants sont obligés d’échanger définitivement leurs logements."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Les personnes rencontrées restent en contact."
+          }
+        }
       }
     ],
     "tags": [
@@ -9523,7 +9600,7 @@
     "scene": "BeReal et les photos du quotidien",
     "support": {
       "titre": "BeReal et les photos du quotidien",
-      "texte": "BeReal est une application lancée en France en 2020. Le réseau a surtout trouvé son public aux États-Unis. Son idée de départ était de partager des images du quotidien sans filtre ni préparation. Chaque jour, une alerte arrive à une heure différente. Il reste alors deux minutes pour photographier ce qu’on fait ou l’endroit où l’on se trouve.\n\nUne publication reste possible après ce délai. Les contacts voient alors que l’image a été publiée en retard. L’application décrite dans l’article donne la priorité aux photos. Les amis peuvent les commenter avec une réaction qui associe un émoji et une photo.",
+      "texte": "BeReal est une application lancée en France en 2020. Le réseau a surtout trouvé son public aux États-Unis. Son idée de départ était de partager des images du quotidien sans filtre ni préparation. Chaque jour, une alerte arrive à une heure différente. Il reste alors deux minutes pour photographier ce qu’on fait ou l’endroit où l’on se trouve.\n\nUne publication reste possible après ce délai. Les contacts voient alors que l’image a été publiée en retard. L’application décrite dans l’article donne la priorité aux photos. Les amis peuvent les commenter avec une réaction qui associe un émoji et une photo.\n\nDans la version décrite, seules les photos peuvent être publiées. La visibilité des publications est limitée à la liste d’amis. Selon l’article, ce fonctionnement protège une partie de la vie privée des utilisateurs.",
       "image": null
     },
     "questions": [
@@ -9630,6 +9707,83 @@
             "reponse_modele": "Avec un émoji et une photo."
           }
         }
+      },
+      {
+        "enonce": "Dans quel pays l’application a-t-elle surtout connu le succès au moment de l’article ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Aux États-Unis.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "En France."
+          },
+          {
+            "id": "3",
+            "texte": "Dans les deux pays avec la même popularité."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Aux États-Unis."
+          }
+        }
+      },
+      {
+        "enonce": "La version présentée permet de publier un message écrit à la place d’une photo.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Dans cette version, les publications sont des photos."
+          }
+        }
+      },
+      {
+        "enonce": "Qui peut consulter les photos publiées dans la version décrite ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Les personnes ajoutées comme amis.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Toutes les personnes qui ont installé l’application."
+          },
+          {
+            "id": "3",
+            "texte": "Toute personne qui connaît le nom de l’auteur."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Les personnes ajoutées comme amis."
+          }
+        }
       }
     ],
     "tags": [
@@ -9647,7 +9801,7 @@
     "scene": "Vivre en habitat participatif",
     "support": {
       "titre": "Vivre en habitat participatif",
-      "texte": "À Saint-Macaire-en-Mauges, des habitants d’âges différents vivent dans dix logements construits autour d’une maison commune. Le chantier a duré plus de sept ans. Pour limiter la taille de leur espace privé, les habitants ont décidé de partager plusieurs équipements. Des chambres d’amis, des machines à laver et des outils sont à la disposition des familles dans les espaces communs.\n\nLes habitants cultivent aussi des légumes et entretiennent un poulailler. Des panneaux solaires chauffent l’eau. Les décisions se prennent avec l’ensemble du groupe. Lorsqu’une proposition divise les habitants, ils laissent du temps à chacun pour y réfléchir.",
+      "texte": "À Saint-Macaire-en-Mauges, des habitants d’âges différents vivent dans dix logements construits autour d’une maison commune. Le chantier a duré plus de sept ans. Pour limiter la taille de leur espace privé, les habitants ont décidé de partager plusieurs équipements. Des chambres d’amis, des machines à laver et des outils sont à la disposition des familles dans les espaces communs.\n\nLes habitants cultivent aussi des légumes et entretiennent un poulailler. Des panneaux solaires chauffent l’eau. Les décisions se prennent avec l’ensemble du groupe. Lorsqu’une proposition divise les habitants, ils laissent du temps à chacun pour y réfléchir.\n\nPour exprimer un avis lors d’une réunion, chacun peut montrer un carton de couleur. En cas de désaccord, les habitants ont jusqu’à deux semaines pour proposer une autre idée. Des projets d’habitat participatif existent aussi bien en ville qu’à la campagne.",
       "image": null
     },
     "questions": [
@@ -9754,6 +9908,83 @@
             "reponse_modele": "Il prend du temps pour réfléchir."
           }
         }
+      },
+      {
+        "enonce": "Quel rôle jouent les cartons de couleur ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Ils aident chacun à exprimer son avis.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Ils indiquent les jours où les équipements sont réservés."
+          },
+          {
+            "id": "3",
+            "texte": "Ils servent à séparer les logements privés des lieux communs."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Ils aident chacun à exprimer son avis."
+          }
+        }
+      },
+      {
+        "enonce": "Les panneaux solaires mentionnés servent à chauffer l’eau.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le texte précise l’usage des panneaux pour l’eau chaude."
+          }
+        }
+      },
+      {
+        "enonce": "Où trouve-t-on ce type d’habitat ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "En ville et à la campagne.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Seulement dans les grandes villes."
+          },
+          {
+            "id": "3",
+            "texte": "Uniquement dans les petits villages."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "En ville et à la campagne."
+          }
+        }
       }
     ],
     "tags": [
@@ -9771,7 +10002,7 @@
     "scene": "Se faire membre d’un supermarché coopératif",
     "support": {
       "titre": "Se faire membre d’un supermarché coopératif",
-      "texte": "À première vue, Breizhicoop, en Bretagne, ressemble à un supermarché classique. On y trouve des rayons de fruits et légumes, de la viande ou encore des produits d’hygiène. Le magasin ne pratique toutefois pas les promotions, pour éviter d’inciter les clients à acheter trop.\n\nLes membres consacrent environ trois heures par mois au magasin. Ils peuvent encaisser les achats, ranger les rayons ou poser des étiquettes. Deux salariés s’occupent de la comptabilité et des stocks. La coopérative veut soutenir les producteurs locaux et maintenir des prix accessibles. Ses fruits et légumes sont bio, tandis que d’autres articles peuvent ne pas l’être.",
+      "texte": "À première vue, Breizhicoop, en Bretagne, ressemble à un supermarché classique. On y trouve des rayons de fruits et légumes, de la viande ou encore des produits d’hygiène. Le magasin ne pratique toutefois pas les promotions, pour éviter d’inciter les clients à acheter trop.\n\nLes membres consacrent environ trois heures par mois au magasin. Ils peuvent encaisser les achats, ranger les rayons ou poser des étiquettes. Deux salariés s’occupent de la comptabilité et des stocks. La coopérative veut soutenir les producteurs locaux et maintenir des prix accessibles. Ses fruits et légumes sont bio, tandis que d’autres articles peuvent ne pas l’être.\n\nParmi les premières personnes à rejoindre le projet, Joëlle connaissait l’exemple d’un magasin coopératif parisien. Elle avait aussi vu un documentaire sur un magasin semblable à New York. Elle explique que le projet correspondait à sa façon de vivre.",
       "image": null
     },
     "questions": [
@@ -9878,6 +10109,83 @@
             "reponse_modele": "Ils gèrent les stocks et la comptabilité."
           }
         }
+      },
+      {
+        "enonce": "Le magasin ressemble à première vue à un supermarché ordinaire.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Il propose notamment des fruits, des légumes, de la viande et des produits d’hygiène."
+          }
+        }
+      },
+      {
+        "enonce": "Que peut-on acheter en plus des produits alimentaires ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Des produits d’hygiène.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Du matériel de jardinage."
+          },
+          {
+            "id": "3",
+            "texte": "Des appareils pour la cuisine."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Des produits d’hygiène."
+          }
+        }
+      },
+      {
+        "enonce": "Pourquoi Joëlle s’est-elle engagée ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Elle avait découvert des initiatives similaires et partageait cette manière de consommer.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Elle souhaitait reprendre la gestion de tous les rayons."
+          },
+          {
+            "id": "3",
+            "texte": "Le magasin proposait d’importantes promotions chaque semaine."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Elle avait découvert des initiatives similaires et partageait cette manière de consommer."
+          }
+        }
       }
     ],
     "tags": [
@@ -9895,7 +10203,7 @@
     "scene": "Le pickleball se développe au Vietnam",
     "support": {
       "titre": "Le pickleball se développe au Vietnam",
-      "texte": "Inventé aux États-Unis dans les années 1960, le pickleball associe des éléments de plusieurs sports de raquette. À Hô Chi Minh-Ville, les terrains et les clubs se multiplient. Des joueurs débutants de tous âges apprécient ce loisir facile à apprendre. Le fondateur d’un club espère que l’activité va continuer à se développer au Vietnam.\n\nDes rencontres sont organisées pour jouer dans une ambiance amicale. Franck Machu, qui a récemment commencé, trouve ce sport moins exigeant que le tennis. Il apprécie également la possibilité de rencontrer d’autres personnes en jouant.",
+      "texte": "Inventé aux États-Unis dans les années 1960, le pickleball associe des éléments de plusieurs sports de raquette. À Hô Chi Minh-Ville, les terrains et les clubs se multiplient. Des joueurs débutants de tous âges apprécient ce loisir facile à apprendre. Le fondateur d’un club espère que l’activité va continuer à se développer au Vietnam.\n\nDes rencontres sont organisées pour jouer dans une ambiance amicale. Franck Machu, qui a récemment commencé, trouve ce sport moins exigeant que le tennis. Il apprécie également la possibilité de rencontrer d’autres personnes en jouant.\n\nL’article raconte aussi qu’un tournoi international a été organisé pour la première fois au Vietnam, à Hô Tràm, avec des joueurs venus principalement d’Asie. À Hô Chi Minh-Ville, de nouveaux terrains permettent aux débutants d’essayer ce sport.",
       "image": null
     },
     "questions": [
@@ -10002,6 +10310,83 @@
             "reponse_modele": "Pour permettre aux joueurs de jouer ensemble et de faire connaissance."
           }
         }
+      },
+      {
+        "enonce": "Le pickleball reprend des aspects de plusieurs sports de raquette.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le texte le présente comme un mélange d’éléments de plusieurs sports."
+          }
+        }
+      },
+      {
+        "enonce": "Qu’est-ce qui rend cette activité accessible aux débutants ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Elle s’apprend assez facilement.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Elle exige de jouer déjà en compétition."
+          },
+          {
+            "id": "3",
+            "texte": "Elle est réservée aux membres d’un club de tennis."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Elle s’apprend assez facilement."
+          }
+        }
+      },
+      {
+        "enonce": "Où a eu lieu le premier tournoi international cité au Vietnam ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "À Hô Tràm.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "À Hô Chi Minh-Ville."
+          },
+          {
+            "id": "3",
+            "texte": "Aux États-Unis."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "À Hô Tràm."
+          }
+        }
       }
     ],
     "tags": [
@@ -10019,7 +10404,7 @@
     "scene": "Reprendre contact avec d’anciens amis",
     "support": {
       "titre": "Reprendre contact avec d’anciens amis",
-      "texte": "Beaucoup de gens pensent à un ami perdu de vue mais hésitent à lui écrire. Des chercheurs de Nancy et de Lyon ont invité 2 500 personnes à reprendre contact avec quelqu’un. Plus de neuf participants sur dix avaient un ami en tête. Seul un tiers a envoyé un message. Le temps passé et la crainte d’être mal reçu peuvent expliquer cette hésitation.\n\nLes chercheurs ont aussi testé un « échauffement social ». Pendant trois minutes, un groupe a écrit à des amis actuels et l’autre a consulté les réseaux sociaux. Dans le premier groupe, 53 % ont ensuite contacté un ancien ami, contre 31 % dans le second.",
+      "texte": "Beaucoup de gens pensent à un ami perdu de vue mais hésitent à lui écrire. Des chercheurs de Nancy et de Lyon ont invité 2 500 personnes à reprendre contact avec quelqu’un. Plus de neuf participants sur dix avaient un ami en tête. Seul un tiers a envoyé un message. Le temps passé et la crainte d’être mal reçu peuvent expliquer cette hésitation.\n\nLes chercheurs ont aussi testé un « échauffement social ». Pendant trois minutes, un groupe a écrit à des amis actuels et l’autre a consulté les réseaux sociaux. Dans le premier groupe, 53 % ont ensuite contacté un ancien ami, contre 31 % dans le second.\n\nUn psychologue interrogé ajoute que les réseaux sociaux peuvent aider à retrouver un contact, tandis qu’une conversation permet de renouer vraiment. Un appel ou une rencontre donne à chacun la possibilité de réagir tout de suite. Une autre chercheuse rappelle qu’un message inattendu fait parfois plus plaisir qu’on l’imagine.",
       "image": null
     },
     "questions": [
@@ -10126,6 +10511,83 @@
             "reponse_modele": "Celui qui avait écrit à des amis actuels."
           }
         }
+      },
+      {
+        "enonce": "Le temps peut donner l’impression d’être devenu plus éloigné d’un ancien ami.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le texte cite le temps passé parmi les raisons de l’hésitation."
+          }
+        }
+      },
+      {
+        "enonce": "Que recommande le psychologue pour retrouver un lien plus fort ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Échanger lors d’un appel ou d’une rencontre.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Se contenter de regarder des photos sur le réseau."
+          },
+          {
+            "id": "3",
+            "texte": "Attendre que l’autre personne publie plus souvent."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Échanger lors d’un appel ou d’une rencontre."
+          }
+        }
+      },
+      {
+        "enonce": "Dans quelle situation un message peut-il faire particulièrement plaisir ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Quand le destinataire ne s’attend pas à le recevoir.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Quand les deux amis reçoivent le même message anonyme."
+          },
+          {
+            "id": "3",
+            "texte": "Quand le destinataire l’a déjà lu plusieurs fois."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Quand le destinataire ne s’attend pas à le recevoir."
+          }
+        }
       }
     ],
     "tags": [
@@ -10143,7 +10605,7 @@
     "scene": "Entre voisins, services et moments partagés",
     "support": {
       "titre": "Entre voisins, services et moments partagés",
-      "texte": "Selon une étude, 65 % des Français entretiennent de bons rapports avec leurs voisins et les fréquentent régulièrement. La sociologue citée dans l’article observe que ces liens restent stables depuis les années 1980. Les voisins se prêtent des outils, mais ils se retrouvent aussi autour d’un café ou d’un repas. Certains trouvent même une piste professionnelle grâce aux informations échangées.\n\nCes relations connaissent aussi des tensions. Le bruit est une source fréquente de plaintes dans les immeubles et dans les maisons. Les personnes qui échangent le plus avec leurs voisins signalent aussi davantage d’occasions de se disputer.",
+      "texte": "Selon une étude, 65 % des Français entretiennent de bons rapports avec leurs voisins et les fréquentent régulièrement. La sociologue citée dans l’article observe que ces liens restent stables depuis les années 1980. Les voisins se prêtent des outils, mais ils se retrouvent aussi autour d’un café ou d’un repas. Certains trouvent même une piste professionnelle grâce aux informations échangées.\n\nCes relations connaissent aussi des tensions. Le bruit est une source fréquente de plaintes dans les immeubles et dans les maisons. Les personnes qui échangent le plus avec leurs voisins signalent aussi davantage d’occasions de se disputer.\n\nSelon l’étude, sept Français sur dix disent avoir noué une amitié dans leur voisinage. Certaines personnes apprécient leurs voisins tout en trouvant parfois leurs visites trop insistantes. Les aides quotidiennes peuvent être aussi simples que le prêt d’un outil ou d’un ingrédient.",
       "image": null
     },
     "questions": [
@@ -10250,6 +10712,83 @@
             "reponse_modele": "Ils signalent aussi davantage d’occasions de conflit."
           }
         }
+      },
+      {
+        "enonce": "Quelle proportion déclare avoir noué une amitié avec un voisin ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Environ sept personnes sur dix.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Environ une personne sur cinq."
+          },
+          {
+            "id": "3",
+            "texte": "La moitié des personnes interrogées."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Environ sept personnes sur dix."
+          }
+        }
+      },
+      {
+        "enonce": "Toutes les relations décrites se limitent à rendre des services.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Les voisins partagent aussi des cafés, des repas et parfois de véritables amitiés."
+          }
+        }
+      },
+      {
+        "enonce": "Quel comportement peut créer des tensions en plus du bruit ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Intervenir trop souvent dans la vie de ses voisins.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Prêter un ustensile quand on le demande."
+          },
+          {
+            "id": "3",
+            "texte": "S’échanger des informations sur le quartier."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Intervenir trop souvent dans la vie de ses voisins."
+          }
+        }
       }
     ],
     "tags": [
@@ -10267,7 +10806,7 @@
     "scene": "Offrir un moment à vivre",
     "support": {
       "titre": "Offrir un moment à vivre",
-      "texte": "Une sortie, un atelier ou un voyage peuvent tenir lieu de cadeau. L’article explique que le plaisir de la découverte continue souvent après l’activité, à travers les souvenirs. Apprendre une technique, progresser dans un loisir ou essayer quelque chose de nouveau peut aussi renforcer la confiance.\n\nLorsqu’on vit cette expérience avec un proche, on dispose d’un moment pour parler et partager des émotions. Le choix du cadeau peut montrer qu’on connaît les goûts de la personne. Une activité choisie pour elle est une façon d’entretenir la relation et de créer des souvenirs communs.",
+      "texte": "Une sortie, un atelier ou un voyage peuvent tenir lieu de cadeau. L’article explique que le plaisir de la découverte continue souvent après l’activité, à travers les souvenirs. Apprendre une technique, progresser dans un loisir ou essayer quelque chose de nouveau peut aussi renforcer la confiance.\n\nLorsqu’on vit cette expérience avec un proche, on dispose d’un moment pour parler et partager des émotions. Le choix du cadeau peut montrer qu’on connaît les goûts de la personne. Une activité choisie pour elle est une façon d’entretenir la relation et de créer des souvenirs communs.\n\nD’après l’auteur, un voyage ou une sortie peut offrir une pause dans les habitudes de tous les jours. En se concentrant sur ce qu’ils vivent, les participants peuvent aussi oublier un moment les sollicitations de leur téléphone et porter un regard différent sur leur quotidien.",
       "image": null
     },
     "questions": [
@@ -10374,6 +10913,83 @@
             "reponse_modele": "Qu’on a prêté attention à ses goûts."
           }
         }
+      },
+      {
+        "enonce": "En quoi un voyage peut-il changer le regard du participant ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Il fait une pause dans sa routine et voit les choses autrement.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Il prend moins de temps pour découvrir le lieu où il se trouve."
+          },
+          {
+            "id": "3",
+            "texte": "Il reprend immédiatement ses habitudes sans rien observer."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Il fait une pause dans sa routine et voit les choses autrement."
+          }
+        }
+      },
+      {
+        "enonce": "Une expérience peut aider à se détacher un moment de son téléphone.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le texte évoque la concentration sur ce qui se passe pendant l’activité."
+          }
+        }
+      },
+      {
+        "enonce": "Quel effet l’auteur associe-t-il à long terme aux expériences partagées ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Les souvenirs de ces moments peuvent durer.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Le cadeau prend de la valeur s’il est revendu."
+          },
+          {
+            "id": "3",
+            "texte": "Les participants doivent refaire exactement la même activité."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Les souvenirs de ces moments peuvent durer."
+          }
+        }
       }
     ],
     "tags": [
@@ -10391,7 +11007,7 @@
     "scene": "Observer comment les animaux se soignent",
     "support": {
       "titre": "Observer comment les animaux se soignent",
-      "texte": "Des observateurs s’intéressent depuis l’Antiquité à la façon dont certains animaux utilisent des éléments de leur environnement. Le sujet a retrouvé une place dans la recherche à la suite d’une étude sur des chimpanzés de Tanzanie. Les scientifiques ont observé leur utilisation répétée de certaines plantes.\n\nL’article cite aussi des mésanges bleues de Corse qui placent des herbes aromatiques dans leur nid. Les chercheurs étudient ces gestes pour mieux connaître les comportements des animaux. La zoopharmacognosie est le nom donné à l’étude des substances naturelles que les animaux choisissent pour se protéger ou se soigner.",
+      "texte": "Des observateurs s’intéressent depuis l’Antiquité à la façon dont certains animaux utilisent des éléments de leur environnement. Le sujet a retrouvé une place dans la recherche à la suite d’une étude sur des chimpanzés de Tanzanie. Les scientifiques ont observé leur utilisation répétée de certaines plantes.\n\nL’article cite aussi des mésanges bleues de Corse qui placent des herbes aromatiques dans leur nid. Les chercheurs étudient ces gestes pour mieux connaître les comportements des animaux. La zoopharmacognosie est le nom donné à l’étude des substances naturelles que les animaux choisissent pour se protéger ou se soigner.\n\nL’article explique aussi que les chercheurs se sont longtemps concentrés sur d’autres découvertes en médecine avant de reprendre l’étude de ces comportements. Il cite des communautés qui ont observé les gestes des éléphants avec lesquels elles vivent. Certaines pratiques humaines ont été inspirées par ces observations.",
       "image": null
     },
     "questions": [
@@ -10498,6 +11114,83 @@
             "reponse_modele": "Sur l’usage de substances naturelles par les animaux."
           }
         }
+      },
+      {
+        "enonce": "Comment le sujet est-il revenu dans la recherche scientifique ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Après une période où d’autres découvertes médicales occupaient les chercheurs.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Dès l’Antiquité et sans interruption jusqu’à aujourd’hui."
+          },
+          {
+            "id": "3",
+            "texte": "Lorsque les éléphants ont quitté les régions habitées."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Après une période où d’autres découvertes médicales occupaient les chercheurs."
+          }
+        }
+      },
+      {
+        "enonce": "Des humains ont été inspirés par ce qu’ils ont observé chez certains animaux.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "L’article mentionne des communautés qui se sont inspirées des comportements d’éléphants."
+          }
+        }
+      },
+      {
+        "enonce": "Quels animaux illustrent les observations de ces communautés ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Des éléphants.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Des dauphins."
+          },
+          {
+            "id": "3",
+            "texte": "Des mésanges."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Des éléphants."
+          }
+        }
       }
     ],
     "tags": [
@@ -10515,7 +11208,7 @@
     "scene": "Une étiquette pour l’impact des textiles",
     "support": {
       "titre": "Une étiquette pour l’impact des textiles",
-      "texte": "Le projet Écobalyse présenté dans l’article informe les clients de l’impact des vêtements sur l’environnement. Un score tient compte de plusieurs éléments, dont le pays de fabrication, le transport et les matières employées. Le calcul peut aussi examiner la quantité de matière ou les émissions produites. Un chiffre élevé correspond à un impact plus important.\n\nL’idée est de donner des repères pour comparer deux produits et réfléchir à ses achats. L’article présente le dispositif comme une mesure de sensibilisation pour limiter le gaspillage textile. Au lancement, les marques peuvent décider de participer.",
+      "texte": "Le projet Écobalyse présenté dans l’article informe les clients de l’impact des vêtements sur l’environnement. Un score tient compte de plusieurs éléments, dont le pays de fabrication, le transport et les matières employées. Le calcul peut aussi examiner la quantité de matière ou les émissions produites. Un chiffre élevé correspond à un impact plus important.\n\nL’idée est de donner des repères pour comparer deux produits et réfléchir à ses achats. L’article présente le dispositif comme une mesure de sensibilisation pour limiter le gaspillage textile. Au lancement, les marques peuvent décider de participer.\n\nLa durée de vie du vêtement et la facilité à le réparer font également partie des critères. L’article compare deux chemises de même taille. Celle en polyester transportée en avion sur une longue distance obtient un score plus élevé qu’une chemise résistante en coton fabriquée et vendue en France.",
       "image": null
     },
     "questions": [
@@ -10622,6 +11315,83 @@
             "reponse_modele": "Choisir de participer au dispositif."
           }
         }
+      },
+      {
+        "enonce": "Un vêtement facile à réparer peut obtenir un score différent d’un vêtement impossible à réparer.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "La facilité à réparer le produit fait partie des éléments évalués."
+          }
+        }
+      },
+      {
+        "enonce": "Quel produit reçoit le score le plus élevé dans l’exemple ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "La chemise en polyester transportée sur une longue distance.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "La chemise en coton fabriquée près du lieu de vente."
+          },
+          {
+            "id": "3",
+            "texte": "Les deux chemises reçoivent le même score."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "La chemise en polyester transportée sur une longue distance."
+          }
+        }
+      },
+      {
+        "enonce": "Quelle information complète le prix au moment de l’achat ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Le score lié aux conséquences du vêtement sur l’environnement.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Le nombre de magasins qui disposent du vêtement."
+          },
+          {
+            "id": "3",
+            "texte": "Le temps qu’il reste avant la prochaine livraison."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le score lié aux conséquences du vêtement sur l’environnement."
+          }
+        }
       }
     ],
     "tags": [
@@ -10639,7 +11409,7 @@
     "scene": "Qui est payé quand un repas est livré ?",
     "support": {
       "titre": "Qui est payé quand un repas est livré ?",
-      "texte": "Quand on commande un repas à domicile, le prix payé se répartit entre plusieurs acteurs. Manu, livreur à vélo, reçoit une proposition sur une application. Pour décider de l’accepter, il examine le trajet et la somme annoncée. Il récupère ensuite le repas au restaurant et le porte au client. Son revenu par trajet est inférieur au montant annoncé après paiement de ses charges.\n\nPour le restaurant, la hausse du prix de la commande peut servir à couvrir la commission. D’après les estimations citées, le restaurant récupère environ la moitié de la somme payée par le client. Le reste couvre notamment le livreur, la plateforme et les impôts.",
+      "texte": "Quand on commande un repas à domicile, le prix payé se répartit entre plusieurs acteurs. Manu, livreur à vélo, reçoit une proposition sur une application. Pour décider de l’accepter, il examine le trajet et la somme annoncée. Il récupère ensuite le repas au restaurant et le porte au client. Son revenu par trajet est inférieur au montant annoncé après paiement de ses charges.\n\nPour le restaurant, la hausse du prix de la commande peut servir à couvrir la commission. D’après les estimations citées, le restaurant récupère environ la moitié de la somme payée par le client. Le reste couvre notamment le livreur, la plateforme et les impôts.\n\nLa somme proposée dépend de la distance et du montant de la commande. Dans l’exemple cité, l’application annonce 4,15 € pour une course. Une fois les charges réglées, Manu garde 3,19 €. Il estime qu’il doit effectuer environ trente courses par jour pour vivre de cette activité. L’article précise que certaines plateformes ont encore du mal à couvrir leurs dépenses en France.",
       "image": null
     },
     "questions": [
@@ -10746,6 +11516,83 @@
             "reponse_modele": "La moitié."
           }
         }
+      },
+      {
+        "enonce": "L’application annonce la même somme pour toutes les courses.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "La somme varie notamment selon le trajet et le montant de la commande."
+          }
+        }
+      },
+      {
+        "enonce": "Combien de courses Manu estime-t-il nécessaires par jour ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Environ trente.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Entre cinq et dix."
+          },
+          {
+            "id": "3",
+            "texte": "Une cinquantaine."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Environ trente."
+          }
+        }
+      },
+      {
+        "enonce": "Que dit l’article des résultats financiers des plateformes ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Certaines ont encore du mal à couvrir leurs dépenses.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Elles obtiennent toutes des bénéfices importants."
+          },
+          {
+            "id": "3",
+            "texte": "Elles n’utilisent jamais la commission pour couvrir leurs frais."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Certaines ont encore du mal à couvrir leurs dépenses."
+          }
+        }
       }
     ],
     "tags": [
@@ -10763,7 +11610,7 @@
     "scene": "La place des arbres en ville",
     "support": {
       "titre": "La place des arbres en ville",
-      "texte": "Les arbres peuvent améliorer la vie en ville de plusieurs manières. Leurs feuilles retiennent une partie des particules qui polluent l’air. En été, leur ombre aide à rafraîchir les rues et les bâtiments. Les habitants profitent alors de coins où il fait moins chaud.\n\nLors de fortes pluies, les sols plantés absorbent une partie de l’eau. Cela contribue à limiter le ruissellement et les risques d’inondation. Les parcs et jardins offrent également des endroits pour se promener, se reposer et rencontrer ses voisins. Leur présence peut rendre un quartier plus recherché.",
+      "texte": "Les arbres peuvent améliorer la vie en ville de plusieurs manières. Leurs feuilles retiennent une partie des particules qui polluent l’air. En été, leur ombre aide à rafraîchir les rues et les bâtiments. Les habitants profitent alors de coins où il fait moins chaud.\n\nLors de fortes pluies, les sols plantés absorbent une partie de l’eau. Cela contribue à limiter le ruissellement et les risques d’inondation. Les parcs et jardins offrent également des endroits pour se promener, se reposer et rencontrer ses voisins. Leur présence peut rendre un quartier plus recherché.\n\nLes arbres libèrent aussi de la vapeur d’eau par leurs feuilles. Ce phénomène, appelé évapotranspiration, aide à rafraîchir l’air. Quand les rues et les bâtiments chauffent moins, certains logements ont moins besoin de climatisation. L’article explique aussi que la présence de parcs peut augmenter la valeur des logements proches.",
       "image": null
     },
     "questions": [
@@ -10870,6 +11717,83 @@
             "reponse_modele": "Ils offrent un lieu pour se retrouver."
           }
         }
+      },
+      {
+        "enonce": "Comment appelle-t-on le processus par lequel les arbres libèrent de la vapeur d’eau ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "L’évapotranspiration.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Le ruissellement."
+          },
+          {
+            "id": "3",
+            "texte": "La climatisation."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "L’évapotranspiration."
+          }
+        }
+      },
+      {
+        "enonce": "Dans un quartier arboré, certains bâtiments ont moins besoin de climatisation.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "La végétation contribue à réduire la température autour des bâtiments."
+          }
+        }
+      },
+      {
+        "enonce": "Quel effet un parc peut-il avoir sur les logements voisins ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Il peut les rendre plus recherchés et augmenter leur valeur.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Il réduit automatiquement de moitié leur valeur."
+          },
+          {
+            "id": "3",
+            "texte": "Il oblige les habitants à climatiser les appartements."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Il peut les rendre plus recherchés et augmenter leur valeur."
+          }
+        }
       }
     ],
     "tags": [
@@ -10887,7 +11811,7 @@
     "scene": "Retrouver sa famille dans Juliette au printemps",
     "support": {
       "titre": "Retrouver sa famille dans Juliette au printemps",
-      "texte": "Juliette au printemps est un film français réalisé par Blandine Lenoir et sorti en juin 2024. Juliette, illustratrice de livres pour enfants, retourne quelques jours auprès de sa famille. Sa mère peint et garde un caractère passionné. Son père utilise souvent l’humour pour cacher sa sensibilité. Sa sœur est absorbée par ses responsabilités et sa grand-mère perd peu à peu la mémoire.\n\nSur place, Juliette rencontre Pollux, qui lui apporte un peu de douceur. Au fil du séjour, les souvenirs et les secrets réapparaissent. L’article présente le film comme un portrait sensible d’une famille et comme une réflexion sur la mémoire et le pardon.",
+      "texte": "Juliette au printemps est un film français réalisé par Blandine Lenoir et sorti en juin 2024. Juliette, illustratrice de livres pour enfants, retourne quelques jours auprès de sa famille. Sa mère peint et garde un caractère passionné. Son père utilise souvent l’humour pour cacher sa sensibilité. Sa sœur est absorbée par ses responsabilités et sa grand-mère perd peu à peu la mémoire.\n\nSur place, Juliette rencontre Pollux, qui lui apporte un peu de douceur. Au fil du séjour, les souvenirs et les secrets réapparaissent. L’article présente le film comme un portrait sensible d’une famille et comme une réflexion sur la mémoire et le pardon.\n\nLe rôle de Juliette est joué par Izïa Higelin. Jean-Pierre Darroussin interprète son père. L’article rappelle que la réalisatrice avait déjà tourné Annie Colère. Les acteurs principaux étaient eux aussi déjà connus pour d’autres films.",
       "image": null
     },
     "questions": [
@@ -10994,6 +11918,83 @@
             "reponse_modele": "Les relations au sein d’une famille."
           }
         }
+      },
+      {
+        "enonce": "Qui a réalisé le film ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Blandine Lenoir.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Izïa Higelin."
+          },
+          {
+            "id": "3",
+            "texte": "Jean-Pierre Darroussin."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Blandine Lenoir."
+          }
+        }
+      },
+      {
+        "enonce": "Pour les deux acteurs mentionnés, ce film est leur première expérience au cinéma.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "L’article rappelle qu’ils avaient déjà joué dans d’autres films."
+          }
+        }
+      },
+      {
+        "enonce": "Quel changement touche la grand-mère de Juliette ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Elle perd progressivement la mémoire.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Elle décide de changer de métier."
+          },
+          {
+            "id": "3",
+            "texte": "Elle s’éloigne pour emménager chez Pollux."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Elle perd progressivement la mémoire."
+          }
+        }
       }
     ],
     "tags": [
@@ -11011,7 +12012,7 @@
     "scene": "Ce que le judo apprend sur le tatami",
     "support": {
       "titre": "Ce que le judo apprend sur le tatami",
-      "texte": "Le judo est né au Japon et se pratique aujourd’hui dans le monde entier. Les mouvements sollicitent plusieurs parties du corps, dont les jambes, les bras et le dos. Ils permettent de travailler l’équilibre et la condition physique.\n\nPour l’auteur, ce sport développe également des capacités utiles hors du tatami. Lors d’un combat, le judoka doit garder son calme, s’adapter rapidement et maîtriser ses émotions. L’entraînement apprend aussi à accepter une défaite et à rester modeste quand on gagne. La pratique suppose de respecter le partenaire et les règles du sport.",
+      "texte": "Le judo est né au Japon et se pratique aujourd’hui dans le monde entier. Les mouvements sollicitent plusieurs parties du corps, dont les jambes, les bras et le dos. Ils permettent de travailler l’équilibre et la condition physique.\n\nPour l’auteur, ce sport développe également des capacités utiles hors du tatami. Lors d’un combat, le judoka doit garder son calme, s’adapter rapidement et maîtriser ses émotions. L’entraînement apprend aussi à accepter une défaite et à rester modeste quand on gagne. La pratique suppose de respecter le partenaire et les règles du sport.\n\nLe texte cite la sincérité et le respect parmi les valeurs du judo. Il parle aussi de séances possibles dès quatre ou cinq ans. Pour les plus jeunes, la pratique permet de travailler la coordination des mouvements.",
       "image": null
     },
     "questions": [
@@ -11118,6 +12119,83 @@
             "reponse_modele": "Rester modeste."
           }
         }
+      },
+      {
+        "enonce": "Qu’apprennent les enfants grâce aux mouvements du judo ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "À mieux coordonner leurs gestes.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "À se concentrer uniquement sur leurs bras."
+          },
+          {
+            "id": "3",
+            "texte": "À préparer des compétitions sans entraînement."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "À mieux coordonner leurs gestes."
+          }
+        }
+      },
+      {
+        "enonce": "Le texte considère le respect comme une valeur importante, même envers l’adversaire.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le respect concerne les partenaires, les adversaires et les entraîneurs."
+          }
+        }
+      },
+      {
+        "enonce": "À quel âge peut-on commencer selon l’article ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vers quatre ou cinq ans.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "À l’entrée au collège."
+          },
+          {
+            "id": "3",
+            "texte": "Seulement à partir de dix-huit ans."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Vers quatre ou cinq ans."
+          }
+        }
       }
     ],
     "tags": [
@@ -11135,7 +12213,7 @@
     "scene": "Mieux s’organiser avec une routine",
     "support": {
       "titre": "Mieux s’organiser avec une routine",
-      "texte": "Fixer des heures pour travailler et prendre des pauses peut rendre une journée plus facile à organiser. On repère à l’avance les tâches à faire. Les décisions répétées, comme celle du moment où commencer, demandent alors moins d’effort. Les repères laissent davantage d’attention pour l’activité elle-même.\n\nL’auteur explique aussi qu’une action répétée peut devenir une habitude. Le nombre exact de jours nécessaires reste discuté. Une routine peut par exemple aider à faire de l’exercice régulièrement. On peut faire évoluer le programme quand les besoins changent.",
+      "texte": "Fixer des heures pour travailler et prendre des pauses peut rendre une journée plus facile à organiser. On repère à l’avance les tâches à faire. Les décisions répétées, comme celle du moment où commencer, demandent alors moins d’effort. Les repères laissent davantage d’attention pour l’activité elle-même.\n\nL’auteur explique aussi qu’une action répétée peut devenir une habitude. Le nombre exact de jours nécessaires reste discuté. Une routine peut par exemple aider à faire de l’exercice régulièrement. On peut faire évoluer le programme quand les besoins changent.\n\nLe texte conseille de prévoir aussi de vrais moments de repos, par exemple une promenade. Ces pauses peuvent diminuer le stress et laisser apparaître des idées nouvelles. Se coucher et se lever à des heures régulières peut faciliter le sommeil.",
       "image": null
     },
     "questions": [
@@ -11242,6 +12320,83 @@
             "reponse_modele": "Quand les besoins évoluent."
           }
         }
+      },
+      {
+        "enonce": "Quel exemple de pause le texte cite-t-il ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Une promenade prévue dans la journée.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Une heure de travail supplémentaire."
+          },
+          {
+            "id": "3",
+            "texte": "Une liste de décisions à reprendre chaque soir."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une promenade prévue dans la journée."
+          }
+        }
+      },
+      {
+        "enonce": "D’après l’article, un rythme régulier peut faciliter le sommeil.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Il conseille de garder des horaires réguliers de coucher et de réveil."
+          }
+        }
+      },
+      {
+        "enonce": "Pourquoi garder du temps pour se détendre ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Pour réduire le stress et faire place à de nouvelles idées.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Pour supprimer les activités qui demandent de la concentration."
+          },
+          {
+            "id": "3",
+            "texte": "Pour éviter de revoir son emploi du temps."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Pour réduire le stress et faire place à de nouvelles idées."
+          }
+        }
       }
     ],
     "tags": [
@@ -11259,7 +12414,7 @@
     "scene": "Accompagner un enfant à haut potentiel",
     "support": {
       "titre": "Accompagner un enfant à haut potentiel",
-      "texte": "L’article explique que des enfants à haut potentiel intellectuel peuvent apprendre rapidement et poser beaucoup de questions. Certains se sentent différents des enfants de leur âge ou éprouvent des difficultés à se faire des amis. L’auteur insiste sur l’importance d’observer les besoins de chaque enfant.\n\nÀ la maison, les parents peuvent l’écouter et l’encourager à mettre des mots sur ce qu’il ressent. Une relation bienveillante peut l’aider à prendre confiance. À l’école, la famille peut parler avec l’équipe enseignante pour chercher des activités et un cadre adaptés.",
+      "texte": "L’article explique que des enfants à haut potentiel intellectuel peuvent apprendre rapidement et poser beaucoup de questions. Certains se sentent différents des enfants de leur âge ou éprouvent des difficultés à se faire des amis. L’auteur insiste sur l’importance d’observer les besoins de chaque enfant.\n\nÀ la maison, les parents peuvent l’écouter et l’encourager à mettre des mots sur ce qu’il ressent. Une relation bienveillante peut l’aider à prendre confiance. À l’école, la famille peut parler avec l’équipe enseignante pour chercher des activités et un cadre adaptés.\n\nPour éviter l’ennui, l’auteur évoque la possibilité d’ajouter au programme des activités plus stimulantes. Il conseille aussi de donner à l’enfant des occasions de jouer avec des camarades. Si les parents rencontrent des difficultés, ils peuvent demander des conseils à un spécialiste.",
       "image": null
     },
     "questions": [
@@ -11366,6 +12521,83 @@
             "reponse_modele": "Adapter l’accompagnement à l’enfant."
           }
         }
+      },
+      {
+        "enonce": "Quel aménagement scolaire l’article cite-t-il ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Ajouter au programme des activités plus stimulantes.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Proposer le même travail à tous sans adaptation."
+          },
+          {
+            "id": "3",
+            "texte": "Réserver les échanges oraux aux parents."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Ajouter au programme des activités plus stimulantes."
+          }
+        }
+      },
+      {
+        "enonce": "L’article propose de favoriser les occasions de jouer avec d’autres enfants.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Les activités avec des camarades peuvent aider à éviter l’isolement."
+          }
+        }
+      },
+      {
+        "enonce": "À qui les parents peuvent-ils demander des conseils en cas de difficulté ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "À un spécialiste du haut potentiel.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Aux seuls camarades de l’enfant."
+          },
+          {
+            "id": "3",
+            "texte": "À un responsable de son club de loisirs."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "À un spécialiste du haut potentiel."
+          }
+        }
       }
     ],
     "tags": [
@@ -11383,7 +12615,7 @@
     "scene": "Prendre le temps de choisir son métier",
     "support": {
       "titre": "Prendre le temps de choisir son métier",
-      "texte": "Pour choisir un métier, l’auteur conseille de commencer par examiner ses envies, ses intérêts et ses points forts. Les avis de l’entourage peuvent aider, mais la décision appartient à la personne qui choisit. Un bilan de compétences permet de faire le point. Des rencontres avec des professionnels ou de courts essais peuvent donner une idée du quotidien dans plusieurs secteurs.\n\nAvant de décider, il est utile de vérifier les débouchés et les formations possibles. Il faut aussi se renseigner sur la durée de la formation et sur le temps qu’on peut y consacrer.",
+      "texte": "Pour choisir un métier, l’auteur conseille de commencer par examiner ses envies, ses intérêts et ses points forts. Les avis de l’entourage peuvent aider, mais la décision appartient à la personne qui choisit. Un bilan de compétences permet de faire le point. Des rencontres avec des professionnels ou de courts essais peuvent donner une idée du quotidien dans plusieurs secteurs.\n\nAvant de décider, il est utile de vérifier les débouchés et les formations possibles. Il faut aussi se renseigner sur la durée de la formation et sur le temps qu’on peut y consacrer.\n\nLe texte conseille aussi de repérer les secteurs dans lesquels les possibilités de travail se développent. En cas d’hésitation, une formation généraliste peut laisser plusieurs voies ouvertes. Il est possible de revoir son parcours si le projet évolue.",
       "image": null
     },
     "questions": [
@@ -11490,6 +12722,83 @@
             "reponse_modele": "Sa durée et le temps disponible pour la suivre."
           }
         }
+      },
+      {
+        "enonce": "Pourquoi se renseigner sur les secteurs qui se développent ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Pour mieux connaître ses chances de trouver un emploi.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Pour savoir quelle formation dure le moins longtemps."
+          },
+          {
+            "id": "3",
+            "texte": "Pour laisser le marché choisir à sa place."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Pour mieux connaître ses chances de trouver un emploi."
+          }
+        }
+      },
+      {
+        "enonce": "Selon l’article, chacun doit conserver exactement le premier parcours qu’il a choisi.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "L’auteur conseille de mettre son parcours à jour quand cela devient nécessaire."
+          }
+        }
+      },
+      {
+        "enonce": "Quelle formation peut convenir à une personne encore indécise ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Une formation généraliste qui laisse plusieurs options.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "La formation la plus longue, quel que soit son contenu."
+          },
+          {
+            "id": "3",
+            "texte": "Une formation choisie uniquement par un professionnel."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une formation généraliste qui laisse plusieurs options."
+          }
+        }
       }
     ],
     "tags": [
@@ -11507,7 +12816,7 @@
     "scene": "Aménager un intérieur qui nous ressemble",
     "support": {
       "titre": "Aménager un intérieur qui nous ressemble",
-      "texte": "D’après la décoratrice Gabrielle Quillai, l’aménagement d’un logement peut refléter les goûts et les émotions de ses habitants. Avant d’acheter des meubles ou de choisir une couleur, elle conseille de réfléchir à ce qui manque et à ce qui plaît déjà dans chaque pièce. On peut ensuite choisir des objets, des tissus ou des images qu’on aime.\n\nLes passions peuvent trouver une place dans la décoration. Par exemple, une personne qui dessine peut exposer quelques croquis, et une personne qui fait de la musique peut garder son instrument en vue.",
+      "texte": "D’après la décoratrice Gabrielle Quillai, l’aménagement d’un logement peut refléter les goûts et les émotions de ses habitants. Avant d’acheter des meubles ou de choisir une couleur, elle conseille de réfléchir à ce qui manque et à ce qui plaît déjà dans chaque pièce. On peut ensuite choisir des objets, des tissus ou des images qu’on aime.\n\nLes passions peuvent trouver une place dans la décoration. Par exemple, une personne qui dessine peut exposer quelques croquis, et une personne qui fait de la musique peut garder son instrument en vue.\n\nDes photos de famille ou des objets hérités peuvent également faire partie de la décoration. Pour garder un objet abîmé, on peut le réparer ou le transformer. L’article donne l’exemple d’une technique pour remettre en valeur des assiettes anciennes.",
       "image": null
     },
     "questions": [
@@ -11614,6 +12923,83 @@
             "reponse_modele": "Les loisirs peuvent guider la décoration."
           }
         }
+      },
+      {
+        "enonce": "Selon la décoratrice, certains choix d’aménagement peuvent exprimer des émotions.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "L’article relie les objets choisis à la personnalité et aux émotions des habitants."
+          }
+        }
+      },
+      {
+        "enonce": "Que peut-on faire d’un objet de famille abîmé ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Le réparer pour lui donner une seconde vie.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Le remplacer par un meuble du même style chaque année."
+          },
+          {
+            "id": "3",
+            "texte": "Le cacher pour que la pièce paraisse plus neuve."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le réparer pour lui donner une seconde vie."
+          }
+        }
+      },
+      {
+        "enonce": "Pourquoi exposer des photos de famille selon l’approche présentée ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Pour laisser une place à son histoire personnelle dans la pièce.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Pour reproduire le décor d’une autre personne."
+          },
+          {
+            "id": "3",
+            "texte": "Pour décider quels meubles sont de la même époque."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Pour laisser une place à son histoire personnelle dans la pièce."
+          }
+        }
       }
     ],
     "tags": [
@@ -11631,7 +13017,7 @@
     "scene": "Reconnaître une note sans référence",
     "support": {
       "titre": "Reconnaître une note sans référence",
-      "texte": "Certaines personnes savent nommer une note en l’entendant, sans comparer le son à une autre note. Cette capacité rare s’appelle l’oreille absolue. Selon le spécialiste interrogé, elle repose en partie sur la mémoire auditive. Une personne peut par exemple reconnaître la hauteur d’un son produit dans la rue.\n\nLe spécialiste explique que l’apprentissage de la musique pendant l’enfance compte dans le développement de cette capacité. Il évoque aussi l’influence de certaines langues dans lesquelles le sens d’un mot dépend de la hauteur de la voix.",
+      "texte": "Certaines personnes savent nommer une note en l’entendant, sans comparer le son à une autre note. Cette capacité rare s’appelle l’oreille absolue. Selon le spécialiste interrogé, elle repose en partie sur la mémoire auditive. Une personne peut par exemple reconnaître la hauteur d’un son produit dans la rue.\n\nLe spécialiste explique que l’apprentissage de la musique pendant l’enfance compte dans le développement de cette capacité. Il évoque aussi l’influence de certaines langues dans lesquelles le sens d’un mot dépend de la hauteur de la voix.\n\nLe spécialiste cite le mandarin comme exemple de langue dans laquelle le ton change le sens d’un mot. Il explique aussi que l’oreille absolue peut parfois distraire. À l’école, un enfant peut se mettre à analyser des bruits dans le couloir au lieu d’écouter le cours.",
       "image": null
     },
     "questions": [
@@ -11738,6 +13124,83 @@
             "reponse_modele": "Pendant l’enfance."
           }
         }
+      },
+      {
+        "enonce": "À quoi sert le ton en mandarin, dans l’exemple donné ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Il peut modifier le sens d’un mot.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Il indique toujours que la phrase est une question."
+          },
+          {
+            "id": "3",
+            "texte": "Il permet de supprimer toutes les syllabes."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Il peut modifier le sens d’un mot."
+          }
+        }
+      },
+      {
+        "enonce": "L’oreille absolue présente seulement des avantages selon l’article.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Elle peut aussi attirer l’attention sur des bruits qui distraient."
+          }
+        }
+      },
+      {
+        "enonce": "Quelle difficulté l’article évoque-t-il pour certains élèves ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Se concentrer lorsqu’ils analysent les bruits du couloir.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Entendre les voix moins fort que les instruments."
+          },
+          {
+            "id": "3",
+            "texte": "Apprendre à lire une partition à l’école."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Se concentrer lorsqu’ils analysent les bruits du couloir."
+          }
+        }
       }
     ],
     "tags": [
@@ -11755,7 +13218,7 @@
     "scene": "Les jeunes et la lecture en 2024",
     "support": {
       "titre": "Les jeunes et la lecture en 2024",
-      "texte": "En 2024, le Centre national du livre a interrogé des jeunes de 7 à 19 ans sur la lecture. Plus de huit sur dix disent lire pour l’école, les études ou le travail. La plupart lisent aussi par plaisir, pour se détendre ou pour apprendre. Les mangas comptent parmi les lectures de loisirs appréciées.\n\nL’étude relève en moyenne 19 minutes de lecture de loisir par jour, quatre minutes de moins qu’en 2022. Le temps devant les écrans est supérieur. Toutefois, le numérique est aussi un support de lecture. En 2024, 44 % des jeunes interrogés avaient déjà lu un livre numérique.",
+      "texte": "En 2024, le Centre national du livre a interrogé des jeunes de 7 à 19 ans sur la lecture. Plus de huit sur dix disent lire pour l’école, les études ou le travail. La plupart lisent aussi par plaisir, pour se détendre ou pour apprendre. Les mangas comptent parmi les lectures de loisirs appréciées.\n\nL’étude relève en moyenne 19 minutes de lecture de loisir par jour, quatre minutes de moins qu’en 2022. Le temps devant les écrans est supérieur. Toutefois, le numérique est aussi un support de lecture. En 2024, 44 % des jeunes interrogés avaient déjà lu un livre numérique.\n\nEn moyenne, les jeunes interrogés passent plus de trois heures par jour sur des écrans. Au moins la moitié utilisent parfois un écran pour une autre activité pendant qu’ils lisent. L’enquête indique aussi que 42 % ont déjà écouté un livre audio. Certains découvrent des livres grâce à des recommandations sur les réseaux sociaux.",
       "image": null
     },
     "questions": [
@@ -11862,6 +13325,83 @@
             "reponse_modele": "Les mangas."
           }
         }
+      },
+      {
+        "enonce": "Que fait au moins la moitié des jeunes interrogés pendant certaines lectures ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Une autre activité sur un écran.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Une lecture à voix haute pour un proche."
+          },
+          {
+            "id": "3",
+            "texte": "Des notes pour un devoir de classe."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une autre activité sur un écran."
+          }
+        }
+      },
+      {
+        "enonce": "Certains jeunes ont déjà écouté un livre audio.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "L’étude en compte 42 %."
+          }
+        }
+      },
+      {
+        "enonce": "Qu’est-ce qui donne parfois envie de lire un livre ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Une recommandation vue sur les réseaux sociaux.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Une obligation de finir le livre pendant le cours."
+          },
+          {
+            "id": "3",
+            "texte": "Le temps passé à comparer les horaires de lecture."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une recommandation vue sur les réseaux sociaux."
+          }
+        }
       }
     ],
     "tags": [
@@ -11879,7 +13419,7 @@
     "scene": "Bouger chaque jour à l’école primaire",
     "support": {
       "titre": "Bouger chaque jour à l’école primaire",
-      "texte": "Comme beaucoup d’enfants ne font pas assez d’exercice, un programme propose trente minutes d’activité physique quotidienne à l’école primaire. Les élèves peuvent courir, sauter, lancer ou danser. Les enseignants organisent les activités selon les possibilités de leur classe. Les élèves reçoivent une occasion supplémentaire de bouger en dehors de leurs cours habituels d’éducation physique.\n\nLes activités ne donnent pas lieu à une note. Des enseignants ont observé que leurs élèves se concentraient mieux et que l’ambiance de classe s’améliorait. Le programme avait d’abord été pratiqué dans des écoles volontaires.",
+      "texte": "Comme beaucoup d’enfants ne font pas assez d’exercice, un programme propose trente minutes d’activité physique quotidienne à l’école primaire. Les élèves peuvent courir, sauter, lancer ou danser. Les enseignants organisent les activités selon les possibilités de leur classe. Les élèves reçoivent une occasion supplémentaire de bouger en dehors de leurs cours habituels d’éducation physique.\n\nLes activités ne donnent pas lieu à une note. Des enseignants ont observé que leurs élèves se concentraient mieux et que l’ambiance de classe s’améliorait. Le programme avait d’abord été pratiqué dans des écoles volontaires.\n\nLe programme est appelé 30 minutes d’activité physique quotidienne, ou 30’APQ. Selon le texte, plus de 7 000 écoles volontaires y ont participé depuis la rentrée 2020. Un enseignant peut répartir les trente minutes à différents moments de la journée.",
       "image": null
     },
     "questions": [
@@ -11986,6 +13526,83 @@
             "reponse_modele": "Une meilleure concentration en classe."
           }
         }
+      },
+      {
+        "enonce": "Que signifie le sigle 30’APQ ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "30 minutes d’activité physique quotidienne.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "30 activités pédagogiques par trimestre."
+          },
+          {
+            "id": "3",
+            "texte": "30 minutes d’apprentissage physique par semaine."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "30 minutes d’activité physique quotidienne."
+          }
+        }
+      },
+      {
+        "enonce": "Combien d’écoles volontaires sont citées dans le texte ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Plus de 7 000.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Près de 500 000."
+          },
+          {
+            "id": "3",
+            "texte": "Un peu moins de 1 000."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Plus de 7 000."
+          }
+        }
+      },
+      {
+        "enonce": "Les trente minutes doivent être faites à la suite.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le texte permet de répartir les activités en plusieurs moments de la journée."
+          }
+        }
       }
     ],
     "tags": [
@@ -12003,7 +13620,7 @@
     "scene": "Musique et apprentissage, que dit l’étude ?",
     "support": {
       "titre": "Musique et apprentissage, que dit l’étude ?",
-      "texte": "Une étude de 1993 sur l’écoute de Mozart a popularisé l’idée que la musique classique rendrait plus intelligent. Cette idée est appelée « effet Mozart ». Les conclusions de l’étude ont ensuite été discutées. L’article explique que des chercheurs s’intéressent aussi aux effets de la musique sur l’humeur.\n\nUne musique agréable peut rendre le moment de travail plus plaisant. Pour certains chercheurs, l’amélioration du moral pourrait expliquer une partie des résultats. La distinction est importante entre se sentir dans de bonnes conditions pour travailler et voir ses capacités intellectuelles augmenter.",
+      "texte": "Une étude de 1993 sur l’écoute de Mozart a popularisé l’idée que la musique classique rendrait plus intelligent. Cette idée est appelée « effet Mozart ». Les conclusions de l’étude ont ensuite été discutées. L’article explique que des chercheurs s’intéressent aussi aux effets de la musique sur l’humeur.\n\nUne musique agréable peut rendre le moment de travail plus plaisant. Pour certains chercheurs, l’amélioration du moral pourrait expliquer une partie des résultats. La distinction est importante entre se sentir dans de bonnes conditions pour travailler et voir ses capacités intellectuelles augmenter.\n\nSelon l’article, le choix du morceau compte. L’auteur propose d’essayer des morceaux au piano, à la guitare ou joués par quelques instruments à cordes pour travailler. Il rapporte que les études citées n’ont pas observé les mêmes effets selon le genre de musique.",
       "image": null
     },
     "questions": [
@@ -12110,6 +13727,83 @@
             "reponse_modele": "Se sentir prêt à travailler et devenir plus intelligent sont deux effets différents."
           }
         }
+      },
+      {
+        "enonce": "Quel type de morceau l’article suggère-t-il de choisir pour étudier ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Un morceau au piano ou à la guitare.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Un opéra avec un grand orchestre."
+          },
+          {
+            "id": "3",
+            "texte": "Un morceau sélectionné seulement pour son volume."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Un morceau au piano ou à la guitare."
+          }
+        }
+      },
+      {
+        "enonce": "Les études citées ont observé le même résultat pour tous les styles.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "L’article précise que le résultat varie selon le style de musique."
+          }
+        }
+      },
+      {
+        "enonce": "À quoi sert la recommandation musicale dans cet article ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "À choisir un accompagnement qui aide à se concentrer.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "À remplacer les exercices et les révisions."
+          },
+          {
+            "id": "3",
+            "texte": "À apprendre à jouer de l’instrument que l’on écoute."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "À choisir un accompagnement qui aide à se concentrer."
+          }
+        }
       }
     ],
     "tags": [
@@ -12127,7 +13821,7 @@
     "scene": "Se déplacer autrement à Angers",
     "support": {
       "titre": "Se déplacer autrement à Angers",
-      "texte": "À Angers, les travaux sur une ligne de tramway ont compliqué certains trajets en centre-ville. Des habitants ont choisi de se déplacer autrement. Un vélo électrique en libre-service peut servir à rejoindre son travail et à éviter les embouteillages. Dans le système présenté, il n’est pas nécessaire de rendre le vélo dans une station fixe.\n\nD’autres personnes utilisent une trottinette ou une planche à roulettes. L’article souligne qu’il est facile de transporter ces objets jusqu’à son bureau. On peut alors les garder près de soi. Le choix du moyen de transport dépend notamment du trajet et des possibilités de stationnement.",
+      "texte": "À Angers, les travaux sur une ligne de tramway ont compliqué certains trajets en centre-ville. Des habitants ont choisi de se déplacer autrement. Un vélo électrique en libre-service peut servir à rejoindre son travail et à éviter les embouteillages. Dans le système présenté, il n’est pas nécessaire de rendre le vélo dans une station fixe.\n\nD’autres personnes utilisent une trottinette ou une planche à roulettes. L’article souligne qu’il est facile de transporter ces objets jusqu’à son bureau. On peut alors les garder près de soi. Le choix du moyen de transport dépend notamment du trajet et des possibilités de stationnement.\n\nLa trottinette est surtout utilisée pour des trajets courts. L’article prend l’exemple de Léon, quinze ans, qui préfère sa planche à roulettes au bus. Un expert pense que ces usages peuvent durer, car les habitants adoptent de nouvelles habitudes de déplacement.",
       "image": null
     },
     "questions": [
@@ -12234,6 +13928,83 @@
             "reponse_modele": "Pour rejoindre leur bureau en évitant les bouchons."
           }
         }
+      },
+      {
+        "enonce": "Pour quel genre de trajet la trottinette est-elle particulièrement utile ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Un trajet court en ville.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Un déplacement entre deux régions."
+          },
+          {
+            "id": "3",
+            "texte": "Le transport de plusieurs passagers."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Un trajet court en ville."
+          }
+        }
+      },
+      {
+        "enonce": "Quel moyen de transport Léon préfère-t-il au bus ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "La planche à roulettes.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Le tramway."
+          },
+          {
+            "id": "3",
+            "texte": "Le vélo électrique en libre-service."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "La planche à roulettes."
+          }
+        }
+      },
+      {
+        "enonce": "Pour l’expert interrogé, ces pratiques vont forcément disparaître rapidement.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai"
+          },
+          {
+            "id": "2",
+            "texte": "Faux",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Il pense que les habitants changent durablement leur façon de se déplacer."
+          }
+        }
       }
     ],
     "tags": [
@@ -12251,7 +14022,7 @@
     "scene": "Des billets moins chers pour les spectacles",
     "support": {
       "titre": "Des billets moins chers pour les spectacles",
-      "texte": "Deux étudiants amateurs de théâtre ont créé ShopTaPlace. Leur application propose à prix réduit des places restées libres dans les salles de spectacle. Ils se sont inspirés d’une application qui vend des produits alimentaires invendus. Les réductions sur les billets peuvent atteindre 70 %, et des places restent disponibles jusqu’à quelques minutes avant certaines représentations.\n\nCe système aide les salles à accueillir davantage de spectateurs. Il vise entre autres les jeunes adultes qui fréquentent peu les théâtres. Le service est présenté comme gratuit pour les salles partenaires.",
+      "texte": "Deux étudiants amateurs de théâtre ont créé ShopTaPlace. Leur application propose à prix réduit des places restées libres dans les salles de spectacle. Ils se sont inspirés d’une application qui vend des produits alimentaires invendus. Les réductions sur les billets peuvent atteindre 70 %, et des places restent disponibles jusqu’à quelques minutes avant certaines représentations.\n\nCe système aide les salles à accueillir davantage de spectateurs. Il vise entre autres les jeunes adultes qui fréquentent peu les théâtres. Le service est présenté comme gratuit pour les salles partenaires.\n\nUn directeur de théâtre reconnaît qu’une place vendue au dernier moment peut aider à remplir sa salle. Il se demande toutefois comment donner envie à ces visiteurs de revenir régulièrement. L’article indique que l’application avait déjà attiré plus de 10 000 utilisateurs après quelques mois.",
       "image": null
     },
     "questions": [
@@ -12358,6 +14129,83 @@
             "reponse_modele": "Des jeunes adultes qui vont peu au théâtre."
           }
         }
+      },
+      {
+        "enonce": "Quelle difficulté reste à résoudre pour le directeur ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Faire revenir régulièrement les spectateurs.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Convaincre les comédiens de jouer moins souvent."
+          },
+          {
+            "id": "3",
+            "texte": "Choisir un tarif pour l’abonnement des salles."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Faire revenir régulièrement les spectateurs."
+          }
+        }
+      },
+      {
+        "enonce": "L’application a attiré plus de 10 000 utilisateurs selon l’article.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "L’article donne ce chiffre après quelques mois de fonctionnement."
+          }
+        }
+      },
+      {
+        "enonce": "Quel avantage le service présente-t-il pour les salles partenaires ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Elles peuvent proposer leurs places libres et utiliser le service gratuitement.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Elles peuvent se passer de préparer leurs représentations."
+          },
+          {
+            "id": "3",
+            "texte": "Elles peuvent augmenter le prix des places invendues."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Elles peuvent proposer leurs places libres et utiliser le service gratuitement."
+          }
+        }
       }
     ],
     "tags": [
@@ -12375,7 +14223,7 @@
     "scene": "Emporter les restes de son repas",
     "support": {
       "titre": "Emporter les restes de son repas",
-      "texte": "Dans le texte, le « doggy bag » désigne un sac ou une boîte qui permet aux clients d’emporter ce qu’ils n’ont pas mangé au restaurant. Certains établissements prévoient des portions et des recettes qu’il est facile de réchauffer plus tard. Les clients peuvent ainsi finir leur repas à la maison.\n\nPour un restaurateur interrogé, il faut aussi éviter de produire trop de restes. Il conseille notamment d’adapter les achats aux besoins de la cuisine. Le texte présente donc deux moments où agir contre le gaspillage, la préparation du repas et la fin du repas.",
+      "texte": "Dans le texte, le « doggy bag » désigne un sac ou une boîte qui permet aux clients d’emporter ce qu’ils n’ont pas mangé au restaurant. Certains établissements prévoient des portions et des recettes qu’il est facile de réchauffer plus tard. Les clients peuvent ainsi finir leur repas à la maison.\n\nPour un restaurateur interrogé, il faut aussi éviter de produire trop de restes. Il conseille notamment d’adapter les achats aux besoins de la cuisine. Le texte présente donc deux moments où agir contre le gaspillage, la préparation du repas et la fin du repas.\n\nCertains restaurants réduisent aussi le nombre de plats sur la carte pour maîtriser les quantités achetées. Un restaurateur propose d’utiliser davantage de parties habituellement jetées, comme certaines épluchures. L’article rapporte qu’en France le coût du gaspillage est estimé à plusieurs milliards d’euros par an.",
       "image": null
     },
     "questions": [
@@ -12480,6 +14328,83 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Le gaspillage de nourriture."
+          }
+        }
+      },
+      {
+        "enonce": "Que font certains restaurants pour mieux maîtriser les achats ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Ils proposent moins de plats sur leur carte.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Ils achètent les mêmes quantités tous les jours."
+          },
+          {
+            "id": "3",
+            "texte": "Ils suppriment la possibilité d’emporter les restes."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Ils proposent moins de plats sur leur carte."
+          }
+        }
+      },
+      {
+        "enonce": "Le texte cite les épluchures comme exemple de partie parfois réutilisable.",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": false,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Vrai",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Faux"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Certaines épluchures font partie des ingrédients qu’on peut valoriser."
+          }
+        }
+      },
+      {
+        "enonce": "Comment l’article présente-t-il le coût annuel du gaspillage en France ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Il se chiffre en milliards d’euros.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Il ne concerne que le prix des sacs et des boîtes."
+          },
+          {
+            "id": "3",
+            "texte": "Il est limité au budget des restaurants de campagne."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Il se chiffre en milliards d’euros."
           }
         }
       }
