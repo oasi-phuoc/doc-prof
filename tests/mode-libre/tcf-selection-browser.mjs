@@ -22,27 +22,31 @@ const config = (domain, exerciseType, topic, extra = {}) =>
   ({ domain, exerciseType, topic, count: 1, columns: 1, difficulty: 'facile', ...extra })
 const button = (scope, name) => scope.getByRole('button', { name, exact: true })
 const panel = (page) => page.locator('#activity-editor')
+const normalPanel = (page) => page.locator('#activity-settings')
 const printed = (page) => page.locator('.print-only-sheets')
 const statements = (page) => panel(page).getByRole('textbox', { name: 'Énoncé', exact: true })
 const values = (locator) => locator.evaluateAll((fields) => fields.map(({ value }) => value))
 const questions = (page) => panel(page).getByRole('list', { name: 'Questions de la banque', exact: true }).getByRole('checkbox')
-const activityPicker = (page) => panel(page).getByLabel('Activité', { exact: true })
 const mainAudioPicker = (page) => panel(page).getByLabel('Audio principal de la banque', { exact: true })
 const oralScenarioPicker = (page) => panel(page).getByLabel('Scénario de production orale', { exact: true })
+const bankLabels = { CO: 'Audio principal de la banque', CE: 'Texte de la banque',
+  PE: 'Sujet de production écrite', PO: 'Scénario de production orale' }
 
 const chooseGrammarActivity = (page, topic, type, id) => {
-  const options = grammarSkillSupports(grammarSkillGroupForType(topic, type))
+  const group = grammarSkillGroupForType(topic, type)
+  const options = grammarSkillSupports(group)
   const row = options.find(({ source }) => source.type.id === type)
   const support = row.supports.find((entry) => entry.id === id && entry.level === 'A1')
   assert(support, id)
-  return activityPicker(page).selectOption(grammarSupportKey(row.source, support))
+  return page.locator('#activity-settings, #activity-editor').getByLabel(bankLabels[group.skill], { exact: true })
+    .selectOption(grammarSupportKey(row.source, support))
 }
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium' })
 try {
   const context = await browser.newContext({ baseURL, viewport: { width: 1440, height: 940 } })
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: baseURL }])
-  async function open(pages, evaluation = false) {
+  async function open(pages, evaluation = false, startLibre = true) {
     const page = await context.newPage()
     page.setDefaultTimeout(12000)
     page.on('dialog', (dialog) => dialog.accept())
@@ -63,7 +67,7 @@ try {
       libreMode: false, libreSnapshot: null, printCorrections: false, pages })
     await page.goto('/generateur')
     if (evaluation && pages.length > 1) await button(page, 'Page 2').click()
-    await button(page, 'Mode libre').click()
+    if (startLibre) await button(page, 'Mode libre').click()
     return { page, save: async () => {
       await button(page, 'Enregistrer').click()
       const dialog = page.getByRole('dialog', { name: 'Enregistrer la fiche' })
@@ -73,16 +77,34 @@ try {
       return saved
     } }
   }
-  const openTcf = (exerciseType, topic, extra) => open([
+  const openTcf = (exerciseType, topic, extra, startLibre = true) => open([
     config('tcf-csc', 'tcf-consignes', 'tcf-info', { customFrenchAssessment: true, pointsPerQuestion: 0 }),
     config('tcf-csc', exerciseType, topic, extra),
-  ], true)
+  ], true, startLibre)
 
   const longAudios = tcfLongAudioEntries(tcfBankAllLevels('CO'))
   const longAudio = longAudios.find(({ audio }) => audio.endsWith('/ah-fait-beau-aujourd-hui.mp3'))
   assert(longAudio)
   const oldAudio = longAudios.find(({ audio }) => audio !== longAudio.audio)
   assert(oldAudio)
+  const normalOral = await open([config('tcf-csc', 'tcf-co-ex-3', 'tcf-co', {
+    tcfAudioPickMode: 'libre', tcfAudioSlots: [oldAudio.audio], tcfQuestionCount: 3, tcfQuestionPoints: [6, 5, 4],
+  })], false, false)
+  const simpleAudio = normalPanel(normalOral.page).getByLabel(bankLabels.CO, { exact: true })
+  assert.equal(await simpleAudio.inputValue(), oldAudio.audio)
+  await simpleAudio.selectOption(longAudio.audio)
+  const printedOral = await printed(normalOral.page).textContent()
+  for (const { enonce } of longAudio.questionPool) assert(printedOral.includes(enonce), enonce)
+  assert.equal(await normalPanel(normalOral.page).getByLabel('Nombre de questions', { exact: true }).inputValue(), String(longAudio.questionPool.length))
+  const savedNormalOral = await normalOral.save()
+  assert.deepEqual(savedNormalOral.tcfAudioSlots, [longAudio.audio])
+  assert.equal(savedNormalOral.tcfQuestionPoints, undefined)
+  await normalOral.page.reload()
+  assert.equal(await simpleAudio.inputValue(), longAudio.audio)
+  await button(normalOral.page, 'Mode libre').click()
+  assert.equal(await mainAudioPicker(normalOral.page).inputValue(), longAudio.audio)
+  assert.deepEqual(await values(statements(normalOral.page)), longAudio.questionPool.map(({ enonce }) => enonce))
+  await normalOral.page.close()
   const oral = await openTcf('tcf-co-ex-3', 'tcf-co', {
     tcfAudioPickMode: 'libre', tcfAudioSlots: [oldAudio.audio],
   })
@@ -261,9 +283,10 @@ try {
     tcfAudioPickMode: 'libre', tcfAudioSlots: oldTracks,
   })])
   await button(standaloneAssociation.page, 'Fermer le mode libre').click()
+  await normalPanel(standaloneAssociation.page).getByText('Pistes de la série', { exact: true }).click()
   const normalSlots = standaloneAssociation.page.locator('.settings-panel .tcf-co-audio-slots select')
   assert.deepEqual(await values(normalSlots), oldTracks)
-  assert.equal(await normalSlots.first().locator('option[value=""]').textContent(), 'Tout')
+  assert.equal(await normalSlots.first().locator('option[value=""]').textContent(), 'Tirer cette piste au hasard')
   await standaloneAssociation.page.close()
 
   for (const [type, topic, label] of [
@@ -271,8 +294,8 @@ try {
     ['tcf-pe-ex-4', 'tcf-pe', 'Sujet de production écrite'],
     ['tcf-po', 'tcf-po', 'Scénario de production orale'],
   ]) {
-    const { page, save } = await openTcf(type, topic)
-    const picker = panel(page).getByLabel(label, { exact: true })
+    const { page, save } = await openTcf(type, topic, undefined, false)
+    const picker = normalPanel(page).getByLabel(label, { exact: true })
     const current = await picker.inputValue()
     const source = tcfSlotBank('A0-A1', tcfSlotByTypeId[type]).find((entry) =>
       entry.id !== current && (topic !== 'tcf-ce' || entry.questions.length >= 2))
@@ -281,6 +304,8 @@ try {
     await picker.selectOption(source.id)
     assert.equal(await picker.inputValue(), source.id)
     assert.notEqual(await printed(page).textContent(), before, type)
+    await button(page, 'Mode libre').click()
+    assert.equal(await panel(page).getByLabel(label, { exact: true }).inputValue(), source.id)
     if (topic === 'tcf-ce') {
       assert.deepEqual(await values(statements(page)), source.questions.map(({ enonce }) => enonce))
       await panel(page).getByText(/^Questions de la banque \(/).click()
@@ -329,10 +354,11 @@ try {
   const standard = await open([
     config('tcf-csc', 'tcf-consignes', 'tcf-info'),
     config('tcf-csc', 'tcf-po', 'tcf-po', { tcfBankId: train.id }),
-  ], true)
-  await oralScenarioPicker(standard.page).selectOption(doctor.id)
-  await panel(standard.page).getByRole('status').filter({ hasText: /^Évaluation personnalisée/ }).waitFor()
-  assert.equal(await oralScenarioPicker(standard.page).inputValue(), doctor.id)
+  ], true, false)
+  const normalScenario = normalPanel(standard.page).getByLabel(bankLabels.PO, { exact: true })
+  await normalScenario.selectOption(doctor.id)
+  await normalPanel(standard.page).getByRole('status').filter({ hasText: /^Évaluation personnalisée/ }).waitFor()
+  assert.equal(await normalScenario.inputValue(), doctor.id)
   const copy = await standard.page.evaluate(() => history.state.clairfleFiche)
   assert.equal(copy.id, null)
   assert.equal(copy.recipe.pages[1].tcfBankId, doctor.id)
@@ -348,8 +374,13 @@ try {
   const recordings = grammarCoEntries(theme.id, 'A1').filter(({ exercise }) => exercise.questions.length >= 2)
   const co = await open([config('grammaire', grammarCoTypeId(theme.subId), theme.topic, {
     count: 2, grammarCoLevel: 'A1', grammarCoAudioId: recordings[0].exercise.id,
-  })])
+  })], false, false)
   await chooseGrammarActivity(co.page, theme.topic, grammarCoTypeId(theme.subId), recordings[1].exercise.id)
+  const grammarAudio = normalPanel(co.page).getByLabel(bankLabels.CO, { exact: true })
+  const chosenGrammarAudio = await grammarAudio.inputValue()
+  assert(chosenGrammarAudio.endsWith(`:${recordings[1].exercise.id}`))
+  await button(co.page, 'Mode libre').click()
+  assert.equal(await mainAudioPicker(co.page).inputValue(), chosenGrammarAudio)
   await panel(co.page).getByText(/^Questions de la banque \(/).click()
   const grammarCoChecks = questions(co.page)
   const grammarPool = await grammarCoChecks.count()
@@ -472,7 +503,7 @@ try {
     assert.deepEqual(newProduction.grammarSnapshot.questions.map(({ id }) => id), [bank.units[original].id])
     await production.page.close()
   }
-  console.log('Sélecteur Activité CO, CE, PE, PO en TCF et Grammaire, remplacement des scènes, annulation et réouverture vérifiés.')
+  console.log('Banques CO, CE, PE et PO du TCF et de Grammaire, passage entre les modes et réouverture vérifiés.')
 } finally {
   await browser.close()
 }

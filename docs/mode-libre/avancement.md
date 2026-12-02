@@ -339,13 +339,15 @@ La copie permet de déplacer les pages après les consignes, de modifier les qua
 
 ### Choix des supports et des questions en français
 
-Dans le panneau Libre, les listes **Audio principal de la banque**, **Texte de la banque**, **Sujet de production écrite** et **Scénario de production orale** affichent les supports de l’activité. Pour un document CO à piste unique, choisir un audio long charge sa transcription et toutes ses questions dans l’ordre de la banque. En CE, choisir un texte charge aussi toutes ses questions. La liste **Questions de la banque** permet ensuite d’ajuster la sélection sur la fiche. En PE et en PO, le sujet ou scénario vient avec son contenu et son corrigé. Depuis une évaluation standard, choisir un support crée une copie personnalisée.
+Dans le panneau de gauche, les listes **Audio principal de la banque**, **Texte de la banque**, **Sujet de production écrite** et **Scénario de production orale** sont accessibles en mode normal et en mode libre. Pour un document CO à piste unique, choisir un audio long charge sa transcription et toutes ses questions dans l’ordre de la banque. En CE, choisir un texte charge aussi toutes ses questions. La liste **Questions de la banque** permet ensuite d’ajuster la sélection en mode libre. En PE et en PO, le sujet ou scénario vient avec son contenu et son corrigé. Depuis une évaluation TCF ou TPF standard, choisir un support crée une copie personnalisée dans le mode actif.
 
 Six pistes ont été remises dans l’ordre de leur transcription, dont « Choisir entre le tennis et une sortie à vélo » et « Le Train Bleu, restaurant de la Gare de Lyon ».
 
 En Grammaire, les audios à questions retrouvent leur banque complète après enregistrement. Les fiches graduées de compréhension écrite permettent de choisir les textes puis les questions de chaque texte. Les productions graduées proposent les sujets de leur niveau.
 
-Le parcours `tests/mode-libre/tcf-selection-browser.mjs` vérifie les choix sur les fiches TCF et Grammaire dans Chromium, leur effet sur le contenu et leur conservation dans les recettes. Il vérifie aussi que les points d’une fiche TCF indépendante restent associés aux questions cochées.
+En Sciences et santé, Société suisse et Vie scolaire, les listes réunissent les supports de la même compétence dans le domaine, classés par niveau. La sélection ouvre l’activité associée avec son thème et son contenu. Les pistes d’une même leçon de Vie scolaire peuvent être choisies individuellement.
+
+Le parcours `tests/mode-libre/tcf-selection-browser.mjs` vérifie les choix sur les fiches TCF et Grammaire dans Chromium, leur effet sur le contenu et leur conservation dans les recettes. Il vérifie aussi que les points d’une fiche TCF indépendante restent associés aux questions cochées. Le parcours `tests/mode-libre/curriculum-supports-browser.mjs` vérifie les quatre compétences dans les deux modes pour Sciences et santé, Société suisse et Vie scolaire.
 
 #### Tirage par piste en compréhension orale TCF
 

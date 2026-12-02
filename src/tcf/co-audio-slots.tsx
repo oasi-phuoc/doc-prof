@@ -1,9 +1,7 @@
 /**
- * Paramètres CO ex. 1–5 : tirage Aléatoire (tag de l’exercice) ou Libre
- * (listes déroulantes filtrées sur le même tag).
+ * Choix des pistes dans une série CO.
  */
 import { useMemo } from 'react'
-import { FieldHelp } from '@/components/generator/FieldHelp'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
 import { resolveTcfAudioReference } from './audio-replacements'
 import {
@@ -16,7 +14,7 @@ import {
 } from './audio-bank'
 import { TCF_SCENARIOS, TCF_SCENARIO_AUTRE, tcfCoSlotNumber } from './catalog'
 import { tcfBank, tcfBankAllLevels } from './loader'
-import { tcfGroupId, tcfScene } from './sources'
+import { tcfGroupId } from './sources'
 import { TCF_LONG_DEFAULT_QUESTIONS } from './draw-series'
 import type { TcfNiveau } from './types'
 
@@ -84,12 +82,6 @@ function scenarioLabel(id: string): string {
   return TCF_SCENARIOS.find((s) => s.id === id)?.label ?? TCF_SCENARIO_AUTRE.label
 }
 
-function entryOptionLabel(entry: TcfAudioEntry): string {
-  const scene = tcfScene(entry.exercise)
-  if (scene && scene !== entry.label) return entry.label
-  return entry.label
-}
-
 type AudioOptGroup = { id: string; label: string; items: TcfAudioEntry[] }
 
 export function tcfCoAudioGroups(entries: TcfAudioEntry[]): AudioOptGroup[] {
@@ -102,7 +94,7 @@ export function tcfCoAudioGroups(entries: TcfAudioEntry[]): AudioOptGroup[] {
     buckets.set(id, list)
   }
   for (const list of buckets.values()) {
-    list.sort((a, b) => entryOptionLabel(a).localeCompare(entryOptionLabel(b), 'fr', { numeric: true }))
+    list.sort((a, b) => a.label.localeCompare(b.label, 'fr', { numeric: true }))
   }
   return order
     .filter((id) => (buckets.get(id)?.length ?? 0) > 0)
@@ -124,9 +116,7 @@ export function TcfCoAudioSlotsPicker({
   niveau,
   sameLevel = false,
   slots,
-  questionCount,
-  pickMode = 'aleatoire',
-  manual = false,
+  expanded,
   replaceableTrackCount = 0,
   onPickAudio,
   onChange,
@@ -135,16 +125,12 @@ export function TcfCoAudioSlotsPicker({
   niveau: TcfNiveau
   sameLevel?: boolean
   slots?: Array<string | undefined>
-  questionCount?: number
-  /** Défaut Aléatoire : tirage selon le tag ; Libre : menus filtrés sur ce tag. */
-  pickMode?: 'aleatoire' | 'libre'
-  manual?: boolean
+  expanded: boolean
   replaceableTrackCount?: number
   onPickAudio?: (entries: readonly TcfAudioEntry[], index: number) => boolean
   onChange: (patch: {
     tcfAudioSlots?: Array<string | undefined>
-    tcfQuestionCount?: number
-    tcfAudioPickMode?: 'aleatoire' | 'libre'
+    tcfAudioPickMode?: 'libre'
     tcfExercise?: undefined
     tcfBankId?: undefined
     contentSeed?: number
@@ -155,7 +141,6 @@ export function TcfCoAudioSlotsPicker({
   const level = sameLevel ? niveau : undefined
   const pool = useMemo(() => (kind ? tcfCoAudioPool(kind, level) : []), [kind, level])
   const groups = useMemo(() => tcfCoAudioGroups(pool), [pool])
-  const isLibre = manual || pickMode === 'libre'
 
   if (!kind || !slotCount || pool.length === 0) return null
 
@@ -194,98 +179,34 @@ export function TcfCoAudioSlotsPicker({
     })
   }
 
-  return (
+  const controls = (
     <div className="quad-libre-block tcf-editor tcf-co-audio-slots">
-      {!manual && <div className="mode-toggle-block" data-control-help>
-        <b>Exercice <FieldHelp label="le tirage">La banque propose les audios de la catégorie « {kind} ».</FieldHelp></b>
-        <div className="mode-toggle" role="group" aria-label="Tirage des audios : aléatoire ou libre">
-          <button
-            type="button"
-            className={!isLibre ? 'active' : undefined}
-            aria-pressed={!isLibre}
-            onClick={() =>
-              onChange({
-                tcfAudioPickMode: 'aleatoire',
-                tcfAudioSlots: undefined,
-                tcfExercise: undefined,
-                tcfBankId: undefined,
-                contentSeed: Date.now() % 1_000_000_000,
-              })
-            }
-          >
-            Aléatoire
-          </button>
-          <button
-            type="button"
-            className={isLibre ? 'active' : undefined}
-            aria-pressed={isLibre}
-            onClick={() =>
-              onChange({
-                tcfAudioPickMode: 'libre',
-                tcfExercise: undefined,
-                tcfBankId: undefined,
-                contentSeed: Date.now() % 1_000_000_000,
-              })
-            }
-          >
-            Libre
-          </button>
-        </div>
-      </div>}
-      {isLibre
-        ? current.map((value, i) => (
-            <label className="tcf-field" key={`audio-slot-${i}`}>
-              <span>{slotLabel(kind, slotCount, i)}</span>
-              <select
-                className="pill-input"
-                aria-label={slotLabel(kind, slotCount, i)}
-                value={value}
-                onChange={(event) => setSlot(i, event.target.value)}
-              >
-                <option value="" disabled={i < replaceableTrackCount && !randomCandidates.some((entry) => isCompatible(entry, i))}>
-                  {i < replaceableTrackCount ? 'Tirer cette piste au hasard' : 'Tout'}
-                </option>
-                {groups.map((g) => (
-                  <optgroup key={g.id} label={g.label}>
-                    {g.items.map((entry) => (
-                      <option key={entry.audio} value={entry.audio} disabled={!isCompatible(entry, i)}>
-                        {entryOptionLabel(entry)}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
-            </label>
-          ))
-        : null}
-      {kind === 'long' && !manual ? (
-        <div className="tcf-field" data-control-help>
-          <div className="help-field-heading"><span>Nombre de questions</span>
-            <FieldHelp label="le nombre de questions">Le générateur choisit cinq questions dans la banque de l’audio par défaut.</FieldHelp>
-          </div>
-          <input
+      {current.map((value, i) => (
+        <label className="tcf-field" key={`audio-slot-${i}`}>
+          <span>{slotLabel(kind, slotCount, i)}</span>
+          <select
             className="pill-input"
-            type="number"
-            aria-label="Nombre de questions"
-            inputMode="numeric"
-            min={1}
-            max={20}
-            step={1}
-            value={questionCount ?? TCF_LONG_DEFAULT_QUESTIONS}
-            onChange={(event) => {
-              const raw = Number(event.target.value)
-              if (!Number.isFinite(raw)) return
-              const next = Math.max(1, Math.min(20, Math.round(raw)))
-              onChange({
-                tcfQuestionCount: next,
-                tcfExercise: undefined,
-                tcfBankId: undefined,
-                contentSeed: Date.now() % 1_000_000_000,
-              })
-            }}
-          />
-        </div>
-      ) : null}
+            aria-label={slotLabel(kind, slotCount, i)}
+            value={value}
+            onChange={(event) => setSlot(i, event.target.value)}
+          >
+            <option value="" disabled={i < replaceableTrackCount && !randomCandidates.some((entry) => isCompatible(entry, i))}>
+              {i < replaceableTrackCount ? 'Tirer cette piste au hasard' : 'Tout'}
+            </option>
+            {groups.map((g) => (
+              <optgroup key={g.id} label={g.label}>
+                {g.items.map((entry) => (
+                  <option key={entry.audio} value={entry.audio} disabled={!isCompatible(entry, i)}>{entry.label}</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+      ))}
     </div>
   )
+  return expanded ? controls : <details className="libre-theory-block">
+    <summary>Pistes de la série</summary>
+    {controls}
+  </details>
 }

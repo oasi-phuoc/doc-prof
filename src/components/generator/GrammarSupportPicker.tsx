@@ -1,24 +1,15 @@
-import { useId } from 'react'
 import {
   grammarChosenSupport,
   grammarSkillSupports,
   grammarSupportKey,
-  type GrammarSkill,
   type GrammarSkillGroup,
   type GrammarSkillSupport,
   type GrammarSupportOptions,
 } from '@/grammaire/exercises/skill-banks'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import type { ExerciseBlock } from '@/math/types'
-import { hasLockedItems } from './libre/flat-items'
 import { applyType, clearLibreContentFreeze } from './page-helpers'
-
-const labels: Record<GrammarSkill, string> = {
-  CO: 'Audio',
-  CE: 'Texte',
-  PE: 'Sujet écrit',
-  PO: 'Sujet oral',
-}
+import { canReplaceActivitySupport, SupportBankSelect, supportBankLabels } from './SupportBankSelect'
 
 export function grammarSupportChange(block: ExerciseBlock, source: GrammarSupportOptions['source'], support?: GrammarSkillSupport): Partial<ExerciseBlock> {
   const patch = {
@@ -48,24 +39,15 @@ export function grammarSupportChange(block: ExerciseBlock, source: GrammarSuppor
   return patch
 }
 
-export function canChangeGrammarSupport(block: ExerciseBlock): boolean {
-  // The shared page updater checks locks when the support is replaced.
-  return hasLockedItems(block) || !(block.libreItems?.length || block.a5RightLibre || block.grammarSnapshot?.editedInLibre ||
-    block.tcfExercise || Object.keys(block.grammarScenarioExercises ?? {}).length) ||
-    window.confirm('Changer de support remplacera les modifications manuelles de cet exercice. Continuer ?')
-}
-
-export function GrammarSupportPicker({ group, block, label = labels[group.skill], onChange }: {
+export function GrammarSupportPicker({ group, block, onChange }: {
   group: GrammarSkillGroup
   block: ExerciseBlock
-  label?: string
   onChange: (patch: Partial<ExerciseBlock>) => void
 }) {
   const options = grammarSkillSupports(group)
   const current = grammarChosenSupport(block, options)
-  const labelId = useId()
   function chooseSupport(choice: string) {
-    if (!canChangeGrammarSupport(block)) return
+    if (!canReplaceActivitySupport(block)) return
     if (!choice) {
       const origin = options.find(({ source }) => source.type.id === block.exerciseType)
       if (origin) onChange(grammarSupportChange(block, origin.source))
@@ -79,20 +61,13 @@ export function GrammarSupportPicker({ group, block, label = labels[group.skill]
       }
     }
   }
-  return <div className="select-shell">
-    <span id={labelId}>{label}</span>
-    <div className="select-box">
-      <select className="select-control" aria-labelledby={labelId} value={current ?? ''} onChange={event => chooseSupport(event.currentTarget.value)}>
-        {group.skill !== 'CO' && <option value="">{block.grammarSnapshot?.editedInLibre && !current ? 'Sélection de la fiche' : 'Tirage automatique'}</option>}
-        {group.skill === 'CO' && !current && <option value="" disabled>Choisir un audio</option>}
-        {options.map(({ source, supports }) => <optgroup key={source.type.id} label={source.label}>
-          {supports.map(support => {
-            const key = grammarSupportKey(source, support)
-            return <option value={key} key={key}>{support.label} · {support.level}</option>
-          })}
-        </optgroup>)}
-      </select>
-      <span className="select-caret" aria-hidden />
-    </div>
-  </div>
+  return <SupportBankSelect label={supportBankLabels[group.skill]} value={current ?? ''} onChange={chooseSupport}
+    groups={options.filter(({ supports }) => supports.length).map(({ source, supports }) => ({
+      id: source.type.id,
+      label: source.label,
+      options: supports.map((support) => ({ value: grammarSupportKey(source, support), label: `${support.label} · ${support.level}` })),
+    }))}>
+    {group.skill !== 'CO' && <option value="">{block.grammarSnapshot?.editedInLibre && !current ? 'Sélection de la fiche' : 'Tirage automatique'}</option>}
+    {group.skill === 'CO' && !current && <option value="" disabled>Choisir un audio</option>}
+  </SupportBankSelect>
 }

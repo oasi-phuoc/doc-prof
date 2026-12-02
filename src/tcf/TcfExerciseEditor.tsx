@@ -40,7 +40,6 @@ import { drawTcfSeries } from './draw-series'
 import { tcfBank, tcfBankAllLevels, tcfExerciseById, tcfSlotBank } from './loader'
 import { checkTcfSupport, hasTcfLockedQuestions, identifyTcfQuestions, isTcfStructuredCorrectionComplete, usesTcfStructuredCorrection } from './libre-questions'
 import { QuestionEditor } from './QuestionEditor'
-import { tcfScenarioGroups, type TcfScenarioGroup } from './sources'
 import { emptyTcfExercise, emptyTcfQuestion, tcfExerciseId } from './templates'
 import { checkTcfMedia, validateTcfExercise } from './validate'
 import { TCF_PE_TEXTE_IMAGES_CONSIGNE } from './pe-defaults'
@@ -1095,106 +1094,6 @@ function cleanForExport(raw: TcfExercise): TcfExercise {
     default:
       return ex
   }
-}
-
-/**
- * Choix de l’exercice dans la banque (panneau de gauche).
- * CE : uniquement « Exercice » (tous les items, regroupés par scénario).
- * PE / PO / CO restants : filtre Thème / Scénario + Exercice.
- */
-export function TcfBankPicker({
-  niveau,
-  typeId,
-  scenario,
-  bankId,
-  edited,
-  manual = false,
-  onChange,
-}: {
-  niveau: TcfNiveau
-  typeId: string
-  scenario?: string
-  bankId?: string
-  edited: boolean
-  manual?: boolean
-  onChange: (patch: EditorPatch) => void
-}) {
-  const slot = tcfSlotByTypeId[typeId]
-  const sourceLabel = !manual ? 'Exercice' : slot?.competence === 'PO' ? 'Sujet de production orale'
-    : slot?.competence === 'PE' ? 'Sujet de production écrite'
-    : slot?.competence === 'CE' ? 'Texte de la banque' : 'Exercice'
-  const bank = useMemo(() => (slot ? tcfSlotBank(niveau, slot) : []), [slot, niveau])
-  const groups = useMemo(() => tcfScenarioGroups(bank), [bank])
-  if (!slot || bank.length === 0) return null
-
-  /** CE : pas de filtre Scénario — la liste Exercice montre toute la banque. */
-  const hideScenarioFilter = slot.competence === 'CE'
-  const shown = hideScenarioFilter ? groups : scenario ? groups.filter((g) => g.id === scenario) : groups
-  const options = (group: TcfScenarioGroup) =>
-    group.items.map(({ exercise, label }) => (
-      <option key={exercise.id} value={exercise.id}>
-        {label}
-      </option>
-    ))
-
-  const byTheme = slot.competence === 'PE' || slot.competence === 'PO'
-
-  return (
-    <div className="quad-libre-block tcf-editor">
-      {hideScenarioFilter ? null : (
-        <label className="tcf-field">
-          <span>{byTheme ? 'Thème' : 'Scénario'}</span>
-          <select
-            className="pill-input"
-            value={scenario ?? ''}
-            onChange={(event) =>
-              onChange({
-                tcfScenario: event.target.value || undefined,
-                tcfBankId: undefined,
-                tcfExercise: undefined,
-              })
-            }
-          >
-            <option value="">
-              {byTheme ? 'Tous les thèmes' : 'Tous les scénarios'} ({bank.length})
-            </option>
-            {groups.map((g) => (
-              <option key={g.id} value={g.id}>
-                {g.label} ({g.items.length})
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      <label className="tcf-field">
-        <span>{sourceLabel}</span>
-        <select
-          className="pill-input"
-          aria-label={sourceLabel}
-          value={bankId ?? ''}
-          onChange={(event) => onChange({
-            tcfBankId: event.target.value || undefined,
-            tcfExercise: undefined,
-            ...(manual && slot.competence === 'CE' ? { tcfAudioPickMode: 'libre' as const } : {}),
-          })}
-        >
-          <option value="">Tout</option>
-          {shown.length === 1
-            ? options(shown[0]!)
-            : shown.map((g) => (
-                <optgroup key={g.id} label={g.label}>
-                  {options(g)}
-                </optgroup>
-              ))}
-        </select>
-      </label>
-      {edited ? (
-        <small className="muted">
-          Exercice modifié en mode libre : choisir un exercice ici remet celui de la banque.
-        </small>
-      ) : null}
-    </div>
-  )
 }
 
 /**

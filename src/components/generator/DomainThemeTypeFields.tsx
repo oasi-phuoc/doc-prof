@@ -15,7 +15,9 @@ import { PhraseCategoryControls } from './PhraseCategoryControls'
 import { PhraseImageLabelControls } from './PhraseImageLabelControls'
 import { GrammarCoLevelControl } from './GrammarCoLevelControl'
 import { GrammarLevelControl } from './GrammarLevelControl'
-import { canChangeGrammarSupport, grammarSupportChange, GrammarSupportPicker } from './GrammarSupportPicker'
+import { grammarSupportChange, GrammarSupportPicker } from './GrammarSupportPicker'
+import { CurriculumSupportPicker } from './CurriculumSupportPicker'
+import { canReplaceActivitySupport } from './SupportBankSelect'
 import { grammarBankFor } from '@/grammaire/curriculum/registry'
 import { grammarEligibleCount } from '@/grammaire/curriculum/generate'
 import { grammarCoThemeForType } from '@/grammaire/exercises/co-themes'
@@ -47,10 +49,9 @@ import {
 } from '@/math/coord-reperage'
 import { QUAD_SHAPE_LABELS } from '@/math/mesures'
 import { TcfCoAudioSlotsPicker, tcfCoAudioSlotCount } from '@/tcf/co-audio-slots'
-import { TcfBankPicker } from '@/tcf/TcfExerciseEditor'
 import { TcfActivityPicker } from '@/tcf/TcfActivityPicker'
 import { TCF_B1_DOMAIN, tcfMenuLabel, tcfSlotShownInMenu } from '@/tcf/catalog'
-import { TcfTaggedExercisePicker, tcfTaggedSlotKind } from '@/tcf/tagged-picker'
+import { tcfTaggedSlotKind } from '@/tcf/tagged-picker'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import type { TcfNiveau } from '@/tcf/types'
 import type { Dispatch, SetStateAction } from 'react'
@@ -72,7 +73,7 @@ import { ceArtFor } from '@/tcf/ce-art'
 import { blockItemsForConfig, tcfExerciseOnConfig } from './sheet-items'
 import { applyAssociationDialogueSlot, tcfExerciseAudios, type TcfAudioEntry } from '@/tcf/audio-bank'
 import { isGroupedTcfAudio, replaceTcfAudioTrack } from '@/tcf/co-regeneration'
-import { checkTcfSupport, hasTcfLockedQuestions, identifyTcfQuestions } from '@/tcf/libre-questions'
+import { checkTcfSupport, identifyTcfQuestions } from '@/tcf/libre-questions'
 import { keepTcfQuestionSettings } from '@/tcf/assessment'
 
 export type DomainThemeTypeFieldsProps = {
@@ -197,19 +198,17 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const listeningPractice = santePracticeForType(activeBlock.exerciseType)
   const listeningTopic = santeBodyListen && listeningTrack === 'phrases' ? 'corps'
     : listeningPractice?.kind === 'ecouter' ? listeningPractice.anatomy : undefined
-  const showTcfBank = isTcf && (!frenchAssessment || (libreMode && frenchAssessment === 'custom'))
+  const showTcfBank = isTcf && frenchAssessment !== 'standard'
   const tcfAudioSlotCount = tcfCoAudioSlotCount(activeBlock.exerciseType)
-  const shownTcf = isTcf && libreMode ? tcfExerciseOnConfig(worksheets, pageIndex, safeBlockIndex) ?? activeBlock.tcfExercise : undefined
+  const shownTcf = isTcf ? tcfExerciseOnConfig(worksheets, pageIndex, safeBlockIndex) ?? activeBlock.tcfExercise : undefined
   function changeTcfSource(patch: Partial<ExerciseBlock>) {
-    const next = libreMode ? { ...patch, tcfFormModes: undefined, tcfPageBreakAfter: undefined,
-      tcfQuestionPageBreakBefore: undefined, tcfQuestionPoints: undefined } : patch
+    const next = { ...clearLibreContentFreeze(), tcfScenario: undefined, tcfFormModes: undefined, tcfPageBreakAfter: undefined,
+      tcfQuestionPageBreakBefore: undefined, ...patch }
     if (onChooseAssessmentActivity) {
       onChooseAssessmentActivity(next)
       return
     }
-    if (libreMode && activeBlock.tcfExercise && !hasTcfLockedQuestions(activeBlock.tcfExercise) &&
-        !window.confirm('Remplacer le support et les modifications de cet exercice ?')) return
-    updatePage(next)
+    if (canReplaceActivitySupport(activeBlock)) updatePage(next)
   }
   const editableAssociation = shownTcf?.type_exercice === 'association_images' && shownTcf.support.audios?.length ? shownTcf : undefined
   const replaceableTracks = isGroupedTcfAudio(shownTcf) ? shownTcf.support.audios : editableAssociation?.support.audios
@@ -261,11 +260,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   }
   const grammarCoTheme = grammarCoThemeForType(activeBlock.exerciseType)
   const grammarSkill = isGrammaireDomain ? grammarSkillGroupForType(activeBlock.topic, activeBlock.exerciseType) : undefined
-  const grammarScenario = libreMode && isGrammaireDomain ? grammarScenarioFor(activeBlock.exerciseType) : undefined
+  const grammarScenario = isGrammaireDomain ? grammarScenarioFor(activeBlock.exerciseType) : undefined
   const grammarCoBank = grammarSkill?.skill === 'CO' ? grammarSkillSupports(grammarSkill) : []
   const schoolAudios = vieScolaireAudiosForType(activeBlock.exerciseType)
   const fixedListening = isSocieteCoType(activeBlock.exerciseType) || schoolAudios.length > 0
-  const selectedSchoolAudio = schoolAudios.find((audio) => audio.id === activeBlock.grammarCoAudioId) ?? schoolAudios[0]
   const grammarOrderBank=activeBlock.grammarLevel?grammarBankFor(activeBlock.exerciseType,activeBlock.grammarLevel):undefined
   const isGrammarOrder = isGrammaireDomain && activeBlock.grammarPresentation==='order' && (!grammarOrderBank||grammarOrderHasSentenceFilters(grammarOrderBank.units))
   const isSoutienOrder = isSoutienFr && parseSoutienType(activeBlock.exerciseType)?.kind === 'ordre'
@@ -350,17 +348,26 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   ),
                 )}
               </SelectBox>}
-              {isTcf && libreMode && (showTcfBank || onChooseAssessmentActivity) && <TcfActivityPicker
+              {isTcf && (showTcfBank || onChooseAssessmentActivity) && <TcfActivityPicker
                 typeId={activeBlock.exerciseType} niveau={tcfNiveau} sameLevel={activePage.domain === TCF_B1_DOMAIN}
                 placement={Boolean(placementTask)} bankId={activeBlock.tcfBankId}
                 firstAudio={activeBlock.tcfAudioSlots?.[0]} exercise={shownTcf}
-                onChange={(patch) => changeTcfSource({ ...clearLibreContentFreeze(), tcfScenario: undefined, ...patch })}
+                normalSettings={!libreMode && showTcfBank && !placementTask ? {
+                  scenario: activeBlock.tcfScenario,
+                  questionCount: activeBlock.tcfQuestionCount,
+                  filterThemes: tcfAudioSlotCount == null && tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) == null &&
+                    (shownTcf?.competence === 'PE' || shownTcf?.competence === 'PO'),
+                  onQuestionCount: (count) => {
+                    if (canReplaceActivitySupport(activeBlock)) updatePage({ tcfQuestionCount: count, tcfExercise: undefined })
+                  },
+                } : undefined}
+                onChange={changeTcfSource}
               />}
-              {libreMode && grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock}
-                label="Activité" onChange={updatePage} />}
-              {grammarScenario && <SelectBox label="Activité" value={grammarScenario.type.id} onChange={(id) => {
+              {grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock} onChange={updatePage} />}
+              <CurriculumSupportPicker domain={activePage.domain} block={activeBlock} onChange={updatePage} />
+              {grammarScenario && <SelectBox label="Parcours" value={grammarScenario.type.id} onChange={(id) => {
                 const next = grammarScenarioFor(id)
-                if (next && canChangeGrammarSupport(activeBlock)) updatePage(applyType(next.type, activeBlock))
+                if (next && canReplaceActivitySupport(activeBlock)) updatePage(applyType(next.type, activeBlock))
               }}>
                 {grammarScenarios.map(({ type }) => <option key={type.id} value={type.id}>{type.label}</option>)}
               </SelectBox>}
@@ -610,18 +617,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   })}
               </SelectBox>
               )}
-              {santeBodyListen && (
-                <SelectBox label="Piste audio" value={listeningTrack} onChange={(track) => {
-                  if (track !== 'echauffement' && track !== 'stand' && track !== 'phrases') return
-                  if (track !== listeningTrack) updatePage({ santeListeningTrack: track,
-                    count: track === 'phrases' ? 5 : 3, tcfExercise: undefined, libreItems: undefined, tcfFormModes: undefined,
-                  })
-                }}>
-                  <option value="echauffement">Les gestes de l’échauffement</option>
-                  <option value="stand">La visite du stand du corps</option>
-                  <option value="phrases">Phrases sur les parties du corps</option>
-                </SelectBox>
-              )}
               {listeningTopic && (
                 <SelectBox label="Pistes à inclure (facultatif)" multipleValues={activeBlock.santeListeningPhrases ?? []}
                   onChange={(id) => {
@@ -698,7 +693,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     const eligible = grammarCoBank.filter(({ supports }) => supports.some(support => support.level === level))
                     const row = eligible.find(({ source }) => source.subthemeId === grammarCoTheme.subId) ?? eligible[0]
                     const support = row?.supports.find(support => support.level === level)
-                    if (row && support && canChangeGrammarSupport(activeBlock)) updatePage(grammarSupportChange(activeBlock, row.source, support))
+                    if (row && support && canReplaceActivitySupport(activeBlock)) updatePage(grammarSupportChange(activeBlock, row.source, support))
                   }}
                 />
               ) : null}
@@ -710,15 +705,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               )}
               {isGrammaireDomain ? <GrammarLevelControl block={activeBlock} readingQuestionCount={readingQuestionCount} onChange={updatePage}/> : null}
-              {!libreMode && grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock} onChange={updatePage} />}
-              {selectedSchoolAudio && schoolAudios.length > 1 ? (
-                <SelectBox label="Audio" value={selectedSchoolAudio.id}
-                  onChange={(grammarCoAudioId) => updatePage({
-                    ...clearLibreContentFreeze(), grammarCoAudioId, tcfFormModes: undefined, tcfPageBreakAfter: undefined,
-                  })}>
-                  {schoolAudios.map((audio) => <option key={audio.id} value={audio.id}>{audio.label}</option>)}
-                </SelectBox>
-              ) : null}
               {(isGrammaireDomain && isWordVocabType(activeBlock.exerciseType)) ||
                 isSocieteVocabType(activeBlock.exerciseType) || isSchoolKind(activeBlock.exerciseType, 'lexique') ? (
                 <SelectBox label="Présentation" value={activeBlock.grammarVocabRecall ? 'recall' : 'learn'}
@@ -760,39 +746,15 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 <TcfCeFormatControl value={activeBlock.tcfCeFormat ?? 'texte'}
                   onChange={(tcfCeFormat) => updatePage({ tcfCeFormat, libreItems: undefined })} />
               ) : null}
-              {showTcfBank && !placementTask && tcfAudioSlotCount != null && (!libreMode || tcfAudioSlotCount > 1) ? (
+              {showTcfBank && tcfAudioSlotCount != null && tcfAudioSlotCount > 1 ? (
                 <TcfCoAudioSlotsPicker
                   niveau={tcfNiveau}
                   sameLevel={activePage.domain === TCF_B1_DOMAIN}
                   typeId={activeBlock.exerciseType}
                   slots={replaceableTracks ?? (shownTcf?.competence === 'CO' ? tcfExerciseAudios(shownTcf) : activeBlock.tcfAudioSlots)}
-                  manual={libreMode}
+                  expanded={libreMode}
                   replaceableTrackCount={replaceableTracks?.length ?? 0}
-                  onPickAudio={libreMode ? changeTcfAudioSlot : undefined}
-                  questionCount={activeBlock.tcfQuestionCount}
-                  pickMode={activeBlock.tcfAudioPickMode ?? 'aleatoire'}
-                  onChange={changeTcfSource}
-                />
-              ) : null}
-              {showTcfBank && !libreMode && !placementTask && tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) != null ? (
-                <TcfTaggedExercisePicker
-                  niveau={tcfNiveau}
-                  typeId={activeBlock.exerciseType}
-                  bankId={activeBlock.tcfBankId ?? shownTcf?.id}
-                  pickMode={activeBlock.tcfAudioPickMode ?? 'aleatoire'}
-                  questionCount={activeBlock.tcfQuestionCount}
-                  onChange={changeTcfSource}
-                />
-              ) : null}
-              {showTcfBank && !libreMode && !placementTask &&
-              tcfAudioSlotCount == null &&
-              tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) == null ? (
-                <TcfBankPicker
-                  niveau={tcfNiveau}
-                  typeId={activeBlock.exerciseType}
-                  scenario={activeBlock.tcfScenario}
-                  bankId={activeBlock.tcfBankId ?? shownTcf?.id}
-                  edited={activeBlock.tcfExercise != null}
+                  onPickAudio={changeTcfAudioSlot}
                   onChange={changeTcfSource}
                 />
               ) : null}

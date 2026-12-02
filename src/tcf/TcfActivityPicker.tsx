@@ -1,4 +1,7 @@
-import { useId, useMemo } from 'react'
+import { useMemo } from 'react'
+import { SupportBankSelect, supportBankLabels } from '@/components/generator/SupportBankSelect'
+import { FieldHelp } from '@/components/generator/FieldHelp'
+import { randomSeed } from '@/math/rng'
 import type { ExerciseBlock } from '@/math/types'
 import { TCF_NIVEAUX, tcfSlotByTypeId, tcfTypeByTypeId } from './catalog'
 import { tcfCoAudioGroups, tcfCoAudioKind, tcfCoAudioPool, tcfCoAudioSlotCount } from './co-audio-slots'
@@ -7,19 +10,14 @@ import { tcfExerciseAudios } from './audio-bank'
 import { resolveTcfAudioReference } from './audio-replacements'
 import { tcfScenarioGroups } from './sources'
 import { tpfPlacementExercises } from './tpf-content'
+import { TCF_CE_DEFAULT_QUESTIONS } from './ce-questions'
+import { TCF_LONG_DEFAULT_QUESTIONS } from './draw-series'
 import type { TcfExercise, TcfNiveau } from './types'
 
 type ActivityGroup = {
   id: string
   label: string
   options: Array<{ value: string; label: string; patch: Pick<ExerciseBlock, 'tcfAudioSlots' | 'tcfBankId' | 'tcfQuestionCount'> }>
-}
-
-const supportLabels = {
-  CE: 'Texte de la banque',
-  CO: 'Audio principal de la banque',
-  PE: 'Sujet de production écrite',
-  PO: 'Scénario de production orale',
 }
 
 function activityOptions(typeId: string, niveau: TcfNiveau, sameLevel: boolean, placement: boolean): ActivityGroup[] {
@@ -64,7 +62,8 @@ function activityOptions(typeId: string, niveau: TcfNiveau, sameLevel: boolean, 
   }))
 }
 
-export function TcfActivityPicker({ typeId, niveau, sameLevel, placement, bankId, firstAudio, exercise, onChange }: {
+export function TcfActivityPicker({ typeId, niveau, sameLevel, placement, bankId, firstAudio, exercise,
+  normalSettings, onChange }: {
   typeId: string
   niveau: TcfNiveau
   sameLevel: boolean
@@ -72,32 +71,53 @@ export function TcfActivityPicker({ typeId, niveau, sameLevel, placement, bankId
   bankId?: string
   firstAudio?: string
   exercise?: TcfExercise
+  normalSettings?: { questionCount?: number; scenario?: string; filterThemes: boolean; onQuestionCount: (count: number) => void }
   onChange: (patch: Partial<ExerciseBlock>) => void
 }) {
-  const labelId = useId()
   const groups = useMemo(() => activityOptions(typeId, niveau, sameLevel, placement), [typeId, niveau, sameLevel, placement])
-  const options = groups.flatMap(({ options }) => options)
+  const theme = normalSettings?.filterThemes ? groups.find(({ id }) => id === normalSettings.scenario) : undefined
+  const visibleGroups = theme ? [theme] : groups
+  const options = visibleGroups.flatMap(({ options }) => options)
   const competence = (tcfSlotByTypeId[typeId] ?? tcfTypeByTypeId[typeId])?.competence
   if (!options.length || !competence) return null
   const audioCount = placement ? null : tcfCoAudioSlotCount(typeId)
-  const label = audioCount && audioCount > 1 ? 'Premier audio de la série' : supportLabels[competence]
+  const multipleTracks = (audioCount ?? 0) > 1
+  const label = multipleTracks ? 'Premier audio de la série' : supportBankLabels[competence]
   const audio = exercise?.competence === 'CO' ? tcfExerciseAudios(exercise)[0] : undefined
-  const value = (exercise ? [exercise.id, resolveTcfAudioReference(audio)] : [resolveTcfAudioReference(firstAudio), bankId])
-    .find((candidate) => options.some((option) => option.value === candidate)) ?? ''
+  const candidates = exercise ? [exercise.id, resolveTcfAudioReference(audio)] : [resolveTcfAudioReference(firstAudio), bankId]
+  const selected = options.find((option) => candidates.includes(option.value))
+  const defaultCount = competence === 'CE' ? TCF_CE_DEFAULT_QUESTIONS : TCF_LONG_DEFAULT_QUESTIONS
+  const questionCount = exercise?.questions.length || normalSettings?.questionCount || defaultCount
+  const maxCount = selected?.patch.tcfQuestionCount ?? Math.max(...options.map(({ patch }) => patch.tcfQuestionCount ?? 0))
+  function draw(scenario = theme?.id) {
+    onChange({ tcfAudioPickMode: 'aleatoire', tcfScenario: scenario || undefined, contentSeed: randomSeed() })
+  }
 
-  return <div className="select-shell">
-    <span id={labelId}>{label}</span>
-    <div className="select-box">
-      <select className="select-control" aria-labelledby={labelId} value={value} onChange={(event) => {
-        const activity = options.find((option) => option.value === event.currentTarget.value)
-        if (activity) onChange({ tcfAudioPickMode: 'libre', ...activity.patch })
-      }}>
-        <option value="" disabled>Choisir dans la banque</option>
-        {groups.map(({ id, label, options }) => <optgroup key={id} label={label}>
-          {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-        </optgroup>)}
+  return <>
+    {normalSettings?.filterThemes && groups.length > 1 && <label className="select-shell">
+      <span>Thème de la banque</span>
+      <select className="pill-input" value={theme?.id ?? ''} onChange={(event) => draw(event.currentTarget.value)}>
+        <option value="">Tous les thèmes</option>
+        {groups.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
       </select>
-      <span className="select-caret" aria-hidden />
-    </div>
-  </div>
+    </label>}
+    <SupportBankSelect label={label} value={selected?.value ?? ''} groups={visibleGroups} onChange={(value) => {
+      if (value === 'random') draw()
+      const activity = options.find((option) => option.value === value)
+      if (activity) onChange({ tcfAudioPickMode: 'libre', tcfScenario: theme?.id, ...activity.patch })
+    }}>
+      {!selected && <option value="" disabled>Choisir dans la banque</option>}
+      {normalSettings && <option value="random">Tirer {multipleTracks ? 'une série' : 'un support'} au hasard</option>}
+    </SupportBankSelect>
+    {normalSettings && !placement && maxCount > 1 && <div className="select-shell" data-control-help>
+      <div className="help-field-heading"><span>Nombre de questions</span>
+        <FieldHelp label="le nombre de questions">Choisis combien de questions du support apparaissent sur la fiche.</FieldHelp>
+      </div>
+      <input className="pill-input" type="number" aria-label="Nombre de questions" min={1} max={maxCount}
+        value={Math.min(questionCount, maxCount)} onChange={(event) => {
+          const value = event.currentTarget.valueAsNumber
+          if (Number.isFinite(value)) normalSettings.onQuestionCount(Math.max(1, Math.min(maxCount, Math.round(value))))
+        }} />
+    </div>}
+  </>
 }

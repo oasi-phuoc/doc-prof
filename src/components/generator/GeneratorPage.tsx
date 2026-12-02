@@ -771,7 +771,7 @@ export function GeneratorPage({
   }
 
   async function copyAssessment(activityPatch?: Partial<ExerciseBlock>) {
-    if (!assessment || assessment.custom || !libreMode || copyingAssessment.current || !confirmAppliedOutput('copier')) return
+    if (!assessment || assessment.custom || (!libreMode && !activityPatch) || copyingAssessment.current || !confirmAppliedOutput('copier')) return
     copyingAssessment.current = true
     try {
       const original = buildFicheRecipe({ ...revision, libreMode })
@@ -849,7 +849,7 @@ export function GeneratorPage({
     mathAssessment: mathAssessment ? (mathAssessment.custom ? 'custom' : 'standard') as 'custom' | 'standard' : null,
     frenchAssessment: frenchAssessmentStatus,
     onCopyAssessment: assessment && !assessment.custom && libreMode ? () => copyAssessment() : undefined,
-    onChooseAssessmentActivity: frenchAssessmentStatus === 'standard' && libreMode ? copyAssessment : undefined,
+    onChooseAssessmentActivity: frenchAssessmentStatus === 'standard' ? copyAssessment : undefined,
     liveCoordQuestions: libreMode && activeProfile === 'questions-de-reperage',
     spacingPreferenceKey: spacingKey,
     recovery: draftOwner ? (

@@ -194,8 +194,8 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
       {p.onCopyAssessment && <button type="button" className="button small secondary" onClick={p.onCopyAssessment}>
         Créer une copie personnalisée
       </button>}
-      {p.onCopyAssessment && p.frenchAssessment === 'standard' && <small className="muted">
-        Choisir une autre activité ouvre une copie personnalisée.
+      {p.onChooseAssessmentActivity && <small className="muted">
+        Choisir un autre support ouvre une copie personnalisée.
       </small>}
       <PageStructureTabs
         worksheets={p.worksheets}
