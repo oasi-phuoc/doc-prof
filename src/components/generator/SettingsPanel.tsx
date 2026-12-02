@@ -10,6 +10,7 @@ import { SoutienVocabFields } from '@/components/generator/SoutienVocabFields'
 import { QuestionsColumnsFields } from '@/components/generator/QuestionsColumnsFields'
 import { CoordLibreSettings } from '@/components/generator/CoordLibreSettings'
 import { DraftGridControls } from '@/components/generator/DraftGridControls'
+import { worksheetBlockColumns } from '@/components/generator/sheet-items'
 import { rememberSpacingPreferences, rememberSpacingSection, spacingSectionOpen } from '@/components/generator/libre/preferences'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import type { CoordTool } from '@/components/generator/useCoordEditing'
@@ -180,7 +181,10 @@ export function SettingsPanel({ settings, header, presentation, children }: {
 function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) {
   const libre = p.libreMode
   const rendered = p.activeSheet?.blocks.find((block, index) => (block.sourceBlockIndex ?? index) === p.safeBlockIndex)
-  const columns = rendered?.columns ?? 1
+  const items = rendered?.items ?? []
+  const columns = rendered ? worksheetBlockColumns(rendered) : 1
+  const hasRowSpacing = items.length > columns || items.some(({ layout }) => layout !== 'inline')
+  const hasColumnSpacing = columns > 1 && items.length > 1
   return (
     <>
       {p.recovery}
@@ -363,17 +367,17 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
       </div>
       {libre && (
         <div className="libre-sheet-settings">
-          {rendered && (
+          {(hasRowSpacing || hasColumnSpacing) && (
             <details className="libre-theory-block" key={p.spacingPreferenceKey}
               open={spacingSectionOpen(p.spacingPreferenceKey)}
               onToggle={(event) => rememberSpacingSection(p.spacingPreferenceKey, event.currentTarget.open)}>
               <summary>Espacement de l’activité</summary>
-              <SpacingField name="Entre les lignes de questions" value={p.activeBlock.questionGapPx}
+              {hasRowSpacing && <SpacingField name="Entre les lignes de questions" value={p.activeBlock.questionGapPx}
                 onChange={(questionGapPx) => {
                   p.updatePage({ questionGapPx })
                   rememberSpacingPreferences(p.spacingPreferenceKey, { questionGapPx })
-                }} />
-              {columns > 1 && <SpacingField name="Entre les colonnes" value={p.activeBlock.columnGapPx}
+                }} />}
+              {hasColumnSpacing && <SpacingField name="Entre les colonnes" value={p.activeBlock.columnGapPx}
                 onChange={(columnGapPx) => {
                   p.updatePage({ columnGapPx })
                   rememberSpacingPreferences(p.spacingPreferenceKey, { columnGapPx })

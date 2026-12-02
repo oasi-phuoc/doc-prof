@@ -1,5 +1,21 @@
 import type { MathItem, WorksheetBlock, WorksheetPage } from '@/math/types'
 import type { TcfExercise } from '@/tcf/types'
+import { isGuidedColumnType, isSingleColumnPractice } from '@/math/guided-practice'
+import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
+
+const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
+  'vocab-table', 'letter-grid', 'syllable-table', 'vocab-match', 'syllable-complete',
+  'listen-check', 'syllable-sound', 'syllable-pronounce', 'mark-letter', 'phrase-scramble',
+  'determinant-fill', 'dictee-grid', 'count-sound', 'read-phrases', 'audio-match', 'audio-order', 'word-search',
+])
+
+export function worksheetBlockColumns({ columns, exerciseType, items }: WorksheetBlock): number {
+  if (isSingleColumnPractice(exerciseType) ||
+    (isFundamentalPractice(exerciseType) && exerciseType !== SHAPE_PRACTICE) ||
+    items.some(({ layout }) => internalGridLayouts.has(layout))) return 1
+  if (isGuidedColumnType(exerciseType) || exerciseType === SHAPE_PRACTICE) return Math.min(columns ?? 2, 2)
+  return columns ?? 1
+}
 
 export type SheetBlockItems = {
   items: MathItem[]

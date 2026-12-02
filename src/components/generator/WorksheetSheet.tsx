@@ -31,7 +31,8 @@ import { ShortProblemExample } from '@/components/item-view/short-problems'
 import { LogistiqueGlossaryTable } from '@/components/item-view/logistique-glossary'
 import { isDraftPadExercise } from '@/math/catalog'
 import { isGuidedColumnType, isSingleColumnPractice } from '@/math/guided-practice'
-import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
+import { isFundamentalPractice } from '@/math/fundamental-practice'
+import { worksheetBlockColumns } from './sheet-items'
 import { blockPointsTotal, formatPointsLabel, sumPointWeights } from '@/tpm/test'
 import { isReperageConstruire } from '@/math/coord-reperage'
 import type {
@@ -368,8 +369,7 @@ export function WorksheetSheet({
           const instructionText = sideProblemInstruction ?? (cscCopy ? cscCopy.text : block.instruction)
           const shortProblem = block.items[0]?.shortProblem
           const isTheoryBlock = block.items.some((item) => item.layout === 'theory')
-          const blockColumns = isGuidedColumnType(block.exerciseType) || block.exerciseType === SHAPE_PRACTICE
-            ? Math.min(block.columns ?? 2, 2) : (block.columns ?? 1)
+          const blockColumns = worksheetBlockColumns(block)
           const perQ = block.pointsPerQuestion ?? pointsPerQuestion
           const blockPts = block.pointsWeights
             ? sumPointWeights(block.pointsWeights, perQ)
@@ -567,32 +567,8 @@ export function WorksheetSheet({
                   {
                     rowGap: block.questionGapPx,
                     '--question-gap': block.questionGapPx == null ? undefined : `${block.questionGapPx}px`,
-                    columnGap: block.columns > 1 ? block.columnGapPx : undefined,
-                    /* Soutien FR : Colonnes = grille interne ; la feuille reste 1 col. */
-                    '--sheet-columns': isSingleColumnPractice(block.exerciseType) ||
-                      (isFundamentalPractice(block.exerciseType) && block.exerciseType !== SHAPE_PRACTICE) || block.items.some((item) =>
-                      [
-                        'vocab-table',
-                        'letter-grid',
-                        'syllable-table',
-                        'vocab-match',
-                        'syllable-complete',
-                        'listen-check',
-                        'syllable-sound',
-      'syllable-pronounce',
-      'mark-letter',
-                        'phrase-scramble',
-                        'determinant-fill',
-                        'dictee-grid',
-                        'count-sound',
-                        'read-phrases',
-                        'audio-match',
-                        'audio-order',
-                        'word-search',
-                      ].includes(item.layout),
-                    )
-                      ? 1
-                      : blockColumns,
+                    columnGap: blockColumns > 1 ? block.columnGapPx : undefined,
+                    '--sheet-columns': blockColumns,
                   } as CSSProperties
                 }
               >

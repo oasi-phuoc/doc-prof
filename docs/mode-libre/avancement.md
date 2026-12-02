@@ -1,6 +1,6 @@
 # Suivi de la refonte du mode Libre
 
-**Mise à jour le 30 novembre 2026**
+**Mise à jour le 2 décembre 2026**
 
 Le mode Libre est réservé au format A4. Les chiffres de raccordement en double A5 figurant dans l’historique décrivent les versions antérieures. Les contrôles actuels de ce format portent sur l’aperçu, l’impression, l’ouverture des recettes existantes et la conservation du contenu lors du passage d’A4 à double A5.
 
@@ -53,6 +53,12 @@ Les audits `types` et `recettes` portent sur `db25071`. Le parcours de sélectio
 | REG-01, SEC-01 | Les parcours de personnalisation des évaluations de mathématiques et de français réussissent. Chromium vérifie les [formes CO et les corrigés CE](../../tests/interactive/tcf-formats-browser.mjs) pour TCF CSC, TCF CFR et TPF. Les suites [des formats TCF](../../tests/interactive/tcf-layout-settings.test.mjs) et [des accès aux fiches](../../tests/interactive/fiches-access.test.mjs) passent respectivement neuf et dix tests, dont l’isolation des comptes et les refus d’accès du Worker. |
 
 Le second contexte Chromium vérifie le parcours logiciel de SAVE-04. La réouverture sur un second appareil physique avec le service de production reste à vérifier. CAP-03 demande encore un essai à deux valeurs pour chacun des contrôles applicables et un cas où il doit être absent. Les essais avec un lecteur d’écran et avec des formateurs complètent les vérifications automatiques d’accessibilité et d’ergonomie.
+
+### Effets des réglages du 2 décembre
+
+Pour CAP-03, `tests/mode-libre/settings-effects-browser.mjs` vérifie deux valeurs du nombre de colonnes, de l’espacement des rangées et de l’espacement des colonnes. Le parcours mesure la position des additions dans l’aperçu et la version imprimable et vérifie que le second exercice de la page garde son contenu et ses espacements. L’espacement des rangées disparaît pour une seule rangée de calculs. Les valeurs réapparaissent lorsqu’on rétablit la grille qui les utilise. Le même test vérifie l’absence de quantité et de colonnes sur une théorie et mesure l’espacement à l’intérieur d’un tableau de syllabes de Soutien FR.
+
+La mise en page et l’accessibilité s’appuient sur une fiche d’additions explicite. Le parcours de mise en page passe sur neuf largeurs A4 et deux configurations double A5. Le parcours d’accessibilité passe sur sept états. La recette des médias repasse avec le Worker local, les quatre migrations D1 et deux sessions Chromium. Elle vérifie l’isolation par compte et la reprise du brouillon après une coupure de synchronisation. La matrice CAP-03 reste à étendre aux autres réglages.
 
 ### Panneau d’activité et réglages applicables
 

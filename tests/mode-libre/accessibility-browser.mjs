@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import AxeBuilder from '@axe-core/playwright'
 import { chromium } from 'playwright'
-import { generatorButton as button } from '../generator-controls.mjs'
+import { generatorButton as button, seedAdditionSheet } from '../generator-controls.mjs'
 
 const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:5173'
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium' })
@@ -10,6 +10,7 @@ try {
   const context = await browser.newContext({ baseURL, viewport: { width: 1366, height: 900 }, hasTouch: true })
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: baseURL }])
   const page = await context.newPage()
+  await seedAdditionSheet(page)
   await page.goto('/generateur')
 
   const toolbar = button(page, 'Mode libre')

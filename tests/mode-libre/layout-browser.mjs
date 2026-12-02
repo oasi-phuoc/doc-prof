@@ -1,4 +1,4 @@
-import { generatorButton } from '../generator-controls.mjs'
+import { generatorButton, seedAdditionSheet } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { mkdtemp, rm } from 'node:fs/promises'
@@ -496,6 +496,7 @@ try {
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'partial', url: baseURL }])
   const page = await context.newPage()
   page.setDefaultTimeout(15000)
+  await seedAdditionSheet(page)
   for (const width of [320, 390, 768, 851, 1024, 1366, 1440, 1920, 2560]) {
     await checkLayout(page, width)
     console.log(`A4 à ${width} px`)

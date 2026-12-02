@@ -1,4 +1,4 @@
-import { generatorButton } from '../tests/generator-controls.mjs'
+import { generatorButton, seedAdditionSheet } from '../tests/generator-controls.mjs'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -183,13 +183,14 @@ async function auditControls() {
         const page = await context.newPage()
         page.setDefaultTimeout(20000)
         try {
+          if (entry.domain === 'Algèbre') await seedAdditionSheet(page)
           await page.goto(base + '/generateur')
           await page.locator('.a4-frame .worksheet-sheet').first().waitFor()
           async function select(label, choice) {
             await generatorButton(page, label).click()
             await page.getByRole('option', { name: choice, exact: true }).click()
           }
-          await select('Domaine', entry.domain)
+          if (entry.domain !== 'Algèbre') await select('Domaine', entry.domain)
           if (entry.module) await select('Sous-thème', entry.module)
           if (entry.type) await select('Type d’exercice', entry.type)
           if (entry.format === 'a5-double-landscape') {
