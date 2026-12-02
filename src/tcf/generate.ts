@@ -49,7 +49,6 @@ import type {
   TcfCompetence,
   TcfExercise,
   TcfFormSelect,
-  TcfNbMots,
   TcfNiveau,
   TcfQuestion,
   TcfSheetItem,
@@ -61,10 +60,9 @@ function tcfItem(tcf: TcfSheetItem, scored: boolean, answer = '', points?: numbe
 }
 
 /** Nombre de traits d’écriture selon le nombre de mots attendu. */
-function linesForWords(nbMots: TcfNbMots, fallback: number): number {
-  const max = nbMots.max ?? 0
-  if (max <= 0) return fallback
-  return Math.max(3, Math.min(16, Math.ceil(max / 9)))
+function linesForWords(wordCount: number | undefined, fallback: number): number {
+  if (!wordCount || wordCount < 0) return fallback
+  return Math.max(3, Math.min(16, Math.ceil(wordCount / 9)))
 }
 
 function buildFormVariant(
@@ -460,7 +458,7 @@ export function tcfExerciseItems(
           kind: 'ecriture',
           cadre: 'message',
           nbMots: ex.support.nb_mots,
-          nbLignes: linesForWords(ex.support.nb_mots, 3),
+          nbLignes: linesForWords(ex.support.nb_mots.max, 3),
           reponseModele: ex.support.reponse_modele,
         }),
       ]
@@ -469,6 +467,10 @@ export function tcfExerciseItems(
     case 'email_reponse':
     case 'question_texte': {
       const fallback = ex.type_exercice === 'sms_reponse' ? 5 : ex.type_exercice === 'email_reponse' ? 8 : 12
+      const nbMots = ex.support.nb_mots
+      const wordCount = nbMots.max ?? (
+        ex.type_exercice === 'sms_reponse' ? undefined : Math.max(nbMots.min ?? 0, fallback * 9)
+      )
       const email =
         ex.type_exercice === 'email_reponse'
           ? { a: ex.support.email_recu.de, objet: `RE : ${ex.support.email_recu.objet}` }
@@ -483,8 +485,8 @@ export function tcfExerciseItems(
           cadre: lignesNumerotees ? undefined : email ? 'email' : 'message',
           email,
           consigneSupplementaire: consigneSupp,
-          nbMots: ex.support.nb_mots,
-          nbLignes: lignesNumerotees ? 8 : linesForWords(ex.support.nb_mots, fallback),
+          nbMots,
+          nbLignes: lignesNumerotees ? 8 : linesForWords(wordCount, fallback),
           reponseModele: ex.support.reponse_modele,
           lignesNumerotees,
         }),

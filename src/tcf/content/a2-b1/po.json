@@ -368,5 +368,1150 @@
     "questions": [],
     "points": 10,
     "consigne": "Présentez le sujet, donnez votre avis et justifiez-le avec des exemples."
+  },
+  {
+    "id": "tcf-abc-b1-po-interaction-07",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "travail",
+    "scene": "Améliorer les repas au restaurant d’entreprise",
+    "support": {
+      "situation": "À la cantine de votre entreprise, certains plats sont froids et des produits portent une date de consommation dépassée. Parlez-en au responsable. Il estime que le service fonctionne bien. Expliquez ce que vous avez constaté et obtenez un engagement.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Le service fonctionne bien. Que lui reprochez-vous ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Mardi et jeudi, mon plat était froid. J’ai aussi remarqué une date dépassée sur un produit emballé."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Que voulez-vous que je change ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Pourriez-vous contrôler les dates à la livraison et la température avant de servir ? On pourrait faire un point avec vous dans une semaine."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-interaction-08",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "magasins",
+    "scene": "Échanger des chaussures sans ticket",
+    "support": {
+      "situation": "En France, vous avez acheté des chaussures sans recevoir le ticket. À votre hôtel, vous constatez qu’elles sont trop petites. Le vendeur de service refuse de les échanger. Présentez une preuve de l’achat et proposez une solution.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Sans ticket, comment puis-je vérifier l’achat ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "J’ai payé par carte hier à quinze heures. Voici le débit qui correspond au prix. Pourriez-vous chercher la vente ?"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Nous ne remboursons pas sans ticket."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je souhaite surtout la bonne pointure. Les chaussures sont neuves et j’ai encore la boîte. Est-ce qu’un échange serait possible ?"
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-interaction-09",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "travail",
+    "scene": "Expliquer un retard causé par les transports",
+    "support": {
+      "situation": "En France, vous prenez deux bus et un métro pour aller au travail. Des lignes sont interrompues et vous arrivez en retard. Votre responsable vous reproche votre manque de professionnalisme. Racontez le trajet et proposez des solutions.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous auriez dû partir plus tôt."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je suis parti à mon heure habituelle. Deux lignes étaient interrompues et j’ai essayé un autre itinéraire."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Comment éviterez-vous cela demain ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je vérifierai les lignes avant de partir. Si un problème survient, je vous préviendrai aussitôt pour convenir d’une solution."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-interaction-10",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "loisirs",
+    "scene": "Proposer une sortie un jour férié",
+    "support": {
+      "situation": "Vous travaillez en Suisse. Un jour férié, vous aimeriez visiter un village et vous n’avez pas de voiture. Votre collègue prévoit de travailler et refuse de vous emmener. Proposez un compromis qui tienne compte de son emploi du temps.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Je dois travailler ce jour-là."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je comprends. Est-ce qu’une sortie courte l’après-midi vous conviendrait si vous travaillez le matin ?"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Je veux rentrer tôt."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "On peut partir après le déjeuner, limiter la visite à une heure et partager les frais d’essence."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-interaction-11",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "maison",
+    "scene": "Réclamer après une nuit d’hôtel",
+    "support": {
+      "situation": "Dans un hôtel en France, vous avez trouvé votre chambre sans draps ni serviettes après le départ du réceptionniste. Le lendemain, vous demandez un remboursement. Le réceptionniste refuse. Expliquez le problème et proposez une compensation.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous auriez dû nous prévenir hier soir."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "J’ai essayé de vous joindre après avoir ouvert la chambre. La réception était fermée. Je n’ai pas pu utiliser la chambre normalement."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Nous ne pouvons pas rembourser toute la nuit."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Serait-il possible de rembourser une partie du prix ? Je souhaiterais une solution qui tienne compte du service manquant."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-interaction-12",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "magasins",
+    "scene": "Demander le remboursement d’un pull abîmé",
+    "support": {
+      "situation": "Le soir de votre achat, vous découvrez un trou dans le pull. Le vendeur croit que vous l’avez abîmé et refuse de vous rembourser. Expliquez quand vous avez constaté le défaut et présentez votre demande.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Comment savoir que le pull était déjà abîmé ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "J’ai vu le trou en ouvrant le sac, avant de le porter. L’étiquette est toujours attachée et voici le ticket."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Je ne peux pas annuler la vente."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Pourriez-vous demander au responsable de regarder le défaut ? Si le remboursement est impossible, je voudrais un échange."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-interaction-13",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "transports",
+    "scene": "Expliquer un billet de train non validé",
+    "support": {
+      "situation": "Vous voyagez en train en France. Vous avez un billet mais avez oublié de le valider avant de monter. Le contrôleur annonce une amende. Expliquez la situation et demandez si une régularisation est possible.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous risquez une amende. Où est votre billet ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Le voici. Je l’ai acheté avant de monter, mais j’ai oublié de le valider. Je comprends que j’aurais dû vérifier."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "La validation est obligatoire."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je comprends. Y a-t-il une façon de régulariser le billet maintenant ? Sinon, pouvez-vous m’expliquer les démarches à suivre ?"
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-interaction-14",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "vacances",
+    "scene": "Organiser la garde d’un animal pendant les vacances",
+    "support": {
+      "situation": "Vous partez une semaine. Votre voisin manque de temps et n’aime pas les animaux. Vous lui demandez s’il accepte une aide limitée pour votre animal. Écoutez ses objections et proposez une autre organisation.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Je n’ai pas le temps de garder votre animal."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je comprends. Est-ce que vous accepteriez seulement de passer une fois, le premier soir ? Le reste de la semaine, une amie prendra le relais."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Je ne me sens pas à l’aise avec les animaux."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Dans ce cas, pourriez-vous simplement remettre la clé à mon amie ? Je vais organiser la garde avec elle."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-interaction-15",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "travail",
+    "scene": "Proposer une salle de détente au travail",
+    "support": {
+      "situation": "Dans une entreprise suisse, vous voulez transformer une petite salle de réunion en salle de détente avec des canapés et quelques loisirs. Le responsable s’y oppose. Présentez les avantages pour l’équipe et négociez une période d’essai.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Nous avons besoin de salles de réunion."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "On pourrait commencer par les créneaux où elle est libre. Un endroit pour faire une pause aiderait à mieux reprendre le travail."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Cela risque de coûter trop cher."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Testons pendant un mois avec le mobilier disponible. Après le test, l’équipe et vous pourrez donner votre avis."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-interaction-16",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "travail",
+    "scene": "Négocier deux jours de télétravail en Belgique",
+    "support": {
+      "situation": "Vous travaillez dans une entreprise belge. Vous proposez deux jours de télétravail par semaine. Le directeur craint une baisse de productivité. Présentez une organisation et un moyen de l’évaluer.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Les employés travailleront peut-être moins."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Nous pouvons fixer des objectifs identiques et garder les réunions d’équipe au bureau. Les jours à distance serviraient aux tâches individuelles."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Comment vérifier que cela fonctionne ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Testons deux jours par semaine pendant un mois. Nous comparerons les délais de réponse et les dossiers terminés."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-expose-02",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "vie-quotidienne",
+    "scene": "Réduire les couverts jetables",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nLes restaurants rapides et les cafétérias utilisent des couverts réutilisables pour réduire les déchets. Leur lavage demande pourtant de l’eau, de l’énergie et du produit. Certains objets en plastique finissent aussi à la poubelle.\n\nLa mesure vous paraît-elle efficace ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je soutiens cette mesure si le restaurant garde les couverts assez longtemps. Par exemple, une cafétéria peut laver tous ses couverts ensemble et remettre en service la même vaisselle des centaines de fois. Il faut aussi limiter les pertes et choisir du matériel solide."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Comment réduire les coûts du lavage ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "On peut faire fonctionner les machines quand elles sont pleines et suivre la consommation d’eau."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-expose-03",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "transports",
+    "scene": "Aller au travail à vélo",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nEn ville, de nombreux trajets sont courts. À vélo, on peut éviter les bouchons et chercher moins longtemps une place. La sécurité du trajet et les conditions de travail influencent le choix.\n\nIriez-vous au travail à vélo ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Le vélo me paraît pratique pour un trajet de trois kilomètres. Il permet d’arriver à une heure assez régulière. Par exemple, je choisirais une piste séparée de la circulation. Pour un trajet plus long, je combinerais vélo et train."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Et en cas de pluie ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je garderais un autre moyen de transport pour les jours où je ne peux pas rouler."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-expose-04",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "actualite",
+    "scene": "L’avenir de la télévision",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nLe public passe moins de temps devant la télévision malgré des images de meilleure qualité et davantage de chaînes. Internet et les plateformes permettent de regarder des vidéos à tout moment.\n\nPensez-vous que la télévision va disparaître ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je pense qu’elle va changer. Je regarde une série quand je suis libre, mais je peux regarder un match en direct à la télévision. De plus, certaines personnes apprécient encore de choisir parmi des programmes prévus à l’avance."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Quel programme garderiez-vous en direct ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je garderais les grands événements sportifs, car on peut les commenter au même moment."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-expose-05",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "travail",
+    "scene": "Changer de métier",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nSe reconvertir demande de préparer sa formation et son budget. Certaines personnes quittent un poste à responsabilités pour chercher un travail qui correspond mieux à leur façon de vivre.\n\nQu’est-ce qui pourrait vous décider à changer de métier ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je changerais de métier si le travail ne correspondait plus à mes intérêts. Je veux d’abord découvrir les tâches du nouveau poste. Je pourrais rencontrer un professionnel et observer sa journée avant d’investir dans une longue formation."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Comment préparer la baisse éventuelle de revenus ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je comparerais plusieurs formations et j’établirais un budget pour la période de transition."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-expose-06",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "ecole",
+    "scene": "Apprendre une langue en jouant",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nDes applications associent exercices courts, personnages et récompenses. Quelques minutes régulières permettent de revoir les bases. Les jeux sont une piste pour garder la motivation.\n\nQuelle place donneriez-vous à ces applications ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "J’utiliserais une application chaque jour pour retrouver des mots. En revanche, une vraie discussion m’oblige à écouter une réponse imprévue. Par exemple, je pourrais apprendre le vocabulaire du marché dans l’application, puis l’employer avec un vendeur."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Que feriez-vous si le jeu devient la seule motivation ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je choisirais un objectif concret, comme demander un renseignement à quelqu’un."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-expose-07",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "vie-quotidienne",
+    "scene": "Les smartphones dans les conversations",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nLes téléphones peuvent rester présents pendant les rencontres en famille ou entre amis. Les notifications interrompent parfois la discussion et rendent les échanges moins attentifs.\n\nQuelle règle vous semble adaptée lors d’une rencontre ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je propose de couper les notifications pendant le repas. Cela laisse à chacun le temps de finir ce qu’il raconte. Mon téléphone reste disponible si j’attends un appel urgent, mais je préviens les autres avant le repas."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Le téléphone peut-il aussi aider la conversation ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Oui, une photo peut illustrer une histoire si on la montre à tout le groupe."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-expose-08",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "sante",
+    "scene": "Faire du sport avec une application",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nLes applications de sport suivent l’activité et proposent des entraînements variés. Les objectifs et les progrès enregistrés peuvent donner envie de continuer.\n\nCes outils vous aident-ils à rester actif ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je trouve un suivi utile pour voir si je bouge régulièrement. Je choisirais un objectif simple et adapté à mon emploi du temps. Par exemple, je pourrais prévoir une promenade de vingt minutes et en parler avec un ami."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Que faire si les objectifs découragent ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je réduirais la difficulté et je regarderais ma régularité plutôt que les performances des autres."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-expose-09",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "loisirs",
+    "scene": "Quand les loisirs coûtent plus cher",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nLes sorties en famille peuvent représenter un budget important. Le billet, le repas et parfois l’hôtel s’ajoutent au prix du transport. La hausse touche aussi certains abonnements de loisirs.\n\nComment rendre les sorties accessibles ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Une commune peut proposer des événements gratuits et des tarifs réduits pour les familles. Les organisateurs pourraient afficher le prix total. Par exemple, un musée peut offrir une journée gratuite et rester facile d’accès en bus."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Les activités gratuites suffisent-elles ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Elles donnent un premier accès. Les tarifs réduits permettent aussi de varier les sorties."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-expose-10",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "vacances",
+    "scene": "Partir grâce aux vacances solidaires",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nL’association Parents Vacances permet à des familles en difficulté de séjourner gratuitement dans un logement prêté par un propriétaire. Le réseau met en relation les familles et les personnes qui peuvent prêter un logement.\n\nQue pensez-vous de ce dispositif ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Un premier séjour peut donner à une famille un temps de repos et de découverte. L’association peut expliquer les conditions du prêt aux deux parties. Par exemple, un don pour financer le train peut compléter le logement gratuit."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Qu’est-ce qui aiderait davantage de propriétaires à participer ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Des règles claires et un interlocuteur joignable peuvent faciliter le prêt."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-expose-11",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "vie-quotidienne",
+    "scene": "Consommer de façon plus durable",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nDes personnes relient leur santé à l’état de l’environnement. Elles essaient de tenir compte de l’impact des produits et de leurs habitudes de consommation.\n\nQuels changements pourriez-vous faire au quotidien ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "J’essaierais d’acheter moins d’objets neufs et de faire réparer ceux qui peuvent encore servir. Par exemple, je pourrais acheter un vélo d’occasion dans un atelier qui explique son entretien. Un changement simple est plus facile à garder."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Que faire si le produit durable coûte plus cher ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je regarderais aussi sa durée d’utilisation et les possibilités de le réparer."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-expose-12",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "transports",
+    "scene": "Limiter les voitures au centre-ville",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nCertaines villes limitent la circulation dans le centre pour réduire la pollution et le bruit. Les transports publics et les règles d’accès aux zones centrales diffèrent selon les pays.\n\nComment organiseriez-vous un centre avec moins de voitures ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je limiterais d’abord le passage des voitures qui traversent le centre sans s’arrêter. Je renforcerais les bus et les chemins à pied. Il faut prévoir des accès pour les livraisons et les personnes qui se déplacent difficilement."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Comment tenir compte des commerces ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "On pourrait prévoir des horaires de livraison et essayer le dispositif avant de le rendre permanent."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-expose-13",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "actualite",
+    "scene": "Imaginer l’avenir",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nUne enquête rapporte que beaucoup de personnes ressentent de l’inquiétude en pensant à l’avenir. Une minorité l’imagine comme une source d’occasions et de projets.\n\nQu’est-ce qui vous inquiète ou vous donne confiance ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je m’inquiète quand je pense aux problèmes qui semblent trop grands pour moi. Les projets collectifs me donnent davantage confiance. Par exemple, des voisins ont commencé à réparer et prêter des objets ensemble. On voit vite le résultat de ce type d’action."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Pourquoi certaines personnes restent-elles pessimistes ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Leurs expériences et leurs difficultés actuelles peuvent peser sur la façon dont elles voient la suite."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-expose-14",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "ecole",
+    "scene": "Les différentes façons de mémoriser",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nDes supports visuels, des sons et des gestes offrent différentes façons de reprendre une information. On traite d’abord les informations avant d’en garder une partie à plus long terme.\n\nQuelles méthodes employez-vous pour retenir un cours ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Pour retenir un mot nouveau, je l’écris, je le prononce puis je l’emploie dans une phrase. Une image peut m’aider à comprendre le sens. Ensuite, je reviens sur le mot dans une conversation pour vérifier que je sais le réutiliser."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Quelle méthode proposeriez-vous avant un exposé ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je préparerais un plan court et je répéterais le début à voix haute."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-expose-15",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "magasins",
+    "scene": "Acheter en ligne en confiance",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nLes achats en ligne font partie de la vie quotidienne. Les paiements par carte et les solutions mobiles sont courants. Les acheteurs veulent des informations rassurantes sur la sécurité et le paiement.\n\nQuelles précautions prenez-vous avant un achat ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Avant de payer, je vérifie le vendeur, les frais de livraison et les conditions de retour. Je préfère comparer un produit sur plusieurs sites. Par exemple, un prix très bas peut s’expliquer par des frais cachés ou un produit d’occasion."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Est-ce aussi simple pour un achat sur un réseau social ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je cherche d’abord les coordonnées du vendeur et une façon de payer en toute confiance."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-expose-01-connecteurs",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "ecole",
+    "scene": "Organiser un avis avec des connecteurs",
+    "support": {
+      "situation": "Classez les connecteurs par fonction.\n\nTout d’abord · Ensuite · C’est le cas de · C’est-à-dire · En effet · Par exemple · Selon moi · Puis · Enfin · D’après moi · De plus · Prenons l’exemple de · À mon avis · À mon sens.\n\nChoisissez un connecteur pour organiser vos idées, un pour expliquer, un pour donner votre opinion et un pour illustrer. Employez-les dans un court avis sur une manière d’apprendre.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Exprimez votre avis sur une manière d’apprendre."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Tout d’abord, il est utile d’écouter une conversation. En effet, on entend les mots en contexte. Selon moi, il faut aussi les employer. Par exemple, je peux demander un renseignement dans un magasin. Enfin, je note les phrases que j’ai utilisées. Pour organiser mes idées, je peux aussi dire ensuite, puis ou de plus. Pour expliquer, je peux dire c’est-à-dire ou en effet. Pour donner mon avis, je peux dire selon moi, d’après moi, à mon avis ou à mon sens. Pour illustrer une idée, je peux dire c’est le cas de, par exemple ou prenons l’exemple de."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-blanc-01-entretien",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "entretien",
+    "theme": "ABC DELF B1 · Examen blanc",
+    "scenario": "vacances",
+    "scene": "Parler d’un pays francophone",
+    "support": {
+      "questions": [
+        "Avez-vous visité un pays francophone ?",
+        "Qu’y avez-vous particulièrement apprécié ? Pour quelles raisons ?",
+        "Quel pays francophone aimeriez-vous découvrir et pourquoi ?"
+      ],
+      "echanges": [
+        {
+          "question": "Avez-vous visité un pays francophone ?",
+          "reponse": "J’ai visité la Belgique avec une amie. J’ai particulièrement aimé les bandes dessinées dans les rues de Bruxelles. J’aimerais découvrir la Suisse romande pour comparer les paysages et les façons de parler."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5,
+    "consigne": "Présentez-vous brièvement, puis répondez aux questions de l’examinateur. Développez au moins une réponse."
+  },
+  {
+    "id": "tcf-abc-b1-po-blanc-01-interaction",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Examen blanc",
+    "scenario": "loisirs",
+    "scene": "Convaincre un ami de voir une comédie musicale",
+    "support": {
+      "situation": "En Belgique, vous invitez un ami à une comédie musicale. Il préfère voir un film de science-fiction au cinéma. Présentez le spectacle et essayez de trouver un programme qui vous convienne à tous les deux.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "J’ai plus envie d’aller au cinéma."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je comprends. La comédie musicale est en ville seulement cette semaine. On pourrait en profiter samedi et garder le film pour dimanche."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Je n’aime pas beaucoup ce genre de spectacle."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "La musique est jouée en direct et l’histoire est courte. Écoutons un extrait avant de prendre les places."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-blanc-01-expose",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Examen blanc",
+    "scenario": "vacances",
+    "scene": "Se fier aux avis pour choisir un hôtel",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nLes voyageurs consultent souvent les avis en ligne avant de choisir un hôtel. La date, le nombre et la précision des commentaires aident à évaluer leur fiabilité. La réponse de l’hôtel peut expliquer un problème.\n\nQuelles informations vérifiez-vous avant de réserver ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je consulte des avis pour découvrir des détails comme le bruit ou l’accès en transports. Je ne décide pas sur la base d’une seule note. Par exemple, plusieurs commentaires récents sur une chambre bruyante me semblent plus utiles qu’une critique générale."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Laisseriez-vous un avis négatif ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Oui si je peux expliquer le problème avec des faits et mentionner la réponse de l’établissement."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-blanc-02-entretien",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "entretien",
+    "theme": "ABC DELF B1 · Examen blanc",
+    "scenario": "loisirs",
+    "scene": "Présenter une série appréciée",
+    "support": {
+      "questions": [
+        "Quelle est votre série préférée ?",
+        "De quoi parle-t-elle ?",
+        "Qui sont les personnages principaux ?",
+        "Pourquoi cette série vous plaît-elle ?"
+      ],
+      "echanges": [
+        {
+          "question": "Quelle est votre série préférée ?",
+          "reponse": "Ma série préférée raconte la vie d’une équipe de cuisine. Les nouveaux employés apprennent à se connaître pendant le service. J’aime la façon dont les personnages résolvent leurs désaccords."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5,
+    "consigne": "Présentez-vous brièvement, puis répondez aux questions de l’examinateur. Développez au moins une réponse."
+  },
+  {
+    "id": "tcf-abc-b1-po-blanc-02-interaction",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Examen blanc",
+    "scenario": "loisirs",
+    "scene": "Négocier après avoir reçu un livre abîmé",
+    "support": {
+      "situation": "À la bibliothèque, vous rapportez un livre abîmé. Le bibliothécaire vous demande 50 euros et annonce une interdiction d’emprunter pendant six mois. Présentez les circonstances et proposez une solution.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Le livre est abîmé et le règlement prévoit une sanction."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je comprends. J’ai vu le dommage en ouvrant le livre chez moi. Pourrait-on vérifier si le défaut avait été noté au retour précédent ?"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Il faudra tout de même trouver une solution."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Si je dois participer, je peux remplacer le livre. Pourrions-nous voir s’il est possible de garder mon droit d’emprunter ?"
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-blanc-02-expose",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Examen blanc",
+    "scenario": "maison",
+    "scene": "Vivre en ville ou à la campagne",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nLa ville offre des emplois, des activités et des services proches. Elle peut aussi être bruyante et polluée. À la campagne, les habitants profitent souvent de plus d’espace et de nature, avec parfois moins de transports et de services.\n\nComparez les choix selon les besoins et les âges de la vie.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je choisirais la ville pendant mes études, car je pourrais me déplacer sans voiture et rencontrer d’autres étudiants. Plus tard, je pourrais apprécier un village proche d’une gare. Il faut regarder les besoins concrets, comme les écoles, les soins et les trajets."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Qu’est-ce qui peut faciliter la vie à la campagne ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Un bus régulier ou une gare proche peuvent réduire l’isolement et les dépenses de transport."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-blanc-03-entretien",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "entretien",
+    "theme": "ABC DELF B1 · Examen blanc",
+    "scenario": "vacances",
+    "scene": "Comparer deux façons de partir en vacances",
+    "support": {
+      "questions": [
+        "Préférez-vous des vacances actives ou tranquilles ?",
+        "Donnez un exemple d’activité que vous appréciez.",
+        "Qu’est-ce qui pourrait vous faire choisir un hôtel tout compris ?"
+      ],
+      "echanges": [
+        {
+          "question": "Préférez-vous des vacances actives ou tranquilles ?",
+          "reponse": "Je préfère les vacances actives. J’aime commencer par visiter un marché ou un musée. Si je pars avec plusieurs personnes qui veulent se reposer, un hôtel tout compris peut faciliter l’organisation."
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5,
+    "consigne": "Présentez-vous brièvement, puis répondez aux questions de l’examinateur. Développez au moins une réponse."
+  },
+  {
+    "id": "tcf-abc-b1-po-blanc-03-interaction",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Examen blanc",
+    "scenario": "maison",
+    "scene": "Trouver une solution pour une chambre bruyante",
+    "support": {
+      "situation": "Vous séjournez dans un hôtel suisse. Un bar se trouve en face de votre chambre et le bruit vous empêche de dormir. L’hôtel affiche complet. Demandez une solution à la réception.",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Je suis désolé, toutes les chambres sont occupées."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je comprends. Le bruit dure après minuit. Pouvez-vous vérifier si une chambre plus calme se libère demain ?"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Demain, une chambre devrait se libérer."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Merci. En attendant, avez-vous des bouchons d’oreille ou une autre solution pour cette nuit ?"
+        }
+      ]
+    },
+    "questions": [],
+    "points": 5
+  },
+  {
+    "id": "tcf-abc-b1-po-blanc-03-expose",
+    "niveau": "A2-B1",
+    "competence": "PO",
+    "type_exercice": "dialogue",
+    "theme": "ABC DELF B1 · Examen blanc",
+    "scenario": "ecole",
+    "scene": "Choisir entre études courtes et études longues",
+    "support": {
+      "situation": "Présentez le thème du document. Donnez votre avis pendant environ trois minutes. Justifiez votre position avec des raisons et un exemple.\n\nLes études courtes comme un BTS ou un BUT proposent des stages et permettent souvent de commencer à travailler rapidement. Les études longues demandent plus de temps et de moyens, mais ouvrent d’autres possibilités de carrière. On peut aussi poursuivre des études après un cursus court.\n\nSelon vous, comment un jeune peut-il décider ?",
+      "repliques_au_corrige": true,
+      "repliques": [
+        {
+          "locuteur": "examinateur",
+          "texte": "Vous pouvez commencer votre exposé."
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Je partirais du métier recherché. Un jeune qui veut apprendre en pratiquant peut essayer un cursus avec des stages. Pour certaines professions, un diplôme long est nécessaire. Je conseille de rencontrer des professionnels et d’évaluer le coût et la durée avant de choisir."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Comment aider une personne qui n’a pas encore de projet précis ?"
+        },
+        {
+          "locuteur": "eleve",
+          "texte": "Elle peut faire un stage d’observation et comparer les débouchés de deux formations qui l’intéressent."
+        }
+      ]
+    },
+    "questions": [],
+    "tags": [
+      "point-de-vue"
+    ],
+    "points": 5
   }
 ]

@@ -21,7 +21,8 @@ export function hasTcfChoiceCount(question: TcfQuestionQcmTexte | TcfQuestionQcm
   if (count >= TCF_QCM_MIN && count <= TCF_QCM_MAX) return true
   if (count !== 2 || question.type_reponse !== 'qcm_texte') return false
   const labels = question.choix.map(({ texte }) => texte.trim().toLowerCase())
-  return labels.includes('vrai') && labels.includes('faux')
+  return (labels.includes('vrai') && labels.includes('faux'))
+    || (labels.includes('oui') && labels.includes('non'))
 }
 
 /** Id lisible : tcf-a0a1-ce-001. */

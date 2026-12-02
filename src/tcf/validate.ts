@@ -59,7 +59,8 @@ function validateQuestion(q: TcfQuestion, label: string, errors: string[]) {
   }
   const choix = q.choix
   if (!hasTcfChoiceCount(q)) {
-    errors.push(`${label} : un QCM a ${TCF_QCM_MIN} ou ${TCF_QCM_MAX} choix (actuellement ${choix.length}).`)
+    const binary = q.type_reponse === 'qcm_texte' ? ' ou une paire Vrai/Faux ou Oui/Non' : ''
+    errors.push(`${label} doit proposer ${TCF_QCM_MIN} ou ${TCF_QCM_MAX} choix${binary} (actuellement ${choix.length}).`)
   }
   const ids = choix.map((c) => c.id)
   if (new Set(ids).size !== ids.length) errors.push(`${label} : identifiants de choix en double.`)

@@ -206,5 +206,115 @@
     },
     "questions": [],
     "points": 10
+  },
+  {
+    "id": "tcf-abc-b1-pe-teletravail",
+    "niveau": "A2-B1",
+    "competence": "PE",
+    "type_exercice": "email_reponse",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "travail",
+    "scene": "Conseiller Cynthia sur le télétravail",
+    "support": {
+      "consigne": "Répondez à Cynthia. Donnez votre avis sur le télétravail et racontez une expérience personnelle. Écrivez au moins 160 mots.",
+      "nb_mots": {
+        "min": 160
+      },
+      "reponse_modele": "Salut Cynthia,\n\nJ’ai testé le télétravail deux jours par semaine et je comprends ton hésitation. Au début, je pensais gagner beaucoup de temps. En réalité, je commençais plus tôt et je finissais plus tard, car je ne faisais plus vraiment la différence entre mon travail et ma vie privée.\n\nJ’ai changé deux choses. D’abord, je me suis installée à une table réservée au travail. Le matin, je commence par les tâches qui demandent de la concentration. Ensuite, je fixe une heure de fin et je ferme mon ordinateur à ce moment-là. Je passe aussi un appel rapide à mes collègues pour éviter de travailler seule toute la journée.\n\nÀ mon avis, tu pourrais accepter une période d’essai d’un mois. Garde tes réunions importantes pour les jours au bureau et choisis une tâche précise à terminer chaque matin chez toi. Note ce qui a bien fonctionné. Tu pourras ensuite en discuter avec ton responsable et ajuster le rythme des deux jours.\n\nSi tu veux, on en parle samedi autour d’un café.\n\nÀ bientôt !",
+      "email_recu": {
+        "de": "Cynthia",
+        "objet": "Opinion sur le télétravail",
+        "texte": "Mon responsable m’a proposé de télétravailler deux jours par semaine. J’hésite. J’ai peur de perdre ma concentration et d’être moins efficace chez moi. Comme tu télétravailles déjà, qu’en penses-tu ?"
+      }
+    },
+    "questions": [],
+    "tags": [
+      "email"
+    ],
+    "points": 25
+  },
+  {
+    "id": "tcf-abc-b1-pe-fete-musique",
+    "niveau": "A2-B1",
+    "competence": "PE",
+    "type_exercice": "question_texte",
+    "theme": "ABC DELF B1 · Entraînement",
+    "scenario": "loisirs",
+    "scene": "Raconter une découverte à la Fête de la musique",
+    "support": {
+      "consigne": "Pour le magazine de votre centre de langues, écrivez un article à l’occasion de la Fête de la musique, le 21 juin. Expliquez le rôle de la musique dans la découverte d’une langue et d’une culture. Racontez une expérience personnelle. Écrivez au moins 160 mots.",
+      "nb_mots": {
+        "min": 160
+      },
+      "reponse_modele": "Apprendre le français en écoutant la ville\n\nLe 21 juin dernier, je suis sorti avec deux camarades du centre de langues. Sur une petite place, un groupe jouait des chansons francophones. Au début, je ne comprenais que le refrain. Une personne près de moi m’a expliqué une expression du texte. Ensuite, nous avons chanté ensemble. J’ai retenu cette expression, car je l’avais entendue dans une situation agréable.\n\nLa musique aide à écouter le rythme d’une langue. On peut repérer les mots qui reviennent et les prononcer avec le chanteur. Les chansons présentent aussi des accents et des histoires très différents. Ce soir-là, j’ai découvert un groupe belge dont les chansons racontent la vie dans un quartier ouvrier. J’ai voulu en savoir plus et j’ai cherché une interview des musiciens.\n\nPour profiter de la fête cette année, choisissez un concert qui vous intrigue. Avant d’y aller, écoutez une chanson et relevez deux expressions. Après le concert, échangez avec un ami sur ce que vous avez compris. Même quelques mots peuvent donner envie de continuer à apprendre."
+    },
+    "questions": [],
+    "tags": [
+      "recit"
+    ],
+    "points": 25
+  },
+  {
+    "id": "tcf-abc-b1-pe-blanc-01-forum",
+    "niveau": "A2-B1",
+    "competence": "PE",
+    "type_exercice": "question_texte",
+    "theme": "ABC DELF B1 · Examen blanc",
+    "scenario": "travail",
+    "scene": "Partager ses méthodes d’organisation au travail",
+    "support": {
+      "consigne": "Sur un forum, Julien cherche des outils pour rester concentré et organisé au travail. Répondez à son message. Racontez une expérience et donnez des conseils concrets. Écrivez au moins 160 mots.",
+      "nb_mots": {
+        "min": 160
+      },
+      "reponse_modele": "Bonjour Julien,\n\nIl y a quelques mois, j’avais le même problème. Je répondais à chaque message dès qu’il arrivait. Le soir, j’avais passé beaucoup de temps devant mon écran, mais je n’avais pas terminé les tâches importantes. J’ai commencé par noter pendant une semaine les moments où j’étais le plus concentré. Chez moi, ce sont les deux premières heures de la journée.\n\nJe te conseille de choisir trois priorités chaque matin. Commence par une tâche qui demande de la réflexion. Pendant vingt-cinq minutes, ferme ta messagerie et mets ton téléphone en mode silencieux. Fais ensuite une courte pause. Si ton travail exige des réponses rapides, fixe ce moment de concentration avec ton équipe pour que les collègues sachent quand ils peuvent te joindre.\n\nUn simple carnet me suffit pour organiser mes tâches. Dans une colonne, je note le travail prévu et dans l’autre, ce que j’ai fini. Le vendredi, je relis ces deux colonnes et je décide ce que je dois reporter ou demander à un collègue.\n\nEssaie une méthode pendant une semaine avant d’en changer. Bon courage !"
+    },
+    "questions": [],
+    "tags": [
+      "message"
+    ],
+    "points": 25
+  },
+  {
+    "id": "tcf-abc-b1-pe-blanc-02-horaires",
+    "niveau": "A2-B1",
+    "competence": "PE",
+    "type_exercice": "question_texte",
+    "theme": "ABC DELF B1 · Examen blanc",
+    "scenario": "travail",
+    "scene": "Expliquer les effets des horaires flexibles",
+    "support": {
+      "consigne": "Votre entreprise a adopté des horaires flexibles. Les équipes ont mieux concilié travail et vie personnelle et la productivité est restée bonne. Rédigez un article expliquant les avantages et les conditions de réussite de cette organisation. Écrivez au moins 160 mots.",
+      "nb_mots": {
+        "min": 160
+      },
+      "reponse_modele": "Les horaires flexibles facilitent la vie des équipes\n\nDepuis deux mois, les salariés de notre entreprise peuvent choisir leur heure d’arrivée et de départ, à condition de rester disponibles pendant les heures communes. Les équipes apprécient cette organisation. Certains parents commencent plus tôt pour aller chercher leurs enfants. D’autres viennent plus tard pour éviter les transports aux heures les plus chargées.\n\nCette liberté permet aussi de travailler au moment où l’on est le plus concentré. Dans mon équipe, nous réservons les réunions à la période commune. Le reste du temps, chacun organise ses dossiers. La qualité des réponses à nos clients est restée bonne et les collègues se disent moins stressés.\n\nQuelques règles sont nécessaires. Nous devons indiquer nos horaires dans un calendrier partagé et prévoir une permanence pour les urgences. Le responsable doit aussi vérifier que cette liberté est possible pour chaque poste. Par exemple, les personnes à l’accueil ne peuvent pas toutes arriver à dix heures.\n\nÀ la fin du trimestre, nous comparerons les délais de traitement et les avis des équipes. Cette évaluation nous aidera à conserver les avantages des horaires flexibles et à corriger les difficultés d’organisation."
+    },
+    "questions": [],
+    "tags": [
+      "argumentation"
+    ],
+    "points": 25
+  },
+  {
+    "id": "tcf-abc-b1-pe-blanc-03-candidature",
+    "niveau": "A2-B1",
+    "competence": "PE",
+    "type_exercice": "question_texte",
+    "theme": "ABC DELF B1 · Examen blanc",
+    "scenario": "travail",
+    "scene": "Postuler à l’accueil d’une agence de voyages",
+    "support": {
+      "consigne": "Une agence de voyages recrute un agent d’accueil. Vous avez déjà exercé un poste similaire. Écrivez une lettre au responsable pour présenter votre expérience, vos compétences et votre motivation. Écrivez au moins 160 mots.",
+      "nb_mots": {
+        "min": 160
+      },
+      "reponse_modele": "Madame, Monsieur,\n\nVotre annonce pour un poste d’agent d’accueil a retenu mon attention. J’ai travaillé pendant deux ans au comptoir d’une agence de tourisme. J’y accueillais les visiteurs, je répondais à leurs questions par téléphone et je les aidais à préparer leurs déplacements.\n\nJe sais écouter un client pour comprendre ses besoins et lui proposer une solution adaptée. Par exemple, une famille voulait partir avec un budget limité pendant les vacances scolaires. Après avoir comparé plusieurs dates, je lui ai trouvé un trajet et un hébergement moins coûteux. Les parents m’ont aussi demandé des informations sur les transports sur place. Je leur ai préparé un plan simple qu’ils pouvaient emporter.\n\nJ’utilise quotidiennement les outils de réservation et je peux expliquer des démarches en français et en anglais. En cas d’imprévu, je reste calme et je vérifie les informations avant de proposer une autre solution. Le poste dans votre agence m’intéresse particulièrement parce que j’aime le contact avec le public et le secteur du voyage.\n\nJe suis disponible pour un entretien et je joins mon curriculum vitae à cette lettre.\n\nJe vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."
+    },
+    "questions": [],
+    "tags": [
+      "message"
+    ],
+    "points": 25
   }
 ]
