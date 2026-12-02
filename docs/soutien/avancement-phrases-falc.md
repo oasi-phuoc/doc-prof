@@ -16,6 +16,7 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 | [c-s](../../src/francais/soutien/phrases/c-s.json) | 71 | 81 | 72 | 224 |
 | [ch](../../src/francais/soutien/phrases/ch.json) | 76 | 78 | 72 | 226 |
 | [d](../../src/francais/soutien/phrases/d.json) | 74 | 76 | 72 | 222 |
+| [e](../../src/francais/soutien/phrases/e.json) | 110 | 106 | 88 | 304 |
 | [eu](../../src/francais/soutien/phrases/eu.json) | 20 | 20 | 20 | 60 |
 | [g-g](../../src/francais/soutien/phrases/g-g.json) | 72 | 78 | 70 | 220 |
 | [g-j](../../src/francais/soutien/phrases/g-j.json) | 73 | 74 | 72 | 219 |
@@ -28,7 +29,7 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 | [oi](../../src/francais/soutien/phrases/oi.json) | 75 | 75 | 72 | 222 |
 | [p](../../src/francais/soutien/phrases/p.json) | 75 | 75 | 72 | 222 |
 | [r](../../src/francais/soutien/phrases/r.json) | 76 | 76 | 72 | 224 |
-| **Total des banques partagées** | **1 465** | **1 524** | **1 425** | **4 414** |
+| **Total des banques partagées** | **1 575** | **1 630** | **1 513** | **4 718** |
 
 Les 15 récits du thème « Les phrases » ont aussi été relus. Les 80 phrases servent à la lecture et à la remise en ordre. Les identifiants, les titres et les niveaux des récits sont conservés. [Récits d’Alphabétisation](../../src/alphabetisation/data/stories.ts)
 
@@ -39,7 +40,7 @@ Soutien français et Alphabétisation s’ouvrent sur la série de la lettre A e
 ## Vérifications
 
 ```sh
-node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d eu g-g g-j gn ill in l m n oi p r
+node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu g-g g-j gn ill in l m n oi p r
 node --test tests/soutien/shared-words.test.mjs
 node tests/soutien/series-browser.mjs
 ```
@@ -48,10 +49,10 @@ Le script vérifie la présence du mot cible, les doublons, la longueur et le co
 
 ## Relecture à poursuivre
 
-- [ ] **Voyelles** — `e`, `i`, `o`, `u`, `y`.
+- [ ] **Voyelles** — `i`, `o`, `u`, `y`.
 - [ ] **Consonnes** — `f`, `h`, `j`, `k`, `q`, `s-s`, `s-z`, `t`, `v`, `w`, `x-gz`, `x-ks`, `z`.
 - [ ] **Sons complexes** — `on`, `ou`, `ph`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **20 763 phrases dans 21 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **20 459 phrases dans 20 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
