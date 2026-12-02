@@ -10,6 +10,7 @@ import {
   type TpfFamilyDomain,
   canonicalTpfFamilyDomain,
   isTcfConsignesType,
+  tcfCoSlotNumber,
   tcfDifficultyFromNiveau,
   tcfNiveauForConfig,
   tcfSlotByTypeId,
@@ -650,22 +651,23 @@ export function resolveTcfExercise(config: PageConfig, rng: Rng): TcfExercise | 
     questionCount: config.tcfQuestionCount,
     sameLevel,
   }
+  const coNumber = slot || composeOpts.audioSlots?.some(Boolean) ? tcfCoSlotNumber(config.exerciseType) : undefined
   // CSC / TPF CO exercice 1 (« Événement ») : 6 audios tagués `court` + 1 Q chacune.
-  if (slot?.competence === 'CO' && slot.numero === 1) {
+  if (coNumber === 1) {
     const composed =
       drawSixCourtsCompose(niveau, rng, composeOpts) ??
       emptyTcfExercise(niveau, 'CO', 'six_courts', tcfExerciseId(niveau, 'CO', 1))
     return withQuestionPoints(composed, config.tcfQuestionPoints)
   }
   // CSC / TPF CO exercice 2 (« Activité ») : 3 audios tagués `moyen` + 2 Q chacune.
-  if (slot?.competence === 'CO' && slot.numero === 2) {
+  if (coNumber === 2) {
     const composed =
       drawTroisMoyensCompose(niveau, rng, composeOpts) ??
       emptyTcfExercise(niveau, 'CO', 'trois_moyens', tcfExerciseId(niveau, 'CO', 2))
     return withQuestionPoints(composed, config.tcfQuestionPoints)
   }
   // CSC / TPF CO exercice 3 (« Instructions ») : 1 audio `long` + N questions (défaut 5).
-  if (slot?.competence === 'CO' && slot.numero === 3) {
+  if (coNumber === 3) {
     const composed =
       drawUnLongCompose(niveau, rng, {
         ...composeOpts,
@@ -674,14 +676,14 @@ export function resolveTcfExercise(config: PageConfig, rng: Rng): TcfExercise | 
     return withQuestionPoints(composed, config.tcfQuestionPoints)
   }
   // CSC / TPF CO exercice 4 (« Situations ») : 4 audios `scenario` + 6 images (2 leurres).
-  if (slot?.competence === 'CO' && slot.numero === 4) {
+  if (coNumber === 4) {
     const composed =
       drawAssociationCompose(niveau, rng, composeOpts) ??
       emptyTcfExercise(niveau, 'CO', 'association_images', tcfExerciseId(niveau, 'CO', 4))
     return withQuestionPoints(composed, config.tcfQuestionPoints)
   }
   // CSC / TPF CO exercice 5 (« Objets ») : 1 audio `objet` + 5 images Oui / Non.
-  if (slot?.competence === 'CO' && slot.numero === 5) {
+  if (coNumber === 5) {
     const composed =
       drawObjetsCompose(niveau, rng, composeOpts) ??
       emptyTcfExercise(niveau, 'CO', 'images_a_reconnaitre', tcfExerciseId(niveau, 'CO', 5))

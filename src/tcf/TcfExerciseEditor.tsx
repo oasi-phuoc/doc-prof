@@ -24,6 +24,7 @@ import {
   TCF_TYPES,
   tcfDefaultTypeReponse,
   tcfSlotByTypeId,
+  tcfTypeByTypeId,
   tcfTypeMeta,
   tcfTypeReponses,
 } from './catalog'
@@ -1197,7 +1198,7 @@ export function TcfBankPicker({
 }
 
 /**
- * Mode libre (panneau de droite) : l’exercice affiché est modifiable directement.
+ * Mode libre : l’exercice affiché est modifiable directement.
  * Sans modification, on part d’une copie de l’exercice de la banque affiché.
  */
 export function TcfExerciseEditor({
@@ -1252,45 +1253,48 @@ export function TcfExerciseEditor({
   const fixedStructure = assessment === 'standard'
   const restrictSource = isActivity || fixedSource || Boolean(assessment)
   const slot = tcfSlotByTypeId[typeId]
+  const legacy = tcfTypeByTypeId[typeId]
+  const competence = (slot ?? legacy)?.competence
   const placement = Boolean(tpfPlacementTask(typeId))
   const bank = useMemo(
-    () => placement ? tpfPlacementExercises(typeId) : slot ? tcfSlotBank(niveau, slot) : [],
-    [placement, typeId, slot, niveau],
+    () => placement ? tpfPlacementExercises(typeId) : slot ? tcfSlotBank(niveau, slot)
+      : legacy ? tcfBank(niveau, legacy.competence, legacy.typeExercice) : [],
+    [placement, typeId, slot, legacy, niveau],
   )
   const types = useMemo(
     () =>
       isGrammaire
         ? TCF_TYPES.filter((t) => t.competence === 'CE' || t.competence === 'CO' || t.competence === 'PE')
-        : TCF_TYPES.filter((t) => t.competence === slot?.competence),
-    [slot, isGrammaire],
+        : TCF_TYPES.filter((t) => t.competence === competence),
+    [competence, isGrammaire],
   )
   const edited = edits != null && (isGrammaire || (isActivity
     ? edits.id === fallbackExercise?.id && edits.competence === fallbackExercise.competence &&
       edits.type_exercice === fallbackExercise.type_exercice
-    : slot != null && edits.competence === slot.competence))
+    : edits.competence === competence))
   const fallback = useMemo(() => {
     if (hasNativeSource) return fallbackExercise ? structuredClone(fallbackExercise) : undefined
     if (placement) {
       return fallbackExercise ? structuredClone(fallbackExercise)
         : drawTpfPlacementExercise(typeId, createRng(0), bankId ?? shownId)
     }
-    if (!slot) return undefined
-    const source = [tcfExerciseById(bankId), fallbackExercise, tcfExerciseById(shownId), bank[0]].find(
-      (ex) => ex != null && ex.competence === slot.competence,
+    if (!competence) return undefined
+    const source = [fallbackExercise, tcfExerciseById(bankId), tcfExerciseById(shownId), bank[0]].find(
+      (ex) => ex != null && ex.competence === competence,
     )
     if (source) {
       const clone = structuredClone(source)
-      return slot.competence === 'CE' ? limitTcfCeQuestions(clone, questionCount) : clone
+      return competence === 'CE' ? limitTcfCeQuestions(clone, questionCount) : clone
     }
-    const first = TCF_TYPES.find((t) => t.competence === slot.competence)!
-    return emptyTcfExercise(niveau, slot.competence, first.typeExercice, tcfExerciseId(niveau, slot.competence, 1))
-  }, [placement, typeId, slot, bankId, shownId, bank, niveau, hasNativeSource, fallbackExercise, questionCount])
+    const first = legacy ?? TCF_TYPES.find((t) => t.competence === competence)!
+    return emptyTcfExercise(niveau, competence, first.typeExercice, tcfExerciseId(niveau, competence, 1))
+  }, [placement, typeId, competence, legacy, bankId, shownId, bank, niveau, hasNativeSource, fallbackExercise, questionCount])
   const selected = assessment ? fallbackExercise : edited ? edits : fallback
   /** Tous les audios CO, tous niveaux : choisir un audio recharge questions + transcription. */
   const coAudioEntries = useMemo(
     () =>
-      slot?.competence === 'CO' || (isGrammaire && !live) ? tcfAudioEntries(placement ? bank : tcfBankAllLevels('CO')) : [],
-    [placement, bank, slot?.competence, isGrammaire, live],
+      competence === 'CO' || (isGrammaire && !live) ? tcfAudioEntries(placement ? bank : tcfBankAllLevels('CO')) : [],
+    [placement, bank, competence, isGrammaire, live],
   )
   const bankSource = useMemo(() => {
     if (!selected || fixedStructure || (selected.competence !== 'CE' && selected.competence !== 'CO')) return undefined
@@ -1306,7 +1310,7 @@ export function TcfExerciseEditor({
     () => live && selected ? identifyTcfQuestions(selected, bankSource) : selected,
     [selected, live, bankSource],
   )
-  const isCeBankPicker = !live && !assessment && !isGrammaire && !placement && slot?.competence === 'CE' && Boolean(bankSource)
+  const isCeBankPicker = !live && !assessment && !isGrammaire && !placement && competence === 'CE' && Boolean(bankSource)
   const scenarioAudioPaths = useMemo(
     () =>
       new Set(
@@ -1337,7 +1341,7 @@ export function TcfExerciseEditor({
     [current, scenarioAudioPaths, edited, isActivity],
   )
 
-  if (!current || (!hasNativeSource && !slot && !assessment)) return null
+  if (!current || (!hasNativeSource && !competence && !assessment)) return null
 
   function set(next: TcfExercise) {
     if (live) {
@@ -1374,11 +1378,11 @@ export function TcfExerciseEditor({
       })
       return
     }
-    if (!slot) return
+    if (!competence) return
     if (live && hasTcfLockedQuestions(current) &&
       !window.confirm('Remplacer ce support et ses questions verrouillées ?')) return
-    const total = tcfBank(niveau, slot.competence).length
-    const blank = emptyTcfExercise(niveau, slot.competence, typeExercice, tcfExerciseId(niveau, slot.competence, total + 1))
+    const total = tcfBank(niveau, competence).length
+    const blank = emptyTcfExercise(niveau, competence, typeExercice, tcfExerciseId(niveau, competence, total + 1))
     onChange({ tcfExercise: live && usesTcfStructuredCorrection(blank)
       ? { ...blank, libreSupportEdited: true, libreSupportReview: true } : blank })
   }
@@ -1404,7 +1408,7 @@ export function TcfExerciseEditor({
   const defaultCoConsigne = assessment && exercise.competence === 'CO' ? tcfCoConsigneForType(exercise.type_exercice) : undefined
   const savedConsigne = exercise.consigne?.trim() === defaultCoConsigne ? '' : exercise.consigne ?? ''
   const consignePlaceholder = (defaultCoConsigne ? tcfCoConsigneForExercise(exercise) : undefined) ??
-    meta?.instruction ?? slot?.instruction ?? 'Consigne liée au type d’exercice'
+    meta?.instruction ?? slot?.instruction ?? legacy?.instruction ?? 'Consigne liée au type d’exercice'
   const selectableTypes = live && isGrammaire ? types.filter(({ typeExercice }) => exercise.type_exercice === typeExercice)
     : live && bank.length
     ? types.filter((type) => type.typeExercice === exercise.type_exercice || bank.some((entry) => entry.type_exercice === type.typeExercice))
@@ -1449,7 +1453,7 @@ export function TcfExerciseEditor({
               if (next) set(next)
               return
             }
-            if (slot) set(drawTcfSeries(niveau, slot.competence, exercise.type_exercice))
+            if (competence) set(drawTcfSeries(niveau, competence, exercise.type_exercice))
           }}
         >
           <RefreshIcon />
@@ -1490,7 +1494,7 @@ export function TcfExerciseEditor({
                 set({ ...blank, consigne: exercise.consigne, questions: exercise.questions })
                 return
               }
-              if (slot) set(drawTcfSeries(niveau, slot.competence, nextType))
+              if (competence) set(drawTcfSeries(niveau, competence, nextType))
             }}
           >
             {selectableTypes.map((t) => (
@@ -1733,7 +1737,7 @@ export function TcfExerciseEditor({
               <small className="muted">
                 {isGrammaire
                   ? 'L’export est bloqué tant qu’il reste des erreurs.'
-                  : `L’export est bloqué tant qu’il reste des erreurs. Collez le JSON dans src/tcf/content/${niveau.toLowerCase()}/${slot?.competence.toLowerCase()}.json.`}
+                  : `L’export est bloqué tant qu’il reste des erreurs. Collez le JSON dans src/tcf/content/${niveau.toLowerCase()}/${competence?.toLowerCase()}.json.`}
               </small>
             </>
           ) : null}

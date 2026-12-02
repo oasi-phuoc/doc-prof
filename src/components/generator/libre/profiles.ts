@@ -4,7 +4,7 @@ import { isJeuxType } from '@/jeux/templates'
 import { isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'
 import { parsePhraseType } from '@/francais/phrase'
 import { isGrammarTheoryType } from '@/francais/grammar-theory'
-import { isTcfConsignesType, isTpfFamilyDomain, tcfSlotByTypeId } from '@/tcf/catalog'
+import { isTcfConsignesType, isTpfFamilyDomain, tcfSlotByTypeId, tcfTypeByTypeId } from '@/tcf/catalog'
 import { isTpmFamilyConsignesType } from '@/tpm/informations'
 import { isAlphaEditableQuestionKind, parseAlphaType } from '@/alphabetisation/kinds'
 import { parseSoutienType } from '@/francais/soutien/kinds'
@@ -164,7 +164,7 @@ export function liveEditorProfile(domain: Domain, exerciseType: string, format: 
     if (grammarPresentation) return 'grammaire-graduee'
   }
   if (isTpfFamilyDomain(domain)) {
-    const slot = tcfSlotByTypeId[exerciseType]
+    const slot = tcfSlotByTypeId[exerciseType] ?? tcfTypeByTypeId[exerciseType]
     if (slot?.competence === 'CE') return 'document'
     if (slot?.competence === 'CO') return 'audio-qcm'
     if (slot?.competence === 'PE') return 'production-ecrite'

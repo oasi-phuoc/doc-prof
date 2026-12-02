@@ -339,7 +339,9 @@ La copie permet de déplacer les pages après les consignes, de modifier les qua
 
 ### Choix des supports et des questions en français
 
-Dans le panneau Libre, un exercice TCF isolé ou une copie personnalisée permet de choisir les pistes de compréhension orale, le texte de compréhension écrite et les sujets de production écrite et orale. La liste **Questions de la banque** permet de cocher les questions du texte ou des pistes lorsque leur format comporte des questions individuelles. Le tirage et les cases à cocher reprennent dans l’ordre de la banque les questions de chaque piste. Six pistes ont été remises dans l’ordre de leur transcription, dont « Choisir entre le tennis et une sortie à vélo » et « Le Train Bleu, restaurant de la Gare de Lyon ».
+Dans le panneau Libre, les listes **Audio principal de la banque**, **Texte de la banque**, **Sujet de production écrite** et **Scénario de production orale** affichent les supports de l’activité. Pour un document CO à piste unique, choisir un audio long charge sa transcription et toutes ses questions dans l’ordre de la banque. En CE, choisir un texte charge aussi toutes ses questions. La liste **Questions de la banque** permet ensuite d’ajuster la sélection sur la fiche. En PE et en PO, le sujet ou scénario vient avec son contenu et son corrigé. Depuis une évaluation standard, choisir un support crée une copie personnalisée.
+
+Six pistes ont été remises dans l’ordre de leur transcription, dont « Choisir entre le tennis et une sortie à vélo » et « Le Train Bleu, restaurant de la Gare de Lyon ».
 
 En Grammaire, les audios à questions retrouvent leur banque complète après enregistrement. Les fiches graduées de compréhension écrite permettent de choisir les textes puis les questions de chaque texte. Les productions graduées proposent les sujets de leur niveau.
 

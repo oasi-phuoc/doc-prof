@@ -14,7 +14,7 @@ import {
   tcfScenarioAudioEntries,
   type TcfAudioEntry,
 } from './audio-bank'
-import { TCF_SCENARIOS, TCF_SCENARIO_AUTRE, tcfSlotByTypeId } from './catalog'
+import { TCF_SCENARIOS, TCF_SCENARIO_AUTRE, tcfCoSlotNumber } from './catalog'
 import { tcfBank, tcfBankAllLevels } from './loader'
 import { tcfGroupId, tcfScene } from './sources'
 import { TCF_LONG_DEFAULT_QUESTIONS } from './draw-series'
@@ -26,20 +26,14 @@ export type TcfCoAudioSlotCount = 6 | 3 | 1 | 4
 
 /** Tag / pool audio lié à l’emplacement CO (ou type catalogue legacy). */
 export function tcfCoAudioKind(typeId: string): TcfCoAudioKind | null {
-  const slot = tcfSlotByTypeId[typeId]
-  if (slot?.competence === 'CO' && slot.numero != null) {
-    if (slot.numero === 1) return 'court'
-    if (slot.numero === 2) return 'moyen'
-    if (slot.numero === 3) return 'long'
-    if (slot.numero === 4) return 'scenario'
-    if (slot.numero === 5) return 'objet'
+  switch (tcfCoSlotNumber(typeId)) {
+    case 1: return 'court'
+    case 2: return 'moyen'
+    case 3: return 'long'
+    case 4: return 'scenario'
+    case 5: return 'objet'
+    default: return null
   }
-  if (typeId === 'tcf-co-six-courts') return 'court'
-  if (typeId === 'tcf-co-trois-moyens') return 'moyen'
-  if (typeId === 'tcf-co-complet') return 'long'
-  if (typeId === 'tcf-co-association') return 'scenario'
-  if (typeId === 'tcf-co-images') return 'objet'
-  return null
 }
 
 export function tcfCoAudioSlotCount(typeId: string): TcfCoAudioSlotCount | null {

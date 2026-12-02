@@ -382,6 +382,19 @@ export type TcfSlotMeta = {
 
 export const TCF_CO_NUMEROS = [1, 2, 3, 4, 5] as const
 
+const legacyCoSlotNumbers: Readonly<Partial<Record<string, number>>> = {
+  'tcf-co-six-courts': 1,
+  'tcf-co-trois-moyens': 2,
+  'tcf-co-complet': 3,
+  'tcf-co-association': 4,
+  'tcf-co-images': 5,
+}
+
+export function tcfCoSlotNumber(typeId: string): number | undefined {
+  const slot = tcfSlotByTypeId[typeId]
+  return slot?.competence === 'CO' ? slot.numero : legacyCoSlotNumbers[typeId]
+}
+
 /** CE A0-A1 (CSC) — tags : instructions, temps, espace, informations. */
 const CE_A1 = [
   'Instructions',

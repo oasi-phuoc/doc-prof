@@ -198,6 +198,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const listeningTopic = santeBodyListen && listeningTrack === 'phrases' ? 'corps'
     : listeningPractice?.kind === 'ecouter' ? listeningPractice.anatomy : undefined
   const showTcfBank = isTcf && (!frenchAssessment || (libreMode && frenchAssessment === 'custom'))
+  const tcfAudioSlotCount = tcfCoAudioSlotCount(activeBlock.exerciseType)
   const shownTcf = isTcf && libreMode ? tcfExerciseOnConfig(worksheets, pageIndex, safeBlockIndex) ?? activeBlock.tcfExercise : undefined
   function changeTcfSource(patch: Partial<ExerciseBlock>) {
     const next = libreMode ? { ...patch, tcfFormModes: undefined, tcfPageBreakAfter: undefined,
@@ -759,7 +760,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 <TcfCeFormatControl value={activeBlock.tcfCeFormat ?? 'texte'}
                   onChange={(tcfCeFormat) => updatePage({ tcfCeFormat, libreItems: undefined })} />
               ) : null}
-              {showTcfBank && tcfCoAudioSlotCount(activeBlock.exerciseType) != null ? (
+              {showTcfBank && !placementTask && tcfAudioSlotCount != null && (!libreMode || tcfAudioSlotCount > 1) ? (
                 <TcfCoAudioSlotsPicker
                   niveau={tcfNiveau}
                   sameLevel={activePage.domain === TCF_B1_DOMAIN}
@@ -773,19 +774,18 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   onChange={changeTcfSource}
                 />
               ) : null}
-              {showTcfBank && tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) != null ? (
+              {showTcfBank && !libreMode && !placementTask && tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) != null ? (
                 <TcfTaggedExercisePicker
                   niveau={tcfNiveau}
                   typeId={activeBlock.exerciseType}
                   bankId={activeBlock.tcfBankId ?? shownTcf?.id}
-                  manual={libreMode}
                   pickMode={activeBlock.tcfAudioPickMode ?? 'aleatoire'}
                   questionCount={activeBlock.tcfQuestionCount}
                   onChange={changeTcfSource}
                 />
               ) : null}
-              {showTcfBank && !placementTask &&
-              tcfCoAudioSlotCount(activeBlock.exerciseType) == null &&
+              {showTcfBank && !libreMode && !placementTask &&
+              tcfAudioSlotCount == null &&
               tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) == null ? (
                 <TcfBankPicker
                   niveau={tcfNiveau}
@@ -793,7 +793,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   scenario={activeBlock.tcfScenario}
                   bankId={activeBlock.tcfBankId ?? shownTcf?.id}
                   edited={activeBlock.tcfExercise != null}
-                  manual={libreMode}
                   onChange={changeTcfSource}
                 />
               ) : null}
