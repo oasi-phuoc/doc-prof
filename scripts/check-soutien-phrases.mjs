@@ -2,9 +2,8 @@
  * Vérifie les phrases Soutien FR (types 9 / 10 / 12 / 14) de `src/francais/soutien/phrases/*.json`.
  *
  * Par niveau : A1 5–7 mots / ≥ 2 sons · A2 8–12 mots / ≥ 3 sons · B1 13–15 mots / ≥ 4 sons.
- * Type 9 : le mot doit figurer tel quel dans la phrase.
- * Type 10 : parts à trous le/la/les/l’ qui reconstruisent la phrase (≥ 3 par niveau).
- * Type 10 peut partager le texte avec 9 / 12 / 14.
+ * Format courant : phrases → mot → variantes par niveau et nombre.
+ * Le format historique type9/type10/type12/type14 reste vérifiable.
  *
  *   node scripts/check-soutien-phrases.mjs            → toutes les banques
  *   node scripts/check-soutien-phrases.mjs a ch ou    → banques choisies
@@ -31,6 +30,58 @@ function joinParts(parts) {
     .join('')
 }
 
+function checkGrouped(data, id, bank, countSound, pluralize) {
+  const errors = []
+  const totals = { a1: 0, a2: 0, b1: 0 }
+  const seen = new Set()
+  if (data.son !== id) errors.push(`son attendu : « ${id} »`)
+  if (!bank && id !== 'eu') errors.push(`banque inconnue « ${id} »`)
+  if (data.phrases.length === 0) errors.push('banque vide')
+
+  for (const [wordIndex, entry] of data.phrases.entries()) {
+    const { word, variants } = entry ?? {}
+    const entryTag = `phrases[${wordIndex}]`
+    if (typeof word !== 'string' || !word.trim() || !Array.isArray(variants) || !variants.length) {
+      errors.push(`${entryTag} : mot ou variantes manquants`)
+      continue
+    }
+    for (const [variantIndex, variant] of variants.entries()) {
+      const { level, number, sentences } = variant ?? {}
+      const tag = `${entryTag}.variants[${variantIndex}] (${word})`
+      if (!Object.hasOwn(RANGES, level) || !Array.isArray(sentences) || !sentences.length) {
+        errors.push(`${tag} : niveau ou phrases invalides`)
+        continue
+      }
+      if (number != null && number !== 'sing' && number !== 'plur') errors.push(`${tag} : nombre invalide`)
+      const forms = number === 'plur' ? [word, pluralize(word)] : [word]
+      const targets = forms.map((form) => form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')
+      const containsWord = new RegExp(`(?<!\\p{L})(?:${targets})(?!\\p{L})`, 'iu')
+      const [min, max, minSound] = RANGES[level]
+
+      for (const [index, sentence] of sentences.entries()) {
+        const location = `${tag}.sentences[${index}] (${level})`
+        if (typeof sentence !== 'string' || !sentence.trim()) {
+          errors.push(`${location} : phrase vide`)
+          continue
+        }
+        const text = sentence.trim()
+        totals[level] += 1
+        if (!containsWord.test(text)) errors.push(`${location} : mot cible absent de « ${text} »`)
+        if (!/^\p{Lu}.*[.!?»]$/u.test(text)) errors.push(`${location} : majuscule ou ponctuation manquante`)
+        const key = text.toLocaleLowerCase('fr')
+        if (seen.has(key)) errors.push(`${location} : doublon « ${text} »`)
+        seen.add(key)
+        if (!wordCounts(text).some((count) => count >= min && count <= max)) {
+          errors.push(`${location} : longueur hors ${min}–${max} mots « ${text} »`)
+        }
+        const hits = bank ? countSound(text, bank) : null
+        if (hits != null && hits < minSound) errors.push(`${location} : son ×${hits} < ${minSound} « ${text} »`)
+      }
+    }
+  }
+  return { errors, totals }
+}
+
 const args = process.argv.slice(2)
 const summaryOnly = args.includes('--summary')
 const wanted = args.filter((a) => !a.startsWith('--'))
@@ -40,6 +91,7 @@ let totalErrors = 0
 try {
   const { soutienBankById } = await server.ssrLoadModule('/src/francais/soutien/banks.ts')
   const { countLessonPhonemeInText } = await server.ssrLoadModule('/src/francais/soutien/phoneme.ts')
+  const { pluralizeFrNoun } = await server.ssrLoadModule('/src/francais/soutien/det-plurals.ts')
 
   const files = existsSync(DIR)
     ? readdirSync(DIR)
@@ -59,6 +111,15 @@ try {
     } catch (e) {
       console.log(`✗ ${id}: JSON invalide — ${e.message}`)
       totalErrors += 1
+      continue
+    }
+    if (Array.isArray(data.phrases)) {
+      const result = checkGrouped(data, id, bank, countLessonPhonemeInText, pluralizeFrNoun)
+      const levels = Object.entries(result.totals).map(([level, n]) => `${level}=${n}`).join(' ')
+      const note = id === 'eu' && !bank ? ' · phonème à vérifier à la lecture' : ''
+      console.log(`${result.errors.length ? '✗' : '✓'} ${id}: ${levels}${note}`)
+      if (!summaryOnly) for (const error of result.errors) console.log('   -', error)
+      totalErrors += result.errors.length
       continue
     }
     if (!bank) errors.push(`banque inconnue « ${id} »`)

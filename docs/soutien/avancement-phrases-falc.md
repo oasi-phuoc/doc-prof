@@ -1,0 +1,37 @@
+# Relecture des phrases en français clair
+
+Point d’avancement au 2 décembre 2026.
+
+Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien français et aux exercices correspondants d’Alphabétisation. Pour chaque phrase, la relecture garde le mot travaillé, le niveau et le nombre grammatical. Elle privilégie une situation plausible, une action claire et un vocabulaire courant. La relecture tient compte de la prononciation quand une même graphie peut se lire de plusieurs façons.
+
+## Banques relues
+
+| Source | A1 | A2 | B1 | Total |
+|---|---:|---:|---:|---:|
+| [a](../../src/francais/soutien/phrases/a.json) | 120 | 124 | 110 | 354 |
+| [b](../../src/francais/soutien/phrases/b.json) | 73 | 74 | 72 | 219 |
+| [ch](../../src/francais/soutien/phrases/ch.json) | 76 | 78 | 72 | 226 |
+| [d](../../src/francais/soutien/phrases/d.json) | 74 | 76 | 72 | 222 |
+| [eu](../../src/francais/soutien/phrases/eu.json) | 20 | 20 | 20 | 60 |
+| [oi](../../src/francais/soutien/phrases/oi.json) | 75 | 75 | 72 | 222 |
+| **Total des banques partagées** | **438** | **447** | **418** | **1 303** |
+
+Les 15 récits du thème « Les phrases » ont aussi été relus. Les 80 phrases servent à la lecture et à la remise en ordre. Les identifiants, les titres et les niveaux des récits sont conservés. [Récits d’Alphabétisation](../../src/alphabetisation/data/stories.ts)
+
+## Vérifications
+
+```sh
+node scripts/check-soutien-phrases.mjs a b ch d eu oi
+node --test tests/soutien/shared-words.test.mjs
+```
+
+Le script vérifie la présence du mot cible, les doublons, la longueur et le compteur de la leçon. La banque `eu` est accessible dans la banque commune. Son phonème se vérifie à la lecture, car le catalogue actuel ne propose pas de leçon dédiée. [Critères des phrases](../../.claude/skills/soutien-phrases/SKILL.md)
+
+## Relecture à poursuivre
+
+- [ ] **Voyelles** — `e`, `i`, `o`, `u`, `y`.
+- [ ] **Consonnes** — `c-k`, `c-s`, `f`, `g-g`, `g-j`, `h`, `j`, `k`, `l`, `m`, `n`, `p`, `q`, `r`, `s-s`, `s-z`, `t`, `v`, `w`, `x-gz`, `x-ks`, `z`.
+- [ ] **Sons complexes** — `an`, `au`, `gn`, `ill`, `in`, `on`, `ou`, `ph`.
+- [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
+
+Il reste **23 874 phrases dans 35 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
