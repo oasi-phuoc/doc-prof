@@ -62,13 +62,15 @@ Dans la banque PH, « cerf-volant » et « chou-fleur » regroupent chacun 60 ph
 
 ## Relecture à poursuivre
 
+La banque [OU](../../src/francais/soutien/phrases/ou.json) est en cours. Les 420 phrases d’« alouette » à « boule » ont été relues, soit 140 par niveau. Il reste 750 phrases dans cette banque. Les phrases sur l’alouette font entendre /u/ dans les mots qui l’accompagnent, car « ou » se prononce /w/ dans « alouette ».
+
 - [ ] **Voyelles** — `y`.
 - [ ] **Consonnes** — `f`, `j`, `k`, `q`, `s-s`, `s-z`, `t`, `v`, `w`, `x-ks`, `z`.
 - [ ] **Sons complexes** — `ou`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **15 780 phrases dans 13 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **15 360 phrases dans 13 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
@@ -76,4 +78,4 @@ Il reste **15 780 phrases dans 13 banques partagées** sur les 25 177 phrase
 
 - [ ] Revoir la sélection des mots pour le son E. Retenir « e », « eu » et « œu » lorsqu’ils notent le son travaillé et se prononcent à l’intérieur du mot. Écarter « é » et le e final muet des correspondances de ce son.
 - [ ] Revoir les mots et les phrases de Soutien français et d’Alphabétisation. Vérifier que seuls les graphèmes qui transcrivent le son travaillé apparaissent en gras et en couleur.
-- [ ] Contrôler les textes et les fiches générés dans les deux domaines, dans l’aperçu et à l’impression. Vérifier les graphies ambiguës dans les mots isolés et en contexte.
+- [ ] Contrôler les textes et les fiches générés dans les deux domaines, dans l’aperçu et à l’impression. Vérifier les graphies ambiguës dans les mots isolés et en contexte, comme « ou » dans « alouette ».
