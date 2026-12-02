@@ -1,0 +1,312 @@
+{
+  "lot": "douleurs",
+  "date": "2026-12-02",
+  "referencesDeStyle": [
+    "/lib/images/sante/po/a1/ss-po-specialistes-05-03.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "ss-po-douleurs-01",
+      "niveau": "A1",
+      "titre": "Tomber à vélo au parc",
+      "source": {
+        "type": "reemploi",
+        "banque": "src/tcf/content/a0-a1/po.json",
+        "exercice": "tcf-a0a1-po-img-accident-velo"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/tcf/po/a1/accident-velo-1.webp",
+          "alt": "Une adolescente est assise près de son vélo et tient son genou.",
+          "largeur": 1448,
+          "hauteur": 1086,
+          "sha256": "9b64e54f4a01f42a9f735d4d45b8534d05c9d1cfa8b4b3ee2bb3eb5cf6b11269"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/tcf/po/a1/accident-velo-2.webp",
+          "alt": "Elle appelle sa mère.",
+          "largeur": 1448,
+          "hauteur": 1086,
+          "sha256": "5c9ede06bf46f18560aee2ae27d27eb4b852a666fdee7c4aa21f77c633405632"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/tcf/po/a1/accident-velo-3.webp",
+          "alt": "La mère arrive et regarde le genou.",
+          "largeur": 1448,
+          "hauteur": 1086,
+          "sha256": "1cab2575d3df015f7b32eadfd229246953b336f4d090579a25476e7d278d9560"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/tcf/po/a1/accident-velo-4.webp",
+          "alt": "Les deux repartent en tenant le vélo.",
+          "largeur": 1448,
+          "hauteur": 1086,
+          "sha256": "f4097da6e317a66f4d4c7bfa3136ef2d8b382efdfec15bbc359f724221457a71"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-douleurs-02",
+      "niveau": "A1",
+      "titre": "Un pied douloureux à la promenade",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-02-01.webp",
+          "alt": "Deux amis marchent sur une allée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6ce36fec981b9943a8a7f937e731ae34e928f84f649d5764b25396d2feb08fdc"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-02-02.webp",
+          "alt": "L’un montre son pied et s’arrête.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d2db3e6eafccc118268d09861bbaab75ad6757fa87209baac3841d51c63fdadf"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-02-03.webp",
+          "alt": "Son amie désigne un banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ba566dd5f9bee080c15af9b96e67c4dd4edf62300cb27f7c8c20f740a81cac0f"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-02-04.webp",
+          "alt": "Ils s’y installent.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3fd213989a45185904723a743cfa8c4357f6009324818795b42ea2d133d01671"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-douleurs-03",
+      "niveau": "A1",
+      "titre": "Un doigt coincé dans un tiroir",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-03-01.webp",
+          "alt": "Une personne ouvre un tiroir d’atelier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a96036aa4bcdad3cb716a09b44475355dac4219d5e286d3a34a1e53e47a3baeb"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-03-02.webp",
+          "alt": "Elle retire la main et montre un doigt.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "97e1f77b8095bd2fabdf6b801edb36cc1f0f0c6f8cac371dfe7c3f3928719db7"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-03-03.webp",
+          "alt": "Un collègue s’approche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ddfbd2082f02a05236384a1c85ddae17f2dd85236ba73c1fd4f7e1c4059ad483"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-03-04.webp",
+          "alt": "Elle lui indique lequel.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f46ad426495048ef9b6dd0ce34705e6b76777dd54f24650b67817916f55fbd27"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-douleurs-04",
+      "niveau": "A1",
+      "titre": "Mal aux épaules avec un sac lourd",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-04-01.webp",
+          "alt": "Une élève ajuste son sac plein.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "49f2ed041fe08b5346ec2b6623fee357bc2ce23757d56cd0e685600602e8821a"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-04-02.webp",
+          "alt": "Elle touche les deux épaules.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "157b5f9cb1510309f75507439d00c6f38b1bc7a08115a41776423ad08ea8e989"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-04-03.webp",
+          "alt": "Sa camarade lui montre le casier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "de72b24233baf93ed05bb20613c6fc847c2d7be0a7563abe734ff1211d57b502"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-04-04.webp",
+          "alt": "Elle pose le sac près du casier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "897658356de1620efcf32eb570b19c118c0b90455dd933ca91d7edd460485c3a"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-douleurs-05",
+      "niveau": "A1",
+      "titre": "Dire pourquoi on quitte le jeu",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-05-01.webp",
+          "alt": "Un joueur est assis au bord du terrain.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7fe052234fb4c1035b019df8ac9b168e8e4d25fac75eb32c7d0799f899ce9aa1"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-05-02.webp",
+          "alt": "Il désigne son mollet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bef954f7de238ebacc723bef56c4912c8aacd0c58e62997f7f6bd4aa25b19f15"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-05-03.webp",
+          "alt": "Il parle à l’entraîneuse.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c1976e48e98ebfb529334a103636090bdb6c5607a258ee903f8958270851397a"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-douleurs-05-04.webp",
+          "alt": "Elle lui montre la zone où attendre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0e0b872e8c5bf806dffcde6af8778ca9cd4fb1d0da6517ce4f64d215d159ffbe"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-douleurs-06",
+      "niveau": "A2",
+      "titre": "Raconter un choc pendant un match",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-douleurs-06.webp",
+          "alt": "Au bord du terrain, une joueuse indique son côté à une amie, un ballon posé à proximité.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8dfd562c3380df3b5db4abe4cefccf5c6238663b6541aa74f103f842fb57e6a2"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-douleurs-07",
+      "niveau": "A2",
+      "titre": "Un poignet qui gêne pour écrire",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-douleurs-07.webp",
+          "alt": "Une personne pose son stylo à côté d’un cahier et soutient son poignet, devant une enseignante.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7634dcfd70ba9ad312418dcab68afbfd0d514b7717de3cab5a16d404fda68c76"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-douleurs-08",
+      "niveau": "A2",
+      "titre": "Un genou douloureux dans l’escalier",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-douleurs-08.webp",
+          "alt": "En bas d’un escalier, un usager indique son genou tandis qu’une collègue montre les marches.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "607c15bc1649240c3b1b1deac66b8394cb761f39ec628918a93efd30a13f8989"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-douleurs-09",
+      "niveau": "A2",
+      "titre": "La douleur change de place",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-douleurs-09.webp",
+          "alt": "Devant un schéma de silhouette, une patiente montre le poignet puis l’avant-bras à une interlocutrice.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6b677e767ad40dd471d30de88320453cf4b28b3ae82c35c201824e9ac1b9bdef"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-douleurs-10",
+      "niveau": "A2",
+      "titre": "Une douleur et une sortie à modifier",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-douleurs-10.webp",
+          "alt": "À l’entrée d’un parc, un homme touche sa cheville. Une amie montre deux trajets sur un plan.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8fde91d4117ebdb7c6b16ca52f235c4a1ac3acde28bfe61afc07b60ce5593469"
+        }
+      ]
+    }
+  ]
+}

@@ -46,6 +46,21 @@ En A1, chaque ligne donne quatre fichiers à produire ou à vérifier dans l’o
 | `ss-po-douleurs-09` · A2 | La douleur change de place | Devant un schéma de silhouette, une patiente montre le poignet puis l’avant-bras à une interlocutrice | Expliquez où la douleur a commencé puis où vous la sentez maintenant. | — |
 | `ss-po-douleurs-10` · A2 | Une douleur et une sortie à modifier | À l’entrée d’un parc, un homme touche sa cheville. Une amie montre deux trajets sur un plan | Décrivez la gêne et proposez un trajet plus court en donnant une raison. | — |
 
+**Images prêtes.** Dix sujets, 25 images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-douleurs-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Tomber à vélo au parc · A1 | [1](../../public/lib/images/tcf/po/a1/accident-velo-1.webp) · [2](../../public/lib/images/tcf/po/a1/accident-velo-2.webp) · [3](../../public/lib/images/tcf/po/a1/accident-velo-3.webp) · [4](../../public/lib/images/tcf/po/a1/accident-velo-4.webp) |
+| Un pied douloureux à la promenade · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-douleurs-02-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-douleurs-02-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-douleurs-02-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-douleurs-02-04.webp) |
+| Un doigt coincé dans un tiroir · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-douleurs-03-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-douleurs-03-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-douleurs-03-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-douleurs-03-04.webp) |
+| Mal aux épaules avec un sac lourd · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-douleurs-04-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-douleurs-04-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-douleurs-04-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-douleurs-04-04.webp) |
+| Dire pourquoi on quitte le jeu · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-douleurs-05-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-douleurs-05-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-douleurs-05-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-douleurs-05-04.webp) |
+| Raconter un choc pendant un match · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-douleurs-06.webp) |
+| Un poignet qui gêne pour écrire · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-douleurs-07.webp) |
+| Un genou douloureux dans l’escalier · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-douleurs-08.webp) |
+| La douleur change de place · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-douleurs-09.webp) |
+| Une douleur et une sortie à modifier · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-douleurs-10.webp) |
+
 <a id="maladies"></a>
 
 ## Maladies, virus et symptômes
