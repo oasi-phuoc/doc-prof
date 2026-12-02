@@ -12,11 +12,11 @@ export const ALPHA_STORIES: AlphaStory[] = [
     "title": "Le chat",
     "level": "A1",
     "sentences": [
-      "Le chat est là.",
-      "Il est roux et gros.",
-      "Il dort sur le tapis.",
-      "Il aime le lait.",
-      "Le chat est content."
+      "Un chat roux entre dans la pièce.",
+      "Il monte sur le canapé.",
+      "Lina pose une couverture sur le canapé.",
+      "Le chat se couche sur la couverture.",
+      "Il dort près de Lina."
     ]
   },
   {
@@ -24,11 +24,11 @@ export const ALPHA_STORIES: AlphaStory[] = [
     "title": "La pomme",
     "level": "A1",
     "sentences": [
-      "Voici une pomme rouge.",
-      "Elle est sur la table.",
+      "Une pomme rouge est sur la table.",
       "Lila prend la pomme.",
-      "Elle mange la pomme.",
-      "C'est bon et sucré."
+      "Elle la lave sous le robinet.",
+      "Elle coupe la pomme en deux.",
+      "Lila mange un morceau de pomme."
     ]
   },
   {
@@ -36,11 +36,11 @@ export const ALPHA_STORIES: AlphaStory[] = [
     "title": "Le chien",
     "level": "A1",
     "sentences": [
-      "Le chien s'appelle Rex.",
-      "Rex est blanc et petit.",
-      "Il aime jouer.",
-      "Il dort dans son panier.",
-      "Rex est un bon ami."
+      "Rex est un petit chien blanc.",
+      "Rex apporte sa balle à Sami.",
+      "Sami lance la balle dans le jardin.",
+      "Rex court vers la balle.",
+      "Après le jeu, Rex dort dans son panier."
     ]
   },
   {
@@ -48,11 +48,11 @@ export const ALPHA_STORIES: AlphaStory[] = [
     "title": "Le soleil",
     "level": "A1",
     "sentences": [
-      "Le soleil brille.",
-      "Il fait chaud.",
-      "Tom sort dans le jardin.",
-      "Il joue avec son ballon.",
-      "Quelle belle journée !"
+      "Le soleil brille ce matin.",
+      "Tom prend son ballon.",
+      "Il va dans le jardin.",
+      "Tom joue avec son ballon.",
+      "Il boit de l’eau après le jeu."
     ]
   },
   {
@@ -60,11 +60,11 @@ export const ALPHA_STORIES: AlphaStory[] = [
     "title": "La maison",
     "level": "A1",
     "sentences": [
-      "Ma maison est grande.",
-      "Elle est blanche.",
-      "Il y a un jardin.",
-      "Nous jouons dedans.",
-      "C'est notre maison."
+      "Ma maison est blanche.",
+      "La porte est bleue.",
+      "Un jardin est derrière la maison.",
+      "Nous jouons dans le jardin.",
+      "Nous rentrons quand il pleut."
     ]
   },
   {
@@ -72,11 +72,11 @@ export const ALPHA_STORIES: AlphaStory[] = [
     "title": "Au marché",
     "level": "A2",
     "sentences": [
-      "Mama va au marché.",
-      "Elle achète des tomates et des carottes.",
-      "Elle prend aussi du pain et du fromage.",
-      "Le vendeur est gentil.",
-      "Mama rentre à la maison avec son panier."
+      "Nadia prend son panier pour aller au marché.",
+      "Elle achète des tomates dans un premier stand.",
+      "Elle prend du pain au stand voisin.",
+      "Le vendeur met le pain dans un sac.",
+      "Nadia rentre avec son panier plein."
     ]
   },
   {
@@ -85,11 +85,11 @@ export const ALPHA_STORIES: AlphaStory[] = [
     "level": "A2",
     "sentences": [
       "Paul est mon ami.",
-      "Il a huit ans, comme moi.",
-      "Il habite dans ma rue.",
-      "Nous allons à l'école ensemble.",
-      "Après l'école, nous jouons dans le jardin.",
-      "Paul aime les livres et les ballons."
+      "Nous habitons dans la même rue.",
+      "Le mardi, nous prenons le bus ensemble.",
+      "Nous allons à notre cours de français.",
+      "Après le cours, Paul lit un livre à la bibliothèque.",
+      "Je lis un livre à côté de lui."
     ]
   },
   {
@@ -97,11 +97,11 @@ export const ALPHA_STORIES: AlphaStory[] = [
     "title": "Le jardin",
     "level": "A2",
     "sentences": [
-      "Notre jardin est beau au printemps.",
-      "Papa plante des légumes.",
-      "Il y a des tomates, des carottes et de la salade.",
-      "Nous arrosons les plantes chaque jour.",
-      "En été, nous cueillons les légumes."
+      "Au printemps, nous plantons des tomates dans le jardin.",
+      "Nous mettons un bâton près de chaque plant.",
+      "Nous arrosons les plants le matin.",
+      "En été, les tomates deviennent rouges.",
+      "Nous cueillons les tomates pour le repas."
     ]
   },
   {
@@ -110,10 +110,10 @@ export const ALPHA_STORIES: AlphaStory[] = [
     "level": "A2",
     "sentences": [
       "Léon visite une ferme.",
-      "Il y a des vaches et des moutons.",
-      "La vache donne du lait.",
-      "Les moutons ont une laine douce.",
-      "Léon veut revenir demain."
+      "Il voit des vaches dans un pré.",
+      "La fermière donne du foin aux vaches.",
+      "Dans un autre pré, des moutons mangent de l’herbe.",
+      "Léon prend une photo des moutons."
     ]
   },
   {
@@ -121,11 +121,11 @@ export const ALPHA_STORIES: AlphaStory[] = [
     "title": "Ma journée",
     "level": "A2",
     "sentences": [
-      "Le matin, je me lève tôt.",
+      "Le matin, je me lève à sept heures.",
       "Je mange du pain avec de la confiture.",
-      "Je prends mon sac et je vais à l'école.",
-      "J'apprends à lire et à écrire.",
-      "Le soir, je lis une histoire."
+      "Je prends le bus pour aller au cours.",
+      "En classe, j’apprends à lire et à écrire.",
+      "Le soir, je lis une page de mon livre."
     ]
   },
   {
@@ -133,12 +133,12 @@ export const ALPHA_STORIES: AlphaStory[] = [
     "title": "À l'école",
     "level": "B1",
     "sentences": [
-      "Ce matin, Nora arrive à l'école de bonne heure.",
-      "Sa maitresse s'appelle Madame Blanc.",
-      "En classe, les élèves apprennent les lettres et les chiffres.",
-      "Nora aime surtout les histoires que la maitresse lit.",
-      "À la récréation, elle joue avec ses amies.",
-      "Elle rentre chez elle le soir, le cartable plein de dessins."
+      "Nora arrive à l’école à huit heures.",
+      "Madame Blanc accueille les élèves à la porte.",
+      "En classe, Nora écrit la date dans son cahier.",
+      "Ensuite, Madame Blanc lit une histoire à la classe.",
+      "À la récréation, Nora joue avec ses amies.",
+      "Avant de rentrer, Nora range son dessin dans son sac."
     ]
   },
   {
@@ -146,12 +146,12 @@ export const ALPHA_STORIES: AlphaStory[] = [
     "title": "La famille",
     "level": "B1",
     "sentences": [
-      "Dans ma famille, nous sommes cinq.",
-      "Il y a papa, mama, ma grande sœur et mon petit frère.",
-      "Papa travaille dans un bureau en ville.",
-      "Mama prépare de bons repas pour toute la famille.",
-      "Le soir, nous mangeons tous ensemble.",
-      "Le week-end, nous allons dans la forêt."
+      "Nous sommes cinq à la maison.",
+      "J’habite avec mes parents, ma sœur et mon frère.",
+      "Ce soir, mon père prépare la soupe.",
+      "Mon frère met les assiettes sur la table.",
+      "Nous mangeons tous ensemble dans la cuisine.",
+      "Samedi, nous allons marcher en forêt."
     ]
   },
   {
@@ -159,11 +159,11 @@ export const ALPHA_STORIES: AlphaStory[] = [
     "title": "Les saisons",
     "level": "B1",
     "sentences": [
-      "En France, il y a quatre saisons.",
-      "En hiver, il fait froid et il peut neiger.",
-      "Au printemps, les fleurs éclosent et les oiseaux chantent.",
-      "En été, il fait chaud et les enfants jouent dehors.",
-      "En automne, les feuilles deviennent rouges et jaunes."
+      "En Suisse, l’année compte quatre saisons.",
+      "En hiver, il peut neiger.",
+      "Au printemps, les premières fleurs poussent dans les jardins.",
+      "En été, les journées sont longues et chaudes.",
+      "En automne, les feuilles de nombreux arbres changent de couleur."
     ]
   },
   {
@@ -171,12 +171,12 @@ export const ALPHA_STORIES: AlphaStory[] = [
     "title": "Le voyage",
     "level": "B1",
     "sentences": [
-      "La famille part en train.",
-      "Ils voyagent jusqu'à Lyon.",
-      "Dans le train, ils regardent le paysage par la fenêtre.",
-      "Ils voient des rivières et des montagnes.",
-      "Arrivés à Lyon, ils visitent la vieille ville.",
-      "C'est un beau voyage !"
+      "Une famille prend le train pour Lausanne.",
+      "Les enfants s’assoient près de la fenêtre.",
+      "Par la fenêtre, ils voient des champs et des villages.",
+      "À Lausanne, toute la famille descend du train.",
+      "La famille prend le métro pour aller au bord du lac.",
+      "Les enfants regardent les bateaux sur le lac."
     ]
   },
   {
@@ -184,12 +184,12 @@ export const ALPHA_STORIES: AlphaStory[] = [
     "title": "La forêt",
     "level": "B1",
     "sentences": [
-      "La forêt est un endroit mystérieux.",
-      "Les arbres sont très grands et touffus.",
-      "Des oiseaux chantent dans les branches.",
-      "Un écureuil saute de branche en branche.",
-      "Le soleil filtre à travers les feuilles.",
-      "Nous marchons doucement pour ne pas déranger les animaux."
+      "Nous entrons dans la forêt par un petit chemin.",
+      "Des oiseaux chantent dans les grands arbres.",
+      "Un écureuil grimpe le long d’un tronc.",
+      "L’écureuil saute sur une branche.",
+      "Nous nous arrêtons au bord du chemin.",
+      "Nous regardons l’écureuil en silence."
     ]
   }
 ]
