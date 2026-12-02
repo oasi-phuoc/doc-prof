@@ -25,4 +25,4 @@ Les dix occurrences de visuels dans le PDF sont couvertes par cinq fichiers indi
 
 Les quatre cas contiennent respectivement 12, 8, 24 et 29 étapes. Les 95 tests de génération passent. Les 32 exports vérifiés couvrent les quatre cas et quatre exercices individuels pour les deux diplômes en A4 et en double A5. Le test en mode Libre vérifie les réglages des colonnes et du nombre de lignes d’une sous-question d’un cas.
 
-La banque couvre 1 453 références sur 2 619. Il reste 1 165 références à reprendre. La référence 710 est sans énoncé. [Index du lot v098](banque-historique-index-v098.csv) · [Lot précédent](banque-historique-v097.md)
+La banque couvre 1 453 références sur 2 618. Il reste 1 165 références à reprendre. [Index du lot v098](banque-historique-index-v098.csv) · [Lot précédent](banque-historique-v097.md)
