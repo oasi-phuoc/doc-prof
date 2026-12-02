@@ -18,12 +18,27 @@ En A1, chaque ligne donne quatre fichiers à produire ou à vérifier dans l’o
 | `ss-po-corps-02` · A1 | Imiter un geste simple | 1. Une animatrice fait face au groupe<br>2. Elle lève la main droite<br>3. Un participant reproduit le geste<br>4. Elle montre son pied gauche | Dites de quelle main et de quel pied il s’agit. | — |
 | `ss-po-corps-03` · A1 | Des lunettes pour le personnage | 1. Une personne pose des lunettes sur la table<br>2. Son binôme désigne les yeux<br>3. Elle met les lunettes sur son nez<br>4. Le binôme vérifie où passent les branches | Nommez les parties du visage qui touchent les lunettes. | — |
 | `ss-po-corps-04` · A1 | Ajuster un casque de vélo | 1. Une personne choisit un casque<br>2. Elle le pose sur sa tête<br>3. Un ami montre la sangle sous le menton<br>4. Elle indique les oreilles de chaque côté | Situez le casque et la sangle avec « sur » et « sous ». | — |
-| `ss-po-corps-05` · A1 | Décrire les gestes d’une danse | 1. Une animatrice montre la première position<br>2. Le groupe plie les genoux<br>3. Un élève met les mains sur ses hanches<br>4. Le groupe tend les bras | Nommez et enchaînez trois gestes. | — |
+| `ss-po-corps-05` · A1 | Décrire les gestes d’une danse | 1. Une animatrice montre la première position<br>2. Le groupe plie les genoux<br>3. Une élève met les mains sur ses hanches<br>4. Le groupe tend les bras | Nommez et enchaînez trois gestes. | — |
 | `ss-po-corps-06` · A2 | Montrer la position exacte | Deux personnes regardent un dessin du dos. L’une pointe près de l’épaule, l’autre montre le milieu du dos | Précisez le côté et rectifiez une confusion entre les deux endroits. | — |
 | `ss-po-corps-07` · A2 | Expliquer comment tenir un crayon | Une animatrice montre sa main en tenant un crayon. Une élève reproduit la position de ses doigts | Expliquez le rôle du pouce et de l’index, puis vérifiez que l’autre personne suit. | — |
 | `ss-po-corps-08` · A2 | Décrire une posture à son binôme | Dans une salle calme, une personne est assise, les pieds au sol et les avant-bras sur une table | Décrivez la position de quatre parties du corps et donnez un indice spatial. | — |
 | `ss-po-corps-09` · A2 | Choisir le bon gant | Un vendeur présente deux gants différents. La cliente montre son pouce et son poignet | Expliquez pourquoi un gant convient mieux en nommant les zones concernées. | — |
-| `ss-po-corps-10` · A2 | Régler la hauteur d’un siège | Dans un atelier de dessin, une personne désigne ses genoux sous une table pendant qu’un animateur montre le levier de la chaise | Expliquez la position des pieds et des genoux avant et après le réglage. | — |
+| `ss-po-corps-10` · A2 | Régler la hauteur d’un siège | Dans un atelier de dessin, une personne désigne ses genoux près de la table pendant qu’un animateur montre le levier de la chaise | Expliquez la position des pieds et des genoux avant et après le réglage. | — |
+
+**Images prêtes.** Dix sujets, 25 images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-corps-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Faire le portrait d’un mannequin · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-corps-01-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-corps-01-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-corps-01-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-corps-01-04.webp) |
+| Imiter un geste simple · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-corps-02-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-corps-02-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-corps-02-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-corps-02-04.webp) |
+| Des lunettes pour le personnage · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-corps-03-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-corps-03-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-corps-03-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-corps-03-04.webp) |
+| Ajuster un casque de vélo · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-corps-04-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-corps-04-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-corps-04-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-corps-04-04.webp) |
+| Décrire les gestes d’une danse · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-corps-05-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-corps-05-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-corps-05-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-corps-05-04.webp) |
+| Montrer la position exacte · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-corps-06.webp) |
+| Expliquer comment tenir un crayon · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-corps-07.webp) |
+| Décrire une posture à son binôme · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-corps-08.webp) |
+| Choisir le bon gant · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-corps-09.webp) |
+| Régler la hauteur d’un siège · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-corps-10.webp) |
 
 <a id="douleurs"></a>
 

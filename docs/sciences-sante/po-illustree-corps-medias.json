@@ -1,0 +1,310 @@
+{
+  "lot": "corps",
+  "date": "2026-12-02",
+  "referencesDeStyle": [
+    "/lib/images/sante/po/a1/ss-po-specialistes-05-03.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "ss-po-corps-01",
+      "niveau": "A1",
+      "titre": "Faire le portrait d’un mannequin",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-01-01.webp",
+          "alt": "Deux élèves observent un mannequin d’atelier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "af5572caa997d4735c10bde381d4251a8a50f38b806db5a3ecb026d3cd10f0d4"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-01-02.webp",
+          "alt": "L’un pointe le bras.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b03917b46b4fb2040107f4d754074f9d7a896b1852ece0b3f15c2afe89a91ee6"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-01-03.webp",
+          "alt": "L’autre nomme la main et les doigts.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9fbcf296b13825c9c083ab6a72e61ad64e06364fd47b9a96ab7dae7098beb1a0"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-01-04.webp",
+          "alt": "Les deux vérifient sur le dessin posé devant eux.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "97e39f2d4f594c6a391457d5d862e8f8455bb081ea0b1fae99b1ad236a4da20f"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-corps-02",
+      "niveau": "A1",
+      "titre": "Imiter un geste simple",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-02-01.webp",
+          "alt": "Une animatrice fait face au groupe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "62b952894f579922c57e4bed7fd2a3e5bf10956b7c43adabb1d78ea1fae7c218"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-02-02.webp",
+          "alt": "Elle lève la main droite.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5529f1f63eb6a204a6740ad8d8cfb869a78a155757367bfd2b9ffa85dbeaa369"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-02-03.webp",
+          "alt": "Un participant reproduit le geste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "df86d97c4c7bc25b54c3f2f513bea4f865f40c309cab7d7bc76fd3df52f155ae"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-02-04.webp",
+          "alt": "Elle montre son pied gauche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b1b96ed6b43eb32ba9e5814a09f37be9ee476c9dc4ec06c0092c4af6d3edc371"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-corps-03",
+      "niveau": "A1",
+      "titre": "Des lunettes pour le personnage",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-03-01.webp",
+          "alt": "Une personne pose des lunettes sur la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "164bc31fb51f667b6bcba4c2b7c8f63bfa4e80592efc2207c77db2e2d7807667"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-03-02.webp",
+          "alt": "Son binôme désigne les yeux.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f8894929182534dd269789ad0e23ab4b3afa060d9c66697f4fd63d1f7b15b28d"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-03-03.webp",
+          "alt": "Elle met les lunettes sur son nez.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3171e488d2645fe781194516a641e999af89d16c86d58cc7ab4400e2c486560d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-03-04.webp",
+          "alt": "Le binôme vérifie où passent les branches.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "82c642b7d682f60a60a50b060bf1479e52bff629c7ca422d019fac37c75e42f7"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-corps-04",
+      "niveau": "A1",
+      "titre": "Ajuster un casque de vélo",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-04-01.webp",
+          "alt": "Une personne choisit un casque.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7978b0c9f6eeea6189ec051ff9e3bd9f32f46ea5fdb3169cca67458e51e6d121"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-04-02.webp",
+          "alt": "Elle le pose sur sa tête.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2a0a31a9c0670c8cbfe746b5c4130589568c53d778d5e12a152f3bb26de5f0bf"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-04-03.webp",
+          "alt": "Un ami montre la sangle sous le menton.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c2d258b98f083cb36b5b726d86df59bc1b84a78d0ba39a956dfc56ded6459f3c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-04-04.webp",
+          "alt": "Elle indique les oreilles de chaque côté.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8f38a240d87222d4eb9292ed3929584a0fd703eca7185110914b013b3a0358ed"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-corps-05",
+      "niveau": "A1",
+      "titre": "Décrire les gestes d’une danse",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-05-01.webp",
+          "alt": "Une animatrice montre la première position.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8eab0893094617885360428ec2d1011a0ab71304490e9b22de4c72592da25dbf"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-05-02.webp",
+          "alt": "Le groupe plie les genoux.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c29bbbd0ff4c2e1d2e24275388da9a6c524b4b6d41e22caed249d6de999d1c10"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-05-03.webp",
+          "alt": "Une élève met les mains sur ses hanches.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "36e56eb157d74f1302385a98809fcbc17cf880727045224e3e1a012533e25fee"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-corps-05-04.webp",
+          "alt": "Le groupe tend les bras.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7c2d8fc2920748f0412223d7bd2eb14fe7acfefcd0ea8d8c1c54bf9fd1f2edd3"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-corps-06",
+      "niveau": "A2",
+      "titre": "Montrer la position exacte",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-corps-06.webp",
+          "alt": "Deux personnes regardent un dessin du dos. L’une pointe près de l’épaule, l’autre montre le milieu du dos.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4ce2802c3c359a8d3a0d8ff0dda60dff849f31f13e1bf75aed2e9bd042c0c2c9"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-corps-07",
+      "niveau": "A2",
+      "titre": "Expliquer comment tenir un crayon",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-corps-07.webp",
+          "alt": "Une animatrice montre sa main en tenant un crayon. Une élève reproduit la position de ses doigts.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3a9fa94696f3f4a1b58a95933d81b5dd550504dde92857bec6d1caae63ec9288"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-corps-08",
+      "niveau": "A2",
+      "titre": "Décrire une posture à son binôme",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-corps-08.webp",
+          "alt": "Dans une salle calme, une personne est assise, les pieds au sol et les avant-bras sur une table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5d0b3c3810d6d03d2021e92e24118f437024f812db0a4d4636911a2dfa42c97f"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-corps-09",
+      "niveau": "A2",
+      "titre": "Choisir le bon gant",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-corps-09.webp",
+          "alt": "Un vendeur présente deux gants différents. La cliente montre son pouce et son poignet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "76cc9748472a27ea3029526fe1310047bcf5bf292d1661fb844a64ad62d648b1"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-corps-10",
+      "niveau": "A2",
+      "titre": "Régler la hauteur d’un siège",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-corps-10.webp",
+          "alt": "Dans un atelier de dessin, une personne désigne ses genoux près de la table pendant qu’un animateur montre le levier de la chaise.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3b88da8338c05dfaf16c929b240c81bb00855d2c61363161167c7805f63fba03"
+        }
+      ]
+    }
+  ]
+}
