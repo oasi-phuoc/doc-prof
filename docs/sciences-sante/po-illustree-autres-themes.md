@@ -171,6 +171,21 @@ L’ophtalmologue est le médecin qui examine les yeux. L’opticien aide à cho
 | `ss-po-hygiene-09` · A2 | Raconter une routine différente le week-end | Une femme montre deux colonnes de son planning à une amie, près d’un miroir | Comparez les jours de semaine et le week-end, avec « d’habitude » et « le samedi ». | — |
 | `ss-po-hygiene-10` · A2 | Expliquer la préparation avant la piscine | À l’entrée du vestiaire, une animatrice indique le banc et un crochet à un nouvel usager avec un sac | Racontez ce qu’il fait avant d’entrer et demandez où déposer ses affaires. | — |
 
+**Images prêtes.** Dix sujets, 25 images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-hygiene-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Se laver les mains en rentrant · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-hygiene-01-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-hygiene-01-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-hygiene-01-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-hygiene-01-04.webp) |
+| Se préparer le matin · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-hygiene-02-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-hygiene-02-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-hygiene-02-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-hygiene-02-04.webp) |
+| Se brosser les dents le soir · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-hygiene-03-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-hygiene-03-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-hygiene-03-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-hygiene-03-04.webp) |
+| Préparer le sac de piscine · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-hygiene-04-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-hygiene-04-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-hygiene-04-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-hygiene-04-04.webp) |
+| Se changer après le sport · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-hygiene-05-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-hygiene-05-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-hygiene-05-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-hygiene-05-04.webp) |
+| Comparer deux routines du matin · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-hygiene-06.webp) |
+| Adapter sa routine en voyage · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-hygiene-07.webp) |
+| Organiser le lavabo partagé · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-hygiene-08.webp) |
+| Raconter une routine différente le week-end · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-hygiene-09.webp) |
+| Expliquer la préparation avant la piscine · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-hygiene-10.webp) |
+
 <a id="alimentation"></a>
 
 ## Alimentation et habitudes alimentaires

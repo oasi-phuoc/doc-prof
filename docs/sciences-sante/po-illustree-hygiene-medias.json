@@ -1,0 +1,310 @@
+{
+  "lot": "hygiene",
+  "date": "2026-12-02",
+  "referencesDeStyle": [
+    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "ss-po-hygiene-01",
+      "niveau": "A1",
+      "titre": "Se laver les mains en rentrant",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-01-01.webp",
+          "alt": "Une personne rentre et accroche son manteau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1cfb4e11163344bbc8d518d40c468c4a3b6197857a633dd80da3564efa14f794"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-01-02.webp",
+          "alt": "Elle se dirige vers le lavabo.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1a716badb5140086711ec7bd18372d1019c628d065bdaa1d83614666c5114582"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-01-03.webp",
+          "alt": "Elle se lave les mains.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ae9a01cc1b83b933e037750a49768db2e3376a73bf26f153b0aa9970412affba"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-01-04.webp",
+          "alt": "Elle les essuie avec une serviette.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c8c2e1891681937d5df8b880fbb6c2c13e668f89550b6b81bae17b61e22ce6dd"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-hygiene-02",
+      "niveau": "A1",
+      "titre": "Se préparer le matin",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-02-01.webp",
+          "alt": "Un adulte s’approche d’un miroir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "739b644b1741a57aec54a034857e4cf3e43600d0e88c04762a7d21e591e3d1ee"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-02-02.webp",
+          "alt": "Il se lave le visage.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c186fad519dd6b353d19689103f55fca939df1cc682edca7bd55214b5c05ac4e"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-02-03.webp",
+          "alt": "Il se coiffe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c915a3c762b26cc98dc68e27e42cd6ee7bf06d3c5feb6c32fc18e3fa4e34a392"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-02-04.webp",
+          "alt": "Il emporte son sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "703f124e3aa7d33c0bde172a8b554f264fba221e5b4c0233828ee59684528109"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-hygiene-03",
+      "niveau": "A1",
+      "titre": "Se brosser les dents le soir",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-03-01.webp",
+          "alt": "Une personne pose le pyjama sur une chaise.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5be68233a7cc13492ad17df2a9735dc9f0129fbe766d45c65afcbda1614d28f5"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-03-02.webp",
+          "alt": "Elle prend sa brosse à dents.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "75bd7bd3a1584ace91bec450050deaf67a87c83e557c4759a3b53738b832a2b3"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-03-03.webp",
+          "alt": "Elle se brosse les dents.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "098525f2a1b35f80cceb35f625558d2a3d1870b9473145c466551888d967cb73"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-03-04.webp",
+          "alt": "Elle range sa brosse dans son verre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c307bfb998e813b1f2ed6e51db27caf56eca0c44981b6367f7bf2983f6339ef0"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-hygiene-04",
+      "niveau": "A1",
+      "titre": "Préparer le sac de piscine",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-04-01.webp",
+          "alt": "Un enfant et un adulte ouvrent le sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4fdd8242ef8ec84394d972a5cfd555a06a240153544e4d46d066e6b0b1a9d6f3"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-04-02.webp",
+          "alt": "L’adulte montre la serviette.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bfe66f3246e1071f8137ac2fe6cec54835dadff6e1dd933613c96b8b92e1d3f4"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-04-03.webp",
+          "alt": "L’enfant ajoute le maillot.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4adc5767ddfb70d75abf29ddb05a88d5691da9713824ee9ffcd055eaa13fcc09"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-04-04.webp",
+          "alt": "Ils ferment le sac avant de partir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0061885aa78f7cdafb5bbc67ae852a6756d380f733509dc1b507940ceae4333d"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-hygiene-05",
+      "niveau": "A1",
+      "titre": "Se changer après le sport",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-05-01.webp",
+          "alt": "Une sportive pose son sac près d’un banc.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0d45f305168ceef8f5d9dbc49d881ebed8b222860627f6e2d7010d7d5e68a569"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-05-02.webp",
+          "alt": "Elle sort un t-shirt propre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "24d771d430ef9fa88f63829829b1344b68dcced250bd81013bdb4f24809e8f51"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-05-03.webp",
+          "alt": "Elle place la tenue utilisée dans un compartiment.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a4e93247d419a9227d325ab76e6d32e0572970d7e9105984f7ca61a0d4459f4f"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-hygiene-05-04.webp",
+          "alt": "Elle ferme le sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ece60a6ab972428ef623e9fb26b666e8ca3ff2b75501d730fc05ba6753f7d8db"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-hygiene-06",
+      "niveau": "A2",
+      "titre": "Comparer deux routines du matin",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-hygiene-06.webp",
+          "alt": "Deux personnes au vestiaire comparent leurs trousses ouvertes, avec une brosse et un peigne.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "39b474540830c0d52f86a6a3ac688b8abfe3c4975441a9a106fd99212e8df274"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-hygiene-07",
+      "niveau": "A2",
+      "titre": "Adapter sa routine en voyage",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-hygiene-07.webp",
+          "alt": "Un adulte prépare une trousse ouverte près d’une petite valise.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1bcd28850474982e9993b71fa8645419e2c553fc29a31badc074b02eb36b4ec8"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-hygiene-08",
+      "niveau": "A2",
+      "titre": "Organiser le lavabo partagé",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-hygiene-08.webp",
+          "alt": "Deux colocataires posent leurs trousses distinctes près du lavabo et parlent ensemble.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4e3b6a1bd5b416daa2dc3f7aac398e8692c851eb87e36eaeddb4c55e4e498aef"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-hygiene-09",
+      "niveau": "A2",
+      "titre": "Raconter une routine différente le week-end",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-hygiene-09.webp",
+          "alt": "Une femme montre deux colonnes de son planning à une amie, près d’un miroir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "761997a3df1c294ff0d0025566857283dbd42a2a8efec237987dd3cc5c78b862"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-hygiene-10",
+      "niveau": "A2",
+      "titre": "Expliquer la préparation avant la piscine",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-hygiene-10.webp",
+          "alt": "À l’entrée du vestiaire, une animatrice indique le banc et un crochet à un nouvel usager avec un sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "65e5bc6a95a86118abc4ede948349b8fe95082cc679e0c5add9924961c55aee9"
+        }
+      ]
+    }
+  ]
+}
