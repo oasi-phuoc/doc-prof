@@ -26,6 +26,7 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 | [i](../../src/francais/soutien/phrases/i.json) | 121 | 125 | 110 | 356 |
 | [ill](../../src/francais/soutien/phrases/ill.json) | 73 | 74 | 73 | 220 |
 | [in](../../src/francais/soutien/phrases/in.json) | 72 | 76 | 72 | 220 |
+| [j](../../src/francais/soutien/phrases/j.json) | 380 | 380 | 380 | 1 140 |
 | [l](../../src/francais/soutien/phrases/l.json) | 77 | 80 | 72 | 229 |
 | [m](../../src/francais/soutien/phrases/m.json) | 77 | 77 | 72 | 226 |
 | [n](../../src/francais/soutien/phrases/n.json) | 67 | 74 | 72 | 213 |
@@ -38,7 +39,7 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 | [r](../../src/francais/soutien/phrases/r.json) | 76 | 76 | 72 | 224 |
 | [u](../../src/francais/soutien/phrases/u.json) | 116 | 122 | 110 | 348 |
 | [x-gz](../../src/francais/soutien/phrases/x-gz.json) | 210 | 210 | 210 | 630 |
-| **Total des banques partagées** | **3 932** | **3 992** | **3 843** | **11 767** |
+| **Total des banques partagées** | **4 312** | **4 372** | **4 223** | **12 907** |
 
 Les 15 récits du thème « Les phrases » ont aussi été relus. Les 80 phrases servent à la lecture et à la remise en ordre. Les identifiants, les titres et les niveaux des récits sont conservés. [Récits d’Alphabétisation](../../src/alphabetisation/data/stories.ts)
 
@@ -49,7 +50,7 @@ Soutien français et Alphabétisation s’ouvrent sur la série de la lettre A e
 ## Vérifications
 
 ```sh
-node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu f g-g g-j gn h i ill in l m n o oi on ou p ph r u x-gz
+node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu f g-g g-j gn h i ill in j l m n o oi on ou p ph r u x-gz
 node --test tests/soutien/shared-words.test.mjs
 node tests/soutien/series-browser.mjs
 ```
@@ -70,14 +71,12 @@ Pour les leçons I et Y, les listes de mots retiennent les marques prononcées /
 
 ## Relecture à poursuivre
 
-La banque [J](../../src/francais/soutien/phrases/j.json) est en cours. Les 240 phrases de « bijou » à « jambe » ont été relues, soit 80 phrases par niveau. Il reste 900 phrases, à partir de « jambon ».
-
 - [ ] **Voyelles** — `y`.
-- [ ] **Consonnes** — `j`, `k`, `q`, `s-s`, `s-z`, `t`, `v`, `w`, `x-ks`, `z`.
+- [ ] **Consonnes** — `k`, `q`, `s-s`, `s-z`, `t`, `v`, `w`, `x-ks`, `z`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **13 170 phrases dans 11 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **12 270 phrases dans 10 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
