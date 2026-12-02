@@ -10,30 +10,31 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 |---|---:|---:|---:|---:|
 | [a](../../src/francais/soutien/phrases/a.json) | 120 | 124 | 110 | 354 |
 | [b](../../src/francais/soutien/phrases/b.json) | 73 | 74 | 72 | 219 |
+| [c-k](../../src/francais/soutien/phrases/c-k.json) | 78 | 80 | 72 | 230 |
 | [c-s](../../src/francais/soutien/phrases/c-s.json) | 71 | 81 | 72 | 224 |
 | [ch](../../src/francais/soutien/phrases/ch.json) | 76 | 78 | 72 | 226 |
 | [d](../../src/francais/soutien/phrases/d.json) | 74 | 76 | 72 | 222 |
 | [eu](../../src/francais/soutien/phrases/eu.json) | 20 | 20 | 20 | 60 |
 | [oi](../../src/francais/soutien/phrases/oi.json) | 75 | 75 | 72 | 222 |
-| **Total des banques partagées** | **509** | **528** | **490** | **1 527** |
+| **Total des banques partagées** | **587** | **608** | **562** | **1 757** |
 
 Les 15 récits du thème « Les phrases » ont aussi été relus. Les 80 phrases servent à la lecture et à la remise en ordre. Les identifiants, les titres et les niveaux des récits sont conservés. [Récits d’Alphabétisation](../../src/alphabetisation/data/stories.ts)
 
 ## Vérifications
 
 ```sh
-node scripts/check-soutien-phrases.mjs a b c-s ch d eu oi
+node scripts/check-soutien-phrases.mjs a b c-k c-s ch d eu oi
 node --test tests/soutien/shared-words.test.mjs
 ```
 
-Le script vérifie la présence du mot cible, les doublons, la longueur et le compteur de la leçon. Le compteur et le surlignage de la banque `c-s` prennent en compte le contexte de C, notamment dans « c’est », « citron » et « ça ». La banque `eu` est accessible dans la banque commune. Son phonème se vérifie à la lecture, car le catalogue actuel ne propose pas de leçon dédiée. [Critères des phrases](../../.claude/skills/soutien-phrases/SKILL.md)
+Le script vérifie la présence du mot cible, les doublons, la longueur et le compteur de la leçon. Le compteur et le surlignage distinguent le C prononcé /k/ du C prononcé /s/. Ils tiennent aussi compte du C muet dans des mots comme « blanc ». La banque `eu` est accessible dans la banque commune. Son phonème se vérifie à la lecture, car le catalogue actuel ne propose pas de leçon dédiée. [Critères des phrases](../../.claude/skills/soutien-phrases/SKILL.md)
 
 ## Relecture à poursuivre
 
 - [ ] **Voyelles** — `e`, `i`, `o`, `u`, `y`.
-- [ ] **Consonnes** — `c-k`, `f`, `g-g`, `g-j`, `h`, `j`, `k`, `l`, `m`, `n`, `p`, `q`, `r`, `s-s`, `s-z`, `t`, `v`, `w`, `x-gz`, `x-ks`, `z`.
+- [ ] **Consonnes** — `f`, `g-g`, `g-j`, `h`, `j`, `k`, `l`, `m`, `n`, `p`, `q`, `r`, `s-s`, `s-z`, `t`, `v`, `w`, `x-gz`, `x-ks`, `z`.
 - [ ] **Sons complexes** — `an`, `au`, `gn`, `ill`, `in`, `on`, `ou`, `ph`.
-- [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, en commençant par C dans la banque `c-k`.
+- [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **23 650 phrases dans 34 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **23 420 phrases dans 33 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)

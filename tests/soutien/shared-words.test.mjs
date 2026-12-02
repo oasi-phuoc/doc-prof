@@ -61,6 +61,16 @@ test('le son /s/ de la lettre C est compté et surligné sans les C de « coupe 
   assert.equal(countSoundInPhrase('Ça reste un succès.', bank), 2)
 })
 
+test('le C prononcé /k/ est distingué du C doux, du C muet et du groupe CH', () => {
+  const bank = soutienBankById('c-k')
+  const sentence = 'Cécile pose un sac blanc sur une chaise. Claude est d’accord.'
+  const segments = lessonPhonemeSegmentsFromGraphemes(sentence, bank.graphemes)
+  assert.deepEqual(segments.filter(({ hit }) => hit).map(({ text }) => text), ['c', 'C', 'c'])
+  assert.equal(segments.map(({ text }) => text).join(''), sentence)
+  assert.equal(countSoundInPhrase(sentence, bank), 3)
+  assert.equal(countSoundInPhrase('Quel succès au parc !', bank), 2)
+})
+
 test('un nom ne figure qu’une fois par nombre, même avec plusieurs phrases de la banque', () => {
   const words = [{ word: 'porte', article: 'Une' }, { word: 'hôtel', article: 'Un' }]
   const phrases = [

@@ -154,7 +154,7 @@ export function countLessonPhonemeInText(text: string, bank: SoutienVowelBank): 
     }
     return n
   }
-  if (bank.id === 'c-s') {
+  if (bank.id === 'c-k' || bank.id === 'c-s') {
     return lessonPhonemeSegmentsFromGraphemes(text, bank.graphemes).filter(({ hit }) => hit).length
   }
   // Consonnes / complexes : compter les graphèmes (longs d’abord).
@@ -194,6 +194,18 @@ export function lessonPhonemeSegments(
   return lessonPhonemeSegmentsFromGraphemes(text, bank.graphemes)
 }
 
+const SOFT_C = /^c[’']?[eéèêëiîïyÿ]/u
+const SILENT_FINAL_C = new Set(['accroc', 'broc', 'caoutchouc', 'croc', 'estomac', 'porc', 'tabac'])
+
+function isHardC(lower: string, index: number, rest: string): boolean {
+  if (SOFT_C.test(rest) || /^c[hk]/u.test(rest)) return false
+  // « accord » contient un seul /k/. Dans « succès », le second C note /s/.
+  if (rest.startsWith('cc') && !SOFT_C.test(rest.slice(1))) return false
+  if (!/^cs?(?!\p{L})/u.test(rest)) return true
+  const word = lower.slice(0, index + 1).match(/\p{L}+$/u)?.[0] ?? ''
+  return !SILENT_FINAL_C.has(word) && (!word.endsWith('nc') || word === 'donc')
+}
+
 /**
  * Variante à partir des seuls graphèmes (rendu UI sans objet banque).
  * Voyelles simples : Alpha tone vowel.
@@ -221,19 +233,21 @@ export function lessonPhonemeSegmentsFromGraphemes(
   // Découpe par graphèmes (longs d’abord), sinon caractère par caractère.
   const needles = [...graphemes].filter(Boolean).sort((a, b) => b.length - a.length)
   const softC = needles.includes('c') && needles.includes('ç')
+  const hardC = needles.length === 1 && needles[0] === 'c'
   if (needles.length === 0) return [{ text, hit: false }]
   const out: Array<{ text: string; hit: boolean }> = []
+  const lower = text.toLowerCase()
   let i = 0
   while (i < text.length) {
-    const restLower = text.slice(i).toLowerCase()
+    const restLower = lower.slice(i)
     let matched: string | null = null
     for (const g of needles) {
+      if (!restLower.startsWith(g.toLowerCase())) continue
       // « c’est » garde le même son. « carte » et « chaise » travaillent d’autres sons.
-      if (g === 'c' && softC && !/^c[’']?[eéèêëiîïyÿ]/u.test(restLower)) continue
-      if (restLower.startsWith(g.toLowerCase())) {
-        matched = text.slice(i, i + g.length)
-        break
-      }
+      if (g === 'c' && softC && !SOFT_C.test(restLower)) continue
+      if (hardC && !isHardC(lower, i, restLower)) continue
+      matched = text.slice(i, i + g.length)
+      break
     }
     if (matched) {
       out.push({ text: matched, hit: true })
