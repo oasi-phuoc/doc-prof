@@ -8,31 +8,31 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Camille regarde l’abeille avec Cyrille.",
-            "Camille voit une abeille hier.",
-            "L’abeille se pose sur la fleur.",
-            "Camille voit une abeille.",
-            "Camille regarde une abeille jaune."
+            "Camille observe une petite abeille.",
+            "Mireille voit une abeille au jardin.",
+            "L’abeille marche sur une feuille.",
+            "Une abeille butine au soleil.",
+            "Guillaume dessine une abeille jaune."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Mireille regarde l’abeille dans le jardin avec Camille et Cyrille.",
-            "Une abeille travaille sur la feuille avec Mireille et Guillaume.",
-            "Une abeille butine sur la fleur de Mireille.",
-            "Camille cueille une feuille et regarde l’abeille de Guillaume."
+            "Camille observe l’abeille qui se pose sur une feuille.",
+            "Au soleil, l’abeille butine la fleur près de Mireille.",
+            "Guillaume photographie une abeille qui vole près du grillage.",
+            "L’abeille sort de la ruche et vole au soleil devant Camille."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Guillaume regarde l’abeille dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille.",
-            "Quand l’abeille se pose sur la feuille, Camille regarde ses pieds et sourit.",
-            "Quand l’abeille se pose sur la feuille, Guillaume l’observe et Cyrille la photographie.",
-            "Camille veille sur l’abeille parce que la famille de Guillaume travaille dans le miel."
+            "Camille regarde une abeille qui marche sur une feuille puis s’envole près du grillage.",
+            "Guillaume dessine une abeille au soleil et montre le dessin à sa fille avant midi.",
+            "Mireille regarde l’abeille butiner près du grillage avant de rejoindre la ruche au soleil.",
+            "Au soleil, une abeille butine près des feuilles pendant que Camille dessine les fleurs."
           ]
         }
       ]
@@ -44,21 +44,21 @@
           "level": "a1",
           "number": "plur",
           "sentences": [
-            "Camille regarde les abeilles avec Cyrille."
+            "Les abeilles volent au soleil."
           ]
         },
         {
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Mireille regarde les abeilles dans le jardin avec Camille et Cyrille."
+            "Camille voit des abeilles qui tournent autour du grillage."
           ]
         },
         {
           "level": "b1",
           "number": "plur",
           "sentences": [
-            "Guillaume regarde les abeilles dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille."
+            "Guillaume voit les abeilles se poser sur les feuilles près de la fenêtre de Camille."
           ]
         }
       ]
@@ -70,7 +70,7 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Camille a un appareil photo."
+            "Mireille vérifie la pile de l’appareil."
           ]
         }
       ]
@@ -82,27 +82,27 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Camille prend l’appareil photo avec Cyrille.",
-            "Mireille cherche son appareil photo.",
-            "Camille répare l’appareil photo de Guillaume."
+            "Camille range son appareil photo.",
+            "Guillaume sort son appareil photo.",
+            "Mireille prête son appareil photo."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Mireille prend l’appareil photo dans le jardin avec Camille et Cyrille.",
-            "Mireille prête son appareil photo à Guillaume.",
-            "Guillaume prend l’appareil photo de Camille pour la famille de Mireille."
+            "Guillaume utilise son appareil photo pour cadrer une grenouille.",
+            "Camille protège son appareil photo du soleil dans son sac.",
+            "Pour la fête de famille, Mireille sort son appareil photo."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Guillaume prend l’appareil photo dans le jardin, mais Camille et Mireille préfèrent Cyrille.",
-            "Quand Cyrille voyage, il emporte son appareil photo pour garder chaque souvenir.",
-            "Camille travaille avec l’appareil photo de Guillaume parce que la famille de Mireille veille."
+            "Camille prend son appareil photo pour garder une image de sa famille réunie au soleil.",
+            "Guillaume règle son appareil photo pour prendre une photo nette de l’abeille sur la feuille.",
+            "Mireille prête son appareil photo à sa fille pour photographier les fleurs au soleil."
           ]
         }
       ]
@@ -113,27 +113,27 @@
         {
           "level": "a1",
           "sentences": [
-            "Camille joue au billard avec Cyrille.",
-            "Guillaume joue au billard.",
-            "Guillaume joue au billard avec Camille."
+            "Camille découvre le jeu du billard.",
+            "Mireille joue au billard le samedi.",
+            "Guillaume regarde un match de billard."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Mireille joue au billard dans le jardin avec Camille et Cyrille.",
-            "Cyrille joue au billard avec Mireille et Camille.",
-            "Camille brille au billard avec la bille de Guillaume."
+            "Au billard, Guillaume montre comment faire rouler une bille droite.",
+            "Camille range les billes avant de couvrir la table de billard.",
+            "Mireille montre à sa fille comment tenir le bâton du billard."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Guillaume joue au billard dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille.",
-            "Quand Guillaume joue au billard, Mireille surveille la bille et Camille sourit.",
-            "Guillaume joue au billard avec Camille en juillet parce que la famille de Mireille veille."
+            "Au billard, Guillaume pose la bille blanche et montre à sa fille comment viser droit.",
+            "Camille range la table de billard pendant que Mireille ramasse une bille tombée par terre.",
+            "Guillaume montre à Camille comment placer la bille au milieu de la table de billard."
           ]
         }
       ]
@@ -145,30 +145,30 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Camille a une bille bleue.",
-            "Camille lance une bille avec Cyrille.",
-            "Mireille a une bille.",
-            "Camille ramasse une bille jaune."
+            "Camille pose une bille bleue.",
+            "Mireille garde sa bille en verre.",
+            "Guillaume trouve une bille sous la table.",
+            "Une bille roule sous le fauteuil."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Mireille lance une bille dans le jardin avec Camille et Cyrille.",
-            "Guillaume joue aux billes avec Camille.",
-            "Guillaume cherche la bille de Camille pour la famille de Mireille."
+            "Mireille trouve une bille qui brille près de la porte.",
+            "Camille tient une bille dans la main et appelle sa fille.",
+            "Guillaume pose une bille ronde sur la feuille de papier."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Guillaume lance une bille dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille.",
-            "Quand Daniel joue au billard, sa famille regarde la bille et Camille sourit.",
-            "Quand la bille roule vers le soleil, Camille court et Guillaume la rattrape bien.",
-            "Quand la bille roule sous le fauteuil, Cyrille la cherche et Mireille la ramasse.",
-            "Camille joue aux billes avec Guillaume parce que la famille de Mireille travaille en juillet."
+            "Une bille roule sous le fauteuil et Camille se baisse pour la montrer à Mireille.",
+            "Guillaume lance une bille dans la cour et sa fille la récupère près du grillage.",
+            "Mireille pose sa bille sur la feuille de sa fille pour la garder à plat.",
+            "Camille montre à sa fille une bille qui brille sous la lampe de son bureau.",
+            "Au billard, Guillaume pousse la bille blanche puis donne la place à sa fille."
           ]
         }
       ]
@@ -180,21 +180,21 @@
           "level": "a1",
           "number": "plur",
           "sentences": [
-            "Camille perd des billes avec Cyrille."
+            "Camille ramasse ses billes par terre."
           ]
         },
         {
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Mireille perd des billes dans le jardin avec Camille et Cyrille."
+            "Guillaume range les billes dans une boîte près du fauteuil."
           ]
         },
         {
           "level": "b1",
           "number": "plur",
           "sentences": [
-            "Guillaume perd des billes dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille."
+            "Mireille compte les billes puis donne la moitié à sa fille pour jouer au billard."
           ]
         }
       ]
@@ -206,35 +206,35 @@
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Mireille offre des boucles d’oreilles à sa fille."
+            "Camille choisit des boucles en forme de coquilles pour sa fille."
           ]
         }
       ]
     },
     {
-      "word": "boucles d'oreilles",
+      "word": "boucles d’oreilles",
       "variants": [
         {
           "level": "a1",
           "sentences": [
-            "Camille perd ses boucles d’oreilles.",
-            "Camille cherche ses boucles d’oreilles."
+            "Camille porte ses boucles d’oreilles bleues.",
+            "Mireille cherche ses boucles d’oreilles neuves."
           ]
         },
         {
           "level": "a2",
-          "number": "sing",
+          "number": "plur",
           "sentences": [
-            "Mireille perd ses boucles d’oreilles dans le jardin avec Camille.",
-            "Guillaume offre des boucles d’oreilles à Camille pour juillet."
+            "Guillaume trouve les boucles d’oreilles sous le fauteuil gris.",
+            "Camille choisit des boucles d’oreilles qui brillent sous la lampe."
           ]
         },
         {
           "level": "b1",
-          "number": "sing",
+          "number": "plur",
           "sentences": [
-            "Guillaume perd ses boucles d’oreilles dans le jardin, mais Camille et Mireille préfèrent Cyrille.",
-            "Camille cherche ses boucles d’oreilles parce que Guillaume veille sur la famille de Mireille."
+            "Mireille range ses boucles d’oreilles dans une boîte en forme de coquille pour sa fille.",
+            "Camille enlève ses boucles d’oreilles avant de baigner sa fille pour éviter de les mouiller."
           ]
         }
       ]
@@ -246,700 +246,32 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Camille a une bouteille d’eau.",
-            "Camille boit la bouteille avec Cyrille.",
-            "Camille remplit la bouteille hier.",
-            "Camille ouvre une bouteille.",
-            "Camille remplit la bouteille de Guillaume."
+            "Camille ferme la bouteille vide.",
+            "Mireille ouvre sa bouteille de jus.",
+            "Je pose la bouteille au soleil.",
+            "Guillaume tient la bouteille par le col.",
+            "Ma fille remplit sa bouteille seule."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Guillaume pose la bouteille sur la paille devant sa famille.",
-            "La bouteille est pleine de sirop de groseilles.",
-            "Mireille boit la bouteille dans le jardin avec Camille et Cyrille.",
-            "Guillaume remplit une bouteille pour Mireille.",
-            "Guillaume pose la bouteille de la famille de Camille sur la table."
+            "Mireille rince la bouteille avant de remplir celle de sa fille.",
+            "Camille rapporte la bouteille vide à sa fille après le sport.",
+            "Guillaume sort une bouteille pour le pique-nique de sa famille.",
+            "Au soleil, ma fille porte sa bouteille à deux mains.",
+            "Mireille tient une bouteille avec un bouchon en forme de coquille."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Guillaume boit la bouteille dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille.",
-            "Quand la bouteille tombe, Mireille essuie le sol et Julien ramasse les feuilles.",
-            "Quand la bouteille tombe, Cyrille la ramasse et Camille éponge l’eau.",
-            "Camille remplit la bouteille de Guillaume parce que la famille de Mireille travaille en juillet."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "bouteille deau",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Camille boit la bouteille d’eau."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Mireille boit la bouteille d’eau dans le jardin avec Camille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Guillaume boit la bouteille d’eau dans le jardin, mais Camille et Mireille préfèrent Cyrille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "bouteilles",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "plur",
-          "sentences": [
-            "Camille range les bouteilles avec Cyrille."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "plur",
-          "sentences": [
-            "Mireille range les bouteilles dans le jardin avec Camille et Cyrille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "plur",
-          "sentences": [
-            "Guillaume range les bouteilles dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "brindille",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Camille ramasse une brindille avec Cyrille."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Mireille ramasse une brindille dans le jardin avec Camille et Cyrille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Guillaume ramasse une brindille dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "brindilles",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "plur",
-          "sentences": [
-            "Camille ramasse des brindilles avec Cyrille."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "plur",
-          "sentences": [
-            "Mireille ramasse des brindilles dans le jardin avec Camille et Cyrille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "plur",
-          "sentences": [
-            "Guillaume ramasse des brindilles dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "cahier",
-      "variants": [
-        {
-          "level": "a1",
-          "sentences": [
-            "Camille ouvre son cahier avec Cyrille.",
-            "Camille ouvre son cahier.",
-            "Camille ouvre le cahier de Guillaume."
-          ]
-        },
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Camille a un cahier bleu et vieux."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Mireille ouvre son cahier dans le jardin avec Camille et Cyrille.",
-            "Guillaume range son cahier dans le sac de Mireille.",
-            "Guillaume écrit dans le cahier de Camille pour la famille de Mireille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Guillaume ouvre son cahier dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille.",
-            "Quand Mireille ouvre le cahier de sa fille, elle voit un soleil et sourit.",
-            "Quand Cyrille perd son cahier, Camille le cherche et Mireille le retrouve.",
-            "Camille travaille dans son cahier en juillet parce que Guillaume veille sur la famille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "cerises",
-      "variants": [
-        {
-          "level": "a2",
-          "number": "plur",
-          "sentences": [
-            "Julien cueille des cerises sur le cerisier avec sa fille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "cerisier",
-      "variants": [
-        {
-          "level": "a1",
-          "sentences": [
-            "Camille grimpe au cerisier avec Cyrille.",
-            "Mireille voit un cerisier.",
-            "Camille regarde le cerisier de Guillaume."
-          ]
-        },
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Camille plante un cerisier hier."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Mireille grimpe au cerisier dans le jardin avec Camille et Cyrille.",
-            "Guillaume cueille des cerises sur le cerisier de Camille.",
-            "Guillaume cueille des cerises sur le cerisier de la famille de Camille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Guillaume grimpe au cerisier dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille.",
-            "Quand le cerisier fleurit, Mireille travaille sous le soleil et Guillaume prend une photo.",
-            "Quand le cerisier fleurit, Cyrille le photographie et Mireille le dessine.",
-            "Camille cueille des cerises sur le cerisier parce que Guillaume travaille et veille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "châtaignes",
-      "variants": [
-        {
-          "level": "a2",
-          "number": "plur",
-          "sentences": [
-            "Julien cueille des châtaignes sous le châtaignier avec sa fille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "chataignier",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Camille voit un châtaignier avec Cyrille."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Mireille voit un châtaignier dans le jardin avec Camille et Cyrille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Guillaume voit un châtaignier dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "châtaignier",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Camille plante un châtaignier hier.",
-            "Camille voit un châtaignier.",
-            "Camille regarde le châtaignier de Guillaume."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Guillaume ramasse des châtaignes sous le châtaignier de Mireille.",
-            "Guillaume ramasse des châtaignes sous le châtaignier de la famille de Camille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Quand le châtaignier perd ses feuilles, Mireille ramasse les châtaignes et Guillaume travaille au soleil.",
-            "Quand les feuilles du châtaignier tombent, Cyrille les ramasse et Camille les range.",
-            "Camille cueille des châtaignes sous le châtaignier parce que Guillaume travaille et veille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "chenille",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Camille voit une chenille avec Cyrille.",
-            "Camille voit une chenille sur la feuille.",
-            "Une chenille avance.",
-            "Camille regarde une chenille verte."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Julien regarde la chenille manger la feuille avec sa fille.",
-            "Mireille voit une chenille dans le jardin avec Camille et Cyrille.",
-            "Mireille regarde une chenille sur la feuille avec Guillaume.",
-            "Guillaume cueille une feuille avec une chenille pour Camille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Guillaume voit une chenille dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille.",
-            "Quand la chenille devient papillon, Mireille regarde le soleil et Guillaume prend une photo.",
-            "Quand la chenille grimpe sur le caillou, Camille l’observe et Cyrille sourit.",
-            "Camille regarde la chenille sur la feuille parce que Guillaume veille sur la famille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "chenilles",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "plur",
-          "sentences": [
-            "Camille voit les chenilles avec Cyrille."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "plur",
-          "sentences": [
-            "Mireille voit les chenilles dans le jardin avec Camille et Cyrille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "plur",
-          "sentences": [
-            "Guillaume voit les chenilles dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "citrouille",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Camille coupe la citrouille avec Cyrille.",
-            "Camille coupe une citrouille hier.",
-            "Guillaume coupe une citrouille.",
-            "Camille coupe la citrouille de Guillaume."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Julien vide la citrouille avec sa fille pour la fête de famille.",
-            "Mireille coupe la citrouille dans le jardin avec Camille et Cyrille.",
-            "Mireille cuisine une citrouille pour Camille.",
-            "Guillaume cuit la citrouille de la famille de Camille en octobre."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Fripouille la grenouille saute de citrouille en citrouille et atterrit dans le fenouil.",
-            "Guillaume coupe la citrouille dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille.",
-            "Quand la citrouille est grosse, Mireille la coupe et Guillaume prépare la soupe de famille.",
-            "Quand Cyrille vide la citrouille, Guillaume la découpe et Mireille la décore.",
-            "Camille coupe la citrouille parce que Guillaume travaille et veille sur la famille de Mireille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "clavier",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Camille tape sur le clavier avec Cyrille.",
-            "Camille tape sur le clavier.",
-            "Guillaume nettoie le clavier gris.",
-            "Camille nettoie le clavier de Guillaume."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Julien nettoie le clavier de sa fille avec un papier.",
-            "Mireille tape sur le clavier dans le jardin avec Camille et Cyrille.",
-            "Guillaume nettoie le clavier de Mireille.",
-            "Guillaume travaille sur le clavier de la famille de Camille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Guillaume tape sur le clavier dans le jardin, mais Camille et Mireille préfèrent Cyrille.",
-            "Quand le clavier ne marche plus, Mireille appelle Guillaume pour finir son travail.",
-            "Quand Cyrille renverse du jus sur le clavier, Camille court chercher un torchon.",
-            "Camille change le clavier parce que Guillaume travaille et veille sur la famille de Mireille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "collier",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Camille porte un collier avec Cyrille.",
-            "Camille porte un collier vieux.",
-            "Mireille porte un collier.",
-            "Camille porte le collier de Guillaume."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Julien offre un collier à sa fille pour février.",
-            "Mireille porte un collier dans le jardin avec Camille et Cyrille.",
-            "Guillaume offre un collier à Camille pour son anniversaire.",
-            "Guillaume offre un collier à Camille et à la famille de Mireille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Guillaume porte un collier dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille.",
-            "Quand le collier se casse, Cyrille ramasse les perles et Mireille le répare.",
-            "Camille brille avec son collier parce que Guillaume veille sur la famille de Mireille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "crayon",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Camille prend un crayon avec Cyrille.",
-            "Camille prend un crayon et un papier.",
-            "Ton crayon est très mal taillé.",
-            "Camille taille un crayon.",
-            "Camille taille le crayon de Guillaume."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Julien dessine avec un crayon sur le cahier de sa fille.",
-            "Mireille prend un crayon dans le jardin avec Camille et Cyrille.",
-            "Guillaume prête son crayon à Mireille.",
-            "Guillaume écrit avec le crayon de Camille pour la famille de Mireille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Guillaume prend un crayon dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille.",
-            "Quand le crayon casse, Mireille en prend un autre et Guillaume travaille mieux.",
-            "Quand Cyrille perd son crayon, Camille lui en donne un et il la remercie.",
-            "Camille écrit avec le crayon parce que Guillaume travaille et veille sur la famille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "cuisinier",
-      "variants": [
-        {
-          "level": "a1",
-          "sentences": [
-            "Camille parle au cuisinier avec Cyrille.",
-            "Le cuisinier de Camille travaille.",
-            "Guillaume est cuisinier chez Camille."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Le cuisinier prépare la soupe de la famille de Camille hier.",
-            "Mireille parle au cuisinier dans le jardin avec Camille et Cyrille.",
-            "Mireille félicite le cuisinier de Guillaume pour son plat.",
-            "Le cuisinier de Camille travaille avec Guillaume pour la famille de Mireille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Guillaume parle au cuisinier dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille.",
-            "Quand le cuisinier arrive, Mireille lui donne les feuilles et Guillaume prépare la soupe.",
-            "Quand le cuisinier sort la citrouille du four, Cyrille le félicite et Camille applaudit.",
-            "Le cuisinier Guillaume travaille tard parce que la famille de Camille veille en juillet."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "escalier",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Camille monte l’escalier avec Cyrille."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Il y a un gros escargot qui glisse sur l’escalier.",
-            "Mireille monte l’escalier dans le jardin avec Camille et Cyrille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Guillaume monte l’escalier dans le jardin, mais Camille et Mireille préfèrent rester avec Cyrille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "Fabien",
-      "variants": [
-        {
-          "level": "a2",
-          "sentences": [
-            "Fabien joue au billard avec sa fille et Guillaume."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "fauteuil",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Camille s’assoit dans le fauteuil."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Mireille s’assoit dans le fauteuil dans le jardin avec Camille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Guillaume s’assoit dans le fauteuil dans le jardin, mais Camille et Mireille préfèrent Cyrille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "Julien",
-      "variants": [
-        {
-          "level": "a1",
-          "sentences": [
-            "Julien est cuisinier à Marseille.",
-            "Julien joue au billard hier."
-          ]
-        },
-        {
-          "level": "a2",
-          "sentences": [
-            "Julien joue aux billes avec sa fille et Guillaume."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "photo",
-      "variants": [
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Guillaume prend une photo de la feuille avec son appareil photo hier."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "sac",
-      "variants": [
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Guillaume met sa bouteille d’eau dans le sac de sa fille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "soleil",
-      "variants": [
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Quand le soleil brille, Mireille prend sa bouteille d’eau et Julien nettoie le travail.",
-            "Quand Mireille met son collier, il brille sous le soleil et Guillaume sourit.",
-            "Quand Mireille voyage, elle emporte son appareil photo pour garder le soleil et la famille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "travail",
-      "variants": [
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Julien écrit sur son cahier le travail de sa famille."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "trouve",
-      "variants": [
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Quand Camille met ses boucles d’oreilles, sa famille la trouve belle sous le soleil."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "boucles d’oreilles",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Mireille perd ses boucles d’oreilles."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Guillaume offre des boucles d’oreilles à Camille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Quand Cyrille trouve les boucles d’oreilles, il les montre à Mireille et elle le remercie."
+            "Guillaume rince la bouteille de sa fille puis la laisse sécher au soleil dehors.",
+            "Camille remplit une bouteille avant de partir au soleil pour une marche avec sa famille.",
+            "Mireille pose la bouteille derrière le fauteuil pour que sa fille puisse venir la chercher.",
+            "Après la marche au soleil, Guillaume ouvre la bouteille et donne à boire à Mireille."
           ]
         }
       ]
@@ -951,47 +283,715 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Guillaume boit sa bouteille d’eau."
+            "Mireille tient sa bouteille d’eau fraîche."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Mireille donne sa bouteille d’eau à Cyrille."
+            "Camille met sa bouteille d’eau à l’ombre, derrière le fauteuil."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Camille oublie sa bouteille d’eau, Guillaume lui en prête une."
+            "Guillaume rapporte une bouteille d’eau à sa fille qui travaille dehors près de la serre."
           ]
         }
       ]
     },
     {
-      "word": "bouteille d'eau",
+      "word": "bouteilles",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "plur",
+          "sentences": [
+            "Camille rince les bouteilles vides."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Mireille range les bouteilles pleines sous la table de sa fille."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "plur",
+          "sentences": [
+            "Camille rassemble les bouteilles après le pique-nique au soleil et les rapporte à sa fille."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "brindille",
       "variants": [
         {
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Camille remplit la bouteille d’eau."
+            "Camille déplace la brindille du nid."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Guillaume pose la bouteille d’eau de Camille sur la table."
+            "Guillaume montre à sa fille une brindille coincée dans le grillage."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Camille remplit la bouteille d’eau parce que Guillaume travaille tard en juillet avec Mireille."
+            "Au soleil, Mireille regarde une brindille tomber près du nid que sa fille lui montre."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "brindilles",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "plur",
+          "sentences": [
+            "Guillaume rassemble les brindilles très fines."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Camille ramasse des brindilles sèches près des feuilles du jardin."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "plur",
+          "sentences": [
+            "Mireille trouve des brindilles sous le grillage et les met sur un tas de feuilles."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "cahier",
+      "variants": [
+        {
+          "level": "a1",
+          "sentences": [
+            "Camille feuillette son cahier avec soin.",
+            "Guillaume range son cahier au soleil.",
+            "Mireille retrouve son cahier au soleil."
+          ]
+        },
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Ma fille feuillette son cahier neuf."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Camille colle une feuille sèche dans le cahier de sa fille.",
+            "Guillaume ouvre son cahier pendant que sa fille taille le crayon.",
+            "Mireille dessine un fauteuil dans le cahier de sa fille."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Camille relit son cahier au soleil puis recopie la liste de Mireille sur une feuille.",
+            "Guillaume feuillette son cahier au soleil pour retrouver la recette préférée de toute sa famille.",
+            "Mireille glisse une feuille dans le cahier après avoir dessiné un écureuil sur le grillage.",
+            "Après le réveil, Camille montre un dessin du soleil à sa fille dans son cahier."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "cerises",
+      "variants": [
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Camille cueille des cerises et remplit le bol de sa fille."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "cerisier",
+      "variants": [
+        {
+          "level": "a1",
+          "sentences": [
+            "Camille arrose le cerisier au soleil.",
+            "Guillaume observe le cerisier sans feuilles.",
+            "Mireille ramasse les feuilles du cerisier."
+          ]
+        },
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Ma fille dessine le cerisier au soleil."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Camille cueille des cerises sur le cerisier près du grillage.",
+            "Guillaume montre une feuille du cerisier à sa fille.",
+            "Au soleil, Mireille arrose le cerisier près du vieux grillage."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Sous le cerisier, Camille et Mireille étalent un drap pour trier les feuilles mouillées.",
+            "Au soleil, Guillaume taille une branche du cerisier et montre les bourgeons à sa fille.",
+            "Mireille ramasse les feuilles du cerisier près du grillage pour les montrer à sa fille.",
+            "Camille cueille les cerises du cerisier au soleil et les donne à sa fille."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "châtaignes",
+      "variants": [
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Guillaume ramasse des châtaignes parmi les feuilles avec sa fille."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "châtaignier",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Camille dessine le châtaignier au soleil."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Mireille montre le châtaignier à sa fille derrière le grillage."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Au soleil, Guillaume ramasse les feuilles du châtaignier que sa fille a mises en tas."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "châtaignier",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Mireille touche les feuilles du châtaignier.",
+            "Guillaume arrose le châtaignier au soleil.",
+            "Ma fille photographie le châtaignier sans feuilles."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Camille marche vers le châtaignier avec sa fille au soleil.",
+            "Guillaume ratisse les feuilles du châtaignier près du grand grillage."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Au soleil, Mireille montre une coquille vide à sa fille près du vieux châtaignier.",
+            "Camille trie les feuilles mouillées avec sa fille près du châtaignier pour en garder une.",
+            "Guillaume ramasse une châtaigne sous le châtaignier et sa fille dessine les feuilles au soleil."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "chenille",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Camille voit une chenille verte.",
+            "Une chenille avance sur la feuille.",
+            "Mireille observe une chenille au jardin.",
+            "Guillaume dessine la chenille du chou."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Camille voit une chenille qui mange un morceau de feuille.",
+            "Au soleil, Mireille observe la chenille à travers la loupe.",
+            "Guillaume montre la chenille à sa fille sans la toucher.",
+            "Une chenille grimpe sur la feuille près du grillage du jardin."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Camille regarde une chenille avancer sur une feuille et montre ses pattes à sa fille.",
+            "Au soleil, Mireille voit la chenille faire un petit trou dans la feuille du chou.",
+            "Guillaume dessine une chenille avec sa fille, puis ils comparent le dessin à la feuille.",
+            "Mireille déplace la feuille avec la chenille pour mettre la plante à l’ombre du grillage."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "chenilles",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "plur",
+          "sentences": [
+            "Les chenilles mangent les feuilles vertes."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Camille compte les chenilles sur les feuilles des choux du jardin."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "plur",
+          "sentences": [
+            "Guillaume montre à sa fille les petites chenilles cachées dans les feuilles près du grillage."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "citrouille",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Camille coupe une citrouille en deux.",
+            "Mireille pèse une citrouille au marché.",
+            "Guillaume porte sa citrouille à deux mains.",
+            "Ma fille vide la citrouille avec soin."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Camille évide la citrouille et garde de la chair pour sa famille.",
+            "Guillaume taille le bord de la citrouille pour faire un couvercle.",
+            "Mireille montre à sa fille comment retirer les graines de la citrouille.",
+            "Ma fille peint une citrouille et une grenouille avec son pinceau."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Camille garde la chair de la citrouille avant de préparer un bouillon pour sa famille.",
+            "Guillaume dessine une grenouille près de la citrouille pendant que sa fille cherche un feutre.",
+            "Mireille coupe la citrouille avec sa fille pour faire cuire les dés dans le bouillon.",
+            "Camille remplit la citrouille avec sa fille puis la pose au four pour sa famille.",
+            "Guillaume demande à sa fille de faire sécher les graines de citrouille sur une feuille."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "clavier",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Camille nettoie le clavier de sa fille.",
+            "Mireille débranche le clavier de Guillaume.",
+            "Guillaume travaille sur un clavier.",
+            "Ma fille range le clavier de Camille."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Camille répare le clavier de sa fille près du fauteuil.",
+            "Guillaume nettoie le clavier de Mireille avec un chiffon mouillé.",
+            "Mireille pose une feuille sur le clavier de sa fille.",
+            "Ma fille tape sur le clavier de Guillaume près du fauteuil."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Camille nettoie le clavier avec sa fille avant de travailler sur la photo de famille.",
+            "Guillaume débranche le clavier pendant que sa fille nettoie la table mouillée près du fauteuil.",
+            "Mireille tape les étiquettes sur le clavier pendant que Camille trie les feuilles avec Guillaume.",
+            "Camille prête son clavier à sa fille pour écrire une invitation à Mireille et Guillaume."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "collier",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Camille porte son collier au soleil.",
+            "Mireille range le collier de sa fille.",
+            "Guillaume choisit un collier de coquilles.",
+            "Ma fille enfile son collier à paillettes."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Camille voit son collier briller au soleil près de la fenêtre.",
+            "Mireille choisit un collier avec une petite coquille pour sa fille.",
+            "Guillaume aide sa fille à fermer son collier qui brille.",
+            "Ma fille montre le collier à Camille près du fauteuil."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Camille retrouve le collier de sa fille sous le fauteuil à côté d’une bille.",
+            "Guillaume répare le fil du collier de sa fille pour lui rendre ses petites coquilles.",
+            "Mireille range le collier à paillettes de sa fille dans une boîte près du fauteuil."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "crayon",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Camille taille son crayon bleu.",
+            "Mireille prend un crayon déjà taillé.",
+            "Guillaume trace une feuille au crayon.",
+            "Ma fille taille son crayon seule.",
+            "Je prends le crayon taillé de Camille."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Camille taille un crayon avant de dessiner une feuille de chêne.",
+            "Guillaume tend un crayon à sa fille pour dessiner la grenouille.",
+            "Mireille trace une ligne au crayon sur la feuille de sa fille.",
+            "Ma fille ramasse le crayon tombé sous le fauteuil de Camille."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Camille taille son crayon pour dessiner deux feuilles de chêne avec son amie Mireille.",
+            "Guillaume apporte un crayon à sa fille pour tracer la grenouille sur la feuille blanche.",
+            "Mireille ramasse un crayon taillé près du fauteuil avant de le rapporter à sa fille.",
+            "Au soleil, Camille prête un crayon à sa fille pour dessiner les coquilles du panier."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "cuisinier",
+      "variants": [
+        {
+          "level": "a1",
+          "sentences": [
+            "Camille aide le cuisinier à travailler.",
+            "Mireille salue le cuisinier au soleil.",
+            "Guillaume voit le cuisinier au travail."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Camille regarde le cuisinier préparer la citrouille avec sa fille.",
+            "Guillaume demande au cuisinier comment faire un bouillon pour sa famille.",
+            "Mireille lave les feuilles de salade avec le cuisinier et sa fille.",
+            "Ma fille regarde le cuisinier verser le bouillon près de Mireille."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Camille demande au cuisinier de couper la citrouille pour préparer un bouillon avec sa fille.",
+            "Guillaume observe le cuisinier qui retire les feuilles du bouillon avant de servir sa fille.",
+            "Mireille aide le cuisinier à servir le bouillon de légumes à la famille de Camille.",
+            "Le cuisinier montre à Camille comment préparer la citrouille en bouillon pour sa fille."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "escalier",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Camille balaye les feuilles de l’escalier."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Guillaume prend le paillasson sous l’escalier pour le nettoyer au soleil.",
+            "Mireille montre à sa fille la feuille coincée sous l’escalier."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Camille balaie l’escalier pendant que sa fille ramasse les feuilles et nettoie le paillasson."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "Fabien",
+      "variants": [
+        {
+          "level": "a2",
+          "sentences": [
+            "Fabien montre les billes à sa fille devant le fauteuil."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "fauteuil",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Mireille s’assoit dans le fauteuil vert."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Camille pose une couverture sur le fauteuil de sa fille."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Guillaume rapproche le fauteuil de la fenêtre pour que sa fille puisse lire au soleil."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "Julien",
+      "variants": [
+        {
+          "level": "a1",
+          "sentences": [
+            "Julien ramasse une feuille au soleil.",
+            "Julien range les billes de Camille."
+          ]
+        },
+        {
+          "level": "a2",
+          "sentences": [
+            "Julien aide sa fille à trouver une bille sous le fauteuil."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "photo",
+      "variants": [
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Camille prend une photo de la grenouille près des feuilles."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "sac",
+      "variants": [
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Guillaume met une bouteille dans le sac de sa fille."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "soleil",
+      "variants": [
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Au soleil, Camille lit un livre sur le fauteuil pendant que sa fille joue dehors.",
+            "Guillaume cueille les fraises au soleil et les partage avec sa fille à la pause.",
+            "Mireille sèche les feuilles au soleil pour que sa fille puisse les coller plus tard."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "travail",
+      "variants": [
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Camille termine son travail au soleil avec sa fille près d’elle."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "trouve",
+      "variants": [
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Camille trouve les boucles d’oreilles de sa fille sous les feuilles près de la terrasse."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "boucles d’oreilles",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "plur",
+          "sentences": [
+            "Guillaume ramasse les boucles d’oreilles tombées."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Mireille offre des boucles d’oreilles en coquille pour la fête."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "plur",
+          "sentences": [
+            "Guillaume montre les boucles d’oreilles à sa fille qui les cherche sous le fauteuil."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "bouteille d’eau",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Camille prend sa bouteille d’eau fraîche."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Guillaume prête sa bouteille d’eau à sa fille après le trajet."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Mireille glisse une bouteille d’eau dans le sac de sa fille avant une sortie familiale."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "bouteille d’eau",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Guillaume ouvre sa bouteille d’eau ici."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Mireille passe la bouteille d’eau à Camille devant le grillage."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Camille pose sa bouteille d’eau à l’ombre sous le fauteuil avant de rejoindre sa fille."
           ]
         }
       ]
