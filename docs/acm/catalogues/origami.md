@@ -4,7 +4,7 @@ Lire des plis, suivre les changements de face et identifier les couches qui rest
 
 **20 fiches simples et 20 avancées** · 372 demandes de génération, dont 96 avec visuel de référence.
 
-**Suivi** · 26 fiches illustrées et intégrées. 14 fiches spécifiées.
+**Suivi** · 28 fiches illustrées et intégrées. 12 fiches spécifiées.
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
@@ -440,9 +440,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Cube modulaire à six pièces Sonobe
 
-**50 min** · Fiche spécifiée
+**50 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 6 carrés de papier usagé
+
+[Voir la première étape](../../../public/lib/images/acm/origami-cube-modulaire-a-six-pieces-sonobe/etape-01.webp).
 
 **Demandes de génération**
 
@@ -503,9 +505,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Étoile modulaire à huit pointes
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 8 carrés fins
+
+[Voir la première étape](../../../public/lib/images/acm/origami-etoile-modulaire-a-huit-pointes/etape-01.webp).
 
 **Demandes de génération**
 

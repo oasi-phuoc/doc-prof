@@ -34118,5 +34118,120 @@
         "alt": "Barque posée et pointes visibles."
       }
     ]
+  },
+  {
+    "id": "acm-origami-cube-modulaire-a-six-pieces-sonobe",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Cube modulaire à six pièces Sonobe",
+    "description": "Prépare six modules identiques, puis glisse chaque languette dans la poche du module voisin.",
+    "minutes": 50,
+    "materials": [
+      "6 carrés de papier usagé"
+    ],
+    "steps": [
+      "Marque le pli horizontal au milieu du premier carré. Ramène chacun des deux longs bords sur ce pli pour marquer les quarts, puis rouvre.",
+      "Plie les petits coins en haut à gauche et en bas à droite. Arrête les pointes sur les plis préparés.",
+      "Ramène les deux longs bords au milieu. Glisse le bout qui dépasse sous la couche voisine.",
+      "Rabats les deux coins encore libres dans le sens des diagonales. Prépare deux languettes et repère les ouvertures où les rentrer.",
+      "Fabrique cinq autres modules de la même taille. Pose les six devant toi en gardant les poches visibles.",
+      "Prends trois modules. Glisse une languette dans une poche du voisin pour former trois faces qui se touchent à angle droit.",
+      "Ajoute deux modules de la même façon. Garde la dernière face ouverte pour atteindre les poches.",
+      "Ferme la dernière face. Glisse les dernières languettes sans forcer et vérifie les arêtes.",
+      "Pose le cube sur une face. Tourne-le pour vérifier que les six faces restent bien emboîtées."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-cube-modulaire-a-six-pieces-sonobe/etape-01.webp",
+        "alt": "Plis du module repérés."
+      },
+      {
+        "src": "/lib/images/acm/origami-cube-modulaire-a-six-pieces-sonobe/etape-02.webp",
+        "alt": "Coins opposés pliés."
+      },
+      {
+        "src": "/lib/images/acm/origami-cube-modulaire-a-six-pieces-sonobe/etape-03.webp",
+        "alt": "Languette glissée."
+      },
+      {
+        "src": "/lib/images/acm/origami-cube-modulaire-a-six-pieces-sonobe/etape-04.webp",
+        "alt": "Module achevé."
+      },
+      {
+        "src": "/lib/images/acm/origami-cube-modulaire-a-six-pieces-sonobe/etape-05.webp",
+        "alt": "Six modules alignés."
+      },
+      {
+        "src": "/lib/images/acm/origami-cube-modulaire-a-six-pieces-sonobe/etape-06.webp",
+        "alt": "Trois modules réunis en coin."
+      },
+      {
+        "src": "/lib/images/acm/origami-cube-modulaire-a-six-pieces-sonobe/etape-07.webp",
+        "alt": "Faces suivantes engagées."
+      },
+      {
+        "src": "/lib/images/acm/origami-cube-modulaire-a-six-pieces-sonobe/etape-08.webp",
+        "alt": "Dernière languette verrouillée."
+      },
+      {
+        "src": "/lib/images/acm/origami-cube-modulaire-a-six-pieces-sonobe/etape-09.webp",
+        "alt": "Cube de biais."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-etoile-modulaire-a-huit-pointes",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Étoile modulaire à huit pointes",
+    "description": "Prépare huit plis de même taille et emboîte-les en cercle.",
+    "minutes": 45,
+    "materials": [
+      "8 carrés fins"
+    ],
+    "steps": [
+      "Plie et rouvre un carré pour repérer le milieu. Marque également la diagonale.",
+      "Rabats les deux coins supérieurs vers le repère du milieu pour former la pointe.",
+      "Replie un coin du bas pour préparer une languette et soulève la couche voisine pour repérer sa poche.",
+      "Prépare sept autres modules de même taille. Oriente les ouvertures dans le même sens.",
+      "Glisse la languette du deuxième module dans la poche du premier. Aplatis l’assemblage sans le coller.",
+      "Emboîte deux autres modules. Place les quatre pointes côte à côte sur un demi-tour.",
+      "Ajoute les quatre dernières pointes. Rentre la dernière languette dans la première poche.",
+      "Retourne l’étoile et vérifie que les huit languettes restent coincées."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-etoile-modulaire-a-huit-pointes/etape-01.webp",
+        "alt": "Premier module marqué."
+      },
+      {
+        "src": "/lib/images/acm/origami-etoile-modulaire-a-huit-pointes/etape-02.webp",
+        "alt": "Pointe repliée."
+      },
+      {
+        "src": "/lib/images/acm/origami-etoile-modulaire-a-huit-pointes/etape-03.webp",
+        "alt": "Poche du module visible."
+      },
+      {
+        "src": "/lib/images/acm/origami-etoile-modulaire-a-huit-pointes/etape-04.webp",
+        "alt": "Huit modules préparés."
+      },
+      {
+        "src": "/lib/images/acm/origami-etoile-modulaire-a-huit-pointes/etape-05.webp",
+        "alt": "Premier emboîtement."
+      },
+      {
+        "src": "/lib/images/acm/origami-etoile-modulaire-a-huit-pointes/etape-06.webp",
+        "alt": "Demi-étoile."
+      },
+      {
+        "src": "/lib/images/acm/origami-etoile-modulaire-a-huit-pointes/etape-07.webp",
+        "alt": "Dernier emboîtement fermé."
+      },
+      {
+        "src": "/lib/images/acm/origami-etoile-modulaire-a-huit-pointes/etape-08.webp",
+        "alt": "Étoile retournée pour contrôler la fixation."
+      }
+    ]
   }
 ]
