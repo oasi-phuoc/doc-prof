@@ -124,8 +124,22 @@ try {
     return img.naturalWidth > 0
   })).then((decoded) => decoded.length === 3 && decoded.every(Boolean))))
   assert((await page.pdf({ preferCSSPageSize: true })).subarray(0, 4).equals(Buffer.from('%PDF')))
+
+  await page.emulateMedia({ media: 'screen' })
+  const editor = page.locator('#activity-editor')
+  await editor.getByText('Mise en page de la fiche', { exact: true }).click()
+  await editor.getByRole('radio', { name: /Paysage — double A5/ }).click()
+  await page.emulateMedia({ media: 'print' })
+  const left = print.locator('.a5-half.is-left')
+  await left.getByText('Document de réception', { exact: true }).first().waitFor()
+  await left.getByText('Document réservé au corrigé', { exact: true }).first().waitFor()
+  const reserves = await left.locator('.logistique-question-image').evaluateAll((figures) => figures.map((figure) =>
+    figure.closest('.a5-half').querySelector('.doc-footer').getBoundingClientRect().top -
+      figure.closest('.exercise-item').getBoundingClientRect().bottom))
+  assert(reserves.every((reserve) => reserve >= 25), JSON.stringify(reserves))
+  assert((await page.pdf({ preferCSSPageSize: true })).subarray(0, 4).equals(Buffer.from('%PDF')))
   assert.deepEqual(errors, [])
-  console.log('Formats mélangés, import de deux images, contrôle de visibilité, réouverture et PDF vérifiés.')
+  console.log('Formats mélangés, import de deux images, contrôle de visibilité, réouverture et PDF A4 et double A5 vérifiés.')
 } finally {
   await browser?.close()
   await server.close()
