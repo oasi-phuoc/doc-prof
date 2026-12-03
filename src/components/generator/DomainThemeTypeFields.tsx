@@ -35,7 +35,7 @@ import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/dom
 import { logistiqueEligibleCount } from '@/logistique/generate'
 import { LogistiqueEvaluationFields } from './LogistiqueEvaluationFields'
 import { exerciseTypeById } from '@/math/catalog'
-import { isSanteTheoryType, SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_TOPIC, SANTE_SKILL_ORDER, santeActivityByType, santeActivityCompetence, santeActivityLevel, santeLevelsForTopic, santePracticeForType } from '@/sante/catalog'
+import { isSanteTheoryType, SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_TOPIC, santeActivityByType, santeActivityCompetence, santeActivityLevel, santeLevelsForTopic, santePracticeForType } from '@/sante/catalog'
 import { anatomyLabel, anatomyVocabulary } from '@/sante/anatomie'
 import { BODY_GAME_TYPE } from '@/sante/jeu-corps'
 import { AcmActivityPicker } from '@/acm/AcmActivityPicker'
@@ -119,6 +119,7 @@ export type DomainThemeTypeFieldsProps = {
   setVerbGroup: (next: PhraseVerbGroup) => void
   safeBlockIndex: number
   updatePage: (patch: Partial<ExerciseBlock>) => void
+  applyQuestionIncrease: (patch: Partial<ExerciseBlock>) => boolean
   typeChoices: Array<{ id: string; label: string }>
   activeAsPage: PageConfig
   isReperage: boolean
@@ -170,6 +171,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     setVerbGroup,
     safeBlockIndex,
     updatePage,
+    applyQuestionIncrease,
     typeChoices,
     activeAsPage,
     isReperage,
@@ -378,7 +380,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 onChange={changeTcfSource}
               />}
               {grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock} onChange={updatePage} />}
-              <CurriculumSupportPicker domain={activePage.domain} block={activeBlock} onChange={updatePage} />
+              {activePage.domain !== 'santé' && (
+                <CurriculumSupportPicker domain={activePage.domain} block={activeBlock} onChange={updatePage} />
+              )}
               {grammarScenario && <SelectBox label="Parcours" value={grammarScenario.type.id} onChange={(id) => {
                 const next = grammarScenarioFor(id)
                 if (next && canReplaceActivitySupport(activeBlock)) updatePage(applyType(next.type, activeBlock))
@@ -392,6 +396,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               {mixedActivity ? (
                 <LogistiqueEvaluationFields key={logisticsType.id} type={logisticsType}
                   themes={available} activeBlock={activeBlock} updatePage={updatePage} defaultPoints={pointsPerQuestion}
+                  applyQuestionIncrease={applyQuestionIncrease}
                   items={blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items ?? []} />
               ) : isTpmLike || frenchAssessment || available.length < 2 ? null : (
                 <SelectBox
@@ -632,16 +637,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               </SelectBox>
               )}
               {activePage.domain === 'santé' && (
-                <div className="mode-toggle is-4" role="group" aria-label="Compétences">
-                  {SANTE_SKILL_ORDER.map((competence) => {
-                    const type = visibleTypeChoices.find(({ id }) => santeActivityCompetence(id) === competence)
-                    const active = santeActivityCompetence(activeBlock.exerciseType) === competence
-                    return <button key={competence} type="button" disabled={!type} aria-pressed={active}
-                      className={active ? 'active' : undefined} onClick={() => {
-                        if (type && !active && canReplaceActivitySupport(activeBlock)) updatePage(applyType(exerciseTypeById[type.id]!, activeBlock))
-                      }}>{competence}</button>
-                  })}
-                </div>
+                <CurriculumSupportPicker domain={activePage.domain} block={activeBlock} onChange={updatePage} />
               )}
               {santeWriting?.kind === 'ecriture' && (
                 <label className="libre-field is-line">

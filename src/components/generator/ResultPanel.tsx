@@ -1,5 +1,5 @@
 import { isLogistiqueDomain, isLogistiqueReferenceType } from '@/logistique/catalog'
-import { Fragment, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { flushSync } from 'react-dom'
 import { useWorksheetImageSources, WorksheetPrintImages } from '@/components/WorksheetImage'
 import { PeEvaluationSheet } from '@/components/tcf/PeEvaluationSheet'
@@ -57,7 +57,9 @@ export type ResultPanelProps = {
   drawTcfTest?: () => void
   drawReadingSeries: () => void
   generate: () => void
-  printAll: (includesCorrections: boolean, capture: (studentOnly: boolean) => () => void) => Promise<void>
+  preparePrint: (includesCorrections: boolean) => boolean | null
+  printName?: string
+  pageOverflow?: boolean
   printCorrections: boolean
   onSaveFiche: () => void
   onOpenBook: () => void
@@ -136,7 +138,9 @@ export function ResultPanel({
   drawTcfTest,
   drawReadingSeries,
   generate,
-  printAll,
+  preparePrint,
+  printName,
+  pageOverflow,
   printCorrections,
   onSaveFiche,
   onOpenBook,
@@ -221,6 +225,14 @@ export function ResultPanel({
   /** Corrigé : pages exercices + pages PE/PO + transcriptions. */
   const corrigeTotalPages = answersBaseCount + correctionFollow.length + transcriptionPacks.length
   const [printCapture, setPrintCapture] = useState<ReactNode>(null)
+  const printRoot = useRef<HTMLDivElement>(null)
+  const printTask = useRef<AbortController | null>(null)
+  const [pdfProgress, setPdfProgress] = useState('')
+  const [pdfDownloads, setPdfDownloads] = useState<Array<{ name: string; url: string }>>([])
+  useEffect(() => () => printTask.current?.abort(), [])
+  useEffect(() => () => {
+    for (const file of pdfDownloads) URL.revokeObjectURL(file.url)
+  }, [pdfDownloads])
   const imageSources = useWorksheetImageSources()
   const includeCorrections = printCorrections && !isCalliDomain && !isJeuxDomain && !logisticsReferenceOnly && !acmOnly
   const printLabel = includeCorrections ? 'Imprimer la fiche et le corrigé' : 'Imprimer la fiche'
@@ -297,7 +309,7 @@ export function ResultPanel({
 
   function renderPrintSheets(withCorrections: boolean, style?: CSSProperties) {
     return (
-      <div className="sheet-stage print-only-sheets" style={style} aria-hidden>
+      <div ref={printRoot} className="sheet-stage print-only-sheets" style={style} aria-hidden>
         {printA5Pairs
           ? printA5Pairs.map(({ left, right }, index) => (
               <DualA5Sheet
@@ -331,7 +343,7 @@ export function ResultPanel({
                     leftPage={left}
                     rightPage={right}
                     pageNumber={index + 1}
-                    sheetIndex={physicalPageCount + index + 1}
+                    sheetIndex={style ? index + 1 : physicalPageCount + index + 1}
                     total={physicalPageCount}
                     {...chromeProps}
                     mode="answers"
@@ -342,7 +354,7 @@ export function ResultPanel({
                   <WorksheetSheet
                     page={page}
                     pageNumber={index + 1}
-                    sheetIndex={printWorksheets.length + index + 1}
+                    sheetIndex={style ? index + 1 : physicalPageCount + index + 1}
                     total={printWorksheets.length}
                     {...chromeProps}
                     mode="answers"
@@ -373,18 +385,53 @@ export function ResultPanel({
     )
   }
 
-  function printCurrentRevision() {
-    void printAll(includeCorrections, (studentOnly) => {
-      const computed = getComputedStyle(document.documentElement)
-      const style = Object.fromEntries(Array.from(computed).filter((name) => name.startsWith('--')).map((name) =>
-        [name, computed.getPropertyValue(name)]))
-      flushSync(() => setPrintCapture(
+  async function printCurrentRevision() {
+    if (printTask.current) return
+    const withCorrections = preparePrint(includeCorrections)
+    if (withCorrections === null) return
+    const task = new AbortController()
+    printTask.current = task
+    const computed = getComputedStyle(document.documentElement)
+    const style = Object.fromEntries(Array.from(computed).filter((name) => name.startsWith('--')).map((name) =>
+      [name, computed.getPropertyValue(name)]))
+    flushSync(() => {
+      setPdfDownloads([])
+      setPdfProgress('Préparation des PDF…')
+      setPrintCapture(
         <WorksheetPrintImages sources={imageSources}>
-          {renderPrintSheets(includeCorrections && !studentOnly, style)}
+          {renderPrintSheets(withCorrections, style)}
         </WorksheetPrintImages>,
-      ))
-      return () => setPrintCapture(null)
+      )
     })
+    const root = printRoot.current
+    try {
+      if (!root) throw new Error('Les pages de la fiche sont indisponibles.')
+      const { createWorksheetPdfs, worksheetPdfBaseName } = await import('./worksheet-pdf')
+      const name = worksheetPdfBaseName(printName, chromeProps.institutional.documentTitle, printWorksheets[0]?.title)
+      const files = await createWorksheetPdfs(root, physicalPageCount, name, task.signal, (page, total) =>
+        setPdfProgress(`Préparation des PDF… ${page} sur ${total} pages`))
+      task.signal.throwIfAborted()
+      const downloads = files.map(file => ({ name: file.name, url: URL.createObjectURL(file.blob) }))
+      setPdfDownloads(downloads)
+      for (const file of downloads) {
+        const link = document.createElement('a')
+        link.href = file.url
+        link.download = file.name
+        document.body.appendChild(link)
+        link.click()
+        link.remove()
+      }
+    } catch (error) {
+      if (!task.signal.aborted) {
+        window.alert(error instanceof Error ? error.message : 'Les PDF de la fiche n’ont pas pu être préparés.')
+      }
+    } finally {
+      printTask.current = null
+      if (!task.signal.aborted) {
+        setPrintCapture(null)
+        setPdfProgress('')
+      }
+    }
   }
 
   return (
@@ -402,6 +449,20 @@ export function ResultPanel({
                 </h2>
                 {printIssue ? <p role="status" className="no-print">{printIssue}</p>
                   : correctionsToReview && <p role="status" className="no-print">Corrigé à vérifier</p>}
+                {pageOverflow && <p role="status" className="no-print">
+                  Le contenu dépasse de la feuille. Réduisez le nombre de questions ou ajoutez une page.
+                </p>}
+                {pdfProgress && <p role="status" className="no-print">{pdfProgress}</p>}
+                {pdfDownloads.length > 0 && (
+                  <p className="no-print">
+                    {pdfDownloads.map((file, index) => (
+                      <Fragment key={file.name}>
+                        {index > 0 && ' · '}
+                        <a className="text-link" href={file.url} download={file.name}>{file.name}</a>
+                      </Fragment>
+                    ))}
+                  </p>
+                )}
               </div>
               <div className="result-head-actions no-print">
                 <button

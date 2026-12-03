@@ -138,6 +138,9 @@ export type SettingsPanelProps = {
   bankOverflow: boolean
   bankQuestionCap: number | undefined
   questionsOverflow: boolean
+  changeQuestionCount: (count: number) => void
+  applyQuestionIncrease: (patch: Partial<ExerciseBlock>) => boolean
+  questionCountAtLimit: boolean
   maxQuestions: number
   isTpmInfoPage: boolean
   isSoutienMotsMeles: boolean
@@ -277,6 +280,7 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
           setVerbGroup={p.setVerbGroup}
           safeBlockIndex={p.safeBlockIndex}
           updatePage={p.updatePage}
+          applyQuestionIncrease={p.applyQuestionIncrease}
           typeChoices={p.typeChoices}
           activeAsPage={p.activeAsPage}
           isReperage={p.isReperage}
@@ -332,6 +336,8 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
           bankOverflow={p.bankOverflow}
           bankQuestionCap={p.bankQuestionCap}
           questionsOverflow={p.questionsOverflow}
+          changeQuestionCount={p.changeQuestionCount}
+          questionCountAtLimit={p.questionCountAtLimit}
           maxQuestions={p.maxQuestions}
           isPhraseChart={p.isPhraseChart}
           isVocabLearn={p.isVocabLearn}

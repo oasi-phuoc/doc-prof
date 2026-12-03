@@ -2,6 +2,7 @@ import { useEffect, useState, type RefObject } from 'react'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import type { ExerciseBlock, PreviewMode, WorksheetPage } from '@/math/types'
 import type { A5WorksheetPair } from './sheet-format'
+import { worksheetPanelOverflows } from './worksheet-overflow'
 
 type OverflowDeps = {
   previewFrameRef: RefObject<HTMLDivElement | null>
@@ -41,32 +42,9 @@ export function useQuestionsOverflow({
     if (!frame) return
     const stage = frame.closest('.sheet-stage') ?? frame
 
-    const measurePanel = (root: HTMLElement) => {
-      const body = root.querySelector<HTMLElement>('.sheet-body')
-      const grids = root.querySelectorAll<HTMLElement>('.exercise-grid')
-      const footer = root.querySelector<HTMLElement>('.doc-footer')
-      if (!body || root.clientHeight === 0) return false
-
-      // Hauteur naturelle du contenu (sans compression) vs place disponible sous l'en-tête.
-      const bodyLimit = body.clientHeight
-      const sheetOverflow = root.scrollHeight > root.clientHeight + 2
-      const bodyOverflow = body.scrollHeight > body.clientHeight + 2
-      const gridOverflow = Array.from(grids).some((grid) => Math.max(grid.scrollHeight, grid.offsetHeight) > bodyLimit + 2)
-
-      // Pied chevauché / poussé hors feuille si le corps déborde.
-      let footerClash = false
-      if (footer) {
-        const sheetBox = root.getBoundingClientRect()
-        const footerBox = footer.getBoundingClientRect()
-        footerClash = footerBox.bottom > sheetBox.bottom + 1
-      }
-
-      return sheetOverflow || bodyOverflow || gridOverflow || footerClash
-    }
-
     const measure = () => {
       const panels = stage.querySelectorAll<HTMLElement>('.a5-half, .worksheet-sheet:not(.is-a5-double)')
-      setQuestionsOverflow(Array.from(panels).some(measurePanel))
+      setQuestionsOverflow(Array.from(panels).some(worksheetPanelOverflows))
     }
 
     measure()

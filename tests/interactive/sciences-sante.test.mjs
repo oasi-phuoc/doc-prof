@@ -145,6 +145,10 @@ test('Sciences et santé propose les quatre compétences à la fin de chaque th�
 test('les théories de Santé suivent le gabarit FALC illustré des maths', async () => {
   for (const { id: topic } of catalog.SANTE_TOPICS) {
     const theories = catalog.SANTE_EXERCISE_TYPES.filter(type => type.topic === topic && catalog.isSanteTheoryType(type.id))
+    if (['sante-corps', 'sante-visage', 'sante-organes'].includes(topic)) {
+      assert.equal(theories.length, 0, topic)
+      continue
+    }
     assert(theories.length > 0, topic)
     for (const type of theories) {
       const sheets = buildWorksheets([{ ...defaultPage('santé'), ...applyType(type) }], 42, 1)
@@ -353,6 +357,17 @@ test('les activités d’anatomie conservent toutes leurs questions sur leurs fe
   }
 })
 
+test('les douze questions courtes tiennent ensemble sur la deuxième feuille A4', () => {
+  const base = { ...defaultPage('santé'), topic: 'sante-corps', columns: 1, count: 12 }
+  for (const kind of ['articles', 'singulier', 'pluriel']) {
+    const last = { ...base, exerciseType: `sante-corps-${kind}-a1`, questionGapPx: 25 }
+    const pages = buildWorksheets([{ ...base, exerciseType: 'sante-corps-theorie-a1' }, last], 42)
+    assert.deepEqual(pages.map(({ configIndex }) => configIndex), [0, 1], kind)
+    const items = pages[1].items
+    assert.equal(kind === 'articles' ? items.length : items[0].santePractice.rows.length, 12, kind)
+  }
+})
+
 test('les CE illustrées conservent les questions et les sauts manuels', async () => {
   const { ceArtFor } = await server.ssrLoadModule('/src/tcf/ce-art.ts')
   const formats = new Set()
@@ -364,8 +379,11 @@ test('les CE illustrées conservent les questions et les sauts manuels', async (
   }
   assert.deepEqual([...formats].sort(), ['affiche', 'email', 'whatsapp'])
   const config = { ...defaultPage('santé'), topic: 'sante-corps', exerciseType: 'sante-corps-ce-a1',
-    count: 8, tcfCeFormat: 'image', tcfPageBreakAfter: [true, false, true] }
-  const pages = buildWorksheets([config], 42)
+    count: 8, tcfCeFormat: 'image' }
+  const regular = buildWorksheets([config], 42)
+  assert.equal(regular.length, 1)
+  assert.equal(regular[0].items.length, 9)
+  const pages = buildWorksheets([{ ...config, tcfPageBreakAfter: [true, false, true] }], 42)
   assert.equal(pages[0].cePosterSheet, true)
   assert.equal(pages[0].items.length, 1)
   assert.equal(pages[1].items.length, 2)
@@ -386,7 +404,7 @@ test('la production écrite charge le support choisi', async () => {
   }
 })
 
-test('chaque thème de Santé a dix productions orales dans le format TCF', async () => {
+test('chaque thème de Santé a dix productions orales, en quatre images A1 ou une image A2', async () => {
   for (const { id: topic } of catalog.SANTE_TOPICS) {
     const exerciseType = oral.santeOralType(topic)
     const menu = catalog.SANTE_EXERCISE_TYPES.filter(type => type.topic === topic && catalog.santeActivityCompetence(type.id) === 'PO')
@@ -397,7 +415,9 @@ test('chaque thème de Santé a dix productions orales dans le format TCF', asyn
     assert.equal(new Set(bank.map(exercise => exercise.support.images.join('|'))).size, 10)
     for (const exercise of bank) {
       assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
-      assert.equal(new Set(exercise.support.images).size, exercise.niveau === 'A0-A1' ? 4 : 1)
+      const expected = exercise.niveau === 'A0-A1' ? 4 : 1
+      assert.equal(exercise.support.images.length, expected)
+      assert.equal(new Set(exercise.support.images).size, expected)
       for (const image of exercise.support.images) await access(join('public', image))
       const sheet = buildPage({ ...defaultPage('santé'), topic, exerciseType, santeBodyTextId: exercise.id }, 42)
       assert.equal(sheet.items[0].tcf.exercise.id, exercise.id)

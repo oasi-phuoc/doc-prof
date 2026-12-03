@@ -119,6 +119,7 @@ export function isSanteExerciseType(typeId: string): boolean {
 
 const menuActivities = SANTE_TOPICS.flatMap(({ id: topic }) => {
   const entries = [...santeActivityByType].filter(([id, activity]) => `sante-${activity.topic}` === topic &&
+    !santeIllustratedActivities.some(theory => theory.id === activity.id) &&
     (!id.includes('-po-') || id === santeOralType(topic)) &&
     (!id.includes('-ce-') || !santeReadingType(topic) || id === santeReadingType(topic)) &&
     (!id.includes('-pe-') || !santeWritingType(topic) || id === santeWritingType(topic)) &&

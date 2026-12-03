@@ -11,13 +11,14 @@ import { blockPointsTotal, formatPointsLabel } from '@/tpm/test'
 import { SelectBox } from './SelectBox'
 import { LogistiqueStoryFields } from './LogistiqueStoryFields'
 
-export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, defaultPoints, updatePage }: {
+export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, defaultPoints, updatePage, applyQuestionIncrease }: {
   type: LogistiqueType
   activeBlock: ExerciseBlock
   themes: readonly Pick<Topic, 'id' | 'label'>[]
   items: readonly MathItem[]
   defaultPoints: number
   updatePage: (patch: Partial<ExerciseBlock>) => void
+  applyQuestionIncrease: (patch: Partial<ExerciseBlock>) => boolean
 }) {
   const [theme, setTheme] = useState(type.topic)
   const [notice, setNotice] = useState('')
@@ -69,7 +70,7 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
     { key: 'reviewMinutes', label: 'Marge de relecture en minutes', estimate: duration.review },
   ] as const
 
-  function update(codes: string[], allocation?: Record<string, number>) {
+  function update(codes: string[], allocation?: Record<string, number>, increasing = false) {
     const requested = story ? Object.fromEntries(codes.map((code) => [code, 1])) : allocation
     if (story && !logistiqueStorySelectionCompatible(codes, requested, story)) {
       setNotice('Choisissez au moins un module de la trame et une question pour chacun des modules retenus.')
@@ -82,11 +83,14 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
     if (activeBlock.libreItems?.length &&
         !window.confirm('Modifier la sélection remplacera le contenu libre de cette activité. Continuer ?')) return
     setNotice('')
-    updatePage({
+    const change = {
       logistiqueSelection: { modules: codes, quantities: requested },
       libreItems: undefined,
       tcfPageBreakAfter: undefined,
-    })
+    }
+    if (increasing) {
+      if (!applyQuestionIncrease(change)) setNotice('La question supplémentaire ne tient pas sur cette feuille.')
+    } else updatePage(change)
   }
 
   function select(codes: string[]) {
@@ -211,7 +215,7 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
                       disabled={!available} aria-label={`Nombre de questions du module ${code}`}
                       value={quantities[code]} onChange={(event) => {
                         const quantity = Math.min(available, Math.max(1, Math.floor(Number(event.target.value) || 1)))
-                        if (quantity !== quantities[code]) update(selection, { ...quantities, [code]: quantity })
+                        if (quantity !== quantities[code]) update(selection, { ...quantities, [code]: quantity }, quantity > quantities[code]!)
                       }} />}
                     <button type="button" className="button small secondary"
                       aria-label={`Retirer le module ${code}`} onClick={() => toggle(code)}>×</button>

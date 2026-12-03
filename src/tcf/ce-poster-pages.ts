@@ -20,7 +20,7 @@ export function paginateCePosters(sheet: WorksheetPage): WorksheetPage[] | null 
     const offset = block.itemOffset ?? 0
     const breaks = Array.from(
       { length: Math.max(offset + fullItems.length, block.tcfPageBreakAfter?.length ?? 0) },
-      (_, i) => block.tcfPageBreakAfter?.[i] ?? (i === 0 && artwork != null && fullItems.length > 1),
+      (_, i) => block.tcfPageBreakAfter?.[i] ?? (sheet.domain !== 'santé' && i === 0 && artwork != null && fullItems.length > 1),
     )
     let start = 0
     for (let end = 0; end < fullItems.length; end++) {

@@ -4,9 +4,6 @@
  */
 import { waitForWorksheetDiagrams } from '@/components/math/diagram-print'
 
-let frame: HTMLIFrameElement | null = null
-let stylesReady: Promise<void> | null = null
-
 function printOverridesCss(): string {
   const parts: string[] = []
   const visit = (rules: CSSRuleList) => {
@@ -67,15 +64,10 @@ async function waitAssets(doc: Document, root: ParentNode) {
   )
   const images = [...root.querySelectorAll('img')]
   await Promise.all(
-    images.map(
-      (img) =>
-        img.complete
-          ? Promise.resolve()
-          : new Promise<void>((resolve) => {
-              img.addEventListener('load', () => resolve(), { once: true })
-              img.addEventListener('error', () => resolve(), { once: true })
-            }),
-    ),
+    images.map(async (img) => {
+      img.loading = 'eager'
+      if (img.getAttribute('src')) await img.decode()
+    }),
   )
   if (doc.fonts?.ready) await doc.fonts.ready
   await new Promise<void>((resolve) => {
@@ -85,48 +77,57 @@ async function waitAssets(doc: Document, root: ParentNode) {
   })
 }
 
-function ensureFrame(): Promise<Document> {
-  if (frame?.contentDocument && stylesReady) {
-    return stylesReady.then(() => {
-      const doc = frame?.contentDocument
-      if (!doc) throw new Error('La fiche n’a pas pu être préparée.')
-      return doc
-    })
-  }
+function openFrame() {
   const iframe = document.createElement('iframe')
   iframe.setAttribute('aria-hidden', 'true')
+  iframe.tabIndex = -1
   iframe.style.cssText =
-    'position:fixed;left:0;top:0;width:210mm;height:297mm;border:0;z-index:70;background:#fff;pointer-events:none'
+    'position:fixed;left:-2000px;top:0;width:297mm;height:297mm;border:0;pointer-events:none'
   document.body.appendChild(iframe)
-  frame = iframe
   const doc = iframe.contentDocument
-  if (!doc) throw new Error('La fiche n’a pas pu être préparée.')
+  if (!doc) {
+    iframe.remove()
+    throw new Error('La fiche n’a pas pu être préparée.')
+  }
   doc.open()
-  doc.write(
-    `<!DOCTYPE html><html><head><meta charset="utf-8"><base href="${location.origin}/"></head><body></body></html>`,
-  )
+  doc.write('<!doctype html><html><head><meta charset="utf-8"></head><body></body></html>')
   doc.close()
+  const base = doc.createElement('base')
+  base.href = document.baseURI
+  doc.head.appendChild(base)
+  doc.documentElement.className = document.documentElement.className
+  doc.documentElement.lang = document.documentElement.lang
+  doc.documentElement.style.cssText = document.documentElement.style.cssText
   copyDocumentStyles(doc)
-  stylesReady = waitAssets(doc, doc)
-  return stylesReady.then(() => doc)
+  return { iframe, doc, ready: waitAssets(doc, doc) }
 }
 
-export function closePrintFrame() {
-  frame?.remove()
-  frame = null
-  stylesReady = null
+export function createWorksheetRasterizer() {
+  let frame: ReturnType<typeof openFrame> | undefined
+  return {
+    async capture(sheet: HTMLElement, validate?: (stage: HTMLElement) => void) {
+      await waitForWorksheetDiagrams(sheet)
+      frame ??= openFrame()
+      const { doc, ready } = frame
+      await ready
+      const stage = doc.createElement('div')
+      stage.className = 'sheet-stage print-only-sheets'
+      stage.style.cssText = sheet.closest<HTMLElement>('.print-only-sheets')?.style.cssText ?? ''
+      const node = doc.importNode(sheet, true)
+      stage.appendChild(node)
+      doc.body.replaceChildren(stage)
+      await waitAssets(doc, node)
+      validate?.(stage)
+      const { domToCanvas } = await import('modern-screenshot')
+      return domToCanvas(node, { scale: 2, backgroundColor: '#ffffff' })
+    },
+    close() {
+      frame?.iframe.remove()
+      frame = undefined
+    },
+  }
 }
 
-export async function rasterWorksheet(sheet: HTMLElement): Promise<HTMLCanvasElement> {
-  await waitForWorksheetDiagrams(sheet)
-  const doc = await ensureFrame()
-  doc.body.innerHTML = `<div class="sheet-stage print-only-sheets">${sheet.outerHTML}</div>`
-  const node = doc.querySelector('.worksheet-sheet')
-  if (!(node instanceof HTMLElement)) throw new Error('La fiche n’a pas pu être préparée.')
-  await waitAssets(doc, node)
-  const { domToCanvas } = await import('modern-screenshot')
-  return domToCanvas(node, {
-    scale: 2,
-    backgroundColor: '#ffffff',
-  })
-}
+const bookRasterizer = createWorksheetRasterizer()
+export const rasterWorksheet = bookRasterizer.capture
+export const closePrintFrame = bookRasterizer.close

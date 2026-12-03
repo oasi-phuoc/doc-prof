@@ -1,4 +1,4 @@
-import { generatorButton, seedAdditionSheet } from '../generator-controls.mjs'
+import { generatorButton, seedAdditionSheet, observeWorksheetPdfDownload } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { mkdtemp, rm } from 'node:fs/promises'
@@ -251,9 +251,7 @@ async function checkAddition(page) {
   assert.equal(await operand.getAttribute('aria-invalid'), 'true')
   assert.equal(number(await correction.textContent()), 29 + right)
 
-  await page.evaluate(() => {
-    window.print = () => { document.documentElement.dataset.printCalled = 'true' }
-  })
+  await observeWorksheetPdfDownload(page)
   const print = button(page, 'Imprimer la fiche et le corrigé')
   let confirmation = ''
   page.once('dialog', async (dialog) => {

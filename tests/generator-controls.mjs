@@ -7,6 +7,24 @@ export function generatorButton(scope, name) {
   return button.or(field.and(scope.locator('button.select-control')))
 }
 
+export function observeWorksheetPdfDownload(page) {
+  return page.evaluate(() => {
+    const click = HTMLAnchorElement.prototype.click
+    window.__worksheetPdfExports = 0
+    HTMLAnchorElement.prototype.click = function () {
+      if (this.download.endsWith('.pdf') && this.href.startsWith('blob:')) {
+        const sheet = document.querySelector('.print-only-sheets')
+        if (!this.download.endsWith('_CORRIGE.pdf')) window.__worksheetPdfExports++
+        document.documentElement.dataset.printCalled = 'true'
+        document.documentElement.dataset.printedSheets = String(sheet.querySelectorAll('.worksheet-sheet').length)
+        document.documentElement.dataset.printedText = sheet.textContent
+        return
+      }
+      return click.call(this)
+    }
+  })
+}
+
 export function seedAdditionSheet(page) {
   return page.addInitScript(() => {
     if (location.pathname !== '/generateur') return

@@ -383,7 +383,7 @@ function PrintCorrectionsSection({
             <span className="settings-format-radio" aria-hidden="true" />
             <span className="settings-format-copy">
               <strong>{include ? 'Avec correction' : 'Sans correction'}</strong>
-              <span>{include ? 'Fiche élève et corrigé' : 'Fiche élève seulement'}</span>
+              <span>{include ? 'Deux PDF séparés, fiche élève et corrigé' : 'Un PDF pour la fiche élève'}</span>
             </span>
           </button>
         ))}

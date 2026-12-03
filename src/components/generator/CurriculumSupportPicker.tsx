@@ -34,6 +34,7 @@ type Support = {
 function supportsFor(domain: Domain, competence: TcfCompetence, currentType: string, topic: string): Support[] {
   const skill = competence.toLowerCase()
   if (domain === 'santé') {
+    if (`sante-${santeActivityByType.get(currentType)?.topic}` !== topic) return []
     const bank = santeOralBank(currentType) ??
       (currentType !== BODY_GAME_TYPE ? santeReadingBank(currentType) : undefined) ??
       (currentType !== BODY_WRITING_TYPE ? santeWritingBank(currentType) : undefined)
@@ -90,7 +91,7 @@ export function CurriculumSupportPicker({ domain, block, onChange }: {
       ? /-(ce|co|pe|po)$/.exec(exerciseType)?.[1]?.toUpperCase() as TcfCompetence | undefined : undefined
   const options = useMemo(() => competence ? supportsFor(domain, competence, exerciseType, block.topic) : [],
     [domain, competence, exerciseType, block.topic])
-  if (!competence || options.length < 2) return null
+  if (!competence || options.length < (domain === 'santé' ? 1 : 2)) return null
   const current = options.filter(({ typeId }) => typeId === exerciseType)
   const selected = current.find(({ audioId, bodyTrack, bodyTextId }) => bodyTrack
     ? bodyTrack.id === (block.santeListeningTrack ?? 'echauffement')

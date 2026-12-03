@@ -76,7 +76,6 @@ try {
     const page = await context.newPage()
     await page.addInitScript((pages) => {
       localStorage.setItem('clairfle-fiche-sync', 'qr-serie-impression-test')
-      window.print = () => { window.printedWorksheet = document.querySelector('.print-only-sheets').cloneNode(true) }
       history.replaceState({ ...history.state, clairfleFiche: {
         id: 'serie-qr', name: 'Série complète avec audios', recipe: {
           version: 1, seed: 42, institutional: {}, evalMode: false, pointsPerQuestion: 1, libreMode: false,
@@ -85,9 +84,7 @@ try {
       } }, '')
     }, pages)
     await page.goto('/generateur')
-    await page.getByRole('button', { name: 'Imprimer la fiche et le corrigé', exact: true }).click()
-    await page.waitForFunction(() => Boolean(window.printedWorksheet))
-    await page.evaluate(() => document.querySelector('.print-only-sheets').replaceWith(window.printedWorksheet))
+    await page.locator('.print-only-sheets .print-audio-qr').first().waitFor({ state: 'attached' })
     await page.emulateMedia({ media: 'print' })
     const result = await page.locator('.print-only-sheets').evaluate(async (sheet) => {
       await document.fonts.ready

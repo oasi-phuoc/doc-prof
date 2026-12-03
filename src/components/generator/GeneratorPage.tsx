@@ -5,8 +5,6 @@ import { completeLogistiquePrompt } from '@/logistique/libre'
 import { AudioProgressDialog } from '@/components/AudioProgressDialog'
 import { openInteractive } from '@/interactive/navigation'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
-import { waitForGrammarPrintImages } from '@/components/grammar/print-media'
-import { waitForWorksheetDiagrams } from '@/components/math/diagram-print'
 import { WorksheetImageProvider } from '@/components/WorksheetImage'
 import {
   useEffect,
@@ -16,6 +14,7 @@ import {
   useState,
   type CSSProperties,
 } from 'react'
+import { flushSync } from 'react-dom'
 import {
   accountCanAccessDomain,
   domainsForAccount,
@@ -59,6 +58,7 @@ import {
 } from '@/components/generator/generator-derived'
 import { deriveBlockContext } from '@/components/generator/generator-block-context'
 import { useQuestionsOverflow } from '@/components/generator/useQuestionsOverflow'
+import { usesWorksheetPageLimit, worksheetExceedsPageLimit } from '@/components/generator/worksheet-overflow'
 import { useGeneratorAudio } from '@/components/generator/useGeneratorAudio'
 import { useGenerateActions } from '@/components/generator/useGenerateActions'
 import { useCoordEditing } from '@/components/generator/useCoordEditing'
@@ -426,6 +426,11 @@ export function GeneratorPage({
     evalMode,
     institutional,
   })
+  const [countLimit, setCountLimit] = useState('')
+  const countLimitKey = JSON.stringify([
+    pageIndex, safeBlockIndex, activeBlock.exerciseType, activeBlock.count,
+    activeBlock.questionGapPx, activeBlock.columns, sheetFormat, fontSize, hideChrome,
+  ])
 
   const ctx = deriveBlockContext(
     activePage,
@@ -476,6 +481,30 @@ export function GeneratorPage({
     isJeuxDomain: ctx.isJeuxDomain,
     isTcf: ctx.isTcf,
   })
+
+  function applyQuestionIncrease(change: Partial<ExerciseBlock>): boolean {
+    if (!usesWorksheetPageLimit(activePage.domain)) {
+      updatePage(change)
+      return true
+    }
+    const before = previewFrameRef.current?.closest('.sheet-stage')?.querySelectorAll('.a4-frame').length ?? 0
+    flushSync(() => updatePage(change))
+    const stage = previewFrameRef.current?.closest('.sheet-stage')
+    const allowsContinuation = activeBlock.continueOnNextPage || activeBlock.tcfPageBreakAfter?.some(Boolean) ||
+      activeBlock.tcfQuestionPageBreakBefore?.length || activeBlock.grammarPageBreakAfterQuestionIds?.length
+    const addsPage = stage && before > 0 && stage.querySelectorAll('.a4-frame').length > before
+    if (stage && (worksheetExceedsPageLimit(stage) || addsPage && !allowsContinuation)) {
+      flushSync(() => setPages(pages))
+      return false
+    }
+    return true
+  }
+
+  function changeQuestionCount(count: number) {
+    setCountLimit('')
+    if (count <= activeBlock.count) updatePage({ count })
+    else if (!applyQuestionIncrease({ count })) setCountLimit(countLimitKey)
+  }
 
   const activeAsPage = pageAsConfig(activePage, activeBlock)
   const assessmentExercise = libreMode && frenchAssessment ? resolveTcfExercise(activeAsPage,
@@ -715,7 +744,7 @@ export function GeneratorPage({
     }
   })()
 
-  async function printAll(includesCorrections: boolean, capture: (studentOnly: boolean) => () => void) {
+  function preparePrint(includesCorrections: boolean): boolean | null {
     if (incompletePrint) {
       window.alert(incompletePrint.message)
       const firstSheet = worksheets.findIndex((sheet, index) => (sheet.configIndex ?? index) === incompletePrint.configIndex)
@@ -728,22 +757,10 @@ export function GeneratorPage({
         setFooterPanelOpen(false)
         requestAnimationFrame(() => document.getElementById('activity-editor')?.focus())
       }
-      return
+      return null
     }
-    const studentOnly = correctionsToReview && includesCorrections
-    if (!confirmAppliedOutput('imprimer', includesCorrections)) return
-    const release = capture(studentOnly)
-    try {
-      const printRoot = document.querySelector<HTMLElement>('.print-only-sheets')
-      if (printRoot) {
-        await Promise.all([document.fonts.ready, waitForGrammarPrintImages(printRoot), waitForWorksheetDiagrams(printRoot)])
-        if (printRoot.isConnected) window.print()
-      }
-    } catch (error) {
-      window.alert(error instanceof Error ? error.message : 'Les images de la fiche ne sont pas prêtes pour l’impression.')
-    } finally {
-      release()
-    }
+    if (!confirmAppliedOutput('imprimer', includesCorrections)) return null
+    return includesCorrections && !correctionsToReview
   }
 
   function playWithClass() {
@@ -919,6 +936,9 @@ export function GeneratorPage({
     soutienCompletes: ctx.soutienBank?.completes ?? [],
     soutienBankWords: ctx.soutienBank?.words ?? [],
     questionsOverflow,
+    changeQuestionCount,
+    applyQuestionIncrease,
+    questionCountAtLimit: countLimit === countLimitKey,
     axesGrid,
     updateAxesGrid,
     coordTool,
@@ -987,7 +1007,9 @@ export function GeneratorPage({
     drawTcfTest: frenchAssessment?.custom ? undefined : drawTcfTest,
     drawReadingSeries: () => { if (!drawReadingSeries()) generate() },
     generate,
-    printAll,
+    preparePrint,
+    printName: ficheRef?.name ?? openedFiche?.name,
+    pageOverflow: usesWorksheetPageLimit(activePage.domain) && questionsOverflow,
     printCorrections,
     onSaveFiche: () => {
       if (confirmAppliedOutput('enregistrer')) setSaveOpen(true)

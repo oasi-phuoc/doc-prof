@@ -169,11 +169,12 @@ Objectif proposé pour un premier ensemble complet après inventaire. **Dix ense
 
 ## Suivi de la mise en œuvre du 3 décembre 2026
 
-- Les 12 thèmes utilisent le gabarit illustré des théories de maths. Chaque fiche associe un exemple, une illustration, des étapes courtes et des mots expliqués. Les trois thèmes d’anatomie conservent leur activité de vocabulaire illustré. Le thème « Blessures et douleurs » s’ouvre sur la théorie.
-- La liste des activités se termine par Compréhension orale, Compréhension écrite, Production écrite et Production orale. Les quatre boutons sous la liste donnent accès aux mêmes activités. Dans « Blessures et douleurs », les exercices ciblés sur la préposition et la compréhension conservent leurs propres options de réponse.
+- Les fiches de théorie utilisent le gabarit illustré des maths. Elles associent un exemple, une illustration, des étapes courtes et des mots expliqués. Les thèmes Parties du corps, Parties du visage et Organes et tissus utilisent le vocabulaire illustré et les exercices pratiques. Le thème « Blessures et douleurs » s’ouvre sur la théorie.
+- La liste des activités se termine par Compréhension orale, Compréhension écrite, Production écrite et Production orale. Le choix du support figure sous la liste. Il présente les pistes, textes ou sujets du thème en cours. Dans « Blessures et douleurs », les exercices ciblés sur la préposition et la compréhension conservent leurs propres options de réponse.
 - Chaque thème propose 25 textes de compréhension écrite. Les images reproduisent le texte du support au format courriel, WhatsApp ou affiche. Le script `node scripts/generate-ce-messages.mjs --sante` actualise les images après une modification. Le paramètre `--verify` contrôle les fichiers existants.
 - Chaque thème propose 25 sujets de production écrite. La banque rassemble des sujets déjà écrits et des situations de rédaction construites à partir de documents du thème. Le mode libre règle le nombre de lignes des sujets avec une réponse rédigée.
-- Chaque thème propose 10 scénarios de production orale. Le gabarit TCF présente les séries en quatre images et les activités de niveau A2 sur une scène unique. Les questions de compréhension gardent leur ordre sur les feuilles A4 successives.
+- Chaque thème propose 10 scénarios de production orale. Le gabarit TCF présente une scène de quatre images en A1 et une seule image en A2.
+- Les questions restent ensemble sur la feuille par défaut. Les sauts manuels répartissent les questions de compréhension si nécessaire. La place disponible dépend de la hauteur réelle de l’en-tête, du pied de page et du contenu. Le bouton Imprimer prépare un PDF élève et un PDF suffixé `_CORRIGE.pdf` lorsque le corrigé est disponible et sélectionné.
 
 ## Critères de réception
 

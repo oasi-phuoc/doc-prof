@@ -1,4 +1,4 @@
-import { generatorButton } from '../generator-controls.mjs'
+import { generatorButton, observeWorksheetPdfDownload } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
@@ -143,11 +143,7 @@ async function verifyInvalidMultilineOutput(context) {
   await list.locator(':scope > li > details > summary').click()
   assert.equal(await text.isVisible(), false)
 
-  await page.evaluate(() => {
-    window.print = () => {
-      document.documentElement.dataset.printedText = document.querySelector('.print-only-sheets').textContent
-    }
-  })
+  await observeWorksheetPdfDownload(page)
   const print = generatorButton(page, 'Imprimer la fiche et le corrigé')
   async function confirm(button, accept, action) {
     const asked = page.waitForEvent('dialog')

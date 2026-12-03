@@ -1,3 +1,4 @@
+import { observeWorksheetPdfDownload } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {mkdirSync,writeFileSync} from 'node:fs'
@@ -114,11 +115,11 @@ try {
   await page.locator('.a4-frame .grammar-media-error').waitFor()
   assert.equal(await page.locator('.a4-frame .grammar-support-image img').count(),0,'A missing or changed file must never silently replace the saved image.')
   assert((await page.locator('.a4-frame .grammar-media-error').innerText()).includes(failure==='changed'?'ne correspond plus':'indisponible'))
-  await page.evaluate(()=>{window.__grammarPrintCalls=0;window.print=()=>window.__grammarPrintCalls++})
+  await observeWorksheetPdfDownload(page)
   const notice=page.waitForEvent('dialog').then(async d=>{const message=d.message();await d.accept();return message})
   await page.getByRole('button',{name:'Imprimer la fiche et le corrigé',exact:true}).click()
   assert((await notice).includes(failure==='changed'?'ne correspond plus':'indisponible'))
-  assert.equal(await page.evaluate(()=>window.__grammarPrintCalls),0)
+  assert.equal(await page.evaluate(()=>window.__worksheetPdfExports),0)
   results.push({imageFailure:failure,status:'diagnostic shown; no replacement image'})
   await page.context().close()
  }
@@ -128,11 +129,11 @@ try {
  await pending.route('**'+src,async route=>{await gate;await route.continue()})
  await openRecipe(pending,recipe)
  await pending.locator('.a4-frame .grammar-media-status').waitFor()
- await pending.evaluate(()=>{window.__grammarPrintCalls=0;window.print=()=>window.__grammarPrintCalls++})
+ await observeWorksheetPdfDownload(pending)
  await pending.getByRole('button',{name:'Imprimer la fiche et le corrigé',exact:true}).click()
- assert.equal(await pending.evaluate(()=>window.__grammarPrintCalls),0)
+ assert.equal(await pending.evaluate(()=>window.__worksheetPdfExports),0)
  release()
- await pending.waitForFunction(()=>window.__grammarPrintCalls===1)
+ await pending.waitForFunction(()=>window.__worksheetPdfExports===1)
  assert.equal(await pending.locator('.grammar-media-status').count(),0)
  results.push({printReadiness:'waits for verified and decoded image bytes; changed/missing images block the print button'})
  await pending.context().close()

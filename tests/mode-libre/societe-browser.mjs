@@ -1,4 +1,4 @@
-import { generatorButton } from '../generator-controls.mjs'
+import { generatorButton, observeWorksheetPdfDownload } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 
@@ -51,12 +51,7 @@ try {
     assert.match(await print.textContent(), /Consigne Société personnalisée/)
     if (expected.endsWith('-ce')) {
       await panel.getByText('Exercice valide.', { exact: true }).waitFor()
-      await page.evaluate(() => {
-        window.print = () => {
-          const sheets = document.querySelectorAll('.print-only-sheets .worksheet-sheet')
-          document.documentElement.dataset.printedSheets = String(sheets.length)
-        }
-      })
+      await observeWorksheetPdfDownload(page)
       await button(page, 'Imprimer la fiche et le corrigé').click()
       await page.locator('html[data-printed-sheets="2"]').waitFor({ state: 'attached' })
     }

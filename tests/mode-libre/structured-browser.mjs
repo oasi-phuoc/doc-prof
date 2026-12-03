@@ -1,3 +1,4 @@
+import { observeWorksheetPdfDownload } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
@@ -124,11 +125,7 @@ async function qcmPilot(page) {
   await button(question, 'Supprimer le choix D').click()
   assert.equal(await question.locator('input[type=radio]:checked').count(), 0)
   assert(await button(question, 'Confirmer le corrigé').isDisabled())
-  await page.evaluate(() => {
-    window.print = () => {
-      document.documentElement.dataset.printedSheets = String(document.querySelectorAll('.print-only-sheets .worksheet-sheet').length)
-    }
-  })
+  await observeWorksheetPdfDownload(page)
   const print = button(page, 'Imprimer la fiche et le corrigé')
   page.once('dialog', async (dialog) => {
     assert.match(dialog.message(), /fiche élève seule/)
@@ -641,9 +638,7 @@ async function alphaEditableQuestions(context) {
   assert.notEqual(await other.inputValue(), before)
   assert.equal(await other.getAttribute('aria-invalid'), 'false')
   assert.deepEqual(await sorted.allTextContents(), ['a', 'b', 'z'])
-  await order.page.evaluate(() => {
-    window.print = () => { document.documentElement.dataset.printCalled = 'true' }
-  })
+  await observeWorksheetPdfDownload(order.page)
   await button(order.page, 'Imprimer la fiche et le corrigé').click()
   await order.page.locator('html[data-print-called=true]').waitFor({ state: 'attached' })
   await button(order.page, 'Annuler').click()

@@ -1,3 +1,4 @@
+import { observeWorksheetPdfDownload } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import AxeBuilder from '@axe-core/playwright'
@@ -68,11 +69,7 @@ async function verifyPendingCorrection(page) {
   assert.equal(pending.length, 1, 'Le PDF natif exclut le corrigé en attente de vérification.')
   assert.match(pending[0], /Écoutez la question 2/)
 
-  await page.evaluate(() => {
-    window.print = () => {
-      document.documentElement.dataset.printedSheets = String(document.querySelectorAll('.print-only-sheets .worksheet-sheet').length)
-    }
-  })
+  await observeWorksheetPdfDownload(page)
   const print = button(page, 'Imprimer la fiche et le corrigé')
   for (const accept of [false, true]) {
     const pendingDialog = page.waitForEvent('dialog')

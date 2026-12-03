@@ -138,6 +138,8 @@ export type QuestionsColumnsFieldsProps = {
   bankOverflow: boolean
   bankQuestionCap: number | undefined
   questionsOverflow: boolean
+  changeQuestionCount: (count: number) => void
+  questionCountAtLimit: boolean
   maxQuestions: number
   isPhraseChart: boolean
   isVocabLearn: boolean
@@ -186,6 +188,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     bankOverflow,
     bankQuestionCap,
     questionsOverflow,
+    changeQuestionCount,
+    questionCountAtLimit,
     maxQuestions,
     isPhraseChart,
     isVocabLearn,
@@ -407,13 +411,17 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                       questionMin,
                       Math.min(maxQuestions, Math.trunc(Number(event.target.value)) || questionMin),
                     )
-                    updatePage({ count: next })
+                    changeQuestionCount(next)
                   }}
                 />
                 {bankOverflow ? (
                   <p className="questions-overflow-hint" role="status">
                     La banque ne contient que {bankQuestionCap} question
                     {(bankQuestionCap ?? 0) > 1 ? 's' : ''} {activeBlock.grammarLevel?'avec ces paramètres. Modifiez les filtres ou le nombre demandé.':'pour cet enregistrement. Réduisez le nombre ou générez une nouvelle fiche.'}
+                  </p>
+                ) : questionCountAtLimit ? (
+                  <p className="questions-overflow-hint" role="status">
+                    La question supplémentaire ne tient pas sur cette feuille.
                   </p>
                 ) : questionsOverflow && !activeBlock.continueOnNextPage ? (
                   <p className="questions-overflow-hint" role="status">
