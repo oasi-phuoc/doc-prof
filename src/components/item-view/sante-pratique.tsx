@@ -1,4 +1,5 @@
 import { WorksheetImage } from '@/components/WorksheetImage'
+import { renderSheetCopy } from '@/components/sheet-copy'
 import type { PreviewMode } from '@/math/types'
 import type { SanteChoice, SanteGap, SantePracticeItem } from '@/sante/pratique-types'
 import { SANTE_PAIN_ARTICLES } from '@/sante/pratique-catalogue'
@@ -28,8 +29,12 @@ function Answer({ text, show, inline = false }: { text: string; show: boolean; i
 }
 
 function Gaps({ parts, show, inlineChoices = true }: { parts: readonly SanteGap[]; show: boolean; inlineChoices?: boolean }) {
-  return <>{parts.map(({ text, blank, choices }, index) =>
-    <span key={index}>{text}{choices && inlineChoices ? <Choices show={show} choices={choices} /> : blank ? <Answer text={blank} show={show} inline /> : null}</span>)}</>
+  return <>{parts.map(({ text, blank, choices, clue }, index) =>
+    <span key={index}>{text}{choices && inlineChoices ? <Choices show={show} choices={choices} /> : blank ? (
+      clue && !show ? <span className="sante-gap-clue"><span><Answer text={blank} show={show} inline />
+        {clue.letters && <small>{clue.letters}</small>}</span>{clue.image && <WorksheetImage {...clue.image} />}</span>
+        : <Answer text={blank} show={show} inline />
+    ) : null}</span>)}</>
 }
 
 function WordBank({ words, emphasized = false }: { words: readonly string[]; emphasized?: boolean }) {
@@ -166,7 +171,7 @@ export function SantePracticeView({ task, mode, number }: {
       return <div className={`sante-line${task.image ? ' sante-line-image' : ''}`}>
         {task.image && <WorksheetImage {...task.image} />}
         <div>
-          {task.prompt && <p>{task.prompt}</p>}
+          {task.prompt && <p>{renderSheetCopy(task.prompt)}</p>}
           <div className="sante-line-response">
             {task.image && <span className="item-number">{number}.</span>}
             {task.prefix && !show && <span>{task.prefix}</span>}
@@ -183,12 +188,37 @@ export function SantePracticeView({ task, mode, number }: {
             <span key={index}>{text}{blank && <Answer text={blank} show={show} inline />}</span>)}
         </div>
       </div>
+    case 'alternatives':
+      return <p>{task.before}[ {task.options.map((option, index) => <span key={option}>
+        {index > 0 && ' / '}{show && option !== task.answer ? <del>{option}</del> : <strong>{option}</strong>}
+      </span>)} ]{task.after}</p>
     case 'draw':
       return <div className="sante-draw">
         <div className="sante-draw-label"><span className="item-number">{number}.</span> {task.label}</div>
         <div className="sante-draw-box">{show && <WorksheetImage {...task.image} />}</div>
       </div>
-    case 'choice':
+    case 'choice': {
+      const choices = task.display === 'texte' ? task.choices.map(choice => ({ ...choice, image: undefined })) : task.choices
+      if (task.audio && !task.transcript) {
+        return <div>
+          <table className="sante-listening-table sante-pain-listening" aria-label={`Question ${number}`}>
+            <colgroup><col className="sante-pain-listening-track" /><col span={choices.length} /></colgroup>
+            <tbody><tr>
+              <th scope="row">
+                <div className="sante-pain-listening-label">
+                  <strong className="sante-match-number">{number}.</strong>
+                  <AudioQr src={task.audio} label={`Piste ${number} · QR audio`} placeholder="sante-audio-empty" />
+                </div>
+              </th>
+              {choices.map((choice, index) => <td key={choice.value}>
+                <Choice choice={choice} index={index} show={show} stacked />
+              </td>)}
+            </tr></tbody>
+          </table>
+          {show && <audio className="sante-listening-player no-print" controls preload="none" src={task.audio}
+            aria-label={`Écouter la piste ${number}`} />}
+        </div>
+      }
       return <div className="sante-choice-question">
         {task.audio && <div className="sante-listen">
           {(show || task.display == null || task.transcript) &&
@@ -198,8 +228,8 @@ export function SantePracticeView({ task, mode, number }: {
         {(task.passage || (show && task.transcript)) &&
           <p className="sante-passage">{task.passage ?? task.transcript}</p>}
         {task.prompt && <span>{task.prompt} </span>}
-        <Choices choices={task.display === 'texte' ? task.choices.map(choice => ({ ...choice, image: undefined })) : task.choices}
-          show={show} stacked={task.stacked} />
+        <Choices choices={choices} show={show} stacked={task.stacked} />
       </div>
+    }
   }
 }

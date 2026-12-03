@@ -6961,6 +6961,26 @@ textarea.pill-input,
 .math-theory-word-step { color: #174A7E; }
 .math-theory-word-result { color: #155E40; }
 
+.math-theory-words.is-illustrated {
+  border: 0;
+  padding: 0;
+  .math-theory-word-scene { padding-block: 1.8mm; border-top: 1px solid #e2ded9; }
+  dt { display: block; }
+  dt::after { content: none; }
+  dd { display: grid; grid-template-columns: minmax(0, 1fr) 44mm; align-items: start; gap: 3mm; }
+  dd img { display: block; width: 100%; height: 27mm; object-fit: contain; }
+}
+.a5-half .math-theory-words.is-illustrated {
+  dd { grid-template-columns: minmax(0, 1fr) 31mm; }
+  dd img { height: 18mm; }
+}
+
+[data-exercise-type="sante-douleurs-theorie-a1"] .math-theory-lesson {
+  figcaption { text-align: center; }
+  .math-theory-words :is(dt, dd) { display: block; }
+  .math-theory-words dt::after { content: none; }
+}
+
 .grammar-theory-item {
   font-family: var(--lesson-font-family);
 }

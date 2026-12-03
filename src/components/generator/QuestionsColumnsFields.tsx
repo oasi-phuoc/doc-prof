@@ -12,7 +12,8 @@ import { FieldHelp } from './FieldHelp'
 import { supportsActivityQuestionCount } from './activity-settings'
 import { isSocieteType } from '@/societe/types'
 import { isSanteType } from '@/sante/types'
-import { SANTE_BODY_LISTEN_TYPE, santePracticeForType } from '@/sante/catalog'
+import { SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_FORM_TYPE, santePracticeForType } from '@/sante/catalog'
+import { isSanteOrderType } from '@/sante/phrases'
 import { santeReadingBank } from '@/sante/reading'
 import { isAcmType } from '@/acm/types'
 import {
@@ -218,7 +219,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const [formatNotice, setFormatNotice] = useState('')
   const santeReading = Boolean(santeReadingBank(activeBlock.exerciseType))
   if (isAcmType(activeBlock.exerciseType) ||
-    isSanteType(activeBlock.exerciseType) && !santeReading && activeBlock.exerciseType !== SANTE_BODY_LISTEN_TYPE &&
+    isSanteType(activeBlock.exerciseType) && !santeReading && !isSanteOrderType(activeBlock.exerciseType) && activeBlock.exerciseType !== SANTE_BODY_LISTEN_TYPE &&
       !santePracticeForType(activeBlock.exerciseType)) return null
   const grammarAudioOnly = isAudioOnlyGrammarCo(activeBlock.exerciseType,activeBlock.grammarCoLevel,activeBlock.grammarCoAudioId)
   const questionMin = isTransform ? 3 : activeBlock.exerciseType === 'tcm-csc-ex14' ? 2 : 1
@@ -242,6 +243,10 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const hasOuterColumns = sheetItems.length > 1 &&
     (!sheetItems.some(({ layout }) => layout === 'coord') || activeBlock.exerciseType === 'transformations-tracer-axes')
   const hasTcfQuestionColumns = sheetItems.some(({ tcf }) => tcf?.kind === 'qcm' || tcf?.kind === 'lignes')
+  const painFormColumns = activeBlock.exerciseType === SANTE_PAIN_FORM_TYPE
+  const columnOptions = painFormColumns || isGuidedColumnType(activeBlock.exerciseType) || activeBlock.exerciseType === SHAPE_PRACTICE
+    ? [1, 2] : [1, 2, 3]
+  const selectedColumns = painFormColumns ? (activeBlock.columns === 2 ? 2 : 1) : activeBlock.columns
   const logistics = logistiqueType(activeBlock.exerciseType)
   const isLogistiqueTheory = logistics?.kind === 'theorie'
   const theoryView = activeBlock.logistiqueTheoryView ?? 'complet'
@@ -1060,7 +1065,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   {!hasSummary && <small className="muted">Résumé indisponible dans cette révision.</small>}
                 </div>
               )}
-              {!hasOuterColumns || isLogistiqueTheory ||
+              {(!hasOuterColumns && !painFormColumns) || isLogistiqueTheory ||
               isPhraseChart ||
               isVocabLearn ||
               isVocabPool ||
@@ -1085,12 +1090,13 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               isAlphaPrononcerCols ? null : (
               <div className="mode-toggle-block activity-columns-field">
                 <b>Colonnes</b>
-                <div className="mode-toggle is-3" role="group" aria-label="Nombre de colonnes">
-                  {(isGuidedColumnType(activeBlock.exerciseType) || activeBlock.exerciseType === SHAPE_PRACTICE ? [1, 2] : [1, 2, 3]).map((value) => (
+                <div className={`mode-toggle ${painFormColumns ? 'is-2' : 'is-3'}`} role="group" aria-label="Nombre de colonnes">
+                  {columnOptions.map((value) => (
                     <button
                       key={value}
                       type="button"
-                      className={activeBlock.columns === value ? 'active' : ''}
+                      className={selectedColumns === value ? 'active' : ''}
+                      aria-pressed={selectedColumns === value}
                       onClick={() => updatePage({ columns: value })}
                     >
                       {value}

@@ -9,7 +9,9 @@ import { actionPronouns, anatomyActions, conjugateAnatomyAction } from './anatom
 import { drawAnatomyReading } from './anatomie-lectures'
 import { painComprehension, painContractions, painNumber, painPronouns, painScenes, painSituations, painVerb } from './anatomie-textes'
 import { SANTE_PAIN_ARTICLES } from './pratique-catalogue'
-import type { SanteChoice, SanteMatchEdit, SantePracticeActivity, SantePracticeItem } from './pratique-types'
+import { diseaseGaps, santeDiseases, santeSymptomImage, santeSymptoms } from './maladies'
+import { careVocabulary, dentalAlternatives, dentalCards, dentalGaps, dentalReplies, movementGaps, movementReplies, specialistCards, specialistGaps } from './cabinet-vocabulaire'
+import type { SanteChoice, SanteGap, SanteMatchEdit, SantePracticeActivity, SantePracticeItem } from './pratique-types'
 
 const allTerms = new Map([...Object.values(anatomyVocabulary).flat(), ...extraPainTerms].map((term) => [term.id, term]))
 const painTerms = [...allTerms.values()].filter(({ id }) => [
@@ -22,14 +24,35 @@ const faceVerbs = [
 ] as const
 const painImageTerms = painTerms.filter(({ id }) => id !== 'gorge')
 const painAudioTerms = painTerms.filter(({ audio }) => audio)
+const injuryTerms = [
+  ['douleur', 'la douleur'], ['chute', 'une chute'], ['blessure', 'une blessure'],
+  ['egratignure', 'une égratignure'], ['coupure', 'une coupure'], ['bleu', 'un bleu'],
+  ['bosse', 'une bosse'], ['brulure', 'une brûlure'], ['ampoule', 'une ampoule'],
+  ['entorse', 'une entorse'], ['fracture', 'une fracture'], ['pansement', 'un pansement'],
+] as const
+const recordedInjuryTerms = new Set<string>(['douleur', 'blessure', 'coupure', 'brulure', 'fracture', 'pansement'])
+const injuryVocabulary = injuryTerms.map(([id, label]) => ({
+  id, label, imageSrc: `/lib/images/sante/blessures/${id}.webp`,
+  audioSrc: recordedInjuryTerms.has(id) ? `/lib/audio/vocabulaire/sante/${id}.mp3` : undefined,
+}))
 
 const glossaryImage = (term: AnatomyTerm) => ({ src: term.image, alt: anatomyLabel(term) })
 const select = <T>(rng: Rng, array: readonly T[], count: number): T[] => shuffle(rng, [...array]).slice(0, count)
 
-export function painChoiceImage(value: string): SanteChoice['image'] {
-  const term = painTerms.find(candidate => [false, true].some(plural =>
-    value.endsWith(` mal ${anatomyPainPlace(candidate, plural)}.`)))
-  return term ? glossaryImage(term) : undefined
+export function describePainChoice(choice: SanteChoice, bodyPartOnly: boolean): SanteChoice {
+  for (const term of painTerms) {
+    for (const plural of [false, true]) {
+      const label = anatomyLabel(term, plural)
+      if (choice.value === label || choice.value.endsWith(` mal ${anatomyPainPlace(term, plural)}.`)) {
+        return {
+          ...choice,
+          value: bodyPartOnly ? label : choice.value,
+          image: choice.image ?? { src: term.image, alt: label },
+        }
+      }
+    }
+  }
+  return choice
 }
 
 function interpret(key: string) {
@@ -56,12 +79,11 @@ function plainChoices(values: readonly string[], answer: string, rng: Rng): Sant
   return shuffle(rng, values.map((value) => ({ value, correct: value === answer })))
 }
 
-function vocabulary(terms: readonly AnatomyTerm[], cardsPerPage: number): MathItem[] {
+function vocabulary(entries: NonNullable<MathItem['vocabEntries']>): MathItem[] {
+  const cardsPerPage = 12
   const cards: MathItem[] = []
-  for (let start = 0; start < terms.length; start += cardsPerPage) {
-    const vocabEntries = terms.slice(start, start + cardsPerPage).map((term) => ({
-      id: term.id, label: anatomyLabel(term), imageSrc: term.image, audioSrc: term.audio,
-    }))
+  for (let start = 0; start < entries.length; start += cardsPerPage) {
+    const vocabEntries = entries.slice(start, start + cardsPerPage)
     cards.push({
       layout: 'vocab-table', vocabEntries, vocabCols: Math.min(3, vocabEntries.length),
       vocabRows: Math.ceil(cardsPerPage / 3), noPoints: true, answer: vocabEntries.map(({ label }) => label).join(' · '),
@@ -145,7 +167,7 @@ function anatomyExercises(activity: SantePracticeActivity, topic: AnatomyTopic, 
   const terms = select(rng, activity.kind === 'genre' || activity.kind === 'articles' ? concepts : pool, count)
   switch (activity.kind) {
     case 'vocabulaire':
-      return vocabulary(pool, 12)
+      return vocabulary(pool.map((term) => ({ id: term.id, label: anatomyLabel(term), imageSrc: term.image, audioSrc: term.audio })))
     case 'relier': {
       const answers = terms.map((term) => matchEdits?.[term.id]?.label ?? anatomyLabel(term))
       const images = terms.map((term, index) => ({
@@ -212,6 +234,8 @@ function painAnswer(person: string, key: string): string {
 
 function painExercises(activity: SantePracticeActivity, count: number, rng: Rng): MathItem[] {
   switch (activity.kind) {
+    case 'vocabulaire':
+      return vocabulary(injuryVocabulary)
     case 'mal-preposition': {
       return select(rng, painContractions, count).map(([start, key]) => {
         const { term, word, plural } = interpret(key)
@@ -234,11 +258,15 @@ function painExercises(activity: SantePracticeActivity, count: number, rng: Rng)
         const answer = painAnswer(to, second)
         return item({ kind: 'line', prompt: painAnswer(from, first), prefix: to, answer }, answer)
       })
-    case 'mal-image':
-      return select(rng, painImageTerms, count).map((term) => {
-        const answer = `J’ai mal ${anatomyPainPlace(term)}.`
-        return item({ kind: 'line', image: glossaryImage(term), answer }, answer)
+    case 'mal-image': {
+      const terms = select(rng, painImageTerms, count)
+      const pronouns = shuffle(rng, Object.keys(painVerb))
+      return terms.map((term, index) => {
+        const pronoun = pronouns[index % pronouns.length]!
+        const answer = `${painVerb[pronoun]} mal ${anatomyPainPlace(term)}.`
+        return item({ kind: 'line', image: glossaryImage(term), prompt: pronoun, answer }, answer)
       })
+    }
     case 'mal-comprendre':
     case 'mal-ecouter-situations':
       return select(rng, painComprehension, count).map(({ id, text, question, person, places }) => {
@@ -254,18 +282,20 @@ function painExercises(activity: SantePracticeActivity, count: number, rng: Rng)
       })
     case 'mal-ecouter':
       return select(rng, painAudioTerms, count).map((term) => {
-        const terms = [term, ...select(rng, painTerms.filter(({ id }) => id !== term.id), 2)]
-        const choices = terms.map((choice) => `J’ai mal ${anatomyPainPlace(choice)}.`)
-        const media = new Map(terms.map((choice, index) => [choices[index], glossaryImage(choice)]))
+        const distractors = painImageTerms.filter(({ image }) => image !== term.image)
+        const terms = [term, ...select(rng, distractors, 2)]
+        const choices = shuffle(rng, terms.map((choice) => ({
+          value: anatomyLabel(choice), image: glossaryImage(choice), correct: choice.id === term.id,
+        })))
         return item({
           kind: 'choice', audio: term.audio, prompt: '', stacked: true,
-          choices: plainChoices(choices, choices[0]!, rng).map(choice => ({ ...choice, image: media.get(choice.value) })),
-        }, choices[0]!)
+          choices,
+        }, anatomyLabel(term))
       })
     case 'mal-situation':
       return select(rng, painSituations, count).map(([prompt, person, key]) => {
         const answer = painAnswer(person, key)
-        return item({ kind: 'line', prompt: `${prompt} (${interpret(key).word})`, answer }, answer)
+        return item({ kind: 'line', prompt: `${prompt} ([[c]]${interpret(key).word}[[/c]])`, answer }, answer)
       })
     case 'mal-scene':
       return select(rng, painScenes, count).map(({ clip, term, alt }) => {
@@ -277,7 +307,77 @@ function painExercises(activity: SantePracticeActivity, count: number, rng: Rng)
   }
 }
 
-export function santePracticeMaxCount({ kind, anatomy }: SantePracticeActivity): number {
+function diseaseExercises(kind: SantePracticeActivity['kind'], count: number, rng: Rng,
+  edits?: Record<string, SanteMatchEdit>,
+): MathItem[] {
+  if (kind === 'vocabulaire') {
+    return vocabulary(santeDiseases.map(({ id, name, image, audio }) => ({
+      id, label: name.toLocaleLowerCase('fr'), imageSrc: image,
+      audioSrc: audio ? `/lib/audio/vocabulaire/sante/${audio}.mp3` : undefined,
+    })))
+  }
+  if (kind === 'texte') return diseaseGaps.slice(0, count).map((row) => gapsItem(row.map(([text, blank, imageId]) => {
+    if (!blank) return { text }
+    const letters = shuffle(rng, [...blank])
+    if (letters.join('') === blank) letters.push(letters.shift()!)
+    return { text, blank, clue: { letters: letters.join(' '), image: imageId ? santeSymptomImage(imageId) : undefined } }
+  })))
+  const symptoms = select(rng, santeSymptoms, count)
+  const illustration = ({ image, alt }: (typeof santeSymptoms)[number]) => ({ src: image, alt })
+  const splitLabel = (label: string) => /^(le |la |les |l’)(.+)$/u.exec(label)!
+  switch (kind) {
+    case 'relier': {
+      const answers = symptoms.map(({ id, label }) => edits?.[id]?.label ?? label)
+      return [match(symptoms.map((term, index) => ({
+        id: term.id, image: { src: edits?.[term.id]?.imageSrc || term.image, alt: answers[index]! },
+      })), answers, rng)]
+    }
+    case 'genre': {
+      const entries = symptoms.map(({ label, gender }) => ({ label: splitLabel(label)[2]!, gender }))
+      return [item({ kind: 'gender', entries }, entries.map(({ label, gender }) => `${label} (${gender})`).join(' · '), true)]
+    }
+    case 'articles':
+      return symptoms.map(({ label }) => {
+        const [, article, noun] = splitLabel(label)
+        const answer = article!.trim()
+        return item({ kind: 'gaps', parts: [{ text: '', blank: answer }, { text: (answer === 'l’' ? '' : ' ') + noun }] }, answer)
+      })
+    case 'definition-relier':
+      return [match(symptoms.map((term) => ({ image: illustration(term) })), symptoms.map(({ text }) => text), rng)]
+    case 'definition':
+    case 'definition-qcm':
+    case 'definition-images':
+      return symptoms.map((term) => {
+        const { label: answer, text: prompt } = term
+        if (kind === 'definition') return item({ kind: 'line', prompt, answer }, answer)
+        const options = shuffle(rng, [term, ...select(rng, santeSymptoms.filter(({ id }) => id !== term.id), 2)])
+        return item({ kind: 'choice', prompt, stacked: true, choices: options.map((option) => ({
+          value: option.label, correct: option.id === term.id,
+          ...(kind === 'definition-images' ? { image: illustration(option) } : {}),
+        })) }, answer)
+      })
+    case 'phrases':
+      return symptoms.map((term) => {
+        const answer = term.text.split('. ')[0]!.replace(/\.?$/, '.')
+        return item({ kind: 'line', image: illustration(term), prompt: term.label, answer }, answer)
+      })
+    default:
+      return []
+  }
+}
+
+function gapsItem(parts: readonly SanteGap[]) {
+  return item({ kind: 'gaps', parts }, parts.flatMap(({ blank }) => blank ? [blank] : []).join(' · '))
+}
+
+function linesFromReplies(replies: readonly (readonly [string, string])[], count: number) {
+  return replies.slice(0, count).map(([prompt, answer]) => item({ kind: 'line', prompt, answer }, answer))
+}
+
+export function santePracticeMaxCount({ kind, anatomy, lexicon, defaultCount }: SantePracticeActivity): number {
+  if (lexicon === 'maladies') return kind === 'vocabulaire' || kind === 'texte' ? defaultCount
+    : kind === 'relier' || kind === 'definition-relier' ? 8 : santeSymptoms.length
+  if (lexicon) return defaultCount
   const terms = anatomy ? anatomyVocabulary[anatomy] : []
   switch (kind) {
     case 'vocabulaire':
@@ -336,5 +436,39 @@ export function generateSantePractice(activity: SantePracticeActivity, count: nu
 ): MathItem[] {
   const requested = Number.isFinite(count) && count > 0 ? Math.floor(count) : activity.defaultCount
   const size = Math.max(1, Math.min(santePracticeMaxCount(activity), requested))
+  if (activity.lexicon === 'maladies') return diseaseExercises(activity.kind, size, rng, matchEdits)
+  if (activity.lexicon === 'specialistes' && activity.kind === 'vocabulaire') return vocabulary(specialistCards)
+  if (activity.lexicon === 'specialistes' && activity.kind === 'texte') return specialistGaps.slice(0, size).map(gapsItem)
+  if (activity.lexicon === 'soins' || activity.lexicon === 'pharmacie' || activity.lexicon === 'specialistes') {
+    const lexicon = careVocabulary[activity.lexicon]
+    const terms = select(rng, lexicon, size)
+    const images = terms.map(({ id, label, image }) => ({
+      id, image: { src: matchEdits?.[id]?.imageSrc || image, alt: matchEdits?.[id]?.label ?? label },
+    }))
+    if (activity.kind === 'relier' || activity.kind === 'definition-relier') {
+      const definitions = activity.kind === 'definition-relier'
+      return [match(images, terms.map(({ id, label, text }) => definitions ? text : matchEdits?.[id]?.label ?? label), rng)]
+    }
+    return terms.map(({ id, label, text }) => {
+      if (activity.kind === 'definition') return item({ kind: 'line', prompt: text, answer: label }, label)
+      const candidates = [{ id, label, image: lexicon.find(term => term.id === id)!.image },
+        ...select(rng, lexicon.filter(term => term.id !== id), 2)]
+      const choices = shuffle(rng, candidates.map((term) => ({
+        value: term.label, correct: term.id === id,
+        ...(activity.kind === 'definition-images' ? { image: { src: term.image, alt: term.label } } : {}),
+      })))
+      return item({ kind: 'choice', prompt: text, stacked: true, choices }, label)
+    })
+  }
+  if (activity.lexicon === 'deplacements') return activity.kind === 'texte'
+    ? movementGaps.slice(0, size).map(([text, blank, rest]) => gapsItem([{ text, blank }, { text: rest }]))
+    : linesFromReplies(movementReplies, size)
+  if (activity.lexicon === 'dentiste') {
+    if (activity.kind === 'vocabulaire') return vocabulary(dentalCards)
+    if (activity.kind === 'texte') return [{ ...gapsItem(dentalGaps), hideItemNumber: true }]
+    if (activity.kind === 'barrer') return dentalAlternatives.slice(0, size).map(([before, first, second, after, answer]) =>
+      item({ kind: 'alternatives', before, after, options: [first, second], answer }, answer))
+    return linesFromReplies(dentalReplies, size)
+  }
   return activity.anatomy ? anatomyExercises(activity, activity.anatomy, size, rng, matchEdits) : painExercises(activity, size, rng)
 }

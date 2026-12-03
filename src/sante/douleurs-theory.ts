@@ -3,7 +3,7 @@ import type { MathTheoryLesson } from '@/math/theory-lessons'
 export const douleursTheory: Readonly<Partial<Record<string, MathTheoryLesson[]>>> = {
   'douleurs-theorie-a1': [
     {
-      title: 'Dire où j’ai mal',
+      title: 'Blessures et douleurs',
       heading: 'Où avez-vous mal ?',
       goal: 'Je nomme la partie du corps qui me fait mal.',
       illustration: '/lib/images/sante/anatomie/douleur-genou.webp',
@@ -12,34 +12,13 @@ export const douleursTheory: Readonly<Partial<Record<string, MathTheoryLesson[]>
       steps: [
         'Je commence par « J’ai mal ».',
         'Je cherche le nom de la partie du corps.',
-        'Je choisis « au », « à la », « à l’ » ou « aux ».',
+        'Je choisis l’article contracté selon le genre et le nombre du nom.',
       ],
       words: [
-        ['le genou → au', 'J’ai mal au genou.', 'given'],
-        ['la tête → à la', 'J’ai mal à la tête.', 'given'],
-        ['l’épaule → à l’', 'J’ai mal à l’épaule.', 'given'],
-        ['les dents → aux', 'J’ai mal aux dents.', 'given'],
-      ],
-    },
-    {
-      title: 'Décrire une blessure',
-      heading: 'Que dire à l’accueil après une chute ?',
-      goal: 'Je raconte ce qui s’est passé. Je demande de l’aide.',
-      illustration: '/lib/images/sante/po/a2/ss-po-douleurs-08.webp',
-      visualAlt: 'Un jeune assis montre son genou gauche. Une personne lui montre l’escalier.',
-      example: '« Je suis tombé dans l’escalier. J’ai mal au genou gauche. »',
-      steps: [
-        'Je dis ce qui s’est passé.',
-        'Je montre où j’ai mal.',
-        'Je précise le côté. Par exemple, le genou gauche.',
-        'Je demande « Pouvez-vous m’aider ? »',
-      ],
-      words: [
-        ['Une chute', 'Une personne tombe. Elle fait une chute.'],
-        ['Une blessure', 'Une partie du corps est abîmée. Par exemple, une coupure.'],
-        ['La douleur', 'Ce que je ressens quand j’ai mal.'],
-        ['Une coupure', 'Une ouverture dans la peau.'],
-        ['Un bleu', 'Une tache qui peut apparaître après un choc.'],
+        ['au + masculin singulier', 'le genou → J’ai mal au genou.', 'given'],
+        ['à la + féminin singulier', 'la tête → J’ai mal à la tête.', 'given'],
+        ['à l’ + voyelle ou h muet au singulier', 'l’épaule → J’ai mal à l’épaule.', 'given'],
+        ['aux + pluriel', 'les dents → J’ai mal aux dents.', 'given'],
       ],
     },
   ],

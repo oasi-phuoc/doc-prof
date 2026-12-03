@@ -45,10 +45,12 @@ function supportsFor(domain: Domain, competence: TcfCompetence, currentType: str
       const level = (niveau: string) => niveau === 'A0-A1' ? 'A1' : niveau === 'A2-B1' ? 'B1' : 'A2'
       return [
         { typeId: currentType, value: currentType, label: 'Tirage au sort', level: level(bank[0]!.niveau) },
-        ...bank.map(({ id, scene, niveau, type_exercice, questions }) => ({
-          typeId: currentType, value: `${currentType}:${id}`, label: scene ?? id,
-          level: level(niveau), bodyTextId: id, exerciseFormat: type_exercice,
-          questionCount: competence === 'CE' ? questions.length : undefined,
+        ...bank.map((exercise) => ({
+          typeId: currentType, value: `${currentType}:${exercise.id}`, label: exercise.scene ?? exercise.id,
+          level: level(exercise.niveau), bodyTextId: exercise.id,
+          exerciseFormat: exercise.type_exercice === 'question_texte' && exercise.support.email
+            ? 'email_reponse' : exercise.type_exercice,
+          questionCount: competence === 'CE' ? exercise.questions.length : undefined,
         })),
       ]
     }
@@ -113,15 +115,15 @@ export function CurriculumSupportPicker({ domain, block, onChange }: {
       !writingFormats.some(({ id }) => id === support.exerciseFormat))
     return entries.length ? [{ id: level, label: level, options: entries }] : []
   })
-  if (domain === 'santé' && exerciseType === santeOralType('soins')) {
+  if (domain === 'santé' && (exerciseType === santeOralType('soins') || exerciseType === santeOralType('pharmacie'))) {
     groups.splice(0, groups.length,
       { id: 'tirage', label: 'Tous les scénarios', options: options.filter(({ bodyTextId }) => !bodyTextId) },
-      ...santeCareOralGroups.map(({ id, label }) => ({
-        id, label,
-        options: options.filter(({ bodyTextId }) => bodyTextId?.startsWith(`ss-po-${id}-`))
+      ...santeCareOralGroups.flatMap(({ id, label }) => {
+        const entries = options.filter(({ bodyTextId }) => bodyTextId?.startsWith(`ss-po-${id}-`))
           .sort((a, b) => a.bodyTextId!.localeCompare(b.bodyTextId!))
-          .map((support) => ({ ...support, label: `${support.level} · ${support.label}` })),
-      })),
+          .map((support) => ({ ...support, label: `${support.level} · ${support.label}` }))
+        return entries.length ? [{ id, label, options: entries }] : []
+      }),
     )
   }
   for (const group of writingFormats) {

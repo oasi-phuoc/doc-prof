@@ -135,6 +135,8 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
     if (block.santeListeningTrack !== undefined && !['echauffement', 'stand', 'phrases'].some((track) => track === block.santeListeningTrack)) return false
     if (block.santeListeningPhrases !== undefined && (!Array.isArray(block.santeListeningPhrases) ||
       block.santeListeningPhrases.length > 20 || !block.santeListeningPhrases.every(validId))) return false
+    if (block.santeDiseaseIds !== undefined && (!Array.isArray(block.santeDiseaseIds) ||
+      block.santeDiseaseIds.length > 20 || !block.santeDiseaseIds.every(validId))) return false
     if (Array.isArray(block.coordQuestionsLibre)) {
       const questions = new Set<string>()
       for (const question of block.coordQuestionsLibre as unknown[]) {

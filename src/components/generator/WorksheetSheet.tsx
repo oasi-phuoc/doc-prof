@@ -246,14 +246,14 @@ export function WorksheetSheet({
   coordEdit,
 }: WorksheetSheetProps) {
   const isJeuxSheet = page.domain === 'jeux'
-  const anatomyVocabulary = page.domain === 'santé' && page.items.some(({ layout }) => layout === 'vocab-table')
+  const hasMathTheory = page.items.some((item) => item.mathTheory)
+  const healthLesson = page.domain === 'santé' && (hasMathTheory || page.items.some(({ layout }) => layout === 'vocab-table'))
   const realMapPart = page.blocks[0]?.realMapPart
   /** Les mini-fiches A5 ont leur en-tête. La page de questions d’un plan reprend son titre. */
   const showHeader =
     !hideChrome && !isJeuxSheet && !page.cePosterSheet && realMapPart !== 'questions' &&
-    (Boolean(asHalf) || forceHeader || pageNumber === 1 || anatomyVocabulary)
+    (Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson)
   const showFooter = !hideChrome && !isJeuxSheet
-  const hasMathTheory = page.items.some((item) => item.mathTheory)
   const compactMathTheoryHeader = Boolean(asHalf) && hasMathTheory
   const compactMathHeader = Boolean(asHalf) && (compactMathTheoryHeader || page.blocks.some(({ exerciseType }) =>
     isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType)))
@@ -325,7 +325,7 @@ export function WorksheetSheet({
           } : institutional}
           evalMode={evalMode}
           totalPoints={evalMode ? documentTotalPoints : undefined}
-          fallbackTitle={hasMathTheory || realMapPart ? undefined : page.title}
+          fallbackTitle={(hasMathTheory && page.domain !== 'santé') || realMapPart ? undefined : page.title}
         />
       ) : null}
       <SheetBody>

@@ -355,6 +355,21 @@ export function tcfExerciseItems(
   const consigneSupp = isTcfBaremeConsigne(ex.consigne_supplementaire)
     ? undefined
     : (ex.consigne_supplementaire ?? undefined)
+  if ((ex.type_exercice === 'annonce' || ex.type_exercice === 'image_question') && ex.support.tableau_vrai_faux) {
+    const statements = ex.questions.filter(({ type_reponse }) => type_reponse === 'qcm_texte').map((question, index) => ({
+      id: String(index + 1), text: question.enonce,
+      correct: 'choix' in question && question.choix.some(choice => 'texte' in choice && choice.texte === 'Vrai' && choice.correct),
+      evidence: question.formes?.lignes?.reponse_modele ?? '',
+    }))
+    const table: MathItem = {
+      layout: 'tcf', hideItemNumber: true, grammarCoTrueFalse: statements,
+      answer: statements.map(({ correct }) => correct ? 'Vrai' : 'Faux').join(' · '), points: statements.length,
+    }
+    const writing = ex.questions.filter(({ type_reponse }) => type_reponse !== 'qcm_texte')
+    return [support(), table, ...writing.map((question, index) =>
+      questionItem(question, index + 1, rng, undefined, ex.competence, ex.id),
+    )]
+  }
   switch (ex.type_exercice) {
     case 'annonce': {
       // Lire pour s’orienter (docs + personnes) : réponses dans le tableau du support.
@@ -450,6 +465,11 @@ export function tcfExerciseItems(
         ),
       ]
     case 'image_question': {
+      if (ex.support.qcm_seul) {
+        return [support(), ...ex.questions.map((q, i) =>
+          questionItem(q, i + 1, rng, formModes?.[i + 1], ex.competence, ex.id),
+        )]
+      }
       // Ancien texte à trous (migré vers texte_images) : support seul.
       const aCompleter = /complétez/i.test(ex.consigne ?? '') || /_{4,}/.test(ex.support.consigne)
       if (aCompleter) return [support(true)]

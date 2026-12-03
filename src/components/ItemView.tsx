@@ -243,7 +243,8 @@ export function ItemView({
       ? 'Remettre cette question et les suivantes sur la page précédente'
       : 'Passer cette question et les suivantes sur une nouvelle page'
   const santeNumberInside = item.santePractice?.kind === 'image-phrase' || item.santePractice?.kind === 'draw' ||
-    item.santePractice?.kind === 'line' && Boolean(item.santePractice.image)
+    item.santePractice?.kind === 'line' && Boolean(item.santePractice.image) ||
+    item.santePractice?.kind === 'choice' && Boolean(item.santePractice.audio) && !item.santePractice.transcript
   const hideNumber =
     hideNumberOverride ||
     Boolean(item.spatialReasoning) ||

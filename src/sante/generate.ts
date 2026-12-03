@@ -17,6 +17,8 @@ import { BODY_WRITING_TYPE, drawBodyWriting } from './production-corps'
 import { drawSanteOral, santeOralBank } from './oral'
 import { drawSanteReading, santeReadingBank } from './reading'
 import { drawSanteWriting, santeWritingBank } from './writing'
+import { diseaseLessons, SANTE_DISEASES_THEORY } from './maladies'
+import { generateSanteOrder, isSanteOrderType } from './phrases'
 
 function listeningItems(exercise: TcfCoComplet, rng: Rng, config: PageConfig, phrases = false): MathItem[] {
   const forms = exercise.questions.map((question, index) => config.tcfFormModes?.[index + 1] ??
@@ -71,6 +73,7 @@ export function tryGenerateSanteBlock(
 ): { instruction: string; items: MathItem[]; bankQuestionCap?: number } | null {
   if (config.domain !== 'santé') return null
   const selected = normalizeLegacySanteBlock(config)
+  if (isSanteOrderType(selected.exerciseType)) return generateSanteOrder(selected, rng)
   const activity = santeActivityByType.get(selected.exerciseType)
   if (!activity) return null
   const bodyListening = selected.exerciseType === SANTE_BODY_LISTEN_TYPE
@@ -123,7 +126,8 @@ export function tryGenerateSanteBlock(
     }
   }
 
-  const illustratedLessons = santeIllustratedTheory(activity)
+  const illustratedLessons = selected.exerciseType === SANTE_DISEASES_THEORY ? diseaseLessons(selected.santeDiseaseIds)
+    : santeIllustratedTheory(activity)
   if (illustratedLessons) {
     return {
       instruction: activity.label,
@@ -178,7 +182,7 @@ export function tryGenerateSanteBlock(
     tcfExerciseId: exercise.id,
   }))
   const last = items.at(-1)
-  if (last && exercise.competence === 'PE') {
+  if (last && exercise.competence === 'PE' && !(exercise.type_exercice === 'image_question' && exercise.support.qcm_seul)) {
     last.tcfPeEvaluation = peEvaluation(exercise, exercise.points ?? 10, instruction)
   }
   return { instruction: instruction ?? '', items }

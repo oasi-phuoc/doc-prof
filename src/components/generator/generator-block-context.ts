@@ -50,7 +50,8 @@ import {
 import { DIFFICULTY_OPTIONS } from '@/math/difficulty'
 import { isCfrGuidedType } from '@/math/cfr-guided-practice'
 import { exerciseTypeById, isQuadExercise } from '@/math/catalog'
-import { SANTE_BODY_LISTEN_TYPE, santePracticeForType } from '@/sante/catalog'
+import { SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_FORM_TYPE, santePracticeForType } from '@/sante/catalog'
+import { isSanteOrderType } from '@/sante/phrases'
 import { anatomyVocabulary } from '@/sante/anatomie'
 import { santePracticeMaxCount } from '@/sante/pratique'
 import { BODY_GAME_QUESTION_COUNT, BODY_GAME_TYPE } from '@/sante/jeu-corps'
@@ -172,7 +173,7 @@ const isAlphaSyllabeTableCols =
 const isAlphaPrononcerCols = isAlphabetisation && soutienKind === 'syllabes-prononcer'
 /** Types sans option colonnes (lettre / souligner). */
 const hideColumnsOption =
-  activePage.domain === 'santé' ||
+  (activePage.domain === 'santé' && activeBlock.exerciseType !== SANTE_PAIN_FORM_TYPE) ||
   isPhraseDomain ||
   isTransformationExercise(activeBlock.exerciseType) ||
   Boolean(isGrammaireDomain && activeBlock.grammarLevel) ||
@@ -282,6 +283,7 @@ const audioSeriesCap = soutienBank && audioOrderKind(soutienKind) ? Math.max(1, 
 const santePractice = santePracticeForType(activeBlock.exerciseType)
 const maxQuestions = (logisticsCap === undefined ? undefined : Math.max(1, logisticsCap))
   ?? (santeReadingBank(activeBlock.exerciseType) ? bankQuestionCap : undefined)
+  ?? (isSanteOrderType(activeBlock.exerciseType) ? Math.max(1, bankQuestionCap ?? 20) : undefined)
   ?? (activeBlock.exerciseType === BODY_GAME_TYPE ? BODY_GAME_QUESTION_COUNT : undefined)
   ?? (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? (activeBlock.santeListeningTrack === 'phrases' ? anatomyVocabulary.corps.length : 3) : undefined)
   ?? (santePractice ? santePracticeMaxCount({ ...santePractice, kind: santePractice.kind === 'definition'

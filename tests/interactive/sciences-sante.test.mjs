@@ -76,7 +76,7 @@ test('le domaine s’ouvre sur le premier thème et les douze cartes du corps ti
   }
   const config = defaultPage('santé')
   assert.equal(config.topic, 'sante-corps')
-  assert.equal(catalog.SANTE_TOPICS[3].label, 'Organes et tissus')
+  assert.equal(catalog.SANTE_TOPICS[4].label, 'Organes et tissus')
   for (const exerciseType of [config.exerciseType, 'sante-corps-vocabulaire-a2', 'sante-corps-theorie-a2']) {
     for (const a5 of [false, true]) {
       const pages = buildWorksheets([{ ...config, exerciseType }], 42, 1, { a5 })
@@ -103,14 +103,14 @@ test('le domaine s’ouvre sur le premier thème et les douze cartes du corps ti
 
 test('Sciences et santé propose les quatre compétences à la fin de chaque thème', async () => {
   const { SANTE_TOPICS, SANTE_EXERCISE_TYPES, santeActivityCompetence, santeActivityByType } = catalog
-  assert.equal(SANTE_TOPICS.length, 12)
-  assert.deepEqual(SANTE_TOPICS.slice(0, 4).map(({ id }) => id),
-    ['sante-corps', 'sante-visage', 'sante-douleurs', 'sante-organes'])
+  assert.equal(SANTE_TOPICS.length, 13)
+  assert.deepEqual(SANTE_TOPICS.slice(0, 5).map(({ id }) => id),
+    ['sante-corps', 'sante-visage', 'sante-douleurs', 'sante-maladies', 'sante-organes'])
   assert.equal(new Set(SANTE_EXERCISE_TYPES.map(({ id }) => id)).size, SANTE_EXERCISE_TYPES.length)
   for (const { id: topic } of SANTE_TOPICS) {
     const types = SANTE_EXERCISE_TYPES.filter((type) => type.topic === topic)
     assert.ok(types.some(({ label }) => label.startsWith(
-      ['sante-corps', 'sante-visage', 'sante-organes'].includes(topic) ? 'Vocabulaire' : 'Théorie')), topic)
+      ['sante-corps', 'sante-visage', 'sante-maladies', 'sante-organes'].includes(topic) ? 'Vocabulaire' : 'Théorie')), topic)
     const skills = types.map(({ id }) => santeActivityCompetence(id)).filter(Boolean)
     assert.deepEqual([...new Set(skills)], ['CO', 'CE', 'PE', 'PO'], topic)
     assert.deepEqual(types.slice(-skills.length).map(({ id }) => santeActivityCompetence(id)), skills, topic)
@@ -153,6 +153,14 @@ test('les théories de Santé suivent le gabarit FALC illustré des maths', asyn
     for (const type of theories) {
       const sheets = buildWorksheets([{ ...defaultPage('santé'), ...applyType(type) }], 42, 1)
       assert(sheets.length > 0, type.id)
+      if (type.id === 'sante-soins-deplacements-theorie-a1') {
+        assert(sheets[0].items.some(({ theoryBlock }) => theoryBlock?.kind === 'table'))
+        continue
+      }
+      if (type.id === 'sante-maladies-symptomes-theorie-a1') {
+        assert(sheets[0].items[0].mathTheory.words.every(([, , , image]) => image?.src))
+        continue
+      }
       for (const { items } of sheets) {
         assert.equal(items.length, 1, type.id)
         const lesson = items[0].mathTheory
@@ -164,24 +172,36 @@ test('les théories de Santé suivent le gabarit FALC illustré des maths', asyn
   }
 })
 
-test('chaque thème propose 25 lectures illustrées et 25 productions écrites', async () => {
+test('les thèmes proposent leurs banques de lecture et de production écrite', async () => {
   const artworks = (await server.ssrLoadModule('/src/sante/ce-art.json')).default
   const { ceArtFor } = await server.ssrLoadModule('/src/tcf/ce-art.ts')
   for (const { id: topic } of catalog.SANTE_TOPICS) {
     const reading = healthReading.santeReadingsForTopic(topic)
     const exerciseType = healthWriting.santeWritingType(topic)
     const writing = healthWriting.santeWritingBank(exerciseType)
-    assert.equal(new Set(reading.map(doc => doc.support.texte)).size, 25, topic)
-    assert.equal(new Set(writing.map(doc => doc.id)).size, 25, topic)
-    assert.equal(new Set(writing.map(doc => doc.support.consigne ?? doc.consigne)).size, 25, topic)
-    assert.equal(new Set(reading.map(doc => artworks.find(art => art.id === doc.id)?.genre)).size, 3, topic)
+    const readingCount = { 'sante-soins': 22, 'sante-pharmacie': 5 }[topic] ?? 25
+    const writingCount = { 'sante-soins': 23, 'sante-pharmacie': 6, 'sante-maladies': 28, 'sante-specialistes': 26 }[topic] ?? 25
+    assert.equal(new Set(reading.map(doc => doc.support.texte)).size, readingCount, topic)
+    assert.equal(new Set(writing.map(doc => doc.id)).size, writingCount, topic)
+    const writingPrompts = writing.map(doc => JSON.stringify([
+      doc.support.consigne ?? doc.consigne,
+      doc.type_exercice === 'image_question' ? doc.support.image : undefined,
+    ]))
+    assert.equal(new Set(writingPrompts).size, writingCount, topic)
+    if (topic !== 'sante-pharmacie') assert.equal(new Set(reading.map(doc => artworks.find(art => art.id === doc.id)?.genre).filter(Boolean)).size, 3, topic)
     for (const document of reading) {
+      if (document.support.tableau_vrai_faux) continue
       const artwork = artworks.find(art => art.id === document.id)
       assert(artwork && ceArtFor(document), document.id)
       assert(artwork.height < 1754, document.id)
       await access(join('public', artwork.src))
     }
-    assert(writing.some(({ type_exercice }) => type_exercice === 'email_reponse'), topic)
+    if (topic === 'sante-pharmacie') {
+      assert(writing.some(({ type_exercice }) => type_exercice === 'dialogue_a_completer'), topic)
+    } else {
+      assert(writing.some(doc => doc.type_exercice === 'email_reponse' ||
+        doc.type_exercice === 'question_texte' && doc.support.email), topic)
+    }
     for (const exercise of writing) {
       assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
       const config = { ...defaultPage('santé'), topic, exerciseType, santeBodyTextId: exercise.id }
@@ -207,12 +227,12 @@ test('Blessures et douleurs ouvre la théorie illustrée avant les exercices', a
     const page = { ...defaultPage('santé'), ...applyType(type) }
     for (const a5 of [false, true]) {
       const sheets = buildWorksheets([page], 42, 1, { a5 })
-      assert.equal(sheets.length, 2)
-      assert.deepEqual(sheets.map(({ isContinuation }) => isContinuation), [false, true])
+      assert.equal(sheets.length, level === 'A1' ? 1 : 2)
+      assert.deepEqual(sheets.map(({ isContinuation }) => isContinuation), level === 'A1' ? [false] : [false, true])
       for (const sheet of sheets) {
         const [item] = sheet.items
         assert.equal(sheet.items.length, 1)
-        assert.equal(sheet.title, item.mathTheory.title)
+        assert.equal(sheet.title, 'Blessures et douleurs')
         assert.ok(item.mathTheory.steps.length && item.mathTheory.words.length && item.mathTheory.example)
         await access(join('public', item.mathTheory.illustration))
       }
@@ -239,6 +259,53 @@ test('Blessures et douleurs conserve les mêmes questions en texte et en QCM', (
   const legacy = normalizeLegacySanteBlock({ ...config, exerciseType: 'sante-douleurs-mal-preposition-qcm-a2' })
   assert.equal(legacy.exerciseType, SANTE_PAIN_FORM_TYPE)
   assert.equal(legacy.santePainFormat, 'qcm')
+  for (const columns of [1, 2]) {
+    const [sheet] = buildWorksheets([{ ...config, columns }], 42)
+    assert.equal(sheet.blocks[0].columns, columns)
+    assert.deepEqual(sheet.items, text)
+  }
+})
+
+test('les exercices sur une douleur gardent des pronoms, des choix et des supports cohérents', async () => {
+  const base = { ...defaultPage('santé'), topic: 'sante-douleurs', count: 6 }
+  const build = (kind, extra) => buildPage({ ...base, exerciseType: `sante-douleurs-${kind}-a1`, ...extra }, 42)
+  const [vocab] = build('vocabulaire').items
+  assert.equal(vocab.layout, 'vocab-table')
+  assert.equal(vocab.vocabEntries.length, 12)
+  for (const { imageSrc, audioSrc } of vocab.vocabEntries) {
+    await access(join('public', imageSrc))
+    if (audioSrc) await access(join('public', audioSrc))
+  }
+  const writing = build('mal-image')
+  assert.match(writing.instruction, /avec « avoir mal à »/)
+  assert.equal(new Set(writing.items.map(({ santePractice }) => santePractice.prompt)).size, 6)
+  for (const { santePractice, answer } of writing.items) {
+    assert(answer.startsWith(santePractice.prompt === 'Je' ? 'J’ai mal' : `${santePractice.prompt} `))
+  }
+  assert(build('mal-situation').items.every(({ santePractice }) => /\(\[\[c\]\].+\[\[\/c\]\]\)$/.test(santePractice.prompt)))
+  assert(build('mal-comprendre').items.every(({ santePractice }) => santePractice.display === 'images' &&
+    santePractice.choices.every(({ image }) => image?.src)))
+  assert(build('mal-comprendre', { santePainComprehensionFormat: 'texte' }).items.every(({ santePractice }) => santePractice.display === 'texte'))
+  for (const { santePractice, answer } of build('mal-ecouter').items) {
+    assert(santePractice.audio)
+    assert.equal(santePractice.choices.length, 3)
+    assert.equal(santePractice.choices.find(({ correct }) => correct).value, answer)
+    assert(santePractice.choices.every(({ value }) => /^l(?:e |a |es |’)/.test(value)))
+  }
+})
+
+test('le message à rédiger après une sortie est réservé au corrigé', () => {
+  const topic = 'sante-douleurs'
+  const exerciseType = healthWriting.santeWritingType(topic)
+  const id = 'ss-pe-sante-douleurs-lecture-13'
+  const exercise = healthWriting.santeWritingBank(exerciseType).find(exercise => exercise.id === id)
+  assert.equal(exercise.type_exercice, 'question_texte')
+  assert.equal(exercise.support.email.a, 'Lina')
+  assert.match(exercise.support.consigne, /où vous retrouver/)
+  assert.doesNotMatch(exercise.support.consigne, /17 heures|gymnase/)
+  const sheet = buildPage({ ...defaultPage('santé'), topic, exerciseType, santeBodyTextId: id }, 42)
+  const response = sheet.items.find(({ tcf }) => tcf?.kind === 'ecriture').tcf
+  assert.match(response.reponseModele, /l’arrêt devant le gymnase à 17 heures/)
 })
 
 test('l’anatomie garde les médias, les valeurs par défaut et les corrigés dans les trois sous-thèmes', async () => {
@@ -420,18 +487,19 @@ test('la production écrite charge le support choisi', async () => {
   }
 })
 
-test('les productions orales de Santé comptent dix sujets par thème et soixante en soins', async () => {
+test('les productions orales de Santé comptent quarante sujets médicaux et vingt sujets de pharmacie', async () => {
   for (const { id: topic } of catalog.SANTE_TOPICS) {
     const exerciseType = oral.santeOralType(topic)
     const menu = catalog.SANTE_EXERCISE_TYPES.filter(type => type.topic === topic && catalog.santeActivityCompetence(type.id) === 'PO')
     assert.deepEqual(menu.map(({ id, label }) => [id, label]), [[exerciseType, 'Production orale']])
     const bank = oral.santeOralBank(exerciseType)
-    const expectedCount = topic === 'sante-soins' ? 60 : 10
+    const expectedCount = topic === 'sante-soins' ? 40 : topic === 'sante-pharmacie' ? 20 : 10
     assert.equal(bank.length, expectedCount)
     assert.equal(new Set(bank.map(exercise => exercise.scene)).size, expectedCount)
     assert.equal(new Set(bank.map(exercise => exercise.support.images.join('|'))).size, expectedCount)
-    if (topic === 'sante-soins') {
+    if (topic === 'sante-soins' || topic === 'sante-pharmacie') {
       for (const { id } of oral.santeCareOralGroups) {
+        if (id.startsWith('pharmacie-') !== (topic === 'sante-pharmacie')) continue
         const { sujets } = JSON.parse(await readFile(`docs/sciences-sante/po-illustree-${id}-medias.json`, 'utf8'))
         assert.equal(sujets.length, 10)
         for (const subject of sujets) {
@@ -533,5 +601,83 @@ test('Santé garde les questions B1 à la suite entre les feuilles et activités
     assert.deepEqual(items.flatMap(({ tcf }) => tcf?.kind === 'qcm' ? [tcf.numero] : []), [1, 2, 3, 4])
     assert.equal(pages.at(-1).blocks[0].sourceBlockIndex, 1)
     assert.equal(pages.at(-1).items[0].tcf?.exercise?.type_exercice, 'image_interaction')
+  }
+})
+
+test('les fiches de symptômes filtrent les maladies et séparent les pages', async () => {
+  const base = { ...defaultPage('santé'), topic: 'sante-maladies', exerciseType: 'sante-maladies-symptomes-theorie-a1' }
+  const sheets = buildWorksheets([{ ...base, santeDiseaseIds: ['rhume', 'grippe', 'bronchite'] }], 42)
+  assert.equal(sheets.length, 3)
+  for (const { title, items: [item] } of sheets) {
+    assert.equal(title, 'Maladies et symptômes')
+    assert.deepEqual(item.mathTheory.steps, [])
+    for (const [, , , image] of item.mathTheory.words) await access(join('public', image.src))
+  }
+  assert.deepEqual(sheets.map(({ items }) => items[0].mathTheory.heading), ['Le rhume', 'La grippe', 'La bronchite'])
+  assert.equal(sheets[0].items[0].mathTheory.words[0][1], 'J’ai de la peine à respirer par le nez.')
+  const vocabulary = buildPage({ ...base, exerciseType: 'sante-maladies-vocabulaire-a1' }, 42).items[0].vocabEntries
+  assert.equal(vocabulary.length, 10)
+  const gaps = buildPage({ ...base, exerciseType: 'sante-maladies-texte-a1', count: 5 }, 42).items
+  assert.equal(gaps.length, 5)
+  assert(gaps.every(({ santePractice }) => santePractice.parts.every(({ blank, clue }) => !blank || clue?.letters)))
+})
+
+test('la banque santé fournit 100 phrases et les variantes de forme', () => {
+  const types = catalog.SANTE_EXERCISE_TYPES.filter(({ id }) => /-ordre-a[12]$/.test(id))
+  assert.equal(types.length, 5)
+  const base = { ...defaultPage('santé'), count: 20, columns: 1 }
+  const originals = new Set()
+  for (const { id, topic } of types) {
+    const config = { ...base, exerciseType: id, topic }
+    const bank = buildWorksheets([config], 31).flatMap(({ items }) => items)
+    assert.equal(bank.length, 20, id)
+    for (const { answer, tokens } of bank) {
+      originals.add(answer)
+      assert(!tokens.some(({ category }) => category === 'adjectif' || category === 'adverbe'))
+    }
+    const negative = buildPage({ ...config, phrasePolarity: 'negative' }, 31).items
+    assert(negative.every(({ answer }) => /(?:\bne |n’).*\bpas\b/.test(answer)))
+    const questions = buildPage({ ...config, phraseSentenceType: 'interrogative' }, 31).items
+    assert(questions.every(({ answer, phraseQuestion }) => phraseQuestion && answer.endsWith(' ?')))
+    assert(buildPage({ ...config, phraseVoice: 'passive' }, 31).items.length > 0)
+  }
+  assert.equal(originals.size, 100)
+})
+
+test('médecin, pharmacie et spécialistes chargent leurs banques propres', async () => {
+  const topic = 'sante-soins'
+  const base = { ...defaultPage('santé'), topic, exerciseType: healthReading.santeReadingType(topic), count: 8 }
+  const reading = buildPage({ ...base, santeBodyTextId: 'ss-ce-soins-repousser-rendez-vous-vignon' }, 42).items
+  assert.equal(reading.find(({ grammarCoTrueFalse }) => grammarCoTrueFalse)?.grammarCoTrueFalse.length, 6)
+  assert.equal(reading.filter(({ tcf }) => tcf?.kind === 'lignes').length, 2)
+  const appointment = buildPage({ ...base, exerciseType: healthWriting.santeWritingType(topic), santeBodyTextId: 'sante-soins-pe-appeler-dentiste' }, 42)
+  assert(appointment.items.some(({ tcf }) => tcf?.kind === 'dialogue'))
+  for (const [theme, id, rows] of [
+    ['sante-maladies', 'sante-maladies-pe-affiche-grippe', 4],
+    ['sante-maladies', 'sante-maladies-pe-affiche-chaleur', 5],
+    ['sante-maladies', 'sante-maladies-pe-affiche-bien-sante', 5],
+    ['sante-specialistes', 'sante-specialistes-pe-teleconsultation', 6],
+  ]) {
+    const exerciseType = healthWriting.santeWritingType(theme)
+    const exercise = healthWriting.santeWritingBank(exerciseType).find(entry => entry.id === id)
+    assert.equal(exercise.questions.length, rows)
+    assert.deepEqual(validateTcfExercise(exercise).errors, [])
+    await access(join('public', exercise.support.image))
+    const [support, ...items] = buildPage({ ...base, topic: theme, exerciseType, santeBodyTextId: id }, 42).items
+    assert.equal(support.tcf.exercise.id, id)
+    assert.equal(items.length, exercise.support.tableau_vrai_faux ? 1 : rows)
+    const sheets = buildWorksheets([{ ...base, topic: theme, exerciseType, santeBodyTextId: id }], 42)
+    assert.deepEqual(sheets.map(({ items }) => items.length), [1, exercise.support.tableau_vrai_faux ? 1 : rows])
+  }
+  const old = catalog.normalizeLegacySanteBlock({ ...base, santeBodyTextId: 'delf-a1v-ce-032' })
+  assert.equal(old.topic, 'sante-pharmacie')
+  assert.equal(old.exerciseType, healthReading.santeReadingType(old.topic))
+  for (const [theme, type, count] of [
+    ['sante-specialistes', 'sante-specialistes-vocabulaire-a2', 12],
+    ['sante-soins', 'sante-soins-dentiste-vocabulaire-a1', 11],
+  ]) {
+    const [item] = buildPage({ ...base, topic: theme, exerciseType: type }, 42).items
+    assert.equal(item.vocabEntries.length, count)
+    for (const { imageSrc } of item.vocabEntries) await access(join('public', imageSrc))
   }
 })

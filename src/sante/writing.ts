@@ -1,27 +1,44 @@
 import { pick, type Rng } from '@/math/rng'
 import type { TcfCeAnnonce, TcfPeExercise } from '@/tcf/types'
+import { tcfExerciseById } from '@/tcf/loader'
 import { BODY_WRITING_TYPE, bodyWritingBank } from './production-corps'
 import { santeReadingGenre, santeReadingsForTopic } from './reading'
 import { santeSequenceActivities } from './sequences'
 import type { SanteActivity } from './types'
+import { dentalAppointment, healthWritingPosters, teleconsultationPoster } from './documents-cabinet'
 import briefs from './writing-briefs.json'
+import { independentWritingSituations } from './writing-situations'
 
-const topics = ['visage', 'douleurs', 'organes', 'maladies', 'specialistes', 'soins', 'hygiene', 'alimentation', 'sante-mentale', 'bien-etre', 'stress']
+const topics = ['visage', 'douleurs', 'organes', 'maladies', 'specialistes', 'soins', 'pharmacie', 'hygiene', 'alimentation', 'sante-mentale', 'bien-etre', 'stress']
 const briefByDocument: Readonly<Record<string, string>> = briefs
 
 function writingFromDocument(document: TcfCeAnnonce): TcfPeExercise {
   const genre = santeReadingGenre(document.id) ?? 'affiche'
   const { texte, titre } = document.support
   const title = titre ?? document.scene ?? ''
+  const consigne = briefByDocument[document.id]!
+  const nb_mots = document.niveau === 'A0-A1' ? { min: 15, max: 45 }
+    : document.niveau === 'A1-A2' ? { min: 25, max: 70 } : { min: 35, max: 90 }
+  const base = { competence: 'PE' as const, id: `ss-pe-${document.id}`, niveau: document.niveau, scene: title, points: 10, questions: [] }
+  const situation = independentWritingSituations[document.id]
+  if (situation) {
+    return {
+      ...base, type_exercice: 'question_texte',
+      support: {
+        consigne: `${situation.context}\n\n${consigne}`,
+        nb_mots,
+        email: { a: situation.recipient, objet: situation.subject },
+        reponse_modele: situation.model,
+      },
+    }
+  }
   const details = document.questions.slice(0, 2)
   const answers = details.map(question => `• ${question.enonce} ${question.formes?.lignes?.reponse_modele}`).join('\n')
   const support = {
-    consigne: briefByDocument[document.id]!,
-    nb_mots: document.niveau === 'A0-A1' ? { min: 15, max: 45 }
-      : document.niveau === 'A1-A2' ? { min: 25, max: 70 } : { min: 35, max: 90 },
+    consigne,
+    nb_mots,
     reponse_modele: `Repères tirés du document\n${answers}`,
   }
-  const base = { competence: 'PE' as const, id: `ss-pe-${document.id}`, niveau: document.niveau, scene: title, points: 10, questions: [] }
   if (genre === 'email') {
     return { ...base, type_exercice: 'email_reponse', support: { ...support, email_recu: { de: 'Message transmis', objet: title, texte } } }
   }
@@ -40,7 +57,12 @@ export const santeWritingActivities = topics.map<SanteActivity>(topic => {
   const documents = santeReadingsForTopic(topic)
   const previous = santeSequenceActivities.flatMap(activity =>
     activity.topic === topic && activity.exercise?.competence === 'PE' ? [activity.exercise] : [])
-  const bank = [...previous, ...documents.map(writingFromDocument)].slice(0, 25)
+  const pharmacyDialogue = topic === 'pharmacie' ? tcfExerciseById('tcf-a1-tpa-pe-3') : undefined
+  if (pharmacyDialogue?.competence === 'PE') previous.push(pharmacyDialogue)
+  const bank = [...previous, ...documents.filter(document => briefByDocument[document.id]).map(writingFromDocument)].slice(0, 25)
+  if (topic === 'maladies') bank.push(...healthWritingPosters)
+  if (topic === 'specialistes') bank.push(teleconsultationPoster)
+  if (topic === 'soins') bank.push(dentalAppointment)
   const exercise = bank[0]!
   const level = exercise.niveau === 'A0-A1' ? 'A1' : exercise.niveau === 'A1-A2' ? 'A2' : 'B1'
   const id = `${topic}-pe-${level.toLowerCase()}`

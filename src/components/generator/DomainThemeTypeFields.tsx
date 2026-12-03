@@ -35,7 +35,10 @@ import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/dom
 import { logistiqueEligibleCount } from '@/logistique/generate'
 import { LogistiqueEvaluationFields } from './LogistiqueEvaluationFields'
 import { exerciseTypeById } from '@/math/catalog'
-import { isSanteTheoryType, SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_SITUATION_LISTENING_TYPE, SANTE_PAIN_TOPIC, santeActivityByType, santeActivityCompetence, santeActivityLevel, santeLevelsForTopic, santePracticeForType } from '@/sante/catalog'
+import { isSanteTheoryType, SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_SITUATION_LISTENING_TYPE, santeActivityByType, santeActivityCompetence, santeActivityLevel, santeLevelsForTopic, santePainChoiceFormat, santePracticeForType } from '@/sante/catalog'
+import { SANTE_DISEASES_THEORY, santeDiseases, selectedSanteDiseases } from '@/sante/maladies'
+import { isSanteOrderType, SIMPLE_SANTE_PHRASE_CATEGORIES } from '@/sante/phrases'
+import { fixedSanteThemeLevels } from '@/sante/soins-topics'
 import { anatomyLabel, anatomyVocabulary } from '@/sante/anatomie'
 import { BODY_GAME_TYPE } from '@/sante/jeu-corps'
 import { AcmActivityPicker } from '@/acm/AcmActivityPicker'
@@ -185,7 +188,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items
       .filter(item => item.grammar?.readingPart?.kind === 'question').length
     : undefined
-  const santeLevels = activePage.domain === 'santé' && activeBlock.topic !== SANTE_PAIN_TOPIC
+  const santeLevels = activePage.domain === 'santé' && !fixedSanteThemeLevels[activeBlock.topic]
     ? santeLevelsForTopic(activeBlock.topic) : []
   const santeMenuLevel = santeLevels.length > 1 ? santeActivityLevel(activeBlock.exerciseType) ?? santeLevels[0] : santeLevels[0]
   const santeBodyGame = activeBlock.exerciseType === BODY_GAME_TYPE
@@ -206,7 +209,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const definitionFormat = activeBlock.santeDefinitionFormat ?? 'definition-qcm'
   const diagramFormat = activeBlock.santeDiagramFormat ?? 'texte'
   const painFormat = activeBlock.santePainFormat ?? 'texte'
-  const painChoiceFormat = activeBlock.santePainComprehensionFormat ?? 'texte'
+  const painChoiceFormat = santePainChoiceFormat(activeBlock)
   const santeWriting = libreMode && activePage.domain === 'santé' && santeActivityCompetence(activeBlock.exerciseType) === 'PE'
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items.find(item => item.tcf?.kind === 'ecriture')?.tcf : undefined
   const santeBodyListen = activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE
@@ -282,10 +285,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const grammarOrderBank=activeBlock.grammarLevel?grammarBankFor(activeBlock.exerciseType,activeBlock.grammarLevel):undefined
   const isGrammarOrder = isGrammaireDomain && activeBlock.grammarPresentation==='order' && (!grammarOrderBank||grammarOrderHasSentenceFilters(grammarOrderBank.units))
   const isSoutienOrder = isSoutienFr && parseSoutienType(activeBlock.exerciseType)?.kind === 'ordre'
-  const showVerbAndFormControls = (isPhraseDomain && !isPhraseChart) || isSoutienOrder
+  const isSanteOrder = isSanteOrderType(activeBlock.exerciseType)
+  const showVerbAndFormControls = (isPhraseDomain && !isPhraseChart) || isSoutienOrder || isSanteOrder
   const showPhraseParameters = showVerbAndFormControls || isGrammarOrder
   const selectedVerbGroup = activeBlock.verbGroup && activeBlock.verbGroup !== 'libre'
-    ? activeBlock.verbGroup : isSoutienOrder ? 'mixte' : 'er'
+    ? activeBlock.verbGroup : isSoutienOrder || isSanteOrder ? 'mixte' : 'er'
   const keepSyntax = isPhraseDomain && activeBlock.exerciseType.endsWith('-svc') && Boolean(activeBlock.libreItems?.length)
   const showGrammarCoLevel = grammarCoTheme && (activeBlock.exerciseType.endsWith('-co-theme') || hasGrammarCoTheme(grammarCoTheme.id))
   const grammarCoLevel = activeBlock.grammarCoLevel ?? (grammarCoTheme ? defaultGrammarCoLevel(grammarCoTheme.id) : 'A1')
@@ -406,7 +410,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 >
                   {available.map((topic) => {
                     const levels = activePage.domain !== 'santé' ? ''
-                      : topic.id === SANTE_PAIN_TOPIC ? 'A1' : santeLevelsForTopic(topic.id).join('/')
+                      : (fixedSanteThemeLevels[topic.id] ?? santeLevelsForTopic(topic.id).join('/'))
                     return <option value={topic.id} key={topic.id}>{levels ? `${levels} - ${topic.label}` : topic.label}</option>
                   })}
                 </SelectBox>
@@ -473,7 +477,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     {([['er', '1er'], ['ir', '2e'], ['autres', '3e'], ['mixte', 'Mixte']] as const).map(([group, label]) =>
                       <button key={group} type="button" aria-pressed={selectedVerbGroup === group}
                         className={selectedVerbGroup === group ? 'active' : ''}
-                        onClick={() => isSoutienOrder
+                        onClick={() => isSoutienOrder || isSanteOrder
                           ? updatePage({ ...clearLibreContentFreeze(), verbGroup: group })
                           : setVerbGroup(group)}
                       >{label}</button>,
@@ -514,7 +518,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 })} />}
               {showPhraseParameters ? (
                 <PhraseCategoryControls
-                  value={activeBlock.phraseCategories}
+                  value={isSanteOrder ? { ...SIMPLE_SANTE_PHRASE_CATEGORIES, ...activeBlock.phraseCategories } : activeBlock.phraseCategories}
                   onChange={phraseCategories => {
                     if (activeBlock.grammarLevel && activeBlock.libreItems?.length && !window.confirm('Ces filtres remplaceront les modifications manuelles de cet exercice. Continuer ?')) return
                     const cap = isPhraseThemeId(activeBlock.topic)
@@ -664,6 +668,15 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   ))}
                 </SelectBox>
               )}
+              {activeBlock.exerciseType === SANTE_DISEASES_THEORY && (() => {
+                const selected = selectedSanteDiseases(activeBlock.santeDiseaseIds).map(({ id }) => id)
+                return <SelectBox label="Maladies à inclure" multipleValues={selected} onChange={(id) => {
+                  const ids = selected.includes(id) ? selected.filter((value) => value !== id) : [...selected, id]
+                  if (ids.length) updatePage({ ...clearLibreContentFreeze(), santeDiseaseIds: ids })
+                }}>
+                  {santeDiseases.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+                </SelectBox>
+              })()}
               {santeBodyGame && (
                 <>
                   <div className="mode-toggle-block">
@@ -746,7 +759,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   }}
                 />
               ) : null}
-              {(mathTheoryTopic(activeBlock.exerciseType) || isSanteTheoryType(activeBlock.exerciseType)) && (
+              {(mathTheoryTopic(activeBlock.exerciseType) || isSanteTheoryType(activeBlock.exerciseType) && activeBlock.exerciseType !== SANTE_DISEASES_THEORY) && (
                 <SelectBox label="Numérotation des étapes" value={activeBlock.mathTheoryStepNumbering ?? 'circle'}
                   onChange={(value) => updatePage({ mathTheoryStepNumbering: value === 'plain' ? 'plain' : 'circle' })}>
                   <option value="circle">Numéros dans des cercles</option>

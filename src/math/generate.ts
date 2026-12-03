@@ -57,8 +57,8 @@ import { paginateAcmWorksheet } from '@/acm/pagination'
 import { tryGenerateLogiqueBlock } from '@/logique/generate'
 import { tryGenerateSanteBlock } from '@/sante/generate'
 import { paginateSanteWorksheet } from '@/sante/pagination'
-import { painChoiceImage } from '@/sante/pratique'
-import { normalizeLegacySanteBlock, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_SITUATION_LISTENING_TYPE } from '@/sante/catalog'
+import { describePainChoice } from '@/sante/pratique'
+import { normalizeLegacySanteBlock, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_SITUATION_LISTENING_TYPE, santePainChoiceFormat } from '@/sante/catalog'
 import { tryGenerateSocieteBlock } from '@/societe/generate'
 import { isSocieteTheoryType } from '@/societe/types'
 import { schoolPageBreaks, tryGenerateVieScolaireBlock } from '@/vie-scolaire/generate'
@@ -538,9 +538,12 @@ export function buildPage(
           block.exerciseType === SANTE_PAIN_SITUATION_LISTENING_TYPE) &&
           sanitized.santePractice?.kind === 'choice') {
         const task = sanitized.santePractice
-        return { ...sanitized, santePractice: { ...task, prompt: block.exerciseType === SANTE_PAIN_SITUATION_LISTENING_TYPE ? task.prompt : '', stacked: true,
-          display: block.santePainComprehensionFormat ?? 'texte',
-          choices: task.choices.map(choice => choice.image ? choice : { ...choice, image: painChoiceImage(choice.value) }) } }
+        const listening = block.exerciseType === SANTE_PAIN_LISTENING_TYPE
+        const choices = task.choices.map(choice => describePainChoice(choice, listening))
+        return { ...sanitized,
+          answer: listening ? choices.find(choice => choice.correct)?.value ?? sanitized.answer : sanitized.answer,
+          santePractice: { ...task, prompt: block.exerciseType === SANTE_PAIN_SITUATION_LISTENING_TYPE ? task.prompt : '', stacked: true, display: santePainChoiceFormat(block), choices },
+        }
       }
       if (page.domain === 'santé' && sanitized.tcf?.kind === 'ecriture') {
         const nbLignes = Math.min(24, Math.max(1, Math.round(block.santePeLines ?? 12)))

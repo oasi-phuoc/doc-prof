@@ -10,7 +10,7 @@ export type MathTheoryLesson = {
   title: string
   heading?: string
   goal: string
-  words: Array<[word: string, definition: string, role?: MathTheoryRole]>
+  words: Array<[word: string, definition: string, role?: MathTheoryRole, image?: { src: string; alt: string }]>
   steps: string[]
   example: string
   visualAlt: string

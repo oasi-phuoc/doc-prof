@@ -202,10 +202,10 @@ function MathTheoryFields({ lesson, update, removable }: {
       )}
       {lesson.words.length > 0 && <fieldset>
         <legend>Les mots</legend>
-        {lesson.words.map(([word, definition, role], index) => (
+        {lesson.words.map(([word, definition, role, image], index) => (
           <div key={index}>
-            <TextField label={`Mot ${index + 1}`} value={word} onChange={(text) => update({ words: replaceAt(lesson.words, index, [text, definition, role]) })} />
-            <TextField label={`Définition ${index + 1}`} value={definition} onChange={(text) => update({ words: replaceAt(lesson.words, index, [word, text, role]) })} multiline />
+            <TextField label={`Mot ${index + 1}`} value={word} onChange={(text) => update({ words: replaceAt(lesson.words, index, [text, definition, role, image]) })} />
+            <TextField label={`Définition ${index + 1}`} value={definition} onChange={(text) => update({ words: replaceAt(lesson.words, index, [word, text, role, image]) })} multiline />
             {removable && lesson.words.length > 1 && <RemovePart label={`Retirer le mot ${index + 1}`} onClick={() => update({ words: withoutAt(lesson.words, index) })} />}
           </div>
         ))}

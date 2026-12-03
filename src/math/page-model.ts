@@ -31,6 +31,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     santeListeningFormat: page.santeListeningFormat,
     santeListeningTrack: page.santeListeningTrack,
     santeListeningPhrases: page.santeListeningPhrases,
+    santeDiseaseIds: page.santeDiseaseIds,
     exerciseNo: page.exerciseNo,
     sheetTitle: page.sheetTitle,
     answerLineHeightPx: page.answerLineHeightPx,

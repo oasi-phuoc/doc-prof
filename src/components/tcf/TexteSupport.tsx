@@ -331,7 +331,7 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceTextFon
       const numbered = /\(1\)/.test(ex.support.consigne)
       const fiche = ex.support.fiche
       return (
-        <div className="tcf-pe-image">
+        <div className={`tcf-pe-image${ex.support.qcm_seul ? ' tcf-pe-poster-quiz' : ''}`}>
           {fiche ? (
             <div className="tcf-portrait-card">
               <TcfImage src={ex.support.image} alt={fiche.nom} className="tcf-portrait-photo" />
@@ -357,7 +357,7 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceTextFon
               ))}
             </ol>
           ) : (
-            <TcfImage src={ex.support.image} alt="Image de l’exercice" />
+            <TcfImage src={ex.support.image} alt={ex.support.qcm_seul ? ex.scene ?? 'Affiche' : 'Image de l’exercice'} />
           )}
           {ex.support.consigne.trim() ? (
             <p className="tcf-question-text">

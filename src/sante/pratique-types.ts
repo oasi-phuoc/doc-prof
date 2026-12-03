@@ -5,9 +5,9 @@ export type SantePracticeKind =
   | 'singulier' | 'pluriel' | 'articles' | 'definition' | 'definition-qcm' | 'definition-images' | 'definition-relier'
   | 'phrases' | 'dessiner' | 'verbes' | 'ecouter'
   | 'mal-preposition' | 'mal-personne' | 'mal-nombre'
-  | 'mal-image' | 'mal-comprendre' | 'mal-ecouter' | 'mal-ecouter-situations' | 'mal-situation' | 'mal-scene'
+  | 'mal-image' | 'mal-comprendre' | 'mal-ecouter' | 'mal-ecouter-situations' | 'mal-situation' | 'mal-scene' | 'barrer' | 'repondre'
 
-export type SantePracticeActivity = { kind: SantePracticeKind; anatomy?: AnatomyTopic; defaultCount: number }
+export type SantePracticeActivity = { kind: SantePracticeKind; anatomy?: AnatomyTopic; lexicon?: 'maladies' | 'specialistes' | 'dentiste' | 'deplacements' | 'soins' | 'pharmacie'; defaultCount: number }
 export type SanteDefinitionFormat = 'definition' | 'definition-qcm' | 'definition-images' | 'definition-relier'
 export type SanteDiagramFormat = 'texte' | 'qcm'
 export type SantePainFormat = 'texte' | 'qcm'
@@ -17,7 +17,7 @@ export type SanteImage = { src: string; alt: string }
 export type SanteMatchEdit = { label: string; imageSrc: string }
 type MatchValue = { id?: string; text?: string; image?: SanteImage }
 export type SanteChoice = { value: string; image?: SanteImage; correct: boolean }
-export type SanteGap = { text: string; blank?: string; choices?: readonly SanteChoice[] }
+export type SanteGap = { text: string; blank?: string; choices?: readonly SanteChoice[]; clue?: { letters?: string; image?: SanteImage } }
 export type SanteListeningRow = { audio: string; choices: readonly SanteChoice[]; transcript: string }
 
 export type SantePracticeItem =
@@ -30,5 +30,6 @@ export type SantePracticeItem =
   | { kind: 'listening-table'; rows: readonly SanteListeningRow[]; offset?: number }
   | { kind: 'image-phrase'; image: SanteImage; verb: string; parts: readonly SanteGap[] }
   | { kind: 'line'; prompt?: string; image?: SanteImage; prefix?: string; answer: string }
+  | { kind: 'alternatives'; before: string; after: string; options: readonly string[]; answer: string }
   | { kind: 'draw'; label: string; image: SanteImage }
   | { kind: 'choice'; prompt: string; passage?: string; audio?: string; transcript?: string; choices: readonly SanteChoice[]; stacked?: boolean; display?: 'texte' | 'images' }

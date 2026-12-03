@@ -1,4 +1,5 @@
 import type { MathItem } from '@/math/types'
+import { WorksheetImage } from '@/components/WorksheetImage'
 
 const visuals = import.meta.glob<string>(['../../math/media/theory/*.png', '../../math/media/theory/falc/*.png'], {
   eager: true,
@@ -12,12 +13,14 @@ export function MathTheoryView({ lesson }: { lesson: NonNullable<MathItem['mathT
   const image = lesson.visualSrc || defaultImage
   const showVisual = !lesson.hideVisual && Boolean(image)
   const { title, heading } = lesson
+  const showTitle = !lesson.topic.startsWith('sante-')
   const plainNumbers = lesson.stepNumbering === 'plain'
+  const illustratedWords = lesson.words.some(([, , , visual]) => visual)
 
   return (
     <article className="math-theory-lesson">
-      <h2>{title}</h2>
-      {heading && heading !== title && <h3 className="math-theory-introduction">{heading}</h3>}
+      {showTitle && <h2>{title}</h2>}
+      {heading && (!showTitle || heading !== title) && <h3 className="math-theory-introduction">{heading}</h3>}
       {lesson.goal && <p className="math-theory-goal">{lesson.goal}</p>}
       {showVisual ? (
         <figure>
@@ -40,12 +43,12 @@ export function MathTheoryView({ lesson }: { lesson: NonNullable<MathItem['mathT
           </ol>
         </section>}
         {lesson.words.length > 0 && <section className="math-theory-panel is-words">
-          <h4>Les mots</h4>
-          <dl className="math-theory-panel-body math-theory-words">
-            {lesson.words.map(([word, definition, role], index) => (
-              <div key={index}>
+          {!illustratedWords && <h4>Les mots</h4>}
+          <dl className={`math-theory-panel-body math-theory-words${illustratedWords ? ' is-illustrated' : ''}`}>
+            {lesson.words.map(([word, definition, role, visual], index) => (
+              <div className={visual ? 'math-theory-word-scene' : undefined} key={index}>
                 <dt className={role && `math-theory-word-${role}`}>{word}</dt>
-                <dd>{definition}</dd>
+                <dd>{definition}{visual && <WorksheetImage {...visual} />}</dd>
               </div>
             ))}
           </dl>

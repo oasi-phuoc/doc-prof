@@ -150,6 +150,7 @@ export type TcfCeAnnonce = TcfBase<
     titre: string
     texte: string
     image: string | null
+    tableau_vrai_faux?: boolean
     presentation?: 'image-bullets' | 'portrait' | 'portraits'
     /** Faire-part : identité à droite du portrait. */
     fiche?: { nom: string; lignes: Array<{ label: string; valeur: string }> }
@@ -257,6 +258,9 @@ export type TcfPeImageQuestion = TcfBase<
     image: string
     /** Photos vocabulaire numérotées (à la place d’une planche illustrée). */
     images?: string[]
+    /** Affiche accompagnée de questions à cocher. */
+    qcm_seul?: boolean
+    tableau_vrai_faux?: boolean
     consigne: string
     nb_mots: TcfNbMots
     reponse_modele?: string

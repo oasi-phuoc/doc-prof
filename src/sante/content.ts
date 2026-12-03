@@ -69,14 +69,38 @@ export const santeTheory: Record<string, GrammarTheoryBlock[]> = {
     ],
   }),
   'soins-vocabulaire-a1': [
-    { kind: 'heading', text: 'Les mots du cabinet et de la pharmacie' },
+    { kind: 'heading', text: 'Les mots du cabinet médical' },
     table(['Mot', 'Exemple'], [
       ['le cabinet médical', 'J’appelle le cabinet médical.'],
       ['le rendez-vous', 'J’ai rendez-vous le mardi 12 à 9 h.'],
       ['la consultation', 'La consultation commence à 9 h.'],
+      ['la salle d’attente', 'J’attends dans la salle d’attente.'],
+    ]),
+  ],
+  'soins-deplacements-theorie-a1': [
+    { kind: 'heading', text: 'Aller dans un lieu ou chez une personne' },
+    { kind: 'heading', text: 'Quand on va dans un lieu' },
+    table(['Nom du lieu', 'Forme', 'Exemple'], [
+      ['Féminin singulier', 'la → à la', 'Tu vas à la pharmacie.'],
+      ['Masculin singulier', 'le → au', 'Elle va au cabinet.'],
+      ['Devant une voyelle ou un h muet', 'l’ → à l’', 'Nous allons à l’hôpital.'],
+      ['Pluriel', 'les → aux', 'Je vais aux urgences.'],
+    ]),
+    { kind: 'heading', text: 'Quand on va voir une personne' },
+    table(['Nom de personne', 'Forme', 'Exemple'], [
+      ['Féminin', 'chez + la', 'Nous allons chez la pédiatre.'],
+      ['Masculin', 'chez + le', 'Ils vont chez le dentiste.'],
+      ['Pluriel', 'chez + les ou des', 'Vous allez chez des amis ?'],
+    ]),
+  ],
+  'pharmacie-vocabulaire-a1': [
+    { kind: 'heading', text: 'Les mots de la pharmacie' },
+    table(['Mot', 'Exemple'], [
       ['la pharmacie', 'Je vais à la pharmacie.'],
       ['l’ordonnance', 'Voici mon ordonnance.'],
       ['le pharmacien, la pharmacienne', 'Je pose une question à la pharmacienne.'],
+      ['le médicament', 'Je viens chercher mon médicament.'],
+      ['le comptoir', 'Je donne mon ordonnance au comptoir.'],
     ]),
   ],
 }

@@ -1345,6 +1345,7 @@ export type ExerciseBlock = {
   santeListeningFormat?: import('@/sante/pratique-types').SanteListeningFormat
   santeListeningTrack?: import('@/sante/pratique-types').SanteListeningTrack
   santeListeningPhrases?: string[]
+  santeDiseaseIds?: string[]
   /** TCM CSC : espace supplémentaire entre les exercices d’une même page, en pixels. */
   exerciseGapPx?: number
   /** TCM CSC suites graphiques : identifiants choisis (vide = tirage). */

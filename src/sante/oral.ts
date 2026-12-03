@@ -3,6 +3,7 @@ import type { TcfPoImageInteraction } from '@/tcf/types'
 import scenes from './oral-scenes.json'
 import { oralModels } from './oral-models'
 import type { SanteActivity } from './types'
+import { isPharmacyOralId } from './soins-topics'
 
 const oralTypes: Readonly<Record<string, string>> = {
   corps: 'sante-corps-po-illustree-a1',
@@ -12,6 +13,7 @@ const oralTypes: Readonly<Record<string, string>> = {
   maladies: 'sante-maladies-po-a1',
   specialistes: 'sante-specialistes-po-a1',
   soins: 'sante-soins-po-rendez-vous-a1',
+  pharmacie: 'sante-pharmacie-po-a1',
   hygiene: 'sante-hygiene-po-a1',
   alimentation: 'sante-alimentation-po-a1',
   'sante-mentale': 'sante-sante-mentale-po-a2',
@@ -76,6 +78,9 @@ function createOralBank(topic: string, subjects: OralSubject[]): readonly TcfPoI
 const oralBanks = new Map(Object.entries(scenes).map(([topic, subjects]) => [
   oralTypes[topic]!, createOralBank(topic, subjects),
 ]))
+const careOral = oralBanks.get(oralTypes.soins!)!
+oralBanks.set(oralTypes.pharmacie!, careOral.filter(({ id }) => isPharmacyOralId(id)))
+oralBanks.set(oralTypes.soins!, careOral.filter(({ id }) => !isPharmacyOralId(id)))
 
 export const santeOralActivities: SanteActivity[] = Object.entries(oralTypes).map(([topic, type]) => {
   const exercise = oralBanks.get(type)![0]!

@@ -284,6 +284,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     santeListeningTrack: undefined,
     santeListeningFormat: undefined,
     santeListeningPhrases: undefined,
+    santeDiseaseIds: prev?.exerciseType === type.id ? prev.santeDiseaseIds : undefined,
     ...(type.preferredCount != null
       ? { count: type.preferredCount }
       : logisticsKind

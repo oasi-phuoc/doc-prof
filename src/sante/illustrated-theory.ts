@@ -141,7 +141,6 @@ const topicVisuals: Record<string, Visual> = {
   corps: { src: `${anatomy}/corps-avant.webp`, alt: 'Une personne debout, vue de face.' },
   maladies: { src: `${health}/po/a1/ss-po-maladies-03-01.webp`, alt: 'Une personne montre un thermomètre.' },
   specialistes: { src: `${health}/accueil-centre-sante.webp`, alt: 'Une personne demande une information à l’accueil d’un centre de santé.' },
-  soins: { src: '/lib/images/tcf/po/a1/prendre-rendez-vous-1.webp', alt: 'Une femme décroche le téléphone du salon.' },
   hygiene: { src: '/lib/images/vocabulaire/hygiene/savon.webp', alt: 'Un savon pour laver les mains.' },
   alimentation: { src: `${health}/po/a1/ss-po-alimentation-02-01.webp`, alt: 'Une élève prend un plateau à la cantine.' },
   'sante-mentale': { src: `${health}/premiere-visite-point-ecoute.webp`, alt: 'Une personne arrive dans un lieu où elle peut parler et être écoutée.' },
@@ -150,7 +149,8 @@ const topicVisuals: Record<string, Visual> = {
 }
 
 const lessonVisuals: Record<string, Visual> = {
-  'soins-theorie-a2': {
+  'soins-theorie-a1': { src: '/lib/images/tcf/po/a1/prendre-rendez-vous-1.webp', alt: 'Une femme décroche le téléphone du salon.' },
+  'pharmacie-theorie-a1': {
     src: `${health}/po/a1/ss-po-pharmacie-ordonnance-01-03.webp`,
     alt: 'Une personne parle avec la pharmacienne au sujet de son ordonnance.',
   },

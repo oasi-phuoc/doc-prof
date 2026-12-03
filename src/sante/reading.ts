@@ -3,6 +3,8 @@ import type { TcfCeAnnonce, TcfNiveau, TcfQuestion } from '@/tcf/types'
 import { BODY_GAME_TYPE, bodyGameBank } from './jeu-corps'
 import scenes from './reading-scenes.json'
 import type { SanteActivity } from './types'
+import { appointmentReadings } from './documents-cabinet'
+import { pharmacyReadingIds } from './soins-topics'
 
 export type SanteDocumentGenre = 'email' | 'whatsapp' | 'affiche'
 const levels: Readonly<Record<string, TcfNiveau>> = { A1: 'A0-A1', A2: 'A1-A2', B1: 'A2-B1' }
@@ -19,7 +21,11 @@ function question([enonce, answer, ...others]: string[]): TcfQuestion {
 }
 
 const banks = new Map<string, readonly TcfCeAnnonce[]>([[BODY_GAME_TYPE, [...bodyGameBank.A1, ...bodyGameBank.A2]]])
-for (const [topic, documents] of Object.entries(scenes)) {
+const byTopic = { ...scenes,
+  soins: scenes.soins.filter(({ id }) => !pharmacyReadingIds.has(id)),
+  pharmacie: scenes.soins.filter(({ id }) => pharmacyReadingIds.has(id)),
+}
+for (const [topic, documents] of Object.entries(byTopic)) {
   const level = documents[0]?.level ?? 'A1'
   const type = `sante-${topic}-ce-${level.toLowerCase()}`
   types.set(topic, type)
@@ -32,6 +38,9 @@ for (const [topic, documents] of Object.entries(scenes)) {
     }
   }))
 }
+
+const doctorType = types.get('soins')!
+banks.set(doctorType, [...banks.get(doctorType)!, ...appointmentReadings])
 
 export function santeReadingType(topic: string): string | undefined {
   return types.get(topic) ?? types.get(topic.slice('sante-'.length))
