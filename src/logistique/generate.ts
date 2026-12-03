@@ -1,6 +1,6 @@
 import { pageBlocks } from '@/math/page-model'
 import { createRng, shuffle, type Rng } from '@/math/rng'
-import type { LogistiquePresentation, MathItem, PageConfig } from '@/math/types'
+import type { LogistiqueFormatSelection, LogistiquePresentation, MathItem, PageConfig } from '@/math/types'
 import { currentLogistiquePublication, logistiquePublication, type LogistiqueUnit } from './approved-banks'
 import { logistiqueVerdicts } from './choices'
 import { logistiqueMatchContent } from './matching'
@@ -12,8 +12,8 @@ import { isLogistiqueVisualPresentation, logistiqueVisualAnswers, shuffleLogisti
 import { logistiqueStoryModules, logistiqueStoryQuestions, logistiqueStorySelectionCompatible, validLogistiqueEvaluation,
   type LogistiqueEvaluation } from './evaluation'
 import {
-  isLogistiqueReferenceType, logistiquePhotoPath, logistiquePresentationFor, logistiqueType, logistiqueTypeForDomain, logistiqueVisualPath,
-  validLogistiquePresentation, validLogistiqueSelection, type LogistiqueType,
+  isLogistiqueReferenceType, logistiquePhotoPath, logistiquePresentationFor, logistiquePresentationLabels, logistiqueType,
+  logistiqueTypeForDomain, logistiqueVisualPath, validLogistiqueFormatSelection, validLogistiquePresentation, validLogistiqueSelection, type LogistiqueType,
 } from './catalog'
 
 import { LOGISTIQUE_EVALUATION_DOMAIN } from './domains'
@@ -146,15 +146,24 @@ function hasPresentation(unit: LogistiqueUnit, presentation?: LogistiquePresenta
   return presentation === undefined
 }
 
-function eligibleUnits(type: LogistiqueType, units: readonly LogistiqueUnit[], modules = [type.module], presentation?: LogistiquePresentation): LogistiqueUnit[] {
+type QuestionFormat = LogistiquePresentation | undefined
+const allFormats = Object.keys(logistiquePresentationLabels) as LogistiquePresentation[]
+
+function eligibleFormats(type: LogistiqueType, selection?: LogistiqueFormatSelection): QuestionFormat[] {
+  if (selection === 'tous') return [...allFormats.filter((format) => validLogistiquePresentation(type, format)), undefined]
+  return Array.isArray(selection) ? selection : [selection]
+}
+
+function eligibleUnits(type: LogistiqueType, units: readonly LogistiqueUnit[], modules = [type.module], selection?: LogistiqueFormatSelection): LogistiqueUnit[] {
   const codes = new Set(modules)
+  const formats = eligibleFormats(type, selection)
   const matching = units.filter((unit) =>
     codes.has(unit.module) && unit.kind === type.kind && unit.approvedFor.includes(type.diploma) &&
     (unit.kind !== 'verification' || (
       (!unit.photoTask || logistiqueVisualPath(unit.photoTask.image.src, type.diploma)) &&
       (!unit.visualExercise || validLogistiqueVisualExercise(unit.visualExercise, (src) => logistiqueVisualPath(src, type.diploma)))
     )) &&
-    hasPresentation(unit, presentation),
+    formats.some((format) => hasPresentation(unit, format)),
   )
   return [...new Map(matching.map((unit) => [unit.id, unit])).values()]
 }
@@ -165,7 +174,7 @@ export function logistiqueEligibleCount(typeId: string): number {
 }
 
 export function logistiqueModuleCapacities(
-  type: LogistiqueType, modules: string[], revision?: string, presentation?: LogistiquePresentation,
+  type: LogistiqueType, modules: string[], revision?: string, presentation?: LogistiqueFormatSelection,
   evaluation?: LogistiqueEvaluation,
 ) {
   if (evaluation?.mode === 'histoire' && type.kind === 'maths') {
@@ -178,18 +187,58 @@ export function logistiqueModuleCapacities(
   return counts
 }
 
-export function logistiqueQuestionItems(type: LogistiqueType, modules: string[], revision?: string, presentation?: LogistiquePresentation,
-  wording = logistiqueWordingMode({}, type.diploma)): MathItem[] {
-  if (!validLogistiqueSelection(type, { modules }) || !validLogistiquePresentation(type, presentation)) return []
-  const presentationRng = presentation === 'avec-liste' || presentation === 'qcm' || presentation === 'qcm-multiple' ||
-    presentation === 'associer-textes' || isLogistiqueVisualPresentation(presentation) ? createRng(20261127) : undefined
-  return eligibleUnits(type, logistiquePublication(revision)?.units ?? [], modules, presentation)
-    .flatMap((unit) => unitItems(unit, undefined, presentation, presentationRng, wording))
+function randomizePresentation(format: QuestionFormat): boolean {
+  return format === 'avec-liste' || format === 'qcm' || format === 'qcm-multiple' ||
+    format === 'associer-textes' || isLogistiqueVisualPresentation(format)
 }
 
-export function logistiqueHasWording(type: LogistiqueType, modules: string[], revision?: string, presentation?: LogistiquePresentation) {
+export function logistiqueQuestionItems(type: LogistiqueType, modules: string[], revision?: string, selection?: LogistiqueFormatSelection,
+  wording = logistiqueWordingMode({}, type.diploma)): MathItem[] {
+  if (!validLogistiqueSelection(type, { modules }) || !validLogistiqueFormatSelection(type, selection)) return []
+  const formats = eligibleFormats(type, selection)
+  const rng = createRng(20261127)
+  return eligibleUnits(type, logistiquePublication(revision)?.units ?? [], modules, selection).flatMap((unit) => {
+    const format = formats.find((candidate) => hasPresentation(unit, candidate))
+    return unitItems(unit, undefined, format, randomizePresentation(format) ? rng : undefined, wording)
+  })
+}
+
+export function logistiqueHasWording(type: LogistiqueType, modules: string[], revision?: string, presentation?: LogistiqueFormatSelection) {
   return eligibleUnits(type, logistiquePublication(revision)?.units ?? [], modules, presentation).some((unit) =>
     unit.wording || ('table' in unit && unit.table?.questions?.some((question) => question.wording)))
+}
+
+type FormattedUnit = { unit: LogistiqueUnit; format: QuestionFormat }
+
+function drawMixedFormats(candidates: LogistiqueUnit[], formats: QuestionFormat[], modules: string[], rng: Rng,
+  count: number, quantities?: Record<string, number>): FormattedUnit[] {
+  const pool = shuffle(rng, candidates).map((unit) => {
+    const compatible = formats.filter((format) => hasPresentation(unit, format))
+    // Sous « tous », le format habituel ne remplace un format explicite que s’il est le seul disponible.
+    return { unit, formats: compatible.some(Boolean) ? compatible.filter(Boolean) : compatible }
+  })
+  const selected: FormattedUnit[] = []
+  const used = new Set<string>()
+  const remaining = quantities ? { ...quantities } : undefined
+  const hasSpace = ({ unit }: { unit: LogistiqueUnit }) => selected.length < count && !used.has(unit.id) &&
+    (!remaining || (remaining[unit.module] ?? 0) > 0)
+  const add = (unit: LogistiqueUnit, format: QuestionFormat) => {
+    selected.push({ unit, format })
+    used.add(unit.id)
+    if (remaining) remaining[unit.module]!--
+  }
+  const byFormat = formats.map((format) => ({ format, pool: pool.filter((row) => row.formats.includes(format)) }))
+    .filter(({ pool }) => pool.length)
+    .sort((a, b) => a.pool.length - b.pool.length)
+  for (const { format, pool } of byFormat) {
+    const choice = pool.find(hasSpace)
+    if (choice) add(choice.unit, format)
+  }
+  for (const choice of pool) {
+    if (hasSpace(choice)) add(choice.unit, choice.formats[0])
+    if (selected.length >= count) break
+  }
+  return quantities ? modules.flatMap((code) => selected.filter(({ unit }) => unit.module === code)) : selected
 }
 
 export function logistiqueQuestionPhotos(type: LogistiqueType, modules: string[], revision?: string) {
@@ -248,7 +297,7 @@ export function generateLogistique(
   const presentation = logistiquePresentationFor(config)
   if (!type || type.topic !== config.topic ||
       !validLogistiqueSelection(type, config.logistiqueSelection) ||
-      !validLogistiquePresentation(type, presentation)) {
+      !validLogistiqueFormatSelection(type, presentation)) {
     return { title: 'Logistique', instruction: 'Sélection indisponible.', items: [], bankQuestionCap: 0 }
   }
 
@@ -274,18 +323,21 @@ export function generateLogistique(
   const reference = isLogistiqueReferenceType(type.id)
   const candidates = excludedIds?.size ? eligible.filter(({ id }) => !excludedIds.has(id)) : eligible
   const rng = createRng(seed)
-  const selected = reference ? eligible : quantities
-    ? modules.flatMap((code) => shuffle(rng, candidates.filter((unit) => unit.module === code)).slice(0, quantities[code]))
-    : shuffle(rng, candidates).slice(0, count)
+  const mixed = presentation === 'tous' || Array.isArray(presentation)
+  const selected = mixed ? drawMixedFormats(candidates, eligibleFormats(type, presentation), modules, rng,
+    quantities ? Object.values(quantities).reduce((sum, value) => sum + value, 0) : count, quantities)
+    : (reference ? eligible : quantities
+      ? modules.flatMap((code) => shuffle(rng, candidates.filter((unit) => unit.module === code)).slice(0, quantities[code]))
+      : shuffle(rng, candidates).slice(0, count)).map((unit) => ({ unit, format: presentation }))
   return {
     title: logistiqueDocumentTitle([config]),
     instruction: eligible.length
       ? reference ? type.description
+        : mixed ? 'Suivez la consigne de chaque question.'
         : presentation === 'sans-liste' || presentation === 'avec-liste' ? 'Complétez les textes.' : type.instruction
       : modules.length ? 'Contenu à compléter pour cette sélection.' : 'Sélectionnez au moins un sous-thème.',
-    items: selected.flatMap((unit) => unitItems(unit, config.logistiqueTheoryView, presentation,
-      presentation === 'avec-liste' || presentation === 'qcm' || presentation === 'qcm-multiple' ||
-        presentation === 'associer-textes' || isLogistiqueVisualPresentation(presentation) ? rng : undefined,
+    items: selected.flatMap(({ unit, format }) => unitItems(unit, config.logistiqueTheoryView, format,
+      randomizePresentation(format) ? rng : undefined,
       logistiqueWordingMode(config, type.diploma))),
     bankQuestionCap: reference && eligible.length ? undefined : eligible.length,
   }

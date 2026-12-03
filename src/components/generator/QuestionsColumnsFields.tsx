@@ -41,7 +41,7 @@ import {
 } from '@/tcf/tagged-picker'
 import { isOralComprehensionExercise } from '@/components/generator/page-helpers'
 import { useEffect, useId, useState } from 'react'
-import type { ExerciseBlock, WorksheetPage } from '@/math/types'
+import type { ExerciseBlock, LogistiqueFormatSelection, WorksheetPage } from '@/math/types'
 import { SOUTIEN_LEVEL_FILTERS } from '@/francais/soutien/phrases-data'
 
 /** Total de formes CSC : la saisie reste libre, la valeur n’est retenue qu’entre 12 et 80. */
@@ -215,6 +215,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     sheetTotalPoints,
   } = props
   const quantityId = useId()
+  const [formatNotice, setFormatNotice] = useState('')
   const santeReading = Boolean(santeReadingBank(activeBlock.exerciseType))
   if (isAcmType(activeBlock.exerciseType) ||
     isSanteType(activeBlock.exerciseType) && !santeReading && activeBlock.exerciseType !== SANTE_BODY_LISTEN_TYPE &&
@@ -271,6 +272,38 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
       logistics, selectedModules, activeBlock.logistiqueBankRevision, id,
     ).values()].reduce((total, stock) => total + stock, 0),
   })) : []
+  const availableFormats = presentations.filter(({ capacity }) => capacity > 0)
+  const selectedFormats = Array.isArray(presentation) ? presentation : []
+
+  function changeLogistiqueFormats(next?: LogistiqueFormatSelection) {
+    if (!logistics || next === presentation) return
+    if (activeBlock.libreItems?.some(({ libreLocked }) => libreLocked)) {
+      setFormatNotice('Déverrouillez les questions protégées avant de modifier les formats.')
+      return
+    }
+    const capacities = logistiqueModuleCapacities(logistics, selectedModules, activeBlock.logistiqueBankRevision, next)
+    const quantities = evalMode ? activeBlock.logistiqueSelection?.quantities : undefined
+    const missing = quantities && selectedModules.filter((code) => (capacities.get(code) ?? 0) < (quantities[code] ?? 0))
+    if (missing?.length) {
+      setFormatNotice(`Le stock est insuffisant pour le quota des modules ${missing.join(', ')}. Ajustez les quantités ou les formats.`)
+      return
+    }
+    if (activeBlock.libreItems?.length &&
+        !window.confirm('Changer de présentation remplacera le contenu libre de cette activité. Continuer ?')) return
+    const capacity = [...capacities.values()].reduce((sum, size) => sum + size, 0)
+    const reduceCount = capacity > 0 && !quantities && activeBlock.count > capacity
+    setFormatNotice(reduceCount ? `Cette sélection permet de tirer ${capacity} question${capacity === 1 ? '' : 's'}.` : '')
+    const sameGaps = (presentation === 'sans-liste' || presentation === 'avec-liste') &&
+      (next === 'sans-liste' || next === 'avec-liste')
+    updatePage({
+      logistiqueGapMode: undefined,
+      logistiquePresentation: next,
+      libreItems: undefined,
+      libreInstruction: undefined,
+      ...(reduceCount ? { count: capacity } : {}),
+      ...(sameGaps ? {} : { tcfPageBreakAfter: undefined }),
+    })
+  }
   const mapPlan = activeBlock.exerciseType === REAL_MAP_TYPE ? realMapPlan(activeBlock.realMapId) : undefined
   return (
     <>
@@ -312,30 +345,35 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   </SelectBox>
                 </>
               )}
-              {supportsPresentation && (presentations.some(({ capacity }) => capacity > 0) || presentation) ? (
-                <SelectBox label="Présentation des questions" value={presentation ?? 'questions'} onChange={(value) => {
-                  const option = presentations.find(({ id }) => id === value)
-                  const next = option?.id
-                  if (next === presentation) return
-                  if (activeBlock.libreItems?.length &&
-                      !window.confirm('Changer de présentation remplacera le contenu libre de cette activité. Continuer ?')) return
-                  const sameGaps = (presentation === 'sans-liste' || presentation === 'avec-liste') &&
-                    (next === 'sans-liste' || next === 'avec-liste')
-                  updatePage({
-                    logistiqueGapMode: undefined,
-                    logistiquePresentation: next,
-                    libreItems: undefined,
-                    libreInstruction: undefined,
-                    ...(option && activeBlock.count > option.capacity ? { count: Math.max(1, option.capacity) } : {}),
-                    ...(sameGaps ? {} : { tcfPageBreakAfter: undefined }),
-                  })
-                }}>
+              {supportsPresentation && (availableFormats.length > 0 || presentation) ? <>
+                <SelectBox label="Présentation des questions" value={Array.isArray(presentation) ? 'plusieurs' : presentation ?? 'questions'}
+                  onChange={(value) => {
+                    if (value === 'plusieurs') {
+                      const first = availableFormats.find(({ id }) => id === presentation)
+                      const starting = [first, ...availableFormats.filter(({ id }) => id !== presentation)].filter((option) => option != null)
+                      changeLogistiqueFormats(starting.slice(0, 2).map(({ id }) => id))
+                    } else changeLogistiqueFormats(value === 'tous' ? 'tous' : presentations.find(({ id }) => id === value)?.id)
+                  }}>
                   <option value="questions">Questions habituelles</option>
+                  <option value="tous">Tous les formats compatibles</option>
+                  <option value="plusieurs" disabled={availableFormats.length < 2 && !selectedFormats.length}>Plusieurs formats</option>
                   {presentations.map(({ id, label, capacity }) => (
                     <option key={id} value={id} disabled={!capacity}>{label}{!capacity ? ' (indisponible)' : ''}</option>
                   ))}
                 </SelectBox>
-              ) : null}
+                {selectedFormats.length > 0 && <fieldset className="logistique-format-list">
+                  <legend>Formats de l’activité</legend>
+                  {presentations.filter(({ id, capacity }) => capacity || selectedFormats.includes(id)).map(({ id, label, capacity }) =>
+                    <label key={id}>
+                      <input type="checkbox" checked={selectedFormats.includes(id)}
+                        disabled={selectedFormats.length === 1 && selectedFormats.includes(id)}
+                        onChange={(event) => changeLogistiqueFormats(event.target.checked
+                          ? [...selectedFormats, id] : selectedFormats.filter((format) => format !== id))} />
+                      {label} · {capacity}
+                    </label>)}
+                </fieldset>}
+                {formatNotice && <p className="muted" role="status">{formatNotice}</p>}
+              </> : null}
               {showWording && <SelectBox label="Formulation des questions" value={logistiqueWordingMode(activeBlock, 'CFC')}
                 onChange={(wording) => {
                   if (wording !== 'normal' && wording !== 'falc') return

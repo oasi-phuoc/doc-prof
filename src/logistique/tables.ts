@@ -1,7 +1,7 @@
 import { validLogistiqueWording, type LogistiqueWording } from './wording'
 import { logistiqueBloomLevels } from './evaluation'
 import { validLogistiqueResponseLines } from './responses'
-import type { LogistiqueResponseLines, MathItem } from '@/math/types'
+import type { LogistiqueQuestionImage, LogistiqueResponseLines, MathItem } from '@/math/types'
 
 export type LogistiqueTablePresentation =
   | 'tableau-donnees' | 'tableau-dates' | 'tableau-comparaison' | 'tableau-classement' | 'tableau-ordre'
@@ -22,6 +22,7 @@ export type LogistiqueDocumentQuestion = {
   points?: number
   wording?: LogistiqueWording
   figure?: LogistiqueDocumentFigure
+  images?: LogistiqueQuestionImage[]
   assessment?: LogistiqueQuestionAssessment
   responseLines?: LogistiqueResponseLines
 } & (

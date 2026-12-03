@@ -3,11 +3,13 @@ import curriculum from './curriculum.generated.json'
 import { validLogistiqueGaps } from './gaps'
 import { validLogistiqueChoice } from './choices'
 import { validLogistiqueMatching } from './matching'
-import { isLogistiqueTablePresentation, logistiqueCasePoints, validLogistiqueExerciseTable } from './tables'
+import { isLogistiqueTablePresentation, logistiqueCasePoints, validLogistiqueExerciseTable, type LogistiqueDocumentQuestion } from './tables'
 import { isLogistiqueStoryQuestion, logistiqueStorySelectionCompatible, validLogistiqueAssessment, validLogistiqueEvaluation } from './evaluation'
 import { validLogistiqueWording } from './wording'
 import { validLogistiqueResponseLines } from './responses'
 import { isLogistiqueVisualPresentation, logistiqueVisualAnswers, validLogistiqueVisualExercise } from './visual-exercises'
+import { validLibreRaster } from '../fiches/libre-metadata'
+import { LOGISTIQUE_MAX_QUESTION_IMAGES } from './question-images'
 
 import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from './domains'
 
@@ -188,6 +190,15 @@ export function validLogistiquePresentation(type: LogistiqueType, presentation: 
   return validLogistiqueGapMode(type, presentation)
 }
 
+export function validLogistiqueFormatSelection(type: LogistiqueType, selection: unknown): boolean {
+  if (!Array.isArray(selection) && selection !== 'tous') return validLogistiquePresentation(type, selection)
+  return !isLogistiqueReferenceType(type.id) && (selection === 'tous' || (
+    selection.length > 0 && selection.length <= Object.keys(logistiquePresentationLabels).length &&
+    new Set(selection).size === selection.length && selection.every((format) =>
+      typeof format === 'string' && validLogistiquePresentation(type, format))
+  ))
+}
+
 export function logistiquePhotoPath(src: unknown, diploma?: LogistiqueDiploma): src is string {
   if (typeof src !== 'string') return false
   const path = /^\/assets\/logistique\/\d{3}\/\d{3}\/(commun|afp|cfc)\/[a-z0-9-]+-photo-v\d+\.webp$/.exec(src)
@@ -206,7 +217,7 @@ export function logistiqueVisualPath(src: unknown, diploma?: LogistiqueDiploma):
 function validLogistiqueQuestionImage(image: unknown, diploma: LogistiqueDiploma): image is LogistiqueQuestionImage {
   if (!image || typeof image !== 'object' || Array.isArray(image)) return false
   const { src, alt, caption, placement, visibility, width } = image as Partial<LogistiqueQuestionImage>
-  return logistiqueVisualPath(src, diploma) &&
+  return (logistiqueVisualPath(src, diploma) || validLibreRaster(src)) &&
     typeof alt === 'string' && alt.length <= 180 &&
     typeof caption === 'string' && caption.length <= 160 &&
     (width === 100 || width === 140 || width === 180) &&
@@ -244,7 +255,7 @@ export function validLogistiqueCataloguePages(pages: readonly CataloguePage[]): 
     return type?.diploma === firstType.diploma && type.topic === block.topic &&
       validLogistiqueSelection(type, selection) &&
       validLogistiqueGapMode(type, gapMode) &&
-      validLogistiquePresentation(type, presentation) &&
+      validLogistiqueFormatSelection(type, presentation) &&
       (wordingMode === undefined || (!isLogistiqueReferenceType(type.id) && (wordingMode === 'normal' || wordingMode === 'falc'))) &&
       (gapMode === undefined || presentation === undefined) &&
       (evaluation === undefined || (!isLogistiqueReferenceType(type.id) && validLogistiqueEvaluation(evaluation) &&
@@ -268,11 +279,15 @@ export function validLogistiqueCataloguePages(pages: readonly CataloguePage[]): 
           subthemes.some(({ code, diploma }) =>
             code === item.logistiqueLocalModule && diploma === type.diploma))) &&
         (item?.logistiqueImage === undefined || validLogistiqueQuestionImage(item.logistiqueImage, type.diploma)) &&
+        (item?.logistiqueAdditionalImages === undefined || (!isLogistiqueReferenceType(type.id) &&
+          item.logistiqueImage !== undefined && Array.isArray(item.logistiqueAdditionalImages) &&
+          item.logistiqueAdditionalImages.length < LOGISTIQUE_MAX_QUESTION_IMAGES &&
+          item.logistiqueAdditionalImages.every((image: unknown) => validLogistiqueQuestionImage(image, type.diploma)))) &&
         (item?.logistiquePhotoPresentation === undefined || (type.kind === 'verification' && item.layout === 'text' &&
           isLogistiquePhotoPresentation(item.logistiquePhotoPresentation) && !item.logistiqueGaps && !item.logistiqueTable && !item.options &&
           item.logistiqueImage?.visibility === 'both' && Boolean(item.logistiqueImage.alt.trim()))) &&
         (item?.logistiqueVisualExercise === undefined || (type.kind === 'verification' && item.layout === 'text' &&
-          !item.logistiqueImage && !item.logistiqueGaps && !item.logistiqueTable && !item.logistiqueResponseLines && !item.options &&
+          !item.logistiqueGaps && !item.logistiqueTable && !item.logistiqueResponseLines && !item.options &&
           validLogistiqueVisualExercise(item.logistiqueVisualExercise, (src) => logistiqueVisualPath(src, type.diploma)) &&
           item.answer === logistiqueVisualAnswers(item.logistiqueVisualExercise))) &&
         (item?.logistiqueChoice === undefined || (type.kind === 'verification' && validLogistiqueChoice(item))) &&
@@ -282,6 +297,8 @@ export function validLogistiqueCataloguePages(pages: readonly CataloguePage[]): 
           !item.logistiqueGaps && !item.logistiqueTable && validLogistiqueResponseLines(item.logistiqueResponseLines))) &&
         (item?.logistiqueTable === undefined || (
           !item.logistiqueGaps && validLogistiqueExerciseTable(item.logistiqueTable) &&
+          item.logistiqueTable.questions?.every(({ images }: LogistiqueDocumentQuestion) => images === undefined || (Array.isArray(images) &&
+            images.length <= LOGISTIQUE_MAX_QUESTION_IMAGES && images.every((image) => validLogistiqueQuestionImage(image, type.diploma)))) !== false &&
           validLogistiquePresentation(type, item.logistiqueTable.presentation) &&
           (logistiqueCasePoints(item.logistiqueTable) === undefined || item.points === logistiqueCasePoints(item.logistiqueTable)))) &&
         (item?.logistiqueGaps === undefined || (type.kind === 'verification' && validLogistiqueGaps(item.prompt, item.logistiqueGaps)))) &&

@@ -2,6 +2,8 @@ import { WorksheetImage } from '@/components/WorksheetImage'
 import { renderEnonceText } from '@/components/tcf/TcfQuestions'
 import { Fragment, type ReactNode } from 'react'
 import { logistiqueVisualPath } from '@/logistique/catalog'
+import { validLibreRaster } from '@/fiches/libre-metadata'
+import { logistiqueQuestionImages, logistiqueQuestionImageUrl } from '@/logistique/question-images'
 import { theorySpacerDivisor, type GrammarTheoryBlock } from '@/francais/grammar-theory'
 import {
   TheoryFlow,
@@ -40,19 +42,33 @@ import {
 } from './algebra'
 
 export function LogistiqueIllustratedPrompt({ item, mode, children }: { item: MathItem; mode: PreviewMode; children: ReactNode }) {
-  const image = item.logistiqueImage
-  if (!image || (image.visibility === 'answers' && mode !== 'answers') || !logistiqueVisualPath(image.src)) return children
-  const figure = (
-    <figure className="logistique-question-image" style={{ width: image.width }}>
-      <WorksheetImage editable={false} applyOverrides={false} src={import.meta.env.BASE_URL + image.src.slice(1)} alt={image.alt} />
+  const images = logistiqueQuestionImages(item).filter(({ visibility, src }) =>
+    (visibility === 'both' || mode === 'answers') && (logistiqueVisualPath(src) || validLibreRaster(src)))
+  if (!images.length) return children
+  const figure = (image: (typeof images)[number], index: number) => (
+    <figure key={index} className="logistique-question-image" style={{ width: image.width }}>
+      <WorksheetImage editable={false} applyOverrides={false} src={logistiqueQuestionImageUrl(image.src, import.meta.env.BASE_URL)} alt={image.alt} />
       {image.caption && <figcaption>{image.caption}</figcaption>}
     </figure>
   )
-  return (
-    <div className={`logistique-illustrated-prompt is-${image.placement}`}>
-      {image.placement !== 'apres' && figure}
+  if (images.length === 1) {
+    const image = images[0]!
+    return <div className={`logistique-illustrated-prompt is-${image.placement}`}>
+      {image.placement !== 'apres' && figure(image, 0)}
       {children}
-      {image.placement === 'apres' && figure}
+      {image.placement === 'apres' && figure(image, 0)}
+    </div>
+  }
+  const gallery = (placement: (typeof images)[number]['placement']) => {
+    const group = images.filter((image) => image.placement === placement)
+    return group.length > 0 && <div className={`logistique-question-gallery is-${placement}`}>{group.map(figure)}</div>
+  }
+  return (
+    <div className="logistique-illustrated-prompt">
+      {gallery('avant')}
+      {gallery('droite')}
+      {children}
+      {gallery('apres')}
     </div>
   )
 }
@@ -684,7 +700,7 @@ export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem
   if (item.readingText) return <p className="prompt-stack-text">{prompt}</p>
   if (item.logistiqueVisualExercise) return (
     <div className="prompt-stack logistique-visual-prompt">
-      <p className="prompt-stack-text">{prompt}</p>
+      <LogistiqueIllustratedPrompt item={item} mode={mode}><p className="prompt-stack-text">{prompt}</p></LogistiqueIllustratedPrompt>
       <LogistiqueVisualExerciseView exercise={item.logistiqueVisualExercise} mode={mode} />
     </div>
   )
@@ -719,7 +735,8 @@ export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem
         {questions && questions.length > 0 ? <ol type="a" start={offset + 1} className="logistique-document-questions">
           {questions.map((question, index) => {
             const part: MathItem = { layout: 'text', prompt: question.prompt, answer: question.answer,
-              logistiqueSource: item.logistiqueSource, logistiqueLocalModule: item.logistiqueLocalModule }
+              logistiqueSource: item.logistiqueSource, logistiqueLocalModule: item.logistiqueLocalModule,
+              logistiqueImage: question.images?.[0], logistiqueAdditionalImages: question.images?.slice(1) }
             const correctionFigure = show ? question.figure?.correctionSrc : undefined
             const figure = question.figure && <figure className="logistique-question-image logistique-document-figure"
               data-logistique-compact={question.figure.compact}
@@ -734,7 +751,7 @@ export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem
               {question.kind === 'choix' ? <>{figure}<SelectPillsRow item={{ ...part, layout: 'select', options: question.options }} mode={mode} /></>
                 : question.kind === 'calcul' ? <>{figure}<ProblemBlock item={{ ...part, calcAnswer: question.calculation }} mode={mode} /></>
                 : <>
-                  <p>{question.prompt}</p>
+                  <LogistiqueIllustratedPrompt item={part} mode={mode}><p>{question.prompt}</p></LogistiqueIllustratedPrompt>
                   {figure}
                   {question.responseLines
                     ? <LogistiqueResponseFields response={question.responseLines} answer={question.answer} show={show} />

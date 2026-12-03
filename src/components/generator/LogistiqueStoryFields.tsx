@@ -31,6 +31,18 @@ const returnsQuantities = [
   ['held', 'Quantité maintenue bloquée'],
   ['ordered', 'Stock disponible avant le retour'],
 ] as const
+const supplyQuantities = [
+  ['expected', 'Stock cible'],
+  ['received', 'Quantité comptée'],
+  ['held', 'Quantité bloquée'],
+  ['ordered', 'Unités par carton fournisseur'],
+] as const
+const postalQuantities = [
+  ['expected', 'Quantité commandée'],
+  ['received', 'Quantité comptée'],
+  ['held', 'Quantité isolée pour contrôle'],
+  ['ordered', 'Capacité d’un colis (unités)'],
+] as const
 type Quantity = typeof receptionQuantities[number][0]
 const storyFields: Record<LogistiqueStoryTemplate, {
   quantities: ReadonlyArray<readonly [Quantity, string]>
@@ -58,6 +70,16 @@ const storyFields: Record<LogistiqueStoryTemplate, {
   retours: {
     quantities: returnsQuantities,
     invalid: 'Renseignez l’entreprise et la marchandise. Saisissez des quantités entières et positives ou nulles. La quantité bloquée doit rester dans le lot reçu.',
+  },
+  approvisionnement: {
+    quantities: supplyQuantities,
+    positive: ['expected', 'ordered'],
+    invalid: 'Renseignez l’entreprise et la marchandise. Une commande doit être nécessaire. Le stock cible doit dépasser le stock disponible et un carton doit contenir au moins une unité.',
+  },
+  'depot-postal': {
+    quantities: postalQuantities,
+    positive: ['expected', 'ordered'],
+    invalid: 'Renseignez l’entreprise et la marchandise. Il faut au moins une unité commandée, une unité disponible et une place dans un colis.',
   },
 }
 

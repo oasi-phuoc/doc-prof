@@ -145,6 +145,57 @@ const alternatives: Record<LogistiqueStoryTemplate, (story: LogistiqueStory) => 
       },
     }
   },
+  approvisionnement: ({ expected, received, held, ordered }) => {
+    const available = received - held
+    const gap = expected - available
+    const cartons = Math.ceil(gap / ordered)
+    const orderedUnits = cartons * ordered
+    const stock = available + orderedUnits
+    const selection = 'Mettre les cartons de côté et signaler le code article différent.'
+    return {
+      '311': {
+        prompt: `Un collègue utilise tout le stock physique de ${received} unités dans son calcul, dont ${held} sont bloquées. Corrigez son évaluation du stock disponible puis calculez le manque par rapport à la cible de ${expected}.`,
+        calculation: `${received} − ${held} = ${available} disponibles\n${expected} − ${available} = ${gap} à commander`,
+        answer: `Le disponible est de ${available} unités. Le besoin est de ${gap} unités.`,
+        criteria: 'Déduire les unités bloquées du disponible, puis calculer le besoin (1 point chaque résultat).', bloom: 'analyser',
+      },
+      '302': {
+        prompt: `Il manque ${gap} unités. Vous commandez des cartons de ${ordered} unités. Calculez le nombre de cartons à acheter, le nouveau stock disponible après une réception conforme et le dépassement éventuel de la cible de ${expected} unités.`,
+        calculation: `${gap} ÷ ${ordered} → ${cartons} cartons\n${available} + ${orderedUnits} = ${stock}\n${stock} − ${expected} = ${stock - expected}`,
+        answer: `Commandez ${cartons} carton(s). Le nouveau disponible sera de ${stock} unités, soit ${stock - expected} unité(s) en plus de la cible.`,
+        criteria: 'Quantité par cartons complets, nouveau disponible et dépassement exacts (1 point chacun).',
+      },
+      '304': {
+        prompt: `Vous recevez bien les ${cartons} carton(s) commandés. Le marquage indique ET-21 alors que la commande porte sur ET-12. Que faites-vous ?`,
+        options: [selection, 'Valider la livraison puisque le nombre de cartons est exact.', 'Remplacer les étiquettes par des ET-12 et ranger la livraison.'],
+        answer: selection, criteria: 'Ne pas valider la livraison et signaler l’écart d’identification (1 point).', bloom: 'appliquer',
+      },
+    }
+  },
+  'depot-postal': ({ expected, received, held, ordered }) => {
+    const available = received - held
+    const prepared = Math.min(expected, available)
+    const cartons = Math.ceil(prepared / ordered)
+    return {
+      '611': {
+        prompt: `Sur les ${received} unités comptées, ${held} restent en contrôle. Expliquez pourquoi vous n’intégrez pas ces unités à la préparation. Calculez le stock utilisable et la quantité à indiquer sur le bon de préparation pour une commande de ${expected} unités.`,
+        calculation: `${received} − ${held} = ${available} utilisables\nmin(${expected}, ${available}) = ${prepared} à préparer`,
+        answer: `Les unités en contrôle ne sont pas libérées. Le stock utilisable est de ${available} unités et le bon doit indiquer ${prepared} unités.`,
+        criteria: 'Justification de l’exclusion, stock utilisable et quantité à préparer (1 point chacun).', bloom: 'analyser',
+      },
+      '615': {
+        prompt: `Vous avez préparé ${prepared} unités et vous avez placé au plus ${ordered} unités dans chacun des ${cartons} colis. Numérotez les colis à reporter sur le bordereau et calculez le nombre de places encore libres dans le dernier.`,
+        calculation: `${cartons} × ${ordered} − ${prepared} = ${cartons * ordered - prepared} places libres`,
+        answer: `Numérotez les colis de 1 à ${cartons} sur le bordereau. Il reste ${cartons * ordered - prepared} place(s) libre(s) dans le dernier.`,
+        criteria: 'Numérotation complète (1 point), calcul (1 point) et places restantes (1 point).',
+      },
+      '614': {
+        prompt: `Au point A, vous déposez les ${cartons} colis et recevez un justificatif. Indiquez deux contrôles à faire avant de classer cette preuve avec votre bordereau.`,
+        answer: `Contrôlez que le justificatif couvre les ${cartons} colis. Vérifiez que leurs références correspondent à celles du bordereau.`,
+        criteria: 'Vérification de la quantité ou de l’ensemble des colis et rapprochement des références (1 point chacun).', bloom: 'appliquer',
+      },
+    }
+  },
 }
 
 export function logistiqueStoryAlternatives(story: LogistiqueStory): Readonly<Partial<Record<string, Alternative>>> {

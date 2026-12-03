@@ -2158,12 +2158,19 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 }
 .logistique-image-fields>summary{cursor:pointer;font-weight:600}
 .logistique-image-fields[open]>:not(summary){margin-top:8px}
+.logistique-image-entry{min-width:0;display:grid;gap:8px;padding:8px;border:1px solid var(--line,#dedbd7);border-radius:8px}
+.logistique-format-list{display:grid;gap:5px;min-width:0;padding:8px 10px;border:1px solid var(--line,#dedbd7);border-radius:8px}
+.logistique-format-list label{display:flex;align-items:baseline;gap:6px}
 .logistique-image-thumbnail{display:block;max-width:120px;max-height:74px;object-fit:contain}
 .logistique-illustrated-prompt{display:flow-root;min-width:0;width:100%}
 .logistique-question-image{max-width:100%;margin:4px auto 6px;padding:1.3mm;border:1px solid #a8a29e;border-radius:1.7mm}
 .logistique-illustrated-prompt.is-droite .logistique-question-image{float:right;max-width:40%;margin-inline-start:3mm}
 .logistique-question-image img{display:block;width:100%;max-height:115px;object-fit:contain}
 .logistique-question-image figcaption{margin-top:4px;font-size:.78em;line-height:1.22;overflow-wrap:anywhere}
+.logistique-question-gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;clear:both}
+.logistique-question-gallery .logistique-question-image{margin:4px 0 6px;max-width:calc(50% - 4px)}
+.logistique-question-gallery.is-droite{float:right;width:40%;margin-inline-start:3mm;clear:none}
+.logistique-question-gallery .logistique-question-image:only-child{max-width:100%}
 .a5-half .logistique-question-image{margin-block:0 2px;padding:.8mm}
 .a5-half .logistique-question-image img{max-height:62px}
 .a5-half .logistique-illustrated-prompt.is-avant .logistique-question-image img{max-height:99px}

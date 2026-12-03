@@ -7,6 +7,7 @@ import type { ExerciseBlock, MathItem, PageConfig } from '@/math/types'
 import { isLogistiqueDomain, isLogistiqueReferenceType, logistiquePresentationFor, logistiqueType } from './catalog'
 import { applyLogistiqueStoryChange, logistiqueStoryVariant, validLogistiqueStory, type LogistiqueStory } from './evaluation'
 import { generateLogistique, logistiqueQuestionItems } from './generate'
+import { isProtectedLogistiqueQuestion, logistiqueItemPresentation } from './libre'
 import { validLogistiquePages } from './recipe'
 import { logistiqueCasePoints } from './tables'
 import { logistiqueWordingMode } from './wording'
@@ -27,15 +28,18 @@ function newIndependentQuestions(block: ExerciseBlock, items: MathItem[], seed: 
   const sourceIds = new Set(items.map(({ logistiqueSource }) => logistiqueSource?.id))
   const promptKey = (item: MathItem) => item.prompt?.normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase()
   const printed = new Set(items.map(promptKey))
+  const selection = logistiquePresentationFor(block)
+  const mixed = selection === 'tous' || Array.isArray(selection)
   const pool = shuffle(createRng(seed), logistiqueQuestionItems(type, codes, block.logistiqueBankRevision,
-    logistiquePresentationFor(block), logistiqueWordingMode(block, type.diploma)))
+    selection, logistiqueWordingMode(block, type.diploma)))
   let replaced = 0
   let limited = 0
   const next = items.map((previous) => {
     const source = previous.logistiqueSource
-    if (previous.libreLocked || previous.logistiqueLocalModule) return previous
+    if (isProtectedLogistiqueQuestion(previous) || previous.logistiqueLocalModule) return previous
     const index = pool.findIndex((candidate) => candidate.logistiqueSource?.module === source?.module &&
       !sourceIds.has(candidate.logistiqueSource?.id) && !printed.has(promptKey(candidate)) &&
+      (!mixed || logistiqueItemPresentation(candidate) === logistiqueItemPresentation(previous)) &&
       (logistiqueCasePoints(candidate.logistiqueTable) !== undefined
         ? candidate.points === previous.points : logistiqueCasePoints(previous.logistiqueTable) === undefined) &&
       (!previous.logistiqueAssessment?.objective || previous.logistiqueAssessment.objective === candidate.logistiqueAssessment?.objective) &&

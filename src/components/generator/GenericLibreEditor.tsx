@@ -6,6 +6,7 @@ import { logistiqueCasePoints } from '@/logistique/tables'
 import { logistiqueVisualAnswers } from '@/logistique/visual-exercises'
 import type { LogistiqueType } from '@/logistique/catalog'
 import { LogistiqueImageFields, type LogistiquePhotoChoice } from './LogistiqueImageFields'
+import { logistiqueQuestionImages } from '@/logistique/question-images'
 import { LogistiqueGapEditor } from './LogistiqueGapEditor'
 import { LogistiqueTableEditor } from './LogistiqueTableEditor'
 import { LogistiqueResponseEditor } from './LogistiqueResponseEditor'
@@ -172,8 +173,8 @@ export function GenericLibreEditor({
                     answer: logistiqueResponseLines.answers.join('\n'), libreCorrectionPending: true,
                   }),
                 })} />}
-              {item.logistiqueTable && <LogistiqueTableEditor table={item.logistiqueTable}
-                onChange={(logistiqueTable) => patchItem(index, { logistiqueTable, libreCorrectionPending: true,
+              {item.logistiqueTable && <LogistiqueTableEditor table={item.logistiqueTable} photos={modulePhotos}
+                onChange={(logistiqueTable) => !item.libreLocked && patchItem(index, { logistiqueTable, libreCorrectionPending: true,
                   ...(logistiqueTable.questions ? { answer: logistiqueTable.questions.map(({ answer }) => answer).join('\n') } : {}),
                   ...(casePoints !== undefined ? { points: logistiqueCasePoints(logistiqueTable) } : {}),
                 })} />}
@@ -318,11 +319,12 @@ export function GenericLibreEditor({
                     onChangeItems(items.toSpliced(index, 1))
                   }}>Supprimer</button>
               </div>}
-              {logistiquePhotos && !item.logistiqueVisualExercise && <LogistiqueImageFields
+              {logistiquePhotos && <LogistiqueImageFields
                 photos={modulePhotos}
-                image={item.logistiqueImage}
+                images={logistiqueQuestionImages(item)}
                 required={Boolean(item.logistiquePhotoPresentation)}
-                onChange={(logistiqueImage) => patchItem(index, { logistiqueImage,
+                onChange={([logistiqueImage, ...additional]) => !item.libreLocked && patchItem(index, { logistiqueImage,
+                  logistiqueAdditionalImages: additional.length ? additional : undefined,
                   ...(item.logistiquePhotoPresentation && logistiqueImage?.src !== item.logistiqueImage?.src
                     ? { libreCorrectionPending: true } : {}),
                 })} />}
@@ -413,7 +415,7 @@ export function GenericLibreEditor({
                   setReplacement(undefined)
                 }}>Remplacer par cette question</button>
               </div> : <p className="muted" role="status">{logistique?.story ? 'Aucune autre variante pour cette étape.'
-                : 'Aucune autre question de ce format dans le module et la banque de la fiche.'}</p>)}
+                : 'Aucune autre question compatible dans le module et la banque de la fiche.'}</p>)}
             </div>
           </li>
           )

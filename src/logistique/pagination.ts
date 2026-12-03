@@ -2,8 +2,9 @@ import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
 import { headingForSlice } from '@/math/page-break-heading'
 import { isWrittenProblem } from '@/math/problem-help'
 import { sliceLogistiqueMatch } from './matching'
+import { logistiqueQuestionImages } from './question-images'
 import { isLogistiqueChartPresentation, sliceLogistiqueTable, type LogistiqueTableRange } from './tables'
-import type { LogistiqueResponseLines, MathItem, WorksheetBlock, WorksheetPage } from '@/math/types'
+import type { LogistiqueQuestionImage, LogistiqueResponseLines, MathItem, WorksheetBlock, WorksheetPage } from '@/math/types'
 
 export type LogistiquePageLayout = {
   a5?: boolean
@@ -145,6 +146,18 @@ function theoryHeight(block: GrammarTheoryBlock, width: number, scale: number, a
   }
 }
 
+function galleryHeight(images: readonly LogistiqueQuestionImage[], a5: boolean, scale: number): number {
+  return (['avant', 'droite', 'apres'] as const).reduce((height, placement) => {
+    const group = images.filter((image) => image.placement === placement)
+    const rows = group.map((image) => {
+      const captionColumns = Math.max(8, (image.width - 12) / (7 * scale))
+      return (a5 ? 99 : 136) + (image.caption ? lineCount(image.caption, captionColumns) * 17 * scale : 0)
+    })
+    for (let index = 0; index < rows.length; index += 2) height += Math.max(rows[index]!, rows[index + 1] ?? 0)
+    return height
+  }, 0)
+}
+
 function height(item: MathItem, a5: boolean, scale: number): number {
   const table = item.logistiqueTable
   const chart = isLogistiqueChartPresentation(table?.presentation)
@@ -175,17 +188,15 @@ function height(item: MathItem, a5: boolean, scale: number): number {
     return a5TheoryHeight(theory, scale)
   }
   if (item.theoryBlock) return theoryHeight(item.theoryBlock, a5 ? width * 0.9 : width, scale, a5)
+  const imageHeight = galleryHeight(logistiqueQuestionImages(item), a5, scale)
   const visual = item.logistiqueVisualExercise
   if (visual) {
-    const prompt = 24 * lineCount(item.prompt ?? '', width * 1.2) * scale
+    const prompt = imageHeight + 24 * lineCount(item.prompt ?? '', width * 1.2) * scale
     if (visual.presentation === 'qcm-photos') return prompt + (a5 ? 106 : 146)
     if (a5) return 112 + prompt + visual.targets.reduce((sum, { text }) => sum + 6 + 20 * lineCount(text, width * .92) * scale, 0)
     const target = Math.max(...visual.targets.map(({ text }) => 20 * lineCount(text, width * .42) * scale))
     return 22 + prompt + visual.photos.length * (8 + Math.max(84, target))
   }
-  const image = item.logistiqueImage
-  const captionColumns = image ? Math.max(8, (image.width - 12) / (7 * scale)) : 1
-  const imageHeight = image ? (a5 ? 99 : 136) + (image.caption ? lineCount(image.caption, captionColumns) * 17 * scale : 0) : 0
   const narrativeHeight = item.logistiqueNarrative
     ? 8 + lineCount(item.logistiqueNarrative, width * 1.2) * 18 * scale : 0
   if (item.logistiqueGaps) {
@@ -232,7 +243,8 @@ function height(item: MathItem, a5: boolean, scale: number): number {
       const criteria = question.assessment
         ? 6 + 16 * lineCount(question.assessment.criteria.map(({ label, points }) => `${points} pt ${label}`).join(' · '), width)
         : 0
-      return total + (6 + response + format + figure + criteria + (question.points !== undefined ? 15 : 0)) * scale
+      return total + galleryHeight(question.images ?? [], a5, scale) +
+        (6 + response + format + figure + criteria + (question.points !== undefined ? 15 : 0)) * scale
     }, 0)
     const support = table.supportOnce && (item.logistiqueSubquestionOffset || !table.rows.length) ? 24 * scale :
       imageHeight + prompt * 0.85 + (chart ? chartHeight : tableHeight)

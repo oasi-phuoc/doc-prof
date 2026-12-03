@@ -5,11 +5,13 @@ import { initialInventoryStory, inventoryStoryModules, inventoryStorySteps, type
 import { dispatchStoryModules, dispatchStorySteps, initialDispatchStory } from './dispatch-story'
 import { initialReturnsStory, initialWeighingStory, returnsStoryModules, returnsStorySteps,
   weighingStoryModules, weighingStorySteps, weighingStoryVariant } from './receiving-stories'
+import { initialPostalStory, initialSupplyStory, postalStoryModules, postalStorySteps, postalStoryVariant,
+  supplyStoryModules, supplyStorySteps, supplyStoryVariant } from './supply-postal-stories'
 
 const receptionStoryModules = ['303', '312', '601'] as const
 type StoryModule = (typeof receptionStoryModules | typeof inventoryStoryModules | typeof dispatchStoryModules |
-  typeof weighingStoryModules | typeof returnsStoryModules)[number]
-export type LogistiqueStoryTemplate = 'reception' | 'inventaire' | 'expedition' | 'pesage' | 'retours'
+  typeof weighingStoryModules | typeof returnsStoryModules | typeof supplyStoryModules | typeof postalStoryModules)[number]
+export type LogistiqueStoryTemplate = 'reception' | 'inventaire' | 'expedition' | 'pesage' | 'retours' | 'approvisionnement' | 'depot-postal'
 
 export const logistiqueBloomLevels = {
   memoriser: 'Mémoriser', comprendre: 'Comprendre', appliquer: 'Appliquer',
@@ -74,6 +76,14 @@ export const logistiqueStoryTemplates = {
     label: 'Du retour client à la remise en stock', modules: returnsStoryModules, initial: initialReturnsStory,
     steps: returnsStorySteps, revision: 'evaluation-retours-v001', questionPrefix: 'log-histoire-retours', number: 'v001',
   },
+  approvisionnement: {
+    label: 'Du réapprovisionnement à la réception', modules: supplyStoryModules, initial: initialSupplyStory,
+    steps: supplyStorySteps, revision: 'evaluation-approvisionnement-v001', questionPrefix: 'log-histoire-approvisionnement', number: 'v001',
+  },
+  'depot-postal': {
+    label: 'De la préparation de commande au dépôt postal', modules: postalStoryModules, initial: initialPostalStory,
+    steps: postalStorySteps, revision: 'evaluation-depot-postal-v001', questionPrefix: 'log-histoire-depot-postal', number: 'v001',
+  },
 } as const
 
 export function logistiqueStoryModules(story?: LogistiqueStory): readonly StoryModule[] {
@@ -94,6 +104,8 @@ export function validLogistiqueStory(value: unknown): value is LogistiqueStory {
     [expected, received, held, ordered].every((quantity) =>
       Number.isSafeInteger(quantity) && quantity >= 0 && quantity <= 1_000_000) &&
     held <= received && (template !== 'expedition' || ordered >= 1) &&
+    (template !== 'approvisionnement' || ordered >= 1 && expected > received - held) &&
+    (template !== 'depot-postal' || ordered >= 1 && expected >= 1 && received > held) &&
     (template !== 'pesage' || expected >= 1 && ordered >= 1 && (received - held) % expected === 0) &&
     (introduction === undefined || (typeof introduction === 'string' && introduction.length <= 500)) &&
     (introductionLocked === undefined || typeof introductionLocked === 'boolean') &&
@@ -164,6 +176,12 @@ export function logistiqueStoryIntro(story: LogistiqueStory): string {
   }
   if (story.template === 'retours') {
     return `Chez ${story.company.trim()}, vous traitez un retour de ${story.article.trim()}.`
+  }
+  if (story.template === 'approvisionnement') {
+    return `Chez ${story.company.trim()}, vous préparez un réapprovisionnement de ${story.article.trim()}.`
+  }
+  if (story.template === 'depot-postal') {
+    return `Chez ${story.company.trim()}, vous préparez et déposez un envoi de ${story.article.trim()}.`
   }
   return `Chez ${story.company.trim()}, vous suivez une livraison de ${story.article.trim()}.`
 }
@@ -251,6 +269,8 @@ export function originalLogistiqueStoryQuestion(story: LogistiqueStory, modules:
 export function logistiqueStoryVariant(story: LogistiqueStory, seed: number): LogistiqueStory {
   const rng = createRng(seed)
   if (story.template === 'pesage') return weighingStoryVariant(story, rng)
+  if (story.template === 'approvisionnement') return supplyStoryVariant(story, rng)
+  if (story.template === 'depot-postal') return postalStoryVariant(story, rng)
   if (story.template === 'expedition') {
     const expected = 36 + Math.floor(rng() * 90)
     const ordered = 4 + Math.floor(rng() * 9)

@@ -502,7 +502,8 @@ export function LibreActivityEditor({
           logistique={logistiqueEditor}
           logistiqueReplacements={story ? item => logistiqueStoryQuestionChoices(story, storyModules, item)
             : logistiqueQuestionType && !storyEvaluation ? (item, existing) =>
-              logistiqueReplacementChoices(logistiqueQuestionType, item, existing, activeBlock.logistiqueBankRevision, wording) : undefined}
+              logistiqueReplacementChoices(logistiqueQuestionType, item, existing, activeBlock.logistiqueBankRevision, wording,
+                logistiquePresentationFor(activeBlock)) : undefined}
           logistiquePhotos={logistiquePhotos}
           fields={transientFields}
           writeField={onTransientField}

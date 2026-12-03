@@ -446,6 +446,7 @@ export type LogistiqueResponsePresentation = 'qcm' | 'qcm-multiple' | 'vrai-faux
 export type LogistiquePhotoPresentation = 'identifier-photo' | 'decrire-photo'
 export type LogistiquePresentation = LogistiqueGapMode | LogistiqueResponsePresentation | LogistiquePhotoPresentation |
   import('@/logistique/tables').LogistiqueTablePresentation | import('@/logistique/visual-exercises').LogistiqueVisualPresentation
+export type LogistiqueFormatSelection = LogistiquePresentation | 'tous' | LogistiquePresentation[]
 export type LogistiqueResponseLines =
   | { kind: 'simple'; count: number }
   | { kind: 'numbered'; answers: string[]; ordered?: boolean; columns?: 2; linesPerAnswer?: number }
@@ -500,6 +501,7 @@ export type MathItem = {
   /** Position de départ d’une suite imprimée, en dehors de la recette. */
   logistiqueSubquestionOffset?: number
   logistiqueImage?: LogistiqueQuestionImage
+  logistiqueAdditionalImages?: LogistiqueQuestionImage[]
   logistiquePhotoPresentation?: LogistiquePhotoPresentation
   logistiqueVisualExercise?: import('@/logistique/visual-exercises').LogistiqueVisualExercise
   logistiqueWording?: import('@/logistique/wording').LogistiqueWording
@@ -1029,7 +1031,7 @@ export type ExerciseBlock = {
   logistiqueSelection?: { modules: string[]; quantities?: Record<string, number> }
   logistiqueEvaluation?: import('@/logistique/evaluation').LogistiqueEvaluation
   logistiqueGapMode?: LogistiqueGapMode
-  logistiquePresentation?: LogistiquePresentation
+  logistiquePresentation?: LogistiqueFormatSelection
   logistiqueWordingMode?: import('@/logistique/wording').LogistiqueWordingMode
   topic: string
   exerciseType: string

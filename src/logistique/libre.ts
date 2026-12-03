@@ -1,5 +1,5 @@
 import { createRng, pick, shuffle } from '@/math/rng'
-import type { ExerciseBlock, LogistiquePresentation, MathItem, PageConfig } from '@/math/types'
+import type { ExerciseBlock, LogistiqueFormatSelection, LogistiquePresentation, MathItem, PageConfig } from '@/math/types'
 import { isLogistiqueDomain, logistiqueTypeForDomain, logistiqueVisualPath, type LogistiqueType } from './catalog'
 import { logistiqueVerdicts, validLogistiqueChoice } from './choices'
 import { logistiqueStoryQuestionChoices } from './evaluation'
@@ -82,17 +82,18 @@ export function logistiqueItemPresentation(item: MathItem): LogistiquePresentati
 }
 
 export function logistiqueReplacementChoices(type: LogistiqueType, previous: MathItem, existing: readonly MathItem[], revision?: string,
-  wording?: LogistiqueWordingMode) {
+  wording?: LogistiqueWordingMode, formatSelection?: LogistiqueFormatSelection) {
   if (previous.libreLocked) return []
   const module = previous.logistiqueSource?.module ?? previous.logistiqueLocalModule ?? type.module
   const presentation = logistiqueItemPresentation(previous)
+  const mixed = formatSelection === 'tous' || Array.isArray(formatSelection)
   const promptKey = (item: MathItem) => item.prompt?.normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase()
   const used = new Set(existing.map(promptKey))
-  const candidates = logistiqueQuestionItems(type, [module], revision, presentation, wording)
+  const candidates = logistiqueQuestionItems(type, [module], revision, mixed ? formatSelection : presentation, wording)
   return availableLogistiqueQuestions(candidates, existing).filter((candidate) => {
     const prompt = promptKey(candidate)
     const documentPoints = logistiqueCasePoints(candidate.logistiqueTable)
-    if (used.has(prompt) || logistiqueItemPresentation(candidate) !== presentation ||
+    if (used.has(prompt) || (!mixed && logistiqueItemPresentation(candidate) !== presentation) ||
         (documentPoints !== undefined && documentPoints !== previous.points) ||
         (documentPoints === undefined && logistiqueCasePoints(previous.logistiqueTable) !== undefined)) return false
     used.add(prompt)

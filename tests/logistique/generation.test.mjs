@@ -2805,3 +2805,67 @@ test('les variantes Libre de chaque trame conservent les modules, les notes et l
   assert.match(updated.items[0].calcAnswer, /60 − 70 = -10/)
   assert.match(updated.items[0].logistiqueSource.id, /-variante$/)
 })
+
+test('le tirage de plusieurs formats garde les quotas et une occurrence par question', () => {
+  const { logistiqueModuleCapacities } = load(root + '/src/logistique/generate.ts')
+  const { logistiqueItemPresentation } = load(root + '/src/logistique/libre.ts')
+  for (const diploma of ['AFP', 'CFC']) {
+    const page = { ...config(diploma, '306', 'verification'), domain: 'logistique-eva', count: 3,
+      logistiqueSelection: { modules: ['306'], quantities: { 306: 3 } },
+      logistiquePresentation: ['lignes-simples', 'qcm-multiple', 'vrai-faux'] }
+    const items = generateLogistique(page, 12, fixture.units).items
+    assert.equal(items.length, 3)
+    assert.equal(new Set(items.map(({ logistiqueSource }) => logistiqueSource.id)).size, 3)
+    assert.deepEqual(new Set(items.map(logistiqueItemPresentation)), new Set(page.logistiquePresentation))
+    assert.deepEqual(generateLogistique(page, 12, fixture.units).items, items)
+    assert(validLogistiquePages([{ ...page, libreItems: items }]))
+    const type = catalog.logistiqueType(page.exerciseType)
+    const all = logistiqueModuleCapacities(type, ['306'], undefined, 'tous').get('306')
+    const usual = logistiqueModuleCapacities(type, ['306']).get('306')
+    assert(all > usual)
+    assert(!validLogistiquePages([{ ...page, logistiquePresentation: ['vrai-faux', 'vrai-faux'] }]))
+    assert(!validLogistiquePages([{ ...page, logistiquePresentation: [] }]))
+  }
+})
+
+test('les nouvelles trames AFP et CFC mélangent calcul et choix et régénèrent les étapes non protégées', () => {
+  const { initialSupplyStory, supplyStoryModules, initialPostalStory, postalStoryModules } =
+    load(root + '/src/logistique/supply-postal-stories.ts')
+  for (const [story, modules] of [[initialSupplyStory, supplyStoryModules], [initialPostalStory, postalStoryModules]]) {
+    for (const diploma of ['AFP', 'CFC']) {
+      const page = { ...config(diploma, modules[0], 'maths'), domain: 'logistique-eva',
+        count: modules.length, logistiqueSelection: { modules }, logistiqueEvaluation: { mode: 'histoire', story } }
+      const { items } = generateLogistique(page, 6)
+      assert.deepEqual(items.map(({ logistiqueSource }) => logistiqueSource.module), modules)
+      assert.equal(items.filter(({ calcAnswer }) => calcAnswer).length, 2)
+      assert.equal(items.filter(({ options }) => options).length, 1)
+      const manual = { ...items[0], libreId: 'choix-manuel', libreLocked: true, points: 5 }
+      const mixed = redrawLogistiqueEvaluation(page, [manual, ...items.slice(1)], 19)
+      assert.equal(mixed[0], manual)
+      assert(mixed.slice(1).every(({ logistiqueSource }) => logistiqueSource.id.endsWith('-variante')))
+      assert(validLogistiquePages([{ ...page, libreItems: mixed }]))
+      for (let seed = 1; seed < 20; seed++) assert(validLogistiqueStory(logistiqueStoryVariant(story, seed)))
+    }
+  }
+})
+
+test('les images privées d’une question restent dans la recette et les sources incompatibles sont rejetées', () => {
+  const page = { ...config('AFP', '105', 'maths'), domain: 'logistique-eva', difficulty: 'moyen' }
+  const [item] = generateLogistique(page, 19).items
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+kvZcAAAAASUVORK5CYII='
+  const main = { src: png, alt: 'Bon de commande', caption: 'Document A', placement: 'avant', width: 140, visibility: 'both' }
+  const correction = { ...main, caption: 'Procédure corrigée', visibility: 'answers' }
+  const edited = { ...item, logistiqueImage: main, logistiqueAdditionalImages: [correction], logistiqueRetained: true }
+  const fixture = { version: 1, seed: 19, evalMode: true, pointsPerQuestion: 1, institutional: {},
+    libreMode: false, libreSnapshot: null, pages: [{ ...page, libreItems: [edited] }] }
+  const parsed = parseFicheRecipe(JSON.parse(JSON.stringify(fixture)))
+  assert(parsed)
+  for (const half of ['left', 'right']) {
+    const actual = pageForA5Half(parsed.pages[0], half).libreItems[0]
+    assert.deepEqual(actual.logistiqueImage, main)
+    assert.deepEqual(actual.logistiqueAdditionalImages, [correction])
+  }
+  for (const extra of [[{ ...correction, src: 'blob:test' }], [{ ...correction, src: 'data:image/png;base64,AAAA' }], Array(4).fill(correction)]) {
+    assert(!validLogistiquePages([{ ...page, libreItems: [{ ...edited, logistiqueAdditionalImages: extra }] }]))
+  }
+})

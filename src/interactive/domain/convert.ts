@@ -1,4 +1,5 @@
 import { isLogistiqueDomain } from '@/logistique/catalog'
+import { logistiqueQuestionImages } from '@/logistique/question-images'
 import {phraseSentence,syntaxModel,interrogativePrefix} from '@/francais/phrase-forms'
 import { buildPage } from '@/math/generate'
 import { createRng, shuffle } from '@/math/rng'
@@ -481,9 +482,9 @@ export function convertRecipe(
             const q = base()
             q.mode = 'oral'
             q.compatibility = 'teacher-led'
-            const image = item.logistiqueImage?.visibility === 'both' ? item.logistiqueImage : undefined
-            if (image) q.images = [image.src]
-            q.context = [q.context, image?.caption, logistics.context].filter(Boolean).join('\n\n') || undefined
+            const images = logistiqueQuestionImages(item).filter(({ visibility }) => visibility === 'both')
+            if (images.length) q.images = images.map(({ src }) => src)
+            q.context = [q.context, ...images.map(({ caption }) => caption), logistics.context].filter(Boolean).join('\n\n') || undefined
             add(q, logistics.model)
             return
           }

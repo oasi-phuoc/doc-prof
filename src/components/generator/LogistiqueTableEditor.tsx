@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { logistiqueBloomLevels } from '@/logistique/evaluation'
 import { isLogistiqueChartPresentation, logistiqueCasePoints, logistiqueDocumentQuestionLimit, validLogistiqueExerciseTable, type LogistiqueDocumentQuestion, type LogistiqueExerciseTable } from '@/logistique/tables'
 import { LogistiqueResponseEditor } from './LogistiqueResponseEditor'
+import { LogistiqueImageFields, type LogistiquePhotoChoice } from './LogistiqueImageFields'
 
 function move<T>(entries: T[], from: number, to: number): T[] {
   const result = [...entries]
@@ -10,9 +11,10 @@ function move<T>(entries: T[], from: number, to: number): T[] {
   return result
 }
 
-export function LogistiqueTableEditor({ table, onChange }: {
+export function LogistiqueTableEditor({ table, onChange, photos = [] }: {
   table: LogistiqueExerciseTable
   onChange: (table: LogistiqueExerciseTable) => void
+  photos?: readonly LogistiquePhotoChoice[]
 }) {
   const [draft, setDraft] = useState<{ basis: LogistiqueExerciseTable; value: LogistiqueExerciseTable }>()
   const value = draft?.basis === table ? draft.value : table
@@ -139,8 +141,8 @@ export function LogistiqueTableEditor({ table, onChange }: {
             <span>Format de la sous-question {index + 1}</span>
             <select className="libre-line-input" value={question.kind ?? 'redaction'} onChange={(event) => {
               const next = event.target.value
-              const { prompt, answer, points, wording, figure } = question
-              const shared = { prompt, answer, points, wording, figure, assessment }
+              const { prompt, answer, points, wording, figure, images } = question
+              const shared = { prompt, answer, points, wording, figure, images, assessment }
               setQuestion(next === 'calcul' ? { ...shared, kind: 'calcul', calculation: '' }
                 : next === 'choix' ? { ...shared, answer: '', kind: 'choix', options: ['', '', ''] }
                   : { ...shared, responseLines: question.responseLines })
@@ -221,6 +223,8 @@ export function LogistiqueTableEditor({ table, onChange }: {
               ...(responseLines.kind === 'numbered' && question.responseLines?.kind === 'numbered' &&
                 responseLines.answers !== question.responseLines.answers && { answer: responseLines.answers.join('\n') }),
             })} />}
+        <LogistiqueImageFields photos={photos} images={question.images ?? []}
+          onChange={(images) => setQuestion({ ...question, images: images.length ? images : undefined })} />
         {all.length > 3 && <button type="button" className="button small secondary"
           aria-label={`Retirer la sous-question ${index + 1}`}
           onClick={() => update({ ...value, questions: all.toSpliced(index, 1) })}>Retirer cette sous-question</button>}

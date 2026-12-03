@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
-import { logistiqueModules, type LogistiqueType } from '@/logistique/catalog'
+import { logistiqueModules, logistiquePresentationLabels, type LogistiqueType } from '@/logistique/catalog'
 import { logistiqueQuestionItems } from '@/logistique/generate'
-import { availableLogistiqueQuestions, isProtectedLogistiqueQuestion, selectLogistiqueLot } from '@/logistique/libre'
+import { availableLogistiqueQuestions, isProtectedLogistiqueQuestion, logistiqueItemPresentation, selectLogistiqueLot } from '@/logistique/libre'
 import type { LogistiqueWordingMode } from '@/logistique/wording'
 import { randomSeed } from '@/math/rng'
-import type { LogistiquePresentation, MathItem } from '@/math/types'
+import type { LogistiqueFormatSelection, MathItem } from '@/math/types'
 import { LogistiqueTableView } from '@/components/item-view/logistique-table'
 import { SelectBox } from './SelectBox'
 
@@ -17,7 +17,7 @@ function searchText(value: string) {
 export function LogistiqueLibreBank({ type, revision, presentation, wording, items, allowedModules, remainingSlots, onAdd, onReroll }: {
   type: LogistiqueType
   revision?: string
-  presentation?: LogistiquePresentation
+  presentation?: LogistiqueFormatSelection
   wording?: LogistiqueWordingMode
   items: readonly MathItem[]
   allowedModules?: readonly string[]
@@ -82,6 +82,7 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
         <ul className="libre-item-list" aria-label="Résultats de la banque">
           {matches.slice(0, limit).map((item) => {
             const id = item.logistiqueSource!.id
+            const format = logistiqueItemPresentation(item)
             return (
               <li key={id} className="libre-item-card">
                 <label className="logistique-bank-question">
@@ -91,6 +92,9 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
                   }} />
                   <span>{item.prompt}</span>
                 </label>
+                {(presentation === 'tous' || Array.isArray(presentation)) && <small className="muted">
+                  {format ? logistiquePresentationLabels[format] : item.calcAnswer !== undefined ? 'Calcul' : 'Réponse ouverte'}
+                </small>}
                 <details>
                   <summary>Corrigé</summary>
                   {item.logistiqueTable && <LogistiqueTableView table={item.logistiqueTable} mode="answers" />}
