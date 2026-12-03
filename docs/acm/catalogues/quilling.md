@@ -4,7 +4,7 @@ Enrouler des bandes, contrôler leur tension et les assembler en motifs.
 
 **20 fiches simples et 20 avancées** · 281 demandes de génération, dont 161 avec visuel de référence.
 
-**Suivi** · 20 fiches illustrées et intégrées, 20 fiches spécifiées.
+**Suivi** · Les 40 fiches sont illustrées et intégrées. Les 20 nouvelles fiches avancées comportent 120 visuels issus de maquettes numériques qui montrent l’enroulement des bandes, leur position et le relief des assemblages.
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
@@ -355,9 +355,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Constellation de spirales à trois diamètres
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes, crayon, colle, fond de boîte
+**Matériel** · Bandes, Crayon, Colle, Fond de boîte, Chute de carton
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-constellation-trois-diametres/etape-01.webp).
 
 **Demandes de génération**
 
@@ -370,9 +372,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Mandala de gouttes avec symétrie radiale
 
-**50 min** · Fiche spécifiée
+**50 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes de deux couleurs, carton, colle
+**Matériel** · Bandes de trois couleurs, Carton, Colle, Crayon, Règle
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-mandala-gouttes-symetrie/etape-01.webp).
 
 **Demandes de génération**
 
@@ -385,9 +389,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Initiale bordée de bandes sur chant
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier de récupération, carton, colle
+**Matériel** · Papier de récupération, Carton, Colle, Crayon, Ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-initiale-bandes-sur-chant/etape-01.webp).
 
 **Demandes de génération**
 
@@ -400,9 +406,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Galaxie avec volutes centrées puis décalées
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes claires et foncées, carton, colle
+**Matériel** · Bandes claires et foncées, Carton, Colle, Crayon clair
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-galaxie-volutes-decalees/etape-01.webp).
 
 **Demandes de génération**
 
@@ -415,9 +423,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Feuille d’érable en anneaux enchaînés
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes, crayon, carton, colle
+**Matériel** · Bandes, Crayon, Carton, Colle
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-erable-anneaux-enchaines/etape-01.webp).
 
 **Demandes de génération**
 
@@ -430,9 +440,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Octogone à coins pincés et centre ajouré
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes, règle, carton, colle
+**Matériel** · Bandes, Règle, Carton, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-octogone-centre-ajoure/etape-01.webp).
 
 **Demandes de génération**
 
@@ -445,9 +457,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Pavage de triangles et de losanges
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes de deux teintes, carton, colle
+**Matériel** · Bandes de deux teintes, Carton, Colle, Crayon, Règle
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-pavage-triangles-losanges/etape-01.webp).
 
 **Demandes de génération**
 
@@ -460,9 +474,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Méduse aux tentacules de papier courbé
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes, carton réutilisé, colle
+**Matériel** · Bandes, Carton réutilisé, Colle
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-meduse-tentacules-courbes/etape-01.webp).
 
 **Demandes de génération**
 
@@ -475,9 +491,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Oiseau de profil en dégradé de tailles
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes d’une couleur en deux tons, carton, colle
+**Matériel** · Bandes bleues de plusieurs tons et une chute pour le bec, Carton, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-oiseau-profil-degrade-tailles/etape-01.webp).
 
 **Demandes de génération**
 
@@ -490,9 +508,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Coquillage en spirale avec bord sur chant
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes, carton, crayon, colle
+**Matériel** · Bandes, Carton, Crayon, Colle
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-coquillage-spirale-bord-chant/etape-01.webp).
 
 **Demandes de génération**
 
@@ -505,9 +525,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Goutte double avec centre mobile avant collage
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier de deux couleurs, carton, colle
+**Matériel** · Papier de deux couleurs, Carton, Colle
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-goutte-double-centre-mobile/etape-01.webp).
 
 **Demandes de génération**
 
@@ -520,9 +542,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Montagne en bandes de papier parallèles
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes de trois valeurs, carton, colle
+**Matériel** · Bandes de trois valeurs, Carton, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-montagne-bandes-paralleles/etape-01.webp).
 
 **Demandes de génération**
 
@@ -535,9 +559,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Tournesol en couronnes de spirales serrées
 
-**50 min** · Fiche spécifiée
+**50 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes de deux couleurs, carton, colle
+**Matériel** · Bandes brunes et jaunes, chute de papier vert, Carton, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-tournesol-couronnes-serrees/etape-01.webp).
 
 **Demandes de génération**
 
@@ -550,9 +576,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Arbre en boucles à densité variable
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes, carton, colle
+**Matériel** · Bandes, Carton, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-arbre-boucles-densite-variable/etape-01.webp).
 
 **Demandes de génération**
 
@@ -565,9 +593,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Rosace à pétales emboîtés
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes bicolores, carton, colle
+**Matériel** · Bandes bicolores, Carton, Colle
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-rosace-petales-emboites/etape-01.webp).
 
 **Demandes de génération**
 
@@ -580,9 +610,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Cœur creux avec bordure en deux rangs
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes, fond carton, colle
+**Matériel** · Bandes, Fond carton, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-coeur-creux-deux-rangs/etape-01.webp).
 
 **Demandes de génération**
 
@@ -595,9 +627,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Portrait de chat par lignes sur chant
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Journal fin, carton, colle
+**Matériel** · Bandes de papier fin et chutes de couleur, Carton, Colle, Crayon, Ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-profil-chat-lignes-sur-chant/etape-01.webp).
 
 **Demandes de génération**
 
@@ -610,9 +644,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Jardin en trois hauteurs de boucles
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes de largeurs différentes, carton, colle
+**Matériel** · Bandes de largeurs différentes, Carton, Colle
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-jardin-trois-hauteurs/etape-01.webp).
 
 **Demandes de génération**
 
@@ -625,9 +661,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Courbe en S répétée et raccordée
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes, crayon, carton, colle
+**Matériel** · Bandes, Crayon, Carton, Colle
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-courbe-s-repetee-raccordee/etape-01.webp).
 
 **Demandes de génération**
 
@@ -640,9 +678,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Ville de profil en bobines carrées
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Bandes de journal, carton, colle
+**Matériel** · Bandes de papier de récupération, Carton, Colle, Crayon, Règle
+
+[Voir la première étape](../../../public/lib/images/acm/quilling-ville-profil-bobines-carrees/etape-01.webp).
 
 **Demandes de génération**
 

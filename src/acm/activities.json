@@ -38830,5 +38830,968 @@
         "alt": "Le groupe d’objets cadré et son dessin final sont présentés côte à côte."
       }
     ]
+  },
+  {
+    "id": "acm-quilling-constellation-trois-diametres",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Constellation de spirales à trois diamètres",
+    "description": "Composition sur fond sombre avec trois tailles de spirales bien visibles.",
+    "minutes": 40,
+    "materials": [
+      "Bandes",
+      "Crayon",
+      "Colle",
+      "Fond de boîte",
+      "Chute de carton"
+    ],
+    "steps": [
+      "Marque les places des spirales sur le carton sombre avec un crayon clair.",
+      "Trace trois cercles sur une chute de carton pour comparer les tailles.",
+      "Enroule les bandes les plus courtes autour du crayon. Vérifie leur taille et pose les petites spirales sur le fond.",
+      "Enroule les bandes moyennes. Laisse-les se détendre jusqu’à la taille du deuxième cercle.",
+      "Prépare les grandes spirales et place-les dans les espaces libres.",
+      "Vérifie qu’on distingue les trois tailles. Mets un peu de colle sous chaque spirale et fixe-la."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-constellation-trois-diametres/etape-01.webp",
+        "alt": "Points guides."
+      },
+      {
+        "src": "/lib/images/acm/quilling-constellation-trois-diametres/etape-02.webp",
+        "alt": "Trois gabarits de diamètre."
+      },
+      {
+        "src": "/lib/images/acm/quilling-constellation-trois-diametres/etape-03.webp",
+        "alt": "Petites spirales."
+      },
+      {
+        "src": "/lib/images/acm/quilling-constellation-trois-diametres/etape-04.webp",
+        "alt": "Moyennes."
+      },
+      {
+        "src": "/lib/images/acm/quilling-constellation-trois-diametres/etape-05.webp",
+        "alt": "Grandes."
+      },
+      {
+        "src": "/lib/images/acm/quilling-constellation-trois-diametres/etape-06.webp",
+        "alt": "Composition où les tailles restent lisibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-mandala-gouttes-symetrie",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Mandala de gouttes avec symétrie radiale",
+    "description": "Fais un motif que tu peux retrouver en tournant le carton.",
+    "minutes": 50,
+    "materials": [
+      "Bandes de trois couleurs",
+      "Carton",
+      "Colle",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Marque le centre. Trace six rayons en les espaçant de la même façon.",
+      "Enroule une bande, relâche-la un peu et pince un bout pour former une goutte.",
+      "Prépare six gouttes identiques. Place une goutte sur chaque rayon, pointe vers l’extérieur.",
+      "Place une grande goutte plus loin sur un rayon. Ajoute deux petites spirales sur ses côtés.",
+      "Refais le même groupe sur le rayon en face. Compare leurs formes avant de continuer.",
+      "Complète les rayons restants. Tourne le carton pour vérifier la répétition, puis colle."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-mandala-gouttes-symetrie/etape-01.webp",
+        "alt": "Six axes."
+      },
+      {
+        "src": "/lib/images/acm/quilling-mandala-gouttes-symetrie/etape-02.webp",
+        "alt": "Première goutte pincée."
+      },
+      {
+        "src": "/lib/images/acm/quilling-mandala-gouttes-symetrie/etape-03.webp",
+        "alt": "Six gouttes centrales."
+      },
+      {
+        "src": "/lib/images/acm/quilling-mandala-gouttes-symetrie/etape-04.webp",
+        "alt": "Premier secteur extérieur."
+      },
+      {
+        "src": "/lib/images/acm/quilling-mandala-gouttes-symetrie/etape-05.webp",
+        "alt": "Deux groupes de gouttes vertes et de spirales dorées se font face."
+      },
+      {
+        "src": "/lib/images/acm/quilling-mandala-gouttes-symetrie/etape-06.webp",
+        "alt": "Contrôle par rotation."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-initiale-bandes-sur-chant",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Initiale bordée de bandes sur chant",
+    "description": "Forme une lettre en posant les bandes debout sur leur bord fin.",
+    "minutes": 45,
+    "materials": [
+      "Papier de récupération",
+      "Carton",
+      "Colle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Trace une grande lettre, par exemple un A avec un triangle vide au milieu.",
+      "Plie une bande pour suivre un premier côté. Essaie-la debout sur le bord fin.",
+      "Mets un peu de colle sur le bord fin de la bande. Fixe-la sur le premier côté.",
+      "Continue autour de la lettre. Plie les bandes aux angles et borde le triangle du milieu.",
+      "Ajoute quelques petites boucles entre les bords. Garde le triangle du A libre.",
+      "Laisse sécher et regarde la lettre de loin. Vérifie que son contour est facile à lire."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-initiale-bandes-sur-chant/etape-01.webp",
+        "alt": "Lettre tracée en grand."
+      },
+      {
+        "src": "/lib/images/acm/quilling-initiale-bandes-sur-chant/etape-02.webp",
+        "alt": "Première courbe préparée à sec."
+      },
+      {
+        "src": "/lib/images/acm/quilling-initiale-bandes-sur-chant/etape-03.webp",
+        "alt": "Premier bord fixé."
+      },
+      {
+        "src": "/lib/images/acm/quilling-initiale-bandes-sur-chant/etape-04.webp",
+        "alt": "Angles du contour fermés."
+      },
+      {
+        "src": "/lib/images/acm/quilling-initiale-bandes-sur-chant/etape-05.webp",
+        "alt": "Espaces comblés de boucles."
+      },
+      {
+        "src": "/lib/images/acm/quilling-initiale-bandes-sur-chant/etape-06.webp",
+        "alt": "Lettre lisible de loin."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-galaxie-volutes-decalees",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Galaxie avec volutes centrées puis décalées",
+    "description": "Compare une spirale centrée et des spirales dont le milieu est décalé.",
+    "minutes": 45,
+    "materials": [
+      "Bandes claires et foncées",
+      "Carton",
+      "Colle",
+      "Crayon clair"
+    ],
+    "steps": [
+      "Marque le centre de la galaxie. Trace trois lignes courbes qui s’en éloignent.",
+      "Enroule une bande dorée en gardant le milieu au centre. Pose-la sur la marque.",
+      "Enroule une autre bande, relâche-la et pousse doucement son milieu sur un côté. Fixe son bout.",
+      "Essaye trois spirales décalées le long d’une ligne courbe.",
+      "Ajoute les spirales des deux autres bras. Colle-les en laissant un espace entre les bras.",
+      "Ajoute quelques petites spirales claires autour. Vue de dessus, la forme des trois bras doit rester visible."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-galaxie-volutes-decalees/etape-01.webp",
+        "alt": "Centre repéré."
+      },
+      {
+        "src": "/lib/images/acm/quilling-galaxie-volutes-decalees/etape-02.webp",
+        "alt": "Première spirale centrée."
+      },
+      {
+        "src": "/lib/images/acm/quilling-galaxie-volutes-decalees/etape-03.webp",
+        "alt": "Volute décalée vers un bord."
+      },
+      {
+        "src": "/lib/images/acm/quilling-galaxie-volutes-decalees/etape-04.webp",
+        "alt": "Groupes de trois testés."
+      },
+      {
+        "src": "/lib/images/acm/quilling-galaxie-volutes-decalees/etape-05.webp",
+        "alt": "Bras de galaxie fixés."
+      },
+      {
+        "src": "/lib/images/acm/quilling-galaxie-volutes-decalees/etape-06.webp",
+        "alt": "Résultat vu de face."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-erable-anneaux-enchaines",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Feuille d’érable en anneaux enchaînés",
+    "description": "Dessine une feuille d’érable en reliant des anneaux de papier.",
+    "minutes": 45,
+    "materials": [
+      "Bandes",
+      "Crayon",
+      "Carton",
+      "Colle"
+    ],
+    "steps": [
+      "Trace légèrement les cinq grandes nervures de la feuille et sa tige.",
+      "Fais un anneau avec une bande et colle les deux bouts. Pose-le près de la pointe du haut.",
+      "Forme d’autres anneaux. Pose-les côte à côte autour des pointes pour dessiner le bord.",
+      "Pince l’extrémité des anneaux placés aux grandes pointes pour les rendre plus nettes.",
+      "Colle les anneaux. Pose une bande debout le long de chaque nervure, puis ajoute la tige.",
+      "Vérifie que les pointes et les espaces entre les nervures restent visibles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-erable-anneaux-enchaines/etape-01.webp",
+        "alt": "Nervures repérées."
+      },
+      {
+        "src": "/lib/images/acm/quilling-erable-anneaux-enchaines/etape-02.webp",
+        "alt": "Premier anneau."
+      },
+      {
+        "src": "/lib/images/acm/quilling-erable-anneaux-enchaines/etape-03.webp",
+        "alt": "Chaînes du bord préparées."
+      },
+      {
+        "src": "/lib/images/acm/quilling-erable-anneaux-enchaines/etape-04.webp",
+        "alt": "Pointes pincées."
+      },
+      {
+        "src": "/lib/images/acm/quilling-erable-anneaux-enchaines/etape-05.webp",
+        "alt": "Nervures fixées en dernier."
+      },
+      {
+        "src": "/lib/images/acm/quilling-erable-anneaux-enchaines/etape-06.webp",
+        "alt": "Silhouette et vides contrôlés."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-octogone-centre-ajoure",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Octogone à coins pincés et centre ajouré",
+    "description": "Assemble huit pièces autour d’un espace vide.",
+    "minutes": 40,
+    "materials": [
+      "Bandes",
+      "Règle",
+      "Carton",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Avec une règle, dessine une forme à huit côtés de même longueur.",
+      "Enroule une bande. Relâche-la sur la table et fixe son bout.",
+      "Pince un côté de la bobine pour former une pointe. Pince l’autre côté pour obtenir une pièce allongée.",
+      "Prépare huit pièces. Pose-en une le long de chaque côté, sans colle.",
+      "Rapproche les pointes des pièces voisines. Colle chaque pièce au carton et fixe les jonctions.",
+      "Laisse sécher. Vérifie qu’on voit un seul espace vide au milieu."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-octogone-centre-ajoure/etape-01.webp",
+        "alt": "Octogone guide."
+      },
+      {
+        "src": "/lib/images/acm/quilling-octogone-centre-ajoure/etape-02.webp",
+        "alt": "Bobine régulière."
+      },
+      {
+        "src": "/lib/images/acm/quilling-octogone-centre-ajoure/etape-03.webp",
+        "alt": "Premier angle pincé."
+      },
+      {
+        "src": "/lib/images/acm/quilling-octogone-centre-ajoure/etape-04.webp",
+        "alt": "Huit boucles pincées sont posées sur les côtés du tracé octogonal."
+      },
+      {
+        "src": "/lib/images/acm/quilling-octogone-centre-ajoure/etape-05.webp",
+        "alt": "Jonctions collées."
+      },
+      {
+        "src": "/lib/images/acm/quilling-octogone-centre-ajoure/etape-06.webp",
+        "alt": "Ouverture centrale nette."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-pavage-triangles-losanges",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Pavage de triangles et de losanges",
+    "description": "Crée un motif en répétant deux formes de papier.",
+    "minutes": 45,
+    "materials": [
+      "Bandes de deux teintes",
+      "Carton",
+      "Colle",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Enroule une bande. Pince trois coins pour lui donner une forme de triangle.",
+      "Enroule une bande d’une autre couleur. Pince quatre coins pour obtenir un losange.",
+      "Pose une première rangée en alternant un triangle et un losange.",
+      "Commence la deuxième rangée sous la première. Décale légèrement les pièces.",
+      "Place la dernière rangée. Ajuste ses extrémités pour que le bord soit régulier.",
+      "Colle les pièces. Suis une rangée du regard pour vérifier l’alternance."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-pavage-triangles-losanges/etape-01.webp",
+        "alt": "Module triangulaire pincé."
+      },
+      {
+        "src": "/lib/images/acm/quilling-pavage-triangles-losanges/etape-02.webp",
+        "alt": "Premier losange formé."
+      },
+      {
+        "src": "/lib/images/acm/quilling-pavage-triangles-losanges/etape-03.webp",
+        "alt": "Rang de départ aligné."
+      },
+      {
+        "src": "/lib/images/acm/quilling-pavage-triangles-losanges/etape-04.webp",
+        "alt": "Pièces alternées."
+      },
+      {
+        "src": "/lib/images/acm/quilling-pavage-triangles-losanges/etape-05.webp",
+        "alt": "Dernier bord ajusté."
+      },
+      {
+        "src": "/lib/images/acm/quilling-pavage-triangles-losanges/etape-06.webp",
+        "alt": "Jointures et répétition visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-meduse-tentacules-courbes",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Méduse aux tentacules de papier courbé",
+    "description": "Fais une méduse avec des boucles pour le haut et des bandes courbes pour les tentacules.",
+    "minutes": 45,
+    "materials": [
+      "Bandes",
+      "Carton réutilisé",
+      "Colle"
+    ],
+    "steps": [
+      "Forme trois boucles allongées et rapproche-les pour faire le haut de la méduse.",
+      "Courbe une bande entre tes doigts pour faire le premier tentacule.",
+      "Prépare d’autres bandes courbes. Fais des longueurs différentes.",
+      "Essaie les tentacules sous les boucles. Espace leurs points de départ.",
+      "Colle les tentacules sur leur bord fin. Ajoute une bande courbe sous le haut pour relier les pièces.",
+      "Une fois la colle sèche, regarde le relief de biais. Vérifie que chaque tentacule reste visible."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-meduse-tentacules-courbes/etape-01.webp",
+        "alt": "Ombrelle formée par trois boucles."
+      },
+      {
+        "src": "/lib/images/acm/quilling-meduse-tentacules-courbes/etape-02.webp",
+        "alt": "Premier tentacule recourbé."
+      },
+      {
+        "src": "/lib/images/acm/quilling-meduse-tentacules-courbes/etape-03.webp",
+        "alt": "Autres courbes de longueurs variées."
+      },
+      {
+        "src": "/lib/images/acm/quilling-meduse-tentacules-courbes/etape-04.webp",
+        "alt": "Disposition testée."
+      },
+      {
+        "src": "/lib/images/acm/quilling-meduse-tentacules-courbes/etape-05.webp",
+        "alt": "Tentacules collés."
+      },
+      {
+        "src": "/lib/images/acm/quilling-meduse-tentacules-courbes/etape-06.webp",
+        "alt": "Méduse vue de biais."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-oiseau-profil-degrade-tailles",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Oiseau de profil en dégradé de tailles",
+    "description": "Une grande poitrine, une petite tête et un bec pointu forment l’oiseau.",
+    "minutes": 45,
+    "materials": [
+      "Bandes bleues de plusieurs tons et une chute pour le bec",
+      "Carton",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace un axe léger pour orienter la queue, le corps et la tête.",
+      "Enroule trois bandes pour former les plus grandes spirales de la poitrine.",
+      "Fais des spirales plus petites et plus serrées pour la tête.",
+      "Pince de petites formes pour construire le bec et les plumes de la queue.",
+      "Pose une bande debout pour relier les pièces et former le contour. Ajoute l’aile et colle.",
+      "Place un petit point pour l’œil, puis regarde si le bec et la queue se distinguent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-oiseau-profil-degrade-tailles/etape-01.webp",
+        "alt": "Axe du corps."
+      },
+      {
+        "src": "/lib/images/acm/quilling-oiseau-profil-degrade-tailles/etape-02.webp",
+        "alt": "Grandes boucles de poitrine."
+      },
+      {
+        "src": "/lib/images/acm/quilling-oiseau-profil-degrade-tailles/etape-03.webp",
+        "alt": "Boucles de tête plus serrées."
+      },
+      {
+        "src": "/lib/images/acm/quilling-oiseau-profil-degrade-tailles/etape-04.webp",
+        "alt": "Petites pointes de bec et plume."
+      },
+      {
+        "src": "/lib/images/acm/quilling-oiseau-profil-degrade-tailles/etape-05.webp",
+        "alt": "Assemblage."
+      },
+      {
+        "src": "/lib/images/acm/quilling-oiseau-profil-degrade-tailles/etape-06.webp",
+        "alt": "Silhouette de profil."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-coquillage-spirale-bord-chant",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Coquillage en spirale avec bord sur chant",
+    "description": "Monte un coquillage en suivant une spirale de plus en plus serrée.",
+    "minutes": 45,
+    "materials": [
+      "Bandes",
+      "Carton",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Trace une grande spirale sur le carton.",
+      "Pose une bande debout sur le bord extérieur du tracé. Fixe-la avec un peu de colle.",
+      "Ajoute de petites boucles en papier à l’intérieur du premier tour.",
+      "Prépare des boucles plus petites pour suivre la courbe qui se resserre.",
+      "Prolonge le bord en papier vers le milieu et ajoute la dernière spirale.",
+      "Quand la colle est sèche, regarde le coquillage de biais pour voir le relief."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-coquillage-spirale-bord-chant/etape-01.webp",
+        "alt": "Courbe du coquillage."
+      },
+      {
+        "src": "/lib/images/acm/quilling-coquillage-spirale-bord-chant/etape-02.webp",
+        "alt": "Bande extérieure mise sur chant."
+      },
+      {
+        "src": "/lib/images/acm/quilling-coquillage-spirale-bord-chant/etape-03.webp",
+        "alt": "Première rangée de boucles."
+      },
+      {
+        "src": "/lib/images/acm/quilling-coquillage-spirale-bord-chant/etape-04.webp",
+        "alt": "Rang resserré."
+      },
+      {
+        "src": "/lib/images/acm/quilling-coquillage-spirale-bord-chant/etape-05.webp",
+        "alt": "Centre fixé."
+      },
+      {
+        "src": "/lib/images/acm/quilling-coquillage-spirale-bord-chant/etape-06.webp",
+        "alt": "Relief vu en biais."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-goutte-double-centre-mobile",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Goutte double avec centre mobile avant collage",
+    "description": "Place une petite goutte dans une grande et compare deux positions.",
+    "minutes": 35,
+    "materials": [
+      "Papier de deux couleurs",
+      "Carton",
+      "Colle"
+    ],
+    "steps": [
+      "Forme une grande boucle avec une bande. Ferme-la et pince une pointe.",
+      "Fais une petite goutte avec une bande d’une autre couleur.",
+      "Pose la petite goutte au milieu de la grande. Essaie cette place sans colle.",
+      "Déplace la petite goutte vers le côté arrondi. Regarde comment l’espace change.",
+      "Choisis une position et fixe la petite goutte avec un peu de colle.",
+      "Laisse sécher. Observe les deux contours et l’espace qui les sépare."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-goutte-double-centre-mobile/etape-01.webp",
+        "alt": "Goutte extérieure formée."
+      },
+      {
+        "src": "/lib/images/acm/quilling-goutte-double-centre-mobile/etape-02.webp",
+        "alt": "Petite goutte formée."
+      },
+      {
+        "src": "/lib/images/acm/quilling-goutte-double-centre-mobile/etape-03.webp",
+        "alt": "Centre placé au milieu."
+      },
+      {
+        "src": "/lib/images/acm/quilling-goutte-double-centre-mobile/etape-04.webp",
+        "alt": "La petite goutte dorée est décalée vers le bord arrondi."
+      },
+      {
+        "src": "/lib/images/acm/quilling-goutte-double-centre-mobile/etape-05.webp",
+        "alt": "Position choisie fixée."
+      },
+      {
+        "src": "/lib/images/acm/quilling-goutte-double-centre-mobile/etape-06.webp",
+        "alt": "Deux contours visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-montagne-bandes-paralleles",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Montagne en bandes de papier parallèles",
+    "description": "Empile les lignes d’une montagne en gardant un espace régulier entre elles.",
+    "minutes": 40,
+    "materials": [
+      "Bandes de trois valeurs",
+      "Carton",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace la ligne des sommets sur le carton.",
+      "Plie une bande claire à chaque changement de direction de la ligne.",
+      "Plie deux autres bandes en suivant les mêmes sommets. Place-les sous la première.",
+      "Ajuste les espaces entre les trois bandes. Garde-les à peu près égaux.",
+      "Colle les bandes debout et fixe une bande droite au bas de la montagne.",
+      "Vérifie que la bande la plus claire est en haut et que les trois lignes se lisent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-montagne-bandes-paralleles/etape-01.webp",
+        "alt": "Crête tracée."
+      },
+      {
+        "src": "/lib/images/acm/quilling-montagne-bandes-paralleles/etape-02.webp",
+        "alt": "Premier pli net."
+      },
+      {
+        "src": "/lib/images/acm/quilling-montagne-bandes-paralleles/etape-03.webp",
+        "alt": "Trois bandes emboîtées."
+      },
+      {
+        "src": "/lib/images/acm/quilling-montagne-bandes-paralleles/etape-04.webp",
+        "alt": "Intervalles réguliers."
+      },
+      {
+        "src": "/lib/images/acm/quilling-montagne-bandes-paralleles/etape-05.webp",
+        "alt": "Base fixée."
+      },
+      {
+        "src": "/lib/images/acm/quilling-montagne-bandes-paralleles/etape-06.webp",
+        "alt": "Valeur la plus claire près de la crête."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-tournesol-couronnes-serrees",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Tournesol en couronnes de spirales serrées",
+    "description": "Deux rangs de spirales serrées forment le cœur du tournesol.",
+    "minutes": 50,
+    "materials": [
+      "Bandes brunes et jaunes, chute de papier vert",
+      "Carton",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace un cercle léger pour repérer le centre de la fleur.",
+      "Enroule de petites bandes foncées. Place les spirales serrées en cercle.",
+      "Ajoute un deuxième rang de petites spirales tout autour et une spirale au milieu.",
+      "Prépare de longs pétales en pinçant les deux extrémités de chaque boucle claire.",
+      "Répartis les pétales tout autour du cœur, pointe vers l’extérieur. Colle les pièces.",
+      "Ajoute une tige si tu veux. Regarde de biais pour voir le relief du cœur de la fleur."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-tournesol-couronnes-serrees/etape-01.webp",
+        "alt": "Centre de carton repéré."
+      },
+      {
+        "src": "/lib/images/acm/quilling-tournesol-couronnes-serrees/etape-02.webp",
+        "alt": "Rang de petites spirales."
+      },
+      {
+        "src": "/lib/images/acm/quilling-tournesol-couronnes-serrees/etape-03.webp",
+        "alt": "Deuxième couronne serrée."
+      },
+      {
+        "src": "/lib/images/acm/quilling-tournesol-couronnes-serrees/etape-04.webp",
+        "alt": "Longs pétales préparés."
+      },
+      {
+        "src": "/lib/images/acm/quilling-tournesol-couronnes-serrees/etape-05.webp",
+        "alt": "Pose radiale."
+      },
+      {
+        "src": "/lib/images/acm/quilling-tournesol-couronnes-serrees/etape-06.webp",
+        "alt": "Relief du cœur visible."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-arbre-boucles-densite-variable",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Arbre en boucles à densité variable",
+    "description": "Assemble un côté serré et un côté plus aéré dans le feuillage.",
+    "minutes": 45,
+    "materials": [
+      "Bandes",
+      "Carton",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace le tronc de l’arbre sur le carton.",
+      "Courbe une bande pour former une branche. Pose-la le long du tronc en papier.",
+      "Enroule de petites bandes et serre leurs spirales autour de cette branche.",
+      "De l’autre côté, fais des boucles plus ouvertes et laisse plus de place entre elles.",
+      "Ajoute quelques feuilles isolées. Garde de grands espaces clairs entre les groupes.",
+      "Fixe toutes les pièces. Tu peux ajouter deux petites racines au pied de l’arbre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-arbre-boucles-densite-variable/etape-01.webp",
+        "alt": "Tronc tracé."
+      },
+      {
+        "src": "/lib/images/acm/quilling-arbre-boucles-densite-variable/etape-02.webp",
+        "alt": "Première branche en courbe."
+      },
+      {
+        "src": "/lib/images/acm/quilling-arbre-boucles-densite-variable/etape-03.webp",
+        "alt": "Groupe de petites boucles denses."
+      },
+      {
+        "src": "/lib/images/acm/quilling-arbre-boucles-densite-variable/etape-04.webp",
+        "alt": "Groupe plus ouvert."
+      },
+      {
+        "src": "/lib/images/acm/quilling-arbre-boucles-densite-variable/etape-05.webp",
+        "alt": "Vides de lumière préservés."
+      },
+      {
+        "src": "/lib/images/acm/quilling-arbre-boucles-densite-variable/etape-06.webp",
+        "alt": "Arbre complet."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-rosace-petales-emboites",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Rosace à pétales emboîtés",
+    "description": "Compose quatre pétales avec deux contours emboîtés dans chaque pétale.",
+    "minutes": 45,
+    "materials": [
+      "Bandes bicolores",
+      "Carton",
+      "Colle"
+    ],
+    "steps": [
+      "Forme quatre grandes boucles. Pince leurs deux pointes.",
+      "Prépare quatre petites boucles d’une autre couleur.",
+      "Place une petite boucle dans une grande. Aligne leurs pointes dans la même direction.",
+      "Fais les trois autres paires et compare leur taille avant de coller.",
+      "Dispose les quatre paires autour du milieu. Fixe les jonctions et ajoute une petite spirale centrale.",
+      "Regarde la rosace de dessus pour vérifier qu’on distingue les deux couleurs dans chaque pétale."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-rosace-petales-emboites/etape-01.webp",
+        "alt": "Grands pétales ouverts."
+      },
+      {
+        "src": "/lib/images/acm/quilling-rosace-petales-emboites/etape-02.webp",
+        "alt": "Petits pétales de contraste."
+      },
+      {
+        "src": "/lib/images/acm/quilling-rosace-petales-emboites/etape-03.webp",
+        "alt": "Premier assemblage emboîté."
+      },
+      {
+        "src": "/lib/images/acm/quilling-rosace-petales-emboites/etape-04.webp",
+        "alt": "Quatre paires vérifiées."
+      },
+      {
+        "src": "/lib/images/acm/quilling-rosace-petales-emboites/etape-05.webp",
+        "alt": "Jonctions fixées."
+      },
+      {
+        "src": "/lib/images/acm/quilling-rosace-petales-emboites/etape-06.webp",
+        "alt": "Rosace de face."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-coeur-creux-deux-rangs",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Cœur creux avec bordure en deux rangs",
+    "description": "Fais une bordure double autour d’un cœur dont le milieu reste libre.",
+    "minutes": 40,
+    "materials": [
+      "Bandes",
+      "Fond carton",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace un grand cœur sur le carton.",
+      "Courbe une bande de papier pour suivre le côté gauche. Colle-la debout sur son bord fin.",
+      "Prépare le côté droit avec une autre bande et rejoins ses bouts au premier côté.",
+      "Place une deuxième bordure à l’intérieur du cœur. Garde un espace régulier entre les deux rangs.",
+      "Ajoute une petite boucle à la pointe du bas pour renforcer la jonction.",
+      "Laisse sécher à plat et vérifie que le fond du cœur reste visible."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-coeur-creux-deux-rangs/etape-01.webp",
+        "alt": "Contour guide."
+      },
+      {
+        "src": "/lib/images/acm/quilling-coeur-creux-deux-rangs/etape-02.webp",
+        "alt": "Premier demi-cœur bordé."
+      },
+      {
+        "src": "/lib/images/acm/quilling-coeur-creux-deux-rangs/etape-03.webp",
+        "alt": "Boucle opposée."
+      },
+      {
+        "src": "/lib/images/acm/quilling-coeur-creux-deux-rangs/etape-04.webp",
+        "alt": "Deuxième rang ajouté."
+      },
+      {
+        "src": "/lib/images/acm/quilling-coeur-creux-deux-rangs/etape-05.webp",
+        "alt": "Angle inférieur renforcé."
+      },
+      {
+        "src": "/lib/images/acm/quilling-coeur-creux-deux-rangs/etape-06.webp",
+        "alt": "Vide intérieur intact."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-profil-chat-lignes-sur-chant",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Portrait de chat par lignes sur chant",
+    "description": "Fais le visage d’un chat avec des bandes sur leur bord fin.",
+    "minutes": 45,
+    "materials": [
+      "Bandes de papier fin et chutes de couleur",
+      "Carton",
+      "Colle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Trace le front, les joues et les deux oreilles du chat sur le carton.",
+      "Courbe une bande pour faire le front. Pose-la debout sur sa tranche.",
+      "Fixe une bande qui suit la courbe de la joue et du menton.",
+      "Plie deux bandes pour former les oreilles et prolonge la deuxième joue.",
+      "Place l’œil de chaque côté du nez. Ajoute trois moustaches de chaque côté.",
+      "Ajoute un petit trait pour la bouche. De face, vérifie que les contours se lisent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-profil-chat-lignes-sur-chant/etape-01.webp",
+        "alt": "Formes de tête simplifiées."
+      },
+      {
+        "src": "/lib/images/acm/quilling-profil-chat-lignes-sur-chant/etape-02.webp",
+        "alt": "Ligne du front pliée."
+      },
+      {
+        "src": "/lib/images/acm/quilling-profil-chat-lignes-sur-chant/etape-03.webp",
+        "alt": "Contour de joue fixé."
+      },
+      {
+        "src": "/lib/images/acm/quilling-profil-chat-lignes-sur-chant/etape-04.webp",
+        "alt": "Oreilles assemblées."
+      },
+      {
+        "src": "/lib/images/acm/quilling-profil-chat-lignes-sur-chant/etape-05.webp",
+        "alt": "Moustaches placées."
+      },
+      {
+        "src": "/lib/images/acm/quilling-profil-chat-lignes-sur-chant/etape-06.webp",
+        "alt": "Résultat de face et contours lisibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-jardin-trois-hauteurs",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Jardin en trois hauteurs de boucles",
+    "description": "Fais ressortir trois hauteurs avec des bandes fines, moyennes et larges.",
+    "minutes": 45,
+    "materials": [
+      "Bandes de largeurs différentes",
+      "Carton",
+      "Colle"
+    ],
+    "steps": [
+      "Trie les bandes selon leur largeur. Prépare trois petits groupes.",
+      "Forme une boucle avec une bande fine et pose-la sur son bord.",
+      "Fais une boucle de la même forme avec une bande plus large.",
+      "Fais une troisième boucle avec la bande la plus large.",
+      "Place les boucles basses devant, les moyennes au milieu et les hautes derrière. Colle-les.",
+      "Regarde le jardin de biais pour vérifier que les trois hauteurs sont visibles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-jardin-trois-hauteurs/etape-01.webp",
+        "alt": "Bandes triées par largeur."
+      },
+      {
+        "src": "/lib/images/acm/quilling-jardin-trois-hauteurs/etape-02.webp",
+        "alt": "Boucle basse."
+      },
+      {
+        "src": "/lib/images/acm/quilling-jardin-trois-hauteurs/etape-03.webp",
+        "alt": "Boucle moyenne."
+      },
+      {
+        "src": "/lib/images/acm/quilling-jardin-trois-hauteurs/etape-04.webp",
+        "alt": "Boucle haute."
+      },
+      {
+        "src": "/lib/images/acm/quilling-jardin-trois-hauteurs/etape-05.webp",
+        "alt": "Bouquet regroupé du bas vers le haut."
+      },
+      {
+        "src": "/lib/images/acm/quilling-jardin-trois-hauteurs/etape-06.webp",
+        "alt": "Vue oblique montrant les trois niveaux."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-courbe-s-repetee-raccordee",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Courbe en S répétée et raccordée",
+    "description": "Compose une bordure avec des bandes dont les deux bouts s’enroulent.",
+    "minutes": 40,
+    "materials": [
+      "Bandes",
+      "Crayon",
+      "Carton",
+      "Colle"
+    ],
+    "steps": [
+      "Trace une ligne légère pour placer la bordure.",
+      "Enroule les deux bouts d’une bande dans des sens opposés pour lui donner une forme de S.",
+      "Prépare une deuxième bande et retourne-la pour inverser ses courbes.",
+      "Fais une troisième bande. Essaie plusieurs positions pour faire se toucher leurs bords.",
+      "Ajoute la dernière forme. Colle les bandes et fixe un petit anneau aux jonctions.",
+      "Suis la bordure de gauche à droite pour vérifier que le motif se poursuit."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-courbe-s-repetee-raccordee/etape-01.webp",
+        "alt": "Courbe guide."
+      },
+      {
+        "src": "/lib/images/acm/quilling-courbe-s-repetee-raccordee/etape-02.webp",
+        "alt": "Première volute à deux bouts."
+      },
+      {
+        "src": "/lib/images/acm/quilling-courbe-s-repetee-raccordee/etape-03.webp",
+        "alt": "Deuxième inversée."
+      },
+      {
+        "src": "/lib/images/acm/quilling-courbe-s-repetee-raccordee/etape-04.webp",
+        "alt": "Trois raccords essayés."
+      },
+      {
+        "src": "/lib/images/acm/quilling-courbe-s-repetee-raccordee/etape-05.webp",
+        "alt": "Bord fixé."
+      },
+      {
+        "src": "/lib/images/acm/quilling-courbe-s-repetee-raccordee/etape-06.webp",
+        "alt": "Motif continu contrôlé de gauche à droite."
+      }
+    ]
+  },
+  {
+    "id": "acm-quilling-ville-profil-bobines-carrees",
+    "theme": "quilling",
+    "level": "avance",
+    "title": "Ville de profil en bobines carrées",
+    "description": "Assemble des formes carrées et rectangulaires pour faire une ville de hauteurs variées.",
+    "minutes": 45,
+    "materials": [
+      "Bandes de papier de récupération",
+      "Carton",
+      "Colle",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Trace une ligne horizontale pour poser les bâtiments.",
+      "Enroule une bande de papier et pince quatre coins pour obtenir un carré.",
+      "Forme des rectangles de plusieurs tailles. Fais varier la hauteur des côtés.",
+      "Monte une tour au milieu en empilant des bobines carrées à l’intérieur d’un grand rectangle.",
+      "Aligne les bâtiments sur la même ligne et fixe les pièces avec un peu de colle.",
+      "Laisse sécher. Regarde la ville de biais pour voir les façades et leurs différentes hauteurs."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/quilling-ville-profil-bobines-carrees/etape-01.webp",
+        "alt": "Ligne d’assise."
+      },
+      {
+        "src": "/lib/images/acm/quilling-ville-profil-bobines-carrees/etape-02.webp",
+        "alt": "Première bobine carrée pincée."
+      },
+      {
+        "src": "/lib/images/acm/quilling-ville-profil-bobines-carrees/etape-03.webp",
+        "alt": "Rectangles de tailles différentes."
+      },
+      {
+        "src": "/lib/images/acm/quilling-ville-profil-bobines-carrees/etape-04.webp",
+        "alt": "Un grand rectangle vertical contient un empilement de bobines carrées."
+      },
+      {
+        "src": "/lib/images/acm/quilling-ville-profil-bobines-carrees/etape-05.webp",
+        "alt": "Façades alignées."
+      },
+      {
+        "src": "/lib/images/acm/quilling-ville-profil-bobines-carrees/etape-06.webp",
+        "alt": "Ville terminée vue de biais."
+      }
+    ]
   }
 ]
