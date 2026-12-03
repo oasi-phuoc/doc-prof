@@ -331,6 +331,8 @@ import { marketCommunicationPromptReview } from './banks/marche-marketing-commun
 import { salesSupportPromptReview, salesSupportQuestionReview } from './banks/avant-vente-vente-sav-formulations-v077'
 import { procurementPromptReview, procurementQuestionReview } from './banks/approvisionnement-formulations-v102'
 import { storagePromptReview, storageQuestionReview } from './banks/stockage-formulations-v103'
+import { productionPromptReview, productionQuestionReview } from './banks/production-formulations-v104'
+import { distributionPromptReview, distributionQuestionReview } from './banks/distribution-formulations-v105'
 import { illustrateFoundationChapters } from './banks/fondations-chapitres-illustres-v078'
 import { ancienneBanqueQuestions } from './banks/ancienne-banque-questions-v079'
 import { ancienneBanqueCas } from './banks/ancienne-banque-cas-v079'
@@ -1248,6 +1250,16 @@ const clearStorageWordingPublication: LogistiquePublication = {
   units: reviewLogistiquePrompts(clearProcurementWordingPublication.units, storagePromptReview, storageQuestionReview),
 }
 
+const clearProductionWordingPublication: LogistiquePublication = {
+  revision: 'logistique-production-formulations-v104',
+  units: reviewLogistiquePrompts(clearStorageWordingPublication.units, productionPromptReview, productionQuestionReview),
+}
+
+const clearDistributionWordingPublication: LogistiquePublication = {
+  revision: 'logistique-distribution-formulations-v105',
+  units: reviewLogistiquePrompts(clearProductionWordingPublication.units, distributionPromptReview, distributionQuestionReview),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1430,6 +1442,8 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   ancienneBanqueV101Publication,
   clearProcurementWordingPublication,
   clearStorageWordingPublication,
+  clearProductionWordingPublication,
+  clearDistributionWordingPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

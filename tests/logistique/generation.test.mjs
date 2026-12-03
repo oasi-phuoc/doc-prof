@@ -1425,6 +1425,8 @@ test('les relectures FALC respectent les diplômes et gardent les données et co
     [['207', '208', '209'], 'logistique-marche-marketing-communication-formulations-v076', 'logistique-avant-vente-vente-sav-formulations-v077', 119, 101, 3],
     ['3', 'logistique-ancienne-banque-v101', 'logistique-approvisionnement-formulations-v102', 464, 408, 6],
     ['4', 'logistique-approvisionnement-formulations-v102', 'logistique-stockage-formulations-v103', 184, 174, 9],
+    ['5', 'logistique-stockage-formulations-v103', 'logistique-production-formulations-v104', 102, 0, 3],
+    ['6', 'logistique-production-formulations-v104', 'logistique-distribution-formulations-v105', 274, 227, 15],
   ]) {
     const inScope = (module) => Array.isArray(scope) ? scope.includes(module) : module.startsWith(scope)
     const previous = logistiquePublications.find(({ revision }) => revision === beforeRevision)
@@ -1990,6 +1992,24 @@ test('les tableaux longs répètent leurs en-têtes en A5 et restent entiers dan
   assert.deepEqual(slices.map(({ isLast }) => isLast), [...Array(slices.length - 1).fill(false), true])
   assert.deepEqual(a5.at(-1).items, [items[2]], 'Le saut manuel vient après la dernière partie du tableau')
   assert.deepEqual(blockItemsForConfig(a5, 0, 0), { items, instruction: block.instruction })
+})
+
+test('le bon de préparation FALC du module 601 se poursuit entre deux questions en double A5', () => {
+  const unit = currentLogistiquePublication.units.find(({ id }) => id === 'log-601-lire-preparation-v012')
+  const recipe = { ...config('CFC', '601', 'situation'), logistiqueWordingMode: 'falc', logistiquePresentation: 'lire-document' }
+  const { items } = generateLogistique(recipe, 164, [unit])
+  const sheet = buildPage({ ...recipe, libreItems: items }, 164)
+
+  const a4 = splitLogistiquePages(sheet)
+  assert.equal(a4.length, 1)
+  assert.equal(a4[0].items[0].logistiqueTable.questions.length, 3)
+
+  const a5 = splitLogistiquePages(sheet, { a5: true })
+  assert.equal(a5.length, 2)
+  assert.deepEqual(a5.map(({ blocks }) => blocks[0].logistiqueTheorySlices[0].subquestionRange), [
+    { start: 0, end: 2 }, { start: 2, end: 3 },
+  ])
+  assert(a5.every(({ items: [item] }) => item.logistiqueTable === sheet.items[0].logistiqueTable))
 })
 
 test('les longues listes A5 se poursuivent en gardant chaque entrée entière', () => {

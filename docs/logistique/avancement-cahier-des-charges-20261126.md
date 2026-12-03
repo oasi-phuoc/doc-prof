@@ -6,7 +6,7 @@ Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charge
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-stockage-formulations-v103`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-distribution-formulations-v105`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
@@ -15,7 +15,7 @@ Repartir de `origin/main`. La publication active est `logistique-stockage-formul
 | Banque historique | L’index actif répertorie 2 618 références du PDF. Les lots v079 à v101 couvrent 2 353 références. La banque historique du générateur contient 1 634 exercices indépendants et 31 cas. | Reprendre les 265 dernières références et recréer individuellement les supports nécessaires. [Banque historique](preparation/banque-historique-v101.md) |
 | Restitution des connaissances | Les 6B du module 103 sont proposés sur six réponses numérotées, en deux colonnes, sur 3 points. Les prestations postales et les trois cas suivis ont les espaces de réponse adaptés. Le mode Libre permet d’ajuster les lignes et les colonnes. | Appliquer ces formats au fil de la reprise des banques. [Restitution des connaissances](cahier-des-charges.md#restitution-des-connaissances) · [Mise en page des trois cas](preparation/banque-historique-v096.md) |
 | Bloom et barèmes | Les 73 sous-questions des trois cas v091, v093 et v094 et les 44 nouvelles questions postales portent un niveau de Bloom et des critères notés. | Renseigner le niveau de Bloom et les points par critère de chaque question et sous-question au fil de la relecture de la banque historique et de la création de nouvelles questions. [Barème selon Bloom et difficulté réelle](cahier-des-charges.md#3113-barème-selon-bloom-et-difficulté-réelle) |
-| Français clair des exercices | La banque active contient 9 913 énoncés à deux formulations en CFC et 8 036 en AFP. Il reste 376 énoncés distincts à relire, soit 132 calculs, 146 vérifications et 98 mises en situation. La relecture est complète pour les thèmes 100 à 400 et 700 à 900. | Reprendre au module 501. Poursuivre par thème complet en conservant les données, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
+| Français clair des exercices | La relecture est complète dans les neuf thèmes. La banque active contient 10 289 énoncés à deux formulations en CFC, dont 8 263 utilisables en AFP. | Relire les nouvelles entrées à chaque publication et vérifier les données, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
 | Activités visuelles et évaluations | Les associations et classements sont actifs. Les QCM à choix illustrés couvrent les modules 105, 405, 408 et 608. La sélection mixte est disponible pour les questions indépendantes. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Étendre les QCM illustrés et les trames d’histoire suivie. Poursuivre la sélection mixte dans les trames et la combinaison de formats dans une activité. [Lots L1c à L1f](#avancement-par-lot) |
 | Théorie numérique | Le 804 couvre l’ENT et l’accès à Word. Les 805 à 809 appliquent le style pratique et illustré pour Word, Excel, PowerPoint, OneNote et le poste de contrôle. | Inclure ces modules dans les contrôles de non-régression de l’habillage lors d’une modification de la mise en page. [Relecture du guide et mise en page](#habillage-des-photos-dans-la-théorie). |
 | Résumés du cours complet | À reprendre en dernière tâche. | Reprendre chaque paragraphe dans l’ordre, résumer l’idée essentielle et garder les termes techniques exacts, les sigles et les valeurs utiles. Vérifier la correspondance pour chaque module AFP et CFC. [Exigence dans le cahier des charges](cahier-des-charges.md#131-dernière-tâche--refaire-les-résumés-de-théorie) |
@@ -647,7 +647,15 @@ La révision `logistique-stockage-formulations-v103` termine le thème 400. Elle
 
 Les 99 tests de génération passent. Chromium a vérifié les fiches élève et les corrigés des dix modules en A4 et en double A5, en CFC et en AFP. La réserve minimale mesurée dans ces configurations est de 38,55 px avant le pied de page.
 
-L’audit compte zéro énoncé restant dans le thème 400. La banque active contient 9 913 exercices à deux formulations en CFC et 8 036 en AFP, banque historique comprise. Il reste 376 énoncés distincts à traiter dans les thèmes 500 et 600. Les deux formulations d’un exercice comptent pour une seule unité. Les trames d’histoire suivie et les formats encore ouverts figurent dans les lots L1c à L1f.
+L’audit compte zéro énoncé restant dans le thème 400.
+
+La révision `logistique-production-formulations-v104` termine les modules 501 à 506. Elle ajoute le FALC à 102 énoncés en CFC, dont 36 calculs, 41 vérifications et 25 mises en situation. Trois sous-questions portent sur l’alimentation du poste d’assemblage au module 502. [Formulations de Production](../../src/logistique/banks/production-formulations-v104.ts)
+
+La révision `logistique-distribution-formulations-v105` termine les modules 601 à 616. Elle ajoute le FALC à 274 énoncés en CFC, dont 227 utilisables en AFP. Le lot comprend 96 calculs, 105 vérifications et 73 mises en situation. Quinze sous-questions sont aussi reformulées dans les cas de préparation de commandes, de choix d’un emballage et de départ postal. [Formulations de Distribution](../../src/logistique/banks/distribution-formulations-v105.ts)
+
+Les 100 tests de génération passent. Chromium a contrôlé six PDF regroupant les fiches élève et corrigés des 22 modules en A4 et en double A5, avec une réserve minimale de 26,33 px avant le pied de page. En double A5, le bon de préparation du module 601 se poursuit entre deux sous-questions. Le tableau est répété et la numérotation se poursuit d’une demi-page à l’autre.
+
+L’audit compte zéro énoncé à relire dans la banque active. Elle propose 10 289 exercices à deux formulations en CFC et 8 263 en AFP, banque historique comprise. Les deux formulations d’un exercice comptent pour une seule unité. Les trames d’histoire suivie et les formats encore ouverts figurent dans les lots L1c à L1f.
 
 ## Commandes
 

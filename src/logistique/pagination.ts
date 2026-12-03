@@ -235,7 +235,9 @@ function height(item: MathItem, a5: boolean, scale: number): number {
     }, 0)
     const support = table.supportOnce && item.logistiqueSubquestionOffset ? 24 * scale :
       imageHeight + prompt * 0.85 + (chart ? chartHeight : tableHeight)
-    return support + questions + 22 * scale
+    // En demi-page, prévoir le titre du tableau et les espacements des réponses imprimées.
+    const documentSpacing = a5 && table.presentation === 'lire-document' ? 18 + 8 * table.questions.length : 0
+    return support + questions + (22 + documentSpacing) * scale
   }
   if (isWrittenProblem(item)) {
     // Même un énoncé court conserve la grille, le trait et leurs espacements.
