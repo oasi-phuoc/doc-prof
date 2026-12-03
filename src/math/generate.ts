@@ -541,8 +541,8 @@ export function buildPage(
           display: block.santePainComprehensionFormat ?? 'texte',
           choices: task.choices.map(choice => choice.image ? choice : { ...choice, image: painChoiceImage(choice.value) }) } }
       }
-      if (page.domain === 'santé' && block.santePeLines != null && sanitized.tcf?.kind === 'ecriture') {
-        const nbLignes = Math.min(24, Math.max(1, Math.round(block.santePeLines)))
+      if (page.domain === 'santé' && sanitized.tcf?.kind === 'ecriture') {
+        const nbLignes = Math.min(24, Math.max(1, Math.round(block.santePeLines ?? 12)))
         return { ...sanitized, tcf: { ...sanitized.tcf, nbLignes } }
       }
       if (sanitized.tcf?.kind === 'informations' && sanitized.tcf.descriptions) {
@@ -740,7 +740,8 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
     }
 
     if (page.domain === 'santé') {
-      out.push(...paginateSanteWorksheet(worksheet).map((sheet) => ({ ...sheet, configIndex: index })))
+      const a5 = logisticsLayout?.a5 ?? page.worksheetPaper === 'a5'
+      out.push(...paginateSanteWorksheet(worksheet, a5).map((sheet) => ({ ...sheet, configIndex: index })))
       return
     }
 

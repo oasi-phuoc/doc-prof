@@ -169,7 +169,7 @@ function Enonce({
   )
 }
 
-function AudioFrameHead({ label, audioSrc, withQr }: { label: string; audioSrc?: string; withQr?: boolean }) {
+function AudioFrameHead({ label, audioSrc, withQr, qrSrc }: { label: string; audioSrc?: string; withQr?: boolean; qrSrc?: string }) {
   return (
     <div className={`tcf-audio-frame-head${audioSrc ? ' has-player' : ''}`}>
       <span className={`tcf-audio-frame-label${label.startsWith('Audio ') ? ' is-audio' : ''}`}>{label}</span>
@@ -178,6 +178,7 @@ function AudioFrameHead({ label, audioSrc, withQr }: { label: string; audioSrc?:
           Écoutez l’enregistrement.
         </audio>
       ) : null}
+      {qrSrc && <AudioQr src={qrSrc} className="tcf-audio-frame-qr" placeholder="tcf-audio-frame-qr" label={`QR code · ${label}`} />}
     </div>
   )
 }
@@ -396,40 +397,13 @@ export function QuestionLignes({
   )
 }
 
-function SanteListeningTable({ question, numero, audioSrc, withPrompt, mode }: {
-  question: TcfCadreQuestion; numero: number; audioSrc?: string; withPrompt: boolean; mode: PreviewMode
-}) {
-  const show = mode === 'answers'
-  const count = question.kind === 'qcm' ? question.choix.length : 3
-  const answers = question.kind === 'qcm' ? question.choix.map(({ lettre, texte, image, correct }) => (
-    <td key={lettre}><span className="sante-listening-choice">
-      {image ? <TcfImage src={image} alt={`Choix ${lettre}`} /> : texte}
-      <span aria-hidden className={`oral-qcm-box${show && correct ? ' checked' : ''}`} />
-    </span></td>
-  )) : <td className="sante-listening-write" colSpan={count}>
-    <LignesReponse nbLignes={question.nbLignes} texte={show ? question.reponseModele : undefined} />
-  </td>
-  return <table className="sante-listening-table sante-listening-question" aria-label={`Question ${numero}`}>
-    <colgroup><col className="sante-listening-number-col" /><col className="sante-listening-qr-col" /><col span={count} /></colgroup>
-    <tbody>
-      <tr>
-        <th scope="row" rowSpan={withPrompt ? 2 : 1} className="sante-listening-number">{numero}.</th>
-        <td rowSpan={withPrompt ? 2 : 1}>
-          <AudioQr src={audioSrc} label={`Piste ${numero} · QR audio`} placeholder="sante-audio-empty" />
-        </td>
-        {withPrompt ? <td className="sante-listening-prompt" colSpan={count}>{question.enonce}</td> : answers}
-      </tr>
-      {withPrompt && <tr>{answers}</tr>}
-    </tbody>
-  </table>
-}
-
 /** Cadre Audio N contenant plusieurs questions (trois audios moyens). */
 export function AudioCadre({
   audioLabel,
   audioSrc,
   showAudioInStudent,
-  santeListening,
+  qrInHeader,
+  shortQuestions,
   questions,
   children,
   mode,
@@ -443,7 +417,8 @@ export function AudioCadre({
   audioLabel: string
   audioSrc?: string
   showAudioInStudent?: boolean
-  santeListening?: 'phrases' | 'document'
+  qrInHeader?: boolean
+  shortQuestions?: boolean
   questions: TcfCadreQuestion[]
   children?: ReactNode
   mode: PreviewMode
@@ -465,26 +440,10 @@ export function AudioCadre({
       <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 2.5h5.2L12 5.3V13.5H4Z M8 7v4 M6 9h4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>
     </button>
   }
-  if (santeListening) {
-    return <div className="sante-listening-tables">
-      {questions.map((question) => {
-        const numero = question.formModeIndex ?? question.numero
-        const forms = question.formSelect
-        return <div key={numero} className="tcf-audio-cadre-q" data-tcf-question-index={numero}>
-          <WorksheetSettings label={`Question ${numero}`}>
-            {forms && onSelectForm && <TcfFormMarginIcons filled={forms.filled} active={forms.active} layout="cadre" onSelect={(form) => onSelectForm(numero, form)} />}
-            {pageBreakButton(question)}
-          </WorksheetSettings>
-          <SanteListeningTable question={question} numero={numero} audioSrc={audioSrc} withPrompt={santeListening === 'document'} mode={mode} />
-        </div>
-      })}
-      {mode === 'answers' && audioSrc && <audio className="sante-listening-player no-print" controls preload="none" src={audioSrc}
-        aria-label={`Écouter · ${audioLabel}`} />}
-    </div>
-  }
   return (
-    <div className="tcf-question is-audio-frame is-audio-cadre">
-      <AudioFrameHead label={audioLabel} audioSrc={mode === 'answers' || showAudioInStudent ? audioSrc : undefined} withQr={showAudioInStudent} />
+    <div className={`tcf-question is-audio-frame is-audio-cadre${shortQuestions ? ' is-short-listening' : ''}`}>
+      <AudioFrameHead label={audioLabel} audioSrc={mode === 'answers' || showAudioInStudent ? audioSrc : undefined}
+        withQr={showAudioInStudent} qrSrc={qrInHeader ? audioSrc : undefined} />
       <div className="tcf-audio-frame-body tcf-audio-cadre-body">
         {children}
         {questions.map((q, questionIndex) => {

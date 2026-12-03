@@ -65,6 +65,7 @@ import {
 } from '@/math/page-model'
 import { isTpmDomain } from '@/tpm/test'
 import { isTcmCfrDomain } from '@/tcm-cfr/test'
+import { santePracticeForType } from '@/sante/catalog'
 import type { TcfTypeReponse } from '@/tcf/types'
 import type {
   ExerciseBlock,
@@ -341,7 +342,14 @@ export function usePageConfig({
         grammarPageBreakAfterQuestionIds: activeBlock.grammarPageBreakAfterQuestionIds?.filter((id) => cutIds.has(id)) }
     }
     const glossaryBank = mathGlossaryBank(activeBlock.exerciseType)
-    const resizesAppliedItems = glossaryBank || inlineArithmetic || editorProfile === 'question-simple' || isFigureMeasureProfile(editorProfile) ||
+    const santePractice = santePracticeForType(activeBlock.exerciseType)
+    const santeQuestionItems = santePractice && activeBlock.libreItems?.every((item) => item.santePractice && !item.hideItemNumber)
+    if (santePractice && !santeQuestionItems && activeBlock.libreItems?.length &&
+      count != null && count !== activeBlock.count && !patch.exerciseType && !Object.hasOwn(patch, 'libreItems')) {
+      // Les tableaux et les associations sont générés à partir du nouveau nombre de lignes.
+      patch = { ...patch, libreItems: undefined }
+    }
+    const resizesAppliedItems = santeQuestionItems || glossaryBank || inlineArithmetic || editorProfile === 'question-simple' || isFigureMeasureProfile(editorProfile) ||
       isAlphaWordGridProfile(editorProfile) || editorProfile === 'logique-visuelle' || editorProfile === 'mots-dans-l-ordre' ||
       editorProfile === 'questions-alphabetisation' || editorProfile === 'syntaxe-gattegno' || editorProfile === 'vocabulaire-illustre' ||
       resizeMathAssessment && activeBlock.libreItems?.length === activeBlock.count
@@ -352,7 +360,7 @@ export function usePageConfig({
         window.alert(`Il reste ${locked} questions verrouillées. Choisissez au moins ${locked} questions ou déverrouillez-en.`)
         return
       }
-      if (lists.some((items) => count < items.length) &&
+      if (!santeQuestionItems && lists.some((items) => count < items.length) &&
         !window.confirm(glossaryBank ? 'Retirer les dernières notions de ce glossaire ?' :
           'Retirer les dernières questions déverrouillées de cette activité ?')) return
     }
@@ -440,7 +448,13 @@ export function usePageConfig({
                 kept.push(...cards.filter(({ grammarWordVocab }) => !sourceIds.has(grammarWordVocab?.id)).slice(0, fixed.count - kept.length))
               } else {
                 const generated = buildPage(config, baseSeed + localSeed, 1, seed).items
-                kept.push(...generated.slice(kept.length, fixed.count))
+                if (santeQuestionItems) {
+                  const retained = new Set(kept.map(({ santePractice }) => JSON.stringify(santePractice)))
+                  kept.push(...generated.filter(({ santePractice }) => !retained.has(JSON.stringify(santePractice)))
+                    .slice(0, fixed.count - kept.length))
+                } else {
+                  kept.push(...generated.slice(kept.length, fixed.count))
+                }
               }
             }
             return id ? identifyItems(kept, id) : kept

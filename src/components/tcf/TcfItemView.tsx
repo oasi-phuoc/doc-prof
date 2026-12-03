@@ -144,14 +144,18 @@ export function TcfItemView({
       const questions = tcf.questions.map((q) => {
         const idx = q.formModeIndex
         const override = idx != null ? tcfFormModes?.[idx] : undefined
-        return withCadreActiveForm(q, override)
+        const question = withCadreActiveForm(q, override)
+        return tcf.santeListening === 'phrases'
+          ? { ...question, enonce: '', numeroLabel: String(idx ?? q.numero) }
+          : question
       })
       return (
         <AudioCadre
           audioLabel={tcf.audioLabel}
           audioSrc={tcf.audioSrc}
           showAudioInStudent={tcf.showAudioInStudent}
-          santeListening={tcf.santeListening}
+          qrInHeader={Boolean(tcf.santeListening)}
+          shortQuestions={tcf.santeListening === 'phrases'}
           blankStyle={blankStyle}
           questions={questions}
           pageBreakBefore={tcfQuestionPageBreakBefore}

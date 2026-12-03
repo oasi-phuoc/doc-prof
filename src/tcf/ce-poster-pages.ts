@@ -44,7 +44,7 @@ export function paginateCePosters(sheet: WorksheetPage): WorksheetPage[] | null 
         isContinuation: Boolean(sheet.isContinuation) || pages.length > 0,
         ...(dedicatedArtwork ? {
           cePosterSheet: true,
-          cePosterLandscape: dedicatedArtwork.width > dedicatedArtwork.height,
+          cePosterLandscape: dedicatedArtwork.documentLayout !== 'compact' && dedicatedArtwork.width > dedicatedArtwork.height,
         } : {}),
       })
       start = end + 1

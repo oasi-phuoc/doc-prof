@@ -178,14 +178,21 @@ test('chaque thème propose 25 lectures illustrées et 25 productions écrites',
     for (const document of reading) {
       const artwork = artworks.find(art => art.id === document.id)
       assert(artwork && ceArtFor(document), document.id)
+      assert(artwork.height < 1754, document.id)
       await access(join('public', artwork.src))
     }
+    assert(writing.some(({ type_exercice }) => type_exercice === 'email_reponse'), topic)
     for (const exercise of writing) {
       assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
-      const sheet = buildPage({ ...defaultPage('santé'), topic, exerciseType, santeBodyTextId: exercise.id, santePeLines: 13 }, 42)
+      const config = { ...defaultPage('santé'), topic, exerciseType, santeBodyTextId: exercise.id }
+      const sheet = buildPage(config, 42)
       assert(sheet.items.every(item => item.tcfExerciseId === exercise.id), exercise.id)
       const editable = sheet.items.find(item => item.tcf?.kind === 'ecriture')
-      if (editable) assert.equal(editable.tcf.nbLignes, 13, exercise.id)
+      if (editable) {
+        assert.equal(editable.tcf.nbLignes, 12, exercise.id)
+        const custom = buildPage({ ...config, santePeLines: 13 }, 42).items.find(item => item.tcf?.kind === 'ecriture')
+        assert.equal(custom.tcf.nbLignes, 13, exercise.id)
+      }
     }
   }
 })
@@ -287,6 +294,13 @@ test('l’anatomie garde les médias, les valeurs par défaut et les corrigés d
     assert.equal(gender.entries.length, 10)
     assert.equal(new Set(gender.entries.map(({ label }) => label)).size, 10)
     for (const kind of ['singulier', 'pluriel']) assert.equal(draw(kind)[0].rows.length, 5)
+    for (const seed of [29, 42, 103]) {
+      const articles = draw('articles', { count: 21 }, seed)
+      assert.equal(articles.length, 20)
+      assert.equal(new Set(articles.map(({ parts }) => parts.map(({ text }) => text).join('___'))).size, 20)
+      assert(articles.every(({ parts }) => ['le', 'la', 'l’', 'les'].includes(parts[0].blank)))
+      assert.deepEqual(articles.slice(0, 5), draw('articles', { count: 5 }, seed))
+    }
     const plain = draw('definition').map(({ prompt }) => prompt)
     assert(draw('definition').every(({ kind, stacked }) => kind === 'choice' && stacked))
     assert(draw('definition', { santeDefinitionFormat: 'definition' }).every(({ kind }) => kind === 'line'))
@@ -312,9 +326,11 @@ test('l’anatomie garde les médias, les valeurs par défaut et les corrigés d
     }
     assert(new Set(readingVariants.map(({ rows }) => JSON.stringify(rows))).size > 25)
     assert(draw('phrases').every(({ verb, image, parts }) => verb && image.src && parts.filter(({ blank }) => blank).length === 2))
-    const drawings = buildWorksheets([configFor('dessiner', { count: 8 })], 29, 1, { a5: true })
-    assert.deepEqual(drawings.map(({ items }) => items.length), [6, 2])
-    assert(drawings.every(({ blocks }) => blocks[0].columns === 2))
+    for (const [a5, expected] of [[false, [8]], [true, [6, 2]]]) {
+      const drawings = buildWorksheets([configFor('dessiner', { count: 8 })], 29, 1, { a5 })
+      assert.deepEqual(drawings.map(({ items }) => items.length), expected)
+      assert(drawings.every(({ blocks }) => blocks[0].columns === 2))
+    }
   }
   assert.equal(conjugateAnatomyAction('mordre', 2), 'mord')
 })
@@ -385,6 +401,7 @@ test('les CE illustrées conservent les questions et les sauts manuels', async (
   assert.equal(regular[0].items.length, 9)
   const pages = buildWorksheets([{ ...config, tcfPageBreakAfter: [true, false, true] }], 42)
   assert.equal(pages[0].cePosterSheet, true)
+  assert.equal(pages[0].cePosterLandscape, false)
   assert.equal(pages[0].items.length, 1)
   assert.equal(pages[1].items.length, 2)
   assert.equal(pages.slice(1).flatMap(({ items }) => items).length, 8)

@@ -3,7 +3,19 @@ import FORMATS from './content/ce-document-formats.json'
 import SANTE_ARTWORKS from '@/sante/ce-art.json'
 import type { TcfCeExercise } from './types'
 
-export type CeArtwork = { id: string; label: string; src: string; sourceKey: string; genre: string; engine: 'imagegen' | 'document-render'; fontFamily?: string; fontHash?: string; width: number; height: number }
+export type CeArtwork = {
+  id: string
+  label: string
+  src: string
+  sourceKey: string
+  genre: string
+  engine: 'imagegen' | 'document-render'
+  fontFamily?: string
+  fontHash?: string
+  documentLayout?: 'compact'
+  width: number
+  height: number
+}
 export const CE_ARTWORKS: CeArtwork[] = ARTWORKS as CeArtwork[]
 const formats: Record<string, { genre: string }> = FORMATS
 const santeArtById = new Map<string, CeArtwork>((SANTE_ARTWORKS as CeArtwork[]).map(art => [art.id, art]))

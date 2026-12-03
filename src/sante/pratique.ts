@@ -106,8 +106,11 @@ function readingGap(topic: AnatomyTopic, rng: Rng) {
   return item({ kind: 'reading-table', rows, wordBank: shuffle(rng, [...answers]) }, answers.join(' · '), true)
 }
 
-function articleExercise(term: AnatomyTerm, rng: Rng): MathItem {
-  const phrase = pick(rng, [...anatomyArticlePhrases[term.id === 'oeil' ? 'yeux' : term.id]!])
+function articlePhrases(term: AnatomyTerm): readonly string[] {
+  return anatomyArticlePhrases[term.id === 'oeil' ? 'yeux' : term.id]!
+}
+
+function articleExercise(term: AnatomyTerm, phrase: string): MathItem {
   const plural = phrase.includes('#')
   const noun = plural ? term.plural : term.singular
   const article = plural ? 'les' : term.article
@@ -165,8 +168,16 @@ function anatomyExercises(activity: SantePracticeActivity, topic: AnatomyTopic, 
       const rows = select(rng, concepts, count).map((term) => ({ source: anatomyLabel(term, !plural), answer: anatomyLabel(term, plural) }))
       return [item({ kind: 'number-table', plural, rows }, rows.map(({ answer }) => answer).join(' · '), true)]
     }
-    case 'articles':
-      return terms.map((term) => articleExercise(term, rng))
+    case 'articles': {
+      const chosen = terms.map((term) => ({ term, phrase: pick(rng, articlePhrases(term)) }))
+      if (chosen.length < count) {
+        const unused = chosen.flatMap(({ term, phrase }) => articlePhrases(term)
+          .filter((candidate) => candidate !== phrase)
+          .map((candidate) => ({ term, phrase: candidate })))
+        chosen.push(...select(rng, unused, count - chosen.length))
+      }
+      return chosen.map(({ term, phrase }) => articleExercise(term, phrase))
+    }
     case 'definition':
     case 'definition-qcm':
     case 'definition-images':
@@ -271,8 +282,8 @@ export function santePracticeMaxCount({ kind, anatomy }: SantePracticeActivity):
     case 'definition-relier': return 8
     case 'reperes':
     case 'reperes-qcm': return Math.min(8, Math.max(...anatomyModels[anatomy!].map(({ points }) => spacedPoints(points).length)))
+    case 'articles': return 20
     case 'genre':
-    case 'articles':
     case 'singulier':
     case 'pluriel': return new Set(terms.map(({ singular }) => singular)).size
     case 'ecouter': return terms.filter(({ audio }) => audio).length

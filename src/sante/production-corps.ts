@@ -44,9 +44,16 @@ export const bodyWritingBank: Record<BodyGameLevel, readonly TcfPeExercise[]> = 
         nb_mots: wordsA1, reponse_modele: 'Salut Léa ! J’ai mal au pied et je ne peux pas jouer. Je viens vous encourager. On se retrouve devant le stade à 16 h 45 ?',
       },
     },
-    a1('mot-absence', 'Un mot au professeur',
-      'Vous avez mal à la gorge et vous restez à la maison ce matin. Écrivez un mot à votre professeur. Dites depuis quand vous avez mal, quand vous allez au cabinet et quel travail vous voulez faire à la maison.',
-      'Bonjour Madame, je ne viens pas ce matin. J’ai mal à la gorge depuis hier soir. Je vais au cabinet à dix heures. Pouvez-vous m’envoyer les exercices de français ? Merci, Ali.'),
+    {
+      id: 'sante-corps-ecriture-mot-absence', niveau: 'A0-A1', competence: 'PE', type_exercice: 'email_reponse',
+      scene: 'Un courriel au professeur', points: 10, questions: [],
+      support: {
+        email_recu: { de: 'Mme Meyer', objet: 'Absence ce matin', texte: 'Bonjour Ali, tu es absent ce matin. Peux-tu me dire quand tu penses revenir ?' },
+        consigne: 'Répondez à votre professeure. Vous avez mal à la gorge. Dites depuis quand vous avez mal et quand vous allez chez le médecin. Demandez les exercices à faire à la maison.',
+        nb_mots: wordsA1,
+        reponse_modele: 'Bonjour Madame Meyer, j’ai mal à la gorge depuis hier soir. Je vais chez le médecin à dix heures. Je ne sais pas encore quand je pourrai revenir. Pouvez-vous m’envoyer les exercices à faire à la maison ? Merci, Ali.',
+      },
+    },
     a1('portrait-jumelles', 'Reconnaître deux sœurs',
       'Votre correspondant a reçu une photo de deux sœurs. Décrivez les cheveux, les yeux et un autre détail qui permet de reconnaître chaque sœur. Dites qui est à gauche sur la photo.',
       'À gauche, c’est Nora. Elle a les cheveux longs, les yeux bruns et de petites lunettes rondes. À droite, c’est Mila. Elle a les cheveux courts, les yeux verts et de grandes boucles d’oreilles.'),
@@ -133,9 +140,16 @@ export const bodyWritingBank: Record<BodyGameLevel, readonly TcfPeExercise[]> = 
     a2('accueil-silencieux', 'Informer les visiteurs d’une salle calme',
       'Le centre culturel crée un espace calme pour les personnes gênées par le bruit. Rédigez un avis. Indiquez à qui sert la salle et où elle se trouve. Expliquez comment s’y rendre sans quitter l’exposition. Proposez un geste que le personnel peut faire pour répondre sans parler fort.',
       'Si le bruit vous gêne, une salle calme est ouverte près de l’accueil. Depuis l’exposition, suivez le couloir à droite et cherchez la porte bleue. Vous pouvez retourner dans l’exposition quand vous le souhaitez. Pour vous orienter, le personnel peut vous montrer le plan du centre sans parler fort.'),
-    a2('bilan-chaussettes', 'Deux équipements pour une marche',
-      'Le club teste deux paires de chaussures pour une marche avec des montées. Rédigez votre avis après l’essai. Comparez la place des orteils, le maintien du talon et la sensation à la cheville. Dites quelle paire vous choisissez et justifiez votre choix avec deux observations.',
-      'Dans la première paire, mes orteils touchent le bout et mon talon bouge dans les montées. La seconde laisse un peu de place devant et maintient mieux mon talon. Ma cheville peut encore bouger sans que la chaussure me serre. Je choisis la seconde paire pour ces deux raisons.'),
+    {
+      id: 'sante-corps-ecriture-bilan-chaussettes', niveau: 'A1-A2', competence: 'PE', type_exercice: 'email_reponse',
+      scene: 'Deux paires de chaussures pour une marche', points: 10, questions: [],
+      support: {
+        email_recu: { de: 'Léon, club de marche', objet: 'Essai des chaussures', texte: 'Bonjour, tu as testé deux paires de chaussures dans les montées. Laquelle veux-tu réserver pour la prochaine marche ?' },
+        consigne: 'Répondez à Léon. Comparez ce que vous avez senti au niveau des orteils, du talon et de la cheville. Choisissez une paire et donnez deux raisons.',
+        nb_mots: wordsA2,
+        reponse_modele: 'Bonjour Léon, dans la première paire, mes orteils touchent le bout et mon talon bouge dans les montées. Je préfère la seconde : elle laisse de la place aux orteils et mon talon reste en place. Je peux aussi bouger la cheville sans gêne. Merci de me réserver cette paire. Inès',
+      },
+    },
   ],
 }
 

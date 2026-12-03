@@ -6,7 +6,8 @@ import { SANTE_TOPICS, santeActivityForType } from './catalog'
 import { BODY_GAME_TYPE } from './jeu-corps'
 
 /** Les exercices restent sur la même feuille sauf coupure choisie ou gabarit multipage. */
-export function paginateSanteWorksheet(worksheet: WorksheetPage): WorksheetPage[] {
+export function paginateSanteWorksheet(worksheet: WorksheetPage, a5 = false): WorksheetPage[] {
+  const drawingsPerPage = a5 ? 6 : 8
   const pages = worksheet.blocks.flatMap((source, sourceBlockIndex) => {
     const activity = santeActivityForType(source.exerciseType)
     const vocabulary = activity?.practice?.kind === 'vocabulaire'
@@ -31,10 +32,10 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage): WorksheetPage[
     if (vocabulary && block.items.length > 1) {
       return block.items.map((item) => ({ ...page, items: [item], blocks: [{ ...block, items: [item] }] }))
     }
-    if (drawing && block.items.length > 6) {
-      return Array.from({ length: Math.ceil(block.items.length / 6) }, (_, index) => {
-        const offset = index * 6
-        const items = block.items.slice(offset, offset + 6)
+    if (drawing && block.items.length > drawingsPerPage) {
+      return Array.from({ length: Math.ceil(block.items.length / drawingsPerPage) }, (_, index) => {
+        const offset = index * drawingsPerPage
+        const items = block.items.slice(offset, offset + drawingsPerPage)
         return { ...page, items, blocks: [{
           ...block, ...headingForSlice(block, offset, block.items), items, itemOffset: offset,
         }] }

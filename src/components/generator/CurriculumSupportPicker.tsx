@@ -9,7 +9,7 @@ import { santeOralBank } from '@/sante/oral'
 import { santeReadingBank } from '@/sante/reading'
 import { santeWritingBank } from '@/sante/writing'
 import { SOCIETE_UNITS } from '@/societe/parcours'
-import type { TcfCompetence } from '@/tcf/types'
+import type { TcfCompetence, TcfExercise } from '@/tcf/types'
 import { vieScolaireAudiosForType } from '@/vie-scolaire/generate'
 import { SCHOOL_LESSONS } from '@/vie-scolaire/lecons'
 import { applyType, clearLibreContentFreeze } from './page-helpers'
@@ -29,6 +29,7 @@ type Support = {
   audioId?: string
   bodyTrack?: typeof bodyTracks[number]
   bodyTextId?: string
+  exerciseFormat?: TcfExercise['type_exercice']
 }
 
 function supportsFor(domain: Domain, competence: TcfCompetence, currentType: string, topic: string): Support[] {
@@ -42,9 +43,9 @@ function supportsFor(domain: Domain, competence: TcfCompetence, currentType: str
       const level = (niveau: string) => niveau === 'A0-A1' ? 'A1' : niveau === 'A2-B1' ? 'B1' : 'A2'
       return [
       { typeId: currentType, value: currentType, label: 'Tirage au sort', level: level(bank[0]!.niveau) },
-      ...bank.map(({ id, scene, niveau }) => ({
+      ...bank.map(({ id, scene, niveau, type_exercice }) => ({
         typeId: currentType, value: `${currentType}:${id}`, label: scene ?? id,
-        level: level(niveau), bodyTextId: id,
+        level: level(niveau), bodyTextId: id, exerciseFormat: type_exercice,
       })),
       ]
     }
@@ -52,18 +53,20 @@ function supportsFor(domain: Domain, competence: TcfCompetence, currentType: str
     return Array.from(santeActivityByType).flatMap(([typeId, activity]): Support[] => {
       if (`sante-${activity.topic}` !== topic) return []
       if (isBodyBank && typeId !== currentType) return []
-      if (typeId === 'sante-corps-co-a2' || santeExerciseForType(typeId)?.competence !== competence) return []
+      const exercise = santeExerciseForType(typeId)
+      if (typeId === 'sante-corps-co-a2' || exercise?.competence !== competence) return []
       if (typeId === SANTE_BODY_LISTEN_TYPE) return bodyTracks.map((track) => ({
         typeId, value: `${typeId}:${track.id}`, label: track.label, level: track.id === 'stand' ? 'A2' : activity.level, bodyTrack: track,
       }))
       if (isBodyBank) {
         const bank = typeId === BODY_GAME_TYPE ? bodyGameBank : bodyWritingBank
         return [{ typeId, value: typeId, label: `Tirage au sort · ${activity.label}`, level: activity.level },
-          ...(['A1', 'A2'] as const).flatMap((level) => bank[level].map(({ id, scene }) => ({
-            typeId, value: `${typeId}:${id}`, label: scene ?? activity.label, level, bodyTextId: id,
+          ...(['A1', 'A2'] as const).flatMap((level) => bank[level].map(({ id, scene, type_exercice }) => ({
+            typeId, value: `${typeId}:${id}`, label: scene ?? activity.label, level, bodyTextId: id, exerciseFormat: type_exercice,
           })))]
       }
-      return [{ typeId, value: typeId, label: santeExerciseForType(typeId)?.scene ?? activity.label.replace(/^(CE|CO|PE|PO)\s*—\s*/, ''), level: activity.level }]
+      return [{ typeId, value: typeId, label: exercise.scene ?? activity.label.replace(/^(CE|CO|PE|PO)\s*—\s*/, ''),
+        level: activity.level, exerciseFormat: exercise.type_exercice }]
     })
   }
   if (domain === 'société') return SOCIETE_UNITS.map((unit) => {
@@ -97,10 +100,21 @@ export function CurriculumSupportPicker({ domain, block, onChange }: {
     ? bodyTrack.id === (block.santeListeningTrack ?? 'echauffement')
     : bodyTextId === block.santeBodyTextId && audioId === block.grammarCoAudioId) ?? current[0]
   if (!selected) return null
+  const writingFormats = domain === 'santé' && competence === 'PE' ? [
+    { id: 'formulaire', label: 'Formulaires' },
+    { id: 'email_reponse', label: 'Courriels' },
+  ] : []
   const groups = ['A1', 'A2', 'B1'].flatMap((level) => {
-    const entries = options.filter((support) => support.level === level)
+    const entries = options.filter((support) => support.level === level &&
+      !writingFormats.some(({ id }) => id === support.exerciseFormat))
     return entries.length ? [{ id: level, label: level, options: entries }] : []
   })
+  for (const group of writingFormats) {
+    const entries = options.filter(({ exerciseFormat }) => exerciseFormat === group.id)
+    if (entries.length) groups.push({ ...group, options: entries.map((support) => ({
+      ...support, label: `${support.label} · ${support.level}`,
+    })) })
+  }
   return <SupportBankSelect label={supportBankLabels[competence]} value={selected.value} groups={groups} onChange={(value) => {
     const support = options.find((option) => option.value === value)
     const type = support && exerciseTypeById[support.typeId]

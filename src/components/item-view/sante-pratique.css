@@ -84,6 +84,10 @@
   --sante-draw-height: max(90px, calc(148px - var(--question-gap, 0px)));
   overflow: hidden; border: 1px solid var(--purple); border-radius: 4px;
 }
+.exercise-grid:has(> .layout-sante-practice:nth-child(7) .sante-draw) > .layout-sante-practice { padding-block: 0; }
+.exercise-grid:has(> .layout-sante-practice:nth-child(7) .sante-draw) .sante-draw {
+  --sante-draw-height: max(76px, calc(112px - var(--question-gap, 0px) * .65));
+}
 .sante-draw-label {
   padding: 3px 7px; border-bottom: 1px solid var(--purple); font-weight: 700;
   background: color-mix(in srgb, var(--purple) 12%, white); print-color-adjust: exact; -webkit-print-color-adjust: exact;
@@ -115,6 +119,31 @@
 .sante-listening-player { width: min(240px, 100%); height: 27px; }
 .sante-listening-tables .sante-listening-player { justify-self: start; }
 .a5-half .sante-listening-choice img { height: 48px; }
+.exercise-grid:not(.has-question-gap):has(.is-short-listening) { row-gap: 6px; }
+.exercise-item.layout-tcf:has(.is-short-listening) { padding-block: 0; }
+.is-short-listening {
+  --tcf-audio-frame-gap: 0px;
+  --tcf-audio-head-h: 28px;
+  --tcf-audio-body-pad-y: 2px;
+  gap: 2px;
+}
+.is-short-listening .tcf-audio-cadre-body { padding-bottom: 4px; }
+.is-short-listening .tcf-audio-frame-qr { width: 28px; }
+.is-short-listening .tcf-audio-frame-player { height: 24px; }
+.is-short-listening .tcf-audio-cadre-q > .tcf-question {
+  display: grid; grid-template-columns: 2.5em minmax(0, 1fr); align-items: center;
+}
+.is-short-listening .tcf-enonce { margin-block: 0; }
+.is-short-listening .tcf-qcm-images .tcf-image { height: 44px; }
+[data-worksheet-domain="santé"] .sheet-body:has(.tcf-ecriture.is-fill) .layout-tcf:has(.tcf-ecriture) { padding-top: 8px; }
+[data-worksheet-domain="santé"] .tcf-ecriture {
+  .tcf-ligne { height: 6.5mm; min-height: 6.5mm; }
+  .tcf-mail-ribbon { padding-block: .7mm; }
+  .tcf-mail-head { padding-block: 1mm; }
+  .tcf-mail-fields { row-gap: .35mm; }
+  &.is-fill .tcf-compteur { margin-top: 4px; }
+  &.is-fill .tcf-lignes { gap: 0; padding-bottom: 4px; }
+}
 .a5-half .exercise-item.layout-sante-practice { padding-block: 3px; }
 .a5-half .exercise-grid:has(.layout-sante-practice) { row-gap: 6px; }
 .a5-half .layout-sante-practice .item-content { font-size: calc(11pt * var(--app-font-scale, 1)); line-height: 1.3; }
@@ -137,6 +166,10 @@
 [data-exercise-type^="sante-"][data-exercise-type*="-articles-"] .exercise-grid:not(.has-question-gap) { row-gap: 0; }
 [data-exercise-type^="sante-"][data-exercise-type*="-articles-"] .exercise-grid:not(.has-question-gap) .layout-sante-practice {
   padding-block: max(0px, calc(var(--ex-pad-y, 8px) - 2.5px));
+}
+[data-exercise-type^="sante-"][data-exercise-type*="-articles-"] .exercise-grid:not(.has-question-gap):has(> :nth-child(13)) {
+  .layout-sante-practice { padding-block: 0; }
+  .sante-gaps p { margin-block: 0; line-height: 1.35; }
 }
 .a5-half [data-exercise-type^="sante-"][data-exercise-type*="-articles-"] .exercise-grid:not(.has-question-gap) .layout-sante-practice { padding-block: 0; }
 [data-exercise-type="sante-corps-ce-a1"] .tcf-qcm-images .tcf-image { height: 21mm; }
