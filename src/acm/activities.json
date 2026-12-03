@@ -45648,5 +45648,976 @@
         "alt": "Lecture de la source hors du carton."
       }
     ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-rivage-maree-basse-chenaux",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Rivage à marée basse et chenaux en réserve",
+    "description": "Le papier bleu reste visible dans les chenaux qui traversent le sable.",
+    "minutes": 45,
+    "materials": [
+      "Carton",
+      "Papiers bleu, beige et ocre",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Trace les chemins de l’eau. Fais rejoindre deux petits chenaux à un chenal plus large.",
+      "Prépare un fond bleu clair. Reporte les chemins au crayon avec des traits légers.",
+      "Déchire les premières zones de sable dans du papier beige. Pose-les de chaque côté du chenal principal.",
+      "Ajoute le sable entre les autres chenaux. Laisse une bande bleue continue là où l’eau passe.",
+      "Renforce quelques rives avec des papiers un peu plus foncés, puis colle les morceaux.",
+      "Regarde le rivage du dessus. Suis chaque chenal du doigt pour vérifier qu’il reste ouvert."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-rivage-maree-basse-chenaux/etape-01.webp",
+        "alt": "Tracé des chenaux."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-rivage-maree-basse-chenaux/etape-02.webp",
+        "alt": "Fond clair."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-rivage-maree-basse-chenaux/etape-03.webp",
+        "alt": "Premières zones de sable déchirées."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-rivage-maree-basse-chenaux/etape-04.webp",
+        "alt": "Lignes d’eau laissées ouvertes."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-rivage-maree-basse-chenaux/etape-05.webp",
+        "alt": "Rives renforcées."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-rivage-maree-basse-chenaux/etape-06.webp",
+        "alt": "Trois chenaux bleus restent ouverts entre les morceaux de papier beige."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-jardin-hiver-trois-valeurs",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Jardin d’hiver en trois valeurs de journal",
+    "description": "Les gris clairs du fond et les branches sombres donnent de la profondeur au jardin.",
+    "minutes": 40,
+    "materials": [
+      "Feuille de fond",
+      "Journal en trois tons de gris",
+      "Chutes de papier blanc",
+      "Colle"
+    ],
+    "steps": [
+      "Trie les morceaux de journal en trois groupes, du plus clair au plus foncé.",
+      "Déchire une grande bande claire pour former le sol neigeux sous l’horizon pâle.",
+      "Déchire des bandes étroites en gris moyen pour les branches les plus éloignées.",
+      "Ajoute de grosses branches et des troncs foncés devant les autres.",
+      "Ajoute des morceaux blancs au sol. Garde visibles les pieds des grands arbres.",
+      "Colle les morceaux et regarde le jardin de loin. Vérifie qu’on distingue le fond, les branches moyennes et le premier plan."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-jardin-hiver-trois-valeurs/etape-01.webp",
+        "alt": "Pages classées par valeurs."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-jardin-hiver-trois-valeurs/etape-02.webp",
+        "alt": "Horizon pâle."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-jardin-hiver-trois-valeurs/etape-03.webp",
+        "alt": "Branches moyennes."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-jardin-hiver-trois-valeurs/etape-04.webp",
+        "alt": "Grosses branches sombres."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-jardin-hiver-trois-valeurs/etape-05.webp",
+        "alt": "Blancs de neige réglés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-jardin-hiver-trois-valeurs/etape-06.webp",
+        "alt": "Profondeur en noir et blanc."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-ville-contre-jour-reflets",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Ville à contre-jour et reflets morcelés",
+    "description": "Les bâtiments sombres se reflètent en fragments dans l’eau.",
+    "minutes": 45,
+    "materials": [
+      "Feuille épaisse",
+      "Journal",
+      "Chutes de papier clair et foncé",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Pose un papier clair pour le ciel et un papier foncé pour l’eau. Marque leur ligne de rencontre.",
+      "Déchire des silhouettes de bâtiments et aligne leurs bases au-dessus de l’eau.",
+      "Déchire des bandes plus claires pour préparer les morceaux des reflets.",
+      "Place le premier reflet directement sous le bâtiment. Fais sa largeur proche de celle du bâtiment.",
+      "Place les autres reflets dans le même ordre. Déplace un peu certaines bandes pour évoquer l’eau qui bouge.",
+      "Colle les fragments et ajoute quelques bandes claires dans les espaces entre les reflets."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-ville-contre-jour-reflets/etape-01.webp",
+        "alt": "Horizon et eau."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-ville-contre-jour-reflets/etape-02.webp",
+        "alt": "Silhouettes déchirées."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-ville-contre-jour-reflets/etape-03.webp",
+        "alt": "Reflets préparés par fragments."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-ville-contre-jour-reflets/etape-04.webp",
+        "alt": "Premier reflet placé."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-ville-contre-jour-reflets/etape-05.webp",
+        "alt": "Autres reflets alignés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-ville-contre-jour-reflets/etape-06.webp",
+        "alt": "Traits clairs entre les fragments."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-chemin-brouillard",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Chemin qui disparaît dans le brouillard",
+    "description": "Le chemin ressort au premier plan et se perd dans des gris de plus en plus clairs.",
+    "minutes": 45,
+    "materials": [
+      "Feuille épaisse",
+      "Papiers de récupération blancs et gris",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Trace le milieu d’un chemin qui se rétrécit vers le fond.",
+      "Pose le papier le plus clair pour former un ciel presque blanc.",
+      "Déchire deux grands plans de gris clairs. Superpose-les près du fond.",
+      "Pose des papiers un peu plus foncés de chaque côté du chemin. Laisse un grand espace devant.",
+      "Rapproche les deux bords en allant vers le fond. Laisse visibles les parties claires du chemin.",
+      "Ajoute de fines bandes pâles au loin. Vérifie que le chemin devient moins visible en montant."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-chemin-brouillard/etape-01.webp",
+        "alt": "Axe du chemin."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-chemin-brouillard/etape-02.webp",
+        "alt": "Fond presque blanc."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-chemin-brouillard/etape-03.webp",
+        "alt": "Grands plans déchirés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-chemin-brouillard/etape-04.webp",
+        "alt": "Bords du chemin espacés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-chemin-brouillard/etape-05.webp",
+        "alt": "Bords rapprochés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-chemin-brouillard/etape-06.webp",
+        "alt": "Disparition progressive du contraste."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-montagnes-soleil-rasant",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Montagnes au soleil rasant avec zones en ombre",
+    "description": "Les sommets gardent leur lumière du même côté dans tout le collage.",
+    "minutes": 45,
+    "materials": [
+      "Carton",
+      "Chutes de papier en trois tons",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Trace une flèche pour indiquer d’où vient la lumière.",
+      "Déchire trois sommets dans des papiers clairs. Change leur hauteur.",
+      "Prépare des versants en papier foncé. Compare leurs bords avec ceux des sommets.",
+      "Assemble le premier sommet et son versant sombre du côté opposé à la flèche.",
+      "Ajoute les autres versants sombres du même côté de leurs crêtes.",
+      "Colle les morceaux. Vérifie que les faces éclairées regardent toutes vers la même lumière."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-montagnes-soleil-rasant/etape-01.webp",
+        "alt": "Ligne de lumière."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-montagnes-soleil-rasant/etape-02.webp",
+        "alt": "Sommets clairs."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-montagnes-soleil-rasant/etape-03.webp",
+        "alt": "Versants sombres déchirés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-montagnes-soleil-rasant/etape-04.webp",
+        "alt": "Premier contraste assemblé."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-montagnes-soleil-rasant/etape-05.webp",
+        "alt": "Autres versants alignés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-montagnes-soleil-rasant/etape-06.webp",
+        "alt": "Même éclairage sur toutes les crêtes."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-lisiere-foret-troncs",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Lisière de forêt vue à travers un tronc",
+    "description": "Un espace ouvert entre les grands troncs laisse voir une forêt au loin.",
+    "minutes": 45,
+    "materials": [
+      "Feuille épaisse",
+      "Journal",
+      "Chutes de papier gris ou vert",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Trace une ligne légère pour repérer l’horizon.",
+      "Déchire de petits arbres dans du papier gris ou vert clair. Pose-les près de la ligne.",
+      "Laisse une trouée au milieu. Ajoute un chemin clair qui conduit jusqu’à elle.",
+      "Pose deux ou trois grands troncs plus foncés au premier plan.",
+      "Tourne des bords fibreux des troncs du côté qui reçoit la lumière. Ajoute quelques bandes claires.",
+      "Colle les morceaux puis regarde entre les troncs. Vérifie que le chemin et la trouée restent visibles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-lisiere-foret-troncs/etape-01.webp",
+        "alt": "Horizon marqué."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-lisiere-foret-troncs/etape-02.webp",
+        "alt": "Silhouettes lointaines."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-lisiere-foret-troncs/etape-03.webp",
+        "alt": "Clairière préservée."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-lisiere-foret-troncs/etape-04.webp",
+        "alt": "Grands troncs de premier plan."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-lisiere-foret-troncs/etape-05.webp",
+        "alt": "Bords fibreux tournés vers la lumière."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-lisiere-foret-troncs/etape-06.webp",
+        "alt": "Trouée lisible."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-vallee-panorama-raccord-crete",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Vallée sur deux pages avec raccord de crête",
+    "description": "Deux feuilles ouvertes forment un seul paysage avec une crête qui se poursuit.",
+    "minutes": 45,
+    "materials": [
+      "Deux feuilles de brouillon",
+      "Chutes de papier",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Pose deux feuilles de brouillon côte à côte, leurs bords du milieu bien alignés.",
+      "Trace une seule ligne de crête qui traverse les deux pages à la même hauteur au milieu.",
+      "Déchire le premier plan de gauche et fais-le rejoindre le milieu des feuilles.",
+      "Prépare le premier plan de droite. Laisse un petit espace pour ajuster les deux bords.",
+      "Rapproche les papiers pour que leurs bords se rejoignent au milieu. Colle les morceaux.",
+      "Ouvre le panorama. Suis la ligne de crête du doigt pour vérifier le raccord."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-vallee-panorama-raccord-crete/etape-01.webp",
+        "alt": "Deux feuilles jointes."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-vallee-panorama-raccord-crete/etape-02.webp",
+        "alt": "Ligne de crête continue."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-vallee-panorama-raccord-crete/etape-03.webp",
+        "alt": "Premier plan d’un côté."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-vallee-panorama-raccord-crete/etape-04.webp",
+        "alt": "Premier plan de l’autre."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-vallee-panorama-raccord-crete/etape-05.webp",
+        "alt": "Jonction ajustée."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-vallee-panorama-raccord-crete/etape-06.webp",
+        "alt": "Le panorama est ouvert et la crête se poursuit sans décalage entre les deux feuilles."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-marais-roseaux-trouees",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Marais à lignes d’eau, roseaux et trouées",
+    "description": "Des groupes de roseaux laissent voir des traits clairs sur l’eau sombre.",
+    "minutes": 45,
+    "materials": [
+      "Feuille épaisse",
+      "Emballages papier",
+      "Journal",
+      "Chutes de papier bleu foncé",
+      "Colle"
+    ],
+    "steps": [
+      "Pose un papier sombre pour former l’eau du marais. Laisse le ciel clair au-dessus.",
+      "Déchire de petites bandes de papier pour les roseaux du fond. Place-les au bord de l’eau.",
+      "Prépare des bandes plus longues pour les roseaux proches. Pose-les en petits groupes séparés.",
+      "Garde des espaces entre les groupes pour faire passer les bandes claires de l’eau.",
+      "Ajoute quelques fragments pour les reflets près des roseaux. Ne bouche pas les ouvertures du marais.",
+      "Colle les morceaux. Vérifie qu’on voit à la fois les roseaux et des passages d’eau entre eux."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-marais-roseaux-trouees/etape-01.webp",
+        "alt": "Plan d’eau sombre."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-marais-roseaux-trouees/etape-02.webp",
+        "alt": "Roseaux de bord préparés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-marais-roseaux-trouees/etape-03.webp",
+        "alt": "Roseaux proches déchirés en bandes."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-marais-roseaux-trouees/etape-04.webp",
+        "alt": "Coupures de lumière laissées."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-marais-roseaux-trouees/etape-05.webp",
+        "alt": "Reflets placés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-marais-roseaux-trouees/etape-06.webp",
+        "alt": "Des bandes claires passent entre les roseaux sur le papier bleu foncé."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-champ-courbes-niveau",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Champ en courbes de niveau",
+    "description": "Des bandes courbes et plus larges à l’avant suggèrent la pente du champ.",
+    "minutes": 40,
+    "materials": [
+      "Feuille épaisse",
+      "Deux papiers usagés de teintes différentes",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Trace deux courbes pour repérer la direction de la pente.",
+      "Déchire des bandes ondulées dans deux teintes de papier.",
+      "Pose les bandes les plus rapprochées en haut, vers le fond du champ.",
+      "Ajoute des bandes plus larges vers le bas, au premier plan.",
+      "Raccorde les courbes d’un bord à l’autre. Alterne les deux couleurs et colle les morceaux.",
+      "Regarde le champ à distance. Vérifie que la pente se voit grâce aux bandes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-champ-courbes-niveau/etape-01.webp",
+        "alt": "Tracé de pente."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-champ-courbes-niveau/etape-02.webp",
+        "alt": "Bandes ondulées déchirées."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-champ-courbes-niveau/etape-03.webp",
+        "alt": "Premières bandes rapprochées."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-champ-courbes-niveau/etape-04.webp",
+        "alt": "Bandes larges au premier plan."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-champ-courbes-niveau/etape-05.webp",
+        "alt": "Bords raccordés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-champ-courbes-niveau/etape-06.webp",
+        "alt": "Pente lisible sans dessin ajouté."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-cote-rocheuse-ecume-fibreuse",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Côte rocheuse avec mélange de bords nets et fibreux",
+    "description": "Les fibres du papier blanc font apparaître l’écume près des rochers.",
+    "minutes": 45,
+    "materials": [
+      "Feuille épaisse",
+      "Journal",
+      "Papiers blanc et bleu",
+      "Un peu d’eau",
+      "Colle"
+    ],
+    "steps": [
+      "Déchire à sec des morceaux de journal gris et foncé pour les pierres.",
+      "Humidifie très légèrement le bord du papier blanc avant de le déchirer pour faire ressortir les fibres.",
+      "Laisse sécher les bandes blanches. Trie les morceaux clairs d’un côté et les pierres grises de l’autre.",
+      "Assemble les rochers du côté de la rive. Laisse de la place pour la mer.",
+      "Colle le papier bleu et pose les bandes d’écume près des rochers.",
+      "Regarde de près les deux sortes de bords. Les fibres blanches doivent se distinguer des pierres."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-cote-rocheuse-ecume-fibreuse/etape-01.webp",
+        "alt": "Pierres déchirées à sec."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-cote-rocheuse-ecume-fibreuse/etape-02.webp",
+        "alt": "Papier blanc légèrement humide déchiré pour l’écume."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-cote-rocheuse-ecume-fibreuse/etape-03.webp",
+        "alt": "Formes sèches triées."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-cote-rocheuse-ecume-fibreuse/etape-04.webp",
+        "alt": "Rive composée."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-cote-rocheuse-ecume-fibreuse/etape-05.webp",
+        "alt": "Mer collée."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-cote-rocheuse-ecume-fibreuse/etape-06.webp",
+        "alt": "Texture de l’écume séparée du roc."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-bras-fleuve-entre-arbres",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Bras de fleuve vu à travers des arbres",
+    "description": "Le fleuve continue derrière des arbres qui encadrent le premier plan.",
+    "minutes": 45,
+    "materials": [
+      "Carton",
+      "Journal",
+      "Chutes de papier dont du bleu",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Trace les deux bords d’un fleuve qui se rétrécit vers le fond.",
+      "Déchire le papier bleu en suivant la forme du fleuve. Essaie-le sur le support.",
+      "Ajoute les deux berges et de petits arbres clairs au loin.",
+      "Déchire des troncs et des branches foncés pour le premier plan. Pose-les de chaque côté.",
+      "Ajoute les couronnes des arbres et garde quelques ouvertures entre les morceaux.",
+      "Colle le paysage. Vérifie que tu vois encore le fleuve et qu’il paraît continuer derrière les arbres."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-bras-fleuve-entre-arbres/etape-01.webp",
+        "alt": "Fleuve tracé."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-bras-fleuve-entre-arbres/etape-02.webp",
+        "alt": "Forme d’eau choisie."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-bras-fleuve-entre-arbres/etape-03.webp",
+        "alt": "Arbres lointains posés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-bras-fleuve-entre-arbres/etape-04.webp",
+        "alt": "Arbres du premier plan en silhouette."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-bras-fleuve-entre-arbres/etape-05.webp",
+        "alt": "Vides de couronne laissés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-bras-fleuve-entre-arbres/etape-06.webp",
+        "alt": "Fleuve visible entre les formes."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-averse-bandes-inclinees",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Paysage sous averse par bandes inclinées",
+    "description": "Des bandes de papier inclinées montrent une averse dans une partie du paysage.",
+    "minutes": 45,
+    "materials": [
+      "Feuille épaisse",
+      "Journal fin",
+      "Papiers clair et gris",
+      "Colle"
+    ],
+    "steps": [
+      "Déchire et superpose deux bandes ondulées pour les collines.",
+      "Pose un papier clair pour le ciel et ajoute un nuage gris au-dessus des collines.",
+      "Déchire de petites bandes fines. Incline-les toutes dans le même sens pour les premières gouttes.",
+      "Ajoute d’autres bandes plus serrées sous le nuage pour montrer la pluie plus forte.",
+      "Laisse le reste du ciel dégagé. Compare cette partie calme avec la zone de pluie.",
+      "Colle les bandes et vérifie qu’elles penchent toutes dans la même direction."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-averse-bandes-inclinees/etape-01.webp",
+        "alt": "Collines déchirées."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-averse-bandes-inclinees/etape-02.webp",
+        "alt": "Ciel assemblé."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-averse-bandes-inclinees/etape-03.webp",
+        "alt": "Premières lignes inclinées posées."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-averse-bandes-inclinees/etape-04.webp",
+        "alt": "Zone de pluie resserrée."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-averse-bandes-inclinees/etape-05.webp",
+        "alt": "Ciel dégagé laissé vide."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-averse-bandes-inclinees/etape-06.webp",
+        "alt": "Direction constante de l’averse."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-montagne-reflet-bandes",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Reflet d’une montagne recomposé en bandes horizontales",
+    "description": "Un sommet se reflète dans des morceaux de papier décalés sur l’eau.",
+    "minutes": 45,
+    "materials": [
+      "Feuille épaisse",
+      "Papiers clair et foncé",
+      "Papier bleu",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Déchire une ligne de montagnes dans un papier foncé et pose-la au-dessus de l’eau.",
+      "Marque le bord de l’eau à la base de la montagne.",
+      "Déchire une forme approchante dans un papier plus clair. Retourne-la sous la ligne d’eau.",
+      "Déchire cette deuxième forme en petites bandes horizontales.",
+      "Décale légèrement les bandes de côté en gardant le plus haut sommet du reflet sous le sommet réel.",
+      "Colle les bandes et ajoute quelques traits clairs. Vérifie qu’on reconnaît encore le reflet."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-montagne-reflet-bandes/etape-01.webp",
+        "alt": "Montagne déchirée."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-montagne-reflet-bandes/etape-02.webp",
+        "alt": "Bord de l’eau tracé."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-montagne-reflet-bandes/etape-03.webp",
+        "alt": "Miroir de forme approximé."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-montagne-reflet-bandes/etape-04.webp",
+        "alt": "Miroir déchiré en petites bandes."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-montagne-reflet-bandes/etape-05.webp",
+        "alt": "Bandes décalées."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-montagne-reflet-bandes/etape-06.webp",
+        "alt": "Des bandes claires et décalées gardent la forme du sommet dans le reflet."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-ile-trois-anneaux-eau",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Île au milieu de trois anneaux d’eau",
+    "description": "Trois bandes d’eau de plus en plus larges entourent une île.",
+    "minutes": 40,
+    "materials": [
+      "Feuille épaisse",
+      "Chutes de papier pour l’île",
+      "Papiers de trois bleus",
+      "Colle"
+    ],
+    "steps": [
+      "Déchire une forme irrégulière pour l’île et place-la au milieu du support.",
+      "Prépare une bande d’eau claire qui suit de près le contour de l’île.",
+      "Ajoute une deuxième bande un peu plus large et plus foncée.",
+      "Place la troisième bande d’eau autour des deux premières. Vérifie qu’on voit encore les trois teintes.",
+      "Décale un peu les contours pour que les bandes aient des largeurs différentes.",
+      "Colle les morceaux du plus large au plus petit. Regarde du dessus pour suivre les trois anneaux."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-ile-trois-anneaux-eau/etape-01.webp",
+        "alt": "Île de base."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-ile-trois-anneaux-eau/etape-02.webp",
+        "alt": "Première bande d’eau déchirée."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-ile-trois-anneaux-eau/etape-03.webp",
+        "alt": "Deuxième masse plus large."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-ile-trois-anneaux-eau/etape-04.webp",
+        "alt": "Troisième bord proche."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-ile-trois-anneaux-eau/etape-05.webp",
+        "alt": "Contours légèrement décalés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-ile-trois-anneaux-eau/etape-06.webp",
+        "alt": "Progression des anneaux."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-sentier-dunes-occultations",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Sentier au pied de dunes par occultations",
+    "description": "Un sentier apparaît entre les dunes et disparaît chaque fois qu’une dune le cache.",
+    "minutes": 45,
+    "materials": [
+      "Feuille épaisse",
+      "Papiers de récupération de trois tons et du blanc",
+      "Colle"
+    ],
+    "steps": [
+      "Pose une première dune claire près du fond.",
+      "Déchire un sentier dans du papier blanc. Fais-le plus étroit vers le haut.",
+      "Place une bande de dune par-dessus une partie du sentier pour l’interrompre.",
+      "Ajoute une deuxième partie du sentier plus près, dans la même direction que la première.",
+      "Déchire une dune plus sombre et place-la au premier plan, par-dessus un petit bout du sentier.",
+      "Relis les morceaux du sentier avec le doigt. Vérifie qu’il semble continuer derrière les dunes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-sentier-dunes-occultations/etape-01.webp",
+        "alt": "Première dune en arrière."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-sentier-dunes-occultations/etape-02.webp",
+        "alt": "Sentier clair déchiré."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-sentier-dunes-occultations/etape-03.webp",
+        "alt": "Premier masque dunaire."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-sentier-dunes-occultations/etape-04.webp",
+        "alt": "Deuxième partie du sentier."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-sentier-dunes-occultations/etape-05.webp",
+        "alt": "Dune de premier plan."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-sentier-dunes-occultations/etape-06.webp",
+        "alt": "Coupures du sentier relues."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-terrasses-montagne-neige",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Terrasse de montagne sous la neige par couches obliques",
+    "description": "Des bandes de neige et d’ombre suivent les terrasses le long d’une pente.",
+    "minutes": 45,
+    "materials": [
+      "Feuille épaisse",
+      "Papiers bleu, clair et gris",
+      "Journal",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Pose le papier bleu du ciel sur le fond.",
+      "Trace une ligne diagonale pour la direction générale de la pente.",
+      "Déchire plusieurs bandes claires pour former les replats sur cette pente.",
+      "Ajoute une bande d’ombre sous chaque replat. Suis la même direction pour les lignes.",
+      "Colle la neige du premier plan et rapproche les papiers clairs pour relier les terrasses.",
+      "Regarde la montagne de loin. Vérifie qu’on distingue les niveaux et leurs bords ombrés."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-terrasses-montagne-neige/etape-01.webp",
+        "alt": "Ciel posé."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-terrasses-montagne-neige/etape-02.webp",
+        "alt": "Pente diagonale choisie."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-terrasses-montagne-neige/etape-03.webp",
+        "alt": "Premiers replats déchirés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-terrasses-montagne-neige/etape-04.webp",
+        "alt": "Bords ombrés ajoutés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-terrasses-montagne-neige/etape-05.webp",
+        "alt": "Neige continue."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-terrasses-montagne-neige/etape-06.webp",
+        "alt": "Terrasses vérifiées de loin."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-berge-traversee-vent",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Berge traversée par le vent",
+    "description": "L’eau, les herbes et les fibres du papier suivent une même direction de vent.",
+    "minutes": 40,
+    "materials": [
+      "Feuille épaisse",
+      "Journal",
+      "Papiers bleu et vert",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Trace quelques flèches dans le même sens pour repérer la direction du vent.",
+      "Déchire une bande pour l’eau et une autre pour la berge. Pose-les sur le fond.",
+      "Ajoute des bandes claires et fines sur l’eau en suivant les flèches.",
+      "Déchire de longues herbes et penche-les dans le même sens.",
+      "Ajoute des morceaux dont les fibres suivent l’inclinaison des herbes.",
+      "Colle les morceaux. Regarde les herbes et les lignes d’eau pour vérifier qu’elles suivent le même mouvement."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-berge-traversee-vent/etape-01.webp",
+        "alt": "Direction du vent dessinée."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-berge-traversee-vent/etape-02.webp",
+        "alt": "Bord d’eau."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-berge-traversee-vent/etape-03.webp",
+        "alt": "Premières bandes orientées."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-berge-traversee-vent/etape-04.webp",
+        "alt": "Groupe d’herbes incliné."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-berge-traversee-vent/etape-05.webp",
+        "alt": "Reprise des grains de déchirure."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-berge-traversee-vent/etape-06.webp",
+        "alt": "Mouvement commun lisible."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-verger-irregulier-vue-oiseau",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Vue d’oiseau au-dessus d’un verger irrégulier",
+    "description": "Vu de haut, un verger se compose de rangées souples et de cimes de tailles différentes.",
+    "minutes": 45,
+    "materials": [
+      "Feuille épaisse",
+      "Journal",
+      "Chutes de papier vert, clair et gris",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Trace quelques rangées et marque la place des arbres. Évite un quadrillage trop régulier.",
+      "Déchire une bande claire pour la route au fond du verger.",
+      "Prépare des petites couronnes d’arbres. Alterne leur taille et deux ou trois verts.",
+      "Déchire une petite ombre pour chaque arbre. Pose-les toutes du même côté.",
+      "Place les autres arbres en gardant de petits décalages le long des rangées.",
+      "Colle les formes. Vérifie du dessus qu’on distingue la route, les rangées et les ombres."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-verger-irregulier-vue-oiseau/etape-01.webp",
+        "alt": "Schéma des rangées."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-verger-irregulier-vue-oiseau/etape-02.webp",
+        "alt": "Route de fond."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-verger-irregulier-vue-oiseau/etape-03.webp",
+        "alt": "Couronnes d’arbres de tailles alternées."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-verger-irregulier-vue-oiseau/etape-04.webp",
+        "alt": "Ombres du même côté."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-verger-irregulier-vue-oiseau/etape-05.webp",
+        "alt": "Rangées irrégulières assemblées."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-verger-irregulier-vue-oiseau/etape-06.webp",
+        "alt": "Au-dessous de la route claire, les cimes et les ombres se suivent en rangées de tailles irrégulières."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-plaine-nuages-etires",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Horizon de plaine avec nuages étirés",
+    "description": "Des nuages longs et un horizon bas renforcent l’impression d’espace.",
+    "minutes": 40,
+    "materials": [
+      "Feuille épaisse",
+      "Journal",
+      "Chutes de papier bleu et gris",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Trace un horizon bas pour laisser beaucoup de place au ciel.",
+      "Déchire des bandes de journal dans le sens de la longueur pour faire les nuages.",
+      "Superpose plusieurs bandes dans le ciel. Essaie leurs places sans colle.",
+      "Écarte les nuages qui se touchent trop et garde de grands espaces de ciel clair.",
+      "Ajoute un premier plan étroit au bas du collage.",
+      "Colle les nuages presque à l’horizontale. Observe comment ils conduisent le regard d’un côté à l’autre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-plaine-nuages-etires/etape-01.webp",
+        "alt": "Horizon bas."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-plaine-nuages-etires/etape-02.webp",
+        "alt": "Bandes de nuages déchirées en longueur."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-plaine-nuages-etires/etape-03.webp",
+        "alt": "Bandes superposées sans coller."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-plaine-nuages-etires/etape-04.webp",
+        "alt": "Espacements révisés."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-plaine-nuages-etires/etape-05.webp",
+        "alt": "Premier plan étroit."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-plaine-nuages-etires/etape-06.webp",
+        "alt": "Largeur de la plaine renforcée par les nuages."
+      }
+    ]
+  },
+  {
+    "id": "acm-paysage-papier-dechire-train-paysage-par-fenetre",
+    "theme": "paysage-papier-dechire",
+    "level": "avance",
+    "title": "Paysage vu d’une fenêtre dans le train",
+    "description": "Derrière la fenêtre, le premier plan semble défiler plus vite que les collines du fond.",
+    "minutes": 45,
+    "materials": [
+      "Feuille épaisse",
+      "Carton",
+      "Journal",
+      "Chutes de papier",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Découpe un cadre de fenêtre dans du carton. Garde le centre bien ouvert.",
+      "Déchire des bandes de papier pour les collines éloignées et pose-les sur le ciel.",
+      "Ajoute quelques maisons de taille moyenne devant les collines.",
+      "Déchire de longues bandes pour le premier plan. Allonge les formes dans le sens du déplacement.",
+      "Colle le paysage et fixe le cadre par-dessus. Garde une partie de chaque plan visible.",
+      "Compare les bandes près de la fenêtre, les maisons et les collines. Le mouvement doit surtout se lire en bas."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-train-paysage-par-fenetre/etape-01.webp",
+        "alt": "Cadre de fenêtre."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-train-paysage-par-fenetre/etape-02.webp",
+        "alt": "Collines stables au loin."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-train-paysage-par-fenetre/etape-03.webp",
+        "alt": "Maisons de taille moyenne."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-train-paysage-par-fenetre/etape-04.webp",
+        "alt": "Bandes allongées au premier plan."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-train-paysage-par-fenetre/etape-05.webp",
+        "alt": "Cadre posé."
+      },
+      {
+        "src": "/lib/images/acm/paysage-papier-dechire-train-paysage-par-fenetre/etape-06.webp",
+        "alt": "Le cadre entoure les collines lointaines, la rangée de petites maisons et les bandes allongées au bas du paysage."
+      }
+    ]
   }
 ]
