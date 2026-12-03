@@ -27,7 +27,7 @@ export function theoryListImage(module: string, slug: string, kind: 'photo' | 'e
   }
 }
 
-export function illustrateLogistiqueLists(units: readonly LogistiqueUnit[], plans: ModuleListIllustrations, revision: string): LogistiqueUnit[] {
+function resolveTheoryTables(units: readonly LogistiqueUnit[]) {
   const glossaries = new Map(units.filter(unit => unit.kind === 'glossaire').map(unit => [unit.module, unit.illustrations]))
   function cell(illustration: Illustration): TheoryImageCell {
     if ('src' in illustration) return illustration
@@ -38,7 +38,7 @@ export function illustrateLogistiqueLists(units: readonly LogistiqueUnit[], plan
     return { src: figure.src, alt: figure.alt, caption, description }
   }
 
-  function tables(heading: string, label: string, figures: Illustration[]): TheoryPhotoTable[] {
+  return function tables(heading: string, label: string, figures: Illustration[]): TheoryPhotoTable[] {
     const cells = figures.map(cell)
     const result: TheoryPhotoTable[] = []
     for (let start = 0; start < cells.length; start += 3) {
@@ -46,7 +46,10 @@ export function illustrateLogistiqueLists(units: readonly LogistiqueUnit[], plan
     }
     return result
   }
+}
 
+export function illustrateLogistiqueLists(units: readonly LogistiqueUnit[], plans: ModuleListIllustrations, revision: string): LogistiqueUnit[] {
+  const tables = resolveTheoryTables(units)
   return units.map(unit => {
     const plan = plans[unit.module]
     if (!plan || unit.kind !== 'theorie') return unit
@@ -71,6 +74,33 @@ export function illustrateLogistiqueLists(units: readonly LogistiqueUnit[], plan
     return {
       ...unit, revision: `${unit.module}-${revision}`, blocks,
       summaryBlocks: unit.summaryBlocks && addLogistiqueTheoryPhotoRows(unit.summaryBlocks, summary),
+    }
+  })
+}
+
+export function illustrateLogistiqueChapters(units: readonly LogistiqueUnit[], plans: ModuleListIllustrations,
+  revision: string): LogistiqueUnit[] {
+  const tables = resolveTheoryTables(units)
+  return units.map(unit => {
+    const plan = plans[unit.module]
+    if (!plan || unit.kind !== 'theorie') return unit
+
+    function illustrate(blocks: Extract<LogistiqueUnit, { kind: 'theorie' }>['blocks'], view: 'course' | 'summary') {
+      const headings = new Set(blocks.flatMap(block => block.kind === 'heading' ? [block.text] : []))
+      const rows = plan.flatMap(([course, summary, label, ...figures]) => {
+        const heading = view === 'course' ? course : summary
+        if (!heading) return []
+        if (!headings.has(heading)) throw new Error(`Chapitre à illustrer introuvable dans le module ${unit.module} · ${view} · ${heading}`)
+        return tables(heading, label, figures)
+      })
+      return addLogistiqueTheoryPhotoRows(blocks, rows)
+    }
+
+    return {
+      ...unit,
+      revision: `${unit.module}-${revision}`,
+      blocks: illustrate(unit.blocks, 'course'),
+      summaryBlocks: unit.summaryBlocks && illustrate(unit.summaryBlocks, 'summary'),
     }
   })
 }
