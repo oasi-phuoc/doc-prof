@@ -57,6 +57,11 @@ export const santeTheory: Record<string, GrammarTheoryBlock[]> = {
       p('Je salue. Je dis pourquoi j’appelle.'),
       p('J’écoute le jour et l’heure.'),
       p('Je répète le jour et l’heure pour confirmer.'),
+      table(['Mot', 'Explication'], [
+        ['Un cabinet médical', 'Le lieu où un médecin reçoit les patients.'],
+        ['Un rendez-vous', 'Une rencontre fixée à une date et à une heure.'],
+        ['Confirmer', 'Dire que le rendez-vous est bien convenu.'],
+      ]),
     ],
     retenir: [
       p('Je note le jour, l’heure et le lieu du rendez-vous.'),

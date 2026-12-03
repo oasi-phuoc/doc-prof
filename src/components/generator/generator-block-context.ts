@@ -54,6 +54,7 @@ import { SANTE_BODY_LISTEN_TYPE, santePracticeForType } from '@/sante/catalog'
 import { anatomyVocabulary } from '@/sante/anatomie'
 import { santePracticeMaxCount } from '@/sante/pratique'
 import { BODY_GAME_QUESTION_COUNT, BODY_GAME_TYPE } from '@/sante/jeu-corps'
+import { santeReadingBank } from '@/sante/reading'
 import {
   AREA_QUAD_FIGURES,
   PERI_QUAD_FIGURES,
@@ -281,6 +282,7 @@ const audioSeriesCap = soutienBank && audioOrderKind(soutienKind) ? Math.max(1, 
 const santePractice = santePracticeForType(activeBlock.exerciseType)
 const maxQuestions = (logisticsCap === undefined ? undefined : Math.max(1, logisticsCap))
   ?? (activeBlock.exerciseType === BODY_GAME_TYPE ? BODY_GAME_QUESTION_COUNT : undefined)
+  ?? (santeReadingBank(activeBlock.exerciseType) ? bankQuestionCap : undefined)
   ?? (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? (activeBlock.santeListeningTrack === 'phrases' ? anatomyVocabulary.corps.length : 3) : undefined)
   ?? (santePractice ? santePracticeMaxCount({ ...santePractice, kind: santePractice.kind === 'definition'
     ? activeBlock.santeDefinitionFormat ?? 'definition-qcm' : santePractice.kind }) : undefined)

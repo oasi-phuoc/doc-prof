@@ -42,6 +42,7 @@ export function interactionColumns(ex: TcfPoImageInteraction): { staff: string[]
     pushUnique(bucket, r.texte)
     for (const v of r.variantes ?? []) pushUnique(bucket, v)
   }
+  if (ex.id.startsWith('ss-po-')) return { staff, guest }
 
   const want = s.vous_voulez.trim() || 'faire cette démarche'
   const lieu = s.lieu.trim() || 'ici'

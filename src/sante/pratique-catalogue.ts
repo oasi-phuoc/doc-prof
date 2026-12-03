@@ -26,7 +26,7 @@ const anatomyActivities: readonly Entry[] = [
   ['ecouter', 'CO — Compréhension orale', 'Écoutez chaque piste. Cochez la partie du corps correspondante.', 5],
 ]
 
-const verbs: Entry = ['verbes', 'PO — Relier les mots et les verbes', 'Reliez chaque partie du visage à son verbe. Puis dites une phrase avec chaque paire.', 8]
+const verbs: Entry = ['verbes', 'Relier les mots et les verbes', 'Reliez chaque partie du visage à son verbe. Puis dites une phrase avec chaque paire.', 8]
 
 export const SANTE_PAIN_ARTICLES = ['à la', 'au', 'à l’', 'aux'] as const
 
@@ -35,8 +35,8 @@ const painActivities: readonly Entry[] = [
   ['mal-personne', 'Conjuguer « avoir mal à »', 'Écrivez une phrase avec le pronom et le nom donnés.\n[[em]]Exemple :[[/em]] « Je / tête » → « J’ai mal à la tête. »', 6],
   ['mal-nombre', 'Changer le pluriel et le singulier', 'Changez le pronom et le nombre du nom.\n[[em]]Exemple :[[/em]] « Il a mal au bras. » → « Ils ont mal aux bras. »', 4],
   ['mal-image', 'Écrire des phrases avec des images', 'Regardez chaque image et écrivez une phrase qui commence par « J’ai mal ».', 6],
-  ['mal-comprendre', 'CE — Comprendre une douleur (QCM)', 'Lisez ce que dit chaque personne. Cochez la bonne réponse.', 8],
-  ['mal-ecouter', 'CO — Écouter et dire où j’ai mal', 'Écoutez le mot. Cochez la phrase qui indique la bonne partie du corps.', 8],
+  ['mal-comprendre', 'Comprendre une douleur', 'Lisez ce que dit chaque personne. Cochez la bonne réponse.', 8],
+  ['mal-ecouter', 'Écouter et dire où j’ai mal', 'Écoutez le mot. Cochez la réponse qui indique la partie du corps entendue.', 8],
   ['mal-situation', 'Décrire une situation avec « avoir mal »', 'Écrivez ce que ressent la personne. Utilisez le mot entre parenthèses.', 6],
   ['mal-scene', 'Décrire une douleur illustrée', 'Écrivez une phrase avec « avoir mal » pour chaque personne de l’image.', 6],
 ]

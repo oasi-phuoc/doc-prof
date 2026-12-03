@@ -9,12 +9,14 @@ import { peEvaluation } from '@/tcf/pe-evaluation'
 import type { TcfCoComplet, TcfExercise } from '@/tcf/types'
 import { normalizeLegacySanteBlock, SANTE_BODY_LISTEN_TYPE, santeActivityByType } from './catalog'
 import { santeLinkedPrompts, santeSpecialistQuestions, santeTheory } from './content'
-import { douleursTheory } from './douleurs-theory'
+import { santeIllustratedTheory } from './illustrated-theory'
 import { santeListeningExercise, generateSantePractice } from './pratique'
 import { santeDefinitionInstructions } from './pratique-catalogue'
 import { BODY_GAME_QUESTION_COUNT, BODY_GAME_TYPE, drawBodyGame } from './jeu-corps'
 import { BODY_WRITING_TYPE, drawBodyWriting } from './production-corps'
-import { BODY_SPEAKING_TYPE, drawBodySpeaking } from './oral-corps'
+import { drawSanteOral, santeOralBank } from './oral'
+import { drawSanteReading, santeReadingBank } from './reading'
+import { drawSanteWriting, santeWritingBank } from './writing'
 
 function listeningItems(exercise: TcfCoComplet, rng: Rng, config: PageConfig, phrases = false): MathItem[] {
   const forms = exercise.questions.map((question, index) => config.tcfFormModes?.[index + 1] ??
@@ -66,7 +68,7 @@ export function santeExerciseForType(typeId: string): TcfExercise | undefined {
 export function tryGenerateSanteBlock(
   config: PageConfig,
   rng: Rng,
-): { instruction: string; items: MathItem[] } | null {
+): { instruction: string; items: MathItem[]; bankQuestionCap?: number } | null {
   if (config.domain !== 'santé') return null
   const selected = normalizeLegacySanteBlock(config)
   const activity = santeActivityByType.get(selected.exerciseType)
@@ -93,6 +95,19 @@ export function tryGenerateSanteBlock(
       items: tcfExerciseItems(support, rng, [undefined, ...forms]).map((item) => ({ ...item, tcfExerciseId: support.id })),
     }
   }
+  const readingBank = santeReadingBank(selected.exerciseType)
+  if (readingBank?.length) {
+    const source = drawSanteReading(readingBank, rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
+    const edited = selected.tcfExercise
+    const exercise = edited?.competence === 'CE' && edited.id === source.id ? edited : source
+    const picked = exercise === edited
+      ? exercise : { ...exercise, questions: exercise.questions.slice(0, selected.count) }
+    return {
+      instruction: selected.libreInstruction ?? exercise.consigne ?? activity.instruction ?? '',
+      items: tcfExerciseItems(picked, rng, selected.tcfFormModes).map((item) => ({ ...item, tcfExerciseId: exercise.id })),
+      bankQuestionCap: exercise.questions.length,
+    }
+  }
   if (activity.practice) {
     const format = activity.practice.kind === 'definition' ? selected.santeDefinitionFormat ?? 'definition-qcm' : undefined
     const diagramQcm = activity.practice.kind === 'reperes' && selected.santeDiagramFormat === 'qcm'
@@ -105,7 +120,7 @@ export function tryGenerateSanteBlock(
     }
   }
 
-  const illustratedLessons = douleursTheory[activity.id]
+  const illustratedLessons = santeIllustratedTheory(activity)
   if (illustratedLessons) {
     return {
       instruction: activity.label,
@@ -134,9 +149,12 @@ export function tryGenerateSanteBlock(
     }
   }
 
+  const oralBank = santeOralBank(selected.exerciseType)
+  const writingBank = santeWritingBank(selected.exerciseType)
   const source = selected.exerciseType === BODY_WRITING_TYPE
     ? drawBodyWriting(selected.santeBodyGameLevel ?? 'A1', rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
-    : selected.exerciseType === BODY_SPEAKING_TYPE ? drawBodySpeaking(rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
+    : oralBank ? drawSanteOral(oralBank, rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
+    : writingBank ? drawSanteWriting(writingBank, rng, selected.santeBodyTextId ?? selected.tcfExercise?.id)
     : santeExerciseForType(bodyListening && selected.santeListeningTrack === 'stand' ? 'sante-corps-co-a2' : selected.exerciseType)
   if (!source) {
     return {
@@ -147,7 +165,7 @@ export function tryGenerateSanteBlock(
   const edited = config.tcfExercise
   const exercise = edited?.id === source.id && edited.competence === source.competence &&
     edited.type_exercice === source.type_exercice ? edited : source
-  const instruction = exercise.consigne === source.consigne ? activity.instruction : exercise.consigne
+  const instruction = exercise.consigne === source.consigne ? activity.instruction ?? exercise.consigne : exercise.consigne
   if (bodyListening && exercise.type_exercice === 'complet') {
     const audioExercise = edited?.id === exercise.id ? exercise : { ...exercise, questions: exercise.questions.slice(0, selected.count) }
     return { instruction: instruction ?? '', items: listeningItems(audioExercise, rng, selected) }

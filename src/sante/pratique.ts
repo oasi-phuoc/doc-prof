@@ -26,6 +26,12 @@ const painAudioTerms = painTerms.filter(({ audio }) => audio)
 const glossaryImage = (term: AnatomyTerm) => ({ src: term.image, alt: anatomyLabel(term) })
 const select = <T>(rng: Rng, array: readonly T[], count: number): T[] => shuffle(rng, [...array]).slice(0, count)
 
+export function painChoiceImage(value: string): SanteChoice['image'] {
+  const term = painTerms.find(candidate => [false, true].some(plural =>
+    value.endsWith(` mal ${anatomyPainPlace(candidate, plural)}.`)))
+  return term ? glossaryImage(term) : undefined
+}
+
 function interpret(key: string) {
   const [id, number] = key.split(':')
   const term = allTerms.get(id!)!
@@ -223,17 +229,22 @@ function painExercises(activity: SantePracticeActivity, count: number, rng: Rng)
         return item({ kind: 'line', image: glossaryImage(term), answer }, answer)
       })
     case 'mal-comprendre':
-      return select(rng, painComprehension, count).map(({ text, person, places, question }) => {
+      return select(rng, painComprehension, count).map(({ text, person, places }) => {
         const choices = places.map((place) => painAnswer(person, place))
-        return item({ kind: 'choice', passage: text, prompt: question, choices: plainChoices(choices, choices[0]!, rng) }, choices[0]!)
+        const media = new Map(places.map((place, index) => [choices[index], glossaryImage(interpret(place).term)]))
+        return item({
+          kind: 'choice', passage: text, prompt: '', stacked: true,
+          choices: plainChoices(choices, choices[0]!, rng).map(choice => ({ ...choice, image: media.get(choice.value) })),
+        }, choices[0]!)
       })
     case 'mal-ecouter':
       return select(rng, painAudioTerms, count).map((term) => {
-        const choices = [term, ...select(rng, painTerms.filter(({ id }) => id !== term.id), 2)]
-          .map((choice) => `J’ai mal ${anatomyPainPlace(choice)}.`)
+        const terms = [term, ...select(rng, painTerms.filter(({ id }) => id !== term.id), 2)]
+        const choices = terms.map((choice) => `J’ai mal ${anatomyPainPlace(choice)}.`)
+        const media = new Map(terms.map((choice, index) => [choices[index], glossaryImage(choice)]))
         return item({
-          kind: 'choice', audio: term.audio, prompt: 'Quelle phrase correspond au mot entendu ?',
-          choices: plainChoices(choices, choices[0]!, rng),
+          kind: 'choice', audio: term.audio, prompt: '', stacked: true,
+          choices: plainChoices(choices, choices[0]!, rng).map(choice => ({ ...choice, image: media.get(choice.value) })),
         }, choices[0]!)
       })
     case 'mal-situation':

@@ -13,7 +13,7 @@ import { supportsActivityQuestionCount } from './activity-settings'
 import { isSocieteType } from '@/societe/types'
 import { isSanteType } from '@/sante/types'
 import { SANTE_BODY_LISTEN_TYPE, santePracticeForType } from '@/sante/catalog'
-import { BODY_GAME_TYPE } from '@/sante/jeu-corps'
+import { santeReadingBank } from '@/sante/reading'
 import { isAcmType } from '@/acm/types'
 import {
   blockPointsTotal,
@@ -211,8 +211,9 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     sheetTotalPoints,
   } = props
   const quantityId = useId()
+  const santeReading = Boolean(santeReadingBank(activeBlock.exerciseType))
   if (isAcmType(activeBlock.exerciseType) ||
-    isSanteType(activeBlock.exerciseType) && activeBlock.exerciseType !== BODY_GAME_TYPE && activeBlock.exerciseType !== SANTE_BODY_LISTEN_TYPE &&
+    isSanteType(activeBlock.exerciseType) && !santeReading && activeBlock.exerciseType !== SANTE_BODY_LISTEN_TYPE &&
       !santePracticeForType(activeBlock.exerciseType)) return null
   const grammarAudioOnly = isAudioOnlyGrammarCo(activeBlock.exerciseType,activeBlock.grammarCoLevel,activeBlock.grammarCoAudioId)
   const questionMin = isTransform ? 3 : activeBlock.exerciseType === 'tcm-csc-ex14' ? 2 : 1
@@ -400,7 +401,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   min={questionMin}
                   max={maxQuestions}
                   step={1}
-                  value={activeBlock.count}
+                  value={santeReading ? Math.min(activeBlock.count, maxQuestions) : activeBlock.count}
                   onChange={(event) => {
                     const next = Math.max(
                       questionMin,

@@ -35,7 +35,7 @@ import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/dom
 import { logistiqueEligibleCount } from '@/logistique/generate'
 import { LogistiqueEvaluationFields } from './LogistiqueEvaluationFields'
 import { exerciseTypeById } from '@/math/catalog'
-import { SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_TOPIC, santeActivityByType, santeActivityLevel, santeLevelsForTopic, santePracticeForType } from '@/sante/catalog'
+import { isSanteTheoryType, SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_TOPIC, SANTE_SKILL_ORDER, santeActivityByType, santeActivityCompetence, santeActivityLevel, santeLevelsForTopic, santePracticeForType } from '@/sante/catalog'
 import { anatomyLabel, anatomyVocabulary } from '@/sante/anatomie'
 import { BODY_GAME_TYPE } from '@/sante/jeu-corps'
 import { AcmActivityPicker } from '@/acm/AcmActivityPicker'
@@ -188,13 +188,25 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const santeMenuLevel = santeLevels.length > 1 ? santeActivityLevel(activeBlock.exerciseType) ?? santeLevels[0] : santeLevels[0]
   const santeBodyGame = activeBlock.exerciseType === BODY_GAME_TYPE
   const santeLevel = santeBodyGame ? activeBlock.santeBodyGameLevel ?? 'A1' : santeMenuLevel
-  const visibleTypeChoices = santeMenuLevel
-    ? typeChoices.filter((type) => type.id === activeBlock.exerciseType || santeActivityLevel(type.id) === santeMenuLevel)
+  const levelTypeChoices = santeMenuLevel
+    ? typeChoices.filter((type) => type.id === activeBlock.exerciseType || santeActivityLevel(type.id) === santeMenuLevel ||
+      Boolean(santeActivityCompetence(type.id)))
     : typeChoices
+  const visibleTypeChoices = activePage.domain === 'santé' ? levelTypeChoices.filter((type) => {
+    const competence = santeActivityCompetence(type.id)
+    if (!competence) return true
+    const choices = levelTypeChoices.filter(choice => santeActivityCompetence(choice.id) === competence)
+    const representative = choices.find(choice => choice.id === activeBlock.exerciseType) ??
+      choices.find(choice => santeActivityLevel(choice.id) === santeMenuLevel) ?? choices[0]
+    return representative?.id === type.id
+  }) : levelTypeChoices
   const santePractice = santePracticeForType(activeBlock.exerciseType)
   const definitionFormat = activeBlock.santeDefinitionFormat ?? 'definition-qcm'
   const diagramFormat = activeBlock.santeDiagramFormat ?? 'texte'
   const painFormat = activeBlock.santePainFormat ?? 'texte'
+  const painChoiceFormat = activeBlock.santePainComprehensionFormat ?? 'texte'
+  const santeWriting = libreMode && activePage.domain === 'santé' && santeActivityCompetence(activeBlock.exerciseType) === 'PE'
+    ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items.find(item => item.tcf?.kind === 'ecriture')?.tcf : undefined
   const santeBodyListen = activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE
   const listeningTrack = activeBlock.santeListeningTrack ?? 'echauffement'
   const listeningTopic = santeBodyListen && listeningTrack === 'phrases' ? 'corps'
@@ -613,11 +625,34 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     const pending = logisticsDomain && logistiqueEligibleCount(type.id) === 0
                     return (
                       <option value={type.id} key={type.id} disabled={pending && isLogistiqueReferenceType(type.id)}>
-                        {tcfMenuLabel(type.id, tcfNiveau) ?? santeActivityByType.get(type.id)?.label ?? type.label}{pending ? ' (à compléter)' : ''}
+                        {tcfMenuLabel(type.id, tcfNiveau) ?? (!santeActivityCompetence(type.id) ? santeActivityByType.get(type.id)?.label : undefined) ?? type.label}{pending ? ' (à compléter)' : ''}
                       </option>
                     )
                   })}
               </SelectBox>
+              )}
+              {activePage.domain === 'santé' && (
+                <div className="mode-toggle is-4" role="group" aria-label="Compétences">
+                  {SANTE_SKILL_ORDER.map((competence) => {
+                    const type = visibleTypeChoices.find(({ id }) => santeActivityCompetence(id) === competence)
+                    const active = santeActivityCompetence(activeBlock.exerciseType) === competence
+                    return <button key={competence} type="button" disabled={!type} aria-pressed={active}
+                      className={active ? 'active' : undefined} onClick={() => {
+                        if (type && !active && canReplaceActivitySupport(activeBlock)) updatePage(applyType(exerciseTypeById[type.id]!, activeBlock))
+                      }}>{competence}</button>
+                  })}
+                </div>
+              )}
+              {santeWriting?.kind === 'ecriture' && (
+                <label className="libre-field is-line">
+                  <span>Nombre de lignes</span>
+                  <input className="libre-line-input" type="number" min={1} max={24} step={1}
+                    value={activeBlock.santePeLines ?? santeWriting.nbLignes}
+                    onChange={(event) => {
+                      const value = event.currentTarget.valueAsNumber
+                      if (Number.isInteger(value) && value >= 1 && value <= 24) updatePage({ santePeLines: value })
+                    }} />
+                </label>
               )}
               {listeningTopic && (
                 <SelectBox label="Pistes à inclure (facultatif)" multipleValues={activeBlock.santeListeningPhrases ?? []}
@@ -673,6 +708,18 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   </div>
                 </div>
               )}
+              {(activeBlock.exerciseType === SANTE_PAIN_COMPREHENSION_TYPE || activeBlock.exerciseType === SANTE_PAIN_LISTENING_TYPE) && (
+                <div className="mode-toggle-block">
+                  <b>Format du QCM</b>
+                  <div className="mode-toggle is-2" role="group" aria-label="Format du QCM">
+                    {([['texte', 'Texte'], ['images', 'Image']] as const).map(([format, label]) => (
+                      <button key={format} type="button" aria-pressed={painChoiceFormat === format}
+                        className={painChoiceFormat === format ? 'active' : undefined}
+                        onClick={() => updatePage({ santePainComprehensionFormat: format })}>{label}</button>
+                    ))}
+                  </div>
+                </div>
+              )}
               {santePractice?.kind === 'definition' && (
                 <div className="mode-toggle-block">
                   <b>Format des définitions</b>
@@ -702,7 +749,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   }}
                 />
               ) : null}
-              {mathTheoryTopic(activeBlock.exerciseType) && (
+              {(mathTheoryTopic(activeBlock.exerciseType) || isSanteTheoryType(activeBlock.exerciseType)) && (
                 <SelectBox label="Numérotation des étapes" value={activeBlock.mathTheoryStepNumbering ?? 'circle'}
                   onChange={(value) => updatePage({ mathTheoryStepNumbering: value === 'plain' ? 'plain' : 'circle' })}>
                   <option value="circle">Numéros dans des cercles</option>

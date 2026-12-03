@@ -31,4 +31,4 @@ export type SantePracticeItem =
   | { kind: 'image-phrase'; image: SanteImage; verb: string; parts: readonly SanteGap[] }
   | { kind: 'line'; prompt?: string; image?: SanteImage; prefix?: string; answer: string }
   | { kind: 'draw'; label: string; image: SanteImage }
-  | { kind: 'choice'; prompt: string; passage?: string; audio?: string; choices: readonly SanteChoice[]; stacked?: boolean }
+  | { kind: 'choice'; prompt: string; passage?: string; audio?: string; choices: readonly SanteChoice[]; stacked?: boolean; display?: 'texte' | 'images' }

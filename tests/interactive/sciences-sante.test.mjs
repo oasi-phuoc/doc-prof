@@ -20,7 +20,9 @@ let anatomyActions
 let conjugateAnatomyAction
 let bodyGameBank
 let bodyWritingBank
-let bodySpeakingBank
+let oral
+let healthReading
+let healthWriting
 let readingSeries
 let applyType
 
@@ -40,7 +42,7 @@ before(async () => {
     server.ssrLoadModule('/src/sante/jeu-corps.ts'),
     server.ssrLoadModule('/src/components/generator/reading-series.ts'),
     server.ssrLoadModule('/src/sante/production-corps.ts'),
-    server.ssrLoadModule('/src/sante/oral-corps.ts'),
+    server.ssrLoadModule('/src/sante/oral.ts'),
     server.ssrLoadModule('/src/sante/anatomie-scenes.json'),
   ])
   catalog = sante
@@ -58,7 +60,9 @@ before(async () => {
   conjugateAnatomyAction = actions.conjugateAnatomyAction
   bodyGameBank = bodyGame.bodyGameBank
   bodyWritingBank = writing.bodyWritingBank
-  bodySpeakingBank = speaking.bodySpeakingBank
+  oral = speaking
+  healthReading = await server.ssrLoadModule('/src/sante/reading.ts')
+  healthWriting = await server.ssrLoadModule('/src/sante/writing.ts')
   readingSeries = reading.readingSeries
   applyType = pageHelpers.applyType
 })
@@ -97,8 +101,8 @@ test('le domaine s’ouvre sur le premier thème et les douze cartes du corps ti
   }
 })
 
-test('Sciences et santé propose des activités exploitables à chaque niveau', async () => {
-  const { SANTE_TOPICS, SANTE_EXERCISE_TYPES, santeLevelsForTopic, santeActivityByType } = catalog
+test('Sciences et santé propose les quatre compétences à la fin de chaque thème', async () => {
+  const { SANTE_TOPICS, SANTE_EXERCISE_TYPES, santeActivityCompetence, santeActivityByType } = catalog
   assert.equal(SANTE_TOPICS.length, 12)
   assert.deepEqual(SANTE_TOPICS.slice(0, 4).map(({ id }) => id),
     ['sante-corps', 'sante-visage', 'sante-douleurs', 'sante-organes'])
@@ -107,18 +111,10 @@ test('Sciences et santé propose des activités exploitables à chaque niveau', 
     const types = SANTE_EXERCISE_TYPES.filter((type) => type.topic === topic)
     assert.ok(types.some(({ label }) => label.startsWith(
       ['sante-corps', 'sante-visage', 'sante-organes'].includes(topic) ? 'Vocabulaire' : 'Théorie')), topic)
-    for (const level of santeLevelsForTopic(topic)) {
-      const group = types.filter(({ id }) => santeActivityByType.get(id).level === level)
-      const skills = group.flatMap(({ id, label }) => {
-        const activity = santeActivityByType.get(id)
-        const skill = activity.exercise?.competence ?? (activity.practice?.kind === 'texte' ? 'CE'
-          : activity.practice?.kind === 'phrases' ? 'PE' : /^(CE|CO|PE|PO) —/.test(label) ? label.slice(0, 2) : undefined)
-        return skill ? [skill] : []
-      })
-      const expected = topic === 'sante-organes' ? ['CE', 'CO', 'PE'] : ['CE', 'CO', 'PE', 'PO']
-      assert.deepEqual([...new Set(skills)].sort(), expected, `${topic} ${level}`)
-      assert(!group.some(({ id }) => id.includes('-phrases-orale-')))
-    }
+    const skills = types.map(({ id }) => santeActivityCompetence(id)).filter(Boolean)
+    assert.deepEqual([...new Set(skills)], ['CO', 'CE', 'PE', 'PO'], topic)
+    assert.deepEqual(types.slice(-skills.length).map(({ id }) => santeActivityCompetence(id)), skills, topic)
+    assert(!types.some(({ id }) => id.includes('-phrases-orale-')))
   }
   assert(!SANTE_EXERCISE_TYPES.some(({ id }) => id === 'sante-corps-po-a1'))
   assert(SANTE_EXERCISE_TYPES.findIndex(({ id }) => id === 'sante-corps-co-a1') <
@@ -142,6 +138,50 @@ test('Sciences et santé propose des activités exploitables à chaque niveau', 
     }
     for (const path of sheet.blocks.flatMap((block) => block.corrigeAudios ?? [])) {
       await access(join('public', decodeURI(path)))
+    }
+  }
+})
+
+test('les théories de Santé suivent le gabarit FALC illustré des maths', async () => {
+  for (const { id: topic } of catalog.SANTE_TOPICS) {
+    const theories = catalog.SANTE_EXERCISE_TYPES.filter(type => type.topic === topic && catalog.isSanteTheoryType(type.id))
+    assert(theories.length > 0, topic)
+    for (const type of theories) {
+      const sheets = buildWorksheets([{ ...defaultPage('santé'), ...applyType(type) }], 42, 1)
+      assert(sheets.length > 0, type.id)
+      for (const { items } of sheets) {
+        assert.equal(items.length, 1, type.id)
+        const lesson = items[0].mathTheory
+        assert(lesson?.title && lesson.goal && lesson.example && lesson.steps.length && lesson.words.length, type.id)
+        assert(lesson.visualAlt && lesson.illustration.endsWith('.webp'), type.id)
+        await access(join('public', lesson.illustration))
+      }
+    }
+  }
+})
+
+test('chaque thème propose 25 lectures illustrées et 25 productions écrites', async () => {
+  const artworks = (await server.ssrLoadModule('/src/sante/ce-art.json')).default
+  const { ceArtFor } = await server.ssrLoadModule('/src/tcf/ce-art.ts')
+  for (const { id: topic } of catalog.SANTE_TOPICS) {
+    const reading = healthReading.santeReadingsForTopic(topic)
+    const exerciseType = healthWriting.santeWritingType(topic)
+    const writing = healthWriting.santeWritingBank(exerciseType)
+    assert.equal(new Set(reading.map(doc => doc.support.texte)).size, 25, topic)
+    assert.equal(new Set(writing.map(doc => doc.id)).size, 25, topic)
+    assert.equal(new Set(writing.map(doc => doc.support.consigne ?? doc.consigne)).size, 25, topic)
+    assert.equal(new Set(reading.map(doc => artworks.find(art => art.id === doc.id)?.genre)).size, 3, topic)
+    for (const document of reading) {
+      const artwork = artworks.find(art => art.id === document.id)
+      assert(artwork && ceArtFor(document), document.id)
+      await access(join('public', artwork.src))
+    }
+    for (const exercise of writing) {
+      assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
+      const sheet = buildPage({ ...defaultPage('santé'), topic, exerciseType, santeBodyTextId: exercise.id, santePeLines: 13 }, 42)
+      assert(sheet.items.every(item => item.tcfExerciseId === exercise.id), exercise.id)
+      const editable = sheet.items.find(item => item.tcf?.kind === 'ecriture')
+      if (editable) assert.equal(editable.tcf.nbLignes, 13, exercise.id)
     }
   }
 })
@@ -332,7 +372,7 @@ test('les CE illustrées conservent les questions et les sauts manuels', async (
   assert.equal(pages.slice(1).flatMap(({ items }) => items).length, 8)
 })
 
-test('la production écrite et la production orale chargent le support choisi', async () => {
+test('la production écrite charge le support choisi', async () => {
   const bank = Object.values(bodyWritingBank).flat()
   assert.equal(bank.length, 25)
   assert.equal(new Set(bank.map(({ scene }) => scene)).size, 25)
@@ -344,13 +384,25 @@ test('la production écrite et la production orale chargent le support choisi', 
     assert(sheet.items.every(({ tcfExerciseId }) => tcfExerciseId === exercise.id))
     assert(sheet.items.at(-1).tcfPeEvaluation)
   }
-  assert.equal(bodySpeakingBank.length, 5)
-  for (const exercise of bodySpeakingBank) {
-    assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
-    assert.equal(new Set(exercise.support.images).size, 4)
-    for (const image of exercise.support.images) await access(join('public', image))
-    const sheet = buildPage({ ...base, exerciseType: 'sante-corps-po-illustree-a1', santeBodyTextId: exercise.id }, 42)
-    assert(sheet.items.every(({ tcfExerciseId }) => tcfExerciseId === exercise.id))
+})
+
+test('chaque thème de Santé a dix productions orales dans le format TCF', async () => {
+  for (const { id: topic } of catalog.SANTE_TOPICS) {
+    const exerciseType = oral.santeOralType(topic)
+    const menu = catalog.SANTE_EXERCISE_TYPES.filter(type => type.topic === topic && catalog.santeActivityCompetence(type.id) === 'PO')
+    assert.deepEqual(menu.map(({ id, label }) => [id, label]), [[exerciseType, 'Production orale']])
+    const bank = oral.santeOralBank(exerciseType)
+    assert.equal(bank.length, 10)
+    assert.equal(new Set(bank.map(exercise => exercise.scene)).size, 10)
+    assert.equal(new Set(bank.map(exercise => exercise.support.images.join('|'))).size, 10)
+    for (const exercise of bank) {
+      assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
+      assert.equal(new Set(exercise.support.images).size, exercise.niveau === 'A0-A1' ? 4 : 1)
+      for (const image of exercise.support.images) await access(join('public', image))
+      const sheet = buildPage({ ...defaultPage('santé'), topic, exerciseType, santeBodyTextId: exercise.id }, 42)
+      assert.equal(sheet.items[0].tcf.exercise.id, exercise.id)
+      assert.equal(sheet.items[0].tcf.exercise.type_exercice, 'image_interaction')
+    }
   }
 })
 
@@ -390,10 +442,15 @@ test('la compréhension orale garde les pistes choisies et trois formes par ques
 })
 
 test('Santé garde les questions B1 à la suite entre les feuilles et activités', () => {
+  const reading = healthReading.santeReadingBank('sante-stress-ce-a2') ?? healthReading.santeReadingBank('sante-stress-ce-b1')
+  const support = reading.find(document => document.questions.length === 4)
+  assert(support)
   const config = {
     ...defaultPage('santé'),
     topic: 'sante-stress',
     exerciseType: 'sante-stress-ce-b1',
+    santeBodyTextId: support.id,
+    count: 4,
     extraBlocks: [{ topic: 'sante-stress', exerciseType: 'sante-stress-po-b1', count: 1, columns: 1 }],
   }
   for (const a5 of [false, true]) {
@@ -405,6 +462,6 @@ test('Santé garde les questions B1 à la suite entre les feuilles et activités
     assert.equal(items.filter((item) => item.tcf?.kind === 'support').length, 1)
     assert.deepEqual(items.flatMap(({ tcf }) => tcf?.kind === 'qcm' ? [tcf.numero] : []), [1, 2, 3, 4])
     assert.equal(pages.at(-1).blocks[0].sourceBlockIndex, 1)
-    assert.equal(pages.at(-1).items[0].tcf?.kind, 'dialogue')
+    assert.equal(pages.at(-1).items[0].tcf?.exercise?.type_exercice, 'image_interaction')
   }
 })

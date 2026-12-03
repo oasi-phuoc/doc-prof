@@ -57,7 +57,8 @@ import { paginateAcmWorksheet } from '@/acm/pagination'
 import { tryGenerateLogiqueBlock } from '@/logique/generate'
 import { tryGenerateSanteBlock } from '@/sante/generate'
 import { paginateSanteWorksheet } from '@/sante/pagination'
-import { normalizeLegacySanteBlock, SANTE_PAIN_FORM_TYPE } from '@/sante/catalog'
+import { painChoiceImage } from '@/sante/pratique'
+import { normalizeLegacySanteBlock, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_LISTENING_TYPE } from '@/sante/catalog'
 import { tryGenerateSocieteBlock } from '@/societe/generate'
 import { isSocieteTheoryType } from '@/societe/types'
 import { schoolPageBreaks, tryGenerateVieScolaireBlock } from '@/vie-scolaire/generate'
@@ -201,13 +202,7 @@ function buildSingleBlock(
   const school = tryGenerateVieScolaireBlock(config, rng)
   if (school) return { title: fallbackTitle, ...school }
   const sante = tryGenerateSanteBlock(config, rng)
-  if (sante) {
-    return {
-      title: fallbackTitle,
-      instruction: sante.instruction,
-      items: sante.items,
-    }
-  }
+  if (sante) return { title: fallbackTitle, ...sante }
   const acm = tryGenerateAcmBlock(config)
   if (acm) {
     return {
@@ -538,6 +533,17 @@ export function buildPage(
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
       if (block.exerciseType === SANTE_PAIN_FORM_TYPE && sanitized.santePractice?.kind === 'gaps') {
         return { ...sanitized, santePractice: { ...sanitized.santePractice, answerFormat: block.santePainFormat ?? 'texte' } }
+      }
+      if ((block.exerciseType === SANTE_PAIN_COMPREHENSION_TYPE || block.exerciseType === SANTE_PAIN_LISTENING_TYPE) &&
+          sanitized.santePractice?.kind === 'choice') {
+        const task = sanitized.santePractice
+        return { ...sanitized, santePractice: { ...task, prompt: '', stacked: true,
+          display: block.santePainComprehensionFormat ?? 'texte',
+          choices: task.choices.map(choice => choice.image ? choice : { ...choice, image: painChoiceImage(choice.value) }) } }
+      }
+      if (page.domain === 'santé' && block.santePeLines != null && sanitized.tcf?.kind === 'ecriture') {
+        const nbLignes = Math.min(24, Math.max(1, Math.round(block.santePeLines)))
+        return { ...sanitized, tcf: { ...sanitized.tcf, nbLignes } }
       }
       if (sanitized.tcf?.kind === 'informations' && sanitized.tcf.descriptions) {
         const original = result.items[0]?.tcf

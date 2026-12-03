@@ -1,0 +1,62 @@
+import { pick, type Rng } from '@/math/rng'
+import type { TcfCeAnnonce, TcfNiveau, TcfQuestion } from '@/tcf/types'
+import { BODY_GAME_TYPE, bodyGameBank } from './jeu-corps'
+import scenes from './reading-scenes.json'
+import type { SanteActivity } from './types'
+
+export type SanteDocumentGenre = 'email' | 'whatsapp' | 'affiche'
+const levels: Readonly<Record<string, TcfNiveau>> = { A1: 'A0-A1', A2: 'A1-A2', B1: 'A2-B1' }
+const genres: Readonly<Record<string, SanteDocumentGenre>> = { e: 'email', w: 'whatsapp', a: 'affiche' }
+const documentGenres = new Map<string, SanteDocumentGenre>()
+const types = new Map<string, string>([['corps', BODY_GAME_TYPE]])
+
+function question([enonce, answer, ...others]: string[]): TcfQuestion {
+  return {
+    enonce: enonce!, points: 1, type_reponse: 'qcm_texte', melanger: true,
+    choix: [answer!, ...others].map((texte, index) => ({ id: String(index + 1), texte, correct: index === 0 })),
+    formes: { lignes: { nb_lignes: 1, reponse_modele: answer! } },
+  }
+}
+
+const banks = new Map<string, readonly TcfCeAnnonce[]>([[BODY_GAME_TYPE, [...bodyGameBank.A1, ...bodyGameBank.A2]]])
+for (const [topic, documents] of Object.entries(scenes)) {
+  const level = documents[0]?.level ?? 'A1'
+  const type = `sante-${topic}-ce-${level.toLowerCase()}`
+  types.set(topic, type)
+  banks.set(type, documents.map(({ id, title, level, text, genre, questions }) => {
+    documentGenres.set(id, genres[genre]!)
+    return {
+      id, niveau: levels[level]!, competence: 'CE', type_exercice: 'annonce', scene: title,
+      support: { titre: title, texte: text, image: null },
+      questions: questions.map(question),
+    }
+  }))
+}
+
+export function santeReadingType(topic: string): string | undefined {
+  return types.get(topic) ?? types.get(topic.slice('sante-'.length))
+}
+
+export function santeReadingBank(type: string): readonly TcfCeAnnonce[] | undefined {
+  return banks.get(type)
+}
+
+export function santeReadingGenre(id: string): SanteDocumentGenre | undefined {
+  return documentGenres.get(id)
+}
+
+export const santeReadingActivities: SanteActivity[] = [...types].filter(([, type]) => type !== BODY_GAME_TYPE).map(([topic, type]) => {
+  const exercise = banks.get(type)![0]!
+  return { id: type.slice('sante-'.length), topic, label: 'Compréhension écrite',
+    level: exercise.niveau === 'A0-A1' ? 'A1' : exercise.niveau === 'A1-A2' ? 'A2' : 'B1',
+    instruction: 'Lisez le texte. Répondez aux questions.', exercise }
+})
+
+export function santeReadingsForTopic(topic: string): readonly TcfCeAnnonce[] {
+  const type = santeReadingType(topic)
+  return type ? banks.get(type) ?? [] : []
+}
+
+export function drawSanteReading(bank: readonly TcfCeAnnonce[], rng: Rng, id?: string) {
+  return bank.find(exercise => exercise.id === id) ?? pick(rng, bank)
+}

@@ -191,11 +191,13 @@ export function SantePracticeView({ task, mode, number }: {
     case 'choice':
       return <div className="sante-choice-question">
         {task.audio && <div className="sante-listen">
-          <audio className="no-print" aria-label="Écouter la question" controls preload="none" src={task.audio} />
+          {(show || task.display == null) && <audio className="no-print" aria-label="Écouter la question" controls preload="none" src={task.audio} />}
           <AudioQr src={task.audio} label="QR de la question audio" placeholder="sante-audio-empty" />
         </div>}
         {task.passage && <p className="sante-passage">{task.passage}</p>}
-        <span>{task.prompt} </span><Choices choices={task.choices} show={show} stacked={task.stacked} />
+        {task.prompt && <span>{task.prompt} </span>}
+        <Choices choices={task.display === 'texte' ? task.choices.map(choice => ({ ...choice, image: undefined })) : task.choices}
+          show={show} stacked={task.stacked} />
       </div>
   }
 }

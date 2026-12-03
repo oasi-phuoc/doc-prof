@@ -29,16 +29,22 @@ function healthDocumentGenre(exercise) {
 
 async function documentJobs() {
   if (sante) {
-    const { santeActivityByType } = await server.ssrLoadModule('/src/sante/catalog.ts')
+    const { SANTE_TOPICS, santeActivityByType } = await server.ssrLoadModule('/src/sante/catalog.ts')
     const { santeExerciseForType } = await server.ssrLoadModule('/src/sante/generate.ts')
-    const { bodyGameBank } = await server.ssrLoadModule('/src/sante/jeu-corps.ts')
-    const sources = new Map(Object.values(bodyGameBank).flat().map(ex => [ex.id, ex]))
+    const { santeReadingsForTopic, santeReadingGenre } = await server.ssrLoadModule('/src/sante/reading.ts')
+    const sources = new Map()
     for (const [type, activity] of santeActivityByType) {
       if (activity.exercise?.competence !== 'CE' && !type.includes('-ce-')) continue
       const ex = santeExerciseForType(type)
       if (ex?.competence === 'CE') sources.set(ex.id, ex)
     }
-    return [...sources.values()].map(exercise => ({ exercise, genre: healthDocumentGenre(exercise) }))
+    for (const { id } of SANTE_TOPICS) {
+      for (const exercise of santeReadingsForTopic(id)) sources.set(exercise.id, exercise)
+    }
+    return [...sources.values()].map(exercise => ({
+      exercise,
+      genre: santeReadingGenre(exercise.id) ?? healthDocumentGenre(exercise),
+    }))
   }
   const source = normalizeEditorialBank(parseEditorialJson(readFileSync(resolve(root, 'src/tcf/content/a0-a1/ce.json'), 'utf8')))
   const formats = parseEditorialJson(readFileSync(resolve(root, 'src/tcf/content/ce-document-formats.json'), 'utf8'))

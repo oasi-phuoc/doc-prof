@@ -5,12 +5,22 @@ import type { AnatomyTopic } from './anatomie'
 import type { SanteActivity, SanteLevel } from './types'
 import { bodyGameBank } from './jeu-corps'
 import { bodyWritingBank } from './production-corps'
-import { bodySpeakingBank } from './oral-corps'
+import { santeOralActivities, santeOralType } from './oral'
+import { santeReadingActivities, santeReadingBank, santeReadingType } from './reading'
+import { santeIllustratedActivities } from './illustrated-theory'
+import { santeWritingActivities, santeWritingBank, santeWritingType } from './writing'
+import type { TcfCompetence } from '@/tcf/types'
 
 export const SANTE_DOMAIN = 'santé' as const
 export const SANTE_BODY_LISTEN_TYPE = 'sante-corps-co-a1'
 export const SANTE_PAIN_TOPIC = 'sante-douleurs'
 export const SANTE_PAIN_FORM_TYPE = 'sante-douleurs-mal-preposition-a1'
+export const SANTE_PAIN_COMPREHENSION_TYPE = 'sante-douleurs-mal-comprendre-a1'
+export const SANTE_PAIN_LISTENING_TYPE = 'sante-douleurs-mal-ecouter-a1'
+export const SANTE_SKILL_ORDER = ['CO', 'CE', 'PE', 'PO'] as const
+const skillLabels: Record<TcfCompetence, string> = {
+  CO: 'Compréhension orale', CE: 'Compréhension écrite', PE: 'Production écrite', PO: 'Production orale',
+}
 export const SANTE_TOPICS: Topic[] = [
   { id: 'sante-corps', label: 'Parties du corps', domain: SANTE_DOMAIN },
   { id: 'sante-visage', label: 'Parties du visage', domain: SANTE_DOMAIN },
@@ -33,9 +43,8 @@ const activities: SanteActivity[] = [
   { id: 'corps-ce-a1', topic: 'corps', label: 'Compréhension écrite', level: 'A1', exercise: bodyGameBank.A1[0],
     instruction: 'Lisez le texte. Répondez aux questions.' },
   { id: 'corps-pe-a1', topic: 'corps', label: 'Production écrite', level: 'A1', exercise: bodyWritingBank.A1[0] },
-  { id: 'corps-po-illustree-a1', topic: 'corps', label: 'PO — Raconter en quatre images', level: 'A1', exercise: bodySpeakingBank[0] },
   {
-    id: 'douleurs-co-ventre-a1', topic: 'douleurs', label: 'CO — Le mal de ventre', level: 'A1',
+    id: 'douleurs-co-ventre-a1', topic: 'douleurs', label: 'Compréhension orale', level: 'A1',
     sourceId: 'tcf-delf-actif-a1-030-02', instruction: 'Écoutez la conversation. Répondez aux questions.',
   },
   { id: 'specialistes-theorie-a1', topic: 'specialistes', label: 'Théorie — Les professionnels de la santé', level: 'A1' },
@@ -73,6 +82,10 @@ const activities: SanteActivity[] = [
   ...santeSequenceActivities.filter((activity) => activity.id !== 'corps-theorie-a2').map((activity) =>
     activity.id === 'corps-co-a1' ? { ...activity, label: 'Compréhension orale' } : activity,
   ),
+  ...santeIllustratedActivities,
+  ...santeOralActivities,
+  ...santeReadingActivities,
+  ...santeWritingActivities,
 ]
 
 export const santeActivityByType = new Map(
@@ -106,24 +119,25 @@ export function isSanteExerciseType(typeId: string): boolean {
 
 const menuActivities = SANTE_TOPICS.flatMap(({ id: topic }) => {
   const entries = [...santeActivityByType].filter(([id, activity]) => `sante-${activity.topic}` === topic &&
-    id !== 'sante-corps-po-a1' && !(topic === SANTE_PAIN_TOPIC && activity.practice && activity.level === 'A2'))
-  const isListening = ([id, activity]: [string, SanteActivity]) =>
-    id.includes('-co-') || activity.label.startsWith('CO —')
-  const firstReading = entries.findIndex(([id, activity]) => id.includes('-ce-') || activity.label.startsWith('CE —'))
-  if (firstReading < 0) return entries
-  const afterReading = entries.slice(firstReading)
-  return [
-    ...entries.slice(0, firstReading),
-    ...afterReading.filter(isListening),
-    ...afterReading.filter(entry => !isListening(entry)),
-  ]
+    (!id.includes('-po-') || id === santeOralType(topic)) &&
+    (!id.includes('-ce-') || !santeReadingType(topic) || id === santeReadingType(topic)) &&
+    (!id.includes('-pe-') || !santeWritingType(topic) || id === santeWritingType(topic)) &&
+    !(topic === SANTE_PAIN_TOPIC && activity.practice && activity.level === 'A2'))
+  const rank = ([id]: [string, SanteActivity]) => {
+    const skill = santeActivityCompetence(id)
+    return skill ? SANTE_SKILL_ORDER.indexOf(skill) : -1
+  }
+  return entries.sort((left, right) => rank(left) - rank(right))
 })
 
-export const SANTE_EXERCISE_TYPES: ExerciseType[] = menuActivities.map(([id, activity]) => ({
+export const SANTE_EXERCISE_TYPES: ExerciseType[] = menuActivities.map(([id, activity]) => {
+  const skill = santeActivityCompetence(id)
+  return ({
   id,
   topic: `sante-${activity.topic}`,
-  label: activity.practice?.kind === 'phrases' || activity.practice?.kind === 'mal-image' ||
-    activity.practice?.kind === 'mal-nombre' || id === SANTE_BODY_LISTEN_TYPE ||
+  label: skill ? skillLabels[skill] : activity.practice?.kind === 'phrases' || activity.practice?.kind === 'mal-image' ||
+    id === SANTE_PAIN_COMPREHENSION_TYPE || id === SANTE_PAIN_LISTENING_TYPE ||
+    activity.practice?.kind === 'mal-nombre' || id === SANTE_BODY_LISTEN_TYPE || id === santeOralType(activity.topic) ||
     id === 'sante-corps-ce-a1' || id === 'sante-corps-pe-a1'
     ? activity.label : `${['bien-etre', 'stress'].includes(activity.topic)
       ? activity.label.replace(/^(PO|CO) — /, '') : activity.label} (${activity.level})`,
@@ -131,9 +145,26 @@ export const SANTE_EXERCISE_TYPES: ExerciseType[] = menuActivities.map(([id, act
   instruction: activity.instruction ?? '',
   visual: 'texte',
   preferredColumns: 1,
-}))
+  preferredCount: skill === 'CE' ? 8 : undefined,
+  })
+})
 
 export function normalizeLegacySanteBlock<T extends ExerciseBlock>(block: T): T {
+  const oralType = block.exerciseType.includes('-po-') ? santeOralType(block.topic) : undefined
+  if (oralType && oralType !== block.exerciseType) return { ...block, exerciseType: oralType }
+  const readingType = block.exerciseType.includes('-ce-') ? santeReadingType(block.topic) : undefined
+  if (readingType && readingType !== block.exerciseType) {
+    const former = santeActivityByType.get(block.exerciseType)
+    const bank = santeReadingBank(readingType)
+    const matched = bank?.find(document => document.id === block.exerciseType || document.id === former?.sourceId)
+    return { ...block, exerciseType: readingType, santeBodyTextId: block.santeBodyTextId ?? matched?.id }
+  }
+  const writingType = block.exerciseType.includes('-pe-') ? santeWritingType(block.topic) : undefined
+  if (writingType && writingType !== block.exerciseType) {
+    const former = santeActivityByType.get(block.exerciseType)
+    const matched = santeWritingBank(writingType)?.find(document => document.id === former?.exercise?.id)
+    return { ...block, exerciseType: writingType, santeBodyTextId: block.santeBodyTextId ?? matched?.id }
+  }
   const painForm = /^sante-douleurs-mal-preposition-(qcm-)?a[12]$/.exec(block.exerciseType)
   if (painForm) {
     return {
@@ -184,4 +215,12 @@ export function santeLevelsForTopic(topic: string): SanteLevel[] {
 
 export function santeActivityLevel(type: string): SanteLevel | undefined {
   return santeActivityForType(type)?.level
+}
+
+export function santeActivityCompetence(type: string): TcfCompetence | undefined {
+  const activity = santeActivityForType(type)
+  if (activity?.exercise) return activity.exercise.competence
+  if (activity?.practice?.kind === 'ecouter') return 'CO'
+  const competence = /-(ce|co|pe|po)-/.exec(type)?.[1]?.toUpperCase() ?? /^(CE|CO|PE|PO) —/.exec(activity?.label ?? '')?.[1]
+  return competence as TcfCompetence | undefined
 }
