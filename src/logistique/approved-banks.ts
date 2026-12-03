@@ -399,6 +399,7 @@ import { corrigerEmpilagesHistoriques, historiqueV111 } from './banks/ancienne-b
 import { historiqueV112 } from './banks/ancienne-banque-reperes-v112'
 import { historiqueV113 } from './banks/ancienne-banque-reperes-v113'
 import { entrainementsReceptionProductionV114 } from './banks/entrainements-reception-production-v114'
+import { logistiqueSupportAndStoragePhotoChoices } from './banks/qcm-photos-v115'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
 import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
@@ -1314,6 +1315,11 @@ const entrainementsReceptionProductionV114Publication: LogistiquePublication = {
   units: [...ancienneBanqueV113Publication.units, ...entrainementsReceptionProductionV114],
 }
 
+const photoChoicesV115Publication: LogistiquePublication = {
+  revision: 'logistique-qcm-photos-v115',
+  units: [...entrainementsReceptionProductionV114Publication.units, ...logistiqueSupportAndStoragePhotoChoices],
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1507,6 +1513,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   ancienneBanqueV112Publication,
   ancienneBanqueV113Publication,
   entrainementsReceptionProductionV114Publication,
+  photoChoicesV115Publication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

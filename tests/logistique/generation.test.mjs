@@ -1364,11 +1364,11 @@ test('les trois activités du 105 reprennent une fois chacun des neuf pictogramm
 })
 
 test('le QCM illustré mélange trois choix et garde une seule bonne photo après enregistrement', () => {
-  for (const diploma of ['CFC', 'AFP']) for (const module of ['105', '405', '408', '608']) {
+  for (const diploma of ['CFC', 'AFP']) for (const module of ['105', '306', '403', '405', '408', '608']) {
     for (const domain of [`logistique-${diploma.toLowerCase()}`, 'logistique-eva']) {
       const page = { ...config(diploma, module, 'verification'), domain, logistiquePresentation: 'qcm-photos' }
       const positions = new Set()
-      for (let seed = 1; seed <= 16; seed++) {
+      for (let seed = 1; seed <= 48; seed++) {
         const [item] = generateLogistique(page, seed * 104729).items
         const { photos } = item.logistiqueVisualExercise
         assert.equal(photos.length, 3)
@@ -1386,6 +1386,26 @@ test('le QCM illustré mélange trois choix et garde une seule bonne photo aprè
         assert(!validLogistiquePages([{ ...saved, libreItems: [invalid] }]))
       }
       assert.equal(positions.size, 3)
+    }
+  }
+})
+
+test('les QCM des supports de charge et des formes de stockage gardent les photos du cours et les barèmes', () => {
+  const before = logistiquePublications.find(({ revision }) => revision === 'logistique-entrainements-reception-production-v114')
+  const after = logistiquePublications.find(({ revision }) => revision === 'logistique-qcm-photos-v115')
+  assert.deepEqual(after.units.slice(0, before.units.length), before.units)
+  const additions = after.units.slice(before.units.length)
+  assert.equal(additions.length, 9)
+  for (const module of ['306', '403']) {
+    const bank = additions.filter(unit => unit.module === module)
+    assert.equal(bank.length, module === '306' ? 5 : 4)
+    assert.equal(new Set(bank.map(({ visualExercise }) => visualExercise.photos[0].src)).size, bank.length)
+    for (const unit of bank) {
+      assert.deepEqual(unit.approvedFor, ['CFC', 'AFP'])
+      assert.equal(unit.assessment.points, 1)
+      assert.equal(unit.assessment.bloom, 'comprendre')
+      assert(unit.assessment.criteria && unit.theorySection && unit.wording.falc !== unit.wording.normal)
+      assert(unit.visualExercise.photos.every(({ src }) => existsSync(root + '/public' + src)))
     }
   }
 })
