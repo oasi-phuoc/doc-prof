@@ -92,7 +92,17 @@
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Salma cuisine des asperges sans sel pour le souper de samedi."
+            "Salma cuisine des asperges sans sel pour le souper de samedi.",
+            "Sara trie les asperges du panier sur sa planche de cuisine.",
+            "Sam verse les asperges dans l’eau sans ajouter de sel.",
+            "Sophie rince les asperges du marché sous le robinet de sa cuisine.",
+            "Sami achète des asperges pour Sara sur le stand de samedi.",
+            "Salma sert les asperges en salade avec sa sauce au citron.",
+            "Sara coupe les asperges avant cuisson sur sa planche de cuisine.",
+            "Sam pèse les asperges du panier sur la balance du supermarché.",
+            "Sophie pose les asperges sur l’assiette après la cuisson du soir.",
+            "Sami dessine des asperges sur l’affiche de la classe de Sara.",
+            "Salma garde des asperges au frais avec sa salade du soir."
           ]
         },
         {
@@ -110,12 +120,7 @@
             "Sami sert l’asperge à sa mère et lui demande si la sauce lui plaît.",
             "Salma achète une asperge pour goûter et demande comment la préparer dans sa salade."
           ]
-        }
-      ]
-    },
-    {
-      "word": "asperges",
-      "variants": [
+        },
         {
           "level": "a1",
           "number": "plur",
@@ -130,22 +135,6 @@
             "Sophie pose les asperges sur l’assiette.",
             "Sami dessine des asperges sur l’affiche.",
             "Salma garde des asperges au frais."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "plur",
-          "sentences": [
-            "Sara trie les asperges du panier sur sa planche de cuisine.",
-            "Sam verse les asperges dans l’eau sans ajouter de sel.",
-            "Sophie rince les asperges du marché sous le robinet de sa cuisine.",
-            "Sami achète des asperges pour Sara sur le stand de samedi.",
-            "Salma sert les asperges en salade avec sa sauce au citron.",
-            "Sara coupe les asperges avant cuisson sur sa planche de cuisine.",
-            "Sam pèse les asperges du panier sur la balance du supermarché.",
-            "Sophie pose les asperges sur l’assiette après la cuisson du soir.",
-            "Sami dessine des asperges sur l’affiche de la classe de Sara.",
-            "Salma garde des asperges au frais avec sa salade du soir."
           ]
         },
         {
@@ -553,7 +542,17 @@
             "Sophie nettoie ses boucles d’oreilles en argent.",
             "Sam cherche des boucles d’oreilles sans fermoir.",
             "Salma porte ses boucles d’oreilles ce soir.",
-            "Sara place ses boucles d’oreilles sur l’étagère."
+            "Sara place ses boucles d’oreilles sur l’étagère.",
+            "Sara repère ses boucles d’oreilles sur scène.",
+            "Sam montre ses boucles d’oreilles à Salma.",
+            "Sophie porte des boucles d’oreilles sobres.",
+            "Sami photographie ses boucles d’oreilles.",
+            "Salma cherche ses boucles d’oreilles rondes.",
+            "Sara pose ses boucles d’oreilles ici.",
+            "Sam emballe ses boucles d’oreilles lui-même.",
+            "Sophie compte ses boucles d’oreilles avant midi.",
+            "Sami suspend ses boucles d’oreilles sur l’étui.",
+            "Salma retire ses boucles d’oreilles ce soir."
           ]
         },
         {
@@ -569,7 +568,17 @@
             "Sophie nettoie ses boucles d’oreilles en argent avec sa serviette douce.",
             "Sam cherche des boucles d’oreilles sans fermoir sur le stand de Sara.",
             "Salma porte ses boucles d’oreilles ce soir pour sa sortie au cinéma.",
-            "Sara place ses boucles d’oreilles sur l’étagère dans sa petite boîte bleue."
+            "Sara place ses boucles d’oreilles sur l’étagère dans sa petite boîte bleue.",
+            "Sara repère ses boucles d’oreilles sur scène pendant sa séance de théâtre.",
+            "Sam montre ses boucles d’oreilles à Salma dans le salon de Sophie.",
+            "Sophie porte des boucles d’oreilles sobres pour sa sortie de samedi.",
+            "Sami photographie ses boucles d’oreilles sur sa fiche de vente.",
+            "Salma cherche ses boucles d’oreilles rondes sur le stand de Sara.",
+            "Sara pose ses boucles d’oreilles sur sa table de nuit.",
+            "Sam emballe ses boucles d’oreilles lui-même pour sa sortie de samedi.",
+            "Sophie compte ses boucles d’oreilles avant midi pour le spectacle de samedi.",
+            "Sami suspend ses boucles d’oreilles sur l’étui après sa séance de dessin.",
+            "Salma retire ses boucles d’oreilles ce soir avant sa séance de sport."
           ]
         },
         {
@@ -585,7 +594,17 @@
             "Sophie nettoie ses boucles d’oreilles en argent et les laisse sécher sur son bureau.",
             "Sam cherche des boucles d’oreilles sans fermoir et demande si Salma connaît ce modèle.",
             "Salma porte ses boucles d’oreilles ce soir et prend son sac pour sortir avec Sophie.",
-            "Sara place ses boucles d’oreilles sur l’étagère et les reprend pour sa sortie de samedi."
+            "Sara place ses boucles d’oreilles sur l’étagère et les reprend pour sa sortie de samedi.",
+            "Sara repère ses boucles d’oreilles sur scène et les range aussitôt dans sa petite boîte.",
+            "Sam montre ses boucles d’oreilles à Salma et lui montre comment se ferment les clips.",
+            "Sophie porte des boucles d’oreilles sobres et essaie un foulard devant sa sœur pour comparer.",
+            "Sami photographie ses boucles d’oreilles sur sa serviette avant de les montrer à Salma.",
+            "Salma cherche ses boucles d’oreilles rondes et demande à Sara si elle les a vues.",
+            "Sara pose ses boucles d’oreilles sur sa boîte pour les retrouver sans bruit demain.",
+            "Sam emballe ses boucles d’oreilles lui-même et les apporte à réparer dans son petit sac.",
+            "Sophie compte ses boucles d’oreilles avant midi et note sur sa fiche celle qui manque.",
+            "Sami suspend ses boucles d’oreilles sur l’étui et vérifie si leurs fermoirs restent en place.",
+            "Salma retire ses boucles d’oreilles ce soir et les glisse dans sa trousse."
           ]
         }
       ]
@@ -968,48 +987,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sophie boit du cassis sucré.",
-            "Sam boit du cassis sucré.",
-            "Sonia cueille du cassis sauvage.",
-            "Salim sert un cassis à Suzanne.",
-            "Sacha goûte la confiture de cassis.",
-            "Samira range le cassis sous la table.",
-            "Sébastien sent le cassis sur son verre.",
-            "Stéphane achète un pot de cassis.",
-            "Soraya mange du cassis sans sucre.",
-            "Serge sème un cassis sur son terrain."
+            "Sara cueille du cassis bien mûr.",
+            "Sam verse le cassis dans la casserole.",
+            "Sophie boit du sirop de cassis.",
+            "Sami cherche le cassis au marché.",
+            "Salma dessine une branche de cassis.",
+            "Sara lave le cassis sous l’eau.",
+            "Sam goûte du cassis à midi.",
+            "Sophie pose le cassis sur l’étagère.",
+            "Sami pèse le cassis du panier.",
+            "Salma mélange du cassis au yaourt."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Simon sert du cassis sucré à Sophie et à Sacha samedi.",
-            "Sam cueille du cassis sauvage sur le sentier avec sa sœur.",
-            "Sonia prépare une sauce au cassis sans sucre pour le dessert.",
-            "Salim goûte un sorbet au cassis sous le soleil de samedi.",
-            "Suzanne sert un verre de cassis frais à ses invités.",
-            "Samira range les pots de cassis sur l’étagère du salon.",
-            "Sacha ajoute du cassis dans son yaourt chaque samedi matin.",
-            "Solène cultive des buissons de cassis sur son terrain.",
-            "Sébastien fait une tarte au cassis pour la soirée de samedi.",
-            "Stella achète du cassis surgelé au supermarché de Sierre."
+            "Sara cueille du cassis bien mûr sur le petit arbuste de Sam.",
+            "Sam verse le cassis dans la casserole avec sa cuillère en bois.",
+            "Sophie boit du sirop de cassis sur sa terrasse au soleil.",
+            "Sami cherche le cassis au marché près du stand de samedi.",
+            "Salma dessine une branche de cassis sur sa petite fiche verte.",
+            "Sara lave le cassis sous l’eau au retour du marché de samedi.",
+            "Sam goûte du cassis à midi avec sa sœur au jardin.",
+            "Sophie pose le cassis sur l’étagère dans sa petite cuisine.",
+            "Sami pèse le cassis du panier sur sa balance de cuisine.",
+            "Salma mélange du cassis au yaourt pour sa pause de samedi."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Samuel cueille du cassis, mais Simon et Sophie préfèrent le sirop de sureau.",
-            "Quand Sam cueille le cassis, il sème des graines et soigne les buissons.",
-            "Sonia explique que le cassis se récolte en été et se sert en sirop.",
-            "Salim goûte un sorbet au cassis, puis il sourit et en redemande une seconde boule.",
-            "Suzanne prépare une sauce au cassis pour le dessert, mais Sacha préfère la confiture.",
-            "Samira cueille du cassis sauvage sur le sentier et le range soigneusement dans son sac.",
-            "Stéphane achète un sirop de cassis au supermarché, puis il sert une boisson sucrée.",
-            "Soraya fait une tarte au cassis pour la soirée de samedi et invite sa sœur.",
-            "Serge sait que le cassis est très riche en vitamines et sert souvent de remède.",
-            "Stella sème des pieds de cassis sur son terrain, sous le soleil de la saison."
+            "Sara cueille du cassis bien mûr et le met dans son sac pour le dessert.",
+            "Sam verse le cassis dans la casserole pour la confiture offerte par sa sœur samedi.",
+            "Sophie boit du sirop de cassis et sert un verre à sa cousine Salma.",
+            "Sami cherche le cassis au marché et demande à Sara s’il reste des fruits mûrs.",
+            "Salma dessine une branche de cassis et note où les fruits poussent sur l’arbuste.",
+            "Sara lave le cassis sous l’eau et le sert dans sa salade de fruits.",
+            "Sam goûte du cassis à midi et décrit son goût à Salma pendant le souper.",
+            "Sophie pose le cassis sur l’étagère et le reprend pour servir son dessert ce soir.",
+            "Sami pèse le cassis du panier et écrit la quantité sur sa fiche de recette.",
+            "Salma mélange du cassis au yaourt et prépare un second bol pour sa sœur."
           ]
         }
       ]
@@ -1021,54 +1040,54 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sophie mange une cerise sucrée.",
-            "Sam mange une cerise sucrée.",
-            "Sonia sert une cerise à Salim.",
-            "Sacha cueille sa cerise sans souci.",
-            "Suzanne goûte une cerise sur son gâteau.",
-            "Samira range la cerise sous la table.",
-            "Sébastien sent une cerise sur sa main.",
-            "Stéphane lave une cerise sur son évier.",
-            "Soraya sème un noyau de cerise.",
-            "Serge place la cerise sur son sundae."
+            "Sara retire le noyau de sa cerise.",
+            "Sam choisit une cerise sans tache.",
+            "Sophie croque une cerise au soleil.",
+            "Sami pose une cerise sur le gâteau.",
+            "Salma dessine une cerise dans sa fiche.",
+            "Sara lave la cerise de Sam.",
+            "Sam raconte le goût de la cerise.",
+            "Sophie ajoute une cerise au dessert.",
+            "Sami regarde la cerise sur sa branche.",
+            "Salma pose une cerise sur l’assiette."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Simon sert une cerise sucrée à Sophie et à Sacha samedi.",
-            "Sam mange une cerise sucrée sur la terrasse avec sa sœur.",
-            "Sonia pose une cerise sur le dessus du gâteau de Salim.",
-            "Salim cueille une cerise sans sa casquette sous le soleil.",
-            "Suzanne sert une glace avec une cerise sur le sommet.",
-            "Sacha sème un noyau de cerise sur son terrain samedi.",
-            "Solène goûte une cerise sauvage sur le sentier de la station.",
-            "Sébastien sort la cerise du frigo pour la servir à ses invités.",
-            "Stella choisit une cerise bien mûre au stand du supermarché."
+            "Sara retire le noyau de sa cerise sur le bord de l’assiette.",
+            "Sam choisit une cerise sans tache sur le stand de Sophie.",
+            "Sophie croque une cerise au soleil près de sa sœur au marché.",
+            "Sami pose une cerise sur le gâteau pour sa fête de samedi.",
+            "Salma dessine une cerise dans sa fiche avec son crayon de couleur.",
+            "Sara lave la cerise de Sam sous le robinet de la cuisine.",
+            "Sam raconte le goût de la cerise à sa petite sœur Sophie.",
+            "Sophie ajoute une cerise au dessert pour sa fête de samedi.",
+            "Sami regarde la cerise sur sa branche près du stand du marché."
           ]
         },
         {
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Samira range les cerises sur l’étagère dans son salon."
+            "Salma rince des cerises sous le robinet avant le souper de samedi."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Samuel cueille une cerise, mais Simon et Sophie sont sûrs qu’elle est trop sucrée.",
-            "Quand Sam mange une cerise, il garde le noyau sur son assiette sans le salir.",
-            "Sonia explique que la cerise se récolte en été sous un soleil sec.",
-            "Salim pose une cerise sur chaque tarte, puis il sert le dessert à ses invités.",
-            "Suzanne sème un noyau de cerise sur son terrain, mais rien ne sort cette saison.",
-            "Samira cueille une cerise sauvage sur le sentier et la savoure sans se presser.",
-            "Stéphane achète une cerise confite au supermarché pour décorer son sundae de samedi.",
-            "Soraya range une cerise sous la cloche, mais son frère la sort sans rien dire.",
-            "Serge sait que la cerise sauvage est plus acide, alors il la sucre sans excès.",
-            "Stella sert une cerise sur chaque coupe, puis elle sourit et passe les assiettes."
+            "Sara retire le noyau de sa cerise et donne le fruit à sa petite sœur.",
+            "Sam choisit une cerise sans tache et demande si sa peau doit être brillante.",
+            "Sophie croque une cerise au soleil et jette son noyau dans la poubelle du stand.",
+            "Sami pose une cerise sur le gâteau et cherche sa place au centre de l’assiette.",
+            "Salma dessine une cerise dans sa fiche et trace sa petite queue pour la reconnaître.",
+            "Sara lave la cerise de Sam et la sèche avant de lui servir son dessert.",
+            "Sam raconte le goût de la cerise et sert une seconde part à sa sœur.",
+            "Sophie ajoute une cerise au dessert et sert le premier morceau à sa sœur.",
+            "Sami regarde la cerise sur sa branche et montre sa couleur à Salma.",
+            "Salma pose une cerise sur l’assiette et laisse sa sœur choisir le morceau du gâteau."
           ]
         }
       ]
@@ -1080,48 +1099,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sophie grimpe sur le cerisier.",
-            "Sam grimpe sur le cerisier sans peur.",
-            "Sonia photographie le cerisier sous le soleil.",
-            "Salim sème un cerisier sur son terrain.",
-            "Sacha taille le cerisier de Suzanne.",
-            "Samira arrose le cerisier chaque samedi.",
-            "Sébastien sent le parfum du cerisier.",
-            "Stéphane scie une branche du cerisier.",
-            "Soraya regarde le cerisier sans bouger.",
-            "Serge soigne le cerisier de son voisin."
+            "Sara dessine le cerisier de sa cour.",
+            "Sam regarde le cerisier de sa sœur.",
+            "Sophie s’assoit près du cerisier.",
+            "Sami observe les fleurs du cerisier.",
+            "Salma photographie le cerisier au soleil.",
+            "Sara arrose le cerisier du voisin.",
+            "Sam dessine l’écorce du cerisier.",
+            "Sophie cueille des fruits du cerisier.",
+            "Sami lit la fiche du cerisier.",
+            "Salma ramasse une feuille de cerisier."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Simon suit Sophie et Sacha sous le cerisier samedi soir.",
-            "Sam grimpe sur le cerisier avec sa sœur pour cueillir des fruits.",
-            "Sonia taille le cerisier sans se salir les mains.",
-            "Salim sème un petit cerisier sur son terrain au sud.",
-            "Suzanne soigne le cerisier de sa voisine sans salaire.",
-            "Samira photographie le cerisier sous la neige de samedi matin.",
-            "Sacha scie une branche morte du cerisier sur la terrasse.",
-            "Solène range son échelle sous le cerisier après la cueillette.",
-            "Sébastien sent l’odeur du cerisier en fleur sur le sentier.",
-            "Stella assiste à la récolte de cerises sous le cerisier."
+            "Sara dessine le cerisier de sa cour sur sa fiche de sciences.",
+            "Sam regarde le cerisier de sa sœur depuis la terrasse du salon.",
+            "Sophie s’assoit près du cerisier sur le banc du jardin.",
+            "Sami observe les fleurs du cerisier pendant sa visite du samedi.",
+            "Salma photographie le cerisier au soleil avec sa petite sœur Sara.",
+            "Sara arrose le cerisier du voisin avant de sortir samedi.",
+            "Sam dessine l’écorce du cerisier sur sa feuille de sciences.",
+            "Sophie cueille des fruits du cerisier avec sa famille au soleil.",
+            "Sami lit la fiche du cerisier sur son banc dans le jardin.",
+            "Salma ramasse une feuille de cerisier sur sa terrasse ce soir."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Samuel s’assoit sous le cerisier, mais Simon et Sophie restent sur le sol.",
-            "Quand Sam grimpe sur le cerisier, il sent le vent et sourit à sa sœur.",
-            "Sonia explique que le cerisier fleurit sans feuilles et sème ses pétales sur le sol.",
-            "Salim plante un cerisier sur son terrain, mais le sol reste trop sec cette saison.",
-            "Suzanne soigne son cerisier chaque samedi et sourit quand les premières cerises sortent.",
-            "Samira photographie le cerisier sous la neige, puis elle envoie la photo à sa sœur.",
-            "Stéphane scie une branche cassée du cerisier, mais sa voisine sauve le reste.",
-            "Soraya range son sécateur sous le cerisier et sort son panier pour la récolte.",
-            "Serge sait que le cerisier sauvage survit sans soin, même sous la neige.",
-            "Stella s’assoit sous le cerisier et savoure sa glace sans penser à rien."
+            "Sara dessine le cerisier de sa cour et le montre à Sophie pendant la séance.",
+            "Sam regarde le cerisier de sa sœur et note si les fleurs sortent ce samedi.",
+            "Sophie s’assoit près du cerisier et écoute les oiseaux avec sa sœur après le souper.",
+            "Sami observe les fleurs du cerisier et cherche une branche penchée sur le sentier.",
+            "Salma photographie le cerisier au soleil et montre ses photos à Sam au salon.",
+            "Sara arrose le cerisier du voisin et vérifie si son sol est encore sec.",
+            "Sam dessine l’écorce du cerisier et compare son dessin à celui de Sophie.",
+            "Sophie cueille des fruits du cerisier et laisse une assiette de cerises à Sara.",
+            "Sami lit la fiche du cerisier et demande si ses fleurs attirent les abeilles.",
+            "Salma ramasse une feuille de cerisier et la dépose sur sa fiche de sciences."
           ]
         }
       ]
@@ -1133,48 +1152,48 @@
           "level": "a1",
           "number": "plur",
           "sentences": [
-            "Sophie met ses chaussettes sales.",
-            "Sam met ses chaussettes sales.",
-            "Sonia sèche ses chaussettes sur son balcon.",
-            "Salim cherche ses chaussettes sous le lit.",
-            "Sacha range ses chaussettes sur la commode.",
-            "Suzanne achète six chaussettes simples.",
-            "Samira lave ses chaussettes sans savon.",
-            "Sébastien perd ses chaussettes à la station.",
-            "Stéphane trouve ses chaussettes sous son sac.",
-            "Soraya offre des chaussettes sympas à Serge."
+            "Sara met ses chaussettes propres.",
+            "Sam plie ses chaussettes dans l’entrée.",
+            "Sophie achète des chaussettes sans motifs.",
+            "Sami cherche ses chaussettes de sport.",
+            "Salma suspend les chaussettes sur l’étendoir.",
+            "Sara choisit ses chaussettes bleues.",
+            "Sam compte les chaussettes dans son sac.",
+            "Sophie enfile ses chaussettes bien sèches.",
+            "Sami lave ses chaussettes au lavabo.",
+            "Salma montre ses chaussettes à Sara."
           ]
         },
         {
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Simon sort les chaussettes de Sophie et de Sacha samedi soir.",
-            "Sam met ses chaussettes chaudes avant de sortir sous la neige.",
-            "Sonia sèche ses chaussettes sur le radiateur du salon.",
-            "Salim cherche ses chaussettes sous le canapé sans succès.",
-            "Suzanne range ses chaussettes dans le tiroir de sa commode.",
-            "Samira achète six paires de chaussettes au supermarché de Sierre.",
-            "Sacha lave ses chaussettes sales avec du savon et de l’eau.",
-            "Solène tricote des chaussettes en laine pour sa sœur.",
-            "Sébastien oublie ses chaussettes sur le sol de la salle.",
-            "Stella met ses chaussettes sous ses souliers de sport."
+            "Sara met ses chaussettes propres avant de sortir au stade.",
+            "Sam plie ses chaussettes dans l’entrée avec ses affaires de sport.",
+            "Sophie achète des chaussettes sans motifs sur le stand de Salma.",
+            "Sami cherche ses chaussettes de sport sous le banc du vestiaire.",
+            "Salma suspend les chaussettes sur l’étendoir près de sa serviette bleue.",
+            "Sara choisit ses chaussettes bleues pour sa sortie de samedi.",
+            "Sam compte les chaussettes dans son sac avant sa sortie avec Salma.",
+            "Sophie enfile ses chaussettes bien sèches avant la séance de sport.",
+            "Sami lave ses chaussettes au lavabo après la séance de samedi.",
+            "Salma montre ses chaussettes à Sara pendant sa pause au stade."
           ]
         },
         {
           "level": "b1",
           "number": "plur",
           "sentences": [
-            "Samuel cherche ses chaussettes sales, mais Simon et Sophie les trouvent sous le lit.",
-            "Quand Sam enfile ses chaussettes, il sent qu’elles sont encore humides et les sèche.",
-            "Sonia achète six paires de chaussettes au supermarché, car elle les perd sans cesse.",
-            "Salim cherche ses chaussettes depuis samedi, mais Suzanne les retrouve sous le sofa.",
-            "Samira range ses chaussettes dans son sac de sport, puis elle sort sans bruit.",
-            "Sacha explique que ses chaussettes en laine sèchent vite sur le radiateur du salon.",
-            "Stéphane offre des chaussettes sympas à sa sœur, qui sourit et les enfile aussitôt.",
-            "Soraya lave ses chaussettes sales avec du savon, puis elle les sèche sur son balcon.",
-            "Serge sait que ses chaussettes sentent mauvais, alors il les laisse sécher sous le soleil.",
-            "Stella tricote des chaussettes pour la saison froide et les offre à sa sœur Sandra."
+            "Sara met ses chaussettes propres et laisse à sa sœur la paire qui sèche.",
+            "Sam plie ses chaussettes dans l’entrée et demande si Sophie veut les ranger aussi.",
+            "Sophie achète des chaussettes sans motifs et vérifie si elles tiennent avec ses baskets.",
+            "Sami cherche ses chaussettes de sport et demande à Sara si elle les a vues.",
+            "Salma suspend les chaussettes sur l’étendoir et les laisse sécher avant sa séance du soir.",
+            "Sara choisit ses chaussettes bleues et donne sa paire blanche à sa sœur Sophie.",
+            "Sam compte les chaussettes dans son sac et garde celles qui sont sèches pour samedi.",
+            "Sophie enfile ses chaussettes bien sèches et remet ses chaussures près de sa sœur.",
+            "Sami lave ses chaussettes au lavabo et les rince avant de ranger son sac.",
+            "Salma montre ses chaussettes à Sara et lui explique pourquoi elles restent sans plis."
           ]
         }
       ]
@@ -1186,48 +1205,48 @@
           "level": "a1",
           "number": "plur",
           "sentences": [
-            "Sophie met ses chaussures sales.",
-            "Sam met ses chaussures sales.",
-            "Sonia sèche ses chaussures sur son balcon.",
-            "Salim cherche ses chaussures sous le lit.",
-            "Sacha range ses chaussures sur le sol.",
-            "Suzanne achète des chaussures solides.",
-            "Samira lave ses chaussures sans savon.",
-            "Sébastien perd ses chaussures à la station.",
-            "Stéphane trouve ses chaussures sous son sac.",
-            "Soraya offre des chaussures sympas à Serge."
+            "Sara range ses chaussures de sport.",
+            "Sam retire ses chaussures sur le seuil.",
+            "Sophie essaie des chaussures de marche.",
+            "Sami nettoie ses chaussures au lavabo.",
+            "Salma lace ses chaussures avant midi.",
+            "Sara compare ses chaussures et ses baskets.",
+            "Sam met ses chaussures dans le sac.",
+            "Sophie suspend ses chaussures par les lacets.",
+            "Sami prête ses chaussures à Sam.",
+            "Salma ferme la boîte des chaussures."
           ]
         },
         {
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Simon sort les chaussures de Sophie et de Sacha samedi soir.",
-            "Sam met ses chaussures de sport avant de sortir sur le sentier.",
-            "Sonia sèche ses chaussures mouillées sur le radiateur du salon.",
-            "Salim cherche ses chaussures sous le canapé sans aucun succès.",
-            "Suzanne range ses chaussures dans le placard de sa chambre.",
-            "Samira achète des chaussures solides au supermarché de Sierre.",
-            "Sacha lave ses chaussures sales avec du savon et de l’eau.",
-            "Solène cire ses chaussures noires pour la soirée de samedi.",
-            "Sébastien oublie ses chaussures sur le sol de la salle.",
-            "Stella met ses chaussures sous le siège de l’autobus."
+            "Sara range ses chaussures de sport près de sa veste grise.",
+            "Sam retire ses chaussures sur le seuil au retour de sa sortie.",
+            "Sophie essaie des chaussures de marche sur le stand du marché.",
+            "Sami nettoie ses chaussures au lavabo après sa marche sur le sentier.",
+            "Salma lace ses chaussures avant midi dans sa petite salle.",
+            "Sara compare ses chaussures et ses baskets avant sa séance de sport.",
+            "Sam met ses chaussures dans le sac pour sa sortie de samedi.",
+            "Sophie suspend ses chaussures par les lacets près de sa serviette bleue.",
+            "Sami prête ses chaussures à Sam avant la séance de sport.",
+            "Salma ferme la boîte des chaussures sur la table du salon."
           ]
         },
         {
           "level": "b1",
           "number": "plur",
           "sentences": [
-            "Samuel nettoie ses chaussures sales, mais Simon et Sophie sont sûrs qu’elles seront sales.",
-            "Quand Sam enfile ses chaussures, il serre bien les lacets et sort sans se presser.",
-            "Sonia achète des chaussures solides pour la saison, mais Salim préfère des modèles légers.",
-            "Suzanne cherche ses chaussures depuis samedi, mais Sacha les retrouve sous le sofa.",
-            "Samira range ses chaussures dans le placard, puis elle sort sans faire de bruit.",
-            "Stéphane explique que ses chaussures sèchent vite sur le radiateur du grand salon.",
-            "Soraya cire ses chaussures noires pour la soirée, puis elle sourit à sa sœur.",
-            "Serge sait que ses chaussures sont solides, mais il les change sans cesse.",
-            "Stella offre des chaussures sympas à sa sœur Sandra qui les essaie aussitôt.",
-            "Sébastien lave ses chaussures sales avec du savon et les sèche sur son balcon."
+            "Sara range ses chaussures de sport et montre à sa sœur où poser les siennes.",
+            "Sam retire ses chaussures sur le seuil et les laisse sécher dans son petit casier.",
+            "Sophie essaie des chaussures de marche et vérifie si ses pieds bougent sans gêne.",
+            "Sami nettoie ses chaussures au lavabo et retire la boue de ses deux semelles.",
+            "Salma lace ses chaussures avant midi et demande si Sara est prête pour sortir.",
+            "Sara compare ses chaussures et ses baskets et choisit la paire dont sa sœur parle.",
+            "Sam met ses chaussures dans le sac et laisse sa seconde paire près du seuil.",
+            "Sophie suspend ses chaussures par les lacets et les enlève dès que les semelles sèchent.",
+            "Sami prête ses chaussures à Sam et lui demande si elles sont assez souples.",
+            "Salma ferme la boîte des chaussures et la glisse sous le banc avant de sortir."
           ]
         }
       ]
@@ -1239,48 +1258,48 @@
           "level": "a1",
           "number": "plur",
           "sentences": [
-            "Sophie prend les ciseaux de Simon.",
-            "Sam prend les ciseaux de Sonia.",
-            "Sacha cherche ses ciseaux sous la table.",
-            "Salim range les ciseaux sur son bureau.",
-            "Suzanne sèche ses ciseaux sans bruit.",
-            "Samira achète des ciseaux solides.",
-            "Sébastien aiguise ses ciseaux sur la pierre.",
-            "Stéphane passe les ciseaux à Soraya.",
-            "Serge perd ses ciseaux sans le savoir.",
-            "Stella essuie ses ciseaux sales."
+            "Sara prête ses ciseaux à Sam.",
+            "Sam pose ses ciseaux sur la table.",
+            "Sophie coupe avec ses ciseaux ronds.",
+            "Sami trouve les ciseaux sous le bureau.",
+            "Salma dessine les ciseaux de sa sœur.",
+            "Sara range ses ciseaux dans la trousse.",
+            "Sam ferme les ciseaux de Sophie.",
+            "Sophie nettoie ses ciseaux avec Sara.",
+            "Sami choisit des ciseaux à bouts ronds.",
+            "Salma suit le trait avec ses ciseaux."
           ]
         },
         {
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Simon coupe le papier avec les ciseaux de Sophie et de Sacha.",
-            "Sam coupe sa feuille avec les ciseaux de sa sœur.",
-            "Sonia cherche ses ciseaux sous le canapé du salon.",
-            "Salim aiguise les ciseaux sur la pierre sans s’arrêter.",
-            "Suzanne range ses ciseaux dans le tiroir de son bureau.",
-            "Samira achète des ciseaux solides au supermarché de Sierre.",
-            "Sacha sèche ses ciseaux sales avec un chiffon souple.",
-            "Solène découpe un sapin de papier avec ses ciseaux.",
-            "Sébastien oublie ses ciseaux sur le sol de la salle.",
-            "Stella utilise les ciseaux pour couper le sac de sucre."
+            "Sara prête ses ciseaux à Sam pour sa fiche de sciences.",
+            "Sam pose ses ciseaux sur la table près du sac de Salma.",
+            "Sophie coupe avec ses ciseaux ronds pour sa séance du samedi.",
+            "Sami trouve les ciseaux sous le bureau pendant sa pause du soir.",
+            "Salma dessine les ciseaux de sa sœur sur sa fiche de sciences.",
+            "Sara range ses ciseaux dans la trousse avant sa sortie de samedi.",
+            "Sam ferme les ciseaux de Sophie pendant sa séance de classe.",
+            "Sophie nettoie ses ciseaux avec Sara après sa séance de dessin.",
+            "Sami choisit des ciseaux à bouts ronds pour sa petite sœur.",
+            "Salma suit le trait avec ses ciseaux sur la fiche de Sara."
           ]
         },
         {
           "level": "b1",
           "number": "plur",
           "sentences": [
-            "Samuel range les ciseaux dans le tiroir, mais Simon et Sophie les sortent samedi.",
-            "Quand Sam coupe du tissu avec les ciseaux, il suit la ligne sans se presser.",
-            "Sonia achète des ciseaux solides pour la saison, mais Salim préfère des modèles simples.",
-            "Suzanne cherche ses ciseaux depuis samedi, mais Sacha les retrouve sous le sofa.",
-            "Samira glisse ses ciseaux dans son sac de couture, puis elle sort sans bruit.",
-            "Stéphane explique que ses ciseaux sont assez solides pour couper le tissu sans effort.",
-            "Soraya aiguise ses ciseaux sur la pierre, puis elle les dépose sous son établi.",
-            "Serge sait que ses ciseaux sont dangereux, alors il les range sous clé.",
-            "Stella découpe des sapins en papier avec ses ciseaux et les accroche sur le mur.",
-            "Sébastien utilise les ciseaux pour ouvrir le sac de sucre, puis il sert le café."
+            "Sara prête ses ciseaux à Sam et lui montre comment tenir son carré de papier.",
+            "Sam pose ses ciseaux sur la table et attend que sa sœur vienne les chercher.",
+            "Sophie coupe avec ses ciseaux ronds et suit la ligne sur le dessin de Sara.",
+            "Sami trouve les ciseaux sous le bureau et les range sans laisser de papier.",
+            "Salma dessine les ciseaux de sa sœur et indique où le pouce doit se placer.",
+            "Sara range ses ciseaux dans la trousse et vérifie si son crayon rentre encore.",
+            "Sam ferme les ciseaux de Sophie et les remet dans son petit casier.",
+            "Sophie nettoie ses ciseaux avec Sara et retire la colle sans tirer sur les lames.",
+            "Sami choisit des ciseaux à bouts ronds et les pose sur son étagère de classe.",
+            "Salma suit le trait avec ses ciseaux et laisse une marge pour son dessin suivant."
           ]
         }
       ]
@@ -1292,54 +1311,54 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sophie ouvre le classeur de Simon.",
-            "Sam range son classeur sur le sol.",
-            "Sonia ouvre son classeur sur la table.",
-            "Salim cherche son classeur sous le siège.",
-            "Sacha sort son classeur du sac.",
-            "Suzanne achète un classeur solide.",
-            "Samira perd son classeur sans le savoir.",
-            "Sébastien range six feuilles dans son classeur.",
-            "Stéphane passe le classeur à Soraya.",
-            "Serge sèche son classeur sous le soleil."
+            "Sara ouvre son classeur de sciences.",
+            "Sam laisse son classeur sur la table.",
+            "Sophie range un classeur dans l’entrée.",
+            "Sami porte son classeur dans un sac.",
+            "Salma choisit un classeur pour Sara.",
+            "Sara essuie son classeur mouillé.",
+            "Sam trouve un classeur sous l’étagère.",
+            "Sophie glisse sa fiche dans le classeur.",
+            "Sami marque son prénom sur le classeur.",
+            "Salma prête son classeur à Sophie."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Simon sort le classeur de Sophie et de Sacha samedi soir.",
-            "Sam range ses feuilles dans son classeur sur l’étagère.",
-            "Sonia cherche son classeur sous le siège de l’autobus.",
-            "Salim passe le classeur à Suzanne avant la fin du cours.",
-            "Samira achète un classeur solide au supermarché de Sierre.",
-            "Sacha sort son classeur du sac pour noter la leçon.",
-            "Sébastien oublie son classeur sur le sol de la salle.",
-            "Stella étiquette son classeur avec un stylo rouge sans se tromper.",
-            "Serge classe ses notes dans un classeur selon la matière."
+            "Sara ouvre son classeur de sciences avant sa séance du samedi.",
+            "Sam laisse son classeur sur la table à côté de son crayon.",
+            "Sophie range un classeur dans l’entrée avant sa sortie avec Sam.",
+            "Sami porte son classeur dans un sac pour sa séance de sciences.",
+            "Salma choisit un classeur pour Sara sur le stand du marché.",
+            "Sara essuie son classeur mouillé sur sa serviette de bain.",
+            "Sam trouve un classeur sous l’étagère près du sac de Sophie.",
+            "Sophie glisse sa fiche dans le classeur après sa séance de sciences.",
+            "Sami marque son prénom sur le classeur pour sa sortie de samedi."
           ]
         },
         {
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Solène range six classeurs sur l’étagère de la salle."
+            "Salma range les classeurs sur son étagère après la séance de sciences."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Samuel cherche le classeur de Simon, mais Sophie sait qu’il est sous le bureau.",
-            "Quand Sam ouvre son classeur, il cherche la feuille et la sort sans la plier.",
-            "Sonia achète un classeur solide pour la saison scolaire, mais Salim préfère un modèle simple.",
-            "Suzanne cherche son classeur depuis samedi, mais Sacha le retrouve sous le siège.",
-            "Samira range ses feuilles dans son classeur, puis elle sort sans oublier son stylo.",
-            "Stéphane explique que son classeur sert à classer ses notes selon chaque sujet.",
-            "Soraya étiquette son classeur et sa trousse, puis elle les range sur son bureau.",
-            "Serge sait que son classeur est trop lourd, alors il laisse six cahiers.",
-            "Stella utilise un classeur souple pour ses sorties, car il se glisse dans son sac.",
-            "Sébastien sort son classeur sale, le sèche sous la lampe et passe un chiffon dessus."
+            "Sara ouvre son classeur de sciences et retrouve sa fiche de sortie sous le plan.",
+            "Sam laisse son classeur sur la table et demande à Sara de fermer ses anneaux.",
+            "Sophie range un classeur dans l’entrée et réserve sa feuille pour le cours de samedi.",
+            "Sami porte son classeur dans un sac et vérifie si son sac ferme bien.",
+            "Salma choisit un classeur pour Sara et cherche si son étiquette reste visible.",
+            "Sara essuie son classeur mouillé et laisse les feuilles sécher avant sa séance.",
+            "Sam trouve un classeur sous l’étagère et demande si sa sœur veut le reprendre.",
+            "Sophie glisse sa fiche dans le classeur et ferme ses anneaux avant la sortie.",
+            "Sami marque son prénom sur le classeur et montre à Sara où sont ses fiches.",
+            "Salma prête son classeur à Sophie et vérifie si les fiches restent dans sa pochette."
           ]
         }
       ]
@@ -1351,48 +1370,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sam fait la descente sur sa moto.",
-            "Sonia sort pour la descente samedi.",
-            "Salim commence la descente sous la neige.",
-            "Sacha suit la descente sans s’arrêter.",
-            "Suzanne sent la descente dans ses jambes.",
-            "Samira aime la descente à ski.",
-            "Sébastien finit la descente sur son vélo.",
-            "Stéphane rate la descente sous la pluie.",
-            "Soraya passe la descente sans stress.",
-            "Serge raconte sa descente à Stella."
+            "Sara ralentit dans la descente.",
+            "Sam regarde la descente du sentier.",
+            "Sophie suit la descente à pied.",
+            "Sami dessine une descente en classe.",
+            "Salma craint la descente du stade.",
+            "Sara nettoie la descente du garage.",
+            "Sam mesure la descente avec Sophie.",
+            "Sophie marche dans la descente du parc.",
+            "Sami choisit une descente plus simple.",
+            "Salma décrit la descente de l’école."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Sophie sort son casque du sac avant la descente de samedi.",
-            "Sam commence la descente à ski avec sa sœur Sonia.",
-            "Salim suit la descente sur le sentier sans s’arrêter.",
-            "Suzanne sent ses jambes trembler pendant la longue descente.",
-            "Samira filme la descente de Sacha sous le soleil.",
-            "Solène range ses skis après la descente de samedi soir.",
-            "Sébastien finit la descente sur son vélo sans aucun stress.",
-            "Stéphane rate la descente et se retrouve sur le sol.",
-            "Serge raconte sa descente sur la piste à ses amis.",
-            "Stella assiste à la descente de ski depuis la station."
+            "Sara ralentit dans la descente sur le chemin du stade.",
+            "Sam regarde la descente du sentier avant sa sortie de samedi.",
+            "Sophie suit la descente à pied avec sa sœur au soleil.",
+            "Sami dessine une descente en classe sur sa fiche de sciences.",
+            "Salma craint la descente du stade avant sa sortie de samedi.",
+            "Sara nettoie la descente du garage avec son balai ce soir.",
+            "Sam mesure la descente avec Sophie sur sa carte du sentier.",
+            "Sophie marche dans la descente du parc en suivant sa sœur Salma.",
+            "Sami choisit une descente plus simple pour sa sortie de samedi.",
+            "Salma décrit la descente de l’école sur son dessin du samedi."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Sam commence la descente, il serre son casque et sourit sans aucune crainte.",
-            "Sonia suit la descente sur sa montre, mais le sentier devient assez sombre.",
-            "Salim explique que la descente se fait sur une piste sèche pendant la saison.",
-            "Suzanne rate la descente samedi, puis elle sent sa jambe qui souffre sur le sol.",
-            "Samira filme la descente de son frère et envoie la vidéo à sa sœur.",
-            "Stéphane sait que la descente est assez raide, alors il serre ses skis.",
-            "Soraya passe la descente sans stress et sourit sur la ligne d’arrivée finale.",
-            "Serge raconte sa descente sur le sentier, puis il sert une soupe chaude.",
-            "Stella suit la descente en voiture et s’arrête sur le parking pour saluer Sam.",
-            "Sébastien prépare sa descente la veille, vérifie ses skis, puis il se couche."
+            "Sara ralentit dans la descente et laisse sa sœur passer devant près du fossé.",
+            "Sam regarde la descente du sentier et vérifie si le sol est assez sec.",
+            "Sophie suit la descente à pied et s’arrête près du mur avant de traverser.",
+            "Sami dessine une descente en classe et montre à Salma où le sol devient plat.",
+            "Salma craint la descente du stade et demande si sa sœur veut passer ailleurs.",
+            "Sara nettoie la descente du garage et sort les feuilles pour que le sol sèche.",
+            "Sam mesure la descente avec Sophie et montre où le sol change de pente.",
+            "Sophie marche dans la descente du parc et ralentit devant les cailloux sur le sol.",
+            "Sami choisit une descente plus simple et demande à Sara où elle rejoint la route.",
+            "Salma décrit la descente de l’école et ajoute une flèche qui suit son trajet."
           ]
         }
       ]
@@ -1404,48 +1423,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sam lit une nouvelle sur son sofa.",
-            "Sonia écrit une nouvelle sans stress.",
-            "Salim raconte la nouvelle à Suzanne.",
-            "Sacha apprend une nouvelle sur la station.",
-            "Samira annonce la nouvelle samedi soir.",
-            "Sébastien sait que la nouvelle est vraie.",
-            "Stéphane partage la nouvelle avec sa sœur.",
-            "Soraya reçoit une nouvelle sur son téléphone.",
-            "Serge lit la nouvelle sous la lampe.",
-            "Stella reste calme après la nouvelle."
+            "Sara montre sa nouvelle veste bleue.",
+            "Sam lit une nouvelle en classe.",
+            "Sophie essaie sa nouvelle paire de baskets.",
+            "Sami choisit une nouvelle tasse.",
+            "Salma prend sa nouvelle carte du bus.",
+            "Sara goûte une nouvelle sauce maison.",
+            "Sam apporte une nouvelle à Sophie.",
+            "Sophie dessine sa nouvelle chambre.",
+            "Sami explique la nouvelle règle à Sara.",
+            "Salma découvre sa nouvelle école."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Sam lit une nouvelle passionnante sur son sofa pendant la soirée.",
-            "Sonia écrit une nouvelle sur la station de ski de Sierre.",
-            "Salim raconte la nouvelle à ses amis sans oublier un seul détail.",
-            "Suzanne apprend une bonne nouvelle samedi à sept heures.",
-            "Samira annonce la nouvelle à sa sœur par message.",
-            "Sacha sourit en lisant la nouvelle sur son téléphone.",
-            "Solène publie sa nouvelle sur son site avec ses photos.",
-            "Sébastien sent que la nouvelle surprend toute la salle.",
-            "Stella partage la nouvelle sur les réseaux sociaux samedi.",
-            "Serge garde la nouvelle secrète jusqu’à samedi soir pour Sonia."
+            "Sara montre sa nouvelle veste bleue à sa sœur Sophie.",
+            "Sam lit une nouvelle en classe sur sa tablette de sport.",
+            "Sophie essaie sa nouvelle paire de baskets pour sa séance de samedi.",
+            "Sami choisit une nouvelle tasse sur le stand de Salma.",
+            "Salma prend sa nouvelle carte du bus pour la sortie de samedi.",
+            "Sara goûte une nouvelle sauce maison pendant le souper de samedi.",
+            "Sam apporte une nouvelle à Sophie sur le sentier du parc.",
+            "Sophie dessine sa nouvelle chambre sur sa petite feuille de sciences.",
+            "Sami explique la nouvelle règle à Sara après sa séance de sport.",
+            "Salma découvre sa nouvelle école avant la sortie de samedi."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Parce que ses baskets sont usées, Simon s’achète une nouvelle paire dès samedi.",
-            "Quand Sam reçoit la nouvelle, il sourit, saute sur le sofa et appelle sa sœur.",
-            "Sonia écrit une nouvelle sur la saison des cerises, puis elle la lit à Sam.",
-            "Salim annonce la nouvelle à Suzanne sans stress, mais elle reste silencieuse sur le sofa.",
-            "Samira lit la nouvelle sur son téléphone et sent son cœur serré sous sa veste.",
-            "Stéphane sait que la nouvelle est fausse, alors il la supprime sans attendre.",
-            "Soraya apprend la nouvelle samedi soir et sert un thé à sa sœur.",
-            "Serge raconte la nouvelle à ses voisins, qui sont assez surpris et sourient aussitôt.",
-            "Stella écrit une nouvelle sur sa semaine, puis elle la publie sur son site suisse.",
-            "Sébastien sourit quand il lit la nouvelle, puis il sort sa guitare sur son balcon."
+            "Sara montre sa nouvelle veste bleue et vérifie si sa capuche reste bien en place.",
+            "Sam lit une nouvelle en classe et décrit ce récit simple à sa sœur.",
+            "Sophie essaie sa nouvelle paire de baskets et demande si Sara veut les voir marcher.",
+            "Sami choisit une nouvelle tasse et la laisse dans son sac pendant le trajet.",
+            "Salma prend sa nouvelle carte du bus et demande à Sophie si son abonnement fonctionne.",
+            "Sara goûte une nouvelle sauce maison et la sert à sa sœur avec sa salade.",
+            "Sam apporte une nouvelle à Sophie et lui explique ce qui se passe au stade.",
+            "Sophie dessine sa nouvelle chambre et montre où placer son bureau sous la fenêtre.",
+            "Sami explique la nouvelle règle à Sara et lui montre comment sortir avec son équipe.",
+            "Salma découvre sa nouvelle école et suit le sentier qui passe près du stade."
           ]
         }
       ]
@@ -1457,48 +1476,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Quand Sam sonne, Sonia ouvre.",
-            "Quand Salim signe, Suzanne applaudit.",
-            "Sacha saute quand Samira crie.",
-            "Quand Sébastien soupire, Stella sourit.",
-            "Quand Stéphane sème, Soraya arrose.",
-            "Quand Serge siffle, Sam sursaute.",
-            "Samuel salue Sandra quand elle passe.",
-            "Sabine soigne Simon quand il tousse.",
-            "Quand Sofia souffle, Solène soupire.",
-            "Quand Sylvie soutient Serge, il avance."
+            "Quand Sara sort, Sam attend.",
+            "Quand Sophie lit, Sami écoute.",
+            "Quand Salma chante, Sara sourit.",
+            "Quand Sam rentre, Sara sert.",
+            "Quand Sophie se lève, Sami sort.",
+            "Quand Sara marche, Sam suit.",
+            "Quand Sami range, Sophie dessine.",
+            "Quand Sara parle, Salma se tait.",
+            "Quand Sam lève son sac, Sophie part.",
+            "Quand Salma sourit, Sara répond."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Quand Sam sonne chez Sonia, elle sort son manteau.",
-            "Salim siffle quand Suzanne passe sur le sentier.",
-            "Quand Sacha saute sur le sofa, Samira soupire.",
-            "Sébastien sent la soupe quand Stella sert la table.",
-            "Quand Stéphane sème des salades, Soraya arrose le sol.",
-            "Serge sait quand sa sœur passe à la station.",
-            "Quand Samuel signe le contrat, Sandra serre sa main.",
-            "Sabine soigne son frère quand il souffre du dos.",
-            "Quand Simon soupe chez Sofia, il savoure son dessert.",
-            "Solène suit son cours quand le soleil se couche."
+            "Quand Sara sort, Sam attend sur le seuil de la porte.",
+            "Quand Sophie lit, Sami écoute près de sa sœur au salon.",
+            "Quand Salma chante, Sara sourit pendant la séance de samedi.",
+            "Quand Sam rentre, Sara sert la soupe dans sa cuisine.",
+            "Quand Sophie se lève, Sami sort pour sa séance de samedi.",
+            "Quand Sara marche, Sam suit le sentier du bois de Sophie.",
+            "Quand Sami range, Sophie dessine sur sa fiche de sciences.",
+            "Quand Sara parle, Salma se tait pour écouter sa sœur.",
+            "Quand Sam lève son sac, Sophie part sur le sentier du stade.",
+            "Quand Salma sourit, Sara répond avec un salut de sa main."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Simon voyage, il emporte toujours sa brosse à dents et son savon.",
-            "Quand Sam sort de la station, il salue Sonia et suit le sentier sans stress.",
-            "Salim sourit quand Suzanne sert le dessert, mais Sacha reste sur son siège sans bouger.",
-            "Quand Samira passe sa journée sur le sofa, sa sœur Sonia range la maison.",
-            "Sébastien sent la soupe quand Stella soulève le couvercle et sourit sans bruit.",
-            "Quand Stéphane sait la vérité, Soraya serre sa main et soupire sans rien dire.",
-            "Serge sonne chez Sandra quand il arrive, car ils sont en retard samedi.",
-            "Quand Samuel signe le contrat, Salomé applaudit et offre un café à ses sept collègues.",
-            "Sabine sait quand son frère sort sa guitare, car il sifflote toujours avant de jouer.",
-            "Quand Simon prépare la salade, Sofia sort son stylo, note la recette et sourit."
+            "Quand Sara sort du vestiaire, Sam attend sur le banc avec sa sœur.",
+            "Quand Sophie lit sa fiche de sciences, Sami écoute sans parler dans le salon.",
+            "Quand Salma chante samedi soir, Sara sourit puis elle suit le refrain avec Sophie.",
+            "Quand Sam rentre de sa séance, Sara sert la soupe et lui donne son pain.",
+            "Quand Sophie se lève samedi, Sami sort son vélo et attend sa sœur.",
+            "Quand Sara marche sur le sentier, Sam suit le panneau qui va vers son école.",
+            "Quand Sami range ses crayons, Sophie dessine un cercle sur sa fiche de sciences.",
+            "Quand Sara parle de son école, Salma se tait et écoute sa sœur.",
+            "Quand Sam lève son sac de sport, Sophie part vers le stade sans attendre.",
+            "Quand Salma sourit sur sa photo, Sara répond par un signe de la main."
           ]
         }
       ]
@@ -1510,48 +1529,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sam aime la saison sèche.",
-            "Sonia suit la saison sportive.",
-            "Salim sort en cette saison.",
-            "Sacha sème en pleine saison.",
-            "Suzanne sent la saison changer.",
-            "Samira passe la saison sur Sierre.",
-            "Sébastien sait que la saison finit samedi.",
-            "Stéphane signe pour sa saison de ski.",
-            "Soraya sert des fruits de saison.",
-            "Serge sourit car la saison commence."
+            "Sara préfère la saison des fraises.",
+            "Sam choisit sa saison de course.",
+            "Sophie dessine la saison des pluies.",
+            "Sami commence sa saison au stade.",
+            "Salma écoute parler de la saison.",
+            "Sara prépare sa saison de sport.",
+            "Sam compare la saison au printemps.",
+            "Sophie choisit un fruit de saison.",
+            "Sami note la fin de saison.",
+            "Salma dessine sa saison préférée."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Sam sort sa moto dès que la saison sèche commence.",
-            "Sonia suit une saison de sport sans jamais s’arrêter.",
-            "Salim sait que la saison du ski finit samedi soir.",
-            "Suzanne sert des fruits de saison à ses sept invités.",
-            "Samira passe sa saison sur la scène de Sierre avec sa troupe.",
-            "Sacha sème des salades à la saison des semis.",
-            "Solène sent la saison changer sous le soleil de septembre.",
-            "Sébastien signe son contrat pour la saison de sport suisse.",
-            "Stella achète son abonnement de saison au supermarché du sport.",
-            "Serge assiste au dernier match de la saison sur son sofa."
+            "Sara préfère la saison des fraises pour ses desserts du soir.",
+            "Sam choisit sa saison de course avec sa sœur Sophie.",
+            "Sophie dessine la saison des pluies sur sa fiche de sciences.",
+            "Sami commence sa saison au stade avec sa nouvelle équipe.",
+            "Salma écoute parler de la saison pendant sa séance de sciences.",
+            "Sara prépare sa saison de sport avec sa sœur à midi.",
+            "Sam compare la saison au printemps sur son calendrier de classe.",
+            "Sophie choisit un fruit de saison sur le stand de Salma.",
+            "Sami note la fin de saison sur l’affiche du stade.",
+            "Salma dessine sa saison préférée sur son petit carnet vert."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand la saison des asperges commence, Simon en achète car sa sœur les adore.",
-            "Quand la saison commence, Sam sort sa moto, serre son casque et sourit sans stress.",
-            "Sonia explique que la saison sèche arrive en septembre, alors elle sème ses salades.",
-            "Salim suit la saison de ski sur son téléphone et sait quand sa station ouvre.",
-            "Suzanne sert des fruits de saison à ses invités, mais Sacha préfère les biscuits sucrés.",
-            "Samira passe la saison sur scène avec sa troupe, puis elle se repose.",
-            "Stéphane signe son contrat pour la saison, car son équipe suisse a besoin de lui.",
-            "Soraya sait que la saison des cerises se termine samedi, alors elle sort son panier.",
-            "Serge sème ses salades en saison sèche, puis il arrose son sol sans souci.",
-            "Stella suit la saison de sport sur son écran, assise sur son sofa."
+            "Sara préfère la saison des fraises et prépare sa première salade pour samedi.",
+            "Sam choisit sa saison de course et regarde si le stade reste ouvert en hiver.",
+            "Sophie dessine la saison des pluies et indique sous chaque image si le sol change.",
+            "Sami commence sa saison au stade et rencontre ses amis pour le premier match samedi.",
+            "Salma écoute parler de la saison et demande si sa classe peut observer les arbres.",
+            "Sara prépare sa saison de sport et choisit un sac qui se ferme tout seul.",
+            "Sam compare la saison au printemps et montre à Sophie quand les premières fleurs sortent.",
+            "Sophie choisit un fruit de saison et demande si Sara veut aussi faire une salade.",
+            "Sami note la fin de saison et indique à Salma quand son équipe se retrouve.",
+            "Salma dessine sa saison préférée et compare ses couleurs avec celles de Sophie."
           ]
         }
       ]
@@ -1563,48 +1582,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sam est astronaute à Sion.",
-            "Sam joue au basketball dans la salle.",
-            "Sam met ses baskets sales.",
-            "Sam sort sa moto sous la pluie.",
-            "Sonia salue Sam sur la station.",
-            "Sam sert six biscuits sucrés.",
-            "Salim suit Sam sans souci.",
-            "Sam sèche son sac sur le balcon.",
-            "Suzanne sourit à Sam samedi.",
-            "Sam signe son nom sur la liste."
+            "Sam prépare sa salade du soir.",
+            "Sam relève son siège de vélo.",
+            "Sara rejoint Sam près du stade.",
+            "Sam ferme son sac de sport.",
+            "Sophie retrouve Sam à son arrêt.",
+            "Sam compte sa monnaie au marché.",
+            "Sami invite Sam à sa table.",
+            "Sam explique son jeu à Salma.",
+            "Sara écoute Sam sans parler.",
+            "Sam offre ses fleurs à Sophie."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Sam sort son sac et sa veste avant de sortir.",
-            "Sonia sert un café sans sucre à Sam pendant la soirée.",
-            "Sam passe samedi soir sur son sofa avec sa sœur.",
-            "Salim suit Sam sur le sentier jusqu’à la station de ski.",
-            "Sam sème six salades sur son terrain sous le soleil.",
-            "Suzanne raconte à Sam une histoire sur son séjour suisse.",
-            "Sam signe son contrat au supermarché de Sierre samedi matin.",
-            "Sacha offre un sandwich à Sam sur la terrasse de la station.",
-            "Sam serre la main de son voisin Serge sur le seuil.",
-            "Samira passe voir Sam sans prévenir sa sœur."
+            "Sam prépare sa salade du soir avec sa sœur Sophie.",
+            "Sam relève son siège de vélo avant sa sortie sur le sentier.",
+            "Sara rejoint Sam près du stade après sa séance du samedi.",
+            "Sam ferme son sac de sport avant de quitter sa chambre.",
+            "Sophie retrouve Sam à son arrêt pendant la sortie du samedi.",
+            "Sam compte sa monnaie au marché sur le stand de Salma.",
+            "Sami invite Sam à sa table pendant sa pause de midi.",
+            "Sam explique son jeu à Salma dans le salon de Sophie.",
+            "Sara écoute Sam sans parler sur le banc du stade.",
+            "Sam offre ses fleurs à Sophie pendant le souper de samedi."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Sam passe devant la station et demande à Sonia si elle suit le sentier.",
-            "Salim sait que Sam sourit toujours quand sa sœur sert le dessert le samedi soir.",
-            "Sam passe sa semaine sur son sofa, mais ce soir il sort avec ses amis.",
-            "Suzanne explique à Sam que sa moto sera prête samedi, sans aucun supplément.",
-            "Sam sème des salades sur son terrain, puis il arrose le sol sous le soleil.",
-            "Samira serre Sam dans ses bras, car il part samedi soir pour la Suisse.",
-            "Sam signe son contrat sans stress et sert un café sucré à ses sept collègues.",
-            "Stéphane prête sa voiture à Sam, qui sort la sangle et serre bien son sac.",
-            "Sam sent la soupe sur le feu et sourit en passant devant la salle.",
-            "Sacha sait que Sam passera samedi, alors il sort ses skis et son sac."
+            "Sam prépare sa salade du soir et sert les tomates sur sa plus belle assiette.",
+            "Sam relève son siège de vélo et vérifie si ses pieds touchent encore le sol.",
+            "Sara rejoint Sam près du stade et lui demande si sa sœur vient au match.",
+            "Sam ferme son sac de sport et rouvre le sac pour chercher ses clés.",
+            "Sophie retrouve Sam à son arrêt et lui montre où son bus doit s’arrêter.",
+            "Sam compte sa monnaie au marché et vérifie si le vendeur lui doit un sou.",
+            "Sami invite Sam à sa table et lui propose un verre de sirop sans sucre.",
+            "Sam explique son jeu à Salma et lui montre comment lancer sans dépasser la ligne.",
+            "Sara écoute Sam sans parler et note sur sa fiche ce qu’il conseille.",
+            "Sam offre ses fleurs à Sophie et la laisse choisir son vase dans le salon."
           ]
         }
       ]
@@ -1616,48 +1635,48 @@
           "level": "a1",
           "number": "plur",
           "sentences": [
-            "Sam sort tous les samedis.",
-            "Sonia skie tous les samedis soir.",
-            "Salim passe ses samedis sur son sofa.",
-            "Sacha sert la soupe les samedis.",
-            "Suzanne sème ses salades les samedis.",
-            "Samira suit un cours les samedis.",
-            "Sébastien sort sa moto les samedis.",
-            "Stéphane assiste aux matchs les samedis.",
-            "Soraya passe ses samedis sans stress.",
-            "Serge sent la fête les samedis soir."
+            "Sara travaille les samedis au stade.",
+            "Sam retrouve Sophie certains samedis.",
+            "Sophie étudie les samedis en classe.",
+            "Sami cuisine certains samedis avec Sara.",
+            "Salma se repose certains samedis.",
+            "Sara court les samedis avec Sophie.",
+            "Sam va au stade certains samedis.",
+            "Sophie anime les samedis au musée.",
+            "Sami prépare certains samedis son vélo.",
+            "Salma retrouve sa sœur certains samedis."
           ]
         },
         {
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Sophie s’entraîne au basketball tous les samedis dans la salle.",
-            "Sam passe ses samedis sur le sentier avec sa sœur.",
-            "Sonia sert un thé sucré à ses voisins tous les samedis.",
-            "Salim suit un cours de sport tous les samedis matin.",
-            "Suzanne sème des salades dans son jardin les samedis soir.",
-            "Samira passe ses samedis à la station de ski de Sierre.",
-            "Sacha sort son vélo chaque semaine pendant les samedis sans pluie.",
-            "Solène sert la soupe à ses sept voisins les samedis.",
-            "Sébastien assiste à un spectacle les samedis de septembre.",
-            "Stella suit son équipe sur le stade les samedis."
+            "Sara travaille les samedis au stade avec sa sœur à midi.",
+            "Sam retrouve Sophie certains samedis sur le sentier près du lac.",
+            "Sophie étudie les samedis en classe avec sa sœur sur place.",
+            "Sami cuisine certains samedis avec Sara pour sa famille au salon.",
+            "Salma se repose certains samedis sur son banc au jardin.",
+            "Sara court les samedis avec Sophie sur le sentier du stade.",
+            "Sam va au stade certains samedis pour sa séance de sport.",
+            "Sophie anime les samedis au musée avec sa collègue Sara.",
+            "Sami prépare certains samedis son vélo avant de suivre le sentier.",
+            "Salma retrouve sa sœur certains samedis pour sa promenade au stade."
           ]
         },
         {
           "level": "b1",
           "number": "plur",
           "sentences": [
-            "Sam passe tous ses samedis sur le sentier, sauf quand la neige couvre le sol.",
-            "Sonia sert un thé sucré à ses voisins les samedis, car elle adore leur compagnie.",
-            "Salim suit un cours de sport tous les samedis et sort ensuite sans se presser.",
-            "Suzanne sème ses salades les samedis, mais son voisin les arrose sans le savoir.",
-            "Samira passe ses samedis sur la scène de Sierre avec sa troupe de théâtre suisse.",
-            "Sacha sort son vélo tous les samedis, même sous la pluie et sans aucun souci.",
-            "Solène sert la soupe à ses sept voisins les samedis soir de septembre.",
-            "Sébastien assiste aux spectacles les samedis, puis il sort avec ses amis suisses.",
-            "Stella suit son équipe sur le stade les samedis, sans jamais manquer un match.",
-            "Serge passe ses samedis à la station et sert souvent un café sucré."
+            "Sara travaille les samedis au stade et garde le dimanche pour sortir sans se presser.",
+            "Sam retrouve Sophie certains samedis et laisse son vélo sécher dans son petit garage.",
+            "Sophie étudie les samedis en classe et apporte ses feuilles pour la séance de sciences.",
+            "Sami cuisine certains samedis avec Sara et sert sa soupe quand sa sœur rentre.",
+            "Salma se repose certains samedis et regarde si sa sœur choisit aussi de rester.",
+            "Sara court les samedis avec Sophie et vérifie si sa montre donne la bonne distance.",
+            "Sam va au stade certains samedis et choisit une place d’où il voit sa sœur.",
+            "Sophie anime les samedis au musée et propose un dessin simple pour sa dernière séance.",
+            "Sami prépare certains samedis son vélo et serre sa selle pour rouler sans souci.",
+            "Salma retrouve sa sœur certains samedis et choisit le sentier qui offre le plus d’ombre."
           ]
         }
       ]
@@ -1669,48 +1688,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sam vérifie la sécurité sur le sentier.",
-            "Sonia serre sa ceinture par sécurité.",
-            "Salim suit les règles de sécurité.",
-            "Sacha sait que la sécurité compte.",
-            "Suzanne signe la fiche de sécurité.",
-            "Samira surveille la sécurité du site.",
-            "Sébastien serre son casque par sécurité.",
-            "Stéphane assure la sécurité de la station.",
-            "Soraya passe la sécurité sans stress.",
-            "Serge répète les règles de sécurité."
+            "Sara lit les règles de sécurité.",
+            "Sam vérifie sa ceinture de sécurité.",
+            "Sophie dessine un panneau de sécurité.",
+            "Sami explique la sécurité du sport.",
+            "Salma suit les consignes de sécurité.",
+            "Sara montre la sortie de sécurité.",
+            "Sam apporte son casque de sécurité.",
+            "Sophie cherche le panneau de sécurité.",
+            "Sami lit une fiche de sécurité.",
+            "Salma vérifie la sécurité du sentier."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Sam vérifie la sécurité de son casque avant de sortir.",
-            "Sonia serre sa ceinture de sécurité sans s’arrêter de parler.",
-            "Salim suit les consignes de sécurité sur la station de ski.",
-            "Suzanne signe la fiche de sécurité avant la sortie de samedi.",
-            "Samira surveille la sécurité du site sous le soleil de septembre.",
-            "Sacha sait que la sécurité sur le sentier est essentielle.",
-            "Solène répète les règles de sécurité à ses sept élèves.",
-            "Sébastien assure la sécurité de la salle pendant le spectacle.",
-            "Stella passe la sécurité de l’aéroport sans aucun souci.",
-            "Serge sort son gilet de sécurité sous le siège de sa voiture."
+            "Sara lit les règles de sécurité avant sa sortie au stade.",
+            "Sam vérifie sa ceinture de sécurité dans son véhicule à l’arrêt.",
+            "Sophie dessine un panneau de sécurité sur sa feuille de sciences.",
+            "Sami explique la sécurité du sport avant la séance du samedi.",
+            "Salma suit les consignes de sécurité quand elle entre au musée.",
+            "Sara montre la sortie de sécurité aux amis de sa sœur.",
+            "Sam apporte son casque de sécurité avant sa séance de samedi.",
+            "Sophie cherche le panneau de sécurité avec sa sœur dans le couloir.",
+            "Sami lit une fiche de sécurité pendant sa séance de sciences.",
+            "Salma vérifie la sécurité du sentier pendant sa marche de samedi."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Simon fait du ski, il met son casque car la sécurité est essentielle.",
-            "Quand Sam monte sur sa moto, il serre son casque pour la sécurité.",
-            "Sonia explique que la sécurité sur la route passe par le respect des signaux.",
-            "Salim suit les règles de sécurité à la station de ski, sans sortir.",
-            "Suzanne signe la fiche de sécurité samedi, puis elle sort sur le chantier.",
-            "Samira surveille la sécurité de la salle pendant que son collègue sécurise la sortie.",
-            "Stéphane sait que la sécurité des enfants passe avant tout, alors il serre sa ceinture.",
-            "Soraya répète les consignes de sécurité à ses sept élèves, qui sourient sans trop écouter.",
-            "Serge sort son gilet de sécurité sous le siège, puis il signale la route.",
-            "Stella assure la sécurité du spectacle sur la scène et sourit au public sans stress."
+            "Sara lit les règles de sécurité et indique à ses amis la sortie.",
+            "Sam vérifie sa ceinture de sécurité et montre à Sophie comment serrer la sienne.",
+            "Sophie dessine un panneau de sécurité et écrit la consigne que sa sœur sait lire.",
+            "Sami explique la sécurité du sport et montre à Sara sa place sur le tapis.",
+            "Salma suit les consignes de sécurité et demande si son sac peut rester au vestiaire.",
+            "Sara montre la sortie de sécurité et indique le plus court chemin vers la salle.",
+            "Sam apporte son casque de sécurité et apprend à Salma à serrer sa sangle.",
+            "Sophie cherche le panneau de sécurité et montre quelle sortie prendre si la porte ferme.",
+            "Sami lit une fiche de sécurité et demande si le groupe doit signer ici.",
+            "Salma vérifie la sécurité du sentier et indique à Sophie quel passage reste assez sec."
           ]
         }
       ]
@@ -1722,48 +1741,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sam suit le sentier sans stress.",
-            "Sonia sort sur le sentier samedi.",
-            "Salim sème des graines sur le sentier.",
-            "Sacha sent la neige sur le sentier.",
-            "Suzanne passe le sentier sous la pluie.",
-            "Samira sait que le sentier est sûr.",
-            "Sébastien suit le sentier sur sa moto.",
-            "Stéphane salue Sam sur le sentier.",
-            "Soraya sème des fleurs sur le sentier.",
-            "Serge range son sac sur le sentier."
+            "Sara suit le sentier du sommet.",
+            "Sam trouve le sentier sur la carte.",
+            "Sophie nettoie le sentier du jardin.",
+            "Sami marche sur le sentier humide.",
+            "Salma regarde le sentier de sa fenêtre.",
+            "Sara trace le sentier sur le plan.",
+            "Sam cherche un sentier sans boue.",
+            "Sophie quitte le sentier près du lac.",
+            "Sami dessine le sentier en pointillé.",
+            "Salma photographie le sentier au soleil."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Sam suit le sentier sans stress jusqu’à la station de ski.",
-            "Sonia sort sur le sentier samedi avec sa sœur Suzanne.",
-            "Salim sème des graines sauvages sur le sentier de son terrain.",
-            "Sacha sent l’odeur du sapin sur le sentier sombre.",
-            "Suzanne passe le sentier sous la pluie sans sa veste.",
-            "Samira sait que le sentier est sûr pendant la saison sèche.",
-            "Solène suit le sentier de Sierre avec ses sept élèves.",
-            "Sébastien range son sac sous le banc du sentier.",
-            "Stella assiste à la course sur le sentier samedi soir.",
-            "Serge signale un arbre cassé sur le sentier à la station."
+            "Sara suit le sentier du sommet avec sa sœur Sophie.",
+            "Sam trouve le sentier sur la carte avant sa sortie de samedi.",
+            "Sophie nettoie le sentier du jardin avec son balai de samedi.",
+            "Sami marche sur le sentier humide avec Sara près du stade.",
+            "Salma regarde le sentier de sa fenêtre avant sa séance de sport.",
+            "Sara trace le sentier sur le plan avec ses crayons de classe.",
+            "Sam cherche un sentier sans boue avant sa sortie du samedi.",
+            "Sophie quitte le sentier près du lac pour suivre sa sœur Sara.",
+            "Sami dessine le sentier en pointillé sur sa fiche de sciences.",
+            "Salma photographie le sentier au soleil pendant sa sortie de samedi."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Simon se perd, il sort sa boussole et suit le sentier vers le sud.",
-            "Quand Sam suit le sentier, il sent la neige sous ses pieds et sourit.",
-            "Sonia marche sur le sentier samedi, mais la pluie la surprend sous les sapins sombres.",
-            "Salim sème des graines sauvages sur le sentier, puis il surveille le sol chaque semaine.",
-            "Suzanne passe le sentier sans casque, alors son frère prend sa corde par sécurité.",
-            "Samira sait que le sentier est sûr pendant la saison sèche, mais dangereux ensuite.",
-            "Stéphane suit le sentier avec ses sept élèves et sert un goûter sous les sapins.",
-            "Soraya signale un arbre cassé sur le sentier et sort son téléphone pour appeler.",
-            "Serge range son sac sous le banc du sentier, puis il prend sa gourde.",
-            "Stella assiste à la course sur le sentier samedi soir et soutient son frère."
+            "Sara suit le sentier du sommet et ralentit près du fossé pour attendre ses amis.",
+            "Sam trouve le sentier sur la carte et demande si sa sœur connaît le virage.",
+            "Sophie nettoie le sentier du jardin et laisse les feuilles sécher sur son petit tas.",
+            "Sami marche sur le sentier humide et avertit sa sœur que les pierres glissent ici.",
+            "Salma regarde le sentier de sa fenêtre et enfile ses chaussures avant sa promenade.",
+            "Sara trace le sentier sur le plan et indique à sa sœur où retrouver Sophie.",
+            "Sam cherche un sentier sans boue et demande si Sophie connaît un autre passage sec.",
+            "Sophie quitte le sentier près du lac et ferme son sac avant de descendre.",
+            "Sami dessine le sentier en pointillé et montre à Salma ses deux chemins possibles.",
+            "Salma photographie le sentier au soleil et choisit une image où sa sœur marche devant."
           ]
         }
       ]
@@ -1775,48 +1794,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sam entend la sirène sur la place.",
-            "Sonia sursaute quand la sirène sonne.",
-            "Salim suit la sirène sans stress.",
-            "Sacha sort quand la sirène sonne.",
-            "Suzanne sait que la sirène sonne.",
-            "Samira filme la sirène sur son écran.",
-            "Sébastien écoute la sirène du camion.",
-            "Stéphane signale la sirène à Soraya.",
-            "Serge sourit: la sirène se tait.",
-            "Stella dessine une sirène sur son sac."
+            "Sara entend une sirène au loin.",
+            "Sam dessine la sirène du camion.",
+            "Sophie lit un récit de sirène.",
+            "Sami reconnaît la sirène de l’école.",
+            "Salma écoute la sirène depuis sa fenêtre.",
+            "Sara montre une sirène en photo.",
+            "Sam compare deux sons de sirène.",
+            "Sophie ferme la fenêtre après la sirène.",
+            "Sami imite une sirène de secours.",
+            "Salma dessine la sirène du conte."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Sam entend la sirène des pompiers sur la place de Sierre.",
-            "Sonia sursaute quand la sirène sonne à sept heures.",
-            "Salim suit la sirène sur sa moto sans se presser.",
-            "Suzanne sait que la sirène sonne tous les samedis midi.",
-            "Samira filme la sirène de l’ambulance sous la pluie de samedi.",
-            "Sacha sort sur le balcon quand la sirène se met à sonner.",
-            "Solène dessine une sirène sur son mur avec ses sept amis.",
-            "Sébastien lit un conte de sirène sur son sofa.",
-            "Stella raconte l’histoire de la sirène à sa sœur Sandra.",
-            "Serge suit la sirène de la police jusqu’à la station."
+            "Sara entend une sirène au loin près de son école de sport.",
+            "Sam dessine la sirène du camion sur sa fiche de sciences.",
+            "Sophie lit un récit de sirène dans son petit livre du soir.",
+            "Sami reconnaît la sirène de l’école pendant la séance de samedi.",
+            "Salma écoute la sirène depuis sa fenêtre avec sa petite sœur Sara.",
+            "Sara montre une sirène en photo sur son livre de classe.",
+            "Sam compare deux sons de sirène avec son casque du salon.",
+            "Sophie ferme la fenêtre après la sirène pendant sa pause de samedi.",
+            "Sami imite une sirène de secours avec sa voix ce soir.",
+            "Salma dessine la sirène du conte sur sa fiche du soir."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand la sirène sonne, Sam sort de la salle et suit les consignes sans stress.",
-            "Sonia sursaute quand la sirène retentit, puis elle serre son sac et sort sans bruit.",
-            "Salim suit la sirène sur sa moto, car il sait que la police est proche.",
-            "Suzanne explique que la sirène sonne tous les samedis à midi pour tester le système.",
-            "Samira filme la sirène de l’ambulance sous la pluie et sauve la vidéo.",
-            "Sacha sort sur le balcon quand la sirène sonne, puis il surveille la rue.",
-            "Solène dessine une sirène sur son mur, et ses sept amis sourient en passant.",
-            "Sébastien lit un conte de sirène sur son sofa, assis sous une lampe douce.",
-            "Stella raconte l’histoire de la sirène à sa sœur, qui sursaute à chaque scène.",
-            "Serge suit la sirène de la police jusqu’à la station sans rien voir."
+            "Sara entend une sirène au loin et s’écarte pour laisser passer le camion devant elle.",
+            "Sam dessine la sirène du camion et écrit dessous à quoi sert le signal sonore.",
+            "Sophie lit un récit de sirène et le montre à sa sœur avant sa séance.",
+            "Sami reconnaît la sirène de l’école et suit sa classe jusqu’à la porte de secours.",
+            "Salma écoute la sirène depuis sa fenêtre et regarde si le camion passe devant elle.",
+            "Sara montre une sirène en photo et demande à Sophie si elle connaît le récit.",
+            "Sam compare deux sons de sirène et indique à Sara celui qui dure le plus.",
+            "Sophie ferme la fenêtre après la sirène et dit à Sam si le bruit s’éloigne.",
+            "Sami imite une sirène de secours et amuse sa sœur pendant le retour de classe.",
+            "Salma dessine la sirène du conte et ajoute des poissons autour de son personnage."
           ]
         }
       ]
@@ -1828,48 +1847,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sam sort sur son balcon ce soir.",
-            "Sonia sert la soupe ce soir.",
-            "Salim suit son cours ce soir.",
-            "Sacha sème six graines ce soir.",
-            "Suzanne sort sa moto ce soir.",
-            "Samira soupe chez Sébastien ce soir.",
-            "Stéphane sait que Sonia sort ce soir.",
-            "Soraya sert six invités ce soir.",
-            "Serge sèche son sac ce soir.",
-            "Stella suit son équipe ce soir."
+            "Sara prépare son repas du soir.",
+            "Sam sort ce soir avec Sami.",
+            "Sophie lit une histoire le soir.",
+            "Sami retrouve Sam ce soir.",
+            "Salma pose sa veste ce soir.",
+            "Sara range son vélo le soir.",
+            "Sam note sa visite de ce soir.",
+            "Sophie s’assoit le soir au salon.",
+            "Sami téléphone à Sara ce soir.",
+            "Salma ferme son sac chaque soir."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Sam sort sa moto ce soir pour suivre Sonia sur la route.",
-            "Sonia sert la soupe à ses sept invités ce soir.",
-            "Salim suit un cours de sport chaque soir à la station.",
-            "Suzanne sème ses salades le soir sous le soleil couchant.",
-            "Samira passe son samedi soir sur son sofa avec sa sœur.",
-            "Sacha sort sans stress le soir pour saluer ses voisins.",
-            "Solène range son sac le soir sous son siège.",
-            "Sébastien suit la saison de ski chaque soir sur son écran.",
-            "Stella sait que le soir sent bon sous les sapins.",
-            "Serge sert un café sucré à Sam ce soir à sept heures."
+            "Sara prépare son repas du soir avec sa sœur Sophie.",
+            "Sam sort ce soir avec Sami pour sa séance de sport.",
+            "Sophie lit une histoire le soir dans sa chambre après le dîner.",
+            "Sami retrouve Sam ce soir sur le sentier près du stade.",
+            "Salma pose sa veste ce soir sur le siège du salon.",
+            "Sara range son vélo le soir après sa sortie de samedi.",
+            "Sam note sa visite de ce soir sur sa fiche de classe.",
+            "Sophie s’assoit le soir au salon avec sa sœur et son livre.",
+            "Sami téléphone à Sara ce soir avant son dernier rendez-vous.",
+            "Salma ferme son sac chaque soir avant de quitter le stade."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Sophie sort le soir, elle met toujours ses jolies boucles d’oreilles dorées.",
-            "Quand le soir arrive, Sam sort sa guitare, s’assoit sur son sofa et sourit.",
-            "Sonia sert la soupe à ses sept invités ce soir, puis elle sort le dessert.",
-            "Salim suit son cours de sport chaque soir, sauf le samedi quand il se repose.",
-            "Suzanne sème ses salades le soir sous le soleil couchant, sans se presser.",
-            "Samira passe son samedi soir sur son sofa avec sa sœur, sans sortir.",
-            "Stéphane sait que le soir sent bon sous les sapins, surtout pendant la saison sèche.",
-            "Soraya range son sac le soir sous son siège, puis elle sort sans bruit.",
-            "Serge sert un café sucré à Sam ce soir à sept heures, sans rien dire.",
-            "Stella suit la saison de ski chaque soir sur son écran, assise sur son sofa."
+            "Sara prépare son repas du soir et sort les assiettes quand sa soupe est prête.",
+            "Sam sort ce soir avec Sami et garde son sac près de la porte.",
+            "Sophie lit une histoire le soir et la continue si sa sœur veut écouter.",
+            "Sami retrouve Sam ce soir et lui demande si ses amis vont bientôt arriver.",
+            "Salma pose sa veste ce soir et sort son petit sac dès que Sara arrive.",
+            "Sara range son vélo le soir et nettoie la selle avant sa prochaine séance.",
+            "Sam note sa visite de ce soir et demande si Sophie peut garder sa place.",
+            "Sophie s’assoit le soir au salon et prend une serviette si sa sœur a froid.",
+            "Sami téléphone à Sara ce soir et vérifie si elle sort avec sa sœur.",
+            "Salma ferme son sac chaque soir et vérifie si ses affaires sont encore sèches."
           ]
         }
       ]
@@ -1881,48 +1900,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sam prépare la soirée de samedi.",
-            "Sonia sert le dessert à la soirée.",
-            "Salim sort pour la soirée samedi.",
-            "Sacha suit la soirée sur son écran.",
-            "Suzanne sème des fleurs avant la soirée.",
-            "Samira sourit pendant toute la soirée.",
-            "Sébastien passe la soirée sur son sofa.",
-            "Stéphane sert la soupe à la soirée.",
-            "Soraya sait que la soirée commence.",
-            "Serge range sa salle après la soirée."
+            "Sara prépare une soirée au salon.",
+            "Sam invite Sophie à sa soirée.",
+            "Sophie passe une soirée au calme.",
+            "Sami apporte un jeu à sa soirée.",
+            "Salma raconte sa soirée à Sophie.",
+            "Sara propose une soirée de sport.",
+            "Sam choisit sa tenue de soirée.",
+            "Sophie quitte la soirée avec Salma.",
+            "Sami demande une soirée sans écran.",
+            "Salma filme un souvenir de soirée."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Samedi, Sophie sort ses boucles d’oreilles pour la soirée.",
-            "Sam prépare la soirée de samedi avec sa sœur Sonia.",
-            "Salim sert les boissons pendant la soirée sans se presser.",
-            "Suzanne sort sa robe pour la soirée de samedi soir.",
-            "Samira passe la soirée sur son sofa avec sa sœur.",
-            "Sacha suit la soirée sur son écran depuis la station.",
-            "Solène sème des fleurs avant la soirée sous le soleil.",
-            "Sébastien sait que la soirée commence à sept heures samedi.",
-            "Stella range la salle après la soirée sans se plaindre.",
-            "Serge sert sa soupe spéciale à la soirée suisse de Sierre."
+            "Sara prépare une soirée au salon pour sa sœur et Sam.",
+            "Sam invite Sophie à sa soirée pour sa fête de samedi.",
+            "Sophie passe une soirée au calme sur sa terrasse près du jardin.",
+            "Sami apporte un jeu à sa soirée avec sa voisine Salma.",
+            "Salma raconte sa soirée à Sophie sur le chemin du stade.",
+            "Sara propose une soirée de sport à sa sœur en vacances.",
+            "Sam choisit sa tenue de soirée avec sa sœur dans le salon.",
+            "Sophie quitte la soirée avec Salma avant son dernier bus.",
+            "Sami demande une soirée sans écran pendant sa pause de samedi.",
+            "Salma filme un souvenir de soirée avec Sara dans le salon."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Sam prépare la soirée, Sonia sort les assiettes et Salim sert les boissons.",
-            "Suzanne sort sa robe pour la soirée de samedi, mais elle trouve son sac déchiré.",
-            "Samira passe la soirée sur son sofa avec sa sœur, sans penser à rien.",
-            "Sacha suit la soirée sur son écran depuis la station, assis sous sa couverture.",
-            "Solène sème des fleurs avant la soirée, puis elle sert un thé sucré.",
-            "Sébastien sait que la soirée commence à sept heures, alors il sort sa chemise samedi.",
-            "Stella range la salle après la soirée et sourit sans se plaindre de la fatigue.",
-            "Serge sert sa soupe spéciale à la soirée suisse de Sierre, sous les sapins.",
-            "Stéphane prépare une surprise pour la soirée de Sonia, sans rien lui dire.",
-            "Soraya passe sa soirée à la station de ski, assise sur un banc."
+            "Sara prépare une soirée au salon et sert une salade quand Sophie met la table.",
+            "Sam invite Sophie à sa soirée et lui demande si elle veut rester souper.",
+            "Sophie passe une soirée au calme et écoute sa sœur lire sur le canapé.",
+            "Sami apporte un jeu à sa soirée et explique ses règles sans parler trop vite.",
+            "Salma raconte sa soirée à Sophie et cherche sur son téléphone la photo du groupe.",
+            "Sara propose une soirée de sport et vérifie si la salle est ouverte le samedi.",
+            "Sam choisit sa tenue de soirée et garde son écharpe pour sortir après le repas.",
+            "Sophie quitte la soirée avec Salma et vérifie si sa sœur retrouve son sac.",
+            "Sami demande une soirée sans écran et choisit un jeu pour sa sœur.",
+            "Salma filme un souvenir de soirée et le montre à Sam pendant sa pause."
           ]
         }
       ]
@@ -1934,48 +1953,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Salima a salé la sole.",
-            "Sam mange une sole sans sauce.",
-            "Sonia sert la sole à Salim.",
-            "Sacha sale la sole sur son assiette.",
-            "Suzanne sort la sole du frigo.",
-            "Samira achète une sole au supermarché.",
-            "Sébastien sent la sole sur le feu.",
-            "Stéphane cuit la sole sans stress.",
-            "Soraya sert six filets de sole.",
-            "Serge pose la sole sous le grill."
+            "Sara prépare la sole du marché.",
+            "Sam dessine une sole sur sa fiche.",
+            "Sophie choisit la sole au marché.",
+            "Sami goûte une sole sans sauce.",
+            "Salma observe une sole sous l’eau.",
+            "Sara sert la sole dans l’assiette.",
+            "Sam lit la recette de la sole.",
+            "Sophie pose la sole sur la balance.",
+            "Sami photographie la sole du marché.",
+            "Salma explique la sole à Sara."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Sam mange une sole grillée sans sauce sur la terrasse.",
-            "Sonia sert la sole à ses sept invités avec du citron.",
-            "Salim sale la sole sur son assiette et la cuit.",
-            "Suzanne sort la sole du frigo pour la servir samedi.",
-            "Samira achète une sole fraîche au supermarché de Sierre.",
-            "Sacha sent la sole sur le feu et sourit.",
-            "Solène cuit la sole sans sel ni sucre.",
-            "Sébastien sert une sole meunière à sa sœur samedi soir.",
-            "Stella pose la sole sous le grill pendant sept minutes.",
-            "Serge range la sole dans le frigo sans la saler."
+            "Sara prépare la sole du marché pour son repas de samedi.",
+            "Sam dessine une sole sur sa fiche pendant sa séance de sciences.",
+            "Sophie choisit la sole au marché sur le stand de son voisin.",
+            "Sami goûte une sole sans sauce pendant son dîner avec Sara.",
+            "Salma observe une sole sous l’eau pendant sa visite à l’aquarium.",
+            "Sara sert la sole dans l’assiette de sa sœur à midi.",
+            "Sam lit la recette de la sole sur sa fiche de cuisine.",
+            "Sophie pose la sole sur la balance dans sa petite cuisine.",
+            "Sami photographie la sole du marché avec son ami Sam.",
+            "Salma explique la sole à Sara en lisant sa fiche de sciences."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Sam cuit la sole, Sonia sert le riz et Salim prépare la sauce.",
-            "Suzanne achète une sole fraîche au supermarché, mais Sacha préfère le saumon sauvage.",
-            "Samira sort la sole du frigo, la sale légèrement et la pose sous le grill.",
-            "Sébastien sent la sole sur le feu et sait qu’elle sera prête sans attendre.",
-            "Stéphane offre une sole meunière à ses sept invités, puis il propose un dessert.",
-            "Soraya explique que la sole se cuit sans sel dans une poêle assez chaude.",
-            "Serge range la sole dans le frigo sans la saler, car il la sert demain.",
-            "Stella cuisine la sole avec du citron et sert la table sans stress ni bruit.",
-            "Solène suit la recette de sa sœur et sert une sole délicieuse à sa famille.",
-            "Salomé choisit une sole fraîche au stand du supermarché, sans oublier le sel."
+            "Sara prépare la sole du marché et demande si sa sœur veut la sauce.",
+            "Sam dessine une sole sur sa fiche et ajoute ses deux yeux du même côté.",
+            "Sophie choisit la sole au marché et demande si elle peut la servir ce soir.",
+            "Sami goûte une sole sans sauce et laisse la salade pour sa sœur Sophie.",
+            "Salma observe une sole sous l’eau et indique à Sara où ses yeux se trouvent.",
+            "Sara sert la sole dans l’assiette et place près du poisson un peu de salade.",
+            "Sam lit la recette de la sole et mesure le sel dans sa petite cuillère.",
+            "Sophie pose la sole sur la balance et vérifie si elle suffit pour le souper.",
+            "Sami photographie la sole du marché et note sur sa fiche le prix du poisson.",
+            "Salma explique la sole à Sara et montre pourquoi son corps touche le fond."
           ]
         }
       ]
@@ -1987,48 +2006,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sophie cherche ses boucles d’oreilles.",
-            "Sophie sert la soupe à Sam.",
-            "Sonia salue Sophie sur la station.",
-            "Sophie sort son sac sous la table.",
-            "Salim suit Sophie sans souci.",
-            "Sophie sèche ses chaussettes sur son balcon.",
-            "Suzanne sourit à Sophie samedi.",
-            "Sophie signe son nom sur la liste.",
-            "Sacha passe voir Sophie ce soir.",
-            "Sophie sème six salades sur son terrain."
+            "Sophie ferme son sac de sport.",
+            "Sam apporte son livre à Sophie.",
+            "Sophie choisit une boisson sans sucre.",
+            "Sami retrouve Sophie près du stade.",
+            "Sophie sort sa serviette du sac.",
+            "Sara parle à Sophie de sport.",
+            "Sophie laisse son vélo à Salma.",
+            "Sam montre sa photo à Sophie.",
+            "Sophie guide Sara sur le sentier.",
+            "Salma remercie Sophie pour sa visite."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Sophie sort ses baskets du placard pour courir samedi matin.",
-            "Sophie sert une soupe chaude à Salim après la séance de ski.",
-            "Sophie prépare son sac de sport pour la séance de samedi.",
-            "Sonia suit Sophie sur le sentier jusqu’à la station de ski.",
-            "Sophie soigne ses plantes sur son balcon chaque samedi matin.",
-            "Suzanne raconte à Sophie une histoire sur son séjour suisse.",
-            "Sophie signe le bail de son studio à Sierre samedi.",
-            "Sacha offre un sandwich à Sophie sur la terrasse de la station.",
-            "Sophie serre la main de son voisin Serge sur le seuil.",
-            "Samira passe voir Sophie sans prévenir sa sœur."
+            "Sophie ferme son sac de sport avant sa sortie de samedi.",
+            "Sam apporte son livre à Sophie avant sa séance de sciences.",
+            "Sophie choisit une boisson sans sucre sur le stand de Salma.",
+            "Sami retrouve Sophie près du stade pour sa sortie de samedi.",
+            "Sophie sort sa serviette du sac au vestiaire après sa séance.",
+            "Sara parle à Sophie de sport pendant sa pause du soir.",
+            "Sophie laisse son vélo à Salma avant son rendez-vous du soir.",
+            "Sam montre sa photo à Sophie dans son salon après le dîner.",
+            "Sophie guide Sara sur le sentier pendant sa sortie de samedi.",
+            "Salma remercie Sophie pour sa visite avant sa séance de sport."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Sophie sort de la station, elle salue Sonia et suit le sentier sans stress.",
-            "Salim sait que Sophie sourit toujours quand son frère siffle sous la douche.",
-            "Sophie suit un stage de peinture toute la semaine, mais samedi elle se repose.",
-            "Suzanne explique à Sophie que sa moto sera prête samedi, sans aucun supplément.",
-            "Sophie soigne ses plantes sur son balcon et sait quand elle doit les arroser.",
-            "Samira serre Sophie dans ses bras, car elle part samedi soir pour la Suisse.",
-            "Sophie signe le bail de son studio, puis elle sort fêter ça avec sa sœur.",
-            "Stéphane prête sa voiture à Sophie, qui sort la sangle et serre bien son sac.",
-            "Sophie sent le sapin de Noël sur la place, puis elle sourit sans raison.",
-            "Sacha sait que Sophie passera samedi, alors il sort ses skis et son sac."
+            "Sophie ferme son sac de sport et demande à Sara si elle la rejoint.",
+            "Sam apporte son livre à Sophie et lui montre la page sur le soleil.",
+            "Sophie choisit une boisson sans sucre et vérifie si Sara veut aussi un verre.",
+            "Sami retrouve Sophie près du stade et pose son vélo sur le côté du banc.",
+            "Sophie sort sa serviette du sac et la laisse sécher sur son étagère.",
+            "Sara parle à Sophie de sport et lui demande si ses chaussures lui vont.",
+            "Sophie laisse son vélo à Salma et montre où se trouve la selle de secours.",
+            "Sam montre sa photo à Sophie et lui demande qui se tient près du stade.",
+            "Sophie guide Sara sur le sentier et lui montre où le sol reste sec.",
+            "Salma remercie Sophie pour sa visite et lui rend son sac près de la porte."
           ]
         }
       ]
@@ -2040,48 +2059,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sam attend à la station de ski.",
-            "Sonia sort de la station samedi.",
-            "Salim passe par la station sans stress.",
-            "Sacha suit la station sur son écran.",
-            "Suzanne sert un café à la station.",
-            "Samira range son sac à la station.",
-            "Sébastien sait que la station ferme.",
-            "Stéphane salue Soraya à la station.",
-            "Serge sème des fleurs à la station.",
-            "Stella sort son vélo de la station."
+            "Sara arrive à la station principale.",
+            "Sam cherche sa station sur le plan.",
+            "Sophie attend à la station du stade.",
+            "Sami dessine une station en classe.",
+            "Salma regarde sa station dans l’application.",
+            "Sara quitte la station avec Sam.",
+            "Sam parle de la station à Sophie.",
+            "Sophie lit le nom de sa station.",
+            "Sami montre la station à Salma.",
+            "Salma se dirige vers la station."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Cet astronaute passe six mois dans la station spatiale.",
-            "Sam attend sa sœur à la station de ski de Sierre.",
-            "Sonia sort de la station sous la neige de samedi.",
-            "Salim passe par la station pour acheter son abonnement.",
-            "Suzanne sert un café sucré aux skieurs de la station.",
-            "Samira range ses skis dans le casier de la station.",
-            "Sacha suit le sentier jusqu’à la station sans s’arrêter.",
-            "Solène assiste à la fête de la station samedi soir.",
-            "Sébastien sait que la station ferme sept jours en septembre.",
-            "Serge signe un contrat à la station pour la saison."
+            "Sara arrive à la station principale avant sa séance de samedi.",
+            "Sam cherche sa station sur le plan avant sa sortie du soir.",
+            "Sophie attend à la station du stade avec sa sœur à midi.",
+            "Sami dessine une station en classe sur sa fiche de transport.",
+            "Salma regarde sa station dans l’application avant sa sortie de samedi.",
+            "Sara quitte la station avec Sam à la fin de sa séance.",
+            "Sam parle de la station à Sophie pendant sa pause de midi.",
+            "Sophie lit le nom de sa station sur le panneau de sortie.",
+            "Sami montre la station à Salma en sortant de sa classe.",
+            "Salma se dirige vers la station pour sa sortie de samedi."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Sam arrive à la station, il serre sa veste et sort son abonnement.",
-            "Sonia sort de la station sous la neige, puis elle suit le sentier.",
-            "Salim passe par la station pour acheter son abonnement, mais Suzanne a déjà sa carte.",
-            "Suzanne sert un café sucré aux skieurs de la station, sans oublier les sept bénévoles.",
-            "Samira range ses skis dans le casier de la station, puis elle sort.",
-            "Sacha suit le sentier jusqu’à la station sans pause, car la neige tombe vite.",
-            "Solène assiste à la fête de la station samedi soir et sert des boissons sucrées.",
-            "Sébastien sait que la station ferme sept jours en septembre, alors il réserve sa saison.",
-            "Serge signe un contrat à la station pour la saison, puis il suit une formation.",
-            "Stella attend son frère à la station de ski, assise sur un banc."
+            "Sara arrive à la station principale et vérifie si son bus passe devant le stade.",
+            "Sam cherche sa station sur le plan et demande à Sophie si cette ligne continue.",
+            "Sophie attend à la station du stade et montre le prochain horaire à sa sœur.",
+            "Sami dessine une station en classe et indique où le bus doit sortir du parking.",
+            "Salma regarde sa station dans l’application et vérifie à quelle heure son bus va passer.",
+            "Sara quitte la station avec Sam et montre à sa sœur le sentier du stade.",
+            "Sam parle de la station à Sophie et décrit où se trouve l’abri.",
+            "Sophie lit le nom de sa station et descend sans se presser à son arrêt.",
+            "Sami montre la station à Salma et lui indique d’où son bus part ce soir.",
+            "Salma se dirige vers la station et revient sur ses pas chercher sa carte."
           ]
         }
       ]
@@ -2093,101 +2112,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Sam a trois skis sur son sac.",
-            "Sonia sert trois soupes à Salim.",
-            "Sacha sort trois sacs sous son siège.",
-            "Suzanne sème trois salades samedi.",
-            "Samira passe trois jours sans stress.",
-            "Sébastien suit trois cours sur son écran.",
-            "Stéphane signe trois contrats sans souci.",
-            "Soraya sert trois biscuits sucrés.",
-            "Serge range trois chaussettes sous son lit.",
-            "Stella achète trois saucisses au supermarché."
+            "Sara porte trois sacs de sport.",
+            "Sam achète trois salades ce soir.",
+            "Sophie prépare trois assiettes à midi.",
+            "Sami cherche trois places au stade.",
+            "Salma lance trois balles sur le tapis.",
+            "Sara dessine trois cercles sur sa fiche.",
+            "Sam invite trois amis ce samedi.",
+            "Sophie suit trois sentiers au parc.",
+            "Sami pose trois verres sur la table.",
+            "Salma compte trois pierres sur le sol."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Sophie change sa brosse à dents tous les trois mois.",
-            "Sam attend trois minutes à la station de ski de Sierre.",
-            "Sonia sert trois assiettes de soupe à ses invités samedi.",
-            "Salim passe trois semaines sur son sofa sans sortir.",
-            "Suzanne sème trois salades dans son jardin sous le soleil.",
-            "Samira suit trois cours de sport chaque semaine à la salle.",
-            "Sacha signe trois contrats pour la saison de ski suisse.",
-            "Solène range trois sacs sous son siège dans l’autobus.",
-            "Sébastien sert trois sortes de salades à ses sept invités.",
-            "Serge serre trois fois la main de son voisin samedi."
+            "Sara porte trois sacs de sport jusqu’au stade avec sa sœur.",
+            "Sam achète trois salades ce soir sur le stand de Sophie.",
+            "Sophie prépare trois assiettes à midi pour ses amis du stade.",
+            "Sami cherche trois places au stade pour Sara et sa sœur.",
+            "Salma lance trois balles sur le tapis pendant sa séance de samedi.",
+            "Sara dessine trois cercles sur sa fiche pendant la séance de sciences.",
+            "Sam invite trois amis ce samedi au stade près de sa rue.",
+            "Sophie suit trois sentiers au parc avec sa sœur pendant la marche.",
+            "Sami pose trois verres sur la table dans sa cuisine avec Salma.",
+            "Salma compte trois pierres sur le sol pendant sa sortie de samedi."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Sam passe trois jours à la station, il suit un cours chaque soir.",
-            "Sonia sert trois assiettes de soupe à ses invités, puis elle sort le dessert sucré.",
-            "Salim passe trois semaines sur son sofa sans sortir, car sa jambe souffre encore.",
-            "Suzanne sème trois salades dans son jardin et surveille le sol sous le soleil.",
-            "Samira suit trois cours de sport chaque semaine, sauf quand elle voyage en Suisse.",
-            "Sacha signe trois contrats pour la saison de ski, sans aucun stress ni souci.",
-            "Solène range trois sacs sous son siège, puis elle sort sans faire de bruit.",
-            "Sébastien sert trois sortes de salades à ses invités, sans oublier la sauce spéciale.",
-            "Serge serre trois fois la main de son voisin samedi, sans comprendre sa surprise.",
-            "Stella sait que trois skis sur sept sont cassés, alors elle achète des skis solides."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "boucles d’oreilles",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "plur",
-          "sentences": [
-            "Samira suspend ses boucles d’oreilles.",
-            "Sonia sort ses boucles d’oreilles.",
-            "Sofia serre ses boucles d’oreilles.",
-            "Solène essuie ses boucles d’oreilles.",
-            "Sarah nettoie ses boucles d’oreilles.",
-            "Salim retrouve ses boucles d’oreilles.",
-            "Samira classe ses boucles d’oreilles.",
-            "Sonia porte ses boucles d’oreilles.",
-            "Sofia passe ses boucles d’oreilles.",
-            "Sonia essaie ses boucles d’oreilles."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "plur",
-          "sentences": [
-            "Samira cherche ses boucles d’oreilles sous le siège de sa voiture.",
-            "Sonia pose ses boucles d’oreilles dans une assiette après la fête.",
-            "Sofia garde les boucles d’oreilles de sa sœur dans son sac.",
-            "Solène remet ses boucles d’oreilles après avoir sorti son casque.",
-            "Sarah essuie les boucles d’oreilles avant de les ranger dans sa trousse.",
-            "Salim cherche ses boucles d’oreilles près du tapis de la salle.",
-            "Samira montre deux boucles d’oreilles à Sonia devant sa caisse.",
-            "Sonia choisit les boucles d’oreilles assorties à son sac de soirée.",
-            "Sofia remet ses boucles d’oreilles sur la tablette du salon.",
-            "Sarah offre des boucles d’oreilles à sa sœur après la sortie."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "plur",
-          "sentences": [
-            "Samira retrouve ses boucles d’oreilles sous le tapis quand elle aide sa sœur à nettoyer.",
-            "Sonia utilise une petite trousse pour éviter de perdre ses boucles d’oreilles dans son sac.",
-            "Sofia nettoie ses boucles d’oreilles puis les laisse sécher sur une assiette près du salon.",
-            "Solène apporte ses boucles d’oreilles à Sarah car une attache commence à se casser.",
-            "Sarah choisit ses boucles d’oreilles avant de sortir au spectacle avec sa sœur Sonia.",
-            "Salim cherche ses boucles d’oreilles sous le siège avant que sa sœur rejoigne la salle.",
-            "Samira laisse ses boucles d’oreilles sur la table pour pouvoir les essayer après sa sortie.",
-            "Sonia compare ses boucles d’oreilles pour choisir celles qui vont avec sa veste de scène.",
-            "Sofia serre ses boucles d’oreilles pour éviter qu’elles se détachent pendant la danse avec Sarah.",
-            "Sarah montre ses boucles d’oreilles à sa sœur avant de les ranger sous son foulard."
+            "Sara porte trois sacs de sport et s’arrête sur le seuil pour attendre Sam.",
+            "Sam achète trois salades ce soir et les apporte pour le souper de sa sœur.",
+            "Sophie prépare trois assiettes à midi et garde le dernier biscuit pour son frère.",
+            "Sami cherche trois places au stade et s’assoit du côté où le sol reste sec.",
+            "Salma lance trois balles sur le tapis et demande si Sophie peut remettre son matériel.",
+            "Sara dessine trois cercles sur sa fiche et les colorie sans dépasser son trait.",
+            "Sam invite trois amis ce samedi et demande à Sophie si elle veut venir aussi.",
+            "Sophie suit trois sentiers au parc et indique lequel passe sur le côté du lac.",
+            "Sami pose trois verres sur la table et sert du sirop quand sa sœur rentre.",
+            "Salma compte trois pierres sur le sol et montre la plus lisse à Sara."
           ]
         }
       ]
