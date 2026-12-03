@@ -1,14 +1,8 @@
 import { dentalReadingId } from './soins-topics'
 
-type DentalReading = {
-  id: string
-  title: string
-  genre: 'e' | 'w' | 'a'
-  text: string
-  questions: [question: string, answer: string, distractor1: string, distractor2: string][]
-}
+import type { SanteReadingDraft } from './types'
 
-const readings: DentalReading[] = [
+const readings: SanteReadingDraft[] = [
   { id: 'sante-dentiste-ce-courriel', title: 'Préparer la visite au cabinet dentaire', genre: 'e',
     text: 'Objet : Votre rendez-vous de jeudi\n\nBonjour Madame Rami,\n\nVotre rendez-vous est jeudi à 14 h au cabinet des Lilas. Apportez votre carte d’assurance. La dentiste regardera la dent qui vous fait mal. Si vous ne pouvez pas venir, appelez-nous avant mercredi à 18 h.\n\nLe secrétariat',
     questions: [

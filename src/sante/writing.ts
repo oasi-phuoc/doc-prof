@@ -7,8 +7,10 @@ import { santeSequenceActivities } from './sequences'
 import type { SanteActivity } from './types'
 import { healthWritingPosters, teleconsultationPoster } from './documents-cabinet'
 import briefs from './writing-briefs.json'
+import { careWritingModels, doctorWriting, pharmacyWriting } from './care-writing'
 import { dentalWritingBank } from './dental-writing'
 import { independentWritingSituations } from './writing-situations'
+import { wellbeingWriting } from './wellbeing-writing'
 
 const topics = ['visage', 'douleurs', 'organes', 'maladies', 'specialistes', 'soins', 'dentiste', 'pharmacie', 'hygiene', 'alimentation', 'sante-mentale', 'bien-etre', 'stress']
 const briefByDocument: Readonly<Record<string, string>> = briefs
@@ -38,7 +40,7 @@ function writingFromDocument(document: TcfCeAnnonce): TcfPeExercise {
   const support = {
     consigne,
     nb_mots,
-    reponse_modele: `Repères tirés du document\n${answers}`,
+    reponse_modele: careWritingModels[document.id] ?? `Repères tirés du document\n${answers}`,
   }
   if (genre === 'email') {
     return { ...base, type_exercice: 'email_reponse', support: { ...support, email_recu: { de: 'Message transmis', objet: title, texte } } }
@@ -60,10 +62,13 @@ export const santeWritingActivities = topics.map<SanteActivity>(topic => {
     activity.topic === topic && activity.exercise?.competence === 'PE' ? [activity.exercise] : [])
   const pharmacyDialogue = topic === 'pharmacie' ? tcfExerciseById('tcf-a1-tpa-pe-3') : undefined
   if (pharmacyDialogue?.competence === 'PE') previous.push(pharmacyDialogue)
+  const added = topic === 'soins' ? doctorWriting : topic === 'pharmacie' ? pharmacyWriting : []
   const bank = topic === 'dentiste' ? [...dentalWritingBank]
-    : [...previous, ...documents.filter(document => briefByDocument[document.id]).map(writingFromDocument)].slice(0, 25)
+    : [...previous, ...documents.filter(document => briefByDocument[document.id]).map(writingFromDocument), ...added].slice(0, 25)
   if (topic === 'maladies') bank.push(...healthWritingPosters)
   if (topic === 'specialistes') bank.push(teleconsultationPoster)
+  const b1Exercise = wellbeingWriting[topic]
+  if (b1Exercise) bank.push(b1Exercise)
   const exercise = bank[0]!
   const level = exercise.niveau === 'A0-A1' ? 'A1' : exercise.niveau === 'A1-A2' ? 'A2' : 'B1'
   const id = `${topic}-pe-${level.toLowerCase()}`

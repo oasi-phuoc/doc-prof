@@ -104,6 +104,13 @@ test('le domaine s’ouvre sur le premier thème et les douze cartes du corps ti
 test('Sciences et santé propose les quatre compétences à la fin de chaque thème', async () => {
   const { SANTE_TOPICS, SANTE_EXERCISE_TYPES, santeActivityCompetence, santeActivityByType } = catalog
   assert.equal(SANTE_TOPICS.length, 14)
+  const displayedTopics = SANTE_TOPICS.filter(({ id }) => [
+    'sante-hygiene', 'sante-alimentation', 'sante-sante-mentale', 'sante-bien-etre', 'sante-stress',
+  ].includes(id)).map(({ id, label }) => `${catalog.santeThemeDisplayLevels[id]} - ${label}`)
+  assert.deepEqual(displayedTopics, [
+    'A2 - Hygiène corporelle', 'A2 - Habitudes alimentaires',
+    'B1 - Santé mentale', 'B1 - Bien-être et mal-être', 'B1 - Gestion du stress',
+  ])
   assert.deepEqual(SANTE_TOPICS.slice(0, 5).map(({ id }) => id),
     ['sante-corps', 'sante-visage', 'sante-douleurs', 'sante-maladies', 'sante-organes'])
   assert.equal(new Set(SANTE_EXERCISE_TYPES.map(({ id }) => id)).size, SANTE_EXERCISE_TYPES.length)
@@ -180,21 +187,36 @@ test('les thèmes proposent leurs banques de lecture et de production écrite', 
     const reading = healthReading.santeReadingsForTopic(topic)
     const exerciseType = healthWriting.santeWritingType(topic)
     const writing = healthWriting.santeWritingBank(exerciseType)
-    const readingCount = { 'sante-soins': 21, 'sante-pharmacie': 5 }[topic] ?? 25
-    const writingCount = { 'sante-soins': 21, 'sante-pharmacie': 6, 'sante-maladies': 28, 'sante-specialistes': 26 }[topic] ?? 25
+    const b1Theme = ['sante-sante-mentale', 'sante-bien-etre', 'sante-stress'].includes(topic)
+    const readingCount = b1Theme ? 26 : 25
+    const writingCount = { 'sante-maladies': 28, 'sante-specialistes': 26 }[topic] ?? readingCount
     assert.equal(new Set(reading.map(doc => doc.support.texte)).size, readingCount, topic)
     assert.equal(new Set(writing.map(doc => doc.id)).size, writingCount, topic)
+    if (b1Theme) {
+      assert(reading.some(({ id, niveau, questions }) => id.startsWith(`${topic}-ce-`) && niveau === 'A2-B1' && questions.length === 4), topic)
+      const model = writing.find(({ niveau, id }) => niveau === 'A2-B1' && id.endsWith('-b1-01'))
+      assert(model?.support.email && model.support.reponse_modele, topic)
+    }
     if (topic === 'sante-dentiste') {
       assert(reading.every(({ niveau, questions }) => niveau === 'A0-A1' && questions.length === 4))
       assert(writing.every(({ niveau }) => niveau === 'A0-A1'))
       assert.equal(writing.filter(({ type_exercice }) => type_exercice === 'formulaire').length, 4)
+    }
+    if (topic === 'sante-soins' || topic === 'sante-pharmacie') {
+      const addedReadings = reading.filter(({ id }) => id.startsWith(`${topic}-ce-`) && id !== 'sante-soins-ce-a1')
+      assert.equal(addedReadings.length, topic === 'sante-soins' ? 4 : 20)
+      assert(addedReadings.every(({ niveau, questions }) => niveau === 'A0-A1' && questions.length === 4))
+      assert(writing.some(({ type_exercice }) => type_exercice === 'formulaire'))
+      for (const { support } of writing) {
+        if ('reponse_modele' in support) assert(support.reponse_modele?.trim() && !support.reponse_modele.includes('Repères tirés du document'))
+      }
     }
     const writingPrompts = writing.map(doc => JSON.stringify([
       doc.support.consigne ?? doc.consigne,
       doc.type_exercice === 'image_question' ? doc.support.image : undefined,
     ]))
     assert.equal(new Set(writingPrompts).size, writingCount, topic)
-    if (topic !== 'sante-pharmacie') assert.equal(new Set(reading.map(doc => artworks.find(art => art.id === doc.id)?.genre).filter(Boolean)).size, 3, topic)
+    assert.equal(new Set(reading.map(doc => artworks.find(art => art.id === doc.id)?.genre).filter(Boolean)).size, 3, topic)
     for (const document of reading) {
       if (document.support.tableau_vrai_faux) continue
       const artwork = artworks.find(art => art.id === document.id)
@@ -204,10 +226,9 @@ test('les thèmes proposent leurs banques de lecture et de production écrite', 
     }
     if (topic === 'sante-pharmacie') {
       assert(writing.some(({ type_exercice }) => type_exercice === 'dialogue_a_completer'), topic)
-    } else {
-      assert(writing.some(doc => doc.type_exercice === 'email_reponse' ||
-        doc.type_exercice === 'question_texte' && doc.support.email), topic)
     }
+    assert(writing.some(doc => doc.type_exercice === 'email_reponse' ||
+      doc.type_exercice === 'question_texte' && doc.support.email), topic)
     for (const exercise of writing) {
       assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
       const config = { ...defaultPage('santé'), topic, exerciseType, santeBodyTextId: exercise.id }
@@ -504,8 +525,10 @@ test('les productions orales séparent les banques du médecin, du dentiste et d
     const menu = catalog.SANTE_EXERCISE_TYPES.filter(type => type.topic === topic && catalog.santeActivityCompetence(type.id) === 'PO')
     assert.deepEqual(menu.map(({ id, label }) => [id, label]), [[exerciseType, 'Production orale']])
     const bank = oral.santeOralBank(exerciseType)
-    const expectedCount = { 'sante-soins': 39, 'sante-pharmacie': 20 }[topic] ?? 10
+    const b1Theme = ['sante-sante-mentale', 'sante-bien-etre', 'sante-stress'].includes(topic)
+    const expectedCount = { 'sante-soins': 39, 'sante-pharmacie': 20 }[topic] ?? (b1Theme ? 11 : 10)
     assert.equal(bank.length, expectedCount)
+    if (b1Theme) assert.equal(bank.filter(({ niveau }) => niveau === 'A2-B1').length, 1, topic)
     assert.equal(new Set(bank.map(exercise => exercise.scene)).size, expectedCount)
     assert.equal(new Set(bank.map(exercise => exercise.support.images.join('|'))).size, expectedCount)
     if (topic === 'sante-dentiste') {
@@ -593,6 +616,28 @@ test('la compréhension orale garde les pistes choisies et trois formes par ques
       assert(support.transcription.every((text) => /^Sur l’image, on voit .+\.$/.test(text)))
     }
   }
+})
+
+test('les pistes TCF et Grammaire réutilisées sont chargées dans le bon thème', async () => {
+  const { santeReusedListeningActivities } = await server.ssrLoadModule('/src/sante/reused-listening.ts')
+  const { santeExerciseForType } = await server.ssrLoadModule('/src/sante/generate.ts')
+  const reused = new Set()
+  for (const activity of santeReusedListeningActivities) {
+    const topic = `sante-${activity.topic}`
+    const exerciseType = `sante-${activity.id}`
+    assert(catalog.SANTE_EXERCISE_TYPES.some(type => type.id === exerciseType && type.topic === topic), exerciseType)
+    const exercise = santeExerciseForType(exerciseType)
+    assert.equal(exercise?.competence, 'CO', exerciseType)
+    assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
+    assert(exercise.questions.length > 0 && exercise.support.transcription?.length, exercise.id)
+    const sheet = buildPage({ ...defaultPage('santé'), topic, exerciseType }, 42)
+    const item = sheet.items.find(({ tcf }) => tcf?.kind === 'audio_cadre')
+    assert.equal(item?.tcf.audioSrc, exercise.support.audio, exercise.id)
+    assert(/^\/lib\/audio\/(tcf|grammaire)\//.test(item.tcf.audioSrc), exercise.id)
+    await access(join('public', item.tcf.audioSrc))
+    reused.add(item.tcf.audioSrc)
+  }
+  assert.equal(reused.size, 11)
 })
 
 test('Santé garde les questions B1 à la suite entre les feuilles et activités', () => {

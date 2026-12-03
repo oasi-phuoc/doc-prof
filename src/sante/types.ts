@@ -4,6 +4,14 @@ import type { SantePracticeActivity } from './pratique-types'
 
 export type SanteLevel = 'A1' | 'A2' | 'B1'
 
+export type SanteReadingDraft = {
+  id: string
+  title: string
+  genre: 'e' | 'w' | 'a'
+  text: string
+  questions: [question: string, answer: string, distractor1: string, distractor2: string][]
+}
+
 export type SanteActivity = {
   id: string
   topic: string
@@ -11,6 +19,7 @@ export type SanteActivity = {
   level: SanteLevel
   instruction?: string
   sourceId?: string
+  supportTitle?: string
   questionIndexes?: readonly number[]
   grammarCoSource?: 'medecin'
   theory?: GrammarTheoryBlock[]

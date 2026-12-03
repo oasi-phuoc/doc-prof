@@ -9,9 +9,10 @@ import { santeOralActivities, santeOralType } from './oral'
 import { santeReadingActivities, santeReadingBank, santeReadingType } from './reading'
 import { santeIllustratedActivities } from './illustrated-theory'
 import { santeWritingActivities, santeWritingBank, santeWritingType } from './writing'
+import { santeReusedListeningActivities } from './reused-listening'
 import { SANTE_DISEASES_THEORY, SANTE_DISEASES_TOPIC } from './maladies'
 import { isSanteOrderType, santeOrderModels } from './phrases'
-import { dentalOralId, dentalReadingId, isPharmacyOralId, pharmacyReadingIds } from './soins-topics'
+import { dentalOralId, dentalReadingId, fixedSanteThemeLevels, isPharmacyOralId, pharmacyReadingIds } from './soins-topics'
 import type { TcfCompetence } from '@/tcf/types'
 
 export const SANTE_DOMAIN = 'santé' as const
@@ -41,11 +42,20 @@ export const SANTE_TOPICS: Topic[] = [
   { id: 'sante-dentiste', label: 'Chez le dentiste', domain: SANTE_DOMAIN },
   { id: 'sante-pharmacie', label: 'À la pharmacie', domain: SANTE_DOMAIN },
   { id: 'sante-hygiene', label: 'Hygiène corporelle', domain: SANTE_DOMAIN },
-  { id: 'sante-alimentation', label: 'Alimentation et habitudes alimentaires', domain: SANTE_DOMAIN },
+  { id: 'sante-alimentation', label: 'Habitudes alimentaires', domain: SANTE_DOMAIN },
   { id: 'sante-sante-mentale', label: 'Santé mentale', domain: SANTE_DOMAIN },
   { id: 'sante-bien-etre', label: 'Bien-être et mal-être', domain: SANTE_DOMAIN },
   { id: 'sante-stress', label: 'Gestion du stress', domain: SANTE_DOMAIN },
 ]
+
+export const santeThemeDisplayLevels: Readonly<Partial<Record<string, SanteLevel>>> = {
+  ...fixedSanteThemeLevels,
+  'sante-hygiene': 'A2',
+  'sante-alimentation': 'A2',
+  'sante-sante-mentale': 'B1',
+  'sante-bien-etre': 'B1',
+  'sante-stress': 'B1',
+}
 
 const activities: SanteActivity[] = [
   { id: 'douleurs-theorie-a1', topic: 'douleurs', label: 'Théorie', level: 'A1' },
@@ -127,6 +137,7 @@ const activities: SanteActivity[] = [
       : activity.id === 'soins-theorie-a2' ? { ...activity, id: 'pharmacie-theorie-a1', topic: 'pharmacie', level: 'A1' }
         : activity,
   ),
+  ...santeReusedListeningActivities,
   ...santeIllustratedActivities,
   ...santeOralActivities,
   ...santeReadingActivities,

@@ -51,9 +51,12 @@ function createOralBank(topic: string, subjects: OralSubject[]): readonly TcfPoI
   return subjects.map(({ id, niveau, titre, task, images, model }, index) => {
     const sequence = images.length === 4
     const [je_suis, vous_etes] = id === 'ss-po-douleurs-01' ? ['votre mère', 'un jeune qui vient de tomber à vélo']
+      : niveau === 'B1' && topic === 'stress' ? ['votre formatrice', 'un élève qui doit organiser deux travaux']
+      : niveau === 'B1' && topic === 'sante-mentale' ? ['un ami qui hésite à rencontrer la référente', 'la personne qui lui propose de l’accompagner']
       : roles[topic] ?? ['votre partenaire de dialogue', 'un des personnages']
     return {
-      id, niveau: niveau === 'A1' ? 'A0-A1' : 'A1-A2', competence: 'PO', type_exercice: 'image_interaction',
+      id, niveau: niveau === 'B1' ? 'A2-B1' : niveau === 'A2' ? 'A1-A2' : 'A0-A1',
+      competence: 'PO', type_exercice: 'image_interaction',
       scene: titre, scenario: 'sante',
       consigne: (sequence ? 'Regardez les quatre images. Racontez l’histoire dans l’ordre.' :
         'Regardez l’image. Décrivez la situation.') + '\n' + task,
@@ -62,7 +65,9 @@ function createOralBank(topic: string, subjects: OralSubject[]): readonly TcfPoI
         images: images.map(image => image.src),
         questions: sequence
           ? ['Que voyez-vous sur les images ?', 'Où sont les personnes ?', 'Qu’est-ce qui se passe sur la première image ?', 'Qu’est-ce qui se passe sur la dernière image ?']
-          : ['Qu’est-ce que vous voyez ?', 'Où se passe la scène ?', 'Que fait la personne ?'],
+          : niveau === 'B1'
+            ? ['Quel problème les personnes essaient-elles de résoudre ?', 'Quelles options peuvent-elles envisager ?', 'Quelle solution proposeriez-vous ? Expliquez votre choix.']
+            : ['Qu’est-ce que vous voyez ?', 'Où se passe la scène ?', 'Que fait la personne ?'],
         description_modele: descriptionOf(images),
         je_suis, vous_etes,
         lieu: id === 'ss-po-douleurs-01' ? 'au téléphone' : 'dans la situation de la fiche',
@@ -92,7 +97,7 @@ oralBanks.set(oralTypes.soins!, careOral.filter(({ id }) => !isPharmacyOralId(id
 export const santeOralActivities: SanteActivity[] = Object.entries(oralTypes).map(([topic, type]) => {
   const exercise = oralBanks.get(type)![0]!
   return { id: type.slice('sante-'.length), topic, label: 'Production orale',
-    level: exercise.niveau === 'A0-A1' ? 'A1' : 'A2', exercise }
+    level: exercise.niveau === 'A0-A1' ? 'A1' : exercise.niveau === 'A1-A2' ? 'A2' : 'B1', exercise }
 })
 
 export function santeOralType(topic: string): string | undefined {

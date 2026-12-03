@@ -29,7 +29,7 @@ import { logistiqueEligibleCount } from '@/logistique/generate'
 import { LogistiqueEvaluationFields } from './LogistiqueEvaluationFields'
 import { exerciseTypeById } from '@/math/catalog'
 import { santeDefinitionFormatFor } from '@/sante/pratique-catalogue'
-import { isSanteTheoryType, SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_SITUATION_LISTENING_TYPE, santeActivityByType, santeActivityCompetence, santeActivityLevel, santeLevelsForTopic, santePainChoiceFormat, santePracticeForType } from '@/sante/catalog'
+import { isSanteTheoryType, SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_SITUATION_LISTENING_TYPE, santeActivityByType, santeActivityCompetence, santeActivityLevel, santeLevelsForTopic, santePainChoiceFormat, santePracticeForType, santeThemeDisplayLevels } from '@/sante/catalog'
 import { SANTE_DISEASES_THEORY, santeDiseases, selectedSanteDiseases } from '@/sante/maladies'
 import { isSanteOrderType } from '@/sante/phrases'
 import { fixedSanteThemeLevels } from '@/sante/soins-topics'
@@ -401,7 +401,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 >
                   {available.map((topic) => {
                     const levels = activePage.domain !== 'santé' ? ''
-                      : (fixedSanteThemeLevels[topic.id] ?? santeLevelsForTopic(topic.id).join('/'))
+                      : (santeThemeDisplayLevels[topic.id] ?? santeLevelsForTopic(topic.id).join('/'))
                     return <option value={topic.id} key={topic.id}>{levels ? `${levels} - ${topic.label}` : topic.label}</option>
                   })}
                 </SelectBox>

@@ -4,8 +4,10 @@ import { BODY_GAME_TYPE, bodyGameBank } from './jeu-corps'
 import scenes from './reading-scenes.json'
 import type { SanteActivity } from './types'
 import { appointmentReadings } from './documents-cabinet'
+import { doctorReadings, pharmacyReadings } from './care-reading'
 import { dentalReadings } from './dental-reading'
 import { dentalReadingId, pharmacyReadingIds } from './soins-topics'
+import { mentalHealthReading, stressReading, wellbeingReading } from './wellbeing-reading'
 
 export type SanteDocumentGenre = 'email' | 'whatsapp' | 'affiche'
 const levels: Readonly<Record<string, TcfNiveau>> = { A1: 'A0-A1', A2: 'A1-A2', B1: 'A2-B1' }
@@ -23,9 +25,12 @@ function question([enonce, answer, ...others]: string[]): TcfQuestion {
 
 const banks = new Map<string, readonly TcfCeAnnonce[]>([[BODY_GAME_TYPE, [...bodyGameBank.A1, ...bodyGameBank.A2]]])
 const byTopic = { ...scenes,
-  soins: scenes.soins.filter(({ id }) => id !== dentalReadingId && !pharmacyReadingIds.has(id)),
+  soins: [...scenes.soins.filter(({ id }) => id !== dentalReadingId && !pharmacyReadingIds.has(id)), ...doctorReadings],
   dentiste: dentalReadings,
-  pharmacie: scenes.soins.filter(({ id }) => pharmacyReadingIds.has(id)),
+  pharmacie: [...scenes.soins.filter(({ id }) => pharmacyReadingIds.has(id)), ...pharmacyReadings],
+  'sante-mentale': [...scenes['sante-mentale'], { ...mentalHealthReading, level: 'B1' }],
+  'bien-etre': [...scenes['bien-etre'], { ...wellbeingReading, level: 'B1' }],
+  stress: [...scenes.stress, { ...stressReading, level: 'B1' }],
 }
 for (const [topic, documents] of Object.entries(byTopic)) {
   const level = documents[0]?.level ?? 'A1'

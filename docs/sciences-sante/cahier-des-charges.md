@@ -165,10 +165,11 @@ Objectif proposé pour un premier ensemble complet après inventaire. **Dix ense
 ## Suivi de la mise en œuvre du 3 décembre 2026
 
 - Les fiches de théorie utilisent le gabarit illustré des maths. Elles associent un exemple, une illustration, des étapes courtes et des mots expliqués. Les thèmes Parties du corps, Parties du visage et Organes et tissus utilisent le vocabulaire illustré et les exercices pratiques. Le thème « Blessures et douleurs » s’ouvre sur la théorie.
+- La liste des thèmes affiche « Hygiène corporelle » et « Habitudes alimentaires » en A2, puis « Santé mentale », « Bien-être et mal-être » et « Gestion du stress » en B1.
 - La liste des activités se termine par Compréhension orale, Compréhension écrite, Production écrite et Production orale. Le choix du support figure sous la liste. Il présente les pistes, textes ou sujets du thème en cours. Dans « Blessures et douleurs », les exercices ciblés sur la préposition et la compréhension conservent leurs propres options de réponse.
-- Chaque thème propose 25 textes de compréhension écrite. Les images reproduisent le texte du support au format courriel, WhatsApp ou affiche. Le script `node scripts/generate-ce-messages.mjs --sante` actualise les images après une modification. Le paramètre `--verify` contrôle les fichiers existants.
-- Chaque thème propose 25 sujets de production écrite. La banque rassemble des sujets déjà écrits et des situations de rédaction construites à partir de documents du thème. Le mode libre règle le nombre de lignes des sujets avec une réponse rédigée.
-- Onze thèmes proposent 10 scénarios de production orale chacun. « Chez le médecin et à la pharmacie » donne accès à 60 scénarios, répartis en six sous-thèmes dans le sélecteur. Le gabarit TCF présente une scène de quatre images en A1 et une seule image en A2. [Situations de soins](po-illustree-soins.md)
+- Chaque thème propose au moins 25 textes de compréhension écrite. Les images reproduisent le texte du support au format courriel, WhatsApp ou affiche. Le script `node scripts/generate-ce-messages.mjs --sante` actualise les images après une modification. Le paramètre `--verify` contrôle les fichiers existants.
+- Chaque thème propose au moins 25 sujets de production écrite. La banque rassemble des sujets déjà écrits et des situations de rédaction construites à partir de documents du thème. Le mode libre règle le nombre de lignes des sujets avec une réponse rédigée.
+- Chaque thème propose au moins dix scénarios de production orale. Chez le médecin propose 39 scénarios et À la pharmacie en propose 20, répartis dans le sélecteur par situation. Le gabarit TCF présente quatre images en A1 et une seule en A2 ou B1. [Situations de soins](po-illustree-soins.md)
 - Les questions restent ensemble sur la feuille par défaut. Les sauts manuels répartissent les questions de compréhension si nécessaire. La place disponible dépend de la hauteur réelle de l’en-tête, du pied de page et du contenu. Le bouton Imprimer prépare un PDF élève et un PDF suffixé `_CORRIGE.pdf` lorsque le corrigé est disponible et sélectionné.
 
 ### A1 – Chez le dentiste
@@ -177,6 +178,22 @@ Objectif proposé pour un premier ensemble complet après inventaire. **Dix ense
 - La compréhension écrite contient 25 documents et 100 questions. Chaque document existe en texte et en image au format courriel, message WhatsApp ou affiche. Le sujet de M. Collet conserve son identifiant historique. Sa formulation est adaptée au niveau A1.
 - La production écrite contient 25 sujets avec corrigé, dont quatre formulaires. Les sujets abordent notamment le rendez-vous, la radiographie, le devis, l’attestation et l’appareil dentaire.
 - La production orale contient dix situations de quatre images. Sept scènes ont été créées pour ce thème. Les trois autres reprennent les situations de consultation, de recherche du cabinet et de brossage. [Banque des scènes orales](../../src/sante/oral-scenes.json)
+
+### A1 – Chez le médecin et À la pharmacie
+
+- Les deux thèmes proposent chacun 25 documents de compréhension écrite. Les 24 nouveaux supports A1 ajoutent 96 questions de repérage et sont disponibles en texte et en image. Ils couvrent les courriels, les messages WhatsApp et les affiches.
+- Chaque thème propose 25 productions écrites avec corrigé. Les 23 nouveaux sujets A1 couvrent les courriels, les messages, les notes et les formulaires. Les corrigés des sujets existants liés aux documents donnent désormais un exemple rédigé.
+- Les identifiants des sujets existants sont conservés dans les banques pour l’ouverture des fiches enregistrées.
+
+### A2 – Hygiène corporelle et Habitudes alimentaires
+
+- Les deux thèmes disposent chacun de 25 lectures, 25 productions écrites et 10 productions orales. Les sujets restent classés par niveau dans le choix du support.
+- La compréhension orale ajoute deux pistes TCF sur les produits de toilette. Le thème Habitudes alimentaires reprend deux pistes TCF sur les repas et deux pistes de Grammaire sur la pause de midi et la semaine du goût. Les fichiers et leurs transcriptions proviennent des banques existantes. [Pistes et activités](../../src/sante/reused-listening.ts)
+
+### B1 – Santé mentale, Bien-être et mal-être et Gestion du stress
+
+- Chaque thème propose désormais 26 lectures, 26 productions écrites et 11 productions orales. L’ajout B1 comprend quatre questions de lecture avec corrigé, un courriel à rédiger avec modèle et une situation orale avec une illustration individuelle et une réponse modèle.
+- Les nouvelles pistes TCF en B1 portent sur la compagnie des animaux dans les soins, le sport et la récupération, la télévision et le sommeil, le stress avant un contrôle et la répartition du travail scolaire. Les pistes s’affichent dans le thème concerné. [Pistes et activités](../../src/sante/reused-listening.ts)
 
 ## Critères de réception
 

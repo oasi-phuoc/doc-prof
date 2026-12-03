@@ -40,9 +40,10 @@ export function santeExerciseForType(typeId: string): TcfExercise | undefined {
     ? { ...grammarSource, id: activity.id, questions: santeSpecialistQuestions }
     : tcfExerciseById(activity.sourceId))
   if (!source) return undefined
+  const labelled = activity.supportTitle ? { ...source, scene: activity.supportTitle } : source
   const filtered = activity.questionIndexes
-    ? { ...source, questions: activity.questionIndexes.flatMap((index) => source.questions.slice(index, index + 1)) }
-    : source
+    ? { ...labelled, questions: activity.questionIndexes.flatMap((index) => source.questions.slice(index, index + 1)) }
+    : labelled
   const prompts = santeLinkedPrompts[activity.id]
   if (!prompts) return filtered
   if (filtered.type_exercice === 'image_interaction') {
