@@ -1,6 +1,6 @@
 import type { LogistiqueUnit } from '../approved-banks'
 import type { LogistiqueDocumentQuestion, LogistiqueExerciseTable, LogistiqueQuestionAssessment } from '../tables'
-import { formatPointsLabel } from '@/tpm/test'
+import { formatPointsLabel } from '@/math/points'
 
 export type Verification = Extract<LogistiqueUnit, { kind: 'verification' }>
 type Calculation = Extract<LogistiqueUnit, { kind: 'maths' }>

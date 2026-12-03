@@ -6,6 +6,9 @@
  */
 import type { Difficulty, Domain, ExerciseBlock, PageConfig } from '@/math/types'
 import { exerciseTypeById, isDraftPadExercise } from '@/math/catalog'
+import { formatPointsLabel } from '@/math/points'
+
+export { formatPointsLabel } from '@/math/points'
 
 export const TPM_DOMAIN: Domain = 'tpm'
 
@@ -358,12 +361,6 @@ export function sumPointWeights(
   let sum = 0
   for (const weight of weights) sum += weight ?? pointsPerQuestion
   return sum
-}
-
-export function formatPointsLabel(points: number): string {
-  const text = Number.isInteger(points) ? String(points) : String(points).replace('.', ',')
-  const unit = points > 1 ? 'points' : 'point'
-  return `${text} ${unit}`
 }
 
 /** Badge d’exercice : total de l’exercice (questions notées × points par question). */

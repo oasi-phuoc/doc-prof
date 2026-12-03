@@ -85,7 +85,7 @@ export function illustrateLogistiqueChapters(units: readonly LogistiqueUnit[], p
     const plan = plans[unit.module]
     if (!plan || unit.kind !== 'theorie') return unit
 
-    function illustrate(blocks: Extract<LogistiqueUnit, { kind: 'theorie' }>['blocks'], view: 'course' | 'summary') {
+    const illustrate = (blocks: Extract<LogistiqueUnit, { kind: 'theorie' }>['blocks'], view: 'course' | 'summary') => {
       const headings = new Set(blocks.flatMap(block => block.kind === 'heading' ? [block.text] : []))
       const rows = plan.flatMap(([course, summary, label, ...figures]) => {
         const heading = view === 'course' ? course : summary

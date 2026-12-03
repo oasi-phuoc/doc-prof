@@ -1,5 +1,5 @@
 import type { LogistiqueUnit } from '../approved-banks'
-import { questionEvaluee, type CritereHistorique, type Verification } from './ancienne-banque-formats'
+import { questionEvaluee, type CritereHistorique } from './ancienne-banque-formats'
 import { formatsEvalues } from './ancienne-banque-formats-evalues'
 
 const { formats, notions } = formatsEvalues('v109')
@@ -51,7 +51,7 @@ export const historiqueV109 = [
 
 type Evaluation = readonly [
   id: string,
-  niveau: NonNullable<Verification['assessment']>['bloom'],
+  niveau: Parameters<typeof questionEvaluee>[1],
   criteres: readonly CritereHistorique[],
   reponse?: string,
 ]
