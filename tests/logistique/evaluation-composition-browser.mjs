@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict'
+import { timingSafeEqual } from 'node:crypto'
+import { readFile, readdir } from 'node:fs/promises'
+import { DatabaseSync } from 'node:sqlite'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 
@@ -7,15 +10,82 @@ const server = await createServer({
   define: { 'import.meta.env.VITE_FICHES_API_URL': JSON.stringify('/__composition') },
   server: { host: '127.0.0.1', port: 5192, strictPort: true, hmr: false, watch: null },
 })
+const migrations = new URL('../../api/fiches/migrations/', import.meta.url)
+const db = new DatabaseSync(':memory:')
+const cryptoDescriptor = Object.getOwnPropertyDescriptor(crypto.subtle, 'timingSafeEqual')
+const code = 'fixture-synchronisation-logistique'
+const env = {
+  ACCESS_LOG: code,
+  ACCESS_DOMAINS_LOG: 'logistique-eva',
+  ACCESS_LOG_RATE_LIMIT: { async limit() { return { success: true } } },
+  DB: {
+    prepare(sql) {
+      const statement = db.prepare(sql)
+      let values = []
+      return {
+        bind(...params) { values = params; return this },
+        async all() { return { results: statement.all(...values) } },
+        async first() { return statement.get(...values) ?? null },
+        async run() { return statement.run(...values) },
+      }
+    },
+  },
+}
 let browser
 try {
+  Object.defineProperty(crypto.subtle, 'timingSafeEqual', { value: timingSafeEqual, configurable: true })
+  for (const file of (await readdir(migrations)).filter((name) => name.endsWith('.sql')).sort()) {
+    db.exec(await readFile(new URL(file, migrations), 'utf8'))
+  }
+  const { default: worker } = await server.ssrLoadModule('/api/fiches/src/index.ts')
   await server.listen()
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ?? '/usr/bin/chromium' })
+
+  async function login(context) {
+    await context.route('**/__composition/**', async (route) => {
+      const request = route.request()
+      const url = new URL(request.url())
+      url.pathname = url.pathname.replace(/^\/__composition/, '')
+      const response = await worker.fetch(new Request(url, {
+        method: request.method(), headers: await request.allHeaders(), body: request.postDataBuffer(),
+      }), env)
+      await route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: await response.text() })
+    })
+    const page = await context.newPage()
+    page.setDefaultTimeout(15000)
+    await page.goto('/acces')
+    await page.getByRole('button', { name: 'Accès logistique' }).click({ timeout: 90000 })
+    await page.getByLabel('Code Logistique').fill(code)
+    await page.getByRole('button', { name: 'Continuer vers les fiches' }).click()
+    await page.waitForURL('**/generateur')
+    return page
+  }
+
+  async function openSaved(page) {
+    await page.goto('/fiches')
+    await page.getByRole('button', { name: 'Ouvrir', exact: true }).click().catch(async (error) => {
+      throw new Error(`${error.message}\n${(await page.locator('main').innerText()).slice(0, 1400)}`)
+    })
+    await page.waitForURL('**/generateur')
+  }
+
+  async function saveWorksheet(page, method, label) {
+    await page.getByRole('button', { name: 'Enregistrer', exact: true }).click()
+    const save = page.getByRole('dialog', { name: 'Enregistrer la fiche' })
+    await save.getByLabel('Enregistré par').fill('Formateur de test')
+    const result = page.waitForResponse((response) =>
+      new URL(response.url()).pathname.startsWith('/__composition/fiches') && response.request().method() === method)
+    await save.getByRole('button', { name: label, exact: true }).click()
+    const response = await result
+    const body = await response.json()
+    assert.equal(response.status(), method === 'POST' ? 201 : 200, body.error)
+    await save.waitFor({ state: 'hidden' })
+    return body.fiche
+  }
+
   for (const diploma of ['afp', 'cfc']) {
     const context = await browser.newContext({ baseURL, viewport: diploma === 'afp' ? { width: 390, height: 844 } : { width: 1440, height: 1000 } })
-    await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: baseURL }])
     await context.addInitScript((diploma) => {
-      localStorage.setItem('clairfle-fiche-sync', 'test-composition')
       if (location.pathname !== '/generateur') return
       const multi = new URLSearchParams(location.search).has('multi')
       history.replaceState({ ...history.state, clairfleFiche: { id: 'composition-logistique', name: 'Évaluation logistique',
@@ -26,16 +96,7 @@ try {
         },
       } }, '')
     }, diploma)
-    let saved
-    await context.route('**/__composition/fiches', async (route) => {
-      if (route.request().method() === 'POST') {
-        saved = { ...route.request().postDataJSON(), id: 'composition-saved', domains: ['logistique-eva'],
-          createdAt: '2026-12-03T08:00:00Z', updatedAt: '2026-12-03T08:00:00Z' }
-        await route.fulfill({ json: { fiche: saved } })
-      } else await route.fulfill({ json: { fiches: saved ? [saved] : [] } })
-    })
-    const page = await context.newPage()
-    page.setDefaultTimeout(15000)
+    const page = await login(context)
     const errors = []
     page.on('pageerror', (error) => errors.push(error.message))
     await page.goto('/generateur')
@@ -99,7 +160,7 @@ try {
     await draw.click()
     await editor.getByText(/Les questions protégées dépassent/).waitFor()
     await maximum.fill('9')
-    await draw.click()
+    await maximum.press('Enter')
     await editor.getByText(/Tirage terminé · (8 points sur 9 points|9 points)/).waitFor()
     assert.deepEqual((await prompts()).slice(0, 2), twice.slice(0, 2))
     const drawnCount = (await prompts()).length
@@ -118,24 +179,38 @@ try {
       assert.notEqual((await prompts())[0], right[0])
       await halves.getByRole('button', { name: 'Gauche' }).click()
       assert.equal((await prompts())[0], right[0])
+      await rows.nth(1).getByRole('button', { name: 'Verrou de la question 2' }).click()
       await page.emulateMedia({ media: 'print' })
       assert((await page.pdf({ preferCSSPageSize: true })).subarray(0, 4).equals(Buffer.from('%PDF')))
       await page.emulateMedia({ media: 'screen' })
-      await page.getByRole('button', { name: 'Enregistrer', exact: true }).click()
-      const save = page.getByRole('dialog', { name: 'Enregistrer la fiche' })
-      await save.getByLabel('Enregistré par').fill('Formateur de test')
-      await save.getByRole('button', { name: 'Enregistrer une nouvelle fiche', exact: true }).click()
-      await save.waitFor({ state: 'hidden' })
+      const saved = await saveWorksheet(page, 'POST', 'Enregistrer une nouvelle fiche')
       const savedPage = saved.recipe.pages[0]
       assert.notEqual(savedPage.libreItems[0].libreId, savedPage.a5RightLibre.items[0].libreId)
+      assert.equal(savedPage.libreItems[0].logistiqueManual, true)
+      assert.equal(savedPage.libreItems[1].libreLocked, true)
       const rightPrompt = savedPage.a5RightLibre.items[0].prompt
-      await page.goto('/fiches')
-      await page.getByRole('button', { name: 'Ouvrir', exact: true }).click().catch(async (error) => {
-        throw new Error(`${error.message}\n${(await page.locator('main').innerText()).slice(0, 1400)}`)
-      })
-      await page.waitForURL('**/generateur')
+      await openSaved(page)
       await halves.getByRole('button', { name: 'Droite' }).click()
       assert.equal((await prompts())[0], rightPrompt)
+      for (let number = (await prompts()).length; number > 0; number--) {
+        await rows.nth(number - 1).getByText('Autres actions', { exact: true }).click()
+        await rows.nth(number - 1).getByRole('button', { name: `Supprimer la question ${number}` }).click()
+      }
+      await editor.getByText(new RegExp(`0 questions sur ${drawnCount}`)).waitFor()
+      const updated = await saveWorksheet(page, 'PUT', 'Mettre à jour')
+      assert.equal(updated.id, saved.id)
+      assert.deepEqual(updated.recipe.pages[0].libreItems, savedPage.libreItems)
+      assert.deepEqual(updated.recipe.pages[0].a5RightLibre.items, [])
+
+      const otherSession = await browser.newContext({ baseURL, viewport: { width: 1440, height: 1000 } })
+      const reopened = await login(otherSession)
+      await openSaved(reopened)
+      const reopenedHalves = reopened.getByRole('group', { name: 'Demi-feuille à modifier' })
+      assert.equal(await reopened.locator('.logistique-composition-prompt').first().innerText(), right[0])
+      await reopenedHalves.getByRole('button', { name: 'Droite' }).click()
+      await reopened.getByText(new RegExp(`0 questions sur ${drawnCount}`)).waitFor()
+      await otherSession.close()
+
       await page.goto('/generateur?multi=1')
       await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
       await trigger.click()
@@ -147,8 +222,11 @@ try {
     assert.deepEqual(errors, [])
     await context.close()
   }
-  console.log('Banque AFP/CFC à quota rempli, sélection multiple, filtre mobile, tirage au barème et édition indépendante en A5 vérifiés.')
+  console.log('Banque AFP/CFC, tirage au barème, PDF et réouverture A5 après création et mise à jour par le Worker Fiches vérifiés.')
 } finally {
   await browser?.close()
   await server.close()
+  db.close()
+  if (cryptoDescriptor) Object.defineProperty(crypto.subtle, 'timingSafeEqual', cryptoDescriptor)
+  else delete crypto.subtle.timingSafeEqual
 }
