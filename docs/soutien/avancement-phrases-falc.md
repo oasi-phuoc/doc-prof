@@ -1,6 +1,6 @@
 # Relecture des phrases en français clair
 
-Point d’avancement au 3 décembre 2026.
+Relecture des 41 banques terminée le 3 décembre 2026.
 
 Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien français et aux exercices correspondants d’Alphabétisation. Pour chaque phrase, la relecture garde le mot travaillé, le niveau et le nombre grammatical. Elle privilégie une situation plausible, une action claire et un vocabulaire courant. La relecture tient compte de la prononciation quand une même graphie peut se lire de plusieurs façons.
 
@@ -48,7 +48,8 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 | [x-gz](../../src/francais/soutien/phrases/x-gz.json) | 210 | 210 | 210 | 630 |
 | [x-ks](../../src/francais/soutien/phrases/x-ks.json) | 350 | 350 | 350 | 1 050 |
 | [y](../../src/francais/soutien/phrases/y.json) | 690 | 690 | 690 | 2 070 |
-| **Total des banques partagées** | **8 062** | **8 122** | **7 973** | **24 157** |
+| [z](../../src/francais/soutien/phrases/z.json) | 340 | 340 | 340 | 1 020 |
+| **Total des banques partagées** | **8 402** | **8 462** | **8 313** | **25 177** |
 
 Les 15 récits du thème « Les phrases » ont aussi été relus. Les 80 phrases servent à la lecture et à la remise en ordre. Les identifiants, les titres et les niveaux des récits sont conservés. [Récits d’Alphabétisation](../../src/alphabetisation/data/stories.ts)
 
@@ -59,7 +60,7 @@ Soutien français et Alphabétisation s’ouvrent sur la série de la lettre A e
 ## Vérifications
 
 ```sh
-node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu f g-g g-j gn h i ill in j k l m n o oi on ou p ph q r s-s s-z t u v w x-gz x-ks y
+node scripts/check-soutien-phrases.mjs --summary
 node --test tests/soutien/shared-words.test.mjs
 node tests/soutien/series-browser.mjs
 ```
@@ -90,17 +91,14 @@ Dans la banque W, « cow-boy », « walkie-talkie » et « western » regroupent
 
 Dans la banque X prononcé /ks/, les 60 phrases d’« oxygène » sont réunies sous la même entrée. « Exposition » remplace « exercice » comme mot cible pour cette prononciation. Les mots de contexte comme « noix » restent entourés de mots qui font entendre /ks/.
 
-## Relecture à poursuivre
+Dans la banque Z, les phrases autour de mots comme « nez » et « maison » s’appuient aussi sur des mots comme « zone », « gazon » et « douze » pour faire entendre /z/. La transcription phonétique a servi de vérification complémentaire aux contrôles du générateur.
 
-- [ ] **Z** — 1 020 phrases à relire.
+## Vérifications à poursuivre
+
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **1 020 phrases dans la dernière banque partagée** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
-
 ## Mots et mise en évidence des sons
-
-À traiter après la relecture des banques de phrases.
 
 - [ ] Revoir la sélection des mots pour le son E. Retenir « e », « eu » et « œu » lorsqu’ils notent le son travaillé et se prononcent à l’intérieur du mot. Écarter « é » et le e final muet des correspondances de ce son.
 - [ ] Revoir les mots et les phrases de Soutien français et d’Alphabétisation. Vérifier que seuls les graphèmes qui transcrivent le son travaillé apparaissent en gras et en couleur.
