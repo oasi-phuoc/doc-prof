@@ -33199,5 +33199,286 @@
         "alt": "Livre ouvert avec deux reliefs de directions différentes."
       }
     ]
+  },
+  {
+    "id": "acm-origami-tete-de-lapin-aux-longues-oreilles",
+    "theme": "origami",
+    "level": "simple",
+    "title": "Tête de lapin aux longues oreilles",
+    "description": "Un pli sur le bord long du triangle aide à faire tenir les deux oreilles.",
+    "minutes": 15,
+    "materials": [
+      "Un carré",
+      "Crayon"
+    ],
+    "steps": [
+      "Plie le carré en triangle. Place le bord long en bas et la pointe du triangle en haut.",
+      "Remonte une bande étroite le long du bord inférieur. Marque le pli sur toute la longueur.",
+      "Remonte le coin gauche en oblique pour mettre sa pointe au-dessus de la tête.",
+      "Remonte le coin droit jusqu’à la même hauteur. Laisse un espace entre les deux oreilles.",
+      "Retourne le lapin. Entre les oreilles, rabats en arrière le petit coin qui dépasse.",
+      "Dessine les yeux et le museau au-dessous des oreilles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-tete-de-lapin-aux-longues-oreilles/etape-01.webp",
+        "alt": "Carré plié en triangle."
+      },
+      {
+        "src": "/lib/images/acm/origami-tete-de-lapin-aux-longues-oreilles/etape-02.webp",
+        "alt": "Bande du bord long pliée vers le haut."
+      },
+      {
+        "src": "/lib/images/acm/origami-tete-de-lapin-aux-longues-oreilles/etape-03.webp",
+        "alt": "Premier coin remonté vers l’axe."
+      },
+      {
+        "src": "/lib/images/acm/origami-tete-de-lapin-aux-longues-oreilles/etape-04.webp",
+        "alt": "Second coin remonté."
+      },
+      {
+        "src": "/lib/images/acm/origami-tete-de-lapin-aux-longues-oreilles/etape-05.webp",
+        "alt": "Modèle retourné et haut de la tête aplati."
+      },
+      {
+        "src": "/lib/images/acm/origami-tete-de-lapin-aux-longues-oreilles/etape-06.webp",
+        "alt": "Yeux dessinés sous les deux oreilles."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-baleine-de-profil-a-queue-relevee",
+    "theme": "origami",
+    "level": "simple",
+    "title": "Baleine de profil à queue relevée",
+    "description": "Suis la diagonale pour faire le corps de la baleine. Relève la pointe de la queue.",
+    "minutes": 15,
+    "materials": [
+      "Un carré",
+      "Crayon"
+    ],
+    "steps": [
+      "Pose le carré comme un losange. Plie-le en deux pour marquer la diagonale horizontale, puis ouvre-le.",
+      "Ramène le bord qui relie la pointe du haut à la pointe droite sur la diagonale. Marque le pli.",
+      "Ramène le bord inférieur droit sur la même diagonale. Les deux bords se touchent.",
+      "Rabats la large pointe de gauche vers la droite. Le bord gauche devient presque vertical.",
+      "Referme le modèle le long de la diagonale. Laisse la pointe longue à droite.",
+      "Replie la pointe droite vers le haut, puis dessine un œil près du bord gauche."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-baleine-de-profil-a-queue-relevee/etape-01.webp",
+        "alt": "Diagonale marquée."
+      },
+      {
+        "src": "/lib/images/acm/origami-baleine-de-profil-a-queue-relevee/etape-02.webp",
+        "alt": "Premier bord remonté vers la diagonale."
+      },
+      {
+        "src": "/lib/images/acm/origami-baleine-de-profil-a-queue-relevee/etape-03.webp",
+        "alt": "Second bord aligné."
+      },
+      {
+        "src": "/lib/images/acm/origami-baleine-de-profil-a-queue-relevee/etape-04.webp",
+        "alt": "Grande pointe de la tête rabattue."
+      },
+      {
+        "src": "/lib/images/acm/origami-baleine-de-profil-a-queue-relevee/etape-05.webp",
+        "alt": "Modèle fermé le long de l’axe."
+      },
+      {
+        "src": "/lib/images/acm/origami-baleine-de-profil-a-queue-relevee/etape-06.webp",
+        "alt": "Queue relevée et œil dessiné."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-fusee-plate-a-deux-ailerons",
+    "theme": "origami",
+    "level": "simple",
+    "title": "Fusée plate à deux ailerons",
+    "description": "Plie la pointe et dégage les deux ailerons en bas du corps.",
+    "minutes": 15,
+    "materials": [
+      "Un rectangle ou carré fin",
+      "Crayon"
+    ],
+    "steps": [
+      "Pose le rectangle verticalement. Plie-le en deux dans la longueur et ouvre-le pour repérer l’axe.",
+      "Rabats les deux bords longs jusqu’à l’axe. Fais-les se rejoindre au milieu.",
+      "Rabats le coin du haut à gauche en diagonale pour commencer la pointe.",
+      "Rabats le coin du haut à droite de la même façon. Garde le bout de la fusée au milieu.",
+      "Au bas du rabat gauche, replie le coin vers l’extérieur sur une courte diagonale.",
+      "Fais de même sur le rabat de droite pour obtenir un deuxième aileron.",
+      "Pose la fusée à plat. Vérifie la pointe et les deux ailerons avant de dessiner un hublot."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-fusee-plate-a-deux-ailerons/etape-01.webp",
+        "alt": "Axe vertical marqué."
+      },
+      {
+        "src": "/lib/images/acm/origami-fusee-plate-a-deux-ailerons/etape-02.webp",
+        "alt": "Bords longs rentrés symétriquement."
+      },
+      {
+        "src": "/lib/images/acm/origami-fusee-plate-a-deux-ailerons/etape-03.webp",
+        "alt": "Premier coin du haut rabattu vers l’axe."
+      },
+      {
+        "src": "/lib/images/acm/origami-fusee-plate-a-deux-ailerons/etape-04.webp",
+        "alt": "Second coin du haut rabattu."
+      },
+      {
+        "src": "/lib/images/acm/origami-fusee-plate-a-deux-ailerons/etape-05.webp",
+        "alt": "Aileron gauche écarté."
+      },
+      {
+        "src": "/lib/images/acm/origami-fusee-plate-a-deux-ailerons/etape-06.webp",
+        "alt": "Aileron droit écarté."
+      },
+      {
+        "src": "/lib/images/acm/origami-fusee-plate-a-deux-ailerons/etape-07.webp",
+        "alt": "Pointe et deux ailerons visibles de face."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-glace-en-cornet-bicolore",
+    "theme": "origami",
+    "level": "simple",
+    "title": "Glace en cornet bicolore",
+    "description": "Plie un carré bicolore pour distinguer la boule du cornet.",
+    "minutes": 12,
+    "materials": [
+      "Un carré de deux couleurs ou à verso blanc",
+      "Crayon"
+    ],
+    "steps": [
+      "Pose le carré en losange. Marque le pli vertical entre la pointe du haut et celle du bas. Rouvre le carré.",
+      "Rabats les deux bords du bas jusqu’à l’axe. Les deux plis se rejoignent à la pointe du cornet.",
+      "Retourne le modèle comme une page. Garde la longue pointe vers le bas.",
+      "Rabats la pointe du haut vers le bas sur une petite hauteur.",
+      "Soulève le bout du rabat que tu viens de plier. Marque un petit pli vers le haut pour garder une bande distincte.",
+      "Pose la glace à plat. Observe les deux couleurs et ajoute au besoin des traits dans le cornet."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-glace-en-cornet-bicolore/etape-01.webp",
+        "alt": "Carré en losange avec axe marqué."
+      },
+      {
+        "src": "/lib/images/acm/origami-glace-en-cornet-bicolore/etape-02.webp",
+        "alt": "Bords inférieurs ramenés vers le milieu."
+      },
+      {
+        "src": "/lib/images/acm/origami-glace-en-cornet-bicolore/etape-03.webp",
+        "alt": "Modèle retourné."
+      },
+      {
+        "src": "/lib/images/acm/origami-glace-en-cornet-bicolore/etape-04.webp",
+        "alt": "Coin supérieur abaissé pour délimiter la boule."
+      },
+      {
+        "src": "/lib/images/acm/origami-glace-en-cornet-bicolore/etape-05.webp",
+        "alt": "Petit pli plus haut pour garder la boule visible."
+      },
+      {
+        "src": "/lib/images/acm/origami-glace-en-cornet-bicolore/etape-06.webp",
+        "alt": "Glace à plat avec cornet et boule distincts."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-crayon-de-papier-a-pointe-contrastee",
+    "theme": "origami",
+    "level": "simple",
+    "title": "Crayon de papier à pointe contrastée",
+    "description": "Plie un rectangle bicolore pour faire apparaître la mine et une bande claire.",
+    "minutes": 12,
+    "materials": [
+      "Un rectangle coloré sur une face"
+    ],
+    "steps": [
+      "Pose ton rectangle verticalement, face colorée devant toi. Rabats une petite bande en haut.",
+      "Retourne le rectangle comme une page. Garde la bande au même bout.",
+      "Ramène le coin supérieur gauche vers l’axe du rectangle. Marque le pli oblique.",
+      "Ramène le coin supérieur droit vers le même axe. Les deux plis dessinent une pointe.",
+      "Replie les deux longs côtés derrière le modèle pour affiner le crayon.",
+      "Retourne le crayon. Vérifie que la bande et la pointe ressortent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-crayon-de-papier-a-pointe-contrastee/etape-01.webp",
+        "alt": "Petite bande du haut repliée."
+      },
+      {
+        "src": "/lib/images/acm/origami-crayon-de-papier-a-pointe-contrastee/etape-02.webp",
+        "alt": "Feuille retournée."
+      },
+      {
+        "src": "/lib/images/acm/origami-crayon-de-papier-a-pointe-contrastee/etape-03.webp",
+        "alt": "Premier coin du haut ramené à l’axe."
+      },
+      {
+        "src": "/lib/images/acm/origami-crayon-de-papier-a-pointe-contrastee/etape-04.webp",
+        "alt": "Second coin ramené."
+      },
+      {
+        "src": "/lib/images/acm/origami-crayon-de-papier-a-pointe-contrastee/etape-05.webp",
+        "alt": "Corps replié en longueur."
+      },
+      {
+        "src": "/lib/images/acm/origami-crayon-de-papier-a-pointe-contrastee/etape-06.webp",
+        "alt": "Crayon retourné avec bande contrastée et pointe visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-pingouin-de-face-a-ventre-clair",
+    "theme": "origami",
+    "level": "simple",
+    "title": "Pingouin de face à ventre clair",
+    "description": "Utilise les deux faces du carré pour séparer la tête, les ailes et le ventre.",
+    "minutes": 15,
+    "materials": [
+      "Un carré avec deux faces contrastées",
+      "Crayon",
+      "Crayon et crayon orange"
+    ],
+    "steps": [
+      "Pose le carré comme un losange, la face claire devant toi.",
+      "Remonte la pointe du bas pour faire apparaître un petit triangle sombre. Laisse le centre clair.",
+      "Rabats la pointe gauche vers le bas et le centre. Marque le pli pour former une aile.",
+      "Rabats l’autre pointe de la même façon. Laisse entre les deux ailes un espace clair.",
+      "Rabats la pointe du haut. Garde la tête au-dessus du ventre clair.",
+      "Dessine les yeux et un petit bec sur la tête."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-pingouin-de-face-a-ventre-clair/etape-01.webp",
+        "alt": "Carré clair placé en losange."
+      },
+      {
+        "src": "/lib/images/acm/origami-pingouin-de-face-a-ventre-clair/etape-02.webp",
+        "alt": "Pointe du bas remontée pour dégager le ventre."
+      },
+      {
+        "src": "/lib/images/acm/origami-pingouin-de-face-a-ventre-clair/etape-03.webp",
+        "alt": "Premier côté rabattu."
+      },
+      {
+        "src": "/lib/images/acm/origami-pingouin-de-face-a-ventre-clair/etape-04.webp",
+        "alt": "Second côté rabattu."
+      },
+      {
+        "src": "/lib/images/acm/origami-pingouin-de-face-a-ventre-clair/etape-05.webp",
+        "alt": "Pointe du haut abaissée pour la tête."
+      },
+      {
+        "src": "/lib/images/acm/origami-pingouin-de-face-a-ventre-clair/etape-06.webp",
+        "alt": "Yeux et bec ajoutés."
+      }
+    ]
   }
 ]

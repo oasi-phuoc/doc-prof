@@ -4,7 +4,7 @@ Lire des plis, suivre les changements de face et identifier les couches qui rest
 
 **20 fiches simples et 20 avancées** · 372 demandes de génération, dont 96 avec visuel de référence.
 
-**Suivi** · 10 fiches illustrées et intégrées, 30 fiches spécifiées.
+**Suivi** · 16 fiches illustrées et intégrées. 24 fiches spécifiées.
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
@@ -198,9 +198,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Tête de lapin aux longues oreilles
 
-**15 min** · Fiche spécifiée
+**15 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Un carré, crayon
+
+[Voir la première étape](../../../public/lib/images/acm/origami-tete-de-lapin-aux-longues-oreilles/etape-01.webp).
 
 **Demandes de génération**
 
@@ -213,9 +215,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Baleine de profil à queue relevée
 
-**15 min** · Fiche spécifiée
+**15 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Un carré, crayon
+
+[Voir la première étape](../../../public/lib/images/acm/origami-baleine-de-profil-a-queue-relevee/etape-01.webp).
 
 **Demandes de génération**
 
@@ -285,9 +289,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Fusée plate à deux ailerons
 
-**15 min** · Fiche spécifiée
+**15 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Un rectangle ou carré fin
+**Matériel** · Un rectangle ou carré fin, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/origami-fusee-plate-a-deux-ailerons/etape-01.webp).
 
 **Demandes de génération**
 
@@ -301,9 +307,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Glace en cornet bicolore
 
-**12 min** · Fiche spécifiée
+**12 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Un carré de deux couleurs ou à verso blanc
+**Matériel** · Un carré de deux couleurs ou à verso blanc, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/origami-glace-en-cornet-bicolore/etape-01.webp).
 
 **Demandes de génération**
 
@@ -316,9 +324,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Crayon de papier à pointe contrastée
 
-**12 min** · Fiche spécifiée
+**12 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Un rectangle coloré sur une face
+
+[Voir la première étape](../../../public/lib/images/acm/origami-crayon-de-papier-a-pointe-contrastee/etape-01.webp).
 
 **Demandes de génération**
 
@@ -331,9 +341,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Pingouin de face à ventre clair
 
-**15 min** · Fiche spécifiée
+**15 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Un carré avec deux faces contrastées, crayon
+**Matériel** · Un carré avec deux faces contrastées, crayon, Crayon et crayon orange
+
+[Voir la première étape](../../../public/lib/images/acm/origami-pingouin-de-face-a-ventre-clair/etape-01.webp).
 
 **Demandes de génération**
 
