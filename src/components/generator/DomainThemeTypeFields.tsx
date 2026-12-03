@@ -35,7 +35,7 @@ import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/dom
 import { logistiqueEligibleCount } from '@/logistique/generate'
 import { LogistiqueEvaluationFields } from './LogistiqueEvaluationFields'
 import { exerciseTypeById } from '@/math/catalog'
-import { SANTE_BODY_LISTEN_TYPE, santeActivityByType, santeActivityLevel, santeLevelsForTopic, santePracticeForType } from '@/sante/catalog'
+import { SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_TOPIC, santeActivityByType, santeActivityLevel, santeLevelsForTopic, santePracticeForType } from '@/sante/catalog'
 import { anatomyLabel, anatomyVocabulary } from '@/sante/anatomie'
 import { BODY_GAME_TYPE } from '@/sante/jeu-corps'
 import { AcmActivityPicker } from '@/acm/AcmActivityPicker'
@@ -183,8 +183,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items
       .filter(item => item.grammar?.readingPart?.kind === 'question').length
     : undefined
-  const santeLevels = activePage.domain === 'santé' ? santeLevelsForTopic(activeBlock.topic) : []
-  const santeMenuLevel = santeLevels.length === 1 ? santeLevels[0] : santeActivityLevel(activeBlock.exerciseType) ?? santeLevels[0]
+  const santeLevels = activePage.domain === 'santé' && activeBlock.topic !== SANTE_PAIN_TOPIC
+    ? santeLevelsForTopic(activeBlock.topic) : []
+  const santeMenuLevel = santeLevels.length > 1 ? santeActivityLevel(activeBlock.exerciseType) ?? santeLevels[0] : santeLevels[0]
   const santeBodyGame = activeBlock.exerciseType === BODY_GAME_TYPE
   const santeLevel = santeBodyGame ? activeBlock.santeBodyGameLevel ?? 'A1' : santeMenuLevel
   const visibleTypeChoices = santeMenuLevel
@@ -193,6 +194,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const santePractice = santePracticeForType(activeBlock.exerciseType)
   const definitionFormat = activeBlock.santeDefinitionFormat ?? 'definition-qcm'
   const diagramFormat = activeBlock.santeDiagramFormat ?? 'texte'
+  const painFormat = activeBlock.santePainFormat ?? 'texte'
   const santeBodyListen = activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE
   const listeningTrack = activeBlock.santeListeningTrack ?? 'echauffement'
   const listeningTopic = santeBodyListen && listeningTrack === 'phrases' ? 'corps'
@@ -386,9 +388,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   onChange={changeTopic}
                 >
                   {available.map((topic) => {
-                    const levels = santeLevel ? santeLevelsForTopic(topic.id) : []
-                    const level = topic.id === activeBlock.topic ? santeLevel : levels.length === 1 ? levels[0] : undefined
-                    return <option value={topic.id} key={topic.id}>{level ? `${topic.label} (${level})` : topic.label}</option>
+                    const levels = activePage.domain !== 'santé' ? ''
+                      : topic.id === SANTE_PAIN_TOPIC ? 'A1' : santeLevelsForTopic(topic.id).join('/')
+                    return <option value={topic.id} key={topic.id}>{levels ? `${levels} - ${topic.label}` : topic.label}</option>
                   })}
                 </SelectBox>
               )}
@@ -656,6 +658,18 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                         onClick={() => {
                           if (diagramFormat !== format) updatePage({ santeDiagramFormat: format, libreItems: undefined })
                         }}>{label}</button>)}
+                  </div>
+                </div>
+              )}
+              {activeBlock.exerciseType === SANTE_PAIN_FORM_TYPE && (
+                <div className="mode-toggle-block">
+                  <b>Format des réponses</b>
+                  <div className="mode-toggle is-2" role="group" aria-label="Format des réponses">
+                    {([['texte', 'Texte'], ['qcm', 'QCM']] as const).map(([format, label]) => (
+                      <button key={format} type="button" aria-pressed={painFormat === format}
+                        className={painFormat === format ? 'active' : undefined}
+                        onClick={() => updatePage({ santePainFormat: format })}>{label}</button>
+                    ))}
                   </div>
                 </div>
               )}

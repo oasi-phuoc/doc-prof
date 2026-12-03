@@ -72,7 +72,7 @@ test('le domaine s’ouvre sur le premier thème et les douze cartes du corps ti
   }
   const config = defaultPage('santé')
   assert.equal(config.topic, 'sante-corps')
-  assert.equal(catalog.SANTE_TOPICS[2].label, 'Organes et tissus')
+  assert.equal(catalog.SANTE_TOPICS[3].label, 'Organes et tissus')
   for (const exerciseType of [config.exerciseType, 'sante-corps-vocabulaire-a2', 'sante-corps-theorie-a2']) {
     for (const a5 of [false, true]) {
       const pages = buildWorksheets([{ ...config, exerciseType }], 42, 1, { a5 })
@@ -101,7 +101,7 @@ test('Sciences et santé propose des activités exploitables à chaque niveau', 
   const { SANTE_TOPICS, SANTE_EXERCISE_TYPES, santeLevelsForTopic, santeActivityByType } = catalog
   assert.equal(SANTE_TOPICS.length, 12)
   assert.deepEqual(SANTE_TOPICS.slice(0, 4).map(({ id }) => id),
-    ['sante-corps', 'sante-visage', 'sante-organes', 'sante-douleurs'])
+    ['sante-corps', 'sante-visage', 'sante-douleurs', 'sante-organes'])
   assert.equal(new Set(SANTE_EXERCISE_TYPES.map(({ id }) => id)).size, SANTE_EXERCISE_TYPES.length)
   for (const { id: topic } of SANTE_TOPICS) {
     const types = SANTE_EXERCISE_TYPES.filter((type) => type.topic === topic)
@@ -144,6 +144,50 @@ test('Sciences et santé propose des activités exploitables à chaque niveau', 
       await access(join('public', decodeURI(path)))
     }
   }
+})
+
+test('Blessures et douleurs ouvre la théorie illustrée avant les exercices', async () => {
+  const topic = 'sante-douleurs'
+  const types = catalog.SANTE_EXERCISE_TYPES.filter((type) => type.topic === topic)
+  assert.equal(types[0].id, 'sante-douleurs-theorie-a1')
+  for (const level of ['A1', 'A2']) {
+    const type = types.find(({ id }) => catalog.santeActivityLevel(id) === level)
+    assert.equal(type?.id, `sante-douleurs-theorie-${level.toLowerCase()}`)
+    const page = { ...defaultPage('santé'), ...applyType(type) }
+    for (const a5 of [false, true]) {
+      const sheets = buildWorksheets([page], 42, 1, { a5 })
+      assert.equal(sheets.length, 2)
+      assert.deepEqual(sheets.map(({ isContinuation }) => isContinuation), [false, true])
+      for (const sheet of sheets) {
+        const [item] = sheet.items
+        assert.equal(sheet.items.length, 1)
+        assert.equal(sheet.title, item.mathTheory.title)
+        assert.ok(item.mathTheory.steps.length && item.mathTheory.words.length && item.mathTheory.example)
+        await access(join('public', item.mathTheory.illustration))
+      }
+    }
+  }
+})
+
+test('Blessures et douleurs conserve les mêmes questions en texte et en QCM', () => {
+  const { SANTE_PAIN_FORM_TYPE, SANTE_PAIN_TOPIC, SANTE_EXERCISE_TYPES, normalizeLegacySanteBlock } = catalog
+  const config = {
+    ...defaultPage('santé'), topic: SANTE_PAIN_TOPIC, exerciseType: SANTE_PAIN_FORM_TYPE, count: 12, questionGapPx: 25,
+  }
+  const selected = SANTE_EXERCISE_TYPES.filter(({ id }) => id.includes('douleurs-mal-preposition'))
+  assert.deepEqual(selected.map(({ id }) => id), [SANTE_PAIN_FORM_TYPE])
+  const text = buildPage(config, 42).items
+  const qcm = buildWorksheets([{ ...config, santePainFormat: 'qcm', libreItems: text }], 42)
+    .flatMap(({ items }) => items)
+  assert.equal(text.length, 12)
+  assert.deepEqual(qcm.map(({ santePractice, answer }) => [santePractice.parts, answer]),
+    text.map(({ santePractice, answer }) => [santePractice.parts, answer]))
+  assert(qcm.every(({ santePractice }) => santePractice.answerFormat === 'qcm' &&
+    santePractice.parts[0].choices.length === 4))
+  assert(text.every(({ santePractice }) => santePractice.answerFormat === 'texte'))
+  const legacy = normalizeLegacySanteBlock({ ...config, exerciseType: 'sante-douleurs-mal-preposition-qcm-a2' })
+  assert.equal(legacy.exerciseType, SANTE_PAIN_FORM_TYPE)
+  assert.equal(legacy.santePainFormat, 'qcm')
 })
 
 test('l’anatomie garde les médias, les valeurs par défaut et les corrigés dans les trois sous-thèmes', async () => {
@@ -345,17 +389,22 @@ test('la compréhension orale garde les pistes choisies et trois formes par ques
   }
 })
 
-test('Santé keeps the complete B1 reading and a second activity in multi-page output', () => {
+test('Santé garde les questions B1 à la suite entre les feuilles et activités', () => {
   const config = {
     ...defaultPage('santé'),
     topic: 'sante-stress',
     exerciseType: 'sante-stress-ce-b1',
     extraBlocks: [{ topic: 'sante-stress', exerciseType: 'sante-stress-po-b1', count: 1, columns: 1 }],
   }
-  const pages = buildWorksheets([config], 42)
-  assert.deepEqual(pages.map((sheet) => sheet.isContinuation), [false, true, true])
-  assert.deepEqual(pages.map((sheet) => sheet.blocks[0].sourceBlockIndex), [0, 0, 1])
-  assert.equal(pages[0].items.filter((item) => item.tcf?.kind === 'support').length, 1)
-  assert.equal(pages.slice(0, 2).flatMap((sheet) => sheet.items.filter((item) => item.tcf?.kind === 'qcm')).length, 4)
-  assert.equal(pages[2].items[0].tcf?.kind, 'dialogue')
+  for (const a5 of [false, true]) {
+    const pages = buildWorksheets([config], 42, 1, { a5 })
+    const reading = pages.slice(0, -1)
+    assert(reading.every((sheet) => sheet.blocks[0].sourceBlockIndex === 0))
+    assert(pages.every((sheet, index) => sheet.isContinuation === (index > 0)))
+    const items = reading.flatMap((sheet) => sheet.items)
+    assert.equal(items.filter((item) => item.tcf?.kind === 'support').length, 1)
+    assert.deepEqual(items.flatMap(({ tcf }) => tcf?.kind === 'qcm' ? [tcf.numero] : []), [1, 2, 3, 4])
+    assert.equal(pages.at(-1).blocks[0].sourceBlockIndex, 1)
+    assert.equal(pages.at(-1).items[0].tcf?.kind, 'dialogue')
+  }
 })

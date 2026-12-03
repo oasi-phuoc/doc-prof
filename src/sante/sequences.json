@@ -659,35 +659,6 @@
   {
     "topic": "douleurs",
     "level": "A2",
-    "theory": {
-      "title": "Je raconte une chute",
-      "intro": "Je dis ce qui s’est passé. Je précise où et depuis quand.",
-      "examples": ["J’ai glissé dans le gymnase.", "J’ai mal au poignet droit depuis ce matin."],
-      "words": [
-        ["la chute", "J’ai fait une chute."],
-        ["le poignet", "J’ai mal au poignet droit."],
-        ["depuis", "J’ai mal depuis dix minutes."],
-        ["vers", "Je suis tombée vers neuf heures."]
-      ],
-      "recap": ["Je dis d’abord où j’ai glissé.", "Je précise le côté et le début de la douleur."],
-      "practice": {
-        "prompt": "La douleur a commencé ce matin. Complète « J’ai mal ___ ce matin. »",
-        "answer": "depuis",
-        "explanation": "Depuis indique quand la douleur a commencé."
-      },
-      "images": [
-        {
-          "src": "/lib/images/vocabulaire/corps/poignet.webp",
-          "caption": "Le poignet",
-          "alt": "Un repère montre le poignet, entre la main et le bras."
-        },
-        {
-          "src": "/lib/images/vocabulaire/corps/genou.webp",
-          "caption": "Le genou",
-          "alt": "Un repère montre le genou."
-        }
-      ]
-    },
     "ce": {
       "title": "Une note après le cours de sport",
       "text": "Fiche de suivi du centre sportif. Ce matin, vers neuf heures et demie, Hana a glissé près de la porte du gymnase. Elle est tombée sur la main droite. Elle a d’abord parlé d’une douleur à la main. Dix minutes plus tard, elle a montré son poignet droit. Elle a quitté le cours et a prévenu l’accueil. Le responsable lui demande d’écrire un court message pour expliquer la chute.",

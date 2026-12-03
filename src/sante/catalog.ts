@@ -9,11 +9,13 @@ import { bodySpeakingBank } from './oral-corps'
 
 export const SANTE_DOMAIN = 'santé' as const
 export const SANTE_BODY_LISTEN_TYPE = 'sante-corps-co-a1'
+export const SANTE_PAIN_TOPIC = 'sante-douleurs'
+export const SANTE_PAIN_FORM_TYPE = 'sante-douleurs-mal-preposition-a1'
 export const SANTE_TOPICS: Topic[] = [
   { id: 'sante-corps', label: 'Parties du corps', domain: SANTE_DOMAIN },
   { id: 'sante-visage', label: 'Parties du visage', domain: SANTE_DOMAIN },
+  { id: SANTE_PAIN_TOPIC, label: 'Blessures et douleurs', domain: SANTE_DOMAIN },
   { id: 'sante-organes', label: 'Organes et tissus', domain: SANTE_DOMAIN },
-  { id: 'sante-douleurs', label: 'Blessures et douleurs', domain: SANTE_DOMAIN },
   { id: 'sante-maladies', label: 'Maladies, virus et symptômes', domain: SANTE_DOMAIN },
   { id: 'sante-specialistes', label: 'Spécialistes de la santé', domain: SANTE_DOMAIN },
   { id: 'sante-soins', label: 'Chez le médecin et à la pharmacie', domain: SANTE_DOMAIN },
@@ -25,12 +27,13 @@ export const SANTE_TOPICS: Topic[] = [
 ]
 
 const activities: SanteActivity[] = [
+  { id: 'douleurs-theorie-a1', topic: 'douleurs', label: 'Théorie — Dire où j’ai mal', level: 'A1' },
+  { id: 'douleurs-theorie-a2', topic: 'douleurs', label: 'Théorie — Je raconte une chute', level: 'A2' },
   ...santePracticeActivities,
   { id: 'corps-ce-a1', topic: 'corps', label: 'Compréhension écrite', level: 'A1', exercise: bodyGameBank.A1[0],
     instruction: 'Lisez le texte. Répondez aux questions.' },
   { id: 'corps-pe-a1', topic: 'corps', label: 'Production écrite', level: 'A1', exercise: bodyWritingBank.A1[0] },
   { id: 'corps-po-illustree-a1', topic: 'corps', label: 'PO — Raconter en quatre images', level: 'A1', exercise: bodySpeakingBank[0] },
-  { id: 'douleurs-theorie-a1', topic: 'douleurs', label: 'Théorie — Dire où j’ai mal', level: 'A1' },
   {
     id: 'douleurs-co-ventre-a1', topic: 'douleurs', label: 'CO — Le mal de ventre', level: 'A1',
     sourceId: 'tcf-delf-actif-a1-030-02', instruction: 'Écoutez la conversation. Répondez aux questions.',
@@ -103,7 +106,7 @@ export function isSanteExerciseType(typeId: string): boolean {
 
 const menuActivities = SANTE_TOPICS.flatMap(({ id: topic }) => {
   const entries = [...santeActivityByType].filter(([id, activity]) => `sante-${activity.topic}` === topic &&
-    id !== 'sante-corps-po-a1')
+    id !== 'sante-corps-po-a1' && !(topic === SANTE_PAIN_TOPIC && activity.practice && activity.level === 'A2'))
   const isListening = ([id, activity]: [string, SanteActivity]) =>
     id.includes('-co-') || activity.label.startsWith('CO —')
   const firstReading = entries.findIndex(([id, activity]) => id.includes('-ce-') || activity.label.startsWith('CE —'))
@@ -119,7 +122,8 @@ const menuActivities = SANTE_TOPICS.flatMap(({ id: topic }) => {
 export const SANTE_EXERCISE_TYPES: ExerciseType[] = menuActivities.map(([id, activity]) => ({
   id,
   topic: `sante-${activity.topic}`,
-  label: activity.practice?.kind === 'phrases' || id === SANTE_BODY_LISTEN_TYPE ||
+  label: activity.practice?.kind === 'phrases' || activity.practice?.kind === 'mal-image' ||
+    activity.practice?.kind === 'mal-nombre' || id === SANTE_BODY_LISTEN_TYPE ||
     id === 'sante-corps-ce-a1' || id === 'sante-corps-pe-a1'
     ? activity.label : `${['bien-etre', 'stress'].includes(activity.topic)
       ? activity.label.replace(/^(PO|CO) — /, '') : activity.label} (${activity.level})`,
@@ -130,6 +134,18 @@ export const SANTE_EXERCISE_TYPES: ExerciseType[] = menuActivities.map(([id, act
 }))
 
 export function normalizeLegacySanteBlock<T extends ExerciseBlock>(block: T): T {
+  const painForm = /^sante-douleurs-mal-preposition-(qcm-)?a[12]$/.exec(block.exerciseType)
+  if (painForm) {
+    return {
+      ...block, exerciseType: SANTE_PAIN_FORM_TYPE,
+      santePainFormat: block.santePainFormat ?? (painForm[1] ? 'qcm' : undefined),
+      libreInstruction: block.libreInstruction === 'Cochez « à la », « au », « à l’ » ou « aux » dans la phrase.'
+        ? undefined : block.libreInstruction,
+    }
+  }
+  if (/^sante-douleurs-mal-.+-a2$/.test(block.exerciseType) && santeActivityByType.get(block.exerciseType)?.practice) {
+    return { ...block, exerciseType: block.exerciseType.replace(/-a2$/, '-a1') }
+  }
   if (/^sante-corps-ecouter-a[12]$/.test(block.exerciseType)) {
     return { ...block, exerciseType: SANTE_BODY_LISTEN_TYPE, santeListeningTrack: 'phrases' }
   }

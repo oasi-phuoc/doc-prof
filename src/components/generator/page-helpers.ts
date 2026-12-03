@@ -273,6 +273,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     ...clearLibreContentFreeze(),
     santeDefinitionFormat: undefined,
     santeDiagramFormat: undefined,
+    santePainFormat: prev?.exerciseType === type.id ? prev.santePainFormat : undefined,
     santeBodyGameLevel: type.id === BODY_GAME_TYPE ? 'A1' : undefined,
     santeBodyTextId: undefined,
     santeBodyGameFormat: undefined,

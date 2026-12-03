@@ -12,10 +12,7 @@ function withSantePageBreaks(block: WorksheetBlock, a5: boolean, fontScale: numb
   if (support?.kind === 'support' && support.exercise.competence === 'CE') {
     const image = support.ceFormat === 'image' && ceArtFor(support.exercise)
     const breaks = block.items.map((_, index) => block.tcfPageBreakAfter?.[index] ?? false)
-    const questionsOnFirstPage = support.exercise.niveau === 'A2-B1' ? 1 : 2
-    const cutAfter = supportIndex + questionsOnFirstPage
     if (image && block.tcfPageBreakAfter?.[supportIndex] !== false) breaks[supportIndex] = true
-    if (!image && !block.tcfPageBreakAfter && cutAfter < block.items.length - 1) breaks[cutAfter] = true
     const gap = block.questionGapPx ?? 12
     const budget = a5 ? 425 : 740
     const scale = Math.max(1, fontScale)
@@ -36,11 +33,6 @@ function withSantePageBreaks(block: WorksheetBlock, a5: boolean, fontScale: numb
     }
     return { ...block, tcfPageBreakAfter: breaks }
   }
-  if (support?.kind === 'support' && support.exercise.competence === 'CO') {
-    const frame = block.items.find((item) => item.tcf?.kind === 'audio_cadre')?.tcf
-    const nextIndex = frame?.kind === 'audio_cadre' ? frame.questions[4]?.formModeIndex : undefined
-    if (nextIndex != null && !block.tcfQuestionPageBreakBefore) return { ...block, tcfQuestionPageBreakBefore: [nextIndex] }
-  }
   return block
 }
 
@@ -58,29 +50,45 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, f
     const base = { ...source, sourceBlockIndex, title: vocabulary && activity ? activity.label : source.title,
       ...(drawing ? { columns: 2 } : {}),
     }
+    if (base.items.length && base.items.every(item => item.mathTheory)) {
+      return base.items.map((item, index) => ({
+        ...worksheet,
+        title: item.mathTheory!.title,
+        items: [item],
+        blocks: [{ ...base, ...headingForSlice(base, index, base.items), columns: 1, itemOffset: index, items: [item] }],
+      }))
+    }
     const title = topic && level ? `${topic.label} (${level})` : worksheet.title
     let block = withSantePageBreaks(base, a5, fontScale)
-    const audioQuestions = block.items.flatMap(({ tcf }) => tcf?.kind === 'audio_cadre' && tcf.santeListening ? tcf.questions : [])
-    if (audioQuestions.length) {
+    const audioFrames = block.items.flatMap(({ tcf }) => tcf?.kind === 'audio_cadre' ? [tcf] : [])
+    if (audioFrames.length) {
       const cuts = new Set(block.tcfQuestionPageBreakBefore)
       const budget = a5 ? 370 : 630
       const gap = block.questionGapPx ?? 25
+      const scale = Math.max(1, fontScale)
       let used = 0
-      for (const question of audioQuestions) {
-        const size = question.kind === 'qcm' && question.mode === 'image' ? (a5 ? 113 : 135) : (a5 ? 83 : 95)
-        const required = size * Math.max(1, fontScale) + gap
-        if (question.formModeIndex != null && (cuts.has(question.formModeIndex) || used && used + required > budget)) {
-          cuts.add(question.formModeIndex)
-          used = 0
+      for (const frame of audioFrames) {
+        const headingHeight = frame.santeListening ? 0 : 56 * scale
+        for (const [index, question] of frame.questions.entries()) {
+          const size = question.kind === 'qcm' && question.mode === 'image' ? (a5 ? 113 : 135) : (a5 ? 83 : 95)
+          const height = size * scale + gap
+          const heading = index === 0 ? headingHeight : 0
+          const questionIndex = question.formModeIndex
+          if (questionIndex != null && questionIndex > 1 &&
+              (cuts.has(questionIndex) || used > 0 && used + height + heading > budget)) {
+            cuts.add(questionIndex)
+            used = headingHeight + height
+          } else {
+            used += heading + height
+          }
         }
-        used += required
       }
       block = { ...block, tcfQuestionPageBreakBefore: [...cuts] }
     }
     const page = { ...worksheet, blocks: [block], items: block.items, title }
     const posterPages = paginateCePosters(page)
     if (posterPages) return posterPages
-    if (audioQuestions.length) return splitTcfAudioQuestionPages(page, true) ?? [page]
+    if (audioFrames.length) return splitTcfAudioQuestionPages(page, true) ?? [page]
     const first = block.items[0]
     const table = first?.santePractice
     if (first && table?.kind === 'gender') {

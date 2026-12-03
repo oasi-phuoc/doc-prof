@@ -349,6 +349,7 @@ export function GeneratorPage({
       const liveBlocks = pageBlocks(live)
       if (liveBlocks.some((block) => block.exerciseType === 'tcm-csc-ex18')) return live
       const oldBlocks = pageBlocks(page)
+      if (live.domain === 'santé' && liveBlocks.some((block, index) => block.exerciseType !== oldBlocks[index]?.exerciseType)) return live
       const liveEditor = ({ exerciseType, grammarPresentation }: typeof activeBlock) =>
         Boolean(liveEditorProfile(live.domain, exerciseType, sheetFormat, grammarPresentation))
       if (liveBlocks.some(liveEditor) || oldBlocks.some(liveEditor)) {
@@ -358,10 +359,10 @@ export function GeneratorPage({
         const previous = oldBlocks[index]
         if (liveEditor(block) || previous && liveEditor(previous)) return replacePageBlock(applied, index, block)
         if (previous?.exerciseType !== block.exerciseType) return applied
-        const { inlineBlankPx, questionGapPx, columnGapPx } = block
+        const { inlineBlankPx, questionGapPx, columnGapPx, santePainFormat } = block
         if (previous.inlineBlankPx === inlineBlankPx && previous.questionGapPx === questionGapPx &&
-            previous.columnGapPx === columnGapPx) return applied
-        return replacePageBlock(applied, index, { ...previous, inlineBlankPx, questionGapPx, columnGapPx })
+            previous.columnGapPx === columnGapPx && previous.santePainFormat === santePainFormat) return applied
+        return replacePageBlock(applied, index, { ...previous, inlineBlankPx, questionGapPx, columnGapPx, santePainFormat })
       }, page)
       return live.domain === 'tcm-csc' && live.exerciseGapPx !== page.exerciseGapPx
         ? { ...presentation, exerciseGapPx: live.exerciseGapPx }

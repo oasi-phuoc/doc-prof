@@ -68,6 +68,7 @@
 .sante-choices-images { align-items: flex-end; gap: 4px 10px; }
 .sante-choices-images img { width: 66px; height: 49px; object-fit: contain; }
 .sante-choices.is-stacked { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 5px; }
+.sante-gaps .sante-choices.is-stacked { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sante-choice.is-stacked { display: flex; flex-direction: column; text-align: center; overflow-wrap: anywhere; height: 100%; }
 .sante-choice.is-stacked .oral-qcm-box { margin: auto 0 0; }
 .sante-line-response { display: flex; align-items: baseline; gap: .45em; }

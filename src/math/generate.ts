@@ -57,6 +57,7 @@ import { paginateAcmWorksheet } from '@/acm/pagination'
 import { tryGenerateLogiqueBlock } from '@/logique/generate'
 import { tryGenerateSanteBlock } from '@/sante/generate'
 import { paginateSanteWorksheet } from '@/sante/pagination'
+import { normalizeLegacySanteBlock, SANTE_PAIN_FORM_TYPE } from '@/sante/catalog'
 import { tryGenerateSocieteBlock } from '@/societe/generate'
 import { isSocieteTheoryType } from '@/societe/types'
 import { schoolPageBreaks, tryGenerateVieScolaireBlock } from '@/vie-scolaire/generate'
@@ -476,7 +477,7 @@ export function buildPage(
 ): WorksheetPage {
   // CE « Lire des instructions » : 1 document = 1 exercice (pas 2 docs dans le même).
   const page = expandTcfInstructionDocuments(config, seed)
-  const blocksIn = pageBlocks(page)
+  const blocksIn = page.domain === 'santé' ? pageBlocks(page).map(normalizeLegacySanteBlock) : pageBlocks(page)
   let exerciseCursor = startExercise
   const built: WorksheetBlock[] = blocksIn.map((block, index) => {
     const source = soutienSources.get(soutienSourceKey(page, block.exerciseType))
@@ -535,6 +536,9 @@ export function buildPage(
       const sanitized = item.logistiqueWording
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
+      if (block.exerciseType === SANTE_PAIN_FORM_TYPE && sanitized.santePractice?.kind === 'gaps') {
+        return { ...sanitized, santePractice: { ...sanitized.santePractice, answerFormat: block.santePainFormat ?? 'texte' } }
+      }
       if (sanitized.tcf?.kind === 'informations' && sanitized.tcf.descriptions) {
         const original = result.items[0]?.tcf
         if (original?.kind === 'informations') return { ...sanitized, tcf: { ...original, descriptions: sanitized.tcf.descriptions } }
@@ -729,6 +733,11 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       exerciseNo = Math.max(...scoredBlocks.map((block) => block.exerciseIndex)) + 1
     }
 
+    if (page.domain === 'santé') {
+      out.push(...paginateSanteWorksheet(worksheet, logisticsLayout).map((sheet) => ({ ...sheet, configIndex: index })))
+      return
+    }
+
     const soutienOrders = new Set<WorksheetBlock>()
     if (page.domain === 'soutien-fr') {
       pageBlocks(page).forEach((block, index) => {
@@ -911,11 +920,6 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
     if (page.domain === 'acm') {
       const singleRow = page.worksheetPaper === 'a5' || (logisticsLayout?.fontScale ?? 1) > 1.25
       out.push(...paginateAcmWorksheet(worksheet, singleRow).map((sheet) => ({ ...sheet, configIndex: index })))
-      return
-    }
-
-    if (page.domain === 'santé') {
-      out.push(...paginateSanteWorksheet(worksheet, logisticsLayout).map((sheet) => ({ ...sheet, configIndex: index })))
       return
     }
 

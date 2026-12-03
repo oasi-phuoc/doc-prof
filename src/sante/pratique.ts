@@ -8,6 +8,7 @@ import { anatomyArticlePhrases } from './anatomie-articles'
 import { actionPronouns, anatomyActions, conjugateAnatomyAction } from './anatomie-actions'
 import { drawAnatomyReading } from './anatomie-lectures'
 import { painComprehension, painContractions, painNumber, painPronouns, painScenes, painSituations, painVerb } from './anatomie-textes'
+import { SANTE_PAIN_ARTICLES } from './pratique-catalogue'
 import type { SanteChoice, SanteMatchEdit, SantePracticeActivity, SantePracticeItem } from './pratique-types'
 
 const allTerms = new Map([...Object.values(anatomyVocabulary).flat(), ...extraPainTerms].map((term) => [term.id, term]))
@@ -194,15 +195,13 @@ function painAnswer(person: string, key: string): string {
 
 function painExercises(activity: SantePracticeActivity, count: number, rng: Rng): MathItem[] {
   switch (activity.kind) {
-    case 'mal-preposition':
-    case 'mal-preposition-qcm': {
-      const qcm = activity.kind === 'mal-preposition-qcm'
+    case 'mal-preposition': {
       return select(rng, painContractions, count).map(([start, key]) => {
         const { term, word, plural } = interpret(key)
         const blank = anatomyPainArticle(term, plural)
         return item({
           kind: 'gaps',
-          parts: [{ text: start + ' ', blank, ...(qcm ? { choices: plainChoices(['à la', 'au', 'à l’', 'aux'], blank, rng) } : {}) },
+          parts: [{ text: start + ' ', blank, choices: plainChoices(SANTE_PAIN_ARTICLES, blank, rng) },
             { text: (blank === 'à l’' ? '' : ' ') + word + '.' }],
         }, blank)
       })
@@ -267,8 +266,7 @@ export function santePracticeMaxCount({ kind, anatomy }: SantePracticeActivity):
     case 'pluriel': return new Set(terms.map(({ singular }) => singular)).size
     case 'ecouter': return terms.filter(({ audio }) => audio).length
     case 'verbes': return faceVerbs.length
-    case 'mal-preposition':
-    case 'mal-preposition-qcm': return painContractions.length
+    case 'mal-preposition': return painContractions.length
     case 'mal-personne': return painPronouns.length
     case 'mal-nombre': return painNumber.length
     case 'mal-image': return painImageTerms.length

@@ -1331,6 +1331,7 @@ export type ExerciseBlock = {
   santeMatchEdits?: Record<string, import('@/sante/pratique-types').SanteMatchEdit>
   santeDefinitionFormat?: import('@/sante/pratique-types').SanteDefinitionFormat
   santeDiagramFormat?: import('@/sante/pratique-types').SanteDiagramFormat
+  santePainFormat?: import('@/sante/pratique-types').SantePainFormat
   santeBodyGameLevel?: import('@/sante/jeu-corps').BodyGameLevel
   santeBodyTextId?: string
   santeBodyGameFormat?: import('@/sante/jeu-corps').BodyGameFormat

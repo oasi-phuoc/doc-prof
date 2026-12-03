@@ -22,6 +22,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     santeMatchEdits: page.santeMatchEdits,
     santeDefinitionFormat: page.santeDefinitionFormat,
     santeDiagramFormat: page.santeDiagramFormat,
+    santePainFormat: page.santePainFormat,
     santeBodyGameLevel: page.santeBodyGameLevel,
     santeBodyTextId: page.santeBodyTextId,
     santeBodyGameFormat: page.santeBodyGameFormat,
@@ -161,6 +162,7 @@ export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig
     } : {}),
     realMapId: block.realMapId, realMapColumns: block.realMapColumns, realMapRows: block.realMapRows,
     realMapNotation: block.realMapNotation, realMapQuestionCount: block.realMapQuestionCount,
+    santePainFormat: block.santePainFormat,
     mathTheoryStepNumbering: block.mathTheoryStepNumbering, extraBlocks:undefined }
 }
 

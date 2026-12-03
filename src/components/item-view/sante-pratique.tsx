@@ -1,6 +1,7 @@
 import { WorksheetImage } from '@/components/WorksheetImage'
 import type { PreviewMode } from '@/math/types'
 import type { SanteChoice, SanteGap, SantePracticeItem } from '@/sante/pratique-types'
+import { SANTE_PAIN_ARTICLES } from '@/sante/pratique-catalogue'
 import { AudioQr } from './AudioQr'
 import './sante-pratique.css'
 
@@ -26,9 +27,9 @@ function Answer({ text, show, inline = false }: { text: string; show: boolean; i
   return <span className={`answer-line-field${inline ? ' inline-answer-line' : ''}${show ? ' filled' : ''}`}>{show ? text : '\u00a0'}</span>
 }
 
-function Gaps({ parts, show }: { parts: readonly SanteGap[]; show: boolean }) {
+function Gaps({ parts, show, inlineChoices = true }: { parts: readonly SanteGap[]; show: boolean; inlineChoices?: boolean }) {
   return <>{parts.map(({ text, blank, choices }, index) =>
-    <span key={index}>{text}{choices ? <Choices show={show} choices={choices} /> : blank ? <Answer text={blank} show={show} inline /> : null}</span>)}</>
+    <span key={index}>{text}{choices && inlineChoices ? <Choices show={show} choices={choices} /> : blank ? <Answer text={blank} show={show} inline /> : null}</span>)}</>
 }
 
 function WordBank({ words, emphasized = false }: { words: readonly string[]; emphasized?: boolean }) {
@@ -149,12 +150,18 @@ export function SantePracticeView({ task, mode, number }: {
           </tr>)}</tbody>
         </table>
       </div>
-    case 'gaps':
+    case 'gaps': {
+      const blank = task.answerFormat === 'qcm' && task.parts.find(part => part.blank)
+      const choices = blank ? blank.choices ?? SANTE_PAIN_ARTICLES.map(value => ({ value, correct: value === blank.blank })) : undefined
       return <div className="sante-gaps">
         {task.wordBank && <WordBank words={task.wordBank} emphasized />}
         {task.image && <figure className="sante-reading-picture"><WorksheetImage {...task.image} /></figure>}
-        <p className={task.wordBank ? 'sante-reading-text' : undefined}><Gaps parts={task.parts} show={show} /></p>
+        <p className={task.wordBank ? 'sante-reading-text' : undefined}>
+          <Gaps parts={task.parts} show={show} inlineChoices={task.answerFormat == null} />
+        </p>
+        {choices && <Choices choices={choices} show={show} stacked />}
       </div>
+    }
     case 'line':
       return <div className={`sante-line${task.image ? ' sante-line-image' : ''}`}>
         {task.image && <WorksheetImage {...task.image} />}

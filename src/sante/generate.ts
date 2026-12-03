@@ -9,6 +9,7 @@ import { peEvaluation } from '@/tcf/pe-evaluation'
 import type { TcfCoComplet, TcfExercise } from '@/tcf/types'
 import { normalizeLegacySanteBlock, SANTE_BODY_LISTEN_TYPE, santeActivityByType } from './catalog'
 import { santeLinkedPrompts, santeSpecialistQuestions, santeTheory } from './content'
+import { douleursTheory } from './douleurs-theory'
 import { santeListeningExercise, generateSantePractice } from './pratique'
 import { santeDefinitionInstructions } from './pratique-catalogue'
 import { BODY_GAME_QUESTION_COUNT, BODY_GAME_TYPE, drawBodyGame } from './jeu-corps'
@@ -101,6 +102,19 @@ export function tryGenerateSanteBlock(
     return {
       instruction: selected.libreInstruction ?? instruction ?? '',
       items: generateSantePractice({ ...activity.practice, kind }, selected.count, rng, selected.santeMatchEdits),
+    }
+  }
+
+  const illustratedLessons = douleursTheory[activity.id]
+  if (illustratedLessons) {
+    return {
+      instruction: activity.label,
+      items: illustratedLessons.map((lesson) => ({
+        layout: 'theory',
+        mathTheory: { ...lesson, topic: selected.topic },
+        answer: '',
+        noPoints: true,
+      })),
     }
   }
 

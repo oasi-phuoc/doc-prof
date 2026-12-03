@@ -24,28 +24,6 @@ export const santeTheory: Record<string, GrammarTheoryBlock[]> = {
       p('Je montre le genou droit, puis le genou gauche.'),
     ],
   }),
-  'douleurs-theorie-a1': sheet({
-    title: 'Dire où j’ai mal',
-    intro: 'Je dis où j’ai mal.',
-    regarder: [
-      'J’ai mal au genou.',
-      'J’ai mal à la tête.',
-      'J’ai mal à l’épaule.',
-      'J’ai mal aux dents.',
-    ],
-    expliquer: [
-      table(['Le mot', 'Je dis'], [
-        ['le genou', 'J’ai mal au genou.'],
-        ['la tête', 'J’ai mal à la tête.'],
-        ['l’épaule', 'J’ai mal à l’épaule.'],
-        ['les dents', 'J’ai mal aux dents.'],
-      ]),
-    ],
-    retenir: [
-      p('Je dis « j’ai mal ». Puis je nomme la partie du corps.'),
-      p('À l’oral, je complète « j’ai mal » avec « le dos ».'),
-    ],
-  }),
   'specialistes-theorie-a1': sheet({
     title: 'Les professionnels de la santé',
     intro: 'Je reconnais les métiers. Je trouve le bon cabinet.',

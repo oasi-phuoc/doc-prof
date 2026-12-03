@@ -4,12 +4,13 @@ export type SantePracticeKind =
   | 'vocabulaire' | 'relier' | 'genre' | 'reperes' | 'reperes-qcm' | 'texte'
   | 'singulier' | 'pluriel' | 'articles' | 'definition' | 'definition-qcm' | 'definition-images' | 'definition-relier'
   | 'phrases' | 'dessiner' | 'verbes' | 'ecouter'
-  | 'mal-preposition' | 'mal-preposition-qcm' | 'mal-personne' | 'mal-nombre'
+  | 'mal-preposition' | 'mal-personne' | 'mal-nombre'
   | 'mal-image' | 'mal-comprendre' | 'mal-ecouter' | 'mal-situation' | 'mal-scene'
 
 export type SantePracticeActivity = { kind: SantePracticeKind; anatomy?: AnatomyTopic; defaultCount: number }
 export type SanteDefinitionFormat = 'definition' | 'definition-qcm' | 'definition-images' | 'definition-relier'
 export type SanteDiagramFormat = 'texte' | 'qcm'
+export type SantePainFormat = 'texte' | 'qcm'
 export type SanteListeningFormat = 'images' | 'texte'
 export type SanteListeningTrack = 'echauffement' | 'stand' | 'phrases'
 export type SanteImage = { src: string; alt: string }
@@ -24,7 +25,7 @@ export type SantePracticeItem =
   | { kind: 'gender'; entries: readonly { label: string; gender: 'm' | 'f' }[] }
   | { kind: 'diagram'; image: SanteImage; markers: readonly { x: number; y: number; label: string; choices?: readonly SanteChoice[] }[]; offset?: number }
   | { kind: 'reading-table'; rows: readonly { image: SanteImage; parts: readonly SanteGap[] }[]; wordBank: readonly string[]; offset?: number }
-  | { kind: 'gaps'; parts: readonly SanteGap[]; wordBank?: readonly string[]; image?: SanteImage }
+  | { kind: 'gaps'; parts: readonly SanteGap[]; wordBank?: readonly string[]; image?: SanteImage; answerFormat?: SantePainFormat }
   | { kind: 'number-table'; plural: boolean; rows: readonly { source: string; answer: string }[]; offset?: number }
   | { kind: 'listening-table'; rows: readonly SanteListeningRow[]; offset?: number }
   | { kind: 'image-phrase'; image: SanteImage; verb: string; parts: readonly SanteGap[] }

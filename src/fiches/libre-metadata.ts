@@ -121,6 +121,7 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
     if (block.santeDefinitionFormat !== undefined && !['definition', 'definition-qcm', 'definition-images', 'definition-relier']
       .some((format) => format === block.santeDefinitionFormat)) return false
     if (block.santeDiagramFormat !== undefined && block.santeDiagramFormat !== 'texte' && block.santeDiagramFormat !== 'qcm') return false
+    if (block.santePainFormat !== undefined && block.santePainFormat !== 'texte' && block.santePainFormat !== 'qcm') return false
     if (block.santeBodyGameLevel !== undefined && block.santeBodyGameLevel !== 'A1' && block.santeBodyGameLevel !== 'A2') return false
     if (block.santeBodyTextId !== undefined && !validId(block.santeBodyTextId)) return false
     if (block.santeBodyGameFormat !== undefined && block.santeBodyGameFormat !== 'qcm_texte' && block.santeBodyGameFormat !== 'qcm_image') return false
