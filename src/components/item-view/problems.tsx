@@ -705,7 +705,7 @@ export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem
   if (item.logistiqueTable) {
     const questions = item.logistiqueTable.questions
     const offset = item.logistiqueSubquestionOffset ?? 0
-    const continuation = item.logistiqueTable.supportOnce && offset > 0
+    const continuation = item.logistiqueTable.supportOnce && (offset > 0 || !item.logistiqueTable.rows.length)
     return (
       <div className={`prompt-stack${questions ? ' logistique-document-exercise' : ''}${item.logistiqueTable.presentation === 'cas-mixte' ? ' logistique-mixed-case' : ''}`}>
         {continuation ? <p className="prompt-stack-text">{item.logistiqueTable.title}</p> : <>
@@ -714,7 +714,7 @@ export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem
           </LogistiqueIllustratedPrompt>
           <LogistiqueTableView table={item.logistiqueTable} mode={mode} offset={offset} />
         </>}
-        {questions ? <ol type="a" start={offset + 1} className="logistique-document-questions">
+        {questions && questions.length > 0 ? <ol type="a" start={offset + 1} className="logistique-document-questions">
           {questions.map((question, index) => {
             const part: MathItem = { layout: 'text', prompt: question.prompt, answer: question.answer,
               logistiqueSource: item.logistiqueSource, logistiqueLocalModule: item.logistiqueLocalModule }
@@ -745,7 +745,7 @@ export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem
               </p>}
             </li>
           })}
-        </ol> : show && item.answer ? <strong className="filled-answer logistique-table-note">{item.answer}</strong> : null}
+        </ol> : !questions && show && item.answer ? <strong className="filled-answer logistique-table-note">{item.answer}</strong> : null}
       </div>
     )
   }

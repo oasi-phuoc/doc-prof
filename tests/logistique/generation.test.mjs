@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { test } from 'node:test'
 import { dossierMaths } from '../../scripts/logistique-dossier-maths.mjs'
@@ -2115,11 +2115,13 @@ function validateHistoricalLot(prior, lot, count, expectedDiplomas = () => ['AFP
         assert.deepEqual(item.logistiqueTable.questions.map(({ prompt }) => prompt),
           unit.table.questions.map(({ wording }) => wording[register]))
       }
-      const figures = (item.logistiqueTable?.questions ?? []).flatMap(({ figure }) => figure ? [figure.src] : [])
-      figures.push(...(item.logistiqueVisualExercise?.photos ?? []).map(({ src }) => src))
-      if (item.logistiqueImage) figures.push(item.logistiqueImage.src)
-      assert.equal(new Set(figures).size, figures.length, unit.id)
-      assert(figures.every((src) => existsSync(root + '/public' + src)), unit.id)
+      const figures = (item.logistiqueTable?.questions ?? []).flatMap(({ figure }) => figure ? [figure] : [])
+      const photos = (item.logistiqueVisualExercise?.photos ?? []).map(({ src }) => src)
+      if (item.logistiqueImage) photos.push(item.logistiqueImage.src)
+      const identities = [...figures.map(({ src, correctionSrc }) => correctionSrc ? `${src}|${correctionSrc}` : src), ...photos]
+      assert.equal(new Set(identities).size, identities.length, unit.id)
+      const assets = [...figures.flatMap(({ src, correctionSrc }) => correctionSrc ? [src, correctionSrc] : [src]), ...photos]
+      assert(assets.every((src) => existsSync(root + '/public' + src)), unit.id)
       const [saved] = freezeLogistiquePages([{ ...page, logistiquePresentation: presentation, libreItems: [item] }])
       assert(validLogistiquePages([JSON.parse(JSON.stringify(saved))]), unit.id)
     }
@@ -2658,4 +2660,45 @@ test('les entraînements v114 interprètent treize marquages distincts et garden
       assert(validLogistiquePages([{ ...page, libreItems: [item] }]), entry.id)
     }
   }
+})
+
+test('le lot v116 termine l’index et conserve une image individuelle pour les schémas d’origine', () => {
+  const units = validateHistoricalLot('v113', 'v116', 39, (code) => /^50[1-6]$/.test(code) ? ['CFC'] : ['AFP', 'CFC'])
+  const at = (number) => units.find(({ id }) => Number(id.match(/pdf-(\d+)-v116$/)?.[1]) === number)
+  assert.equal(units.filter(({ kind }) => kind === 'situation').length, 12)
+  const drawings = at(975).table.questions.flatMap(({ figure }) => figure ? [figure.correctionSrc] : [])
+  assert.equal(new Set(drawings).size, 13)
+  assert(drawings.every((src) => src.endsWith('-schema-v116.webp') && existsSync(root + '/public' + src)))
+  const wallauto = at(2528).table.questions
+  assert.equal(wallauto.length, 25)
+  assert.equal(wallauto[6].answer, '65,45 s.')
+  assert.equal(wallauto[7].answer, '0,35 km/h.')
+  const phases = wallauto.slice(16, 21)
+  assert.equal(new Set(phases.map(({ figure }) => figure.src)).size, 5)
+  assert.equal(phases.reduce((sum, question) => sum + question.points, 0), 2.5)
+  assert.match(at(2522).answer, /29,45 s/)
+  assert.match(at(2523).answer, /61,71 s/)
+  assert.equal(at(2430).table.questions[18].answer, '600 m.')
+  const quantity = ({ answer }) => Number(answer.match(/^[\d'’\s]+/)[0].replace(/\D/g, ''))
+  assert.equal(quantity(at(2557).table.questions[1]), 3978)
+  assert.equal(quantity(at(2559).table.questions[1]), 56848)
+  assert.equal(quantity(at(2566).table.questions[2]), 5152)
+  assert.equal(quantity(at(2572).table.questions.at(-1)), 3484)
+  const index = readFileSync(root + '/docs/logistique/preparation/banque-historique-index-v116.csv', 'utf8').trim().split('\n')
+  assert.equal(index.length, 2619)
+  assert(!index.some((line) => line.startsWith('710;') || /;À relire;/.test(line)))
+  assert(index.every((line) => [...line.matchAll(/log-\d{3}-[^ ;]+-v116/g)]
+    .every(([id]) => units.some((unit) => unit.id === id))))
+})
+
+test('un tableau de nomenclature long précède les questions du cas en double A5', () => {
+  const recipe = { ...config('CFC', '505', 'situation'), logistiquePresentation: 'cas-mixte' }
+  const item = logistiqueQuestionItems(catalog.logistiqueType(recipe.exerciseType), ['505'], undefined, 'cas-mixte')
+    .find(({ logistiqueSource }) => logistiqueSource.id.endsWith('pdf-2566-v116'))
+  const sheets = splitLogistiquePages(buildPage({ ...recipe, libreItems: [item] }, 42), { a5: true, evaluation: true })
+  const ranges = sheets.flatMap(({ blocks }) => blocks.flatMap(({ logistiqueTheorySlices }) =>
+    logistiqueTheorySlices.map(({ subquestionRange }) => subquestionRange)))
+  assert.deepEqual(ranges[0], { start: 0, end: 0 })
+  assert(ranges.slice(1).every(({ hideSupport }) => hideSupport))
+  assert.deepEqual(ranges.flatMap(({ start, end }) => item.logistiqueTable.questions.slice(start, end)), item.logistiqueTable.questions)
 })

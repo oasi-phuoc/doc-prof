@@ -1,14 +1,14 @@
 import { validLogistiqueWording, type LogistiqueWording } from './wording'
 import { logistiqueBloomLevels } from './evaluation'
 import { validLogistiqueResponseLines } from './responses'
-import type { LogistiqueResponseLines } from '@/math/types'
+import type { LogistiqueResponseLines, MathItem } from '@/math/types'
 
 export type LogistiqueTablePresentation =
   | 'tableau-donnees' | 'tableau-dates' | 'tableau-comparaison' | 'tableau-classement' | 'tableau-ordre'
   | 'lire-document' | 'corriger-erreurs' | 'justifier-decision' | 'frise-chronologique' | 'cas-mixte' | 'processus-a-completer'
   | 'lire-graphique' | 'completer-graphique'
 export type LogistiqueTableCell = string | { answer: string }
-type LogistiqueDocumentFigure = { src: string; alt: string; caption: string; correctionSrc?: string; compact?: true }
+type LogistiqueDocumentFigure = { src: string; alt: string; caption: string; correctionSrc?: string; compact?: true | 'a5' }
 const documentFigurePath = /^\/assets\/logistique\/\d{3}\/\d{3}\/commun\/[a-z0-9-]+-(?:schema|photo)-v\d+\.webp$/
 
 export type LogistiqueQuestionAssessment = {
@@ -37,6 +37,21 @@ export type LogistiqueExerciseTable = {
   title?: string
   questions?: LogistiqueDocumentQuestion[]
   supportOnce?: true
+}
+
+export type LogistiqueTableRange = { start: number; end: number; hideSupport?: true }
+
+export function sliceLogistiqueTable(item: MathItem, table: LogistiqueExerciseTable, range: LogistiqueTableRange): MathItem {
+  const { start, end, hideSupport } = range
+  return {
+    ...item,
+    logistiqueSubquestionOffset: start,
+    logistiqueTable: table.questions
+      ? { ...table, rows: hideSupport ? [] : table.rows,
+        title: start || hideSupport ? `${table.title} (suite)` : table.title,
+        questions: table.questions.slice(start, end) }
+      : { ...table, rows: table.rows.slice(start, end) },
+  }
 }
 
 export function isLogistiqueTablePresentation(value: unknown): value is LogistiqueTablePresentation {
@@ -88,7 +103,7 @@ function isLogistiqueDocumentQuestion(value: unknown, mixed: boolean): value is 
   const figure = question.figure
   if (figure !== undefined && (!figure || typeof figure.src !== 'string' ||
     !documentFigurePath.test(figure.src) ||
-    (figure.compact !== undefined && figure.compact !== true) ||
+    (figure.compact !== undefined && figure.compact !== true && figure.compact !== 'a5') ||
     (figure.correctionSrc !== undefined && (typeof figure.correctionSrc !== 'string' ||
       !documentFigurePath.test(figure.correctionSrc) || figure.correctionSrc === figure.src)) ||
     typeof figure.alt !== 'string' || !figure.alt.trim() || figure.alt.length > 180 ||

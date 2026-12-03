@@ -400,6 +400,12 @@ import { historiqueV112 } from './banks/ancienne-banque-reperes-v112'
 import { historiqueV113 } from './banks/ancienne-banque-reperes-v113'
 import { entrainementsReceptionProductionV114 } from './banks/entrainements-reception-production-v114'
 import { logistiqueSupportAndStoragePhotoChoices } from './banks/qcm-photos-v115'
+import { cadencesV116, casWallautoV116 } from './banks/ancienne-banque-automobile-v116'
+import { casCutCutV116, casMarcheCutCutV116, matieresV116 } from './banks/ancienne-banque-cutcut-v116'
+import { casMarquagesV116, marquagesV116 } from './banks/ancienne-banque-marquages-v116'
+import { nomenclaturesV116 } from './banks/ancienne-banque-nomenclatures-v116'
+import { casBulletinV116, receptionV116 } from './banks/ancienne-banque-reception-v116'
+import { stocksV116 } from './banks/ancienne-banque-stocks-v116'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
 import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
@@ -1320,6 +1326,22 @@ const photoChoicesV115Publication: LogistiquePublication = {
   units: [...entrainementsReceptionProductionV114Publication.units, ...logistiqueSupportAndStoragePhotoChoices],
 }
 
+// Ces adaptations sont reprises avec le PDF d’origine et, pour les cas, dans leur trame commune.
+const referencesReprisesV116 = new Set([
+  119, 122, 124, 975, 981, 984, 986, 2432, 2434, 2435, 2440, 2443, 2458,
+  2463, 2464, 2486, 2491, 2522, 2530, 2579,
+])
+const ancienneBanqueV116Publication: LogistiquePublication = {
+  revision: 'logistique-ancienne-banque-v116',
+  units: [
+    ...photoChoicesV115Publication.units.filter(({ id }) =>
+      !referencesReprisesV116.has(Number(id.match(/-pdf-(\d+)-v\d+$/)?.[1]))),
+    ...receptionV116, casBulletinV116, ...marquagesV116, casMarquagesV116,
+    casCutCutV116, casMarcheCutCutV116, ...matieresV116,
+    ...cadencesV116, casWallautoV116, ...nomenclaturesV116, ...stocksV116,
+  ],
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1514,6 +1536,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   ancienneBanqueV113Publication,
   entrainementsReceptionProductionV114Publication,
   photoChoicesV115Publication,
+  ancienneBanqueV116Publication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

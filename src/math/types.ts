@@ -1389,7 +1389,7 @@ export type WorksheetBlock = {
   /** Disposition imprimée des listes et tableaux A5, avec l’index du bloc d’origine. */
   logistiqueSourceItemCount?: number
   logistiqueTheorySlices?: { sourceIndex: number; theoryBlock?: GrammarTheoryBlock;
-    subquestionRange?: { start: number; end: number }; isLast: boolean }[]
+    subquestionRange?: import('@/logistique/tables').LogistiqueTableRange; isLast: boolean }[]
   /** Index des questions dont le contexte figure juste avant, sur une page de suite. */
   logistiqueDetachedNarratives?: number[]
   /** Points par question (propagé depuis ExerciseBlock). */

@@ -1,7 +1,7 @@
 import { isLogistiqueDomain, logistiqueType } from '@/logistique/catalog'
 import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { sliceLogistiqueMatch } from '@/logistique/matching'
-import { isLogistiqueChartPresentation } from '@/logistique/tables'
+import { isLogistiqueChartPresentation, sliceLogistiqueTable } from '@/logistique/tables'
 import { isWrittenProblem } from '@/math/problem-help'
 import epcaLogo from '@/assets/logos/epca.svg'
 import { grammarPageBreakQuestionId } from '@/grammaire/curriculum/pagination'
@@ -390,7 +390,8 @@ export function WorksheetSheet({
             : blockPointsTotal(block.items, perQ)
           const pointsBadge = formatPointsLabel(blockPts)
           const isGrammarScenario = Boolean(grammarScenarioFor(block.exerciseType))
-          const continuedSlice = ((block.itemOffset ?? 0) > 0 || !!block.logistiqueTheorySlices?.[0]?.subquestionRange?.start) && !isGrammarScenario &&
+          const firstTableRange = block.logistiqueTheorySlices?.[0]?.subquestionRange
+          const continuedSlice = ((block.itemOffset ?? 0) > 0 || Boolean(firstTableRange?.start || firstTableRange?.hideSupport)) && !isGrammarScenario &&
             !(block.document && block.logistiqueDetachedNarratives?.length)
           const dualForm = isGramDualFormExercise(block.exerciseType)
           const marginForm = isGramMarginFormExercise(block.exerciseType)
@@ -587,13 +588,7 @@ export function WorksheetSheet({
                   const subquestionRange = theorySlice?.subquestionRange
                   const printableItem = theorySlice?.theoryBlock ? { ...item, theoryBlock: theorySlice.theoryBlock }
                     : item.logistiqueMatching && subquestionRange ? sliceLogistiqueMatch(item, subquestionRange.start, subquestionRange.end)
-                    : item.logistiqueTable && subquestionRange ? { ...item, logistiqueSubquestionOffset: subquestionRange.start,
-                      logistiqueTable: !item.logistiqueTable.questions
-                      ? { ...item.logistiqueTable, rows: item.logistiqueTable.rows.slice(subquestionRange.start, subquestionRange.end) }
-                      : { ...item.logistiqueTable,
-                        title: subquestionRange.start ? `${item.logistiqueTable.title} (suite)` : item.logistiqueTable.title,
-                        questions: item.logistiqueTable.questions?.slice(subquestionRange.start, subquestionRange.end),
-                      } }
+                    : item.logistiqueTable && subquestionRange ? sliceLogistiqueTable(item, item.logistiqueTable, subquestionRange)
                     : block.logistiqueDetachedNarratives?.includes(sourceIndex) ? { ...item, logistiqueNarrative: undefined } : item
                   const tcfFormMode =
                     block.tcfFormModes?.[sourceIndex] ?? page.tcfFormModes?.[sourceIndex]
@@ -653,7 +648,7 @@ export function WorksheetSheet({
                       letterOrder={block.exerciseType === 'alpha-alphabet-alphabet-ordre'}
                       key={`${block.exerciseType}-${block.exerciseIndex}-${index}-${item.answer}-${tcfFormMode ?? ''}`}
                       item={printableItem}
-                      assessmentPoints={isLogistiqueDomain(page.domain) && evalMode && !isTheoryBlock && !subquestionRange?.start && !item.noPoints && perQ > 0
+                      assessmentPoints={isLogistiqueDomain(page.domain) && evalMode && !isTheoryBlock && !subquestionRange?.start && !subquestionRange?.hideSupport && !item.noPoints && perQ > 0
                         ? formatPointsLabel(item.points ?? perQ) : undefined}
                       settingsLabel={item.layout === 'theory' ? `Section ${sourceIndex + 1}`
                         : item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes' ? `Question ${item.tcf.numeroLabel ?? item.tcf.numero}`

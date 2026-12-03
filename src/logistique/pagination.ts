@@ -2,7 +2,7 @@ import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
 import { headingForSlice } from '@/math/page-break-heading'
 import { isWrittenProblem } from '@/math/problem-help'
 import { sliceLogistiqueMatch } from './matching'
-import { isLogistiqueChartPresentation } from './tables'
+import { isLogistiqueChartPresentation, sliceLogistiqueTable, type LogistiqueTableRange } from './tables'
 import type { LogistiqueResponseLines, MathItem, WorksheetBlock, WorksheetPage } from '@/math/types'
 
 export type LogistiquePageLayout = {
@@ -47,7 +47,7 @@ function splitNarrative(text: string, width: number, limit: number): string[] {
 
 type A5TheoryBlock = Extract<GrammarTheoryBlock, { kind: 'table' | 'list' | 'examples' }>
 type TheoryLayoutSlice = { item: MathItem; sourceIndex: number; theoryBlock?: A5TheoryBlock;
-  subquestionRange?: { start: number; end: number }; isLast: boolean }
+  subquestionRange?: LogistiqueTableRange; isLast: boolean }
 
 function a5TheoryHeight(block: A5TheoryBlock, scale: number) {
   if (block.kind === 'list') {
@@ -226,14 +226,15 @@ function height(item: MathItem, a5: boolean, scale: number): number {
           : question.figure?.correctionSrc ? 0 : 19 * lineCount(question.answer, width * 1.1))
       const format = question.kind === 'calcul' ? (a5 ? 97 : 154) + 19 * Math.max(0, lineCount(question.calculation, width) - 2)
         : question.kind === 'choix' ? 24 + 14 * Math.max(0, ...question.options.map((option) => lineCount(option, width * .27) - 1)) : 0
-      const figureHeight = question.figure?.compact ? (a5 ? 77 : 120) : (a5 ? 160 : 210)
+      const compactFigure = question.figure?.compact
+      const figureHeight = compactFigure === true ? (a5 ? 77 : 120) : (a5 ? (compactFigure === 'a5' ? 131 : 160) : 210)
       const figure = question.figure ? figureHeight + lineCount(question.figure.caption, width) * 16 : 0
       const criteria = question.assessment
         ? 6 + 16 * lineCount(question.assessment.criteria.map(({ label, points }) => `${points} pt ${label}`).join(' · '), width)
         : 0
       return total + (6 + response + format + figure + criteria + (question.points !== undefined ? 15 : 0)) * scale
     }, 0)
-    const support = table.supportOnce && item.logistiqueSubquestionOffset ? 24 * scale :
+    const support = table.supportOnce && (item.logistiqueSubquestionOffset || !table.rows.length) ? 24 * scale :
       imageHeight + prompt * 0.85 + (chart ? chartHeight : tableHeight)
     // En demi-page, prévoir le titre du tableau et les espacements des réponses imprimées.
     const documentSpacing = a5 && table.presentation === 'lire-document' ? 18 + 8 * table.questions.length : 0
@@ -330,16 +331,20 @@ export function splitLogistiquePages(
         const limit = budget(0, a5 ? Math.min(fontScale, compact ? 1 : 1.25) : fontScale) - (a5 ? 66 : 55)
         const a5Continuation = limit + (mixed ? 90 : 40) - (questions.some(({ assessment }) => assessment) ? 32 : 0)
         const fragments: TheoryLayoutSlice[] = []
+        const separateSupport = a5 && table.supportOnce && table.rows.length >= 5 &&
+          height(sliceLogistiqueTable(item, table, { start: 0, end: 1 }), a5, scale) > limit
+        const range = (start: number, end: number): LogistiqueTableRange =>
+          separateSupport ? { start, end, hideSupport: true } : { start, end }
+        if (separateSupport) fragments.push({ item, sourceIndex, subquestionRange: { start: 0, end: 0 }, isLast: false })
         let start = 0
         for (let end = 2; end <= questions.length; end++) {
-          const available = start === 0 ? limit : a5 ? a5Continuation : budget(1) - 55
-          if (height({ ...item, logistiqueSubquestionOffset: start,
-            logistiqueTable: { ...table, questions: questions.slice(start, end) } }, a5, scale) <= available) continue
-          fragments.push({ item, sourceIndex, subquestionRange: { start, end: end - 1 }, isLast: false })
+          const available = start === 0 && !separateSupport ? limit : a5 ? a5Continuation : budget(1) - 55
+          if (height(sliceLogistiqueTable(item, table, range(start, end)), a5, scale) <= available) continue
+          fragments.push({ item, sourceIndex, subquestionRange: range(start, end - 1), isLast: false })
           start = end - 1
         }
         if (fragments.length) {
-          fragments.push({ item, sourceIndex, subquestionRange: { start, end: questions.length }, isLast: true })
+          fragments.push({ item, sourceIndex, subquestionRange: range(start, questions.length), isLast: true })
           return fragments
         }
       }
@@ -399,11 +404,7 @@ export function splitLogistiquePages(
     const heights = slices.map(({ item, sourceIndex, theoryBlock, subquestionRange }) => {
       const printable = theoryBlock ? { ...item, theoryBlock }
         : subquestionRange && item.logistiqueMatching ? sliceLogistiqueMatch(item, subquestionRange.start, subquestionRange.end)
-        : subquestionRange && item.logistiqueTable ? { ...item,
-          logistiqueTable: !item.logistiqueTable.questions
-            ? { ...item.logistiqueTable, rows: item.logistiqueTable.rows.slice(subquestionRange.start, subquestionRange.end) }
-            : { ...item.logistiqueTable, questions: item.logistiqueTable.questions?.slice(subquestionRange.start, subquestionRange.end) },
-          logistiqueSubquestionOffset: subquestionRange.start }
+        : subquestionRange && item.logistiqueTable ? sliceLogistiqueTable(item, item.logistiqueTable, subquestionRange)
         : detachedNarratives.has(sourceIndex) ? { ...item, logistiqueNarrative: undefined } : item
       const base = height(printable, a5, a5 && item.logistiqueTable?.questions ? Math.min(fontScale, 1.125) : fontScale)
       if (!evaluation || item.layout === 'theory' || item.noPoints) return base
