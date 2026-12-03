@@ -21,6 +21,7 @@ export type AcmTheme =
   | 'bande-dessinee-sans-paroles'
   | 'marionnettes-articulees'
   | 'sculpture-en-papier-mache'
+  | 'livres-d-artiste'
 
 export type AcmLevel = 'simple' | 'avance'
 

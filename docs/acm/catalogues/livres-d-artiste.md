@@ -4,7 +4,7 @@ Utiliser le pli, la reliure ou le découpage pour agir sur l’ordre et le rythm
 
 **20 fiches simples et 20 avancées** · 222 demandes de génération.
 
-**Suivi** · 0 fiches illustrées et intégrées, 40 fiches spécifiées.
+**Suivi** · 11 fiches illustrées et intégrées (7 simples, 4 avancées), 29 fiches spécifiées. Les 61 visuels intégrés proviennent de maquettes numériques. Chaque image montre un état de la construction.
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
@@ -12,9 +12,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Livre accordéon à quatre volets
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Bande de papier de récupération, crayon
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-accordeon-a-quatre-volets/etape-01.webp) et les suivantes dans le générateur.
 
 **Demandes de génération**
 
@@ -26,9 +28,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Petit carnet à deux trous et lien
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Feuilles usagées, carton fin, perforatrice, ficelle
+**Matériel** · Feuilles usagées, carton fin, perforatrice, ficelle, crayon, ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-petit-carnet-a-deux-trous-et-lien/etape-01.webp) et les suivantes dans le générateur.
 
 **Demandes de génération**
 
@@ -41,9 +45,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Livre d’une feuille pliée en quatre
 
-**20 min** · Fiche spécifiée
+**20 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Une feuille de récupération, crayon
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-dune-feuille-pliee-en-quatre/etape-01.webp) et les suivantes dans le générateur.
 
 Deux plis perpendiculaires divisent une page en quatre zones, ouverture en deux temps.
 
@@ -57,9 +63,11 @@ Deux plis perpendiculaires divisent une page en quatre zones, ouverture en deux 
 
 ### Livre construit du plus petit au plus grand
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Trois chutes de papier, crayon, ciseaux, colle
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-construit-du-plus-petit-au-plus-grand/etape-01.webp) et les suivantes dans le générateur.
 
 Trois feuillets de même largeur mais de trois hauteurs, un seul bord collé.
 
@@ -73,9 +81,11 @@ Trois feuillets de même largeur mais de trois hauteurs, un seul bord collé.
 
 ### Reliure pincée en carton fin
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Feuilles usagées, carton de boîte, pince à dessin, crayon
+**Matériel** · Feuilles usagées, carton de boîte, pince à dessin, crayon, ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-reliure-pincee-en-carton-fin/etape-01.webp) et les suivantes dans le générateur.
 
 Petit bloc de pages sous une couverture basse, pince au bord du dos.
 
@@ -89,9 +99,11 @@ Petit bloc de pages sous une couverture basse, pince au bord du dos.
 
 ### Petit livre dont le dessin traverse les pages
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Feuilles pliées de récupération, crayon, pince
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-petit-livre-dont-le-dessin-traverse-les-pages/etape-01.webp) et les suivantes dans le générateur.
 
 Une ligne au milieu de toutes les pages, même départ visible à chaque ouverture.
 
@@ -105,9 +117,11 @@ Une ligne au milieu de toutes les pages, même départ visible à chaque ouvertu
 
 ### Couverture de papier qui se glisse
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Feuille usagée, carton fin, crayon, règle
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-couverture-de-papier-qui-se-glisse/etape-01.webp) et les suivantes dans le générateur.
 
 Une grande feuille pliée aux bords pour entourer un petit livret.
 
@@ -331,9 +345,11 @@ Trois plis réguliers puis un volet final deux fois plus long.
 
 ### Livre accordéon à deux sens de lecture
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Bande de papier de récupération, carton de boîte, crayon, colle
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-accordeon-a-deux-sens-de-lecture/etape-01.webp) et les suivantes dans le générateur.
 
 **Demandes de génération**
 
@@ -347,9 +363,11 @@ Trois plis réguliers puis un volet final deux fois plus long.
 
 ### Livre à fenêtres décalées
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Chutes de papier, carton fin, crayon, ciseaux, colle
+**Matériel** · Chutes de papier, carton fin, crayon, ciseaux, colle, pince à dessin
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-a-fenetres-decalees/etape-01.webp) et les suivantes dans le générateur.
 
 **Demandes de génération**
 
@@ -362,9 +380,11 @@ Trois plis réguliers puis un volet final deux fois plus long.
 
 ### Reliure cousue par trois trous
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier usagé, carton fin, ficelle, perforatrice
+**Matériel** · Papier usagé, carton fin, ficelle, perforatrice, crayon
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-reliure-cousue-par-trois-trous/etape-01.webp) et les suivantes dans le générateur.
 
 Trois trous alignés au pli, ficelle passée à la main dans des trous préparés.
 
@@ -379,9 +399,11 @@ Trois trous alignés au pli, ficelle passée à la main dans des trous préparé
 
 ### Livre à deux cahiers dos à dos
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Papier de récupération, carton fin, règle, colle, crayon
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-a-deux-cahiers-dos-a-dos/etape-01.webp) et les suivantes dans le générateur.
 
 Deux petits livrets opposés partagent une couverture centrale en pliage en Z.
 
