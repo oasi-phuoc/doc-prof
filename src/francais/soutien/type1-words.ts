@@ -16,18 +16,24 @@ export function isSoutienType1Word(raw: string): boolean {
   return Boolean(resolveGameImageSrc(raw))
 }
 
+const ILLUSTRATED_WORDS_BY_BANK = new WeakMap<SoutienVowelBank, readonly string[]>()
+
 /**
  * Tous les mots type 1 du son (lettre de la leçon) : banque + Voc.
  * Uniquement mots simples avec image.
  */
 export function type1WordPool(bank: SoutienVowelBank): string[] {
+  const cached = ILLUSTRATED_WORDS_BY_BANK.get(bank)
+  if (cached) return [...cached]
   const pool = lessonWordsByLetter(bank).filter(isSoutienType1Word)
   /** Banque d’abord (ordre leçon), puis Voc. */
   const bankSet = new Set(bank.words.map((w) => w.toLowerCase()))
   const fromBank = pool.filter((w) => bankSet.has(w.toLowerCase()))
   const fromVocab = pool.filter((w) => !bankSet.has(w.toLowerCase()))
   // Slugs conservés pour image / phonème ; affichage via displayVocabLabel.
-  return [...fromBank, ...fromVocab]
+  const words = [...fromBank, ...fromVocab]
+  ILLUSTRATED_WORDS_BY_BANK.set(bank, words)
+  return [...words]
 }
 
 /**

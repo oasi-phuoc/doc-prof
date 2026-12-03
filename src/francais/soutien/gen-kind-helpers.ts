@@ -16,7 +16,11 @@ export const SOUTIEN_SYLLABLE_PAIR_MAX = 16
 
 export const DISTRACTOR_LETTERS = 'bcdfghjklmnpqrstvwxzBCDFGHIJKLMNPQRSTVWXZ'.split('')
 
-export function otherWords(bank: SoutienVowelBank): string[] {
+const DISTRACTORS_BY_BANK = new WeakMap<SoutienVowelBank, readonly string[]>()
+
+export function otherWords(bank: SoutienVowelBank): readonly string[] {
+  const cached = DISTRACTORS_BY_BANK.get(bank)
+  if (cached) return cached
   const own = new Set(lessonWordsBySound(bank).map((w) => w.toLowerCase()))
   const fallback = [
     'chat',
@@ -37,8 +41,10 @@ export function otherWords(bank: SoutienVowelBank): string[] {
     'vélo',
   ]
   const pool = ALL_VOCAB_LABELS.length > 0 ? ALL_VOCAB_LABELS : fallback
-  return pool.filter((w) => !own.has(w.toLowerCase()) && !wordHasLessonSound(w, bank) &&
+  const words = pool.filter((w) => !own.has(w.toLowerCase()) && !wordHasLessonSound(w, bank) &&
     (bank.sound !== '/i/' || !/[yÿ]/iu.test(w)))
+  DISTRACTORS_BY_BANK.set(bank, words)
+  return words
 }
 
 /** Type 2 : tableau cols×rows ; le nombre de questions = nombre de lignes (max 15). */

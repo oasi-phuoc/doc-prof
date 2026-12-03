@@ -57,6 +57,8 @@ Les 15 récits du thème « Les phrases » ont aussi été relus. Les 80 phrases
 
 Soutien français et Alphabétisation s’ouvrent sur la série de la lettre A et du son /a/. Un changement de lettre ou de son génère immédiatement toutes les pages de la série choisie et affiche sa première page. Une fiche enregistrée se rouvre avec sa propre sélection et ses pages.
 
+Les listes calculées par leçon sont réutilisées pendant la génération de la série. Le test de navigation vérifie le changement de lettre, de thème et de son dans les deux domaines, ainsi que la réouverture de fiches enregistrées.
+
 ## Vérifications
 
 ```sh
@@ -102,4 +104,4 @@ Dans la banque Z, les phrases autour de mots comme « nez » et « maison » s�
 
 - [x] Le vocabulaire de la leçon E utilise des noms courants. Le filtre retient « e » comme dans « cheval », « eu » comme dans « bleu » ou « beurre » et « œu » comme dans « cœur ». Les voyelles accentuées et le e final muet de « table » sont écartés. Dans « bleu » ou « vœu », le groupe final est audible. Les 304 phrases de la banque E et les 60 de la banque EU ont été contrôlées. 119 phrases de la banque E et 25 de la banque EU ont été adaptées.
 - [x] Le surlignage partagé analyse le mot entier, y compris dans les mots à compléter et les syllabes à relier. Les règles distinguent aussi les lectures de G, S et X et les groupes qui forment un autre son. Dans « alouette », le « ou » se prononce /w/. Dans « roue » et « citrouille », il se prononce /u/.
-- [x] L’aperçu et l’impression PDF affichent les mêmes graphies en gras et en violet sur les fiches vérifiées. Le contrôle couvre des phrases de Soutien français pour E et OU et des cartes de vocabulaire d’Alphabétisation pour E.
+- [x] L’aperçu et l’impression PDF affichent les mêmes graphies en gras et en violet sur les fiches vérifiées. Le contrôle couvre les cartes de vocabulaire et les phrases de la leçon E dans les deux domaines, ainsi que des phrases de Soutien français pour OU.

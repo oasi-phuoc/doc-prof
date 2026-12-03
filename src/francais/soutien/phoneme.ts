@@ -23,6 +23,7 @@ const ALL_LECTURE_WORD_ITEMS: readonly LectureWordItem[] = [
   ...LECTURE_WORD_ITEMS,
   ...LECTURE_WORD_ITEMS_EXTRA,
 ]
+const LABELS_BY_SOUND = new WeakMap<SoutienVowelBank, readonly string[]>()
 
 /** Index label minuscule → item lecture. */
 const LECTURE_BY_LABEL: Map<string, LectureWordItem> = (() => {
@@ -98,7 +99,15 @@ export function wordHasLessonSound(word: string, bank: SoutienVowelBank): boolea
 
 /** Le mot contient la graphie travaillée, vérifiée en contexte pour E, I, Y et OU. */
 export function wordHasLessonLetter(word: string, bank: SoutienVowelBank): boolean {
-  if (bank.id === 'e' || bank.id === 'ou' || bank.sound === '/i/') {
+  if (bank.sound === '/i/') {
+    const text = displayVocabLabel(word).normalize('NFC')
+    const letter = bank.letterLower
+    for (const index of iSoundPositions(text)) {
+      if (normalizeLetter(text[index]!) === letter && isTeachingISpelling(text, index)) return true
+    }
+    return false
+  }
+  if (bank.id === 'e' || bank.id === 'ou') {
     return lessonPhonemeSegmentsFromGraphemes(displayVocabLabel(word), bank.graphemes).some(({ hit }) => hit)
   }
   for (const g of bank.graphemes) {
@@ -331,13 +340,15 @@ export function lessonSyllableHits(parts: readonly string[], bank: SoutienVowelB
  * Pool lecture + Voc ayant le phonème exact de la leçon.
  * Voc n’est ajouté que s’il figure dans la banque lecture (phonèmes connus).
  */
-function labelsWithPhoneme(bank: SoutienVowelBank): string[] {
+function labelsWithPhoneme(bank: SoutienVowelBank): readonly string[] {
+  const cached = LABELS_BY_SOUND.get(bank)
+  if (cached) return cached
   const accepted = new Set(lessonPhonemesAccepted(bank))
-  const hasSound = (item: LectureWordItem) => bank.id === 'ou'
-    ? wordHasLessonSound(item.label, bank)
-    : bank.sound === '/i/'
-    ? wordHasLessonSound(item.label, bank) && (bank.id !== 'y' || wordHasLessonLetter(item.label, bank))
-    : item.phonemes.some((p) => accepted.has(p))
+  const hasSound = (item: LectureWordItem) => {
+    if (bank.id === 'y') return wordHasLessonLetter(item.label, bank)
+    if (bank.id === 'ou' || bank.sound === '/i/') return wordHasLessonSound(item.label, bank)
+    return item.phonemes.some((p) => accepted.has(p))
+  }
   const seen = new Set<string>()
   const out: string[] = []
   for (const item of ALL_LECTURE_WORD_ITEMS) {
@@ -356,6 +367,7 @@ function labelsWithPhoneme(bank: SoutienVowelBank): string[] {
     seen.add(key)
     out.push(label)
   }
+  LABELS_BY_SOUND.set(bank, out)
   return out
 }
 
