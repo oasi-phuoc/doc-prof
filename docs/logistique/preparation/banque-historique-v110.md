@@ -1,0 +1,13 @@
+# Banque historique de logistique · Lot v110
+
+Le lot traite **33 références**. Il publie 19 exercices avec une version professionnelle et une version FALC, un corrigé et des points par critère. Les 14 autres références sont reliées à des exercices qui couvrent leur objectif. Les quatre exercices réutilisés pour l’art. 184 CO reçoivent un barème dans la version active. [Index v110](banque-historique-index-v110.csv) · [Exercices du lot](../../../src/logistique/banks/ancienne-banque-vente-et-reception-v110.ts)
+
+- **Vente et propriété.** Les questions distinguent le retard de livraison, un défaut couvert par la garantie et la formation du contrat en ligne. L’exercice de transfert de propriété précise le cas d’une remise matérielle sans réserve applicable et d’un paiement ultérieur. [Code des obligations](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr) · [Code civil, art. 714 et 715](https://www.fedlex.admin.ch/eli/cc/24/233_245_233/fr) · [SECO · Problèmes après l’achat](https://www.seco.admin.ch/fr/problemes-apres-lachat)
+- **Réception et conservation.** Les signatures du bulletin dépendent de la procédure indiquée dans l’exercice. Les dix ans sont comptés depuis la fin de l’exercice comptable quand le bulletin sert de justificatif. La question sur le signalement d’un dommage désigne explicitement les prestations de La Poste suisse et le jour de distribution. [Conservation des pièces comptables](https://www.kmu.admin.ch/fr/conservation-electronique-des-livres-de-comptes) · [La Poste · Cas de dommage](https://customer-service.post.ch/public/e/l/schadenfall?lang=fr&shortcut=schadenfall-fr)
+- **Chargement et qualité.** Les situations de quai demandent d’identifier la personne autorisée et les vérifications prévues avant le passage ou la reprise. Les exercices sur la LRFP distinguent la conception, la fabrication et la présentation pouvant affecter la sécurité, puis précisent qui peut être considéré comme producteur. [Suva · Quais de chargement](https://www.suva.ch/fr-ch/download/listes-de-controle/quais-de-chargement--67065.f) · [LRFP, art. 2 et 4](https://www.lexfind.ch/tolv/208105/fr)
+
+## Références à reprendre avec le PDF
+
+**2 534 références couvertes sur 2 618.** Il en reste **84**, dont **41 signalées avec un visuel**. Les adaptations ont été vérifiées sur le cours et les sources indiquées. Les choix complets, les supports et les barèmes d’origine restent à comparer sur le PDF. [Index v110](banque-historique-index-v110.csv) · [Origine et empreinte du PDF](banque-historique-v079.md)
+
+Les 52 pages restantes dans le fichier sont les pages **1, 3, 12–14, 18, 20, 36–37, 151, 188–194, 228, 475, 478, 481–486, 488–491, 494–499, 501, 503–505, 507–515, 517, 520 et 522**.
