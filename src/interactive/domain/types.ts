@@ -61,6 +61,8 @@ export type Question = {
   phraseImageShownCategories?: PhraseCategory[]
   grammarCountryGender?: 'masculin' | 'féminin' | 'pluriel'
   words?: string[]
+  /** Display labels for the same word tiles, with sentence punctuation. */
+  wordLabels?: string[]
   figure?: { type: Figure; dims?: FigureDims }
   fractionFigure?: FractionFigure
   mode: 'choice' | 'oral' | 'sequence' | 'sorting' | 'memory'

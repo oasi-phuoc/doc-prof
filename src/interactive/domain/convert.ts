@@ -397,6 +397,7 @@ export function convertRecipe(
               if (item.grammarImages!==undefined) q.grammarImages=item.grammarImages
               if (item.grammarCountryGender!==undefined) q.grammarCountryGender=item.grammarCountryGender
               if (item.words) q.words = item.words
+              if (item.wordLabels) q.wordLabels = item.wordLabels
               if (item.wordBlank) q.wordBlank = item.wordBlank
               if (item.wordSorting) q.wordSorting = item.wordSorting
               if (item.choiceOrderPolicy) q.choiceOrderPolicy = item.choiceOrderPolicy

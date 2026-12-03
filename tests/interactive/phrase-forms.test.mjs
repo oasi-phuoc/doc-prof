@@ -15,8 +15,24 @@ const {buildPage,buildWorksheets}=await vite.ssrLoadModule('/src/math/generate.t
 const {defaultPage,typesForTopic}=await vite.ssrLoadModule('/src/math/catalog.ts')
 const {PHRASE_THEME_DEFS}=await vite.ssrLoadModule('/src/francais/phrase-themes.ts')
 const {PhraseSvcBlock}=await vite.ssrLoadModule('/src/components/item-view/phrase-svc.tsx')
+const {PhraseOrderBlock}=await vite.ssrLoadModule('/src/components/item-view/phrase.tsx')
+const {grammarOrderDisplayTokens}=await vite.ssrLoadModule('/src/grammaire/curriculum/questions.ts')
 const {phraseImageClues,imageSubjectsForFrame}=await vite.ssrLoadModule('/src/francais/phrase-images.ts')
 const page={...defaultPage('gattegno'),topic:'phrase-simple',exerciseType:'phrase-simple-svc',count:6,columns:3,extraBlocks:undefined,verbGroup:'mixte'}
+await test('word cards mark the sentence boundaries in their shuffled positions',()=>{
+ const tokens=tagged('la/determinant porte/nom l’/determinant élève/nom ferme/verbe')
+ const item={layout:'phrase-order',tokens,labels:['l’','élève','ferme','la','porte'],answer:'L’élève ferme la porte.'}
+ const student=renderToStaticMarkup(createElement(PhraseOrderBlock,{item,mode:'student'}))
+ assert.match(student,/>porte\.<\/span>.*>L’<\/span>/)
+ assert.equal(tokens[1].text,'porte')
+ const question={unit:{kind:'order',answers:['Quelle porte ferme Léa ?'],tokens:[
+  {id:'a',text:'quelle'},{id:'b',text:'porte'},{id:'c',text:'ferme'},{id:'d',text:'Léa'},
+ ]}}
+ question.tokens=[question.unit.tokens[3],...question.unit.tokens.slice(0,3)]
+ assert.deepEqual(grammarOrderDisplayTokens(question).map(({text})=>text),['Léa\u202f?','Quelle','porte','ferme'])
+ const group={unit:{kind:'order',orderScope:'noun-group',answers:['la porte'],tokens:[]},tokens:tokens.slice(0,2)}
+ assert.equal(grammarOrderDisplayTokens(group),group.tokens)
+})
 await test('S-V-C precedes the five existing formats in all seven themes',()=>{for(const theme of PHRASE_THEME_DEFS)assert.deepEqual(typesForTopic(theme.topic).map(type=>type.id.split('-').at(-1)),['svc','colorier','ordre','construire','images','ecrire'])})
 await test('independent passive fixtures retain objects, agents, agreement and source tokens',()=>{
  for(const [source,id,expected]of [

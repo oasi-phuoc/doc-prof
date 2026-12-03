@@ -115,6 +115,7 @@ try {
     assert.equal(game.questions.length, 1)
     const q = game.questions[0]
     assert.deepEqual(q.words, ['est', 'petite', 'Elle'])
+    assert.deepEqual(q.wordLabels, ['est', 'petite.', 'Elle'])
     assert.equal(q.mode, 'sequence'); assert.equal(q.compatibility, 'teacher-led')
     assert.ok(!JSON.stringify(q).includes('Elle est petite.'))
     assert.equal(game.corrections[q.id].text, 'Elle est petite.')
@@ -127,6 +128,9 @@ try {
     assert.equal(state.phase, 'revealed')
     const record = compactSession(await newRecord(game, 'solo'), state)
     assert.deepEqual(replaySession(game, record, await planIdentity(game), Date.now(), 'solo').state.roundStates, state.roundStates)
+    const previousPlan = structuredClone(game)
+    delete previousPlan.questions[0].wordLabels
+    assert.equal(await planIdentity(game), await planIdentity(previousPlan))
     const forged = structuredClone(record); forged.checkpoint.state.roundStates[q.id].imageOrders[q.id] = [0]
     assert.throws(() => replaySession(game, forged, record.planId, Date.now(), 'solo'), /Instantané/)
   })

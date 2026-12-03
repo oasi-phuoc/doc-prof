@@ -40,7 +40,7 @@ export type Resume = { record: SavedSession; state: Session }
 /** Hash the resolved plan and answer key, but never store them. Optional review
  * text must not invalidate a journal made before transcripts were available. */
 export async function planIdentity(game: Game): Promise<string> {
-  const plan = { ...game, questions:game.questions.map(({wordBlank:_,...question})=>question), corrections: Object.fromEntries(Object.entries(game.corrections).map(([id, correction]) => {
+  const plan = { ...game, questions:game.questions.map(({wordBlank:_,wordLabels:__,...question})=>question), corrections: Object.fromEntries(Object.entries(game.corrections).map(([id, correction]) => {
     const answer = { ...correction }
     delete answer.transcript
     delete answer.classificationCategory

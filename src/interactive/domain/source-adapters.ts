@@ -1,14 +1,16 @@
 import type { MathItem } from '@/math/types'
 import { soutienAudioFor } from '@/francais/soutien/audio'
+import { phraseOrderDisplayTokens } from '@/francais/phrase-order-display'
 import type { Choice, Question } from './types'
 import { hash } from './seeds'
 import { isContextualGrammarMatch } from '@/grammaire/curriculum/types'
 import { isGrammarQuestion } from '@/grammaire/curriculum/validation'
+import { grammarOrderDisplayTokens } from '@/grammaire/curriculum/questions'
 import { grammarReadingChild } from '@/grammaire/curriculum/items'
 import { grammarScenarioChild, grammarScenarioContext } from '@/grammaire/curriculum/scenario'
 import {sourceWordBlank} from './word-drop'
 
-type Adaptation = { part: number; prompt: string; instruction: string; choices: Choice[]; correctId?: string; model: string; mode?: Question['mode']; audio?: string; audioGrouping?: Question['audioGrouping']; images?: string[]; grammarImages?: Question['grammarImages']; grammarCountryGender?: Question['grammarCountryGender']; words?: string[]; wordBlank?: Question['wordBlank']; wordSorting?: Question['wordSorting']; sortingTargets?: string[]; teacherLed?: boolean; choiceOrderPolicy?: Question['choiceOrderPolicy']; context?: string; documentId?: string; scenarioId?: string }
+type Adaptation = { part: number; prompt: string; instruction: string; choices: Choice[]; correctId?: string; model: string; mode?: Question['mode']; audio?: string; audioGrouping?: Question['audioGrouping']; images?: string[]; grammarImages?: Question['grammarImages']; grammarCountryGender?: Question['grammarCountryGender']; words?: string[]; wordLabels?: string[]; wordBlank?: Question['wordBlank']; wordSorting?: Question['wordSorting']; sortingTargets?: string[]; teacherLed?: boolean; choiceOrderPolicy?: Question['choiceOrderPolicy']; context?: string; documentId?: string; scenarioId?: string }
 type Result = { items: Adaptation[]; issues: string[] }
 const fillGrammarBlank = (prompt: string, answer: string) =>
   prompt.replace(/___(\s*)/, (_, space: string) => answer + (answer.endsWith('’') ? '' : space))
@@ -21,10 +23,20 @@ function capChoices(choices: Choice[], correctId: string, key: string): Choice[]
 }
 
 export const MAX_PHRASE_ORDER_ELEMENTS=12
-function phraseOrdering(words: string[], ordered: string[], model: string): Result {
+function phraseOrdering(words: string[], ordered: string[], model: string, source?: MathItem): Result {
   const valid=(values:unknown):values is string[]=>Array.isArray(values)&&Array.from(values).every(word=>typeof word==='string'&&word.trim().length>0&&word.length<=120)
   if (!valid(words) || !valid(ordered) || words.length < 2 || words.length > MAX_PHRASE_ORDER_ELEMENTS || words.reduce((n,word)=>n+word.length,0)>1200 || new Set(words.map(textKey)).size < 2 || !sameBag(words, ordered) || !model || letters(model) !== letters(ordered.join(' '))) return { items: [], issues: ['Phrase à ordonner non vérifiable : conservez de deux à douze éléments lisibles, avec tous les mots et le corrigé de la fiche.'] }
-  return { items: [{ part: 0, prompt: words.length>6?'Remets en ordre.':'Remets les mots dans l’ordre.', instruction: 'Glissez un mot vers sa place, ou touchez un mot puis sa destination. Au clavier, les flèches déplacent le mot ciblé.', choices: [], model, mode: 'sequence', words: words.every((word, index) => word === ordered[index]) ? [...words.slice(1), words[0]!] : words, teacherLed: true }], issues: ['Phrase manipulable avec modèle source ; les autres ordres possibles sont appréciés par l’enseignant, sans verdict automatique.'] }
+  const displayWords = phraseOrderDisplayTokens({
+    layout: 'phrase-order',
+    tokens: words.map((text) => ({ text, category: 'nom' })),
+    labels: ordered,
+    answer: source?.responseAnswer ?? model,
+    phraseQuestion: source?.phraseQuestion,
+    phraseQuestionForm: source?.phraseQuestionForm,
+  }).map(({ text }) => text)
+  const alreadyOrdered = words.every((word, index) => word === ordered[index])
+  const initialOrder = (values: string[]) => alreadyOrdered ? [...values.slice(1), values[0]!] : values
+  return { items: [{ part: 0, prompt: words.length>6?'Remets en ordre.':'Remets les mots dans l’ordre.', instruction: 'Glissez un mot vers sa place, ou touchez un mot puis sa destination. Au clavier, les flèches déplacent le mot ciblé.', choices: [], model, mode: 'sequence', words: initialOrder(words), wordLabels: initialOrder(displayWords), teacherLed: true }], issues: ['Phrase manipulable avec modèle source ; les autres ordres possibles sont appréciés par l’enseignant, sans verdict automatique.'] }
 }
 
 /** Explicit source relations only. Each audio/association gets its own stable source part. */
@@ -107,7 +119,7 @@ export function adaptSourceItem(item: MathItem, exerciseType: string, sourceInst
       instruction:'Une phrase à la fois : choisissez la forme qui convient.',choices:q.rightOptions!,wordBlank:sourceWordBlank(pair.left,q.rightOptions!),correctId:pair.id,choiceOrderPolicy:'fixed' as const,
       model:pair.left.replace('___',pair.right)})),issues:[]}
     if (u.kind==='order') return {items:[{...imageSupport,part:0,prompt:sourceInstruction+(u.cue&&!descriptionContext?'\n'+u.cue:'')+(u.givenVerb?` (${u.givenVerb})`:''),instruction:u.tokenUnit==='clause'?'Déplacez une étape vers sa place, ou touchez une étape puis sa destination. Les flèches du clavier déplacent l’étape ciblée.':u.orderScope==='noun-group'?'Glissez chaque mot vers sa place, ou touchez un mot puis sa destination. Les flèches du clavier déplacent le mot ciblé.':'Choisissez un mot puis sa place, ou utilisez les flèches du clavier.',
-      choices:[],mode:'sequence',words:q.tokens!.map(t=>t.text),model,teacherLed:true}],issues:[]}
+      choices:[],mode:'sequence',words:q.tokens!.map(t=>t.text),wordLabels:grammarOrderDisplayTokens(q).map(t=>t.text),model,teacherLed:true}],issues:[]}
     const instruction=u.kind==='transform'?(u.targetSubject?`Réécrivez avec le sujet « ${u.targetSubject} ».`:u.directive??sourceInstruction):sourceInstruction
     // Oral stages display the prompt. The target subject must be visible there,
     // not only in the instruction used by the reading dialog.
@@ -202,7 +214,7 @@ export function adaptSourceItem(item: MathItem, exerciseType: string, sourceInst
     const words = item.tokens.map((token) => (token.joinBefore??'')+token.text.trim())
     const ordered = item.labels ?? []
     const model = typeof item.responseAnswer==='string'&&item.responseAnswer.trim()||typeof item.answer==='string'&&item.answer.trim()||''
-    const result=phraseOrdering(words,ordered,item.phraseQuestion?(item.phraseQuestionForm?model:model.replace(/^Est-ce qu(?:e |[’'])/i,'')).replace(/\s*\?$/,'.'):model)
+    const result=phraseOrdering(words,ordered,item.phraseQuestion?(item.phraseQuestionForm?model:model.replace(/^Est-ce qu(?:e |[’'])/i,'')).replace(/\s*\?$/,'.'):model,{...item,responseAnswer:model})
     if(item.phraseQuestion)for(const entry of result.items){entry.model=model;if(item.phraseQuestionForm)entry.prompt=words.length>6?'Crée une question.':'Remets la question dans l’ordre.';else entry.prompt+=' Écris une question avec « Est-ce que ».'}
     return result
   }

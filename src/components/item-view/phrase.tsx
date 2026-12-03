@@ -1,4 +1,5 @@
 import {interrogativePrefix} from '@/francais/phrase-forms'
+import { phraseOrderDisplayTokens } from '@/francais/phrase-order-display'
 import type { MathItem, PhraseCategory, PreviewMode } from '@/math/types'
 import { PHRASE_COLORS } from '@/francais/phrase-banks'
 import { highlightThemeLetters } from './highlights'
@@ -68,9 +69,10 @@ export function PhraseColorBlock({ item, mode }: { item: MathItem; mode: Preview
   )
 }
 
-export function PhraseOrderBlock({ item, mode, colorTokens=true }: { item: MathItem; mode: PreviewMode; colorTokens?: boolean }) {
+export function PhraseOrderBlock({ item, mode, colorTokens=true, tokens=phraseOrderDisplayTokens(item) }: {
+  item: MathItem; mode: PreviewMode; colorTokens?: boolean; tokens?: MathItem['tokens']
+}) {
   const show = mode === 'answers'
-  const tokens = item.tokens ?? []
   const graphemes = item.themeGraphemes ?? []
   const labelOf = (text: string) =>
     graphemes.length ? highlightThemeLetters(text, graphemes, item.themeSound) : text

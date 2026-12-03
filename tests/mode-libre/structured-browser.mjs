@@ -520,7 +520,7 @@ async function alphaSentenceOrder(context) {
   const panel = page.locator('#activity-editor')
   const words = worksheet(page).locator('.phrase-bubble')
   const correction = page.locator('.print-only-sheets .worksheet-sheet').last()
-  assert.deepEqual(await words.allTextContents(), ['dort', 'chat', 'Le'])
+  assert.deepEqual(await words.allTextContents(), ['dort.', 'chat', 'Le'])
   assert.equal(await panel.getByLabel(/^Catégorie du mot/).count(), 0)
   await panel.getByRole('textbox', { name: 'Mot 1 de la phrase 1', exact: true }).fill('lit')
   await button(panel, 'Monter le mot').nth(1).click()
