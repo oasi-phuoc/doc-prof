@@ -221,10 +221,10 @@ test('Blessures et douleurs ouvre la théorie illustrée avant les exercices', a
   const topic = 'sante-douleurs'
   const types = catalog.SANTE_EXERCISE_TYPES.filter((type) => type.topic === topic)
   assert.equal(types[0].id, 'sante-douleurs-theorie-a1')
+  assert.deepEqual(types.filter(({ id }) => catalog.isSanteTheoryType(id)).map(({ id }) => id), ['sante-douleurs-theorie-a1'])
   for (const level of ['A1', 'A2']) {
-    const type = types.find(({ id }) => catalog.santeActivityLevel(id) === level)
-    assert.equal(type?.id, `sante-douleurs-theorie-${level.toLowerCase()}`)
-    const page = { ...defaultPage('santé'), ...applyType(type) }
+    const exerciseType = `sante-douleurs-theorie-${level.toLowerCase()}`
+    const page = { ...defaultPage('santé'), topic, exerciseType, count: 1, columns: 1 }
     for (const a5 of [false, true]) {
       const sheets = buildWorksheets([page], 42, 1, { a5 })
       assert.equal(sheets.length, level === 'A1' ? 1 : 2)
