@@ -391,50 +391,7 @@
             "Victor peint le cerf-volant en violet.",
             "Mila regarde son cerf-volant avec Lina.",
             "La voisine aide Victor avec son cerf-volant.",
-            "Valérie dessine un cerf-volant en ville."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Victor déplie son cerf-volant vert avant de partir avec Valérie.",
-            "Mila tient le cerf-volant de Victor devant la grande maison.",
-            "Ce cerf-volant vire au-dessus du parc pendant la visite de Victor.",
-            "Inès répare le cerf-volant de Valérie avec son vieux rouleau.",
-            "Valérie ramasse son cerf-volant mouillé après la sortie avec son voisin.",
-            "Le voisin range le cerf-volant devant le garage de Victor.",
-            "Victor peint le cerf-volant en violet avec les feutres de Valérie.",
-            "Mila regarde son cerf-volant avec Lina sur la photo de Victor.",
-            "La voisine aide Victor à faire voler son cerf-volant.",
-            "Valérie dessine un cerf-volant en ville avec son vieux crayon vert."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Victor déplie son cerf-volant vert et vérifie si le vent vient de la vallée.",
-            "Mila tient le cerf-volant de Victor et voit Valérie courir vite avec le fil.",
-            "Ce cerf-volant vire au-dessus du parc et Valérie invite sa voisine à venir voir.",
-            "Inès répare le cerf-volant de Valérie et vérifie si Victor peut le faire voler.",
-            "Valérie ramasse son cerf-volant mouillé et va le suspendre dans le vieux garage.",
-            "Le voisin range le cerf-volant de Mila et vérifie si Victor a le sien.",
-            "Victor peint le cerf-volant en violet et le montre à sa voisine avant de partir.",
-            "Mila regarde son cerf-volant avec Lina et voit qu’il vole vers le vieux portail.",
-            "La voisine aide Victor à faire voler le cerf-volant et vérifie la longueur du fil.",
-            "Valérie dessine un cerf-volant en ville et montre à Victor le détail de la voile."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "cerf-volant",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
+            "Valérie dessine un cerf-volant en ville.",
             "Victor prête son cerf-volant à Mila.",
             "Mila choisit un cerf-volant violet.",
             "Le cerf-volant arrive près du banc.",
@@ -451,6 +408,16 @@
           "level": "a2",
           "number": "sing",
           "sentences": [
+            "Victor déplie son cerf-volant vert avant de partir avec Valérie.",
+            "Mila tient le cerf-volant de Victor devant la grande maison.",
+            "Ce cerf-volant vire au-dessus du parc pendant la visite de Victor.",
+            "Inès répare le cerf-volant de Valérie avec son vieux rouleau.",
+            "Valérie ramasse son cerf-volant mouillé après la sortie avec son voisin.",
+            "Le voisin range le cerf-volant devant le garage de Victor.",
+            "Victor peint le cerf-volant en violet avec les feutres de Valérie.",
+            "Mila regarde son cerf-volant avec Lina sur la photo de Victor.",
+            "La voisine aide Victor à faire voler son cerf-volant.",
+            "Valérie dessine un cerf-volant en ville avec son vieux crayon vert.",
             "Victor prête son cerf-volant à Mila avant la sortie de vendredi.",
             "Mila choisit un cerf-volant violet dans le vieux magasin de Valérie.",
             "Le cerf-volant arrive près du banc devant le vieux portail.",
@@ -467,6 +434,16 @@
           "level": "b1",
           "number": "sing",
           "sentences": [
+            "Victor déplie son cerf-volant vert et vérifie si le vent vient de la vallée.",
+            "Mila tient le cerf-volant de Victor et voit Valérie courir vite avec le fil.",
+            "Ce cerf-volant vire au-dessus du parc et Valérie invite sa voisine à venir voir.",
+            "Inès répare le cerf-volant de Valérie et vérifie si Victor peut le faire voler.",
+            "Valérie ramasse son cerf-volant mouillé et va le suspendre dans le vieux garage.",
+            "Le voisin range le cerf-volant de Mila et vérifie si Victor a le sien.",
+            "Victor peint le cerf-volant en violet et le montre à sa voisine avant de partir.",
+            "Mila regarde son cerf-volant avec Lina et voit qu’il vole vers le vieux portail.",
+            "La voisine aide Victor à faire voler le cerf-volant et vérifie la longueur du fil.",
+            "Valérie dessine un cerf-volant en ville et montre à Victor le détail de la voile.",
             "Victor prête son cerf-volant à Mila et lui explique où le vent devrait être fort.",
             "Mila choisit un cerf-volant violet et vérifie si le fil vient avec l’objet.",
             "Le cerf-volant arrive près du banc et Victor va chercher Valérie pour le relancer.",
@@ -998,7 +975,17 @@
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Valérie lave des crevettes avec Victor avant de servir."
+            "Valérie lave des crevettes avec Victor avant de servir.",
+            "Victor lave les crevettes du marché au lavabo près de Valérie.",
+            "Mila trie les crevettes avec Valérie sur la table du voisin.",
+            "Ces crevettes viennent du vieux marché près de la maison de Victor.",
+            "Inès voit des crevettes dans l’eau avec sa voisine.",
+            "Valérie dessine les crevettes en classe avec le vieux feutre de Victor.",
+            "Le voisin pose les crevettes à table avant le repas de Valérie.",
+            "Victor apporte des crevettes à Valérie après sa visite chez sa voisine.",
+            "Mila prépare les crevettes au vinaigre avec Victor dans la cuisine.",
+            "La voisine range les crevettes au frais pendant la visite de Victor.",
+            "Valérie compare deux sortes de crevettes avec le vieux guide de Victor."
           ]
         },
         {
@@ -1020,14 +1007,19 @@
           "number": "plur",
           "sentences": [
             "La voisine sert des crevettes à Victor et vérifie si Valérie veut aussi goûter.",
-            "Valérie lave les crevettes puis invite sa voisine à verser la sauce au vinaigre."
+            "Valérie lave les crevettes puis invite sa voisine à verser la sauce au vinaigre.",
+            "Victor lave les crevettes du marché et les verse dans le vieux bol vert.",
+            "Mila trie les crevettes avec Valérie et vérifie avec sa voisine lesquelles Victor veut garder.",
+            "Ces crevettes viennent du vieux marché et Valérie veut savoir quand elles ont été livrées.",
+            "Inès voit des crevettes dans l’eau et avertit Victor pour qu’il vienne les voir.",
+            "Valérie dessine les crevettes en classe et les montre à sa voisine avant de rentrer.",
+            "Le voisin pose les crevettes sur la table et vérifie si Valérie en veut.",
+            "Victor apporte des crevettes à Valérie et les laisse devant la fenêtre pour le repas.",
+            "Mila prépare les crevettes au vinaigre et invite sa voisine à goûter avant de partir.",
+            "La voisine range les crevettes au frais et avertit Victor de les sortir vendredi.",
+            "Valérie compare deux sortes de crevettes et retrouve les mots qu’elle veut vérifier."
           ]
-        }
-      ]
-    },
-    {
-      "word": "crevettes",
-      "variants": [
+        },
         {
           "level": "a1",
           "number": "plur",
@@ -1043,38 +1035,6 @@
             "La voisine range les crevettes au frais.",
             "Valérie compare deux sortes de crevettes."
           ]
-        },
-        {
-          "level": "a2",
-          "number": "plur",
-          "sentences": [
-            "Victor lave les crevettes du marché au lavabo près de Valérie.",
-            "Mila trie les crevettes avec Valérie sur la table du voisin.",
-            "Ces crevettes viennent du vieux marché près de la maison de Victor.",
-            "Inès voit des crevettes dans l’eau avec sa voisine.",
-            "Valérie dessine les crevettes en classe avec le vieux feutre de Victor.",
-            "Le voisin pose les crevettes à table avant le repas de Valérie.",
-            "Victor apporte des crevettes à Valérie après sa visite chez sa voisine.",
-            "Mila prépare les crevettes au vinaigre avec Victor dans la cuisine.",
-            "La voisine range les crevettes au frais pendant la visite de Victor.",
-            "Valérie compare deux sortes de crevettes avec le vieux guide de Victor."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "plur",
-          "sentences": [
-            "Victor lave les crevettes du marché et les verse dans le vieux bol vert.",
-            "Mila trie les crevettes avec Valérie et vérifie avec sa voisine lesquelles Victor veut garder.",
-            "Ces crevettes viennent du vieux marché et Valérie veut savoir quand elles ont été livrées.",
-            "Inès voit des crevettes dans l’eau et avertit Victor pour qu’il vienne les voir.",
-            "Valérie dessine les crevettes en classe et les montre à sa voisine avant de rentrer.",
-            "Le voisin pose les crevettes sur la table et vérifie si Valérie en veut.",
-            "Victor apporte des crevettes à Valérie et les laisse devant la fenêtre pour le repas.",
-            "Mila prépare les crevettes au vinaigre et invite sa voisine à goûter avant de partir.",
-            "La voisine range les crevettes au frais et avertit Victor de les sortir vendredi.",
-            "Valérie compare deux sortes de crevettes et retrouve les mots qu’elle veut vérifier."
-          ]
         }
       ]
     },
@@ -1085,48 +1045,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor passe un entretien vendredi.",
-            "Valérie prépare son entretien avec Vincent.",
-            "Vanessa a un entretien vers vingt heures.",
-            "Valentin avertit Viviane de l’entretien.",
-            "Olivier révise son entretien avec Yves.",
-            "Vladimir arrive avant l’entretien de Victor.",
-            "Éva vérifie l’heure de l’entretien.",
-            "Votre entretien commence vendredi à neuf heures.",
-            "L’entretien de Vincent va très vite.",
-            "Vous avez un entretien avec Valérie."
+            "Victor prépare son entretien de vendredi.",
+            "Mila revient de son entretien en ville.",
+            "Cet entretien concerne le vieux vélo.",
+            "Inès vérifie l’entretien prévu vendredi.",
+            "Valérie note son entretien de vendredi.",
+            "Le voisin raconte son entretien à Victor.",
+            "Victor organise l’entretien de son vélo.",
+            "Mila ouvre le vieux dossier d’entretien.",
+            "La voisine va à son entretien.",
+            "Valérie retrouve sa note d’entretien."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Victor prépare son entretien avec Valérie avant vendredi matin.",
-            "Vanessa passe un entretien vers vingt heures avec Vincent.",
-            "Valentin vérifie l’adresse de l’entretien avec Viviane vendredi.",
-            "Olivier révise la vidéo de l’entretien avec Yves.",
-            "Vladimir arrive avant l’entretien avec une veste verte.",
-            "Éva avertit Victor que l’entretien est vendredi vers neuf heures.",
-            "Vous devez arriver vingt minutes avant l’entretien de Valérie.",
-            "Vincent observe Vanessa pendant l’entretien avec Valentin vendredi.",
-            "Viviane avertit Olivier avant l’entretien de vendredi soir.",
-            "Yves vérifie vite le livre avant son entretien avec Vladimir."
+            "Victor prépare son entretien de vendredi avec Valérie devant la gare.",
+            "Mila revient de son entretien en ville avec Valérie.",
+            "Cet entretien concerne le vieux vélo qui appartient à la voisine.",
+            "Inès vérifie l’entretien prévu vendredi avant sa visite de vendredi.",
+            "Valérie note son entretien de vendredi avant de repartir en ville.",
+            "Le voisin raconte son entretien à Victor devant la vitrine.",
+            "Victor organise l’entretien de son vélo avant sa visite chez Valérie.",
+            "Mila ouvre le dossier de son entretien avec Valérie.",
+            "La voisine va à son entretien avant la sortie de vendredi.",
+            "Valérie retrouve sa note d’entretien dans le livre de Victor."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Victor va à un entretien, il choisit une cravate vive pour faire bonne impression.",
-            "Valentin prépare son entretien vendredi, mais Viviane veut vérifier sa veste verte avant.",
-            "Valérie révise son entretien, vérifie son livre et avertit vite Victor avant vendredi.",
-            "Vanessa arrive avant l’entretien, observe la ville par la vitre et avertit Vincent.",
-            "Victor avertit Valérie que l’entretien commence vers vingt heures, avec Vincent et Vanessa.",
-            "Quand Victor passe son entretien, Valérie vérifie l’heure et Vincent avertit Vanessa ici.",
-            "Si l’entretien d’Olivier commence vers vingt heures, Yves avertit Vladimir et Éva demain.",
-            "Olivier prépare cet entretien avec Vladimir, mais Éva veut le revoir vendredi soir.",
-            "Valentin révise son entretien avec Viviane, vérifie l’adresse et arrive vite vendredi matin.",
-            "Vous verrez l’entretien de Valérie vendredi, avant que Victor arrive avec Vincent ici."
+            "Victor prépare son entretien de vendredi et vérifie si son vieux dossier est complet.",
+            "Mila revient de son entretien en ville et veut raconter à Victor ce qui change.",
+            "Cet entretien concerne le vieux vélo et Victor va vérifier les freins avec Valérie.",
+            "Inès vérifie l’entretien prévu vendredi et prévient Valérie si le rendez-vous est avancé.",
+            "Valérie note son entretien de vendredi et va vérifier quel voisin veut venir.",
+            "Le voisin raconte son entretien à Victor et ouvre le document reçu vendredi.",
+            "Victor organise l’entretien de son vélo et retrouve la vieille pompe dans son garage.",
+            "Mila ouvre le dossier de son entretien et vérifie avec Victor les documents joints.",
+            "La voisine va à son entretien et appelle Valérie quand elle revient en ville.",
+            "Valérie retrouve sa note d’entretien et demande à Victor de vérifier le texte."
           ]
         }
       ]
@@ -1138,48 +1098,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor ouvre l’enveloppe de Vanessa.",
             "Victor ouvre une enveloppe verte.",
-            "Victor ouvre une enveloppe vendredi.",
-            "Valérie envoie l’enveloppe à Vincent.",
-            "Vanessa vend une enveloppe verte.",
-            "Valentin trouve l’enveloppe de Viviane.",
-            "Olivier vérifie l’enveloppe avec Yves.",
-            "Vladimir écrit vite sur l’enveloppe.",
-            "Éva reçoit une enveloppe de Victor.",
-            "Votre enveloppe arrive vers vendredi."
+            "Mila lave la tache sur l’enveloppe.",
+            "Cette enveloppe appartient à Valérie.",
+            "Inès pose l’enveloppe devant Victor.",
+            "Valérie retourne l’enveloppe sur la table.",
+            "Le voisin prête une enveloppe à Mila.",
+            "Victor glisse son avis dans l’enveloppe.",
+            "Mila cherche l’enveloppe verte de Lina.",
+            "La voisine pèse l’enveloppe de Victor.",
+            "Valérie remet l’enveloppe au voisin."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Vanessa envoie l’enveloppe de Victor avec Valentin vendredi.",
-            "Valérie envoie une enveloppe à Vincent avec une invitation.",
-            "Valérie écrit à Victor dans une enveloppe violette vendredi.",
-            "Victor ouvre une enveloppe verte avec Valérie vendredi.",
-            "Vanessa envoie une enveloppe à Vincent avant les vacances.",
-            "Valentin trouve l’enveloppe de Viviane vers la vitrine.",
-            "Vladimir écrit vite sur l’enveloppe avant l’arrivée d’Éva.",
-            "Vous avez vu l’enveloppe de Victor vers la valise ?",
-            "Valérie vend une enveloppe verte à Vanessa avant vendredi.",
-            "Olivier vérifie l’adresse sur l’enveloppe avec Yves vendredi."
+            "Victor ouvre une enveloppe verte devant la maison de Valérie.",
+            "Mila lave la tache sur l’enveloppe avec la vieille éponge de Victor.",
+            "Cette enveloppe appartient à Valérie d’après le petit mot de Victor.",
+            "Inès pose l’enveloppe devant Victor avant de partir à vélo.",
+            "Valérie retourne l’enveloppe sur la table pour vérifier le vieux timbre.",
+            "Le voisin prête une enveloppe à Mila devant sa maison.",
+            "Victor glisse son avis dans l’enveloppe avant sa sortie avec Valérie.",
+            "Mila cherche l’enveloppe verte de Lina dans le vieux bureau de Victor.",
+            "La voisine pèse l’enveloppe de Victor avant son trajet en ville.",
+            "Valérie remet l’enveloppe au voisin devant la vieille boîte aux lettres."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Victor reçoit une enveloppe, il vérifie bien le nom avant de l’ouvrir.",
-            "Victor ouvre l’enveloppe vendredi parce que Valérie veut savoir la vérité sur le voyage.",
-            "Vanessa observe l’enveloppe verte sur la vitre, puis elle avertit Valentin et Viviane.",
-            "Olivier vend cette enveloppe à Vladimir, mais Éva veut la voir avant vendredi.",
-            "Victor reçoit une enveloppe verte vendredi, l’ouvre vite et avertit Valérie avec Vincent.",
-            "Quand Victor ouvre l’enveloppe, Valérie vérifie la lettre et Vincent avertit Vanessa ici.",
-            "Valentin envoie une enveloppe vendredi, mais Viviane veut vérifier votre adresse avant lundi.",
-            "Si cette enveloppe arrive vendredi, Yves avertit Vladimir et Éva avec Victor ici.",
-            "Valérie écrit vite sur l’enveloppe, vérifie l’adresse et avertit Vincent et Vanessa ici.",
-            "Vous verrez l’enveloppe de Vanessa vers vingt heures, avant que Valentin arrive ici."
+            "Victor ouvre une enveloppe verte et vérifie si son voisin a envoyé la lettre.",
+            "Mila lave la tache sur l’enveloppe et vérifie que Valérie peut voir l’adresse.",
+            "Cette enveloppe appartient à Valérie et sa voisine la remet dans la vieille boîte.",
+            "Inès pose l’enveloppe devant Victor et lui demande où Valérie veut la récupérer.",
+            "Valérie retourne l’enveloppe sur la table et appelle Victor avant de l’envoyer.",
+            "Le voisin prête une enveloppe à Mila et vérifie si Victor peut l’envoyer vendredi.",
+            "Victor glisse son avis dans l’enveloppe et inscrit l’adresse du voisin sur le côté.",
+            "Mila cherche l’enveloppe verte de Lina et veut la transmettre à sa voisine vendredi.",
+            "La voisine pèse l’enveloppe de Victor et lui demande si Valérie peut poster la lettre.",
+            "Valérie remet l’enveloppe au voisin et lui montre le numéro que Victor a vérifié."
           ]
         }
       ]
@@ -1191,54 +1151,54 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor mange une goyave verte.",
-            "Victor mange une goyave vendredi.",
-            "Valérie coupe la goyave avec Vincent.",
-            "Vanessa vend une goyave à Valentin.",
-            "Viviane lave la goyave vite.",
-            "Yves achète la goyave de Vladimir.",
-            "Éva voit une goyave avec Olivier.",
-            "Votre goyave arrive vers vendredi.",
-            "Victor sert la goyave à Vanessa.",
-            "Vincent aime la goyave de Valérie."
+            "Victor achète une goyave bien mûre.",
+            "Mila lave une goyave au lavabo.",
+            "Cette goyave vient du marché.",
+            "Inès voit la goyave du panier.",
+            "Valérie coupe une goyave pour Victor.",
+            "Le voisin dessine la goyave de Lina.",
+            "Victor ajoute une goyave à son bol.",
+            "Mila ouvre une goyave bien ronde.",
+            "La voisine montre la goyave à Victor.",
+            "Valérie garde une goyave pour Lina."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Valérie achète une goyave au marché de Vevey avec ses voisins.",
-            "Vanessa coupe la goyave de Victor avec Valentin vendredi.",
-            "Valérie achète une goyave au village avec Victor vendredi.",
-            "Victor mange une goyave avec Valérie avant vingt heures.",
-            "Vanessa coupe la goyave avec un couteau neuf vendredi.",
-            "Valentin achète une goyave au marché de Valence vendredi.",
-            "Viviane lave la goyave avant l’arrivée d’Olivier et Yves.",
-            "Vladimir vend une goyave fraîche à Éva avant vendredi.",
-            "Vous avez vu la goyave de Vanessa avant vendredi ?"
+            "Victor achète une goyave bien mûre avant de revenir en ville.",
+            "Mila lave une goyave au lavabo avant la visite de Victor.",
+            "Cette goyave vient du marché près de la vieille ville.",
+            "Inès voit la goyave du panier avec Valérie pendant le marché.",
+            "Valérie coupe une goyave pour Victor avec sa voisine à midi.",
+            "Le voisin dessine la goyave avec un crayon vert.",
+            "Victor ajoute une goyave au bol de sa voisine.",
+            "Mila ouvre une goyave bien ronde avec Valérie dans la cuisine.",
+            "La voisine montre la goyave à Victor devant l’étal."
           ]
         },
         {
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Victor vend des goyaves sur le marché de Vincent."
+            "Valérie garde des goyaves pour sa voisine vendredi."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Victor goûte une goyave, il trouve que le goût est vraiment nouveau.",
-            "Vincent vend une goyave verte, mais Victor et Vanessa préfèrent la vanille vendredi.",
-            "Quand Vanessa savoure la goyave, Valentin la regarde et Viviane en achète trois.",
-            "Victor coupe la goyave vendredi parce que Valérie veut un dessert avec des fruits verts.",
-            "Quand Victor coupe la goyave, Valérie prépare la salade et Vincent ouvre le vin.",
-            "Vanessa vend sa goyave au marché, mais Valentin préfère celle de Viviane vendredi.",
-            "Si la goyave est vieille, Olivier la vend vite et Yves avertit Vladimir.",
-            "Éva sert la goyave avec du vin vert, puis Victor ouvre la fenêtre pour Valérie.",
-            "Vincent coupe la goyave vendredi, vérifie la sauce et avertit vite Vanessa et Valentin.",
-            "Viviane lave la goyave, observe la vapeur et sert vite Olivier avec Yves."
+            "Victor achète une goyave bien mûre et la propose à Valérie avec le dessert.",
+            "Mila lave une goyave au lavabo et vérifie si Valérie veut la couper.",
+            "Cette goyave vient du marché et Victor indique à sa voisine ce qu’elle vaut.",
+            "Inès voit la goyave du panier et la montre à Victor avant de la choisir.",
+            "Valérie coupe une goyave pour Victor et lui propose un verre de jus.",
+            "Le voisin dessine la goyave et montre à Victor quelle couleur Valérie a choisie.",
+            "Victor ajoute une goyave au bol et invite Valérie à verser le jus.",
+            "Mila ouvre une goyave bien ronde et montre à Victor les graines avant le goûter.",
+            "La voisine montre la goyave à Victor et vérifie si Valérie veut en goûter.",
+            "Valérie garde une goyave au frais et propose à sa voisine de venir goûter."
           ]
         }
       ]
@@ -1250,47 +1210,47 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor voit la neige en hiver.",
-            "Victor voyage en hiver avec Valérie.",
-            "Vincent aime l’hiver à Valence.",
-            "Vanessa vend un vélo avant l’hiver.",
-            "Valentin arrive vendredi pour l’hiver.",
-            "Viviane observe la vallée en hiver.",
-            "Yves vérifie la voiture avant l’hiver.",
-            "Vladimir a vu l’hiver arriver vite.",
-            "Éva lave la veste avant l’hiver.",
-            "Votre hiver commence vers novembre."
+            "Victor prépare son vélo pour l’hiver.",
+            "Mila traverse la ville en hiver.",
+            "Cet hiver commence avec du vent.",
+            "Inès observe le jardin en hiver.",
+            "Valérie ouvre ses volets en hiver.",
+            "Le voisin lit un récit d’hiver.",
+            "Victor prépare une veste pour l’hiver.",
+            "Mila dessine la vallée en hiver.",
+            "La voisine range ses affaires d’hiver.",
+            "Valérie veut revoir la ville en hiver."
           ]
         },
         {
           "level": "a2",
           "sentences": [
-            "Vanessa vit en Valais avec Victor et Valentin en hiver.",
-            "Victor voyage vers Valence en hiver avec Valérie vendredi.",
-            "Vincent aime l’hiver dans la vallée avec Vanessa.",
-            "Valentin vend un vélo neuf avant l’hiver à Olivier.",
-            "Viviane observe la ville en hiver avec Yves.",
-            "Vladimir vérifie la voiture avant l’hiver avec Éva vendredi.",
-            "Valérie lave la veste verte avant l’hiver avec Victor.",
-            "Vous devez vérifier le vélo avant l’hiver vendredi.",
-            "Vanessa voit la neige arriver vers la vallée en hiver.",
-            "Olivier avertit Valentin avant l’hiver vers vingt heures."
+            "Victor prépare son vélo pour l’hiver avant le retour de Valérie.",
+            "Mila traverse la ville en hiver avec sa voisine à midi.",
+            "Cet hiver commence avec du vent près de la maison de Victor.",
+            "Inès observe le jardin en hiver avec Valérie derrière la vitre.",
+            "Valérie ouvre ses volets en hiver avant le trajet de vendredi.",
+            "Le voisin lit un récit d’hiver avec Victor à la bibliothèque.",
+            "Victor prépare une veste pour l’hiver avant la visite de vendredi.",
+            "Mila dessine la vallée en hiver avec le vieux crayon de Victor.",
+            "La voisine range ses affaires d’hiver en revenant de la vieille ville.",
+            "Valérie veut revoir la ville en hiver avec Victor."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Vincent aime l’hiver, mais Victor et Vanessa préfèrent l’été, avec leur vélo vert.",
-            "Quand l’hiver arrive, Victor vérifie la voiture et Valérie avertit Vincent et Vanessa.",
-            "Valentin voyage en hiver vers Valence, mais Viviane veut rester dans la vallée avec Olivier.",
-            "Si l’hiver arrive vite, Yves avertit Vladimir et Éva avant vendredi avec Victor.",
-            "Valérie lave la veste verte, vérifie le vélo et avertit vite Vincent avant l’hiver.",
-            "Vanessa observe la vallée en hiver, puis elle avertit Valentin et Viviane vendredi.",
-            "Olivier vend sa voiture avant l’hiver, mais Vladimir veut la voir avec Éva vendredi.",
-            "Victor voyage vers Venise en hiver, vérifie la valise verte et avertit vite Valérie.",
-            "Viviane vérifie vite le vélo avant l’hiver, puis avertit Valentin, Yves et Vladimir.",
-            "Vincent aime l’hiver dans la ville, mais Vanessa préfère voyager vers Valence aussi."
+            "Victor prépare son vélo pour l’hiver et vérifie si sa vieille lumière fonctionne.",
+            "Mila traverse la ville en hiver et attend Victor devant la vieille gare.",
+            "Cet hiver commence avec du vent et Valérie ferme les volets avant de sortir.",
+            "Inès observe le jardin en hiver et voit un oiseau sur le vieux mur.",
+            "Valérie ouvre ses volets en hiver et voit si son voisin doit rentrer son vélo.",
+            "Le voisin lit un récit d’hiver et propose à Valérie de choisir un nouveau livre.",
+            "Victor prépare une veste pour l’hiver et vérifie si sa voisine a repris le manteau.",
+            "Mila dessine la vallée en hiver et montre à sa voisine où passe la rivière.",
+            "La voisine range ses affaires d’hiver et donne sa veste verte à Valérie.",
+            "Valérie veut revoir la ville en hiver et vérifie quand son voisin sera libre."
           ]
         }
       ]
@@ -1302,48 +1262,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor voit un hydravion vert.",
-            "Victor voit un hydravion vendredi.",
-            "Valérie prend un hydravion avec Vincent.",
-            "Vanessa vend un hydravion à Valentin.",
-            "Viviane observe un hydravion vers Venise.",
-            "Yves vérifie l’hydravion de Vladimir vendredi.",
-            "Éva voyage en hydravion avec Olivier.",
-            "Votre hydravion arrive vers vingt heures.",
-            "Victor achète un hydravion à Vanessa.",
-            "Vincent aime l’hydravion de Valérie."
+            "Victor voit un hydravion se poser.",
+            "Mila dessine un hydravion avec Valérie.",
+            "Cet hydravion vole au-dessus du lac.",
+            "Inès observe l’hydravion de près.",
+            "Valérie photographie l’hydravion sur l’eau.",
+            "Le voisin montre l’hydravion à Lina.",
+            "Victor compare l’hydravion au vieux bateau.",
+            "Mila invite Valérie à voir l’hydravion.",
+            "La voisine suit l’hydravion des yeux.",
+            "Valérie lit le mot « hydravion »."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Vanessa prend l’hydravion de Victor avec Valentin vendredi.",
-            "Victor prend un hydravion vendredi pour voir Valérie à Venise.",
-            "Vanessa réserve un hydravion avec Vincent pour les vacances.",
-            "Valentin observe l’hydravion vert devant la vieille gare avec Viviane.",
-            "L’hydravion d’Yves arrive vers vingt heures avec Olivier.",
-            "Vladimir vend son hydravion à Éva avant vendredi.",
-            "Valérie visite la vallée en hydravion avec Victor et Vincent.",
-            "Vous avez vu l’hydravion de Vanessa vers la ville ?",
-            "Viviane et Valentin voyagent en hydravion vers Valence vendredi.",
-            "Olivier vérifie l’hydravion avec Yves avant le voyage."
+            "Victor voit un hydravion se poser près de la rive avec Valérie.",
+            "Mila dessine un hydravion avec Valérie sur la fiche verte du musée.",
+            "Cet hydravion vole au-dessus du lac devant la vieille ville.",
+            "Inès observe l’hydravion de près pendant la visite de Victor.",
+            "Valérie photographie l’hydravion sur l’eau avant la visite de vendredi.",
+            "Le voisin montre l’hydravion à Lina en ouvrant son livre vert.",
+            "Victor compare l’hydravion au vieux bateau après la visite du lac.",
+            "Mila invite Valérie à voir l’hydravion pendant sa sortie de vendredi.",
+            "La voisine suit l’hydravion des yeux en revenant de la ville.",
+            "Valérie lit le mot « hydravion » dans le livre de Victor."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Vincent vole en hydravion avec Eva, mais Victor et Vanessa préfèrent le vélo vendredi.",
-            "Quand Victor arrive à Venise en hydravion, il retrouve Valérie devant la vieille gare.",
-            "Vanessa veut un hydravion neuf pour les vacances, alors Vincent vérifie vite les prix.",
-            "Si l’hydravion de Valentin arrive vendredi, Viviane réservera une voiture avec Olivier ici.",
-            "Yves observe l’hydravion vert vers la vallée, puis il avertit Vladimir et Éva.",
-            "Victor voyage en hydravion avec Vanessa, vérifie la valise verte et avertit vite Valérie.",
-            "Vincent vend son vieil hydravion à Valentin, mais Viviane veut le voir avant vendredi.",
-            "Olivier arrive à Venise, trouve un hydravion vers Vienne et avertit Yves et Vladimir.",
-            "Éva voit l’hydravion vendredi, avertit Victor et vérifie vite la vidéo de Valérie.",
-            "Vous verrez l’hydravion de Vincent vers vingt heures, avant que Vanessa arrive à Valence."
+            "Victor voit un hydravion se poser et demande à sa voisine où il va.",
+            "Mila dessine un hydravion avec Valérie et montre à Victor où mettre les flotteurs.",
+            "Cet hydravion vole au-dessus du lac et Victor vérifie si sa voisine peut le voir.",
+            "Inès observe l’hydravion de près et veut voir comment les deux flotteurs tiennent.",
+            "Valérie photographie l’hydravion sur l’eau et vérifie si Victor voit le véhicule de face.",
+            "Le voisin montre l’hydravion à Lina et invite Victor à le comparer à l’avion.",
+            "Victor compare l’hydravion au vieux bateau et veut savoir si Valérie remarque une différence.",
+            "Mila invite Valérie à voir l’hydravion et l’attend avec Victor près du vieux quai.",
+            "La voisine suit l’hydravion des yeux et indique à Victor où il devrait se poser.",
+            "Valérie lit le mot « hydravion » et retrouve l’image qui va avec dans le livre."
           ]
         }
       ]
@@ -1355,48 +1315,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor passe une interview vendredi.",
-            "Victor prépare une interview vendredi.",
-            "Valérie lit une interview de Vincent.",
-            "Vanessa écoute une interview avec Valentin.",
-            "Viviane note une interview vers vingt heures.",
-            "Yves vérifie l’interview de Vladimir vite.",
-            "Éva voit une interview avec Olivier.",
-            "Votre interview arrive vers vendredi.",
-            "Victor donne une interview à Vanessa.",
-            "Vincent aime l’interview de Valérie."
+            "Victor prépare son interview de vendredi.",
+            "Mila retrouve l’interview de Victor.",
+            "Cette interview passe vendredi à midi.",
+            "Inès écoute l’interview avec Valérie.",
+            "Valérie propose une interview à Lina.",
+            "Le voisin écoute l’interview de Mila.",
+            "Victor filme l’interview de Valérie.",
+            "Mila ouvre son carnet pour l’interview.",
+            "La voisine regarde une interview avec Lina.",
+            "Valérie revient après l’interview de Victor."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Vanessa prépare l’interview de Victor avec Valentin vendredi.",
-            "Victor prépare une interview avec Valérie avant vendredi matin.",
-            "Vanessa lit une interview de Vincent avant les vacances.",
-            "Valentin écoute une interview sur la vallée avec Viviane.",
-            "Olivier vérifie la vidéo de l’interview avec Yves vendredi.",
-            "Vladimir note une interview vers vingt heures avec Éva.",
-            "Vous avez vu l’interview de Victor avant vendredi ?",
-            "Valérie donne une interview à Vincent devant la villa.",
-            "Vanessa observe l’interview de Valentin vers la vitrine.",
-            "Viviane écrit un livre après l’interview de Vladimir."
+            "Victor prépare son interview de vendredi avec Valérie devant la vitre.",
+            "Mila retrouve l’interview de Victor dans le vieux journal de Valérie.",
+            "Cette interview passe vendredi à midi au programme du voisin de Victor.",
+            "Inès écoute l’interview avec Valérie sur la vieille radio de Victor.",
+            "Valérie propose une interview à Lina dans la ville de Victor.",
+            "Le voisin écoute l’interview de Mila en revenant de la vieille ville.",
+            "Victor filme l’interview de Valérie dans la vieille salle verte.",
+            "Mila ouvre son carnet pour l’interview avant la visite de Valérie.",
+            "La voisine regarde une interview avec Lina chez Victor.",
+            "Valérie revient après l’interview de Victor avant son trajet en ville."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Vincent a vu l’interview de Victor, mais Vanessa et Eva préfèrent la vidéo vendredi.",
-            "Quand Victor prépare l’interview, Valérie vérifie la vidéo et Vincent avertit Vanessa ici.",
-            "Valentin écoute l’interview vendredi, mais Viviane veut vérifier toute la vidéo avant lundi.",
-            "Si l’interview d’Olivier arrive vendredi, Yves avertit Vladimir et Éva avec Victor ici.",
-            "Valérie lit l’interview de Vincent, vérifie la vidéo et avertit vite Vanessa avant vendredi.",
-            "Vanessa observe l’interview sur la vidéo, puis elle avertit Valentin et Viviane vendredi.",
-            "Olivier vend cette interview à Vladimir, mais Éva veut la voir avant vendredi ici.",
-            "Victor donne une interview vendredi, la vérifie vite et avertit Valérie avec Vincent.",
-            "Vous verrez l’interview de Vanessa vers vingt heures, avant que Valentin arrive ici.",
-            "Viviane écrit un livre sur cette interview de Vladimir, puis avertit Olivier et Yves."
+            "Victor prépare son interview de vendredi et veut revoir l’ordre de ses questions.",
+            "Mila retrouve l’interview de Victor et veut vérifier la date de publication.",
+            "Cette interview passe vendredi à midi et Valérie veut savoir qui vient parler.",
+            "Inès écoute l’interview avec Valérie et écrit le nom de la voisine.",
+            "Valérie propose une interview à Lina et lui demande où Victor habite en ville.",
+            "Le voisin écoute l’interview de Mila et veut lui dire ce qu’il trouve vrai.",
+            "Victor filme l’interview de Valérie et vérifie si sa voisine entend bien.",
+            "Mila ouvre son carnet pour l’interview et vérifie l’heure avec Victor devant la gare.",
+            "La voisine regarde une interview avec Lina et veut savoir où Victor l’a enregistrée.",
+            "Valérie revient après l’interview de Victor et demande à sa voisine de venir l’écouter."
           ]
         }
       ]
@@ -1408,48 +1368,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor lance le javelot vite.",
-            "Victor lance un javelot vendredi.",
-            "Valérie voit le javelot de Vincent.",
-            "Vanessa vend un javelot à Valentin.",
-            "Viviane observe un javelot vers Olivier.",
-            "Yves vérifie le javelot de Vladimir.",
-            "Éva range le javelot avec Victor.",
-            "Votre javelot arrive vers vingt heures.",
-            "Victor achète un javelot à Vanessa.",
-            "Vincent lance vite le javelot de Valérie."
+            "Victor tient le javelot au stade.",
+            "Mila voit le javelot de Victor.",
+            "Ce javelot appartient au club de Victor.",
+            "Inès dessine un javelot en vol.",
+            "Valérie range le javelot de Lina.",
+            "Le voisin observe le javelot au stade.",
+            "Victor pose son javelot au vestiaire.",
+            "Mila mesure le javelot avec Lina.",
+            "La voisine apporte le javelot à Victor.",
+            "Valérie lit les règles du javelot."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Vanessa vérifie le javelot de Victor avec Valentin vendredi.",
-            "Victor lance un javelot vendredi dans la vallée avec Valérie.",
-            "Vanessa vend un javelot neuf à Vincent avant les vacances.",
-            "Valentin vérifie le javelot de Viviane avant l’arrivée d’Olivier.",
-            "Yves observe le javelot de Vladimir vers la ville.",
-            "Éva range le javelot dans la valise de Victor vendredi.",
-            "Valérie lave le javelot avec Vincent avant la vente.",
-            "Vous devez vérifier le javelot avant vendredi soir.",
-            "Vanessa voit le javelot de Valentin vers la vitrine.",
-            "Olivier vend un vieux javelot à Yves avant vingt heures."
+            "Victor tient le javelot au stade avant le cours de vendredi.",
+            "Mila voit le javelot de Victor depuis le vieux banc du stade.",
+            "Ce javelot appartient au vieux club de Victor.",
+            "Inès dessine un javelot en vol avec son feutre vert.",
+            "Valérie range le javelot de Lina après sa visite chez Victor.",
+            "Le voisin observe le javelot au stade avec Valérie.",
+            "Victor pose son javelot au vestiaire avant de revenir en ville.",
+            "Mila mesure le javelot avec Lina avant la visite de Victor.",
+            "La voisine apporte le javelot à Victor avant le départ.",
+            "Valérie lit les règles du javelot avec Victor pendant la visite."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Vincent lance le javelot très vite, mais Victor et Vanessa préfèrent le vélo vendredi.",
-            "Quand Victor lance le javelot, Valérie observe la vallée et Vincent avertit Vanessa ici.",
-            "Valentin vend son javelot vendredi, mais Viviane veut vérifier toute la pointe avant.",
-            "Si le javelot d’Olivier arrive vendredi, Yves avertit Vladimir et Éva avec Victor ici.",
-            "Valérie nettoie le javelot, vérifie la pointe et avertit vite Vincent et Vanessa vendredi.",
-            "Vanessa observe le javelot vers la vallée, puis elle avertit Valentin et Viviane ici.",
-            "Olivier vend ce javelot à Vladimir, mais Éva veut le voir avant vendredi soir.",
-            "Victor achète un javelot neuf vendredi, le vérifie vite et avertit Valérie avec Vincent.",
-            "Vous verrez le javelot de Vanessa vers vingt heures, avant que Valentin arrive ici.",
-            "Viviane lave le javelot, observe la pointe et avertit Olivier avec Yves et Vladimir."
+            "Victor tient le javelot au stade et vérifie où Valérie peut se placer.",
+            "Mila voit le javelot de Victor et demande à Valérie quand il va lancer.",
+            "Ce javelot appartient au club de Victor et Valérie veut vérifier le marquage.",
+            "Inès dessine un javelot en vol et indique à Victor où la pointe devrait arriver.",
+            "Valérie range le javelot de Lina et vérifie si le vieux local est ouvert.",
+            "Le voisin observe le javelot au stade et retrouve Victor devant la tribune.",
+            "Victor pose son javelot au vestiaire et l’emporte pour le montrer à Valérie vendredi.",
+            "Mila mesure le javelot avec Lina et vérifie avec Valérie quel chiffre noter.",
+            "La voisine apporte le javelot à Victor et lui montre où Valérie veut attendre.",
+            "Valérie lit les règles du javelot et montre à sa voisine comment vérifier la distance."
           ]
         }
       ]
@@ -1461,48 +1421,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor lave le lavabo vite.",
-            "Victor lave le lavabo vendredi.",
-            "Valérie nettoie le lavabo de Vincent.",
-            "Vanessa vend un lavabo à Valentin.",
-            "Viviane répare le lavabo avec Olivier.",
-            "Yves vérifie le lavabo de Vladimir.",
-            "Éva range le chiffon sous le lavabo.",
-            "Votre lavabo arrive vers vendredi.",
-            "Victor achète un lavabo vert.",
-            "Vincent aime le lavabo de Valérie."
+            "Victor nettoie le lavabo du club.",
+            "Mila pose le savon au lavabo.",
+            "Ce lavabo est devant la vitre.",
+            "Inès lave ses mains au lavabo.",
+            "Valérie cherche le lavabo au musée.",
+            "Le voisin pose son verre au lavabo.",
+            "Victor essuie le lavabo de Valérie.",
+            "Mila voit le lavabo de Lina.",
+            "La voisine trouve une bague au lavabo.",
+            "Valérie ferme l’eau du lavabo."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Vanessa nettoie le lavabo de Victor avec Valentin vendredi.",
-            "Victor lave le lavabo avec Valérie avant vendredi soir.",
-            "Vanessa vend un lavabo neuf à Vincent avant les vacances.",
-            "Valentin vérifie le lavabo de Viviane avant l’arrivée d’Olivier.",
-            "Yves répare le lavabo de Vladimir avec une clé verte.",
-            "Éva range le savon sur le lavabo de Victor vendredi.",
-            "Valérie nettoie le lavabo avec Vincent avant la vente.",
-            "Vous devez vérifier le lavabo avant vendredi soir.",
-            "Vanessa voit le lavabo de Valentin vers la vitrine.",
-            "Olivier vend un vieux lavabo à Yves avant vingt heures."
+            "Victor nettoie le lavabo du club avant la visite de Valérie.",
+            "Mila pose le savon au lavabo dans la vieille salle de bain.",
+            "Ce lavabo est devant la vitre que Victor veut ouvrir.",
+            "Inès lave ses mains au lavabo avant le retour de Valérie.",
+            "Valérie cherche le lavabo au musée pendant sa visite de vendredi.",
+            "Le voisin pose son verre au lavabo avant la visite de Victor.",
+            "Victor essuie le lavabo de Valérie avec le chiffon vert du voisin.",
+            "Mila voit le lavabo de Lina en ouvrant la vieille porte.",
+            "La voisine trouve une bague au lavabo de Victor.",
+            "Valérie ferme l’eau du lavabo avant de repartir en ville."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Vincent a un lavabo neuf, mais Victor et Vanessa préfèrent le vieux lavabo vert.",
-            "Quand Victor lave le lavabo, Valérie vérifie le savon et Vincent avertit Vanessa ici.",
-            "Valentin vend son lavabo vendredi, mais Viviane veut vérifier tout le robinet avant.",
-            "Si le lavabo d’Olivier arrive vendredi, Yves avertit Vladimir et Éva avec Victor ici.",
-            "Valérie nettoie le lavabo, vérifie le robinet et avertit vite Vincent et Vanessa vendredi.",
-            "Vanessa observe le lavabo vert, puis elle avertit Valentin et Viviane vendredi soir.",
-            "Olivier vend ce lavabo à Vladimir, mais Éva veut le voir avant vendredi soir.",
-            "Victor achète un lavabo neuf vendredi, le vérifie vite et avertit Valérie avec Vincent.",
-            "Vous verrez le lavabo de Vanessa vers vingt heures, avant que Valentin arrive ici.",
-            "Viviane lave le lavabo, vérifie le savon et avertit Olivier avec Yves et Vladimir."
+            "Victor nettoie le lavabo du club et vérifie si l’eau coule bien devant sa voisine.",
+            "Mila pose le savon au lavabo et montre à Victor où se trouve la serviette.",
+            "Ce lavabo est devant la vitre et Valérie propose de déplacer le vieux meuble.",
+            "Inès lave ses mains au lavabo et vérifie où sa voisine range le savon.",
+            "Valérie cherche le lavabo au musée et retrouve Victor devant le panneau vert.",
+            "Le voisin pose son verre au lavabo et lui demande où mettre la vieille éponge.",
+            "Victor essuie le lavabo de Valérie et vérifie si la vitre peut rester ouverte.",
+            "Mila voit le lavabo de Lina et va chercher la serviette que Victor veut.",
+            "La voisine trouve une bague au lavabo et la montre à Valérie avant midi.",
+            "Valérie ferme l’eau du lavabo et avertit Victor quand sa voisine revient."
           ]
         }
       ]
@@ -1514,48 +1474,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor sent la lavande violette.",
-            "Victor sent la lavande vendredi.",
-            "Valérie cueille la lavande avec Vincent.",
-            "Vanessa vend de la lavande à Valentin.",
-            "Viviane observe la lavande vers Olivier.",
-            "Yves vérifie la lavande de Vladimir.",
-            "Éva range la lavande avec Victor.",
-            "Votre lavande arrive vers vendredi.",
-            "Victor achète de la lavande verte.",
-            "Vincent aime la lavande de Valérie."
+            "Victor sent la lavande du jardin.",
+            "Mila coupe de la lavande violette.",
+            "Cette lavande pousse devant la vitre.",
+            "Inès dessine la lavande de Victor.",
+            "Valérie choisit un sachet de lavande.",
+            "Le voisin arrose la lavande du jardin.",
+            "Victor offre de la lavande à Mila.",
+            "Mila voit la lavande au marché.",
+            "La voisine pose la lavande au soleil.",
+            "Valérie lave le vase de lavande."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Vanessa cueille la lavande de Victor avec Valentin vendredi.",
-            "Victor cueille la lavande avec Valérie vendredi dans la vallée.",
-            "Vanessa vend de la lavande à Vincent avant les vacances.",
-            "Valentin vérifie la lavande de Viviane avant l’arrivée d’Olivier.",
-            "Yves sent la lavande de Vladimir vers la villa verte.",
-            "Éva range la lavande dans la valise de Victor vendredi.",
-            "Valérie lave le linge avec de la lavande et Vincent.",
-            "Vous devez vérifier la lavande avant vendredi soir.",
-            "Vanessa voit la lavande de Valentin vers la vitrine.",
-            "Olivier vend de la vieille lavande à Yves avant vingt heures."
+            "Victor sent la lavande du jardin avec Valérie devant la maison.",
+            "Mila coupe de la lavande violette avec Valérie dans la vieille cour.",
+            "Cette lavande pousse devant la vitre près de la maison de Victor.",
+            "Inès dessine la lavande de Victor avec le vieux feutre violet.",
+            "Valérie choisit un sachet de lavande pour le vieux tiroir du voisin.",
+            "Le voisin arrose la lavande de Victor près de la vitre.",
+            "Victor offre de la lavande à Mila devant Valérie.",
+            "Mila voit la lavande au marché avec Valérie devant le stand.",
+            "La voisine pose la lavande près du volet de Victor.",
+            "Valérie lave le vase de lavande dans la vieille cuisine de Victor."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Vincent vend de la lavande, mais Victor et Vanessa préfèrent la vanille vendredi soir.",
-            "Quand Victor cueille la lavande, Valérie observe la vallée et Vincent avertit Vanessa ici.",
-            "Valentin vend sa lavande vendredi, mais Viviane veut vérifier toute la couleur avant.",
-            "Si la lavande d’Olivier arrive vendredi, Yves avertit Vladimir et Éva avec Victor ici.",
-            "Valérie lave la lavande, vérifie la couleur et avertit vite Vincent et Vanessa vendredi.",
-            "Vanessa observe la lavande vers la vallée, puis elle avertit Valentin et Viviane ici.",
-            "Olivier vend cette lavande à Vladimir, mais Éva veut la voir avant vendredi soir.",
-            "Victor achète de la lavande vendredi, la sent vite et avertit Valérie avec Vincent.",
-            "Vous verrez la lavande de Vanessa vers vingt heures, avant que Valentin arrive ici.",
-            "Viviane lave la lavande, vérifie la couleur et avertit Olivier avec Yves et Vladimir."
+            "Victor sent la lavande du jardin et vérifie si sa voisine reconnaît son parfum.",
+            "Mila coupe de la lavande violette et veut la mettre dans le vieux vase.",
+            "Cette lavande pousse devant la vitre et sa voisine vient la voir chaque vendredi.",
+            "Inès dessine la lavande de Victor et veut montrer à Valérie où les feuilles poussent.",
+            "Valérie choisit un sachet de lavande et veut demander à Victor si l’odeur lui plaît.",
+            "Le voisin arrose la lavande du jardin et vérifie si Victor veut un plant.",
+            "Victor offre de la lavande à Mila et lui montre le vase de Valérie.",
+            "Mila voit la lavande au marché et vérifie si la voisine vend aussi des graines.",
+            "La voisine pose la lavande au soleil et va chercher Valérie devant le portail.",
+            "Valérie lave le vase de lavande et l’emporte avec les nouvelles fleurs de sa voisine."
           ]
         }
       ]
@@ -1567,48 +1527,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor vide le lave-vaisselle vendredi.",
-            "Victor charge le lave-vaisselle vendredi.",
-            "Valérie vide le lave-vaisselle de Vincent.",
-            "Vanessa vend un lave-vaisselle à Valentin.",
-            "Viviane répare le lave-vaisselle avec Olivier.",
-            "Yves vérifie le lave-vaisselle de Vladimir.",
-            "Éva range les verres dans le lave-vaisselle.",
-            "Votre lave-vaisselle arrive vers vendredi.",
-            "Victor achète un lave-vaisselle neuf.",
-            "Vincent aime le lave-vaisselle de Valérie."
+            "Victor ouvre le lave-vaisselle à midi.",
+            "Mila remplit le lave-vaisselle avec soin.",
+            "Ce lave-vaisselle reste dans la cuisine.",
+            "Inès vide le lave-vaisselle avec Mila.",
+            "Valérie écoute le lave-vaisselle tourner.",
+            "Le voisin compare deux lave-vaisselle.",
+            "Victor lit la notice du lave-vaisselle.",
+            "Mila vérifie l’eau du lave-vaisselle.",
+            "La voisine remet le panier du lave-vaisselle.",
+            "Valérie nettoie le filtre du lave-vaisselle."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Vanessa vide le lave-vaisselle de Victor avec Valentin vendredi.",
-            "Victor vide le lave-vaisselle avec Valérie avant vendredi soir.",
-            "Vanessa vend un lave-vaisselle neuf à Vincent avant les vacances.",
-            "Valentin vérifie le lave-vaisselle de Viviane avant l’arrivée d’Olivier.",
-            "Yves répare le lave-vaisselle de Vladimir avec une clé verte.",
-            "Éva range les verres dans le lave-vaisselle de Victor vendredi.",
-            "Valérie nettoie le lave-vaisselle avec Vincent avant la vente.",
-            "Vous devez vérifier le lave-vaisselle avant vendredi soir.",
-            "Vanessa voit le lave-vaisselle de Valentin vers la vitrine.",
-            "Olivier vend un vieux lave-vaisselle à Yves avant vingt heures."
+            "Victor ouvre le lave-vaisselle à midi avant le retour de Valérie.",
+            "Mila remplit le lave-vaisselle avec soin dans la vieille cuisine verte.",
+            "Ce lave-vaisselle reste dans la cuisine près du vieux meuble de Valérie.",
+            "Inès vide le lave-vaisselle avec Mila avant leur sortie de vendredi.",
+            "Valérie écoute le lave-vaisselle tourner près de la vieille fenêtre.",
+            "Le voisin compare le lave-vaisselle au vieux modèle de Victor.",
+            "Victor lit la notice du lave-vaisselle avant la visite de son voisin.",
+            "Mila vérifie l’eau du lave-vaisselle avant de reprendre son vélo.",
+            "La voisine remet le panier du lave-vaisselle devant la table de Victor.",
+            "Valérie nettoie le filtre du lave-vaisselle après le repas de vendredi."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Vincent a un lave-vaisselle neuf, mais Victor et Vanessa préfèrent laver à la main.",
-            "Quand Victor vide le lave-vaisselle, Valérie vérifie les verres et Vincent avertit Vanessa ici.",
-            "Valentin vend son lave-vaisselle vendredi, mais Viviane veut vérifier tout le moteur avant.",
-            "Si le lave-vaisselle d’Olivier arrive vendredi, Yves avertit Vladimir et Éva avec Victor ici.",
-            "Valérie nettoie le lave-vaisselle, vérifie le filtre et avertit vite Vincent et Vanessa vendredi.",
-            "Vanessa observe le lave-vaisselle neuf, puis elle avertit Valentin et Viviane vendredi soir.",
-            "Olivier vend ce lave-vaisselle à Vladimir, mais Éva veut le voir avant vendredi soir.",
-            "Victor achète un lave-vaisselle neuf vendredi, le vérifie vite et avertit Valérie avec Vincent.",
-            "Vous verrez le lave-vaisselle de Vanessa vers vingt heures, avant que Valentin arrive ici.",
-            "Viviane vide le lave-vaisselle, vérifie les verres et avertit Olivier avec Yves et Vladimir."
+            "Victor ouvre le lave-vaisselle à midi et vérifie si sa voisine a rangé les verres.",
+            "Mila remplit le lave-vaisselle avec soin et met les verres près du verre de Victor.",
+            "Ce lave-vaisselle reste dans la cuisine et Victor vérifie si le nouveau panier va dedans.",
+            "Inès vide le lave-vaisselle avec Mila et retrouve le verre vert que Victor veut.",
+            "Valérie écoute le lave-vaisselle tourner et vérifie si sa voisine peut entendre le bruit.",
+            "Le voisin compare le lave-vaisselle au vieux modèle et demande à Valérie lequel elle préfère.",
+            "Victor lit la notice du lave-vaisselle et vérifie où se trouve le bouton vert.",
+            "Mila vérifie l’eau du lave-vaisselle et prévient Valérie si le voyant reste allumé.",
+            "La voisine remet le panier du lave-vaisselle et lui montre où le verre vert va.",
+            "Valérie nettoie le filtre du lave-vaisselle et le remet avant le retour de Victor."
           ]
         }
       ]
@@ -1620,48 +1580,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor lit un livre vert.",
-            "Victor lit un livre vendredi.",
-            "Valérie prête un livre à Vincent.",
-            "Vanessa vend un livre à Valentin.",
-            "Viviane achète un livre avec Olivier.",
-            "Yves vérifie le livre de Vladimir.",
-            "Éva range le livre avec Victor.",
-            "Votre livre arrive vers vendredi.",
-            "Victor ouvre un livre vert.",
-            "Vincent aime le livre de Valérie."
+            "Victor ouvre le livre de Lina.",
+            "Mila prête un livre à sa voisine.",
+            "Ce livre raconte une vieille histoire.",
+            "Inès retrouve le livre de Victor.",
+            "Valérie ferme son livre à midi.",
+            "Le voisin cherche un livre pour Mila.",
+            "Victor glisse son livre dans sa valise.",
+            "Mila vérifie la date du livre.",
+            "La voisine range un livre au salon.",
+            "Valérie lit un livre à Victor."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Vanessa vend le livre de Victor avec Valentin vendredi.",
-            "Victor lit un livre avec Valérie avant vendredi soir.",
-            "Vanessa prête un livre neuf à Vincent avant les vacances.",
-            "Valentin vérifie le livre de Viviane avant l’arrivée d’Olivier.",
-            "Yves ouvre le livre de Vladimir vers la vallée verte.",
-            "Éva range le livre sur la vitrine de Victor vendredi.",
-            "Valérie cherche le livre de Vincent avant la vente.",
-            "Vous devez rendre le livre avant vendredi soir.",
-            "Vanessa voit le livre de Valentin vers la vitrine.",
-            "Olivier vend un vieux livre à Yves avant vingt heures."
+            "Victor ouvre le livre de Lina avant la visite de Valérie.",
+            "Mila prête un livre à sa voisine pendant la visite de Victor.",
+            "Ce livre raconte une vieille histoire près de la ville de Victor.",
+            "Inès retrouve le livre de Victor sous la veste de Valérie.",
+            "Valérie ferme son livre à midi avant sa visite de vendredi.",
+            "Le voisin cherche un livre de voyage pour Mila.",
+            "Victor glisse son livre dans sa vieille valise verte.",
+            "Mila vérifie la date du livre avec Valérie devant l’école.",
+            "La voisine range un livre de Victor dans sa vitrine.",
+            "Valérie lit un livre à Victor pendant sa visite de vendredi."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Vincent a un livre neuf, mais Victor et Vanessa préfèrent le vieux livre vert.",
-            "Quand Victor lit le livre, Valérie vérifie la page et Vincent avertit Vanessa ici.",
-            "Valentin vend son livre vendredi, mais Viviane veut vérifier toute la couverture avant.",
-            "Si le livre d’Olivier arrive vendredi, Yves avertit Vladimir et Éva avec Victor ici.",
-            "Valérie lit le livre, vérifie la page vingt et avertit vite Vincent et Vanessa vendredi.",
-            "Vanessa observe le livre vert, puis elle avertit Valentin et Viviane vendredi soir.",
-            "Olivier vend ce livre à Vladimir, mais Éva veut le voir avant vendredi soir.",
-            "Victor achète un livre neuf vendredi, le lit vite et avertit Valérie avec Vincent.",
-            "Vous verrez le livre de Vanessa vers vingt heures, avant que Valentin arrive ici.",
-            "Viviane ouvre le livre, vérifie la page et avertit Olivier avec Yves et Vladimir."
+            "Victor ouvre le livre de Lina et retient le nom de la vieille ville.",
+            "Mila prête un livre à sa voisine et l’invite à le rendre vendredi.",
+            "Ce livre raconte une vieille histoire et Valérie lui demande quel village elle reconnaît.",
+            "Inès retrouve le livre de Victor et le pose devant sa voisine avant de partir.",
+            "Valérie ferme son livre à midi et va chercher le tome suivant chez Victor.",
+            "Le voisin cherche un livre pour Mila et vérifie si Victor connaît cet auteur.",
+            "Victor glisse son livre dans sa valise et vérifie si Valérie a pris le sien.",
+            "Mila vérifie la date du livre et demande à Victor s’il veut le rendre.",
+            "La voisine range un livre au salon et le reprend avant la visite de Victor.",
+            "Valérie lit un livre à Victor et retrouve le dessin qui va avec l’histoire."
           ]
         }
       ]
@@ -1673,47 +1633,47 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Quand Victor arrive, Valérie sourit.",
-            "Quand Vincent voit Vanessa, Valentin rit.",
-            "Quand Viviane arrive, Olivier ouvre vite.",
-            "Quand Yves voyage, Vladimir avertit Éva.",
-            "Quand Victor lave la voiture, Valérie aide.",
-            "Quand Vanessa vend, Vincent vérifie vite.",
-            "Quand Valentin arrive, Viviane le voit.",
-            "Quand Olivier voit Victor, il avertit Yves.",
-            "Quand Éva arrive vendredi, Vladimir sert Victor.",
-            "Quand vous arrivez, Valérie vous avertit."
+            "Quand Victor vient, Valérie l’attend.",
+            "Quand Mila ouvre, Victor regarde.",
+            "Quand Valérie vérifie, Victor répond.",
+            "Quand Victor parle, Mila le voit.",
+            "Quand Valérie roule, Inès la voit.",
+            "Quand le voisin arrive, Mila sort.",
+            "Quand Victor ouvre, Valérie entre.",
+            "Quand Mila revient, Victor sourit.",
+            "Quand la voisine parle, Victor écoute.",
+            "Quand Valérie range, Victor vérifie."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Quand Victor arrive vendredi, Valérie vérifie la voiture avec Vincent.",
-            "Quand Vanessa voyage vers Valence, Valentin avertit Viviane vite.",
-            "Quand Olivier lave la vitre, Yves vérifie la valise de Vladimir.",
-            "Quand Éva vend sa voiture, Victor avertit Valérie avant vendredi.",
-            "Quand Vincent ouvre la villa, Vanessa observe la vallée verte.",
-            "Quand Valentin livre vingt livres, Viviane vérifie la facture vite.",
-            "Quand vous voyez Olivier, avertissez Yves avant vendredi soir.",
-            "Quand Vladimir arrive devant la ville, Éva avertit Victor vite.",
-            "Quand Valérie vend la valise verte, Vincent vérifie le prix.",
-            "Quand Vanessa observe la vieille voiture, Valentin ouvre vite le capot."
+            "Quand Victor vient, Valérie l’attend devant la vieille vitrine.",
+            "Quand Mila ouvre, Victor regarde le vieux plan de Valérie.",
+            "Quand Valérie vérifie, Victor répond devant la maison de sa voisine.",
+            "Quand Victor parle, Mila le voit derrière la vitre de Valérie.",
+            "Quand Valérie roule, Inès la voit sur la vieille route du voisin.",
+            "Quand le voisin arrive, Mila sort pour retrouver son vélo.",
+            "Quand Victor ouvre, Valérie entre devant l’ancienne vitrine.",
+            "Quand Mila revient, Victor sourit devant la maison de Valérie.",
+            "Quand la voisine parle, Victor écoute avec Valérie derrière la vitre.",
+            "Quand Valérie range, Victor vérifie devant la vieille porte."
           ]
         },
         {
           "level": "b1",
           "sentences": [
-            "Quand Victor fait du vélo, son cerveau reçoit plus d’oxygène et se réveille.",
-            "Quand Victor arrive vendredi, Valérie vérifie la voiture et Vincent avertit Vanessa avec Valentin.",
-            "Quand Viviane voyage vers Valence, Olivier vérifie la valise et avertit Yves avant vendredi.",
-            "Quand Vladimir lave la voiture verte, Éva observe la vitre et avertit vite Victor.",
-            "Quand Valérie vend sa vieille valise, Vincent vérifie le prix et avertit Vanessa vendredi.",
-            "Quand Valentin ouvre la villa vendredi, Viviane observe la vallée et avertit Olivier vite.",
-            "Quand Yves livre vingt livres à Vladimir, Éva vérifie la facture et avertit Victor ici.",
-            "Quand Vanessa arrive devant la ville, Vincent vérifie la voiture et avertit Valentin vite.",
-            "Quand Olivier voit la vieille valise verte, Viviane avertit Yves et Vladimir vendredi.",
-            "Quand vous arrivez vendredi, Valérie vérifie votre valise et avertit Victor avec Éva."
+            "Quand Victor vient au marché, Valérie l’attend devant la vieille vitrine de sa voisine.",
+            "Quand Mila ouvre le livre, Victor regarde la vieille carte de la ville.",
+            "Quand Valérie vérifie la date du voyage, Victor répond puis ouvre le vieux carnet.",
+            "Quand Victor parle, Mila le voit dans la vitre et avertit sa voisine.",
+            "Quand Valérie roule, Inès la voit et vérifie si le voisin peut traverser.",
+            "Quand le voisin arrive vendredi, Mila sort et va regarder son vélo devant la maison.",
+            "Quand Victor ouvre le magasin, Valérie entre et vérifie le prix du vieux vélo.",
+            "Quand Mila revient vendredi, Victor sourit et propose une visite à sa voisine.",
+            "Quand la voisine parle du vieux jardin, Victor écoute et propose de venir.",
+            "Quand Valérie range les verres, Victor vérifie si sa voisine veut revenir vendredi."
           ]
         }
       ]
@@ -1725,48 +1685,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor écoute la radio vendredi.",
-            "Valérie allume la radio de Vincent.",
-            "Vanessa vend une radio à Valentin.",
-            "Viviane répare la radio avec Olivier.",
-            "Yves vérifie la radio de Vladimir.",
-            "Éva range la radio avec Victor.",
-            "Votre radio arrive vers vendredi.",
-            "Victor achète une radio verte.",
-            "Vincent aime la radio de Valérie.",
-            "Vous avez une radio vers la vitre."
+            "Victor écoute la radio le vendredi.",
+            "Mila trouve la radio de Valérie.",
+            "Cette radio vient du vieux magasin.",
+            "Inès ouvre la radio avec Victor.",
+            "Valérie règle la radio du voisin.",
+            "Le voisin éteint la radio de Victor.",
+            "Victor parle à la radio du village.",
+            "Mila baisse la radio devant Valérie.",
+            "La voisine allume la radio à nouveau.",
+            "Valérie écoute une radio en ville."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Victor écoute la radio avec Valérie avant vendredi soir.",
-            "Vanessa vend une radio neuve à Vincent avant les vacances.",
-            "Valentin vérifie la radio de Viviane avant l’arrivée d’Olivier.",
-            "Yves répare la radio de Vladimir avec une clé verte.",
-            "Éva range la radio sur la vitrine de Victor vendredi.",
-            "Valérie allume la radio avec Vincent avant la vente.",
-            "Vous devez vérifier la radio avant vendredi soir.",
-            "Vanessa voit la radio de Valentin vers la vitrine.",
-            "Olivier vend une vieille radio à Yves avant vingt heures.",
-            "Victor écoute la radio dans la voiture de Vincent vendredi."
+            "Victor écoute la radio le vendredi avec Valérie dans la vieille voiture.",
+            "Mila trouve la radio de Valérie dans le vieux placard du voisin.",
+            "Cette radio vient du vieux magasin près de la ville de Victor.",
+            "Inès ouvre la radio avec Victor pour sa visite de vendredi.",
+            "Valérie règle la radio du voisin avant sa sortie avec Victor.",
+            "Le voisin éteint la radio de Victor devant la vitre.",
+            "Victor parle à la radio du village avec Valérie.",
+            "Mila baisse la radio devant Valérie avant la visite des voisins.",
+            "La voisine allume la radio à nouveau devant Victor.",
+            "Valérie écoute une radio en ville sur son trajet avec Victor."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Valérie sèche ses cheveux, elle écoute la radio avec une vive attention.",
-            "Quand Victor écoute la radio, Valérie vérifie la voiture et Vincent avertit Vanessa ici.",
-            "Valentin vend sa radio vendredi, mais Viviane veut vérifier toute la voix avant.",
-            "Si la radio d’Olivier arrive vendredi, Yves avertit Vladimir et Éva avec Victor ici.",
-            "Valérie allume la radio, vérifie le volume et avertit vite Vincent et Vanessa vendredi.",
-            "Vanessa observe la radio verte, puis elle avertit Valentin et Viviane vendredi soir.",
-            "Olivier vend cette radio à Vladimir, mais Éva veut la voir avant vendredi soir.",
-            "Victor achète une radio neuve vendredi, la vérifie vite et avertit Valérie avec Vincent.",
-            "Vous verrez la radio de Vanessa vers vingt heures, avant que Valentin arrive ici.",
-            "Viviane répare la radio, vérifie le volume et avertit Olivier avec Yves et Vladimir."
+            "Victor écoute la radio le vendredi et vérifie où les travaux bloquent la ville.",
+            "Mila trouve la radio de Valérie et veut la réparer avant de partir.",
+            "Cette radio vient du vieux magasin et Valérie vérifie si elle capte le programme.",
+            "Inès ouvre la radio avec Victor et vérifie où se trouve sa station préférée.",
+            "Valérie règle la radio du voisin et retrouve la voix qu’elle voulait entendre.",
+            "Le voisin éteint la radio de Victor et va retrouver Valérie dans le hall.",
+            "Victor parle à la radio du village et invite sa voisine à venir.",
+            "Mila baisse la radio devant Valérie et vérifie si Victor peut lire en silence.",
+            "La voisine allume la radio à nouveau pour avoir les nouvelles avec Valérie.",
+            "Valérie écoute une radio en ville et veut retrouver le titre du morceau."
           ]
         }
       ]
@@ -1778,48 +1738,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor prépare une salade vendredi.",
-            "Valérie sert la salade à Vincent.",
-            "Vanessa vend une salade à Valentin.",
-            "Viviane lave la salade avec Olivier.",
-            "Yves vérifie la salade de Vladimir.",
-            "Éva range la salade avec Victor.",
-            "Votre salade arrive vers vendredi.",
-            "Victor achète une salade verte.",
-            "Vincent aime la salade de Valérie.",
-            "Vous avez une salade vers vingt heures."
+            "Victor verse la sauce sur la salade.",
+            "Mila lave la salade au lavabo.",
+            "Cette salade vient du potager voisin.",
+            "Inès prépare la salade avec Valérie.",
+            "Valérie pose la salade près du verre.",
+            "Le voisin choisit une salade pour Victor.",
+            "Victor veut goûter la salade maison.",
+            "Mila verse le vinaigre sur la salade.",
+            "La voisine apporte la salade avec Lina.",
+            "Valérie partage la salade avec Victor."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Valérie sert une salade de betterave avec du vinaigre.",
-            "Victor prépare la salade avec Valérie avant vendredi soir.",
-            "Vanessa sert une salade verte à Vincent avant les vacances.",
-            "Valentin vérifie la salade de Viviane avant l’arrivée d’Olivier.",
-            "Yves lave la salade de Vladimir avec une passoire verte.",
-            "Éva range la salade sur la table de Victor vendredi.",
-            "Valérie sert la salade avec Vincent avant la vente.",
-            "Vous devez vérifier la salade avant vendredi soir.",
-            "Vanessa voit la salade de Valentin vers la vitrine.",
-            "Olivier lave la salade avec Yves avant vingt heures."
+            "Victor verse la sauce sur la salade de Valérie.",
+            "Mila lave la salade au lavabo dans la vieille cuisine de Valérie.",
+            "Cette salade vient du potager voisin derrière la maison de Victor.",
+            "Inès prépare la salade avec Valérie avant le repas de vendredi.",
+            "Valérie pose la salade près du verre de sa voisine.",
+            "Le voisin choisit une salade pour Victor devant le stand vert.",
+            "Victor veut goûter la salade maison avec sa voisine à midi.",
+            "Mila verse le vinaigre sur la salade avant sa visite chez Victor.",
+            "La voisine apporte la salade avec Lina chez Valérie.",
+            "Valérie partage la salade avec Victor pendant sa pause de vendredi."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Victor prépare la salade, Valérie vérifie la sauce et Vincent avertit Vanessa ici.",
-            "Valentin sert sa salade vendredi, mais Viviane veut vérifier toute la sauce avant.",
-            "Si la salade d’Olivier arrive vendredi, Yves avertit Vladimir et Éva avec Victor ici.",
-            "Valérie lave la salade, vérifie la sauce et avertit vite Vincent et Vanessa vendredi.",
-            "Vanessa observe la salade verte, puis elle avertit Valentin et Viviane vendredi soir.",
-            "Olivier sert cette salade à Vladimir, mais Éva veut la voir avant vendredi soir.",
-            "Victor prépare une salade verte vendredi, la vérifie vite et avertit Valérie avec Vincent.",
-            "Vous verrez la salade de Vanessa vers vingt heures, avant que Valentin arrive ici.",
-            "Viviane lave la salade, vérifie la sauce et avertit Olivier avec Yves et Vladimir.",
-            "Éva vend sa salade verte vendredi, avertit Victor et vérifie vite la facture de Valérie."
+            "Victor verse la sauce sur la salade puis invite sa voisine à venir goûter.",
+            "Mila lave la salade au lavabo et pose le bol vert devant Victor.",
+            "Cette salade vient du potager voisin et Valérie la garde pour sa visite.",
+            "Inès prépare la salade avec Valérie et vérifie si Victor veut du vinaigre.",
+            "Valérie pose la salade près du verre et vérifie si Victor veut du citron.",
+            "Le voisin choisit une salade pour Victor et demande à Valérie où la livrer.",
+            "Victor veut goûter la salade maison et retrouve la vieille assiette près du lavabo.",
+            "Mila verse le vinaigre sur la salade et demande si Valérie veut aussi manger.",
+            "La voisine apporte la salade avec Lina et aide Victor à trouver le vinaigre.",
+            "Valérie partage la salade avec Victor et vérifie si sa voisine veut aussi manger."
           ]
         }
       ]
@@ -1831,48 +1791,48 @@
           "level": "a1",
           "number": "plur",
           "sentences": [
-            "Victor prépare ses vacances vendredi.",
-            "Valérie voyage en vacances avec Vincent.",
-            "Vanessa vend sa voiture avant les vacances.",
-            "Viviane réserve les vacances avec Olivier.",
-            "Yves vérifie les vacances de Vladimir.",
-            "Éva range la valise avant les vacances.",
-            "Vos vacances arrivent vers vendredi.",
-            "Victor aime les vacances à Venise.",
-            "Vincent attend les vacances de Valérie.",
-            "Vous avez des vacances vers Valence."
+            "Victor prépare ses vacances au lac.",
+            "Mila raconte ses vacances à Valérie.",
+            "Ces vacances plaisent à la voisine.",
+            "Inès découvre ses photos de vacances.",
+            "Valérie réserve ses vacances en ville.",
+            "Le voisin prépare les vacances de Mila.",
+            "Victor montre ses vacances en photo.",
+            "Mila termine ses vacances chez Valérie.",
+            "La voisine prévoit des vacances à vélo.",
+            "Valérie veut passer ses vacances dehors."
           ]
         },
         {
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Valérie voyage en caravane avec ses voisins pendant les vacances de février.",
-            "Victor prépare ses vacances avec Valérie avant vendredi soir.",
-            "Vanessa réserve des vacances à Venise pour Vincent vendredi.",
-            "Valentin vérifie les vacances de Viviane avant l’arrivée d’Olivier.",
-            "Yves voyage en vacances avec Vladimir vers la vallée verte.",
-            "Éva range la valise de Victor avant les vacances vendredi.",
-            "Valérie attend les vacances avec Vincent avant la vente.",
-            "Vous devez vérifier vos vacances avant vendredi soir.",
-            "Vanessa rêve des vacances de Valentin vers la vallée.",
-            "Olivier vend sa voiture avant les vacances d’Yves vendredi."
+            "Victor prépare ses vacances au lac avec Valérie près de la gare.",
+            "Mila raconte ses vacances à Valérie dans le jardin de Victor.",
+            "Ces vacances plaisent à la voisine qui revient de la vallée.",
+            "Inès découvre ses photos de vacances avec Valérie devant la fenêtre.",
+            "Valérie réserve ses vacances en ville avant la visite de Victor.",
+            "Le voisin prépare les vacances de Mila vendredi avant de partir.",
+            "Victor montre ses vacances en photo avec sa voisine à midi.",
+            "Mila termine ses vacances chez Valérie après un voyage en ville.",
+            "La voisine prévoit ses vacances à vélo avec Victor.",
+            "Valérie veut passer ses vacances dehors avant de reprendre le travail."
           ]
         },
         {
           "level": "b1",
           "number": "plur",
           "sentences": [
-            "Quand Victor prépare les vacances, Valérie vérifie la valise et Vincent avertit Vanessa ici.",
-            "Valentin voyage en vacances vendredi, mais Viviane veut vérifier toute la voiture avant.",
-            "Si les vacances d’Olivier arrivent vendredi, Yves avertit Vladimir et Éva avec Victor ici.",
-            "Valérie lave la voiture, vérifie la valise et avertit Vincent avant les vacances.",
-            "Vanessa observe la vallée verte en vacances, puis elle avertit Valentin et Viviane vendredi.",
-            "Olivier vend sa voiture avant les vacances, mais Éva veut la voir vendredi soir.",
-            "Victor achète une valise neuve vendredi, la vérifie vite et avertit Valérie avant les vacances.",
-            "Vous verrez les vacances de Vanessa vers vingt heures, avant que Valentin arrive ici.",
-            "Viviane voyage vers Valence pendant les vacances, vérifie la villa et avertit Olivier et Yves.",
-            "Vladimir réserve les vacances avec Éva vendredi, vérifie vite le prix et avertit Victor ici."
+            "Victor prépare ses vacances au lac et vérifie où se trouve la vieille auberge.",
+            "Mila raconte ses vacances à Valérie et montre une photo de la vieille ville.",
+            "Ces vacances plaisent à la voisine et Victor lui demande où elle veut retourner.",
+            "Inès découvre ses photos de vacances et remet dans l’ordre les vues du village.",
+            "Valérie réserve ses vacances en ville et demande si sa voisine veut venir aussi.",
+            "Le voisin prépare les vacances de Mila et vérifie quel livre Victor lui prête.",
+            "Victor montre ses vacances en photo et montre à Valérie la vieille piste cyclable.",
+            "Mila termine ses vacances chez Valérie et ouvre la vieille valise devant sa voisine.",
+            "La voisine prévoit des vacances à vélo et vérifie la route avec Valérie.",
+            "Valérie veut passer ses vacances dehors et visite avec Victor le village près du lac."
           ]
         }
       ]
@@ -1883,48 +1843,48 @@
         {
           "level": "a1",
           "sentences": [
-            "Valérie ouvre la vitre vendredi.",
-            "Valérie lave la voiture vendredi.",
-            "Valérie voit Victor à Valence.",
-            "Valérie vend sa vieille voiture.",
-            "Valérie arrive vers vingt heures.",
-            "Valérie vérifie la valise verte.",
-            "Valérie ouvre la villa de Vincent.",
-            "Valérie avertit Vanessa avant vendredi.",
-            "Valérie observe la vallée avec Viviane.",
-            "Valérie livre vingt livres à Valentin."
+            "Valérie ouvre le vieux portail.",
+            "Mila parle à Valérie du vélo.",
+            "Valérie recopie l’adresse sur l’enveloppe.",
+            "Inès montre le vase à Valérie.",
+            "Valérie voit des vagues sur le lac.",
+            "Le voisin retrouve Valérie près du stade.",
+            "Victor remet son livre à Valérie.",
+            "Mila retrouve la veste de Valérie.",
+            "La voisine prépare un verre à Valérie.",
+            "Valérie revient du marché à vélo."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Papa a acheté un beau vélo violet à Valérie.",
-            "Valérie lave la voiture avec Victor avant vendredi soir.",
-            "Valérie vend sa vieille valise à Vincent avant les vacances.",
-            "Valérie vérifie l’adresse de Vanessa avant l’arrivée de Valentin.",
-            "Valérie voyage vers Valence avec Viviane et Olivier vendredi.",
-            "Valérie observe la ville verte avec Yves vers vingt heures.",
-            "Valérie ouvre la villa de Vladimir avec Éva vendredi.",
-            "Valérie avertit Victor avant de vérifier la vente de vendredi.",
-            "Valérie livre vingt livres à Vincent avant les vacances.",
-            "Valérie voit la vieille voiture de Vanessa vers la vitrine."
+            "Valérie ouvre le vieux portail avant son trajet de vendredi.",
+            "Mila parle à Valérie du vélo en revenant de la ville.",
+            "Valérie recopie l’adresse sur l’enveloppe avec sa petite voisine.",
+            "Inès montre le vase à Valérie avant le retour de Victor.",
+            "Valérie voit les vagues soulevées par le vent près de la rive.",
+            "Le voisin retrouve Valérie près du stade avec Victor.",
+            "Victor remet son livre à Valérie avant la sortie de vendredi.",
+            "Mila retrouve la veste de Valérie dans le vieux placard de Victor.",
+            "La voisine prépare un verre à Valérie sur la table verte.",
+            "Valérie revient du marché à vélo avec les livres de Victor."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Valérie arrive vendredi, Victor vérifie la voiture et Vincent avertit Vanessa ici.",
-            "Valérie vend sa voiture vendredi, mais Valentin veut vérifier tout le moteur avant.",
-            "Si Valérie arrive vers vingt heures, Viviane avertit Olivier et Yves avec Vladimir ici.",
-            "Valérie lave la voiture verte, vérifie la valise et avertit vite Victor vendredi.",
-            "Valérie observe la vallée verte, puis elle avertit Vincent et Vanessa vendredi soir.",
-            "Valérie vend cette valise à Valentin, mais Viviane veut la voir avant vendredi soir.",
-            "Valérie achète un livre neuf vendredi, le lit vite et avertit Victor avec Vincent.",
-            "Vous verrez Valérie vers vingt heures, avant que Vanessa arrive à la villa ici.",
-            "Valérie voyage vers Valence pendant les vacances, vérifie la villa et avertit Olivier et Yves.",
-            "Valérie réserve les vacances avec Éva vendredi, vérifie vite le prix et avertit Victor ici."
+            "Valérie ouvre le vieux portail et demande à Victor où sa voisine l’attend.",
+            "Mila parle à Valérie du vélo et lui propose de retrouver Victor devant la gare.",
+            "Valérie recopie l’adresse sur l’enveloppe et vérifie quand Victor peut poster sa lettre.",
+            "Inès montre le vase à Valérie et vérifie si sa voisine veut de nouvelles fleurs.",
+            "Valérie voit le vent soulever des vagues et avertit Victor avant sa sortie.",
+            "Le voisin retrouve Valérie au stade et lui montre le nouveau chemin du village.",
+            "Victor remet son livre à Valérie et lui demande de l’ouvrir près de la vitre.",
+            "Mila retrouve la veste de Valérie et la donne à sa voisine avant de partir.",
+            "La voisine prépare un verre à Valérie et vérifie si Victor veut venir boire.",
+            "Valérie revient du marché à vélo et va prévenir sa voisine devant le portail."
           ]
         }
       ]
@@ -1936,48 +1896,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor voit la vallée vendredi.",
-            "Valérie observe la vallée de Vincent.",
-            "Vanessa vend une villa dans la vallée.",
-            "Viviane arrive vers la vallée avec Olivier.",
-            "Yves vérifie la vallée de Vladimir.",
-            "Éva voyage vers la vallée avec Victor.",
-            "Votre vallée est vraiment verte.",
-            "Victor aime la vallée de Valence.",
-            "Vincent lave la voiture dans la vallée.",
-            "Vous avez vu la vallée vendredi."
+            "Victor voit la vallée depuis le pont.",
+            "Mila dessine la vallée en vert.",
+            "Cette vallée paraît vaste à midi.",
+            "Inès traverse la vallée avec Mila.",
+            "Valérie photographie la vallée du village.",
+            "Le voisin montre la vallée à Lina.",
+            "Victor suit la vallée vers la rivière.",
+            "Mila voit la vallée de loin.",
+            "La voisine découvre la vallée en train.",
+            "Valérie revient de la vallée à vélo."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Valérie monte son cheval chaque vendredi dans la vallée avec son voisin.",
-            "Victor voit la vallée avec Valérie avant vendredi soir.",
-            "Vanessa vend une villa dans la vallée à Vincent vendredi.",
-            "Valentin observe la vallée de Viviane avant l’arrivée d’Olivier.",
-            "Yves voyage vers la vallée avec Vladimir en voiture verte.",
-            "Éva observe la vallée verte de Victor vendredi soir.",
-            "Valérie lave la voiture avec Vincent dans la vallée vendredi.",
-            "Vous devez vérifier la vallée avant vendredi soir.",
-            "Vanessa voit la vallée de Valentin vers la ville.",
-            "Olivier vend sa villa de la vallée à Yves vendredi."
+            "Victor voit la vallée depuis le pont avec Valérie.",
+            "Mila dessine la vallée en vert avec le vieux crayon de Victor.",
+            "Cette vallée paraît vaste à midi depuis la vieille fenêtre du train.",
+            "Inès traverse la vallée avec Mila avant la visite de vendredi.",
+            "Valérie photographie la vallée du village pendant sa sortie avec Victor.",
+            "Le voisin parle de la vallée à Lina devant Valérie.",
+            "Victor suit la vallée vers la rivière avec sa voisine.",
+            "Mila voit la vallée de loin avec Valérie le vendredi.",
+            "La voisine découvre la vallée en train avec Valérie.",
+            "Valérie revient de la vallée en vélo par le vieux pont."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Victor observe la vallée, Valérie vérifie la voiture et Vincent avertit Vanessa ici.",
-            "Valentin vend sa villa de la vallée vendredi, mais Viviane veut vérifier le prix.",
-            "Si la vallée est verte vendredi, Yves avertit Vladimir et Éva avec Victor ici.",
-            "Valérie observe la vallée, vérifie la voiture et avertit vite Vincent et Vanessa vendredi.",
-            "Vanessa voyage vers la vallée verte, puis elle avertit Valentin et Viviane vendredi soir.",
-            "Olivier vend cette villa de la vallée à Vladimir, mais Éva veut la voir vendredi.",
-            "Victor achète une villa vendredi, observe la vallée vite et avertit Valérie avec Vincent.",
-            "Vous verrez la vallée de Vanessa vers vingt heures, avant que Valentin arrive ici.",
-            "Viviane voyage vers la vallée, vérifie la villa et avertit Olivier avec Yves et Vladimir.",
-            "Éva vend sa voiture vendredi, avertit Victor et vérifie vite la vallée de Valérie."
+            "Victor voit la vallée depuis le pont et montre à Valérie la vieille route.",
+            "Mila dessine la vallée en vert et montre à Valérie où coule la rivière.",
+            "Cette vallée paraît vaste à midi et Victor voit les villages au loin.",
+            "Inès traverse la vallée avec Mila et vérifie si Victor veut descendre vers la rivière.",
+            "Valérie photographie la vallée du village et choisit une vue où la rive reste visible.",
+            "Le voisin parle de la vallée et invite Victor à découvrir la vieille route.",
+            "Victor suit la vallée vers la rivière avant de retrouver Valérie devant le pont.",
+            "Mila voit la vallée de loin et veut savoir où le vent se lève.",
+            "La voisine découvre la vallée en train et montre à Victor les vieux villages.",
+            "Valérie revient de la vallée à vélo puis va trouver Victor devant la gare."
           ]
         }
       ]
@@ -1989,48 +1949,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor arrive vendredi avec Valérie.",
-            "Valérie vend sa voiture vendredi.",
-            "Vanessa voit Vincent vendredi soir.",
-            "Viviane voyage vendredi avec Olivier.",
-            "Yves vérifie la valise vendredi.",
-            "Éva lave la vitre vendredi.",
-            "Votre livre arrive vendredi vers vingt heures.",
-            "Victor ouvre la villa vendredi.",
-            "Vincent avertit Vanessa vendredi soir.",
-            "Vous avez rendez-vous vendredi avec Valérie."
+            "Victor prépare vendredi sa sortie en ville.",
+            "Mila voit Valérie vendredi au marché.",
+            "Ce vendredi commence avec du vent.",
+            "Inès traverse la ville vendredi.",
+            "Valérie réserve vendredi une petite visite.",
+            "Le voisin ouvre vendredi sa boutique.",
+            "Victor retrouve vendredi le vieux vélo.",
+            "Mila va vendredi voir sa voisine.",
+            "La voisine travaille vendredi avec Lina.",
+            "Valérie invite Victor vendredi au jardin."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Victor lave ses cheveux avec du shampoing le vendredi.",
-            "Victor arrive vendredi avec Valérie vers vingt heures.",
-            "Vanessa vend sa voiture vendredi à Vincent avant les vacances.",
-            "Valentin vérifie la valise de Viviane vendredi avant l’arrivée d’Olivier.",
-            "Yves voyage vendredi vers la vallée avec Vladimir.",
-            "Éva lave la voiture vendredi avec Victor avant la vente.",
-            "Valérie observe la ville vendredi avec Vincent et Vanessa.",
-            "Vous devez vérifier le livre avant vendredi soir.",
-            "Vanessa voit la vitrine de Valentin vendredi vers vingt heures.",
-            "Olivier vend sa villa vendredi à Yves avant vingt heures."
+            "Victor prépare vendredi sa sortie en ville avec Valérie.",
+            "Mila voit Valérie vendredi au marché avant de reprendre son vélo.",
+            "Ce vendredi commence avec du vent devant la maison de Victor.",
+            "Inès traverse la ville vendredi avec sa voisine Valérie.",
+            "Valérie réserve vendredi une petite visite pour ses voisins du village.",
+            "Le voisin ouvre vendredi sa boutique près de la ville de Victor.",
+            "Victor retrouve vendredi le vieux vélo devant le magasin de Valérie.",
+            "Mila va vendredi voir sa voisine en arrivant dans la ville.",
+            "La voisine travaille vendredi avec Lina dans la vieille salle de Victor.",
+            "Valérie invite Victor vendredi au jardin avant son voyage en ville."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand vendredi arrive, Victor vérifie la voiture et Valérie avertit Vincent et Vanessa ici.",
-            "Valentin vend sa voiture vendredi, mais Viviane veut vérifier tout le moteur avant.",
-            "Si vendredi arrive vite, Yves avertit Vladimir et Éva avec Victor vers vingt heures.",
-            "Valérie lave la voiture verte vendredi, vérifie la valise et avertit vite Vincent.",
-            "Vanessa observe la ville vendredi, puis elle avertit Valentin et Viviane vers vingt heures.",
-            "Olivier vend cette villa vendredi à Vladimir, mais Éva veut la voir avant.",
-            "Viviane achète un livre neuf vendredi, le lit vite et avertit Valérie avec Vincent.",
-            "Vous verrez Vanessa vendredi vers vingt heures, avant que Valentin arrive à la villa ici.",
-            "Viviane voyage vendredi vers Valence, vérifie la villa et avertit Olivier avec Yves et Vladimir.",
-            "Éva réserve les vacances vendredi, vérifie vite le prix et avertit Victor avec Valérie ici."
+            "Victor prépare vendredi sa sortie en ville et vérifie le trajet du vieux tram.",
+            "Mila voit Valérie vendredi au marché et lui montre le vieux stand de son voisin.",
+            "Ce vendredi commence avec du vent et Valérie ferme la vieille fenêtre avant de sortir.",
+            "Inès traverse la ville vendredi et vérifie où Victor veut déjeuner avec Valérie.",
+            "Valérie réserve vendredi une petite visite et leur montre le vieux musée à découvrir.",
+            "Le voisin ouvre vendredi sa boutique et appelle Valérie quand elle peut venir.",
+            "Victor retrouve vendredi le vieux vélo et vérifie si sa voisine veut le reprendre.",
+            "Mila va vendredi voir sa voisine et lui propose le vieux livre de Victor.",
+            "La voisine travaille vendredi avec Lina et prend un verre avant sa visite en ville.",
+            "Valérie invite Victor vendredi au jardin et lui demande d’apporter son vieux livre."
           ]
         }
       ]
@@ -2042,48 +2002,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor sent le vent vendredi.",
-            "Valérie voit le vent avec Vincent.",
-            "Vanessa observe le vent vers Valence.",
-            "Viviane aime le vent de la vallée.",
-            "Yves vérifie le vent avec Vladimir.",
-            "Éva lave la vitre avec le vent.",
-            "Votre vent arrive vers vendredi.",
-            "Victor ouvre la vitre au vent.",
-            "Vincent attend le vent de Valérie.",
-            "Vous avez vu le vent vendredi."
+            "Victor écoute le vent dans l’arbre.",
+            "Mila voit le vent soulever des feuilles.",
+            "Ce vent secoue la vieille vitre.",
+            "Inès avance dans le vent de midi.",
+            "Valérie mesure le vent avec Victor.",
+            "Le voisin attend que le vent baisse.",
+            "Victor décrit le vent à sa voisine.",
+            "Mila observe le vent du large.",
+            "La voisine ferme la porte au vent.",
+            "Valérie sent le vent avec Victor."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Victor sent le vent avec Valérie avant vendredi soir.",
-            "Vanessa observe le vent vers la vallée avec Vincent.",
-            "Valentin vérifie le vent de Viviane avant l’arrivée d’Olivier.",
-            "Yves voyage avec le vent vers Vladimir vendredi.",
-            "Éva ouvre la vitre avec le vent de Victor vendredi.",
-            "Valérie lave la voiture avant le vent avec Vincent.",
-            "Vous devez vérifier le vent avant vendredi soir.",
-            "Vanessa voit le vent sur la vitrine de Valentin.",
-            "Olivier vend sa voiture avant le vent d’Yves vendredi.",
-            "Victor avertit Vincent que le vent arrive vers vingt heures."
+            "Victor écoute le vent dans l’arbre avec Valérie devant la vitre.",
+            "Mila voit le vent soulever des feuilles avec sa voisine.",
+            "Ce vent secoue la vieille vitre pendant la visite de Victor.",
+            "Inès avance dans le vent avec sa petite voisine.",
+            "Valérie mesure le vent avec Victor près de la vieille tour.",
+            "Le voisin attend que le vent baisse avant la visite.",
+            "Victor décrit le vent à sa voisine devant la fenêtre.",
+            "Mila note le vent sur la fiche verte de Victor.",
+            "La voisine ferme la porte pour arrêter le vent avec Victor.",
+            "Valérie voit le vent faire des vagues près de la rive."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand le vent se lève, Victor court vite pour faire voler son cerf-volant.",
-            "Quand le vent arrive, Victor vérifie la voiture et Valérie avertit Vincent et Vanessa ici.",
-            "Valentin vend sa voiture vendredi, mais Viviane veut vérifier le vent avant le voyage.",
-            "Si le vent arrive vite, Yves avertit Vladimir et Éva avec Victor vers vingt heures.",
-            "Valérie observe le vent, vérifie la voiture et avertit vite Vincent et Vanessa vendredi.",
-            "Vanessa sent le vent vers la vallée, puis elle avertit Valentin et Viviane vendredi.",
-            "Olivier avertit Vladimir que le vent arrive vendredi, mais Éva veut le voir avant.",
-            "Victor achète un livre neuf vendredi, le lit vite dans le vent et avertit Valérie.",
-            "Vous verrez le vent arriver vers vingt heures, avant que Vanessa avertisse Valentin ici.",
-            "Viviane voyage vers Valence malgré le vent, vérifie la villa et avertit Olivier et Yves."
+            "Victor écoute le vent dans l’arbre et ferme les volets avant de sortir.",
+            "Mila voit le vent soulever des feuilles et retrouve Victor devant le portail.",
+            "Ce vent secoue la vieille vitre et Valérie vérifie que la fenêtre reste fermée.",
+            "Inès avance dans le vent et veut atteindre le vieux portail avec Victor.",
+            "Valérie mesure le vent avec Victor et vérifie si le cerf-volant va pouvoir monter.",
+            "Le voisin attend que le vent baisse et vérifie si Victor peut venir.",
+            "Victor décrit le vent à sa voisine et lui montre où les feuilles volent.",
+            "Mila note le vent sur sa fiche et va retrouver Valérie devant la vitre.",
+            "La voisine ferme la porte car le vent soulève les papiers du vieux bureau.",
+            "Valérie voit que le vent fait des vagues et avertit Victor qui va sortir."
           ]
         }
       ]
@@ -2094,48 +2054,48 @@
         {
           "level": "a1",
           "sentences": [
-            "Victor est avocat à Vevey.",
-            "Victor met sa cravate violette.",
-            "Victor vend sa caravane en avril.",
-            "Victor lave la voiture vendredi.",
-            "Victor voit Valérie à Valence.",
-            "Victor vend sa vieille valise.",
-            "Victor arrive vers vingt heures.",
-            "Victor vérifie la voiture verte.",
-            "Victor ouvre la villa de Vincent.",
-            "Victor avertit Vanessa avant vendredi."
+            "Victor va voir Valérie vendredi.",
+            "Mila attend Victor devant le cinéma.",
+            "Victor ferme les volets du salon.",
+            "Inès retrouve Victor près du vélo.",
+            "Valérie propose un verre à Victor.",
+            "Le voisin invite Victor ce matin.",
+            "Victor observe la vallée du village.",
+            "Mila offre un livre à Victor.",
+            "La voisine remercie Victor pour sa visite.",
+            "Victor vide son verre à midi."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Maman a offert une voiture mauve à Victor.",
-            "Victor lave la voiture avec Valérie avant vendredi soir.",
-            "Victor vend sa vieille valise à Vincent avant les vacances.",
-            "Victor vérifie l’adresse de Vanessa avant l’arrivée de Valentin.",
-            "Victor voyage vers Valence avec Viviane et Olivier vendredi.",
-            "Victor observe la ville verte avec Yves vers vingt heures.",
-            "Victor ouvre la villa de Vladimir avec Éva vendredi.",
-            "Victor avertit Valérie avant de vérifier la vente de vendredi.",
-            "Victor livre vingt livres à Vincent avant les vacances.",
-            "Victor voit la vieille voiture de Vanessa vers la vitrine."
+            "Victor va voir Valérie vendredi dans la vieille ville du voisin.",
+            "Mila attend Victor devant le cinéma avant la visite en ville.",
+            "Victor ferme les volets du salon avant sa visite de vendredi.",
+            "Inès retrouve Victor près du vélo devant le vieux magasin de Valérie.",
+            "Valérie propose un verre à Victor pendant sa visite de vendredi.",
+            "Le voisin invite Victor ce matin devant la vieille maison.",
+            "Victor observe la vallée du village avec Valérie et sa voisine.",
+            "Mila offre un livre à Victor avant la sortie de vendredi.",
+            "La voisine remercie Victor pour sa visite à la vieille gare.",
+            "Victor vide son verre à midi avant de revenir en ville."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Victor arrive vendredi, Valérie vérifie la voiture et Vincent avertit Vanessa ici.",
-            "Victor vend sa voiture vendredi, mais Valentin veut vérifier tout le moteur avant.",
-            "Si Victor arrive vers vingt heures, Viviane avertit Olivier et Yves avec Vladimir ici.",
-            "Victor lave la voiture verte, vérifie la valise et avertit vite Valérie vendredi.",
-            "Victor observe la vallée verte, puis il avertit Vincent et Vanessa vendredi soir.",
-            "Victor vend cette valise à Valentin, mais Viviane veut la voir avant vendredi soir.",
-            "Victor achète une valise neuve vendredi, la lave vite et avertit Valérie avec Vincent.",
-            "Vous verrez Victor vers vingt heures, avant que Vanessa arrive à la villa ici.",
-            "Victor voyage vers Valence pendant les vacances, vérifie la villa et avertit Olivier et Yves.",
-            "Victor réserve les vacances avec Éva vendredi, vérifie vite le prix et avertit Valérie ici."
+            "Victor va voir Valérie vendredi et ouvre avec elle le carnet de voyage.",
+            "Mila attend Victor devant le cinéma et retrouve sa voisine près de la vitre.",
+            "Victor ferme les volets du salon et vérifie que sa voisine a repris le livre.",
+            "Inès retrouve Victor près du vélo et lui montre la roue qu’elle vient de voir.",
+            "Valérie propose un verre à Victor et vérifie si sa voisine veut aussi boire.",
+            "Le voisin invite Victor ce matin et lui montre comment réparer son nouveau vélo.",
+            "Victor observe la vallée du village et voit le vent pousser les feuilles vers l’eau.",
+            "Mila offre un livre à Victor et lui montre la vieille carte de Valérie.",
+            "La voisine remercie Victor pour sa visite et va vérifier l’horaire du prochain tram.",
+            "Victor vide son verre à midi et invite Valérie à venir avec le voisin."
           ]
         }
       ]
@@ -2147,48 +2107,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Victor visite la ville vendredi.",
-            "Valérie voit la ville avec Vincent.",
-            "Vanessa vend sa voiture en ville.",
-            "Viviane arrive en ville avec Olivier.",
-            "Yves vérifie la ville de Vladimir.",
-            "Éva voyage vers la ville avec Victor.",
-            "Votre ville est vraiment verte.",
-            "Victor aime la ville de Valence.",
-            "Vincent lave la voiture en ville.",
-            "Vous avez vu la ville vendredi."
+            "Victor traverse la ville à vélo.",
+            "Mila découvre la ville de Valérie.",
+            "Cette ville garde un vieux théâtre.",
+            "Inès cherche la ville dans le livre.",
+            "Valérie montre la ville à sa voisine.",
+            "Le voisin rejoint Victor en ville.",
+            "Victor dessine la ville et sa rive.",
+            "Mila voit la ville depuis la gare.",
+            "La voisine quitte la ville vendredi.",
+            "Valérie visite la ville avec Lina."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Valérie fait voler son cerf-volant devant la ville avec beaucoup de vent.",
-            "Victor visite la ville avec Valérie avant vendredi soir.",
-            "Vanessa vend sa voiture en ville à Vincent vendredi.",
-            "Valentin observe la ville de Viviane avant l’arrivée d’Olivier.",
-            "Yves voyage vers la ville avec Vladimir en voiture verte.",
-            "Éva observe la ville verte de Victor vendredi soir.",
-            "Valérie lave la voiture avec Vincent en ville vendredi.",
-            "Vous devez vérifier la ville avant vendredi soir.",
-            "Vanessa voit la ville de Valentin vers la vallée.",
-            "Olivier vend sa villa en ville à Yves vendredi."
+            "Victor traverse la ville à vélo avec Valérie devant la gare.",
+            "Mila découvre la ville de Valérie pendant leur voyage de vendredi.",
+            "Cette ville garde un vieux théâtre près de la gare de Victor.",
+            "Inès cherche la ville de Victor sur la carte de Valérie.",
+            "Valérie montre la ville à sa voisine depuis le train.",
+            "Le voisin rejoint Victor en ville après sa visite au musée.",
+            "Victor dessine la ville et sa rive sur la feuille verte.",
+            "Mila voit la ville depuis la gare avec sa voisine.",
+            "La voisine quitte la ville vendredi pour rendre visite à Victor.",
+            "Valérie visite la ville avec Lina pendant son voyage avec Victor."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Victor visite la ville, Valérie vérifie la voiture et Vincent avertit Vanessa ici.",
-            "Valentin vend sa villa en ville vendredi, mais Viviane veut vérifier le prix.",
-            "Si la ville est verte vendredi, Yves avertit Vladimir et Éva avec Victor ici.",
-            "Valérie observe la ville, vérifie la voiture et avertit vite Vincent et Vanessa vendredi.",
-            "Vanessa voyage vers la ville verte, puis elle avertit Valentin et Viviane vendredi soir.",
-            "Olivier vend cette villa en ville à Vladimir, mais Éva veut la voir vendredi.",
-            "Victor achète une villa vendredi, visite la ville vite et avertit Valérie avec Vincent.",
-            "Vous verrez la ville de Vanessa vers vingt heures, avant que Valentin arrive ici.",
-            "Viviane voyage vers la ville, vérifie la villa et avertit Olivier avec Yves et Vladimir.",
-            "Éva vend sa voiture vendredi, avertit Victor et vérifie vite la ville de Valérie."
+            "Victor traverse la ville à vélo et vérifie quelle rue évite les travaux.",
+            "Mila découvre la ville de Valérie et propose à Victor de suivre la rivière.",
+            "Cette ville garde un vieux théâtre et sa voisine veut venir le visiter.",
+            "Inès cherche la ville sur la carte et vérifie avec Victor où elle se trouve.",
+            "Valérie montre la ville à sa voisine et lui indique où Victor veut descendre.",
+            "Le voisin rejoint Victor en ville et lui demande où Valérie veut déjeuner.",
+            "Victor dessine la ville et sa rive puis vérifie le trajet avec Valérie.",
+            "Mila voit la ville depuis la gare et propose à Victor de continuer à vélo.",
+            "La voisine quitte la ville vendredi et remet les clés à Valérie devant la porte.",
+            "Valérie visite la ville avec Lina et choisit un vieux jardin où se reposer."
           ]
         }
       ]
