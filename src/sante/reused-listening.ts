@@ -28,6 +28,18 @@ const grammarFoodTracks = grammarCoEntries('manger-equilibre', 'A2').flatMap<San
   }]
 })
 
+const editoHealthTracks = editoListeningSources.flatMap(({ exercise, level, healthTheme, source }) => {
+  if (!healthTheme || !exercise.scene) return []
+  const suffix = exercise.id.replace(/^tcf-edito-(b1|csc)-/, 'edito-')
+  const activity = tcfTrack(healthTheme, suffix, level, exercise.id, exercise.scene)
+  const legacyType = level === 'B1' ? `sante-${healthTheme}-co-edito-${source.filename.slice(0, 3)}-b1` : undefined
+  return [{ activity, legacyType }]
+})
+
+export const legacySanteEditoTypes: ReadonlyMap<string, string> = new Map(editoHealthTracks.flatMap(({ activity, legacyType }) =>
+  legacyType ? [[legacyType, `sante-${activity.id}`]] : [],
+))
+
 export const santeReusedListeningActivities: readonly SanteActivity[] = [
   tcfTrack('hygiene', 'shampoing', 'A2', 'tcf-delf-actif-a2-044-04-02', 'Le shampoing et le dentifrice'),
   tcfTrack('hygiene', 'produits', 'A2', 'tcf-ss-a2-s2-co-2', 'Une promotion sur les produits de toilette', [0, 1, 2, 3]),
@@ -39,7 +51,5 @@ export const santeReusedListeningActivities: readonly SanteActivity[] = [
   tcfTrack('bien-etre', 'ecrans', 'B1', 'tcf-delf-actif-b1-026-01', 'La télévision, la détente et le sommeil', [0, 5, 6, 7, 9]),
   tcfTrack('stress', 'controle', 'B1', 'tcf-ss-b1-s9-co-2', 'Le stress avant un contrôle', [0, 2, 3, 4, 5, 8]),
   tcfTrack('stress', 'charge-scolaire', 'B1', 'tcf-delf-actif-b1-016-01', 'Alléger et répartir le travail au lycée', [0, 1, 2, 3, 4, 6, 8, 9]),
-  ...editoListeningSources.flatMap<SanteActivity>(({ exercise, level, healthTheme }) => healthTheme && exercise.scene
-    ? [tcfTrack(healthTheme, exercise.id.replace(/^tcf-edito-(b1|csc)-/, 'edito-'), level, exercise.id, exercise.scene)]
-    : []),
+  ...editoHealthTracks.map(({ activity }) => activity),
 ]

@@ -9,7 +9,7 @@ import { santeOralActivities, santeOralType } from './oral'
 import { santeReadingActivities, santeReadingBank, santeReadingType } from './reading'
 import { santeIllustratedActivities } from './illustrated-theory'
 import { santeWritingActivities, santeWritingBank, santeWritingType } from './writing'
-import { santeReusedListeningActivities } from './reused-listening'
+import { legacySanteEditoTypes, santeReusedListeningActivities } from './reused-listening'
 import { SANTE_DISEASES_THEORY, SANTE_DISEASES_TOPIC } from './maladies'
 import { isSanteOrderType, santeOrderModels } from './phrases'
 import { dentalOralId, dentalReadingId, fixedSanteThemeLevels, isPharmacyOralId, pharmacyReadingIds } from './soins-topics'
@@ -51,7 +51,9 @@ export const SANTE_TOPICS: Topic[] = [
 export const santeThemeDisplayLevels: Readonly<Partial<Record<string, SanteLevel>>> = {
   ...fixedSanteThemeLevels,
   'sante-hygiene': 'A2',
+  'sante-alimentation': 'A2',
   'sante-sante-mentale': 'B1',
+  'sante-bien-etre': 'B1',
   'sante-stress': 'B1',
 }
 
@@ -211,6 +213,8 @@ export const SANTE_EXERCISE_TYPES: ExerciseType[] = menuActivities.map(([id, act
 })
 
 export function normalizeLegacySanteBlock<T extends ExerciseBlock>(block: T): T {
+  const editoType = legacySanteEditoTypes.get(block.exerciseType)
+  if (editoType) return { ...block, exerciseType: editoType }
   if (block.topic === 'sante-soins') {
     const documentId = block.santeBodyTextId ?? block.tcfExercise?.id ?? ''
     if (block.exerciseType.startsWith('sante-soins-dentiste-')) {

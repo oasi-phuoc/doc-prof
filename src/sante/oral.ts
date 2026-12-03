@@ -39,7 +39,10 @@ export const santeCareOralGroups: readonly { id: string; label: string }[] = [
   { id: 'pharmacie-ordonnance', label: 'Ordonnance à la pharmacie' },
 ]
 
-type OralSubject = (typeof scenes.corps)[number] & { model?: string }
+type OralSubject = (typeof scenes.corps)[number] & {
+  model?: string
+  roles?: { examiner: string; learner: string }
+}
 
 function descriptionOf(images: Array<{ alt: string }>): string {
   if (images.length === 1) return images[0]!.alt
@@ -48,12 +51,11 @@ function descriptionOf(images: Array<{ alt: string }>): string {
 }
 
 function createOralBank(topic: string, subjects: OralSubject[]): readonly TcfPoImageInteraction[] {
-  return subjects.map(({ id, niveau, titre, task, images, model }, index) => {
+  return subjects.map(({ id, niveau, titre, task, images, model, roles: subjectRoles }, index) => {
     const sequence = images.length === 4
     const [je_suis, vous_etes] = id === 'ss-po-douleurs-01' ? ['votre mère', 'un jeune qui vient de tomber à vélo']
-      : niveau === 'B1' && topic === 'stress' ? ['votre formatrice', 'un élève qui doit organiser deux travaux']
-      : niveau === 'B1' && topic === 'sante-mentale' ? ['un ami qui hésite à rencontrer la référente', 'la personne qui lui propose de l’accompagner']
-      : roles[topic] ?? ['votre partenaire de dialogue', 'un des personnages']
+      : subjectRoles ? [subjectRoles.examiner, subjectRoles.learner]
+        : roles[topic] ?? ['votre partenaire de dialogue', 'un des personnages']
     return {
       id, niveau: niveau === 'B1' ? 'A2-B1' : niveau === 'A2' ? 'A1-A2' : 'A0-A1',
       competence: 'PO', type_exercice: 'image_interaction',

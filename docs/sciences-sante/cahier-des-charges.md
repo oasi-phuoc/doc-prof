@@ -192,12 +192,14 @@ Objectif proposé pour un premier ensemble complet après inventaire. **Dix ense
 
 ### B1 – Santé mentale, Bien-être et mal-être et Gestion du stress
 
-- Chaque thème propose désormais 26 lectures, 26 productions écrites et 11 productions orales. L’ajout B1 comprend quatre questions de lecture avec corrigé, un courriel à rédiger avec modèle et une situation orale avec une illustration individuelle et une réponse modèle.
+- Chaque thème propose 29 lectures, 29 productions écrites et 13 productions orales tous niveaux confondus. Le dernier lot ajoute dans chacun des trois thèmes trois lectures B1 avec quatre questions, trois productions écrites B1 avec modèle et deux productions orales B1 illustrées. Les lectures mêlent courriel, échange WhatsApp et affiche. Les sujets écrits demandent de rédiger un courriel, de répondre à un message ou de publier un texte court.
+- Les trois thèmes comptent chacun cinq lectures, au moins cinq productions écrites et trois scènes orales au niveau B1. Les scènes font travailler la prise de décision et sa justification, par exemple pour choisir un emplacement de stand, partager une salle commune ou faire le point après une erreur. Chaque scène B1 a une image couleur individuelle en 4:3 et un exemple de dialogue. [Banque orale](../../src/sante/oral-scenes.json)
 - Les nouvelles pistes TCF en B1 portent sur la compagnie des animaux dans les soins, le sport et la récupération, la télévision et le sommeil, le stress avant un contrôle et la répartition du travail scolaire. Les pistes s’affichent dans le thème concerné. [Pistes et activités](../../src/sante/reused-listening.ts)
+- Le raccordement Édito apporte huit pistes TCF B1 et deux pistes A1 supplémentaires au domaine, dans Bien-être et mal-être, Habitudes alimentaires, À la pharmacie et Chez le médecin. Elles s’ajoutent aux onze pistes reprises du TCF et de Grammaire. Les fiches enregistrées avec les premiers identifiants des pistes B1 retrouvent la même piste. [Pistes Édito B1](../../src/tcf/content/edito-b1-sources.json) · [Pistes Édito A1](../../src/tcf/content/edito-csc-sources.json)
 
 ## Critères de réception
 
-- Les douze thèmes sont présents et les niveaux suivent la difficulté réelle des tâches. Une option ne peut être choisie que si une fiche exploitable lui correspond.
+- Les quatorze thèmes sont présents et les niveaux suivent la difficulté réelle des tâches. Une option ne peut être choisie que si une fiche exploitable lui correspond.
 - Chaque fiche de théorie part d’un exemple concret et passe la relecture FALC. Les illustrations et la mise en page aident à comprendre la notion.
 - Les questions de compréhension renvoient à un indice vérifiable dans le texte ou dans la piste. Les réponses en images et en phrases sont proposées quand elles évaluent la même information. Le corrigé est cohérent avec chaque forme.
 - Les enregistrements sélectionnés se lisent de bout en bout. Le nom du fichier permet de reconnaître le sujet et la transcription correspond à l’audio et à son découpage.

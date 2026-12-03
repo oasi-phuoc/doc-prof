@@ -67,8 +67,7 @@ export const santeWritingActivities = topics.map<SanteActivity>(topic => {
     : [...previous, ...documents.filter(document => briefByDocument[document.id]).map(writingFromDocument), ...added].slice(0, 25)
   if (topic === 'maladies') bank.push(...healthWritingPosters)
   if (topic === 'specialistes') bank.push(teleconsultationPoster)
-  const b1Exercise = wellbeingWriting[topic]
-  if (b1Exercise) bank.push(b1Exercise)
+  bank.push(...(wellbeingWriting[topic] ?? []))
   const exercise = bank[0]!
   const level = exercise.niveau === 'A0-A1' ? 'A1' : exercise.niveau === 'A1-A2' ? 'A2' : 'B1'
   const id = `${topic}-pe-${level.toLowerCase()}`

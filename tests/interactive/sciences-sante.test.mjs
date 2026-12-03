@@ -188,14 +188,27 @@ test('les thèmes proposent leurs banques de lecture et de production écrite', 
     const exerciseType = healthWriting.santeWritingType(topic)
     const writing = healthWriting.santeWritingBank(exerciseType)
     const b1Theme = ['sante-sante-mentale', 'sante-bien-etre', 'sante-stress'].includes(topic)
-    const readingCount = b1Theme ? 26 : 25
+    const readingCount = b1Theme ? 29 : 25
     const writingCount = { 'sante-maladies': 28, 'sante-specialistes': 26 }[topic] ?? readingCount
     assert.equal(new Set(reading.map(doc => doc.support.texte)).size, readingCount, topic)
     assert.equal(new Set(writing.map(doc => doc.id)).size, writingCount, topic)
     if (b1Theme) {
-      assert(reading.some(({ id, niveau, questions }) => id.startsWith(`${topic}-ce-`) && niveau === 'A2-B1' && questions.length === 4), topic)
-      const model = writing.find(({ niveau, id }) => niveau === 'A2-B1' && id.endsWith('-b1-01'))
-      assert(model?.support.email && model.support.reponse_modele, topic)
+      const b1Readings = reading.filter(({ niveau }) => niveau === 'A2-B1')
+      assert.equal(b1Readings.length, 5, topic)
+      for (const exercise of b1Readings) {
+        assert.equal(exercise.questions.length, 4, exercise.id)
+        assert(exercise.questions.every(({ formes }) => formes?.lignes?.reponse_modele), exercise.id)
+        assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
+      }
+      const newWriting = writing.filter(({ niveau, id }) => niveau === 'A2-B1' && id.startsWith(`ss-pe-${topic.slice(6)}-b1-`))
+      assert.equal(newWriting.length, 4, topic)
+      assert(writing.filter(({ niveau }) => niveau === 'A2-B1').length >= 5, topic)
+      assert(newWriting.some(({ support }) => support.email), topic)
+      assert(newWriting.some(({ type_exercice }) => type_exercice === 'sms_reponse'), topic)
+      for (const { id, support } of newWriting) {
+        const words = support.reponse_modele.trim().split(/\s+/).length
+        assert(words >= support.nb_mots.min && words <= support.nb_mots.max, id)
+      }
     }
     if (topic === 'sante-dentiste') {
       assert(reading.every(({ niveau, questions }) => niveau === 'A0-A1' && questions.length === 4))
@@ -526,9 +539,9 @@ test('les productions orales séparent les banques du médecin, du dentiste et d
     assert.deepEqual(menu.map(({ id, label }) => [id, label]), [[exerciseType, 'Production orale']])
     const bank = oral.santeOralBank(exerciseType)
     const b1Theme = ['sante-sante-mentale', 'sante-bien-etre', 'sante-stress'].includes(topic)
-    const expectedCount = { 'sante-soins': 39, 'sante-pharmacie': 20 }[topic] ?? (b1Theme ? 11 : 10)
+    const expectedCount = { 'sante-soins': 39, 'sante-pharmacie': 20 }[topic] ?? (b1Theme ? 13 : 10)
     assert.equal(bank.length, expectedCount)
-    if (b1Theme) assert.equal(bank.filter(({ niveau }) => niveau === 'A2-B1').length, 1, topic)
+    if (b1Theme) assert.equal(bank.filter(({ niveau }) => niveau === 'A2-B1').length, 3, topic)
     assert.equal(new Set(bank.map(exercise => exercise.scene)).size, expectedCount)
     assert.equal(new Set(bank.map(exercise => exercise.support.images.join('|'))).size, expectedCount)
     if (topic === 'sante-dentiste') {
@@ -637,7 +650,17 @@ test('les pistes TCF et Grammaire réutilisées sont chargées dans le bon thèm
     await access(join('public', item.tcf.audioSrc))
     reused.add(item.tcf.audioSrc)
   }
-  assert.equal(reused.size, 11)
+  const { editoListeningSources } = await server.ssrLoadModule('/src/tcf/edito-listening.ts')
+  const healthTracks = editoListeningSources.filter(({ healthTheme }) => healthTheme)
+  assert.equal(reused.size, 11 + healthTracks.length)
+  for (const { exercise, healthTheme, level, source } of healthTracks) {
+    if (level !== 'B1') continue
+    const block = catalog.normalizeLegacySanteBlock({
+      ...defaultPage('santé'), topic: `sante-${healthTheme}`,
+      exerciseType: `sante-${healthTheme}-co-edito-${source.filename.slice(0, 3)}-b1`,
+    })
+    assert.equal(santeExerciseForType(block.exerciseType)?.id, exercise.id)
+  }
 })
 
 test('Santé garde les questions B1 à la suite entre les feuilles et activités', () => {

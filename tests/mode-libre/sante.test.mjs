@@ -5,15 +5,16 @@ import { createServer } from 'vite'
 test('les exercices Santé reprennent leur support édité et leur pagination', async () => {
   const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
-    const [catalogue, math, generation, sante, profile] = await Promise.all([
+    const [catalogue, math, generation, sante, profile, edito] = await Promise.all([
       server.ssrLoadModule('/src/sante/catalog.ts'),
       server.ssrLoadModule('/src/math/catalog.ts'),
       server.ssrLoadModule('/src/math/generate.ts'),
       server.ssrLoadModule('/src/sante/generate.ts'),
       server.ssrLoadModule('/src/components/generator/libre/profiles.ts'),
+      server.ssrLoadModule('/src/tcf/edito-listening.ts'),
     ])
     const linked = catalogue.SANTE_EXERCISE_TYPES.filter(({ id }) => profile.liveEditorProfile('santé', id, 'a4-portrait') === 'activite-sante')
-    assert.equal(linked.length, 79)
+    assert.equal(linked.length, 79 + edito.editoListeningSources.filter(({ healthTheme }) => healthTheme).length)
     const competences = new Set()
     for (const { id, topic } of linked) {
       const source = sante.santeExerciseForType(id)
