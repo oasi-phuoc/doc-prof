@@ -39793,5 +39793,986 @@
         "alt": "Ville terminée vue de biais."
       }
     ]
+  },
+  {
+    "id": "acm-paper-layering-grotte-fenetres-decalees",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Grotte de papier à fenêtres décalées",
+    "description": "Quatre ouvertures de tailles différentes forment un passage dans le carton.",
+    "minutes": 50,
+    "materials": [
+      "Carton de boîte et chutes",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace une ouverture sur chacun des quatre cartons. Fais-la plus petite et un peu décalée à chaque fois.",
+      "Découpe l’ouverture la plus large au milieu de la feuille.",
+      "Découpe les trois autres ouvertures. Empile les feuilles et vérifie que tu vois à travers les quatre.",
+      "Découpe des petites cales de la même épaisseur. Pose-les près des coins, en dehors des ouvertures.",
+      "Colle le fond, les cales et les cartons en commençant par la plus petite ouverture.",
+      "Regarde le passage de biais pour vérifier qu’on distingue les quatre bords."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-grotte-fenetres-decalees/etape-01.webp",
+        "alt": "Quatre fenêtres dessinées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-grotte-fenetres-decalees/etape-02.webp",
+        "alt": "Première fenêtre découpée."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-grotte-fenetres-decalees/etape-03.webp",
+        "alt": "Autres ouvertures emboîtées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-grotte-fenetres-decalees/etape-04.webp",
+        "alt": "Quatre cales sont placées dans les coins du premier cadre et trois autres sont à côté."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-grotte-fenetres-decalees/etape-05.webp",
+        "alt": "Plans collés."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-grotte-fenetres-decalees/etape-06.webp",
+        "alt": "Couloir visible de biais."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-vague-ecume-suspendue",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Vague en coupe avec écume suspendue",
+    "description": "Une bande d’écume se tient au-dessus du creux de la vague.",
+    "minutes": 45,
+    "materials": [
+      "Deux papiers bleus et blanc récupérés",
+      "Carton",
+      "Colle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Trace une grande vague qui se recourbe vers l’avant.",
+      "Découpe la vague bleue et ouvre le creux sous sa pointe.",
+      "Découpe dans du papier blanc une bande irrégulière qui suit le haut de la vague.",
+      "Essaie de petites cales derrière la bande blanche. Place-les pour qu’elles restent cachées.",
+      "Colle le fond, les vagues bleues puis l’écume sur les cales.",
+      "Regarde le montage de biais. Vérifie qu’il reste un espace sous l’écume."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-vague-ecume-suspendue/etape-01.webp",
+        "alt": "Profil extérieur."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-vague-ecume-suspendue/etape-02.webp",
+        "alt": "Creux découpé."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-vague-ecume-suspendue/etape-03.webp",
+        "alt": "Écume séparée."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-vague-ecume-suspendue/etape-04.webp",
+        "alt": "Cales testées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-vague-ecume-suspendue/etape-05.webp",
+        "alt": "Couches assemblées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-vague-ecume-suspendue/etape-06.webp",
+        "alt": "Écume surélevée sans toucher le fond."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-jardin-niveaux",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Plan d’un jardin à niveaux",
+    "description": "Trois terrasses sont reliées par de petites marches de carton.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Chutes",
+      "Règle",
+      "Colle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Dessine trois zones qui se touchent pour préparer l’emplacement des terrasses.",
+      "Découpe trois morceaux de carton en suivant les contours de ces zones.",
+      "Pose le morceau le plus bas sur le fond et colle-le.",
+      "Ajoute des cales pour poser la terrasse du milieu plus haut.",
+      "Pose la troisième terrasse. Découpe des marches et aligne-les entre les niveaux.",
+      "Colle les marches. Ajoute quelques ronds pour les plantations et regarde le jardin du dessus."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-jardin-niveaux/etape-01.webp",
+        "alt": "Plan à plat."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-jardin-niveaux/etape-02.webp",
+        "alt": "Zones de terrasse découpées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-jardin-niveaux/etape-03.webp",
+        "alt": "Premier niveau posé."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-jardin-niveaux/etape-04.webp",
+        "alt": "Niveau intermédiaire calé."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-jardin-niveaux/etape-05.webp",
+        "alt": "Marches alignées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-jardin-niveaux/etape-06.webp",
+        "alt": "Vue du dessus et lecture des niveaux."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-tunnel-trois-arches",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Tunnel de trois arches asymétriques",
+    "description": "Trois arches légèrement décalées laissent voir un fond en profondeur.",
+    "minutes": 50,
+    "materials": [
+      "Carton et papier usagés",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine une grande arche dont un côté monte un peu plus haut que l’autre.",
+      "Découpe la première arche au milieu du carton. Garde les bords du carton pour former le cadre.",
+      "Découpe deux arches plus petites. Décale un peu leur sommet.",
+      "Pose les trois cartons l’un sur l’autre. Vérifie qu’on voit le fond par le milieu.",
+      "Colle les cales dans les coins, puis fixe les trois cartons du plus petit passage au plus large.",
+      "Observe le tunnel de biais pour vérifier que ses trois arches restent visibles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-tunnel-trois-arches/etape-01.webp",
+        "alt": "Profil guide."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-tunnel-trois-arches/etape-02.webp",
+        "alt": "Arche large."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-tunnel-trois-arches/etape-03.webp",
+        "alt": "Arches intermédiaires décalées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-tunnel-trois-arches/etape-04.webp",
+        "alt": "Fond visible."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-tunnel-trois-arches/etape-05.webp",
+        "alt": "Entretoises collées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-tunnel-trois-arches/etape-06.webp",
+        "alt": "Tunnel observé de biais."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-portrait-etages",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Portrait à étages du front au menton",
+    "description": "Trois épaisseurs de papier font ressortir les parties d’un visage de profil.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Papier de trois valeurs",
+      "Colle",
+      "Crayon",
+      "Ciseaux",
+      "Lampe"
+    ],
+    "steps": [
+      "Trace un visage de profil en faisant ressortir le front, le nez et le menton.",
+      "Découpe la silhouette, la zone de la joue et une petite pièce pour le front et le nez.",
+      "Prépare un carton sombre pour le fond du portrait.",
+      "Colle la silhouette sur le fond. Pose la joue sur de fines cales.",
+      "Ajoute la pièce du front et du nez avec des cales un peu plus hautes.",
+      "Éclaire le visage de côté et observe les petites ombres entre les couches."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-portrait-etages/etape-01.webp",
+        "alt": "Profil original."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-portrait-etages/etape-02.webp",
+        "alt": "Volumes découpés."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-portrait-etages/etape-03.webp",
+        "alt": "Fond sombre."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-portrait-etages/etape-04.webp",
+        "alt": "Relief du visage."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-portrait-etages/etape-05.webp",
+        "alt": "Une pièce beige rehausse le front et le nez du visage de profil."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-portrait-etages/etape-06.webp",
+        "alt": "Relief éclairé latéralement."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-paysage-horizon-fente",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Paysage à horizon lisible par une fente",
+    "description": "Un cadre étroit permet de voir juste une partie du paysage.",
+    "minutes": 45,
+    "materials": [
+      "Papier de récup",
+      "Carton",
+      "Colle",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace la ligne où le ciel rejoint la terre ou l’eau.",
+      "Colle le ciel, l’eau et les collines sur le fond.",
+      "Découpe une longue fente dans un carton. Essaie le cadre sur le paysage.",
+      "Soulève le cadre avec une première cale. Ajuste sa place pour voir l’horizon dans la fente.",
+      "Colle quelques petites silhouettes d’arbres. Fixe les cales et le cadre.",
+      "Regarde le montage de face et de biais. Vérifie que la ligne d’horizon reste visible."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-paysage-horizon-fente/etape-01.webp",
+        "alt": "Ligne d’horizon."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-paysage-horizon-fente/etape-02.webp",
+        "alt": "Arrière-plan."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-paysage-horizon-fente/etape-03.webp",
+        "alt": "Cadre à fente."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-paysage-horizon-fente/etape-04.webp",
+        "alt": "Le cadre soulevé est posé de travers, avec une cale visible près du bord gauche."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-paysage-horizon-fente/etape-05.webp",
+        "alt": "Silhouettes posées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-paysage-horizon-fente/etape-06.webp",
+        "alt": "Horizon visible dans l’ouverture."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-lettre-creux-quatre-couches",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Lettre en creux dans quatre couches",
+    "description": "Une lettre apparaît dans les ouvertures de quatre papiers superposés.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Papier de récup",
+      "Colle",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace la même grande lettre sur quatre cartons.",
+      "Découpe la lettre dans chaque carton. Pour un A, garde le petit triangle intérieur pour le fixer au montage.",
+      "Empile les cartons sans colle et essaie différentes épaisseurs de cale.",
+      "Aligne les coins des cartons et les bords de la lettre.",
+      "Colle les feuilles et les cales. Fixe les petits triangles en gardant les vides de la lettre.",
+      "Regarde de biais pour vérifier que la lettre reste lisible dans le creux."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-lettre-creux-quatre-couches/etape-01.webp",
+        "alt": "Lettre reportée sur quatre couches."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-lettre-creux-quatre-couches/etape-02.webp",
+        "alt": "Quatre ouvertures en A sont découpées dans des cartons de couleurs différentes."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-lettre-creux-quatre-couches/etape-03.webp",
+        "alt": "Profondeur essayée."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-lettre-creux-quatre-couches/etape-04.webp",
+        "alt": "Cornières alignées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-lettre-creux-quatre-couches/etape-05.webp",
+        "alt": "Couches fixées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-lettre-creux-quatre-couches/etape-06.webp",
+        "alt": "Lettre lisible dans le creux."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-racines-coupe-sol",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Réseau de racines derrière une coupe de sol",
+    "description": "Fais voir où passent les racines sous la surface du sol.",
+    "minutes": 45,
+    "materials": [
+      "Chutes unies et carton",
+      "Colle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Trace la surface du sol et une ligne qui sépare les couches de terre.",
+      "Découpe et superpose deux couleurs de papier pour les couches de terre.",
+      "Dessine les racines principales. Découpe-les dans un papier clair et pose-les sur la terre.",
+      "Ajoute des racines plus fines à partir des grandes racines.",
+      "Découpe le bord supérieur et colle-le au-dessus du départ des racines.",
+      "Observe les racines visibles en dessous et ajoute quelques brins d’herbe sur le bord."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-racines-coupe-sol/etape-01.webp",
+        "alt": "Lignes de coupe."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-racines-coupe-sol/etape-02.webp",
+        "alt": "Premier étage de sol."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-racines-coupe-sol/etape-03.webp",
+        "alt": "Racines principales dessinées puis préparées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-racines-coupe-sol/etape-04.webp",
+        "alt": "Racines fines ajoutées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-racines-coupe-sol/etape-05.webp",
+        "alt": "Couche de surface fixée."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-racines-coupe-sol/etape-06.webp",
+        "alt": "Réseau visible entre les plans."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-escaliers-ombres-portees",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Escaliers de papier à ombres portées",
+    "description": "Trois marches de papier montrent des ombres de tailles régulières.",
+    "minutes": 50,
+    "materials": [
+      "Carton fin",
+      "Papier",
+      "Règle",
+      "Colle",
+      "Crayon",
+      "Ciseaux",
+      "Lampe"
+    ],
+    "steps": [
+      "Dessine le profil de l’escalier avec trois marches.",
+      "Découpe trois rectangles de carton pour les marches.",
+      "Prépare des cales de même épaisseur et marque leur place sous chaque marche.",
+      "Colle les deux premières marches en partant de la plus basse.",
+      "Ajoute la dernière marche. Vérifie que la hauteur augmente de la même façon.",
+      "Éclaire l’escalier de côté et observe l’ombre sous chaque marche."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-escaliers-ombres-portees/etape-01.webp",
+        "alt": "Profil des marches."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-escaliers-ombres-portees/etape-02.webp",
+        "alt": "Trois marches découpées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-escaliers-ombres-portees/etape-03.webp",
+        "alt": "Deux cales de même taille sont préparées pour chacune des trois marches."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-escaliers-ombres-portees/etape-04.webp",
+        "alt": "Premières marches posées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-escaliers-ombres-portees/etape-05.webp",
+        "alt": "Dernière marche."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-escaliers-ombres-portees/etape-06.webp",
+        "alt": "Vue oblique et ombres régulières."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-serre-fenetre-vegetaux",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Serre miniature avec végétaux derrière une fenêtre",
+    "description": "Les plantes de deux tailles sont visibles derrière trois vitres.",
+    "minutes": 50,
+    "materials": [
+      "Carton",
+      "Papier de récup",
+      "Calque facultatif",
+      "Colle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Découpe les trois ouvertures dans le cadre de la serre.",
+      "Prépare un fond clair et colle les petites plantes foncées au fond.",
+      "Ajoute des plantes plus grandes, d’un vert plus clair, devant les premières.",
+      "Prépare des cales et pose-les derrière les coins du cadre.",
+      "Colle le cadre sur les cales. Garde les ouvertures dégagées.",
+      "Regarde à travers les ouvertures. Vérifie qu’on peut voir les deux rangs de plantes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-serre-fenetre-vegetaux/etape-01.webp",
+        "alt": "Cadre de fenêtre."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-serre-fenetre-vegetaux/etape-02.webp",
+        "alt": "Plantes d’arrière-plan."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-serre-fenetre-vegetaux/etape-03.webp",
+        "alt": "Plantes de premier plan."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-serre-fenetre-vegetaux/etape-04.webp",
+        "alt": "Cales derrière le cadre."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-serre-fenetre-vegetaux/etape-05.webp",
+        "alt": "Cadre fixé."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-serre-fenetre-vegetaux/etape-06.webp",
+        "alt": "Silhouettes visibles au travers."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-nuage-ajoure-soleil",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Nuage ajouré devant un soleil masqué",
+    "description": "Un soleil se devine derrière deux nuages séparés par une ouverture.",
+    "minutes": 40,
+    "materials": [
+      "Chutes de papier et carton",
+      "Colle",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe un disque jaune pour le soleil.",
+      "Découpe deux nuages dans des papiers de tons différents.",
+      "Pose les nuages devant le disque et essaie plusieurs places.",
+      "Fais une petite ouverture dans la zone où les nuages se rejoignent pour montrer un peu de jaune.",
+      "Colle le soleil sur le fond. Fixe les nuages sur des cales cachées derrière eux.",
+      "Vérifie qu’on reconnaît le soleil par ses bords et par l’ouverture."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-nuage-ajoure-soleil/etape-01.webp",
+        "alt": "Disque préparé."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-nuage-ajoure-soleil/etape-02.webp",
+        "alt": "Premiers nuages découpés."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-nuage-ajoure-soleil/etape-03.webp",
+        "alt": "Position testée."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-nuage-ajoure-soleil/etape-04.webp",
+        "alt": "Ouverture interne laissée."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-nuage-ajoure-soleil/etape-05.webp",
+        "alt": "Cales fixées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-nuage-ajoure-soleil/etape-06.webp",
+        "alt": "Soleil lisible malgré les recouvrements."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-rivage-isolignes",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Rivage vu de haut en isolignes",
+    "description": "Observe depuis le dessus les différents niveaux d’un rivage.",
+    "minutes": 45,
+    "materials": [
+      "Carton",
+      "Papiers en trois tons",
+      "Crayon",
+      "Colle",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Trace le bord de l’eau sur le papier bleu.",
+      "Dessine des contours de plus en plus petits à l’intérieur de la rive.",
+      "Découpe trois petits îlots et colle-les près de la côte.",
+      "Découpe les deux plus grands contours dans des papiers de tons différents. Pose-les l’un sur l’autre.",
+      "Ajoute les contours plus petits sur des cales pour former la partie la plus haute.",
+      "Regarde du dessus. Vérifie que chaque bord montre un niveau différent du rivage."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-rivage-isolignes/etape-01.webp",
+        "alt": "Ligne d’eau."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-rivage-isolignes/etape-02.webp",
+        "alt": "Contours concentriques non réguliers."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-rivage-isolignes/etape-03.webp",
+        "alt": "Îlots au premier étage."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-rivage-isolignes/etape-04.webp",
+        "alt": "Rivage surélevé."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-rivage-isolignes/etape-05.webp",
+        "alt": "Relief du promontoire."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-rivage-isolignes/etape-06.webp",
+        "alt": "Vue du dessus avec différence d’altitude visible."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-facade-fenetres-retrait",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Façade avec fenêtres en retrait",
+    "description": "Des rideaux apparaissent derrière les fenêtres d’une petite façade en carton.",
+    "minutes": 50,
+    "materials": [
+      "Carton de boîte",
+      "Papier de couleurs",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace la façade et trois fenêtres de même taille.",
+      "Découpe la façade et ouvre les fenêtres. Vérifie que les bords sont droits.",
+      "Colle les fonds de couleur et deux petits rideaux pour chaque fenêtre.",
+      "Place les cales autour des fenêtres en laissant deviner les rideaux.",
+      "Colle la façade sur les cales. Ajoute les petites bandes sous les fenêtres.",
+      "Regarde de biais pour vérifier que les rideaux sont en retrait derrière le carton."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-facade-fenetres-retrait/etape-01.webp",
+        "alt": "Baies tracées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-facade-fenetres-retrait/etape-02.webp",
+        "alt": "Découpes vérifiées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-facade-fenetres-retrait/etape-03.webp",
+        "alt": "Rideaux sur le fond."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-facade-fenetres-retrait/etape-04.webp",
+        "alt": "Cales posées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-facade-fenetres-retrait/etape-05.webp",
+        "alt": "Façade installée."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-facade-fenetres-retrait/etape-06.webp",
+        "alt": "Fenêtres visibles en profondeur de biais."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-anneaux-centre-mobile",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Empilement d’anneaux à centre mobile",
+    "description": "Des anneaux superposés créent un creux dont le centre peut se déplacer.",
+    "minutes": 40,
+    "materials": [
+      "Papier carton de récup",
+      "Ciseaux",
+      "Colle",
+      "Crayon",
+      "Gabarit rond"
+    ],
+    "steps": [
+      "Découpe quatre anneaux de tailles différentes. Pose-les séparément sur la table.",
+      "Décale un anneau du milieu pour essayer une forme moins régulière.",
+      "Empile les anneaux sans colle. Essaie des cales de différentes épaisseurs.",
+      "Colle le plus grand anneau sur le fond.",
+      "Colle les autres anneaux du plus grand au plus petit, en gardant le décalage choisi.",
+      "Observe les ombres dans le creux et repère où se trouve le centre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-anneaux-centre-mobile/etape-01.webp",
+        "alt": "Anneaux concentriques préparés."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-anneaux-centre-mobile/etape-02.webp",
+        "alt": "Anneau du milieu déplacé."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-anneaux-centre-mobile/etape-03.webp",
+        "alt": "Épaisseurs testées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-anneaux-centre-mobile/etape-04.webp",
+        "alt": "Le plus grand anneau est collé sur un disque de couleur sable."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-anneaux-centre-mobile/etape-05.webp",
+        "alt": "Centres alignés selon le modèle choisi."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-anneaux-centre-mobile/etape-06.webp",
+        "alt": "Ombres du centre."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-montagne-coupe-riviere",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Montagne en coupe et rivière au fond",
+    "description": "La rivière reste visible au fond d’une vallée de papier.",
+    "minutes": 50,
+    "materials": [
+      "Carton fin et papier en trois valeurs",
+      "Colle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Trace les deux bords d’une vallée sur un carton.",
+      "Découpe une bande bleue sinueuse et colle-la entre les deux versants.",
+      "Découpe le premier versant et fixe-le sur des cales.",
+      "Découpe l’autre versant et décale-le un peu pour laisser la rivière visible.",
+      "Ajoute des cales près des sommets et prépare une petite couche de papier pour les couvrir.",
+      "Fixe les sommets et regarde la vallée. Vérifie qu’on distingue la rivière en contrebas."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-montagne-coupe-riviere/etape-01.webp",
+        "alt": "Vallée tracée."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-montagne-coupe-riviere/etape-02.webp",
+        "alt": "Cours d’eau au fond."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-montagne-coupe-riviere/etape-03.webp",
+        "alt": "Premier versant."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-montagne-coupe-riviere/etape-04.webp",
+        "alt": "Second versant décalé."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-montagne-coupe-riviere/etape-05.webp",
+        "alt": "Sommets calés."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-montagne-coupe-riviere/etape-06.webp",
+        "alt": "Rivière visible au-dessous."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-feuille-automne-nervures",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Feuille d’automne à nervures creusées",
+    "description": "Les nervures apparaissent dans les ouvertures entre les couches de papier.",
+    "minutes": 45,
+    "materials": [
+      "Papiers de récupération",
+      "Carton",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe la silhouette d’une feuille d’automne dans un papier coloré.",
+      "Trace les nervures. Découpe de petites ouvertures le long de leurs lignes.",
+      "Découpe la même silhouette dans un papier plus foncé pour le fond.",
+      "Place le premier papier coloré sur de petites cales au-dessus du fond.",
+      "Ajoute une couche fine et claire avec les mêmes ouvertures en suivant les nervures.",
+      "Observe les nervures dans le creux. Ajoute une petite tige au bas de la feuille."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-feuille-automne-nervures/etape-01.webp",
+        "alt": "Silhouette préparée."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-feuille-automne-nervures/etape-02.webp",
+        "alt": "Couloirs de nervures coupés."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-feuille-automne-nervures/etape-03.webp",
+        "alt": "Couleur de fond posée."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-feuille-automne-nervures/etape-04.webp",
+        "alt": "Bord surélevé."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-feuille-automne-nervures/etape-05.webp",
+        "alt": "Fine couche supérieure."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-feuille-automne-nervures/etape-06.webp",
+        "alt": "Veinage lisible en creux."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-trame-losanges-deux-directions",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Trame de losanges en relief à deux directions",
+    "description": "Deux rangées de losanges se croisent à des hauteurs différentes.",
+    "minutes": 45,
+    "materials": [
+      "Chutes",
+      "Règle",
+      "Carton fin",
+      "Colle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Trace deux séries de lignes qui se croisent.",
+      "Découpe des losanges identiques dans plusieurs couleurs de papier.",
+      "Colle une première rangée de losanges à plat le long d’une ligne.",
+      "Monte l’autre rangée sur de petites cales pour qu’elle passe au-dessus de la première.",
+      "Ajoute quelques losanges aux croisements. Laisse visibles les deux directions.",
+      "Tourne la feuille et regarde de biais pour distinguer la rangée plate et la rangée surélevée."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-trame-losanges-deux-directions/etape-01.webp",
+        "alt": "Grille tracée."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-trame-losanges-deux-directions/etape-02.webp",
+        "alt": "Losanges coupés."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-trame-losanges-deux-directions/etape-03.webp",
+        "alt": "Rang plat."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-trame-losanges-deux-directions/etape-04.webp",
+        "alt": "Rang rehaussé."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-trame-losanges-deux-directions/etape-05.webp",
+        "alt": "Intersections équilibrées."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-trame-losanges-deux-directions/etape-06.webp",
+        "alt": "Motif vu dans les deux directions."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-aquarium-rocher-premier-plan",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Aquarium avec rocher au premier plan",
+    "description": "Des poissons et des algues restent visibles derrière un rocher surélevé.",
+    "minutes": 45,
+    "materials": [
+      "Carton et papier de récup",
+      "Colle",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe un rectangle de papier bleu pour le fond de l’eau.",
+      "Découpe des algues fines et colle-les près du bas du fond bleu.",
+      "Ajoute le premier poisson. Choisis une place où il pourra rester visible.",
+      "Découpe un rocher et fais une ouverture en forme d’arche dans le bas.",
+      "Colle le rocher sur des cales au premier plan, puis fixe le cadre de l’aquarium.",
+      "Regarde de face et de biais. Vérifie qu’on distingue le rocher des poissons."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-aquarium-rocher-premier-plan/etape-01.webp",
+        "alt": "Fond d’eau."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-aquarium-rocher-premier-plan/etape-02.webp",
+        "alt": "Algues lointaines."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-aquarium-rocher-premier-plan/etape-03.webp",
+        "alt": "Premier poisson."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-aquarium-rocher-premier-plan/etape-04.webp",
+        "alt": "Rocher creusé."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-aquarium-rocher-premier-plan/etape-05.webp",
+        "alt": "Cadre et rocher montés."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-aquarium-rocher-premier-plan/etape-06.webp",
+        "alt": "Profondeur lisible sans masquer le poisson."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-ruelle-balcon-debord",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Ruelle avec balcon en débord",
+    "description": "Un petit balcon avance devant les façades d’une rue en papier.",
+    "minutes": 50,
+    "materials": [
+      "Carton fin",
+      "Papier de récup",
+      "Colle",
+      "Règle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Découpe deux façades. Garde un espace étroit au milieu pour la rue.",
+      "Colle le ciel et le sol au fond, puis place les façades de chaque côté.",
+      "Trace la forme du balcon sous une fenêtre de la façade de gauche.",
+      "Découpe le balcon. Cache une cale en carton sous son plancher avant de le fixer.",
+      "Ajoute une bande fine et de petits montants pour faire la balustrade.",
+      "Regarde de biais. Vérifie que le balcon avance devant la façade et que la rue reste visible."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-ruelle-balcon-debord/etape-01.webp",
+        "alt": "Façade découpée."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-ruelle-balcon-debord/etape-02.webp",
+        "alt": "Rue de fond."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-ruelle-balcon-debord/etape-03.webp",
+        "alt": "Balcon tracé."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-ruelle-balcon-debord/etape-04.webp",
+        "alt": "Cale du balcon masquée."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-ruelle-balcon-debord/etape-05.webp",
+        "alt": "Balustrade fixée."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-ruelle-balcon-debord/etape-06.webp",
+        "alt": "Volume en débord vu de biais."
+      }
+    ]
+  },
+  {
+    "id": "acm-paper-layering-cadre-exposition-trois-creux",
+    "theme": "paper-layering",
+    "level": "avance",
+    "title": "Cadre d’exposition à trois objets en creux",
+    "description": "Trois objets apparaissent à trois profondeurs sous un même cadre.",
+    "minutes": 50,
+    "materials": [
+      "Carton de boîte",
+      "Chutes",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe trois ouvertures dans un carton pour former le cadre.",
+      "Prépare un fond de couleur pour chacune des ouvertures.",
+      "Colle le premier objet directement sur le fond du premier cadre.",
+      "Colle le deuxième objet sur une petite cale dans l’ouverture du milieu.",
+      "Utilise une cale plus haute pour rapprocher le troisième objet du bord du cadre.",
+      "Fixe le cadre commun et regarde de biais pour comparer les trois profondeurs."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/paper-layering-cadre-exposition-trois-creux/etape-01.webp",
+        "alt": "Trois ouvertures réparties."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-cadre-exposition-trois-creux/etape-02.webp",
+        "alt": "Fonds préparés."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-cadre-exposition-trois-creux/etape-03.webp",
+        "alt": "Premier objet posé au fond."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-cadre-exposition-trois-creux/etape-04.webp",
+        "alt": "Deuxième objet mi-hauteur."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-cadre-exposition-trois-creux/etape-05.webp",
+        "alt": "Troisième objet proche."
+      },
+      {
+        "src": "/lib/images/acm/paper-layering-cadre-exposition-trois-creux/etape-06.webp",
+        "alt": "Trois profondeurs visibles."
+      }
+    ]
   }
 ]

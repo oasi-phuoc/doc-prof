@@ -4,7 +4,7 @@ Superposer des formes découpées pour créer plusieurs plans lisibles.
 
 **20 fiches simples et 20 avancées** · 300 demandes de génération, dont 180 avec visuel de référence.
 
-**Suivi** · 20 fiches illustrées et intégrées, 20 fiches spécifiées.
+**Suivi** · Les 40 fiches sont illustrées et intégrées. Les 20 nouvelles fiches avancées comportent 120 visuels issus de maquettes numériques qui montrent les découpes, les cales et la profondeur des assemblages.
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
@@ -374,9 +374,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Grotte de papier à fenêtres décalées
 
-**50 min** · Fiche spécifiée
+**50 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton de boîte et chutes, ciseaux, colle
+**Matériel** · Carton de boîte et chutes, Ciseaux, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-grotte-fenetres-decalees/etape-01.webp).
 
 **Demandes de génération**
 
@@ -389,9 +391,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Vague en coupe avec écume suspendue
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Deux papiers bleus et blanc récupérés, carton, colle
+**Matériel** · Deux papiers bleus et blanc récupérés, Carton, Colle, Crayon, Ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-vague-ecume-suspendue/etape-01.webp).
 
 **Demandes de génération**
 
@@ -404,9 +408,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Plan d’un jardin à niveaux
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton fin, chutes, règle, colle
+**Matériel** · Carton fin, Chutes, Règle, Colle, Crayon, Ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-jardin-niveaux/etape-01.webp).
 
 **Demandes de génération**
 
@@ -419,9 +425,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Tunnel de trois arches asymétriques
 
-**50 min** · Fiche spécifiée
+**50 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton et papier usagés, ciseaux, colle
+**Matériel** · Carton et papier usagés, Ciseaux, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-tunnel-trois-arches/etape-01.webp).
 
 **Demandes de génération**
 
@@ -434,9 +442,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Portrait à étages du front au menton
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton de boîte, papier de trois valeurs, colle
+**Matériel** · Carton de boîte, Papier de trois valeurs, Colle, Crayon, Ciseaux, Lampe
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-portrait-etages/etape-01.webp).
 
 **Demandes de génération**
 
@@ -449,9 +459,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Paysage à horizon lisible par une fente
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier de récup, carton, colle, ciseaux
+**Matériel** · Papier de récup, Carton, Colle, Ciseaux, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-paysage-horizon-fente/etape-01.webp).
 
 **Demandes de génération**
 
@@ -464,9 +476,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Lettre en creux dans quatre couches
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton fin, papier de récup, colle, ciseaux
+**Matériel** · Carton fin, Papier de récup, Colle, Ciseaux, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-lettre-creux-quatre-couches/etape-01.webp).
 
 **Demandes de génération**
 
@@ -479,9 +493,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Réseau de racines derrière une coupe de sol
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Chutes unies et carton, colle, crayon
+**Matériel** · Chutes unies et carton, Colle, Crayon, Ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-racines-coupe-sol/etape-01.webp).
 
 **Demandes de génération**
 
@@ -494,9 +510,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Escaliers de papier à ombres portées
 
-**50 min** · Fiche spécifiée
+**50 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton fin, papier, règle, colle
+**Matériel** · Carton fin, Papier, Règle, Colle, Crayon, Ciseaux, Lampe
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-escaliers-ombres-portees/etape-01.webp).
 
 **Demandes de génération**
 
@@ -509,9 +527,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Serre miniature avec végétaux derrière une fenêtre
 
-**50 min** · Fiche spécifiée
+**50 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton, papier de récup, calque facultatif, colle
+**Matériel** · Carton, Papier de récup, Calque facultatif, Colle, Crayon, Ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-serre-fenetre-vegetaux/etape-01.webp).
 
 **Demandes de génération**
 
@@ -524,9 +544,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Nuage ajouré devant un soleil masqué
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Chutes de papier et carton, colle, ciseaux
+**Matériel** · Chutes de papier et carton, Colle, Ciseaux, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-nuage-ajoure-soleil/etape-01.webp).
 
 **Demandes de génération**
 
@@ -539,9 +561,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Rivage vu de haut en isolignes
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton, papiers en trois tons, crayon, colle
+**Matériel** · Carton, Papiers en trois tons, Crayon, Colle, Ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-rivage-isolignes/etape-01.webp).
 
 **Demandes de génération**
 
@@ -554,9 +578,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Façade avec fenêtres en retrait
 
-**50 min** · Fiche spécifiée
+**50 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton de boîte, papier de couleurs, ciseaux, colle
+**Matériel** · Carton de boîte, Papier de couleurs, Ciseaux, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-facade-fenetres-retrait/etape-01.webp).
 
 **Demandes de génération**
 
@@ -569,9 +595,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Empilement d’anneaux à centre mobile
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier carton de récup, ciseaux, colle
+**Matériel** · Papier carton de récup, Ciseaux, Colle, Crayon, Gabarit rond
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-anneaux-centre-mobile/etape-01.webp).
 
 **Demandes de génération**
 
@@ -584,9 +612,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Montagne en coupe et rivière au fond
 
-**50 min** · Fiche spécifiée
+**50 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton fin et papier en trois valeurs, colle
+**Matériel** · Carton fin et papier en trois valeurs, Colle, Crayon, Ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-montagne-coupe-riviere/etape-01.webp).
 
 **Demandes de génération**
 
@@ -599,9 +629,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Feuille d’automne à nervures creusées
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papiers de récupération, carton, ciseaux, colle
+**Matériel** · Papiers de récupération, Carton, Ciseaux, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-feuille-automne-nervures/etape-01.webp).
 
 **Demandes de génération**
 
@@ -614,9 +646,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Trame de losanges en relief à deux directions
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Chutes, règle, carton fin, colle
+**Matériel** · Chutes, Règle, Carton fin, Colle, Crayon, Ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-trame-losanges-deux-directions/etape-01.webp).
 
 **Demandes de génération**
 
@@ -629,9 +663,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Aquarium avec rocher au premier plan
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton et papier de récup, colle, ciseaux
+**Matériel** · Carton et papier de récup, Colle, Ciseaux, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-aquarium-rocher-premier-plan/etape-01.webp).
 
 **Demandes de génération**
 
@@ -644,9 +680,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Ruelle avec balcon en débord
 
-**50 min** · Fiche spécifiée
+**50 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton fin, papier de récup, colle, règle
+**Matériel** · Carton fin, Papier de récup, Colle, Règle, Crayon, Ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-ruelle-balcon-debord/etape-01.webp).
 
 **Demandes de génération**
 
@@ -659,9 +697,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Cadre d’exposition à trois objets en creux
 
-**50 min** · Fiche spécifiée
+**50 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton de boîte, chutes, ciseaux, colle
+**Matériel** · Carton de boîte, Chutes, Ciseaux, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/paper-layering-cadre-exposition-trois-creux/etape-01.webp).
 
 **Demandes de génération**
 
