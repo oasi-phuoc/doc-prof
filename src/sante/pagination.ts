@@ -4,8 +4,9 @@ import { paginateCePosters } from '@/tcf/ce-poster-pages'
 import { headingForSlice } from '@/math/page-break-heading'
 import { SANTE_TOPICS, santeActivityForType } from './catalog'
 import { BODY_GAME_TYPE } from './jeu-corps'
+import { santeReadingBank } from './reading'
 
-/** Les exercices restent sur la même feuille sauf coupure choisie ou gabarit multipage. */
+/** Les gabarits multipages fournissent les coupures quand la fiche n’en a pas. */
 export function paginateSanteWorksheet(worksheet: WorksheetPage, a5 = false): WorksheetPage[] {
   const drawingsPerPage = a5 ? 6 : 8
   const pages = worksheet.blocks.flatMap((source, sourceBlockIndex) => {
@@ -16,7 +17,14 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, a5 = false): Wo
     const topic = (vocabulary || bodyGame) && SANTE_TOPICS.find(({ id }) => id === `sante-${activity?.topic}`)
     const reading = bodyGame ? source.items.find(({ tcf }) => tcf?.kind === 'support')?.tcf : undefined
     const level = reading?.kind === 'support' && reading.exercise.niveau === 'A1-A2' ? 'A2' : activity?.level
+    const firstReadingQuestions = a5 ? 0 : 2
+    const followingReadingQuestions = a5 ? 2 : 3
+    const readingBreaks = santeReadingBank(source.exerciseType) && source.items.length > firstReadingQuestions + 1
+      ? source.items.map((_, index) => index < source.items.length - 1 && index >= firstReadingQuestions &&
+        (index - firstReadingQuestions) % followingReadingQuestions === 0)
+      : undefined
     const block = { ...source, sourceBlockIndex, title: vocabulary && activity ? activity.label : source.title,
+      tcfPageBreakAfter: source.tcfPageBreakAfter ?? readingBreaks,
       ...(drawing ? { columns: 2 } : {}),
     }
     if (block.items.length && block.items.every(item => item.mathTheory)) {

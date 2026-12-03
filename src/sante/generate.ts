@@ -2,7 +2,7 @@ import { normalizeTheoryBlocks } from '@/francais/grammar-theory'
 import { grammarCoEntries } from '@/grammaire/exercises/co-bank'
 import type { Rng } from '@/math/rng'
 import type { MathItem, PageConfig } from '@/math/types'
-import { tcfBankQuestionKey } from '@/tcf/ce-questions'
+import { tcfBankQuestionKey, unusedTcfBankQuestions } from '@/tcf/ce-questions'
 import { tcfExerciseItems } from '@/tcf/generate'
 import { tcfExerciseById } from '@/tcf/loader'
 import { peEvaluation } from '@/tcf/pe-evaluation'
@@ -12,7 +12,7 @@ import { santeLinkedPrompts, santeSpecialistQuestions, santeTheory } from './con
 import { santeIllustratedTheory } from './illustrated-theory'
 import { santeListeningExercise, generateSantePractice } from './pratique'
 import { santeDefinitionInstructions } from './pratique-catalogue'
-import { BODY_GAME_QUESTION_COUNT, BODY_GAME_TYPE, drawBodyGame } from './jeu-corps'
+import { BODY_GAME_TYPE, drawBodyGame } from './jeu-corps'
 import { BODY_WRITING_TYPE, drawBodyWriting } from './production-corps'
 import { drawSanteOral, santeOralBank } from './oral'
 import { drawSanteReading, santeReadingBank } from './reading'
@@ -87,12 +87,15 @@ export function tryGenerateSanteBlock(
     const source = drawBodyGame(selected.santeBodyGameLevel ?? 'A1', rng, selected.santeBodyTextId)
     const exercise = configured?.competence === 'CE' && configured.type_exercice === 'annonce' &&
       (!selected.santeBodyTextId || configured.id === source.id) ? configured : source
-    const count = Math.max(1, Math.min(BODY_GAME_QUESTION_COUNT, selected.count || BODY_GAME_QUESTION_COUNT))
+    const bank = exercise.id === source.id ? source : santeReadingBank(selected.exerciseType)?.find(({ id }) => id === exercise.id)
+    const count = Math.max(1, Math.min(source.questions.length, selected.count || source.questions.length))
     const support = exercise === configured ? exercise : { ...exercise, questions: exercise.questions.slice(0, count) }
     const forms = support.questions.map((question, index) => selected.tcfFormModes?.[index + 1] ??
       (selected.santeBodyGameFormat === 'qcm_image' && question.formes?.qcm_image ? 'qcm_image' as const : undefined))
-    return { instruction: selected.libreInstruction ?? exercise.consigne ?? activity.instruction ?? '',
+    return {
+      instruction: selected.libreInstruction ?? exercise.consigne ?? activity.instruction ?? '',
       items: tcfExerciseItems(support, rng, [undefined, ...forms]).map((item) => ({ ...item, tcfExerciseId: support.id })),
+      bankQuestionCap: exercise.questions.length + unusedTcfBankQuestions(exercise, bank).length,
     }
   }
   const readingBank = santeReadingBank(selected.exerciseType)
@@ -105,7 +108,7 @@ export function tryGenerateSanteBlock(
     return {
       instruction: selected.libreInstruction ?? exercise.consigne ?? activity.instruction ?? '',
       items: tcfExerciseItems(picked, rng, selected.tcfFormModes).map((item) => ({ ...item, tcfExerciseId: exercise.id })),
-      bankQuestionCap: exercise.questions.length,
+      bankQuestionCap: exercise.questions.length + unusedTcfBankQuestions(exercise, source).length,
     }
   }
   if (activity.practice) {

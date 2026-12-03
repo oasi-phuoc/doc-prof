@@ -94,10 +94,12 @@ try {
   await quantity.fill('1')
   assert.equal(await spacing.count(), 0)
   assert.equal(await columns().count(), 0)
-  await quantity.fill('6')
+  await quantity.fill('2')
   await openSpacing()
   assert.equal(await rows.inputValue(), '24')
   await button(columns(), '3').click()
+  await quantity.fill('6')
+  assert.equal((await screen.first().evaluate(measureGrid)).questions, 6)
   assert.equal(await across.inputValue(), '20')
 
   await button(panel, 'Page 2').click()

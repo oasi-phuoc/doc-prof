@@ -281,8 +281,8 @@ const alphaWordBankCap = (soutienKind === 'dictee-mots' || soutienKind === 'ordr
 const audioSeriesCap = soutienBank && audioOrderKind(soutienKind) ? Math.max(1, defaultAudioOrderCapacity(soutienBank, soutienKind)) : undefined
 const santePractice = santePracticeForType(activeBlock.exerciseType)
 const maxQuestions = (logisticsCap === undefined ? undefined : Math.max(1, logisticsCap))
-  ?? (activeBlock.exerciseType === BODY_GAME_TYPE ? BODY_GAME_QUESTION_COUNT : undefined)
   ?? (santeReadingBank(activeBlock.exerciseType) ? bankQuestionCap : undefined)
+  ?? (activeBlock.exerciseType === BODY_GAME_TYPE ? BODY_GAME_QUESTION_COUNT : undefined)
   ?? (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? (activeBlock.santeListeningTrack === 'phrases' ? anatomyVocabulary.corps.length : 3) : undefined)
   ?? (santePractice ? santePracticeMaxCount({ ...santePractice, kind: santePractice.kind === 'definition'
     ? activeBlock.santeDefinitionFormat ?? 'definition-qcm' : santePractice.kind }) : undefined)

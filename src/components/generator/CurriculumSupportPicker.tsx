@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { exerciseTypeById } from '@/math/catalog'
+import { randomSeed } from '@/math/rng'
 import type { Domain, ExerciseBlock } from '@/math/types'
 import { SANTE_BODY_LISTEN_TYPE, santeActivityByType } from '@/sante/catalog'
 import { santeExerciseForType } from '@/sante/generate'
@@ -29,6 +30,7 @@ type Support = {
   audioId?: string
   bodyTrack?: typeof bodyTracks[number]
   bodyTextId?: string
+  questionCount?: number
   exerciseFormat?: TcfExercise['type_exercice']
 }
 
@@ -42,11 +44,12 @@ function supportsFor(domain: Domain, competence: TcfCompetence, currentType: str
     if (bank?.length) {
       const level = (niveau: string) => niveau === 'A0-A1' ? 'A1' : niveau === 'A2-B1' ? 'B1' : 'A2'
       return [
-      { typeId: currentType, value: currentType, label: 'Tirage au sort', level: level(bank[0]!.niveau) },
-      ...bank.map(({ id, scene, niveau, type_exercice }) => ({
-        typeId: currentType, value: `${currentType}:${id}`, label: scene ?? id,
-        level: level(niveau), bodyTextId: id, exerciseFormat: type_exercice,
-      })),
+        { typeId: currentType, value: currentType, label: 'Tirage au sort', level: level(bank[0]!.niveau) },
+        ...bank.map(({ id, scene, niveau, type_exercice, questions }) => ({
+          typeId: currentType, value: `${currentType}:${id}`, label: scene ?? id,
+          level: level(niveau), bodyTextId: id, exerciseFormat: type_exercice,
+          questionCount: competence === 'CE' ? questions.length : undefined,
+        })),
       ]
     }
     const isBodyBank = currentType === BODY_GAME_TYPE || currentType === BODY_WRITING_TYPE
@@ -61,8 +64,9 @@ function supportsFor(domain: Domain, competence: TcfCompetence, currentType: str
       if (isBodyBank) {
         const bank = typeId === BODY_GAME_TYPE ? bodyGameBank : bodyWritingBank
         return [{ typeId, value: typeId, label: `Tirage au sort · ${activity.label}`, level: activity.level },
-          ...(['A1', 'A2'] as const).flatMap((level) => bank[level].map(({ id, scene, type_exercice }) => ({
+          ...(['A1', 'A2'] as const).flatMap((level) => bank[level].map(({ id, scene, type_exercice, questions }) => ({
             typeId, value: `${typeId}:${id}`, label: scene ?? activity.label, level, bodyTextId: id, exerciseFormat: type_exercice,
+            questionCount: competence === 'CE' ? questions.length : undefined,
           })))]
       }
       return [{ typeId, value: typeId, label: exercise.scene ?? activity.label.replace(/^(CE|CO|PE|PO)\s*—\s*/, ''),
@@ -94,7 +98,7 @@ export function CurriculumSupportPicker({ domain, block, onChange }: {
       ? /-(ce|co|pe|po)$/.exec(exerciseType)?.[1]?.toUpperCase() as TcfCompetence | undefined : undefined
   const options = useMemo(() => competence ? supportsFor(domain, competence, exerciseType, block.topic) : [],
     [domain, competence, exerciseType, block.topic])
-  if (!competence || options.length < (domain === 'santé' ? 1 : 2)) return null
+  if (!competence || options.length < 2) return null
   const current = options.filter(({ typeId }) => typeId === exerciseType)
   const selected = current.find(({ audioId, bodyTrack, bodyTextId }) => bodyTrack
     ? bodyTrack.id === (block.santeListeningTrack ?? 'echauffement')
@@ -131,6 +135,8 @@ export function CurriculumSupportPicker({ domain, block, onChange }: {
       tcfPageBreakAfter: undefined,
       tcfQuestionPageBreakBefore: undefined,
       ...(track ? { santeListeningTrack: track.id, count: track.count } : {}),
+      ...(support.questionCount ? { count: support.questionCount } : {}),
+      ...(support.value === exerciseType && block.santeBodyTextId ? { contentSeed: randomSeed() } : {}),
       santeBodyTextId: support.bodyTextId,
       ...(support.bodyTextId && (support.level === 'A1' || support.level === 'A2') ? { santeBodyGameLevel: support.level } : {}),
     })

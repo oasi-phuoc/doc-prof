@@ -66,6 +66,10 @@ import {
 import { isTpmDomain } from '@/tpm/test'
 import { isTcmCfrDomain } from '@/tcm-cfr/test'
 import { santePracticeForType } from '@/sante/catalog'
+import { santeReadingBank } from '@/sante/reading'
+import { keepTcfQuestionSettings } from '@/tcf/assessment'
+import { unusedTcfBankQuestions } from '@/tcf/ce-questions'
+import { identifyTcfQuestions } from '@/tcf/libre-questions'
 import type { TcfTypeReponse } from '@/tcf/types'
 import type {
   ExerciseBlock,
@@ -155,6 +159,27 @@ export function usePageConfig({
       if (!window.confirm('Remplacer cette activité et ses questions verrouillées ?')) return
     }
     const count = patch.count
+    const readingBank = count !== undefined && !patch.exerciseType && !Object.hasOwn(patch, 'tcfExercise')
+      ? santeReadingBank(activeBlock.exerciseType) : undefined
+    const currentReading = activeBlock.tcfExercise
+    if (count !== undefined && readingBank && currentReading?.competence === 'CE') {
+      const source = readingBank.find(({ id }) => id === currentReading.id)
+      const previous = identifyTcfQuestions(currentReading, source)
+      const removable = previous.questions.filter(({ libreLocked }) => !libreLocked)
+      const removeCount = Math.max(0, previous.questions.length - count)
+      if (removeCount > removable.length) {
+        window.alert('Déverrouillez des questions pour réduire cette quantité.')
+        return
+      }
+      const missing = unusedTcfBankQuestions(previous, source)
+      if (count > previous.questions.length + missing.length) return
+      if (removeCount && !window.confirm('Retirer les dernières questions déverrouillées de ce texte ?')) return
+      const removed = new Set(removeCount ? removable.slice(-removeCount) : [])
+      const questions = previous.questions.filter((question) => !removed.has(question))
+      questions.push(...missing.slice(0, count - questions.length))
+      const next = identifyTcfQuestions({ ...previous, questions }, source)
+      patch = { ...patch, ...keepTcfQuestionSettings(previous, next, activeBlock), tcfExercise: next, libreItems: undefined }
+    }
     if (count !== undefined && !patch.exerciseType && !Object.hasOwn(patch, 'coordMarks') &&
         activeBlock.coordLibre && (isReperageFormes(activeBlock.exerciseType) || isReperageCadrans(activeBlock.exerciseType))) {
       const scene = blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items[0]?.coordScene

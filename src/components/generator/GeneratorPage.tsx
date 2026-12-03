@@ -59,6 +59,7 @@ import {
 import { deriveBlockContext } from '@/components/generator/generator-block-context'
 import { useQuestionsOverflow } from '@/components/generator/useQuestionsOverflow'
 import { usesWorksheetPageLimit, worksheetExceedsPageLimit } from '@/components/generator/worksheet-overflow'
+import { santeReadingBank } from '@/sante/reading'
 import { useGeneratorAudio } from '@/components/generator/useGeneratorAudio'
 import { useGenerateActions } from '@/components/generator/useGenerateActions'
 import { useCoordEditing } from '@/components/generator/useCoordEditing'
@@ -491,7 +492,8 @@ export function GeneratorPage({
     flushSync(() => updatePage(change))
     const stage = previewFrameRef.current?.closest('.sheet-stage')
     const allowsContinuation = activeBlock.continueOnNextPage || activeBlock.tcfPageBreakAfter?.some(Boolean) ||
-      activeBlock.tcfQuestionPageBreakBefore?.length || activeBlock.grammarPageBreakAfterQuestionIds?.length
+      activeBlock.tcfQuestionPageBreakBefore?.length || activeBlock.grammarPageBreakAfterQuestionIds?.length ||
+      Boolean(santeReadingBank(activeBlock.exerciseType))
     const addsPage = stage && before > 0 && stage.querySelectorAll('.a4-frame').length > before
     if (stage && (worksheetExceedsPageLimit(stage) || addsPage && !allowsContinuation)) {
       flushSync(() => setPages(pages))

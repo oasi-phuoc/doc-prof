@@ -405,7 +405,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   min={questionMin}
                   max={maxQuestions}
                   step={1}
-                  value={santeReading ? Math.min(activeBlock.count, maxQuestions) : activeBlock.count}
+                  value={santeReading ? Math.min(activeBlock.tcfExercise?.questions.length ?? activeBlock.count, maxQuestions) : activeBlock.count}
                   onChange={(event) => {
                     const next = Math.max(
                       questionMin,

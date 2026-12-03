@@ -397,8 +397,7 @@ test('les CE illustrées conservent les questions et les sauts manuels', async (
   const config = { ...defaultPage('santé'), topic: 'sante-corps', exerciseType: 'sante-corps-ce-a1',
     count: 8, tcfCeFormat: 'image' }
   const regular = buildWorksheets([config], 42)
-  assert.equal(regular.length, 1)
-  assert.equal(regular[0].items.length, 9)
+  assert.deepEqual(regular.map(({ items }) => items.length), [3, 3, 3])
   const pages = buildWorksheets([{ ...config, tcfPageBreakAfter: [true, false, true] }], 42)
   assert.equal(pages[0].cePosterSheet, true)
   assert.equal(pages[0].cePosterLandscape, false)

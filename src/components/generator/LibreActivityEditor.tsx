@@ -39,6 +39,7 @@ import { GattegnoLibreEditor } from '@/components/generator/libre/GattegnoLibreE
 import { AcmLibreEditor } from '@/acm/AcmLibreEditor'
 import { getAcmActivity } from '@/acm/catalog'
 import { santeExerciseForType } from '@/sante/generate'
+import { santeReadingBank } from '@/sante/reading'
 import { ImageField, TextField } from '@/tcf/fields'
 import { societeExerciseForType } from '@/societe/generate'
 import { listeningStatements } from '@/societe/ecoute'
@@ -280,6 +281,8 @@ export function LibreActivityEditor({
   const acm = liveAcm ? savedAcm?.acm ?? getAcmActivity(activeBlock.exerciseType) : undefined
   const communication = liveSociete && !activeBlock.libreItems?.length ? societeExerciseForType(activeBlock.exerciseType)
     : liveSante ? renderedExercise ?? santeExerciseForType(activeBlock.exerciseType) : undefined
+  const healthReadingSource = liveSante && communication?.competence === 'CE'
+    ? santeReadingBank(activeBlock.exerciseType)?.find(({ id }) => id === communication.id) : undefined
   const societeTrueFalse = liveSociete && communication?.competence === 'CO' && activeBlock.grammarCoFormat === 'true-false'
   const statements = societeTrueFalse ? activeBlock.societeCoStatements ??
     listeningStatements(activeBlock.exerciseType.slice('societe-'.length, -'-co'.length)) : undefined
@@ -696,8 +699,12 @@ export function LibreActivityEditor({
       ) : null}
       {communication && <TcfExerciseEditor variant="activité" live scored={evalMode} niveau={communication.niveau}
         typeId={activeBlock.exerciseType} exercise={activeBlock.tcfExercise} fallbackExercise={communication}
+        questionBank={healthReadingSource} assessmentFormModes={activeBlock.tcfFormModes}
+        assessmentPageBreakAfter={activeBlock.tcfPageBreakAfter} assessmentQuestionPageBreakBefore={activeBlock.tcfQuestionPageBreakBefore}
         hideQuestions={societeTrueFalse}
-        onChange={(patch) => updatePage({ ...patch, libreItems: undefined, libreInstruction: undefined })} />}
+        onChange={(patch) => updatePage({ ...patch, libreItems: undefined, libreInstruction: undefined,
+          ...(healthReadingSource && patch.tcfExercise ? { count: patch.tcfExercise.questions.length } : {}),
+        })} />}
       {statements && <section className="quad-libre-block" aria-label="Affirmations vrai ou faux">
         {statements.map((statement, index) => {
           const update = (patch: Partial<typeof statement>) => updatePage({

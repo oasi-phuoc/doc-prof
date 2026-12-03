@@ -1,6 +1,6 @@
 # Suivi de la refonte du mode Libre
 
-**Mise à jour le 2 décembre 2026**
+**Mise à jour le 3 décembre 2026**
 
 Le mode Libre est réservé au format A4. Les chiffres de raccordement en double A5 figurant dans l’historique décrivent les versions antérieures. Les contrôles actuels de ce format portent sur l’aperçu, l’impression, l’ouverture des recettes existantes et la conservation du contenu lors du passage d’A4 à double A5.
 
@@ -345,9 +345,11 @@ Six pistes ont été remises dans l’ordre de leur transcription, dont « Chois
 
 En Grammaire, les audios à questions retrouvent leur banque complète après enregistrement. Les fiches graduées de compréhension écrite permettent de choisir les textes puis les questions de chaque texte. Les productions graduées proposent les sujets de leur niveau.
 
-En Sciences et santé, Société suisse et Vie scolaire, les listes réunissent les supports de la même compétence dans le domaine, classés par niveau. La sélection ouvre l’activité associée avec son thème et son contenu. Les pistes d’une même leçon de Vie scolaire peuvent être choisies individuellement.
+En Sciences et santé, les listes réunissent les supports de la compétence dans le thème actif. En Société suisse et Vie scolaire, elles réunissent les supports de la compétence dans le domaine. La sélection charge le thème, le contenu et le corrigé associés. Les pistes d’une même leçon de Vie scolaire peuvent être choisies individuellement.
 
-Le parcours `tests/mode-libre/tcf-selection-browser.mjs` vérifie les choix sur les fiches TCF et Grammaire dans Chromium, leur effet sur le contenu et leur conservation dans les recettes. Il vérifie aussi que les points d’une fiche TCF indépendante restent associés aux questions cochées. Le parcours `tests/mode-libre/curriculum-supports-browser.mjs` vérifie les quatre compétences dans les deux modes pour Sciences et santé, Société suisse et Vie scolaire.
+Le choix d’un texte de Sciences et santé active toutes ses questions. Les lectures longues sont réparties sur plusieurs feuilles en l’absence de sauts manuels. Le réglage du nombre de questions conserve les énoncés édités et les verrous des questions conservées. Le panneau Libre donne accès à la banque complète du texte pour rétablir une question retirée.
+
+Le parcours `tests/mode-libre/tcf-selection-browser.mjs` vérifie les choix sur les fiches TCF et Grammaire dans Chromium, leur effet sur le contenu et leur conservation dans les recettes. Il vérifie aussi que les points d’une fiche TCF indépendante restent associés aux questions cochées. Le parcours `tests/mode-libre/curriculum-supports-browser.mjs` vérifie les quatre compétences dans les deux modes pour Sciences et santé, Société suisse et Vie scolaire. Pour CAP-03, il applique deux quantités en compréhension écrite avant et après édition et vérifie l’absence du réglage en production orale.
 
 #### Tirage par piste en compréhension orale TCF
 

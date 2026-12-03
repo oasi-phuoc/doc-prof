@@ -45,6 +45,13 @@ export function tcfSelectedBankQuestions(
   return bank.questions.filter((q) => selected.has(tcfQuestionKey(q)))
 }
 
+/** Questions encore disponibles dans la banque du document en cours. */
+export function unusedTcfBankQuestions(exercise: TcfExercise, bank: TcfExercise | undefined): TcfQuestion[] {
+  if (!bank) return []
+  const selected = new Set(exercise.questions.map(tcfQuestionKey))
+  return bank.questions.filter((question) => !selected.has(tcfQuestionKey(question)))
+}
+
 /**
  * Active ou désactive une question de banque ; conserve les questions libres à la fin.
  */
