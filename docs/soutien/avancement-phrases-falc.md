@@ -83,11 +83,12 @@ Dans la banque T, « tour Eiffel » et « agente d’entretien » regroupent cha
 
 ## Relecture à poursuivre
 
-- [ ] **Consonnes** — `v`, `w`, `x-ks`, `z`.
+- [ ] **V** — 600 phrases relues sur 1 230.
+- [ ] **Autres consonnes** — `w`, `x-ks`, `z`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **4 320 phrases dans 4 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **3 720 phrases dans 4 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
