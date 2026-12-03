@@ -4,6 +4,12 @@ Ce bilan utilise les banques et registres actuels après les trois lots DELF Act
 
 ## Ce qui reste à faire
 
+### Règle permanente pour les nouveaux audios
+
+Chaque audio dispose d’une banque de questions dans l’ordre des informations entendues. Questionner les éléments distincts que le document permet de vérifier et adapter la quantité à la richesse de l’écoute. Le choix de questions en mode Libre permet de composer une fiche plus courte à partir de cette banque.
+
+Chaque question propose un QCM **Texte** et une réponse écrite **Phrase**. Ajouter **Image** si trois illustrations distinctes permettent de reconnaître intégralement les réponses et si la bonne réponse reste la même dans les trois formats. Pour les extraits utilisables en association, relier une scène individuelle à la situation entendue. La compétence de génération fixe le style TCF, le contrôle des visuels et la représentation inclusive de profils et d’origines variés. [Compétence de génération d’images TCF](../../.claude/skills/images-tcf/SKILL.md)
+
 | Chantier | Reste vérifiable | Détail |
 | --- | --- | --- |
 | Trios historiques CE/CO | **0 trios** | Tous les trios demandés ont été activés après revue. |
