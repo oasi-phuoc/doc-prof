@@ -1884,6 +1884,7 @@ test('le 103 place les objectifs avant les activités et illustre les 6 + 2 B s�
 
 test('les nouvelles photos de fondations sont individuelles et ancrées sans modifier le cours', () => {
   const previous = 'logistique-avant-vente-vente-sav-formulations-v077'
+  const illustrated = 'logistique-fondations-chapitres-illustres-v078'
   const modules = [
     ['100', 1, 1], ['102', 6, 1], ['103', 1, 1], ['104', 4, 4],
     ['105', 3, 1], ['106', 1, 1], ['107', 1, 0], ['110', 1, 1],
@@ -1893,7 +1894,8 @@ test('les nouvelles photos de fondations sont individuelles et ancrées sans mod
     for (const diploma of ['AFP', 'CFC']) {
       for (const [logistiqueTheoryView, count] of [['complet', courseCount], ['resume', summaryCount]]) {
         const page = { ...config(diploma, code, 'theorie'), logistiqueTheoryView }
-        const current = generateLogistique(page, 7).items.map(({ theoryBlock }) => theoryBlock)
+        const current = generateLogistique({ ...page, logistiqueBankRevision: illustrated }, 7)
+          .items.map(({ theoryBlock }) => theoryBlock)
         const archived = generateLogistique({ ...page, logistiqueBankRevision: previous }, 7)
           .items.map(({ theoryBlock }) => theoryBlock)
         assert.deepEqual(current.filter((block) => !isNewPhoto(block)), archived, code)
@@ -2526,4 +2528,19 @@ test('le lot v101 classe les activités par diplôme et corrige les calculs du m
   assert.equal(photos.length, 11)
   assert.equal(new Set(photos).size, 11)
   assert(photos.every((src) => src.endsWith('-photo-v101.webp') && existsSync(root + '/public' + src)))
+})
+
+test('le lot v108 publie les exercices de production et leurs barèmes dans les deux formulations', () => {
+  const units = validateHistoricalLot('v101', 'v108', 73, (code) =>
+    ['104', '108'].includes(code) ? ['AFP', 'CFC'] : ['CFC'])
+  const find = (ref) => units.find(({ id }) => id.includes(`pdf-${ref}-`))
+  assert(units.every(({ assessment }) => assessment?.points > 0 && assessment.bloom && assessment.criteria))
+  assert.equal(find(2526).answer, '10 m/min, soit 0,60 km/h.')
+  assert.equal(find(2527).answer, '0,55 km/h.')
+  assert.equal(find(2584).numberedAnswers.length, 4)
+  assert.equal(find(2584).orderedAnswers, true)
+  assert.equal(find(2584).assessment.points, 2)
+  const previous = logistiquePublications.find(({ revision }) => revision === 'logistique-chapitres-500-900-illustres-v107')
+  const publication = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v108')
+  assert.deepEqual(publication.units.slice(0, previous.units.length), previous.units)
 })

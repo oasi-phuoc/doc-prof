@@ -386,6 +386,7 @@ import { casCaroV100, casTeleviseurV100, serviceV100 } from './banks/ancienne-ba
 import { casRepasV101, casSilosV101 } from './banks/ancienne-banque-calculs-v101'
 import { marcheV101 } from './banks/ancienne-banque-marche-v101'
 import { casMeubleV101, casPainV101, productionV101 } from './banks/ancienne-banque-production-v101'
+import { productionV108 } from './banks/ancienne-banque-production-v108'
 import { etudeMarcheV101, venteV101 } from './banks/ancienne-banque-vente-v101'
 import { casIntentionsV101, casLettreV101, publicitesV101 } from './banks/ancienne-banque-visuels-v101'
 import { reviewLogistiquePrompts } from './banks/relecture-formulations'
@@ -1272,6 +1273,11 @@ const illustratedChapters500To900Publication: LogistiquePublication = {
   units: illustrateLogistiqueChapters(illustratedChapters100To400Publication.units, chapters500To900, 'v107'),
 }
 
+const ancienneBanqueV108Publication: LogistiquePublication = {
+  revision: 'logistique-ancienne-banque-v108',
+  units: [...illustratedChapters500To900Publication.units, ...productionV108],
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1458,6 +1464,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   clearDistributionWordingPublication,
   illustratedChapters100To400Publication,
   illustratedChapters500To900Publication,
+  ancienneBanqueV108Publication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!
