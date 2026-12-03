@@ -531,7 +531,10 @@ export function buildPage(
     const glossaryBank = mathGlossaryBank(block.exerciseType)
     const alphaKind = page.domain === 'alphabetisation' ? parseAlphaType(block.exerciseType)?.kind : undefined
     const items = rawItems.map((item) => {
-      const sanitized = sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
+      // Les formulations relues gardent les décimales des données et la correspondance entre les versions.
+      const sanitized = item.logistiqueWording
+        ? item
+        : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
       if (sanitized.tcf?.kind === 'informations' && sanitized.tcf.descriptions) {
         const original = result.items[0]?.tcf
         if (original?.kind === 'informations') return { ...sanitized, tcf: { ...original, descriptions: sanitized.tcf.descriptions } }
