@@ -8,6 +8,7 @@ import { doctorReadings, pharmacyReadings } from './care-reading'
 import { dentalReadings } from './dental-reading'
 import { dentalReadingId, pharmacyReadingIds } from './soins-topics'
 import { wellbeingReadings } from './wellbeing-reading'
+import { dailyLifeReadings } from './daily-life-reading'
 
 export type SanteDocumentGenre = 'email' | 'whatsapp' | 'affiche'
 const levels: Readonly<Record<string, TcfNiveau>> = { A1: 'A0-A1', A2: 'A1-A2', B1: 'A2-B1' }
@@ -32,7 +33,10 @@ const byTopic = { ...scenes,
 for (const [topic, documents] of Object.entries(byTopic)) {
   const level = documents[0]?.level ?? 'A1'
   const type = `sante-${topic}-ce-${level.toLowerCase()}`
-  const supplemental = wellbeingReadings[topic]?.map(draft => ({ ...draft, level: 'B1' })) ?? []
+  const supplemental = [
+    ...(dailyLifeReadings[topic] ?? []).map(draft => ({ ...draft, level: 'A2' })),
+    ...(wellbeingReadings[topic] ?? []).map(draft => ({ ...draft, level: 'B1' })),
+  ]
   types.set(topic, type)
   banks.set(type, [...documents, ...supplemental].map(({ id, title, level, text, genre, questions }) => {
     documentGenres.set(id, genres[genre]!)

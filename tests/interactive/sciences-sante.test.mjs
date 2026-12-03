@@ -183,15 +183,33 @@ test('les théories de Santé suivent le gabarit FALC illustré des maths', asyn
 test('les thèmes proposent leurs banques de lecture et de production écrite', async () => {
   const artworks = (await server.ssrLoadModule('/src/sante/ce-art.json')).default
   const { ceArtFor } = await server.ssrLoadModule('/src/tcf/ce-art.ts')
+  const { dailyLifeReadings } = await server.ssrLoadModule('/src/sante/daily-life-reading.ts')
+  const { dailyLifeWriting } = await server.ssrLoadModule('/src/sante/daily-life-writing.ts')
   for (const { id: topic } of catalog.SANTE_TOPICS) {
     const reading = healthReading.santeReadingsForTopic(topic)
     const exerciseType = healthWriting.santeWritingType(topic)
     const writing = healthWriting.santeWritingBank(exerciseType)
     const b1Theme = ['sante-sante-mentale', 'sante-bien-etre', 'sante-stress'].includes(topic)
-    const readingCount = b1Theme ? 29 : 25
+    const a2Count = { 'sante-hygiene': 12, 'sante-alimentation': 14 }[topic]
+    const readingCount = b1Theme || a2Count ? 29 : 25
     const writingCount = { 'sante-maladies': 28, 'sante-specialistes': 26 }[topic] ?? readingCount
     assert.equal(new Set(reading.map(doc => doc.support.texte)).size, readingCount, topic)
     assert.equal(new Set(writing.map(doc => doc.id)).size, writingCount, topic)
+    if (a2Count) {
+      assert.equal(reading.filter(({ niveau }) => niveau === 'A1-A2').length, a2Count, topic)
+      assert.equal(writing.filter(({ niveau }) => niveau === 'A1-A2').length, a2Count, topic)
+      const shortTopic = topic.slice('sante-'.length)
+      for (const { id } of dailyLifeReadings[shortTopic]) {
+        const exercise = reading.find(document => document.id === id)
+        assert.equal(exercise?.questions.length, 4, id)
+        assert(exercise.questions.every(({ formes }) => formes?.lignes?.reponse_modele), id)
+        assert.deepEqual(validateTcfExercise(exercise).errors, [], id)
+      }
+      for (const { id, support } of dailyLifeWriting[shortTopic]) {
+        const words = support.reponse_modele.trim().split(/\s+/).length
+        assert(words >= support.nb_mots.min && words <= support.nb_mots.max, id)
+      }
+    }
     if (b1Theme) {
       const b1Readings = reading.filter(({ niveau }) => niveau === 'A2-B1')
       assert.equal(b1Readings.length, 5, topic)
@@ -539,9 +557,11 @@ test('les productions orales séparent les banques du médecin, du dentiste et d
     assert.deepEqual(menu.map(({ id, label }) => [id, label]), [[exerciseType, 'Production orale']])
     const bank = oral.santeOralBank(exerciseType)
     const b1Theme = ['sante-sante-mentale', 'sante-bien-etre', 'sante-stress'].includes(topic)
-    const expectedCount = { 'sante-soins': 39, 'sante-pharmacie': 20 }[topic] ?? (b1Theme ? 13 : 10)
+    const a2Theme = ['sante-hygiene', 'sante-alimentation'].includes(topic)
+    const expectedCount = { 'sante-soins': 39, 'sante-pharmacie': 20 }[topic] ?? (b1Theme ? 13 : a2Theme ? 12 : 10)
     assert.equal(bank.length, expectedCount)
     if (b1Theme) assert.equal(bank.filter(({ niveau }) => niveau === 'A2-B1').length, 3, topic)
+    if (a2Theme) assert.equal(bank.filter(({ niveau }) => niveau === 'A1-A2').length, 7, topic)
     assert.equal(new Set(bank.map(exercise => exercise.scene)).size, expectedCount)
     assert.equal(new Set(bank.map(exercise => exercise.support.images.join('|'))).size, expectedCount)
     if (topic === 'sante-dentiste') {

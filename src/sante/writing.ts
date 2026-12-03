@@ -11,6 +11,7 @@ import { careWritingModels, doctorWriting, pharmacyWriting } from './care-writin
 import { dentalWritingBank } from './dental-writing'
 import { independentWritingSituations } from './writing-situations'
 import { wellbeingWriting } from './wellbeing-writing'
+import { dailyLifeWriting } from './daily-life-writing'
 
 const topics = ['visage', 'douleurs', 'organes', 'maladies', 'specialistes', 'soins', 'dentiste', 'pharmacie', 'hygiene', 'alimentation', 'sante-mentale', 'bien-etre', 'stress']
 const briefByDocument: Readonly<Record<string, string>> = briefs
@@ -67,7 +68,7 @@ export const santeWritingActivities = topics.map<SanteActivity>(topic => {
     : [...previous, ...documents.filter(document => briefByDocument[document.id]).map(writingFromDocument), ...added].slice(0, 25)
   if (topic === 'maladies') bank.push(...healthWritingPosters)
   if (topic === 'specialistes') bank.push(teleconsultationPoster)
-  bank.push(...(wellbeingWriting[topic] ?? []))
+  bank.push(...(dailyLifeWriting[topic] ?? []), ...(wellbeingWriting[topic] ?? []))
   const exercise = bank[0]!
   const level = exercise.niveau === 'A0-A1' ? 'A1' : exercise.niveau === 'A1-A2' ? 'A2' : 'B1'
   const id = `${topic}-pe-${level.toLowerCase()}`

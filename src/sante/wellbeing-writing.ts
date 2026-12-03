@@ -1,4 +1,5 @@
 import type { TcfPeExercise } from '@/tcf/types'
+import { authoredWriting, type SanteWritingDraft } from './authored-writing'
 
 const drafts: Readonly<Record<string, { title: string; recipient: string; subject: string; prompt: string; model: string }>> = {
   'sante-mentale': {
@@ -24,15 +25,7 @@ const drafts: Readonly<Record<string, { title: string; recipient: string; subjec
   },
 }
 
-type WritingDraft = {
-  title: string
-  prompt: string
-  model: string
-  email?: { a: string; objet: string }
-  message?: { expediteur: string; sms_recu: string }
-}
-
-const newDrafts: Readonly<Record<string, readonly WritingDraft[]>> = {
+const newDrafts: Readonly<Record<string, readonly SanteWritingDraft[]>> = {
   'sante-mentale': [
     {
       title: 'Soutenir un camarade en respectant son choix',
@@ -92,22 +85,9 @@ const newDrafts: Readonly<Record<string, readonly WritingDraft[]>> = {
   ],
 }
 
-function writingExercise(topic: string, number: number, draft: WritingDraft): TcfPeExercise {
-  const base = {
-    id: `ss-pe-${topic}-b1-${String(number).padStart(2, '0')}`,
-    scene: draft.title, niveau: 'A2-B1' as const, competence: 'PE' as const, points: 10, questions: [],
-  }
-  const support = { consigne: draft.prompt, nb_mots: { min: 60, max: 95 }, reponse_modele: draft.model }
-  return draft.message
-    ? { ...base, type_exercice: 'sms_reponse', support: { ...support, ...draft.message } }
-    : { ...base, type_exercice: 'question_texte', support: { ...support, email: draft.email } }
-}
-
 export const wellbeingWriting: Readonly<Partial<Record<string, readonly TcfPeExercise[]>>> = Object.fromEntries(
-  Object.entries(drafts).map(([topic, { title, recipient, subject, prompt, model }]) => [
-    topic, [
-      writingExercise(topic, 1, { title, prompt, model, email: { a: recipient, objet: subject } }),
-      ...newDrafts[topic]!.map((draft, index) => writingExercise(topic, index + 2, draft)),
-    ],
-  ]),
+  Object.entries(drafts).map(([topic, { title, recipient, subject, prompt, model }]) => {
+    const subjects = [{ title, prompt, model, email: { a: recipient, objet: subject } }, ...newDrafts[topic]!]
+    return [topic, subjects.map((draft, index) => authoredWriting(`ss-pe-${topic}-b1-${String(index + 1).padStart(2, '0')}`, 'A2-B1', draft))]
+  }),
 )

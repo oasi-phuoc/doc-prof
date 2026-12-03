@@ -187,7 +187,8 @@ Objectif proposé pour un premier ensemble complet après inventaire. **Dix ense
 
 ### A2 – Hygiène corporelle et Habitudes alimentaires
 
-- Les deux thèmes disposent chacun de 25 lectures, 25 productions écrites et 10 productions orales. Les sujets restent classés par niveau dans le choix du support.
+- Les deux thèmes comptent chacun 29 lectures, 29 productions écrites et 12 productions orales tous niveaux confondus. Au niveau A2, Hygiène corporelle propose 12 lectures et 12 sujets écrits. Habitudes alimentaires en propose 14 de chaque. Il y a sept scénarios oraux A2 par thème.
+- Le dernier lot ajoute quatre lectures avec quatre questions et corrigé, quatre sujets écrits avec modèle et deux productions orales par thème. Les lectures existent en texte et en image, au format courriel, WhatsApp ou affiche. Chaque scène orale comporte une illustration couleur individuelle en 4:3 et une réponse modèle.
 - La compréhension orale ajoute deux pistes TCF sur les produits de toilette. Le thème Habitudes alimentaires reprend deux pistes TCF sur les repas et deux pistes de Grammaire sur la pause de midi et la semaine du goût. Les fichiers et leurs transcriptions proviennent des banques existantes. [Pistes et activités](../../src/sante/reused-listening.ts)
 
 ### B1 – Santé mentale, Bien-être et mal-être et Gestion du stress
