@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { logistiqueStoryIntro, logistiqueStoryModules, validLogistiqueStory, type LogistiqueStory } from '@/logistique/evaluation'
+import { logistiqueStoryIntro, logistiqueStoryModules, validLogistiqueStory, type LogistiqueStory, type LogistiqueStoryTemplate } from '@/logistique/evaluation'
 
 const receptionQuantities = [
   ['expected', 'Quantité annoncée'],
@@ -19,7 +19,24 @@ const dispatchQuantities = [
   ['held', 'Cartons écartés'],
   ['ordered', 'Capacité maximale par carton (pièces)'],
 ] as const
-const storyFields = {
+const weighingQuantities = [
+  ['expected', 'Masse d’une pièce (kg)'],
+  ['received', 'Masse brute du lot (kg)'],
+  ['held', 'Tare du lot (kg)'],
+  ['ordered', 'Capacité d’un emplacement (pièces)'],
+] as const
+const returnsQuantities = [
+  ['expected', 'Quantité annoncée par le client'],
+  ['received', 'Quantité reçue en retour'],
+  ['held', 'Quantité maintenue bloquée'],
+  ['ordered', 'Stock disponible avant le retour'],
+] as const
+type Quantity = typeof receptionQuantities[number][0]
+const storyFields: Record<LogistiqueStoryTemplate, {
+  quantities: ReadonlyArray<readonly [Quantity, string]>
+  invalid: string
+  positive?: readonly Quantity[]
+}> = {
   reception: {
     quantities: receptionQuantities,
     invalid: 'Renseignez l’entreprise et la marchandise. Les quantités doivent être des entiers positifs ou nuls et la quantité bloquée doit tenir dans la réception.',
@@ -30,7 +47,17 @@ const storyFields = {
   },
   expedition: {
     quantities: dispatchQuantities,
+    positive: ['ordered'],
     invalid: 'Renseignez l’entreprise et la marchandise. Saisissez des quantités entières. La capacité doit être d’au moins une pièce. Le nombre de cartons écartés doit rester dans le lot disponible.',
+  },
+  pesage: {
+    quantities: weighingQuantities,
+    positive: ['expected', 'ordered'],
+    invalid: 'Renseignez l’entreprise et la marchandise. La masse brute doit couvrir la tare. Saisissez une masse nette qui donne un nombre entier de pièces et une capacité d’au moins une pièce.',
+  },
+  retours: {
+    quantities: returnsQuantities,
+    invalid: 'Renseignez l’entreprise et la marchandise. Saisissez des quantités entières et positives ou nulles. La quantité bloquée doit rester dans le lot reçu.',
   },
 }
 
@@ -42,7 +69,7 @@ export function LogistiqueStoryFields({ story, modules, onChange }: {
   const [draft, setDraft] = useState<{ basis: LogistiqueStory; value: LogistiqueStory; error: string }>()
   const local = draft?.basis === story ? draft : undefined
   const value = local?.value ?? story
-  const { quantities, invalid } = storyFields[story.template ?? 'reception']
+  const { quantities, invalid, positive } = storyFields[story.template ?? 'reception']
 
   function update(patch: Partial<LogistiqueStory>) {
     const next = { ...value, ...patch }
@@ -65,7 +92,7 @@ export function LogistiqueStoryFields({ story, modules, onChange }: {
       </label>
       {quantities.map(([key, label]) => <label key={key}>
         {label}
-        <input className="pill-input" type="number" min={story.template === 'expedition' && key === 'ordered' ? 1 : 0} max={1_000_000} step={1}
+        <input className="pill-input" type="number" min={positive?.includes(key) ? 1 : 0} max={1_000_000} step={1}
           value={Number.isNaN(value[key]) ? '' : value[key]}
           onChange={(event) => update({ [key]: event.target.valueAsNumber })} />
       </label>)}

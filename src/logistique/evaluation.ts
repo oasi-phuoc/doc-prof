@@ -2,10 +2,13 @@ import { createRng } from '@/math/rng'
 import type { Difficulty, MathItem } from '@/math/types'
 import { initialInventoryStory, inventoryStoryModules, inventoryStorySteps, type LogistiqueStoryStep } from './inventory-story'
 import { dispatchStoryModules, dispatchStorySteps, initialDispatchStory } from './dispatch-story'
+import { initialReturnsStory, initialWeighingStory, returnsStoryModules, returnsStorySteps,
+  weighingStoryModules, weighingStorySteps, weighingStoryVariant } from './receiving-stories'
 
 const receptionStoryModules = ['303', '312', '601'] as const
-type StoryModule = (typeof receptionStoryModules | typeof inventoryStoryModules | typeof dispatchStoryModules)[number]
-export type LogistiqueStoryTemplate = 'reception' | 'inventaire' | 'expedition'
+type StoryModule = (typeof receptionStoryModules | typeof inventoryStoryModules | typeof dispatchStoryModules |
+  typeof weighingStoryModules | typeof returnsStoryModules)[number]
+export type LogistiqueStoryTemplate = 'reception' | 'inventaire' | 'expedition' | 'pesage' | 'retours'
 
 export const logistiqueBloomLevels = {
   memoriser: 'Mémoriser', comprendre: 'Comprendre', appliquer: 'Appliquer',
@@ -62,6 +65,14 @@ export const logistiqueStoryTemplates = {
     label: 'De l’emballage à l’expédition', modules: dispatchStoryModules, initial: initialDispatchStory,
     steps: dispatchStorySteps, revision: 'evaluation-expedition-v036', questionPrefix: 'log-histoire-expedition', number: 'v036',
   },
+  pesage: {
+    label: 'Du contrôle par pesage au rangement', modules: weighingStoryModules, initial: initialWeighingStory,
+    steps: weighingStorySteps, revision: 'evaluation-pesage-v001', questionPrefix: 'log-histoire-pesage', number: 'v001',
+  },
+  retours: {
+    label: 'Du retour client à la remise en stock', modules: returnsStoryModules, initial: initialReturnsStory,
+    steps: returnsStorySteps, revision: 'evaluation-retours-v001', questionPrefix: 'log-histoire-retours', number: 'v001',
+  },
 } as const
 
 export function logistiqueStoryModules(story?: LogistiqueStory): readonly StoryModule[] {
@@ -82,6 +93,7 @@ export function validLogistiqueStory(value: unknown): value is LogistiqueStory {
     [expected, received, held, ordered].every((quantity) =>
       Number.isSafeInteger(quantity) && quantity >= 0 && quantity <= 1_000_000) &&
     held <= received && (template !== 'expedition' || ordered >= 1) &&
+    (template !== 'pesage' || expected >= 1 && ordered >= 1 && (received - held) % expected === 0) &&
     (introduction === undefined || (typeof introduction === 'string' && introduction.length <= 500)) &&
     (introductionLocked === undefined || typeof introductionLocked === 'boolean') &&
     (passages === undefined || (passages !== null && typeof passages === 'object' && !Array.isArray(passages) &&
@@ -142,14 +154,17 @@ export function logistiqueStorySelectionCompatible(
 }
 
 export function logistiqueStoryIntro(story: LogistiqueStory): string {
+  if (story.introduction?.trim()) return story.introduction.trim()
   if (story.template === 'expedition') {
-    return story.introduction?.trim() || `Chez ${story.company.trim()}, vous préparez un envoi de ${story.article.trim()}.`
+    return `Chez ${story.company.trim()}, vous préparez un envoi de ${story.article.trim()}.`
   }
   if (story.template === 'inventaire') {
-    return story.introduction?.trim() || `Vous comptez des ${story.article} chez ${story.company}.`
+    return `Vous comptez des ${story.article} chez ${story.company}.`
   }
-  return story.introduction?.trim() ||
-    `Chez ${story.company.trim()}, vous suivez une livraison de ${story.article.trim()}.`
+  if (story.template === 'retours') {
+    return `Chez ${story.company.trim()}, vous traitez un retour de ${story.article.trim()}.`
+  }
+  return `Chez ${story.company.trim()}, vous suivez une livraison de ${story.article.trim()}.`
 }
 
 function receptionStorySteps(story: LogistiqueStory): Record<(typeof receptionStoryModules)[number], LogistiqueStoryStep> {
@@ -198,8 +213,14 @@ export function logistiqueStoryQuestions(story: LogistiqueStory, modules: readon
   return logistiqueStoryModules(story).filter((module) => modules.includes(module)).map((module, index) => {
     const step = steps[module]!
     const passage = story.passages?.[module]?.text.trim() || step.passage
+    const response: Pick<MathItem, 'layout' | 'options' | 'calcAnswer' | 'responseAnswer' | 'logistiqueResponseLines'> = step.options
+      ? { layout: 'select', options: [...step.options] }
+      : step.calculation === undefined
+        ? { layout: 'text', logistiqueResponseLines: { kind: 'simple', count: 3 } }
+        : { layout: 'text', calcAnswer: step.calculation, responseAnswer: step.answer }
     return {
-      layout: 'text', prompt: step.prompt, calcAnswer: step.calculation, answer: step.answer, responseAnswer: step.answer,
+      ...response,
+      prompt: step.prompt, answer: step.answer,
       points: step.points, logistiqueAssessment: step.assessment,
       logistiqueNarrative: index === 0 ? [logistiqueStoryIntro(story), passage].filter(Boolean).join('\n') : passage,
       logistiqueSource: { id: `${template.questionPrefix}-${module}-${template.number}`, module, revision: template.revision },
@@ -209,6 +230,7 @@ export function logistiqueStoryQuestions(story: LogistiqueStory, modules: readon
 
 export function logistiqueStoryVariant(story: LogistiqueStory, seed: number): LogistiqueStory {
   const rng = createRng(seed)
+  if (story.template === 'pesage') return weighingStoryVariant(story, rng)
   if (story.template === 'expedition') {
     const expected = 36 + Math.floor(rng() * 90)
     const ordered = 4 + Math.floor(rng() * 9)

@@ -262,7 +262,9 @@ export function generateLogistique(
     const items = logistiqueStoryQuestions(evaluation.story, modules)
       .filter((item) => !excludedIds?.has(item.logistiqueSource!.id))
     return {
-      title: logistiqueDocumentTitle([config], true), instruction: type.instruction,
+      title: logistiqueDocumentTitle([config], true),
+      instruction: items.some(({ calcAnswer }) => calcAnswer === undefined)
+        ? 'Lisez la situation, puis suivez la consigne de chaque étape.' : type.instruction,
       items: quantities ? items : items.slice(0, count), bankQuestionCap: modules.length,
     }
   }

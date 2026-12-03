@@ -39,6 +39,7 @@ const { initialLogistiqueStory, allocateLogistiquePoints, applyLogistiqueStoryCh
   logistiqueStoryVariant, validLogistiqueStory } = load(root + '/src/logistique/evaluation.ts')
 const { initialInventoryStory } = load(root + '/src/logistique/inventory-story.ts')
 const { initialDispatchStory } = load(root + '/src/logistique/dispatch-story.ts')
+const { initialWeighingStory, initialReturnsStory, weighingStoryModules, returnsStoryModules } = load(root + '/src/logistique/receiving-stories.ts')
 const { editLogistiqueGaps, logistiqueGapDistractors, validLogistiqueGaps } = load(root + '/src/logistique/gaps.ts')
 const { logistiqueCasePoints, validLogistiqueExerciseTable } = load(root + '/src/logistique/tables.ts')
 const { freezeLogistiquePages, validLogistiquePages } = load(root + '/src/logistique/recipe.ts')
@@ -1768,6 +1769,45 @@ test('la trame d’expédition relie le carton disponible, le cerclage, le tarif
     assert(!validLogistiqueStory({ ...story, ordered: 0 }))
     assert(!validLogistiqueStory({ ...story, held: 12 }))
     for (let seed = 20; seed < 40; seed++) assert(validLogistiqueStory(logistiqueStoryVariant(story, seed)))
+  }
+})
+
+test('les trames de pesage et de retour mêlent les formats et protègent les étapes', () => {
+  for (const diploma of ['CFC', 'AFP']) {
+    for (const [story, modules, formats] of [
+      [initialWeighingStory, weighingStoryModules, ['text', 'select', 'text']],
+      [initialReturnsStory, returnsStoryModules, ['text', 'select', 'text']],
+    ]) {
+      const page = { ...config(diploma, modules[0], 'maths'), domain: 'logistique-eva', count: 3,
+        logistiqueSelection: { modules: [...modules].reverse(), quantities: Object.fromEntries(modules.map(code => [code, 1])) },
+        logistiqueEvaluation: { mode: 'histoire', story } }
+      assert(validLogistiquePages([page]))
+      const { instruction, items } = generateLogistique(page, 25)
+      assert.match(instruction, /consigne de chaque étape/)
+      assert.deepEqual(items.map(item => item.logistiqueSource.module), [...modules])
+      assert.deepEqual(items.map(item => item.layout), formats)
+      assert.equal(items[1].options.filter(option => option === items[1].answer).length, 1)
+      assert(items.every(item => item.logistiqueAssessment.bloom && item.logistiqueAssessment.criteria))
+      assert.deepEqual(buildPage(freezeLogistiquePages([page], true)[0], 77).items, items)
+
+      const updatedStory = { ...story, received: story.received + 26 }
+      const next = applyLogistiqueStoryChange(story, updatedStory, modules, items)
+      assert.equal(next.conflict, undefined)
+      assert.notEqual(next.items[2].answer, items[2].answer)
+      assert.deepEqual(next.items[1].options, items[1].options)
+      const protectedItems = items.map((item, index) => index === 2 ? { ...item, libreLocked: true } : item)
+      assert.match(applyLogistiqueStoryChange(story, updatedStory, modules, protectedItems).conflict, /verrouillée/)
+      for (let seed = 20; seed < 40; seed++) assert(validLogistiqueStory(logistiqueStoryVariant(story, seed)))
+      if (story.template === 'pesage') {
+        assert.match(items[0].answer, /96 kg.*48 pièces/)
+        assert.equal(items[2].answer, 'Il faut 3 emplacements.')
+        assert(!validLogistiqueStory({ ...story, expected: 0 }))
+        assert(!validLogistiqueStory({ ...story, received: story.received + 1 }))
+      } else {
+        assert.match(items[0].answer, /R-217 pour 18 unités/)
+        assert.equal(items[2].answer, 'Vous réintégrez 13 unités. Le nouveau stock disponible est de 55 unités.')
+      }
+    }
   }
 })
 

@@ -3,7 +3,8 @@ import type { LogistiqueAssessment, LogistiqueStory } from './evaluation'
 export type LogistiqueStoryStep = {
   passage: string
   prompt: string
-  calculation: string
+  calculation?: string
+  options?: readonly string[]
   answer: string
   points: number
   assessment: LogistiqueAssessment
