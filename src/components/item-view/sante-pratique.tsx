@@ -29,12 +29,17 @@ function Answer({ text, show, inline = false }: { text: string; show: boolean; i
 }
 
 function Gaps({ parts, show, inlineChoices = true }: { parts: readonly SanteGap[]; show: boolean; inlineChoices?: boolean }) {
-  return <>{parts.map(({ text, blank, choices, clue }, index) =>
-    <span key={index}>{text}{choices && inlineChoices ? <Choices show={show} choices={choices} /> : blank ? (
-      clue && !show ? <span className="sante-gap-clue"><span><Answer text={blank} show={show} inline />
-        {clue.letters && <small>{clue.letters}</small>}</span>{clue.image && <WorksheetImage {...clue.image} />}</span>
-        : <Answer text={blank} show={show} inline />
-    ) : null}</span>)}</>
+  return <>{parts.map(({ text, blank, choices, clue }, index) => {
+    const image = clue?.image && <WorksheetImage {...clue.image} />
+    return <span key={index}>{text}{choices && inlineChoices ? <Choices show={show} choices={choices} /> : blank ? (
+      clue && !show ? (
+        <span className={`sante-gap-clue${clue.letters ? ' is-scrambled' : ''}`}>
+          <Answer text={blank} show={show} inline />
+          {clue.letters ? <small><strong>({clue.letters})</strong>{image}</small> : image}
+        </span>
+      ) : <Answer text={blank} show={show} inline />
+    ) : null}</span>
+  })}</>
 }
 
 function WordBank({ words, emphasized = false }: { words: readonly string[]; emphasized?: boolean }) {

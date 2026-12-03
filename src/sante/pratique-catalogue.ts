@@ -4,11 +4,13 @@ import type { SanteDefinitionFormat, SantePracticeKind } from './pratique-types'
 
 type Entry = readonly [SantePracticeKind, string, string, number]
 
-export const santeDefinitionInstructions: Record<SanteDefinitionFormat, string> = {
-  definition: 'Lisez chaque définition. Écrivez le mot avec son article.',
-  'definition-qcm': 'Cochez la bonne réponse sous chaque définition.',
+export const santeDefinitionInstructions = {
   'definition-images': 'Cochez l’image qui correspond à la définition.',
   'definition-relier': 'Reliez chaque image à la bonne définition.',
+} as const
+
+export function santeDefinitionFormatFor(format?: SanteDefinitionFormat): keyof typeof santeDefinitionInstructions {
+  return format === 'definition-relier' ? format : 'definition-images'
 }
 
 const anatomyActivities: readonly Entry[] = [
@@ -20,7 +22,7 @@ const anatomyActivities: readonly Entry[] = [
   ['singulier', 'Mettre les mots au singulier', 'Réécrivez chaque mot au singulier avec son article défini.', 5],
   ['pluriel', 'Mettre les mots au pluriel', 'Réécrivez chaque mot au pluriel avec l’article « les ».', 5],
   ['articles', 'Choisir l’article', 'Complétez les phrases avec « le », « la », « l’ » ou « les ».', 10],
-  ['definition', 'Définitions', santeDefinitionInstructions['definition-qcm'], 6],
+  ['definition', 'Définitions', santeDefinitionInstructions['definition-images'], 6],
   ['phrases', 'Écrire une phrase avec l’image', 'Regardez l’image. Conjuguez le verbe proposé. Complétez avec le mot illustré.', 5],
   ['dessiner', 'Dessiner la partie nommée', 'Dessinez dans chaque cadre la partie du corps ou l’organe indiqué.', 6],
   ['ecouter', 'CO — Compréhension orale', 'Écoutez chaque piste. Cochez la partie du corps correspondante.', 5],
@@ -33,8 +35,8 @@ export const SANTE_PAIN_ARTICLES = ['à la', 'au', 'à l’', 'aux'] as const
 const painActivities: readonly Entry[] = [
   ['vocabulaire', 'Vocabulaire illustré', 'Regardez les images. Lisez chaque mot avec son article.', 1],
   ['mal-preposition', 'Compléter « avoir mal à »', 'Complétez les phrases avec « [[em]]à la[[/em]] », « [[em]]au[[/em]] », « [[em]]à l’[[/em]] » ou « [[em]]aux[[/em]] ».', 10],
-  ['mal-personne', 'Conjuguer « avoir mal à »', 'Écrivez une phrase avec le pronom et le nom donnés.\n[[em]]Exemple :[[/em]] « Je / tête » → « J’ai mal à la tête. »', 6],
-  ['mal-nombre', 'Changer le pluriel et le singulier', 'Changez le pronom et le nombre du nom.\n[[em]]Exemple :[[/em]] « Il a mal au bras. » → « Ils ont mal aux bras. »', 4],
+  ['mal-personne', 'Conjuguer « avoir mal à »', 'Écrivez une phrase avec le pronom et le nom donnés.\n[[em]]Exemple :[[/em]] « Je / tête » → « J’ai mal [[em]]à la[[/em]] tête. »', 6],
+  ['mal-nombre', 'Changer le pluriel et le singulier', 'Changez le pronom et le nombre du nom.\n[[em]]Exemple :[[/em]] « Il a mal [[em]]au[[/em]] bras. » → « Ils ont mal [[em]]aux[[/em]] bras. »', 4],
   ['mal-image', 'Écrire des phrases avec des images', 'Regardez chaque image et écrivez une phrase avec « avoir mal à ».', 6],
   ['mal-comprendre', 'Comprendre une douleur', 'Lisez ce que dit chaque personne. Cochez la bonne réponse.', 8],
   ['mal-ecouter', 'Écouter et dire où j’ai mal', 'Écoutez le mot. Cochez la réponse qui indique la partie du corps entendue.', 8],
@@ -48,7 +50,7 @@ const diseaseActivities: readonly Entry[] = [
   ['relier', 'Relier les symptômes aux images', 'Reliez chaque image au nom du symptôme.', 6],
   ['genre', 'Classer les noms des symptômes', 'Placez chaque nom dans la colonne Masculin ou Féminin.', 8],
   ['articles', 'Choisir l’article du symptôme', 'Complétez avec « le », « la », « l’ » ou « les ».', 8],
-  ['definition', 'Définitions des symptômes', santeDefinitionInstructions['definition-qcm'], 6],
+  ['definition', 'Définitions des symptômes', santeDefinitionInstructions['definition-images'], 6],
   ['phrases', 'Écrire une phrase avec un symptôme', 'Regardez chaque image. Écrivez une phrase pour dire ce que vous ressentez. Utilisez « je ».', 6],
   ['texte', 'Compléter avec le vocabulaire des maladies', 'Complétez les phrases. Remettez les lettres dans l’ordre et aidez-vous des images.', 5],
 ]
@@ -73,7 +75,7 @@ export const santePracticeActivities: SanteActivity[] = [
     practice: { kind, lexicon: 'maladies', defaultCount },
   })),
   ...dentistActivities.map(([kind, label, instruction, defaultCount]): SanteActivity => ({
-    id: `soins-dentiste-${kind}-a1`, topic: 'soins', level: 'A1', label, instruction,
+    id: `dentiste-${kind}-a1`, topic: 'dentiste', level: 'A1', label, instruction,
     practice: { kind, lexicon: 'dentiste', defaultCount },
   })),
   ...movementActivities.map(([kind, label, instruction, defaultCount]): SanteActivity => ({
@@ -84,7 +86,7 @@ export const santePracticeActivities: SanteActivity[] = [
     const level = lexicon === 'specialistes' ? 'A2' : 'A1'
     const drills: readonly Entry[] = [
       ['relier', 'Relier les mots aux images', 'Reliez chaque mot à l’image qui correspond.', 6],
-      ['definition', 'Définitions du vocabulaire', santeDefinitionInstructions['definition-qcm'], 6],
+      ['definition', 'Définitions du vocabulaire', santeDefinitionInstructions['definition-images'], 6],
     ]
     return drills.map(([kind, label, instruction, defaultCount]): SanteActivity => ({
       id: `${lexicon}-${kind}-${level.toLowerCase()}`, topic: lexicon, label, level, instruction,

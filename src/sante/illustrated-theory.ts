@@ -149,6 +149,9 @@ const topicVisuals: Record<string, Visual> = {
 }
 
 const lessonVisuals: Record<string, Visual> = {
+  'dentiste-theorie-a1': {
+    src: `${health}/po/a1/ss-po-consultation-05-01.webp`, alt: 'Une patiente arrive près du fauteuil au cabinet dentaire.',
+  },
   'soins-theorie-a1': { src: '/lib/images/tcf/po/a1/prendre-rendez-vous-1.webp', alt: 'Une femme décroche le téléphone du salon.' },
   'pharmacie-theorie-a1': {
     src: `${health}/po/a1/ss-po-pharmacie-ordonnance-01-03.webp`,
@@ -213,6 +216,7 @@ function lessonFromBlocks(blocks: GrammarTheoryBlock[], visual: Visual): MathThe
 }
 
 export function santeIllustratedTheory(activity: SanteActivity): MathTheoryLesson[] | undefined {
+  if (activity.id === 'specialistes-deplacements-theorie-a1') return undefined
   const custom = douleursTheory[activity.id] ?? anatomyLessons[activity.id]
   if (custom) return custom
   const blocks = activity.id === 'corps-gestes-theorie-a1' ? santeTheory['corps-theorie-a1']

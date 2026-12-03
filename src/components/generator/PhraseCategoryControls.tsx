@@ -25,8 +25,6 @@ export function PhraseCategoryControls({ value, onChange }: {
           </div>
         </div>
       ))}
-      <small>« Avec » autorise la catégorie selon le thème. « Sans » l’exclut. La négation ne… pas reste disponible.</small>
-      <small>Sans la catégorie du thème, des phrases simples sont proposées.</small>
     </div>
   )
 }

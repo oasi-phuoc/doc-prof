@@ -9,6 +9,8 @@ import type {
   TcfPoDialogue,
   TcfQuestion,
 } from '@/tcf/types'
+import { ANATOMY_IMAGES } from './anatomie'
+import { santeSymptomImage } from './maladies'
 import rawSequences from './sequences.json'
 import type { SanteActivity, SanteLevel } from './types'
 
@@ -60,7 +62,12 @@ const bodyImages = {
 const choiceImagesByTopic: Partial<Record<string, Record<string, string>>> = {
   corps: bodyImages,
   douleurs: bodyImages,
-  maladies: bodyImages,
+  maladies: {
+    ...bodyImages,
+    'Le nez': `${ANATOMY_IMAGES}vocab/nez.webp`,
+    'Les yeux': `${ANATOMY_IMAGES}vocab/yeux.webp`,
+    'L’oreille': santeSymptomImage('oreille').src,
+  },
   hygiene: {
     'Une serviette': 'hygiene/serviette',
     'Une brosse à dents': 'hygiene/brosse-a-dents',

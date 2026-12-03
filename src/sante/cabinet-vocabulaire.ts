@@ -3,23 +3,28 @@ import type { SanteGap } from './pratique-types'
 
 const images = '/lib/images/'
 const health = images + 'vocabulaire/sante/'
-const room = images + 'tcf/co/bg/'
 const newImages = images + 'sante/cabinet/'
 const audioRoot = '/lib/audio/vocabulaire/sante/'
 
+const specialistImages = images + 'sante/cabinet/specialistes/'
+
 export const specialistCards: NonNullable<MathItem['vocabEntries']> = [
-  ['medecin', 'Le médecin', images + 'vocabulaire/metiers/médecin.webp', 'medecin'],
-  ['dentiste', 'Le dentiste', images + 'vocabulaire/metiers/dentiste.webp', 'dentiste'],
-  ['chirurgien', 'Le chirurgien', images + 'tcf/catalogue/metiers/chirurgien.webp', 'chirurgien'],
-  ['pediatre', 'Le pédiatre', images + 'tcf/catalogue/metiers/pediatre.webp', 'pediatre'],
-  ['ophtalmologue', 'L’ophtalmologue', newImages + 'ophtalmologue.webp', 'ophtalmologue'],
-  ['consultation', 'La consultation', images + 'tcf/qcm-audit/grammaire-consultation-medecin-femme.webp', 'consultation'],
-  ['teleconsultation', 'La téléconsultation', newImages + 'teleconsultation.webp'],
-  ['hopital', 'L’hôpital', images + 'vocabulaire/ville/hopital.webp', 'hopital'],
-  ['urgences', 'Les urgences', images + 'tcf/po/a1/aux-urgences-1.webp'],
-  ['cabinet-medical', 'Le cabinet médical', room + 'cabinet-medical.webp'],
-  ['cabinet-dentaire', 'Le cabinet dentaire', room + 'cabinet-dentaire.webp'],
-  ['salle-attente', 'La salle d’attente', images + 'vocabulaire/ville/salle-d-attente.webp', 'salle-d-attente'],
+  ['medecin', 'Le médecin', specialistImages + 'medecin.webp', 'medecin'],
+  ['dentiste', 'Le dentiste', specialistImages + 'dentiste.webp', 'dentiste'],
+  ['chirurgien', 'Le chirurgien', specialistImages + 'chirurgien.webp', 'chirurgien'],
+  ['pediatre', 'Le pédiatre', specialistImages + 'pediatre.webp', 'pediatre'],
+  ['ophtalmologue', 'L’ophtalmologue', specialistImages + 'ophtalmologue.webp', 'ophtalmologue'],
+  ['consultation', 'La consultation', specialistImages + 'consultation.webp', 'consultation'],
+  ['teleconsultation', 'La téléconsultation', specialistImages + 'teleconsultation.webp'],
+  ['hopital', 'L’hôpital', specialistImages + 'hopital.webp', 'hopital'],
+  ['urgences', 'Les urgences', specialistImages + 'urgences.webp'],
+  ['cabinet-medical', 'Le cabinet médical', specialistImages + 'cabinet-medical.webp'],
+  ['cabinet-dentaire', 'Le cabinet dentaire', specialistImages + 'cabinet-dentaire.webp'],
+  ['salle-attente', 'La salle d’attente', specialistImages + 'salle-attente.webp', 'salle-d-attente'],
+  ['gynecologue', 'La gynécologue', specialistImages + 'gynecologue.webp'],
+  ['kine', 'La kiné', specialistImages + 'kine.webp'],
+  ['dermatologue', 'La dermatologue', specialistImages + 'dermatologue.webp'],
+  ['sage-femme', 'La sage-femme', specialistImages + 'sage-femme.webp'],
 ].map(([id, label, imageSrc, audio]) => ({ id: id!, label: label!, imageSrc, audioSrc: audio ? audioRoot + audio + '.mp3' : undefined }))
 
 export const specialistGaps: readonly (readonly SanteGap[])[] = [
@@ -35,8 +40,8 @@ export const specialistGaps: readonly (readonly SanteGap[])[] = [
 ]
 
 export const dentalCards: NonNullable<MathItem['vocabEntries']> = [
-  ['cabinet-dentaire', 'Le cabinet dentaire', room + 'cabinet-dentaire.webp'],
-  ['dentiste', 'Le dentiste', images + 'vocabulaire/metiers/dentiste.webp'],
+  ['cabinet-dentaire', 'Le cabinet dentaire', specialistImages + 'cabinet-dentaire.webp'],
+  ['dentiste', 'Le dentiste', specialistImages + 'dentiste.webp'],
   ['dossier', 'Le dossier médical', newImages + 'dossier.webp'],
   ['rendez-vous', 'Prendre rendez-vous', images + 'tcf/po/a2/rendez-vous.webp'],
   ['carie', 'Avoir une carie', newImages + 'carie.webp'],
@@ -49,10 +54,10 @@ export const dentalCards: NonNullable<MathItem['vocabEntries']> = [
 ].map(([id, label, imageSrc]) => ({ id: id!, label: label!, imageSrc }))
 
 const dentalClueImages: Partial<Record<string, string>> = {
-  cabinet: room + 'cabinet-dentaire.webp',
+  cabinet: specialistImages + 'cabinet-dentaire.webp',
   dent: images + 'vocabulaire/corps/dent.webp',
   'rendez-vous': images + 'tcf/po/a2/rendez-vous.webp',
-  dentiste: images + 'vocabulaire/metiers/dentiste.webp',
+  dentiste: specialistImages + 'dentiste.webp',
   brosse: newImages + 'brosser.webp',
   bouche: images + 'vocabulaire/corps/bouche.webp',
   examiner: newImages + 'examiner.webp',
@@ -128,6 +133,10 @@ const specialistDefinitions = [
   'C’est le lieu de travail du médecin.',
   'C’est le lieu de travail du dentiste.',
   'C’est la pièce où les patients attendent avant d’être reçus.',
+  'Cette médecin suit notamment les patientes pour leur santé gynécologique.',
+  'La kinésithérapeute aide une personne à retrouver ses mouvements avec des exercices.',
+  'Cette médecin examine et soigne la peau.',
+  'Cette professionnelle accompagne la grossesse, la naissance et les premiers soins au bébé.',
 ]
 const specialists = specialistCards.map(({ id, label, imageSrc }, index) => ({
   id, label: label[0]!.toLowerCase() + label.slice(1), image: imageSrc!, text: specialistDefinitions[index]!,

@@ -2,7 +2,7 @@ import type { AnatomyTopic } from './anatomie'
 
 export type SantePracticeKind =
   | 'vocabulaire' | 'relier' | 'genre' | 'reperes' | 'reperes-qcm' | 'texte'
-  | 'singulier' | 'pluriel' | 'articles' | 'definition' | 'definition-qcm' | 'definition-images' | 'definition-relier'
+  | 'singulier' | 'pluriel' | 'articles' | 'definition' | 'definition-images' | 'definition-relier'
   | 'phrases' | 'dessiner' | 'verbes' | 'ecouter'
   | 'mal-preposition' | 'mal-personne' | 'mal-nombre'
   | 'mal-image' | 'mal-comprendre' | 'mal-ecouter' | 'mal-ecouter-situations' | 'mal-situation' | 'mal-scene' | 'barrer' | 'repondre'

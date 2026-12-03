@@ -73,7 +73,7 @@ function withoutAdverbs(tokens: PhraseToken[], removed: Set<string>) {
 }
 
 /** Reviewed transformations of a complete source clause, with explicit word classes and roles. */
-export function interrogativeCandidates(source: readonly PhraseToken[], infinitives: readonly string[], categories?: PhraseCategories, picturedChoice=false): InterrogativePhrase[] {
+export function interrogativeCandidates(source: readonly PhraseToken[], infinitives: readonly string[], categories?: PhraseCategories, picturedChoice=false, objectWithEstCeQue=false): InterrogativePhrase[] {
   const roles = phraseSyntaxRoles(source), base = lower(source.map((token, index) => ({ ...token, syntaxRole: roles[index] ?? null })))
   const result: InterrogativePhrase[] = [], adverbs = categories?.adverbe !== false
   const add = (form: PhraseQuestionForm, tokens: PhraseToken[]) => result.push({ form, tokens: cap(tokens) })
@@ -83,7 +83,8 @@ export function interrogativeCandidates(source: readonly PhraseToken[], infiniti
     // Object « que » prefers simple nominal inversion: « Que mange Marie ? ».
     const subjectEnd = body.findIndex(token => token.syntaxRole !== 'sujet'), finite = body.findIndex(token => token.category === 'verbe')
     if (form === 'que' && subjectEnd > 0 && body[0]?.category !== 'pronom') inverted = body.some(token => token.category === 'adverbe' && /^(?:ne|n’|pas)$/.test(normalize(token.text))) ? undefined : [...body.slice(subjectEnd, finite + 1), ...body.slice(0, subjectEnd), ...body.slice(finite + 1)]
-    const rest = inverted ?? (adverbs ? particle(body) : undefined)
+    const rest = form === 'que' && objectWithEstCeQue && adverbs
+      ? particle(body) : inverted ?? (adverbs ? particle(body) : undefined)
     if (!rest) return
     const lead = prefix.map(token => ({ ...token }))
     if (normalize(lead.at(-1)?.text ?? '') === 'que' && startsWithVowelSound(rest[0]?.text ?? '')) lead.at(-1)!.text = 'qu’'

@@ -3911,5 +3911,31 @@
     "documentLayout": "compact",
     "width": 1240,
     "height": 529
+  },
+  {
+    "id": "sante-dentiste-ce-courriel",
+    "label": "Préparer la visite au cabinet dentaire",
+    "src": "/lib/images/sante/ce-documents/sante-dentiste-ce-courriel.webp",
+    "sourceKey": "{\"support\":{\"titre\":\"Préparer la visite au cabinet dentaire\",\"texte\":\"Objet : Votre rendez-vous de jeudi\\n\\nBonjour Madame Rami,\\n\\nVotre rendez-vous est jeudi à 14 h au cabinet des Lilas. Apportez votre carte d’assurance. La dentiste regardera la dent qui vous fait mal. Si vous ne pouvez pas venir, appelez-nous avant mercredi à 18 h.\\n\\nLe secrétariat\",\"image\":null},\"scene\":\"Préparer la visite au cabinet dentaire\"}",
+    "genre": "email",
+    "engine": "document-render",
+    "fontFamily": "URW Gothic",
+    "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
+    "width": 1240,
+    "height": 760
+  },
+  {
+    "id": "sante-dentiste-ce-message",
+    "label": "Après le contrôle des dents",
+    "src": "/lib/images/sante/ce-documents/sante-dentiste-ce-message.webp",
+    "sourceKey": "{\"support\":{\"titre\":\"Après le contrôle des dents\",\"texte\":\"Salut Lina ! Je sors du cabinet dentaire. La dentiste a pris une radio de ma dent. Elle m’a donné un nouveau rendez-vous mardi à 15 h. Je passe à la pharmacie pour acheter une brosse à dents souple. Je rentre ensuite. À ce soir ! — Nino\",\"image\":null},\"scene\":\"Après le contrôle des dents\"}",
+    "genre": "whatsapp",
+    "engine": "document-render",
+    "fontFamily": "URW Gothic",
+    "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
+    "width": 1240,
+    "height": 720
   }
 ]

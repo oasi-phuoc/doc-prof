@@ -11,7 +11,7 @@ import { normalizeLegacySanteBlock, SANTE_BODY_LISTEN_TYPE, santeActivityByType 
 import { santeLinkedPrompts, santeSpecialistQuestions, santeTheory } from './content'
 import { santeIllustratedTheory } from './illustrated-theory'
 import { santeListeningExercise, generateSantePractice } from './pratique'
-import { santeDefinitionInstructions } from './pratique-catalogue'
+import { santeDefinitionFormatFor, santeDefinitionInstructions } from './pratique-catalogue'
 import { BODY_GAME_TYPE, drawBodyGame } from './jeu-corps'
 import { BODY_WRITING_TYPE, drawBodyWriting } from './production-corps'
 import { drawSanteOral, santeOralBank } from './oral'
@@ -115,7 +115,7 @@ export function tryGenerateSanteBlock(
     }
   }
   if (activity.practice) {
-    const format = activity.practice.kind === 'definition' ? selected.santeDefinitionFormat ?? 'definition-qcm' : undefined
+    const format = activity.practice.kind === 'definition' ? santeDefinitionFormatFor(selected.santeDefinitionFormat) : undefined
     const diagramQcm = activity.practice.kind === 'reperes' && selected.santeDiagramFormat === 'qcm'
     const kind = format ?? (diagramQcm ? 'reperes-qcm' : activity.practice.kind)
     const instruction = format ? santeDefinitionInstructions[format] : diagramQcm

@@ -45,6 +45,44 @@ export const santeTheory: Record<string, GrammarTheoryBlock[]> = {
       p('Je choisis un métier et je l’explique.'),
     ],
   }),
+  'specialistes-deplacements-theorie-a1': [
+    { kind: 'heading', text: 'Aller à un endroit ou voir une personne' },
+    {
+      kind: 'image-row', label: 'Deux destinations',
+      cells: [
+        { src: '/lib/images/tcf/po/a2/pharmacie-ordonnance.webp', alt: 'Une cliente à la pharmacie.', caption: 'À la pharmacie' },
+        { src: '/lib/images/tcf/po/a2/pediatre.webp', alt: 'Une consultation chez le pédiatre.', caption: 'Chez le pédiatre' },
+      ],
+    },
+    p('Quand on va {g}dans un lieu{/g}.'),
+    table(['Nom du lieu', 'Forme', 'Exemple'], [
+      ['Féminin', 'la → {c}à la{/c}', 'Tu vas {c}à la{/c} {g}pharmacie{/g}.'],
+      ['Masculin', 'le → {c}au{/c}', 'Elle va {c}au{/c} {g}cabinet{/g}.'],
+      ['Pluriel', 'les → {c}aux{/c}', 'Je vais {c}aux{/c} {g}urgences{/g}.'],
+    ]),
+    p('On dit aussi {c}à l’{/c}{g}hôpital{/g}.'),
+    p('Quand on va voir {g}une personne{/g}.'),
+    table(['Nom de personne', 'Forme', 'Exemple'], [
+      ['Féminin', '{c}chez{/c} + la', 'Nous allons {c}chez{/c} {g}la pédiatre{/g}.'],
+      ['Masculin', '{c}chez{/c} + le', 'Ils vont {c}chez{/c} {g}le dentiste{/g}.'],
+      ['Pluriel', '{c}chez{/c} + les ou des', 'Vous allez {c}chez{/c} {g}des amis{/g} ?'],
+    ]),
+  ],
+  'dentiste-theorie-a1': sheet({
+    title: 'Chez le dentiste',
+    intro: 'Je prends rendez-vous et j’explique où j’ai mal.',
+    regarder: ['J’ai mal à une dent, en bas à droite.', 'Est-ce que je peux prendre rendez-vous ?', 'La dentiste regarde la dent.'],
+    expliquer: [
+      table(['Mot', 'Explication'], [
+        ['Le cabinet dentaire', 'Le lieu où travaille le dentiste.'],
+        ['Une carie', 'Une partie dure de la dent qui s’abîme.'],
+        ['Une radiographie', 'Une image qui aide à voir l’intérieur des dents.'],
+        ['Une anesthésie', 'Elle évite de sentir la douleur pendant le soin.'],
+        ['Un détartrage', 'Un soin qui enlève les dépôts durs sur les dents.'],
+      ]),
+    ],
+    retenir: [p('Je précise quelle dent me fait mal et depuis quand.')],
+  }),
   'soins-theorie-a1': sheet({
     title: 'Prendre rendez-vous',
     intro: 'J’appelle le cabinet. Je demande un rendez-vous.',

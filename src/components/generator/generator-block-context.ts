@@ -50,6 +50,7 @@ import {
 import { DIFFICULTY_OPTIONS } from '@/math/difficulty'
 import { isCfrGuidedType } from '@/math/cfr-guided-practice'
 import { exerciseTypeById, isQuadExercise } from '@/math/catalog'
+import { santeDefinitionFormatFor } from '@/sante/pratique-catalogue'
 import { SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_FORM_TYPE, santePracticeForType } from '@/sante/catalog'
 import { isSanteOrderType } from '@/sante/phrases'
 import { anatomyVocabulary } from '@/sante/anatomie'
@@ -287,7 +288,7 @@ const maxQuestions = (logisticsCap === undefined ? undefined : Math.max(1, logis
   ?? (activeBlock.exerciseType === BODY_GAME_TYPE ? BODY_GAME_QUESTION_COUNT : undefined)
   ?? (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? (activeBlock.santeListeningTrack === 'phrases' ? anatomyVocabulary.corps.length : 3) : undefined)
   ?? (santePractice ? santePracticeMaxCount({ ...santePractice, kind: santePractice.kind === 'definition'
-    ? activeBlock.santeDefinitionFormat ?? 'definition-qcm' : santePractice.kind }) : undefined)
+    ? santeDefinitionFormatFor(activeBlock.santeDefinitionFormat) : santePractice.kind }) : undefined)
   ?? exerciseTypeById[activeBlock.exerciseType]?.maxCount
   ?? cscQuestionLimit(activeBlock.exerciseType)
   ?? audioSeriesCap

@@ -5464,6 +5464,9 @@ textarea.pill-input,
 .libre-unit-actions details button{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px}
 .libre-history{display:flex;gap:6px;margin-left:auto}
 .libre-history button:disabled{opacity:.45;cursor:default}
+.phrase-settings{min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.phrase-settings summary{cursor:pointer;font-weight:700;padding-block:4px}
+.phrase-settings-fields{display:grid;gap:12px;margin-top:12px}
 .libre-theory-block{min-width:0;padding:8px;border:1px solid var(--line);border-radius:6px}
 .libre-theory-block summary{min-height:32px;cursor:pointer}
 .libre-theory-block :is(fieldset,.libre-theory-block){min-width:0;margin:4px 0}

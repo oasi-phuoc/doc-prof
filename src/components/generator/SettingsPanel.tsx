@@ -354,6 +354,7 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
           changeQuestionCount={p.changeQuestionCount}
           questionCountAtLimit={p.questionCountAtLimit}
           maxQuestions={p.maxQuestions}
+          isPhraseDomain={p.isPhraseDomain}
           isPhraseChart={p.isPhraseChart}
           isVocabLearn={p.isVocabLearn}
           isVocabPool={p.isVocabPool}

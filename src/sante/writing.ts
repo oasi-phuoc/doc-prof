@@ -9,7 +9,7 @@ import { dentalAppointment, healthWritingPosters, teleconsultationPoster } from 
 import briefs from './writing-briefs.json'
 import { independentWritingSituations } from './writing-situations'
 
-const topics = ['visage', 'douleurs', 'organes', 'maladies', 'specialistes', 'soins', 'pharmacie', 'hygiene', 'alimentation', 'sante-mentale', 'bien-etre', 'stress']
+const topics = ['visage', 'douleurs', 'organes', 'maladies', 'specialistes', 'soins', 'dentiste', 'pharmacie', 'hygiene', 'alimentation', 'sante-mentale', 'bien-etre', 'stress']
 const briefByDocument: Readonly<Record<string, string>> = briefs
 
 function writingFromDocument(document: TcfCeAnnonce): TcfPeExercise {
@@ -62,7 +62,7 @@ export const santeWritingActivities = topics.map<SanteActivity>(topic => {
   const bank = [...previous, ...documents.filter(document => briefByDocument[document.id]).map(writingFromDocument)].slice(0, 25)
   if (topic === 'maladies') bank.push(...healthWritingPosters)
   if (topic === 'specialistes') bank.push(teleconsultationPoster)
-  if (topic === 'soins') bank.push(dentalAppointment)
+  if (topic === 'dentiste') bank.push(dentalAppointment)
   const exercise = bank[0]!
   const level = exercise.niveau === 'A0-A1' ? 'A1' : exercise.niveau === 'A1-A2' ? 'A2' : 'B1'
   const id = `${topic}-pe-${level.toLowerCase()}`

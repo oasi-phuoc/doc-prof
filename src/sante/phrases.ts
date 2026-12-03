@@ -1,6 +1,6 @@
 import { phraseOrderItem } from '@/francais/phrase'
 import { passivePhrase, phraseSentence } from '@/francais/phrase-forms'
-import { interrogativeCandidates } from '@/francais/phrase-interrogatives'
+import { interrogativeCandidates, type InterrogativePhrase } from '@/francais/phrase-interrogatives'
 import { withNegation } from '@/francais/phrase-negation'
 import { tagged } from '@/francais/phrase-sentences'
 import { phraseVerbGroupOf } from '@/francais/phrase-verb-groups'
@@ -137,6 +137,38 @@ function distribute<T>(choices: readonly T[], count: number, rng: Rng): T[] {
   return shuffle(rng, Array.from({ length: count }, (_, index) => original[index % original.length]!))
 }
 
+const openQuestionForms = new Set<InterrogativePhrase['form']>(['quel', 'que', 'qui', 'où', 'quand', 'comment'])
+const fixedObjects = new Set(['nez', 'visage', 'tête', 'ventre', 'dos', 'bouche', 'langue', 'sang', 'oxygène', 'peau', 'bile'])
+const locationActions = new Set([
+  'applaudir', 'assouplir', 'choisir', 'coiffer', 'couper', 'dessiner', 'écouter', 'éternuer', 'faire',
+  'jeter', 'mesurer', 'montrer', 'nettoyer', 'nommer', 'observer', 'poser', 'prendre', 'se brosser',
+  'se laver', 'tousser', 'voir',
+])
+
+function santeQuestion(
+  ordered: PhraseToken[],
+  verbs: string[],
+  categories: PageConfig['phraseCategories'],
+  used: Map<string, number>,
+  rng: Rng,
+): InterrogativePhrase | undefined {
+  const options = { ...categories, adverbe: true }
+  const candidates = interrogativeCandidates(ordered, verbs, options, false, true)
+  const open = candidates.filter(({ form, tokens }) =>
+    openQuestionForms.has(form) && (form !== 'quel' || !fixedObjects.has(tokens[1]?.text ?? '')))
+  if (!open.some(({ form }) => form === 'où') && locationActions.has(verbs[0]!)) {
+    const withPlace = [...ordered, ...tagged('dans/preposition la/determinant salle/nom')]
+    const place = interrogativeCandidates(withPlace, verbs, options).find(({ form }) => form === 'où')
+    if (place) open.push(place)
+  }
+  const best = open.length ? open : candidates.filter(({ form }) => form === 'pourquoi' || form === 'inversion')
+  const key = ({ form, tokens }: InterrogativePhrase) => form === 'quel' ? tokens[0]!.text : form
+  const frequency = (question: InterrogativePhrase) => used.get(key(question)) ?? 0
+  const selected = shuffle(rng, best.length ? best : candidates).sort((a, b) => frequency(a) - frequency(b))[0]
+  if (selected) used.set(key(selected), frequency(selected) + 1)
+  return selected
+}
+
 export function generateSanteOrder(config: PageConfig, rng: Rng) {
   const categories = { ...SIMPLE_SANTE_PHRASE_CATEGORIES, ...config.phraseCategories }
   const models = (santeOrderModels[config.topic] ?? []).filter(([verb]) => {
@@ -161,6 +193,7 @@ export function generateSanteOrder(config: PageConfig, rng: Rng) {
   const count = Math.min(Math.max(1, config.count || 8), pool.length)
   const polarities = distribute(config.phrasePolarity === 'mixed' ? ['positive', 'negative'] : [config.phrasePolarity ?? 'positive'], count, rng)
   const types = distribute(config.phraseSentenceType === 'mixed' ? ['declarative', 'interrogative'] : [config.phraseSentenceType ?? 'declarative'], count, rng)
+  const usedQuestionForms = new Map<string, number>()
   const items: MathItem[] = pool.slice(0, count).map(({ verb, tokens, passive }, index) => {
     const usePassive = passive && (config.phraseVoice === 'passive' || index % 2 === 0)
     const verbs = [usePassive ? 'être' : verb]
@@ -174,9 +207,7 @@ export function generateSanteOrder(config: PageConfig, rng: Rng) {
     }
     const ordered = polarities[index] === 'negative' ? withNegation(positive, verbs) : positive
     const isQuestion = types[index] === 'interrogative'
-    const questions = isQuestion ? interrogativeCandidates(ordered, verbs, { ...categories, adverbe: true })
-      .filter(({ form }) => form === 'est-ce-que' || form === 'inversion' || categories.adverbe && form === 'pourquoi') : []
-    const form = questions.length ? shuffle(rng, questions)[0] : undefined
+    const form = isQuestion ? santeQuestion(ordered, verbs, categories, usedQuestionForms, rng) : undefined
     const sentence = form?.tokens ?? ordered
     return {
       ...phraseOrderItem(rng, { tokens: sentence, sentence: phraseSentence(sentence, isQuestion, Boolean(form)) }),

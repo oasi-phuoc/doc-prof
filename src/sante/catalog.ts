@@ -1,6 +1,6 @@
 import type { ExerciseBlock, ExerciseType, Topic } from '@/math/types'
 import { santeSequenceActivities } from './sequences'
-import { santeAnatomyLevels, santePracticeActivities } from './pratique-catalogue'
+import { santeAnatomyLevels, santeDefinitionFormatFor, santePracticeActivities } from './pratique-catalogue'
 import type { AnatomyTopic } from './anatomie'
 import type { SanteActivity, SanteLevel } from './types'
 import { bodyGameBank } from './jeu-corps'
@@ -11,7 +11,7 @@ import { santeIllustratedActivities } from './illustrated-theory'
 import { santeWritingActivities, santeWritingBank, santeWritingType } from './writing'
 import { SANTE_DISEASES_THEORY, SANTE_DISEASES_TOPIC } from './maladies'
 import { isSanteOrderType, santeOrderModels } from './phrases'
-import { isPharmacyOralId, pharmacyReadingIds } from './soins-topics'
+import { dentalOralId, dentalReadingId, isPharmacyOralId, pharmacyReadingIds } from './soins-topics'
 import type { TcfCompetence } from '@/tcf/types'
 
 export const SANTE_DOMAIN = 'santé' as const
@@ -38,6 +38,7 @@ export const SANTE_TOPICS: Topic[] = [
   { id: 'sante-organes', label: 'Organes et tissus', domain: SANTE_DOMAIN },
   { id: 'sante-specialistes', label: 'Spécialistes de la santé', domain: SANTE_DOMAIN },
   { id: 'sante-soins', label: 'Chez le médecin', domain: SANTE_DOMAIN },
+  { id: 'sante-dentiste', label: 'Chez le dentiste', domain: SANTE_DOMAIN },
   { id: 'sante-pharmacie', label: 'À la pharmacie', domain: SANTE_DOMAIN },
   { id: 'sante-hygiene', label: 'Hygiène corporelle', domain: SANTE_DOMAIN },
   { id: 'sante-alimentation', label: 'Alimentation et habitudes alimentaires', domain: SANTE_DOMAIN },
@@ -62,12 +63,14 @@ const activities: SanteActivity[] = [
     id: 'douleurs-co-ventre-a1', topic: 'douleurs', label: 'Compréhension orale', level: 'A1',
     sourceId: 'tcf-delf-actif-a1-030-02', instruction: 'Écoutez la conversation. Répondez aux questions.',
   },
+  { id: 'specialistes-deplacements-theorie-a1', topic: 'specialistes', label: 'Théorie — Aller à un endroit ou voir une personne', level: 'A1' },
   { id: 'specialistes-theorie-a1', topic: 'specialistes', label: 'Théorie — Les professionnels de la santé', level: 'A1' },
   {
     id: 'specialistes-co-cabinet-a1', topic: 'specialistes', label: 'CO — Les professionnels du cabinet', level: 'A1',
     sourceId: 'gram-co-medecin-piste147', grammarCoSource: 'medecin',
     instruction: 'Écoutez le message du cabinet. Répondez aux questions.',
   },
+  { id: 'dentiste-theorie-a1', topic: 'dentiste', label: 'Théorie — Chez le dentiste', level: 'A1' },
   { id: 'soins-theorie-a1', topic: 'soins', label: 'Théorie — Prendre rendez-vous', level: 'A1' },
   { id: 'soins-deplacements-theorie-a1', topic: 'soins', label: 'Théorie — Aller dans un lieu ou chez une personne', level: 'A1' },
   { id: 'soins-vocabulaire-a1', topic: 'soins', label: 'Vocabulaire — Le cabinet médical', level: 'A1' },
@@ -95,6 +98,10 @@ const activities: SanteActivity[] = [
   {
     id: 'soins-po-rendez-vous-a1', topic: 'soins', label: 'PO — Appeler le cabinet', level: 'A1',
     sourceId: 'tcf-a0a1-po-img-prendre-rendez-vous', instruction: 'Décrivez les images. Jouez l’appel à deux.',
+  },
+  {
+    id: 'dentiste-co-a1', topic: 'dentiste', label: 'Compréhension orale', level: 'A1',
+    sourceId: 'tcf-reussir-delf-a1-15-01', instruction: 'Écoutez le dialogue. Répondez aux questions.',
   },
   {
     id: 'soins-co-dentiste-a2', topic: 'soins', label: 'CO — Le dentiste annule un rendez-vous', level: 'A2',
@@ -147,13 +154,18 @@ export function isSanteExerciseType(typeId: string): boolean {
 
 const menuActivities = SANTE_TOPICS.flatMap(({ id: topic }) => {
   const entries = [...santeActivityByType].filter(([id, activity]) => `sante-${activity.topic}` === topic &&
-    id !== 'sante-douleurs-theorie-a2' &&
+    id !== 'sante-douleurs-theorie-a2' && id !== 'sante-maladies-genre-a1' && id !== 'sante-soins-co-dentiste-a2' &&
+    !(activity.topic === 'specialistes' && id !== 'sante-specialistes-deplacements-theorie-a1' && isSanteTheoryType(id)) &&
     !santeIllustratedActivities.some(theory => theory.id === activity.id) &&
     (!id.includes('-po-') || id === santeOralType(topic)) &&
     (!id.includes('-ce-') || !santeReadingType(topic) || id === santeReadingType(topic)) &&
     (!id.includes('-pe-') || !santeWritingType(topic) || id === santeWritingType(topic)) &&
     !(topic === SANTE_PAIN_TOPIC && activity.practice && activity.level === 'A2'))
-  const rank = ([id]: [string, SanteActivity]) => {
+  const rank = ([id, activity]: [string, SanteActivity]) => {
+    if (topic === 'sante-specialistes' || topic === 'sante-dentiste') {
+      if (isSanteTheoryType(id)) return -3
+      if (activity.practice?.kind === 'vocabulaire') return -2
+    }
     const skill = santeActivityCompetence(id)
     return skill ? SANTE_SKILL_ORDER.indexOf(skill) : -1
   }
@@ -182,6 +194,18 @@ export const SANTE_EXERCISE_TYPES: ExerciseType[] = menuActivities.map(([id, act
 export function normalizeLegacySanteBlock<T extends ExerciseBlock>(block: T): T {
   if (block.topic === 'sante-soins') {
     const documentId = block.santeBodyTextId ?? block.tcfExercise?.id ?? ''
+    if (block.exerciseType.startsWith('sante-soins-dentiste-')) {
+      return { ...block, topic: 'sante-dentiste', exerciseType: block.exerciseType.replace('sante-soins-dentiste-', 'sante-dentiste-') }
+    }
+    const dentalReading = block.exerciseType === dentalReadingId || documentId === dentalReadingId
+    const dentalWriting = documentId === 'sante-soins-pe-appeler-dentiste' || documentId === `ss-pe-${dentalReadingId}`
+    const dentalOral = documentId === dentalOralId
+    if (dentalReading || dentalWriting || dentalOral || block.exerciseType === 'sante-soins-co-dentiste-a2') {
+      const topic = 'sante-dentiste'
+      const exerciseType = dentalReading ? santeReadingType(topic)! : dentalWriting ? santeWritingType(topic)!
+        : dentalOral ? santeOralType(topic)! : block.exerciseType
+      return { ...block, topic, exerciseType, santeBodyTextId: documentId || (dentalReading ? dentalReadingId : undefined) }
+    }
     const pharmacyReading = block.exerciseType === 'sante-soins-ce-adresse-a1' || pharmacyReadingIds.has(documentId)
     const pharmacyWriting = block.exerciseType === 'sante-soins-pe-pharmacie-a1' || documentId === 'tcf-a1-tpa-pe-3' ||
       (documentId.startsWith('ss-pe-') && pharmacyReadingIds.has(documentId.slice('ss-pe-'.length)))
@@ -196,6 +220,12 @@ export function normalizeLegacySanteBlock<T extends ExerciseBlock>(block: T): T 
   }
   if (/^sante-maladies-theorie-(a1|a2|b1)$/.test(block.exerciseType)) {
     return { ...block, exerciseType: SANTE_DISEASES_THEORY, count: 1, columns: 1, libreItems: undefined, libreInstruction: undefined }
+  }
+  if (santeActivityForType(block.exerciseType)?.practice?.kind === 'definition' && block.santeDefinitionFormat) {
+    const format = santeDefinitionFormatFor(block.santeDefinitionFormat)
+    if (format !== block.santeDefinitionFormat) {
+      return { ...block, santeDefinitionFormat: format, libreItems: undefined, libreInstruction: undefined }
+    }
   }
   const oralType = block.exerciseType.includes('-po-') ? santeOralType(block.topic) : undefined
   if (oralType && oralType !== block.exerciseType) return { ...block, exerciseType: oralType }
@@ -238,10 +268,7 @@ export function normalizeLegacySanteBlock<T extends ExerciseBlock>(block: T): T 
   }
   const type = santeAnatomyType(block.exerciseType)
   if (type !== block.exerciseType) {
-    const format = /-(definition-qcm|definition-images)-a[12]$/.exec(block.exerciseType)?.[1]
     return { ...block, exerciseType: type,
-      ...(!block.santeDefinitionFormat && (format === 'definition-qcm' || format === 'definition-images')
-        ? { santeDefinitionFormat: format } : {}),
       ...(!block.santeDiagramFormat && /-reperes-qcm-a[12]$/.test(block.exerciseType) ? { santeDiagramFormat: 'qcm' } : {}),
     }
   }

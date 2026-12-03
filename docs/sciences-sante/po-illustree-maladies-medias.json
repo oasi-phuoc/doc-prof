@@ -1,9 +1,8 @@
 {
   "lot": "maladies",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "referencesDeStyle": [
-    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
-    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
   ],
   "sujets": [
     {
@@ -11,42 +10,40 @@
       "niveau": "A1",
       "titre": "Appeler pour expliquer une gêne à la gorge",
       "source": {
-        "type": "reemploi",
-        "banque": "src/tcf/content/a0-a1/po.json",
-        "exercice": "tcf-a0a1-po-img-telephone-docteur"
+        "type": "generation"
       },
       "images": [
         {
           "ordre": 1,
-          "src": "/lib/images/tcf/po/a1/telephone-docteur-1.webp",
+          "src": "/lib/images/sante/po/a1/ss-po-maladies-01-01.webp",
           "alt": "Un jeune homme téléphone depuis son canapé.",
-          "largeur": 1536,
-          "hauteur": 1024,
-          "sha256": "bbc5dd2c0d7e652aac51a097686e46ce95ae1ceff9cc9a96777394eb87634b7b"
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d0bdabcfbd84d5bdc9005ca056e3e1757562277a5f977396a600a018c8d0650d"
         },
         {
           "ordre": 2,
-          "src": "/lib/images/tcf/po/a1/telephone-docteur-2.webp",
+          "src": "/lib/images/sante/po/a1/ss-po-maladies-01-02.webp",
           "alt": "Il porte la main à sa gorge.",
-          "largeur": 1536,
-          "hauteur": 1024,
-          "sha256": "fce6c4b9b7aff0b5ded337ea165e3505b5657ca71c430b5167834ae02d83c13e"
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3dab3d58092bcf7312aa292ea642a09e45f14b9d9ece521a3ab12d2e8f9f23b9"
         },
         {
           "ordre": 3,
-          "src": "/lib/images/tcf/po/a1/telephone-docteur-3.webp",
+          "src": "/lib/images/sante/po/a1/ss-po-maladies-01-03.webp",
           "alt": "Il note un mot pendant l’appel.",
-          "largeur": 1536,
-          "hauteur": 1024,
-          "sha256": "199a63cf8ac68175b06f0a795b1bc10a8fa8a90f9fc89d17dc5dcee4d838b8b1"
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3b7dc09f817900cbd4640df6d9fc80853efd076c3279972d86773919b902c396"
         },
         {
           "ordre": 4,
-          "src": "/lib/images/tcf/po/a1/telephone-docteur-4.webp",
+          "src": "/lib/images/sante/po/a1/ss-po-maladies-01-04.webp",
           "alt": "Il relit ses notes.",
-          "largeur": 1536,
-          "hauteur": 1024,
-          "sha256": "8c8bdce88675c9f7ab85e3e1ec73fbff124983011c297e738dbe686bba210d4d"
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0b7c32f9dc1f336fe401e872ed5836273caa37f9e9309da205ea55e8400284dc"
         }
       ]
     },
@@ -64,7 +61,7 @@
           "alt": "Une personne laisse son sac de cours à la maison.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "cdaf88ca58e035ff804c4b9eba2cb48020a26562f3c0f5d85d69bd066bbcba47"
+          "sha256": "05b919095bec3e111bdf1fe05a064367e2206ae0eb72e427780654014d1bb412"
         },
         {
           "ordre": 2,
@@ -72,7 +69,7 @@
           "alt": "Elle téléphone avec un mouchoir à la main.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "f065b256fa2403e5960220ae92de5c47a4f78caf840f0067afa3999517f8d124"
+          "sha256": "13fa7ba8e72880d66dc591f8e613a8d0c3e62fec30f2e765584985761a80b99e"
         },
         {
           "ordre": 3,
@@ -80,7 +77,7 @@
           "alt": "Le secrétariat note le nom.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "144465cd06dc1c8dd93fa2af4a8bf6263fa03eeb0275534e51c57f3980ed2924"
+          "sha256": "6dd262469138860d812572892924c12bd980d5ea6ef32173e07ad9a4e51322e7"
         },
         {
           "ordre": 4,
@@ -88,7 +85,7 @@
           "alt": "La personne pose son téléphone après l’appel.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "295ebc16790bf6bbbb1745840d6aa82cc74601e6b97051ca7d3f753e1bb6ce9a"
+          "sha256": "b20a43acdc1622f8a729a316ea70bceb8f50bbe78766589e2e2fc5f11a1d2844"
         }
       ]
     },
@@ -106,7 +103,7 @@
           "alt": "Une personne montre un thermomètre fictif à son colocataire.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "d73a8f67010d36d945ec9876b42296f8f551c6dd7d42eb9102c6d1d0b1358532"
+          "sha256": "f27f127c6f545b3e312b7b58e88efe9e673fb9d980c8300f007c13455385eb5d"
         },
         {
           "ordre": 2,
@@ -114,7 +111,7 @@
           "alt": "Celui-ci lui pose une question.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "996a6423ad0578627234b06f81e450c652cedba85fe6385cfb77aca7dfd53937"
+          "sha256": "5fd01791555e67d96694e194f445f6da5c2ed40830a80ba0a02d674b3d80d33e"
         },
         {
           "ordre": 3,
@@ -122,7 +119,7 @@
           "alt": "Elle consulte la carte de rôle.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "18a1ebcef5140dcb1396edf014e35116d4525e8430fb41d35b8c75cd091af4bd"
+          "sha256": "59352eab37bdd38601ca5b311e945a637ad41f5da9a69f6491516a17ae5c4457"
         },
         {
           "ordre": 4,
@@ -130,7 +127,7 @@
           "alt": "Elle répond et repose le thermomètre.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "f5e63347f05d2632e182e4cb31a6ce843b835505a1563b4b9bedfb21a386e3aa"
+          "sha256": "75cf23408c0090b536cf5538e077c7e80f6e523659415e53e728d14ba0275c51"
         }
       ]
     },
@@ -148,7 +145,7 @@
           "alt": "Une élève pose son cahier.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "9e7a73610bc25ad6861db1449caff60f871d06ecd08c32a2a71900ed8e4ac9a1"
+          "sha256": "8f2fab9c9815becc8bf375fec65950153b3e7e9472312acc1de348e156b13d39"
         },
         {
           "ordre": 2,
@@ -156,7 +153,7 @@
           "alt": "Elle baille en écoutant une consigne.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "3d9420735222dbd0fa0a03441a358e05bda9883220d83b95deb901077fd4024e"
+          "sha256": "c092bef7aadb55308d6e6847e89b758c342455cfecc9f3a44aa26610a1244288"
         },
         {
           "ordre": 3,
@@ -164,7 +161,7 @@
           "alt": "L’enseignant approche.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "d06625e14ab71ee73adacb7680d83bdec8ad17006a2f44ea8876c4cb7811dccf"
+          "sha256": "04172c0ed6230577cdeb1797cc3ac614352166a041cdfddc37b5509d18336cf2"
         },
         {
           "ordre": 4,
@@ -172,7 +169,7 @@
           "alt": "Elle lui explique comment elle se sent.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "d53516f828ee511ecf40bd8677343625aef5a8999805d4ea068542def012ebd0"
+          "sha256": "9e982531ae747540a784c2a13e4833c224f3b8528d603cb52da40772ec2fbb6c"
         }
       ]
     },
@@ -190,7 +187,7 @@
           "alt": "Un animateur montre deux portraits fictifs.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "1de29e2b02638f7a61e0ff69f105c0387aa16dc9155b53a9aadd35fa0444e5ae"
+          "sha256": "8b2ba65d43762571a58efd79c40f98035ec3215ed8ab45b60c9c85dba98a6d7d"
         },
         {
           "ordre": 2,
@@ -198,7 +195,7 @@
           "alt": "Une élève indique le premier personnage avec un mouchoir.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "17fa3c6c6a95292264f6b3415ab0fcffa78c403a237f4b0cc78bc7a36caadc83"
+          "sha256": "439233860aff6d10b114b9b3ec889c02e076d514150e74d71b2da1c59d3814de"
         },
         {
           "ordre": 3,
@@ -206,7 +203,7 @@
           "alt": "Son binôme désigne le second qui se repose.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "befa60943bee3e30b198678066c085be26a0a860ee9171995e69c460f6c25f6f"
+          "sha256": "2f639ccebd496869dcfa30e9e36c9d69f67d88bfd9fb89ad99c9da7cc007084c"
         },
         {
           "ordre": 4,
@@ -214,7 +211,7 @@
           "alt": "Ils échangent les cartes.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "4a101a13f1e86ba88fec71cc5c6011ba0250270ffd78019c46b9c42acdb511ea"
+          "sha256": "f658f07756bd78cca841557f54553cbc7e85362b97a86cfff051afccf53b5797"
         }
       ]
     },
@@ -232,7 +229,7 @@
           "alt": "Une patiente montre à quelqu’un deux zones de son carnet, près d’un mouchoir.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "e0e8c35a34022193963097bb36340d81c3800fdf7fb83c6b406837ed71fefa72"
+          "sha256": "9b946bbe6c982d9922bc065a602de43f1e86881d79540ac5eabb5ffc28d26d8d"
         }
       ]
     },
@@ -241,18 +238,16 @@
       "niveau": "A2",
       "titre": "Reprendre un appel au cabinet",
       "source": {
-        "type": "reemploi",
-        "banque": "src/tcf/content/a1-a2/po.json",
-        "exercice": "tcf-a1a2-po-img-telephone"
+        "type": "generation"
       },
       "images": [
         {
           "ordre": 1,
-          "src": "/lib/images/tcf/po/a2/telephone.webp",
+          "src": "/lib/images/sante/po/a2/ss-po-maladies-07.webp",
           "alt": "Un jeune homme avec un mouchoir téléphone depuis son salon, près d’un carnet et d’une tasse.",
-          "largeur": 1448,
-          "hauteur": 1086,
-          "sha256": "ffadd22c8de093198da853a5b764a1f6c7978e714286ecd16c169bd0eb93ca99"
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3d51f2f528e7fb2e2bc43f143a963289403aae9d33c97787e938cd6f94bd2827"
         }
       ]
     },
@@ -270,7 +265,7 @@
           "alt": "Deux adultes se parlent dans un salon. L’un montre son carnet de suivi et l’autre écoute.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "b20977e45b2c7582e27c4e68d6eeea23030f754216764c4ea2d8f7a364a3033f"
+          "sha256": "df3e0ae521d6c784f361b13ab660e2c355904b8f7a3d0c42bcdca44cf1983a00"
         }
       ]
     },
@@ -288,7 +283,7 @@
           "alt": "À l’entrée d’une salle de cours, une personne présente un carnet daté à sa collègue.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "0d3bbc0f1a3d755910e752c9357ea9ddecf6d4c6259b637960e3976195a3ac54"
+          "sha256": "995ef30d8cc6d9e502856cfe0966aef6ae7c9864009dfafc7b782570188f6e25"
         }
       ]
     },
@@ -306,7 +301,7 @@
           "alt": "Deux personnes lisent un témoignage fictif sur une tablette. Une personne montre un détail précis.",
           "largeur": 1200,
           "hauteur": 900,
-          "sha256": "681333ac28649c6b51bdabc7fea97e36b2091a6b0b9a36fc16f6d8dd8b4359ac"
+          "sha256": "73a170705380357edcd19ab07d0ab1eb72a5d30c9efa450df12e6e2a41f5d969"
         }
       ]
     }

@@ -103,7 +103,7 @@ test('le domaine s’ouvre sur le premier thème et les douze cartes du corps ti
 
 test('Sciences et santé propose les quatre compétences à la fin de chaque thème', async () => {
   const { SANTE_TOPICS, SANTE_EXERCISE_TYPES, santeActivityCompetence, santeActivityByType } = catalog
-  assert.equal(SANTE_TOPICS.length, 13)
+  assert.equal(SANTE_TOPICS.length, 14)
   assert.deepEqual(SANTE_TOPICS.slice(0, 5).map(({ id }) => id),
     ['sante-corps', 'sante-visage', 'sante-douleurs', 'sante-maladies', 'sante-organes'])
   assert.equal(new Set(SANTE_EXERCISE_TYPES.map(({ id }) => id)).size, SANTE_EXERCISE_TYPES.length)
@@ -153,7 +153,7 @@ test('les théories de Santé suivent le gabarit FALC illustré des maths', asyn
     for (const type of theories) {
       const sheets = buildWorksheets([{ ...defaultPage('santé'), ...applyType(type) }], 42, 1)
       assert(sheets.length > 0, type.id)
-      if (type.id === 'sante-soins-deplacements-theorie-a1') {
+      if (['sante-soins-deplacements-theorie-a1', 'sante-specialistes-deplacements-theorie-a1'].includes(type.id)) {
         assert(sheets[0].items.some(({ theoryBlock }) => theoryBlock?.kind === 'table'))
         continue
       }
@@ -179,8 +179,8 @@ test('les thèmes proposent leurs banques de lecture et de production écrite', 
     const reading = healthReading.santeReadingsForTopic(topic)
     const exerciseType = healthWriting.santeWritingType(topic)
     const writing = healthWriting.santeWritingBank(exerciseType)
-    const readingCount = { 'sante-soins': 22, 'sante-pharmacie': 5 }[topic] ?? 25
-    const writingCount = { 'sante-soins': 23, 'sante-pharmacie': 6, 'sante-maladies': 28, 'sante-specialistes': 26 }[topic] ?? 25
+    const readingCount = { 'sante-soins': 21, 'sante-dentiste': 3, 'sante-pharmacie': 5 }[topic] ?? 25
+    const writingCount = { 'sante-soins': 21, 'sante-dentiste': 4, 'sante-pharmacie': 6, 'sante-maladies': 28, 'sante-specialistes': 26 }[topic] ?? 25
     assert.equal(new Set(reading.map(doc => doc.support.texte)).size, readingCount, topic)
     assert.equal(new Set(writing.map(doc => doc.id)).size, writingCount, topic)
     const writingPrompts = writing.map(doc => JSON.stringify([
@@ -374,8 +374,9 @@ test('l’anatomie garde les médias, les valeurs par défaut et les corrigés d
     }
     const plain = draw('definition').map(({ prompt }) => prompt)
     assert(draw('definition').every(({ kind, stacked }) => kind === 'choice' && stacked))
-    assert(draw('definition', { santeDefinitionFormat: 'definition' }).every(({ kind }) => kind === 'line'))
-    const qcm = draw('definition', { santeDefinitionFormat: 'definition-images' })
+    const qcm = draw('definition')
+    assert.deepEqual(draw('definition', { santeDefinitionFormat: 'definition' }), qcm)
+    assert.deepEqual(draw('definition', { santeDefinitionFormat: 'definition-qcm' }), qcm)
     assert.deepEqual(qcm.map(({ prompt }) => prompt), plain)
     for (const task of qcm) {
       assert.equal(task.choices.filter((choice) => choice.correct).length, 1)
@@ -491,13 +492,13 @@ test('la production écrite charge le support choisi', async () => {
   }
 })
 
-test('les productions orales de Santé comptent quarante sujets médicaux et vingt sujets de pharmacie', async () => {
+test('les productions orales séparent les banques du médecin, du dentiste et de la pharmacie', async () => {
   for (const { id: topic } of catalog.SANTE_TOPICS) {
     const exerciseType = oral.santeOralType(topic)
     const menu = catalog.SANTE_EXERCISE_TYPES.filter(type => type.topic === topic && catalog.santeActivityCompetence(type.id) === 'PO')
     assert.deepEqual(menu.map(({ id, label }) => [id, label]), [[exerciseType, 'Production orale']])
     const bank = oral.santeOralBank(exerciseType)
-    const expectedCount = topic === 'sante-soins' ? 40 : topic === 'sante-pharmacie' ? 20 : 10
+    const expectedCount = { 'sante-soins': 39, 'sante-dentiste': 2, 'sante-pharmacie': 20 }[topic] ?? 10
     assert.equal(bank.length, expectedCount)
     assert.equal(new Set(bank.map(exercise => exercise.scene)).size, expectedCount)
     assert.equal(new Set(bank.map(exercise => exercise.support.images.join('|'))).size, expectedCount)
@@ -507,6 +508,7 @@ test('les productions orales de Santé comptent quarante sujets médicaux et vin
         const { sujets } = JSON.parse(await readFile(`docs/sciences-sante/po-illustree-${id}-medias.json`, 'utf8'))
         assert.equal(sujets.length, 10)
         for (const subject of sujets) {
+          if (subject.id === 'ss-po-consultation-05') continue
           const exercise = bank.find(({ id }) => id === subject.id)
           assert(exercise, subject.id)
           assert.deepEqual(exercise.support.images, subject.images.map(({ src }) => src))
@@ -620,10 +622,19 @@ test('les fiches de symptômes filtrent les maladies et séparent les pages', as
   assert.deepEqual(sheets.map(({ items }) => items[0].mathTheory.heading), ['Le rhume', 'La grippe', 'La bronchite'])
   assert.equal(sheets[0].items[0].mathTheory.words[0][1], 'J’ai de la peine à respirer par le nez.')
   const vocabulary = buildPage({ ...base, exerciseType: 'sante-maladies-vocabulaire-a1' }, 42).items[0].vocabEntries
-  assert.equal(vocabulary.length, 10)
-  const gaps = buildPage({ ...base, exerciseType: 'sante-maladies-texte-a1', count: 5 }, 42).items
-  assert.equal(gaps.length, 5)
-  assert(gaps.every(({ santePractice }) => santePractice.parts.every(({ blank, clue }) => !blank || clue?.letters)))
+  assert.equal(vocabulary.length, 12)
+  assert.equal(new Set(vocabulary.map(({ imageSrc }) => imageSrc)).size, 12)
+  const newLessons = buildWorksheets([{ ...base, santeDiseaseIds: ['sinusite', 'conjonctivite'] }], 42)
+  assert.deepEqual(newLessons.map(({ items }) => items[0].mathTheory.heading), ['La sinusite', 'La conjonctivite'])
+  const gaps = buildPage({ ...base, exerciseType: 'sante-maladies-texte-a1', count: 52 }, 42).items
+  assert.equal(gaps.length, 52)
+  assert(gaps.every(({ santePractice }) => santePractice.parts.every(({ blank, clue }) => !blank || clue?.letters && clue.image)))
+  assert(!catalog.SANTE_EXERCISE_TYPES.some(({ id }) => id === 'sante-maladies-genre-a1'))
+  const articles = buildPage({ ...base, exerciseType: 'sante-maladies-articles-a1', count: 34 }, 42).items
+  assert.equal(articles.length, 34)
+  assert(articles.every(({ santePractice }) => santePractice.parts[0].text.length && santePractice.parts[1].text.endsWith('.')))
+  const definitions = buildPage({ ...base, exerciseType: 'sante-maladies-definition-a1', count: 6 }, 42).items
+  assert(definitions.every(({ santePractice }) => santePractice.choices.every(({ image }) => image?.src)))
 })
 
 test('la banque santé fournit 100 phrases et les variantes de forme', () => {
@@ -643,6 +654,8 @@ test('la banque santé fournit 100 phrases et les variantes de forme', () => {
     assert(negative.every(({ answer }) => /(?:\bne |n’).*\bpas\b/.test(answer)))
     const questions = buildPage({ ...config, phraseSentenceType: 'interrogative' }, 31).items
     assert(questions.every(({ answer, phraseQuestion }) => phraseQuestion && answer.endsWith(' ?')))
+    assert(new Set(questions.map(({ phraseQuestionForm }) => phraseQuestionForm)).size >= 4, topic)
+    assert(questions.some(({ answer }) => /^Qu’est-ce qu[e’]/.test(answer)), topic)
     assert(buildPage({ ...config, phraseVoice: 'passive' }, 31).items.length > 0)
   }
   assert.equal(originals.size, 100)
@@ -655,6 +668,7 @@ test('médecin, pharmacie et spécialistes chargent leurs banques propres', asyn
   assert.equal(reading.find(({ grammarCoTrueFalse }) => grammarCoTrueFalse)?.grammarCoTrueFalse.length, 6)
   assert.equal(reading.filter(({ tcf }) => tcf?.kind === 'lignes').length, 2)
   const appointment = buildPage({ ...base, exerciseType: healthWriting.santeWritingType(topic), santeBodyTextId: 'sante-soins-pe-appeler-dentiste' }, 42)
+  assert(!healthWriting.santeWritingBank(healthWriting.santeWritingType(topic)).some(({ id }) => id === 'sante-soins-pe-appeler-dentiste'))
   assert(appointment.items.some(({ tcf }) => tcf?.kind === 'dialogue'))
   for (const [theme, id, rows] of [
     ['sante-maladies', 'sante-maladies-pe-affiche-grippe', 4],
@@ -676,12 +690,19 @@ test('médecin, pharmacie et spécialistes chargent leurs banques propres', asyn
   const old = catalog.normalizeLegacySanteBlock({ ...base, santeBodyTextId: 'delf-a1v-ce-032' })
   assert.equal(old.topic, 'sante-pharmacie')
   assert.equal(old.exerciseType, healthReading.santeReadingType(old.topic))
+  const specialists = catalog.SANTE_EXERCISE_TYPES.filter(({ topic }) => topic === 'sante-specialistes')
+  assert.deepEqual(specialists.slice(0, 2).map(({ id }) => id),
+    ['sante-specialistes-deplacements-theorie-a1', 'sante-specialistes-vocabulaire-a2'])
+  assert.equal(specialists.filter(({ id }) => catalog.isSanteTheoryType(id)).length, 1)
+  const oldDental = catalog.normalizeLegacySanteBlock({ ...base, exerciseType: 'sante-soins-dentiste-vocabulaire-a1' })
+  assert.equal(oldDental.topic, 'sante-dentiste')
+  assert.equal(oldDental.exerciseType, 'sante-dentiste-vocabulaire-a1')
   for (const [theme, type, count] of [
-    ['sante-specialistes', 'sante-specialistes-vocabulaire-a2', 12],
-    ['sante-soins', 'sante-soins-dentiste-vocabulaire-a1', 11],
+    ['sante-specialistes', 'sante-specialistes-vocabulaire-a2', 16],
+    ['sante-dentiste', 'sante-dentiste-vocabulaire-a1', 11],
   ]) {
-    const [item] = buildPage({ ...base, topic: theme, exerciseType: type }, 42).items
-    assert.equal(item.vocabEntries.length, count)
-    for (const { imageSrc } of item.vocabEntries) await access(join('public', imageSrc))
+    const cards = buildPage({ ...base, topic: theme, exerciseType: type }, 42).items.flatMap(item => item.vocabEntries)
+    assert.equal(cards.length, count)
+    for (const { imageSrc } of cards) await access(join('public', imageSrc))
   }
 })

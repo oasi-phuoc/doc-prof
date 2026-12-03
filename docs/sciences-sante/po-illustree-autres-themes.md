@@ -101,13 +101,13 @@ En A1, chaque ligne donne quatre fichiers à produire ou à vérifier dans l’o
 
 | Sujet | Images |
 | --- | --- |
-| Appeler pour expliquer une gêne à la gorge · A1 | [1](../../public/lib/images/tcf/po/a1/telephone-docteur-1.webp) · [2](../../public/lib/images/tcf/po/a1/telephone-docteur-2.webp) · [3](../../public/lib/images/tcf/po/a1/telephone-docteur-3.webp) · [4](../../public/lib/images/tcf/po/a1/telephone-docteur-4.webp) |
+| Appeler pour expliquer une gêne à la gorge · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-maladies-01-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-maladies-01-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-maladies-01-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-maladies-01-04.webp) |
 | Prévenir l’accueil du cours · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-maladies-02-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-maladies-02-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-maladies-02-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-maladies-02-04.webp) |
 | Dire si l’on a de la fièvre · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-maladies-03-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-maladies-03-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-maladies-03-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-maladies-03-04.webp) |
 | Fatigue en cours de français · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-maladies-04-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-maladies-04-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-maladies-04-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-maladies-04-04.webp) |
 | Présenter les symptômes de deux personnages · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-maladies-05-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-maladies-05-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-maladies-05-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-maladies-05-04.webp) |
 | Distinguer les symptômes apparus hier et aujourd’hui · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-maladies-06.webp) |
-| Reprendre un appel au cabinet · A2 | [1](../../public/lib/images/tcf/po/a2/telephone.webp) |
+| Reprendre un appel au cabinet · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-maladies-07.webp) |
 | Un changement depuis la veille · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-maladies-08.webp) |
 | Expliquer une absence à une collègue · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-maladies-09.webp) |
 | Éviter une conclusion trop rapide · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-maladies-10.webp) |

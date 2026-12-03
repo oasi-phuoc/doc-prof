@@ -1,3 +1,4 @@
+import { PhraseSettings } from './PhraseSettings'
 import { isWordVocabType, wordVocabInstruction } from '@/grammaire/exercises/word-vocab'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import { hasSocieteAtlasQuestions } from '@/societe/atlas'
@@ -7,25 +8,17 @@ import { vieScolaireAudiosForType } from '@/vie-scolaire/generate'
 import { isMathReferenceType, mathTheoryTopic } from '@/math/theory-lessons'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isMathProblemHelpType } from '@/math/problem-help'
-import { grammarOrderHasSentenceFilters } from '@/grammaire/curriculum/types'
 import { TcfCeFormatControl, TcfCeTextFontControl } from './TcfCeFormatControl'
-import { PhrasePolarityControl } from './PhrasePolarityControl'
-import {PhraseFormControls} from './PhraseFormControls'
-import { PhraseCategoryControls } from './PhraseCategoryControls'
 import { PhraseImageLabelControls } from './PhraseImageLabelControls'
 import { GrammarCoLevelControl } from './GrammarCoLevelControl'
 import { GrammarLevelControl } from './GrammarLevelControl'
 import { grammarSupportChange, GrammarSupportPicker } from './GrammarSupportPicker'
 import { CurriculumSupportPicker } from './CurriculumSupportPicker'
 import { canReplaceActivitySupport } from './SupportBankSelect'
-import { grammarBankFor } from '@/grammaire/curriculum/registry'
-import { grammarEligibleCount } from '@/grammaire/curriculum/generate'
 import { grammarCoThemeForType } from '@/grammaire/exercises/co-themes'
 import { defaultGrammarCoLevel, grammarCoEntries, hasGrammarCoTheme } from '@/grammaire/exercises/co-bank'
 import { grammarSkillGroupForType, grammarSkillSupports, grammarTypeForMenu } from '@/grammaire/exercises/skill-banks'
 import { grammarScenarioFor, grammarScenarios } from '@/grammaire/exercises/parcours'
-import { isNegativePhraseTheme, isPhraseThemeId } from '@/francais/phrase-themes'
-import { phraseSelection } from '@/francais/phrase-options'
 import { ACCESS_DOMAIN_OPTIONS, ACTIVE_DOMAIN_OPTIONS } from '@/access'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { applyType, clearLibreContentFreeze } from '@/components/generator/page-helpers'
@@ -35,9 +28,10 @@ import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/dom
 import { logistiqueEligibleCount } from '@/logistique/generate'
 import { LogistiqueEvaluationFields } from './LogistiqueEvaluationFields'
 import { exerciseTypeById } from '@/math/catalog'
+import { santeDefinitionFormatFor } from '@/sante/pratique-catalogue'
 import { isSanteTheoryType, SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_SITUATION_LISTENING_TYPE, santeActivityByType, santeActivityCompetence, santeActivityLevel, santeLevelsForTopic, santePainChoiceFormat, santePracticeForType } from '@/sante/catalog'
 import { SANTE_DISEASES_THEORY, santeDiseases, selectedSanteDiseases } from '@/sante/maladies'
-import { isSanteOrderType, SIMPLE_SANTE_PHRASE_CATEGORIES } from '@/sante/phrases'
+import { isSanteOrderType } from '@/sante/phrases'
 import { fixedSanteThemeLevels } from '@/sante/soins-topics'
 import { anatomyLabel, anatomyVocabulary } from '@/sante/anatomie'
 import { BODY_GAME_TYPE } from '@/sante/jeu-corps'
@@ -206,7 +200,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     return representative?.id === type.id
   }) : levelTypeChoices
   const santePractice = santePracticeForType(activeBlock.exerciseType)
-  const definitionFormat = activeBlock.santeDefinitionFormat ?? 'definition-qcm'
+  const definitionFormat = santeDefinitionFormatFor(activeBlock.santeDefinitionFormat)
   const diagramFormat = activeBlock.santeDiagramFormat ?? 'texte'
   const painFormat = activeBlock.santePainFormat ?? 'texte'
   const painChoiceFormat = santePainChoiceFormat(activeBlock)
@@ -282,12 +276,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const grammarCoBank = grammarSkill?.skill === 'CO' ? grammarSkillSupports(grammarSkill) : []
   const schoolAudios = vieScolaireAudiosForType(activeBlock.exerciseType)
   const fixedListening = isSocieteCoType(activeBlock.exerciseType) || schoolAudios.length > 0
-  const grammarOrderBank=activeBlock.grammarLevel?grammarBankFor(activeBlock.exerciseType,activeBlock.grammarLevel):undefined
-  const isGrammarOrder = isGrammaireDomain && activeBlock.grammarPresentation==='order' && (!grammarOrderBank||grammarOrderHasSentenceFilters(grammarOrderBank.units))
   const isSoutienOrder = isSoutienFr && parseSoutienType(activeBlock.exerciseType)?.kind === 'ordre'
   const isSanteOrder = isSanteOrderType(activeBlock.exerciseType)
   const showVerbAndFormControls = (isPhraseDomain && !isPhraseChart) || isSoutienOrder || isSanteOrder
-  const showPhraseParameters = showVerbAndFormControls || isGrammarOrder
   const selectedVerbGroup = activeBlock.verbGroup && activeBlock.verbGroup !== 'libre'
     ? activeBlock.verbGroup : isSoutienOrder || isSanteOrder ? 'mixte' : 'er'
   const keepSyntax = isPhraseDomain && activeBlock.exerciseType.endsWith('-svc') && Boolean(activeBlock.libreItems?.length)
@@ -485,57 +476,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   </div>
                 </div>
               ) : null}
-              {showPhraseParameters ? (
-                <PhrasePolarityControl
-                  value={activeBlock.phrasePolarity ?? (isPhraseDomain && isNegativePhraseTheme(activeBlock.topic) ? 'negative' : 'positive')}
-                  canSelect={isGrammarOrder ? phrasePolarity => grammarEligibleCount({...activeBlock,phrasePolarity}) > 0 : undefined}
-                  onChange={phrasePolarity => {
-                    if (activeBlock.grammarLevel && activeBlock.libreItems?.length && !window.confirm('Ces filtres remplaceront les modifications manuelles de cet exercice. Continuer ?')) return
-                    const countCap = isGrammarOrder
-                      ? grammarEligibleCount({...activeBlock,phrasePolarity})
-                      : activeBlock.count
-                    updatePage({
-                      ...(keepSyntax ? {} : clearLibreContentFreeze()),
-                      phrasePolarity,
-                      ...(activeBlock.grammarLevel?{grammarSnapshot:undefined}:{}),
-                      count: isGrammarOrder ? Math.max(1, Math.min(activeBlock.count, countCap)) : activeBlock.count,
-                      ...(isPhraseDomain ? { phraseItems: undefined, phraseInstruction: undefined } : {}),
-                    })
-                  }}
-                />
-              ) : null}
-              {showVerbAndFormControls && <PhraseFormControls
-                sentenceType={activeBlock.phraseSentenceType ?? 'declarative'} voice={activeBlock.phraseVoice ?? 'active'}
-                onSentenceType={(phraseSentenceType) => updatePage(keepSyntax ? { phraseSentenceType } : {
-                  ...clearLibreContentFreeze(), phraseSentenceType,
-                  verbGroup: activeBlock.verbGroup === 'libre' ? 'er' : activeBlock.verbGroup,
-                  phraseItems: undefined, phraseInstruction: undefined,
-                })}
-                onVoice={(phraseVoice) => updatePage(keepSyntax ? { phraseVoice } : {
-                  ...clearLibreContentFreeze(), phraseVoice,
-                  verbGroup: activeBlock.verbGroup === 'libre' ? 'er' : activeBlock.verbGroup,
-                  phraseItems: undefined, phraseInstruction: undefined,
-                })} />}
-              {showPhraseParameters ? (
-                <PhraseCategoryControls
-                  value={isSanteOrder ? { ...SIMPLE_SANTE_PHRASE_CATEGORIES, ...activeBlock.phraseCategories } : activeBlock.phraseCategories}
-                  onChange={phraseCategories => {
-                    if (activeBlock.grammarLevel && activeBlock.libreItems?.length && !window.confirm('Ces filtres remplaceront les modifications manuelles de cet exercice. Continuer ?')) return
-                    const cap = isPhraseThemeId(activeBlock.topic)
-                      ? phraseSelection(activeBlock.topic, activeBlock.verbGroup ?? 'er', phraseCategories).frames.length
-                      : isGrammarOrder
-                        ? grammarEligibleCount({...activeBlock,phraseCategories})
-                        : activeBlock.count
-                    updatePage({
-                      ...(keepSyntax ? {} : clearLibreContentFreeze()),
-                      phraseCategories,
-                      ...(activeBlock.grammarLevel?{grammarSnapshot:undefined}:{}),
-                      ...(keepSyntax ? {} : { count: Math.max(1, Math.min(activeBlock.count, cap)) }),
-                      ...(isPhraseDomain ? { phraseItems: undefined, phraseInstruction: undefined } : {}),
-                    })
-                  }}
-                />
-              ) : null}
+              {libreMode && <PhraseSettings activeBlock={activeBlock} updatePage={updatePage} isPhraseDomain={isPhraseDomain}
+                isPhraseChart={isPhraseChart} isSoutienFr={isSoutienFr} isGrammaireDomain={isGrammaireDomain} libreMode />}
               {isPhraseDomain&&activeBlock.exerciseType.endsWith('-images')&&<PhraseImageLabelControls labels={activeBlock.phraseImageLabels} shown={activeBlock.phraseImageShownCategories} onLabels={phraseImageLabels=>updatePage({phraseImageLabels})} onShown={phraseImageShownCategories=>updatePage({phraseImageShownCategories})}/>}
               {santeLevels.length > 1 ? (
                 <div className="mode-toggle-block">
@@ -733,8 +675,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               {santePractice?.kind === 'definition' && (
                 <div className="mode-toggle-block">
                   <b>Format des définitions</b>
-                  <div className="mode-toggle is-4" role="group" aria-label="Format des définitions">
-                    {([['definition-qcm', 'QCM'], ['definition-images', 'QCM image'], ['definition', 'Écrire'], ['definition-relier', 'Relier']] as const)
+                  <div className="mode-toggle is-2" role="group" aria-label="Format des définitions">
+                    {([['definition-images', 'QCM'], ['definition-relier', 'Relier']] as const)
                       .map(([format, label]) => <button key={format} type="button" aria-pressed={definitionFormat === format}
                         className={definitionFormat === format ? 'active' : undefined}
                         onClick={() => {

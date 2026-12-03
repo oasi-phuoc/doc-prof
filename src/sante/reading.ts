@@ -4,7 +4,7 @@ import { BODY_GAME_TYPE, bodyGameBank } from './jeu-corps'
 import scenes from './reading-scenes.json'
 import type { SanteActivity } from './types'
 import { appointmentReadings } from './documents-cabinet'
-import { pharmacyReadingIds } from './soins-topics'
+import { dentalReadingId, pharmacyReadingIds } from './soins-topics'
 
 export type SanteDocumentGenre = 'email' | 'whatsapp' | 'affiche'
 const levels: Readonly<Record<string, TcfNiveau>> = { A1: 'A0-A1', A2: 'A1-A2', B1: 'A2-B1' }
@@ -22,7 +22,26 @@ function question([enonce, answer, ...others]: string[]): TcfQuestion {
 
 const banks = new Map<string, readonly TcfCeAnnonce[]>([[BODY_GAME_TYPE, [...bodyGameBank.A1, ...bodyGameBank.A2]]])
 const byTopic = { ...scenes,
-  soins: scenes.soins.filter(({ id }) => !pharmacyReadingIds.has(id)),
+  soins: scenes.soins.filter(({ id }) => id !== dentalReadingId && !pharmacyReadingIds.has(id)),
+  dentiste: [
+    { id: 'sante-dentiste-ce-courriel', title: 'Préparer la visite au cabinet dentaire', level: 'A1', genre: 'e',
+      text: 'Objet : Votre rendez-vous de jeudi\n\nBonjour Madame Rami,\n\nVotre rendez-vous est jeudi à 14 h au cabinet des Lilas. Apportez votre carte d’assurance. La dentiste regardera la dent qui vous fait mal. Si vous ne pouvez pas venir, appelez-nous avant mercredi à 18 h.\n\nLe secrétariat',
+      questions: [
+        ['Quel jour est le rendez-vous ?', 'Jeudi', 'Mardi', 'Vendredi'],
+        ['À quelle heure commence-t-il ?', 'À 14 h', 'À 18 h', 'À 16 h'],
+        ['Que faut-il apporter ?', 'La carte d’assurance', 'La brosse à dents', 'Une radiographie'],
+        ['Pourquoi la dentiste reçoit-elle Mme Rami ?', 'Elle a mal à une dent.', 'Elle vient chercher une carte.', 'Elle apporte un appareil dentaire.'],
+      ] },
+    { id: 'sante-dentiste-ce-message', title: 'Après le contrôle des dents', level: 'A1', genre: 'w',
+      text: 'Salut Lina ! Je sors du cabinet dentaire. La dentiste a pris une radio de ma dent. Elle m’a donné un nouveau rendez-vous mardi à 15 h. Je passe à la pharmacie pour acheter une brosse à dents souple. Je rentre ensuite. À ce soir ! — Nino',
+      questions: [
+        ['Qui envoie le message ?', 'Nino', 'Lina', 'La dentiste'],
+        ['Qu’a fait la dentiste ?', 'Elle a pris une radio.', 'Elle a vendu une brosse à dents.', 'Elle a annulé le rendez-vous.'],
+        ['Quand Nino revient-il au cabinet ?', 'Mardi à 15 h', 'Ce soir à 15 h', 'Jeudi à 17 h'],
+        ['Que veut acheter Nino ?', 'Une brosse à dents souple', 'Une carte d’assurance', 'Un tube de sirop'],
+      ] },
+    ...scenes.soins.filter(({ id }) => id === dentalReadingId),
+  ],
   pharmacie: scenes.soins.filter(({ id }) => pharmacyReadingIds.has(id)),
 }
 for (const [topic, documents] of Object.entries(byTopic)) {
