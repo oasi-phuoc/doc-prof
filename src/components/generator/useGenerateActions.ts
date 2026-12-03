@@ -26,7 +26,7 @@ import type {
   WorksheetPage,
 } from '@/math/types'
 import { hasFlatRegeneration, isIndependentListProfile, liveEditorProfile } from '@/components/generator/libre/profiles'
-import { hasLockedItems, rerollFlatActivity, worksheetActivityIds } from '@/components/generator/libre/flat-items'
+import { arithmeticActivityId, hasLockedItems, identifyItems, rerollFlatActivity, worksheetActivityIds } from '@/components/generator/libre/flat-items'
 import { clearLibreContentFreeze } from '@/components/generator/page-helpers'
 import { blockItemsForConfig, tcfExerciseOnConfig } from '@/components/generator/sheet-items'
 import { patchBlockSeedForHalf } from '@/components/generator/sheet-format'
@@ -39,6 +39,7 @@ import { GrammarCurriculumError, isProtectedGrammarCo } from '@/grammaire/curric
 export type UseGenerateActionsParams = {
   pages: PageConfig[]
   worksheets: WorksheetPage[]
+  a5Worksheets?: Record<'left' | 'right', WorksheetPage[]>
   setPages: Dispatch<SetStateAction<PageConfig[]>>
   setSeed: Dispatch<SetStateAction<number>>
   setMode: Dispatch<SetStateAction<PreviewMode>>
@@ -64,6 +65,7 @@ export type UseGenerateActionsParams = {
 export function useGenerateActions({
   pages,
   worksheets,
+  a5Worksheets,
   setPages,
   setSeed,
   setMode,
@@ -195,17 +197,23 @@ export function useGenerateActions({
     setPages(buildTpfFamilyTestPages(domain, nextSeed))
   }
 
-  function redrawEvaluationBlock(blockIndex: number, nextSeed: number): boolean {
+  function redrawEvaluationBlock(blockIndex: number, nextSeed: number, half?: 'left' | 'right', target?: string): boolean {
     const page = pages[pageIndex]
     if (!evalMode || page?.domain !== LOGISTIQUE_EVALUATION_DOMAIN) return false
     const block = pageBlocks(page)[blockIndex]
-    if (!block || block.logistiqueEvaluation?.mode === 'histoire') return false
-    const data = blockItemsForConfig(worksheets, pageIndex, blockIndex)
+    if (!block) return false
+    const editedHalf = a5Worksheets ? half ?? 'left' : undefined
+    const sheets = editedHalf ? a5Worksheets![editedHalf] : worksheets
+    const data = blockItemsForConfig(sheets, pageIndex, blockIndex)
     if (!data) return false
     const otherItems = pages.flatMap((entry, index) => pageBlocks(entry).flatMap((_, position) =>
-      index === pageIndex && position === blockIndex ? [] : blockItemsForConfig(worksheets, index, position)?.items ?? []))
-    const next = redrawLogistiqueEvaluation(pageAsConfig(page, block), data.items,
-      seed + nextSeed + pageIndex * 7919 + blockIndex * 10007, otherItems)
+      index === pageIndex && position === blockIndex ? [] : blockItemsForConfig(sheets, index, position)?.items ?? []))
+    const right = block.a5RightLibre
+    const reserved = worksheetActivityIds(pages)
+    const id = arithmeticActivityId(block, seed, pageIndex, blockIndex, reserved, editedHalf)
+    const config = pageAsConfig(page, { ...block, count: editedHalf === 'right' ? right?.count ?? block.count : block.count })
+    const next = redrawLogistiqueEvaluation(config, identifyItems(data.items, id),
+      seed + nextSeed + pageIndex * 7919 + blockIndex * 10007, otherItems, target, libreMode)
     if (!next) {
       setLogistiqueDrawWarning({ page: pageIndex, block: blockIndex, type: block.exerciseType })
       return true
@@ -213,9 +221,15 @@ export function useGenerateActions({
     setLogistiqueDrawWarning(undefined)
     if (!libreMode) setMode('student')
     setBlockIndex(blockIndex)
-    setPages((current) => current.map((entry, index) => index === pageIndex
-      ? setPageBlock(entry, blockIndex, { libreItems: next, libreInstruction: data.instruction })
-      : entry))
+    const twin = editedHalf === 'left' && !right && a5Worksheets
+      ? blockItemsForConfig(a5Worksheets.right, pageIndex, blockIndex) : undefined
+    const twinId = twin ? arithmeticActivityId(block, seed, pageIndex, blockIndex, reserved, 'right') : undefined
+    const patch = editedHalf === 'right'
+      ? { a5RightLibre: { id, items: identifyItems(next, id), instruction: data.instruction, count: right?.count } }
+      : { libreId: id, libreItems: identifyItems(next, id), libreInstruction: data.instruction,
+        ...(twin && twinId ? { a5RightLibre: { id: twinId, instruction: twin.instruction, count: block.count,
+          items: identifyItems(twin.items.map((item) => ({ ...item, libreId: undefined })), twinId) } } : {}) }
+    setPages((current) => current.map((entry, index) => index === pageIndex ? setPageBlock(entry, blockIndex, patch) : entry))
     return true
   }
 
@@ -293,7 +307,7 @@ export function useGenerateActions({
   /** Régénère uniquement l’exercice ciblé (les autres blocs / pages restent inchangés). */
   function regenerateBlock(targetBlock: number, half?: 'left' | 'right', target?: string | readonly string[]) {
     const nextSeed = randomSeed()
-    if (!half && target === undefined && redrawEvaluationBlock(targetBlock, nextSeed)) return
+    if (!Array.isArray(target) && redrawEvaluationBlock(targetBlock, nextSeed, half, typeof target === 'string' ? target : undefined)) return
     if (!libreMode) setMode('student')
     setBlockIndex(targetBlock)
     setPages((current) =>

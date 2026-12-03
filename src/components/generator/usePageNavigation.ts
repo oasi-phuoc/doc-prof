@@ -399,7 +399,7 @@ export function usePageNavigation({
       return
     }
     const type = next === LOGISTIQUE_EVALUATION_DOMAIN
-      ? logistiqueEvaluationType(diploma ?? currentDiploma ?? 'AFP', next === activePage.domain ? activeBlock.exerciseType : '')
+      ? logistiqueEvaluationType(diploma ?? currentDiploma ?? 'AFP', currentDiploma ? activeBlock.exerciseType : '')
       : firstTypeFor(next)
     if (replacesDocument) {
       setSheetIndex(0)

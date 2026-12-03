@@ -76,6 +76,10 @@ try {
     assert.notEqual(chosen[0], original[0])
     assert.notEqual(chosen[1], original[1])
     assert.equal(chosen[2], original[2])
+    await page.getByRole('button', { name: 'Annuler', exact: true }).click()
+    assert.deepEqual(await prompts(), original)
+    await page.getByRole('button', { name: 'Rétablir', exact: true }).click()
+    assert.deepEqual(await prompts(), chosen)
     await rows.nth(0).getByRole('button', { name: 'Remplacer la question 1' }).click()
     await selectable().first().check()
     await apply(1)
@@ -126,7 +130,9 @@ try {
       assert.notEqual(savedPage.libreItems[0].libreId, savedPage.a5RightLibre.items[0].libreId)
       const rightPrompt = savedPage.a5RightLibre.items[0].prompt
       await page.goto('/fiches')
-      await page.getByRole('button', { name: 'Ouvrir', exact: true }).click()
+      await page.getByRole('button', { name: 'Ouvrir', exact: true }).click().catch(async (error) => {
+        throw new Error(`${error.message}\n${(await page.locator('main').innerText()).slice(0, 1400)}`)
+      })
       await page.waitForURL('**/generateur')
       await halves.getByRole('button', { name: 'Droite' }).click()
       assert.equal((await prompts())[0], rightPrompt)

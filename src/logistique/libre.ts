@@ -292,14 +292,27 @@ export function redrawLogistiqueEvaluation(config: PageConfig, items: readonly M
     return items.with(index, { ...replacement, logistiqueRetained: undefined })
   }
 
+  if (occupiedOnly) {
+    const rng = createRng(seed)
+    const used = [...items, ...otherItems]
+    const next = items.map((old) => {
+      if (isProtectedLogistiqueQuestion(old) || !modules.includes(questionModule(old))) return old
+      const choices = logistiqueReplacementChoices(type, old, used,
+        config.logistiqueBankRevision, config.logistiqueWordingMode, logistiquePresentationFor(config))
+      if (!choices.length) return old
+      const replacement = pick(rng, choices)
+      used.push(replacement)
+      return { ...assignLogistiqueReplacement(old, replacement, false), logistiqueRetained: undefined }
+    })
+    return next.some((item, index) => item !== items[index]) ? next : null
+  }
+
   const kept = items.filter(isProtectedLogistiqueQuestion)
   if (kept.some((item) => !modules.includes(questionModule(item)))) return null
-  const requested = occupiedOnly && quantities ? Object.fromEntries(modules.map((code) =>
-    [code, items.filter((item) => questionModule(item) === code).length])) : quantities
-  const remaining = requested && logistiqueRemainingSlots(kept, type.module, requested)
+  const remaining = quantities && logistiqueRemainingSlots(kept, type.module, quantities)
   if (remaining && Object.values(remaining).some((count) => count < 0)) return null
   const count = remaining ? Object.values(remaining).reduce((sum, amount) => sum + amount, 0)
-    : (occupiedOnly ? items.length : config.count) - kept.length
+    : config.count - kept.length
   if (count <= 0) return null
   const drawModules = remaining ? modules.filter((code) => remaining[code]! > 0) : modules
   const draw = {
@@ -319,7 +332,7 @@ export function redrawLogistiqueEvaluation(config: PageConfig, items: readonly M
     const replacement = index < 0 ? undefined : fresh.splice(index, 1)[0]
     return replacement ? [{ ...assignLogistiqueReplacement(old, replacement, false), logistiqueRetained: undefined }] : [old]
   })
-  if (fresh.length > (occupiedOnly ? 0 : Math.max(0, config.count - items.length))) return null
+  if (fresh.length > Math.max(0, config.count - items.length)) return null
   const next = [...result, ...fresh]
   return next.length === items.length && next.every((item, index) =>
     item === items[index] || item.logistiqueSource?.id === items[index]?.logistiqueSource?.id) ? null : next

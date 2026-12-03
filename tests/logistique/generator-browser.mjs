@@ -618,7 +618,7 @@ try {
     await select('Domaine', 'Logistique Évaluation')
     await page.getByRole('button', { name: 'Par module', exact: true }).click()
     await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
-    const slot = editor.getByRole('list', { name: 'Questions', exact: true }).getByRole('listitem')
+    const slot = editor.getByRole('list', { name: 'Questions', exact: true }).locator('.logistique-composition-row')
     assert.equal(await slot.count(), 1)
     await editor.getByText('Consigne de l’activité', { exact: true }).click()
     await editor.getByLabel('Consigne', { exact: true }).fill('Justifiez la décision selon le contrôle du support.')
