@@ -1,5 +1,6 @@
 /** Banques Soutien FR — voyelles (livret CSC) + auto consonnes / complexes. Images via vocabulaire. */
 import { buildAutoSoutienBank } from './auto-banks'
+import { E_NOUN_ARTICLES, E_SOUND_GRAPHEMES } from './e-sound'
 import { buildScrambleBank } from './phrase-scramble-build'
 import { wordHasLessonLetter } from './phoneme'
 import { syllableItemFr } from './syllabify-fr'
@@ -1531,73 +1532,8 @@ export const SOUTIEN_VOWEL_BANKS: readonly SoutienVowelBank[] = [
     letterLower: 'e',
     sound: '/ə/',
     label: 'Voyelle E',
-    graphemes: ["e", "é", "è", "ê", "ë"],
-    words: [
-      "abeille",
-      "accordéon",
-      "activité",
-      "aigle",
-      "allumette",
-      "alphabet",
-      "annexe",
-      "araignée",
-      "architecte",
-      "asperge",
-      "astéroïde",
-      "aubergine",
-      "azalée",
-      "baignoire",
-      "baleine",
-      "basketball",
-      "baskets",
-      "batterie",
-      "beige",
-      "beignet",
-      "berceau",
-      "betterave",
-      "biberon",
-      "bicyclette",
-      "bleuet",
-      "bonnet",
-      "bottes",
-      "bottines",
-      "bouchère",
-      "boulangère",
-      "bouquet",
-      "bouteille",
-      "bracelet",
-      "briquet",
-      "brouette",
-      "buffet",
-      "bulldozer",
-      "bébé",
-      "béret",
-      "cadenas",
-      "café",
-      "cahier",
-      "caissière",
-      "caleçon",
-      "caméléon",
-      "carré",
-      "casquette",
-      "cerceau",
-      "cercle",
-      "cerf",
-      "cerise",
-      "cerisier",
-      "cerveau",
-      "chaise",
-      "chalet",
-      "charpentière",
-      "chataignier",
-      "chaussettes",
-      "chaussures",
-      "chaîne",
-      "cheminée",
-      "chemise",
-      "chenille",
-      "cheval",
-    ],
+    graphemes: E_SOUND_GRAPHEMES,
+    words: Object.keys(E_NOUN_ARTICLES),
     syllables: ["me", "ne", "te", "pe", "ve", "be", "ce", "re", "le", "se", "kede", "fel", "pefe", "zev", "ned", "mebe", "rep", "tepe", "eve", "jede", "fe", "je", "qe", "eg", "de", "er", "el", "es", "ez", "eq"],
     compounds: [
       { parts: ['bi', 'beron'] as const, word: 'biberon' },
@@ -2311,7 +2247,7 @@ const AUTO_BANK_CACHE = new Map<string, SoutienVowelBank>()
 
 /** Recalcule type 8 (syllabes) + type 9 (phrases illustratives). */
 function withFixedSyllableItems(bank: SoutienVowelBank): SoutienVowelBank {
-  if (bank.sound === '/i/') {
+  if (bank.id === 'e' || bank.id === 'ou' || bank.sound === '/i/') {
     const keep = (word: string) => wordHasLessonLetter(word, bank)
     bank = {
       ...bank,

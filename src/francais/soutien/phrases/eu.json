@@ -27,7 +27,7 @@
             "Ma sœur dessine une fleur au cœur de la carte.",
             "Le coureur touche son cœur après une heure de course.",
             "Ma sœur colle un cœur rouge sur la porte du docteur.",
-            "Mon cœur bat vite quand je cours avec ma sœur.",
+            "Mon cœur bat vite quand je cours deux tours avec ma sœur.",
             "Le docteur écoute le cœur du nageur après la course.",
             "Ma sœur pose une fleur en papier au milieu du cœur.",
             "Le docteur explique la douleur près du cœur pendant la visite.",
@@ -61,31 +61,31 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Ma sœur ferme son œil gauche.",
-            "Mon œil pique depuis une heure.",
-            "Le docteur regarde mon œil droit.",
-            "Le joueur ferme un œil pour viser.",
-            "Sur la photo, la fleur cache l’œil.",
-            "La sueur coule dans mon œil.",
-            "Le vendeur se frotte un œil.",
-            "Mon œil pleure à cause du vent.",
-            "L’œil de ma sœur est vert.",
-            "Mon œil brûle chez le coiffeur."
+            "Ma sœur ferme un œil bleu.",
+            "Mon œil bleu pique depuis une heure.",
+            "Le docteur examine l’œil du chauffeur.",
+            "Le jeune joueur ferme un œil.",
+            "Le nageur ferme un œil douloureux.",
+            "Mon œil pleure près du feu.",
+            "Le vendeur frotte son œil douloureux.",
+            "Mon œil pleure depuis deux heures.",
+            "L’œil de ma sœur est bleu.",
+            "Le coiffeur plisse un œil douloureux."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Ma sœur a une petite douleur à l’œil gauche.",
+            "Ma sœur a mal à l’œil depuis deux heures.",
             "Le docteur examine mon œil avec une lampe à neuf heures.",
-            "Le joueur ferme un œil pour viser le cercle en couleur.",
+            "Le joueur ferme un œil pour viser le cercle bleu en hauteur.",
             "Le coiffeur retire un cheveu tombé sur l’œil de ma sœur.",
-            "Une fleur sur la photo cache l’œil droit du vendeur.",
-            "Pour viser, la joueuse ferme son œil et recule de neuf pas.",
-            "Le chauffeur s’arrête car son œil pleure à cause de la poussière.",
-            "Ma sœur voit mal de l’œil gauche depuis une heure.",
-            "Le serveur cache un œil pour faire rire sa sœur.",
+            "Une fleur bleue cache l’œil droit du vendeur sur la photo.",
+            "La jeune joueuse ferme un œil et vise le cercle bleu.",
+            "Le jeune chauffeur s’arrête car son œil pleure trop.",
+            "Ma sœur voit mal de l’œil gauche depuis deux heures.",
+            "Le jeune serveur cache un œil pour faire rire sa sœur.",
             "Mon œil pleure et la douleur augmente depuis une heure."
           ]
         },
@@ -94,15 +94,15 @@
           "number": "sing",
           "sentences": [
             "Le docteur examine mon œil à neuf heures pour comprendre la cause de la douleur.",
-            "Mon œil pleure quand le vent souffle fort, alors ma sœur me donne un mouchoir.",
-            "Le joueur consulte le docteur car il a mal à l’œil depuis une heure.",
-            "Le skieur protège son œil sensible avec un masque neuf pour descendre avec sa sœur.",
-            "Après une heure devant l’écran, ma sœur ferme un œil et se plaint de douleur.",
-            "Le joueur ferme un œil car la lampe du docteur lui fait peur.",
+            "Mon œil pleure, alors ma sœur veut me prêter ses lunettes bleues pour sortir.",
+            "Le jeune joueur consulte le docteur car il a mal à l’œil depuis une heure.",
+            "Le jeune skieur protège son œil avec un masque neuf pour descendre avec sa sœur.",
+            "Après deux heures devant l’écran, ma sœur ferme son œil bleu parce qu’il pique.",
+            "Le jeune joueur ferme un œil car la lampe du docteur lui fait peur.",
             "Ma sœur dessine une fleur autour de mon œil avant le défilé de neuf heures.",
             "À neuf heures, ma sœur voit une poussière dans mon œil et appelle le docteur.",
-            "Le joueur touche son œil après le match, car la douleur lui fait peur.",
-            "Le chauffeur se repose une heure car son œil pleure depuis le premier arrêt."
+            "Le jeune joueur touche son œil après le match, car la douleur lui fait peur.",
+            "Le chauffeur se repose deux heures car son œil pleure depuis le premier arrêt."
           ]
         }
       ]

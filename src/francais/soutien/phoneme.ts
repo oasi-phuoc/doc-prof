@@ -11,6 +11,8 @@ import { normalizeLetter } from '@/francais/lecture-banks'
 import { VOCAB_TOPIC_BANKS } from '@/francais/vocab-registry'
 import { tokenizeAlpha } from '@/jeux/alpha-phonics'
 import type { SoutienCompound, SoutienVowelBank } from './banks'
+import { consonantMatches } from './consonant-sounds'
+import { eSoundSegments } from './e-sound'
 import { GRAPHEME_WORD_POOLS } from './grapheme-word-pools'
 import { iSoundPositions, isTeachingISpelling } from './i-sound'
 import { LECTURE_WORD_ITEMS, type LectureWordItem } from './lecture-word-items'
@@ -54,14 +56,10 @@ export function lessonPhoneme(bank: SoutienVowelBank): string {
   return bank.sound
 }
 
-/**
- * Phonèmes acceptés pour le filtre (aliases pédagogiques).
- * La voyelle E est notée `/ə/` en thème mais la banque lecture utilise `/e/` / `/ɛ/`.
- */
+/** Phonèmes acceptés pour le filtre (rapprochements pédagogiques). */
 export function lessonPhonemesAccepted(bank: SoutienVowelBank): readonly string[] {
   const primary = lessonPhoneme(bank)
-  if (primary === '/ə/') return ['/ə/', '/e/', '/ɛ/']
-  if (primary === '/e/') return ['/e/', '/ɛ/', '/ə/']
+  if (bank.id === 'e') return ['/ə/', '/ø/', '/œ/']
   return [primary]
 }
 
@@ -91,15 +89,16 @@ function teachingPhonemes(label: string): readonly string[] | null {
 /** Le mot porte le phonème de la leçon (données lecture). */
 export function wordHasLessonSound(word: string, bank: SoutienVowelBank): boolean {
   if (bank.sound === '/i/') return iSoundPositions(displayVocabLabel(word)).size > 0
+  if (bank.id === 'e' || bank.id === 'ou') return wordHasLessonLetter(word, bank)
   const phonemes = teachingPhonemes(word)
   if (!phonemes) return false
   const accepted = lessonPhonemesAccepted(bank)
   return accepted.some((p) => phonemes.includes(p))
 }
 
-/** Le mot contient la graphie travaillée, prononcée /i/ pour les leçons I et Y. */
+/** Le mot contient la graphie travaillée, vérifiée en contexte pour E, I, Y et OU. */
 export function wordHasLessonLetter(word: string, bank: SoutienVowelBank): boolean {
-  if (bank.sound === '/i/') {
+  if (bank.id === 'e' || bank.id === 'ou' || bank.sound === '/i/') {
     return lessonPhonemeSegmentsFromGraphemes(displayVocabLabel(word), bank.graphemes).some(({ hit }) => hit)
   }
   for (const g of bank.graphemes) {
@@ -153,6 +152,7 @@ export function isLessonSimpleVowelSegment(
 /** Compte les occurrences du son / graphème de la leçon dans un texte. */
 export function countLessonPhonemeInText(text: string, bank: SoutienVowelBank): number {
   if (bank.sound === '/i/') return iSoundPositions(text).size
+  if (bank.id === 'e') return eSoundSegments(text).filter(({ hit }) => hit).length
   if (isSoutienVowelBank(bank)) {
     let n = 0
     for (const seg of tokenizeAlpha(text)) {
@@ -160,8 +160,8 @@ export function countLessonPhonemeInText(text: string, bank: SoutienVowelBank): 
     }
     return n
   }
-  if (bank.id === 'c-k' || bank.id === 'c-s') {
-    return lessonPhonemeSegmentsFromGraphemes(text, bank.graphemes).filter(({ hit }) => hit).length
+  if (bank.id === 'c-k' || bank.id === 'c-s' || bank.id === 'ou') {
+    return lessonPhonemeSegmentsFromGraphemes(text, bank.graphemes, bank.sound).filter(({ hit }) => hit).length
   }
   // Consonnes / complexes : compter les graphèmes (longs d’abord).
   const needles = [...bank.graphemes].sort((a, b) => b.length - a.length)
@@ -191,18 +191,19 @@ export function lessonPhonemeSegments(
   text: string,
   bank: SoutienVowelBank,
 ): ReadonlyArray<{ text: string; hit: boolean }> {
-  if (bank.sound === '/i/') return lessonPhonemeSegmentsFromGraphemes(text, bank.graphemes)
-  if (isSoutienVowelBank(bank)) {
-    return tokenizeAlpha(text).map((seg) => ({
-      text: seg.text,
-      hit: isLessonSimpleVowelSegment(seg.text, seg.tone, bank),
-    }))
-  }
-  return lessonPhonemeSegmentsFromGraphemes(text, bank.graphemes)
+  return lessonPhonemeSegmentsFromGraphemes(text, bank.graphemes, bank.sound)
 }
 
 const SOFT_C = /^c[’']?[eéèêëiîïyÿ]/u
 const SILENT_FINAL_C = new Set(['accroc', 'broc', 'caoutchouc', 'croc', 'estomac', 'porc', 'tabac'])
+const CONTEXTUAL_CONSONANTS = new Set(['g', 's', 'x', 'ch', 'ill', 'il'])
+const NASAL_TONES = new Set(['an', 'in', 'on', 'un'])
+
+/** « Route » et « roue » gardent /u/. Dans « alouette » et « oui », on entend /w/. */
+function isOuVowel(after: string): boolean {
+  const end = after.match(/^\p{L}*/u)?.[0] ?? ''
+  return !/^[aàâeéèêiïoôuœy]/u.test(end) || /^ill/u.test(end) || /^(?:e|es|ent)$/u.test(end)
+}
 
 function isHardC(lower: string, index: number, rest: string): boolean {
   if (SOFT_C.test(rest) || /^c[hk]/u.test(rest)) return false
@@ -221,7 +222,13 @@ function isHardC(lower: string, index: number, rest: string): boolean {
 export function lessonPhonemeSegmentsFromGraphemes(
   text: string,
   graphemes: readonly string[],
+  sound?: string,
 ): ReadonlyArray<{ text: string; hit: boolean }> {
+  text = text.normalize('NFC')
+  // Les anciennes fiches E contiennent aussi é, è, ê. Appliquer les mêmes règles à leur réouverture.
+  if (graphemes.includes('e') && graphemes.every((g) => /^(?:e|é|è|ê|ë|eu|œu|oeu)$/u.test(g))) {
+    return eSoundSegments(text)
+  }
   const multi = graphemes.filter((g) => g.length > 1)
   const single = graphemes.filter((g) => g.length === 1).map((g) => normalizeLetter(g))
   const onlySimpleVowels =
@@ -231,16 +238,15 @@ export function lessonPhonemeSegmentsFromGraphemes(
 
   if (onlySimpleVowels) {
     const targets = new Set(single)
-    const normalized = text.normalize('NFC')
-    const iPositions = targets.has('i') || targets.has('y') ? iSoundPositions(normalized) : null
+    const iPositions = targets.has('i') || targets.has('y') ? iSoundPositions(text) : null
     let offset = 0
-    return tokenizeAlpha(normalized).map((seg) => {
+    return tokenizeAlpha(text).map((seg) => {
       const start = offset
       offset += seg.text.length
       const letter = normalizeLetter(seg.text)
       const pronounced = iPositions && (letter === 'i' || letter === 'y')
-        ? iPositions.has(start) && isTeachingISpelling(normalized, start)
-        : seg.tone === 'vowel'
+        ? iPositions.has(start) && isTeachingISpelling(text, start)
+        : seg.tone === 'vowel' && (letter !== 'u' || isOuVowel(text.slice(offset).toLowerCase()))
       return { text: seg.text, hit: seg.text.length === 1 && targets.has(letter) && pronounced }
     })
   }
@@ -252,6 +258,14 @@ export function lessonPhonemeSegmentsFromGraphemes(
   if (needles.length === 0) return [{ text, hit: false }]
   const out: Array<{ text: string; hit: boolean }> = []
   const lower = text.toLowerCase()
+  const nasalSpans = new Map<number, number>()
+  if (needles.some((g) => /[nm]$/u.test(g))) {
+    let start = 0
+    for (const segment of tokenizeAlpha(text)) {
+      if (NASAL_TONES.has(segment.tone)) nasalSpans.set(start, segment.text.length)
+      start += segment.text.length
+    }
+  }
   let i = 0
   while (i < text.length) {
     const restLower = lower.slice(i)
@@ -261,7 +275,19 @@ export function lessonPhonemeSegmentsFromGraphemes(
       // « c’est » garde le même son. « carte » et « chaise » travaillent d’autres sons.
       if (g === 'c' && softC && !SOFT_C.test(restLower)) continue
       if (hardC && !isHardC(lower, i, restLower)) continue
-      matched = text.slice(i, i + g.length)
+      if (/^[aeiou][a-z]*[mn]$/u.test(g) && nasalSpans.get(i) !== g.length) continue
+      if (/^[mn]$/u.test(g) && (nasalSpans.get(i - 1) === 2 || nasalSpans.get(i - 2) === 3)) continue
+      if (g === 'n' && lower[i - 1] === 'g') continue
+      if ((g === 'p' && restLower.startsWith('ph')) || (g === 'h' && /[cprst]/u.test(lower[i - 1] ?? ''))) continue
+      if (/^(?:ou|où|oû)$/u.test(g) && !isOuVowel(restLower.slice(g.length))) continue
+      if (CONTEXTUAL_CONSONANTS.has(g)) {
+        const before = lower.slice(0, i).match(/\p{L}+$/u)?.[0] ?? ''
+        const after = restLower.match(/^\p{L}+/u)?.[0] ?? ''
+        if (!consonantMatches(g, before + after, before.length, sound)) continue
+      }
+      const gWithVowel = (g === 'g' && sound === '/g/' && /^gu[eéèêëiîïyÿ]/u.test(restLower)) ||
+        (g === 'g' && sound === '/ʒ/' && /^ge[aàâoô]/u.test(restLower))
+      matched = text.slice(i, i + g.length + (gWithVowel ? 1 : 0))
       break
     }
     if (matched) {
@@ -275,13 +301,41 @@ export function lessonPhonemeSegmentsFromGraphemes(
   return out
 }
 
+/** Analyse d’abord le mot entier, puis répartit les graphèmes sur les parties affichées. */
+export function lessonSegmentsByPart(parts: readonly string[], graphemes: readonly string[], sound?: string) {
+  const normalized = parts.map((part) => part.normalize('NFC'))
+  const segments = lessonPhonemeSegmentsFromGraphemes(normalized.join(''), graphemes, sound)
+  let partStart = 0
+  return normalized.map((part) => {
+    const partEnd = partStart + part.length
+    let start = 0
+    const result: Array<{ text: string; hit: boolean }> = []
+    for (const segment of segments) {
+      const end = start + segment.text.length
+      if (end > partStart && start < partEnd) {
+        result.push({ text: segment.text.slice(Math.max(0, partStart - start), partEnd - start), hit: segment.hit })
+      }
+      start = end
+    }
+    partStart = partEnd
+    return result
+  })
+}
+
+export function lessonSyllableHits(parts: readonly string[], bank: SoutienVowelBank): number[] {
+  return lessonSegmentsByPart(parts, bank.graphemes, bank.sound).flatMap((part, index) =>
+    part.some(({ hit }) => hit) ? [index] : [])
+}
+
 /**
  * Pool lecture + Voc ayant le phonème exact de la leçon.
  * Voc n’est ajouté que s’il figure dans la banque lecture (phonèmes connus).
  */
 function labelsWithPhoneme(bank: SoutienVowelBank): string[] {
   const accepted = new Set(lessonPhonemesAccepted(bank))
-  const hasSound = (item: LectureWordItem) => bank.sound === '/i/'
+  const hasSound = (item: LectureWordItem) => bank.id === 'ou'
+    ? wordHasLessonSound(item.label, bank)
+    : bank.sound === '/i/'
     ? wordHasLessonSound(item.label, bank) && (bank.id !== 'y' || wordHasLessonLetter(item.label, bank))
     : item.phonemes.some((p) => accepted.has(p))
   const seen = new Set<string>()
@@ -328,6 +382,7 @@ function complexPoolKeyForBank(bank: SoutienVowelBank): string | undefined {
  * Ex. /o/ → tomate, robot (lettre o) ; pas bateau / chaud (au, eau).
  */
 export function lessonWordsByLetter(bank: SoutienVowelBank): string[] {
+  if (bank.id === 'e') return bank.words.filter((word) => wordHasLessonLetter(word, bank))
   const fromSound = labelsWithPhoneme(bank).filter((w) => wordHasLessonLetter(w, bank))
   const letterPools = GRAPHEME_WORD_POOLS.letters as Record<string, readonly string[]>
   const letterPool = letterPools[bank.letterLower] ?? []
@@ -353,6 +408,7 @@ export function lessonWordsByLetter(bank: SoutienVowelBank): string[] {
  * Enrichit aussi avec les pools complexes.
  */
 export function lessonWordsBySound(bank: SoutienVowelBank): string[] {
+  if (bank.id === 'e') return lessonWordsByLetter(bank)
   const base = labelsWithPhoneme(bank)
   const complexKey = complexPoolKeyForBank(bank)
   if (!complexKey) return preferBankOrder(bank, base)
@@ -364,6 +420,7 @@ export function lessonWordsBySound(bank: SoutienVowelBank): string[] {
   for (const w of pool) {
     const key = w.toLowerCase()
     if (seen.has(key)) continue
+    if (bank.id === 'ou' && !wordHasLessonSound(w, bank)) continue
     const item = LECTURE_BY_LABEL.get(key)
     if (item && !item.phonemes.some((p) => accepted.has(p))) continue
     seen.add(key)
@@ -384,7 +441,7 @@ export function lessonWordsForText(bank: SoutienVowelBank): string[] {
   const push = (w: string) => {
     const key = w.trim().toLowerCase()
     if (!key || seen.has(key)) return
-    if (bank.sound === '/i/' && !wordHasLessonLetter(w, bank)) return
+    if ((bank.id === 'e' || bank.id === 'ou' || bank.sound === '/i/') && !wordHasLessonLetter(w, bank)) return
     seen.add(key)
     out.push(w.trim())
   }

@@ -65,7 +65,7 @@ node --test tests/soutien/shared-words.test.mjs
 node tests/soutien/series-browser.mjs
 ```
 
-Le script vérifie la présence du mot cible, les doublons, la longueur et le compteur de la leçon. Le compteur et le surlignage distinguent le C prononcé /k/ du C prononcé /s/. Ils tiennent aussi compte du C muet dans des mots comme « blanc ». La banque `eu` est accessible dans la banque commune. Son phonème se vérifie à la lecture, car le catalogue actuel ne propose pas de leçon dédiée. [Critères des phrases](../../.claude/skills/soutien-phrases/SKILL.md)
+Le script vérifie la présence du mot cible, les doublons, la longueur et le compteur de la leçon. Le compteur et le surlignage distinguent le C prononcé /k/ du C prononcé /s/. Ils tiennent aussi compte du C muet dans des mots comme « blanc ». Le script vérifie aussi les graphies « eu » et « œu » dans les 60 phrases de la banque `eu`. Le catalogue propose ces graphies dans la leçon E. [Critères des phrases](../../.claude/skills/soutien-phrases/SKILL.md)
 
 ## Corrections transversales
 
@@ -100,6 +100,6 @@ Dans la banque Z, les phrases autour de mots comme « nez » et « maison » s�
 
 ## Mots et mise en évidence des sons
 
-- [ ] Revoir la sélection des mots pour le son E. Retenir « e », « eu » et « œu » lorsqu’ils notent le son travaillé et se prononcent à l’intérieur du mot. Écarter « é » et le e final muet des correspondances de ce son.
-- [ ] Revoir les mots et les phrases de Soutien français et d’Alphabétisation. Vérifier que seuls les graphèmes qui transcrivent le son travaillé apparaissent en gras et en couleur.
-- [ ] Contrôler les textes et les fiches générés dans les deux domaines, dans l’aperçu et à l’impression. Vérifier les graphies ambiguës dans les mots isolés et en contexte, comme « ou » dans « alouette ».
+- [x] Le vocabulaire de la leçon E utilise des noms courants. Le filtre retient « e » comme dans « cheval », « eu » comme dans « bleu » ou « beurre » et « œu » comme dans « cœur ». Les voyelles accentuées et le e final muet de « table » sont écartés. Dans « bleu » ou « vœu », le groupe final est audible. Les 304 phrases de la banque E et les 60 de la banque EU ont été contrôlées. 119 phrases de la banque E et 25 de la banque EU ont été adaptées.
+- [x] Le surlignage partagé analyse le mot entier, y compris dans les mots à compléter et les syllabes à relier. Les règles distinguent aussi les lectures de G, S et X et les groupes qui forment un autre son. Dans « alouette », le « ou » se prononce /w/. Dans « roue » et « citrouille », il se prononce /u/.
+- [x] L’aperçu et l’impression PDF affichent les mêmes graphies en gras et en violet sur les fiches vérifiées. Le contrôle couvre des phrases de Soutien français pour E et OU et des cartes de vocabulaire d’Alphabétisation pour E.

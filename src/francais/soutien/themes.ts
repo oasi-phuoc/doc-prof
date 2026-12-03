@@ -2,6 +2,7 @@
  * Thèmes Soutien FR (CFR) : Voyelles, Consonnes I–III, Sons complexes.
  * Hiérarchie UI : Thème → Lettre → Son (si multi) → Type d’exercice.
  */
+import { E_SOUND_GRAPHEMES } from './e-sound'
 
 export type SoutienSoundOption = {
   /** Identifiant court du son (ex. `k`, `s`). */
@@ -150,7 +151,7 @@ export const SOUTIEN_THEMES: readonly SoutienThemeDef[] = [
       vowel('o', 'O', '/o/', ['o', 'ô']),
       vowel('i', 'I', '/i/', ['i', 'î']),
       vowel('u', 'U', '/y/', ['u', 'û']),
-      vowel('e', 'E', '/ə/', ['e', 'é', 'è', 'ê']),
+      vowel('e', 'E', '/ə/', E_SOUND_GRAPHEMES),
       vowel('y', 'Y', '/i/', ['y']),
     ],
   },

@@ -30,12 +30,12 @@ function joinParts(parts) {
     .join('')
 }
 
-function checkGrouped(data, id, bank, countSound, pluralize) {
+function checkGrouped(data, id, countSound, pluralize) {
   const errors = []
   const totals = { a1: 0, a2: 0, b1: 0 }
   const seen = new Set()
   if (data.son !== id) errors.push(`son attendu : « ${id} »`)
-  if (!bank && id !== 'eu') errors.push(`banque inconnue « ${id} »`)
+  if (!countSound) errors.push(`banque inconnue « ${id} »`)
   if (data.phrases.length === 0) errors.push('banque vide')
 
   for (const [wordIndex, entry] of data.phrases.entries()) {
@@ -74,7 +74,7 @@ function checkGrouped(data, id, bank, countSound, pluralize) {
         if (!wordCounts(text).some((count) => count >= min && count <= max)) {
           errors.push(`${location} : longueur hors ${min}–${max} mots « ${text} »`)
         }
-        const hits = bank ? countSound(text, bank) : null
+        const hits = countSound?.(text)
         if (hits != null && hits < minSound) errors.push(`${location} : son ×${hits} < ${minSound} « ${text} »`)
       }
     }
@@ -91,6 +91,7 @@ let totalErrors = 0
 try {
   const { soutienBankById } = await server.ssrLoadModule('/src/francais/soutien/banks.ts')
   const { countLessonPhonemeInText } = await server.ssrLoadModule('/src/francais/soutien/phoneme.ts')
+  const { eSoundSegments } = await server.ssrLoadModule('/src/francais/soutien/e-sound.ts')
   const { pluralizeFrNoun } = await server.ssrLoadModule('/src/francais/soutien/det-plurals.ts')
 
   const files = existsSync(DIR)
@@ -114,10 +115,12 @@ try {
       continue
     }
     if (Array.isArray(data.phrases)) {
-      const result = checkGrouped(data, id, bank, countLessonPhonemeInText, pluralizeFrNoun)
+      const countSound = bank ? (text) => countLessonPhonemeInText(text, bank)
+        : id === 'eu' ? (text) => eSoundSegments(text, true).filter(({ hit }) => hit).length
+          : undefined
+      const result = checkGrouped(data, id, countSound, pluralizeFrNoun)
       const levels = Object.entries(result.totals).map(([level, n]) => `${level}=${n}`).join(' ')
-      const note = id === 'eu' && !bank ? ' · phonème à vérifier à la lecture' : ''
-      console.log(`${result.errors.length ? '✗' : '✓'} ${id}: ${levels}${note}`)
+      console.log(`${result.errors.length ? '✗' : '✓'} ${id}: ${levels}`)
       if (!summaryOnly) for (const error of result.errors) console.log('   -', error)
       totalErrors += result.errors.length
       continue

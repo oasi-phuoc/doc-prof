@@ -73,7 +73,7 @@ export function PhraseOrderBlock({ item, mode, colorTokens=true }: { item: MathI
   const tokens = item.tokens ?? []
   const graphemes = item.themeGraphemes ?? []
   const labelOf = (text: string) =>
-    graphemes.length ? highlightThemeLetters(text, graphemes) : text
+    graphemes.length ? highlightThemeLetters(text, graphemes, item.themeSound) : text
   /** Corrigé = phrase écrite sur la ligne, pas les pastilles colorées. */
   const answerText =
     item.responseAnswer ??

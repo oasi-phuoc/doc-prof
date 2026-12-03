@@ -7,6 +7,7 @@
 import { displayVocabLabel, isCompoundVocabLabel } from '@/francais/display-vocab-label'
 import { tokenizeAlpha } from '@/jeux/alpha-phonics'
 import type { SoutienComplete, SoutienVowelBank } from './banks'
+import { E_NOUN_ARTICLES, eSoundSegments } from './e-sound'
 
 const VOWEL_RE = /[aeiouyàâäéèêëïîôöùûüœæ]/i
 
@@ -114,12 +115,22 @@ export function findCvVcBlank(
   rawWord: string,
   graphemes: readonly string[],
   allowComplex: boolean,
+  sound?: string,
 ): { before: string; blank: string; after: string } | null {
-  const word = displayVocabLabel(rawWord).replace(/\s+/g, '')
+  const word = displayVocabLabel(rawWord).normalize('NFC').replace(/\s+/g, '')
   if (word.length < 2) return null
 
   type Cand = { index: number; blank: string; score: number }
   const cands: Cand[] = []
+  const pronouncedE: Array<{ start: number; end: number }> = []
+  if (sound === '/ə/') {
+    let start = 0
+    for (const segment of eSoundSegments(word)) {
+      const end = start + segment.text.length
+      if (segment.hit) pronouncedE.push({ start, end })
+      start = end
+    }
+  }
 
   for (let i = 0; i < word.length - 1; i++) {
     const a = word[i]!
@@ -129,12 +140,16 @@ export function findCvVcBlank(
     const bV = isVowel(b)
     const isCV = !aV && bV
     const isVC = aV && !bV
-    if (!isCV && !isVC) continue
     const blank = word.slice(i, i + 2)
+    const isEGraph = sound === '/ə/' && /^(?:eu|œu)$/iu.test(blank)
+    if (!isCV && !isVC && !isEGraph) continue
     if (!allowComplex && COMPLEX_BLANKS.has(blank.toLowerCase())) continue
     // Hors sons complexes : o+u, a+n, c+h… ne doivent pas couper le blanc.
     if (!allowComplex && blankSpansComplexGrapheme(word, i, 2)) continue
-    if (!blankContainsLesson(blank, graphemes, allowComplex)) continue
+    const hasSound = sound === '/ə/'
+      ? pronouncedE.some(({ start, end }) => start >= i && end <= i + 2)
+      : blankContainsLesson(blank, graphemes, allowComplex)
+    if (!hasSound) continue
     // Préférer début de mot, puis CV.
     let score = 0
     if (i === 0) score += 4
@@ -182,11 +197,11 @@ export function completesFromType1Words(
     const word = displayVocabLabel(raw)
     const key = word.toLowerCase()
     if (!key || seen.has(key)) continue
-    const found = findCvVcBlank(word, bank.graphemes, allowComplex)
+    const found = findCvVcBlank(word, bank.graphemes, allowComplex, bank.sound)
     if (!found || found.blank.length !== 2) continue
     seen.add(key)
     out.push({
-      article: articleFor(word),
+      article: (bank.id === 'e' ? E_NOUN_ARTICLES[key] : undefined) ?? articleFor(word),
       word,
       before: found.before,
       blank: found.blank,

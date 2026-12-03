@@ -4,7 +4,7 @@ import { AudioQr } from './AudioQr'
 import type { MathItem, PreviewMode } from '@/math/types'
 import { displayVocabLabel } from '@/francais/display-vocab-label'
 import { syllableMatchOrder } from '@/francais/soutien/syllable-match'
-import { highlightThemeLetters } from './highlights'
+import { highlightReadingSyllable, highlightThemeLetters, highlightThemeParts } from './highlights'
 import { LogistiqueIllustratedPrompt } from './problems'
 
 export function VocabTable({ item }: { item: MathItem }) {
@@ -40,7 +40,7 @@ export function VocabTable({ item }: { item: MathItem }) {
               ? (() => {
                   const label = displayVocabLabel(entry.label)
                   return highlight
-                    ? highlightThemeLetters(label, themeLetters)
+                    ? highlightThemeLetters(label, themeLetters, item.themeSound)
                     : label
                 })()
               : ''}
@@ -93,7 +93,7 @@ export function VocabMatch({ item, mode }: { item: MathItem; mode: PreviewMode }
   }
 
   if (syllableMode) {
-    const matchOrder = mode === 'answers' ? syllableMatchOrder(item) : []
+    const matchOrder = syllableMatchOrder(item)
     const colCount = Math.max(1, Math.min(2, item.letterGridCols ?? 1))
     const mid = colCount === 2 ? Math.ceil(left.length / 2) : left.length
     const columns =
@@ -116,11 +116,19 @@ export function VocabMatch({ item, mode }: { item: MathItem; mode: PreviewMode }
             const rightPart = colRight[index] ?? ''
             const globalIndex = offset + index
             const matchNum = (matchOrder[globalIndex] ?? -1) + 1
+            const leftPair = pairs[globalIndex]
+            const rightPair = pairs[matchNum - 1]
+            const leftLabel = leftPair
+              ? highlightThemeParts([leftPart, leftPair.right], graphemes, item.themeSound)[0]
+              : highlightThemeLetters(leftPart, graphemes, item.themeSound)
+            const rightLabel = rightPair
+              ? highlightThemeParts([rightPair.left, rightPart], graphemes, item.themeSound)[1]
+              : highlightThemeLetters(rightPart, graphemes, item.themeSound)
             return (
               <tr key={`sm-${key}-${index}`}>
                 <td className="syllable-match-num">{globalIndex + 1}.</td>
                 <td className="syllable-match-left">
-                  {highlightThemeLetters(leftPart, graphemes)}
+                  {leftLabel}
                 </td>
                 <td className="syllable-match-dot-cell syllable-match-dot-cell--left" aria-hidden>
                   <span className="syllable-match-dot">●</span>
@@ -130,7 +138,7 @@ export function VocabMatch({ item, mode }: { item: MathItem; mode: PreviewMode }
                   <span className="syllable-match-dot">●</span>
                 </td>
                 <td className="syllable-match-right">
-                  {highlightThemeLetters(rightPart, graphemes)}
+                  {rightLabel}
                   {mode === 'answers' && matchNum > 0 ? (
                     <span className="syllable-match-key"> ← {matchNum}</span>
                   ) : null}
@@ -242,7 +250,7 @@ export function WordSearchBlock({ item, mode }: { item: MathItem; mode: PreviewM
                   <td key={`wsl-${ri}-${ci}`} className="word-search-list-cell">
                     {w ? (
                       <span className="word-search-list-word">
-                        {graphemes.length ? highlightThemeLetters(w, graphemes) : w}
+                        {graphemes.length ? highlightThemeLetters(w, graphemes, item.themeSound) : w}
                       </span>
                     ) : null}
                   </td>
@@ -305,7 +313,7 @@ export function AudioMatchBlock({ item, mode }: { item: MathItem; mode: PreviewM
                 </td>
                 <td className="audio-match-word">
                   <span className="audio-match-word-text">
-                    {highlightThemeLetters(row.showWord, graphemes)}
+                    {highlightThemeLetters(row.showWord, graphemes, item.themeSound)}
                   </span>
                   {show && matchNum > 0 ? (
                     <span className="audio-match-key"> ← {matchNum}</span>
@@ -416,7 +424,7 @@ export function SyllableTableBlock({ item }: { item: MathItem }) {
               {row.map((syllable, cIdx) => (
                 <td key={`${variant}-${rIdx}-${cIdx}-${syllable}`}>
                   <span className={`syllable-table-cell${cellFrames ? ' is-framed' : ''}`}>
-                    {highlightThemeLetters(syllable, graphemes)}
+                    {highlightReadingSyllable(syllable, graphemes, item.themeSound)}
                   </span>
                 </td>
               ))}

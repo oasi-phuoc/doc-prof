@@ -834,7 +834,7 @@ html,body,#root{
 }
 .syllable-vowel{
   color:var(--purple);
-  font-weight:inherit;
+  font-weight:700;
 }
 .syllable-cons{
   color:inherit;
@@ -1939,7 +1939,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   .syllable-table,.syllable-table td{border:none!important}
   .syllable-vowel{color:var(--purple)!important}
   .mark-letter-block.is-answers .mark-letter-cell .syllable-vowel{
-    color:inherit!important;text-decoration:underline!important;font-weight:700!important
+    text-decoration:underline!important;font-weight:700!important
   }
   .syllable-cons{color:#000!important}
   .syllable-match-table,.syllable-match-table td{border:none!important}
@@ -6452,7 +6452,7 @@ textarea.pill-input,
   text-decoration:underline;
   text-underline-offset:0.15em;
   font-weight:700;
-  color:inherit
+  color:var(--purple)
 }
 .syllable-pronounce-block{display:flex;flex-direction:column;gap:5px;width:100%}
 .syllable-pronounce-block.is-2col{display:grid}

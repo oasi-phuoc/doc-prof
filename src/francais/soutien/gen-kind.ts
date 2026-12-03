@@ -17,6 +17,7 @@ import {
   compoundsForType1Words,
   countLessonPhonemeInText,
   lessonSoundGraphemes,
+  lessonSyllableHits,
   lessonWordsBySound,
   lessonWordsForText,
   wordHasLessonLetter,
@@ -82,7 +83,7 @@ function curatedPhrases(
   const minHits = 3
   /** Uniquement le fichier `phrases/<son>.json` de la fiche. */
   const candidates = soutienPhrasesForSonOrAll(bank.id, level)
-  const pool = bank.sound === '/i/'
+  const pool = bank.id === 'e' || bank.sound === '/i/'
     ? candidates.filter(({ word }) => wordHasLessonLetter(word, bank))
     : candidates
   const rich = pool.filter((r) => countSoundInPhrase(r.sentence, bank) >= minHits)
@@ -104,6 +105,7 @@ export function genKind(
   options?: SoutienGenerateOptions,
 ): SoutienBatch {
   const n = Math.max(1, count)
+  const soundLabel = bank.id === 'e' ? 'E (« e », « eu », « œu »)' : bank.sound
 
   switch (kind) {
     case 'mots': {
@@ -158,12 +160,12 @@ export function genKind(
               : 4
       const rows = Math.max(1, Math.ceil(total / cols))
       return {
-        instruction: `On entend le son ${bank.sound} dans ces mots.`,
+        instruction: `On entend le son ${soundLabel} dans ces mots.`,
         preferredColumns: 1,
         items: [
           {
             layout: 'vocab-table',
-            prompt: `On entend le son ${bank.sound} dans ces mots.`,
+            prompt: `On entend le son ${soundLabel} dans ces mots.`,
             vocabEntries: entries,
             vocabRows: rows,
             vocabCols: cols,
@@ -340,7 +342,7 @@ export function genKind(
       const shown = optionsList.map(displayVocabLabel)
       const shownChecked = checked.map(displayVocabLabel)
       return {
-        instruction: `Écoutez les mots et cochez quand vous entendez le son ${bank.sound}.`,
+        instruction: `Écoutez les mots et cochez quand vous entendez le son ${soundLabel}.`,
         preferredColumns: 1,
         items: [
           {
@@ -399,7 +401,7 @@ export function genKind(
       const shown = pool.map(displayVocabLabel)
       const shownChecked = checked.map(displayVocabLabel)
       return {
-        instruction: `Écoutez les mots et cochez quand vous entendez le son ${bank.sound}.`,
+        instruction: `Écoutez les mots et cochez quand vous entendez le son ${soundLabel}.`,
         preferredColumns: 1,
         items: [
           {
@@ -450,7 +452,7 @@ export function genKind(
       }
       chosen = chosen.slice(0, need)
       return {
-        instruction: `À quelle syllabe entendez-vous le son ${bank.sound} ?`,
+        instruction: `À quelle syllabe entendez-vous le son ${soundLabel} ?`,
         preferredColumns: 1,
         items: [
           {
@@ -459,9 +461,7 @@ export function genKind(
               const raw = item.word.trim()
               const word = displayVocabLabel(raw)
               const parts = syllabifyFr(word)
-              const hitIndices = parts
-                .map((p, i) => (wordHasLessonLetter(p, bank) ? i : -1))
-                .filter((i) => i >= 0)
+              const hitIndices = lessonSyllableHits(parts, bank)
               const imageSrc =
                 resolveGameImageSrc(raw) ||
                 soutienImageFor(raw) ||
@@ -480,7 +480,7 @@ export function genKind(
               .map((item) => {
                 const word = displayVocabLabel(item.word)
                 const parts = syllabifyFr(word)
-                const hits = parts.filter((p) => wordHasLessonLetter(p, bank))
+                const hits = lessonSyllableHits(parts, bank).map((i) => parts[i]!)
                 return hits.length ? `${word} → ${hits.join(' · ')}` : word
               })
               .join(' · '),
@@ -551,7 +551,9 @@ export function genKind(
         })
         .filter((row): row is NonNullable<typeof row> => Boolean(row))
       return {
-        instruction: `Écrivez le mot à l’aide des lettres. Le mot contient « ${bank.letterUpper} ». On entend ${bank.sound}.`,
+        instruction: bank.id === 'e'
+          ? `Écrivez le mot à l’aide des lettres. On entend le son ${soundLabel} dans ce mot.`
+          : `Écrivez le mot à l’aide des lettres. Le mot contient « ${bank.letterUpper} ». On entend ${bank.sound}.`,
         preferredColumns: 1,
         items: [
           {
@@ -664,7 +666,7 @@ export function genKind(
         count: countSoundInPhrase(phrase, bank),
       }))
       return {
-        instruction: `Combien de fois entendez-vous le son ${bank.sound} ?`,
+        instruction: `Combien de fois entendez-vous le son ${soundLabel} ?`,
         preferredColumns: 1,
         items: [
           {

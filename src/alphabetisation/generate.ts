@@ -418,7 +418,7 @@ export function tryGenerateAlphabetisationBatch(
       // Consigne une seule fois (sous le titre d’exercice) — pas de prompt dupliqué.
       return {
         ...batch,
-        items: batch.items.map((item) => ({ ...item, prompt: undefined })),
+        items: batch.items.map((item) => ({ ...item, prompt: undefined, themeSound: bank.sound })),
       }
     }
   }

@@ -23,6 +23,7 @@ import { soutienAudioFor } from '@/francais/soutien/audio'
 import { audioOrderChoices, audioOrderLetterKey, shortAudioSyllable } from '@/francais/soutien/audio-order'
 import { syllabifyFr } from '@/francais/soutien/syllabify-fr'
 import {
+  lessonSyllableHits,
   wordHasLessonLetter,
   wordHasLessonSound,
 } from '@/francais/soutien/phoneme'
@@ -43,7 +44,10 @@ function soulignerWords(
     const d = displayVocabLabel(w)
     return upper ? d.toLocaleUpperCase('fr-FR') : d.toLocaleLowerCase('fr-FR')
   })
-  const instruction = `Soulignez la lettre ${letter} dans les mots.`
+  const instruction = bank.id === 'e'
+    ? upper ? 'Soulignez E, EU ou ŒU quand vous entendez le son E.'
+      : 'Soulignez e, eu ou œu quand vous entendez le son E.'
+    : `Soulignez la lettre ${letter} dans les mots.`
   return {
     instruction,
     preferredColumns: 1,
@@ -327,7 +331,7 @@ export function generateAlphaLetterKind(
       const need = Math.max(1, Math.min(18, n))
       const chosen = syllablePool(bank, rng, need, true)
       return {
-        instruction: `À quelle syllabe entendez-vous le son ${bank.sound} ?`,
+        instruction: `À quelle syllabe entendez-vous le son ${bank.id === 'e' ? 'E (« e », « eu », « œu »)' : bank.sound} ?`,
         preferredColumns: 1,
         items: [
           {
@@ -336,9 +340,7 @@ export function generateAlphaLetterKind(
               const raw = item.word
               const word = displayVocabLabel(raw)
               const parts = syllabifyFr(word)
-              const hitIndices = parts
-                .map((p, i) => (wordHasLessonLetter(p, bank) ? i : -1))
-                .filter((i) => i >= 0)
+              const hitIndices = lessonSyllableHits(parts, bank)
               return {
                 word,
                 parts,
@@ -352,7 +354,7 @@ export function generateAlphaLetterKind(
               .map((item) => {
                 const word = displayVocabLabel(item.word)
                 const parts = syllabifyFr(word)
-                const hits = parts.filter((p) => wordHasLessonLetter(p, bank))
+                const hits = lessonSyllableHits(parts, bank).map((i) => parts[i]!)
                 return hits.length ? `${word} → ${hits.join(' · ')}` : word
               })
               .join(' · '),

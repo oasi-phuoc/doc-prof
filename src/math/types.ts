@@ -777,8 +777,9 @@ export type MathItem = {
   vocabCols?: number
   /** Association Voc : mode image ou texte. */
   vocabMatchMode?: 'image' | 'text' | 'syllables'
-  /** Graphèmes à colorer (Soutien FR — voyelle du thème). */
+  /** Graphèmes et prononciation à colorer dans Soutien FR et Alphabétisation. */
   themeGraphemes?: string[]
+  themeSound?: string
   /** Paires correctes pour le corrigé (association). */
   vocabPairs?: Array<{ left: string; right: string }>
   /** Longueur du trait de réponse Voc (en caractères approximatifs). */

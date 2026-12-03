@@ -1,26 +1,26 @@
 import type { ReactNode } from 'react'
-import { lessonPhonemeSegmentsFromGraphemes } from '@/francais/soutien/phoneme'
+import { lessonPhonemeSegmentsFromGraphemes, lessonSegmentsByPart } from '@/francais/soutien/phoneme'
 
-/** Type 14 : colorie seulement la voyelle simple (Alpha), pas an / au / eau… */
-export function highlightLessonPhonemes(text: string, graphemes: readonly string[]): ReactNode[] {
-  if (!graphemes.length) return [text]
-  return lessonPhonemeSegmentsFromGraphemes(text, graphemes).map((seg, index) => (
-    <span key={`lp-${index}`} className={seg.hit ? 'syllable-vowel' : 'syllable-cons'}>
-      {seg.text}
-    </span>
+function renderSegments(segments: ReadonlyArray<{ text: string; hit: boolean }>): ReactNode[] {
+  return segments.map(({ text, hit }, index) => (
+    <span key={index} className={hit ? 'syllable-vowel' : 'syllable-cons'}>{text}</span>
   ))
 }
 
-/**
- * Met en évidence les graphèmes cibles.
- * Une voyelle simple (a, o…) n’est pas marquée si elle entre dans un son
- * complexe (eau, au, an…) : dans « bateau », seul le premier a est en couleur.
- */
-export function highlightThemeLetters(text: string, graphemes: readonly string[]): ReactNode[] {
-  if (!graphemes.some(Boolean)) return [text]
-  return lessonPhonemeSegmentsFromGraphemes(text, graphemes).map((seg, index) => (
-    <span key={`th-${index}`} className={seg.hit ? 'syllable-vowel' : 'syllable-cons'}>
-      {seg.text}
-    </span>
-  ))
+export function highlightThemeLetters(text: string, graphemes: readonly string[], sound?: string): ReactNode {
+  if (!graphemes.length) return text
+  return renderSegments(lessonPhonemeSegmentsFromGraphemes(text, graphemes, sound))
+}
+
+export function highlightThemeParts(parts: readonly string[], graphemes: readonly string[], sound?: string): ReactNode[] {
+  if (!graphemes.length) return [...parts]
+  return lessonSegmentsByPart(parts, graphemes, sound).map(renderSegments)
+}
+
+/** Dans les syllabes de lecture, le e de « fe » ou « re » doit se lire. */
+export function highlightReadingSyllable(text: string, graphemes: readonly string[], sound?: string): ReactNode {
+  if (sound === '/ə/' || graphemes.includes('e')) {
+    return renderSegments(text.split(/(e)/iu).filter(Boolean).map((part) => ({ text: part, hit: /^e$/iu.test(part) })))
+  }
+  return highlightThemeLetters(text, graphemes, sound)
 }

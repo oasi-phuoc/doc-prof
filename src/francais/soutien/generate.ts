@@ -27,6 +27,6 @@ export function tryGenerateSoutienBatch(
   // Consigne une seule fois (en-tête d’exercice) — pas de prompt sous chaque item.
   return {
     ...batch,
-    items: batch.items.map((item) => ({ ...item, prompt: undefined })),
+    items: batch.items.map((item) => ({ ...item, prompt: undefined, themeSound: bank.sound })),
   }
 }

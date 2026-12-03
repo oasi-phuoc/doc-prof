@@ -2,44 +2,160 @@
   "son": "e",
   "phrases": [
     {
-      "word": "abeille",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Une abeille se pose près de moi."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "bébé",
+      "word": "fleur",
       "variants": [
         {
           "level": "a1",
           "number": "plur",
           "sentences": [
-            "Les bébés lèvent la tête."
-          ]
-        },
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Le bébé regarde son père.",
-            "Le bébé serre le doigt de Léa."
+            "Une abeille se pose près des fleurs."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Léa berce le bébé jusqu’à ce que ses yeux se ferment.",
-            "Éva change le bébé puis le couche dans son petit lit.",
-            "Le bébé tend les bras dès que son père s’approche."
+            "René montre à un élève comment écrire le mot « fleur » au tableau."
           ]
         },
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Éva déplace les fleurs du jardin pour libérer le petit chemin."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "deux",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Les deux bébés se réveillent.",
+            "Le bébé serre deux doigts.",
+            "Prenez vos deux cahiers bleus.",
+            "Deux écoles se trouvent près du marché.",
+            "Éva prête deux feutres à l’élève.",
+            "Le guide montre deux épées.",
+            "Le serpent se cache sous deux pierres.",
+            "Léa verse le thé dans deux tasses.",
+            "Éva veut deux sucres dans son thé.",
+            "Éva sème deux graines de melon.",
+            "La terre sèche depuis deux jours.",
+            "Éva traverse la rivière avec deux pêcheurs.",
+            "Léa sème deux graines de melon.",
+            "Ce magasin ferme à deux heures."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Les élèves rangent leurs deux cahiers bleus dans le cartable avant de quitter l’école.",
+            "Le guide tient deux épées et montre à sa sœur comment les soldats les levaient.",
+            "René vérifie que la barrière du pré ferme bien avant de ramener les deux chèvres.",
+            "Je mets le dessert au frais et je le sers à mes deux amis."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Léa coupe le dessert en deux avant de servir les invités.",
+            "Éva regarde les deux épées dans la vitrine près de l’entrée.",
+            "Cet été, Éva veut faire deux sorties au lac avec sa sœur.",
+            "Deux étoiles brillent au-dessus du pré près du petit chemin.",
+            "Je fais le résumé de la leçon avec deux camarades.",
+            "Éva prend deux feutres pour colorer les lettres de son prénom.",
+            "Léa verse deux graines de melon dans le pot avant d’arroser.",
+            "Éva sème du trèfle près des deux fenêtres de la maison."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "regarde",
+      "variants": [
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Le bébé regarde son père.",
+            "Éva regarde le petit écran.",
+            "Éva regarde par la fenêtre.",
+            "René regarde les élèves écrire.",
+            "Léa regarde le ciel étoilé."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Éva regarde les éléphants du zoo manger près de leur abri.",
+            "Éva regarde son père remettre le dossier de la chaise.",
+            "Je regarde le soleil se lever derrière les arbres.",
+            "René regarde sa mère verser le thé dans les tasses.",
+            "Léa regarde les étoiles avec sa sœur près du feu.",
+            "Mon frère regarde les oiseaux se poser près de la fenêtre.",
+            "Éva regarde un film sur deux jeunes éléphants qui mangent.",
+            "Ma mère regarde la météo avant de choisir ses vêtements."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "yeux",
+      "variants": [
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Léa berce le bébé jusqu’à ce que ses yeux se ferment."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "petit",
+      "variants": [
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Éva change le bébé puis le couche dans son petit lit.",
+            "Après le petit déjeuner, je répare ma veste avec ma mère.",
+            "Je mets la clé de réserve près du petit miroir.",
+            "Léa se lève plus tôt pour préparer le petit déjeuner."
+          ]
+        },
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Léa veut colorer le petit dessin.",
+            "Éva lève le petit drapeau."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "reconnaît",
+      "variants": [
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Le bébé tend les bras et reconnaît la voix de son père."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "doucement",
+      "variants": [
         {
           "level": "b1",
           "number": "sing",
@@ -56,7 +172,7 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Éva coupe une betterave cuite."
+            "Je coupe la betterave en deux."
           ]
         },
         {
@@ -70,7 +186,8 @@
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "René laisse refroidir la betterave avant de la couper en dés pour préparer la salade."
+            "René laisse refroidir la betterave avant de la couper en dés pour préparer la salade.",
+            "Léa utilise du jus de betterave pour colorer les œufs avant de préparer la fête."
           ]
         }
       ]
@@ -108,7 +225,8 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "La brebis suit son petit."
+            "La brebis suit son petit.",
+            "Le fermier donne du foin aux brebis."
           ]
         },
         {
@@ -122,52 +240,83 @@
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "À midi, René donne du foin à la brebis qui reste avec son petit agneau."
+            "À midi, René donne du foin à la brebis, puis il regarde son petit agneau."
           ]
         }
       ]
     },
     {
-      "word": "briquet",
+      "word": "feu",
       "variants": [
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Le cuisinier garde le briquet près du réchaud pour le rallumer."
+            "Le cuisinier reprend le briquet pour rallumer le feu.",
+            "Léa reste dans la pièce pour surveiller le feu de cheminée.",
+            "Au camp, René verse de l’eau pour éteindre le feu.",
+            "Près du feu, Éva préfère lire dans son vieux fauteuil."
+          ]
+        },
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Je dépose la clé près du feu.",
+            "Éva surveille le feu de loin.",
+            "Le feu éclaire le salon.",
+            "René éteint le feu avant minuit."
+          ]
+        },
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Quand le feu baisse, René remet une bûche sèche pour garder la pièce bien chaude.",
+            "Léa verse de l’eau sur le feu et regarde si les braises fument encore.",
+            "Éva déplace le fauteuil près de la fenêtre parce que le feu chauffe trop fort."
           ]
         }
       ]
     },
     {
-      "word": "cahiers",
+      "word": "bleu",
       "variants": [
         {
           "level": "a1",
           "number": "plur",
           "sentences": [
-            "Chaque élève ferme ses cahiers."
-          ]
-        },
-        {
-          "level": "a1",
-          "number": "plur",
-          "sentences": [
-            "Préparez vos cahiers pour la dictée."
+            "Chaque élève remet ses cahiers bleus."
           ]
         },
         {
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Après l’exercice, Léa pose ses cahiers sur la table de René."
+            "Après l’exercice, Léa remet ses cahiers bleus sur la table de René.",
+            "Léa referme les volets bleus le soir quand la lumière baisse."
           ]
         },
         {
           "level": "b1",
           "number": "plur",
           "sentences": [
-            "À la fin de la journée, les élèves rangent leurs cahiers avant de quitter l’école."
+            "Avant la leçon, les élèves prennent leurs cahiers bleus et deux feutres pour le dessin."
+          ]
+        },
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Le vélo bleu est derrière le portail."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Le ciel semble gris, alors Éva prend le parapluie bleu.",
+            "Éva dessine un ciel bleu et deux petits nuages blancs."
           ]
         }
       ]
@@ -226,7 +375,8 @@
           "number": "sing",
           "sentences": [
             "Après la pluie, René évite les flaques sur le chemin de terre.",
-            "Léa trouve un petit chemin qui passe derrière l’école du village."
+            "Léa trouve un petit chemin près de l’école du village.",
+            "Je fais le trajet à vélo parce que le chemin est court."
           ]
         },
         {
@@ -234,7 +384,9 @@
           "number": "sing",
           "sentences": [
             "René repère le chemin qui mène à la rivière afin de rejoindre Léa avant midi.",
-            "Le chemin est fermé, alors Éva suit les flèches pour rejoindre la place du marché."
+            "Le chemin est fermé depuis hier, alors Éva suit les flèches pour retrouver la place.",
+            "Le chemin semble fermé parce que la mairie répare le vieux pont près de l’école.",
+            "Léa suit la rivière et rejoint le chemin près de la passerelle après le virage."
           ]
         }
       ]
@@ -246,7 +398,7 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "La cheminée dépasse du toit.",
+            "La petite cheminée dépasse du toit.",
             "Éva regarde les flammes dans la cheminée."
           ]
         },
@@ -275,8 +427,11 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "La chemise verte est sèche.",
-            "René plie sa chemise de travail."
+            "La chemise bleue est sèche.",
+            "René plie sa chemise de travail.",
+            "Ma chemise bleue sèche au soleil.",
+            "Cette chemise bleue semble légère.",
+            "Je mets ma chemise bleue."
           ]
         },
         {
@@ -292,7 +447,7 @@
           "number": "sing",
           "sentences": [
             "Quand René rentre du travail, il met sa chemise sale dans le panier de linge.",
-            "Éva coud un nouveau bouton sur la chemise avant de la ranger dans son armoire."
+            "Éva recoud un bouton sur la chemise bleue avant de la ranger dans son armoire."
           ]
         }
       ]
@@ -334,8 +489,9 @@
             "Le cheval est près de l’écurie.",
             "Éva tient le cheval par la bride.",
             "Le cheval mange le foin sec.",
-            "Léa nettoie la selle du cheval.",
-            "Le cheval se repose après la promenade."
+            "Léa nettoie la selle du petit cheval.",
+            "Le cheval se repose après la promenade.",
+            "Le cheval trotte dans le pré."
           ]
         },
         {
@@ -345,7 +501,8 @@
             "Avant de rentrer, René donne à boire à son cheval.",
             "Éva mène le cheval vers l’écurie avant de nettoyer le pré.",
             "Le cheval baisse la tête pour boire près du petit pont.",
-            "Léa regarde le cheval marcher doucement le long de la barrière."
+            "Léa regarde le cheval marcher doucement le long de la barrière.",
+            "Le fermier ouvre la barrière pour laisser passer le cheval."
           ]
         },
         {
@@ -356,6 +513,13 @@
             "Éva prépare le cheval et vérifie la selle avant de partir sur le chemin forestier.",
             "Le cheval reste près de la clôture parce que Léa apporte du foin après midi.",
             "Quand le cheval rentre de sa promenade, René lui enlève la selle devant l’écurie."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "plur",
+          "sentences": [
+            "Éva referme la barrière du pré après le passage des chevaux."
           ]
         }
       ]
@@ -382,34 +546,75 @@
           "level": "b1",
           "number": "plur",
           "sentences": [
-            "Éva essore ses cheveux avec la serviette parce qu’elle préfère les laisser sécher à l’air."
+            "Éva essore ses cheveux, puis elle les secoue un peu avant de les laisser sécher."
           ]
         }
       ]
     },
     {
-      "word": "clé",
+      "word": "remet",
       "variants": [
         {
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Léa prête la clé à René.",
-            "Je dépose la clé sur l’étagère."
+            "Léa remet la clé à René.",
+            "Éva remet le frein du vélo.",
+            "Éva remet le bébé au berceau."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "retour",
+      "variants": [
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "Au retour du travail, Éva retrouve sa clé dans le petit sac."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "rené",
+      "variants": [
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Comme René a perdu sa clé, il demande à Léa de revenir pour lui ouvrir.",
+            "En été, René se lève tôt pour aller au marché avant les heures de chaleur.",
+            "René aide le fermier à rentrer les bêtes parce que le ciel devient très sombre.",
+            "Ce soir, Éva prépare le sac de René pour sa sortie scolaire du lendemain.",
+            "René vient tôt parce que sa mère a besoin de lui pour préparer le déjeuner.",
+            "René arrose la terre parce que la chaleur sèche le sol très vite en été.",
+            "René lève la main parce qu’il veut demander au professeur de répéter la dernière phrase.",
+            "René regarde le ciel pour chercher une éclaircie avant de partir au marché avec Léa.",
+            "René sème des radis puis replace les étiquettes pour reconnaître chaque rangée dans le jardin.",
+            "René passe au magasin avant la fermeture parce qu’il doit acheter le pain pour demain."
+          ]
+        },
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "René réserve une part de dessert.",
+            "L’élève de René lève la main.",
+            "Cet été, René se repose ici.",
+            "René prépare le thé du goûter.",
+            "Ce soir, René réchauffe le dîner.",
+            "René nettoie le banc du jardin."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Au retour du travail, Éva cherche sa clé au fond du sac."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Comme René a perdu sa clé, il demande à Léa de lui ouvrir la porte."
+            "René règle son écran avant de lire les messages de l’école.",
+            "René rapproche le berceau du petit lit pour rester près du bébé.",
+            "René pêche près de la rivière avec son frère ce matin."
           ]
         }
       ]
@@ -421,7 +626,7 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Éva décortique la crevette cuite.",
+            "Éva met la crevette dans le bol.",
             "Je passe la crevette sous l’eau."
           ]
         },
@@ -429,7 +634,7 @@
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Léa pose une crevette près des légumes pour décorer son assiette.",
+            "Léa pose une crevette sur le riz, puis ajoute du beurre.",
             "René retire la tête de la crevette avant de la manger."
           ]
         },
@@ -444,158 +649,158 @@
       ]
     },
     {
-      "word": "dé",
+      "word": "relance",
       "variants": [
         {
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Léa lance le dé sur la table."
+            "Léa relance le dé sur la table."
           ]
         }
       ]
     },
     {
-      "word": "dessert",
+      "word": "repas",
       "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "René réserve une part de dessert."
-          ]
-        },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Éva met le dessert au frais avant l’arrivée des invités.",
-            "Léa coupe le dessert en parts pour les personnes à table."
+            "Éva met le dessert au frais avant de préparer le repas.",
+            "René met les restes du repas au frais pour demain."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Après le repas, René apporte le dessert et propose une part à chaque invité."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "éclair",
-      "variants": [
-        {
-          "level": "a2",
-          "number": "plur",
-          "sentences": [
-            "Depuis la fenêtre, Éva voit des éclairs au-dessus des arbres."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "école",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Cette école est près du marché."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "écran",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Léa règle la lumière de l’écran."
+            "Après le repas, René apporte le dessert et propose une part à chaque invité.",
+            "Je laisse un message à ma mère pour lui dire que le repas est prêt.",
+            "Quand le repas est prêt, Léa appelle ses deux frères et leur demande de venir."
           ]
         },
         {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Ma mère prépare le repas.",
+            "Ma mère réchauffe le repas.",
+            "Éva sert le repas à midi."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "fenêtre",
+      "variants": [
+        {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "René règle son écran avant de lire les messages de l’école."
+            "Depuis la fenêtre, Éva voit des éclairs et ferme le rideau.",
+            "René ferme la fenêtre quand le vent pousse le rideau.",
+            "Léa pose le pot près de la fenêtre, au soleil."
+          ]
+        },
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Léa ferme la petite fenêtre.",
+            "Éva ouvre la fenêtre du grenier."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Éva éteint son écran parce que la réunion est terminée et qu’elle quitte le bureau."
+            "Éva ferme la fenêtre parce que les premières gouttes de pluie tombent sur le sol.",
+            "René ouvre la fenêtre après le repas pour faire entrer un peu d’air frais."
           ]
         }
       ]
     },
     {
-      "word": "éléphant",
+      "word": "sœur",
+      "variants": [
+        {
+          "level": "b1",
+          "number": "sing",
+          "sentences": [
+            "Éva éteint son écran, puis elle reprend le chemin pour rejoindre sa sœur.",
+            "Au jardin, Léa dégage le passage pour que sa sœur puisse rejoindre la petite serre."
+          ]
+        },
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Ma sœur relit sa leçon."
+          ]
+        },
+        {
+          "level": "a2",
+          "number": "sing",
+          "sentences": [
+            "René règle la selle du vélo de sa sœur avant la balade."
+          ]
+        }
+      ]
+    },
+    {
+      "word": "jeune",
       "variants": [
         {
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "L’éléphant se baigne près des rochers."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "plur",
-          "sentences": [
-            "Éva regarde les éléphants du zoo manger près de leur abri."
+            "Le jeune éléphant se baigne."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Léa voit un éléphant soulever de la poussière avec sa trompe."
+            "Léa regarde le jeune éléphant soulever de la poussière avec sa trompe."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "L’éléphant quitte son abri et traverse le pré pour se baigner près des autres animaux."
+            "Le jeune éléphant quitte son abri pour se baigner, puis il revient avec les autres."
           ]
         }
       ]
     },
     {
-      "word": "élève",
+      "word": "referment",
       "variants": [
-        {
-          "level": "a1",
-          "number": "plur",
-          "sentences": [
-            "Les élèves ferment leur cahier."
-          ]
-        },
         {
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "L’élève de René lève la main.",
-            "Éva prête son crayon à l’élève."
+            "Les élèves referment leur cahier."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "word": "feuille",
+      "variants": [
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "L’élève vérifie l’heure du cours sur la feuille donnée par Léa.",
-            "René montre à un élève comment écrire le mot au tableau."
+            "L’élève regarde l’heure du cours sur la feuille donnée par Léa."
           ]
         },
         {
-          "level": "b1",
+          "level": "a2",
           "number": "plur",
           "sentences": [
-            "Avant le début de la leçon, les élèves préparent leur matériel et ouvrent leurs cahiers."
+            "Éva regarde le serpent se faufiler entre les feuilles sèches."
           ]
         }
       ]
@@ -607,14 +812,14 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Éva prend une enveloppe épaisse."
+            "Éva prend une enveloppe bleue."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Léa glisse sa lettre dans l’enveloppe avant de chercher un timbre."
+            "Léa glisse sa lettre dans l’enveloppe avant de prendre deux timbres."
           ]
         },
         {
@@ -627,128 +832,37 @@
       ]
     },
     {
-      "word": "épée",
+      "word": "petite",
       "variants": [
         {
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "L’épée est près du bouclier."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Éva observe l’épée en métal dans la vitrine du musée."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Le guide montre l’épée et explique à Léa comment les soldats la portaient au combat."
+            "Léa dessine une petite étoile de mer."
           ]
         }
       ]
     },
     {
-      "word": "été",
+      "word": "repère",
       "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Cet été, René reste ici."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Cet été, Éva prépare des sorties au lac avec ses élèves."
-          ]
-        },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "En été, René part très tôt au marché pour éviter les heures les plus chaudes."
+            "Éva repère une étoile et note sa place pour la retrouver le lendemain."
           ]
         }
       ]
     },
     {
-      "word": "étoile",
+      "word": "mercredi",
       "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Léa dessine une étoile de mer."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Cette étoile brille juste au-dessus du pré, près de la lune."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Éva repère une étoile et indique sa place sur la carte pour la retrouver demain."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "fais",
-      "variants": [
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Après la lecture, je fais le résumé de la leçon.",
-            "Je fais le trajet à vélo parce que l’école est proche."
-          ]
-        },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
             "Mercredi, je fais les courses à pied parce que le marché est près de l’école."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "fenêtre",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Léa ferme la fenêtre entrouverte.",
-            "Éva ouvre la fenêtre du salon."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "René ferme la fenêtre quand le vent pousse le rideau.",
-            "Léa pose le pot près de la fenêtre, au soleil."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Éva ferme la fenêtre parce que les premières gouttes de pluie tombent sur le sol.",
-            "René ouvre la fenêtre après le repas pour faire entrer un peu d’air frais."
           ]
         }
       ]
@@ -776,38 +890,6 @@
           "sentences": [
             "René retire la partie dure du fenouil avant de le couper en fines lamelles.",
             "Léa prépare du fenouil rôti et le relève avec du jus de citron."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "feu",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Éva surveille le feu de loin.",
-            "Le feu éclaire le salon.",
-            "René éteint le feu avant minuit."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Léa reste dans la pièce pour surveiller le feu de cheminée.",
-            "Au camp, René verse de l’eau pour éteindre le feu.",
-            "Près du feu, Éva préfère lire dans son vieux fauteuil."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Quand le feu baisse, René remet une bûche sèche pour garder la pièce bien chaude.",
-            "Léa arrose les braises du feu et vérifie que tout est éteint avant de partir.",
-            "Éva déplace le fauteuil près de la fenêtre parce que le feu chauffe trop fort."
           ]
         }
       ]
@@ -856,8 +938,8 @@
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Léa explique les règles du jeu à René avant la partie.",
-            "Éva prête le jeu à ses élèves pour la récréation.",
+            "Léa montre le jeu à deux amis et explique les règles.",
+            "Éva prête le jeu à deux élèves pour la récréation.",
             "René pose les pièces du jeu sur le tapis du salon."
           ]
         },
@@ -873,39 +955,13 @@
       ]
     },
     {
-      "word": "Ma",
-      "variants": [
-        {
-          "level": "a1",
-          "sentences": [
-            "Ma mère prépare le repas."
-          ]
-        },
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Ma sœur répète sa leçon.",
-            "Ma veste sèche près du poêle."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Après le petit déjeuner, je répare ma veste avec ma mère."
-          ]
-        }
-      ]
-    },
-    {
       "word": "œuf",
       "variants": [
         {
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Éva casse un œuf frais.",
+            "Éva casse un œuf pour le repas.",
             "René pèse un œuf entier."
           ]
         },
@@ -921,8 +977,8 @@
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "René casse un œuf dans une tasse pour vérifier qu’il est frais avant la recette.",
-            "Quand l’œuf est cuit, Léa le passe sous l’eau froide pour retirer la coquille."
+            "René casse un œuf dans un petit bol pour vérifier son odeur avant la recette.",
+            "Quand l’œuf est cuit, Léa le refroidit sous l’eau, puis elle retire la coquille."
           ]
         }
       ]
@@ -935,14 +991,14 @@
           "number": "sing",
           "sentences": [
             "Léa déroule la pelote de laine.",
-            "Éva range la pelote près du panier."
+            "Éva range la pelote bleue."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "René choisit une pelote épaisse pour tricoter une écharpe chaude."
+            "René choisit une pelote bleue pour tricoter une écharpe à sa sœur."
           ]
         },
         {
@@ -972,7 +1028,7 @@
           "sentences": [
             "Léa retire les feuilles de la pelouse avec un râteau.",
             "Après la pluie, René évite de marcher sur la pelouse détrempée.",
-            "Éva déroule une couverture sur la pelouse pour le goûter."
+            "Éva pose la couverture sur la pelouse pour le repas."
           ]
         },
         {
@@ -980,7 +1036,7 @@
           "number": "sing",
           "sentences": [
             "René laisse pousser une partie de la pelouse pour garder des fleurs près de l’entrée.",
-            "Quand la pelouse est sèche, Léa joue avec son frère près du petit muret.",
+            "Léa retrouve son frère près du petit muret et reprend le jeu sur la pelouse.",
             "Éva déplace les chaises de jardin pour que René puisse tondre la pelouse sans gêne."
           ]
         }
@@ -994,111 +1050,6 @@
           "number": "sing",
           "sentences": [
             "Léa remet son devoir au professeur après la leçon de lecture."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "regarde",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Éva regarde par la fenêtre.",
-            "René regarde les élèves écrire.",
-            "Léa regarde le ciel étoilé."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Éva regarde son père réparer une chaise dans le garage.",
-            "Je regarde le soleil se lever derrière les arbres.",
-            "René regarde sa mère verser le thé dans les tasses.",
-            "Léa regarde les étoiles et cherche la plus brillante.",
-            "Mon frère regarde les oiseaux se poser près de la fenêtre.",
-            "Éva regarde les éléphants manger dans un film sur la nature."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "serpent",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Le serpent se cache sous une pierre."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Éva regarde le serpent se faufiler entre les feuilles sèches."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "thé",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Léa verse le thé chaud.",
-            "René prépare le thé du goûter.",
-            "Éva prend son thé avec du lait."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "vélo",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Éva répare le frein du vélo.",
-            "Le vélo est derrière le portail."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "René règle la selle du vélo avant de partir avec Léa."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "mère",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Ma mère prépare le dîner."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Ma mère regarde la météo avant de préparer son sac."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Je laisse un message à ma mère pour lui dire que le repas est prêt."
           ]
         }
       ]
@@ -1136,7 +1087,7 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Éva dessine un renard roux."
+            "Éva dessine un petit renard roux."
           ]
         },
         {
@@ -1156,39 +1107,13 @@
       ]
     },
     {
-      "word": "semble",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Cette veste semble très légère."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Le ciel semble gris, alors Éva prend son imperméable."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Le chemin semble fermé parce que la mairie répare le vieux pont près de l’école."
-          ]
-        }
-      ]
-    },
-    {
       "word": "chevalier",
       "variants": [
         {
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Léa dessine un chevalier en armure."
+            "Léa dessine un jeune chevalier."
           ]
         },
         {
@@ -1214,7 +1139,7 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Éva retrouve son écharpe verte."
+            "Éva retrouve son écharpe bleue."
           ]
         },
         {
@@ -1234,58 +1159,6 @@
       ]
     },
     {
-      "word": "colorer",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Léa aime colorer les dessins."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Éva prend des feutres pour colorer les lettres de son prénom."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Léa utilise du jus de betterave pour colorer les œufs avant de préparer la fête."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "fermier",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Le fermier prépare le foin."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Le fermier ouvre la barrière pour laisser passer le cheval."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "René aide le fermier à rentrer les bêtes parce que le ciel devient très sombre."
-          ]
-        }
-      ]
-    },
-    {
       "word": "reposant",
       "variants": [
         {
@@ -1299,7 +1172,7 @@
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Le trajet en train est reposant après une longue journée."
+            "Le trajet en train est reposant après deux heures de marche."
           ]
         },
         {
@@ -1325,14 +1198,14 @@
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Éva dit avec regret qu’elle doit rentrer avant le dessert."
+            "Avec regret, Éva dit qu’elle doit rentrer avant le repas."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Léa ferme le livre avec regret parce qu’elle doit se préparer pour aller à l’école."
+            "Léa ferme le livre avec regret parce qu’elle doit se préparer pour le lendemain."
           ]
         }
       ]
@@ -1351,7 +1224,7 @@
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Éva dépose des couvertures au refuge pour les chats blessés."
+            "Éva dépose deux couvertures neuves au refuge pour les chats."
           ]
         },
         {
@@ -1384,33 +1257,7 @@
           "level": "b1",
           "number": "plur",
           "sentences": [
-            "Éva éteint sa lampe après avoir terminé le chapitre du livre consacré aux revenants."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "repas",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Éva sert le repas à midi."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "René met les restes du repas au frais pour demain."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Quand le repas est prêt, Léa appelle ses frères pour mettre la table ensemble."
+            "Éva ferme le livre sur les revenants, puis elle remet sa lampe près du lit."
           ]
         }
       ]
@@ -1436,7 +1283,7 @@
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Comme le train a du retard, Léa profite de l’attente pour lire près du quai."
+            "Comme le train a du retard, Léa prend le temps de lire sur le quai."
           ]
         }
       ]
@@ -1448,7 +1295,7 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Léa observe son reflet dans l’eau."
+            "Léa regarde son reflet dans l’eau."
           ]
         },
         {
@@ -1488,7 +1335,7 @@
           "level": "b1",
           "number": "plur",
           "sentences": [
-            "Éva sort les œufs parce qu’elle veut préparer un gâteau pour le goûter des élèves."
+            "Éva sort deux œufs parce qu’elle veut préparer un gâteau avec sa sœur."
           ]
         }
       ]
@@ -1520,27 +1367,28 @@
       ]
     },
     {
-      "word": "graines",
+      "word": "melon",
       "variants": [
         {
-          "level": "a1",
-          "number": "plur",
+          "level": "b1",
+          "number": "sing",
           "sentences": [
-            "Éva sème les graines au printemps."
+            "René garde les graines du melon pour pouvoir en semer de nouveau au printemps prochain.",
+            "René garde le melon au frais pour le servir pendant le pique-nique de demain."
+          ]
+        },
+        {
+          "level": "a1",
+          "number": "sing",
+          "sentences": [
+            "Éva sert le melon bien frais."
           ]
         },
         {
           "level": "a2",
-          "number": "plur",
+          "number": "sing",
           "sentences": [
-            "Léa verse les graines dans le pot avant d’arroser la terre."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "plur",
-          "sentences": [
-            "René garde des graines après la récolte pour pouvoir les semer à nouveau au printemps."
+            "Léa découpe le melon en dés pour le goûter de René."
           ]
         }
       ]
@@ -1592,7 +1440,7 @@
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "René prépare son déjeuner la veille parce qu’il part au travail très tôt le matin."
+            "René prépare son déjeuner la veille parce qu’il prend le train de six heures."
           ]
         }
       ]
@@ -1604,7 +1452,7 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Éva suit la recette du gâteau."
+            "Éva suit la recette de sa sœur."
           ]
         },
         {
@@ -1656,7 +1504,7 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Éva répare la peluche déchirée."
+            "Éva répare la peluche bleue."
           ]
         },
         {
@@ -1696,293 +1544,67 @@
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "René ouvre la grenade au-dessus du bol pour récupérer les grains sans tacher la table."
+            "René coupe la grenade en deux, puis il recueille les grains dans le petit bol."
           ]
         }
       ]
     },
     {
-      "word": "melon",
+      "word": "retire",
       "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Éva sert du melon bien frais."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Léa découpe le melon en dés pour le goûter de René."
-          ]
-        },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "René garde le melon au frais pour le servir pendant le pique-nique de demain."
+            "Léa retire la couverture du berceau parce que le bébé transpire depuis une heure."
           ]
         }
       ]
     },
     {
-      "word": "berceau",
+      "word": "feutre",
       "variants": [
         {
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Éva pose le bébé dans le berceau."
+            "Éva vient reprendre son feutre bleu."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "word": "remettre",
+      "variants": [
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "René rapproche le berceau du lit pour rester près du bébé."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Léa retire la couverture du berceau parce que la chambre du bébé est assez chaude."
+            "Léa vient aider son frère à remettre le frein de son vélo."
           ]
         }
       ]
     },
     {
-      "word": "pré",
+      "word": "remue",
       "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Le cheval trotte dans le pré."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Éva referme la barrière du pré après le passage des chevaux."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "René vérifie que la barrière du pré est bien fermée avant de rentrer les chèvres."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "soir",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Ce soir, René réchauffe le dîner."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Léa ferme les volets le soir quand la lumière baisse."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Ce soir, Éva prépare le sac de René pour sa sortie scolaire du lendemain."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "jardin",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "René nettoie le banc du jardin."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Éva déplace les fleurs du jardin pour libérer le petit chemin."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Au jardin, Léa dégage le passage près de la fenêtre pour laisser entrer la lumière."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "mets",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Je mets ma veste légère."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Je mets la clé de réserve près du petit miroir."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Je mets le dessert au frais pour qu’il reste ferme jusqu’à la fin du repas."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "vient",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Éva vient chercher ses clés."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Léa vient aider son frère à réparer son vélo ce mercredi."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "René vient tôt parce que sa mère a besoin de lui pour préparer le déjeuner."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "terre",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "La terre est sèche ce matin."
-          ]
-        },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
             "Éva remue la terre du pot avant de semer des graines."
           ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "René arrose la terre parce que la chaleur sèche le sol très vite en été."
-          ]
         }
       ]
     },
     {
-      "word": "lève",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Éva lève la tête vers René."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Léa se lève plus tôt pour préparer le petit déjeuner."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "René lève la main parce qu’il veut demander au professeur de répéter la dernière phrase."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "rivière",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Éva traverse la rivière à pied."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "René pêche près de la rivière avec son frère ce matin."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Léa suit la rivière et rejoint le chemin près de la passerelle après le virage."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "ciel",
+      "word": "devient",
       "variants": [
         {
           "level": "a1",
           "number": "sing",
           "sentences": [
             "Le ciel devient gris ce soir."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Éva dessine un ciel rose au-dessus de la chaîne de montagnes."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "René regarde le ciel pour chercher une éclaircie avant de partir au marché avec Léa."
           ]
         }
       ]
@@ -2014,53 +1636,13 @@
       ]
     },
     {
-      "word": "sème",
+      "word": "revient",
       "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Léa sème du persil en pot."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Éva sème du trèfle près de la terrasse après la pluie."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "René sème des radis puis replace les étiquettes pour reconnaître chaque rangée dans le jardin."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "magasin",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Ce magasin ferme à midi."
-          ]
-        },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
             "Éva revient au magasin pour chercher le sac acheté la veille."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "René passe au magasin avant la fermeture parce qu’il doit acheter le pain pour demain."
           ]
         }
       ]

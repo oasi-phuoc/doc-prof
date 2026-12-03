@@ -8,8 +8,9 @@ const { buildPage, buildWorksheets } = load(root + '/src/math/generate.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 const { buildSoutienSeriesPages } = load(root + '/src/francais/soutien/series.ts')
 const { soutienBankById } = load(root + '/src/francais/soutien/banks.ts')
-const { lessonPhonemeSegmentsFromGraphemes, lessonWordsByLetter, lessonWordsBySound, wordHasLessonSound } =
+const { lessonPhonemeSegmentsFromGraphemes, lessonSegmentsByPart, lessonWordsByLetter, lessonWordsBySound, wordHasLessonSound } =
   load(root + '/src/francais/soutien/phoneme.ts')
+const { findCvVcBlank } = load(root + '/src/francais/soutien/complete-blank.ts')
 const { countSoundInPhrase } = load(root + '/src/francais/soutien/gen-kind-helpers.ts')
 const { parseFicheRecipe } = load(root + '/src/fiches/recipe.ts')
 const { buildType10DetsFromWords, pluralizeFrNoun } = load(root + '/src/francais/soutien/det-plurals.ts')
@@ -109,6 +110,49 @@ test('le C prononcé /k/ est distingué du C doux, du C muet et du groupe CH', (
   assert.equal(segments.map(({ text }) => text).join(''), sentence)
   assert.equal(countSoundInPhrase(sentence, bank), 3)
   assert.equal(countSoundInPhrase('Quel succès au parc !', bank), 2)
+})
+
+test('le son E distingue e, eu et œu des voyelles accentuées et du e muet', () => {
+  const bank = soutienBankById('e')
+  const highlight = (text, graphemes = bank.graphemes) => lessonPhonemeSegmentsFromGraphemes(text, graphemes)
+    .filter(({ hit }) => hit).map(({ text }) => text)
+  assert.deepEqual(highlight('Cheval, bleu, cœur, chemise, œufs.'), ['e', 'eu', 'œu', 'e', 'œu'])
+  assert.deepEqual(highlight('École, rêve, tableau, soleil, eu, mère, cerf.'), [])
+  assert.deepEqual(highlight('Je regarde le jeu de ma sœur.', ['e', 'é', 'è', 'ê']), ['e', 'e', 'e', 'eu', 'e', 'œu'])
+  assert.equal(countSoundInPhrase('Le cheval a peur de la table.', bank), 4)
+  for (const pool of [lessonWordsByLetter(bank), lessonWordsBySound(bank)]) {
+    for (const word of ['cheval', 'beurre', 'œuf', 'cœur', 'sœur']) assert(pool.includes(word), word)
+    for (const word of ['école', 'bébé', 'cerf', 'sèche', 'table', 'eu']) assert(!pool.includes(word), word)
+  }
+  assert.deepEqual(lessonSegmentsByPart(['che', 'mise'], bank.graphemes).map((part) => part.filter(({ hit }) => hit).map(({ text }) => text)), [['e'], []])
+  assert.equal(findCvVcBlank('bleu', bank.graphemes, false, bank.sound).blank, 'eu')
+  assert.equal(findCvVcBlank('table', bank.graphemes, false, bank.sound), null)
+})
+
+test('la graphie OU est marquée quand elle note /u/ dans le mot', () => {
+  const bank = soutienBankById('ou')
+  const text = 'Oui, l’alouette vole. La roue roule sur la route, près d’une citrouille.'
+  const segments = lessonPhonemeSegmentsFromGraphemes(text, bank.graphemes)
+  assert.equal(segments.map((seg) => seg.text).join(''), text)
+  assert.deepEqual(segments.filter(({ hit }) => hit).map(({ text }) => text), ['ou', 'ou', 'ou', 'ou'])
+  assert.equal(countSoundInPhrase(text, bank), 4)
+  assert(!wordHasLessonSound('jouet', bank))
+})
+
+test('le surlignage distingue les lectures de G, S et X et protège les graphies composées', () => {
+  const highlight = (bankId, text) => {
+    const bank = soutienBankById(bankId)
+    return lessonPhonemeSegmentsFromGraphemes(text, bank.graphemes, bank.sound)
+      .filter(({ hit }) => hit).map(({ text }) => text)
+  }
+  assert.deepEqual(highlight('g-g', 'guitare, girafe, gomme, montagne'), ['gu', 'g'])
+  assert.deepEqual(highlight('g-j', 'guitare, girafe, mangeons, gâteau'), ['g', 'ge'])
+  assert.deepEqual(highlight('s-s', 'salon, tasse, vase, est'), ['s', 'ss'])
+  assert.deepEqual(highlight('s-z', 'salon, tasse, vase, est'), ['s'])
+  assert.deepEqual(highlight('x-ks', 'examen, axe, noix, texte, prix'), ['x', 'x'])
+  assert.deepEqual(highlight('x-gz', 'examen, axe, noix, texte, prix'), ['x'])
+  assert.deepEqual(highlight('an', 'Anne chante en ramenant le linge.'), ['an', 'en', 'an'])
+  assert.deepEqual(highlight('n', 'Anne monte sur la montagne.'), ['n', 'n'])
 })
 
 test('un nom ne figure qu’une fois par nombre, même avec plusieurs phrases de la banque', () => {

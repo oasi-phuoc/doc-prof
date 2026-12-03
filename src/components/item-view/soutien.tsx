@@ -2,7 +2,7 @@ import { WorksheetImage } from '@/components/WorksheetImage'
 import { Fragment, type CSSProperties } from 'react'
 import { AudioQr } from './AudioQr'
 import type { CountIconToken, MathItem, PreviewMode } from '@/math/types'
-import { highlightLessonPhonemes, highlightThemeLetters } from './highlights'
+import { highlightThemeLetters, highlightThemeParts } from './highlights'
 
 export function ReadPhrasesBlock({ item }: { item: MathItem }) {
   const phrases = item.readPhrases ?? []
@@ -15,7 +15,7 @@ export function ReadPhrasesBlock({ item }: { item: MathItem }) {
             <tr key={`rp-${index}`}>
               <td className="read-phrases-num">{index + 1}.</td>
               <td className="read-phrases-text">
-                {highlightLessonPhonemes(phrase, graphemes)}
+                {highlightThemeLetters(phrase, graphemes, item.themeSound)}
               </td>
             </tr>
           ))}
@@ -254,7 +254,7 @@ export function DicteeGridBlock({ item, mode }: { item: MathItem; mode: PreviewM
   const paint = (word?: string) =>
     word
       ? graphemes.length
-        ? highlightThemeLetters(word, graphemes)
+        ? highlightThemeLetters(word, graphemes, item.themeSound)
         : word
       : '\u00a0'
   /** Grille 2 colonnes ; nombre de lignes = ceil(n / 2). */
@@ -319,7 +319,7 @@ export function DeterminantFillBlock({ item, mode }: { item: MathItem; mode: Pre
                     )
                   }
                   return (
-                    <span key={`t-${pi}`}>{highlightLessonPhonemes(part.t, graphemes)}</span>
+                    <span key={`t-${pi}`}>{highlightThemeLetters(part.t, graphemes, item.themeSound)}</span>
                   )
                 })}
               </td>
@@ -335,8 +335,6 @@ export function PhraseScrambleBlock({ item, mode }: { item: MathItem; mode: Prev
   const rows = item.phraseScrambles ?? []
   const graphemes = item.themeGraphemes ?? []
   const show = mode === 'answers'
-  const paint = (text: string) =>
-    graphemes.length ? highlightLessonPhonemes(text, graphemes) : text
   return (
     <div className="phrase-scramble-block" aria-label="Mot dans la phrase">
       {item.prompt ? <p className="column-prompt">{item.prompt}</p> : null}
@@ -344,6 +342,7 @@ export function PhraseScrambleBlock({ item, mode }: { item: MathItem; mode: Prev
         <tbody>
           {rows.map((row, index) => {
             const blankCh = Math.max(6, Math.min(14, row.word.length + 2))
+            const [before, word, after] = highlightThemeParts([row.before, row.word, row.after], graphemes, item.themeSound)
             return (
               <tr key={`ps-${index}-${row.word}`}>
                 <td className="phrase-scramble-num">{index + 1}.</td>
@@ -357,17 +356,17 @@ export function PhraseScrambleBlock({ item, mode }: { item: MathItem; mode: Prev
                 <td className="phrase-scramble-text">
                   <div className="phrase-scramble-line">
                     <span className="phrase-scramble-sentence">
-                      {paint(row.before)}
+                      {before}
                       <span
                         className={`phrase-scramble-blank inline-answer-line${show ? ' filled' : ''}`}
                         style={{ '--syllable-blank-width': `${blankCh}ch` } as CSSProperties}
                       >
-                        {show ? paint(row.word) : '\u00a0'}
+                        {show ? word : '\u00a0'}
                       </span>
-                      {paint(row.after)}
+                      {after}
                     </span>
                   </div>
-                  <div className="phrase-scramble-letters">({paint(row.letters)})</div>
+                  <div className="phrase-scramble-letters">({row.letters})</div>
                 </td>
               </tr>
             )
@@ -391,7 +390,7 @@ export function MarkLetterBlock({ item, mode }: { item: MathItem; mode: PreviewM
       <div className="mark-letter-grid">
         {words.map((word, index) => (
           <div className="mark-letter-cell" key={`ml-${index}-${word}`}>
-            {show && graphemes.length ? highlightThemeLetters(word, graphemes) : word}
+            {show && graphemes.length ? highlightThemeLetters(word, graphemes, item.themeSound) : word}
           </div>
         ))}
       </div>
@@ -454,6 +453,7 @@ export function SyllableSoundBlock({ item, mode }: { item: MathItem; mode: Previ
         {rows.map((row, index) => {
           if (qrOnly ? !row.audioSrc : !row.imageSrc) return null
           const number = (item.audioRowOffset ?? 0) + index + 1
+          const parts = show ? highlightThemeParts(row.parts, graphemes, item.themeSound) : []
           return (
           <div className="syllable-sound-card" key={`ss-${index}-${row.word}`}>
             <div className="syllable-sound-image">
@@ -470,7 +470,7 @@ export function SyllableSoundBlock({ item, mode }: { item: MathItem; mode: Previ
               <table className="syllable-mini-table" aria-label={`${row.parts.length} syllabes`}>
                 <tbody>
                   <tr>
-                    {row.parts.map((part, pIdx) => {
+                    {row.parts.map((_, pIdx) => {
                       const hits =
                         row.hitIndices && row.hitIndices.length > 0
                           ? row.hitIndices
@@ -483,11 +483,7 @@ export function SyllableSoundBlock({ item, mode }: { item: MathItem; mode: Previ
                           key={`${row.word}-${pIdx}`}
                           className={hit ? 'is-hit' : undefined}
                         >
-                          {show
-                            ? graphemes.length
-                              ? highlightThemeLetters(part, graphemes)
-                              : part
-                            : '\u00a0'}
+                          {show ? parts[pIdx] : '\u00a0'}
                         </td>
                       )
                     })}
@@ -561,7 +557,7 @@ export function ListenCheckBlock({ item, mode }: { item: MathItem; mode: Preview
                   <span className="listen-check-caption">
                     {show
                       ? graphemes.length
-                        ? highlightThemeLetters(word, graphemes)
+                        ? highlightThemeLetters(word, graphemes, item.themeSound)
                         : word
                       : '\u00a0'}
                   </span>
@@ -589,7 +585,7 @@ export function ListenCheckBlock({ item, mode }: { item: MathItem; mode: Preview
               <span className={`listen-check-line${show ? ' filled' : ''}`}>
                 {show
                   ? graphemes.length
-                    ? highlightThemeLetters(word, graphemes)
+                    ? highlightThemeLetters(word, graphemes, item.themeSound)
                     : word
                   : '\u00a0'}
               </span>
@@ -607,7 +603,7 @@ export function SyllableCompleteBlock({ item, mode }: { item: MathItem; mode: Pr
   const graphemes = item.themeGraphemes ?? []
   const show = mode === 'answers'
   const paint = (text: string) =>
-    graphemes.length ? highlightThemeLetters(text, graphemes) : text
+    graphemes.length ? highlightThemeLetters(text, graphemes, item.themeSound) : text
   return (
     <div className="syllable-complete-block" aria-label="Compléter les mots">
       {item.prompt ? <p className="column-prompt">{item.prompt}</p> : null}
@@ -617,6 +613,7 @@ export function SyllableCompleteBlock({ item, mode }: { item: MathItem; mode: Pr
       >
         {rows.map((row, index) => {
           const blankCh = Math.max(2, Math.min(4, row.blank.length + 1))
+          const [before, blank, after] = highlightThemeParts([row.before, row.blank, row.after], graphemes, item.themeSound)
           return (
             <div className="syllable-complete-card" key={`sc-${index}-${row.word}`}>
               <div className="syllable-complete-image">
@@ -629,16 +626,16 @@ export function SyllableCompleteBlock({ item, mode }: { item: MathItem; mode: Pr
               <div className="syllable-complete-text">
                 <span className="syllable-complete-article">{paint(row.article)}</span>
                 {row.before ? (
-                  <span className="syllable-complete-affix">{paint(row.before)}</span>
+                  <span className="syllable-complete-affix">{before}</span>
                 ) : null}
                 <span
                   className={`syllable-complete-blank inline-answer-line${show ? ' filled' : ''}`}
                   style={{ '--syllable-blank-width': `${blankCh}ch` } as CSSProperties}
                 >
-                  {show ? paint(row.blank) : '\u00a0'}
+                  {show ? blank : '\u00a0'}
                 </span>
                 {row.after ? (
-                  <span className="syllable-complete-affix">{paint(row.after)}</span>
+                  <span className="syllable-complete-affix">{after}</span>
                 ) : null}
               </div>
               <div className="syllable-complete-qr">

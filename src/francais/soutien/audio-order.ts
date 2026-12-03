@@ -5,7 +5,7 @@ import { soutienAudioFor } from './audio'
 import type { SoutienVowelBank } from './banks'
 import type { SoutienGenerateOptions } from './generate-options'
 import { soutienImageFor } from './images'
-import { lessonWordsBySound, lessonWordsForText, wordHasLessonLetter } from './phoneme'
+import { lessonSyllableHits, lessonWordsBySound, lessonWordsForText, wordHasLessonLetter } from './phoneme'
 import { syllabifyFr } from './syllabify-fr'
 import { type1WordPool } from './type1-words'
 import { AUDIO_ORDER_CLIPS } from './gen-kind-helpers'
@@ -23,8 +23,9 @@ export function audioOrderLetterKey(word: string) {
 }
 
 export function shortAudioSyllable(word: string, bank: SoutienVowelBank): AudioOrderChoice | undefined {
-  const syllable = syllabifyFr(displayVocabLabel(word)).find((part) =>
-    [...part].filter((letter) => /\p{L}/u.test(letter)).length <= 3 && wordHasLessonLetter(part, bank))
+  const parts = syllabifyFr(displayVocabLabel(word))
+  const index = lessonSyllableHits(parts, bank).find((i) => parts[i]!.length <= 3)
+  const syllable = index != null ? parts[index] : undefined
   if (!syllable) return undefined
   const audioSrc = soutienAudioFor(syllable) ?? soutienAudioFor(word)
   return audioSrc ? { word: syllable, audioSrc } : undefined
@@ -47,7 +48,7 @@ export function audioOrderWordPool(
   for (const word of source) {
     const key = word.toLowerCase()
     if (seen.has(key) || !soutienAudioFor(word) || (mode === 'images' && !soutienImageFor(word))) continue
-    if (bank.sound === '/i/' && !wordHasLessonLetter(word, bank)) continue
+    if ((bank.id === 'e' || bank.id === 'ou' || bank.sound === '/i/') && !wordHasLessonLetter(word, bank)) continue
     seen.add(key)
     words.push(word)
   }
@@ -100,6 +101,6 @@ export function addAudioOrderSeries(previous: MathItem[], count: number, bank: S
     const slots = shuffle(rng, rows.map(({ word, imageSrc }, position) => ({
       correctNum: position + 1, ...(mode === 'images' ? { imageSrc } : { word }),
     })))
-    return withAudioOrder({ layout: 'audio-order', answer: '', themeGraphemes: [...bank.graphemes] }, { mode, clips, slots })
+    return withAudioOrder({ layout: 'audio-order', answer: '', themeGraphemes: [...bank.graphemes], themeSound: bank.sound }, { mode, clips, slots })
   })]
 }
