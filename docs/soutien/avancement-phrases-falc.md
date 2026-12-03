@@ -40,10 +40,11 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 | [q](../../src/francais/soutien/phrases/q.json) | 360 | 360 | 360 | 1 080 |
 | [r](../../src/francais/soutien/phrases/r.json) | 76 | 76 | 72 | 224 |
 | [s-s](../../src/francais/soutien/phrases/s-s.json) | 410 | 410 | 410 | 1 230 |
+| [s-z](../../src/francais/soutien/phrases/s-z.json) | 340 | 340 | 340 | 1 020 |
 | [u](../../src/francais/soutien/phrases/u.json) | 116 | 122 | 110 | 348 |
 | [x-gz](../../src/francais/soutien/phrases/x-gz.json) | 210 | 210 | 210 | 630 |
 | [y](../../src/francais/soutien/phrases/y.json) | 690 | 690 | 690 | 2 070 |
-| **Total des banques partagées** | **6 132** | **6 192** | **6 043** | **18 367** |
+| **Total des banques partagées** | **6 472** | **6 532** | **6 383** | **19 387** |
 
 Les 15 récits du thème « Les phrases » ont aussi été relus. Les 80 phrases servent à la lecture et à la remise en ordre. Les identifiants, les titres et les niveaux des récits sont conservés. [Récits d’Alphabétisation](../../src/alphabetisation/data/stories.ts)
 
@@ -54,7 +55,7 @@ Soutien français et Alphabétisation s’ouvrent sur la série de la lettre A e
 ## Vérifications
 
 ```sh
-node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu f g-g g-j gn h i ill in j k l m n o oi on ou p ph q r s-s u x-gz y
+node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu f g-g g-j gn h i ill in j k l m n o oi on ou p ph q r s-s s-z u x-gz y
 node --test tests/soutien/shared-words.test.mjs
 node tests/soutien/series-browser.mjs
 ```
@@ -79,12 +80,11 @@ Dans la banque S prononcé /s/, « asperge » réunit les variantes au singulier
 
 ## Relecture à poursuivre
 
-- [ ] **S prononcé /z/** — 540 phrases relues sur 1 020.
-- [ ] **Autres consonnes** — `t`, `v`, `w`, `x-ks`, `z`.
+- [ ] **Consonnes** — `t`, `v`, `w`, `x-ks`, `z`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **6 270 phrases dans 6 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **5 790 phrases dans 5 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
