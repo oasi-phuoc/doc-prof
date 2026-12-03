@@ -46,3 +46,7 @@ Les nouveaux exercices de CE, PE et PO sont des adaptations pédagogiques. Les d
 Les 47 enregistrements transmis avec le PDF de transcription alimentent 65 pistes et 229 questions originales. Les questions suivent l’ordre de l’écoute et proposent un QCM ou une réponse écrite courte. Les annonces et dialogues successifs sont découpés à partir de la première écoute, avec une transcription par extrait. Le registre `content/edito-b1-sources.json` conserve le nom du fichier reçu, son empreinte et les bornes des extraits.
 
 Ce lot est classé en A2–B1 dans la banque TCF. Le tag `niveau-strict` le réserve à ce niveau pour le choix manuel et les tirages. La Grammaire réutilise 42 enregistrements en B1 et Sciences et santé en réutilise 8 pour les habitudes alimentaires, le bien-être, la pharmacie et les soins.
+
+### Écoutes Édito TCF CSC
+
+Les 12 fichiers transmis du cahier Édito A1 donnent 15 extraits et 57 questions, classés en A0–A1 dans la banque TCF CSC. Les quatre dialogues de la piste 027 sont sélectionnables séparément. Les activités sont également classées en Grammaire A1. Dans Sciences et santé, le dialogue sur le dîner rejoint les habitudes alimentaires et le message sur les affaires de sport rejoint le bien-être. Le registre `content/edito-csc-sources.json` relie les extraits à leurs fichiers d’origine.

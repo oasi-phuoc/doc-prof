@@ -72600,5 +72600,1844 @@
         }
       }
     ]
+  },
+  {
+    "id": "tcf-edito-csc-016",
+    "niveau": "A0-A1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "Édito · Un artiste à la radio",
+    "scenario": "radio",
+    "scene": "Un artiste à la radio",
+    "tags": [
+      "niveau-strict"
+    ],
+    "consigne": "Écoutez le document. Répondez aux questions.",
+    "points": 4,
+    "support": {
+      "audio": "/lib/audio/tcf/co/edito-csc/016-un-artiste-a-la-radio.mp3",
+      "transcription": "Pour le festival de bande dessinée, mon invité est l’artiste Henrik Müller. Il a 34 ans. Il est né en Allemagne et il habite en France depuis 22 ans. Il aime la musique espagnole et le sport. Pour poser des questions à Henrik, téléphonez à la radio avant 19 heures."
+    },
+    "questions": [
+      {
+        "enonce": "Quel est le métier de l’invité ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Il est artiste.",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Il est médecin."
+          },
+          {
+            "id": "c",
+            "texte": "Il est cuisinier."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Il est artiste."
+          }
+        }
+      },
+      {
+        "enonce": "Dans quel pays est-il né ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "En Allemagne",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "En Espagne"
+          },
+          {
+            "id": "c",
+            "texte": "En France"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "En Allemagne"
+          }
+        }
+      },
+      {
+        "enonce": "Qu’est-ce qu’il aime en plus de la musique ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Le sport",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Le théâtre"
+          },
+          {
+            "id": "c",
+            "texte": "La danse"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le sport"
+          }
+        }
+      },
+      {
+        "enonce": "Avant quelle heure faut-il téléphoner ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "19 h",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "17 h"
+          },
+          {
+            "id": "c",
+            "texte": "20 h"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "19 h"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-edito-csc-027-1",
+    "niveau": "A0-A1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "Édito · Chercher le cinéma",
+    "scenario": "lieux-publics",
+    "scene": "Chercher le cinéma",
+    "tags": [
+      "niveau-strict"
+    ],
+    "consigne": "Écoutez le document. Répondez aux questions.",
+    "points": 2,
+    "support": {
+      "audio": "/lib/audio/tcf/co/edito-csc/027-1-chercher-le-cinema.mp3",
+      "transcription": "— Bonjour, je n’habite pas dans le quartier. Où est le cinéma, s’il vous plaît ?\n— Il est ici. Il y a un bon film aujourd’hui.\n— Ah super, merci !"
+    },
+    "questions": [
+      {
+        "enonce": "Quel lieu la personne cherche-t-elle ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Le cinéma",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "La gare"
+          },
+          {
+            "id": "c",
+            "texte": "La poste"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le cinéma"
+          }
+        }
+      },
+      {
+        "enonce": "Qu’est-ce qu’on peut voir aujourd’hui ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Un bon film",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un concert"
+          },
+          {
+            "id": "c",
+            "texte": "Une exposition"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Un bon film"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-edito-csc-027-2",
+    "niveau": "A0-A1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "Édito · Une photo chez Marie",
+    "scenario": "maison",
+    "scene": "Une photo chez Marie",
+    "tags": [
+      "niveau-strict"
+    ],
+    "consigne": "Écoutez le document. Répondez aux questions.",
+    "points": 2,
+    "support": {
+      "audio": "/lib/audio/tcf/co/edito-csc/027-2-une-photo-chez-marie.mp3",
+      "transcription": "— Il est très beau, ton appartement, Marie !\n— Merci. Il est grand et calme.\n— Et là, sur la photo, c’est qui ?\n— Ce sont mes grands-parents. Ils ont 86 ans."
+    },
+    "questions": [
+      {
+        "enonce": "Comment est l’appartement de Marie ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Grand et calme",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Petit et calme"
+          },
+          {
+            "id": "c",
+            "texte": "Grand et bruyant"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Grand et calme"
+          }
+        }
+      },
+      {
+        "enonce": "Qui est sur la photo ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Les grands-parents de Marie",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Les parents de Marie"
+          },
+          {
+            "id": "c",
+            "texte": "Les enfants de Marie"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Les grands-parents de Marie"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-edito-csc-027-3",
+    "niveau": "A0-A1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "Édito · Parler de musique",
+    "scenario": "loisirs",
+    "scene": "Parler de musique",
+    "tags": [
+      "niveau-strict"
+    ],
+    "consigne": "Écoutez le document. Répondez aux questions.",
+    "points": 2,
+    "support": {
+      "audio": "/lib/audio/tcf/co/edito-csc/027-3-parler-de-musique.mp3",
+      "transcription": "— Salut ! Qu’est-ce que tu écoutes ?\n— J’écoute de la musique. C’est du rock. Tu aimes la musique ?\n— Oui, mais je n’aime pas le rock. Je préfère la musique classique."
+    },
+    "questions": [
+      {
+        "enonce": "Quelle musique la première personne écoute-t-elle ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Du rock",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Du jazz"
+          },
+          {
+            "id": "c",
+            "texte": "De la musique classique"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Du rock"
+          }
+        }
+      },
+      {
+        "enonce": "Quelle musique l’autre personne préfère-t-elle ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "La musique classique",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Le rock"
+          },
+          {
+            "id": "c",
+            "texte": "Le rap"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "La musique classique"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-edito-csc-027-4",
+    "niveau": "A0-A1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "Édito · Une actrice et sa famille",
+    "scenario": "loisirs",
+    "scene": "Une actrice et sa famille",
+    "tags": [
+      "niveau-strict"
+    ],
+    "consigne": "Écoutez le document. Répondez aux questions.",
+    "points": 2,
+    "support": {
+      "audio": "/lib/audio/tcf/co/edito-csc/027-4-une-actrice-et-sa-famille.mp3",
+      "transcription": "— La femme là-bas, avec les photographes, c’est une célébrité ?\n— Oui, c’est une actrice de cinéma. Elle est japonaise.\n— Elle est avec son mari ?\n— Mais non, c’est son fils."
+    },
+    "questions": [
+      {
+        "enonce": "Quel est le métier de la femme avec les photographes ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Actrice",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Chanteuse"
+          },
+          {
+            "id": "c",
+            "texte": "Journaliste"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Actrice"
+          }
+        }
+      },
+      {
+        "enonce": "Qui accompagne l’actrice ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Son fils",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Son mari"
+          },
+          {
+            "id": "c",
+            "texte": "Son frère"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Son fils"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-edito-csc-037",
+    "niveau": "A0-A1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "Édito · Préparer le dîner à la maison",
+    "scenario": "maison",
+    "scene": "Préparer le dîner à la maison",
+    "tags": [
+      "niveau-strict"
+    ],
+    "consigne": "Écoutez le document. Répondez aux questions.",
+    "points": 5,
+    "support": {
+      "audio": "/lib/audio/tcf/co/edito-csc/037-preparer-le-diner-a-la-maison.mp3",
+      "transcription": "— On mange à la maison ou au restaurant ?\n— À la maison. Je fais le dîner.\n— OK, chérie. Et qu’est-ce qu’on mange ?\n— Alors, qu’est-ce qu’on a ici ? Des œufs, du fromage, de la crème. Une quiche ou une omelette ?\n— Oh oui, j’adore ton omelette. Elle est délicieuse. Je voudrais manger une salade aussi.\n— On n’a pas de salade verte, mais on a des tomates. Je fais une salade de tomates.\n— Ah oui, une salade de tomates. C’est bon avec l’omelette. Moi, je fais le dessert. Une tarte aux pommes avec de la glace ?\n— Super ! Mais est-ce qu’on a de la glace ?\n— Je regarde. Oh non, pas de glace !\n— Pas de problème, ma chérie. Je vais à l’épicerie pour acheter un pot de glace."
+    },
+    "questions": [
+      {
+        "enonce": "Où les deux personnes vont-elles manger ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "À la maison",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Au restaurant"
+          },
+          {
+            "id": "c",
+            "texte": "Chez des amis"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "À la maison"
+          }
+        }
+      },
+      {
+        "enonce": "Quel plat choisissent-elles ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Une omelette",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Une quiche"
+          },
+          {
+            "id": "c",
+            "texte": "Une soupe"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une omelette"
+          }
+        }
+      },
+      {
+        "enonce": "Quelle salade vont-elles préparer ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Une salade de tomates",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Une salade verte"
+          },
+          {
+            "id": "c",
+            "texte": "Une salade de pommes de terre"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une salade de tomates"
+          }
+        }
+      },
+      {
+        "enonce": "Quel dessert proposent-elles ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Une tarte aux pommes",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un gâteau au chocolat"
+          },
+          {
+            "id": "c",
+            "texte": "Une salade de fruits"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une tarte aux pommes"
+          }
+        }
+      },
+      {
+        "enonce": "Que vont-elles acheter à l’épicerie ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Un pot de glace",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un paquet de riz"
+          },
+          {
+            "id": "c",
+            "texte": "Une bouteille de lait"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Un pot de glace"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-edito-csc-056",
+    "niveau": "A0-A1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "Édito · Faire sa valise pour Nice",
+    "scenario": "vacances",
+    "scene": "Faire sa valise pour Nice",
+    "tags": [
+      "niveau-strict"
+    ],
+    "consigne": "Écoutez le document. Répondez aux questions.",
+    "points": 6,
+    "support": {
+      "audio": "/lib/audio/tcf/co/edito-csc/056-faire-sa-valise-pour-nice.mp3",
+      "transcription": "— Jérémy, tu prends quels vêtements pour aller chez ma sœur, à Nice ?\n— Je prends des vêtements simples : mon jean noir, un tee-shirt et un pull.\n— Tu prends un pull ? Tu vas avoir chaud, non ? Il pleut à Lyon, mais à Nice, au printemps, il fait beau.\n— Une minute, je regarde la météo. Ah oui, il va faire très beau et chaud, 26 degrés. Alors, je prends mon short rouge et des tee-shirts. Je vais aussi prendre un pantalon pour aller au restaurant le soir. Et toi, qu’est-ce que tu mets dans la valise ?\n— Je prends ma belle robe rouge, ma jupe jaune et un tee-shirt.\n— Ah oui, la robe rouge te va bien. Tu prends tes chaussures noires ?\n— Non, je préfère mettre mes baskets. On va visiter la ville et on va beaucoup marcher.\n— D’accord. On prend aussi l’ordinateur ?\n— Oh non ! Pas l’ordinateur, il est lourd. On prend la tablette. Elle est légère.\n— Oui, c’est vrai. C’est plus pratique. Je vais mettre la tablette dans mon sac à dos. Ah ! Je prends aussi des lunettes de soleil et un chapeau."
+    },
+    "questions": [
+      {
+        "enonce": "Où Jérémy va-t-il ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "À Nice",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "À Lyon"
+          },
+          {
+            "id": "c",
+            "texte": "À Paris"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "À Nice"
+          }
+        }
+      },
+      {
+        "enonce": "Quelle température annonce la météo à Nice ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "26 degrés",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "16 degrés"
+          },
+          {
+            "id": "c",
+            "texte": "20 degrés"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "26 degrés"
+          }
+        }
+      },
+      {
+        "enonce": "Quel short Jérémy va-t-il prendre ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Un short rouge",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un short noir"
+          },
+          {
+            "id": "c",
+            "texte": "Un short jaune"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Un short rouge"
+          }
+        }
+      },
+      {
+        "enonce": "Quelles chaussures la femme choisit-elle ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Des baskets",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Des bottes"
+          },
+          {
+            "id": "c",
+            "texte": "Des sandales"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Des baskets"
+          }
+        }
+      },
+      {
+        "enonce": "Quel appareil prennent-ils ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Une tablette",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un ordinateur"
+          },
+          {
+            "id": "c",
+            "texte": "Une télévision"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une tablette"
+          }
+        }
+      },
+      {
+        "enonce": "Que prend Jérémy en plus à la fin ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Des lunettes de soleil et un chapeau",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un parapluie et un manteau"
+          },
+          {
+            "id": "c",
+            "texte": "Une écharpe et des gants"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Des lunettes de soleil et un chapeau"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-edito-csc-038",
+    "niveau": "A0-A1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "Édito · Un pique-nique d’anniversaire",
+    "scenario": "fetes",
+    "scene": "Un pique-nique d’anniversaire",
+    "tags": [
+      "niveau-strict"
+    ],
+    "consigne": "Écoutez le document. Répondez aux questions.",
+    "points": 5,
+    "support": {
+      "audio": "/lib/audio/tcf/co/edito-csc/038-un-pique-nique-danniversaire.mp3",
+      "transcription": "Salut, c’est Émile. Je t’appelle pour t’inviter à un pique-nique d’anniversaire. Zoé va avoir 18 ans. Rendez-vous mercredi au parc. Je prépare son gâteau au chocolat préféré. Est-ce que tu peux apporter une boisson, s’il te plaît ? Viens à 13 heures. Merci et à mercredi !"
+    },
+    "questions": [
+      {
+        "enonce": "Pourquoi Émile téléphone-t-il ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Pour inviter à un anniversaire",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Pour annuler un rendez-vous"
+          },
+          {
+            "id": "c",
+            "texte": "Pour demander une adresse"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Pour inviter à un anniversaire"
+          }
+        }
+      },
+      {
+        "enonce": "Quel âge Zoé va-t-elle avoir ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "18 ans",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "16 ans"
+          },
+          {
+            "id": "c",
+            "texte": "20 ans"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "18 ans"
+          }
+        }
+      },
+      {
+        "enonce": "Où a lieu le pique-nique ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Au parc",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "À l’école"
+          },
+          {
+            "id": "c",
+            "texte": "Au restaurant"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Au parc"
+          }
+        }
+      },
+      {
+        "enonce": "Que faut-il apporter ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Une boisson",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un gâteau"
+          },
+          {
+            "id": "c",
+            "texte": "Des fruits"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une boisson"
+          }
+        }
+      },
+      {
+        "enonce": "À quelle heure faut-il venir ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "À 13 h",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "À 11 h"
+          },
+          {
+            "id": "c",
+            "texte": "À 15 h"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "À 13 h"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-edito-csc-047",
+    "niveau": "A0-A1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "Édito · Un retard sur la ligne de tram B",
+    "scenario": "transports",
+    "scene": "Un retard sur la ligne de tram B",
+    "tags": [
+      "niveau-strict"
+    ],
+    "consigne": "Écoutez le document. Répondez aux questions.",
+    "points": 3,
+    "support": {
+      "audio": "/lib/audio/tcf/co/edito-csc/047-un-retard-sur-la-ligne-de-tram-b.mp3",
+      "transcription": "Attention, ce message est pour les passagers du tram B en direction de Bibliothèque universitaire. Le tram a un retard d’une heure. Vous pouvez prendre le bus 2 à la station Hôtel-de-Ville, juste à côté de la pharmacie, ou le bus 3 sur la place Victor-Hugo."
+    },
+    "questions": [
+      {
+        "enonce": "Quel tram a du retard ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Le tram B",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Le tram A"
+          },
+          {
+            "id": "c",
+            "texte": "Le tram C"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le tram B"
+          }
+        }
+      },
+      {
+        "enonce": "Quel est le retard annoncé ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Une heure",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Dix minutes"
+          },
+          {
+            "id": "c",
+            "texte": "Deux heures"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une heure"
+          }
+        }
+      },
+      {
+        "enonce": "Où peut-on prendre le bus 2 ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "À la station Hôtel-de-Ville",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Sur la place Victor-Hugo"
+          },
+          {
+            "id": "c",
+            "texte": "Devant la bibliothèque universitaire"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "À la station Hôtel-de-Ville"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-edito-csc-069",
+    "niveau": "A0-A1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "Édito · Changer un rendez-vous avec un ami",
+    "scenario": "fetes",
+    "scene": "Changer un rendez-vous avec un ami",
+    "tags": [
+      "niveau-strict"
+    ],
+    "consigne": "Écoutez le document. Répondez aux questions.",
+    "points": 5,
+    "support": {
+      "audio": "/lib/audio/tcf/co/edito-csc/069-changer-un-rendez-vous-avec-un-ami.mp3",
+      "transcription": "Salut, c’est Ludo. Je ne peux pas aller voir l’exposition avec toi demain. Célia travaille, alors je m’occupe de ma fille. Le matin, je fais les courses. Ça te dit de venir à la maison l’après-midi ? Nous pouvons jouer aux jeux vidéo. Je fais une tarte. Prends un jus de pomme."
+    },
+    "questions": [
+      {
+        "enonce": "Où Ludo ne peut-il pas aller demain ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "À l’exposition",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Au cinéma"
+          },
+          {
+            "id": "c",
+            "texte": "Au restaurant"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "À l’exposition"
+          }
+        }
+      },
+      {
+        "enonce": "De qui Ludo s’occupe-t-il ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "De sa fille",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "De sa sœur"
+          },
+          {
+            "id": "c",
+            "texte": "De son frère"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "De sa fille"
+          }
+        }
+      },
+      {
+        "enonce": "Quand propose-t-il de venir à la maison ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "L’après-midi",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Le matin"
+          },
+          {
+            "id": "c",
+            "texte": "Le soir"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "L’après-midi"
+          }
+        }
+      },
+      {
+        "enonce": "Quelle activité propose-t-il à son ami ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Jouer aux jeux vidéo",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Regarder un film"
+          },
+          {
+            "id": "c",
+            "texte": "Écouter un concert"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Jouer aux jeux vidéo"
+          }
+        }
+      },
+      {
+        "enonce": "Que demande-t-il d’apporter ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Un jus de pomme",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un jus d’orange"
+          },
+          {
+            "id": "c",
+            "texte": "Une bouteille d’eau"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Un jus de pomme"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-edito-csc-079",
+    "niveau": "A0-A1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "Édito · Une fuite d’eau au bureau",
+    "scenario": "travail",
+    "scene": "Une fuite d’eau au bureau",
+    "tags": [
+      "niveau-strict"
+    ],
+    "consigne": "Écoutez le document. Répondez aux questions.",
+    "points": 4,
+    "support": {
+      "audio": "/lib/audio/tcf/co/edito-csc/079-une-fuite-deau-au-bureau.mp3",
+      "transcription": "Salut, c’est Doria. Il y a une fuite d’eau au bureau et je dois déménager tes affaires. Il est déjà 17 h 30. Je dois vite partir. Je mets tes livres dans le couloir et ton ordinateur à gauche de l’armoire. N’oublie pas la réunion de mardi à 15 h 30. À demain !"
+    },
+    "questions": [
+      {
+        "enonce": "Pourquoi Doria déplace-t-elle les affaires ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Il y a une fuite d’eau.",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Le bureau va fermer."
+          },
+          {
+            "id": "c",
+            "texte": "Une réunion commence."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Il y a une fuite d’eau."
+          }
+        }
+      },
+      {
+        "enonce": "Où met-elle les livres ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Dans le couloir",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Dans l’armoire"
+          },
+          {
+            "id": "c",
+            "texte": "Sur son bureau"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Dans le couloir"
+          }
+        }
+      },
+      {
+        "enonce": "Où met-elle l’ordinateur ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "À gauche de l’armoire",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "À droite de l’armoire"
+          },
+          {
+            "id": "c",
+            "texte": "Dans l’armoire"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "À gauche de l’armoire"
+          }
+        }
+      },
+      {
+        "enonce": "Quel jour a lieu la réunion ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Mardi",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Mercredi"
+          },
+          {
+            "id": "c",
+            "texte": "Jeudi"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Mardi"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-edito-csc-057",
+    "niveau": "A0-A1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "Édito · Préparer un week-end en Bretagne",
+    "scenario": "vacances",
+    "scene": "Préparer un week-end en Bretagne",
+    "tags": [
+      "niveau-strict"
+    ],
+    "consigne": "Écoutez le document. Répondez aux questions.",
+    "points": 4,
+    "support": {
+      "audio": "/lib/audio/tcf/co/edito-csc/057-preparer-un-week-end-en-bretagne.mp3",
+      "transcription": "Salut, c’est Victor. Je suis arrivé en Bretagne. Je t’attends. Il pleut souvent, prends ton imperméable. Pour les randonnées, il faut des baskets et un sac à dos. Tu peux prendre tes lunettes de soleil, il va faire beau ce week-end. Appelle-moi si ton train est en retard."
+    },
+    "questions": [
+      {
+        "enonce": "Où Victor est-il arrivé ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "En Bretagne",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "En Normandie"
+          },
+          {
+            "id": "c",
+            "texte": "Dans le Jura"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "En Bretagne"
+          }
+        }
+      },
+      {
+        "enonce": "Quel vêtement conseille-t-il pour la pluie ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Un imperméable",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un maillot de bain"
+          },
+          {
+            "id": "c",
+            "texte": "Un pull à manches courtes"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Un imperméable"
+          }
+        }
+      },
+      {
+        "enonce": "Quelles chaussures faut-il pour la randonnée ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Des baskets",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Des sandales"
+          },
+          {
+            "id": "c",
+            "texte": "Des chaussures de ville"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Des baskets"
+          }
+        }
+      },
+      {
+        "enonce": "Que faut-il faire si le train est en retard ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Appeler Victor",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Acheter un autre billet"
+          },
+          {
+            "id": "c",
+            "texte": "Rentrer à la maison"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Appeler Victor"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-edito-csc-088",
+    "niveau": "A0-A1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "Édito · Préparer ses affaires de sport",
+    "scenario": "loisirs",
+    "scene": "Préparer ses affaires de sport",
+    "tags": [
+      "niveau-strict"
+    ],
+    "consigne": "Écoutez le document. Répondez aux questions.",
+    "points": 4,
+    "support": {
+      "audio": "/lib/audio/tcf/co/edito-csc/088-preparer-ses-affaires-de-sport.mp3",
+      "transcription": "Bonjour, c’est Marc. Aujourd’hui, on fait du sport et il ne faut rien oublier. Pour le sauna, apporte ta serviette de bain et une bouteille d’eau. Pour la gymnastique, prends une corde à sauter. Apporte aussi un livre, car lire fait perdre des calories. Merci !"
+    },
+    "questions": [
+      {
+        "enonce": "Quelle activité est prévue aujourd’hui ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Faire du sport",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Aller au cinéma"
+          },
+          {
+            "id": "c",
+            "texte": "Faire des courses"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Faire du sport"
+          }
+        }
+      },
+      {
+        "enonce": "Quelle boisson faut-il apporter au sauna ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "De l’eau",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Du jus"
+          },
+          {
+            "id": "c",
+            "texte": "Du lait"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "De l’eau"
+          }
+        }
+      },
+      {
+        "enonce": "Quel objet faut-il prendre pour la gymnastique ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Une corde à sauter",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un ballon"
+          },
+          {
+            "id": "c",
+            "texte": "Une raquette"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une corde à sauter"
+          }
+        }
+      },
+      {
+        "enonce": "Que demande encore Marc à la fin ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Un livre",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un téléphone"
+          },
+          {
+            "id": "c",
+            "texte": "Un cahier"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Un livre"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-edito-csc-100",
+    "niveau": "A0-A1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "Édito · Préparer des vacances en Normandie",
+    "scenario": "vacances",
+    "scene": "Préparer des vacances en Normandie",
+    "tags": [
+      "niveau-strict"
+    ],
+    "consigne": "Écoutez le document. Répondez aux questions.",
+    "points": 4,
+    "support": {
+      "audio": "/lib/audio/tcf/co/edito-csc/100-preparer-des-vacances-en-normandie.mp3",
+      "transcription": "Salut, c’est Flora. Je t’appelle pour nos vacances en Normandie. J’ai les billets de train. Arrivée à Rouen jeudi soir et retour mardi. Comme activité, on peut aller à la mer. Je m’occupe de la location de voiture. Tu peux réserver la chambre d’hôtes avec deux lits simples ? Merci !"
+    },
+    "questions": [
+      {
+        "enonce": "Où Flora veut-elle partir en vacances ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "En Normandie",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "En Bretagne"
+          },
+          {
+            "id": "c",
+            "texte": "En Alsace"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "En Normandie"
+          }
+        }
+      },
+      {
+        "enonce": "Quand le train arrive-t-il à Rouen ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Jeudi soir",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Mardi soir"
+          },
+          {
+            "id": "c",
+            "texte": "Jeudi matin"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Jeudi soir"
+          }
+        }
+      },
+      {
+        "enonce": "Que propose Flora comme activité ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Aller à la mer",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Visiter un musée"
+          },
+          {
+            "id": "c",
+            "texte": "Faire du ski"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Aller à la mer"
+          }
+        }
+      },
+      {
+        "enonce": "Que doit-on réserver ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Une chambre avec deux lits simples",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Une chambre avec un grand lit"
+          },
+          {
+            "id": "c",
+            "texte": "Une voiture pour deux personnes"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une chambre avec deux lits simples"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-edito-csc-111",
+    "niveau": "A0-A1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "Édito · L’arrivée d’une nouvelle stagiaire",
+    "scenario": "travail",
+    "scene": "L’arrivée d’une nouvelle stagiaire",
+    "tags": [
+      "niveau-strict"
+    ],
+    "consigne": "Écoutez le document. Répondez aux questions.",
+    "points": 5,
+    "support": {
+      "audio": "/lib/audio/tcf/co/edito-csc/111-larrivee-dune-nouvelle-stagiaire.mp3",
+      "transcription": "Bonjour, c’est monsieur Guybert. Notre nouvelle stagiaire, Ryoko, commence demain. Ses horaires de travail sont 9 heures – 17 h 30. Elle va télétravailler le vendredi. Vous pouvez lui envoyer un mail. Mardi, je suis en réunion chez un client jusqu’à 18 heures. La cheffe d’équipe va lui expliquer ses dossiers. Merci !"
+    },
+    "questions": [
+      {
+        "enonce": "Quand la nouvelle stagiaire commence-t-elle ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Demain",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Aujourd’hui"
+          },
+          {
+            "id": "c",
+            "texte": "La semaine prochaine"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Demain"
+          }
+        }
+      },
+      {
+        "enonce": "À quelle heure commence sa journée de travail ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "À 9 h",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "À 8 h"
+          },
+          {
+            "id": "c",
+            "texte": "À 10 h"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "À 9 h"
+          }
+        }
+      },
+      {
+        "enonce": "Quel jour travaille-t-elle à distance ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Vendredi",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Mardi"
+          },
+          {
+            "id": "c",
+            "texte": "Jeudi"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Vendredi"
+          }
+        }
+      },
+      {
+        "enonce": "Comment peut-on lui écrire ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Par e-mail",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Par lettre"
+          },
+          {
+            "id": "c",
+            "texte": "Par SMS"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Par e-mail"
+          }
+        }
+      },
+      {
+        "enonce": "Qui va lui expliquer ses dossiers ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "La cheffe d’équipe",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un client"
+          },
+          {
+            "id": "c",
+            "texte": "Un autre stagiaire"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "La cheffe d’équipe"
+          }
+        }
+      }
+    ]
   }
 ]

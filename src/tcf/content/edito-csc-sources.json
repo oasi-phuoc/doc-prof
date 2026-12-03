@@ -1,0 +1,184 @@
+[
+  {
+    "id": "tcf-edito-csc-016",
+    "filename": "piste_016.mp3",
+    "sha256": "1d7a4f7cb9e2717da7f71ea4ac69cb34a93a2fdd7e8a26dea8e50ab8429c923e",
+    "excerpts": [
+      [
+        5.55,
+        41.5022
+      ]
+    ],
+    "grammarTheme": "presenter"
+  },
+  {
+    "id": "tcf-edito-csc-027-1",
+    "filename": "piste_027.mp3",
+    "sha256": "d0a913f537c66765735de25ed5fa1c2c4398cebdd901e0da72a886d913e49bec",
+    "excerpts": [
+      [
+        9.59,
+        27.55
+      ]
+    ],
+    "grammarTheme": "se-deplacer"
+  },
+  {
+    "id": "tcf-edito-csc-027-2",
+    "filename": "piste_027.mp3",
+    "sha256": "d0a913f537c66765735de25ed5fa1c2c4398cebdd901e0da72a886d913e49bec",
+    "excerpts": [
+      [
+        29.94,
+        46.95
+      ]
+    ],
+    "grammarTheme": "famille"
+  },
+  {
+    "id": "tcf-edito-csc-027-3",
+    "filename": "piste_027.mp3",
+    "sha256": "d0a913f537c66765735de25ed5fa1c2c4398cebdd901e0da72a886d913e49bec",
+    "excerpts": [
+      [
+        49.7,
+        71.24
+      ]
+    ],
+    "grammarTheme": "loisirs"
+  },
+  {
+    "id": "tcf-edito-csc-027-4",
+    "filename": "piste_027.mp3",
+    "sha256": "d0a913f537c66765735de25ed5fa1c2c4398cebdd901e0da72a886d913e49bec",
+    "excerpts": [
+      [
+        73.45,
+        91.6403
+      ]
+    ],
+    "grammarTheme": "famille"
+  },
+  {
+    "id": "tcf-edito-csc-037",
+    "filename": "piste_037.mp3",
+    "sha256": "432ea5ff5e815ae17d715942c5595ac76903b14d00749efcf498062f5c2e7846",
+    "excerpts": [
+      [
+        6.5,
+        87.3599
+      ]
+    ],
+    "grammarTheme": "cuisine",
+    "healthTheme": "alimentation"
+  },
+  {
+    "id": "tcf-edito-csc-056",
+    "filename": "piste_056.mp3",
+    "sha256": "3171354e95a078bf3586e93e6f776322f98e1320c4c57c312e3c34cc2414bed4",
+    "excerpts": [
+      [
+        7.36,
+        110.68
+      ]
+    ],
+    "grammarTheme": "vacances"
+  },
+  {
+    "id": "tcf-edito-csc-038",
+    "filename": "piste_038.mp3",
+    "sha256": "6255971440fe89091f1e1934812223b843358b51357f66a6743c3daa3533488c",
+    "excerpts": [
+      [
+        8.58,
+        37.6916
+      ]
+    ],
+    "grammarTheme": "fetes"
+  },
+  {
+    "id": "tcf-edito-csc-047",
+    "filename": "piste_047.mp3",
+    "sha256": "e774d5a562bc436f702b438efd9f89df54f8a025108df627824d75c6b0bf7727",
+    "excerpts": [
+      [
+        8.4,
+        38.2
+      ]
+    ],
+    "grammarTheme": "se-deplacer"
+  },
+  {
+    "id": "tcf-edito-csc-069",
+    "filename": "piste_069.mp3",
+    "sha256": "a05d710cb021464a3381cf62401712f12c3e58c245f9404d2c7aae4ea4bfb9dd",
+    "excerpts": [
+      [
+        8.46,
+        40.34
+      ]
+    ],
+    "grammarTheme": "inviter"
+  },
+  {
+    "id": "tcf-edito-csc-079",
+    "filename": "piste_079.mp3",
+    "sha256": "46a455a36ff02a69ef9d16a21ce6b52dbd125de6891f81c3d11bcf7a268bf0e8",
+    "excerpts": [
+      [
+        8.3,
+        38.3
+      ]
+    ],
+    "grammarTheme": "travail"
+  },
+  {
+    "id": "tcf-edito-csc-057",
+    "filename": "piste_057.mp3",
+    "sha256": "eac20a2bbad3f0308f815fb15d30886fbbc2f1843e371150ccf3974af7d2f5a0",
+    "excerpts": [
+      [
+        8.79,
+        35.42
+      ]
+    ],
+    "grammarTheme": "vacances"
+  },
+  {
+    "id": "tcf-edito-csc-088",
+    "filename": "piste_088.mp3",
+    "sha256": "76c4cad5e70bb2833113455272d3b688fc8d5b942738bae5cc9d622ddd1e1ceb",
+    "excerpts": [
+      [
+        7.98,
+        33.7244
+      ]
+    ],
+    "grammarTheme": "sport",
+    "healthTheme": "bien-etre"
+  },
+  {
+    "id": "tcf-edito-csc-100",
+    "filename": "piste_100.mp3",
+    "sha256": "f387ca6273d53ba5d14950ecd7e273d78631a747a8fc7310801effff34563e62",
+    "excerpts": [
+      [
+        8.28,
+        37.43
+      ]
+    ],
+    "grammarTheme": "vacances"
+  },
+  {
+    "id": "tcf-edito-csc-111",
+    "filename": "piste_111.mp3",
+    "sha256": "bd5b722a3831af5e10194aa7ccb3fbbf06a291c58654e4028d0c38a068c1d6e3",
+    "excerpts": [
+      [
+        8.28,
+        47.66
+      ]
+    ],
+    "grammarTheme": "integration-entreprise"
+  }
+]

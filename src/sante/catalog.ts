@@ -51,9 +51,7 @@ export const SANTE_TOPICS: Topic[] = [
 export const santeThemeDisplayLevels: Readonly<Partial<Record<string, SanteLevel>>> = {
   ...fixedSanteThemeLevels,
   'sante-hygiene': 'A2',
-  'sante-alimentation': 'A2',
   'sante-sante-mentale': 'B1',
-  'sante-bien-etre': 'B1',
   'sante-stress': 'B1',
 }
 
