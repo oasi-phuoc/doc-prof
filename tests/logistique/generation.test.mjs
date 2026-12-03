@@ -2559,3 +2559,14 @@ test('le lot v112 conserve les diplômes, les six associations ISO et le dessin 
   ])
   assert(units.every(({ assessment }) => assessment?.points > 0 && assessment.bloom && assessment.criteria))
 })
+
+test('le lot v113 conserve les dimensions et les vitesses connues dans ses deux formulations', () => {
+  const units = validateHistoricalLot('v112', 'v113', 4, (code) =>
+    code.startsWith('50') ? ['CFC'] : ['AFP', 'CFC'])
+  const find = (ref) => units.find(({ id }) => id.includes(`pdf-${ref}-`))
+  const capacity = find(2458)
+  assert.equal(capacity.answer, '40,25 m³.')
+  assert(Object.values(capacity.wording).every((wording) => wording.includes('2,5 m') && wording.includes('8,2 m')))
+  assert.equal(find(2522).answer, '18,33 m/min puis 11,67 m/min.')
+  assert.equal(find(2579).choice.correct.length, 2)
+})
