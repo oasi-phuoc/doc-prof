@@ -2570,3 +2570,32 @@ test('le lot v113 conserve les dimensions et les vitesses connues dans ses deux 
   assert.equal(find(2522).answer, '18,33 m/min puis 11,67 m/min.')
   assert.equal(find(2579).choice.correct.length, 2)
 })
+
+test('les entraînements v114 interprètent treize marquages distincts et gardent les données des cas', () => {
+  const revision = 'logistique-entrainements-reception-production-v114'
+  const previous = logistiquePublications.find((publication) => publication.revision === 'logistique-ancienne-banque-v113')
+  const { units } = logistiquePublications.find((publication) => publication.revision === revision)
+  assert.deepEqual(units.slice(0, previous.units.length), previous.units)
+  const added = units.slice(previous.units.length)
+  const markings = added.filter(({ photoTask }) => photoTask)
+  assert.equal(markings.length, 13)
+  assert.equal(new Set(markings.map(({ photoTask }) => photoTask.image.src)).size, 13)
+  assert(markings.every(({ photoTask }) => photoTask.image.caption === '' && existsSync(root + '/public' + photoTask.image.src)))
+  const cases = added.filter(({ kind }) => kind === 'situation')
+  assert.deepEqual(cases.map(({ table }) => table.questions.length), [4, 3, 4, 4])
+  assert.equal(cases[0].table.questions[1].answer, '4 boîtes manquent.')
+  assert.equal(cases[1].table.questions[1].answer, '70 % des clients interrogés.')
+  assert.equal(cases[2].table.questions[2].answer, '6 vis.')
+  assert.equal(cases[3].table.questions[2].answer, '192 vis V4.')
+  assert.match(cases[3].table.questions[3].answer, /^32 vis V4 manquent/)
+  for (const entry of added) {
+    if (entry.table) assert(validLogistiqueExerciseTable(entry.table), entry.id)
+    for (const diploma of entry.approvedFor) {
+      const page = { ...config(diploma, entry.module, entry.kind), logistiqueBankRevision: revision,
+        logistiquePresentation: entry.table?.presentation ?? entry.photoTask?.presentation }
+      const [item] = generateLogistique(page, 43, [entry]).items
+      assert.equal(item?.prompt, entry.wording[diploma === 'AFP' ? 'falc' : 'normal'], entry.id)
+      assert(validLogistiquePages([{ ...page, libreItems: [item] }]), entry.id)
+    }
+  }
+})
