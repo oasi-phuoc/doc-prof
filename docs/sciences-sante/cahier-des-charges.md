@@ -171,6 +171,13 @@ Objectif proposé pour un premier ensemble complet après inventaire. **Dix ense
 - Onze thèmes proposent 10 scénarios de production orale chacun. « Chez le médecin et à la pharmacie » donne accès à 60 scénarios, répartis en six sous-thèmes dans le sélecteur. Le gabarit TCF présente une scène de quatre images en A1 et une seule image en A2. [Situations de soins](po-illustree-soins.md)
 - Les questions restent ensemble sur la feuille par défaut. Les sauts manuels répartissent les questions de compréhension si nécessaire. La place disponible dépend de la hauteur réelle de l’en-tête, du pied de page et du contenu. Le bouton Imprimer prépare un PDF élève et un PDF suffixé `_CORRIGE.pdf` lorsque le corrigé est disponible et sélectionné.
 
+### A1 – Chez le dentiste
+
+- La compréhension orale réunit trois pistes A1 de la banque TCF sur la date d’un rendez-vous, une dent cassée et un rappel du cabinet.
+- La compréhension écrite contient 25 documents et 100 questions. Chaque document existe en texte et en image au format courriel, message WhatsApp ou affiche. Le sujet de M. Collet conserve son identifiant historique. Sa formulation est adaptée au niveau A1.
+- La production écrite contient 25 sujets avec corrigé, dont quatre formulaires. Les sujets abordent notamment le rendez-vous, la radiographie, le devis, l’attestation et l’appareil dentaire.
+- La production orale contient dix situations de quatre images. Sept scènes ont été créées pour ce thème. Les trois autres reprennent les situations de consultation, de recherche du cabinet et de brossage. [Banque des scènes orales](../../src/sante/oral-scenes.json)
+
 ## Critères de réception
 
 - Les douze thèmes sont présents et les niveaux suivent la difficulté réelle des tâches. Une option ne peut être choisie que si une fiche exploitable lui correspond.

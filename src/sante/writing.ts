@@ -5,8 +5,9 @@ import { BODY_WRITING_TYPE, bodyWritingBank } from './production-corps'
 import { santeReadingGenre, santeReadingsForTopic } from './reading'
 import { santeSequenceActivities } from './sequences'
 import type { SanteActivity } from './types'
-import { dentalAppointment, healthWritingPosters, teleconsultationPoster } from './documents-cabinet'
+import { healthWritingPosters, teleconsultationPoster } from './documents-cabinet'
 import briefs from './writing-briefs.json'
+import { dentalWritingBank } from './dental-writing'
 import { independentWritingSituations } from './writing-situations'
 
 const topics = ['visage', 'douleurs', 'organes', 'maladies', 'specialistes', 'soins', 'dentiste', 'pharmacie', 'hygiene', 'alimentation', 'sante-mentale', 'bien-etre', 'stress']
@@ -59,10 +60,10 @@ export const santeWritingActivities = topics.map<SanteActivity>(topic => {
     activity.topic === topic && activity.exercise?.competence === 'PE' ? [activity.exercise] : [])
   const pharmacyDialogue = topic === 'pharmacie' ? tcfExerciseById('tcf-a1-tpa-pe-3') : undefined
   if (pharmacyDialogue?.competence === 'PE') previous.push(pharmacyDialogue)
-  const bank = [...previous, ...documents.filter(document => briefByDocument[document.id]).map(writingFromDocument)].slice(0, 25)
+  const bank = topic === 'dentiste' ? [...dentalWritingBank]
+    : [...previous, ...documents.filter(document => briefByDocument[document.id]).map(writingFromDocument)].slice(0, 25)
   if (topic === 'maladies') bank.push(...healthWritingPosters)
   if (topic === 'specialistes') bank.push(teleconsultationPoster)
-  if (topic === 'dentiste') bank.push(dentalAppointment)
   const exercise = bank[0]!
   const level = exercise.niveau === 'A0-A1' ? 'A1' : exercise.niveau === 'A1-A2' ? 'A2' : 'B1'
   const id = `${topic}-pe-${level.toLowerCase()}`

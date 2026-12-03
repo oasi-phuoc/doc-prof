@@ -13,7 +13,7 @@ test('les exercices Santé reprennent leur support édité et leur pagination', 
       server.ssrLoadModule('/src/components/generator/libre/profiles.ts'),
     ])
     const linked = catalogue.SANTE_EXERCISE_TYPES.filter(({ id }) => profile.liveEditorProfile('santé', id, 'a4-portrait') === 'activite-sante')
-    assert.equal(linked.length, 66)
+    assert.equal(linked.length, 68)
     const competences = new Set()
     for (const { id, topic } of linked) {
       const source = sante.santeExerciseForType(id)

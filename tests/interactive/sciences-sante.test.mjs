@@ -113,6 +113,7 @@ test('Sciences et santé propose les quatre compétences à la fin de chaque th�
       ['sante-corps', 'sante-visage', 'sante-maladies', 'sante-organes'].includes(topic) ? 'Vocabulaire' : 'Théorie')), topic)
     const skills = types.map(({ id }) => santeActivityCompetence(id)).filter(Boolean)
     assert.deepEqual([...new Set(skills)], ['CO', 'CE', 'PE', 'PO'], topic)
+    if (topic === 'sante-dentiste') assert.equal(skills.filter(skill => skill === 'CO').length, 3)
     assert.deepEqual(types.slice(-skills.length).map(({ id }) => santeActivityCompetence(id)), skills, topic)
     assert(!types.some(({ id }) => id.includes('-phrases-orale-')))
   }
@@ -179,10 +180,15 @@ test('les thèmes proposent leurs banques de lecture et de production écrite', 
     const reading = healthReading.santeReadingsForTopic(topic)
     const exerciseType = healthWriting.santeWritingType(topic)
     const writing = healthWriting.santeWritingBank(exerciseType)
-    const readingCount = { 'sante-soins': 21, 'sante-dentiste': 3, 'sante-pharmacie': 5 }[topic] ?? 25
-    const writingCount = { 'sante-soins': 21, 'sante-dentiste': 4, 'sante-pharmacie': 6, 'sante-maladies': 28, 'sante-specialistes': 26 }[topic] ?? 25
+    const readingCount = { 'sante-soins': 21, 'sante-pharmacie': 5 }[topic] ?? 25
+    const writingCount = { 'sante-soins': 21, 'sante-pharmacie': 6, 'sante-maladies': 28, 'sante-specialistes': 26 }[topic] ?? 25
     assert.equal(new Set(reading.map(doc => doc.support.texte)).size, readingCount, topic)
     assert.equal(new Set(writing.map(doc => doc.id)).size, writingCount, topic)
+    if (topic === 'sante-dentiste') {
+      assert(reading.every(({ niveau, questions }) => niveau === 'A0-A1' && questions.length === 4))
+      assert(writing.every(({ niveau }) => niveau === 'A0-A1'))
+      assert.equal(writing.filter(({ type_exercice }) => type_exercice === 'formulaire').length, 4)
+    }
     const writingPrompts = writing.map(doc => JSON.stringify([
       doc.support.consigne ?? doc.consigne,
       doc.type_exercice === 'image_question' ? doc.support.image : undefined,
@@ -498,10 +504,14 @@ test('les productions orales séparent les banques du médecin, du dentiste et d
     const menu = catalog.SANTE_EXERCISE_TYPES.filter(type => type.topic === topic && catalog.santeActivityCompetence(type.id) === 'PO')
     assert.deepEqual(menu.map(({ id, label }) => [id, label]), [[exerciseType, 'Production orale']])
     const bank = oral.santeOralBank(exerciseType)
-    const expectedCount = { 'sante-soins': 39, 'sante-dentiste': 2, 'sante-pharmacie': 20 }[topic] ?? 10
+    const expectedCount = { 'sante-soins': 39, 'sante-pharmacie': 20 }[topic] ?? 10
     assert.equal(bank.length, expectedCount)
     assert.equal(new Set(bank.map(exercise => exercise.scene)).size, expectedCount)
     assert.equal(new Set(bank.map(exercise => exercise.support.images.join('|'))).size, expectedCount)
+    if (topic === 'sante-dentiste') {
+      assert(bank.every(({ niveau, support }) => niveau === 'A0-A1' && support.images.length === 4))
+      assert.equal(new Set(bank.flatMap(({ support }) => support.images)).size, 40)
+    }
     if (topic === 'sante-soins' || topic === 'sante-pharmacie') {
       for (const { id } of oral.santeCareOralGroups) {
         if (id.startsWith('pharmacie-') !== (topic === 'sante-pharmacie')) continue

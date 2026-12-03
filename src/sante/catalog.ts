@@ -104,6 +104,16 @@ const activities: SanteActivity[] = [
     sourceId: 'tcf-reussir-delf-a1-15-01', instruction: 'Écoutez le dialogue. Répondez aux questions.',
   },
   {
+    id: 'dentiste-co-dent-cassee-a1', topic: 'dentiste', label: 'Compréhension orale', level: 'A1',
+    sourceId: 'tcf-ss-a1-s57-co-3', questionIndexes: [0, 1, 2, 3],
+    instruction: 'Écoutez l’appel. Répondez aux questions.',
+  },
+  {
+    id: 'dentiste-co-rappel-a1', topic: 'dentiste', label: 'Compréhension orale', level: 'A1',
+    sourceId: 'tcf-ss-a1-s54-co-3', questionIndexes: [1, 2, 3, 4],
+    instruction: 'Écoutez le rappel du cabinet. Répondez aux questions.',
+  },
+  {
     id: 'soins-co-dentiste-a2', topic: 'soins', label: 'CO — Le dentiste annule un rendez-vous', level: 'A2',
     sourceId: 'tcf-a2j-s1-co-3', instruction: 'Écoutez le message. Répondez aux questions.',
   },

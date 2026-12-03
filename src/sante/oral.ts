@@ -84,6 +84,8 @@ oralBanks.set(oralTypes.pharmacie!, careOral.filter(({ id }) => isPharmacyOralId
 oralBanks.set(oralTypes.dentiste!, [
   ...careOral.filter(({ id }) => id === dentalOralId),
   ...oralBanks.get(oralTypes.specialistes!)!.filter(({ id }) => id === 'ss-po-specialistes-01'),
+  ...oralBanks.get(oralTypes.dentiste!)!,
+  ...oralBanks.get(oralTypes.hygiene!)!.filter(({ id }) => id === 'ss-po-hygiene-03'),
 ])
 oralBanks.set(oralTypes.soins!, careOral.filter(({ id }) => !isPharmacyOralId(id) && id !== dentalOralId))
 
