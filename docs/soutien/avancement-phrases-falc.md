@@ -86,11 +86,12 @@ Dans la banque V, « crevette » réunit les variantes au singulier et au plurie
 
 ## Relecture à poursuivre
 
-- [ ] **Consonnes** — `w`, `x-ks`, `z`.
+- [ ] **W** — 540 phrases relues sur 1 020.
+- [ ] **Autres consonnes** — `x-ks`, `z`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **3 090 phrases dans 3 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **2 550 phrases dans 3 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
