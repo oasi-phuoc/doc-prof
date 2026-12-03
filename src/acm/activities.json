@@ -44696,5 +44696,957 @@
         "alt": "Les têtes des deux personnages restent près de la même hauteur. Les pieds sont à des distances différentes."
       }
     ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-deux-cubes-ombres-mutuelle",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Deux cubes éclairés qui se font de l’ombre",
+    "description": "Une boîte coupe la lumière qui arrive sur une autre boîte.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Deux boîtes",
+      "Lampe"
+    ],
+    "steps": [
+      "Pose deux boîtes côte à côte. Dessine leurs contours en gardant un petit espace entre elles.",
+      "Éclaire les boîtes d’un seul côté. Trace une flèche légère pour indiquer le sens de la lumière.",
+      "Donne à chaque cube une face claire, une face grise et une face plus sombre.",
+      "Repère l’ombre de la première boîte sur la seconde. Trace doucement son bord sur la face touchée.",
+      "Dessine les ombres sur la table en les faisant partir du pied des boîtes.",
+      "Compare les bords d’ombre sur les faces et sur la table. Renforce le gris près des contacts."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-deux-cubes-ombres-mutuelle/etape-01.webp",
+        "alt": "Cubes placés."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-deux-cubes-ombres-mutuelle/etape-02.webp",
+        "alt": "Direction de lumière."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-deux-cubes-ombres-mutuelle/etape-03.webp",
+        "alt": "Faces en trois valeurs."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-deux-cubes-ombres-mutuelle/etape-04.webp",
+        "alt": "Une zone sombre atteint la face avant du cube de droite."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-deux-cubes-ombres-mutuelle/etape-05.webp",
+        "alt": "Ombre au sol."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-deux-cubes-ombres-mutuelle/etape-06.webp",
+        "alt": "Comparaison des bords."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-cylindre-reflet-doux",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Cylindre avec lumière principale et reflet doux",
+    "description": "Une bande claire et un gris foncé montrent la rondeur d’un rouleau.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Rouleau de carton"
+    ],
+    "steps": [
+      "Dessine l’axe, les deux côtés du rouleau et les formes ovales du haut et du bas.",
+      "Garde une bande presque blanche du côté éclairé et grise légèrement le reste.",
+      "Fonce la partie tournée à l’opposé de la lumière. Estompe le passage entre les deux gris.",
+      "Garde un gris plus clair sur le bord sombre, là où la table claire renvoie un peu de lumière.",
+      "Dessine l’ombre au pied du rouleau. Fais-la plus sombre près du contact.",
+      "Vérifie que les gris se rejoignent en douceur et que le cylindre paraît rond."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cylindre-reflet-doux/etape-01.webp",
+        "alt": "Axe du rouleau."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cylindre-reflet-doux/etape-02.webp",
+        "alt": "Bande claire."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cylindre-reflet-doux/etape-03.webp",
+        "alt": "Cœur d’ombre."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cylindre-reflet-doux/etape-04.webp",
+        "alt": "Une bande grise légèrement plus claire apparaît au bord de la grande zone d’ombre."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cylindre-reflet-doux/etape-05.webp",
+        "alt": "Ombre au sol."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cylindre-reflet-doux/etape-06.webp",
+        "alt": "Valeurs fondues comparées."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-pli-sombre-tissu-blanc",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Pli sombre sur tissu blanc",
+    "description": "Les plis d’un tissu blanc restent visibles grâce aux différences de gris.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon tendre",
+      "Tissu",
+      "Lampe"
+    ],
+    "steps": [
+      "Pose le tissu en gardant quelques plis. Éclaire-le d’un côté.",
+      "Dessine le contour et indique les crêtes les plus hautes avec des traits légers.",
+      "Pose un gris léger dans les zones qui reçoivent moins de lumière.",
+      "Fonce le creux du pli principal. Garde la crête claire.",
+      "Adoucis les bords des ombres avec le côté de la mine ou un petit papier.",
+      "Garde le blanc du papier sur la crête éclairée. Compare la crête et le fond du pli."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pli-sombre-tissu-blanc/etape-01.webp",
+        "alt": "Tissu sous lumière latérale."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pli-sombre-tissu-blanc/etape-02.webp",
+        "alt": "Analyse des crêtes."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pli-sombre-tissu-blanc/etape-03.webp",
+        "alt": "Valeurs de fond."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pli-sombre-tissu-blanc/etape-04.webp",
+        "alt": "Ombre creuse."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pli-sombre-tissu-blanc/etape-05.webp",
+        "alt": "Bords adoucis."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pli-sombre-tissu-blanc/etape-06.webp",
+        "alt": "Blanc réservé sur la crête."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-papier-plisse-faces-eclairees",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Papier plissé avec une face éclairée sur deux",
+    "description": "L’alternance des faces claires et sombres fait voir un accordéon de papier.",
+    "minutes": 35,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Bande de papier pliée"
+    ],
+    "steps": [
+      "Pose une bande de papier pliée en accordéon. Observe les faces tournées vers la lumière.",
+      "Trace les bords de la bande et les lignes qui séparent les plis.",
+      "Laisse une première face claire et pose un gris très léger autour si nécessaire.",
+      "Fonce la face suivante, tournée de l’autre côté.",
+      "Répète cette alternance sur la bande. Compare les gris des faces sombres.",
+      "Ajoute une ombre légère sous la bande pour montrer comment les plis se soulèvent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-papier-plisse-faces-eclairees/etape-01.webp",
+        "alt": "Accordéon posé."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-papier-plisse-faces-eclairees/etape-02.webp",
+        "alt": "Axes du dessin."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-papier-plisse-faces-eclairees/etape-03.webp",
+        "alt": "Face éclairée."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-papier-plisse-faces-eclairees/etape-04.webp",
+        "alt": "Face d’ombre."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-papier-plisse-faces-eclairees/etape-05.webp",
+        "alt": "Répétition graduée."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-papier-plisse-faces-eclairees/etape-06.webp",
+        "alt": "Bande lue en volume."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-verre-moitie-plein-ombre",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Verre à moitié plein et ombre lumineuse",
+    "description": "Un petit blanc dans l’ombre montre la lumière qui traverse le verre.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Verre d’eau posé"
+    ],
+    "steps": [
+      "Dessine les ovales du haut et du fond du verre. Relie leurs côtés.",
+      "Marque le niveau de l’eau par un troisième ovale.",
+      "Grise les parois sur les côtés du verre en laissant des bandes blanches.",
+      "Trace le fond visible à travers l’eau avec un trait plus léger que le bord extérieur.",
+      "Dessine l’ombre à côté du verre. Laisse une petite zone claire à l’intérieur de l’ombre.",
+      "Vérifie que les blancs sont encore visibles sur le verre et dans l’ombre au sol."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre-moitie-plein-ombre/etape-01.webp",
+        "alt": "Ellipses."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre-moitie-plein-ombre/etape-02.webp",
+        "alt": "Niveau de l’eau."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre-moitie-plein-ombre/etape-03.webp",
+        "alt": "Parois sombres."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre-moitie-plein-ombre/etape-04.webp",
+        "alt": "Fond visible."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre-moitie-plein-ombre/etape-05.webp",
+        "alt": "Une tache claire apparaît dans l’ombre portée du verre."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre-moitie-plein-ombre/etape-06.webp",
+        "alt": "Vérification des blancs gardés."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-bouchon-mat-objet-brillant",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Bouchon mat à côté d’un objet brillant",
+    "description": "Le bouchon et la cuillère demandent des gris différents pour montrer leur matière.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Bouchon",
+      "Cuillère"
+    ],
+    "steps": [
+      "Pose le bouchon et la cuillère côte à côte sous la même lumière.",
+      "Dessine leurs silhouettes en gardant la place des deux objets.",
+      "Grise le bouchon peu à peu du côté clair vers le côté sombre.",
+      "Dessine des bandes claires et foncées plus tranchées sur la cuillère.",
+      "Ajoute les ombres des deux objets sur la table.",
+      "Regarde les deux dessins. Compare le dégradé doux du bouchon et les reflets nets du métal."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-bouchon-mat-objet-brillant/etape-01.webp",
+        "alt": "Objets alignés."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-bouchon-mat-objet-brillant/etape-02.webp",
+        "alt": "Silhouettes."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-bouchon-mat-objet-brillant/etape-03.webp",
+        "alt": "Gris progressifs du bouchon."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-bouchon-mat-objet-brillant/etape-04.webp",
+        "alt": "Contrastes nets de la cuillère."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-bouchon-mat-objet-brillant/etape-05.webp",
+        "alt": "Ombres portées."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-bouchon-mat-objet-brillant/etape-06.webp",
+        "alt": "Matière comparée."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-pomme-lumiere-rasante",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Pomme sous une lumière rasante",
+    "description": "Une lumière qui arrive très bas éclaire un bord de la pomme et produit une ombre longue.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Pomme",
+      "Lampe"
+    ],
+    "steps": [
+      "Pose la pomme et éclaire-la d’un côté, avec la lampe assez basse.",
+      "Dessine le contour et la petite tige. Garde un trait léger sur le côté éclairé.",
+      "Repère la partie étroite qui reçoit le plus de lumière. Laisse-la presque blanche.",
+      "Passe du gris clair au gris sombre en traversant la pomme.",
+      "Dessine une ombre longue du côté opposé à la lampe.",
+      "Renforce le gris à l’endroit où la pomme touche la table."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pomme-lumiere-rasante/etape-01.webp",
+        "alt": "Lumière sur un côté."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pomme-lumiere-rasante/etape-02.webp",
+        "alt": "Contour."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pomme-lumiere-rasante/etape-03.webp",
+        "alt": "Zone éclairée étroite."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pomme-lumiere-rasante/etape-04.webp",
+        "alt": "Demi-teinte."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pomme-lumiere-rasante/etape-05.webp",
+        "alt": "Ombre portée longue."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pomme-lumiere-rasante/etape-06.webp",
+        "alt": "Contrôle du contact."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-ombre-montee-mur",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Ombre portée qui change en montant un mur",
+    "description": "Une même ombre change de direction à la jonction entre la table et le mur.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Boîte et carton",
+      "Lampe"
+    ],
+    "steps": [
+      "Pose un carton debout. Trace le coin où le carton rejoint la table.",
+      "Place une petite boîte devant le carton et dessine-la sur le sol.",
+      "Éclaire la boîte et dessine le début de son ombre sur le sol.",
+      "Continue l’ombre sur le carton dressé, près de la ligne du coin.",
+      "Indique le changement de direction de l’ombre au passage entre le sol et le mur.",
+      "Vérifie que les deux parties de l’ombre se touchent bien au coin et près de la boîte."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ombre-montee-mur/etape-01.webp",
+        "alt": "Coin sol-mur."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ombre-montee-mur/etape-02.webp",
+        "alt": "Objet placé."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ombre-montee-mur/etape-03.webp",
+        "alt": "Ombre sur le sol."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ombre-montee-mur/etape-04.webp",
+        "alt": "Ombre sur le mur."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ombre-montee-mur/etape-05.webp",
+        "alt": "Rupture au coin."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ombre-montee-mur/etape-06.webp",
+        "alt": "L’ombre de la boîte se prolonge d’un seul tenant du sol vers le mur."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-arc-ombre-interieure",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Arc ouvert avec ombre de l’intérieur",
+    "description": "Une arche paraît épaisse grâce au gris qui change sur son bord intérieur.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Carton plié"
+    ],
+    "steps": [
+      "Trace une première courbe pour placer l’ouverture de l’arche.",
+      "Ajoute une autre ligne pour donner de l’épaisseur à l’arche.",
+      "Grise la partie intérieure située à gauche.",
+      "Fonce la partie droite qui reçoit moins de lumière.",
+      "Ajoute une ombre au pied du côté sombre et garde le passage ouvert.",
+      "Compare la face de l’arche et son bord intérieur. Renforce le gris là où l’épaisseur se voit."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-arc-ombre-interieure/etape-01.webp",
+        "alt": "Ouverture tracée."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-arc-ombre-interieure/etape-02.webp",
+        "alt": "Épaisseur."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-arc-ombre-interieure/etape-03.webp",
+        "alt": "Valeur intérieure de gauche."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-arc-ombre-interieure/etape-04.webp",
+        "alt": "Valeur de droite."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-arc-ombre-interieure/etape-05.webp",
+        "alt": "Ombre de bord."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-arc-ombre-interieure/etape-06.webp",
+        "alt": "Contraste intérieur et extérieur."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-trois-objets-ombres-superposees",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Composition de trois objets avec ombres superposées",
+    "description": "Les ombres de plusieurs objets se rejoignent sur une même table.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Petits objets",
+      "Lampe"
+    ],
+    "steps": [
+      "Place trois petits objets sous la même lumière et dessine leurs grandes formes.",
+      "Indique le sens de la lumière et la direction des ombres sur le sol.",
+      "Dessine l’ombre du premier objet en partant de sa base.",
+      "Ajoute l’ombre du deuxième objet. Laisse une partie des deux ombres se rejoindre.",
+      "Dessine la troisième ombre. Compare la zone où deux ombres se recouvrent et une ombre isolée.",
+      "Renforce les gris près des points de contact. Vérifie que toutes les ombres partent dans le même sens."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-trois-objets-ombres-superposees/etape-01.webp",
+        "alt": "Objets placés."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-trois-objets-ombres-superposees/etape-02.webp",
+        "alt": "Plans tracés."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-trois-objets-ombres-superposees/etape-03.webp",
+        "alt": "Ombre du premier."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-trois-objets-ombres-superposees/etape-04.webp",
+        "alt": "Ombre du deuxième."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-trois-objets-ombres-superposees/etape-05.webp",
+        "alt": "Les ombres des deux objets de gauche se recouvrent en partie."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-trois-objets-ombres-superposees/etape-06.webp",
+        "alt": "Profondeur des zones vérifiée."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-sphere-reflet-sol",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Sphère claire avec reflet du sol sur l’ombre",
+    "description": "Le sol clair renvoie un peu de lumière sur le bord sombre d’une boule.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Boule de papier"
+    ],
+    "steps": [
+      "Trace légèrement le contour d’une boule en papier.",
+      "Repère la partie éclairée et garde un petit blanc en haut de la boule.",
+      "Pose un gris moyen entre la lumière et la partie sombre.",
+      "Fonce le milieu de la zone d’ombre, en gardant la forme de la boule.",
+      "Laisse une bande moins sombre près du sol, du côté opposé à la lumière.",
+      "Ajoute une petite ombre sur le sol et compare le blanc, le gris sombre et le gris du reflet."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-sphere-reflet-sol/etape-01.webp",
+        "alt": "Sphère au trait léger."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-sphere-reflet-sol/etape-02.webp",
+        "alt": "Lumière réservée."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-sphere-reflet-sol/etape-03.webp",
+        "alt": "Demi-teinte."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-sphere-reflet-sol/etape-04.webp",
+        "alt": "Cœur d’ombre."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-sphere-reflet-sol/etape-05.webp",
+        "alt": "Bande de reflet côté sol."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-sphere-reflet-sol/etape-06.webp",
+        "alt": "Comparaison claire/ombre."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-tube-coupe-degrade",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Tube de carton en coupe et dégradé intérieur",
+    "description": "Un rouleau paraît creux quand son bord et son intérieur se distinguent.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Rouleau"
+    ],
+    "steps": [
+      "Dessine l’ouverture du tube avec une forme ovale.",
+      "Trace un deuxième ovale à l’intérieur pour montrer l’épaisseur du carton. Ajoute les côtés du tube.",
+      "Pose un gris léger sur la partie intérieure qui reçoit la lumière.",
+      "Fonce le fond intérieur en passant doucement d’un gris à l’autre.",
+      "Dessine l’ombre portée sous le tube.",
+      "Ajoute le bord éloigné du rouleau et vérifie que l’ouverture du premier plan reste bien visible."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-tube-coupe-degrade/etape-01.webp",
+        "alt": "Ellipses de l’ouverture."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-tube-coupe-degrade/etape-02.webp",
+        "alt": "Épaisseur du carton."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-tube-coupe-degrade/etape-03.webp",
+        "alt": "Intérieur éclairé."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-tube-coupe-degrade/etape-04.webp",
+        "alt": "Dégradé vers le fond."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-tube-coupe-degrade/etape-05.webp",
+        "alt": "Ombre extérieure."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-tube-coupe-degrade/etape-06.webp",
+        "alt": "Coupe lisible."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-empreintes-lumiere-trous",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Empreintes de lumière à travers des trous",
+    "description": "Les ouvertures d’un carton projettent des taches claires dans l’ombre.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Carton déjà perforé",
+      "Lampe"
+    ],
+    "steps": [
+      "Place une lampe d’un côté d’un carton perforé. Repère le sol où la lumière arrive.",
+      "Dessine le premier trou sur le carton.",
+      "Dessine la zone d’ombre du carton et garde la première tache de lumière à l’intérieur.",
+      "Adoucis le bord de la tache si sa limite est floue dans le modèle.",
+      "Dessine les autres trous et ajoute leurs taches de lumière, dans le même ordre.",
+      "Compare le carton et la projection. Vérifie qu’une tache correspond à chaque trou."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-empreintes-lumiere-trous/etape-01.webp",
+        "alt": "Écran et lumière placés."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-empreintes-lumiere-trous/etape-02.webp",
+        "alt": "Forme du premier trou."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-empreintes-lumiere-trous/etape-03.webp",
+        "alt": "Forme projetée."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-empreintes-lumiere-trous/etape-04.webp",
+        "alt": "Contours atténués."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-empreintes-lumiere-trous/etape-05.webp",
+        "alt": "Trois taches claires apparaissent dans l’ombre du carton, en regard des trois trous."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-empreintes-lumiere-trous/etape-06.webp",
+        "alt": "Projection reportée sans confusion."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-feuille-deux-hachures",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Relief de feuille avec deux directions de hachures",
+    "description": "Deux sens de traits aident à montrer la pliure d’une feuille.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Feuille tombée"
+    ],
+    "steps": [
+      "Dessine le contour d’une feuille tombée avec un trait souple.",
+      "Trace la nervure principale et quelques nervures qui en partent.",
+      "Ajoute des traits parallèles d’un premier sens dans le creux.",
+      "Dans la partie plus sombre, fais des traits qui penchent dans l’autre sens.",
+      "Garde le papier clair sur le bord éclairé. Ajoute seulement un trait fin pour la tige.",
+      "Grise légèrement le sol sous la feuille pour voir où elle se relève."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-feuille-deux-hachures/etape-01.webp",
+        "alt": "Grande forme."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-feuille-deux-hachures/etape-02.webp",
+        "alt": "Nervure principale."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-feuille-deux-hachures/etape-03.webp",
+        "alt": "Un sens de hachures dans le pli."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-feuille-deux-hachures/etape-04.webp",
+        "alt": "Deuxième sens à l’ombre."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-feuille-deux-hachures/etape-05.webp",
+        "alt": "Bord éclairé."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-feuille-deux-hachures/etape-06.webp",
+        "alt": "Volume lisible."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-objet-blanc-fond-blanc",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Objet blanc sur fond blanc",
+    "description": "Quelques gris clairs suffisent à distinguer un objet blanc devant un fond clair.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Gomme",
+      "Objet clair"
+    ],
+    "steps": [
+      "Pose un objet blanc sur une feuille claire. Repère de quel côté vient la lumière.",
+      "Trace le contour avec un trait très léger.",
+      "Grise un peu le fond près du côté éclairé pour faire apparaître le bord blanc.",
+      "Ajoute une petite ombre à l’endroit où l’objet touche le fond.",
+      "Grise doucement le côté qui reçoit moins de lumière.",
+      "Compare les gris les plus clairs. Vérifie que le contour se comprend avec peu de traits."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-objet-blanc-fond-blanc/etape-01.webp",
+        "alt": "Modèle sur feuille claire."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-objet-blanc-fond-blanc/etape-02.webp",
+        "alt": "Contour à peine visible."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-objet-blanc-fond-blanc/etape-03.webp",
+        "alt": "Valeurs du fond."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-objet-blanc-fond-blanc/etape-04.webp",
+        "alt": "Ombre de contact."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-objet-blanc-fond-blanc/etape-05.webp",
+        "alt": "Léger relief du côté sombre."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-objet-blanc-fond-blanc/etape-06.webp",
+        "alt": "Objet lisible avec une gamme courte."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-ruban-trois-rotations",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Ruban à trois rotations éclairé du même côté",
+    "description": "Une seule lumière éclaire différemment les faces d’un ruban qui se retourne.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Bande de journal"
+    ],
+    "steps": [
+      "Pose une bande de papier en lui donnant trois demi-tours.",
+      "Trace le milieu de la bande et indique les endroits où elle se retourne.",
+      "Dessine les deux bords en les faisant se croiser aux retournements.",
+      "Laisse claire une première face qui regarde vers la lumière.",
+      "Grise les faces qui tournent de l’autre côté. Compare leurs valeurs avant de foncer.",
+      "Regarde le ruban d’un bout à l’autre. Les parties éclairées doivent toutes correspondre à la même lumière."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ruban-trois-rotations/etape-01.webp",
+        "alt": "Ruban posé."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ruban-trois-rotations/etape-02.webp",
+        "alt": "Axes de torsion."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ruban-trois-rotations/etape-03.webp",
+        "alt": "Faces visibles."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ruban-trois-rotations/etape-04.webp",
+        "alt": "Première zone éclairée."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ruban-trois-rotations/etape-05.webp",
+        "alt": "Autres faces classées."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ruban-trois-rotations/etape-06.webp",
+        "alt": "Cohérence de la rotation."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-ombre-bords-dur-doux",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Ombre à bord dur et bord doux sur deux appuis",
+    "description": "Une ombre au bord net se compare à une ombre plus floue.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Deux petits objets",
+      "Lampe",
+      "Petite cale"
+    ],
+    "steps": [
+      "Place une lampe et garde-la à la même place pendant l’observation.",
+      "Pose un premier objet près du support qui reçoit l’ombre.",
+      "Dessine son ombre. Garde un bord net là où elle touche le support.",
+      "Surélève le deuxième objet sur une petite cale. Dessine sa position.",
+      "Dessine son ombre et adoucis le bord si tu le vois moins net.",
+      "Compare les contours des deux ombres et garde la même direction de lumière."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ombre-bords-dur-doux/etape-01.webp",
+        "alt": "Source stable."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ombre-bords-dur-doux/etape-02.webp",
+        "alt": "Objet près du support."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ombre-bords-dur-doux/etape-03.webp",
+        "alt": "Contour d’ombre net."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ombre-bords-dur-doux/etape-04.webp",
+        "alt": "Objet surélevé."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ombre-bords-dur-doux/etape-05.webp",
+        "alt": "Contour d’ombre doux."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ombre-bords-dur-doux/etape-06.webp",
+        "alt": "L’ombre de gauche a un bord net. Celle sous l’objet surélevé a un bord plus flou."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-relief-lettre-lumiere",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Relief d’une lettre vu par la lumière",
+    "description": "Le côté foncé d’une lettre de carton montre son épaisseur.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Lettre en carton",
+      "Lampe"
+    ],
+    "steps": [
+      "Pose une lettre épaisse en carton près d’une lampe. Repère la face la plus claire.",
+      "Trace le contour de la lettre et celui de ses ouvertures.",
+      "Garde la face du dessus claire, avec un gris très léger si nécessaire.",
+      "Dessine et grise les faces latérales du côté opposé à la lumière.",
+      "Dessine la petite ombre près de la table. Fonce-la davantage près du contact.",
+      "Vérifie que les faces claires et sombres permettent de voir l’épaisseur de la lettre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-relief-lettre-lumiere/etape-01.webp",
+        "alt": "Lettre placée."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-relief-lettre-lumiere/etape-02.webp",
+        "alt": "Tracé extérieur."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-relief-lettre-lumiere/etape-03.webp",
+        "alt": "Face claire."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-relief-lettre-lumiere/etape-04.webp",
+        "alt": "Face latérale foncée."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-relief-lettre-lumiere/etape-05.webp",
+        "alt": "Ombre raccourcie près du contact."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-relief-lettre-lumiere/etape-06.webp",
+        "alt": "Hauteur lisible."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-verre-colore-gris",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Verre coloré traduit en valeurs de gris",
+    "description": "Trois niveaux de gris remplacent les différences de couleur dans un verre transparent.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Petit verre coloré ou plastique transparent"
+    ],
+    "steps": [
+      "Place un verre coloré ou un gobelet transparent coloré sous une lumière stable. Observe sa silhouette.",
+      "Teste trois gris sur un coin de la feuille, du plus clair au plus foncé.",
+      "Dessine le verre avec un gris léger sur la paroi transparente.",
+      "Ajoute un gris plus foncé là où la couleur du verre paraît la plus forte.",
+      "Trace l’ombre et garde une zone plus claire là où la lumière traverse le verre.",
+      "Compare le dessin au modèle. Les zones les plus claires et sombres doivent se retrouver au même endroit."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre-colore-gris/etape-01.webp",
+        "alt": "Silhouette du modèle."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre-colore-gris/etape-02.webp",
+        "alt": "Trois tons testés."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre-colore-gris/etape-03.webp",
+        "alt": "Paroi transparente."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre-colore-gris/etape-04.webp",
+        "alt": "Zone de teinte forte."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre-colore-gris/etape-05.webp",
+        "alt": "Ombre et lumière filtrée."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre-colore-gris/etape-06.webp",
+        "alt": "Le gobelet vert et son dessin au crayon montrent des zones claires et sombres au même endroit."
+      }
+    ]
+  },
+  {
+    "id": "acm-ombrage-volume-lumiere-carton-eclaire-ouverture",
+    "theme": "ombrage-volume-lumiere",
+    "level": "avance",
+    "title": "Intérieur d’un carton éclairé par une ouverture",
+    "description": "Une bande claire traverse l’intérieur sombre d’un carton.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Boîte de récupération",
+      "Lampe"
+    ],
+    "steps": [
+      "Pose un carton ouvert et éclaire-le depuis un bord extérieur.",
+      "Dessine les grandes formes du fond, du sol et des parois.",
+      "Repère la bande de lumière. Garde cette zone claire dans ton dessin.",
+      "Fonce le bord à l’avant et les zones qui reçoivent moins de lumière.",
+      "Ajoute un gris léger pour les reflets sur une paroi, sans effacer la bande claire.",
+      "Suis la bande claire jusqu’au bord du carton pour retrouver d’où vient la lumière."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-carton-eclaire-ouverture/etape-01.webp",
+        "alt": "Modèle ouvert."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-carton-eclaire-ouverture/etape-02.webp",
+        "alt": "Intérieur en grandes formes."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-carton-eclaire-ouverture/etape-03.webp",
+        "alt": "Bande de lumière."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-carton-eclaire-ouverture/etape-04.webp",
+        "alt": "Premier plan plus sombre."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-carton-eclaire-ouverture/etape-05.webp",
+        "alt": "Reflets doux sur une paroi."
+      },
+      {
+        "src": "/lib/images/acm/ombrage-volume-lumiere-carton-eclaire-ouverture/etape-06.webp",
+        "alt": "Lecture de la source hors du carton."
+      }
+    ]
   }
 ]
