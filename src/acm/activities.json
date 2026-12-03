@@ -43746,5 +43746,955 @@
         "alt": "Sapin debout à trois étages."
       }
     ]
+  },
+  {
+    "id": "acm-perspective-espace-immeuble-trois-points-fuite",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Immeuble haut avec trois points de fuite",
+    "description": "Les côtés de l’immeuble se dirigent vers deux points, et ses arêtes montent vers un troisième.",
+    "minutes": 50,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Crayon",
+      "Gomme"
+    ],
+    "steps": [
+      "Trace un horizon bas. Place un point à gauche et un point à droite sur la ligne.",
+      "Marque un troisième point au-dessus de l’immeuble. Les arêtes qui montent se dirigeront vers lui.",
+      "Trace l’arête la plus proche. Oriente son prolongement vers le point du haut.",
+      "Trace les deux façades vers les points de gauche et de droite. Dirige les autres arêtes du haut vers le troisième point.",
+      "Dessine les fenêtres. Aligne chaque rangée avec la direction de sa propre façade.",
+      "Prolonge légèrement les trois arêtes montantes. Vérifie qu’elles se rencontrent au point du haut."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-immeuble-trois-points-fuite/etape-01.webp",
+        "alt": "Ligne d’horizon et points latéraux."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-immeuble-trois-points-fuite/etape-02.webp",
+        "alt": "Point vertical."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-immeuble-trois-points-fuite/etape-03.webp",
+        "alt": "Arête haute."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-immeuble-trois-points-fuite/etape-04.webp",
+        "alt": "Plans latéraux."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-immeuble-trois-points-fuite/etape-05.webp",
+        "alt": "Fenêtres alignées."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-immeuble-trois-points-fuite/etape-06.webp",
+        "alt": "Trois prolongements des arêtes montantes se rejoignent au point au-dessus de l’immeuble."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-escalier-cour",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Escalier qui monte dans une cour",
+    "description": "Les marches paraissent de moins en moins profondes en montant vers le fond.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Crayon",
+      "Gomme"
+    ],
+    "steps": [
+      "Trace l’horizon et repère un point de fuite vers le fond de la cour.",
+      "Trace deux lignes obliques pour placer la montée et les côtés de l’escalier.",
+      "Dessine le haut et l’avant de la première marche entre ces deux lignes.",
+      "Ajoute les autres marches. Réduis l’espace visible sur le dessus à mesure qu’elles s’éloignent.",
+      "Dessine des poteaux de même hauteur réelle et relie leur sommet avec un garde-corps.",
+      "Efface les traits de construction. Vérifie que les marches du fond restent plus rapprochées."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-escalier-cour/etape-01.webp",
+        "alt": "Horizon."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-escalier-cour/etape-02.webp",
+        "alt": "Rampe de construction."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-escalier-cour/etape-03.webp",
+        "alt": "Première marche."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-escalier-cour/etape-04.webp",
+        "alt": "Les marches deviennent plus proches les unes des autres vers le haut de l’escalier."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-escalier-cour/etape-05.webp",
+        "alt": "Garde-corps."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-escalier-cour/etape-06.webp",
+        "alt": "Raccourcissement contrôlé."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-piece-basse-vue-sol",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Pièce basse vue depuis le sol",
+    "description": "Un horizon bas place le regard près du sol et laisse voir beaucoup du plafond.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace une ligne d’horizon basse à l’intérieur de ton cadre.",
+      "Dessine le mur du fond et relie ses coins du bas aux bords proches de la pièce.",
+      "Ajoute les angles du plafond. Fais suivre aux bords la même direction vers le fond.",
+      "Dessine un meuble près d’un côté. Garde son pied au niveau du sol.",
+      "Ajoute un meuble plus loin et une fenêtre sur le mur du fond.",
+      "Compare la hauteur du plafond et des meubles au-dessus de l’horizon bas."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-piece-basse-vue-sol/etape-01.webp",
+        "alt": "Horizon bas."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-piece-basse-vue-sol/etape-02.webp",
+        "alt": "Limites de la pièce."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-piece-basse-vue-sol/etape-03.webp",
+        "alt": "Plafond et angles."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-piece-basse-vue-sol/etape-04.webp",
+        "alt": "Meuble proche."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-piece-basse-vue-sol/etape-05.webp",
+        "alt": "Objets plus éloignés."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-piece-basse-vue-sol/etape-06.webp",
+        "alt": "Comparaison de hauteur du regard."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-rue-pente-deux-directions",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Rue en pente à deux directions",
+    "description": "Les bords de la route montent, et les lignes de niveau des façades suivent leur propre direction.",
+    "minutes": 50,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace l’horizon et marque la direction des arêtes qui restent horizontales.",
+      "Trace les deux côtés de la rue qui monte. Oriente-les vers un point plus haut.",
+      "Dessine quelques façades le long de la rue. Place les portes à des niveaux différents.",
+      "Ajoute des seuils et de petites marches pour relier les portes à la rue en pente.",
+      "Trace le trottoir en suivant la pente de la route. Dessine quelques joints.",
+      "Prolonge légèrement une ligne horizontale de chaque façade. Compare sa direction à celle de la rue qui monte."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-rue-pente-deux-directions/etape-01.webp",
+        "alt": "Deux directions du plan."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-rue-pente-deux-directions/etape-02.webp",
+        "alt": "Arête de pente."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-rue-pente-deux-directions/etape-03.webp",
+        "alt": "Premières façades."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-rue-pente-deux-directions/etape-04.webp",
+        "alt": "Seuils étagés."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-rue-pente-deux-directions/etape-05.webp",
+        "alt": "Trottoir raccordé."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-rue-pente-deux-directions/etape-06.webp",
+        "alt": "Vérification des lignes horizontales."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-quai-sous-pont-deux-plans",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Quai sous un pont en deux plans",
+    "description": "Le pont cache une partie du quai, qui réapparaît derrière lui.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Crayon",
+      "Gomme"
+    ],
+    "steps": [
+      "Trace un axe au milieu de la rivière pour indiquer sa direction.",
+      "Dessine le bord du quai de chaque côté de l’eau en le dirigeant vers le fond.",
+      "Place les deux appuis du pont de part et d’autre de la rivière.",
+      "Dessine la courbe sous le pont et relie-la à la partie située derrière.",
+      "Ajoute la suite du quai de l’autre côté du pont. Suis les mêmes lignes de fuite.",
+      "Arrête les traits du quai aux endroits où le pont les cache. Ajoute quelques lignes d’eau visibles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-quai-sous-pont-deux-plans/etape-01.webp",
+        "alt": "Axe de rivière."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-quai-sous-pont-deux-plans/etape-02.webp",
+        "alt": "Bord du quai."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-quai-sous-pont-deux-plans/etape-03.webp",
+        "alt": "Appuis du pont."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-quai-sous-pont-deux-plans/etape-04.webp",
+        "alt": "Dessous de l’arche."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-quai-sous-pont-deux-plans/etape-05.webp",
+        "alt": "Second plan du quai."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-quai-sous-pont-deux-plans/etape-06.webp",
+        "alt": "Le quai est visible au premier plan et derrière l’arche, avec une interruption à la pile."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-boite-ouverte-couvercle-incline",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Boîte ouverte avec couvercle incliné",
+    "description": "Le bord de la boîte et sa charnière aident à placer le couvercle ouvert.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Boîte de récup",
+      "Règle",
+      "Crayon"
+    ],
+    "steps": [
+      "Pose une boîte devant toi. Trace les deux premières arêtes du coin le plus proche.",
+      "Prolonge les arêtes dans leurs directions de fuite pour compléter le volume.",
+      "Dessine le bord de l’ouverture et quelques lignes des parois intérieures.",
+      "Repère la charnière sur le bord arrière de l’ouverture et renforce ce trait.",
+      "Trace le couvercle incliné à partir de la charnière. Son bord du haut suit la même direction que celle-ci.",
+      "Assombris légèrement l’intérieur de la boîte. Garde les arêtes visibles et regarde si le couvercle semble bien attaché."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-boite-ouverte-couvercle-incline/etape-01.webp",
+        "alt": "Angle de boîte."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-boite-ouverte-couvercle-incline/etape-02.webp",
+        "alt": "Arêtes en fuite."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-boite-ouverte-couvercle-incline/etape-03.webp",
+        "alt": "Intérieur."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-boite-ouverte-couvercle-incline/etape-04.webp",
+        "alt": "Charnière."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-boite-ouverte-couvercle-incline/etape-05.webp",
+        "alt": "Le couvercle incliné est rattaché au bord arrière de la boîte ouverte."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-boite-ouverte-couvercle-incline/etape-06.webp",
+        "alt": "Volume ouvert."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-veranda-grille-profondeur",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Véranda à grille de profondeur",
+    "description": "La grille du sol aide à ordonner les barres du garde-corps.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace l’horizon et choisis un point de fuite pour les lignes qui partent vers le fond.",
+      "Dessine une première ouverture de la véranda, entre deux montants.",
+      "Trace les lignes du sol qui se dirigent vers le fond, puis les lignes qui les croisent.",
+      "Dessine les bords du garde-corps à gauche et à droite, en suivant les côtés du sol.",
+      "Ajoute les barres verticales. Rapproche-les de plus en plus vers le fond.",
+      "Dessine une silhouette lointaine. Vérifie qu’on la voit au-delà du garde-corps."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-veranda-grille-profondeur/etape-01.webp",
+        "alt": "Ligne d’horizon."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-veranda-grille-profondeur/etape-02.webp",
+        "alt": "Première travée."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-veranda-grille-profondeur/etape-03.webp",
+        "alt": "Grille au sol."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-veranda-grille-profondeur/etape-04.webp",
+        "alt": "Balustrade."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-veranda-grille-profondeur/etape-05.webp",
+        "alt": "Barres espacées en perspective."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-veranda-grille-profondeur/etape-06.webp",
+        "alt": "Transparence du fond visible."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-quai-barques-plongeante",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Quai et barques en vue plongeante",
+    "description": "Depuis un point haut, on voit largement le dessus du quai et des barques.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle",
+      "Gomme"
+    ],
+    "steps": [
+      "Trace un cadre et place l’horizon près du haut.",
+      "Dessine le bord du quai en biais dans le cadre.",
+      "Trace un axe pour une barque près du quai. Indique l’avant et l’arrière sur cet axe.",
+      "Dessine la première barque et répète sa forme plus loin en la faisant plus petite.",
+      "Ajoute les rames et les bancs. Efface les parties cachées par les bords des barques.",
+      "Compare les deux tailles et ajoute des traits fins sur l’eau pour montrer le fond."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-quai-barques-plongeante/etape-01.webp",
+        "alt": "Cadre et horizon haut."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-quai-barques-plongeante/etape-02.webp",
+        "alt": "Bord du quai."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-quai-barques-plongeante/etape-03.webp",
+        "alt": "Axe d’une grande barque."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-quai-barques-plongeante/etape-04.webp",
+        "alt": "Petite barque plus loin."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-quai-barques-plongeante/etape-05.webp",
+        "alt": "Rames et recouvrements."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-quai-barques-plongeante/etape-06.webp",
+        "alt": "Comparaison d’échelle."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-table-ronde-chaises",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Table ronde et chaises en perspective",
+    "description": "Le plateau rond devient une ellipse, et les chaises se placent devant ou derrière lui.",
+    "minutes": 50,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Trace un repère vertical au centre de la table et un repère léger à la hauteur du plateau.",
+      "Dessine une forme ovale plus large que haute autour du centre. C’est l’ellipse du plateau.",
+      "Renforce le bord du plateau et dessine les pieds qui le joignent au sol.",
+      "Dessine une chaise devant la table. Laisse son dossier passer devant une partie du bord.",
+      "Ajoute une chaise plus loin derrière la table. Efface les parties masquées par le plateau.",
+      "Vérifie que les pieds reposent sur le sol. Compare la forme du plateau avec la chaise au premier plan."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-table-ronde-chaises/etape-01.webp",
+        "alt": "Axe de table."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-table-ronde-chaises/etape-02.webp",
+        "alt": "Ellipse repère."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-table-ronde-chaises/etape-03.webp",
+        "alt": "Plateau et piètement."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-table-ronde-chaises/etape-04.webp",
+        "alt": "Chaise devant."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-table-ronde-chaises/etape-05.webp",
+        "alt": "Chaise derrière."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-table-ronde-chaises/etape-06.webp",
+        "alt": "Ellipses et contacts cohérents."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-atrium-passerelle-biais",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Atrium et passerelle en biais",
+    "description": "Une passerelle relie deux côtés d’un grand espace dont le sol reste visible en dessous.",
+    "minutes": 50,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace le coin vertical de l’atrium et les premières arêtes du sol.",
+      "Ajoute les bords du premier étage et du niveau plus haut. Suis les mêmes directions de fuite.",
+      "Dessine le garde-corps de l’étage, avec une barre et des montants.",
+      "Repère deux points d’attache à la même hauteur sur les côtés de l’atrium.",
+      "Dessine la passerelle entre les deux attaches et ajoute ses garde-corps.",
+      "Garde visible le sol sous la passerelle. Ajoute une ombre légère pour rendre la hauteur lisible."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-atrium-passerelle-biais/etape-01.webp",
+        "alt": "Coin de l’atrium."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-atrium-passerelle-biais/etape-02.webp",
+        "alt": "Plans du sol."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-atrium-passerelle-biais/etape-03.webp",
+        "alt": "Garde-corps."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-atrium-passerelle-biais/etape-04.webp",
+        "alt": "Attaches de passerelle."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-atrium-passerelle-biais/etape-05.webp",
+        "alt": "Passerelle dessinée."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-atrium-passerelle-biais/etape-06.webp",
+        "alt": "Espace vide sous le pont visible."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-colonnes-divisions-successives",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Rangées de colonnes par divisions successives",
+    "description": "Des colonnes régulièrement espacées paraissent plus proches les unes des autres vers le fond.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace deux lignes vers le point de fuite. Dessine la première travée entre elles.",
+      "Trace les deux diagonales de la travée pour repérer son milieu.",
+      "Prolonge l’axe du milieu vers le fond. Pour trouver la travée suivante, vise le milieu du bord éloigné depuis un coin proche.",
+      "Trace les bases de la rangée gauche et dessine les colonnes de taille décroissante.",
+      "Fais correspondre chaque colonne de droite à celle de gauche, sur une même ligne de largeur.",
+      "Compare les intervalles du premier plan et du fond. Allège les traits de construction."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-colonnes-divisions-successives/etape-01.webp",
+        "alt": "Première travée."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-colonnes-divisions-successives/etape-02.webp",
+        "alt": "Diagonales."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-colonnes-divisions-successives/etape-03.webp",
+        "alt": "Deuxième travée calculée."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-colonnes-divisions-successives/etape-04.webp",
+        "alt": "Rangée de gauche."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-colonnes-divisions-successives/etape-05.webp",
+        "alt": "Rangée de droite."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-colonnes-divisions-successives/etape-06.webp",
+        "alt": "Intervalles décroissants comparés."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-chambre-reflet-fenetre",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Chambre et reflet de fenêtre dans un miroir",
+    "description": "Le miroir montre une fenêtre située sur un autre mur de la chambre.",
+    "minutes": 50,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle",
+      "Gomme"
+    ],
+    "steps": [
+      "Dessine le mur et réserve une place pour un grand miroir.",
+      "Trace les bords intérieur et extérieur du miroir selon les lignes du mur.",
+      "Place la fenêtre sur le mur opposé, plus loin dans la chambre.",
+      "Reporte des repères de l’autre côté du mur du miroir, à la même distance que la fenêtre réelle.",
+      "Dessine dans le miroir la partie visible de la fenêtre ainsi reportée. Ajoute ses croisillons.",
+      "Efface les traits de repère. Arrête le reflet aux limites du cadre du miroir."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-chambre-reflet-fenetre/etape-01.webp",
+        "alt": "Mur et miroir."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-chambre-reflet-fenetre/etape-02.webp",
+        "alt": "Bord du miroir."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-chambre-reflet-fenetre/etape-03.webp",
+        "alt": "Position de fenêtre."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-chambre-reflet-fenetre/etape-04.webp",
+        "alt": "Repères symétriques."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-chambre-reflet-fenetre/etape-05.webp",
+        "alt": "Le miroir de gauche montre le reflet de la fenêtre située sur le mur opposé."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-chambre-reflet-fenetre/etape-06.webp",
+        "alt": "Limites du reflet contrôlées."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-couloir-courbe-segments",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Couloir courbe construit par segments",
+    "description": "Plusieurs petits tronçons donnent l’impression qu’un couloir tourne.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine le trajet vu de dessus avec une ligne courbe et quelques repères.",
+      "Dans le croquis en perspective, trace les murs et le sol du premier tronçon.",
+      "Oriente le deuxième tronçon un peu plus à droite, en partant des bords du premier.",
+      "Relie le sol et le haut des murs aux mêmes jonctions. Continue le changement de direction.",
+      "Dessine une porte sur un mur proche et une autre plus loin. Oriente chacune avec son mur.",
+      "Repasse un trait léger par le milieu du sol pour vérifier qu’on suit bien le virage."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-couloir-courbe-segments/etape-01.webp",
+        "alt": "Trajet courbe à plat."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-couloir-courbe-segments/etape-02.webp",
+        "alt": "Premier segment en profondeur."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-couloir-courbe-segments/etape-03.webp",
+        "alt": "Segment suivant orienté."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-couloir-courbe-segments/etape-04.webp",
+        "alt": "Raccord des murs."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-couloir-courbe-segments/etape-05.webp",
+        "alt": "Portes placées."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-couloir-courbe-segments/etape-06.webp",
+        "alt": "Changement de direction lisible."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-parking-places-obliques",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Parking à places obliques et taille d’un même véhicule",
+    "description": "Deux voitures de même taille réelle paraissent différentes selon leur distance.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Trace le plan de quelques places vues de dessus, avec des traits obliques de même orientation.",
+      "Dessine les places en perspective. Rapproche les lignes à mesure qu’elles s’éloignent.",
+      "Choisis une place près de toi et souligne ses bords pour t’en servir de référence.",
+      "Dessine une voiture dans cette place. Garde ses roues près du sol et son axe aligné avec la place.",
+      "Redessine la même voiture dans une place plus loin. Fais-la plus petite pour garder les mêmes proportions.",
+      "Compare l’angle et la largeur des deux voitures. Vérifie qu’elles suivent toutes les deux leurs places."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-parking-places-obliques/etape-01.webp",
+        "alt": "Plan des places."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-parking-places-obliques/etape-02.webp",
+        "alt": "Grille en profondeur."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-parking-places-obliques/etape-03.webp",
+        "alt": "Place de référence."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-parking-places-obliques/etape-04.webp",
+        "alt": "Véhicule proche."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-parking-places-obliques/etape-05.webp",
+        "alt": "Véhicule éloigné."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-parking-places-obliques/etape-06.webp",
+        "alt": "Les deux voitures suivent l’angle de leur place de parking. Celle du fond paraît plus petite."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-interieur-trois-seuils",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Intérieur vu à travers trois seuils alignés",
+    "description": "Trois cadres de plus en plus petits conduisent le regard jusqu’au fond.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Trace le premier encadrement, le plus proche et le plus grand.",
+      "Ajoute un deuxième encadrement à l’intérieur du premier. Garde les côtés visibles.",
+      "Place un troisième cadre plus petit, dans le même alignement.",
+      "Trace deux repères au sol pour relier les trois seuils.",
+      "Ajoute une ombre légère au sol sous chaque passage.",
+      "Place un dernier repère au fond. Vérifie que le regard passe par les trois cadres pour l’atteindre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-interieur-trois-seuils/etape-01.webp",
+        "alt": "Premier cadre."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-interieur-trois-seuils/etape-02.webp",
+        "alt": "Deuxième cadre."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-interieur-trois-seuils/etape-03.webp",
+        "alt": "Troisième cadre."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-interieur-trois-seuils/etape-04.webp",
+        "alt": "Sol partagé."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-interieur-trois-seuils/etape-05.webp",
+        "alt": "Ombres de chaque passage."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-interieur-trois-seuils/etape-06.webp",
+        "alt": "Regard guidé jusqu’au fond."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-hangar-grande-ouverture",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Hangar vu par une grande ouverture",
+    "description": "Le bord proche du hangar cadre le sol, la charpente et deux objets.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace la grande ouverture et place l’horizon à l’intérieur.",
+      "Dessine une grille au sol. Rapproche les lignes transversales vers le fond.",
+      "Trace les poutres de la charpente et fais suivre au toit les lignes qui vont vers le fond.",
+      "Place un premier objet près du seuil. Fais reposer sa base sur la grille.",
+      "Ajoute un objet de même taille réelle plus loin en le dessinant plus petit.",
+      "Renforce les bords de l’ouverture pour qu’ils paraissent plus proches que les poutres et les deux objets."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-hangar-grande-ouverture/etape-01.webp",
+        "alt": "Ouverture et horizon."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-hangar-grande-ouverture/etape-02.webp",
+        "alt": "Grille du sol."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-hangar-grande-ouverture/etape-03.webp",
+        "alt": "Charpente."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-hangar-grande-ouverture/etape-04.webp",
+        "alt": "Premier objet près du seuil."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-hangar-grande-ouverture/etape-05.webp",
+        "alt": "Second objet réduit."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-hangar-grande-ouverture/etape-06.webp",
+        "alt": "Limites du cadre gardées proches."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-rue-tournante-plan-sol",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Rue tournante guidée par un plan au sol",
+    "description": "Un petit plan aide à placer les deux côtés d’une rue qui change de direction.",
+    "minutes": 50,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine le plan de la rue vue de dessus. Marque le côté où elle tourne.",
+      "Trace les deux bords de la rue en perspective et place son premier angle.",
+      "Dessine les façades qui bordent la rue avant le virage.",
+      "Ajoute des façades plus loin, après le changement de direction.",
+      "Trace quelques joints de trottoir qui suivent les bords de la rue.",
+      "Suis le milieu de la rue depuis le premier plan jusqu’au fond. Vérifie que le virage se lit."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-rue-tournante-plan-sol/etape-01.webp",
+        "alt": "Petit plan de rue."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-rue-tournante-plan-sol/etape-02.webp",
+        "alt": "Premier angle en perspective."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-rue-tournante-plan-sol/etape-03.webp",
+        "alt": "Façades avant le virage."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-rue-tournante-plan-sol/etape-04.webp",
+        "alt": "Façades en retrait."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-rue-tournante-plan-sol/etape-05.webp",
+        "alt": "Trame du trottoir."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-rue-tournante-plan-sol/etape-06.webp",
+        "alt": "Parcours relu du premier plan au fond."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-objet-table-inclinee",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Perspective d’un objet sur une table inclinée",
+    "description": "Les arêtes du cube suivent la pente du plateau sur lequel il repose.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Carton",
+      "Règle",
+      "Crayon",
+      "Petite cale",
+      "Petit cube"
+    ],
+    "steps": [
+      "Soulève un côté d’une plaque de carton sur une cale. Observe le plateau incliné de biais.",
+      "Marque la direction dans laquelle le plateau monte.",
+      "Dessine les bords du plateau en suivant ses deux directions.",
+      "Place un cube dans le dessin. Pose ses quatre coins du bas sur le plateau.",
+      "Trace les arêtes qui montent avec la pente dans la même direction que les bords inclinés du plateau.",
+      "Ajoute un trait ou une petite ombre au point de contact. Vérifie que le cube repose sur le plateau."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-objet-table-inclinee/etape-01.webp",
+        "alt": "Table montée comme modèle."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-objet-table-inclinee/etape-02.webp",
+        "alt": "Ligne de pente."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-objet-table-inclinee/etape-03.webp",
+        "alt": "Arête du plateau."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-objet-table-inclinee/etape-04.webp",
+        "alt": "Cube posé sur le plan."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-objet-table-inclinee/etape-05.webp",
+        "alt": "Arêtes parallèles à la pente."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-objet-table-inclinee/etape-06.webp",
+        "alt": "Contrôle du contact au plateau."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-empilement-boites-proportionnelles",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Empilement de boîtes de tailles proportionnelles",
+    "description": "Chaque boîte laisse voir son support et les trois boîtes suivent les mêmes directions de fuite.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Cartons miniatures",
+      "Règle"
+    ],
+    "steps": [
+      "Trace l’horizon et la place occupée par l’empilement sur le sol.",
+      "Dessine la première boîte. Marque son dessus pour savoir où la deuxième pourra s’appuyer.",
+      "Repère les hauteurs des deux autres boîtes par de petits traits.",
+      "Dessine la deuxième boîte sur la première. Fais-la assez petite pour que ses bords restent au-dessus du support.",
+      "Place la troisième boîte un peu décalée sur le dessus de la deuxième.",
+      "Vérifie que les trois boîtes se touchent et que leurs arêtes parallèles suivent les mêmes directions."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-empilement-boites-proportionnelles/etape-01.webp",
+        "alt": "Base et horizon."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-empilement-boites-proportionnelles/etape-02.webp",
+        "alt": "Première boîte."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-empilement-boites-proportionnelles/etape-03.webp",
+        "alt": "Hauteur relative repérée."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-empilement-boites-proportionnelles/etape-04.webp",
+        "alt": "Deuxième boîte."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-empilement-boites-proportionnelles/etape-05.webp",
+        "alt": "Troisième boîte décalée."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-empilement-boites-proportionnelles/etape-06.webp",
+        "alt": "Sommets et appuis contrôlés."
+      }
+    ]
+  },
+  {
+    "id": "acm-perspective-espace-place-publique-echelle-personnages",
+    "theme": "perspective-espace",
+    "level": "avance",
+    "title": "Place publique avec deux échelles de personnages",
+    "description": "Deux personnes de même taille réelle gardent les yeux près du même horizon.",
+    "minutes": 50,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Trace un horizon commun pour une vue à hauteur des yeux.",
+      "Marque au sol la place des pieds d’une personne proche et d’une personne plus loin.",
+      "Dessine la personne proche en plaçant ses yeux près de l’horizon.",
+      "Dessine la deuxième personne plus petite, avec ses pieds sur l’autre repère et ses yeux près de la même ligne.",
+      "Ajoute quelques poteaux et un banc pour donner des repères dans la place.",
+      "Compare la hauteur des deux personnages. Vérifie qu’ils paraissent à des distances différentes sur le même sol."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/perspective-espace-place-publique-echelle-personnages/etape-01.webp",
+        "alt": "Horizon commun."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-place-publique-echelle-personnages/etape-02.webp",
+        "alt": "Points de contact des pieds."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-place-publique-echelle-personnages/etape-03.webp",
+        "alt": "Personne proche."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-place-publique-echelle-personnages/etape-04.webp",
+        "alt": "Personne éloignée proportionnée."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-place-publique-echelle-personnages/etape-05.webp",
+        "alt": "Éléments de place."
+      },
+      {
+        "src": "/lib/images/acm/perspective-espace-place-publique-echelle-personnages/etape-06.webp",
+        "alt": "Les têtes des deux personnages restent près de la même hauteur. Les pieds sont à des distances différentes."
+      }
+    ]
   }
 ]
