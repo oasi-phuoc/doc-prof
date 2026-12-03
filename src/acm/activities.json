@@ -41782,5 +41782,986 @@
         "alt": "Le soleil reste visible à gauche et un croissant apparaît dans la fenêtre de droite."
       }
     ]
+  },
+  {
+    "id": "acm-pate-a-sel-bas-relief-paysage-trois-profondeurs",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Bas-relief de paysage en trois profondeurs",
+    "description": "Fais un paysage où le fond est creusé et le premier plan ressort.",
+    "minutes": 45,
+    "materials": [
+      "Pâte à sel",
+      "Carton de travail",
+      "Papier cuisson",
+      "Crayon"
+    ],
+    "steps": [
+      "Étale la pâte sur le papier cuisson pour former une plaque régulière. Lisse le dessus du bout des doigts.",
+      "Trace deux lignes de montagnes avec un crayon. Appuie pour creuser un peu la pâte.",
+      "Ajoute une bande de pâte en bas de la plaque pour former le terrain le plus proche.",
+      "Lisse la jonction du bout du doigt. Garde la bande assez épaisse pour qu’elle ressorte.",
+      "Grave de petits détails au premier plan. Garde les deux lignes du fond faciles à suivre.",
+      "Laisse sécher à plat. Éclaire de côté pour comparer les traits creusés et le premier plan."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-bas-relief-paysage-trois-profondeurs/etape-01.webp",
+        "alt": "Plaque lissée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-bas-relief-paysage-trois-profondeurs/etape-02.webp",
+        "alt": "Lignes du paysage creusées."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-bas-relief-paysage-trois-profondeurs/etape-03.webp",
+        "alt": "Premier plan ajouté."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-bas-relief-paysage-trois-profondeurs/etape-04.webp",
+        "alt": "Jonctions lissées."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-bas-relief-paysage-trois-profondeurs/etape-05.webp",
+        "alt": "Détails gravés."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-bas-relief-paysage-trois-profondeurs/etape-06.webp",
+        "alt": "Les lignes du fond sont creusées. Une bande de pâte ressort au premier plan."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-vase-colombins",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Petit vase décoratif monté en colombins",
+    "description": "Monte un petit vase avec trois boudins de pâte posés les uns sur les autres.",
+    "minutes": 50,
+    "materials": [
+      "Pâte",
+      "Eau pour les jonctions",
+      "Papier cuisson"
+    ],
+    "steps": [
+      "Aplatis une boule pour former un fond rond de même épaisseur partout.",
+      "Roule un boudin régulier, qu’on appelle un colombin. Humidifie à peine le bord du fond et pose le boudin tout autour.",
+      "Roule un deuxième boudin de même longueur. Pose-le sur le premier et appuie doucement des deux côtés.",
+      "Monte le troisième tour. Décale la jonction des bouts pour qu’elle soit un peu plus loin que la précédente.",
+      "Lisse entre les tours avec le bout du doigt. Garde l’ouverture bien ronde.",
+      "Laisse sécher le vase sur une surface plane. Regarde de biais pour vérifier que le fond repose bien."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-vase-colombins/etape-01.webp",
+        "alt": "Base ronde."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-vase-colombins/etape-02.webp",
+        "alt": "Premier colombin."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-vase-colombins/etape-03.webp",
+        "alt": "Deuxième tour comprimé."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-vase-colombins/etape-04.webp",
+        "alt": "Troisième tour."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-vase-colombins/etape-05.webp",
+        "alt": "Les trois tours du vase forment une paroi lissée. Les jonctions restent légèrement visibles."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-vase-colombins/etape-06.webp",
+        "alt": "Vase sec vu de biais."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-medaillon-empreinte-contre-empreinte",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Médaillon avec empreinte et contre-empreinte",
+    "description": "Montre la même feuille une fois en creux et une fois en relief.",
+    "minutes": 40,
+    "materials": [
+      "Pâte",
+      "Feuille à nervures",
+      "Crayon",
+      "Papier cuisson"
+    ],
+    "steps": [
+      "Aplatis deux boules de même taille pour obtenir deux médaillons de même épaisseur.",
+      "Pose une feuille côté nervures sur le premier médaillon. Appuie doucement sans la déplacer.",
+      "Retire la feuille en la soulevant par la tige. Les nervures forment des traits creux.",
+      "Observe l’autre côté de la feuille. Compare ses nervures avec le creux du premier médaillon.",
+      "Sur le second médaillon, monte la silhouette de la feuille avec de la pâte fine et ajoute les nervures avec de petits boudins.",
+      "Laisse sécher les deux médaillons séparément. Pose-les côte à côte pour comparer creux et relief."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-medaillon-empreinte-contre-empreinte/etape-01.webp",
+        "alt": "Deux plaques de même taille."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-medaillon-empreinte-contre-empreinte/etape-02.webp",
+        "alt": "Feuille posée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-medaillon-empreinte-contre-empreinte/etape-03.webp",
+        "alt": "Empreinte obtenue."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-medaillon-empreinte-contre-empreinte/etape-04.webp",
+        "alt": "Autre côté comparé."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-medaillon-empreinte-contre-empreinte/etape-05.webp",
+        "alt": "Motifs couplés."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-medaillon-empreinte-contre-empreinte/etape-06.webp",
+        "alt": "Les nervures sont creusées sur le médaillon de gauche et surélevées sur celui de droite."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-maison-plaques-assemblees",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Maison en plaques assemblées",
+    "description": "Quatre murs de pâte soutiennent un petit toit décoratif.",
+    "minutes": 50,
+    "materials": [
+      "Pâte",
+      "Carton guide",
+      "Règle",
+      "Papier cuisson",
+      "Crayon",
+      "Un peu d’eau",
+      "Cales en carton"
+    ],
+    "steps": [
+      "Trace sur le carton un gabarit pour une façade. Marque le milieu et les bords qui serviront à assembler les murs.",
+      "Aplatis la pâte, puis découpe deux façades et deux murs de même hauteur sur les côtés.",
+      "Marque les fenêtres et la porte dans les plaques tant qu’elles sont à plat.",
+      "Griffe deux bords à joindre avec une pointe de crayon. Humidifie-les à peine et lisse le coin après avoir assemblé les murs.",
+      "Ajoute les deux autres murs sur un fond plat. Soutiens-les si besoin avec des cales en carton.",
+      "Attends que les murs tiennent. Pose deux plaques fines pour faire le toit, puis laisse sécher."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-maison-plaques-assemblees/etape-01.webp",
+        "alt": "Gabarit de mur."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-maison-plaques-assemblees/etape-02.webp",
+        "alt": "Panneaux découpés."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-maison-plaques-assemblees/etape-03.webp",
+        "alt": "Fenêtres imprimées."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-maison-plaques-assemblees/etape-04.webp",
+        "alt": "Deux panneaux joints."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-maison-plaques-assemblees/etape-05.webp",
+        "alt": "Autres murs montés."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-maison-plaques-assemblees/etape-06.webp",
+        "alt": "Toit décoratif posé après vérification de l’appui."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-perles-facettes-trous-alignes",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Trois perles à faces géométriques et trou aligné",
+    "description": "Fais trois perles à faces plates dont les trous suivent la même ligne.",
+    "minutes": 45,
+    "materials": [
+      "Pâte",
+      "Crayon",
+      "Règle",
+      "Papier cuisson",
+      "Paille"
+    ],
+    "steps": [
+      "Prépare trois boules de même taille. Pose-les côte à côte pour les comparer.",
+      "Appuie sur plusieurs côtés de la première boule pour former des faces plates.",
+      "Aplatis les côtés des deux autres boules. Garde une épaisseur suffisante au milieu.",
+      "Pose les trois perles en ligne. Perce chacune au milieu avec une paille en gardant la même direction.",
+      "Lisse le bord des trous sans les refermer. Vérifie que les faces restent visibles.",
+      "Laisse sécher les perles à plat. Aligne-les pour voir si leurs trous suivent la même ligne."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-perles-facettes-trous-alignes/etape-01.webp",
+        "alt": "Trois boules comparées."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-perles-facettes-trous-alignes/etape-02.webp",
+        "alt": "Première forme facettée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-perles-facettes-trous-alignes/etape-03.webp",
+        "alt": "Deux autres formes."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-perles-facettes-trous-alignes/etape-04.webp",
+        "alt": "Trous alignés."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-perles-facettes-trous-alignes/etape-05.webp",
+        "alt": "Bords lissés."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-perles-facettes-trous-alignes/etape-06.webp",
+        "alt": "Perles sèches alignées."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-plaquette-motifs-imbriques",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Plaquette de motifs imbriqués",
+    "description": "Des arcs de cercle se recouvrent comme des écailles.",
+    "minutes": 40,
+    "materials": [
+      "Pâte",
+      "Bouchon",
+      "Crayon",
+      "Papier cuisson"
+    ],
+    "steps": [
+      "Étale la pâte en une plaque de même épaisseur et lisse le dessus.",
+      "Appuie avec le bord d’un bouchon pour marquer un premier cercle.",
+      "Décale le bouchon et marque seulement une partie du deuxième cercle pour le faire passer derrière le premier.",
+      "Fais une deuxième rangée décalée. Laisse un peu d’espace au bord de la plaque.",
+      "Ajoute quelques points dans certains arcs pour distinguer deux groupes.",
+      "Laisse sécher à plat. Penche la plaquette vers la lumière pour voir le motif."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-plaquette-motifs-imbriques/etape-01.webp",
+        "alt": "Plaque à épaisseur régulière."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-plaquette-motifs-imbriques/etape-02.webp",
+        "alt": "Premier cercle marqué."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-plaquette-motifs-imbriques/etape-03.webp",
+        "alt": "Cercle partiel chevauchant."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-plaquette-motifs-imbriques/etape-04.webp",
+        "alt": "Seconde rangée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-plaquette-motifs-imbriques/etape-05.webp",
+        "alt": "Zones de contraste marquées."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-plaquette-motifs-imbriques/etape-06.webp",
+        "alt": "Motif sec incliné."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-herisson-textures-contrastees",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Hérisson modelé à textures contrastées",
+    "description": "Fais un hérisson avec le dos marqué et le museau lisse.",
+    "minutes": 45,
+    "materials": [
+      "Pâte",
+      "Fourchette aux dents arrondies",
+      "Papier cuisson",
+      "Crayon"
+    ],
+    "steps": [
+      "Roule une boule de pâte et aplatis le dessous pour faire tenir le corps.",
+      "Forme une petite tête pointue. Raccorde-la au corps et marque un œil.",
+      "Lisse le museau et le côté du corps avec le bout des doigts.",
+      "À l’aide de la fourchette, trace quelques petits traits sur le haut du dos.",
+      "Répète les traits sur le reste du dos. Laisse le museau et le bas lisses.",
+      "Laisse sécher. Compare les deux textures en regardant le hérisson de biais."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-herisson-textures-contrastees/etape-01.webp",
+        "alt": "Corps construit."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-herisson-textures-contrastees/etape-02.webp",
+        "alt": "Tête raccordée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-herisson-textures-contrastees/etape-03.webp",
+        "alt": "Flanc lissé."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-herisson-textures-contrastees/etape-04.webp",
+        "alt": "Premier motif texturé."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-herisson-textures-contrastees/etape-05.webp",
+        "alt": "Des traits serrés marquent le dos, à côté du museau lisse."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-herisson-textures-contrastees/etape-06.webp",
+        "alt": "Contraste lisse et rugueux visible."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-oiseau-base-empreinte-tissee",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Oiseau assis sur base à empreinte tissée",
+    "description": "Un oiseau lisse repose sur un socle marqué par du tissu.",
+    "minutes": 45,
+    "materials": [
+      "Pâte",
+      "Chute de tissu",
+      "Crayon",
+      "Papier cuisson"
+    ],
+    "steps": [
+      "Étale un morceau de pâte. Presse le tissu dessus et retire-le pour faire apparaître son empreinte.",
+      "Modèle un corps ovale. Aplatis son dessous et pose-le sur la base.",
+      "Ajoute une petite tête et un bec. Marque l’œil avec le crayon.",
+      "Aplatis une petite pièce pour l’aile et pose-la le long du corps.",
+      "Lisse le raccord de l’aile et de la tête. Garde visible le motif tissé autour de l’oiseau.",
+      "Laisse sécher à plat et vérifie que l’oiseau tient bien sur son socle."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-oiseau-base-empreinte-tissee/etape-01.webp",
+        "alt": "Base texturée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-oiseau-base-empreinte-tissee/etape-02.webp",
+        "alt": "Corps aplati à la base."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-oiseau-base-empreinte-tissee/etape-03.webp",
+        "alt": "Tête posée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-oiseau-base-empreinte-tissee/etape-04.webp",
+        "alt": "Aile intégrée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-oiseau-base-empreinte-tissee/etape-05.webp",
+        "alt": "Jonctions lissées."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-oiseau-base-empreinte-tissee/etape-06.webp",
+        "alt": "Oiseau sec debout sur la base."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-plateau-double-bord-pince",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Petit plateau à double bord pincé",
+    "description": "Deux contours suivent le bord d’un petit plateau décoratif.",
+    "minutes": 45,
+    "materials": [
+      "Pâte",
+      "Couvercle rond comme gabarit",
+      "Papier cuisson"
+    ],
+    "steps": [
+      "Étale la pâte. Utilise un couvercle pour découper un disque régulier.",
+      "Pince le bord de la moitié du disque pour le faire monter.",
+      "Fais la même chose sur l’autre moitié. Compare la hauteur des deux côtés.",
+      "Roule un boudin plus fin. Pose-le à l’intérieur du premier bord en suivant la même courbe.",
+      "Lisse le raccord au doigt sans aplatir le deuxième bord.",
+      "Laisse sécher sur une surface plane. Regarde de biais pour vérifier que les deux bords sont visibles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-plateau-double-bord-pince/etape-01.webp",
+        "alt": "Disque régulier."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-plateau-double-bord-pince/etape-02.webp",
+        "alt": "Premier bord pincé."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-plateau-double-bord-pince/etape-03.webp",
+        "alt": "Bord opposé vérifié."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-plateau-double-bord-pince/etape-04.webp",
+        "alt": "Deuxième jonc fin appliqué."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-plateau-double-bord-pince/etape-05.webp",
+        "alt": "Lissage du joint."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-plateau-double-bord-pince/etape-06.webp",
+        "alt": "Plateau stable de biais."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-fleur-petales-deux-epaisseurs",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Fleur en pétales de deux épaisseurs",
+    "description": "Alterne de gros pétales et des pétales plus fins autour d’un centre.",
+    "minutes": 45,
+    "materials": [
+      "Pâte",
+      "Crayon",
+      "Papier cuisson"
+    ],
+    "steps": [
+      "Aplatis une boule de pâte pour faire le centre de la fleur.",
+      "Façonne un premier pétale épais et pose son petit bout près du centre.",
+      "Prépare quatre autres pétales épais et répartis-les autour du disque.",
+      "Ajoute un petit pétale fin entre chaque paire de gros pétales.",
+      "Lisse les attaches près du centre avec un doigt. Garde les bouts des pétales libres.",
+      "Laisse sécher. Regarde de biais pour comparer la hauteur des deux groupes de pétales."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-fleur-petales-deux-epaisseurs/etape-01.webp",
+        "alt": "Disque central."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-fleur-petales-deux-epaisseurs/etape-02.webp",
+        "alt": "Pétale épais façonné."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-fleur-petales-deux-epaisseurs/etape-03.webp",
+        "alt": "Premiers pétales fixés."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-fleur-petales-deux-epaisseurs/etape-04.webp",
+        "alt": "Pétales fins entre les autres."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-fleur-petales-deux-epaisseurs/etape-05.webp",
+        "alt": "Attaches lissées."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-fleur-petales-deux-epaisseurs/etape-06.webp",
+        "alt": "Étagement visible."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-tresse-colombins",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Motif de tressage en colombins",
+    "description": "Trois boudins tressés forment un motif en relief sur une plaque.",
+    "minutes": 45,
+    "materials": [
+      "Pâte",
+      "Règle",
+      "Papier cuisson"
+    ],
+    "steps": [
+      "Roule trois boudins de pâte de même épaisseur et de même longueur. Compare-les avec une règle.",
+      "Réunis les bouts. Passe le brin de droite par-dessus celui du milieu.",
+      "Passe le brin de gauche par-dessus le nouveau brin du milieu. Continue en alternant droite et gauche.",
+      "Aplatis légèrement les deux extrémités pour que les brins restent fixés ensemble.",
+      "Pose la tresse sur une plaque de pâte. Presse les bouts et garde les croisements en relief.",
+      "Laisse sécher à plat. Regarde de côté pour repérer les croisements qui ressortent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-tresse-colombins/etape-01.webp",
+        "alt": "Trois colombins comparés."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-tresse-colombins/etape-02.webp",
+        "alt": "Première passe de tresse."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-tresse-colombins/etape-03.webp",
+        "alt": "Alternance marquée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-tresse-colombins/etape-04.webp",
+        "alt": "Extrémités aplaties."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-tresse-colombins/etape-05.webp",
+        "alt": "Fixation sur plaque."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-tresse-colombins/etape-06.webp",
+        "alt": "Tresse sèche en profil."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-pont-arche-modelee",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Petit pont décoratif à arche modelée",
+    "description": "Une arche en pâte rejoint deux bases et laisse un passage libre.",
+    "minutes": 50,
+    "materials": [
+      "Pâte",
+      "Carton courbe comme support provisoire",
+      "Papier cuisson",
+      "Crayon",
+      "Un peu d’eau"
+    ],
+    "steps": [
+      "Prépare deux bases assez larges et pose-les au même niveau.",
+      "Forme une bande de pâte un peu courbe pour faire l’arche.",
+      "Plie un carton en arrondi. Couvre-le de papier cuisson et pose-le entre les deux bases.",
+      "Pose l’arche sur le carton. Griffe et humidifie à peine les deux raccords, puis lisse-les.",
+      "Grave de petits traits sur l’arche pendant que la pâte est encore souple.",
+      "Attends que l’arche soit dure sur toute son épaisseur. Retire le carton sans forcer et vérifie que les bases tiennent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-pont-arche-modelee/etape-01.webp",
+        "alt": "Deux bases."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-pont-arche-modelee/etape-02.webp",
+        "alt": "Arche préparée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-pont-arche-modelee/etape-03.webp",
+        "alt": "Support provisoire posé."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-pont-arche-modelee/etape-04.webp",
+        "alt": "Arche raccordée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-pont-arche-modelee/etape-05.webp",
+        "alt": "Détails gravés."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-pont-arche-modelee/etape-06.webp",
+        "alt": "L’arche repose sur les deux bases. Le passage autrefois occupé par le carton est libre."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-chaussure-coutures-gravees",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Miniature de chaussure à coutures gravées",
+    "description": "Fais une petite chaussure avec une semelle, une ouverture et des coutures.",
+    "minutes": 45,
+    "materials": [
+      "Pâte",
+      "Crayon",
+      "Papier cuisson"
+    ],
+    "steps": [
+      "Aplatis un morceau de pâte pour découper la semelle. Arrondis l’avant.",
+      "Façonne un deuxième morceau plus haut. Pose-le sur la semelle pour former le dessus.",
+      "Lisse le raccord tout autour. Garde la séparation de la semelle visible.",
+      "Creuse une petite ouverture près de l’arrière avec le doigt.",
+      "Marque les coutures et les trous de lacets avec le crayon.",
+      "Après séchage, observe la chaussure de biais et vérifie qu’on voit la semelle et l’ouverture."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-chaussure-coutures-gravees/etape-01.webp",
+        "alt": "Semelle aplatie."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-chaussure-coutures-gravees/etape-02.webp",
+        "alt": "Volume supérieur façonné."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-chaussure-coutures-gravees/etape-03.webp",
+        "alt": "Jonction semelle lissée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-chaussure-coutures-gravees/etape-04.webp",
+        "alt": "Ouverture creusée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-chaussure-coutures-gravees/etape-05.webp",
+        "alt": "Coutures imprimées."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-chaussure-coutures-gravees/etape-06.webp",
+        "alt": "Profil de la miniature sèche."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-coquille-creuse-rainures",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Coquille creuse à rainures convergentes",
+    "description": "Les rainures d’une petite coquille se rejoignent près de sa base.",
+    "minutes": 45,
+    "materials": [
+      "Pâte",
+      "Carton",
+      "Crayon",
+      "Papier cuisson"
+    ],
+    "steps": [
+      "Aplatis la pâte en une plaque fine. Garde une épaisseur régulière.",
+      "Soulève le bord en pinçant doucement tout autour. Laisse un creux au milieu.",
+      "Pince quelques petites vagues dans le haut du bord.",
+      "Grave des rainures qui partent des vagues et se rapprochent vers la base de la coquille.",
+      "Lisse le bord extérieur du bout du doigt sans écraser les vagues.",
+      "Laisse sécher en gardant la forme du creux. Regarde de biais pour voir les rainures."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-coquille-creuse-rainures/etape-01.webp",
+        "alt": "Plaque amincie."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-coquille-creuse-rainures/etape-02.webp",
+        "alt": "Creux pincé."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-coquille-creuse-rainures/etape-03.webp",
+        "alt": "Bord festonné."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-coquille-creuse-rainures/etape-04.webp",
+        "alt": "Rainures rapprochées vers la base."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-coquille-creuse-rainures/etape-05.webp",
+        "alt": "Extérieur lissé."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-coquille-creuse-rainures/etape-06.webp",
+        "alt": "Coquille sèche de biais."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-lettres-relief-alterne",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Plaque de lettres en relief alterné",
+    "description": "Alterne les lettres gravées dans la pâte et les lettres posées dessus.",
+    "minutes": 40,
+    "materials": [
+      "Pâte",
+      "Crayon",
+      "Carton",
+      "Papier cuisson"
+    ],
+    "steps": [
+      "Étale une bande de pâte. Marque quatre places pour les lettres.",
+      "Grave la première lettre avec la pointe d’un crayon.",
+      "Roule un boudin fin pour former la deuxième lettre. Pose-le sur la plaque.",
+      "Fais une troisième lettre gravée et une quatrième en relief.",
+      "Nettoie les bords avec le bout du doigt et laisse de l’espace autour des lettres.",
+      "Laisse sécher à plat. Regarde de face pour vérifier la lecture et de biais pour voir le relief."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-lettres-relief-alterne/etape-01.webp",
+        "alt": "Bande de lettres repérée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-lettres-relief-alterne/etape-02.webp",
+        "alt": "Première lettre gravée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-lettres-relief-alterne/etape-03.webp",
+        "alt": "Deuxième montée en colombin."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-lettres-relief-alterne/etape-04.webp",
+        "alt": "Alternance terminée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-lettres-relief-alterne/etape-05.webp",
+        "alt": "Bords nettoyés."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-lettres-relief-alterne/etape-06.webp",
+        "alt": "Lisibilité de face."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-animal-deux-demi-reliefs",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Animal en deux demi-reliefs raccordés",
+    "description": "Assemble les deux côtés d’une tortue pour obtenir une seule forme en volume.",
+    "minutes": 50,
+    "materials": [
+      "Pâte",
+      "Feuille de protection",
+      "Crayon",
+      "Papier cuisson",
+      "Un peu d’eau"
+    ],
+    "steps": [
+      "Trace deux silhouettes de tortue de même taille, tournées en sens inverse.",
+      "Découpe et modèle le premier côté. Arrondis la carapace et garde le dessous plat.",
+      "Prépare le deuxième côté. Fais dépasser la tête et les pattes aux mêmes endroits.",
+      "Rapproche les deux formes pour comparer leurs bords. Retouche les parties qui dépassent.",
+      "Griffe légèrement les deux faces à réunir. Humidifie-les à peine, presse et lisse le joint.",
+      "Laisse sécher à plat. Regarde la tortue de biais et vérifie qu’elle tient sur ses pattes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-animal-deux-demi-reliefs/etape-01.webp",
+        "alt": "Deux silhouettes préparées."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-animal-deux-demi-reliefs/etape-02.webp",
+        "alt": "Première demi-forme."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-animal-deux-demi-reliefs/etape-03.webp",
+        "alt": "Seconde demi-forme."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-animal-deux-demi-reliefs/etape-04.webp",
+        "alt": "Bords comparés."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-animal-deux-demi-reliefs/etape-05.webp",
+        "alt": "Liaison lissée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-animal-deux-demi-reliefs/etape-06.webp",
+        "alt": "Les deux côtés raccordés forment une tortue à carapace bombée."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-rosace-gravee-centre-sureleve",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Rosace gravée avec centre surélevé",
+    "description": "Les pétales sont gravés et le centre ressort comme un petit bouton.",
+    "minutes": 45,
+    "materials": [
+      "Pâte",
+      "Couvercle",
+      "Crayon",
+      "Papier cuisson"
+    ],
+    "steps": [
+      "Découpe un disque de pâte avec un couvercle et lisse le dessus.",
+      "Marque le milieu et trace six rayons à intervalles réguliers.",
+      "Grave un premier petit pétale le long d’un rayon.",
+      "Reproduis le pétale du côté opposé. Complète ensuite les autres rayons.",
+      "Pose une petite boule aplatie au milieu. Lisse son bord sans effacer les pétales.",
+      "Laisse sécher à plat et approche la plaque d’une lumière de côté pour voir le creux et le relief."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-rosace-gravee-centre-sureleve/etape-01.webp",
+        "alt": "Disque."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-rosace-gravee-centre-sureleve/etape-02.webp",
+        "alt": "Axes."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-rosace-gravee-centre-sureleve/etape-03.webp",
+        "alt": "Premier motif creux."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-rosace-gravee-centre-sureleve/etape-04.webp",
+        "alt": "Motif opposé reproduit."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-rosace-gravee-centre-sureleve/etape-05.webp",
+        "alt": "Centre ajouté et lissé."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-rosace-gravee-centre-sureleve/etape-06.webp",
+        "alt": "Lumière qui révèle gravure et relief."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-empreintes-graduees",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Empreintes graduées d’un même objet",
+    "description": "Compare trois marques faites avec le même objet en appuyant plus ou moins fort.",
+    "minutes": 35,
+    "materials": [
+      "Pâte",
+      "Bouchon et tissu",
+      "Papier cuisson"
+    ],
+    "steps": [
+      "Étale une plaque de pâte de même épaisseur. Prévois trois places assez éloignées.",
+      "Appuie très doucement avec le bouchon à la première place. Soulève-le bien droit.",
+      "Appuie un peu plus au milieu. Utilise le même objet dans le même sens.",
+      "Appuie plus fort à la dernière place. Arrête avant de traverser la plaque.",
+      "Marque un, deux et trois petits points sous les empreintes pour repérer l’ordre.",
+      "Laisse sécher la plaque. Regarde de biais pour comparer la profondeur des trois marques."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-empreintes-graduees/etape-01.webp",
+        "alt": "Plaque de même épaisseur."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-empreintes-graduees/etape-02.webp",
+        "alt": "Pression faible."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-empreintes-graduees/etape-03.webp",
+        "alt": "Pression moyenne."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-empreintes-graduees/etape-04.webp",
+        "alt": "Pression plus forte."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-empreintes-graduees/etape-05.webp",
+        "alt": "Marques espacées et comparées."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-empreintes-graduees/etape-06.webp",
+        "alt": "Trois empreintes rondes vont de la plus légère à la plus creusée."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-champignon-chapeau-raccorde",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Champignon à chapeau raccordé au pied",
+    "description": "Un pied élargi et un chapeau creux forment un champignon stable.",
+    "minutes": 45,
+    "materials": [
+      "Pâte",
+      "Carton",
+      "Crayon",
+      "Papier cuisson",
+      "Un peu d’eau"
+    ],
+    "steps": [
+      "Aplatis un peu une boule pour donner une base large au pied.",
+      "Roule le pied et fais-le tenir droit sur la base.",
+      "Prépare le chapeau dans une autre boule. Creuse un petit logement sous le milieu.",
+      "Griffe et humidifie à peine le haut du pied et le creux du chapeau. Emboîte les deux pièces.",
+      "Lisse le raccord avec un doigt et ajoute quelques petits points sur le chapeau.",
+      "Laisse sécher le champignon sans le déplacer. Vérifie qu’il tient droit sur une table."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-champignon-chapeau-raccorde/etape-01.webp",
+        "alt": "Base du pied élargie."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-champignon-chapeau-raccorde/etape-02.webp",
+        "alt": "Pied façonné."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-champignon-chapeau-raccorde/etape-03.webp",
+        "alt": "Chapeau creusé."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-champignon-chapeau-raccorde/etape-04.webp",
+        "alt": "Surfaces raccordées."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-champignon-chapeau-raccorde/etape-05.webp",
+        "alt": "Jonction lissée."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-champignon-chapeau-raccorde/etape-06.webp",
+        "alt": "Miniature stable après séchage."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-pate-a-sel-galets-decoratifs-emboitables",
+    "theme": "pate-a-sel",
+    "level": "avance",
+    "title": "Trois galets décoratifs qui s’emboîtent",
+    "description": "Trois pièces suivent les mêmes courbes et se rejoignent sans colle.",
+    "minutes": 45,
+    "materials": [
+      "Pâte",
+      "Carton",
+      "Crayon",
+      "Papier cuisson"
+    ],
+    "steps": [
+      "Étale une plaque et dessine un grand contour arrondi.",
+      "Sépare trois parts en découpant deux lignes courbes dans la pâte.",
+      "Pose les parts à plat et rapproche leurs bords pour vérifier que chaque creux correspond au bord voisin.",
+      "Ajoute une texture différente à chaque part. Garde les bords de raccord lisses.",
+      "Rapproche les pièces une dernière fois sans les coller. Corrige une courbe si une pièce ne rentre pas.",
+      "Fais sécher les pièces séparément sur le même support. Réunis-les une fois sèches pour essayer le montage."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/pate-a-sel-galets-decoratifs-emboitables/etape-01.webp",
+        "alt": "Contour général."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-galets-decoratifs-emboitables/etape-02.webp",
+        "alt": "Trois parties séparées."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-galets-decoratifs-emboitables/etape-03.webp",
+        "alt": "Bords mis en miroir à plat."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-galets-decoratifs-emboitables/etape-04.webp",
+        "alt": "Reliefs distincts imprégnés."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-galets-decoratifs-emboitables/etape-05.webp",
+        "alt": "Test d’ajustement."
+      },
+      {
+        "src": "/lib/images/acm/pate-a-sel-galets-decoratifs-emboitables/etape-06.webp",
+        "alt": "Les trois galets aux textures différentes se rejoignent le long de leurs bords courbes."
+      }
+    ],
+    "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
   }
 ]

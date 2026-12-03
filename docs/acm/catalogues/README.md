@@ -24,9 +24,9 @@ Le cahier des charges fixe 20 fiches simples et 20 avancées pour chacun des 23 
 | 16 | [Quilling](quilling.md) | 20 | 20 | 40 | 0 | 281 | Lot intégré | 120 nouveaux visuels distincts. Impression A4 et double A5 et édition en mode Libre vérifiées | [Suivi](quilling.md) |
 | 17 | [Paper layering](paper-layering.md) | 20 | 20 | 40 | 0 | 300 | Lot intégré | 120 nouveaux visuels distincts. Impression A4 et double A5 et édition en mode Libre vérifiées | [Suivi](paper-layering.md) |
 | 18 | [Cartes pop-up](cartes-pop-up.md) | 20 | 20 | 40 | 0 | 346 | Lot intégré | 124 nouveaux visuels. Impression A4 et double A5 et mode Libre vérifiés sur le jardin | [Suivi](cartes-pop-up.md) |
-| 19 | [Pâte à sel](pate-a-sel.md) | 20 | 20 | 20 | 20 | 280 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
+| 19 | [Pâte à sel](pate-a-sel.md) | 20 | 20 | 40 | 0 | 280 | Lot intégré | 120 nouveaux visuels. Séchage indiqué. Impression A4 et double A5 et mode Libre vérifiés sur le vase | [Suivi](pate-a-sel.md) |
 | 20 | [Créations saisonnières](creations-saisonnieres.md) | 20 | 20 | 20 | 20 | 260 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
 | 21 | [Perspective et espace](perspective-espace.md) | 20 | 20 | 20 | 20 | 280 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
 | 22 | [Ombrage, volume et lumière](ombrage-volume-lumiere.md) | 20 | 20 | 20 | 20 | 280 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
 | 23 | [Paysage en papier déchiré](paysage-papier-dechire.md) | 20 | 20 | 20 | 20 | 320 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
-| | **Total** | **460** | **460** | **820** | **100** | **5837** | | | |
+| | **Total** | **460** | **460** | **840** | **80** | **5837** | | | |
