@@ -4,7 +4,7 @@ Organiser des fragments de papier en jouant avec les bords, les formes et les ma
 
 **20 fiches simples et 20 avancées** · 227 demandes de génération, dont 57 avec visuel de référence.
 
-**Suivi** · 10 fiches illustrées et intégrées, 30 fiches spécifiées.
+**Suivi** · Les 40 fiches sont illustrées et intégrées. Les 30 ajouts comportent 170 visuels issus de maquettes numériques qui montrent la découpe, le placement et l’assemblage des papiers.
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
@@ -159,9 +159,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Escargot en bandes courbées
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton de boîte, deux papiers de récupération, ciseaux, colle
+**Matériel** · Carton de boîte, Deux papiers de récupération, Ciseaux, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/collage-escargot-bandes-courbees/etape-01.webp).
 
 Une grande spirale de bandes segments, un corps qui reste visible sous la coquille.
 
@@ -175,9 +177,11 @@ Une grande spirale de bandes segments, un corps qui reste visible sous la coquil
 
 ### Feu d’artifice autour d’un point
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Chutes de papier, carton sombre, ciseaux, colle
+**Matériel** · Chutes de papier, Carton sombre, Ciseaux, Colle, Crayon clair
+
+[Voir la première étape](../../../public/lib/images/acm/collage-feu-artifice-deux-centres/etape-01.webp).
 
 Deux groupes de bandes courtes disposées en rayons, blancs assez larges entre les rayons.
 
@@ -191,9 +195,11 @@ Deux groupes de bandes courtes disposées en rayons, blancs assez larges entre l
 
 ### Douze ronds découpés, trois regroupements
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papiers d’emballage, bouchon, crayon, ciseaux, carton, colle
+**Matériel** · Papiers d’emballage, Bouchon, Crayon, Ciseaux, Carton, Colle
+
+[Voir la première étape](../../../public/lib/images/acm/collage-douze-ronds-regroupements/etape-01.webp).
 
 Ronds de taille identique, six plus clairs et six moyens.
 
@@ -207,9 +213,11 @@ Ronds de taille identique, six plus clairs et six moyens.
 
 ### Tête de robot en bandes froissées
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier usagé, carton, ciseaux, colle
+**Matériel** · Papier usagé, Carton, Ciseaux, Colle
+
+[Voir la première étape](../../../public/lib/images/acm/collage-robot-bandes-froissees/etape-01.webp).
 
 Tête rectangulaire, bordure froissée et formes du visage à plat.
 
@@ -223,9 +231,11 @@ Tête rectangulaire, bordure froissée et formes du visage à plat.
 
 ### Petits papiers qui traversent une porte
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton fin, papier de récupération, crayon, ciseaux, colle
+**Matériel** · Carton fin, Papier de récupération, Crayon, Ciseaux, Colle
+
+[Voir la première étape](../../../public/lib/images/acm/collage-petits-papiers-traversent-porte/etape-01.webp).
 
 Ouvrant découpé par trois côtés depuis les bords d’une pièce séparée, formes collées derrière.
 
@@ -239,9 +249,11 @@ Ouvrant découpé par trois côtés depuis les bords d’une pièce séparée, f
 
 ### Bordure d’enveloppe en bandes inclinées
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Enveloppe usagée, journal, chutes colorées, ciseaux, colle
+**Matériel** · Enveloppe usagée, Journal, Chutes colorées, Ciseaux, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/collage-bordure-enveloppe-bandes/etape-01.webp).
 
 Alterner des inclinaisons le long de deux bords de l’enveloppe.
 
@@ -255,9 +267,11 @@ Alterner des inclinaisons le long de deux bords de l’enveloppe.
 
 ### Formes d’une île autour d’un vide
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Chutes bleues et vertes, rectangle de carton, ciseaux, colle
+**Matériel** · Chutes bleues et vertes, Rectangle de carton, Ciseaux, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/collage-ile-autour-vide/etape-01.webp).
 
 Au milieu de l’île, une petite baie apparaît grâce au fond conservé.
 
@@ -271,9 +285,11 @@ Au milieu de l’île, une petite baie apparaît grâce au fond conservé.
 
 ### Train de trois wagons en fenêtres ajourées
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton fin, chutes de papier coloré, ciseaux, crayon, colle
+**Matériel** · Carton fin, Chutes de papier coloré, Ciseaux, Crayon, Colle
+
+[Voir la première étape](../../../public/lib/images/acm/collage-train-wagons-fenetres/etape-01.webp).
 
 Un bord bas régulier, trois wagons dont les fenêtres sont formées de bandes collées.
 
@@ -287,9 +303,11 @@ Un bord bas régulier, trois wagons dont les fenêtres sont formées de bandes c
 
 ### Fleurs en confettis et tiges continues
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Chutes de papiers, perforatrice, carton, colle, crayon
+**Matériel** · Chutes de papiers, Perforatrice, Carton, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/collage-fleurs-confettis/etape-01.webp).
 
 Trois têtes de fleurs formées par des points rapprochés, dessin continu des tiges.
 
@@ -303,9 +321,11 @@ Trois têtes de fleurs formées par des points rapprochés, dessin continu des t
 
 ### Collage de deux silhouettes à bords complémentaires
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Deux papiers contrastés, ciseaux, colle
+**Matériel** · Deux papiers contrastés, Ciseaux, Colle, Crayon, Feuille de support
+
+[Voir la première étape](../../../public/lib/images/acm/collage-silhouettes-bords-complementaires/etape-01.webp).
 
 Un seul bord ondulé donne deux faces qui s’emboîtent.
 
@@ -321,9 +341,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Portrait de profil par masses de gris
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Journal, carton, colle, ciseaux
+**Matériel** · Journal, Carton, Colle, Ciseaux, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/collage-portrait-profil-masses-gris/etape-01.webp).
 
 **Demandes de génération**
 
@@ -336,9 +358,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Carte d’un quartier en papiers imprimés
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Journal, chutes unies, colle, crayon
+**Matériel** · Journal, Chutes unies, Colle, Crayon, Ciseaux, Feuille de support
+
+[Voir la première étape](../../../public/lib/images/acm/collage-carte-quartier-papiers-imprimes/etape-01.webp).
 
 **Demandes de génération**
 
@@ -351,9 +375,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Animal caché dans le fond par raccord de textures
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Journal, papier gris, colle, ciseaux
+**Matériel** · Journal, Papier gris, Colle, Ciseaux, Feuille de support, Crayon clair
+
+[Voir la première étape](../../../public/lib/images/acm/collage-animal-cache-raccord-textures/etape-01.webp).
 
 **Demandes de génération**
 
@@ -366,9 +392,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Diptyque jour et nuit avec la même silhouette
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier de récupération clair et sombre, colle, ciseaux
+**Matériel** · Papier de récupération clair et sombre, Colle, Ciseaux, Feuille de support
+
+[Voir la première étape](../../../public/lib/images/acm/collage-diptyque-jour-nuit/etape-01.webp).
 
 **Demandes de génération**
 
@@ -381,9 +409,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Chaîne de montagnes en valeurs de pages imprimées
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Journal, feuille support, colle
+**Matériel** · Journal, Feuille support, Colle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/collage-montagnes-pages-imprimees/etape-01.webp).
 
 **Demandes de génération**
 
@@ -396,9 +426,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Puzzle de papiers avec forme en creux
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Chutes, carton, ciseaux, colle
+**Matériel** · Chutes, Carton, Ciseaux, Colle
+
+[Voir la première étape](../../../public/lib/images/acm/collage-puzzle-forme-en-creux/etape-01.webp).
 
 **Demandes de génération**
 
@@ -411,9 +443,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Lettre géante faite de fragments typographiques
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Journal, carton, colle, ciseaux
+**Matériel** · Journal, Carton, Colle, Ciseaux, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/collage-lettre-geante-fragments/etape-01.webp).
 
 **Demandes de génération**
 
@@ -426,9 +460,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Paysage en deux points de vue dans la même feuille
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Journal, chutes, colle, crayon
+**Matériel** · Journal, Chutes, Colle, Crayon, Ciseaux, Feuille de support
+
+[Voir la première étape](../../../public/lib/images/acm/collage-paysage-deux-points-de-vue/etape-01.webp).
 
 **Demandes de génération**
 
@@ -441,9 +477,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Silhouette en contre-jour par découpe positive et négative
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Deux papiers contrastés, ciseaux, colle
+**Matériel** · Deux papiers contrastés, Ciseaux, Colle, Crayon, Carton de support
+
+[Voir la première étape](../../../public/lib/images/acm/collage-silhouette-contre-jour/etape-01.webp).
 
 **Demandes de génération**
 
@@ -456,9 +494,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Pont de papier avec ombres en pièces séparées
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Journal et chutes, colle, ciseaux
+**Matériel** · Journal et chutes, Colle, Ciseaux, Crayon, Feuille de support
+
+[Voir la première étape](../../../public/lib/images/acm/collage-pont-ombres-pieces-separees/etape-01.webp).
 
 **Demandes de génération**
 
@@ -471,9 +511,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Conversation en bulles sans mots
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Chutes, crayon, colle, ciseaux
+**Matériel** · Chutes, Crayon, Colle, Ciseaux, Feuille de support
+
+[Voir la première étape](../../../public/lib/images/acm/collage-conversation-bulles-sans-mots/etape-01.webp).
 
 **Demandes de génération**
 
@@ -486,9 +528,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Vitrine aux silhouettes transparentes superposées
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier de soie de récupération ou calque, papier, colle
+**Matériel** · Papier de soie de récupération ou calque, Papier, Colle, Ciseaux, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/collage-vitrine-silhouettes-transparentes/etape-01.webp).
 
 **Demandes de génération**
 
@@ -501,9 +545,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Reflet d’une ville en fragments inversés
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Journal, carton, colle, ciseaux
+**Matériel** · Journal, Carton, Colle, Ciseaux, Crayon, Papier bleu
+
+[Voir la première étape](../../../public/lib/images/acm/collage-reflet-ville-fragments-inverses/etape-01.webp).
 
 **Demandes de génération**
 
@@ -516,9 +562,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Assemblage de papiers tissés avec image cachée
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Deux feuilles de journal, règle, ciseaux
+**Matériel** · Deux feuilles de journal, Règle, Ciseaux, Crayon, Ruban adhésif
+
+[Voir la première étape](../../../public/lib/images/acm/collage-papiers-tisses-image-cachee/etape-01.webp).
 
 **Demandes de génération**
 
@@ -531,9 +579,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Mosaïque irrégulière avec dégradé de densité
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Chutes de deux couleurs, colle, carton
+**Matériel** · Chutes de deux couleurs, Colle, Carton, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/collage-mosaique-degrade-densite/etape-01.webp).
 
 **Demandes de génération**
 
@@ -546,9 +596,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Couverture de carnet à motifs traversants
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton fin, journal, colle, ciseaux
+**Matériel** · Carton fin, Journal, Colle, Ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/collage-couverture-carnet-motifs-traversants/etape-01.webp).
 
 **Demandes de génération**
 
@@ -561,9 +613,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Motif radial en fragments de papier recyclé
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Journal, colle, carton, règle
+**Matériel** · Journal, Colle, Carton, Règle, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/collage-motif-radial-papier-recycle/etape-01.webp).
 
 **Demandes de génération**
 
@@ -576,9 +630,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Collage-carte d’un trajet en trois moments
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Emballages et journal, papier, colle, crayon
+**Matériel** · Emballages et journal, Papier, Colle, Crayon, Ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/collage-collage-carte-trajet/etape-01.webp).
 
 **Demandes de génération**
 
@@ -591,9 +647,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Empreintes d’un objet par frottage découpé
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier fin usagé, crayon, carton, colle
+**Matériel** · Papier fin usagé, Crayon, Carton, Colle, Ciseaux, Trois surfaces en relief
+
+[Voir la première étape](../../../public/lib/images/acm/collage-empreintes-frottage-decoupe/etape-01.webp).
 
 **Demandes de génération**
 
@@ -606,9 +664,11 @@ Un seul bord ondulé donne deux faces qui s’emboîtent.
 
 ### Alphabet d’ombres avec fragments noirs
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Pages sombres, papier, ciseaux, colle
+**Matériel** · Pages sombres, Papier, Ciseaux, Colle, Crayon, Papier gris
+
+[Voir la première étape](../../../public/lib/images/acm/collage-alphabet-ombres-fragments/etape-01.webp).
 
 **Demandes de génération**
 

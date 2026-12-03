@@ -36031,5 +36031,1427 @@
         "alt": "Comparaison avec les zones laissées sombres."
       }
     ]
+  },
+  {
+    "id": "acm-collage-escargot-bandes-courbees",
+    "theme": "collage",
+    "level": "simple",
+    "title": "Escargot en bandes courbées",
+    "description": "Fais la coquille d’un escargot avec trois bandes de papier courbées.",
+    "minutes": 25,
+    "materials": [
+      "Carton de boîte",
+      "Deux papiers de récupération",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe le corps de l’escargot dans un papier clair. Pose-le sur le carton.",
+      "Découpe trois bandes courbes de tailles différentes dans le second papier.",
+      "Pose la grande bande au-dessus du corps pour faire le bord de la coquille.",
+      "Place la bande moyenne à l’intérieur de la grande. Laisse un espace entre elles.",
+      "Ajoute la petite bande. Colle le corps et les bandes, puis dessine l’œil et les antennes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-escargot-bandes-courbees/etape-01.webp",
+        "alt": "Le corps en papier clair est posé sur le support."
+      },
+      {
+        "src": "/lib/images/acm/collage-escargot-bandes-courbees/etape-02.webp",
+        "alt": "Trois bandes courbes bleues sont posées sur une chute de carton."
+      },
+      {
+        "src": "/lib/images/acm/collage-escargot-bandes-courbees/etape-03.webp",
+        "alt": "Première bande posée au bord de la coquille."
+      },
+      {
+        "src": "/lib/images/acm/collage-escargot-bandes-courbees/etape-04.webp",
+        "alt": "Deux courbes rapprochées en suivant leur largeur."
+      },
+      {
+        "src": "/lib/images/acm/collage-escargot-bandes-courbees/etape-05.webp",
+        "alt": "Escargot collé avec un espace clair entre chaque bande."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-feu-artifice-deux-centres",
+    "theme": "collage",
+    "level": "simple",
+    "title": "Feu d’artifice autour d’un point",
+    "description": "Fais deux bouquets de lumière avec des chutes de papier coloré.",
+    "minutes": 25,
+    "materials": [
+      "Chutes de papier",
+      "Carton sombre",
+      "Ciseaux",
+      "Colle",
+      "Crayon clair"
+    ],
+    "steps": [
+      "Fais deux petites marques éloignées sur le carton sombre.",
+      "Découpe des bandes étroites et courtes. Trie-les par couleur ou par longueur.",
+      "Autour de la première marque, pose les bandes comme des rayons. Laisse des espaces.",
+      "Entoure la seconde marque avec des bandes plus courtes et d’autres couleurs.",
+      "Colle les bandes. Ajoute un petit rond de papier au centre de chaque bouquet."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-feu-artifice-deux-centres/etape-01.webp",
+        "alt": "Deux centres éloignés repérés sur le carton."
+      },
+      {
+        "src": "/lib/images/acm/collage-feu-artifice-deux-centres/etape-02.webp",
+        "alt": "Petits morceaux de longueurs différentes triés."
+      },
+      {
+        "src": "/lib/images/acm/collage-feu-artifice-deux-centres/etape-03.webp",
+        "alt": "Première couronne posée vers l’extérieur du centre."
+      },
+      {
+        "src": "/lib/images/acm/collage-feu-artifice-deux-centres/etape-04.webp",
+        "alt": "Seconde couronne préparée près du bord."
+      },
+      {
+        "src": "/lib/images/acm/collage-feu-artifice-deux-centres/etape-05.webp",
+        "alt": "Fragments collés dont les directions partent clairement des deux centres."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-douze-ronds-regroupements",
+    "theme": "collage",
+    "level": "simple",
+    "title": "Douze ronds découpés, trois regroupements",
+    "description": "Avec douze ronds identiques, fais une ligne, un triangle et un groupe serré.",
+    "minutes": 25,
+    "materials": [
+      "Papiers d’emballage",
+      "Bouchon",
+      "Crayon",
+      "Ciseaux",
+      "Carton",
+      "Colle"
+    ],
+    "steps": [
+      "Pose le bouchon sur chaque papier. Trace six ronds sur chaque couleur.",
+      "Découpe les douze ronds. Sépare les deux couleurs pour les compter.",
+      "Pose quatre ronds en ligne. Fais un triangle avec trois ronds en bas et un au-dessus.",
+      "Rapproche les quatre derniers ronds pour faire un petit groupe en bas.",
+      "Colle les douze ronds. Garde de la place entre les trois groupes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-douze-ronds-regroupements/etape-01.webp",
+        "alt": "Six contours sont tracés sur chacun des deux papiers, bleu et rouge."
+      },
+      {
+        "src": "/lib/images/acm/collage-douze-ronds-regroupements/etape-02.webp",
+        "alt": "Douze disques préparés puis triés."
+      },
+      {
+        "src": "/lib/images/acm/collage-douze-ronds-regroupements/etape-03.webp",
+        "alt": "Quatre ronds en rangée, quatre en triangle et quatre en attente en bas."
+      },
+      {
+        "src": "/lib/images/acm/collage-douze-ronds-regroupements/etape-04.webp",
+        "alt": "Troisième groupe serré au milieu en un paquet."
+      },
+      {
+        "src": "/lib/images/acm/collage-douze-ronds-regroupements/etape-05.webp",
+        "alt": "Composition collée gardant trois regroupements distincts."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-robot-bandes-froissees",
+    "theme": "collage",
+    "level": "simple",
+    "title": "Tête de robot en bandes froissées",
+    "description": "Fabrique un visage plat entouré d’un cadre de papier froissé.",
+    "minutes": 25,
+    "materials": [
+      "Papier usagé",
+      "Carton",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Découpe un grand rectangle de papier et colle-le sur le carton.",
+      "Froisse une bande de papier avec les doigts. Déplie-la un peu et pose-la en haut.",
+      "Prépare les trois autres bandes. Ajuste-les sur les côtés et le bas du rectangle.",
+      "Découpe deux yeux et deux bandes pour la bouche. Colle ces pièces à plat.",
+      "Colle le cadre et laisse sécher. Observe les plis et les parties lisses de biais."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-robot-bandes-froissees/etape-01.webp",
+        "alt": "Grand rectangle collé sur fond mat."
+      },
+      {
+        "src": "/lib/images/acm/collage-robot-bandes-froissees/etape-02.webp",
+        "alt": "Première bande de bordure froissée puis partiellement aplatie."
+      },
+      {
+        "src": "/lib/images/acm/collage-robot-bandes-froissees/etape-03.webp",
+        "alt": "Autres morceaux de bordure ajustés autour de la tête."
+      },
+      {
+        "src": "/lib/images/acm/collage-robot-bandes-froissees/etape-04.webp",
+        "alt": "Deux yeux plats et bouche en deux bandes."
+      },
+      {
+        "src": "/lib/images/acm/collage-robot-bandes-froissees/etape-05.webp",
+        "alt": "Robot sec vu de biais pour distinguer les deux textures."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-petits-papiers-traversent-porte",
+    "theme": "collage",
+    "level": "simple",
+    "title": "Petits papiers qui traversent une porte",
+    "description": "Joue avec des formes qui restent dans une porte ou passent devant son bord.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Papier de récupération",
+      "Crayon",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Découpe trois bandes de carton. Pose-les pour former le haut et les côtés d’une porte.",
+      "Trace deux formes derrière la porte. Fais passer l’une d’elles par-dessus le bord.",
+      "Découpe les formes dans du papier coloré. Colles-en deux sur le fond clair.",
+      "Colle les trois bandes autour du fond. Ajoute une forme qui passe devant un côté.",
+      "Prolonge la forme du bas par-dessus le bord. Laisse sécher le collage."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-petits-papiers-traversent-porte/etape-01.webp",
+        "alt": "Porte formée de trois pièces autour d’une ouverture."
+      },
+      {
+        "src": "/lib/images/acm/collage-petits-papiers-traversent-porte/etape-02.webp",
+        "alt": "Deux contours de fragments visibles autour de l’ouverture."
+      },
+      {
+        "src": "/lib/images/acm/collage-petits-papiers-traversent-porte/etape-03.webp",
+        "alt": "Formes colorées collées sur le carton du dessous."
+      },
+      {
+        "src": "/lib/images/acm/collage-petits-papiers-traversent-porte/etape-04.webp",
+        "alt": "Cadre fixé tout autour et premier fragment de travers au bord."
+      },
+      {
+        "src": "/lib/images/acm/collage-petits-papiers-traversent-porte/etape-05.webp",
+        "alt": "Collage sec avec bords de porte et passage des formes lisibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-bordure-enveloppe-bandes",
+    "theme": "collage",
+    "level": "simple",
+    "title": "Bordure d’enveloppe en bandes inclinées",
+    "description": "Décore deux bords d’une enveloppe usagée avec des morceaux qui penchent.",
+    "minutes": 25,
+    "materials": [
+      "Enveloppe usagée",
+      "Journal",
+      "Chutes colorées",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Repère le bord du bas de l’enveloppe avec un trait léger.",
+      "Découpe de petites bandes dans le journal et dans les chutes de couleur.",
+      "Pose les bandes en alternant clair et foncé. Fais-les pencher d’un côté puis de l’autre.",
+      "Continue la bordure après le coin. Laisse libre la partie qui sert à ouvrir l’enveloppe.",
+      "Colle les bandes. Quand elles sont sèches, ouvre le rabat pour vérifier qu’il bouge."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-bordure-enveloppe-bandes/etape-01.webp",
+        "alt": "Premier bord de l’enveloppe repéré au crayon."
+      },
+      {
+        "src": "/lib/images/acm/collage-bordure-enveloppe-bandes/etape-02.webp",
+        "alt": "Courtes bandes claires et sombres préparées."
+      },
+      {
+        "src": "/lib/images/acm/collage-bordure-enveloppe-bandes/etape-03.webp",
+        "alt": "Première alternance inclinée posée près du bord long."
+      },
+      {
+        "src": "/lib/images/acm/collage-bordure-enveloppe-bandes/etape-04.webp",
+        "alt": "Alternance prolongée autour du coin."
+      },
+      {
+        "src": "/lib/images/acm/collage-bordure-enveloppe-bandes/etape-05.webp",
+        "alt": "Enveloppe sèche ouverte avec motifs bien fixés en bordure."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-ile-autour-vide",
+    "theme": "collage",
+    "level": "simple",
+    "title": "Formes d’une île autour d’un vide",
+    "description": "Fais une île en papier vert. Laisse entrer le bleu de la mer dans la baie.",
+    "minutes": 25,
+    "materials": [
+      "Chutes bleues et vertes",
+      "Rectangle de carton",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine au crayon une île sur le support bleu. Prévois une ouverture vers la mer.",
+      "Découpe le haut de l’île dans un papier vert et pose-le sur le tracé.",
+      "Ajoute des morceaux à gauche et à droite. Laisse du bleu entre les deux.",
+      "Pose quelques petits morceaux près des bords. Garde l’entrée de la baie libre.",
+      "Colle les pièces et vérifie que le bleu de la baie rejoint celui de la mer."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-ile-autour-vide/etape-01.webp",
+        "alt": "Forme générale de l’île esquissée sur le support."
+      },
+      {
+        "src": "/lib/images/acm/collage-ile-autour-vide/etape-02.webp",
+        "alt": "Une première masse de papier forme le haut de l’île."
+      },
+      {
+        "src": "/lib/images/acm/collage-ile-autour-vide/etape-03.webp",
+        "alt": "Deux masses latérales ajustées autour de la baie."
+      },
+      {
+        "src": "/lib/images/acm/collage-ile-autour-vide/etape-04.webp",
+        "alt": "Petits morceaux ajoutés sans fermer le bord du vide."
+      },
+      {
+        "src": "/lib/images/acm/collage-ile-autour-vide/etape-05.webp",
+        "alt": "Île collée dont la baie conserve la couleur de la mer."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-train-wagons-fenetres",
+    "theme": "collage",
+    "level": "simple",
+    "title": "Train de trois wagons en fenêtres ajourées",
+    "description": "Fabrique trois wagons et compose une fenêtre différente pour chacun.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Chutes de papier coloré",
+      "Ciseaux",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Trace une ligne pour le sol. Découpe trois rectangles et aligne-les au-dessus.",
+      "Découpe des bandes fines pour former les cadres des fenêtres.",
+      "Colle un fond clair sur chaque wagon. Ajoute les cadres et varie les séparations.",
+      "Découpe six petits ronds et place deux roues sous chaque wagon.",
+      "Colle les roues et ajoute deux petites attaches entre les wagons."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-train-wagons-fenetres/etape-01.webp",
+        "alt": "Bande de sol tracée et trois rectangles de wagon positionnés."
+      },
+      {
+        "src": "/lib/images/acm/collage-train-wagons-fenetres/etape-02.webp",
+        "alt": "Petits cadres de fenêtres découpés en quatre bandes."
+      },
+      {
+        "src": "/lib/images/acm/collage-train-wagons-fenetres/etape-03.webp",
+        "alt": "Cadres collés avec des papiers de fond différents."
+      },
+      {
+        "src": "/lib/images/acm/collage-train-wagons-fenetres/etape-04.webp",
+        "alt": "Très petits disques ajoutés sous la ligne des wagons."
+      },
+      {
+        "src": "/lib/images/acm/collage-train-wagons-fenetres/etape-05.webp",
+        "alt": "Train sec, trois types de fenêtres visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-fleurs-confettis",
+    "theme": "collage",
+    "level": "simple",
+    "title": "Fleurs en confettis et tiges continues",
+    "description": "Fais trois fleurs, avec des confettis serrés ou espacés.",
+    "minutes": 25,
+    "materials": [
+      "Chutes de papiers",
+      "Perforatrice",
+      "Carton",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine trois tiges de hauteurs différentes au crayon.",
+      "Fais des confettis dans les chutes avec la perforatrice. Trie-les par couleur.",
+      "Au bout de la première tige, colle des confettis serrés en forme de fleur.",
+      "Fais les deux autres fleurs. Laisse davantage d’espace entre leurs confettis.",
+      "Ajoute de petites feuilles. Vérifie que chaque tige touche sa fleur."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-fleurs-confettis/etape-01.webp",
+        "alt": "Tiges dessinées à trois hauteurs sur le carton."
+      },
+      {
+        "src": "/lib/images/acm/collage-fleurs-confettis/etape-02.webp",
+        "alt": "Petits points préparés avec la perforatrice."
+      },
+      {
+        "src": "/lib/images/acm/collage-fleurs-confettis/etape-03.webp",
+        "alt": "Première fleur construite avec points serrés."
+      },
+      {
+        "src": "/lib/images/acm/collage-fleurs-confettis/etape-04.webp",
+        "alt": "Deux autres fleurs posées de façon plus ouverte."
+      },
+      {
+        "src": "/lib/images/acm/collage-fleurs-confettis/etape-05.webp",
+        "alt": "Les trois fleurs sont collées au bout de leurs tiges avec de petites feuilles."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-silhouettes-bords-complementaires",
+    "theme": "collage",
+    "level": "simple",
+    "title": "Collage de deux silhouettes à bords complémentaires",
+    "description": "Une seule coupe donne deux bords qui s’emboîtent.",
+    "minutes": 25,
+    "materials": [
+      "Deux papiers contrastés",
+      "Ciseaux",
+      "Colle",
+      "Crayon",
+      "Feuille de support"
+    ],
+    "steps": [
+      "Trace une ligne courbe du haut au bas du papier foncé.",
+      "Découpe le long de la ligne. Garde les deux morceaux.",
+      "Pose le premier morceau sur un fond clair pour faire ressortir le bord courbe.",
+      "Inverse les couleurs sur le deuxième panneau. Pose une forme claire sur le fond foncé.",
+      "Rapproche les panneaux. Aligne les deux courbes, puis colle en gardant un petit espace."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-silhouettes-bords-complementaires/etape-01.webp",
+        "alt": "Courbe légère tracée sur un des papiers."
+      },
+      {
+        "src": "/lib/images/acm/collage-silhouettes-bords-complementaires/etape-02.webp",
+        "alt": "Papier séparé en deux pièces le long de la courbe."
+      },
+      {
+        "src": "/lib/images/acm/collage-silhouettes-bords-complementaires/etape-03.webp",
+        "alt": "Première pièce posée sur un fond clair."
+      },
+      {
+        "src": "/lib/images/acm/collage-silhouettes-bords-complementaires/etape-04.webp",
+        "alt": "Seconde pièce retournée sur un fond sombre à côté."
+      },
+      {
+        "src": "/lib/images/acm/collage-silhouettes-bords-complementaires/etape-05.webp",
+        "alt": "Pièces collées bord à bord en conservant une fine séparation."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-portrait-profil-masses-gris",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Portrait de profil par masses de gris",
+    "description": "Fais apparaître un visage de côté avec du papier clair, moyen et foncé.",
+    "minutes": 40,
+    "materials": [
+      "Journal",
+      "Carton",
+      "Colle",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Trie les morceaux de journal en trois groupes : gris clair, moyen et foncé.",
+      "Dessine le profil sur le carton, du front jusqu’au menton et aux épaules.",
+      "Découpe la grande silhouette dans le papier foncé. Essaie sa place sur le carton.",
+      "Découpe un visage gris clair. Pose-le en laissant le papier foncé faire les cheveux.",
+      "Ajoute un morceau gris moyen pour la joue. Laisse le front et le nez visibles.",
+      "Colle les pièces et ajoute un petit œil. Recule pour regarder le profil."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-portrait-profil-masses-gris/etape-01.webp",
+        "alt": "Trois valeurs triées."
+      },
+      {
+        "src": "/lib/images/acm/collage-portrait-profil-masses-gris/etape-02.webp",
+        "alt": "Contour construit."
+      },
+      {
+        "src": "/lib/images/acm/collage-portrait-profil-masses-gris/etape-03.webp",
+        "alt": "Masse sombre posée à sec."
+      },
+      {
+        "src": "/lib/images/acm/collage-portrait-profil-masses-gris/etape-04.webp",
+        "alt": "Zone claire du visage."
+      },
+      {
+        "src": "/lib/images/acm/collage-portrait-profil-masses-gris/etape-05.webp",
+        "alt": "Demi-teinte ajustée."
+      },
+      {
+        "src": "/lib/images/acm/collage-portrait-profil-masses-gris/etape-06.webp",
+        "alt": "Portrait collé lisible de loin."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-carte-quartier-papiers-imprimes",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Carte d’un quartier en papiers imprimés",
+    "description": "Sur une carte de papier, les espaces entre les morceaux deviennent des rues.",
+    "minutes": 45,
+    "materials": [
+      "Journal",
+      "Chutes unies",
+      "Colle",
+      "Crayon",
+      "Ciseaux",
+      "Feuille de support"
+    ],
+    "steps": [
+      "Trace les rues principales du quartier. Fais se croiser quelques lignes.",
+      "Trie des chutes imprimées et unies pour distinguer les groupes de bâtiments.",
+      "Découpe et pose les premiers groupes de bâtiments entre les rues.",
+      "Ajoute les autres morceaux en gardant de la place pour passer d’une rue à l’autre.",
+      "Colle les morceaux, puis marque trois lieux avec trois petits ronds de couleur.",
+      "Trace le trajet entre les trois lieux et suis-le du doigt."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-carte-quartier-papiers-imprimes/etape-01.webp",
+        "alt": "Rues principales tracées."
+      },
+      {
+        "src": "/lib/images/acm/collage-carte-quartier-papiers-imprimes/etape-02.webp",
+        "alt": "Zones de motifs triées."
+      },
+      {
+        "src": "/lib/images/acm/collage-carte-quartier-papiers-imprimes/etape-03.webp",
+        "alt": "Premiers îlots."
+      },
+      {
+        "src": "/lib/images/acm/collage-carte-quartier-papiers-imprimes/etape-04.webp",
+        "alt": "Passages réservés."
+      },
+      {
+        "src": "/lib/images/acm/collage-carte-quartier-papiers-imprimes/etape-05.webp",
+        "alt": "Repères de trois lieux."
+      },
+      {
+        "src": "/lib/images/acm/collage-carte-quartier-papiers-imprimes/etape-06.webp",
+        "alt": "Un tracé en pointillés relie les trois repères sur la carte."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-animal-cache-raccord-textures",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Animal caché dans le fond par raccord de textures",
+    "description": "Cache un animal en prolongeant les motifs du fond sur sa silhouette.",
+    "minutes": 40,
+    "materials": [
+      "Journal",
+      "Papier gris",
+      "Colle",
+      "Ciseaux",
+      "Feuille de support",
+      "Crayon clair"
+    ],
+    "steps": [
+      "Dessine et découpe la silhouette d’un chat dans du papier gris.",
+      "Prépare un fond de trois bandes de papier. Choisis une texture différente par bande.",
+      "Repère les trois textures sur tes chutes et prépare des morceaux à reprendre.",
+      "Place le chat sur le fond. Recouvre sa tête en prolongeant les lignes de la bande haute.",
+      "Recouvre le reste du chat avec les deux autres textures. Aligne les motifs, puis colle.",
+      "Cherche le chat dans le fond. Si son contour est trop discret, marque-le au crayon clair."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-animal-cache-raccord-textures/etape-01.webp",
+        "alt": "Forme de l’animal découpée."
+      },
+      {
+        "src": "/lib/images/acm/collage-animal-cache-raccord-textures/etape-02.webp",
+        "alt": "Fond préparé."
+      },
+      {
+        "src": "/lib/images/acm/collage-animal-cache-raccord-textures/etape-03.webp",
+        "alt": "Segments de texture sélectionnés."
+      },
+      {
+        "src": "/lib/images/acm/collage-animal-cache-raccord-textures/etape-04.webp",
+        "alt": "Première jonction alignée."
+      },
+      {
+        "src": "/lib/images/acm/collage-animal-cache-raccord-textures/etape-05.webp",
+        "alt": "Autres jonctions alignées."
+      },
+      {
+        "src": "/lib/images/acm/collage-animal-cache-raccord-textures/etape-06.webp",
+        "alt": "Animal découvert grâce au contour résiduel."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-diptyque-jour-nuit",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Diptyque jour et nuit avec la même silhouette",
+    "description": "Deux images du même arbre montrent le jour et la nuit.",
+    "minutes": 40,
+    "materials": [
+      "Papier de récupération clair et sombre",
+      "Colle",
+      "Ciseaux",
+      "Feuille de support"
+    ],
+    "steps": [
+      "Découpe un arbre dans un papier épais. Garde-le comme modèle pour les deux images.",
+      "Prépare deux fonds de même taille : un papier clair pour le jour et un bleu foncé pour la nuit.",
+      "Découpe un arbre blanc avec le modèle et pose-le sur le fond du jour.",
+      "Découpe le même arbre dans un papier sombre. Pose-le à la même hauteur sur l’autre fond.",
+      "Ajoute un soleil, une lune et de petits éléments de paysage. Colle toutes les pièces.",
+      "Pose les deux images côte à côte. Compare les parties claires et les parties sombres."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-diptyque-jour-nuit/etape-01.webp",
+        "alt": "Un gabarit de silhouette."
+      },
+      {
+        "src": "/lib/images/acm/collage-diptyque-jour-nuit/etape-02.webp",
+        "alt": "Deux fonds préparés."
+      },
+      {
+        "src": "/lib/images/acm/collage-diptyque-jour-nuit/etape-03.webp",
+        "alt": "Silhouette claire posée."
+      },
+      {
+        "src": "/lib/images/acm/collage-diptyque-jour-nuit/etape-04.webp",
+        "alt": "Silhouette sombre posée."
+      },
+      {
+        "src": "/lib/images/acm/collage-diptyque-jour-nuit/etape-05.webp",
+        "alt": "Figures secondaires alignées."
+      },
+      {
+        "src": "/lib/images/acm/collage-diptyque-jour-nuit/etape-06.webp",
+        "alt": "Le même arbre apparaît sur les panneaux du jour et de la nuit."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-montagnes-pages-imprimees",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Chaîne de montagnes en valeurs de pages imprimées",
+    "description": "Superpose trois montagnes de gris différents pour montrer la distance.",
+    "minutes": 35,
+    "materials": [
+      "Journal",
+      "Feuille support",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trie les pages selon la quantité d’encre : gris clair, gris moyen et gris foncé.",
+      "Trace l’horizon et trois lignes de sommets à des hauteurs différentes.",
+      "Déchire un morceau gris clair qui suit la ligne la plus haute. Pose-le au fond.",
+      "Place le papier gris moyen sur le premier. Laisse la crête claire visible.",
+      "Ajoute la montagne la plus foncée en bas pour faire le premier plan.",
+      "Vérifie que les trois lignes de sommets se distinguent. Colle du fond vers l’avant."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-montagnes-pages-imprimees/etape-01.webp",
+        "alt": "Valeurs regroupées."
+      },
+      {
+        "src": "/lib/images/acm/collage-montagnes-pages-imprimees/etape-02.webp",
+        "alt": "Horizon et trois contours."
+      },
+      {
+        "src": "/lib/images/acm/collage-montagnes-pages-imprimees/etape-03.webp",
+        "alt": "Plan clair posé."
+      },
+      {
+        "src": "/lib/images/acm/collage-montagnes-pages-imprimees/etape-04.webp",
+        "alt": "Plan moyen intercalé."
+      },
+      {
+        "src": "/lib/images/acm/collage-montagnes-pages-imprimees/etape-05.webp",
+        "alt": "Premier plan sombre."
+      },
+      {
+        "src": "/lib/images/acm/collage-montagnes-pages-imprimees/etape-06.webp",
+        "alt": "Lignes de crête contrôlées avant collage final."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-puzzle-forme-en-creux",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Puzzle de papiers avec forme en creux",
+    "description": "Fais apparaître une silhouette en laissant le fond vide au milieu du collage.",
+    "minutes": 40,
+    "materials": [
+      "Chutes",
+      "Carton",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Découpe une silhouette dans une chute. Pose-la au milieu du carton comme modèle.",
+      "Dispose quatre morceaux colorés autour de la silhouette et repère les bords à découper.",
+      "Découpe les morceaux et ajuste-les le long du modèle. Rapproche leurs bords extérieurs.",
+      "Colle les quatre morceaux autour du modèle. Laisse celui du milieu libre.",
+      "Retire le modèle en le soulevant doucement. Garde le fond visible au milieu.",
+      "Regarde le collage de loin. Vérifie que la forme claire reste lisible entre les morceaux."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-puzzle-forme-en-creux/etape-01.webp",
+        "alt": "Forme centrale temporaire."
+      },
+      {
+        "src": "/lib/images/acm/collage-puzzle-forme-en-creux/etape-02.webp",
+        "alt": "Pièces périphériques posées sans colle."
+      },
+      {
+        "src": "/lib/images/acm/collage-puzzle-forme-en-creux/etape-03.webp",
+        "alt": "Raccords ajustés."
+      },
+      {
+        "src": "/lib/images/acm/collage-puzzle-forme-en-creux/etape-04.webp",
+        "alt": "Morceaux collés."
+      },
+      {
+        "src": "/lib/images/acm/collage-puzzle-forme-en-creux/etape-05.webp",
+        "alt": "Gabarit retiré."
+      },
+      {
+        "src": "/lib/images/acm/collage-puzzle-forme-en-creux/etape-06.webp",
+        "alt": "Silhouette lisible dans le vide."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-lettre-geante-fragments",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Lettre géante faite de fragments typographiques",
+    "description": "Compose un grand A avec des lettres et des lignes découpées dans le journal.",
+    "minutes": 35,
+    "materials": [
+      "Journal",
+      "Carton",
+      "Colle",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace un grand A au crayon sur le carton. Dessine le petit triangle intérieur.",
+      "Découpe des fragments de journal. Trie les morceaux clairs, moyens et foncés.",
+      "Pose les premiers fragments le long des bords du A. Suis le tracé au crayon.",
+      "Complète l’intérieur du A en alternant les morceaux clairs et foncés.",
+      "Libère le petit triangle pour laisser le fond visible. Colle les fragments.",
+      "Éloigne le carton pour vérifier qu’on reconnaît le A."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-lettre-geante-fragments/etape-01.webp",
+        "alt": "Lettre guide."
+      },
+      {
+        "src": "/lib/images/acm/collage-lettre-geante-fragments/etape-02.webp",
+        "alt": "Fragments réunis par intensité."
+      },
+      {
+        "src": "/lib/images/acm/collage-lettre-geante-fragments/etape-03.webp",
+        "alt": "Bords construits."
+      },
+      {
+        "src": "/lib/images/acm/collage-lettre-geante-fragments/etape-04.webp",
+        "alt": "Intérieur rempli."
+      },
+      {
+        "src": "/lib/images/acm/collage-lettre-geante-fragments/etape-05.webp",
+        "alt": "Trous de la lettre dégagés."
+      },
+      {
+        "src": "/lib/images/acm/collage-lettre-geante-fragments/etape-06.webp",
+        "alt": "Lettre relue à distance."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-paysage-deux-points-de-vue",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Paysage en deux points de vue dans la même feuille",
+    "description": "Montre la même rivière vue de dessus et de côté.",
+    "minutes": 45,
+    "materials": [
+      "Journal",
+      "Chutes",
+      "Colle",
+      "Crayon",
+      "Ciseaux",
+      "Feuille de support"
+    ],
+    "steps": [
+      "Plie la feuille en deux et rouvre-la. Marque les repères des deux vues au crayon.",
+      "À gauche, compose la rivière vue de dessus. Ajoute des ronds pour les arbres.",
+      "À droite, compose la rivière vue de côté. Fais apparaître la berge et un arbre debout.",
+      "Pose un morceau bleu à la jonction pour relier les deux vues.",
+      "Ajuste le morceau bleu et colle les pièces. Évite de coller ensemble les deux moitiés.",
+      "Quand le collage est sec, plie et rouvre la feuille pour vérifier le raccord."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-paysage-deux-points-de-vue/etape-01.webp",
+        "alt": "Deux axes choisis."
+      },
+      {
+        "src": "/lib/images/acm/collage-paysage-deux-points-de-vue/etape-02.webp",
+        "alt": "Vue de dessus composée."
+      },
+      {
+        "src": "/lib/images/acm/collage-paysage-deux-points-de-vue/etape-03.webp",
+        "alt": "Vue de côté composée."
+      },
+      {
+        "src": "/lib/images/acm/collage-paysage-deux-points-de-vue/etape-04.webp",
+        "alt": "Matière commune transférée."
+      },
+      {
+        "src": "/lib/images/acm/collage-paysage-deux-points-de-vue/etape-05.webp",
+        "alt": "Ligne de raccord ajustée."
+      },
+      {
+        "src": "/lib/images/acm/collage-paysage-deux-points-de-vue/etape-06.webp",
+        "alt": "La feuille ouverte laisse voir le raccord bleu sur le pli."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-silhouette-contre-jour",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Silhouette en contre-jour par découpe positive et négative",
+    "description": "Fais un seul oiseau avec une moitié claire et une moitié foncée.",
+    "minutes": 40,
+    "materials": [
+      "Deux papiers contrastés",
+      "Ciseaux",
+      "Colle",
+      "Crayon",
+      "Carton de support"
+    ],
+    "steps": [
+      "Trace un oiseau qui traverse le milieu d’un rectangle de papier clair.",
+      "Découpe l’oiseau en gardant la silhouette et le rectangle qui l’entoure.",
+      "Pose l’oiseau clair sur le papier foncé. Trace le contour et découpe le second oiseau.",
+      "Prépare un fond clair à gauche et un fond foncé à droite. Pose dessus les moitiés de couleur opposée.",
+      "Aligne le haut et le bas de l’oiseau au centre des deux papiers, puis colle.",
+      "Vérifie que les deux moitiés forment un seul oiseau et que les couleurs s’inversent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-silhouette-contre-jour/etape-01.webp",
+        "alt": "Silhouette tracée."
+      },
+      {
+        "src": "/lib/images/acm/collage-silhouette-contre-jour/etape-02.webp",
+        "alt": "Découpe propre."
+      },
+      {
+        "src": "/lib/images/acm/collage-silhouette-contre-jour/etape-03.webp",
+        "alt": "Une moitié foncée de la silhouette est posée à côté du cadre clair découpé."
+      },
+      {
+        "src": "/lib/images/acm/collage-silhouette-contre-jour/etape-04.webp",
+        "alt": "Une moitié inversée."
+      },
+      {
+        "src": "/lib/images/acm/collage-silhouette-contre-jour/etape-05.webp",
+        "alt": "Raccord sur l’axe."
+      },
+      {
+        "src": "/lib/images/acm/collage-silhouette-contre-jour/etape-06.webp",
+        "alt": "Deux lectures du même tracé."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-pont-ombres-pieces-separees",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Pont de papier avec ombres en pièces séparées",
+    "description": "Donne du volume à un pont en plaçant les ombres du même côté.",
+    "minutes": 40,
+    "materials": [
+      "Journal et chutes",
+      "Colle",
+      "Ciseaux",
+      "Crayon",
+      "Feuille de support"
+    ],
+    "steps": [
+      "Trace une flèche pour indiquer le sens de la lumière, du haut gauche vers le bas droit.",
+      "Découpe une arche dans le papier imprimé. Pose-la au-dessus du sol.",
+      "Ajoute deux piliers sous les côtés de l’arche.",
+      "Dans un papier foncé, découpe deux ombres étroites et un morceau plus large.",
+      "Place les ombres étroites au pied des piliers. Ajoute la grande ombre sous l’arche.",
+      "Vérifie que les ombres pointent toutes vers le bas droit. Colle le pont et les ombres."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-pont-ombres-pieces-separees/etape-01.webp",
+        "alt": "Direction de lumière."
+      },
+      {
+        "src": "/lib/images/acm/collage-pont-ombres-pieces-separees/etape-02.webp",
+        "alt": "Arche découpée."
+      },
+      {
+        "src": "/lib/images/acm/collage-pont-ombres-pieces-separees/etape-03.webp",
+        "alt": "Pilier posé."
+      },
+      {
+        "src": "/lib/images/acm/collage-pont-ombres-pieces-separees/etape-04.webp",
+        "alt": "Ombres taillées séparément."
+      },
+      {
+        "src": "/lib/images/acm/collage-pont-ombres-pieces-separees/etape-05.webp",
+        "alt": "Ombres reliées aux appuis."
+      },
+      {
+        "src": "/lib/images/acm/collage-pont-ombres-pieces-separees/etape-06.webp",
+        "alt": "Volume lisible avec lumière cohérente."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-conversation-bulles-sans-mots",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Conversation en bulles sans mots",
+    "description": "Deux personnes se parlent avec des formes et des motifs.",
+    "minutes": 35,
+    "materials": [
+      "Chutes",
+      "Crayon",
+      "Colle",
+      "Ciseaux",
+      "Feuille de support"
+    ],
+    "steps": [
+      "Découpe deux visages de profil et pose-les face à face.",
+      "Essaie trois formes de bulles avec des chutes de papier.",
+      "Choisis une bulle et place-la au-dessus du premier visage. Tourne la pointe vers la bouche.",
+      "Ajoute une bulle au-dessus du deuxième visage et oriente sa pointe.",
+      "Dessine des points dans une bulle et des traits dans l’autre pour changer le rythme.",
+      "Colle les pièces. Montre du doigt qui parle en premier et qui répond."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-conversation-bulles-sans-mots/etape-01.webp",
+        "alt": "Deux silhouettes."
+      },
+      {
+        "src": "/lib/images/acm/collage-conversation-bulles-sans-mots/etape-02.webp",
+        "alt": "Essais de trois formes de bulles."
+      },
+      {
+        "src": "/lib/images/acm/collage-conversation-bulles-sans-mots/etape-03.webp",
+        "alt": "Première bulle choisie."
+      },
+      {
+        "src": "/lib/images/acm/collage-conversation-bulles-sans-mots/etape-04.webp",
+        "alt": "Seconde bulle orientée."
+      },
+      {
+        "src": "/lib/images/acm/collage-conversation-bulles-sans-mots/etape-05.webp",
+        "alt": "Motifs de rythme à l’intérieur."
+      },
+      {
+        "src": "/lib/images/acm/collage-conversation-bulles-sans-mots/etape-06.webp",
+        "alt": "Dialogue visuel lisible dans l’ordre."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-vitrine-silhouettes-transparentes",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Vitrine aux silhouettes transparentes superposées",
+    "description": "Superpose du papier translucide pour faire apparaître des couleurs nouvelles.",
+    "minutes": 40,
+    "materials": [
+      "Papier de soie de récupération ou calque",
+      "Papier",
+      "Colle",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine les bords de la vitre et repère trois parties sur le fond.",
+      "Découpe deux formes translucides de même couleur et pose-les sur la gauche.",
+      "Ajoute deux formes d’une autre couleur sur la droite. Fais-les se chevaucher un peu.",
+      "Place une autre forme au milieu, sur une partie des morceaux déjà posés.",
+      "Colle les formes et encadre la vitre avec quatre bandes foncées.",
+      "Ajoute une bande claire et fine pour imiter un reflet. Observe les couleurs qui se croisent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-vitrine-silhouettes-transparentes/etape-01.webp",
+        "alt": "Plan de la vitre."
+      },
+      {
+        "src": "/lib/images/acm/collage-vitrine-silhouettes-transparentes/etape-02.webp",
+        "alt": "Premier groupe translucide."
+      },
+      {
+        "src": "/lib/images/acm/collage-vitrine-silhouettes-transparentes/etape-03.webp",
+        "alt": "Second groupe."
+      },
+      {
+        "src": "/lib/images/acm/collage-vitrine-silhouettes-transparentes/etape-04.webp",
+        "alt": "Croisements placés."
+      },
+      {
+        "src": "/lib/images/acm/collage-vitrine-silhouettes-transparentes/etape-05.webp",
+        "alt": "Contours opaques réservés."
+      },
+      {
+        "src": "/lib/images/acm/collage-vitrine-silhouettes-transparentes/etape-06.webp",
+        "alt": "Lumière et chevauchements visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-reflet-ville-fragments-inverses",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Reflet d’une ville en fragments inversés",
+    "description": "Une rangée de maisons se reflète dans des morceaux de papier sous la ligne d’eau.",
+    "minutes": 45,
+    "materials": [
+      "Journal",
+      "Carton",
+      "Colle",
+      "Ciseaux",
+      "Crayon",
+      "Papier bleu"
+    ],
+    "steps": [
+      "Trace une ligne pour séparer la ville et l’eau.",
+      "Découpe trois façades avec des toits de formes différentes.",
+      "Place un papier bleu sous la ligne. Aligne les trois façades juste au-dessus.",
+      "Découpe la même série de formes. Pose-les à l’envers sous leurs façades.",
+      "Coupe les reflets en bandes et espace-les un peu pour faire des rides sur l’eau.",
+      "Colle les morceaux et ajoute une fine bande claire à la surface de l’eau."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-reflet-ville-fragments-inverses/etape-01.webp",
+        "alt": "Ligne d’eau."
+      },
+      {
+        "src": "/lib/images/acm/collage-reflet-ville-fragments-inverses/etape-02.webp",
+        "alt": "Trois façades découpées."
+      },
+      {
+        "src": "/lib/images/acm/collage-reflet-ville-fragments-inverses/etape-03.webp",
+        "alt": "Façades posées au-dessus de l’eau."
+      },
+      {
+        "src": "/lib/images/acm/collage-reflet-ville-fragments-inverses/etape-04.webp",
+        "alt": "Formes inversées dessous."
+      },
+      {
+        "src": "/lib/images/acm/collage-reflet-ville-fragments-inverses/etape-05.webp",
+        "alt": "Interruptions dans les reflets."
+      },
+      {
+        "src": "/lib/images/acm/collage-reflet-ville-fragments-inverses/etape-06.webp",
+        "alt": "Contraste ville et eau."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-papiers-tisses-image-cachee",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Assemblage de papiers tissés avec image cachée",
+    "description": "Passe des bandes dessus et dessous pour faire apparaître un motif par morceaux.",
+    "minutes": 40,
+    "materials": [
+      "Deux feuilles de journal",
+      "Règle",
+      "Ciseaux",
+      "Crayon",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Trace des fentes parallèles sur une feuille. Plie-la pour les couper sans couper les bords. Prépare des bandes dans l’autre feuille.",
+      "Glisse la première bande au-dessus d’une languette, puis au-dessous de la suivante. Continue en alternant.",
+      "Passe la deuxième bande en commençant dessous. Alterne ensuite dessus et dessous.",
+      "Ajoute les autres bandes en changeant le départ à chaque rangée. Rapproche-les doucement.",
+      "Glisse la dernière bande et fixe les extrémités au dos avec du ruban adhésif.",
+      "Retourne le tissage. Cherche les morceaux d’image visibles à travers les bandes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-papiers-tisses-image-cachee/etape-01.webp",
+        "alt": "Bandes et fentes préparées."
+      },
+      {
+        "src": "/lib/images/acm/collage-papiers-tisses-image-cachee/etape-02.webp",
+        "alt": "Première bande passée."
+      },
+      {
+        "src": "/lib/images/acm/collage-papiers-tisses-image-cachee/etape-03.webp",
+        "alt": "Deuxième en alternance."
+      },
+      {
+        "src": "/lib/images/acm/collage-papiers-tisses-image-cachee/etape-04.webp",
+        "alt": "Trame serrée."
+      },
+      {
+        "src": "/lib/images/acm/collage-papiers-tisses-image-cachee/etape-05.webp",
+        "alt": "Dernière bande fixée."
+      },
+      {
+        "src": "/lib/images/acm/collage-papiers-tisses-image-cachee/etape-06.webp",
+        "alt": "Image partiellement révélée."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-mosaique-degrade-densite",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Mosaïque irrégulière avec dégradé de densité",
+    "description": "Fais passer le regard d’un groupe serré à des petits morceaux espacés.",
+    "minutes": 35,
+    "materials": [
+      "Chutes de deux couleurs",
+      "Colle",
+      "Carton",
+      "Crayon"
+    ],
+    "steps": [
+      "Fais deux marques éloignées pour repérer la partie serrée et la partie espacée.",
+      "Déchire de gros morceaux dans deux papiers colorés. Serre-les près de la première marque.",
+      "Ajoute des morceaux plus petits vers le milieu. Laisse un peu plus d’espace.",
+      "Éparpille les plus petits morceaux vers la seconde marque.",
+      "Recule et déplace quelques morceaux pour que les espaces grandissent petit à petit.",
+      "Colle la mosaïque en gardant les espaces entre les morceaux."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-mosaique-degrade-densite/etape-01.webp",
+        "alt": "Deux pôles indiqués."
+      },
+      {
+        "src": "/lib/images/acm/collage-mosaique-degrade-densite/etape-02.webp",
+        "alt": "Gros fragments posés."
+      },
+      {
+        "src": "/lib/images/acm/collage-mosaique-degrade-densite/etape-03.webp",
+        "alt": "Zone de transition espacée."
+      },
+      {
+        "src": "/lib/images/acm/collage-mosaique-degrade-densite/etape-04.webp",
+        "alt": "Petits fragments ajoutés."
+      },
+      {
+        "src": "/lib/images/acm/collage-mosaique-degrade-densite/etape-05.webp",
+        "alt": "Espaces ajustés."
+      },
+      {
+        "src": "/lib/images/acm/collage-mosaique-degrade-densite/etape-06.webp",
+        "alt": "Densité progressive visible."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-couverture-carnet-motifs-traversants",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Couverture de carnet à motifs traversants",
+    "description": "Un même motif passe de l’avant à l’arrière de la couverture.",
+    "minutes": 40,
+    "materials": [
+      "Carton fin",
+      "Journal",
+      "Colle",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Plie le carton en deux pour former le dos du carnet, puis rouvre-le.",
+      "Déchire une bande de journal sinueuse. Essaie-la sur la couverture ouverte.",
+      "Colle le début de la bande sur la partie gauche.",
+      "Prolonge la bande jusqu’au pli. Lisse le papier le long du dos.",
+      "Colle la suite à droite en prolongeant la forme et la direction de la bande.",
+      "Laisse sécher, puis ferme et rouvre la couverture pour vérifier le passage au pli."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-couverture-carnet-motifs-traversants/etape-01.webp",
+        "alt": "Carton plié pour le dos."
+      },
+      {
+        "src": "/lib/images/acm/collage-couverture-carnet-motifs-traversants/etape-02.webp",
+        "alt": "Motif déchiré choisi."
+      },
+      {
+        "src": "/lib/images/acm/collage-couverture-carnet-motifs-traversants/etape-03.webp",
+        "alt": "Début collé à gauche."
+      },
+      {
+        "src": "/lib/images/acm/collage-couverture-carnet-motifs-traversants/etape-04.webp",
+        "alt": "Motif raccordé sur le dos."
+      },
+      {
+        "src": "/lib/images/acm/collage-couverture-carnet-motifs-traversants/etape-05.webp",
+        "alt": "Suite collée à droite."
+      },
+      {
+        "src": "/lib/images/acm/collage-couverture-carnet-motifs-traversants/etape-06.webp",
+        "alt": "Couverture ouverte puis pli fermé contrôlé."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-motif-radial-papier-recycle",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Motif radial en fragments de papier recyclé",
+    "description": "Répète un groupe de papiers autour d’un centre qui reste vide.",
+    "minutes": 40,
+    "materials": [
+      "Journal",
+      "Colle",
+      "Carton",
+      "Règle",
+      "Crayon"
+    ],
+    "steps": [
+      "Marque le milieu du carton. Trace huit lignes légères qui partent du centre.",
+      "Sur la première ligne, pose trois fragments de papier de couleurs différentes.",
+      "Place le même groupe sur la ligne en face, à la même distance du milieu.",
+      "Continue sur les autres lignes. Alterne la couleur des morceaux placés vers l’extérieur.",
+      "Observe la forme vide au milieu. Déplace les groupes trop proches du centre.",
+      "Colle les fragments et laisse sécher à plat."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-motif-radial-papier-recycle/etape-01.webp",
+        "alt": "Centre et rayons repérés."
+      },
+      {
+        "src": "/lib/images/acm/collage-motif-radial-papier-recycle/etape-02.webp",
+        "alt": "Secteur modèle posé."
+      },
+      {
+        "src": "/lib/images/acm/collage-motif-radial-papier-recycle/etape-03.webp",
+        "alt": "Vis-à-vis reproduit."
+      },
+      {
+        "src": "/lib/images/acm/collage-motif-radial-papier-recycle/etape-04.webp",
+        "alt": "Autres secteurs alternés."
+      },
+      {
+        "src": "/lib/images/acm/collage-motif-radial-papier-recycle/etape-05.webp",
+        "alt": "Vide central équilibré."
+      },
+      {
+        "src": "/lib/images/acm/collage-motif-radial-papier-recycle/etape-06.webp",
+        "alt": "Motif radial sec."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-collage-carte-trajet",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Collage-carte d’un trajet en trois moments",
+    "description": "Raconte un déplacement avec un départ, un passage et une arrivée.",
+    "minutes": 35,
+    "materials": [
+      "Emballages et journal",
+      "Papier",
+      "Colle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Trace une ligne courbe pour le chemin du départ à l’arrivée.",
+      "Fais une petite maison en papier pour marquer le départ.",
+      "Place trois textures de papier au milieu, par exemple pour un pont, un parc et une place.",
+      "Découpe et pose un petit drapeau à l’arrivée.",
+      "Relie les lieux en repassant sur le chemin avec un trait plus foncé.",
+      "Colle les morceaux. Suis le trajet du doigt du départ jusqu’à l’arrivée."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-collage-carte-trajet/etape-01.webp",
+        "alt": "Trajet esquissé."
+      },
+      {
+        "src": "/lib/images/acm/collage-collage-carte-trajet/etape-02.webp",
+        "alt": "Symbole du départ."
+      },
+      {
+        "src": "/lib/images/acm/collage-collage-carte-trajet/etape-03.webp",
+        "alt": "Matières du milieu."
+      },
+      {
+        "src": "/lib/images/acm/collage-collage-carte-trajet/etape-04.webp",
+        "alt": "Repère d’arrivée."
+      },
+      {
+        "src": "/lib/images/acm/collage-collage-carte-trajet/etape-05.webp",
+        "alt": "Continuités ajoutées."
+      },
+      {
+        "src": "/lib/images/acm/collage-collage-carte-trajet/etape-06.webp",
+        "alt": "Récit lisible sans texte dans l’ordre."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-empreintes-frottage-decoupe",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Empreintes d’un objet par frottage découpé",
+    "description": "Compose un objet avec les textures obtenues en frottant un crayon.",
+    "minutes": 40,
+    "materials": [
+      "Papier fin usagé",
+      "Crayon",
+      "Carton",
+      "Colle",
+      "Ciseaux",
+      "Trois surfaces en relief"
+    ],
+    "steps": [
+      "Pose un papier fin sur trois surfaces en relief. Frotte avec le côté de la mine.",
+      "Compare les lignes, les points et les quadrillages. Choisis deux textures différentes.",
+      "Trace une tasse avec une anse sur le papier frotté. Découpe les contours.",
+      "Pose le corps de la tasse sur le carton et colle-le.",
+      "Ajoute la deuxième texture au bas de la tasse. Garde l’anse visible.",
+      "Vérifie qu’on reconnaît la tasse, puis appuie sur les morceaux pour bien les fixer."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-empreintes-frottage-decoupe/etape-01.webp",
+        "alt": "Trois frottages préparés."
+      },
+      {
+        "src": "/lib/images/acm/collage-empreintes-frottage-decoupe/etape-02.webp",
+        "alt": "Textures comparées."
+      },
+      {
+        "src": "/lib/images/acm/collage-empreintes-frottage-decoupe/etape-03.webp",
+        "alt": "Coupe de la silhouette."
+      },
+      {
+        "src": "/lib/images/acm/collage-empreintes-frottage-decoupe/etape-04.webp",
+        "alt": "Première couche posée."
+      },
+      {
+        "src": "/lib/images/acm/collage-empreintes-frottage-decoupe/etape-05.webp",
+        "alt": "Une texture plus claire recouvre la partie basse de la tasse."
+      },
+      {
+        "src": "/lib/images/acm/collage-empreintes-frottage-decoupe/etape-06.webp",
+        "alt": "Objet assemblé et reconnaissable."
+      }
+    ]
+  },
+  {
+    "id": "acm-collage-alphabet-ombres-fragments",
+    "theme": "collage",
+    "level": "avance",
+    "title": "Alphabet d’ombres avec fragments noirs",
+    "description": "Fais trois lettres en papier et donne-leur des ombres qui suivent la même lumière.",
+    "minutes": 40,
+    "materials": [
+      "Pages sombres",
+      "Papier",
+      "Ciseaux",
+      "Colle",
+      "Crayon",
+      "Papier gris"
+    ],
+    "steps": [
+      "Trace trois grandes lettres séparées, par exemple A, L et M.",
+      "Trace une flèche du haut gauche vers le bas droit pour marquer le sens de la lumière.",
+      "Découpe les trois lettres dans le papier sombre et pose-les sur le fond.",
+      "Découpe pour chaque lettre un morceau gris qui forme son ombre.",
+      "Décale toutes les ombres vers le bas droit. Vérifie qu’elles touchent leur lettre.",
+      "Colle les ombres puis les lettres. Regarde si l’ensemble se lit facilement."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/collage-alphabet-ombres-fragments/etape-01.webp",
+        "alt": "Les contours du A, du L et du M sont dessinés au crayon."
+      },
+      {
+        "src": "/lib/images/acm/collage-alphabet-ombres-fragments/etape-02.webp",
+        "alt": "Sources de lumière indiquées."
+      },
+      {
+        "src": "/lib/images/acm/collage-alphabet-ombres-fragments/etape-03.webp",
+        "alt": "Lettres découpées."
+      },
+      {
+        "src": "/lib/images/acm/collage-alphabet-ombres-fragments/etape-04.webp",
+        "alt": "Ombres découpées à part."
+      },
+      {
+        "src": "/lib/images/acm/collage-alphabet-ombres-fragments/etape-05.webp",
+        "alt": "Ombres déplacées selon la lumière."
+      },
+      {
+        "src": "/lib/images/acm/collage-alphabet-ombres-fragments/etape-06.webp",
+        "alt": "Trois lettres collées et contrôlées."
+      }
+    ]
   }
 ]
