@@ -31659,6 +31659,481 @@
     ]
   },
   {
+    "id": "acm-livres-artiste-carnet-a-pochette-de-fin",
+    "theme": "livres-d-artiste",
+    "level": "simple",
+    "title": "Carnet à pochette de fin",
+    "description": "Ajoute une petite poche en papier à la dernière page d’un carnet.",
+    "minutes": 25,
+    "materials": [
+      "Papier de récupération",
+      "Carton fin",
+      "Colle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Plie les feuilles du carnet. Place une couverture plus rigide autour des feuilles.",
+      "Dans une chute de papier, découpe un rectangle plus petit que la dernière page. Garde une petite patte à gauche, à droite et en bas.",
+      "Plie les trois pattes vers l’intérieur. Mets de la colle uniquement sur les pattes.",
+      "Fixe la pochette sur la dernière page. Laisse son côté du haut libre pour pouvoir y glisser une carte.",
+      "Dessine sur une petite carte. Une fois la colle sèche, glisse la carte dans la pochette."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-pochette-de-fin/etape-01.webp",
+        "alt": "Pages pliées avec couverture plus rigide."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-pochette-de-fin/etape-02.webp",
+        "alt": "État de la maquette. Poche découpée avec trois petites pattes."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-pochette-de-fin/etape-03.webp",
+        "alt": "État de la maquette. Pattes pliées vers l’intérieur."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-pochette-de-fin/etape-04.webp",
+        "alt": "Poche posée sur la dernière page en gardant le haut ouvert."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-pochette-de-fin/etape-05.webp",
+        "alt": "Petit dessin inséré dans le carnet ouvert."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-un-personnage-derriere-un-volet-de-page",
+    "theme": "livres-d-artiste",
+    "level": "simple",
+    "title": "Un personnage derrière un volet de page",
+    "description": "Fais apparaître un personnage quand on soulève un volet.",
+    "minutes": 25,
+    "materials": [
+      "Deux papiers usagés",
+      "Crayon",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Dessine un personnage au milieu de la page.",
+      "Découpe un carré de papier qui couvre le dessin en entier.",
+      "Plie un bord du carré sur une petite largeur. Ce pli forme la patte à coller.",
+      "Colle la patte à gauche du personnage. Rabats le carré pour cacher le dessin.",
+      "Soulève le volet et vérifie que le personnage apparaît en entier."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-un-personnage-derriere-un-volet-de-page/etape-01.webp",
+        "alt": "Personnage dessiné au milieu de la page."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-un-personnage-derriere-un-volet-de-page/etape-02.webp",
+        "alt": "Carré de papier assez grand pour le masquer."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-un-personnage-derriere-un-volet-de-page/etape-03.webp",
+        "alt": "État de la maquette. Un bord du carré plié sur une petite largeur."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-un-personnage-derriere-un-volet-de-page/etape-04.webp",
+        "alt": "État de la maquette. Patte collée à gauche du personnage, carré abaissé."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-un-personnage-derriere-un-volet-de-page/etape-05.webp",
+        "alt": "Page ouverte avec le dessin révélé sous le volet."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-carnet-avec-une-bande-de-fermeture",
+    "theme": "livres-d-artiste",
+    "level": "simple",
+    "title": "Carnet avec une bande de fermeture",
+    "description": "Fais une bande qui entoure le carnet et coulisse pour l’ouvrir.",
+    "minutes": 25,
+    "materials": [
+      "Feuilles usagées",
+      "Chute de papier",
+      "Colle",
+      "Règle",
+      "Carton fin",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Plie le carnet. Mesure sa largeur et son épaisseur avec une règle.",
+      "Découpe une bande qui fait le tour du carnet. Laisse assez de papier pour coller les deux bouts l’un sur l’autre.",
+      "Enroule la bande sans serrer. Colle seulement les deux extrémités entre elles.",
+      "Fais glisser la bande hors du carnet. Vérifie que la boucle garde sa forme.",
+      "Remets la bande. Le carnet doit rester fermé sans que la couverture se plie."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-avec-une-bande-de-fermeture/etape-01.webp",
+        "alt": "Carnet plié et épaisseur approximative mesurée."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-avec-une-bande-de-fermeture/etape-02.webp",
+        "alt": "Bande préparée plus longue que le pourtour."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-avec-une-bande-de-fermeture/etape-03.webp",
+        "alt": "Bande refermée autour du carnet sans le serrer."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-avec-une-bande-de-fermeture/etape-04.webp",
+        "alt": "Anneau glissé hors du carnet."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-avec-une-bande-de-fermeture/etape-05.webp",
+        "alt": "Bande replacée et carnet fermé à plat."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-livre-a-onglets-decoupes-dans-le-bord",
+    "theme": "livres-d-artiste",
+    "level": "simple",
+    "title": "Livre à onglets découpés dans le bord",
+    "description": "Découpe des onglets à trois hauteurs pour retrouver les pages.",
+    "minutes": 25,
+    "materials": [
+      "Trois papiers de récupération",
+      "Carton",
+      "Ciseaux",
+      "Colle",
+      "Pince à dessin"
+    ],
+    "steps": [
+      "Marque le haut, le milieu et le bas sur les bords droits de trois feuilles. Garde une seule hauteur par feuille.",
+      "Sur la première feuille, découpe le bord droit en conservant le premier onglet.",
+      "Découpe les deux autres bords en conservant un onglet différent sur chacun.",
+      "Empile les feuilles. Aligne le bord gauche et maintiens l’ensemble avec une pince.",
+      "Ouvre au deuxième onglet. Vérifie que les trois onglets restent faciles à saisir."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-onglets-decoupes-dans-le-bord/etape-01.webp",
+        "alt": "Repères d’onglets dessinés aux trois hauteurs."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-onglets-decoupes-dans-le-bord/etape-02.webp",
+        "alt": "Première page coupée en laissant son premier onglet."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-onglets-decoupes-dans-le-bord/etape-03.webp",
+        "alt": "Deux autres pages ajustées à leurs repères."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-onglets-decoupes-dans-le-bord/etape-04.webp",
+        "alt": "Pages réunies sur le bord gauche."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-onglets-decoupes-dans-le-bord/etape-05.webp",
+        "alt": "Petit livre ouvert au deuxième onglet, trois bords distincts."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-livret-des-premieres-traces",
+    "theme": "livres-d-artiste",
+    "level": "simple",
+    "title": "Livret des premières traces",
+    "description": "Compare des textures à la même place sur quatre petites feuilles.",
+    "minutes": 25,
+    "materials": [
+      "Quatre chutes de papier",
+      "Crayon",
+      "Pince",
+      "Un morceau de carton ondulé"
+    ],
+    "steps": [
+      "Découpe quatre feuilles de même largeur. Aligne leurs bords.",
+      "Pose une feuille sur le carton ondulé. Frotte doucement la mine du crayon en la tenant inclinée.",
+      "Fais d’autres traces, de lignes ou de points, à la même place sur les autres feuilles.",
+      "Réunis les feuilles par le bord gauche avec la pince.",
+      "Soulève chaque feuille. Compare les traces en gardant la même marge près de la pince."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-livret-des-premieres-traces/etape-01.webp",
+        "alt": "État de la maquette. Quatre feuilles de même largeur placées en pile."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livret-des-premieres-traces/etape-02.webp",
+        "alt": "État de la maquette. Première texture frottée sur une chute de carton ondulé."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livret-des-premieres-traces/etape-03.webp",
+        "alt": "État de la maquette. Autres textures dessinées ou frottées au même endroit."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livret-des-premieres-traces/etape-04.webp",
+        "alt": "État de la maquette. Pince posée sur le bord commun."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livret-des-premieres-traces/etape-05.webp",
+        "alt": "Livret feuilleté en gardant la même marge au dos."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-livre-de-collage-dune-couleur",
+    "theme": "livres-d-artiste",
+    "level": "simple",
+    "title": "Livre de collage d’une couleur",
+    "description": "Compose trois doubles pages avec des formes d’une seule couleur.",
+    "minutes": 25,
+    "materials": [
+      "Papier usagé",
+      "Chutes de même couleur",
+      "Colle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Plie deux feuilles en deux et glisse l’une dans l’autre.",
+      "Découpe un cercle dans le papier coloré. Colle-le sur la première double page en laissant une marge.",
+      "Sur la deuxième double page, colle deux bandes dans le même papier coloré.",
+      "Sur la troisième double page, dispose plusieurs petites chutes de la même couleur. Laisse un espace entre elles.",
+      "Ouvre le livret à cette dernière page et tourne les pages pour voir les trois compositions."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-collage-dune-couleur/etape-01.webp",
+        "alt": "État de la maquette. Deux feuilles pliées et emboîtées."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-collage-dune-couleur/etape-02.webp",
+        "alt": "État de la maquette. Premier cercle découpé et collé avec marge."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-collage-dune-couleur/etape-03.webp",
+        "alt": "Deuxième double page avec deux bandes de la même couleur."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-collage-dune-couleur/etape-04.webp",
+        "alt": "Troisième page avec petits fragments espacés."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-collage-dune-couleur/etape-05.webp",
+        "alt": "Livret ouvert à la dernière étape, reliure et formes visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-carte-qui-souvre-en-deux-volets-symetriques",
+    "theme": "livres-d-artiste",
+    "level": "simple",
+    "title": "Carte qui s’ouvre en deux volets symétriques",
+    "description": "Répartis un dessin sur deux portes en papier, puis fais apparaître un dessin intérieur.",
+    "minutes": 25,
+    "materials": [
+      "Une feuille usagée",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Pose une feuille horizontalement et repère le milieu.",
+      "Rabats le bord gauche vers le milieu de la feuille.",
+      "Rabats le bord droit vers le milieu. Fais toucher les deux bords.",
+      "Dessine sur les volets fermés. Fais passer les traits d’un volet à l’autre.",
+      "Ouvre les deux volets. Ajoute un second dessin dans l’espace qu’ils recouvraient."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-carte-qui-souvre-en-deux-volets-symetriques/etape-01.webp",
+        "alt": "Milieu de la feuille repéré."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carte-qui-souvre-en-deux-volets-symetriques/etape-02.webp",
+        "alt": "État de la maquette. Premier bord ramené au milieu sans chevauchement."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carte-qui-souvre-en-deux-volets-symetriques/etape-03.webp",
+        "alt": "État de la maquette. Second bord ramené contre le premier."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carte-qui-souvre-en-deux-volets-symetriques/etape-04.webp",
+        "alt": "État de la maquette. Dessin réalisé en partageant la ligne de jonction."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carte-qui-souvre-en-deux-volets-symetriques/etape-05.webp",
+        "alt": "État de la maquette. Volets ouverts révélant un second dessin à l’intérieur."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-livre-carre-a-coin-rabattable",
+    "theme": "livres-d-artiste",
+    "level": "simple",
+    "title": "Livre carré à coin rabattable",
+    "description": "Soulève un coin pour découvrir un petit dessin caché.",
+    "minutes": 25,
+    "materials": [
+      "Deux feuilles carrées",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Rabats un coin de la première feuille carrée pour former un petit triangle.",
+      "Fais le même pli au même coin de la seconde feuille.",
+      "Colle les feuilles entre elles par une bande le long du bord gauche. Laisse les coins pliés libres.",
+      "Déplie un premier coin et ajoute un petit dessin près du pli.",
+      "Ouvre le livre et relève les coins. Vérifie que tu peux voir le dessin sous le rabat."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-carre-a-coin-rabattable/etape-01.webp",
+        "alt": "État de la maquette. Premier carré plié sur un petit triangle au coin."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-carre-a-coin-rabattable/etape-02.webp",
+        "alt": "Pli reporté sur le deuxième carré."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-carre-a-coin-rabattable/etape-03.webp",
+        "alt": "Deux carrés collés par une bande latérale."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-carre-a-coin-rabattable/etape-04.webp",
+        "alt": "État de la maquette. Dessin miniature ajouté sous un coin déplié."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-carre-a-coin-rabattable/etape-05.webp",
+        "alt": "Petit livre ouvert avec les plis et le détail visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-mini-livre-a-pages-en-poche-de-papier",
+    "theme": "livres-d-artiste",
+    "level": "simple",
+    "title": "Mini-livre à pages en poche de papier",
+    "description": "Transforme une enveloppe en livre de deux cartes.",
+    "minutes": 25,
+    "materials": [
+      "Enveloppe usagée propre",
+      "Deux chutes",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Coupe le bord de l’enveloppe déjà ouverte pour obtenir une poche propre.",
+      "Découpe deux cartes de la largeur de l’enveloppe. Laisse une petite marge sur les côtés. Fais une carte plus haute que l’autre.",
+      "Dessine la première scène près du haut de la grande carte.",
+      "Dessine la seconde scène sur la petite carte. Change le dessin en gardant le même thème.",
+      "Glisse les deux cartes dans l’enveloppe. Laisse leurs bords du haut dépasser à des hauteurs différentes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-mini-livre-a-pages-en-poche-de-papier/etape-01.webp",
+        "alt": "État de la maquette. Bord déjà ouvert de l’enveloppe coupé proprement."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-mini-livre-a-pages-en-poche-de-papier/etape-02.webp",
+        "alt": "État de la maquette. Deux cartes taillées à la largeur intérieure."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-mini-livre-a-pages-en-poche-de-papier/etape-03.webp",
+        "alt": "État de la maquette. Première image dessinée sur la carte haute."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-mini-livre-a-pages-en-poche-de-papier/etape-04.webp",
+        "alt": "État de la maquette. Deuxième image sur la carte basse avec ordre donné par leur taille."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-mini-livre-a-pages-en-poche-de-papier/etape-05.webp",
+        "alt": "État de la maquette. Deux cartes glissées avec leurs bords supérieurs distincts."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-livre-en-deux-papiers-qui-changent-depaisseur",
+    "theme": "livres-d-artiste",
+    "level": "simple",
+    "title": "Livre en deux papiers qui changent d’épaisseur",
+    "description": "Combine une feuille fine et du carton pour comparer leur épaisseur.",
+    "minutes": 25,
+    "materials": [
+      "Une feuille fine",
+      "Un carton très fin",
+      "Crayon",
+      "Ruban"
+    ],
+    "steps": [
+      "Appuie une règle au milieu du carton fin. Plie le carton en suivant le bord de la règle.",
+      "Prépare une feuille fine de même taille que le carton ouvert.",
+      "Place la feuille sur le carton. Fixe-la au milieu avec un morceau de ruban.",
+      "Dessine une ligne simple sur le papier fin.",
+      "Ouvre le livre. Regarde le dos et le bord des pages pour reconnaître le carton et le papier."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-en-deux-papiers-qui-changent-depaisseur/etape-01.webp",
+        "alt": "État de la maquette. Carton plié autour d’une règle."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-en-deux-papiers-qui-changent-depaisseur/etape-02.webp",
+        "alt": "Feuille fine mise au même format."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-en-deux-papiers-qui-changent-depaisseur/etape-03.webp",
+        "alt": "Feuille et couverture assemblées par un ruban étroit au milieu."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-en-deux-papiers-qui-changent-depaisseur/etape-04.webp",
+        "alt": "Petit dessin en ligne sur la feuille fine."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-en-deux-papiers-qui-changent-depaisseur/etape-05.webp",
+        "alt": "Livre tourné de biais pour distinguer les deux épaisseurs."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-chemin-de-papier-avec-une-page-plus-longue",
+    "theme": "livres-d-artiste",
+    "level": "simple",
+    "title": "Chemin de papier avec une page plus longue",
+    "description": "Termine un livre accordéon par un volet plus long que les autres.",
+    "minutes": 25,
+    "materials": [
+      "Bande de papier de brouillon",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Marque trois volets courts de même largeur sur la bande. Laisse le dernier volet plus long.",
+      "Plie les trois premiers volets en alternant le sens des plis.",
+      "Rabats le long volet derrière le troisième et ouvre un peu les premiers.",
+      "Commence le tracé à gauche et fais-le continuer jusqu’à l’entrée du volet caché.",
+      "Déploie toutes les pages. Poursuis le dessin sur le volet le plus long."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-chemin-de-papier-avec-une-page-plus-longue/etape-01.webp",
+        "alt": "Trois intervalles courts repérés sur la bande."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-chemin-de-papier-avec-une-page-plus-longue/etape-02.webp",
+        "alt": "Premier pli et second pli marqués en sens inverse."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-chemin-de-papier-avec-une-page-plus-longue/etape-03.webp",
+        "alt": "Volet final replié derrière le dernier segment."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-chemin-de-papier-avec-une-page-plus-longue/etape-04.webp",
+        "alt": "Trajet dessiné jusqu’au grand volet encore caché."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-chemin-de-papier-avec-une-page-plus-longue/etape-05.webp",
+        "alt": "Bande ouverte complètement avec changement de longueur évident."
+      }
+    ]
+  },
+  {
     "id": "acm-livres-artiste-livre-accordeon-a-deux-sens-de-lecture",
     "theme": "livres-d-artiste",
     "level": "avance",
@@ -31856,6 +32331,55 @@
       {
         "src": "/lib/images/acm/livres-artiste-livre-a-deux-cahiers-dos-a-dos/etape-06.webp",
         "alt": "Livre retourné, seconde ouverture dans l’autre sens."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-livre-a-pochettes-dimages-repositionnables",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Livre à pochettes d’images repositionnables",
+    "description": "Change l’ordre d’une histoire en déplaçant trois cartes dans des pochettes.",
+    "minutes": 45,
+    "materials": [
+      "Trois enveloppes usagées",
+      "Papier",
+      "Carton",
+      "Colle",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Recoupe les trois enveloppes à la même hauteur. Laisse une ouverture sur le bord du haut.",
+      "Réunis les pochettes avec des bandes de papier collées sur leurs bords. Elles doivent encore pouvoir se plier et s’ouvrir.",
+      "Découpe trois cartes un peu plus étroites que les pochettes. Dessine trois actions avec un cadrage semblable.",
+      "Place les cartes dans un premier ordre. Laisse chaque dessin dépasser en haut.",
+      "Déplace les cartes. Vérifie que ton lecteur peut comprendre le nouvel ordre.",
+      "Ouvre le livret à plat. Vérifie que les pochettes restent solidaires et que les cartes coulissent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-pochettes-dimages-repositionnables/etape-01.webp",
+        "alt": "État de la maquette. Enveloppes recoupées à la même hauteur."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-pochettes-dimages-repositionnables/etape-02.webp",
+        "alt": "Trois pochettes réunies par petites charnières de papier."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-pochettes-dimages-repositionnables/etape-03.webp",
+        "alt": "État de la maquette. Cartes illustrées avec le même cadrage."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-pochettes-dimages-repositionnables/etape-04.webp",
+        "alt": "État de la maquette. Première disposition testée dans les pochettes."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-pochettes-dimages-repositionnables/etape-05.webp",
+        "alt": "État de la maquette. Cartes déplacées pour donner un autre ordre d’action."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-pochettes-dimages-repositionnables/etape-06.webp",
+        "alt": "Livret ouvert avec bords de pochettes et images visibles."
       }
     ]
   }

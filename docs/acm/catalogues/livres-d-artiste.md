@@ -4,7 +4,7 @@ Utiliser le pli, la reliure ou le découpage pour agir sur l’ordre et le rythm
 
 **20 fiches simples et 20 avancées** · 222 demandes de génération.
 
-**Suivi** · 11 fiches illustrées et intégrées (7 simples, 4 avancées), 29 fiches spécifiées. Les 61 visuels intégrés proviennent de maquettes numériques. Chaque image montre un état de la construction.
+**Suivi** · 23 fiches illustrées et intégrées (18 simples, 5 avancées), 17 fiches spécifiées. Les 122 visuels intégrés proviennent de maquettes numériques. Chaque image montre un état de la construction.
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
@@ -135,9 +135,11 @@ Une grande feuille pliée aux bords pour entourer un petit livret.
 
 ### Carnet à pochette de fin
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier de récupération, carton fin, colle, crayon
+**Matériel** · Papier de récupération, carton fin, colle, crayon, ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-carnet-a-pochette-de-fin/etape-01.webp) et les suivantes dans le générateur.
 
 Une petite poche collée à trois bords sur la dernière page.
 
@@ -151,9 +153,11 @@ Une petite poche collée à trois bords sur la dernière page.
 
 ### Un personnage derrière un volet de page
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Deux papiers usagés, crayon, ciseaux, colle
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-un-personnage-derriere-un-volet-de-page/etape-01.webp) et les suivantes dans le générateur.
 
 Page à volet latéral qui révèle un personnage original.
 
@@ -167,9 +171,11 @@ Page à volet latéral qui révèle un personnage original.
 
 ### Carnet avec une bande de fermeture
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Feuilles usagées, chute de papier, colle, règle
+**Matériel** · Feuilles usagées, chute de papier, colle, règle, carton fin, ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-carnet-avec-une-bande-de-fermeture/etape-01.webp) et les suivantes dans le générateur.
 
 Bande fermée en anneau autour du petit carnet, coulissement libre.
 
@@ -183,9 +189,11 @@ Bande fermée en anneau autour du petit carnet, coulissement libre.
 
 ### Livre à onglets découpés dans le bord
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Trois papiers de récupération, carton, ciseaux, colle
+**Matériel** · Trois papiers de récupération, carton, ciseaux, colle, pince à dessin
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-a-onglets-decoupes-dans-le-bord/etape-01.webp) et les suivantes dans le générateur.
 
 Trois onglets à hauteurs décalées sur un même bord.
 
@@ -199,9 +207,11 @@ Trois onglets à hauteurs décalées sur un même bord.
 
 ### Livret des premières traces
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Quatre chutes de papier, crayon, pince
+**Matériel** · Quatre chutes de papier, crayon, pince, un morceau de carton ondulé
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livret-des-premieres-traces/etape-01.webp) et les suivantes dans le générateur.
 
 Une texture au crayon par page, cadrages répétés.
 
@@ -215,9 +225,11 @@ Une texture au crayon par page, cadrages répétés.
 
 ### Livre de collage d’une couleur
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier usagé, chutes de même couleur, colle, crayon
+**Matériel** · Papier usagé, chutes de même couleur, colle, crayon, ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-de-collage-dune-couleur/etape-01.webp) et les suivantes dans le générateur.
 
 Une teinte commune, chaque double page emploie une forme différente.
 
@@ -231,9 +243,11 @@ Une teinte commune, chaque double page emploie une forme différente.
 
 ### Carte qui s’ouvre en deux volets symétriques
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Une feuille usagée, crayon, règle
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-carte-qui-souvre-en-deux-volets-symetriques/etape-01.webp) et les suivantes dans le générateur.
 
 Deux volets rabattus se rejoignent au milieu, illustration répartie sur les faces.
 
@@ -247,9 +261,11 @@ Deux volets rabattus se rejoignent au milieu, illustration répartie sur les fac
 
 ### Livre carré à coin rabattable
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Deux feuilles carrées, crayon, colle
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-carre-a-coin-rabattable/etape-01.webp) et les suivantes dans le générateur.
 
 Un seul coin se replie à la même place sur chaque page.
 
@@ -263,9 +279,11 @@ Un seul coin se replie à la même place sur chaque page.
 
 ### Mini-livre à pages en poche de papier
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Enveloppe usagée propre, deux chutes, crayon, ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-mini-livre-a-pages-en-poche-de-papier/etape-01.webp) et les suivantes dans le générateur.
 
 Petit étui individuel pour deux cartes qui se lisent dans l’ordre.
 
@@ -279,9 +297,11 @@ Petit étui individuel pour deux cartes qui se lisent dans l’ordre.
 
 ### Livre en deux papiers qui changent d’épaisseur
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Une feuille fine, un carton très fin, crayon, ruban
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-en-deux-papiers-qui-changent-depaisseur/etape-01.webp) et les suivantes dans le générateur.
 
 Couverture plus rigide et page fine liées par un pli commun.
 
@@ -327,9 +347,11 @@ Une page s’ouvre à gauche et la suivante à droite sur le même carton.
 
 ### Chemin de papier avec une page plus longue
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Bande de papier de brouillon, crayon, règle
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-chemin-de-papier-avec-une-page-plus-longue/etape-01.webp) et les suivantes dans le générateur.
 
 Trois plis réguliers puis un volet final deux fois plus long.
 
@@ -503,9 +525,11 @@ Une hauteur de montagne traverse trois plis, repérée avec la bande ouverte.
 
 ### Livre à pochettes d’images repositionnables
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Trois enveloppes usagées, papier, carton, colle, ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-a-pochettes-dimages-repositionnables/etape-01.webp) et les suivantes dans le générateur.
 
 Pochette à chaque page et quatre images qui changent leur ordre.
 
