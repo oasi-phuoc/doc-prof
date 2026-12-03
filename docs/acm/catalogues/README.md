@@ -2,7 +2,7 @@
 
 Le cahier des charges fixe 20 fiches simples et 20 avancées pour chacun des 23 thèmes. Chaque thème réunit les titres, le matériel, les durées et une demande de génération par étape. Les fiches intégrées donnent aussi les consignes et un lien vers chaque visuel de référence.
 
-[Cahier des charges](../cahier-des-charges.md) · [Inventaire de départ](../inventaire.md)
+Les 23 lots sont intégrés. La production du catalogue est clôturée. [Bilan de clôture](../cahier-des-charges.md#clôture-du-chantier) · [Inventaire de départ](../inventaire.md)
 
 | Ordre | Thème et prompts | Simple | Avancé | Fiches intégrées | Ajouts à illustrer | Images décrites | État | Vérification | Commit du lot |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |

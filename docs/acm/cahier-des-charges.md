@@ -2,6 +2,12 @@
 
 Le catalogue cible compte **23 thèmes avec 20 fiches simples et 20 avancées chacun**. Chaque fiche a une séquence numérotée et une demande de génération par image. Les 23 lots sont intégrés dans ClairFLE, avec 40 fiches illustrées chacun. **Symétrie à compléter** comporte aussi 40 modèles élèves A4. [Catalogue complet et suivi](catalogues/README.md)
 
+## Clôture du chantier
+
+La production et l’intégration du catalogue ACM sont clôturées au 3 décembre 2026. Les 920 fiches couvrent 5 837 étapes illustrées. Les 14 tests ACM passent. L’impression A4 et double A5 ainsi que le mode Libre ont été vérifiés sur des fiches représentatives. [Dernier lot publié](https://github.com/oasi-phuoc/doc-prof/commit/b527d17e21569367c0e9158b72201e2074e01a32)
+
+Les essais en classe avec le matériel pourront alimenter des ajustements de gestes, de consignes ou de durées. Les visuels des derniers lots proviennent de maquettes numériques.
+
 ## Inventaire et volume prévu
 
 | Catalogue | Thèmes | Simple | Avancé | Total |
