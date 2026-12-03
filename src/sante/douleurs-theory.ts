@@ -17,7 +17,7 @@ export const douleursTheory: Readonly<Partial<Record<string, MathTheoryLesson[]>
       words: [
         ['au + masculin singulier', 'le genou → J’ai mal au genou.', 'given'],
         ['à la + féminin singulier', 'la tête → J’ai mal à la tête.', 'given'],
-        ['à l’ + voyelle ou h muet au singulier', 'l’épaule → J’ai mal à l’épaule.', 'given'],
+        ['à l’ + voyelle au singulier', 'l’épaule → J’ai mal à l’épaule.', 'given'],
         ['aux + pluriel', 'les dents → J’ai mal aux dents.', 'given'],
       ],
     },
