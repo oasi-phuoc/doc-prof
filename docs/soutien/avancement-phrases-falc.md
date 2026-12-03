@@ -46,8 +46,9 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 | [v](../../src/francais/soutien/phrases/v.json) | 410 | 410 | 410 | 1 230 |
 | [w](../../src/francais/soutien/phrases/w.json) | 340 | 340 | 340 | 1 020 |
 | [x-gz](../../src/francais/soutien/phrases/x-gz.json) | 210 | 210 | 210 | 630 |
+| [x-ks](../../src/francais/soutien/phrases/x-ks.json) | 350 | 350 | 350 | 1 050 |
 | [y](../../src/francais/soutien/phrases/y.json) | 690 | 690 | 690 | 2 070 |
-| **Total des banques partagées** | **7 712** | **7 772** | **7 623** | **23 107** |
+| **Total des banques partagées** | **8 062** | **8 122** | **7 973** | **24 157** |
 
 Les 15 récits du thème « Les phrases » ont aussi été relus. Les 80 phrases servent à la lecture et à la remise en ordre. Les identifiants, les titres et les niveaux des récits sont conservés. [Récits d’Alphabétisation](../../src/alphabetisation/data/stories.ts)
 
@@ -58,7 +59,7 @@ Soutien français et Alphabétisation s’ouvrent sur la série de la lettre A e
 ## Vérifications
 
 ```sh
-node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu f g-g g-j gn h i ill in j k l m n o oi on ou p ph q r s-s s-z t u v w x-gz y
+node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu f g-g g-j gn h i ill in j k l m n o oi on ou p ph q r s-s s-z t u v w x-gz x-ks y
 node --test tests/soutien/shared-words.test.mjs
 node tests/soutien/series-browser.mjs
 ```
@@ -87,14 +88,15 @@ Dans la banque V, « crevette » réunit les variantes au singulier et au plurie
 
 Dans la banque W, « cow-boy », « walkie-talkie » et « western » regroupent chacun 60 phrases. Des mots comme « wagon » et « bowling » servent de contexte lexical. Les phrases contiennent aussi le son /w/ dans des mots comme « William », « week-end », « voir » ou « trois ».
 
+Dans la banque X prononcé /ks/, les 60 phrases d’« oxygène » sont réunies sous la même entrée. « Exposition » remplace « exercice » comme mot cible pour cette prononciation. Les mots de contexte comme « noix » restent entourés de mots qui font entendre /ks/.
+
 ## Relecture à poursuivre
 
-- [ ] **X prononcé /ks/** — 660 phrases relues sur 1 050.
 - [ ] **Z** — 1 020 phrases à relire.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **1 410 phrases dans 2 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **1 020 phrases dans la dernière banque partagée** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
