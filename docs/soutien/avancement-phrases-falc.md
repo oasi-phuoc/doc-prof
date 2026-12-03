@@ -1,6 +1,6 @@
 # Relecture des phrases en français clair
 
-Point d’avancement au 2 décembre 2026.
+Point d’avancement au 3 décembre 2026.
 
 Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien français et aux exercices correspondants d’Alphabétisation. Pour chaque phrase, la relecture garde le mot travaillé, le niveau et le nombre grammatical. Elle privilégie une situation plausible, une action claire et un vocabulaire courant. La relecture tient compte de la prononciation quand une même graphie peut se lire de plusieurs façons.
 
@@ -71,12 +71,12 @@ Pour les leçons I et Y, les listes de mots retiennent les marques prononcées /
 
 ## Relecture à poursuivre
 
-- [ ] **Voyelles** — `y`. 360 phrases relues sur 2 070. Douze groupes dont le mot cible ne contenait pas de Y prononcé /i/ ont été remplacés.
+- [ ] **Voyelles** — `y`. 690 phrases relues sur 2 070. Les 23 groupes dont le mot cible ne contenait pas de Y prononcé /i/ ont été remplacés.
 - [ ] **Consonnes** — `k`, `q`, `s-s`, `s-z`, `t`, `v`, `w`, `x-ks`, `z`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **11 910 phrases dans 10 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **11 580 phrases dans 10 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
