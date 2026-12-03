@@ -21,7 +21,7 @@ import { logistiqueQuestionItems, logistiqueQuestionPhotos } from '@/logistique/
 import { logistiqueItemPresentation, logistiqueRemainingSlots, logistiqueReplacementChoices, redrawLogistiqueEvaluation } from '@/logistique/libre'
 import { logistiqueWordingMode } from '@/logistique/wording'
 import { randomSeed } from '@/math/rng'
-import { isLogistiqueStoryQuestion, logistiqueStoryQuestions } from '@/logistique/evaluation'
+import { isLogistiqueStoryQuestion, logistiqueStoryQuestionChoices, originalLogistiqueStoryQuestion } from '@/logistique/evaluation'
 import { LogistiqueLibreBank } from './LogistiqueLibreBank'
 
 function tcfSupportExercise(items: MathItem[] | undefined): TcfExercise | undefined {
@@ -217,6 +217,8 @@ export function LibreActivityEditor({
   const [questionNotice, setQuestionNotice] = useState<{ activity: string; message: string }>()
   const logistics = logistiqueType(activeBlock.exerciseType)
   const storyEvaluation = evalMode && activeBlock.logistiqueEvaluation?.mode === 'histoire'
+  const story = storyEvaluation ? activeBlock.logistiqueEvaluation?.story : undefined
+  const storyModules = activeBlock.logistiqueSelection?.modules ?? (logistics ? [logistics.module] : [])
   const logistiqueQuestionType = logistics && !isLogistiqueReferenceType(logistics.id) ? logistics : undefined
   const wording = logistiqueQuestionType ? logistiqueWordingMode(activeBlock, logistiqueQuestionType.diploma) : undefined
   const genericItems = activeBlock.libreItems ?? logistiqueActiveItems ?? activeSheet?.blocks[safeBlockIndex]?.items ?? []
@@ -237,6 +239,7 @@ export function LibreActivityEditor({
     kind: logistiqueQuestionType.kind,
     diploma: logistiqueQuestionType.diploma,
     evaluation: evalMode,
+    story: storyEvaluation,
     remainingSlots,
     defaultModule: logistiqueQuestionType.module,
     modules: logistiqueModules(logistiqueQuestionType.domain).filter(({ code }) =>
@@ -244,10 +247,8 @@ export function LibreActivityEditor({
     original(item: MathItem) {
       const source = item.logistiqueSource
       if (!source) return undefined
-      if (isLogistiqueStoryQuestion(source.revision) && activeBlock.logistiqueEvaluation?.story) {
-        return logistiqueStoryQuestions(activeBlock.logistiqueEvaluation.story,
-          activeBlock.logistiqueSelection?.modules ?? [logistiqueQuestionType.module])
-          .find((entry) => entry.logistiqueSource?.id === source.id)
+      if (isLogistiqueStoryQuestion(source.revision) && story) {
+        return originalLogistiqueStoryQuestion(story, storyModules, item)
       }
       return logistiqueQuestionItems(logistiqueQuestionType, [source.module], activeBlock.logistiqueBankRevision, logistiqueItemPresentation(item), wording)
         .find((entry) => entry.logistiqueSource?.id === source.id)
@@ -319,7 +320,7 @@ export function LibreActivityEditor({
     })
   }
   function redrawQuestions(target?: string) {
-    if (!independentEvaluation || !logistiqueQuestionType || !questions) {
+    if (!(independentEvaluation || storyEvaluation) || !logistiqueQuestionType || !questions) {
       onRegenerateBlock?.(safeBlockIndex, target ? halfEditor?.value : undefined, target)
       return
     }
@@ -330,7 +331,8 @@ export function LibreActivityEditor({
     if (!next) {
       setQuestionNotice({
         activity: editedActivityId,
-        message: target ? 'Aucune autre question compatible dans le module et le format retenus.'
+        message: storyEvaluation ? 'Aucune variante disponible pour cette sélection.'
+          : target ? 'Aucune autre question compatible dans le module et le format retenus.'
           : 'Le tirage ne peut pas être renouvelé avec les places et les questions disponibles.',
       })
       return
@@ -485,7 +487,10 @@ export function LibreActivityEditor({
             else updatePage({ libreItems: [...genericItems, ...added] })
           }} />
       )}
-      {independentEvaluation && questionNotice?.activity === editedActivityId &&
+      {story && <button type="button" className="button small secondary" onClick={() => redrawQuestions()}>
+        Renouveler les questions de la trame
+      </button>}
+      {(independentEvaluation || storyEvaluation) && questionNotice?.activity === editedActivityId &&
         <p className="muted" role="status">{questionNotice.message}</p>}
       {questions && (questions.items.length > 0 || logistiqueEditor) ? (
         <GenericLibreEditor
@@ -495,14 +500,15 @@ export function LibreActivityEditor({
           items={identifyItems(questions.items, editedActivityId)}
           editableCalculation={logistics?.kind === 'maths'}
           logistique={logistiqueEditor}
-          logistiqueReplacements={logistiqueQuestionType && !storyEvaluation ? (item, existing) =>
-            logistiqueReplacementChoices(logistiqueQuestionType, item, existing, activeBlock.logistiqueBankRevision, wording) : undefined}
+          logistiqueReplacements={story ? item => logistiqueStoryQuestionChoices(story, storyModules, item)
+            : logistiqueQuestionType && !storyEvaluation ? (item, existing) =>
+              logistiqueReplacementChoices(logistiqueQuestionType, item, existing, activeBlock.logistiqueBankRevision, wording) : undefined}
           logistiquePhotos={logistiquePhotos}
           fields={transientFields}
           writeField={onTransientField}
           onChangeInstruction={(instruction) => editActivityItems(identifyItems(questions.items, editedActivityId), instruction)}
           onChangeItems={(items) => editActivityItems(items, questionInstruction)}
-          onRegenerate={storyEvaluation ? undefined : redrawQuestions}
+          onRegenerate={redrawQuestions}
         />
       ) : null}
       {isPhraseDomain &&

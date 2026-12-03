@@ -1,5 +1,6 @@
 import { createRng } from '@/math/rng'
 import type { Difficulty, MathItem } from '@/math/types'
+import { logistiqueStoryAlternatives } from './alternatives-histoires'
 import { initialInventoryStory, inventoryStoryModules, inventoryStorySteps, type LogistiqueStoryStep } from './inventory-story'
 import { dispatchStoryModules, dispatchStorySteps, initialDispatchStory } from './dispatch-story'
 import { initialReturnsStory, initialWeighingStory, returnsStoryModules, returnsStorySteps,
@@ -207,25 +208,44 @@ function receptionStorySteps(story: LogistiqueStory): Record<(typeof receptionSt
   }
 }
 
-export function logistiqueStoryQuestions(story: LogistiqueStory, modules: readonly string[]): MathItem[] {
+export function logistiqueStoryQuestions(story: LogistiqueStory, modules: readonly string[], alternative = false): MathItem[] {
   const template = logistiqueStoryTemplates[story.template ?? 'reception']
   const steps: Partial<Record<StoryModule, LogistiqueStoryStep>> = template.steps(story)
+  const alternatives = alternative ? logistiqueStoryAlternatives(story) : undefined
   return logistiqueStoryModules(story).filter((module) => modules.includes(module)).map((module, index) => {
     const step = steps[module]!
+    const variant = alternatives?.[module]
+    const content = variant ?? step
     const passage = story.passages?.[module]?.text.trim() || step.passage
-    const response: Pick<MathItem, 'layout' | 'options' | 'calcAnswer' | 'responseAnswer' | 'logistiqueResponseLines'> = step.options
-      ? { layout: 'select', options: [...step.options] }
-      : step.calculation === undefined
+    const response: Pick<MathItem, 'layout' | 'options' | 'calcAnswer' | 'responseAnswer' | 'logistiqueResponseLines'> = content.options
+      ? { layout: 'select', options: [...content.options] }
+      : content.calculation === undefined
         ? { layout: 'text', logistiqueResponseLines: { kind: 'simple', count: 3 } }
-        : { layout: 'text', calcAnswer: step.calculation, responseAnswer: step.answer }
+        : { layout: 'text', calcAnswer: content.calculation, responseAnswer: content.answer }
     return {
       ...response,
-      prompt: step.prompt, answer: step.answer,
-      points: step.points, logistiqueAssessment: step.assessment,
+      prompt: content.prompt, answer: content.answer,
+      points: step.points, logistiqueAssessment: variant
+        ? { ...step.assessment, bloom: variant.bloom ?? step.assessment.bloom, criteria: variant.criteria } : step.assessment,
       logistiqueNarrative: index === 0 ? [logistiqueStoryIntro(story), passage].filter(Boolean).join('\n') : passage,
-      logistiqueSource: { id: `${template.questionPrefix}-${module}-${template.number}`, module, revision: template.revision },
+      logistiqueSource: { id: `${template.questionPrefix}-${module}-${template.number}${variant ? '-variante' : ''}`, module, revision: template.revision },
     }
   })
+}
+
+function logistiqueStoryVersions(story: LogistiqueStory, modules: readonly string[]): MathItem[] {
+  return [...logistiqueStoryQuestions(story, modules), ...logistiqueStoryQuestions(story, modules, true)]
+}
+
+export function logistiqueStoryQuestionChoices(story: LogistiqueStory, modules: readonly string[], item: MathItem): MathItem[] {
+  const candidates = logistiqueStoryVersions(story, modules).filter(question =>
+    question.logistiqueSource?.module === item.logistiqueSource?.module)
+  if (!candidates.some(question => question.logistiqueSource?.id === item.logistiqueSource?.id)) return []
+  return candidates.filter(question => question.logistiqueSource?.id !== item.logistiqueSource?.id)
+}
+
+export function originalLogistiqueStoryQuestion(story: LogistiqueStory, modules: readonly string[], item: MathItem) {
+  return logistiqueStoryVersions(story, modules).find(question => question.logistiqueSource?.id === item.logistiqueSource?.id)
 }
 
 export function logistiqueStoryVariant(story: LogistiqueStory, seed: number): LogistiqueStory {
@@ -263,17 +283,23 @@ export function applyLogistiqueStoryChange(
   }
   const sameContent = (first: MathItem, second: MathItem) =>
     first.prompt === second.prompt && first.answer === second.answer && first.calcAnswer === second.calcAnswer &&
-    first.responseAnswer === second.responseAnswer && first.logistiqueNarrative === second.logistiqueNarrative
+    first.responseAnswer === second.responseAnswer && first.logistiqueNarrative === second.logistiqueNarrative &&
+    JSON.stringify(first.options) === JSON.stringify(second.options)
   const protectedModules = logistiqueStoryModules(before).filter((code) => before.passages?.[code]?.locked && after.passages?.[code]?.locked)
   if (protectedModules.length) {
-    const originals = logistiqueStoryQuestions({ ...before, introduction: ' ', passages: undefined }, protectedModules)
-    const candidates = logistiqueStoryQuestions({ ...after, introduction: ' ', passages: undefined }, protectedModules)
-    const affected = originals.find((item, i) => generalChange || !sameContent(item, candidates[i]!))
+    const originalStory = { ...before, introduction: ' ', passages: undefined }
+    const updatedStory = { ...after, introduction: ' ', passages: undefined }
+    const originals = logistiqueStoryQuestions(originalStory, protectedModules).map(original => {
+      const selected = items?.find(item => item.logistiqueSource?.module === original.logistiqueSource?.module)
+      return selected ? originalLogistiqueStoryQuestion(originalStory, protectedModules, selected) ?? original : original
+    })
+    const updatedById = new Map(logistiqueStoryVersions(updatedStory, protectedModules).map(item => [item.logistiqueSource?.id, item]))
+    const affected = originals.find(item => generalChange || !sameContent(item, updatedById.get(item.logistiqueSource?.id)!))
     if (affected) return { conflict: `Déverrouillez le passage du module ${affected.logistiqueSource?.module} pour modifier les données liées.` }
   }
   if (!items) return {}
-  const baseline = new Map(logistiqueStoryQuestions(before, modules).map((item) => [item.logistiqueSource!.id, item]))
-  const updated = new Map(logistiqueStoryQuestions(after, modules).map((item) => [item.logistiqueSource!.id, item]))
+  const baseline = new Map(logistiqueStoryVersions(before, modules).map((item) => [item.logistiqueSource!.id, item]))
+  const updated = new Map(logistiqueStoryVersions(after, modules).map((item) => [item.logistiqueSource!.id, item]))
   const next: MathItem[] = []
   for (const item of items) {
     const id = item.logistiqueSource?.id
@@ -288,7 +314,7 @@ export function applyLogistiqueStoryChange(
     }
     next.push({
       ...item, prompt: candidate.prompt, answer: candidate.answer, calcAnswer: candidate.calcAnswer,
-      responseAnswer: candidate.responseAnswer, logistiqueNarrative: candidate.logistiqueNarrative,
+      responseAnswer: candidate.responseAnswer, logistiqueNarrative: candidate.logistiqueNarrative, options: candidate.options,
     })
   }
   return { items: next }

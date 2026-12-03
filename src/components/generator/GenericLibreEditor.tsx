@@ -38,6 +38,7 @@ export function GenericLibreEditor({
     kind: LogistiqueType['kind']
     diploma: LogistiqueType['diploma']
     evaluation: boolean
+    story?: boolean
     remainingSlots?: Readonly<Record<string, number>>
     defaultModule: string
     modules: readonly { code: string; label: string }[]
@@ -390,9 +391,10 @@ export function GenericLibreEditor({
                     }}>Régénérer la question</button>}
                   {logistiqueReplacements && <button type="button" className="button"
                     disabled={item.libreLocked} aria-expanded={Boolean(choosing)}
-                    aria-label={`Choisir dans la banque pour la question ${index + 1}`}
+                    aria-label={logistique?.story ? `Choisir une variante pour la question ${index + 1}`
+                      : `Choisir dans la banque pour la question ${index + 1}`}
                     onClick={() => setReplacement(choosing ? undefined : { slot: item.libreId! })}>
-                    Choisir dans la banque
+                    {logistique?.story ? 'Choisir une variante' : 'Choisir dans la banque'}
                   </button>}
                 </div>
               ) : null}
@@ -407,10 +409,11 @@ export function GenericLibreEditor({
                 <button type="button" className="button small secondary" disabled={!selected} onClick={() => {
                   if (!selected) return
                   item.options?.forEach((_, position) => writeField?.(`${item.libreId}:choix:${position}`, null))
-                  onChangeItems(items.with(index, assignLogistiqueReplacement(item, selected, Boolean(logistique?.evaluation))))
+                  onChangeItems(items.with(index, assignLogistiqueReplacement(item, selected, Boolean(logistique?.evaluation && !logistique.story))))
                   setReplacement(undefined)
                 }}>Remplacer par cette question</button>
-              </div> : <p className="muted" role="status">Aucune autre question de ce format dans le module et la banque de la fiche.</p>)}
+              </div> : <p className="muted" role="status">{logistique?.story ? 'Aucune autre variante pour cette étape.'
+                : 'Aucune autre question de ce format dans le module et la banque de la fiche.'}</p>)}
             </div>
           </li>
           )

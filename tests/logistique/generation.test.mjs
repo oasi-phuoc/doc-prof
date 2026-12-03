@@ -2761,3 +2761,47 @@ test('le lot v118 note chaque sous-question historique et conserve la somme du b
     }
   }
 })
+
+test('les variantes Libre de chaque trame conservent les modules, les notes et les données partagées', () => {
+  const { logistiqueStoryTemplates, logistiqueStoryQuestions, logistiqueStoryQuestionChoices,
+    originalLogistiqueStoryQuestion } = load(root + '/src/logistique/evaluation.ts')
+  for (const [template, definition] of Object.entries(logistiqueStoryTemplates)) {
+    const story = { ...definition.initial, template }
+    const modules = [...definition.modules]
+    const page = { ...config('CFC', modules[0], 'maths'), count: 3,
+      logistiqueSelection: { modules }, logistiqueEvaluation: { mode: 'histoire', story } }
+    const original = logistiqueStoryQuestions(story, modules)
+      .map((question, index) => ({ ...question, libreId: `trame-${index}` }))
+    assert.equal(original.length, 3)
+    for (const question of original) {
+      const variants = logistiqueStoryQuestionChoices(story, modules, question)
+      assert.equal(variants.length, 1)
+      assert.notEqual(variants[0].prompt, question.prompt)
+      assert.equal(variants[0].logistiqueSource.module, question.logistiqueSource.module)
+      assert.equal(variants[0].logistiqueNarrative, question.logistiqueNarrative)
+      assert.equal(variants[0].points, question.points)
+      assert.notEqual(variants[0].logistiqueSource.id, question.logistiqueSource.id)
+      if (variants[0].options) assert(variants[0].options.includes(variants[0].answer))
+    }
+    const locked = { ...original[0], libreLocked: true }
+    const fixed = { ...original[1], logistiqueRetained: true }
+    const regenerated = redrawLogistiqueEvaluation(page, [locked, fixed, original[2]], 42)
+    assert.equal(regenerated[0], locked, template)
+    assert.equal(regenerated[1], fixed, template)
+    assert.equal(regenerated[2].libreId, original[2].libreId, template)
+    assert.match(regenerated[2].logistiqueSource.id, /-variante$/)
+    const targeted = redrawLogistiqueEvaluation(page, original, 42, [], original[1].libreId)
+    assert.equal(targeted[0], original[0], template)
+    assert.equal(targeted[2], original[2], template)
+    assert.match(targeted[1].logistiqueSource.id, /-variante$/)
+    assert.deepEqual(originalLogistiqueStoryQuestion(story, modules, targeted[1]), logistiqueStoryQuestions(story, modules, true)[1])
+    const [frozen] = freezeLogistiquePages([{ ...page, libreId: 'activite-trame', libreItems: targeted }], true)
+    assert(validLogistiquePages([JSON.parse(JSON.stringify(frozen))]), template)
+  }
+  const original = logistiqueStoryQuestions(initialLogistiqueStory, ['303', '312', '601'], true)
+  const updated = applyLogistiqueStoryChange(initialLogistiqueStory,
+    { ...initialLogistiqueStory, received: 70 }, ['303', '312', '601'], original)
+  assert(!updated.conflict)
+  assert.match(updated.items[0].calcAnswer, /60 − 70 = -10/)
+  assert.match(updated.items[0].logistiqueSource.id, /-variante$/)
+})

@@ -2,6 +2,7 @@ import { createRng, pick, shuffle } from '@/math/rng'
 import type { ExerciseBlock, LogistiquePresentation, MathItem, PageConfig } from '@/math/types'
 import { isLogistiqueDomain, logistiqueTypeForDomain, logistiqueVisualPath, type LogistiqueType } from './catalog'
 import { logistiqueVerdicts, validLogistiqueChoice } from './choices'
+import { logistiqueStoryQuestionChoices } from './evaluation'
 import { generateLogistique, logistiqueQuestionItems } from './generate'
 import { validLogistiqueMatching } from './matching'
 import { logistiqueCasePoints, validLogistiqueExerciseTable } from './tables'
@@ -135,11 +136,23 @@ export function isProtectedLogistiqueQuestion(item: MathItem): boolean {
 export function redrawLogistiqueEvaluation(config: PageConfig, items: readonly MathItem[], seed: number,
   otherItems: readonly MathItem[] = [], target?: string): MathItem[] | null {
   const type = logistiqueTypeForDomain(config.exerciseType, config.domain)
-  if (!type || config.logistiqueEvaluation?.mode === 'histoire') return null
+  if (!type) return null
   const selection = config.logistiqueSelection ?? { modules: [type.module] }
   const { modules, quantities } = selection
   const questionModule = (item: MathItem) => logistiqueQuestionModule(item, type.module)
   if (!modules.length) return null
+  if (config.logistiqueEvaluation?.mode === 'histoire') {
+    const story = config.logistiqueEvaluation.story
+    if (!story) return null
+    const rng = createRng(seed)
+    const next = items.map(item => {
+      if (item.libreLocked || (target === undefined ? isProtectedLogistiqueQuestion(item) : item.libreId !== target)) return item
+      const choices = logistiqueStoryQuestionChoices(story, modules, item)
+      if (!choices.length) return item
+      return { ...assignLogistiqueReplacement(item, pick(rng, choices), false), logistiqueRetained: undefined }
+    })
+    return next.some((item, index) => item !== items[index]) ? next : null
+  }
 
   if (target !== undefined) {
     const index = items.findIndex(({ libreId }) => libreId === target)

@@ -8,6 +8,7 @@ import { isLogistiqueDomain, isLogistiqueReferenceType, logistiquePresentationFo
 import { applyLogistiqueStoryChange, logistiqueStoryVariant, validLogistiqueStory, type LogistiqueStory } from './evaluation'
 import { generateLogistique, logistiqueQuestionItems } from './generate'
 import { validLogistiquePages } from './recipe'
+import { logistiqueCasePoints } from './tables'
 import { logistiqueWordingMode } from './wording'
 
 export function canReuseLogistiqueEvaluation(recipe: Pick<FicheRecipe, 'evalMode' | 'pages'>): boolean {
@@ -35,7 +36,8 @@ function newIndependentQuestions(block: ExerciseBlock, items: MathItem[], seed: 
     if (previous.libreLocked || previous.logistiqueLocalModule) return previous
     const index = pool.findIndex((candidate) => candidate.logistiqueSource?.module === source?.module &&
       !sourceIds.has(candidate.logistiqueSource?.id) && !printed.has(promptKey(candidate)) &&
-      (candidate.logistiqueTable?.presentation !== 'cas-mixte' || candidate.points === previous.points) &&
+      (logistiqueCasePoints(candidate.logistiqueTable) !== undefined
+        ? candidate.points === previous.points : logistiqueCasePoints(previous.logistiqueTable) === undefined) &&
       (!previous.logistiqueAssessment?.objective || previous.logistiqueAssessment.objective === candidate.logistiqueAssessment?.objective) &&
       (!previous.logistiqueAssessment?.bloom || previous.logistiqueAssessment.bloom === candidate.logistiqueAssessment?.bloom) &&
       (!previous.logistiqueAssessment?.difficulty || previous.logistiqueAssessment.difficulty === candidate.logistiqueAssessment?.difficulty))

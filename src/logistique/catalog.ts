@@ -4,7 +4,7 @@ import { validLogistiqueGaps } from './gaps'
 import { validLogistiqueChoice } from './choices'
 import { validLogistiqueMatching } from './matching'
 import { isLogistiqueTablePresentation, logistiqueCasePoints, validLogistiqueExerciseTable } from './tables'
-import { logistiqueStorySelectionCompatible, validLogistiqueAssessment, validLogistiqueEvaluation } from './evaluation'
+import { isLogistiqueStoryQuestion, logistiqueStorySelectionCompatible, validLogistiqueAssessment, validLogistiqueEvaluation } from './evaluation'
 import { validLogistiqueWording } from './wording'
 import { validLogistiqueResponseLines } from './responses'
 import { isLogistiqueVisualPresentation, logistiqueVisualAnswers, validLogistiqueVisualExercise } from './visual-exercises'
@@ -277,7 +277,8 @@ export function validLogistiqueCataloguePages(pages: readonly CataloguePage[]): 
           item.answer === logistiqueVisualAnswers(item.logistiqueVisualExercise))) &&
         (item?.logistiqueChoice === undefined || (type.kind === 'verification' && validLogistiqueChoice(item))) &&
         (item?.logistiqueMatching === undefined || (type.kind === 'verification' && validLogistiqueMatching(item))) &&
-        (item?.logistiqueResponseLines === undefined || (type.kind === 'verification' && item.layout === 'text' &&
+        (item?.logistiqueResponseLines === undefined || ((type.kind === 'verification' ||
+          isLogistiqueStoryQuestion(item.logistiqueSource?.revision)) && item.layout === 'text' &&
           !item.logistiqueGaps && !item.logistiqueTable && validLogistiqueResponseLines(item.logistiqueResponseLines))) &&
         (item?.logistiqueTable === undefined || (
           !item.logistiqueGaps && validLogistiqueExerciseTable(item.logistiqueTable) &&
