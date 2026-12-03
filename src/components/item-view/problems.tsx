@@ -114,7 +114,9 @@ export function SelectPillsRow({ item, mode }: { item: MathItem; mode: PreviewMo
         <LogistiqueIllustratedPrompt item={item} mode={mode}>
           <p className="oral-qcm-prompt">{item.prompt}</p>
         </LogistiqueIllustratedPrompt>
-        {choice?.kind === 'multiple' && <span className="logistique-choice-instruction">Cochez toutes les bonnes réponses.</span>}
+        {choice?.kind === 'multiple' && <span className="logistique-choice-instruction">{choice.scoreEachOption
+          ? 'Cochez les bonnes réponses. 0,5 pt par option bien traitée.'
+          : 'Cochez toutes les bonnes réponses.'}</span>}
         <div className="oral-qcm-options" role="group">
           {options.map((option, index) => {
             const selected = mode === 'answers' && selectedSet.has(option)

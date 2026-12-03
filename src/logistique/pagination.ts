@@ -306,10 +306,12 @@ export function splitLogistiquePages(
       const theory = item.theoryBlock
       const table = item.logistiqueTable
       const pairCount = item.logistiqueMatching ? item.vocabPairs?.length ?? 0 : 0
+      const gradedCalculations = a5 && table?.presentation === 'tableau-donnees' && item.calcAnswer && item.logistiqueAssessment
       if (table && (table.presentation === 'processus-a-completer' || table.presentation === 'tableau-donnees') &&
-          table.rows.length > 4 && height(item, a5, fontScale) > budget(0, a5 ? Math.min(fontScale, 1) : fontScale) - 70) {
+          table.rows.length > (gradedCalculations ? 3 : 4) &&
+          height(item, a5, fontScale) > budget(0, a5 ? Math.min(fontScale, 1) : fontScale) - 70) {
         const middle = Math.ceil(table.rows.length / 2)
-        const size = a5 && table.presentation === 'tableau-donnees' ? Math.min(middle, 5) : middle
+        const size = a5 && table.presentation === 'tableau-donnees' ? Math.min(middle, gradedCalculations ? 3 : 5) : middle
         return Array.from({ length: Math.ceil(table.rows.length / size) }, (_, index) => {
           const start = index * size
           const end = Math.min(start + size, table.rows.length)

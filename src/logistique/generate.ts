@@ -25,6 +25,7 @@ function withAssetBase<T extends { src: string }>(figure: T): T {
 function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheoryView'],
   presentation?: LogistiquePresentation, presentationRng?: Rng): MathItem[] {
   const logistiqueSource = { id: unit.id, module: unit.module, revision: unit.revision }
+  const documentPoints = 'table' in unit ? logistiqueCasePoints(unit.table) : undefined
   if (unit.kind === 'verification' && unit.photoTask) {
     const { presentation: photoPresentation, image, lines } = unit.photoTask
     return [{ logistiqueSource, layout: 'text', prompt: unit.prompt, answer: unit.answer,
@@ -86,7 +87,8 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
       }
       if (unit.table) {
         return [{ logistiqueSource, layout: 'text', prompt: unit.prompt,
-          answer: unit.table.questions?.map(({ answer }) => answer).join('\n') ?? unit.answer, logistiqueTable: unit.table }]
+          answer: unit.table.questions?.map(({ answer }) => answer).join('\n') ?? unit.answer, logistiqueTable: unit.table,
+          ...(documentPoints !== undefined ? { points: documentPoints } : {}) }]
       }
       if (unit.gaps) {
         const answers = [...unit.gaps.answers]
@@ -110,7 +112,7 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
       return [{ logistiqueSource, layout: 'text', prompt: unit.prompt,
         answer: unit.table?.questions?.map(({ answer }) => answer).join('\n') ?? unit.answer,
         ...(unit.table ? { logistiqueTable: unit.table } : {}),
-        ...(unit.table?.presentation === 'cas-mixte' ? { points: logistiqueCasePoints(unit.table) } : {}),
+        ...(documentPoints !== undefined ? { points: documentPoints } : {}),
       }]
   }
 }

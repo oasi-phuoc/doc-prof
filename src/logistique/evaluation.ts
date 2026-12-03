@@ -307,7 +307,7 @@ export function allocateLogistiquePoints(
     return { conflict: 'Corrigez les valeurs invalides du barème avant la répartition.' }
   }
   const adjustable = scored.filter(({ item, points }) => points > 0 && !item.libreLocked && !item.logistiqueAssessment?.pointsLocked &&
-    item.logistiqueTable?.presentation !== 'cas-mixte')
+    !item.logistiqueTable?.questions?.some(question => question.points !== undefined))
   if (!adjustable.length) return { conflict: 'Aucune question notée ne possède de barème modifiable.' }
   const allPoints = scored.reduce((sum, entry) => sum + entry.points, 0)
   const adjustablePoints = adjustable.reduce((sum, entry) => sum + entry.points, 0)

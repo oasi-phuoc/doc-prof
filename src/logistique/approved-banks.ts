@@ -406,6 +406,8 @@ import { casMarquagesV116, marquagesV116 } from './banks/ancienne-banque-marquag
 import { nomenclaturesV116 } from './banks/ancienne-banque-nomenclatures-v116'
 import { casBulletinV116, receptionV116 } from './banks/ancienne-banque-reception-v116'
 import { stocksV116 } from './banks/ancienne-banque-stocks-v116'
+import { evaluerQuestionsStructureesHistoriques } from './banks/ancienne-banque-baremes-v117'
+import { evaluerEtapesHistoriquesV118 } from './banks/ancienne-banque-etapes-evaluees-v118'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
 import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
@@ -1342,6 +1344,16 @@ const ancienneBanqueV116Publication: LogistiquePublication = {
   ],
 }
 
+const ancienneBanqueV117Publication: LogistiquePublication = {
+  revision: 'logistique-ancienne-banque-v117',
+  units: evaluerQuestionsStructureesHistoriques(ancienneBanqueV116Publication.units),
+}
+
+const ancienneBanqueV118Publication: LogistiquePublication = {
+  revision: 'logistique-ancienne-banque-v118',
+  units: evaluerEtapesHistoriquesV118(ancienneBanqueV117Publication.units),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1537,6 +1549,8 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   entrainementsReceptionProductionV114Publication,
   photoChoicesV115Publication,
   ancienneBanqueV116Publication,
+  ancienneBanqueV117Publication,
+  ancienneBanqueV118Publication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

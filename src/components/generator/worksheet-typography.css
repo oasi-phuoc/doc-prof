@@ -488,6 +488,10 @@
   line-height: 1.25;
 }
 
+.a5-half .logistique-document-questions .logistique-subquestion-criteria {
+  margin-block: 3px 1px;
+}
+
 .is-eval .logistique-subquestion-points {
   display: inline-block;
   margin-block-end: 3px;

@@ -282,7 +282,7 @@ export function validLogistiqueCataloguePages(pages: readonly CataloguePage[]): 
         (item?.logistiqueTable === undefined || (
           !item.logistiqueGaps && validLogistiqueExerciseTable(item.logistiqueTable) &&
           validLogistiquePresentation(type, item.logistiqueTable.presentation) &&
-          (item.logistiqueTable.presentation !== 'cas-mixte' || item.points === logistiqueCasePoints(item.logistiqueTable)))) &&
+          (logistiqueCasePoints(item.logistiqueTable) === undefined || item.points === logistiqueCasePoints(item.logistiqueTable)))) &&
         (item?.logistiqueGaps === undefined || (type.kind === 'verification' && validLogistiqueGaps(item.prompt, item.logistiqueGaps)))) &&
       (view === undefined || (type.kind === 'theorie' && (view === 'complet' || view === 'resume')))
   }

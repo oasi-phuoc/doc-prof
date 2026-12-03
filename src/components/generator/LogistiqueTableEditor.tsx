@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { logistiqueBloomLevels } from '@/logistique/evaluation'
-import { isLogistiqueChartPresentation, logistiqueDocumentQuestionLimit, validLogistiqueExerciseTable, type LogistiqueDocumentQuestion, type LogistiqueExerciseTable } from '@/logistique/tables'
+import { isLogistiqueChartPresentation, logistiqueCasePoints, logistiqueDocumentQuestionLimit, validLogistiqueExerciseTable, type LogistiqueDocumentQuestion, type LogistiqueExerciseTable } from '@/logistique/tables'
 import { LogistiqueResponseEditor } from './LogistiqueResponseEditor'
 
 function move<T>(entries: T[], from: number, to: number): T[] {
@@ -18,6 +18,7 @@ export function LogistiqueTableEditor({ table, onChange }: {
   const value = draft?.basis === table ? draft.value : table
   const isDocument = Boolean(value.questions)
   const mixed = value.presentation === 'cas-mixte'
+  const graded = mixed || logistiqueCasePoints(value) !== undefined
   const process = value.presentation === 'processus-a-completer'
   const chart = isLogistiqueChartPresentation(value.presentation)
   const valid = validLogistiqueExerciseTable(value)
@@ -133,7 +134,7 @@ export function LogistiqueTableEditor({ table, onChange }: {
         }
         return <fieldset key={index}>
         <legend>Sous-question {index + 1}</legend>
-        {mixed && <>
+        {mixed && (
           <label className="libre-field is-line">
             <span>Format de la sous-question {index + 1}</span>
             <select className="libre-line-input" value={question.kind ?? 'redaction'} onChange={(event) => {
@@ -149,6 +150,8 @@ export function LogistiqueTableEditor({ table, onChange }: {
               <option value="calcul">Calcul</option>
             </select>
           </label>
+        )}
+        {graded && <>
           <label className="libre-field is-line">
             <span>Points de la sous-question {index + 1}</span>
             <input className="libre-line-input" type="number" min={0.5} max={20} step={0.5}
@@ -224,7 +227,7 @@ export function LogistiqueTableEditor({ table, onChange }: {
       </fieldset>
       })}
       {value.questions && value.questions.length < logistiqueDocumentQuestionLimit(value.presentation) && <button type="button" className="button small secondary"
-        onClick={() => update({ ...value, questions: [...value.questions!, { prompt: '', answer: '', ...(mixed ? { points: 1 } : {}) }] })}>Ajouter une sous-question</button>}
+        onClick={() => update({ ...value, questions: [...value.questions!, { prompt: '', answer: '', ...(graded ? { points: 1 } : {}) }] })}>Ajouter une sous-question</button>}
       {!valid && <small role="status" className="access-error">{chart
         ? 'Indiquez un titre, des catégories distinctes et des valeurs entières de 0 à 9 999. La fiche conserve le dernier graphique valide.'
         : process

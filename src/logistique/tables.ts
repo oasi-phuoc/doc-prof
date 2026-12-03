@@ -37,14 +37,18 @@ export type LogistiqueExerciseTable = {
   title?: string
   questions?: LogistiqueDocumentQuestion[]
   supportOnce?: true
+  rowCalculations?: true
 }
 
 export type LogistiqueTableRange = { start: number; end: number; hideSupport?: true }
 
 export function sliceLogistiqueTable(item: MathItem, table: LogistiqueExerciseTable, range: LogistiqueTableRange): MathItem {
   const { start, end, hideSupport } = range
+  const calculations = table.rowCalculations ? item.calcAnswer?.split('\n') : undefined
   return {
     ...item,
+    ...(calculations?.length === table.rows.length && { calcAnswer: calculations.slice(start, end).join('\n') }),
+    ...(start > 0 && table.rowCalculations && { prompt: 'Poursuivez les calculs du tableau.' }),
     logistiqueSubquestionOffset: start,
     logistiqueTable: table.questions
       ? { ...table, rows: hideSupport ? [] : table.rows,
@@ -70,7 +74,9 @@ export function isLogistiqueDocumentPresentation(value: unknown): boolean {
 }
 
 export function logistiqueCasePoints(table?: LogistiqueExerciseTable): number | undefined {
-  return table?.presentation === 'cas-mixte' ? table.questions?.reduce((total, question) => total + (question.points ?? 0), 0) : undefined
+  const questions = table?.questions
+  if (!questions?.length || questions.some(({ points }) => points === undefined)) return undefined
+  return questions.reduce((total, { points }) => total + (points ?? 0), 0)
 }
 
 export function logistiqueDocumentQuestionLimit(presentation: LogistiqueTablePresentation): number {
@@ -108,7 +114,8 @@ function isLogistiqueDocumentQuestion(value: unknown, mixed: boolean): value is 
       !documentFigurePath.test(figure.correctionSrc) || figure.correctionSrc === figure.src)) ||
     typeof figure.alt !== 'string' || !figure.alt.trim() || figure.alt.length > 180 ||
     typeof figure.caption !== 'string' || figure.caption.length > 160)) return false
-  if (!mixed) return question.kind === undefined && question.points === undefined && question.assessment === undefined
+  if (!mixed && question.kind !== undefined && question.kind !== 'redaction') return false
+  if (!mixed && question.points === undefined) return question.assessment === undefined
   if (!validPoints(question.points) ||
       (question.assessment !== undefined && !validQuestionAssessment(question.assessment, question.points))) return false
   if (question.kind === 'choix') {
@@ -127,9 +134,10 @@ function isLogistiqueTableCell(value: unknown): value is LogistiqueTableCell {
 
 export function validLogistiqueExerciseTable(value: unknown): value is LogistiqueExerciseTable {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
-  const { presentation, headers, rows, title, questions, supportOnce } = value as Partial<LogistiqueExerciseTable>
+  const { presentation, headers, rows, title, questions, supportOnce, rowCalculations } = value as Partial<LogistiqueExerciseTable>
   if (!isLogistiqueTablePresentation(presentation) ||
-      (supportOnce !== undefined && (supportOnce !== true || presentation !== 'cas-mixte')) ||
+      (supportOnce !== undefined && (supportOnce !== true || !isLogistiqueDocumentPresentation(presentation))) ||
+      (rowCalculations !== undefined && (rowCalculations !== true || presentation !== 'tableau-donnees')) ||
       !Array.isArray(headers) || headers.length < 2 || !headers.every((entry) => typeof entry === 'string' && entry.trim()) ||
       !Array.isArray(rows) || !rows.length ||
       !rows.every((row) => Array.isArray(row) && row.length === headers.length && row.every(isLogistiqueTableCell))) {
@@ -146,6 +154,7 @@ export function validLogistiqueExerciseTable(value: unknown): value is Logistiqu
     return typeof title === 'string' && Boolean(title.trim()) && rows.every((row) => row.every((cell) => typeof cell === 'string')) &&
       Array.isArray(questions) && questions.length >= 3 && questions.length <= logistiqueDocumentQuestionLimit(presentation) && questions.every((question) =>
         isLogistiqueDocumentQuestion(question, mixed)) &&
+      questions.every(({ points }) => (points === undefined) === (questions[0]?.points === undefined)) &&
       (!mixed || new Set(questions.map(({ kind }) => kind ?? 'redaction')).size >= 2)
   }
   if (presentation === 'processus-a-completer') {

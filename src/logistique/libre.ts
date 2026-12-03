@@ -4,7 +4,7 @@ import { isLogistiqueDomain, logistiqueTypeForDomain, logistiqueVisualPath, type
 import { logistiqueVerdicts, validLogistiqueChoice } from './choices'
 import { generateLogistique, logistiqueQuestionItems } from './generate'
 import { validLogistiqueMatching } from './matching'
-import { validLogistiqueExerciseTable } from './tables'
+import { logistiqueCasePoints, validLogistiqueExerciseTable } from './tables'
 import type { LogistiqueWordingMode } from './wording'
 import { logistiqueVisualAnswers, validLogistiqueVisualExercise } from './visual-exercises'
 
@@ -90,8 +90,10 @@ export function logistiqueReplacementChoices(type: LogistiqueType, previous: Mat
   const candidates = logistiqueQuestionItems(type, [module], revision, presentation, wording)
   return availableLogistiqueQuestions(candidates, existing).filter((candidate) => {
     const prompt = promptKey(candidate)
+    const documentPoints = logistiqueCasePoints(candidate.logistiqueTable)
     if (used.has(prompt) || logistiqueItemPresentation(candidate) !== presentation ||
-        presentation === 'cas-mixte' && candidate.points !== previous.points) return false
+        (documentPoints !== undefined && documentPoints !== previous.points) ||
+        (documentPoints === undefined && logistiqueCasePoints(previous.logistiqueTable) !== undefined)) return false
     used.add(prompt)
     return true
   })

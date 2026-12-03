@@ -2086,6 +2086,12 @@ test('les longues listes A5 se poursuivent en gardant chaque entrée entière', 
   assert.deepEqual(fragments.flatMap(({ theoryBlock }) => theoryBlock.items), list.items)
 })
 
+function historicalPresentation(unit) {
+  return unit.table?.presentation ?? unit.photoTask?.presentation ?? unit.visualExercise?.presentation ??
+    (unit.gaps ? 'sans-liste' : unit.choice?.kind === 'multiple' ? 'qcm-multiple'
+      : unit.options ? 'qcm' : unit.numberedAnswers ? 'lignes-numerotees' : undefined)
+}
+
 function validateHistoricalLot(prior, lot, count, expectedDiplomas = () => ['AFP', 'CFC'], retainedIds = []) {
   const archived = logistiquePublications.find(({ revision }) => revision === `logistique-ancienne-banque-${prior}`)
   const revision = `logistique-ancienne-banque-${lot}`
@@ -2100,8 +2106,7 @@ function validateHistoricalLot(prior, lot, count, expectedDiplomas = () => ['AFP
     assert.equal(publishedIds.has(unit.id), retainedIds.includes(unit.id), unit.id)
     assert.notEqual(unit.wording.normal, unit.wording.falc, unit.id)
     assert.deepEqual(unit.approvedFor, expectedDiplomas(unit.module), unit.id)
-    const presentation = unit.table?.presentation ?? unit.photoTask?.presentation ?? unit.visualExercise?.presentation ??
-      (unit.choice?.kind === 'multiple' ? 'qcm-multiple' : unit.options ? 'qcm' : unit.numberedAnswers ? 'lignes-numerotees' : undefined)
+    const presentation = historicalPresentation(unit)
     for (const diploma of unit.approvedFor) {
       const page = config(diploma, unit.module, unit.kind)
       const type = catalog.logistiqueType(page.exerciseType)
@@ -2701,4 +2706,58 @@ test('un tableau de nomenclature long précède les questions du cas en double A
   assert.deepEqual(ranges[0], { start: 0, end: 0 })
   assert(ranges.slice(1).every(({ hideSupport }) => hideSupport))
   assert.deepEqual(ranges.flatMap(({ start, end }) => item.logistiqueTable.questions.slice(start, end)), item.logistiqueTable.questions)
+})
+
+test('le lot v117 évalue les questions structurées de la banque historique et laisse la publication précédente reproductible', () => {
+  const archived = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v116')
+  const reviewed = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v117')
+  assert.deepEqual(reviewed.units.map(({ id }) => id), archived.units.map(({ id }) => id))
+  const changes = reviewed.units.filter((unit, index) => unit !== archived.units[index])
+  assert.equal(changes.length, 302)
+  const find = (id) => changes.find(unit => unit.id.includes(`pdf-${id}-`))
+  assert.equal(find('0035').assessment.points, 2)
+  assert.equal(find('0040').assessment.points, 4)
+  assert.equal(find('0213').assessment.points, 5)
+  assert.match(find('0680').calculation, /28 080 positions/)
+  assert.equal(find('0502').shortAnswers, true)
+  assert.deepEqual(find('0502').numberedAnswers, ['3', '4', '2', '5', '1'])
+  assert.equal(find('0002').choice.scoreEachOption, true)
+  for (const unit of changes) {
+    assert(unit.assessment?.bloom && unit.assessment.criteria, unit.id)
+    assert(Number.isInteger(unit.assessment.points * 2) && unit.assessment.points > 0, unit.id)
+    const presentation = historicalPresentation(unit)
+    for (const diploma of unit.approvedFor) {
+      const page = { ...config(diploma, unit.module, unit.kind), logistiquePresentation: presentation }
+      const [item] = generateLogistique(page, 42, [unit]).items
+      assert.equal(item?.points, unit.assessment.points, unit.id)
+      const [frozen] = freezeLogistiquePages([{ ...page, libreItems: [item] }])
+      assert(validLogistiquePages([JSON.parse(JSON.stringify(frozen))]), unit.id)
+    }
+  }
+})
+
+test('le lot v118 note chaque sous-question historique et conserve la somme du barème dans la recette', () => {
+  const previous = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v117')
+  const reviewed = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v118')
+  const changes = reviewed.units.filter((unit, index) => unit !== previous.units[index])
+  assert.equal(changes.length, 15)
+  assert.equal(changes.reduce((sum, unit) => sum + unit.table.questions.length, 0), 109)
+  const postal = changes.find(unit => unit.id.includes('pdf-1173-'))
+  assert.equal(logistiqueCasePoints(postal.table), 3)
+  assert.deepEqual(postal.table.questions.map(({ points }) => points), [0.5, 0.5, 2])
+  assert(!validLogistiqueExerciseTable({ ...postal.table, questions: postal.table.questions.with(0,
+    { ...postal.table.questions[0], points: undefined, assessment: undefined }) }))
+  for (const unit of changes) {
+    assert(validLogistiqueExerciseTable(unit.table), unit.id)
+    assert(unit.table.questions.every(({ points, assessment }) =>
+      assessment?.bloom && assessment.criteria.reduce((sum, criterion) => sum + criterion.points, 0) === points), unit.id)
+    const total = logistiqueCasePoints(unit.table)
+    for (const diploma of unit.approvedFor) {
+      const page = { ...config(diploma, unit.module, unit.kind), logistiquePresentation: unit.table.presentation }
+      const [item] = generateLogistique(page, 42, [unit]).items
+      assert.equal(item?.points, total, unit.id)
+      const [frozen] = freezeLogistiquePages([{ ...page, libreItems: [item] }])
+      assert(validLogistiquePages([JSON.parse(JSON.stringify(frozen))]), unit.id)
+    }
+  }
 })

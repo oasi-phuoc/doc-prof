@@ -174,7 +174,7 @@ export function GenericLibreEditor({
               {item.logistiqueTable && <LogistiqueTableEditor table={item.logistiqueTable}
                 onChange={(logistiqueTable) => patchItem(index, { logistiqueTable, libreCorrectionPending: true,
                   ...(logistiqueTable.questions ? { answer: logistiqueTable.questions.map(({ answer }) => answer).join('\n') } : {}),
-                  ...(logistiqueTable.presentation === 'cas-mixte' ? { points: logistiqueCasePoints(logistiqueTable) } : {}),
+                  ...(casePoints !== undefined ? { points: logistiqueCasePoints(logistiqueTable) } : {}),
                 })} />}
               {(editableCalculation || direct && item.calcAnswer != null) && (
                 <label className="libre-field is-line">

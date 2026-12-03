@@ -1,7 +1,7 @@
 import type { MathItem } from '@/math/types'
 
 export type LogistiqueChoice =
-  | { kind: 'multiple'; correct: string[] }
+  | { kind: 'multiple'; correct: string[]; scoreEachOption?: true }
   | { kind: 'true-false'; justification?: string }
 
 export const logistiqueVerdicts = ['Vrai', 'Faux'] as const
@@ -13,7 +13,8 @@ export function validLogistiqueChoice(item: MathItem): boolean {
       !choice || !Array.isArray(options) || options.length < 2 || options.length > 12 ||
       !options.every((option) => typeof option === 'string')) return false
   if (choice.kind === 'multiple') {
-    return Array.isArray(choice.correct) && new Set(choice.correct).size === choice.correct.length &&
+    return (choice.scoreEachOption === undefined || choice.scoreEachOption === true) &&
+      Array.isArray(choice.correct) && new Set(choice.correct).size === choice.correct.length &&
       choice.correct.every((answer) => typeof answer === 'string' && Boolean(answer.trim()) && options.includes(answer)) &&
       item.answer === choice.correct.join('\n')
   }
