@@ -4,7 +4,7 @@ Explorer les traces, les valeurs, les couleurs et leur ordre d’application.
 
 **20 fiches simples et 20 avancées** · 257 demandes de génération, dont 137 avec visuel de référence.
 
-**Suivi** · 21 fiches illustrées et intégrées. 19 fiches avancées spécifiées.
+**Suivi** · Les 40 fiches sont illustrées et intégrées. Les 20 nouvelles fiches avancées comportent 120 visuels issus de maquettes numériques qui montrent les états successifs de la peinture.
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
@@ -348,9 +348,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Nature morte à la gouache en cinq valeurs
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton clair, gouache noire et blanche, pinceau
+**Matériel** · Carton clair, Gouache noire et blanche, Pinceau, Crayon, Palette
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-nature-morte-cinq-valeurs/etape-01.webp).
 
 **Demandes de génération**
 
@@ -363,9 +365,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Verre d’eau à l’aquarelle avec blancs réservés
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier épais, bleu-gris, crayon, pinceau
+**Matériel** · Papier épais, Bleu-gris, Crayon, Pinceau, Verre d’eau, Eau pour diluer
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-verre-eau-blancs-reserves/etape-01.webp).
 
 **Demandes de génération**
 
@@ -378,9 +382,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Rue mouillée et reflets à la gouache
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton fin, gouache bleu et ocre, blanc
+**Matériel** · Carton fin, Gouache bleu et ocre, Blanc, Crayon, Pinceau
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-rue-mouillee-gouache/etape-01.webp).
 
 **Demandes de génération**
 
@@ -393,9 +399,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Feuilles qui apparaissent par peinture négative
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier épais, peinture à l’eau, pinceau
+**Matériel** · Papier épais, Peinture à l’eau, Pinceau, Crayon, Eau
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-feuilles-peinture-negative/etape-01.webp).
 
 **Demandes de génération**
 
@@ -408,9 +416,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Ciel à bords doux et bords nets
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier épais, bleu et gris, pinceau
+**Matériel** · Papier épais, Aquarelle bleue et grise, Pinceau, Crayon, Eau
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-ciel-bords-doux-bords-nets/etape-01.webp).
 
 **Demandes de génération**
 
@@ -423,9 +433,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Ombres colorées avec deux couleurs complémentaires
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton, bleu et orange, blanc
+**Matériel** · Carton, Gouache bleue et orange, Gouache blanche, Crayon, Pinceau, Palette
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-ombres-colorees-complementaires/etape-01.webp).
 
 **Demandes de génération**
 
@@ -438,9 +450,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Portrait en quatre valeurs d’une seule couleur
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, gouache brune et blanc, crayon
+**Matériel** · Papier, Gouache brune et blanche, Crayon, Pinceau, Palette
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-portrait-quatre-valeurs/etape-01.webp).
 
 **Demandes de génération**
 
@@ -453,9 +467,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Même paysage sous deux températures de couleur
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Deux chutes de carton, bleu et ocre, blanc
+**Matériel** · Deux chutes de carton, Gouache bleue, ocre et blanche, Crayon, Pinceau
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-paysage-temperature-couleur/etape-01.webp).
 
 **Demandes de génération**
 
@@ -468,9 +484,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Poisson à écailles peintes par glacis
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier épais, deux teintes d’aquarelle, pinceau
+**Matériel** · Papier épais, Deux teintes d’aquarelle, Pinceau, Crayon, Eau
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-poisson-ecailles-glacis/etape-01.webp).
 
 **Demandes de génération**
 
@@ -483,9 +501,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Écorce au pinceau sec et à l’aplat
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton fin, deux bruns ou un brun et blanc, pinceau
+**Matériel** · Carton fin, Deux bruns ou un brun et blanc, Pinceau, Chiffon ou chute de papier
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-ecorce-pinceau-sec/etape-01.webp).
 
 **Demandes de génération**
 
@@ -498,9 +518,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Rochers à pigments diffusés sur papier humide
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier épais, deux aquarelles, pinceau
+**Matériel** · Papier épais, Deux aquarelles, Pinceau, Crayon, Eau
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-rochers-pigments-diffuses/etape-01.webp).
 
 **Demandes de génération**
 
@@ -513,9 +535,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Écume de vague en blanc du papier
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier épais, bleu ou vert, pinceau, crayon
+**Matériel** · Papier épais, Bleu ou vert, Pinceau, Crayon, Eau
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-ecume-vague-blanc-papier/etape-01.webp).
 
 **Demandes de génération**
 
@@ -528,9 +552,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Étude botanique d’une feuille en lavis successifs
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier épais, vert et ocre, crayon, pinceau
+**Matériel** · Papier épais, Vert et ocre, Crayon, Pinceau, Une feuille réelle, Eau
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-etude-botanique-lavis/etape-01.webp).
 
 **Demandes de génération**
 
@@ -543,9 +569,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Reflets colorés dans une cuillère peinte
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton clair, gouache deux couleurs et blanc, pinceau
+**Matériel** · Carton clair, Gouache bleue, ocre et blanche, Pinceau, Cuillère, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-reflets-cuillere-peinte/etape-01.webp).
 
 **Demandes de génération**
 
@@ -558,9 +586,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Pochoir à deux passages et décalage contrôlé
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton fin, papier de récup, peinture à l’eau, éponge
+**Matériel** · Carton fin, Papier de récup, Peinture à l’eau, Éponge, Crayon, Ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-pochoir-deux-passages/etape-01.webp).
 
 **Demandes de génération**
 
@@ -573,9 +603,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Monotype en deux passages alignés
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Pochette plastique lavable, papier usagé épais, peinture à l’eau
+**Matériel** · Pochette plastique lavable, Papier usagé épais, Peinture à l’eau, Pinceau, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-monotype-deux-passages/etape-01.webp).
 
 **Demandes de génération**
 
@@ -588,9 +620,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Vase aux motifs peints qui tournent avec le volume
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton, gouache deux couleurs, pinceau fin
+**Matériel** · Carton, Gouache deux couleurs, Pinceau fin, Chute de papier, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-vase-motifs-volume/etape-01.webp).
 
 **Demandes de génération**
 
@@ -603,9 +637,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Rythme d’aplats à quatre valeurs
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton de boîte, gouache une couleur et blanc, règle
+**Matériel** · Carton de boîte, Gouache une couleur et blanc, Règle, Crayon, Pinceau
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-rythme-aplats-quatre-valeurs/etape-01.webp).
 
 **Demandes de génération**
 
@@ -618,9 +654,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Jardin nocturne aux lueurs localisées
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Carton sombre, gouache blanche et une couleur, pinceau
+**Matériel** · Carton sombre, Gouache blanche et bleue, Pinceau, Crayon clair, Eau
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-jardin-nocturne-lueurs/etape-01.webp).
 
 **Demandes de génération**
 

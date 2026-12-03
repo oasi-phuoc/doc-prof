@@ -35090,5 +35090,946 @@
         "alt": "Des reflets courts et horizontaux apparaissent dans l’espace clair de la rivière."
       }
     ]
+  },
+  {
+    "id": "acm-peinture-nature-morte-cinq-valeurs",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Nature morte à la gouache en cinq valeurs",
+    "description": "Peins un cube et une boule en passant du gris le plus clair au plus foncé.",
+    "minutes": 45,
+    "materials": [
+      "Carton clair",
+      "Gouache noire et blanche",
+      "Pinceau",
+      "Crayon",
+      "Palette"
+    ],
+    "steps": [
+      "Dessine un cube et une boule. Choisis une lumière qui arrive d’en haut à gauche et indique son sens par une flèche.",
+      "Prépare cinq gris en ajoutant un peu plus de noir à chaque mélange. Essaie-les sur cinq petites bandes, du clair au foncé.",
+      "Peins l’intérieur des deux objets avec le gris du milieu. Garde leurs contours bien visibles.",
+      "Éclaircis le dessus du cube et le haut de la boule. Assombris les faces tournées à droite.",
+      "Peins une ombre sous chaque objet. Place le gris le plus foncé là où l’objet touche la table.",
+      "Ajoute un petit gris très clair sur la boule et sur l’arête éclairée du cube. Compare avec l’ombre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-nature-morte-cinq-valeurs/etape-01.webp",
+        "alt": "Deux objets et axe de lumière."
+      },
+      {
+        "src": "/lib/images/acm/peinture-nature-morte-cinq-valeurs/etape-02.webp",
+        "alt": "Essais des cinq valeurs."
+      },
+      {
+        "src": "/lib/images/acm/peinture-nature-morte-cinq-valeurs/etape-03.webp",
+        "alt": "Grandes masses."
+      },
+      {
+        "src": "/lib/images/acm/peinture-nature-morte-cinq-valeurs/etape-04.webp",
+        "alt": "Valeurs des faces."
+      },
+      {
+        "src": "/lib/images/acm/peinture-nature-morte-cinq-valeurs/etape-05.webp",
+        "alt": "Ombres de contact."
+      },
+      {
+        "src": "/lib/images/acm/peinture-nature-morte-cinq-valeurs/etape-06.webp",
+        "alt": "Rehauts au point éclairé."
+      }
+    ]
+  },
+  {
+    "id": "acm-peinture-verre-eau-blancs-reserves",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Verre d’eau à l’aquarelle avec blancs réservés",
+    "description": "Fais apparaître un verre transparent en laissant visibles des zones de papier blanc.",
+    "minutes": 45,
+    "materials": [
+      "Papier épais",
+      "Bleu-gris",
+      "Crayon",
+      "Pinceau",
+      "Verre d’eau",
+      "Eau pour diluer"
+    ],
+    "steps": [
+      "Trace trois ovales. Le premier marque l’ouverture, le deuxième le niveau de l’eau et le dernier la base.",
+      "Fais de petits repères au crayon près des bords du verre. Ces bandes resteront blanches.",
+      "Peins un bleu-gris très dilué sur le contour et dans l’eau. Passe de part et d’autre des blancs sans les couvrir.",
+      "Peins une bande de fond derrière le verre. Fais-la continuer à l’intérieur avec un ton plus pâle et un léger décalage.",
+      "Pose une ombre légère sous le verre. Renforce-la juste au contact de la base.",
+      "Renforce la courbe du bord supérieur en laissant une interruption blanche là où la lumière se reflète."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-verre-eau-blancs-reserves/etape-01.webp",
+        "alt": "Ellipses et niveau de l’eau."
+      },
+      {
+        "src": "/lib/images/acm/peinture-verre-eau-blancs-reserves/etape-02.webp",
+        "alt": "Des repères au crayon désignent deux bandes claires dans le verre."
+      },
+      {
+        "src": "/lib/images/acm/peinture-verre-eau-blancs-reserves/etape-03.webp",
+        "alt": "Bords pâles."
+      },
+      {
+        "src": "/lib/images/acm/peinture-verre-eau-blancs-reserves/etape-04.webp",
+        "alt": "Fond visible à travers le verre."
+      },
+      {
+        "src": "/lib/images/acm/peinture-verre-eau-blancs-reserves/etape-05.webp",
+        "alt": "Ombre du verre."
+      },
+      {
+        "src": "/lib/images/acm/peinture-verre-eau-blancs-reserves/etape-06.webp",
+        "alt": "Reflets du bord supérieur."
+      }
+    ]
+  },
+  {
+    "id": "acm-peinture-rue-mouillee-gouache",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Rue mouillée et reflets à la gouache",
+    "description": "Peins une rue en perspective et fais apparaître ses reflets dans les zones mouillées.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Gouache bleu et ocre",
+      "Blanc",
+      "Crayon",
+      "Pinceau"
+    ],
+    "steps": [
+      "Trace l’horizon et place un point au milieu. Fais converger les bords de la rue vers ce point.",
+      "Trace les façades à gauche et à droite. Fais descendre leurs bords verticaux jusqu’aux trottoirs.",
+      "Peins les façades et le sol. Choisis quelques zones plus lisses et plus claires au milieu de la rue pour l’eau.",
+      "Reprends un bleu ou un ocre sous chaque façade. Étire la couleur vers le bas par un trait vertical.",
+      "Pose de petits traits horizontaux sur les couleurs étirées. Ils coupent les reflets à la surface de l’eau.",
+      "Assombris les parties mates et ajoute quelques traits clairs dans les flaques. Observe où les reflets s’arrêtent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-rue-mouillee-gouache/etape-01.webp",
+        "alt": "Rue et horizon."
+      },
+      {
+        "src": "/lib/images/acm/peinture-rue-mouillee-gouache/etape-02.webp",
+        "alt": "Silhouette des façades."
+      },
+      {
+        "src": "/lib/images/acm/peinture-rue-mouillee-gouache/etape-03.webp",
+        "alt": "Zones humides indiquées."
+      },
+      {
+        "src": "/lib/images/acm/peinture-rue-mouillee-gouache/etape-04.webp",
+        "alt": "Reflets verticaux."
+      },
+      {
+        "src": "/lib/images/acm/peinture-rue-mouillee-gouache/etape-05.webp",
+        "alt": "Traits horizontaux qui interrompent les reflets."
+      },
+      {
+        "src": "/lib/images/acm/peinture-rue-mouillee-gouache/etape-06.webp",
+        "alt": "Contraste des flaques et des zones mates."
+      }
+    ],
+    "drying": "Laisse sécher les façades avant de peindre les reflets."
+  },
+  {
+    "id": "acm-peinture-feuilles-peinture-negative",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Feuilles qui apparaissent par peinture négative",
+    "description": "Fais apparaître plusieurs rangs de feuilles en peignant le fond autour de chaque forme.",
+    "minutes": 40,
+    "materials": [
+      "Papier épais",
+      "Peinture à l’eau",
+      "Pinceau",
+      "Crayon",
+      "Eau"
+    ],
+    "steps": [
+      "Dessine quelques feuilles autour d’une tige. Laisse un espace visible entre les pointes.",
+      "Peins le fond en vert dilué, autour des feuilles. Laisse leur intérieur sur le blanc du papier.",
+      "Quand le fond est sec, trace de nouvelles feuilles dans les espaces déjà colorés.",
+      "Pose un vert plus foncé autour des nouvelles feuilles. Garde leur vert clair et le blanc des premières feuilles.",
+      "Ajoute du vert sombre dans quelques creux, là où des feuilles se touchent. Laisse au moins une partie du fond plus pâle.",
+      "Ajoute quelques nervures fines. Compare les feuilles du premier rang, les feuilles plus loin et le fond."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-feuilles-peinture-negative/etape-01.webp",
+        "alt": "Silhouettes de feuilles au crayon."
+      },
+      {
+        "src": "/lib/images/acm/peinture-feuilles-peinture-negative/etape-02.webp",
+        "alt": "Premier fond peint autour des formes."
+      },
+      {
+        "src": "/lib/images/acm/peinture-feuilles-peinture-negative/etape-03.webp",
+        "alt": "Deuxième rang de feuilles repéré."
+      },
+      {
+        "src": "/lib/images/acm/peinture-feuilles-peinture-negative/etape-04.webp",
+        "alt": "Fond assombri autour des nouvelles formes."
+      },
+      {
+        "src": "/lib/images/acm/peinture-feuilles-peinture-negative/etape-05.webp",
+        "alt": "Derniers creux peints."
+      },
+      {
+        "src": "/lib/images/acm/peinture-feuilles-peinture-negative/etape-06.webp",
+        "alt": "Feuilles lisibles par les espaces laissés clairs."
+      }
+    ],
+    "drying": "Laisse sécher le fond entre les deux couches."
+  },
+  {
+    "id": "acm-peinture-ciel-bords-doux-bords-nets",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Ciel à bords doux et bords nets",
+    "description": "Compare les contours de nuages peints sur papier humide et sur papier sec.",
+    "minutes": 40,
+    "materials": [
+      "Papier épais",
+      "Aquarelle bleue et grise",
+      "Pinceau",
+      "Crayon",
+      "Eau"
+    ],
+    "steps": [
+      "Esquisse deux groupes de nuages au crayon clair. Laisse un peu d’espace entre eux.",
+      "Humidifie la zone du haut à l’eau claire. Laisse la partie basse encore sèche.",
+      "Dépose un bleu pâle et un gris dilué sur la partie humide. Regarde la peinture s’étaler au bord des nuages.",
+      "Attends que le papier sèche. Vérifie de biais qu’il ne brille plus avant de continuer.",
+      "Sur le papier sec, peins une ombre sous un nuage du bas. Garde le bord de cette ombre net.",
+      "Laisse un liseré clair à côté de cette ombre. Compare le contour net du bas et le contour diffus du haut."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-ciel-bords-doux-bords-nets/etape-01.webp",
+        "alt": "Carte des nuages esquissée."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ciel-bords-doux-bords-nets/etape-02.webp",
+        "alt": "Un léger reflet marque la partie haute humidifiée."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ciel-bords-doux-bords-nets/etape-03.webp",
+        "alt": "Premières masses diffuses."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ciel-bords-doux-bords-nets/etape-04.webp",
+        "alt": "Les contours diffus du premier lavis restent visibles après séchage."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ciel-bords-doux-bords-nets/etape-05.webp",
+        "alt": "Ombres de nuages ajoutées aux bords nets."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ciel-bords-doux-bords-nets/etape-06.webp",
+        "alt": "Alternance de contours visible."
+      }
+    ],
+    "drying": "Laisse sécher la zone humide avant de faire les bords nets."
+  },
+  {
+    "id": "acm-peinture-ombres-colorees-complementaires",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Ombres colorées avec deux couleurs complémentaires",
+    "description": "Utilise du bleu et de l’orange pour mélanger l’ombre d’un volume.",
+    "minutes": 40,
+    "materials": [
+      "Carton",
+      "Gouache bleue et orange",
+      "Gouache blanche",
+      "Crayon",
+      "Pinceau",
+      "Palette"
+    ],
+    "steps": [
+      "Dessine un cube. Marque par une petite flèche le côté qui reçoit la lumière.",
+      "Fais un essai de bleu et un essai d’orange côte à côte. Garde les deux couleurs à disposition.",
+      "Mélange-les en proportions différentes. Choisis un ton peu saturé pour l’ombre du cube.",
+      "Peins le cube en orange. Utilise un ton plus clair sur la face tournée vers la lumière.",
+      "Pose le mélange sur la face latérale et sous le cube. Garde l’ombre en contact avec son bord.",
+      "Ajoute un peu d’orange pur près du côté éclairé. Observe comment cette couleur se distingue de l’ombre mélangée."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-ombres-colorees-complementaires/etape-01.webp",
+        "alt": "Plan lumineux d’un objet repéré."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ombres-colorees-complementaires/etape-02.webp",
+        "alt": "Deux couleurs pures testées."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ombres-colorees-complementaires/etape-03.webp",
+        "alt": "Neutres mélangés."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ombres-colorees-complementaires/etape-04.webp",
+        "alt": "Aplat du volume."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ombres-colorees-complementaires/etape-05.webp",
+        "alt": "Ombre mélangée posée."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ombres-colorees-complementaires/etape-06.webp",
+        "alt": "Contraste avec une petite zone de couleur pure."
+      }
+    ]
+  },
+  {
+    "id": "acm-peinture-portrait-quatre-valeurs",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Portrait en quatre valeurs d’une seule couleur",
+    "description": "Peins un portrait fictif en utilisant quatre tons de la même couleur brune.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Gouache brune et blanche",
+      "Crayon",
+      "Pinceau",
+      "Palette"
+    ],
+    "steps": [
+      "Esquisse le visage et les épaules. Repère la ligne des yeux, la place du nez et la hauteur de la bouche.",
+      "Observe la zone qui reçoit la lumière. Marque légèrement le bord des parties qui seront plus sombres.",
+      "Prépare quatre bruns avec la même gouache et du blanc. Pose le ton clair, puis le ton moyen sur les grandes zones.",
+      "Place le brun le plus foncé près du nez, de l’œil et de la bouche. Garde les détails petits.",
+      "Relie les parties sombres aux parties claires avec le brun intermédiaire. Travaille surtout le cou et la joue.",
+      "Éloigne-toi d’un pas et repère la zone la plus éclairée. Ajoute un peu de ton clair si elle se confond avec le reste."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-portrait-quatre-valeurs/etape-01.webp",
+        "alt": "Proportions d’un visage fictif."
+      },
+      {
+        "src": "/lib/images/acm/peinture-portrait-quatre-valeurs/etape-02.webp",
+        "alt": "Faces éclairées séparées."
+      },
+      {
+        "src": "/lib/images/acm/peinture-portrait-quatre-valeurs/etape-03.webp",
+        "alt": "Premier ton moyen."
+      },
+      {
+        "src": "/lib/images/acm/peinture-portrait-quatre-valeurs/etape-04.webp",
+        "alt": "Formes sombres du nez et de l’œil."
+      },
+      {
+        "src": "/lib/images/acm/peinture-portrait-quatre-valeurs/etape-05.webp",
+        "alt": "Demi-teintes réunies."
+      },
+      {
+        "src": "/lib/images/acm/peinture-portrait-quatre-valeurs/etape-06.webp",
+        "alt": "Lumière du visage contrôlée de loin."
+      }
+    ]
+  },
+  {
+    "id": "acm-peinture-paysage-temperature-couleur",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Même paysage sous deux températures de couleur",
+    "description": "Peins deux fois les mêmes collines pour comparer une ambiance froide et une ambiance chaude.",
+    "minutes": 45,
+    "materials": [
+      "Deux chutes de carton",
+      "Gouache bleue, ocre et blanche",
+      "Crayon",
+      "Pinceau"
+    ],
+    "steps": [
+      "Sur deux morceaux de carton, trace le même horizon et les mêmes lignes de collines.",
+      "Mélange le bleu avec des quantités différentes de blanc. Essaie trois tons froids sur une chute.",
+      "Peins la première version avec ces tons. Assombris le premier plan et garde l’horizon plus clair.",
+      "Mélange de l’ocre et du blanc pour obtenir plusieurs tons chauds. Essaie-les avant de les poser sur le deuxième carton.",
+      "Peins le deuxième paysage. Reprends les mêmes formes et le même passage du clair au foncé.",
+      "Place les deux peintures côte à côte. Observe l’ambiance créée par les couleurs alors que les formes restent les mêmes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-paysage-temperature-couleur/etape-01.webp",
+        "alt": "Deux horizons identiques."
+      },
+      {
+        "src": "/lib/images/acm/peinture-paysage-temperature-couleur/etape-02.webp",
+        "alt": "Palette froide testée."
+      },
+      {
+        "src": "/lib/images/acm/peinture-paysage-temperature-couleur/etape-03.webp",
+        "alt": "Première version peinte."
+      },
+      {
+        "src": "/lib/images/acm/peinture-paysage-temperature-couleur/etape-04.webp",
+        "alt": "Palette chaude testée."
+      },
+      {
+        "src": "/lib/images/acm/peinture-paysage-temperature-couleur/etape-05.webp",
+        "alt": "Deuxième version peinte."
+      },
+      {
+        "src": "/lib/images/acm/peinture-paysage-temperature-couleur/etape-06.webp",
+        "alt": "Les deux paysages sont posés côte à côte, le bleu à gauche et l’ocre à droite."
+      }
+    ]
+  },
+  {
+    "id": "acm-peinture-poisson-ecailles-glacis",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Poisson à écailles peintes par glacis",
+    "description": "Superpose deux couleurs diluées en gardant les écailles et quelques reflets visibles.",
+    "minutes": 40,
+    "materials": [
+      "Papier épais",
+      "Deux teintes d’aquarelle",
+      "Pinceau",
+      "Crayon",
+      "Eau"
+    ],
+    "steps": [
+      "Dessine un poisson de profil. Peins le fond autour du poisson en gardant son intérieur clair.",
+      "Pose un premier lavis sur le corps. C’est une couleur bien diluée dans l’eau.",
+      "Attends que le papier sèche. Peins les écailles en petits arcs. Décale les arcs d’une rangée à la suivante.",
+      "Laisse sécher les écailles. Passe une seconde couleur très diluée sur le dos. Les arcs restent visibles sous ce glacis.",
+      "Fonce un peu le dessous du ventre. Ajoute l’œil et un trait léger près de la tête.",
+      "Repère les petites zones claires du dos. Arrête le glacis autour de ces zones pour garder les reflets."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-poisson-ecailles-glacis/etape-01.webp",
+        "alt": "Silhouette réservée."
+      },
+      {
+        "src": "/lib/images/acm/peinture-poisson-ecailles-glacis/etape-02.webp",
+        "alt": "Lavis du corps."
+      },
+      {
+        "src": "/lib/images/acm/peinture-poisson-ecailles-glacis/etape-03.webp",
+        "alt": "Premier rang d’écailles sur papier sec."
+      },
+      {
+        "src": "/lib/images/acm/peinture-poisson-ecailles-glacis/etape-04.webp",
+        "alt": "Deuxième couleur en glacis."
+      },
+      {
+        "src": "/lib/images/acm/peinture-poisson-ecailles-glacis/etape-05.webp",
+        "alt": "Zones sombres sous le ventre."
+      },
+      {
+        "src": "/lib/images/acm/peinture-poisson-ecailles-glacis/etape-06.webp",
+        "alt": "Rehauts laissés clairs."
+      }
+    ],
+    "drying": "Laisse sécher le lavis et les écailles avant le glacis."
+  },
+  {
+    "id": "acm-peinture-ecorce-pinceau-sec",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Écorce au pinceau sec et à l’aplat",
+    "description": "Compare la surface d’un aplat et les traits cassés d’un pinceau presque sec.",
+    "minutes": 35,
+    "materials": [
+      "Carton fin",
+      "Deux bruns ou un brun et blanc",
+      "Pinceau",
+      "Chiffon ou chute de papier"
+    ],
+    "steps": [
+      "Peins une bande verticale de brun sur le carton avec une couche régulière. Laisse sécher.",
+      "Trace quelques grandes fissures avec un brun plus foncé. Varie leur longueur et leur direction.",
+      "Charge peu ton pinceau. Essuie-le et fais un essai à côté du tronc. Le trait doit se casser par endroits.",
+      "Ajoute les marques du pinceau presque sec à côté des fissures, en remontant sur le tronc.",
+      "Ajoute une touche de brun clair sur le côté éclairé. Garde certains endroits lisses.",
+      "Compare les zones rugueuses et les aplats. Laisse une bande plus lisse pour les reconnaître d’un coup d’œil."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-ecorce-pinceau-sec/etape-01.webp",
+        "alt": "Bande de tronc peinte."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ecorce-pinceau-sec/etape-02.webp",
+        "alt": "Grandes ombres de fissures."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ecorce-pinceau-sec/etape-03.webp",
+        "alt": "Charge du pinceau testée."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ecorce-pinceau-sec/etape-04.webp",
+        "alt": "Texture ajoutée en montant."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ecorce-pinceau-sec/etape-05.webp",
+        "alt": "Éclairage d’un côté rehaussé."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ecorce-pinceau-sec/etape-06.webp",
+        "alt": "Alternance entre zones lisses et rugueuses."
+      }
+    ],
+    "drying": "Laisse sécher l’aplat avant d’ajouter sa texture."
+  },
+  {
+    "id": "acm-peinture-rochers-pigments-diffuses",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Rochers à pigments diffusés sur papier humide",
+    "description": "Dépose deux aquarelles sur un rocher humide et reprends des angles quand le papier est sec.",
+    "minutes": 40,
+    "materials": [
+      "Papier épais",
+      "Deux aquarelles",
+      "Pinceau",
+      "Crayon",
+      "Eau"
+    ],
+    "steps": [
+      "Esquisse trois rochers avec des contours anguleux. Laisse un peu de papier libre devant eux.",
+      "Mouille seulement la surface du premier rocher. Garde le reste du papier sec.",
+      "Dépose les deux pigments à deux endroits du premier rocher. Regarde les couleurs avancer et se rencontrer.",
+      "Laisse sécher le premier rocher et observe les contours diffus. Peins les deux autres rochers avec les mêmes couleurs et laisse-les sécher.",
+      "Reprends certaines faces avec un trait net. Garde des parties fondues à côté des angles.",
+      "Peins quelques traces devant les rochers pour marquer le sol. Laisse le fond clair pour que les formes se détachent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-rochers-pigments-diffuses/etape-01.webp",
+        "alt": "Contours de trois roches."
+      },
+      {
+        "src": "/lib/images/acm/peinture-rochers-pigments-diffuses/etape-02.webp",
+        "alt": "Premier rocher humidifié seul."
+      },
+      {
+        "src": "/lib/images/acm/peinture-rochers-pigments-diffuses/etape-03.webp",
+        "alt": "Deux pigments déposés séparément."
+      },
+      {
+        "src": "/lib/images/acm/peinture-rochers-pigments-diffuses/etape-04.webp",
+        "alt": "Formes sèches examinées."
+      },
+      {
+        "src": "/lib/images/acm/peinture-rochers-pigments-diffuses/etape-05.webp",
+        "alt": "Zones anguleuses reprises au trait."
+      },
+      {
+        "src": "/lib/images/acm/peinture-rochers-pigments-diffuses/etape-06.webp",
+        "alt": "Premier plan texturé, fond sobre."
+      }
+    ],
+    "drying": "Laisse sécher l’aquarelle avant de reprendre les angles."
+  },
+  {
+    "id": "acm-peinture-ecume-vague-blanc-papier",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Écume de vague en blanc du papier",
+    "description": "Fais apparaître l’écume en laissant le blanc du papier près de la crête.",
+    "minutes": 45,
+    "materials": [
+      "Papier épais",
+      "Bleu ou vert",
+      "Pinceau",
+      "Crayon",
+      "Eau"
+    ],
+    "steps": [
+      "Trace la grande courbe de la vague au crayon. Indique où la vague commence à retomber.",
+      "Repère de petites parties irrégulières le long de la crête. Ces parties resteront blanches pour montrer l’écume.",
+      "Pose un premier bleu dilué dans le creux de la vague. Arrête la peinture au bord des parties réservées.",
+      "Fonce le creux et adoucis la couleur en remontant vers la crête. Laisse entre les deux plusieurs valeurs de bleu.",
+      "Ajoute une ombre sous l’écume. Suis son contour sans traverser les zones blanches.",
+      "Ajoute quelques points bleus autour de la crête pour suggérer les éclaboussures. Vérifie que la mousse blanche reste visible."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-ecume-vague-blanc-papier/etape-01.webp",
+        "alt": "Courbe de la vague."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ecume-vague-blanc-papier/etape-02.webp",
+        "alt": "Mousse réservée."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ecume-vague-blanc-papier/etape-03.webp",
+        "alt": "Lavis du creux."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ecume-vague-blanc-papier/etape-04.webp",
+        "alt": "Glissement de valeurs vers la crête."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ecume-vague-blanc-papier/etape-05.webp",
+        "alt": "Ombres sous l’écume."
+      },
+      {
+        "src": "/lib/images/acm/peinture-ecume-vague-blanc-papier/etape-06.webp",
+        "alt": "Éclats blancs identifiables sans peinture blanche."
+      }
+    ]
+  },
+  {
+    "id": "acm-peinture-etude-botanique-lavis",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Étude botanique d’une feuille en lavis successifs",
+    "description": "Observe une feuille réelle et construis son volume avec des couches diluées et des nervures fines.",
+    "minutes": 45,
+    "materials": [
+      "Papier épais",
+      "Vert et ocre",
+      "Crayon",
+      "Pinceau",
+      "Une feuille réelle",
+      "Eau"
+    ],
+    "steps": [
+      "Observe la forme de la feuille. Trace son bord et la grande nervure qui la traverse.",
+      "Applique un vert très dilué sur toute la forme. Laisse sécher le premier lavis.",
+      "Pose un vert un peu plus foncé d’un côté de la nervure. Garde de la lumière sur l’autre côté.",
+      "Trace les nervures secondaires à partir de la grande nervure. Suis leur direction sur la feuille réelle.",
+      "Renforce quelques creux ou croisements avec un ton plus foncé. Laisse une partie du premier lavis visible.",
+      "Pose la feuille réelle à côté du dessin. Compare les bords, la direction des nervures et les zones claires."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-etude-botanique-lavis/etape-01.webp",
+        "alt": "Silhouette et nervure principale."
+      },
+      {
+        "src": "/lib/images/acm/peinture-etude-botanique-lavis/etape-02.webp",
+        "alt": "Premier lavis clair."
+      },
+      {
+        "src": "/lib/images/acm/peinture-etude-botanique-lavis/etape-03.webp",
+        "alt": "Côtés plus foncés après séchage."
+      },
+      {
+        "src": "/lib/images/acm/peinture-etude-botanique-lavis/etape-04.webp",
+        "alt": "Nervures secondaires."
+      },
+      {
+        "src": "/lib/images/acm/peinture-etude-botanique-lavis/etape-05.webp",
+        "alt": "Accents dans les superpositions."
+      },
+      {
+        "src": "/lib/images/acm/peinture-etude-botanique-lavis/etape-06.webp",
+        "alt": "Feuille finale comparée à une feuille réelle."
+      }
+    ],
+    "drying": "Laisse sécher chaque lavis avant le suivant."
+  },
+  {
+    "id": "acm-peinture-reflets-cuillere-peinte",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Reflets colorés dans une cuillère peinte",
+    "description": "Utilise deux couleurs et du blanc pour peindre le métal brillant d’une cuillère.",
+    "minutes": 40,
+    "materials": [
+      "Carton clair",
+      "Gouache bleue, ocre et blanche",
+      "Pinceau",
+      "Cuillère",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace l’ovale de la cuillère puis son manche. Garde le manche dans le même axe que l’ovale.",
+      "Marque au crayon les lignes où tu vois les reflets les plus clairs, sur le bord et sur le manche.",
+      "Peins le fond avec une couleur moyenne. Pose aussi une couche claire dans la forme de la cuillère.",
+      "Peins des bandes bleues et ocres dans la cuillère pour représenter les reflets autour d’elle. Fais suivre les bandes de la courbe du métal.",
+      "Ajoute un tout petit trait très sombre avec davantage de bleu et un peu d’ocre, puis pose du blanc sur les points les plus clairs.",
+      "Compare le résultat à la cuillère sous la même lumière. Ajuste seulement un bord ou un reflet qui manque."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-reflets-cuillere-peinte/etape-01.webp",
+        "alt": "Forme elliptique."
+      },
+      {
+        "src": "/lib/images/acm/peinture-reflets-cuillere-peinte/etape-02.webp",
+        "alt": "Zones lumineuses repérées."
+      },
+      {
+        "src": "/lib/images/acm/peinture-reflets-cuillere-peinte/etape-03.webp",
+        "alt": "Fond uni."
+      },
+      {
+        "src": "/lib/images/acm/peinture-reflets-cuillere-peinte/etape-04.webp",
+        "alt": "Reflets d’objets environnants traduits en bandes."
+      },
+      {
+        "src": "/lib/images/acm/peinture-reflets-cuillere-peinte/etape-05.webp",
+        "alt": "Noir local et blanc vif."
+      },
+      {
+        "src": "/lib/images/acm/peinture-reflets-cuillere-peinte/etape-06.webp",
+        "alt": "Résultat sous le même éclairage."
+      }
+    ]
+  },
+  {
+    "id": "acm-peinture-pochoir-deux-passages",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Pochoir à deux passages et décalage contrôlé",
+    "description": "Décale le même pochoir deux fois pour produire des formes qui se croisent.",
+    "minutes": 35,
+    "materials": [
+      "Carton fin",
+      "Papier de récup",
+      "Peinture à l’eau",
+      "Éponge",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Prépare un pochoir dans du carton fin. Pose-le sur le papier et vérifie que les ouvertures laissent voir le support.",
+      "Marque deux petits repères à côté du carton. Choisis le même décalage à chaque coin.",
+      "Tamponne la première couleur dans les ouvertures avec une éponge légèrement chargée. Soulève le pochoir.",
+      "Décale le carton vers le haut et vers la droite en suivant les repères. Laisse la première couleur sécher.",
+      "Tamponne la deuxième couleur. Soulève le carton en gardant les deux empreintes bien visibles.",
+      "Observe les zones où les deux couleurs se croisent. Repère aussi une partie peinte avec une seule couleur."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-pochoir-deux-passages/etape-01.webp",
+        "alt": "Pochoir ouvert."
+      },
+      {
+        "src": "/lib/images/acm/peinture-pochoir-deux-passages/etape-02.webp",
+        "alt": "Repères d’alignement posés."
+      },
+      {
+        "src": "/lib/images/acm/peinture-pochoir-deux-passages/etape-03.webp",
+        "alt": "Première empreinte."
+      },
+      {
+        "src": "/lib/images/acm/peinture-pochoir-deux-passages/etape-04.webp",
+        "alt": "Gabarit déplacé selon le repère."
+      },
+      {
+        "src": "/lib/images/acm/peinture-pochoir-deux-passages/etape-05.webp",
+        "alt": "Deuxième empreinte."
+      },
+      {
+        "src": "/lib/images/acm/peinture-pochoir-deux-passages/etape-06.webp",
+        "alt": "Résultat et zones où les couleurs se croisent."
+      }
+    ],
+    "drying": "Laisse sécher la première empreinte avant la seconde."
+  },
+  {
+    "id": "acm-peinture-monotype-deux-passages",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Monotype en deux passages alignés",
+    "description": "Superpose deux impressions en replaçant le papier au même repère de coin.",
+    "minutes": 40,
+    "materials": [
+      "Pochette plastique lavable",
+      "Papier usagé épais",
+      "Peinture à l’eau",
+      "Pinceau",
+      "Crayon"
+    ],
+    "steps": [
+      "Peins un premier motif sur la pochette lisse. Garde les contours du support bien visibles.",
+      "Pose le papier sur la pochette. Presse doucement, puis soulève-le pour voir la première impression.",
+      "Marque un repère au niveau d’un coin de la feuille et de la pochette. Il servira à retrouver la position.",
+      "Peins un deuxième motif sur la pochette. Place une partie du motif là où les deux couleurs pourront se croiser.",
+      "Repose la feuille, côté imprimé contre la pochette. Aligne le coin avec son repère, puis presse.",
+      "Soulève le papier. Observe la zone où les deux tirages se recouvrent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-monotype-deux-passages/etape-01.webp",
+        "alt": "Formes peintes sur la pochette."
+      },
+      {
+        "src": "/lib/images/acm/peinture-monotype-deux-passages/etape-02.webp",
+        "alt": "Premier tirage."
+      },
+      {
+        "src": "/lib/images/acm/peinture-monotype-deux-passages/etape-03.webp",
+        "alt": "Repère du coin."
+      },
+      {
+        "src": "/lib/images/acm/peinture-monotype-deux-passages/etape-04.webp",
+        "alt": "Second motif peint."
+      },
+      {
+        "src": "/lib/images/acm/peinture-monotype-deux-passages/etape-05.webp",
+        "alt": "La feuille est reposée face imprimée contre la pochette, avec son coin aligné sur le repère."
+      },
+      {
+        "src": "/lib/images/acm/peinture-monotype-deux-passages/etape-06.webp",
+        "alt": "Tirage final avec superposition volontaire."
+      }
+    ]
+  },
+  {
+    "id": "acm-peinture-vase-motifs-volume",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Vase aux motifs peints qui tournent avec le volume",
+    "description": "Fais suivre aux bandes peintes la courbe du vase pour donner une impression de volume.",
+    "minutes": 40,
+    "materials": [
+      "Carton",
+      "Gouache deux couleurs",
+      "Pinceau fin",
+      "Chute de papier",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine le vase et son axe du milieu. Observe où sa forme s’élargit.",
+      "Sur une chute, dessine deux bandes qui se croisent régulièrement. Ce motif servira de repère.",
+      "Sur le dessin du vase, trace des lignes légèrement courbes qui suivent son volume.",
+      "Peins deux bandes sur la partie centrale du vase. Fais-les suivre les courbes tracées.",
+      "Prolonge les bandes vers les côtés. Resserre les croisements près des bords du vase.",
+      "Assombris un côté du vase et garde une bande claire sur l’autre. Vérifie que le motif semble tourner autour du volume."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-vase-motifs-volume/etape-01.webp",
+        "alt": "Vase et axe central."
+      },
+      {
+        "src": "/lib/images/acm/peinture-vase-motifs-volume/etape-02.webp",
+        "alt": "Entrelacs dessinés à plat sur un brouillon."
+      },
+      {
+        "src": "/lib/images/acm/peinture-vase-motifs-volume/etape-03.webp",
+        "alt": "Bandes courbes sur le vase."
+      },
+      {
+        "src": "/lib/images/acm/peinture-vase-motifs-volume/etape-04.webp",
+        "alt": "Motif peint au centre."
+      },
+      {
+        "src": "/lib/images/acm/peinture-vase-motifs-volume/etape-05.webp",
+        "alt": "Motif resserré près des bords."
+      },
+      {
+        "src": "/lib/images/acm/peinture-vase-motifs-volume/etape-06.webp",
+        "alt": "Résultat en volume."
+      }
+    ]
+  },
+  {
+    "id": "acm-peinture-rythme-aplats-quatre-valeurs",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Rythme d’aplats à quatre valeurs",
+    "description": "Organise quatre valeurs d’une même couleur et réserve une ligne pour aérer le motif.",
+    "minutes": 35,
+    "materials": [
+      "Carton de boîte",
+      "Gouache une couleur et blanc",
+      "Règle",
+      "Crayon",
+      "Pinceau"
+    ],
+    "steps": [
+      "Trace une grille régulière. Choisis une rangée à laisser claire au milieu.",
+      "Prépare quatre tons de la même couleur en variant la quantité de blanc. Essaie-les du plus clair au plus foncé.",
+      "Peins la moitié de la grille en alternant les tons. Laisse la rangée du milieu libre.",
+      "Modifie l’alternance dans deux endroits de la grille. Garde des groupes de valeurs proches dans les autres cases.",
+      "Termine les cases qui touchent la rangée claire. Efface les repères de cette rangée après séchage si nécessaire.",
+      "Éloigne les essais de couleur et regarde la grille de loin. Observe les grands groupes clairs et foncés."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-rythme-aplats-quatre-valeurs/etape-01.webp",
+        "alt": "Grille de modules."
+      },
+      {
+        "src": "/lib/images/acm/peinture-rythme-aplats-quatre-valeurs/etape-02.webp",
+        "alt": "Quatre valeurs mélangées."
+      },
+      {
+        "src": "/lib/images/acm/peinture-rythme-aplats-quatre-valeurs/etape-03.webp",
+        "alt": "Demi-grille peinte."
+      },
+      {
+        "src": "/lib/images/acm/peinture-rythme-aplats-quatre-valeurs/etape-04.webp",
+        "alt": "Alternance modifiée dans deux zones."
+      },
+      {
+        "src": "/lib/images/acm/peinture-rythme-aplats-quatre-valeurs/etape-05.webp",
+        "alt": "Une rangée claire sépare deux groupes de cases peintes."
+      },
+      {
+        "src": "/lib/images/acm/peinture-rythme-aplats-quatre-valeurs/etape-06.webp",
+        "alt": "Lecture des grands groupes de valeurs."
+      }
+    ]
+  },
+  {
+    "id": "acm-peinture-jardin-nocturne-lueurs",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Jardin nocturne aux lueurs localisées",
+    "description": "Utilise de petites zones claires pour faire ressortir les lumières d’un jardin sombre.",
+    "minutes": 40,
+    "materials": [
+      "Carton sombre",
+      "Gouache blanche et bleue",
+      "Pinceau",
+      "Crayon clair",
+      "Eau"
+    ],
+    "steps": [
+      "Sur le carton sombre, marque au crayon les trois endroits où tu veux placer des lumières.",
+      "Peins les silhouettes des plantes dans une seule couleur foncée. Laisse les endroits lumineux repérables.",
+      "Mélange un peu de blanc avec la couleur, puis dilue. Pose un halo léger autour de chaque lumière.",
+      "Peins seulement certaines feuilles près des halos avec un ton un peu plus clair. Laisse les plantes lointaines sombres.",
+      "Ajoute un petit point très clair au centre de chaque halo. Garde ces points plus petits que les halos.",
+      "Recule d’un pas pour comparer les lumières et le fond. Ajoute de courts reflets près des points lumineux si nécessaire."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-jardin-nocturne-lueurs/etape-01.webp",
+        "alt": "Emplacements des lueurs au crayon."
+      },
+      {
+        "src": "/lib/images/acm/peinture-jardin-nocturne-lueurs/etape-02.webp",
+        "alt": "Silhouettes sombres."
+      },
+      {
+        "src": "/lib/images/acm/peinture-jardin-nocturne-lueurs/etape-03.webp",
+        "alt": "Halos dilués."
+      },
+      {
+        "src": "/lib/images/acm/peinture-jardin-nocturne-lueurs/etape-04.webp",
+        "alt": "Éléments éclairés près d’une lueur."
+      },
+      {
+        "src": "/lib/images/acm/peinture-jardin-nocturne-lueurs/etape-05.webp",
+        "alt": "Points lumineux ajoutés."
+      },
+      {
+        "src": "/lib/images/acm/peinture-jardin-nocturne-lueurs/etape-06.webp",
+        "alt": "Comparaison avec les zones laissées sombres."
+      }
+    ]
   }
 ]

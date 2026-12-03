@@ -18,7 +18,7 @@ Le cahier des charges fixe 20 fiches simples et 20 avancées pour chacun des 23 
 | 10 | [Sculpture en papier mâché](sculpture-en-papier-mache.md) | 20 | 20 | 40 | 0 | 222 | Lot vérifié et intégré | 222 maquettes, filtre, séchage indiqué, mode Libre, A4 et double A5 vérifiés | [`fb1a46e7a`](https://github.com/oasi-phuoc/doc-prof/commit/fb1a46e7a) |
 | 11 | [Livres d’artiste](livres-d-artiste.md) | 20 | 20 | 40 | 0 | 222 | Lot intégré | 222 visuels d’étape distincts. Impression A4 et double A5 et édition en mode Libre vérifiées | [Suivi](livres-d-artiste.md) |
 | 12 | [Origami](origami.md) | 20 | 20 | 40 | 0 | 372 | Lot intégré | 276 nouveaux états de pliage sur maquettes, génération A4 et double A5 vérifiée | [Suivi](origami.md) |
-| 13 | [Peinture](peinture.md) | 20 | 20 | 21 | 19 | 257 | Lot en cours | Première progression à l’aquarelle, six états contrôlés | [Suivi](peinture.md) |
+| 13 | [Peinture](peinture.md) | 20 | 20 | 40 | 0 | 257 | Lot intégré | 120 nouveaux visuels distincts. Mise en page A4 et double A5 et édition en mode Libre vérifiées | [Suivi](peinture.md) |
 | 14 | [Collage](collage.md) | 20 | 20 | 10 | 30 | 227 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
 | 15 | [Dessin au crayon](dessin.md) | 20 | 20 | 10 | 30 | 220 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
 | 16 | [Quilling](quilling.md) | 20 | 20 | 20 | 20 | 281 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
@@ -29,4 +29,4 @@ Le cahier des charges fixe 20 fiches simples et 20 avancées pour chacun des 23 
 | 21 | [Perspective et espace](perspective-espace.md) | 20 | 20 | 20 | 20 | 280 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
 | 22 | [Ombrage, volume et lumière](ombrage-volume-lumiere.md) | 20 | 20 | 20 | 20 | 280 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
 | 23 | [Paysage en papier déchiré](paysage-papier-dechire.md) | 20 | 20 | 20 | 20 | 320 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
-| | **Total** | **460** | **460** | **681** | **239** | **5837** | | | |
+| | **Total** | **460** | **460** | **700** | **220** | **5837** | | | |
