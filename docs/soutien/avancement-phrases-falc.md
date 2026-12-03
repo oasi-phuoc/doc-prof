@@ -89,11 +89,12 @@ Dans la banque W, « cow-boy », « walkie-talkie » et « western » regroupent
 
 ## Relecture à poursuivre
 
-- [ ] **Consonnes** — `x-ks`, `z`.
+- [ ] **X prononcé /ks/** — 660 phrases relues sur 1 050.
+- [ ] **Z** — 1 020 phrases à relire.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **2 070 phrases dans 2 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **1 410 phrases dans 2 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
