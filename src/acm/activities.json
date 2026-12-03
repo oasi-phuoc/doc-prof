@@ -34498,5 +34498,337 @@
         "alt": "Ballon gonflé et posé de biais avec plis d’arêtes et petite ouverture visibles."
       }
     ]
+  },
+  {
+    "id": "acm-origami-lys-en-papier-a-quatre-petales",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Lys en papier à quatre pétales",
+    "description": "Ouvre les quatre couches de la base, puis courbe les pointes pour former les pétales.",
+    "minutes": 45,
+    "materials": [
+      "1 carré fin",
+      "Crayon pour courber les pointes"
+    ],
+    "steps": [
+      "Marque les deux diagonales et les plis du milieu. Rapproche les côtés pour aplatir une petite base carrée. Garde les quatre pointes libres devant toi.",
+      "Ouvre la poche de la première couche. Place son pli au milieu puis aplatis doucement.",
+      "Prépare les autres couches de la même manière. Retourne le modèle si nécessaire.",
+      "Soulève une pointe libre. Rentre les petits bords le long des plis préparés pour former un pli pétale.",
+      "Affine les pointes en ramenant les bords vers le milieu. Laisse les couches libres les unes des autres.",
+      "Courbe le premier pétale autour d’un crayon. Ne marque pas un nouveau pli fort.",
+      "Ouvre les trois autres pétales de la même manière. Essaie de les écarter à intervalles réguliers.",
+      "Pose le lys de biais. Vérifie que les quatre pointes sont visibles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-lys-en-papier-a-quatre-petales/etape-01.webp",
+        "alt": "Base carrée."
+      },
+      {
+        "src": "/lib/images/acm/origami-lys-en-papier-a-quatre-petales/etape-02.webp",
+        "alt": "Première couche écrasée."
+      },
+      {
+        "src": "/lib/images/acm/origami-lys-en-papier-a-quatre-petales/etape-03.webp",
+        "alt": "Couches symétriques préparées."
+      },
+      {
+        "src": "/lib/images/acm/origami-lys-en-papier-a-quatre-petales/etape-04.webp",
+        "alt": "Pli pétale."
+      },
+      {
+        "src": "/lib/images/acm/origami-lys-en-papier-a-quatre-petales/etape-05.webp",
+        "alt": "Pointes affinées."
+      },
+      {
+        "src": "/lib/images/acm/origami-lys-en-papier-a-quatre-petales/etape-06.webp",
+        "alt": "Premier pétale recourbé autour d’un crayon."
+      },
+      {
+        "src": "/lib/images/acm/origami-lys-en-papier-a-quatre-petales/etape-07.webp",
+        "alt": "Les quatre pétales ouverts."
+      },
+      {
+        "src": "/lib/images/acm/origami-lys-en-papier-a-quatre-petales/etape-08.webp",
+        "alt": "Fleur de biais."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-boite-triangulaire-a-trois-modules",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Boîte triangulaire à trois modules",
+    "description": "Prépare trois modules identiques et ferme chaque angle en glissant une languette dans une poche.",
+    "minutes": 45,
+    "materials": [
+      "3 carrés"
+    ],
+    "steps": [
+      "Pose un carré et marque sa diagonale. Garde-la comme repère.",
+      "Plie le carré en triangle le long du repère. Marque bien le bord du bas.",
+      "Soulève la couche du dessus pour repérer la poche et la pointe qui pourra entrer dans le module voisin.",
+      "Prépare deux autres modules. Oriente leurs poches et leurs languettes dans le même sens autour du futur fond.",
+      "Glisse la languette du premier module sous la couche du deuxième. Redresse les deux côtés.",
+      "Engage le troisième module de la même manière. Garde le dernier angle ouvert.",
+      "Rentre la dernière languette dans la première poche. Ajuste les trois côtés.",
+      "Pose la boîte debout. Vérifie que le fond ne se soulève pas et que les angles restent fermés."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-boite-triangulaire-a-trois-modules/etape-01.webp",
+        "alt": "Repère de pli."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-triangulaire-a-trois-modules/etape-02.webp",
+        "alt": "Triangle d’un module formé."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-triangulaire-a-trois-modules/etape-03.webp",
+        "alt": "Poche du module ouverte."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-triangulaire-a-trois-modules/etape-04.webp",
+        "alt": "Trois modules orientés."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-triangulaire-a-trois-modules/etape-05.webp",
+        "alt": "Première languette insérée."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-triangulaire-a-trois-modules/etape-06.webp",
+        "alt": "Deuxième angle relié."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-triangulaire-a-trois-modules/etape-07.webp",
+        "alt": "Fermeture du dernier angle."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-triangulaire-a-trois-modules/etape-08.webp",
+        "alt": "Boîte debout."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-cur-aile-en-papier",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Cœur ailé en papier",
+    "description": "Forme le cœur au milieu, puis déplie un petit accordéon de chaque côté.",
+    "minutes": 40,
+    "materials": [
+      "1 rectangle bicolore"
+    ],
+    "steps": [
+      "Repère le milieu du rectangle dans la longueur.",
+      "Prépare deux plis en diagonale pour réunir les pointes du bas vers le milieu.",
+      "Rabats le haut pour définir le sommet du cœur. Garde les côtés disponibles pour les ailes.",
+      "Retourne le modèle. Garde la pointe du cœur vers le bas.",
+      "Marque plusieurs petits plis dans le rabat gauche. Alterne le sens des plis pour déplier une aile.",
+      "Fais les mêmes plis sur le rabat de droite. Compare la largeur des deux ailes.",
+      "Rabats les petits coins du haut pour arrondir les épaules du cœur. Vérifie que les ailes restent libres.",
+      "Ouvre les deux ailes et pose le cœur de face. Écarte légèrement les plis de chaque aile."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-cur-aile-en-papier/etape-01.webp",
+        "alt": "Milieu marqué."
+      },
+      {
+        "src": "/lib/images/acm/origami-cur-aile-en-papier/etape-02.webp",
+        "alt": "Deux pointes du cœur préparées."
+      },
+      {
+        "src": "/lib/images/acm/origami-cur-aile-en-papier/etape-03.webp",
+        "alt": "Sommet refermé."
+      },
+      {
+        "src": "/lib/images/acm/origami-cur-aile-en-papier/etape-04.webp",
+        "alt": "Papier retourné."
+      },
+      {
+        "src": "/lib/images/acm/origami-cur-aile-en-papier/etape-05.webp",
+        "alt": "Ailes en accordéon à moitié ouvertes."
+      },
+      {
+        "src": "/lib/images/acm/origami-cur-aile-en-papier/etape-06.webp",
+        "alt": "Seconde aile de même largeur."
+      },
+      {
+        "src": "/lib/images/acm/origami-cur-aile-en-papier/etape-07.webp",
+        "alt": "Pointes du cœur ajustées."
+      },
+      {
+        "src": "/lib/images/acm/origami-cur-aile-en-papier/etape-08.webp",
+        "alt": "Cœur ouvert de face."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-robe-en-papier-a-jupe-plissee",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Robe en papier à jupe plissée",
+    "description": "Plie une jupe en accordéon, resserre la taille et forme les deux petits bords du col.",
+    "minutes": 35,
+    "materials": [
+      "1 rectangle de journal illustré"
+    ],
+    "steps": [
+      "Marque l’axe vertical du carré et le repère horizontal de la taille.",
+      "Marque plusieurs plis verticaux. Alterne leur sens comme pour un accordéon.",
+      "Ouvre les plis au bas de la feuille pour déployer la jupe.",
+      "Resserre les plis à la taille et garde le bas de la jupe écarté.",
+      "Rabats le bord du haut pour former le haut de la robe.",
+      "Retourne un premier petit coin au niveau du col.",
+      "Replie le deuxième coin pour rendre le col symétrique.",
+      "Pose la robe et compare les plis du bas. Laisse-les légèrement ouverts."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-robe-en-papier-a-jupe-plissee/etape-01.webp",
+        "alt": "Axes préparés."
+      },
+      {
+        "src": "/lib/images/acm/origami-robe-en-papier-a-jupe-plissee/etape-02.webp",
+        "alt": "Plis verticaux de jupe."
+      },
+      {
+        "src": "/lib/images/acm/origami-robe-en-papier-a-jupe-plissee/etape-03.webp",
+        "alt": "Jupe déployée."
+      },
+      {
+        "src": "/lib/images/acm/origami-robe-en-papier-a-jupe-plissee/etape-04.webp",
+        "alt": "Taille resserrée."
+      },
+      {
+        "src": "/lib/images/acm/origami-robe-en-papier-a-jupe-plissee/etape-05.webp",
+        "alt": "Haut rabattu."
+      },
+      {
+        "src": "/lib/images/acm/origami-robe-en-papier-a-jupe-plissee/etape-06.webp",
+        "alt": "Premier col retourné."
+      },
+      {
+        "src": "/lib/images/acm/origami-robe-en-papier-a-jupe-plissee/etape-07.webp",
+        "alt": "Second col ajusté."
+      },
+      {
+        "src": "/lib/images/acm/origami-robe-en-papier-a-jupe-plissee/etape-08.webp",
+        "alt": "Robe à plat avec plis de la jupe visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-grenouille-sauteuse-a-ressort-de-papier",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Grenouille sauteuse à ressort de papier",
+    "description": "Forme les pattes et replie l’arrière en Z pour créer un ressort.",
+    "minutes": 35,
+    "materials": [
+      "1 rectangle"
+    ],
+    "steps": [
+      "Marque les deux diagonales dans la partie haute du rectangle. Rouvre la feuille.",
+      "Fais rentrer les côtés dans les plis. Aplatis le triangle du haut, sans plier le bas.",
+      "Écarte les deux pointes du volet du dessus pour former les pattes de devant.",
+      "Ramène les bords du corps vers le milieu en gardant les pattes devant.",
+      "Rabats la bande du bas puis replie-la dans l’autre sens. Les deux plis forment un Z.",
+      "Place la grenouille de profil. Le ressort doit garder un petit espace sous le corps.",
+      "Appuie d’un doigt sur l’arrière pour rapprocher les deux faces du Z. Relâche doucement.",
+      "Repose la grenouille à plat. Observe si le ressort reprend l’espace qu’il avait avant la pression."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-grenouille-sauteuse-a-ressort-de-papier/etape-01.webp",
+        "alt": "Repères diagonaux du haut."
+      },
+      {
+        "src": "/lib/images/acm/origami-grenouille-sauteuse-a-ressort-de-papier/etape-02.webp",
+        "alt": "Triangle refermé."
+      },
+      {
+        "src": "/lib/images/acm/origami-grenouille-sauteuse-a-ressort-de-papier/etape-03.webp",
+        "alt": "Premières pattes pliées."
+      },
+      {
+        "src": "/lib/images/acm/origami-grenouille-sauteuse-a-ressort-de-papier/etape-04.webp",
+        "alt": "Corps resserré."
+      },
+      {
+        "src": "/lib/images/acm/origami-grenouille-sauteuse-a-ressort-de-papier/etape-05.webp",
+        "alt": "Pli en Z des pattes arrière."
+      },
+      {
+        "src": "/lib/images/acm/origami-grenouille-sauteuse-a-ressort-de-papier/etape-06.webp",
+        "alt": "Grenouille de profil au repos."
+      },
+      {
+        "src": "/lib/images/acm/origami-grenouille-sauteuse-a-ressort-de-papier/etape-07.webp",
+        "alt": "Une flèche indique où appuyer sur le pli en Z qui forme le ressort."
+      },
+      {
+        "src": "/lib/images/acm/origami-grenouille-sauteuse-a-ressort-de-papier/etape-08.webp",
+        "alt": "Résultat remis à plat pour comparer le ressort."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-poisson-en-papier-avec-nageoire-inversee",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Poisson en papier avec nageoire inversée",
+    "description": "Plie la queue, puis rentre un petit pli entre deux épaisseurs pour relever la nageoire.",
+    "minutes": 35,
+    "materials": [
+      "1 carré bicolore",
+      "Crayon"
+    ],
+    "steps": [
+      "Marque les deux diagonales et le pli du milieu du carré.",
+      "Ramène les côtés vers l’intérieur et aplatis la base triangulaire.",
+      "Tourne le modèle. Place la future tête à gauche, puis remets le corps à plat.",
+      "Forme la queue en rabattant ses deux parties à droite. Garde le corps en place.",
+      "Soulève légèrement la couche de la nageoire sur le dos du poisson.",
+      "Pousse la petite pointe entre les deux couches. Referme-les pour maintenir la nageoire relevée.",
+      "Rabats une petite bande sous le ventre pour affiner son bord.",
+      "Pose le poisson de profil et dessine un œil. Observe la queue et la nageoire."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-poisson-en-papier-avec-nageoire-inversee/etape-01.webp",
+        "alt": "Bases de pli marquées."
+      },
+      {
+        "src": "/lib/images/acm/origami-poisson-en-papier-avec-nageoire-inversee/etape-02.webp",
+        "alt": "Triangle aplati."
+      },
+      {
+        "src": "/lib/images/acm/origami-poisson-en-papier-avec-nageoire-inversee/etape-03.webp",
+        "alt": "Corps formé."
+      },
+      {
+        "src": "/lib/images/acm/origami-poisson-en-papier-avec-nageoire-inversee/etape-04.webp",
+        "alt": "Queue repliée."
+      },
+      {
+        "src": "/lib/images/acm/origami-poisson-en-papier-avec-nageoire-inversee/etape-05.webp",
+        "alt": "Couche de la nageoire ouverte."
+      },
+      {
+        "src": "/lib/images/acm/origami-poisson-en-papier-avec-nageoire-inversee/etape-06.webp",
+        "alt": "Pli inversé en place."
+      },
+      {
+        "src": "/lib/images/acm/origami-poisson-en-papier-avec-nageoire-inversee/etape-07.webp",
+        "alt": "Ventre ajusté."
+      },
+      {
+        "src": "/lib/images/acm/origami-poisson-en-papier-avec-nageoire-inversee/etape-08.webp",
+        "alt": "Poisson vu de profil."
+      }
+    ]
   }
 ]

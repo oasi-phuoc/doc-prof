@@ -4,7 +4,7 @@ Lire des plis, suivre les changements de face et identifier les couches qui rest
 
 **20 fiches simples et 20 avancées** · 372 demandes de génération, dont 96 avec visuel de référence.
 
-**Suivi** · 31 fiches illustrées et intégrées. 9 fiches spécifiées.
+**Suivi** · 37 fiches illustrées et intégrées. 3 fiches spécifiées.
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
@@ -490,9 +490,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Grenouille sauteuse à ressort de papier
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 1 rectangle
+
+[Voir la première étape](../../../public/lib/images/acm/origami-grenouille-sauteuse-a-ressort-de-papier/etape-01.webp).
 
 **Demandes de génération**
 
@@ -526,9 +528,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Lys en papier à quatre pétales
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · 1 carré fin
+**Matériel** · 1 carré fin, Crayon pour courber les pointes
+
+[Voir la première étape](../../../public/lib/images/acm/origami-lys-en-papier-a-quatre-petales/etape-01.webp).
 
 **Demandes de génération**
 
@@ -562,9 +566,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Boîte triangulaire à trois modules
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 3 carrés
+
+[Voir la première étape](../../../public/lib/images/acm/origami-boite-triangulaire-a-trois-modules/etape-01.webp).
 
 **Demandes de génération**
 
@@ -600,9 +606,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Poisson en papier avec nageoire inversée
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · 1 carré bicolore
+**Matériel** · 1 carré bicolore, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/origami-poisson-en-papier-avec-nageoire-inversee/etape-01.webp).
 
 **Demandes de génération**
 
@@ -683,9 +691,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Robe en papier à jupe plissée
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 1 rectangle de journal illustré
+
+[Voir la première étape](../../../public/lib/images/acm/origami-robe-en-papier-a-jupe-plissee/etape-01.webp).
 
 **Demandes de génération**
 
@@ -717,9 +727,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Cœur ailé en papier
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 1 rectangle bicolore
+
+[Voir la première étape](../../../public/lib/images/acm/origami-cur-aile-en-papier/etape-01.webp).
 
 **Demandes de génération**
 
