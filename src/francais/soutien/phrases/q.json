@@ -1092,119 +1092,90 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Quentin cueille une pâquerette jaune.",
-            "Léa regarde une pâquerette unique.",
-            "Marc trouve une pâquerette quelque part.",
-            "Une pâquerette pousse près du kiosque.",
-            "Karim offre une pâquerette à Monique.",
-            "Pasquale dessine une pâquerette magnifique.",
-            "Cette pâquerette quitte le bouquet.",
-            "Quelqu’un a cueilli une pâquerette.",
-            "La pâquerette de Frédérique est rose."
+            "Quentin dessine une pâquerette en classe.",
+            "Monique observe la pâquerette jaune et blanche.",
+            "Jacques peint la pâquerette du jardin.",
+            "Véronique cherche une pâquerette dans l’herbe.",
+            "Chaque enfant décrit une pâquerette.",
+            "Quentin montre une pâquerette à Léa.",
+            "Monique photographie la pâquerette du jardin.",
+            "Jacques touche la tige de la pâquerette.",
+            "Véronique compare la pâquerette au coquelicot.",
+            "Monique aperçoit une pâquerette au parc.",
+            "Quentin place la pâquerette en photo.",
+            "Jacques reconnaît une pâquerette du jardin.",
+            "Véronique protège une pâquerette du passage.",
+            "Chaque groupe dessine une pâquerette.",
+            "Monique laisse la pâquerette en terre.",
+            "Quentin écrit « pâquerette » dans le cahier.",
+            "Jacques choisit la pâquerette du livre.",
+            "Véronique peint une pâquerette en gros plan."
           ]
         },
         {
           "level": "a1",
           "number": "plur",
           "sentences": [
-            "Enrique compte quatre pâquerettes blanches."
+            "Quentin dessine deux pâquerettes blanches.",
+            "Quentin photographie plusieurs pâquerettes blanches."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Quand Jacqueline arrive au parc, elle voit une pâquerette dans l’herbe.",
-            "Quentin offre une pâquerette à Jacqueline dans le parc.",
-            "Quand Pasquale marche, elle cueille une pâquerette dans le pré.",
-            "Quand Dominique traverse le parc, elle cueille une pâquerette pour Quitterie.",
-            "Marc pose une pâquerette sur la banquette du kiosque.",
-            "Karim photographie une pâquerette quand il quitte le quartier.",
-            "Véronique presse une pâquerette dans un livre de technique.",
-            "Angélique remarque que cette pâquerette est magnifique et unique.",
-            "Jacquot glisse une pâquerette dans le paquet de Léa.",
-            "Enrique regarde la pâquerette quand le coq chante."
+            "Quentin dessine une pâquerette en classe sur la fiche de Jacques.",
+            "Monique observe la pâquerette jaune et blanche près du quai à midi.",
+            "Jacques peint la pâquerette du jardin sur une petite plaque.",
+            "Véronique cherche une pâquerette dans l’herbe quand Monique quitte le chemin.",
+            "Chaque enfant décrit une pâquerette pour le projet de Jacques.",
+            "Quentin montre une pâquerette à Léa au retour du pique-nique.",
+            "Monique photographie la pâquerette du jardin au moment où Jacques passe.",
+            "Jacques touche la tige de la pâquerette quand il rejoint Monique.",
+            "Véronique compare la pâquerette au coquelicot dans le livre de Jacques.",
+            "Quentin dessine une pâquerette près du motif choisi par Jacques.",
+            "Monique aperçoit une pâquerette au parc quand le soleil se lève.",
+            "Quentin place la pâquerette en photo dans la maquette du livre.",
+            "Jacques reconnaît une pâquerette du jardin avant que Quentin entre.",
+            "Véronique protège une pâquerette du passage quand Jacques avance dans l’herbe.",
+            "Chaque groupe dessine une pâquerette sur une plaque en carton.",
+            "Monique laisse la pâquerette en terre quand elle rejoint la barque.",
+            "Quentin écrit « pâquerette » dans le cahier après la visite du quartier.",
+            "Jacques choisit la pâquerette du livre pour la fiche du pique-nique.",
+            "Véronique peint une pâquerette en gros plan avec quelques couleurs de base.",
+            "Quentin photographie une pâquerette blanche avec Monique près du quai."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Comme la pâquerette pousse partout, Quentin en cueille quelques-unes pour faire un joli bouquet.",
-            "Quentin offre une pâquerette à Pasquale quand il quitte le jardin car elle adore ça.",
-            "Quand Pasquale cueille une pâquerette, elle la montre à Quitterie sans jamais la casser.",
-            "Marc dit que la pâquerette pousse chaque printemps, mais Karim l’ignore dans le quartier.",
-            "Chaque matin, Dominique cueille une pâquerette et la pose sur la banquette de Jacquot.",
-            "Frédérique raconte que la pâquerette ferme ses pétales quand le soir arrive à Québec.",
-            "Véronique dessine une pâquerette et quatre coquelicots pour décorer la boutique de Léa.",
-            "Quelqu’un a laissé une pâquerette sur la banquette du bus, alors Enrique la rapporte.",
-            "Karim lit un article sur la pâquerette, une fleur unique que Léa trouve magnifique."
+            "Quentin dessine une pâquerette en classe et demande à Monique quel jaune choisir.",
+            "Monique observe la pâquerette jaune et blanche et indique à Jacques quel pétale bouge encore.",
+            "Jacques peint la pâquerette du jardin et demande à Quentin quelle couleur employer.",
+            "Véronique cherche une pâquerette dans l’herbe et indique à Jacques quelle petite fleur elle reconnaît.",
+            "Chaque enfant décrit une pâquerette et demande à Monique quel mot écrire sur sa fiche.",
+            "Quentin montre une pâquerette à Léa et demande à Jacques quelle fleur lui ressemble.",
+            "Monique photographie la pâquerette du jardin et indique à Quentin quelle partie tient dans l’image.",
+            "Jacques touche la tige de la pâquerette et explique à Quentin quelle feuille dessiner.",
+            "Véronique compare la pâquerette au coquelicot et cherche quels pétales sont blancs sur chaque dessin.",
+            "Monique aperçoit une pâquerette au parc et indique à Quentin quelle partie éviter.",
+            "Quentin place la pâquerette en photo et montre à Jacques quel titre Monique a choisi.",
+            "Jacques reconnaît une pâquerette du jardin et dit à Monique quelles couleurs il voit.",
+            "Véronique protège une pâquerette du passage et indique à Quentin quel chemin évite les fleurs.",
+            "Chaque groupe dessine une pâquerette et demande à Monique quelle flèche montre la tige.",
+            "Monique laisse la pâquerette en terre et montre à Jacques quel endroit protéger.",
+            "Quentin écrit « pâquerette » dans le cahier et indique à Monique quel mot Jacques écrit dessous.",
+            "Jacques choisit la pâquerette du livre et demande à Véronique quelle image Quentin peut découper.",
+            "Véronique peint une pâquerette en gros plan et indique à Jacques quel détail ajouter.",
+            "Quentin photographie une pâquerette pendant que Jacques et Monique cherchent quelques feuilles pour comparer."
           ]
         },
         {
           "level": "b1",
           "number": "plur",
           "sentences": [
-            "Angélique achète un bouquet de pâquerettes quand elle quitte le kiosque de Marc."
-          ]
-        }
-      ]
-    },
-    {
-      "word": "pâquerette",
-      "variants": [
-        {
-          "level": "a1",
-          "number": "sing",
-          "sentences": [
-            "Quentin observe une pâquerette blanche.",
-            "Jacques dessine une pâquerette jaune.",
-            "Monique trouve une pâquerette ici.",
-            "Véronique plante une pâquerette blanche.",
-            "Quitterie peint une petite pâquerette.",
-            "Dominique montre une pâquerette jaune.",
-            "Je découpe une pâquerette que je colle.",
-            "La pâquerette dépasse du bouquet.",
-            "Jacqueline regarde une pâquerette fanée."
-          ]
-        },
-        {
-          "level": "a1",
-          "number": "plur",
-          "sentences": [
-            "Je cueille quatre pâquerettes blanches."
-          ]
-        },
-        {
-          "level": "a2",
-          "number": "sing",
-          "sentences": [
-            "Quentin glisse une pâquerette dans le cahier que Monique ouvre.",
-            "Jacques cueille une pâquerette à côté du kiosque avec Monique.",
-            "Véronique dessine une pâquerette pour décorer la carte de Jacqueline.",
-            "Monique observe la pâquerette qui se ferme quand le jour baisse.",
-            "Quitterie touche une pâquerette après avoir quitté le chemin humide.",
-            "Jacqueline plante une pâquerette dans un pot marqué par Quentin.",
-            "Le bouquet contient une pâquerette que Dominique a trouvée dehors.",
-            "Dominique sèche la pâquerette qu’il a cueillie près du kiosque.",
-            "Quentin offre une pâquerette à la voisine qui garde ses quatre chats.",
-            "Véronique dessine une pâquerette au crayon et montre chaque pétale."
-          ]
-        },
-        {
-          "level": "b1",
-          "number": "sing",
-          "sentences": [
-            "Quentin laisse la pâquerette dans le pré pour que Jacques la dessine quand il revient.",
-            "Monique observe une pâquerette près du kiosque avant de rejoindre Jacqueline qui l’attend dehors.",
-            "Véronique colle une pâquerette sur la carte parce qu’elle veut préparer un bouquet pour Quentin.",
-            "Dominique mesure chaque pétale de la pâquerette que Quentin a rapportée pour le cours.",
-            "Quitterie pose la pâquerette sur une feuille avant que Monique quitte le kiosque.",
-            "Jacqueline propose un bouquet avec une pâquerette pour décorer la table près du kiosque.",
-            "Quentin dessine la pâquerette que Véronique a trouvée quand elle cherchait son vélo.",
-            "Monique garde la pâquerette entre quatre feuilles pour que chaque pétale sèche avant de décorer.",
-            "Angélique achète une pâquerette au kiosque puis la glisse dans le bouquet pour sa voisine.",
-            "Dominique attend près du kiosque parce que Jacqueline veut photographier la pâquerette avant de rentrer."
+            "Quentin montre des pâquerettes à Monique et demande quels pétales Jacques veut dessiner."
           ]
         }
       ]
@@ -1216,48 +1187,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Marc rit parce que Quentin danse.",
-            "Karim sourit parce que Pasquale gagne.",
-            "Léa ferme tôt parce que Monique arrive.",
-            "Pasquale pleure parce que Jacques part.",
-            "Karim court parce que Monique appelle.",
-            "Enrique mange parce que Dominique cuisine.",
-            "Frédérique chante parce que Léa téléphone.",
-            "Marc sourit parce que Véronique dessine.",
-            "Omar crie parce que Jacqueline tombe.",
-            "Quitterie rit parce que Jacquot chante."
+            "Quentin prend le sac parce qu’il pleut.",
+            "Monique revient parce que Jacques attend.",
+            "Jacques attend parce que Quentin arrive.",
+            "Véronique revient parce que Lina appelle.",
+            "Quentin reste parce que Jacques parle.",
+            "Monique sourit parce que Jacques chante.",
+            "Jacques rit parce que Quentin danse.",
+            "Véronique appelle parce que Jacques part.",
+            "Quentin change parce que Jacques hésite.",
+            "Monique sort parce que Quentin s’ennuie."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Quentin quitte la boutique parce que Jacqueline ferme à quatre heures.",
-            "Léa prend un casque parce que Karim risque de tomber.",
-            "Karim ferme la fenêtre parce qu’un moustique pique quelqu’un.",
-            "Pasquale achète un bouquet parce que Dominique fête son anniversaire.",
-            "Marc attend sur le quai parce que le paquebot quitte le port.",
-            "Enrique allume le feu parce que la nuit est froide et tranquille.",
-            "Frédérique écoute de la musique parce que le silence lui fait peur.",
-            "Véronique achète une raquette parce que Léa joue au tennis chaque jeudi.",
-            "Jacquot lit un livre de technique parce que le moteur est cassé.",
-            "Angélique range le masque parce que quelqu’un risque de le casser."
+            "Quentin prend le sac que Monique lui prête parce qu’il pleut.",
+            "Monique revient parce que Jacques attend près du quai après le repas.",
+            "Jacques attend parce que Quentin arrive avec Monique après le travail.",
+            "Véronique revient parce que Lina l’appelle quand elle quitte la place.",
+            "Quentin reste parce que Jacques parle avec Monique près du portail.",
+            "Monique sourit parce que Jacques chante quand Quentin ouvre la porte.",
+            "Jacques rit parce que Quentin danse quand Monique met de la musique.",
+            "Véronique appelle parce que Jacques part de la boutique avant midi.",
+            "Quentin change parce que Jacques hésite sur la couleur de la maquette.",
+            "Monique sort parce que Quentin s’ennuie quand Jacques travaille."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Parce que Quentin cherche son briquet, il vide ses poches devant Jacques et quelques amis.",
-            "Quitterie quitte la maison parce que Marc a promis de lui apporter quelque chose.",
-            "Karim achète un casque et une raquette parce que Quitterie organise un tournoi.",
-            "Pasquale ferme la boutique à quatre heures parce que le quartier est tranquille le dimanche.",
-            "Enrique écoute de la musique classique parce que Dominique lui dit que c’est apaisant.",
-            "Frédérique prend le paquebot parce que l’avion coûte cher et que Marc déteste voler.",
-            "Véronique cueille un bouquet de coquelicots parce que Jacqueline adore cette fleur unique et magnifique.",
-            "Jacquot porte un casque parce que quelqu’un lui conseille de rester prudent à vélo.",
-            "Angélique achète un briquet parce que Quentin prépare un pique-nique avec Monique ce soir.",
-            "Quitterie lit un article sur la technique parce que Léa doit répondre à une question."
+            "Quentin prend le sac de Monique parce qu’il pleut quand il quitte la boutique.",
+            "Monique revient près du quai parce que Jacques attend Quentin depuis quelques minutes.",
+            "Jacques attend près de la boutique parce que Quentin arrive avec Monique après le travail.",
+            "Véronique revient au marché parce que Lina appelle Jacques quand elle ne trouve plus Quentin.",
+            "Quentin reste près du quai parce que Jacques parle avec Monique avant de partir.",
+            "Monique sourit près du quai parce que Jacques chante quand Quentin arrive au marché.",
+            "Jacques rit parce que Quentin danse dans la cuisine quand Monique lance la musique.",
+            "Véronique appelle Monique parce que Jacques quitte la boutique plus tôt cette fois.",
+            "Quentin change la couleur de la maquette parce que Jacques préfère le bleu turquoise.",
+            "Monique sort avec Quentin parce qu’il s’ennuie quand Jacques termine sa journée à la boutique."
           ]
         }
       ]
@@ -1269,48 +1240,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Quentin mange une pastèque fraîche.",
-            "Léa coupe une pastèque unique.",
-            "Marc achète une pastèque à Québec.",
-            "Karim cherche une pastèque quand il pleut.",
-            "Pasquale mange une pastèque magnifique.",
-            "Une pastèque traîne sur la banquette.",
-            "La pastèque de Dominique est énorme.",
-            "Quelqu’un a coupé la pastèque.",
-            "Enrique porte la pastèque au kiosque.",
-            "Frédérique pèse la pastèque à la boutique."
+            "Quentin coupe une pastèque à midi.",
+            "Monique pèse la pastèque au marché.",
+            "Jacques pose la pastèque sur l’étagère.",
+            "Véronique dessine une pastèque coupée.",
+            "Chaque invité goûte la pastèque.",
+            "Quentin partage une pastèque avec Léa.",
+            "Monique place la pastèque au frais.",
+            "Jacques retire les pépins de la pastèque.",
+            "Véronique choisit une pastèque bien mûre.",
+            "Quentin met une pastèque dans son sac."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Jacques coupe une pastèque quand Quentin invite Enrique.",
-            "Quand Léa coupe la pastèque, elle partage chaque part avec Quitterie.",
-            "Marc pose une pastèque sur la table du pique-nique de Quitterie.",
-            "Karim achète une pastèque et un bouquet de menthe à la boutique.",
-            "Pasquale mange une pastèque fraîche quand il fait quarante degrés.",
-            "Dominique glisse une pastèque dans le coffre de la remorque.",
-            "Enrique remarque que la pastèque est magnifique et unique.",
-            "Véronique prépare une salade de pastèque pour quelques amis.",
-            "Frédérique dessine une pastèque sur l’étiquette de la boutique.",
-            "Jacquot offre une pastèque à Angélique quand il quitte le quai."
+            "Quentin coupe une pastèque à midi pour le pique-nique de Jacques.",
+            "Monique pèse la pastèque au marché dans la petite boutique.",
+            "Jacques pose la pastèque sur l’étagère que Quentin a nettoyée.",
+            "Véronique dessine une pastèque coupée sur la plaque de carton.",
+            "Chaque invité goûte la pastèque quand Monique apporte les assiettes.",
+            "Quentin partage une pastèque avec Léa pendant le pique-nique du quartier.",
+            "Monique place la pastèque au frais dans le petit local de Jacques.",
+            "Jacques retire les pépins de la pastèque que Quentin lui a donnée.",
+            "Véronique choisit une pastèque bien mûre pour la fête du quartier.",
+            "Quentin met une pastèque dans son sac quand Monique quitte le marché."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quentin achète une pastèque à la boutique, mais Jacques et Enrique préfèrent le melon.",
-            "Quand Léa coupe la pastèque, elle découvre que chaque tranche est fraîche et magnifique.",
-            "Marc porte une pastèque énorme jusqu’au kiosque, puis Quitterie lui offre une boisson.",
-            "Pasquale achète une pastèque à la boutique parce que Dominique veut préparer un dessert frais.",
-            "Enrique dit que la pastèque est plus fraîche quand on la garde quelque temps.",
-            "Frédérique raconte que la pastèque pousse en Afrique et que Jacquot en mange chaque été.",
-            "Véronique prépare un pique-nique avec une pastèque, puis elle quitte la maison avec Angélique.",
-            "Quelqu’un a oublié une pastèque sur la banquette du bus, alors Quitterie la rapporte.",
-            "Angélique coupe la pastèque en quatre parts, mais Quitterie préfère garder les graines.",
-            "Jacqueline pèse la pastèque quand elle quitte la boutique et la range dans le coffre."
+            "Quentin coupe une pastèque à midi et demande à Monique quelle moitié elle souhaite garder.",
+            "Monique pèse la pastèque au marché et indique à Quentin quel fruit Jacques préfère.",
+            "Jacques pose la pastèque sur l’étagère et demande à Véronique quelle assiette est assez large.",
+            "Véronique dessine une pastèque coupée et demande à Jacques quels pépins colorier sur l’image.",
+            "Chaque invité goûte la pastèque et dit à Quentin quelle autre chose il veut manger.",
+            "Quentin partage une pastèque avec Léa et demande à Jacques quel morceau Monique doit garder.",
+            "Monique place la pastèque au frais et rappelle à Quentin quand il doit la sortir.",
+            "Jacques retire les pépins de la pastèque et montre à Véronique quels morceaux sont prêts.",
+            "Véronique choisit une pastèque bien mûre et vérifie que Jacques a dit combien chacun veut.",
+            "Quentin met une pastèque dans son sac et demande à Jacques quel chemin Monique conseille."
           ]
         }
       ]
@@ -1322,48 +1293,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Quentin utilise une peinture acrylique.",
-            "Léa choisit une peinture unique et magnifique.",
-            "Marc cherche la peinture du masque électrique.",
-            "Karim range la peinture du paquet unique.",
-            "Cette peinture quitte la plaque.",
-            "Pasquale achète la peinture à la boutique.",
-            "La peinture de Dominique est bleu électrique.",
-            "Quelqu’un renverse la peinture du parquet.",
-            "Enrique lave la peinture du masque.",
-            "Frédérique protège le parquet de la peinture."
+            "Quentin mélange la peinture de Monique.",
+            "Monique achète une peinture turquoise.",
+            "Jacques prépare sa peinture acrylique.",
+            "Véronique ferme chaque pot de peinture.",
+            "Chaque élève teste la peinture acrylique.",
+            "Quentin rince chaque pinceau de peinture.",
+            "Monique donne la peinture à Jacques.",
+            "Jacques montre une peinture à Quentin.",
+            "Véronique laisse sécher la peinture acrylique.",
+            "Quentin reprend la peinture de Jacques."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Quentin achète de la peinture acrylique à la boutique du quartier.",
-            "Quand Léa ouvre la peinture, elle remarque quelques taches magnifiques.",
-            "Marc couvre la banquette du kiosque avec une peinture unique.",
-            "Karim achète une peinture en plastique chez Pasquale quand il quitte Paris.",
-            "Dominique protège le parquet quand elle utilise la peinture.",
-            "Enrique choisit une peinture magnifique pour la boutique de Quitterie.",
-            "Véronique nettoie son casque et son masque tachés de peinture.",
-            "Frédérique explique que la peinture sèche chaque fois plus vite.",
-            "Jacquot remarque que la peinture quitte le mur de la banque.",
-            "Angélique expose une peinture unique dans la boutique du quartier."
+            "Quentin mélange la peinture de Monique pour sa plaque de bois.",
+            "Monique achète une peinture turquoise dans la boutique de Quentin.",
+            "Jacques prépare sa peinture acrylique sur une plaque de bois.",
+            "Véronique ferme chaque pot de peinture quand elle quitte la salle.",
+            "Chaque élève teste la peinture acrylique sur la maquette du groupe.",
+            "Quentin rince chaque pinceau de peinture quand Monique change de couleur.",
+            "Monique donne la peinture à Jacques qui prépare la maquette.",
+            "Jacques montre une peinture à Quentin quand ils entrent au musée.",
+            "Véronique laisse sécher la peinture acrylique près de la petite plaque.",
+            "Quentin reprend la peinture de Jacques quand le groupe quitte la salle."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Léa ouvre le pot de peinture, elle remarque que la couleur est magnifique.",
-            "Quand Marc couvre le parquet de la boutique, Quitterie renverse un pot de peinture.",
-            "Karim achète une peinture électrique à la boutique de Pasquale pour sa casquette grise.",
-            "Dominique explique que la peinture acrylique sèche vite quand la pièce est tranquille.",
-            "Enrique choisit chaque couleur de la peinture avec Frédérique avant de quitter le magasin.",
-            "Véronique raconte que la peinture de la banque est fraîche, alors Jacquot évite le mur.",
-            "Quelqu’un a taché la casquette de Léa avec la peinture en quittant le quai.",
-            "Angélique expose une peinture magnifique dans la boutique et Marc l’achète quatre jours après.",
-            "Jacqueline lit que la peinture murale du musée de Québec date de quatorze ans.",
-            "Quand Pasquale nettoie le pinceau, elle range le casque et le masque de la peinture."
+            "Quentin mélange la peinture de Monique et demande à Jacques quelle couleur manque au paysage.",
+            "Monique achète une peinture turquoise et vérifie quel pinceau Jacques conseille pour le bois.",
+            "Jacques prépare sa peinture acrylique et montre à Véronique quelle quantité ajouter dans le pot.",
+            "Véronique ferme chaque pot de peinture et cherche quel pinceau Monique doit laver.",
+            "Chaque élève teste la peinture acrylique et explique à Jacques quel mélange donne du vert.",
+            "Quentin rince chaque pinceau de peinture et indique à Jacques quelle couleur utiliser.",
+            "Monique donne la peinture à Jacques et rappelle à Quentin quelle partie garder blanche.",
+            "Jacques montre une peinture à Quentin et demande à Véronique quel paysage elle reconnaît.",
+            "Véronique laisse sécher la peinture acrylique et montre à Jacques quelle étagère Quentin libère.",
+            "Quentin reprend la peinture de Jacques et demande à Monique quel pot doit rester fermé."
           ]
         }
       ]
@@ -1375,48 +1346,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Quentin nourrit le perroquet de Jacques.",
-            "Léa photographie un perroquet unique.",
-            "Marc écoute le perroquet quelques minutes.",
-            "Karim nourrit le perroquet de Quitterie.",
-            "Un perroquet vole près du kiosque.",
-            "Pasquale écoute le perroquet magnifique.",
-            "Le perroquet de Dominique parle chaque soir.",
-            "Quelqu’un ouvre la cage du perroquet.",
-            "Enrique achète un perroquet à la boutique.",
-            "Frédérique répare la cage du perroquet."
+            "Quentin écoute le perroquet parler.",
+            "Monique dessine un perroquet vert.",
+            "Jacques photographie le perroquet sur sa branche.",
+            "Véronique cherche le perroquet dans l’arbre.",
+            "Chaque enfant regarde le perroquet.",
+            "Quentin compare le perroquet au canari.",
+            "Monique lit la fiche du perroquet.",
+            "Jacques montre le perroquet à Léa.",
+            "Véronique présente le perroquet au groupe.",
+            "Quentin suit le perroquet des yeux."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Le perroquet de Jacques répète toujours ce que dit Quentin.",
-            "Quand Léa rentre, le perroquet répète quelques mots.",
-            "Marc offre un perroquet unique à Quitterie pour Pâques.",
-            "Pasquale nourrit le perroquet avec des graines de la boutique.",
-            "Dominique remarque que le perroquet imite la musique de la radio.",
-            "Enrique apprend une question au perroquet chaque matin.",
-            "Véronique range la cage du perroquet dans la remorque du kiosque.",
-            "Frédérique photographie le perroquet quand il quitte la branche.",
-            "Jacquot écoute le perroquet raconter une histoire magnifique.",
-            "Angélique dessine un perroquet magnifique sur chaque étiquette."
+            "Quentin écoute le perroquet parler pendant la visite avec Jacques.",
+            "Monique dessine un perroquet vert sur la plaque du musée.",
+            "Jacques photographie le perroquet sur sa branche quand Quentin s’approche du banc.",
+            "Véronique cherche le perroquet dans l’arbre quand Monique entend son cri.",
+            "Chaque enfant regarde le perroquet derrière la vitre avec Quentin.",
+            "Quentin compare le perroquet au canari à l’aide du livre de Jacques.",
+            "Monique lit la fiche du perroquet quand la salle se vide.",
+            "Jacques montre le perroquet à Léa près du groupe de Véronique.",
+            "Véronique présente le perroquet au groupe avec quelques photos du parc.",
+            "Quentin suit le perroquet des yeux quand il passe derrière la vitre."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quentin parle avec le perroquet, mais Jacques et Enrique disent qu’il ne comprend rien.",
-            "Quand le perroquet répète une question, Léa rit et Marc quitte la salle.",
-            "Karim dit que le perroquet de Pasquale est unique, mais Quitterie préfère les chats.",
-            "Dominique nourrit le perroquet chaque matin avant de quitter la boutique avec Jacquot.",
-            "Enrique apprend à son perroquet quelques mots de musique classique pendant que Frédérique dessine.",
-            "Véronique raconte que le perroquet quitte sa cage quand quelqu’un oublie de la fermer.",
-            "Quelqu’un a offert un perroquet magnifique à Angélique parce qu’elle adore les animaux.",
-            "Léa photographie le perroquet sur la banquette du kiosque quand Marc lui parle de technique.",
-            "Pasquale lit qu’un perroquet peut vivre quarante ans, mais Jacquot en doute beaucoup.",
-            "Frédérique achète une cage unique et un perroquet à la boutique du quartier de Québec."
+            "Quentin écoute le perroquet parler et demande à Monique quels sons l’oiseau vient de répéter.",
+            "Monique dessine un perroquet vert et choisit avec Jacques quelle couleur mettre sur le bec.",
+            "Jacques photographie le perroquet sur sa branche et montre à Véronique quels détails on voit.",
+            "Véronique cherche le perroquet dans l’arbre et demande à Jacques quel bruit il reconnaît.",
+            "Chaque enfant regarde le perroquet et dit à Jacques quelle couleur il préfère.",
+            "Quentin compare le perroquet au canari et demande à Monique quel bec elle reconnaît.",
+            "Monique lit la fiche du perroquet et demande à Quentin quels mots Jacques a notés.",
+            "Jacques montre le perroquet à Léa et indique à Quentin quelle branche l’oiseau préfère.",
+            "Véronique présente le perroquet au groupe et demande à Jacques quel détail Monique doit dessiner.",
+            "Quentin suit le perroquet des yeux et montre à Monique quelle branche Jacques peut regarder."
           ]
         }
       ]
@@ -1428,48 +1399,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Quentin voit un phoque gris.",
-            "Léa photographie un phoque unique.",
-            "Marc regarde le phoque quelques minutes.",
-            "Karim nourrit le phoque de Quitterie.",
-            "Un phoque nage près du quai.",
-            "Pasquale écoute le phoque magnifique.",
-            "Le phoque de Dominique est énorme.",
-            "Quelqu’un a vu le phoque.",
-            "Enrique dessine un phoque sur l’étiquette.",
-            "Frédérique photographie le phoque du quartier."
+            "Quentin regarde le phoque nager.",
+            "Monique dessine le phoque de face.",
+            "Jacques observe un phoque au repos.",
+            "Véronique photographie le phoque du bassin.",
+            "Chaque enfant regarde un phoque.",
+            "Quentin lit une fiche sur le phoque.",
+            "Monique compare un phoque au dauphin.",
+            "Jacques choisit une image du phoque.",
+            "Véronique décrit les pattes du phoque.",
+            "Quentin écoute le phoque près du quai."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Jacques regarde le phoque quand il nage près de Quentin.",
-            "Quand Léa visite l’aquarium, le phoque quitte son bassin.",
-            "Marc offre un phoque en peluche à Quitterie pour Pâques.",
-            "Karim regarde le phoque jouer avec un casque en plastique.",
-            "Pasquale lit un livre sur le phoque dans la bibliothèque du quartier.",
-            "Dominique remarque que le phoque est tranquille quand il dort.",
-            "Enrique nourrit le phoque avec quelques poissons chaque matin.",
-            "Véronique dessine un phoque magnifique sur la plaque du kiosque.",
-            "Frédérique photographie le phoque pendant que Jacquot écoute la musique.",
-            "Angélique achète un billet pour voir le phoque quand il fait beau."
+            "Quentin regarde le phoque nager près du quai avec Jacques.",
+            "Monique dessine le phoque de face sur la fiche de Quentin.",
+            "Jacques observe un phoque au repos quand Véronique rejoint le groupe.",
+            "Véronique photographie le phoque du bassin pendant la visite de Monique.",
+            "Chaque enfant regarde un phoque quand le groupe atteint le quai.",
+            "Quentin lit une fiche sur le phoque dans le livre de Jacques.",
+            "Monique compare un phoque au dauphin avec la maquette de Jacques.",
+            "Jacques choisit une image du phoque quand il quitte le musée.",
+            "Véronique décrit les pattes du phoque sur la petite plaque de Quentin.",
+            "Quentin écoute le phoque près du quai avec quelques amis du groupe."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quentin nourrit le phoque au zoo, mais Jacques et Enrique préfèrent regarder les pingouins.",
-            "Quand le phoque quitte son bassin, Léa applaudit et Marc prend quelques photos.",
-            "Karim dit que le phoque est magnifique, mais Pasquale préfère regarder les pingouins avec Quitterie.",
-            "Dominique nourrit le phoque chaque matin avant de quitter le zoo de Québec avec Jacquot.",
-            "Enrique lit que le phoque peut rester quarante minutes sous l’eau quand il plonge.",
-            "Véronique raconte que le phoque est tranquille quand Jacqueline lui apporte quelques poissons.",
-            "Quelqu’un a dessiné un phoque magnifique sur la banquette du bus, alors Léa sourit.",
-            "Angélique achète un masque pour nager avec le phoque quand il fait beau.",
-            "Frédérique prend quatre photos du phoque, puis elle écoute la musique classique avec Marc.",
-            "Pasquale explique que le phoque est un mammifère marin qui respire quand il remonte."
+            "Quentin regarde le phoque nager et demande à Monique quels mouvements l’aident à avancer.",
+            "Monique dessine le phoque de face et explique à Jacques quelle forme son museau prend.",
+            "Jacques observe un phoque au repos et indique à Quentin quelle pierre l’animal a choisie.",
+            "Véronique photographie le phoque du bassin et demande à Jacques quelle photo il veut garder.",
+            "Chaque enfant regarde un phoque et explique à Monique quel mouvement il a remarqué.",
+            "Quentin lit une fiche sur le phoque et vérifie quels sons Monique peut reproduire.",
+            "Monique compare un phoque au dauphin et indique à Quentin quelles nageoires il peut dessiner.",
+            "Jacques choisit une image du phoque et demande à Véronique quel décor il doit ajouter.",
+            "Véronique décrit les pattes du phoque et vérifie que Monique sait quelle partie observer.",
+            "Quentin écoute le phoque près du quai et demande à Jacques quel cri il entend."
           ]
         }
       ]
@@ -1481,48 +1452,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Léa quitte la piscine à quatre heures.",
-            "Marc quitte la piscine olympique.",
-            "Karim regarde la piscine olympique quelques minutes.",
-            "Pasquale nettoie la piscine du quartier.",
-            "Cette piscine est magnifique et unique.",
-            "Quelqu’un plonge dans la piscine olympique.",
-            "Dominique surveille la piscine du kiosque.",
-            "Enrique oublie son masque à la piscine.",
-            "Frédérique achète un casque pour la piscine.",
-            "Véronique range la raquette à la piscine."
+            "Quentin quitte la piscine à midi.",
+            "Monique montre la piscine à Jacques.",
+            "Jacques cherche la piscine du quartier.",
+            "Véronique ferme la piscine à cinq heures.",
+            "Chaque piscine du quartier accueille des enfants.",
+            "Quentin quitte la piscine avec son sac.",
+            "Monique range la piscine avec Jacques.",
+            "Jacques choisit une piscine du quartier.",
+            "Véronique lit chaque règle de la piscine.",
+            "Quentin dessine la piscine du quartier."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Jacques nage dans la piscine olympique avec quelques amis du quartier.",
-            "Quand Léa arrive à la piscine, elle met son masque unique.",
-            "Marc quitte la piscine quand le maître nageur de Québec siffle.",
-            "Karim regarde un requin en plastique quitter la piscine.",
-            "Pasquale achète un bonnet et un masque à la piscine de Québec.",
-            "Dominique fait de la gymnastique près de la piscine olympique.",
-            "Enrique oublie sa raquette et son casque au bord de la piscine.",
-            "Véronique remarque que la piscine est tranquille le dimanche.",
-            "Frédérique dessine un paquebot sur le carrelage de la piscine de Québec.",
-            "Jacquot lit une question affichée près de la piscine du quartier."
+            "Quentin quitte la piscine à midi avec Monique et ses amis.",
+            "Monique montre la piscine à Jacques avant le cours du quartier.",
+            "Jacques cherche la piscine du quartier sur la carte de Quentin.",
+            "Véronique ferme la piscine à cinq heures quand le dernier groupe sort.",
+            "Chaque piscine du quartier accueille des enfants avec leur groupe et Quentin.",
+            "Quentin quitte la piscine avec son sac quand Jacques passe au vestiaire.",
+            "Monique range la piscine avec Jacques quand le cours se termine.",
+            "Jacques choisit une piscine du quartier pour sa sortie avec Monique.",
+            "Véronique lit chaque règle de la piscine que Quentin affiche au mur.",
+            "Quentin dessine la piscine du quartier pour la maquette de Jacques."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Léa quitte la piscine, elle met sa casquette et son masque dans le sac.",
-            "Marc dit que la piscine olympique de Québec est magnifique, mais Karim préfère la mer.",
-            "Pasquale achète un masque à la boutique de la piscine avant de rejoindre Quitterie.",
-            "Dominique explique que chaque nageur prend une douche quand il quitte la piscine.",
-            "Véronique regarde la piscine olympique à la télévision pendant que Jacquot prépare un pique-nique.",
-            "Quelqu’un a laissé un masque en plastique dans la piscine, alors Angélique le rapporte.",
-            "Quitterie nage quatre fois par semaine à la piscine, car Jacquot lui conseille la technique.",
-            "Frédérique raconte que la piscine olympique ferme à quatre heures quand il pleut.",
-            "Jacquot pose son sac sur la banquette et écoute la musique classique à la piscine.",
-            "Angélique plonge dans la piscine quand le maître nageur lui dit que Quentin attend."
+            "Quentin quitte la piscine à midi et demande à Jacques quelle porte ferme en premier.",
+            "Monique montre la piscine à Jacques et indique à Quentin quel casier il peut prendre.",
+            "Jacques cherche la piscine du quartier et demande à Monique quelle rue il doit traverser.",
+            "Véronique ferme la piscine à cinq heures et vérifie que Jacques connaît l’horaire d’ouverture.",
+            "Chaque piscine du quartier accueille des enfants, mais Jacques vérifie quels groupes Monique peut accueillir.",
+            "Quentin quitte la piscine avec son sac et demande à Monique quel bus prendre.",
+            "Monique range la piscine avec Jacques et indique à Quentin quel panneau replacer.",
+            "Jacques choisit une piscine du quartier et vérifie quels horaires Quentin a déjà consultés.",
+            "Véronique lit chaque règle de la piscine et demande à Jacques quels objets laisser dehors.",
+            "Quentin dessine la piscine du quartier et indique à Monique quel bassin reçoit les enfants."
           ]
         }
       ]
@@ -1534,48 +1505,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Léa cueille un bouquet unique au printemps.",
-            "Marc quitte Québec au printemps.",
-            "Karim achète une raquette unique au printemps.",
-            "Pasquale plante une jonquille au printemps.",
-            "Le coq chante quatre fois au printemps.",
-            "Quelqu’un cueille un coquelicot au printemps.",
-            "Dominique quitte la banque au printemps.",
-            "Enrique cueille un coquelicot au printemps.",
-            "Frédérique range le casque avant le printemps.",
-            "Véronique regarde un moustique au printemps."
+            "Quentin dessine un printemps tranquille.",
+            "Monique prépare chaque printemps son jardin.",
+            "Jacques passe le printemps au quartier.",
+            "Véronique regarde au printemps chaque oiseau.",
+            "Chaque printemps Jacques retrouve ses amis.",
+            "Quentin sème au printemps quelques radis.",
+            "Monique choisit chaque printemps un bouquet.",
+            "Jacques invite Quentin au printemps.",
+            "Véronique décrit le printemps à Jacques.",
+            "Quentin ramasse chaque printemps des branches."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Quand le printemps arrive, Pascale plante une jonquille devant la boutique.",
-            "Quand le printemps arrive, Léa cueille quelques jonquilles.",
-            "Marc sort sa raquette quand le printemps revient à Québec.",
-            "Karim fait un pique-nique au parc chaque printemps avec Quitterie.",
-            "Pasquale ouvre sa boutique au printemps avec quelques nouveautés.",
-            "Dominique quitte la banque pour peindre les coquelicots du printemps.",
-            "Enrique observe un criquet quand le printemps commence.",
-            "Véronique offre un bouquet de pâquerettes au printemps à Jacqueline.",
-            "Frédérique remarque que le printemps est tranquille dans le quartier.",
-            "Jacquot achète un casque et un vélo quand le printemps revient."
+            "Quentin dessine un printemps tranquille au bord du quai.",
+            "Monique prépare chaque printemps son jardin dans la cour de Quentin.",
+            "Jacques passe le printemps au quartier quand il travaille au marché.",
+            "Véronique regarde au printemps chaque oiseau qui traverse la cour.",
+            "Chaque printemps Jacques retrouve ses amis au petit quai du village.",
+            "Quentin sème au printemps quelques radis dans le jardin de Monique.",
+            "Monique choisit chaque printemps un bouquet dans la petite boutique.",
+            "Jacques invite Quentin au printemps dans le jardin de Monique.",
+            "Véronique décrit le printemps à Jacques avec quelques photos du quartier.",
+            "Quentin ramasse chaque printemps des branches sur le chemin du quai."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand le printemps arrive, Léa cueille un bouquet de jonquilles pour la banquette.",
-            "Marc dit que le printemps quitte Québec quand le soleil est magnifique et chaud.",
-            "Pasquale prépare un pique-nique unique au printemps et apporte une raquette pour Quitterie.",
-            "Dominique ouvre la boutique plus tôt au printemps car chaque client veut un bouquet.",
-            "Enrique remarque que le coq chante dès quatre heures quand le printemps revient.",
-            "Véronique cueille quelques coquelicots au printemps, puis elle les glisse dans un bouquet pour Jacquot.",
-            "Quelqu’un plante une jonquille devant la banque, et Frédérique l’admire toujours chaque printemps.",
-            "Angélique achète un casque et une raquette parce que le printemps ramène les tournois.",
-            "Karim lit que le printemps est unique à Québec quand les jonquilles fleurissent partout.",
-            "Jacquot nettoie le parquet de la boutique chaque printemps et range les casques."
+            "Quentin dessine un printemps tranquille et demande à Monique quelles fleurs Jacques a vues.",
+            "Monique prépare chaque printemps son jardin et demande à Jacques quelles graines elle peut planter.",
+            "Jacques passe le printemps au quartier et explique à Véronique quelle boutique ouvre plus tôt.",
+            "Véronique regarde au printemps chaque oiseau et demande à Jacques quelle plante les attire.",
+            "Chaque printemps Jacques retrouve ses amis et demande à Monique quel chemin Quentin leur conseille.",
+            "Quentin sème au printemps quelques radis et demande à Jacques quelle partie du jardin arroser.",
+            "Monique choisit chaque printemps un bouquet et indique à Jacques quelles fleurs Quentin aime.",
+            "Jacques invite Quentin au printemps et demande à Véronique quelles dates lui conviennent aussi.",
+            "Véronique décrit le printemps à Jacques et indique à Quentin quelle fleur apparaît en premier.",
+            "Quentin ramasse chaque printemps des branches et montre à Monique quels morceaux Jacques peut peindre."
           ]
         }
       ]
@@ -1587,48 +1558,48 @@
           "level": "a1",
           "number": "plur",
           "sentences": [
-            "Quentin compte quatorze élèves chez Jacques.",
-            "Léa visite quatorze boutiques à Québec.",
-            "Marc quitte Paris à quatorze heures.",
-            "Karim achète quatorze masques magnifiques.",
-            "Pasquale range quatorze disques dans le paquet.",
-            "Quatorze coqs chantent près du quai.",
-            "Dominique cueille quatorze coquelicots rouges.",
-            "Quelqu’un a vu quatorze criquets.",
-            "Enrique vend quatorze briquets à la boutique.",
-            "Frédérique photographie quatorze paquebots blancs."
+            "Quentin compte quatorze livres en classe.",
+            "Monique prépare quatorze paquets à midi.",
+            "Jacques choisit quatorze fleurs au marché.",
+            "Véronique coupe quatorze cartes en carton.",
+            "Chaque groupe reçoit quatorze pièces.",
+            "Quentin lit quatorze pages ce matin.",
+            "Monique pèse quatorze pommes au marché.",
+            "Jacques range quatorze coquillages dans la boîte.",
+            "Véronique place quatorze cartes sur l’étagère.",
+            "Quentin apporte quatorze cahiers à Jacques."
           ]
         },
         {
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Jacques a quatorze billes quand il joue avec Quentin.",
-            "Quand Léa ouvre le paquet, elle trouve quatorze disques.",
-            "Marc compte quatorze casques dans la boutique de Karim.",
-            "Pasquale prépare quatorze bouquets de coquelicots pour le quartier.",
-            "Dominique reçoit quatorze plaques en plastique quand elle quitte la banque.",
-            "Enrique range quatorze raquettes dans la remorque de Quitterie.",
-            "Véronique remarque que quatorze criquets chantent près du kiosque.",
-            "Frédérique invite quatorze musiciens à la fête de la boutique.",
-            "Jacquot lit quatorze questions de technique avant le cours.",
-            "Angélique achète quatorze billets pour le paquebot quand il quitte Québec."
+            "Quentin compte quatorze livres en classe quand Monique range le bureau.",
+            "Monique prépare quatorze paquets à midi pour la fête du quartier.",
+            "Jacques choisit quatorze fleurs au marché quand il quitte son travail.",
+            "Véronique coupe quatorze cartes en carton pour la maquette de Jacques.",
+            "Chaque groupe reçoit quatorze pièces quand la maîtresse lance le jeu.",
+            "Quentin lit quatorze pages ce matin dans le livre de Jacques.",
+            "Monique pèse quatorze pommes au marché près du quai avec Jacques.",
+            "Jacques range quatorze coquillages dans la boîte que Quentin a décorée.",
+            "Véronique place quatorze cartes sur l’étagère pour la boutique de Monique.",
+            "Quentin apporte quatorze cahiers à Jacques avant le cours du quartier."
           ]
         },
         {
           "level": "b1",
           "number": "plur",
           "sentences": [
-            "Quentin invite quatorze amis, mais Jacques et Enrique disent qu’il manque des chaises.",
-            "Quand Léa compte quatorze billes, elle remarque que Quitterie en garde quelques autres.",
-            "Marc dit que quatorze élèves quittent la classe quand la cloche sonne chaque jour.",
-            "Karim achète quatorze bouquets de coquelicots à la boutique de Pasquale pour la fête.",
-            "Dominique raconte que quatorze paquebots quittent le port chaque semaine pendant tout l’été.",
-            "Enrique remarque quatorze casques dans la boutique et demande si quelqu’un veut les acheter.",
-            "Véronique lit que quatorze moustiques ont piqué Jacquot pendant le pique-nique de la banque.",
-            "Frédérique prépare quatorze raquettes en plastique pour le tournoi parce que Quitterie organise la fête.",
-            "Jacquot écoute quatorze disques de musique classique chaque semaine avec Angélique et quelques amis.",
-            "Angélique trouve quatorze coquelicots magnifiques quand elle quitte le quartier avec Marc ce matin."
+            "Quentin compte quatorze livres en classe et demande à Jacques quels livres il faut rendre.",
+            "Monique prépare quatorze paquets à midi et montre à Quentin quelles boîtes vont avec chacun.",
+            "Jacques choisit quatorze fleurs au marché et demande à Véronique quel vase prendre ensuite.",
+            "Véronique coupe quatorze cartes en carton et montre à Quentin quelle carte manque encore.",
+            "Chaque groupe reçoit quatorze pièces et explique à Monique quel objet il construit.",
+            "Quentin lit quatorze pages ce matin et indique à Monique quel chapitre il préfère.",
+            "Monique pèse quatorze pommes au marché et demande à Quentin quel panier il veut porter.",
+            "Jacques range quatorze coquillages dans la boîte et montre à Véronique quel emplacement reste libre.",
+            "Véronique place quatorze cartes sur l’étagère et vérifie que Jacques sait quel prix annoncer.",
+            "Quentin apporte quatorze cahiers à Jacques et demande à Monique quels élèves ont leur carnet."
           ]
         }
       ]
@@ -1640,48 +1611,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Quentin met son casque de moto.",
-            "Quentin quitte la boutique à quatre heures.",
-            "Quentin regarde un paquebot magnifique.",
-            "Marc écoute Quentin quand il chante.",
-            "Quentin cueille un coquelicot unique.",
-            "Léa invite Quentin au pique-nique.",
-            "Quentin range son casque électrique.",
-            "Karim photographie Quentin avec une raquette.",
-            "Quentin achète un briquet à Québec.",
-            "Pasquale attend Quentin devant la banque."
+            "Quentin prépare le pique-nique du soir.",
+            "Monique retrouve Quentin devant l’école.",
+            "Jacques apporte un livre à Quentin.",
+            "Véronique choisit un cadeau pour Quentin.",
+            "Quentin montre la maquette à Lina.",
+            "Quentin cherche le quai de départ.",
+            "Monique demande conseil à Quentin.",
+            "Jacques appelle Quentin depuis le kiosque.",
+            "Véronique aide Quentin en classe.",
+            "Quentin montre une équerre à Jacques."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Quentin travaille dans un kiosque de musique près du quai.",
-            "Quand Léa arrive, Quentin quitte la salle avec son casque.",
-            "Marc rend visite à Quentin quand il quitte Québec.",
-            "Karim achète une raquette pour Quentin et une casquette pour Quitterie.",
-            "Dominique remarque que Quentin joue de la musique classique.",
-            "Quentin cueille quelques jonquilles pour Pasquale chaque printemps.",
-            "Enrique photographie Quentin devant le paquebot quand il part.",
-            "Véronique dessine Quentin avec un masque et un bouquet unique.",
-            "Frédérique écrit à Quentin quand elle quitte la banque.",
-            "Jacquot lit une critique de Quentin dans le journal du quartier."
+            "Quentin prépare le pique-nique du soir avec Jacques au bord du quai.",
+            "Monique retrouve Quentin devant l’école quand la cloche sonne.",
+            "Jacques apporte un livre à Quentin quand il quitte la bibliothèque.",
+            "Véronique choisit un cadeau pour Quentin dans sa petite boutique.",
+            "Quentin montre la maquette à Lina quand il rejoint Jacques en classe.",
+            "Quentin cherche le quai de départ avec Monique et les enfants.",
+            "Monique demande conseil à Quentin pour le marché du quartier.",
+            "Jacques appelle Quentin depuis le kiosque pendant que Véronique range.",
+            "Véronique aide Quentin en classe quand il relit la règle.",
+            "Quentin montre une équerre à Jacques pendant le cours de Monique."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Quentin ouvre la boutique, Léa lui offre un bouquet de coquelicots magnifiques ce matin.",
-            "Marc dit que Quentin est unique, mais Karim préfère le calme de Pasquale.",
-            "Quentin quitte le quai avec Quitterie quand le paquebot part pour Marseille à quatre heures.",
-            "Dominique raconte que Quentin joue de la musique classique dans un petit kiosque rouge.",
-            "Enrique prête sa raquette à Quentin parce que Frédérique a cassé la sienne hier.",
-            "Véronique offre un casque à Quentin quand il quitte la maison à vélo.",
-            "Quelqu’un dit à Quentin que son briquet traîne sur la banquette depuis quatre jours.",
-            "Angélique prépare un pique-nique pour Quentin, qui adore les coquelicots et la musique classique.",
-            "Karim lit que Quentin gagne une médaille olympique quand Quitterie applaudit à la télévision.",
-            "Jacqueline rencontre Quentin chaque jeudi à la bibliothèque et lui rapporte quelques disques magnifiques."
+            "Quentin prépare le pique-nique du soir et demande à Monique quelle boisson prendre.",
+            "Monique retrouve Quentin devant l’école et lui demande quel bus Jacques veut prendre.",
+            "Jacques apporte un livre à Quentin et lui indique quelle page Monique veut montrer.",
+            "Véronique choisit un cadeau pour Quentin et demande à Jacques quelle couleur choisir.",
+            "Quentin montre la maquette à Lina et lui indique quel mur Monique a peint.",
+            "Quentin cherche le quai de départ et demande à Jacques quel bateau prendre.",
+            "Monique demande conseil à Quentin et lui explique quel fruit Jacques souhaite goûter.",
+            "Jacques appelle Quentin depuis le kiosque et demande à Monique quand il doit rentrer.",
+            "Véronique aide Quentin en classe et lui explique quel carré Jacques a tracé.",
+            "Quentin montre une équerre à Jacques et demande quel angle Monique veut vérifier."
           ]
         }
       ]
@@ -1693,48 +1664,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Quentin dessine un quetzal vert.",
-            "Léa photographie un quetzal unique.",
-            "Marc regarde le quetzal quelques minutes.",
-            "Karim dessine un quetzal magnifique.",
-            "Un quetzal quitte la branche.",
-            "Pasquale voit un quetzal quelque part.",
-            "Le quetzal de Dominique est vert.",
-            "Quelqu’un a vu le quetzal.",
-            "Enrique observe un quetzal à Québec.",
-            "Frédérique achète un quetzal en plastique."
+            "Quentin dessine un quetzal en classe.",
+            "Monique ouvre le livre du quetzal.",
+            "Jacques regarde une image de quetzal.",
+            "Véronique décrit le quetzal à Léa.",
+            "Chaque enfant cherche le quetzal.",
+            "Quentin lit un texte sur le quetzal.",
+            "Monique écoute le chant du quetzal.",
+            "Jacques compare le quetzal au perroquet.",
+            "Véronique colorie la queue du quetzal.",
+            "Quentin note le nom du quetzal."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Jacques regarde le quetzal quand il vole au-dessus de Quentin.",
-            "Quand Léa visite le Guatemala, elle photographie un quetzal unique.",
-            "Marc dessine un quetzal sur la plaque de la boutique.",
-            "Karim remarque que le quetzal quitte la branche quand il pleut.",
-            "Pasquale lit un livre sur le quetzal à la bibliothèque.",
-            "Dominique achète un quetzal en plastique pour Quitterie.",
-            "Enrique observe le quetzal avec ses jumelles quelques minutes.",
-            "Véronique raconte que le quetzal est un oiseau magnifique.",
-            "Frédérique dessine un quetzal unique sur chaque étiquette.",
-            "Jacquot photographie le quetzal quand il quitte son nid."
+            "Quentin dessine un quetzal en classe dans la fiche de Jacques.",
+            "Monique ouvre le livre du quetzal quand Quentin arrive au cours.",
+            "Jacques regarde une image de quetzal dans la boutique du musée.",
+            "Véronique décrit le quetzal à Léa avec quelques images du musée.",
+            "Chaque enfant cherche le quetzal sur la fiche de Quentin.",
+            "Quentin lit un texte sur le quetzal pendant le cours de Jacques.",
+            "Monique écoute le chant du quetzal à l’aide du casque de Jacques.",
+            "Jacques compare le quetzal au perroquet sur une fiche de Monique.",
+            "Véronique colorie la queue du quetzal dans la maquette du livre.",
+            "Quentin note le nom du quetzal sur la fiche turquoise."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quentin photographie un quetzal, mais Jacques et Enrique disent que l’oiseau est magnifique.",
-            "Quand Léa photographie le quetzal, elle remarque que sa queue est vraiment magnifique.",
-            "Marc dit que le quetzal est unique, mais Karim préfère le coq de Pasquale.",
-            "Pasquale achète un quetzal en plastique à la boutique parce que Quitterie collectionne les oiseaux.",
-            "Dominique raconte que le quetzal quitte la forêt quand quelqu’un fait du bruit.",
-            "Enrique observe le quetzal avec ses jumelles, puis il écrit une critique magnifique pour Jacqueline.",
-            "Véronique dessine un quetzal et quatre coquelicots pour décorer la boutique de Léa.",
-            "Quelqu’un a volé le quetzal en plastique de la boutique, alors Frédérique appelle Jacquot.",
-            "Angélique lit que le quetzal est une monnaie unique au Guatemala, et aussi un oiseau.",
-            "Jacquot photographie un quetzal quand il quitte la branche, mais Léa trouve la photo floue."
+            "Quentin dessine un quetzal en classe et demande à Monique quelles couleurs il doit utiliser.",
+            "Monique ouvre le livre du quetzal et indique à Jacques quelle photo il préfère.",
+            "Jacques regarde une image de quetzal et demande à Véronique quelle forêt cet oiseau habite.",
+            "Véronique décrit le quetzal à Léa et indique à Jacques quelles plumes elle veut montrer.",
+            "Chaque enfant cherche le quetzal et demande à Monique quel oiseau porte du vert.",
+            "Quentin lit un texte sur le quetzal et explique à Monique quelle forêt l’oiseau habite.",
+            "Monique écoute le chant du quetzal et demande à Quentin quel autre oiseau il reconnaît.",
+            "Jacques compare le quetzal au perroquet et montre à Quentin quelles couleurs les distinguent.",
+            "Véronique colorie la queue du quetzal et demande à Jacques quelle partie peindre ensuite.",
+            "Quentin note le nom du quetzal et demande à Monique quels mots Jacques lui dicte."
           ]
         }
       ]
@@ -1746,48 +1717,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Quentin a quinze billes chez Jacques.",
-            "Léa visite quinze boutiques à Québec.",
-            "Marc quitte Paris à quinze heures.",
-            "Karim achète quinze masques magnifiques.",
-            "Pasquale range quinze disques dans le paquet.",
-            "Quinze coqs chantent près du quai.",
-            "Dominique cueille quinze coquelicots rouges.",
-            "Quelqu’un a vu quinze criquets.",
-            "Enrique vend quinze briquets à la boutique.",
-            "Frédérique photographie quinze paquebots blancs."
+            "Quentin compte quinze chaises en classe.",
+            "Monique prépare quinze parts de gâteau.",
+            "Jacques donne quinze francs à Quentin.",
+            "Véronique trouve quinze images dans l’enveloppe.",
+            "Chaque groupe reçoit quinze cartes.",
+            "Quentin pose quinze livres sur l’étagère.",
+            "Monique apporte quinze fruits au marché.",
+            "Jacques lit le quinze dans le calendrier.",
+            "Véronique découpe quinze rectangles en carton.",
+            "Quentin range quinze gobelets à midi."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Jacques compte quinze billes quand il joue avec Quentin.",
-            "Quand Léa ouvre le sac, elle trouve quinze casquettes.",
-            "Marc compte quinze raquettes dans la boutique de Karim.",
-            "Pasquale prépare quinze bouquets de jonquilles pour le quartier.",
-            "Dominique reçoit quinze plaques en plastique quand elle quitte la banque.",
-            "Enrique range quinze marqueurs dans la remorque de Quitterie.",
-            "Véronique remarque que quinze moustiques piquent Jacquot près du kiosque.",
-            "Frédérique invite quinze musiciens à la fête de la banque.",
-            "Jacquot lit quinze questions de technique avant le cours.",
-            "Angélique achète quinze billets pour le paquebot quand il quitte Québec."
+            "Quentin compte quinze chaises en classe quand Jacques ouvre la salle.",
+            "Monique prépare quinze parts de gâteau pour la fête du quartier.",
+            "Jacques donne quinze francs à Quentin quand il revient de la boutique.",
+            "Véronique trouve quinze images dans l’enveloppe que Jacques pose sur la table.",
+            "Chaque groupe reçoit quinze cartes quand la maîtresse lance le jeu.",
+            "Quentin pose quinze livres sur l’étagère pendant que Jacques compte les sacs.",
+            "Monique apporte quinze fruits au marché pour le kiosque de Quentin.",
+            "Jacques lit le quinze dans le calendrier que Monique accroche au mur.",
+            "Véronique découpe quinze rectangles en carton pour la maquette de Quentin.",
+            "Quentin range quinze gobelets à midi quand les groupes quittent la salle."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quentin a quinze ans demain, mais Jacques et Enrique pensent qu’il en a seize.",
-            "Quand Léa pèse quinze pommes, elle remarque que Quitterie en garde quelques autres.",
-            "Marc raconte que quinze élèves quittent l’école quand la cloche sonne chaque jour.",
-            "Karim paie quinze francs pour un bouquet de pâquerettes à la boutique de Pasquale.",
-            "Dominique lit que quinze grands paquebots quittent Québec chaque semaine pendant les vacances.",
-            "Enrique attend quinze minutes devant la banque parce que quelqu’un a perdu la clé.",
-            "Véronique raconte que quinze moustiques ont piqué Jacquot pendant leur pique-nique au quai.",
-            "Frédérique offre quinze raquettes en plastique au club parce que Quitterie fête son anniversaire.",
-            "Jacquot a quinze disques de musique classique et Angélique les écoute avec quelques amis.",
-            "Angélique trouve quinze coquelicots magnifiques quand elle quitte le quartier avec Marc ce matin."
+            "Quentin compte quinze chaises en classe et demande à Monique quelles places garder devant.",
+            "Monique prépare quinze parts de gâteau et indique à Jacques quel couteau Quentin utilise.",
+            "Jacques donne quinze francs à Quentin et lui demande quel billet Monique lui a rendu.",
+            "Véronique trouve quinze images dans l’enveloppe et vérifie quelles photos Quentin a déjà classées.",
+            "Chaque groupe reçoit quinze cartes et demande à Monique quelle couleur il doit garder.",
+            "Quentin pose quinze livres sur l’étagère et indique à Monique quels cahiers restent à ranger.",
+            "Monique apporte quinze fruits au marché et demande à Jacques quels clients attendent.",
+            "Jacques lit le quinze dans le calendrier et montre à Véronique quelle date Quentin choisit.",
+            "Véronique découpe quinze rectangles en carton et demande à Jacques quelle longueur Monique lui conseille.",
+            "Quentin range quinze gobelets à midi et indique à Monique quel carton Jacques laisse dehors."
           ]
         }
       ]
@@ -1799,48 +1770,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Quentin regarde le soleil quelques minutes.",
-            "Pasquale dessine un soleil magnifique.",
-            "Jacqueline regarde le soleil quand il part.",
-            "Monique protège son masque du soleil.",
-            "Le soleil quitte Québec ce soir.",
-            "Dominique achète une casquette contre le soleil.",
-            "Frédérique quitte la boutique sous le soleil.",
-            "Enrique cueille un coquelicot au soleil.",
-            "Angélique prépare un pique-nique au soleil.",
-            "Véronique porte un casque sous le soleil."
+            "Quentin dessine un soleil turquoise.",
+            "Monique cherche le soleil de la maquette.",
+            "Jacques regarde le soleil depuis le quai.",
+            "Véronique voit le soleil du quartier.",
+            "Chaque soleil décore la maquette.",
+            "Quentin se protège du soleil au quai.",
+            "Monique aime le soleil du quai.",
+            "Jacques ajoute le soleil en turquoise.",
+            "Véronique dessine un soleil sur la plaque.",
+            "Quentin évite le soleil sur la barque."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Quand le soleil se couche, Léa quitte le quai avec Quitterie.",
-            "Marc met sa casquette unique parce que le soleil tape fort.",
-            "Karim achète un masque et une casquette quand le soleil brille.",
-            "Pasquale prend un pique-nique au parc quand le soleil revient.",
-            "Dominique ferme la boutique à quatre heures car le soleil se couche.",
-            "Enrique remarque que le soleil brille sur la banque de Québec.",
-            "Véronique dessine un soleil magnifique sur l’étiquette du paquet.",
-            "Frédérique écoute de la musique classique au soleil.",
-            "Jacquot quitte le kiosque quand le soleil frappe le parquet.",
-            "Angélique photographie le soleil sur le quai quand il se lève."
+            "Quentin dessine un soleil turquoise sur la maquette de Jacques.",
+            "Monique cherche le soleil de la maquette que Jacques montre en classe.",
+            "Jacques regarde le soleil depuis le quai quand la brume se lève.",
+            "Véronique voit le soleil du quartier en quittant la boutique.",
+            "Chaque soleil décore la maquette sur la table de Jacques.",
+            "Quentin se protège du soleil au quai avec son chapeau de Jacques.",
+            "Monique aime le soleil du quai quand la pluie se calme.",
+            "Jacques ajoute le soleil en turquoise dans la peinture de sa maquette.",
+            "Véronique dessine un soleil sur la plaque pour la fête du quartier.",
+            "Quentin évite le soleil sur la barque avec Monique et ses amis."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Comme Quentin craint le soleil, il met sa casquette quand il va chez Jacqueline.",
-            "Quand le soleil se lève, Léa quitte la maison avec quelques amis du quartier.",
-            "Marc dit que le soleil est dangereux, alors Quitterie met sa casquette et un masque.",
-            "Pasquale prépare un pique-nique quand le soleil brille, mais Quitterie préfère rester dedans.",
-            "Dominique raconte que le soleil quitte Québec à quatre heures quand l’hiver arrive.",
-            "Enrique cherche sa casquette quelque part parce que le soleil tape très fort.",
-            "Véronique peint un soleil magnifique sur la façade du kiosque quand Quitterie arrive.",
-            "Quelqu’un a laissé un casque au soleil, alors Angélique le range dans la remorque.",
-            "Jacquot lit que le soleil produit une énergie unique que la technique moderne peut capter.",
-            "Frédérique regarde le soleil se coucher quand Jacquot joue de la musique classique."
+            "Quentin dessine un soleil turquoise et montre à Monique quelle couleur il donne au ciel.",
+            "Monique cherche le soleil de la maquette et indique à Quentin quelles couleurs choisir.",
+            "Jacques regarde le soleil depuis le quai et demande à Véronique quelle photo elle prend.",
+            "Véronique voit le soleil du quartier et demande à Jacques quel banc Monique préfère.",
+            "Chaque soleil décore la maquette et Monique demande à Quentin quel dessin garder.",
+            "Quentin se protège du soleil au quai et demande à Monique quand ils rentrent.",
+            "Monique aime le soleil du quai et indique à Jacques quel chemin Quentin veut prendre.",
+            "Jacques ajoute le soleil en turquoise et demande à Quentin quelle couleur vient ensuite.",
+            "Véronique dessine un soleil sur la plaque et montre à Jacques quel modèle Monique préfère.",
+            "Quentin évite le soleil sur la barque et demande à Jacques quel abri se rapproche."
           ]
         }
       ]
@@ -1852,48 +1823,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Quentin fait du sport chaque jeudi.",
-            "Marc quitte le sport à quatre heures.",
-            "Karim achète une raquette de sport unique.",
-            "Pasquale pratique un sport olympique.",
-            "Dominique porte un casque pour le sport.",
-            "Frédérique range son masque de sport.",
-            "Enrique regarde le sport à Québec.",
-            "Véronique adore ce sport technique.",
-            "Quelqu’un perd sa casquette de sport.",
-            "Angélique fait du sport quand il pleut."
+            "Quentin fait du sport au quartier.",
+            "Monique choisit un sport pour Jacques.",
+            "Jacques parle de sport à Quentin.",
+            "Véronique prépare le casque de sport.",
+            "Jacques choisit un sport du quartier.",
+            "Quentin apporte son casque de sport.",
+            "Monique cherche un sport du quartier.",
+            "Jacques parle de sport avec Monique.",
+            "Véronique parle de sport avec Jacques.",
+            "Quentin range chaque sac de sport."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Quand Léa fait du sport, elle porte sa casquette unique.",
-            "Marc achète une raquette et un casque de sport à la boutique.",
-            "Karim regarde le sport olympique avec quelques amis du quartier.",
-            "Pasquale prépare un pique-nique avant le match de sport de Quitterie.",
-            "Dominique quitte la banque à quatre heures pour faire du sport.",
-            "Enrique remarque que ce sport est pratique et pas cher.",
-            "Véronique lit une critique sur ce sport de technique dans le journal.",
-            "Frédérique écoute de la musique classique après le sport.",
-            "Jacquot cherche son masque de sport quelque part dans la remorque.",
-            "Angélique fait du sport chaque jeudi avec Quitterie."
+            "Quentin fait du sport au quartier quand le cours de musique finit.",
+            "Monique choisit un sport pour Jacques dans le programme du quartier.",
+            "Jacques parle de sport à Quentin près du kiosque du stade.",
+            "Véronique prépare le casque de sport quand Monique vient la chercher.",
+            "Jacques choisit un sport du quartier avec les amis de Quentin.",
+            "Quentin apporte son casque de sport quand Jacques ouvre le local.",
+            "Monique cherche un sport du quartier dans le programme de Jacques.",
+            "Jacques parle de sport avec Monique en regardant la maquette du stade.",
+            "Véronique parle de sport avec Jacques quand Jacques quitte la cuisine.",
+            "Quentin range chaque sac de sport dans le placard de Jacques."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Quentin regarde le sport olympique, il rêve de devenir un champion unique.",
-            "Quand Léa fait du sport, elle écoute de la musique classique avec un casque électrique.",
-            "Marc dit que le sport est magnifique, mais Karim préfère lire quelque part tranquille.",
-            "Pasquale achète une raquette et un masque de sport à la boutique pour Quitterie.",
-            "Dominique explique que chaque sport demande une technique différente et beaucoup de pratique quotidienne.",
-            "Enrique fait du sport quand il quitte la banque, puis il rejoint Frédérique au parc.",
-            "Véronique regarde le sport olympique à la télévision pendant que Jacquot prépare un pique-nique.",
-            "Quelqu’un a oublié un casque de sport sur la banquette, alors Angélique le rapporte.",
-            "Quitterie fait du sport quatre fois par semaine parce que Jacquot lui conseille cette technique.",
-            "Frédérique raconte que le sport quotidien lui permet de quitter le stress du bureau."
+            "Quentin fait du sport au quartier et demande à Jacques quel jeu Monique lui conseille.",
+            "Monique choisit un sport pour Jacques et lui demande quelles activités Quentin vient d’essayer.",
+            "Jacques parle de sport à Quentin et montre à Véronique quel terrain reste libre.",
+            "Véronique prépare le casque de sport et demande à Quentin quel casier Jacques veut prendre.",
+            "Jacques choisit un sport du quartier et demande à Monique quel club propose ce cours.",
+            "Quentin apporte son casque de sport et montre à Monique quel côté régler d’abord.",
+            "Monique cherche un sport du quartier et demande à Jacques quels horaires Quentin a choisis.",
+            "Jacques parle de sport avec Monique et demande à Véronique quelle activité Quentin préfère.",
+            "Véronique parle de sport avec Jacques et demande à Monique quel résultat Quentin attend.",
+            "Quentin range chaque sac de sport et indique à Monique quel sac garder ici."
           ]
         }
       ]
@@ -1905,48 +1876,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Quentin regarde le stade olympique.",
-            "Quentin quitte le stade à quatre heures.",
-            "Marc quitte le stade olympique.",
-            "Karim achète une casquette unique au stade.",
-            "Pasquale visite le stade quelques minutes.",
-            "Dominique chante dans le stade magnifique.",
-            "Quelqu’un quitte le stade olympique.",
-            "Enrique oublie sa raquette au stade.",
-            "Frédérique photographie le stade du quartier.",
-            "Véronique attend Jacquot devant le stade."
+            "Quentin ouvre le stade avec Jacques.",
+            "Monique choisit cinq places au stade.",
+            "Jacques dessine le stade du quartier.",
+            "Véronique marche vers le stade du quartier.",
+            "Chaque stade accueille quelques enfants.",
+            "Quentin quitte le stade avant midi.",
+            "Monique retrouve Jacques devant le stade.",
+            "Jacques montre le stade à Quentin.",
+            "Véronique cherche le stade du quartier.",
+            "Quentin revient au stade du quartier."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Quand Léa arrive au stade, elle achète une casquette unique.",
-            "Marc regarde un match au stade olympique quand Quitterie chante.",
-            "Karim quitte le stade quand Quitterie lui téléphone.",
-            "Pasquale vend des boissons et des disques près du stade de Québec.",
-            "Dominique achète un bouquet pour Quitterie devant le stade.",
-            "Enrique range sa raquette et son casque dans la remorque du stade.",
-            "Véronique remarque que le stade est tranquille le dimanche.",
-            "Frédérique écoute la musique du stade depuis le kiosque.",
-            "Jacquot dessine le stade avec un marqueur unique.",
-            "Angélique lit une critique du stade quand elle quitte la banque."
+            "Quentin ouvre le stade avec Jacques quand Jacques arrive au quartier.",
+            "Monique choisit cinq places au stade quand la tribune se remplit.",
+            "Jacques dessine le stade du quartier dans le cahier de Quentin.",
+            "Véronique marche vers le stade du quartier avec Quentin près du quai.",
+            "Chaque stade accueille quelques enfants pour le tournoi de Monique.",
+            "Quentin quitte le stade avant midi quand Jacques ferme la salle.",
+            "Monique retrouve Jacques devant le stade quand Quentin achète les billets.",
+            "Jacques montre le stade à Quentin quand il revient du quai.",
+            "Véronique cherche le stade du quartier que Jacques garde au kiosque.",
+            "Quentin revient au stade du quartier pour retrouver Jacques après le match."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Quand Léa arrive au stade, elle achète une casquette et un bouquet pour Quitterie.",
-            "Marc dit que le stade olympique de Québec est magnifique, mais Karim le trouve grand.",
-            "Pasquale vend quelques disques près du stade parce que Quitterie fête son anniversaire.",
-            "Dominique regarde le match depuis la banquette du stade pendant que Jacquot achète un casque.",
-            "Enrique quitte le stade quand le match finit, puis il rejoint Frédérique au kiosque.",
-            "Véronique raconte que le stade est tranquille le matin, mais bruyant quand l’équipe joue.",
-            "Quelqu’un a oublié une raquette près du stade, alors Angélique la rapporte au kiosque.",
-            "Quitterie dessine le stade avec un marqueur quand Jacquot lui explique la technique.",
-            "Karim lit que le stade accueille quatre mille personnes quand la musique commence.",
-            "Jacqueline attend devant le stade pendant que Marc cherche un casque unique pour elle."
+            "Quentin ouvre le stade avec Jacques et demande à Monique quelle entrée les enfants prennent.",
+            "Monique choisit cinq places au stade et montre à Jacques quel rang Quentin peut rejoindre.",
+            "Jacques dessine le stade du quartier et demande à Véronique quel chemin mène au terrain.",
+            "Véronique marche vers le stade du quartier et indique à Jacques quelle rue prendre ensuite.",
+            "Chaque stade accueille quelques enfants et Jacques demande à Quentin quelles équipes passent ici.",
+            "Quentin quitte le stade avant midi et montre à Monique quel bus part maintenant.",
+            "Monique retrouve Jacques devant le stade et demande à Quentin quel bus le ramènera.",
+            "Jacques montre le stade à Quentin et indique à Véronique quel panneau montre les vestiaires.",
+            "Véronique cherche le stade du quartier et demande à Monique quel bus y mène.",
+            "Quentin revient au stade du quartier et demande à Monique quelle équipe joue ensuite."
           ]
         }
       ]

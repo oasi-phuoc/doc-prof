@@ -37,11 +37,12 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 | [ou](../../src/francais/soutien/phrases/ou.json) | 390 | 390 | 390 | 1 170 |
 | [p](../../src/francais/soutien/phrases/p.json) | 75 | 75 | 72 | 222 |
 | [ph](../../src/francais/soutien/phrases/ph.json) | 340 | 340 | 340 | 1 020 |
+| [q](../../src/francais/soutien/phrases/q.json) | 360 | 360 | 360 | 1 080 |
 | [r](../../src/francais/soutien/phrases/r.json) | 76 | 76 | 72 | 224 |
 | [u](../../src/francais/soutien/phrases/u.json) | 116 | 122 | 110 | 348 |
 | [x-gz](../../src/francais/soutien/phrases/x-gz.json) | 210 | 210 | 210 | 630 |
 | [y](../../src/francais/soutien/phrases/y.json) | 690 | 690 | 690 | 2 070 |
-| **Total des banques partagées** | **5 362** | **5 422** | **5 273** | **16 057** |
+| **Total des banques partagées** | **5 722** | **5 782** | **5 633** | **17 137** |
 
 Les 15 récits du thème « Les phrases » ont aussi été relus. Les 80 phrases servent à la lecture et à la remise en ordre. Les identifiants, les titres et les niveaux des récits sont conservés. [Récits d’Alphabétisation](../../src/alphabetisation/data/stories.ts)
 
@@ -52,7 +53,7 @@ Soutien français et Alphabétisation s’ouvrent sur la série de la lettre A e
 ## Vérifications
 
 ```sh
-node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu f g-g g-j gn h i ill in j k l m n o oi on ou p ph r u x-gz y
+node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu f g-g g-j gn h i ill in j k l m n o oi on ou p ph q r u x-gz y
 node --test tests/soutien/shared-words.test.mjs
 node tests/soutien/series-browser.mjs
 ```
@@ -71,14 +72,15 @@ Dans la banque F, « cerf-volant » et « chou-fleur » regroupent chacun 60 phr
 
 Pour les leçons I et Y, les listes de mots retiennent les marques prononcées /i/. Le compteur du Soutien français compte /i/ avec les deux graphies et propose des phrases de contraste avec « noyau », « crayon », « yoga » ou « voyage ». Les réponses tiennent compte des sons entendus dans le reste de la phrase. Les 69 mots cibles de la banque Y font entendre /i/ avec la lettre Y.
 
+Dans la banque Q, les 60 phrases de « pâquerette » sont regroupées sous la même entrée, avec 20 phrases par niveau.
+
 ## Relecture à poursuivre
 
-- [ ] **Q** — 600 phrases relues sur 1 080.
-- [ ] **Autres consonnes** — `s-s`, `s-z`, `t`, `v`, `w`, `x-ks`, `z`.
+- [ ] **Consonnes** — `s-s`, `s-z`, `t`, `v`, `w`, `x-ks`, `z`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **8 520 phrases dans 8 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **8 040 phrases dans 7 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
