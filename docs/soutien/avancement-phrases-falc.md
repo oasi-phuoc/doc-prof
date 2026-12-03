@@ -80,12 +80,12 @@ Dans la banque S prononcé /s/, « asperge » réunit les variantes au singulier
 
 ## Relecture à poursuivre
 
-- [ ] **T** — 360 phrases relues sur 1 470.
+- [ ] **T** — 1 110 phrases relues sur 1 470.
 - [ ] **Autres consonnes** — `v`, `w`, `x-ks`, `z`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **5 430 phrases dans 5 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **4 680 phrases dans 5 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
