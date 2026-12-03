@@ -331,7 +331,7 @@ export function splitLogistiquePages(
         const limit = budget(0, a5 ? Math.min(fontScale, compact ? 1 : 1.25) : fontScale) - (a5 ? 66 : 55)
         const a5Continuation = limit + (mixed ? 90 : 40) - (questions.some(({ assessment }) => assessment) ? 32 : 0)
         const fragments: TheoryLayoutSlice[] = []
-        const separateSupport = a5 && table.supportOnce && table.rows.length >= 5 &&
+        const separateSupport = a5 && table.supportOnce &&
           height(sliceLogistiqueTable(item, table, { start: 0, end: 1 }), a5, scale) > limit
         const range = (start: number, end: number): LogistiqueTableRange =>
           separateSupport ? { start, end, hideSupport: true } : { start, end }

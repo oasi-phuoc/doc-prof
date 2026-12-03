@@ -16,3 +16,5 @@ Les 31 visuels extraits du PDF sont des fichiers WebP individuels. Leur contenu 
 Les exercices du lot ont une formulation professionnelle et une formulation FALC. Chaque question est classée selon la taxonomie de Bloom et les points sont attribués par critère. Les fiches des publications précédentes conservent leur révision. [Banque active](../../../src/logistique/approved-banks.ts)
 
 Les 108 tests de génération passent. Chromium a contrôlé les 30 configurations des études de cas et 50 exports PDF en A4 et double A5, avec fiche élève et corrigé. La réserve minimale avant le pied de page est de 1,47 px.
+
+Après correction de la pagination, les 30 configurations atteignent la réserve requise de 25 px. Le minimum mesuré est de 29,31 px. Le cas Duplirex passe à 112,83 px en AFP et 113,84 px en CFC en double A5. Le document de livraison est imprimé une fois avant les questions pour chaque exemplaire, et les cinq sous-questions gardent leur ordre sur la fiche et le corrigé.
