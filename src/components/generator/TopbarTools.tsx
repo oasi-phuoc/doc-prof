@@ -559,6 +559,7 @@ export function TopbarTools({
   footerOpen,
   onToggleFooter,
   libreOpen,
+  libreAvailable = !isA5DoubleFormat(settings.sheetFormat),
   libreButtonRef,
   onToggleLibre,
   previewMode,
@@ -570,6 +571,7 @@ export function TopbarTools({
   footerOpen: boolean
   onToggleFooter: () => void
   libreOpen: boolean
+  libreAvailable?: boolean
   libreButtonRef?: Ref<HTMLButtonElement>
   onToggleLibre: () => void
   /** Mode d’aperçu : fiche élève (student) ou corrigé (answers). */
@@ -614,7 +616,7 @@ export function TopbarTools({
         </svg>
       </IconBtn>}
       <IconBtn label="Mode libre" active={libreOpen} onClick={onToggleLibre} buttonRef={libreButtonRef}
-        disabledReason={isA5DoubleFormat(settings.sheetFormat) ? 'Mode libre disponible en A4 uniquement' : undefined}>
+        disabledReason={!libreAvailable ? 'Mode libre disponible en A4 uniquement' : undefined}>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
           <path
             fill="currentColor"

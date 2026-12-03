@@ -2,6 +2,7 @@ import { isIndependentListProfile, liveEditorProfile, usesIndependentHalves } fr
 import { pageBlocks, setPageBlock } from '@/math/page-model'
 import type { ExerciseBlock, PageConfig, WorksheetPage } from '@/math/types'
 import { isLogistiqueDomain } from '@/logistique/catalog'
+import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 
 /** Format de la feuille imprimable. */
 export type SheetFormat = 'a4-portrait' | 'a5-double-landscape'
@@ -55,10 +56,15 @@ export function pageForA5Half(page: PageConfig, half: 'left' | 'right'): PageCon
     const sharedPhrase = profile === 'phrase' && block.verbGroup === 'libre'
     const sharedLegacyQuestions = logistics && !block.libreId
     const rightLibre = independent && half === 'right' ? block.a5RightLibre : undefined
+    const sharedEvaluation = independent && page.domain === LOGISTIQUE_EVALUATION_DOMAIN
     const keepCustomized = independent && half === 'left' && (isIndependentListProfile(profile)
       ? Boolean(block.libreItems?.length) : block.libreItems?.some(({ libreId }) => libreId))
+    const sharedItems = sharedEvaluation && half === 'right'
+      ? block.libreItems?.map((item) => item.libreId ? { ...item, libreId: undefined } : item)
+      : block.libreItems
     next = setPageBlock(next, index, {
       contentSeed: seed,
+      count: rightLibre?.count ?? block.count,
       calliText: undefined,
       gameEntries: undefined,
       gameText: undefined,
@@ -66,8 +72,8 @@ export function pageForA5Half(page: PageConfig, half: 'left' | 'right'): PageCon
       phraseItems: sharedPhrase ? block.phraseItems : undefined,
       phraseInstruction: sharedPhrase ? block.phraseInstruction : undefined,
       libreId: rightLibre?.id ?? (keepCustomized ? block.libreId : undefined),
-      libreItems: rightLibre?.items ?? (keepCustomized || sharedReference || sharedLegacyQuestions ? block.libreItems : undefined),
-      libreInstruction: rightLibre?.instruction ?? (keepCustomized || sharedReference || sharedLegacyQuestions ? block.libreInstruction : undefined),
+      libreItems: rightLibre?.items ?? (keepCustomized || sharedReference || sharedLegacyQuestions || sharedEvaluation ? sharedItems : undefined),
+      libreInstruction: rightLibre?.instruction ?? (keepCustomized || sharedReference || sharedLegacyQuestions || sharedEvaluation ? block.libreInstruction : undefined),
     })
   })
   return next

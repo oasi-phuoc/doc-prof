@@ -25,7 +25,7 @@ Les compteurs se recalculent avec `node scripts/prepare-logistique-glossaire.mjs
 
 ## Domaine Logistique Évaluation
 
-La refonte du mode Libre est planifiée. Le premier lot rendra le choix et le remplacement directement accessibles pour une activité à un seul module, même lorsque son quota est rempli. Le plan décrit aussi la composition par lots, les histoires suivies et les contrôles à la réouverture et à l’impression. [Plan et suivi de la refonte](plan-refonte-libre-evaluation.md)
+Le mode Libre réunit les questions des modules sélectionnés dans une banque à cocher. Le formateur peut remplacer une question même lorsque le quota est rempli, appliquer plusieurs choix ensemble et tirer des questions jusqu’à un maximum de points. Les variantes d’histoire passent par la même banque. Le double A5 permet d’éditer chaque moitié séparément. La synchronisation sur le Worker Fiches déployé reste à vérifier. [Plan et suivi de la refonte](plan-refonte-libre-evaluation.md)
 
 Le domaine **Logistique Évaluation** reprend les banques AFP et CFC. Le sélecteur Diplôme détermine les modules et les questions disponibles pour toute la fiche. On y prépare des évaluations avec des questions indépendantes ou des histoires suivies, un barème et un corrigé. Les domaines Logistique AFP et Logistique CFC proposent les cours et les exercices. Les évaluations enregistrées avant ce changement conservent leur recette, leur tirage et leurs points.
 

@@ -23,6 +23,7 @@ import { logistiqueWordingMode } from '@/logistique/wording'
 import { randomSeed } from '@/math/rng'
 import { isLogistiqueStoryQuestion, logistiqueStoryQuestionChoices, originalLogistiqueStoryQuestion } from '@/logistique/evaluation'
 import { LogistiqueLibreBank } from './LogistiqueLibreBank'
+import { LogistiqueEvaluationEditor } from './LogistiqueEvaluationEditor'
 
 function tcfSupportExercise(items: MathItem[] | undefined): TcfExercise | undefined {
   const tcf = items?.find((item) => item.tcf?.kind === 'support')?.tcf
@@ -104,7 +105,8 @@ type LibreActivityEditorProps = {
   grammarSelection: GrammarSnapshot | null
   grammarCanRegenerate: boolean
   arithmeticId: string
-  halfEditor?: { value: 'left' | 'right'; setValue: (half: 'left' | 'right') => void; content: SheetBlockItems | null; id: string }
+  halfEditor?: { value: 'left' | 'right'; setValue: (half: 'left' | 'right') => void; content: SheetBlockItems | null; id: string;
+    twin?: { content: SheetBlockItems | null; id: string } }
   maxQuestions: number
   transientFields: Record<string, string>
   onTransientField: (id: string, text: string | null) => void
@@ -137,6 +139,7 @@ type LibreActivityEditorProps = {
   renderedExercise?: TcfExercise
   logistiqueItemsOnSheet?: MathItem[]
   logistiqueActiveItems?: MathItem[]
+  logistiqueDefaultPoints?: number
   updatePage: (patch: Partial<ExerciseBlock>) => void
   /** Régénère l’exercice actif (autres nombres / autre tirage banque). */
   onRegenerateBlock?: (blockIndex: number, half?: 'left' | 'right', target?: string | readonly string[]) => void
@@ -211,6 +214,7 @@ export function LibreActivityEditor({
   renderedExercise,
   logistiqueItemsOnSheet,
   logistiqueActiveItems,
+  logistiqueDefaultPoints = 1,
   updatePage,
   onRegenerateBlock,
 }: LibreActivityEditorProps) {
@@ -225,7 +229,8 @@ export function LibreActivityEditor({
   const logistiquePhotos = logistiqueQuestionType ? {
     defaultModule: logistiqueQuestionType.module,
     byModule: logistiqueQuestionPhotos(logistiqueQuestionType,
-      [...new Set(genericItems.map((item) => item.logistiqueSource?.module ?? item.logistiqueLocalModule ?? logistiqueQuestionType.module))],
+      activeBlock.logistiqueSelection?.modules ??
+        [...new Set(genericItems.map((item) => item.logistiqueSource?.module ?? item.logistiqueLocalModule ?? logistiqueQuestionType.module))],
       activeBlock.logistiqueBankRevision),
   } : undefined
   const independentEvaluation = evalMode && !storyEvaluation && Boolean(logistiqueQuestionType)
@@ -234,7 +239,7 @@ export function LibreActivityEditor({
     : evalMode ? activeBlock.logistiqueSelection?.modules : undefined
   const quantities = independentEvaluation ? activeBlock.logistiqueSelection?.quantities : undefined
   const remainingSlots = quantities && logistiqueQuestionType
-    ? logistiqueRemainingSlots(genericItems, logistiqueQuestionType.module, quantities) : undefined
+    ? logistiqueRemainingSlots(halfEditor?.content?.items ?? genericItems, logistiqueQuestionType.module, quantities) : undefined
   const logistiqueEditor = logistiqueQuestionType ? {
     kind: logistiqueQuestionType.kind,
     diploma: logistiqueQuestionType.diploma,
@@ -266,7 +271,14 @@ export function LibreActivityEditor({
     activeBlock.libreItems ?? arithmeticContent?.items ?? activeItems, editedActivityId) : activeItems
   const logicContent = logic && (halfEditor?.content ?? logic)
   const questions = textExercise ? halfEditor?.content ?? textExercise :
-    logistiqueQuestionType ? { items: genericItems, instruction: activeBlock.libreInstruction ?? logistiqueQuestionType.instruction } : null
+    logistiqueQuestionType ? halfEditor?.content ?? { items: genericItems,
+      instruction: activeBlock.libreInstruction ?? logistiqueQuestionType.instruction } : null
+  const composeLogistique = Boolean(evalMode && logistiqueEditor && questions)
+  const compositionItems = composeLogistique && questions ? identifyItems(questions.items, editedActivityId) : []
+  const compositionConfig = { ...activeBlock,
+    count: rightHalf ? activeBlock.a5RightLibre?.count ?? activeBlock.count : activeBlock.count,
+    domain: activeSheet?.domain ?? logistiqueQuestionType?.domain ?? 'logistique-eva' }
+  const compositionElsewhere = logistiqueItemsOnSheet?.filter((item) => !logistiqueActiveItems?.includes(item)) ?? []
   const questionInstruction = questions?.instruction ?? ''
   const wordListContent = letterGrid && (halfEditor?.content ?? letterGrid)
   const orderedPhrases = phraseOrder && (halfEditor?.content ?? phraseOrder)
@@ -302,9 +314,9 @@ export function LibreActivityEditor({
   const stageIndex = activeSheet?.blocks.find((block, position) => (block.sourceBlockIndex ?? position) === safeBlockIndex)
     ?.items[0]?.grammarScenarioStage ?? 0
   const stage = scenario?.stages[stageIndex]
-  function editActivityItems(items: MathItem[], instruction: string, keepCount = false) {
+  function editActivityItems(items: MathItem[], instruction: string, keepCount = false, newCount?: number) {
     if (rightHalf) {
-      updatePage({ a5RightLibre: { id: editedActivityId, items, instruction } })
+      updatePage({ a5RightLibre: { id: editedActivityId, items, instruction, count: newCount ?? activeBlock.a5RightLibre?.count } })
       return
     }
     const breaks = logistiqueEditor && activeBlock.tcfPageBreakAfter && questions
@@ -312,10 +324,15 @@ export function LibreActivityEditor({
         activeBlock.tcfPageBreakAfter?.[index] ? [libreId] : []))
       : undefined
     const count = logistiqueEditor ? Math.max(1, items.length) : items.length
+    const twin = composeLogistique && !activeBlock.a5RightLibre ? halfEditor?.twin : undefined
     updatePage({
       libreId: editedActivityId, libreItems: items, libreInstruction: instruction,
+      ...(twin?.content ? { a5RightLibre: {
+        id: twin.id, instruction: twin.content.instruction, count: activeBlock.count,
+        items: identifyItems(twin.content.items.map((item) => ({ ...item, libreId: undefined })), twin.id),
+      } } : {}),
       ...(breaks ? { tcfPageBreakAfter: items.map(({ libreId }) => breaks.has(libreId)) } : {}),
-      ...(!halfEditor && (!isTpmLike || mathAssessment === 'custom' && arithmeticItems.length === activeBlock.count) &&
+      ...(newCount !== undefined ? { count: newCount } : !halfEditor && (!isTpmLike || mathAssessment === 'custom' && arithmeticItems.length === activeBlock.count) &&
         !keepCount && count !== activeBlock.count ? { count } : {}),
     })
   }
@@ -325,9 +342,7 @@ export function LibreActivityEditor({
       return
     }
     const items = identifyItems(questions.items, editedActivityId)
-    const elsewhere = logistiqueItemsOnSheet?.filter((item) => !logistiqueActiveItems?.includes(item))
-    const next = redrawLogistiqueEvaluation({ ...activeBlock, domain: activeSheet?.domain ?? logistiqueQuestionType.domain },
-      items, randomSeed(), elsewhere, target)
+    const next = redrawLogistiqueEvaluation(compositionConfig, items, randomSeed(), compositionElsewhere, target, composeLogistique)
     if (!next) {
       setQuestionNotice({
         activity: editedActivityId,
@@ -474,7 +489,7 @@ export function LibreActivityEditor({
           preferred={soutienType1Words} excluded={activeBlock.soutienExcludeWords}
           onChange={(items) => editActivityItems(items, audioSeries.instruction, true)} />
       ) : null}
-      {logistiqueQuestionType && !storyEvaluation && (
+      {logistiqueQuestionType && !storyEvaluation && !composeLogistique && (
         <LogistiqueLibreBank key={logistiqueQuestionType.id} type={logistiqueQuestionType} revision={activeBlock.logistiqueBankRevision}
           presentation={logistiquePresentationFor(activeBlock)}
           wording={wording}
@@ -487,12 +502,34 @@ export function LibreActivityEditor({
             else updatePage({ libreItems: [...genericItems, ...added] })
           }} />
       )}
-      {story && <button type="button" className="button small secondary" onClick={() => redrawQuestions()}>
+      {story && !composeLogistique && <button type="button" className="button small secondary" onClick={() => redrawQuestions()}>
         Renouveler les questions de la trame
       </button>}
-      {(independentEvaluation || storyEvaluation) && questionNotice?.activity === editedActivityId &&
+      {!composeLogistique && (independentEvaluation || storyEvaluation) && questionNotice?.activity === editedActivityId &&
         <p className="muted" role="status">{questionNotice.message}</p>}
-      {questions && (questions.items.length > 0 || logistiqueEditor) ? (
+      {composeLogistique && logistiqueQuestionType && logistiqueEditor ? (
+        <LogistiqueEvaluationEditor key={editedActivityId} config={compositionConfig} type={logistiqueQuestionType}
+          story={story} modules={logistiqueEditor.modules} items={compositionItems} otherItems={compositionElsewhere}
+          instruction={questionInstruction} points={activeBlock.pointsPerQuestion ?? logistiqueDefaultPoints}
+          note={questionNotice?.activity === editedActivityId ? questionNotice.message : undefined}
+          onRenew={redrawQuestions} onRestore={logistiqueEditor.original}
+          onClearQuestion={(item) => item.options?.forEach((_, position) => onTransientField?.(`${item.libreId}:choix:${position}`, null))}
+          onChange={(items, count) => {
+            setQuestionNotice(undefined)
+            editActivityItems(identifyItems(items, editedActivityId), questionInstruction, true, count)
+          }}
+          onInstruction={(instruction) => editActivityItems(compositionItems, instruction, true)}
+          renderEditor={(view, selectCreated) => <GenericLibreEditor direct instruction={questionInstruction} items={compositionItems}
+            logistiqueEditView={view} logistique={logistiqueEditor} logistiquePhotos={logistiquePhotos}
+            fields={transientFields} writeField={onTransientField}
+            onChangeInstruction={(instruction) => editActivityItems(compositionItems, instruction, true)}
+            onChangeItems={(items) => {
+              const identified = identifyItems(items, editedActivityId)
+              editActivityItems(identified, questionInstruction, true)
+              if (identified.length > compositionItems.length) selectCreated(identified.at(-1)?.libreId)
+            }} />}
+        />
+      ) : questions && (questions.items.length > 0 || logistiqueEditor) ? (
         <GenericLibreEditor
           key={editedActivityId}
           direct

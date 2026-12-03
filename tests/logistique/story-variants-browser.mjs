@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
-import { generatorButton } from '../generator-controls.mjs'
 
 const externalUrl = process.env.LOGISTIQUE_TEST_URL
 const baseURL = externalUrl ?? 'http://127.0.0.1:5190'
@@ -28,26 +27,28 @@ try {
   })
   await page.goto('/generateur')
   await page.getByRole('button', { name: 'Mode libre', exact: true }).click({ timeout: 90000 })
-  const cards = page.locator('.generic-libre-editor .libre-item-card')
+  const cards = page.locator('.logistique-composition-row')
   const first = cards.nth(0)
   const last = cards.nth(2)
-  const initial = await first.getByRole('textbox', { name: 'Énoncé', exact: true }).inputValue()
+  const prompt = (row) => row.locator('.logistique-composition-prompt').innerText()
+  const initial = await prompt(first)
   assert.match(initial, /quantité reçue moins quantité annoncée/)
   await first.getByRole('button', { name: 'Choisir une variante pour la question 1', exact: true }).click()
-  await generatorButton(first, 'Nouvelle question').click()
-  await first.getByRole('option', { name: /annoncé moins reçu/ }).click()
-  await first.getByRole('button', { name: 'Remplacer par cette question', exact: true }).click()
-  const manual = await first.getByRole('textbox', { name: 'Énoncé', exact: true }).inputValue()
+  const bank = page.getByRole('dialog', { name: 'Choisir une variante' })
+  await bank.getByRole('checkbox', { name: /annoncé moins reçu/ }).check()
+  await bank.getByRole('button', { name: 'Appliquer la sélection (1)', exact: true }).click()
+  const manual = await prompt(first)
   assert.match(manual, /annoncé moins reçu/)
 
   await last.getByRole('button', { name: 'Verrou de la question 3', exact: true }).click()
-  const protectedPrompt = await last.getByRole('textbox', { name: 'Énoncé', exact: true }).inputValue()
+  const protectedPrompt = await prompt(last)
   await page.getByRole('button', { name: 'Renouveler les questions de la trame', exact: true }).click()
-  assert.equal(await first.getByRole('textbox', { name: 'Énoncé', exact: true }).inputValue(), manual)
-  assert.equal(await last.getByRole('textbox', { name: 'Énoncé', exact: true }).inputValue(), protectedPrompt)
-  assert.match(await cards.nth(1).getByRole('textbox', { name: 'Énoncé', exact: true }).inputValue(), /tout de suite/)
+  assert.equal(await prompt(first), manual)
+  assert.equal(await prompt(last), protectedPrompt)
+  assert.match(await prompt(cards.nth(1)), /tout de suite/)
+  await cards.nth(1).getByText('Autres actions', { exact: true }).click()
   await cards.nth(1).getByRole('button', { name: 'Régénérer la question', exact: true }).click()
-  assert.match(await cards.nth(1).getByRole('textbox', { name: 'Énoncé', exact: true }).inputValue(), /Aucune unité n’est réservée/)
+  assert.match(await prompt(cards.nth(1)), /Aucune unité n’est réservée/)
 
   await page.emulateMedia({ media: 'print' })
   const paper = page.locator('.print-only-sheets')

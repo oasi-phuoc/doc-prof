@@ -1,4 +1,5 @@
 import { ANSWER_LINE_HEIGHT_PX_MAX, ANSWER_LINE_HEIGHT_PX_MIN, COLUMN_GAP_PX_MAX, QUESTION_GAP_PX_MAX, validActivityGap } from '../math/activity-spacing.ts'
+import { LOGISTIQUE_EVALUATION_DOMAIN } from '../logistique/domains.ts'
 
 export const LIBRE_IMAGE_MAX_CHARS = 120_000
 export const FICHE_BODY_MAX_CHARS = 800_000
@@ -94,7 +95,7 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
     activities.add(id)
     return true
   }
-  function validActivity(block: unknown) {
+  function validActivity(block: unknown, allowEmptyRight: boolean) {
     if (!record(block) || !validTcfMetadata(block.tcfExercise)) return false
     if (block.grammarCoStatementSelection !== undefined) {
       const selection = block.grammarCoStatementSelection
@@ -157,7 +158,9 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
     if (block.a5RightLibre !== undefined) {
       const right = block.a5RightLibre
       if (!record(right) || !registerActivity(right.id) || !Array.isArray(right.items) ||
-        !right.items.length || right.items.length > 100 ||
+        (!allowEmptyRight && !right.items.length) || right.items.length > 100 ||
+        (right.count !== undefined && (typeof right.count !== 'number' || !Number.isSafeInteger(right.count) ||
+          right.count < 1 || right.count > 100)) ||
         (right.instruction !== undefined && typeof right.instruction !== 'string') || !validItems(right.items, right.id)) return false
     }
     const items = block.libreItems
@@ -166,7 +169,7 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
   const mathCovers: Record<string, string> = { tpm: 'tpm-consignes', 'tcm-csc': 'tcm-csc-consignes', 'tcm-cfr': 'tcm-cfr-consignes' }
   const frenchDomains = ['tpf', 'tcf-csc', 'tcf-cfr', 'tcf-b1']
   return pages.every((page, index) =>
-    validActivity(page) && record(page) &&
+    record(page) && validActivity(page, page.domain === LOGISTIQUE_EVALUATION_DOMAIN) &&
     (page.customMathAssessment === undefined || (index === 0 && page.customMathAssessment === true &&
       typeof page.domain === 'string' && Object.hasOwn(mathCovers, page.domain) && page.exerciseType === mathCovers[page.domain] &&
       pages.length > 1 && pages.every((candidate) => record(candidate) && candidate.domain === page.domain))) &&
@@ -174,6 +177,7 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
       typeof page.domain === 'string' && frenchDomains.includes(page.domain) && page.exerciseType === 'tcf-consignes' &&
       pages.length > 1 && pages.every((candidate) => record(candidate) && candidate.domain === page.domain))) &&
     (page.extraBlocks == null || (Array.isArray(page.extraBlocks) && page.extraBlocks.every((block) =>
-      record(block) && block.customMathAssessment === undefined && block.customFrenchAssessment === undefined && validActivity(block)))),
+      record(block) && block.customMathAssessment === undefined && block.customFrenchAssessment === undefined &&
+      validActivity(block, page.domain === LOGISTIQUE_EVALUATION_DOMAIN)))),
   )
 }

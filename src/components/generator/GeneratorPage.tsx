@@ -162,7 +162,8 @@ export function GeneratorPage({
   const [sheetFormat, setSheetFormat] = useState<SheetFormat>(
     () => openedFiche?.recipe.sheetFormat ?? 'a4-portrait',
   )
-  const libreAvailable = !isA5DoubleFormat(sheetFormat)
+  const independentLogistique = pages[0]?.domain === LOGISTIQUE_EVALUATION_DOMAIN
+  const libreAvailable = !isA5DoubleFormat(sheetFormat) || independentLogistique
   const [hideChrome, setHideChrome] = useState(
     () => openedFiche?.recipe.hideChrome ?? false,
   )
@@ -245,9 +246,6 @@ export function GeneratorPage({
     evaluation: evalMode,
   }), [sheetFormat, hideChrome, fontSizes.default, evalMode])
   const worksheets = useMemo(() => buildWorksheets(pages, seed, pointsPerQuestion, logisticsLayout), [pages, seed, pointsPerQuestion, logisticsLayout])
-  const logistiqueItemsOnSheet = useMemo(() =>
-    worksheets[0] && isLogistiqueDomain(worksheets[0].domain) ? worksheets.flatMap((sheet) => sheet.items) : undefined,
-  [worksheets])
   const [libreSnapshot, setLibreSnapshot] = useState<PageConfig[] | null>(
     () => libreAvailable ? openedFiche?.recipe.libreSnapshot ?? null : null,
   )
@@ -257,7 +255,7 @@ export function GeneratorPage({
   }
   function changeSheetFormat(format: SheetFormat) {
     setSheetFormat(format)
-    if (isA5DoubleFormat(format)) closeLibre()
+    if (isA5DoubleFormat(format) && !independentLogistique) closeLibre()
   }
   const revision = useMemo<LibreRevision>(() => ({
     pages, seed, institutional, evalMode, pointsPerQuestion, libreSnapshot,
@@ -291,7 +289,8 @@ export function GeneratorPage({
     restore: (next) => {
       libreHistory.clearHistory()
       restoreRevision(next.revision)
-      setLibreMode(next.libreMode && !isA5DoubleFormat(next.revision.sheetFormat ?? sheetFormat))
+      setLibreMode(next.libreMode && (!isA5DoubleFormat(next.revision.sheetFormat ?? sheetFormat) ||
+        next.revision.pages[0]?.domain === LOGISTIQUE_EVALUATION_DOMAIN))
       setLibreView('editor')
       if (next.previewMode !== undefined) setMode(next.previewMode)
       setSheetIndex(next.sheetIndex)
@@ -405,7 +404,14 @@ export function GeneratorPage({
     setValue: setEditableHalf,
     content: blockItemsForConfig(halfSheets, pageIndex, safeBlockIndex),
     id: arithmeticActivityId(activeBlock, seed, pageIndex, safeBlockIndex, reservedActivityIds, editableHalf),
+    twin: independentLogistique && editableHalf === 'left' && a5RightWorksheets ? {
+      content: blockItemsForConfig(a5RightWorksheets, pageIndex, safeBlockIndex),
+      id: arithmeticActivityId(activeBlock, seed, pageIndex, safeBlockIndex, reservedActivityIds, 'right'),
+    } : undefined,
   } : undefined
+  const selectedWorksheets = halfEditor && halfSheets ? halfSheets : worksheets
+  const logistiqueItemsOnSheet = useMemo(() => selectedWorksheets[0] && isLogistiqueDomain(selectedWorksheets[0].domain)
+    ? selectedWorksheets.flatMap((sheet) => sheet.items) : undefined, [selectedWorksheets])
   const available = topicsForDomain(activePage.domain, activeBlock.exerciseType)
   const typeChoices = typeMenuChoicesForBlock(activePage.domain, activeBlock)
   const firstExerciseNo = exerciseStartIndex(pages, pageIndex)
@@ -1079,6 +1085,7 @@ export function GeneratorPage({
             footerOpen={footerPanelOpen}
             onToggleFooter={() => setFooterPanelOpen((open) => !open)}
             libreOpen={libreMode}
+            libreAvailable={libreAvailable}
             libreButtonRef={libreButtonRef}
             onToggleLibre={() => {
               if (!libreAvailable) return
@@ -1251,8 +1258,9 @@ export function GeneratorPage({
                 activeBlock={activeBlock}
                 activeSheet={activeSheet}
                 logistiqueItemsOnSheet={logistiqueItemsOnSheet}
+                logistiqueDefaultPoints={pointsPerQuestion}
                 logistiqueActiveItems={logistiqueItemsOnSheet
-                  ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items : undefined}
+                  ? blockItemsForConfig(selectedWorksheets, pageIndex, safeBlockIndex)?.items : undefined}
                 safeBlockIndex={safeBlockIndex}
                 isPhraseDomain={ctx.isPhraseDomain}
                 isNumberLibreDomain={ctx.isNumberLibreDomain}

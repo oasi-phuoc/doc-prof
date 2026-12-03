@@ -69,6 +69,8 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
     { key: 'readingMinutes', label: 'Lecture des supports et consignes en minutes', estimate: duration.reading },
     { key: 'reviewMinutes', label: 'Marge de relecture en minutes', estimate: duration.review },
   ] as const
+  const right = activeBlock.a5RightLibre
+  const customized = [...(activeBlock.libreItems ?? []), ...(right?.items ?? [])]
 
   function update(codes: string[], allocation?: Record<string, number>, increasing = false) {
     const requested = story ? Object.fromEntries(codes.map((code) => [code, 1])) : allocation
@@ -76,16 +78,17 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
       setNotice('Choisissez au moins un module de la trame et une question pour chacun des modules retenus.')
       return
     }
-    if (activeBlock.libreItems?.some(({ libreLocked }) => libreLocked)) {
+    if (customized.some(({ libreLocked }) => libreLocked)) {
       setNotice('Déverrouillez les questions protégées avant de changer la sélection.')
       return
     }
-    if (activeBlock.libreItems?.length &&
+    if (customized.length &&
         !window.confirm('Modifier la sélection remplacera le contenu libre de cette activité. Continuer ?')) return
     setNotice('')
     const change = {
       logistiqueSelection: { modules: codes, quantities: requested },
       libreItems: undefined,
+      a5RightLibre: undefined,
       tcfPageBreakAfter: undefined,
     }
     if (increasing) {
@@ -103,7 +106,7 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
 
   function startStory(codes: string[], initial = evaluation.story ?? initialLogistiqueStory) {
     if (type.kind !== 'maths' || !logistiqueStorySelectionCompatible(codes, undefined, initial)) return
-    if (activeBlock.libreItems?.some(({ libreLocked }) => libreLocked)) {
+    if (customized.some(({ libreLocked }) => libreLocked)) {
       setNotice('Déverrouillez les questions protégées avant d’appliquer la trame.')
       return
     }
@@ -114,9 +117,10 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
     }
     const nextStory = switching ? initial : evaluation.story ?? initial
     const questions = logistiqueStoryQuestions(nextStory, codes)
-    const sameStoryQuestions = activeBlock.libreItems?.length === questions.length && questions.every((question) =>
-      activeBlock.libreItems!.some((item) => item.logistiqueSource?.id === question.logistiqueSource?.id))
-    if (activeBlock.libreItems?.length && !sameStoryQuestions &&
+    const hasSameSteps = (items?: MathItem[]) => !items || items.length === questions.length && questions.every((question) =>
+      items.some((item) => item.logistiqueSource?.module === question.logistiqueSource?.module))
+    const sameStoryQuestions = Boolean(story && !switching && hasSameSteps(activeBlock.libreItems) && hasSameSteps(right?.items))
+    if (customized.length && !sameStoryQuestions &&
       !window.confirm('Appliquer cette histoire remplacera les questions actuelles de cette activité. Continuer ?')) return
     setNotice('')
     updatePage({
@@ -124,7 +128,7 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
       logistiqueSelection: { modules: codes, quantities: Object.fromEntries(codes.map((code) => [code, 1])) },
       logistiqueGapMode: undefined, logistiquePresentation: undefined,
       count: codes.length,
-      ...(sameStoryQuestions ? {} : { libreItems: undefined, tcfPageBreakAfter: undefined }),
+      ...(sameStoryQuestions ? {} : { libreItems: undefined, a5RightLibre: undefined, tcfPageBreakAfter: undefined }),
     })
   }
 
@@ -132,9 +136,27 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
     if (!story) return undefined
     const validation = applyLogistiqueStoryChange(story, next, selection, activeBlock.libreItems)
     if (validation.conflict) return validation.conflict
+    const twin = right && applyLogistiqueStoryChange(story, next, selection, right.items)
+    if (twin?.conflict) return `Moitié droite. ${twin.conflict}`
+    const before = activeBlock.libreItems ?? logistiqueStoryQuestions(story, selection)
+    const after = validation.items ?? logistiqueStoryQuestions(next, selection)
+    const touched = new Set<string>()
+    function changedModules(original: MathItem[], updated: MathItem[]) {
+      updated.forEach((item, index) => {
+        const previous = original[index]
+        if (item.logistiqueSource && (item.prompt !== previous?.prompt || item.answer !== previous?.answer ||
+          item.calcAnswer !== previous?.calcAnswer || item.logistiqueNarrative !== previous?.logistiqueNarrative)) {
+          touched.add(item.logistiqueSource.module)
+        }
+      })
+    }
+    changedModules(before, after)
+    if (right && twin?.items) changedModules(right.items, twin.items)
+    setNotice(touched.size ? `Étapes actualisées · ${[...touched].join(', ')}.` : '')
     updatePage({
       logistiqueEvaluation: { ...evaluation, story: next },
       ...(validation.items ? { libreItems: validation.items } : {}),
+      ...(right && twin?.items ? { a5RightLibre: { ...right, items: twin.items } } : {}),
     })
     return undefined
   }
@@ -176,7 +198,8 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
       </SelectBox>}
       {story && <LogistiqueStoryFields story={story} modules={selection} onChange={changeStory} />}
       {story && <button type="button" className="button small secondary" onClick={() => {
-        setNotice(changeStory(logistiqueStoryVariant(story, randomSeed())) ?? '')
+        const conflict = changeStory(logistiqueStoryVariant(story, randomSeed()))
+        if (conflict) setNotice(conflict)
       }}>Proposer d’autres quantités</button>}
       {notice && <p role="status" className="muted">{notice}</p>}
       <SelectBox label="Thème" value={theme} onChange={setTheme}>

@@ -33,8 +33,7 @@ try {
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: base }])
   await context.addInitScript(() => {
     localStorage.setItem('clairfle-fiche-sync', 'logistique-mix-browser')
-    if (location.pathname !== '/generateur' || sessionStorage.getItem('logistique-mix-fixture')) return
-    sessionStorage.setItem('logistique-mix-fixture', '1')
+    if (location.pathname !== '/generateur') return
     history.replaceState({ ...history.state, clairfleFiche: { id: 'logistique-mix-fixture', name: 'Formats et images',
       recipe: { version: 1, seed: 76, institutional: { documentTitle: 'Formats et images' }, evalMode: true,
         pointsPerQuestion: 1, libreMode: false, libreSnapshot: null, printCorrections: true, sheetFormat: 'a4-portrait',
@@ -71,6 +70,7 @@ try {
   await sheet.locator('.logistique-choices.is-multiple').first().waitFor()
   await sheet.locator('.logistique-response-lines').first().waitFor()
   await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
+  await page.getByRole('button', { name: 'Modifier la question 1', exact: true }).click()
   const card = page.locator('.generic-libre-editor .libre-item-card').first()
   const imageFields = card.locator('.logistique-image-fields').first()
   await imageFields.getByText('Image de la question', { exact: true }).click()

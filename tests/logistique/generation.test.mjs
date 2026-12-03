@@ -33,7 +33,7 @@ const catalog = load(root + '/src/logistique/catalog.ts')
 const { generateLogistique, logistiqueDocumentTitle, logistiqueHasSummary, logistiqueQuestionItems, logistiqueQuestionPhotos } = load(root + '/src/logistique/generate.ts')
 const { assignLogistiqueReplacement, availableLogistiqueQuestions, logistiqueReplacementChoices,
   retainLogistiqueQuestions, newLogistiqueQuestion, reviewableLogistiqueAnswer,
-  redrawLogistiqueEvaluation, logistiqueRemainingSlots } = load(root + '/src/logistique/libre.ts')
+  drawLogistiqueToPoints, fillLogistiqueEvaluation, redrawLogistiqueEvaluation, logistiqueRemainingSlots } = load(root + '/src/logistique/libre.ts')
 const { buildPage } = load(root + '/src/math/generate.ts')
 const { initialLogistiqueStory, allocateLogistiquePoints, applyLogistiqueStoryChange, logistiqueDuration,
   logistiqueStoryVariant, validLogistiqueStory } = load(root + '/src/logistique/evaluation.ts')
@@ -63,6 +63,37 @@ function config(diploma, module, kind) {
     columns: 1,
   }
 }
+
+test('le tirage au barème optimise le total sous le plafond, conserve les choix et respecte les quotas', () => {
+  const page = { ...config('AFP', '306', 'verification'), domain: 'logistique-eva',
+    logistiqueSelection: { modules: ['306', '308'], quantities: { 306: 2, 308: 2 } } }
+  const type = catalog.logistiqueType(page.exerciseType)
+  const question = (id, module, points, prompt = id) => ({
+    layout: 'text', prompt, answer: id, points, logistiqueSource: { id, module, revision: 'v1' },
+  })
+  const manual = { ...question('choisie', '306', 2), logistiqueManual: true, libreId: 'place-1' }
+  const occupied = question('autre-activité', '308', 4.5, 'Une question déjà utilisée')
+  const pool = [question('longue', '306', 5), question('courte', '306', 2.5), question('milieu', '308', 3),
+    question('petite', '308', 1.5), question('autre-version', '308', 4.5, occupied.prompt)]
+  const draw = (maximum) => drawLogistiqueToPoints(page, type, [manual], pool, [occupied], maximum, 1, 42)
+  const exact = draw(6)
+  assert.equal(exact.total, 6)
+  assert.equal(exact.items[0], manual)
+  assert.deepEqual(new Set(exact.items.slice(1).map(({ logistiqueSource }) => logistiqueSource.id)), new Set(['courte', 'petite']))
+  assert.equal(draw(5.5).total, 5)
+  assert.deepEqual(draw(1.5), { error: 'protected' })
+})
+
+test('compléter des places libres conserve les places occupées et signale un quota impossible', () => {
+  const page = { ...config('CFC', '306', 'verification'), domain: 'logistique-eva', count: 3 }
+  const [question] = generateLogistique(page, 42).items
+  const result = fillLogistiqueEvaluation(page, [question], 91)
+  assert.equal(result.items.length, 3)
+  assert.equal(result.items[0], question)
+  assert.equal(new Set(result.items.map(({ logistiqueSource }) => logistiqueSource.id)).size, 3)
+  assert(fillLogistiqueEvaluation({ ...page, count: 300, logistiqueSelection: { modules: ['306'], quantities: { 306: 300 } } },
+    [question], 91).missing > 0)
+})
 
 test('le catalogue propose les six types dans les 143 sous-thèmes autorisés', () => {
   for (const [diploma, themes, modules] of [['CFC', 9, 80], ['AFP', 7, 63]]) {

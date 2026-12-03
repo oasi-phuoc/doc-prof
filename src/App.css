@@ -2099,6 +2099,38 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .logistique-bank-question input{margin:0}
 .logistique-bank-lot{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
 .logistique-bank-lot input{width:4.3em}
+.logistique-composition{display:grid;gap:12px;min-width:0}
+.logistique-composition h3,.logistique-composition p,.logistique-picker p,.logistique-picker h3{margin:0}
+.logistique-composition header{display:grid;gap:4px}
+.logistique-composition-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.logistique-composition-list,.logistique-picker-results,.logistique-picker-selection ul{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.logistique-composition-row,.logistique-picker-results>li{display:grid;gap:8px;padding:10px;border:1px solid var(--line,#ddd6e4);border-radius:10px;min-width:0}
+.logistique-composition-row.is-vacant{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;border-style:dashed}
+.logistique-composition-question{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline}
+.logistique-composition-prompt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.logistique-composition-more summary,.logistique-composition>details>summary{width:fit-content;cursor:pointer;font-size:.9em}
+.logistique-composition-more[open]>div,.logistique-composition>details[open]>:not(summary){margin-top:8px}
+.logistique-composition-detail .libre-item-card{padding:8px 0;border:0;grid-template-columns:minmax(0,1fr)}
+.logistique-composition-detail .libre-item-num{display:none}
+.logistique-picker{color:var(--ink,#222);background:var(--surface,#fff);border:1px solid var(--line,#ddd6e4);border-radius:14px;padding:0;width:min(640px,calc(100vw - 24px));max-width:none;max-height:min(88dvh,800px);overflow:hidden}
+.logistique-picker[open]{display:flex;flex-direction:column}
+.logistique-picker::backdrop{background:rgb(24 18 34 / .48)}
+.logistique-picker-header,.logistique-picker-footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:12px 16px}
+.logistique-picker-header{border-bottom:1px solid var(--line,#ddd6e4)}
+.logistique-picker-footer{border-top:1px solid var(--line,#ddd6e4)}
+.logistique-picker-body{display:grid;gap:12px;min-height:0;padding:12px 16px;overflow:auto}
+.logistique-picker-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.logistique-picker-check{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:10px;cursor:pointer}
+.logistique-picker-check input{width:1.15rem;height:1.15rem;margin:2px 0;accent-color:var(--purple)}
+.logistique-picker-check span,.logistique-picker-selection span{overflow-wrap:anywhere;white-space:pre-line}
+.logistique-picker-correction{padding:8px;background:var(--panel,#f6f3f9);border-radius:8px}
+.logistique-picker-selection{min-height:0;max-height:24dvh;overflow:auto;padding:8px 16px;border-top:1px solid var(--line,#ddd6e4)}
+.logistique-picker-selection li{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.logistique-picker-selection li .button{flex-shrink:0}
+@media(max-width:600px){
+  .logistique-picker{width:100%;margin:auto 0 0;max-height:94dvh;border-radius:14px 14px 0 0}
+  .logistique-picker-header,.logistique-picker-body,.logistique-picker-footer,.logistique-picker-selection{padding-inline:12px}
+}
 .logistique-gaps{--tcf-blank-inline-px:min(145px,28%)}
 .logistique-gaps .prompt-stack-text{white-space:pre-wrap;line-height:1.7}
 .logistique-words{margin:0;font-size:.9em;line-height:1.55}

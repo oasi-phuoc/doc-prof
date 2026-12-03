@@ -1,12 +1,13 @@
 import { createRng, pick, shuffle } from '@/math/rng'
 import type { ExerciseBlock, LogistiqueFormatSelection, LogistiquePresentation, MathItem, PageConfig } from '@/math/types'
-import { isLogistiqueDomain, logistiqueTypeForDomain, logistiqueVisualPath, type LogistiqueType } from './catalog'
+import { isLogistiqueDomain, logistiquePresentationFor, logistiqueTypeForDomain, logistiqueVisualPath, type LogistiqueType } from './catalog'
 import { logistiqueVerdicts, validLogistiqueChoice } from './choices'
 import { logistiqueStoryQuestionChoices } from './evaluation'
 import { generateLogistique, logistiqueQuestionItems } from './generate'
 import { validLogistiqueMatching } from './matching'
 import { logistiqueCasePoints, validLogistiqueExerciseTable } from './tables'
-import type { LogistiqueWordingMode } from './wording'
+import { logistiqueWordingMode, type LogistiqueWordingMode } from './wording'
+import { blockPointsTotal } from '@/tpm/test'
 import { logistiqueVisualAnswers, validLogistiqueVisualExercise } from './visual-exercises'
 
 export type LogistiqueQuestionFormat = 'open' | 'qcm' | 'qcm-multiple' | 'vrai-faux' | 'associer-textes'
@@ -61,13 +62,32 @@ export function reviewableLogistiqueAnswer(item: MathItem): boolean {
 
 export function availableLogistiqueQuestions(candidates: readonly MathItem[], existing: readonly MathItem[]): MathItem[] {
   const ids = new Set<string>()
-  const legacyPrompts = new Set<string>()
+  const prompts = new Set(existing.map(logistiquePromptKey))
   for (const item of existing) {
     if (item.logistiqueSource) ids.add(item.logistiqueSource.id)
-    else if (item.prompt) legacyPrompts.add(item.prompt)
   }
   return candidates.filter((item) => item.logistiqueSource &&
-    !ids.has(item.logistiqueSource.id) && !legacyPrompts.has(item.prompt ?? ''))
+    !ids.has(item.logistiqueSource.id) && !prompts.has(logistiquePromptKey(item)))
+}
+
+const logistiquePromptKey = (item: MathItem) => item.prompt?.normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase()
+
+function uniqueBankQuestions(candidates: readonly MathItem[], existing: readonly MathItem[]) {
+  const seen = new Set<string | undefined>()
+  return availableLogistiqueQuestions(candidates, existing).filter((item) => {
+    const key = logistiquePromptKey(item)
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
+export function logistiqueCompositionBank(config: PageConfig, type: LogistiqueType, modules: string[]): MathItem[] {
+  const presentation = logistiquePresentationFor(config)
+  const questions = logistiqueQuestionItems(type, modules, config.logistiqueBankRevision, presentation,
+    logistiqueWordingMode(config, type.diploma))
+  if (presentation !== 'tous' && !Array.isArray(presentation)) return questions
+  return generateLogistique({ ...config, count: questions.length, logistiqueSelection: { modules } }, 20261203).items
 }
 
 export function logistiqueItemPresentation(item: MathItem): LogistiquePresentation | undefined {
@@ -87,18 +107,21 @@ export function logistiqueReplacementChoices(type: LogistiqueType, previous: Mat
   const module = previous.logistiqueSource?.module ?? previous.logistiqueLocalModule ?? type.module
   const presentation = logistiqueItemPresentation(previous)
   const mixed = formatSelection === 'tous' || Array.isArray(formatSelection)
-  const promptKey = (item: MathItem) => item.prompt?.normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase()
-  const used = new Set(existing.map(promptKey))
+  const used = new Set(existing.map(logistiquePromptKey))
   const candidates = logistiqueQuestionItems(type, [module], revision, mixed ? formatSelection : presentation, wording)
   return availableLogistiqueQuestions(candidates, existing).filter((candidate) => {
-    const prompt = promptKey(candidate)
-    const documentPoints = logistiqueCasePoints(candidate.logistiqueTable)
+    const prompt = logistiquePromptKey(candidate)
     if (used.has(prompt) || (!mixed && logistiqueItemPresentation(candidate) !== presentation) ||
-        (documentPoints !== undefined && documentPoints !== previous.points) ||
-        (documentPoints === undefined && logistiqueCasePoints(previous.logistiqueTable) !== undefined)) return false
+        !compatibleLogistiqueReplacement(previous, candidate)) return false
     used.add(prompt)
     return true
   })
+}
+
+export function compatibleLogistiqueReplacement(previous: MathItem, candidate: MathItem): boolean {
+  const before = logistiqueCasePoints(previous.logistiqueTable)
+  const after = logistiqueCasePoints(candidate.logistiqueTable)
+  return after === undefined ? before === undefined : after === previous.points
 }
 
 export function assignLogistiqueReplacement(previous: MathItem, replacement: MathItem, protect: boolean): MathItem {
@@ -130,12 +153,115 @@ export function logistiqueRemainingSlots(items: readonly MathItem[], defaultModu
 }
 
 export function isProtectedLogistiqueQuestion(item: MathItem): boolean {
-  return Boolean(item.libreLocked || item.logistiqueRetained)
+  return Boolean(item.libreLocked || item.logistiqueRetained || item.logistiqueManual)
+}
+
+export function logistiqueOpenPlaces(config: Pick<ExerciseBlock, 'logistiqueSelection' | 'count'>, items: readonly MathItem[], module: string) {
+  const quotas = config.logistiqueSelection?.quantities
+  const remaining = quotas && logistiqueRemainingSlots(items, module, quotas)
+  const open = remaining
+    ? Object.values(remaining).reduce((total, count) => total + Math.max(0, count), 0)
+    : Math.max(0, config.count - items.length)
+  return { open, remaining }
+}
+
+export function fillLogistiqueEvaluation(config: PageConfig, items: readonly MathItem[], seed: number,
+  otherItems: readonly MathItem[] = []): { items: MathItem[] } | { missing: number; modules: string[] } | null {
+  const type = logistiqueTypeForDomain(config.exerciseType, config.domain)
+  if (!type || config.logistiqueEvaluation?.mode === 'histoire') return null
+  const { open, remaining } = logistiqueOpenPlaces(config, items, type.module)
+  if (!open) return null
+  const modules = (config.logistiqueSelection?.modules ?? [type.module]).filter((code) => !remaining || remaining[code]! > 0)
+  const quantities = remaining && Object.fromEntries(modules.map((code) => [code, remaining[code]!]))
+  const existing = [...items, ...otherItems]
+  const bank = logistiqueCompositionBank(config, type, modules)
+  const allowed = new Set(uniqueBankQuestions(bank, existing).map(({ logistiqueSource }) => logistiqueSource!.id))
+  const exclusions = new Set(bank.map(({ logistiqueSource }) => logistiqueSource!.id).filter((id) => !allowed.has(id)))
+  const draw = generateLogistique({ ...config, count: open, logistiqueSelection: { modules, quantities } }, seed, undefined, exclusions)
+  const fresh = availableLogistiqueQuestions(draw.items, existing)
+  if (fresh.length !== open) {
+    const missingModules = remaining ? modules.filter((code) =>
+      fresh.filter((item) => logistiqueQuestionModule(item, type.module) === code).length < quantities![code]!) : []
+    return { missing: open - fresh.length, modules: missingModules }
+  }
+  return { items: [...items, ...fresh] }
+}
+
+export const LOGISTIQUE_COMPOSITION_MAX_ITEMS = 100
+
+type PointDraw = { items: MathItem[]; total: number } | { error: 'protected' | 'unscored' | 'empty' }
+type PointSelection = { count: number; item?: MathItem; prefix?: PointSelection; suffix?: PointSelection }
+
+// Pour chaque total, garder la combinaison la plus courte préserve la capacité
+// pour les modules suivants.
+export function drawLogistiqueToPoints(config: PageConfig, type: LogistiqueType, items: readonly MathItem[],
+  candidates: readonly MathItem[], otherItems: readonly MathItem[], maximum: number, defaultPoints: number, seed: number): PointDraw {
+  if (!defaultPoints) return { error: 'unscored' }
+  const kept = items.filter((item) => isProtectedLogistiqueQuestion(item) || item.logistiqueAssessment?.pointsLocked)
+  const scale = [defaultPoints, ...candidates.map(({ points }) => points), ...kept.map(({ points }) => points)]
+    .every((points) => points === undefined || Number.isInteger(points * 2)) ? 2 : 100
+  const units = (points: number) => Math.ceil(points * scale - 1e-8)
+  const reserved = units(blockPointsTotal(kept, defaultPoints))
+  const budget = Math.round(maximum * scale) - reserved
+  if (budget < 0) return { error: 'protected' }
+  const capacity = LOGISTIQUE_COMPOSITION_MAX_ITEMS - kept.length
+  const rng = createRng(seed)
+  const pool = uniqueBankQuestions(shuffle(rng, [...candidates]), [...kept, ...otherItems])
+  const quotas = config.logistiqueSelection?.quantities
+  const remaining = quotas && logistiqueRemainingSlots(kept, type.module, quotas)
+  if (remaining && Object.values(remaining).some((count) => count < 0)) return { error: 'protected' }
+  const groups = remaining ? Object.entries(remaining).map(([module, count]) => ({
+    limit: Math.min(count, capacity), items: pool.filter((item) => logistiqueQuestionModule(item, type.module) === module),
+  })) : [{ items: pool, limit: capacity }]
+  let sums = new Map<number, PointSelection>([[0, { count: 0 }]])
+  for (const group of groups) {
+    if (group.limit < 1) continue
+    const local = new Map<number, PointSelection>([[0, { count: 0 }]])
+    for (const item of group.items) {
+      const cost = units(blockPointsTotal([item], defaultPoints))
+      if (cost < 1 || cost > budget) continue
+      for (const [score, selection] of [...local]) {
+        const count = selection.count + 1
+        const total = score + cost
+        if (total <= budget && count <= group.limit && count < (local.get(total)?.count ?? Infinity)) {
+          local.set(total, { count, item, prefix: selection })
+        }
+      }
+    }
+    const combined = new Map(sums)
+    for (const [before, prefix] of sums) for (const [after, suffix] of local) {
+      const count = prefix.count + suffix.count
+      const total = before + after
+      if (total <= budget && count <= capacity && count < (combined.get(total)?.count ?? Infinity)) {
+        combined.set(total, { count, prefix, suffix })
+      }
+    }
+    sums = combined
+  }
+  const best = Math.max(...sums.keys())
+  const drawn: MathItem[] = []
+  function unpack(selection?: PointSelection) {
+    if (!selection) return
+    unpack(selection.prefix)
+    if (selection.item) drawn.push(selection.item)
+    unpack(selection.suffix)
+  }
+  unpack(sums.get(best))
+  if (!drawn.length && !kept.length) return { error: 'empty' }
+  const chosen = shuffle(rng, drawn)
+  const preserved = new Set(kept)
+  const next = items.flatMap((item) => {
+    if (preserved.has(item)) return [item]
+    const replacement = chosen.shift()
+    return replacement ? [{ ...replacement, libreId: item.libreId }] : []
+  })
+  const result = [...next, ...chosen]
+  return { items: result, total: blockPointsTotal(result, defaultPoints) }
 }
 
 /** Reprend uniquement les places à renouveler. Un tirage incomplet laisse l’activité en l’état. */
 export function redrawLogistiqueEvaluation(config: PageConfig, items: readonly MathItem[], seed: number,
-  otherItems: readonly MathItem[] = [], target?: string): MathItem[] | null {
+  otherItems: readonly MathItem[] = [], target?: string, occupiedOnly = false): MathItem[] | null {
   const type = logistiqueTypeForDomain(config.exerciseType, config.domain)
   if (!type) return null
   const selection = config.logistiqueSelection ?? { modules: [type.module] }
@@ -160,7 +286,7 @@ export function redrawLogistiqueEvaluation(config: PageConfig, items: readonly M
     const old = items[index]
     if (!old || !modules.includes(questionModule(old))) return null
     const choices = logistiqueReplacementChoices(type, old, [...items, ...otherItems],
-      config.logistiqueBankRevision, config.logistiqueWordingMode)
+      config.logistiqueBankRevision, config.logistiqueWordingMode, config.logistiquePresentation ?? config.logistiqueGapMode)
     if (!choices.length) return null
     const replacement = assignLogistiqueReplacement(old, pick(createRng(seed), choices), false)
     return items.with(index, { ...replacement, logistiqueRetained: undefined })
@@ -168,10 +294,12 @@ export function redrawLogistiqueEvaluation(config: PageConfig, items: readonly M
 
   const kept = items.filter(isProtectedLogistiqueQuestion)
   if (kept.some((item) => !modules.includes(questionModule(item)))) return null
-  const remaining = quantities && logistiqueRemainingSlots(kept, type.module, quantities)
+  const requested = occupiedOnly && quantities ? Object.fromEntries(modules.map((code) =>
+    [code, items.filter((item) => questionModule(item) === code).length])) : quantities
+  const remaining = requested && logistiqueRemainingSlots(kept, type.module, requested)
   if (remaining && Object.values(remaining).some((count) => count < 0)) return null
   const count = remaining ? Object.values(remaining).reduce((sum, amount) => sum + amount, 0)
-    : config.count - kept.length
+    : (occupiedOnly ? items.length : config.count) - kept.length
   if (count <= 0) return null
   const drawModules = remaining ? modules.filter((code) => remaining[code]! > 0) : modules
   const draw = {
@@ -186,10 +314,12 @@ export function redrawLogistiqueEvaluation(config: PageConfig, items: readonly M
   if (fresh.length !== count) return null
   const result = items.flatMap((old) => {
     if (isProtectedLogistiqueQuestion(old)) return [old]
-    const sameModule = remaining ? fresh.findIndex((item) => questionModule(item) === questionModule(old)) : 0
-    const [replacement] = fresh.splice(Math.max(0, sameModule), 1)
-    return replacement ? [{ ...replacement, libreId: old.libreId }] : []
+    const index = fresh.findIndex((item) => (!remaining || questionModule(item) === questionModule(old)) &&
+      compatibleLogistiqueReplacement(old, item))
+    const replacement = index < 0 ? undefined : fresh.splice(index, 1)[0]
+    return replacement ? [{ ...assignLogistiqueReplacement(old, replacement, false), logistiqueRetained: undefined }] : [old]
   })
+  if (fresh.length > (occupiedOnly ? 0 : Math.max(0, config.count - items.length))) return null
   const next = [...result, ...fresh]
   return next.length === items.length && next.every((item, index) =>
     item === items[index] || item.logistiqueSource?.id === items[index]?.logistiqueSource?.id) ? null : next

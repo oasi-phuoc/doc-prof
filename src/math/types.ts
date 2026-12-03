@@ -493,6 +493,7 @@ export type MathItem = {
   logistiqueNarrative?: string
   /** Question ajoutée en Libre et conservée par les nouveaux tirages. */
   logistiqueRetained?: boolean
+  logistiqueManual?: true
   logistiqueGaps?: LogistiqueGaps
   logistiqueResponseLines?: LogistiqueResponseLines
   logistiqueChoice?: import('@/logistique/choices').LogistiqueChoice
@@ -1023,7 +1024,7 @@ export type ExerciseBlock = {
   /** Identité locale de l’activité éditée. */
   libreId?: string
   /** Contenu édité sur la moitié droite d’une feuille double A5. */
-  a5RightLibre?: { id: string; items: MathItem[]; instruction?: string }
+  a5RightLibre?: { id: string; items: MathItem[]; instruction?: string; count?: number }
   /** Publication logistique figée lors de l’enregistrement de la fiche. */
   logistiqueBankRevision?: string
   logistiqueTheoryView?: 'complet' | 'resume'

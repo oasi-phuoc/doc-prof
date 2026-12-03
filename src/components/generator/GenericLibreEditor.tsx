@@ -31,6 +31,7 @@ export function GenericLibreEditor({
   fields,
   writeField,
   onRegenerate,
+  logistiqueEditView,
 }: {
   instruction: string
   items: MathItem[]
@@ -53,6 +54,7 @@ export function GenericLibreEditor({
   fields?: Record<string, string>
   writeField?: (id: string, value: string | null) => void
   onRegenerate?: (itemId: string) => void
+  logistiqueEditView?: { questionId?: string }
 }) {
   const [localModule, setLocalModule] = useState(logistique?.defaultModule)
   const [localFormat, setLocalFormat] = useState<LogistiqueQuestionFormat>('open')
@@ -97,7 +99,8 @@ export function GenericLibreEditor({
   }
 
   return (
-    <div className="quad-libre-block generic-libre-editor">
+    <div className={logistiqueEditView ? 'generic-libre-editor logistique-composition-detail' : 'quad-libre-block generic-libre-editor'}>
+      {!logistiqueEditView && <>
       <b>Contenu de la fiche</b>
       {!direct && <p className="type-hint muted">
         La consigne est en haut. Chaque question a son énoncé, puis la réponse du corrigé.
@@ -112,8 +115,10 @@ export function GenericLibreEditor({
           onChange={(event) => onChangeInstruction(event.target.value)}
         />
       </label>
-      <ul className="libre-item-list" aria-label="Questions">
+      </>}
+      {(!logistiqueEditView || logistiqueEditView.questionId) && <ul className="libre-item-list" aria-label={logistiqueEditView ? 'Détail de la question' : 'Questions'}>
         {items.map((item, index) => {
+          if (logistiqueEditView && item.libreId !== logistiqueEditView.questionId) return null
           const choice = item.logistiqueChoice
           const response = item.logistiqueResponseLines
           const casePoints = logistiqueCasePoints(item.logistiqueTable)
@@ -125,7 +130,7 @@ export function GenericLibreEditor({
           <li key={item.libreId ?? index} className="libre-item-card is-libre-row">
             <span className="libre-item-num is-accent">{index + 1}.</span>
             <div className="libre-item-body">
-              {logistique && <small className="muted">
+              {logistique && !logistiqueEditView && <small className="muted">
                 Module {item.logistiqueSource?.module ?? item.logistiqueLocalModule ?? logistique.defaultModule}
                 {item.logistiqueSource ? ' · Banque' : ' · Question locale'}
               </small>}
@@ -282,7 +287,7 @@ export function GenericLibreEditor({
                     onClick={() => patchItem(index, { libreCorrectionPending: false })}>Corrigé vérifié</button>
                 </div>
               ) : null}
-              {logistique && <div className="libre-unit-actions">
+              {logistique && !logistiqueEditView && <div className="libre-unit-actions">
                 <button type="button" className="button small secondary" disabled={index === 0}
                   aria-label={`Monter la question ${index + 1}`} onClick={() => moveItem(index, -1)}>Monter</button>
                 <button type="button" className="button small secondary" disabled={index === items.length - 1}
@@ -379,7 +384,7 @@ export function GenericLibreEditor({
                     onChange={(event) => patchAssessment(index, { criteria: event.target.value })} />
                 </label>
               </details>}
-              {direct && item.libreId && (onRegenerate || logistique) ? (
+              {!logistiqueEditView && direct && item.libreId && (onRegenerate || logistique) ? (
                 <div className="libre-unit-actions">
                   <button type="button" className="button" aria-pressed={Boolean(item.libreLocked)}
                     aria-label={`Verrou de la question ${index + 1}`}
@@ -420,8 +425,8 @@ export function GenericLibreEditor({
           </li>
           )
         })}
-      </ul>
-      {logistique ? <details>
+      </ul>}
+      {logistique ? (!logistiqueEditView?.questionId && <details>
         <summary>Ajouter une question libre</summary>
         {module ? <SelectBox label="Module de la nouvelle question" value={module} onChange={setLocalModule}>
           {addableModules?.map(({ code, label }) => <option key={code} value={code}>{label}</option>)}
@@ -440,7 +445,7 @@ export function GenericLibreEditor({
         <button type="button" className="button small secondary" disabled={!module} onClick={() => {
           if (module) onChangeItems([...items, newLogistiqueQuestion(module, logistique.kind, questionFormat)])
         }}>Ajouter à la fiche</button>
-      </details> : items.length === 0 ? (
+      </details>) : items.length === 0 ? (
         <p className="type-hint muted">Aucun item sur cette fiche — générez d’abord un contenu.</p>
       ) : null}
     </div>
