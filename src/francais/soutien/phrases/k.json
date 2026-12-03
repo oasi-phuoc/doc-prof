@@ -7,48 +7,48 @@
         {
           "level": "a1",
           "sentences": [
-            "Karim joue au basketball avec Kim.",
-            "Karim joue au basketball avec Kevin.",
-            "Kenza joue au basketball le samedi.",
-            "Kofi regarde le basketball à la télé.",
-            "Kaïs achète un ballon de basketball.",
-            "Le basketball plaît à Kilian.",
-            "Kathy s’entraîne au basketball ce soir.",
-            "Klaus coache l’équipe de basketball.",
-            "Kurt dort après le basketball.",
-            "Keira marque au basketball aujourd’hui."
+            "Kenza lance le ballon de basketball.",
+            "Katia réserve le terrain de basketball.",
+            "Kévin siffle la reprise du basketball.",
+            "Karim cherche des chaussures de basketball.",
+            "Kelly dessine un terrain de basketball.",
+            "Kofi gonfle son ballon de basketball.",
+            "Kim filme le match de basketball.",
+            "Katia prête un maillot de basketball.",
+            "Kévin choisit le club de basketball.",
+            "Kenza compare le basketball au hockey."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Kim et Karim jouent au basketball avec Kévin le kiné.",
-            "Karim lance le ballon de basketball à Katia dans le parc.",
-            "Karim et Kevin jouent au basketball dans le parking du kiosque.",
-            "Kassim joue au basketball au parking du kiosque après l’école.",
-            "Karima porte des baskets blanches pour son cours de basketball.",
-            "Le kiné de Kenny regarde le basketball dans le gymnase.",
-            "Kofi lance le ballon de basketball dans le panier du parking.",
-            "Kathy gagne son match de basketball et fête ça avec un milkshake.",
-            "Kaïs voit un kiné après son entraînement de basketball.",
-            "Keira prend un ticket pour le match de basketball à New York."
+            "Kenza lance le ballon de basketball à Karim près du panier.",
+            "Katia réserve le terrain de basketball pour Kelly et Karim.",
+            "Kévin siffle la reprise du basketball pour Kim et son équipe.",
+            "Karim cherche des chaussures de basketball dans le rayon des baskets.",
+            "Kelly dessine un terrain de basketball avec Katia et Kévin.",
+            "Kofi gonfle son ballon de basketball avant sa rencontre avec Kenza.",
+            "Kim filme le match de basketball avec Kévin près du banc.",
+            "Katia prête un maillot de basketball à Karim pour son match.",
+            "Kévin choisit le club de basketball où joue son ami Karim.",
+            "Kenza compare le basketball au hockey pendant une pause avec Kelly."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Kévin et Kim regardent le basketball à la télé, mais Karim préfère le karaté.",
-            "Quand Kévin marque un panier au basketball, Karine saute de joie et Kim klaxonne.",
-            "Karim joue au basketball avec Kevin le week-end parce que le hockey est trop dangereux.",
-            "Quand Kenza joue au basketball, Kofi l’encourage et Klaus filme le match entier.",
-            "Kassim achète des baskets de basketball, car Kilian lui a dit qu’elles sont solides.",
-            "Quand le basketball commence, Karima s’échauffe pendant que Kurt surveille bien le parking.",
-            "Kenny rêve de jouer au basketball à New York, mais il habite à Kandersteg.",
-            "Kathy met son anorak kaki après le basketball, parce qu’il fait froid dehors.",
-            "Klaus entraîne les enfants au basketball le week-end, mais Kaïs préfère le karaté.",
-            "Keira a gagné le match de basketball, alors Kilian lui offre un kebab."
+            "Kenza lance le ballon de basketball et demande à Kévin de viser comme Kim.",
+            "Katia réserve le terrain de basketball et montre à Kim où jouer ce week-end.",
+            "Kévin siffle la reprise du basketball et invite Kenza à expliquer la faute à Karim.",
+            "Karim cherche des chaussures de basketball, car Kim a usé les siennes ce week-end.",
+            "Kelly dessine un terrain de basketball et montre à Kim et Kofi les paniers.",
+            "Kofi gonfle son ballon de basketball et demande à Karim de le tester avec Katia.",
+            "Kim filme le match de basketball et montre à Kelly le panier marqué par Kenza.",
+            "Katia prête un maillot de basketball, car celui de Kofi est resté chez Kim.",
+            "Kévin choisit le club de basketball et invite Kenza à y rejoindre son amie Kim.",
+            "Kenza compare le basketball au hockey et demande à Karim quelle activité il préfère."
           ]
         }
       ]
@@ -58,55 +58,50 @@
       "variants": [
         {
           "level": "a1",
-          "sentences": [
-            "Kim met ses baskets noires.",
-            "Karim achète des baskets kaki."
-          ]
-        },
-        {
-          "level": "a1",
           "number": "plur",
           "sentences": [
-            "Karim a des baskets blanches.",
-            "Kenza lace ses baskets rouges.",
-            "Kofi nettoie ses baskets blanches.",
-            "Mes baskets sont chez Kaïs.",
-            "Kathy achète des baskets kaki.",
-            "Les baskets de Klaus sont neuves.",
-            "Kurt porte des baskets confortables.",
-            "Keira cherche ses baskets partout."
+            "Katia lave ses baskets boueuses.",
+            "Kévin lace ses baskets noires.",
+            "Kelly essaie des baskets bleues.",
+            "Kofi enlève ses baskets mouillées.",
+            "Kim place ses baskets dans l’armoire.",
+            "Karim choisit des baskets kaki.",
+            "Kenza prête ses baskets à Lina.",
+            "Katia nettoie les semelles des baskets.",
+            "Kévin retrouve ses baskets blanches.",
+            "Karim range les baskets du club."
           ]
         },
         {
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Karim achète des baskets pour Kim et pour Kévin.",
-            "Katia achète des baskets neuves pour son cours de karaté.",
-            "Kamel achète des baskets au kiosque avec Karim.",
-            "Kevin porte ses baskets kaki pour le karaté du week-end.",
-            "Kilian met ses baskets pour courir deux kilomètres.",
-            "Karima laisse ses baskets près du kiosque de la gare.",
-            "Kassim lave ses baskets blanches avant le week-end.",
-            "Kenny paie ses baskets avec un chèque cadeau de Kathy.",
-            "Klaus trouve des baskets légères à Zurich pour son trek.",
-            "Keira range ses baskets dans un sac en papier kraft."
+            "Katia lave ses baskets boueuses chez Karim après la pluie.",
+            "Kévin lace ses baskets noires avant de rejoindre Kenza dehors.",
+            "Kelly essaie des baskets bleues en présence de sa sœur Kenza.",
+            "Kofi enlève ses baskets mouillées dans le vestiaire du karaté.",
+            "Kim place ses baskets dans l’armoire avant le cours de karaté.",
+            "Karim choisit des baskets kaki au magasin avec sa sœur Kelly.",
+            "Kenza prête ses baskets à Lina pour le cours de basketball.",
+            "Katia nettoie les semelles des baskets après la marche avec Kelly.",
+            "Kévin retrouve ses baskets blanches chez Kim après la fête.",
+            "Karim range les baskets du club après le cours de karaté."
           ]
         },
         {
           "level": "b1",
-          "number": "sing",
+          "number": "plur",
           "sentences": [
-            "Kévin range ses baskets dans le placard, mais Kim et Karim les cherchent partout.",
-            "Karim lave ses baskets kaki dans le bac parce que Kevin joue au hockey demain.",
-            "Quand Kofi enfile ses baskets, Kenza prend ses clés et son anorak kaki.",
-            "Kaïs a perdu ses baskets au lac, mais Kurt les a retrouvées dans le parking.",
-            "Kathy hésite devant ces baskets kaki, mais Klaus lui dit qu’elles sont solides.",
-            "Karima met ses baskets à six heures, parce qu’elle court cinq kilomètres chaque week-end.",
-            "Kassim a taché ses baskets avec du ketchup, mais Karine sait comment les nettoyer.",
-            "Kenny trouve ses baskets sous le canapé, alors il part au karting avec Kamil.",
-            "Keira range ses baskets et son kimono dans un sac, mais Kofi préfère deux sacs.",
-            "Kurt achète des baskets à Kandern, mais Kaïs n’a pas la bonne taille."
+            "Katia lave ses baskets boueuses et les met à sécher avant le basketball de Kévin.",
+            "Kévin lace ses baskets noires et vérifie avec Karim si le parcours fait deux kilomètres.",
+            "Kelly essaie des baskets bleues et demande à Kim si les baskets tiennent bien.",
+            "Kofi enlève ses baskets mouillées puis il emprunte celles de Kenza pour rentrer avec Karim.",
+            "Kim place ses baskets dans l’armoire et indique à Katia où ranger celles de Kévin.",
+            "Karim choisit des baskets kaki pour la marche de deux kilomètres avec Kévin.",
+            "Kenza prête ses baskets à Lina et demande à Kelly de les rendre à Kofi.",
+            "Katia nettoie les semelles des baskets et retire les cailloux pris au parking de Karim.",
+            "Kévin retrouve ses baskets blanches et prévient Karim qu’il peut venir chercher Kim.",
+            "Karim range les baskets du club et remercie Kelly d’avoir remis les lacets de Kofi."
           ]
         }
       ]
@@ -118,54 +113,54 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Kevin mange un cookie au kiosque.",
-            "Kim mange un cookie sucré.",
-            "Karim mange un cookie au chocolat.",
-            "Kenza mange un cookie tiède.",
-            "Kofi partage un cookie avec Kathy.",
-            "Le cookie de Klaus est énorme.",
-            "Kurt cuit un cookie au chocolat.",
-            "Karima achète un cookie au kiosque.",
-            "Kilian coupe son cookie en deux.",
-            "Keira offre un cookie à Kaïs."
+            "Kenza partage un cookie au chocolat.",
+            "Kim pose un cookie sur l’assiette.",
+            "Kévin offre un cookie à Lina.",
+            "Karim coupe un cookie en deux.",
+            "Katia choisit un cookie aux noisettes.",
+            "Kelly sort un cookie du four.",
+            "Kofi lit la recette du cookie.",
+            "Kim achète un cookie au kiosque.",
+            "Kenza garde un cookie pour Nora.",
+            "Kévin émiette un cookie pour Lina."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Karim achète un cookie pour Kim et un kiwi pour Kévin.",
-            "Karine achète un cookie et un milkshake pour le week-end.",
-            "Katia cuit un cookie géant dans la cuisine de Kamel.",
-            "Kassim prépare un cookie géant pour l’anniversaire de Karima.",
-            "Kenny mange un cookie avec un milkshake au kiosque du parc.",
-            "Kofi trempe un cookie dans son lait après le karaté.",
-            "Kathy glisse un cookie dans le sac de Klaus à la kermesse.",
-            "Kurt trouve un cookie au fond de son anorak.",
-            "Keira vend chaque cookie à un franc pendant le week-end."
+            "Kenza partage un cookie au chocolat avec Karim pendant la pause.",
+            "Kim pose un cookie sur l’assiette de Kofi avant le goûter.",
+            "Kévin offre un cookie à Lina en sortant du cours de karaté.",
+            "Karim coupe un cookie en deux pour le partager avec Kelly.",
+            "Katia choisit un cookie aux noisettes au kiosque près de la gare.",
+            "Kelly sort un cookie du four pendant que Kofi met la table.",
+            "Kofi lit la recette du cookie dans le cahier de Katia.",
+            "Kim achète un cookie au kiosque en rentrant avec Karim.",
+            "Kenza garde un cookie pour Nora avant sa séance de karaté."
           ]
         },
         {
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Kevin prépare des cookies pour Karim et Kim ce week-end."
+            "Kévin pose trois cookies sur une assiette pour Kazim et Kim."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Kévin donne un cookie à Kim, mais Karim préfère le kiwi et le kaki.",
-            "Quand Kader a faim, il mange un cookie ou un kiwi au kiosque.",
-            "Quand Kim goûte le cookie, Karine sourit et Kader en réclame un autre.",
-            "Kim achète un cookie au kiosque parce que Karim a oublié son goûter ce week-end.",
-            "Quand Karima sort un cookie du four, Kenza et Kofi arrivent en courant.",
-            "Kassim hésite entre un cookie et un cupcake, mais Karine choisit les deux.",
-            "Kenny a mangé le dernier cookie, alors Kathy prépare une nouvelle fournée pour le week-end.",
-            "Klaus offre un cookie à Kurt dans son kayak, mais les miettes tombent.",
-            "Keira cuit un cookie au kiwi, parce que Kilian adore les goûts exotiques.",
-            "Quand le cookie refroidit, Kamil le met dans une boîte kraft et Kaïs la ferme."
+            "Kenza partage un cookie au chocolat et donne sa recette à Kelly devant Kévin.",
+            "Kim pose un cookie sur l’assiette et sert du lait à Karim et Katia.",
+            "Kévin offre un cookie à Lina et en garde un pour Kenza au kiosque.",
+            "Karim coupe un cookie en deux pour que Katia puisse le goûter avec Kenza.",
+            "Katia choisit un cookie aux noisettes, car Kenza préfère les noix et Kévin le chocolat.",
+            "Kelly sort un cookie du four et invite Karim et Kim à goûter la pâte.",
+            "Kofi lit la recette du cookie et pèse le chocolat avec Kenza et Kévin.",
+            "Kim achète un cookie au kiosque et le mange en allant retrouver Kelly chez Katia.",
+            "Kenza garde un cookie pour Nora, car Nora apporte le goûter à Kim et Kofi.",
+            "Kévin émiette un cookie pour Lina et demande à Katia de servir Karim aussi."
           ]
         }
       ]
@@ -177,48 +172,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Kelly mange un cupcake rose.",
-            "Kim mange un gros cupcake.",
-            "Kim mange un cupcake de Karim.",
-            "Kenza décore un cupcake rose.",
-            "Kofi mange un cupcake vanille.",
-            "Le cupcake de Karima est joli.",
-            "Kurt prépare un cupcake pour Kathy.",
-            "Klaus achète un cupcake au kiosque.",
-            "Kilian vend un cupcake à Keira.",
-            "Kassim offre un cupcake à Kenny."
+            "Kenza pose un cupcake sur l’assiette.",
+            "Kim décore un cupcake en rose.",
+            "Kévin choisit un cupcake au citron.",
+            "Karim casse un cupcake en deux.",
+            "Katia prépare un cupcake aux fruits.",
+            "Kelly ouvre la boîte du cupcake.",
+            "Kofi apporte un cupcake au goûter.",
+            "Kim dessine un cupcake sur l’affiche.",
+            "Kenza prépare un cupcake pour Luis.",
+            "Kévin garde un cupcake au frais."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Karim prépare un cupcake au chocolat pour le week-end de Kevin.",
-            "Karim prépare un cupcake pour Kim et Kévin ce week-end.",
-            "Kamel apporte un cupcake à Karim à l’école de Kim.",
-            "Kevin décore un cupcake avec un kiwi pour Kim.",
-            "Karima apporte un cupcake à l’école de Kenny pour son anniversaire.",
-            "Kofi pose un cupcake sur le comptoir du kiosque de Kathy.",
-            "Kurt prépare un cupcake sans lactose pour son ami Klaus.",
-            "Keira décore un cupcake avec de la crème pour Kilian.",
-            "Kassim achète un cupcake et un kebab pour son pique-nique.",
-            "Kenza partage son cupcake avec Kaïs après le karaoké."
+            "Kenza pose un cupcake sur l’assiette de Kévin avant le goûter.",
+            "Kim décore un cupcake en rose avec Katia avant la fête.",
+            "Kévin choisit un cupcake au citron au kiosque près de la gare.",
+            "Karim casse un cupcake en deux pour en donner à Kenza.",
+            "Katia prépare un cupcake aux fruits avec un petit morceau de kiwi.",
+            "Kelly ouvre la boîte du cupcake pendant que Kofi verse le lait.",
+            "Kofi apporte un cupcake au goûter près du terrain de basketball.",
+            "Kim dessine un cupcake sur l’affiche avec les feutres de Kenza.",
+            "Kenza prépare un cupcake pour Luis avant sa séance de karaté.",
+            "Kévin garde un cupcake au frais pour Karim après la visite."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Comme Kylian fête son anniversaire, il offre un cupcake à Kelly et un milkshake.",
-            "Kévin glace le cupcake de Kim, mais Karim préfère le kiwi et le kaki.",
-            "Kim vend un cupcake au kiosque parce que Karim organise une kermesse ce week-end.",
-            "Quand Kathy sort le cupcake du four, Kurt prend vite une photo pour Klaus.",
-            "Karima a fait un cupcake au kaki, mais Kofi préfère celui à la vanille.",
-            "Kenny commande un cupcake avec un café, car Keira paie tout ce week-end.",
-            "Kilian vend chaque cupcake à deux francs, mais Kassim en achète douze pour la kermesse.",
-            "Kaïs apporte un cupcake à Kamil, mais Kenza l’a déjà mangé avant son arrivée.",
-            "Klaus rêve d’un cupcake au kiwi, alors Karima en cuit un pour son anniversaire.",
-            "Keira photographie son cupcake avant de le manger, mais Kurt et Kassim ont déjà faim."
+            "Kenza pose un cupcake sur l’assiette et demande à Karim d’en garder un pour Kelly.",
+            "Kim décore un cupcake en rose et montre le résultat à Kofi et Kelly.",
+            "Kévin choisit un cupcake au citron, car Kofi réserve celui au chocolat pour Kenza.",
+            "Karim casse un cupcake en deux pour que Kelly puisse en donner à Katia.",
+            "Katia prépare un cupcake aux fruits et le donne à Kim devant chez Kévin.",
+            "Kelly ouvre la boîte du cupcake pour vérifier le glaçage fait par Kim et Kofi.",
+            "Kofi apporte un cupcake au goûter qu’il partage avec Karim et sa voisine Katia.",
+            "Kim dessine un cupcake sur l’affiche et ajoute son prix pour la kermesse de Kévin.",
+            "Kenza prépare un cupcake pour Luis et invite Kelly et Kim à emballer les gâteaux.",
+            "Kévin garde un cupcake au frais pour le goûter de Karim avec Kim et Kofi."
           ]
         }
       ]
@@ -230,48 +225,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Kenza boit de l’eau au kiosque.",
-            "Kofi glisse en kayak sur l’eau.",
-            "Kurt donne de l’eau au koala.",
-            "Karima lave un kiwi à l’eau.",
-            "Klaus boit de l’eau en skiant.",
-            "Kilian nage dans l’eau avec Kaïs.",
-            "Keira paie l’eau avec un ticket.",
-            "Kassim apporte l’eau et le ketchup.",
-            "Kenny sort le kayak de l’eau.",
-            "L’eau de Kyoto plaît à Kaïs."
+            "Kenza apporte de l’eau au karaté.",
+            "Kim vide l’eau de son kayak.",
+            "Kévin prend de l’eau au kiosque.",
+            "Karim change l’eau du petit gecko.",
+            "Katia pose l’eau près du kimono.",
+            "Kelly vide l’eau du kayak.",
+            "Kofi prend de l’eau au basketball.",
+            "Kim sert de l’eau à Karl.",
+            "Kenza achète de l’eau au kiosque.",
+            "Kévin rince son kiwi à l’eau."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Kenza remplit sa gourde d’eau avant son trek au Kenya.",
-            "Kofi apporte l’eau et un kebab à Karima.",
-            "Kurt fait du kayak sur l’eau calme du lac avec Klaus.",
-            "Kathy cuit un kilo de pâtes dans l’eau avec Kaïs.",
-            "Kilian lave son kimono blanc dans l’eau tiède après le karaté.",
-            "Keira boit de l’eau minérale avec Karl au kiosque.",
-            "Kassim emporte de l’eau et un kilo de kakis.",
-            "Kenny et Kaïs nettoient le kart avec de l’eau.",
-            "Après le ski, Kamil donne de l’eau à Klaus.",
-            "Karima et Kenza changent l’eau du koala au zoo."
+            "Kenza apporte de l’eau au karaté pour Karim et les petits.",
+            "Kim vide l’eau de son kayak avant de rejoindre Kofi.",
+            "Kévin prend de l’eau au kiosque avant la marche avec Kenza.",
+            "Karim change l’eau du petit gecko pendant que Kim prépare sa nourriture.",
+            "Katia pose l’eau près du kimono de Kofi avant son cours.",
+            "Kelly vide l’eau du kayak avant de ranger le matériel avec Karim.",
+            "Kofi prend de l’eau au basketball pendant la pause avec Kévin.",
+            "Kim sert de l’eau à Karl avec la part de cake.",
+            "Kenza achète de l’eau au kiosque avant la kermesse de Kelly.",
+            "Kévin rince son kiwi à l’eau avant le goûter avec Karim."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Comme Kader part en week-end, Katia surveille son gecko et change l’eau du terrarium.",
-            "Kofi oublie le bouchon du kayak, alors l’eau entre et Kenza et Kyle rient.",
-            "Kathy boit de l’eau en skiant avec Kurt à Kandersteg, car il fait chaud.",
-            "Karima fait chauffer l’eau pendant que Kilian pèse un kilo de kiwis frais.",
-            "Quand l’eau est froide, Kassim garde son anorak et Karl prend un kebab.",
-            "Kenny a laissé le kayak dans l’eau, alors Kofi et Kurt doivent nager.",
-            "Keira goûte l’eau d’un kiosque à Bangkok, mais Kaïs la trouve trop froide.",
-            "Karl boit de l’eau avec son kebab, mais Kathy préfère toujours un milkshake.",
-            "Kamil observe l’eau pendant que Kayla pêche un kilo de truites au Kenya.",
-            "Quand Kyle ouvre le robinet, l’eau coule et Kayla lave son kimono de karaté."
+            "Kenza apporte de l’eau au karaté et pose les bouteilles de Kim près de Kévin.",
+            "Kim vide l’eau de son kayak et le pose près de Kofi et Karim.",
+            "Kévin prend de l’eau au kiosque et donne à Kelly une gourde pour deux kilomètres.",
+            "Karim change l’eau du petit gecko et demande à Kenza de prévenir Kévin demain.",
+            "Katia pose l’eau près du kimono et montre à Kelly où boire après le karaté.",
+            "Kelly vide l’eau du kayak puis le laisse sécher devant Katia près du kiosque.",
+            "Kofi prend de l’eau au basketball et remplit la gourde de Kim pour Kenza.",
+            "Kim sert de l’eau à Karl et reprend un verre pour Kenza près du kiosque.",
+            "Kenza achète de l’eau au kiosque et garde les bouteilles de Katia et de Kim.",
+            "Kévin rince son kiwi à l’eau et pose la passoire près des kakis de Kenza."
           ]
         }
       ]
@@ -283,48 +278,48 @@
           "level": "a1",
           "number": "plur",
           "sentences": [
-            "Kenza achète des fruits au kiosque.",
-            "Kofi pèse un kilo de fruits.",
-            "Karima et Kurt coupent des fruits.",
-            "Kilian lave les fruits avec Kaïs.",
-            "Klaus vend des fruits à Kandern.",
-            "Keira apporte des fruits à Karl.",
-            "Kamil emporte des fruits en kayak.",
-            "Kenny coupe des fruits pour Kyle.",
-            "Kurt cueille des fruits en Alaska.",
-            "Karl achète des fruits du Kenya."
+            "Kenza choisit des fruits au kiosque.",
+            "Kim pèse les fruits en kilos.",
+            "Kévin coupe les fruits et le kiwi.",
+            "Karim range les fruits du kiosque.",
+            "Katia achète des fruits pour Kofi.",
+            "Kelly pose les fruits près du kéfir.",
+            "Kofi lave les fruits de Kenza.",
+            "Kim prépare des fruits au kiosque.",
+            "Kenza porte les fruits à Karim.",
+            "Kévin trie les fruits avec Kelly."
           ]
         },
         {
           "level": "a2",
           "number": "plur",
           "sentences": [
-            "Kenza prépare une salade de fruits avec du kiwi et du kaki.",
-            "Kofi achète un kilo de fruits au kiosque de la gare.",
-            "Karima mange des fruits secs pendant son trek au Kenya.",
-            "Kathy et Klaus vendent des fruits à la kermesse de l’école.",
-            "Kurt emporte des fruits dans son kayak pour le week-end.",
-            "Kilian coupe des fruits pour le cake de Keira.",
-            "Keira pose des fruits sur le comptoir du kiosque de Karl.",
-            "Kassim presse des fruits pour faire un milkshake à Kamil.",
-            "Kenny goûte des fruits exotiques à Bangkok avec Kyle.",
-            "Kamil et Kayla lavent le kilo de fruits."
+            "Kenza choisit des fruits au kiosque pour Karim et les enfants.",
+            "Kim pèse les fruits en kilos avec Katia avant la vente.",
+            "Kévin coupe les fruits et le kiwi pour la salade de Kenza.",
+            "Karim range les fruits du kiosque avec sa sœur Katia.",
+            "Katia achète des fruits pour Kofi à la kermesse du quartier.",
+            "Kelly pose les fruits près du kéfir sur l’étal de Karim.",
+            "Kofi lave les fruits de Kenza avant le goûter de Kelly.",
+            "Kim prépare des fruits au kiosque avec Kévin et son frère.",
+            "Kenza porte les fruits à Karim après la marche de deux kilomètres.",
+            "Kévin trie les fruits avec Kelly avant le cours de karaté."
           ]
         },
         {
           "level": "b1",
           "number": "plur",
           "sentences": [
-            "Parce que Kamel adore les fruits, il mange un kiwi et un kaki au kiosque.",
-            "Quand Kenza coupe les fruits, Kofi sort le kiwi et Karima prépare le cake.",
-            "Kathy achète des fruits au kiosque parce que Kurt les adore pendant le week-end.",
-            "Klaus pèse un kilo de fruits, mais Keira dit que c’est trop pour Kaïs.",
-            "Kilian mange des fruits en kayak, mais Kamil préfère un kebab avec du ketchup.",
-            "Kyle adore les fruits, alors Kayla lui offre un kilo de kiwis frais.",
-            "Kassim vend des fruits au kiosque de Kandern, mais Karl trouve le prix élevé.",
-            "Kenny hésite entre des fruits et un cookie, alors Kathy lui offre un kiwi.",
-            "Kurt mange des fruits avant le karaté, car Klaus les a rapportés du Kenya.",
-            "Keira vend ses fruits à la kermesse, mais Kamil les achète tous avant Karl."
+            "Kenza choisit des fruits au kiosque et donne les plus mûrs à Kim et Kévin.",
+            "Kim pèse les fruits en kilos et réserve le panier de Kelly pour la kermesse.",
+            "Kévin coupe les fruits et le kiwi et laisse Karim et Kim remplir les bols.",
+            "Karim range les fruits du kiosque et donne les kakis à Kelly pour le goûter.",
+            "Katia achète des fruits pour Kofi et demande à Kim combien de kilos commander.",
+            "Kelly pose les fruits près du kéfir et aide Kenza à ranger les kiwis.",
+            "Kofi lave les fruits de Kenza et garde un kiwi pour le yaourt de Kim.",
+            "Kim prépare des fruits au kiosque avant le passage des amis de Kévin et Karim.",
+            "Kenza porte les fruits à Karim et demande à Kofi de poser les kakis ailleurs.",
+            "Kévin trie les fruits avec Kelly et met les kiwis de Kim de côté."
           ]
         }
       ]
@@ -336,48 +331,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Kenza a un gecko dans sa chambre.",
-            "Kim regarde le gecko de Karim.",
-            "Karim regarde un gecko kaki.",
-            "Kenza nourrit son gecko le soir.",
-            "Le gecko de Kofi dort.",
-            "Kurt observe un gecko kaki.",
-            "Karima photographie un gecko au zoo.",
-            "Un gecko grimpe chez Klaus.",
-            "Kilian achète un gecko vert.",
-            "Keira lave le terrarium du gecko."
+            "Kenza observe le gecko derrière la vitre.",
+            "Kim donne de l’eau au gecko.",
+            "Kévin photographie le gecko immobile.",
+            "Karim dessine la queue du gecko.",
+            "Katia change l’eau du gecko.",
+            "Kelly lit la fiche du gecko.",
+            "Kofi montre le gecko à Lina.",
+            "Kim cherche le gecko dans son abri.",
+            "Kenza reconnaît le gecko sur l’image.",
+            "Kévin compare le gecko au lézard."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Karim nourrit le gecko de Kim avec des grillons et des kiwis.",
-            "Kader observe un gecko sur le mur du kiosque.",
-            "Kevin nourrit le gecko de Kim avec des insectes.",
-            "Kassim garde un gecko dans sa chambre pendant le week-end.",
-            "Le gecko de Kenny se cache derrière le kilim du salon.",
-            "Kayla donne un grillon au gecko de Kamil après le karaté.",
-            "Kyle et Kiara regardent le gecko du zoo avec une loupe.",
-            "Karl installe un kit chauffant pour son gecko chez Kurt.",
-            "Kirsten caresse doucement le gecko de Klaus sur le canapé.",
-            "Kosta voit un gecko sur le mur du kiosque à Kyoto."
+            "Kenza observe le gecko derrière la vitre avec Karim près du terrarium.",
+            "Kim donne de l’eau au gecko en présence de son ami Kofi.",
+            "Kévin photographie le gecko immobile pendant la visite de Kenza.",
+            "Karim dessine la queue du gecko avec un feutre de Kofi.",
+            "Katia change l’eau du gecko pendant que Kévin prépare le bol.",
+            "Kelly lit la fiche du gecko avec Kenza près de la vitre.",
+            "Kofi montre le gecko à Lina pendant le tour avec Kévin.",
+            "Kim cherche le gecko dans son abri avec le guide de Karim.",
+            "Kenza reconnaît le gecko sur l’image que Karim montre au groupe.",
+            "Kévin compare le gecko au lézard dans le livre de Katia."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Kévin garde le gecko de Kim dans un terrarium, mais Karim lui donne un kiwi.",
-            "Kim garde le gecko de Karim parce que Kevin voyage ce week-end avec son kayak.",
-            "Quand Kenza ouvre le terrarium, le gecko grimpe sur la main de Kofi et Kaïs.",
-            "Kurt a acheté un gecko, mais Karima et Klaus le trouvent trop bruyant.",
-            "Kilian nourrit le gecko de Kassim chaque soir, car celui-ci skie à Kandersteg.",
-            "Keira filme le gecko sur le mur du kiosque, mais Kayla trouve la vidéo floue.",
-            "Quand le gecko perd sa queue, Kamil s’inquiète, mais Kenny et Kyle restent calmes.",
-            "Karl donne des grillons à son gecko, mais Kirsten et Kosta préfèrent des vers.",
-            "Kahina prête son gecko à Kofi, mais Kenza veut qu’il revienne avant le week-end.",
-            "Kyle dit que le gecko marche au plafond, alors Kiara et Karl l’observent."
+            "Kenza observe le gecko derrière la vitre et montre son abri à Kim et Kévin.",
+            "Kim donne de l’eau au gecko et demande à Kelly de nourrir celui de Katia.",
+            "Kévin photographie le gecko immobile et montre sa photo à Karim et à Kelly.",
+            "Karim dessine la queue du gecko et indique à Kim quelle forme choisir pour Kenza.",
+            "Katia change l’eau du gecko et remercie Kelly et Kim pour leur aide.",
+            "Kelly lit la fiche du gecko et prévient Kofi que Katia doit rester à distance.",
+            "Kofi montre le gecko à Lina et invite Katia et Kim à observer ses pattes.",
+            "Kim cherche le gecko dans son abri et fait signe à Kenza quand arrive Kofi.",
+            "Kenza reconnaît le gecko sur l’image et retrouve son nom avec Kévin et Kim.",
+            "Kévin compare le gecko au lézard et donne un exemple à Kelly et à Karim."
           ]
         }
       ]
@@ -388,47 +383,47 @@
         {
           "level": "a1",
           "sentences": [
-            "Kim joue au hockey avec Karim.",
-            "Karim joue au hockey avec Kevin.",
-            "Kenza joue au hockey le jeudi.",
-            "Kofi regarde le hockey à la télé.",
-            "Kurt achète un bâton de hockey.",
-            "Karima porte un casque de hockey.",
-            "Le hockey plaît à Kilian.",
-            "Klaus entraîne l’équipe de hockey.",
-            "Kassim adore le hockey sur glace.",
-            "Keira gagne au hockey avec Kamil."
+            "Kenza regarde le hockey sur glace.",
+            "Kim cherche son casque de hockey.",
+            "Kévin attache ses patins de hockey.",
+            "Karim lance le palet de hockey.",
+            "Katia réserve une place au hockey.",
+            "Kelly filme le hockey depuis la tribune.",
+            "Kofi montre le terrain de hockey.",
+            "Kim porte son maillot de hockey.",
+            "Kenza écoute un match de hockey.",
+            "Kévin prête sa crosse de hockey."
           ]
         },
         {
           "level": "a2",
           "sentences": [
-            "Karim et Kévin jouent au hockey avec Kim ce week-end.",
-            "Karim garde le but au hockey avec Kévin et Kader.",
-            "Kim regarde Karim jouer au hockey le week-end avec Kevin.",
-            "Kathy regarde le hockey avec son frère Kenny au kiosque du stade.",
-            "Kayla et Kyle patinent sur le lac avec leur crosse de hockey.",
-            "Karl range son équipement de hockey dans le parking de Kurt.",
-            "Le kiné du gardien Kosta soigne son genou après le hockey.",
-            "Kirsten prend deux tickets pour le hockey à Kloten.",
-            "Kiara mange un hot-dog au kiosque pendant la pause du hockey.",
-            "Kamal applaudit le but de Kilian lors du match de hockey."
+            "Kenza regarde le hockey sur glace avec Karim derrière la vitre.",
+            "Kim cherche son casque de hockey dans le sac de Karim.",
+            "Kévin attache ses patins de hockey en attendant Kenza au vestiaire.",
+            "Karim lance le palet de hockey vers le but de Kelly.",
+            "Katia réserve une place au hockey pour son ami Kofi samedi.",
+            "Kelly filme le hockey depuis la tribune avec son frère Kévin.",
+            "Kofi montre le terrain de hockey aux amis de Kenza samedi.",
+            "Kim porte son maillot de hockey pour la rencontre de Kofi.",
+            "Kenza écoute un match de hockey sur la radio de Katia.",
+            "Kévin prête sa crosse de hockey à Karim pour deux jours."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Kévin regarde le hockey à la télé, mais Kim et Karim préfèrent le karaté.",
-            "Quand Kamel regarde le hockey avec Kelly, il mange un steak au kiosque.",
-            "Quand Katia marque au hockey, Karine saute, Kim klaxonne et Kader crie « bravo ».",
-            "Karim joue au hockey le week-end parce que Kevin adore regarder les matchs avec Kim.",
-            "Quand Kofi joue au hockey, Kenza filme chaque but et Karima applaudit très fort.",
-            "Kurt et Kaïs jouent au hockey, mais Klaus préfère skier à Kandersteg ce week-end.",
-            "Kassim adore le hockey depuis son enfance, mais Kamil et Kenza trouvent le sport dangereux.",
-            "Keira regarde le hockey à la télé, alors Kyle prépare des tacos et un milkshake.",
-            "Quand le hockey commence, Kathy met son anorak, car il fait froid à Kloten.",
-            "Kosta a gagné un ticket pour le hockey, alors il invite Kirsten et Karl."
+            "Kenza regarde le hockey sur glace et demande à Kim et à Kofi où regarder.",
+            "Kim cherche son casque de hockey avant de rejoindre l’équipe de Katia et Kelly.",
+            "Kévin attache ses patins de hockey et vérifie ceux de Katia avant l’arrivée de Kofi.",
+            "Karim lance le palet de hockey et laisse l’arbitre Kévin expliquer la règle à Kim.",
+            "Katia réserve une place au hockey et envoie les billets à Kenza et à Kim.",
+            "Kelly filme le hockey depuis la tribune pour montrer le but à Kenza et Karim.",
+            "Kofi montre le terrain de hockey et explique les règles à Katia et Kim.",
+            "Kim porte son maillot de hockey et retrouve Katia devant le vestiaire de Karim.",
+            "Kenza écoute un match de hockey et annonce le score à Kelly et Kévin.",
+            "Kévin prête sa crosse de hockey et rappelle à Kim de la donner à Katia."
           ]
         }
       ]
@@ -440,48 +435,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Kim regarde le jockey de Karim.",
-            "Le jockey de Kim monte vite.",
-            "Karim parle à un jockey connu.",
-            "Kenza applaudit le jockey vainqueur.",
-            "Le jockey de Kofi galope vite.",
-            "Kurt photographie le jockey blessé.",
-            "Karima est fière du jockey.",
-            "Le jockey de Kilian monte bien.",
-            "Kassim regarde le jockey partir.",
-            "Keira offre un cadeau au jockey."
+            "Kenza regarde le jockey à cheval.",
+            "Kim dessine un jockey au départ.",
+            "Kévin photographie le jockey en piste.",
+            "Karim écoute un jockey au micro.",
+            "Katia choisit une image de jockey.",
+            "Kelly salue le jockey après la course.",
+            "Kofi montre le casque du jockey.",
+            "Kim compte les tours du jockey.",
+            "Kenza lit une histoire de jockey.",
+            "Kévin compare deux photos de jockey."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Karim parle au jockey de Kim et de Kévin à la kermesse.",
-            "Le jockey de Karine monte un cheval brun pendant le week-end.",
-            "Kevin regarde le jockey saluer Karim et Kim.",
-            "Kenny regarde le jockey monter son cheval avant le départ à Kandern.",
-            "Kathy offre un ticket pour la course au jockey de Kyle.",
-            "Kayla applaudit le jockey qui gagne la course près du kiosque.",
-            "Karl pèse le jockey sur la balance, et il fait soixante kilos.",
-            "Kiara montre le jockey à Kosta pendant leur week-end à la campagne.",
-            "Kamal prend un kebab pendant que le jockey prépare son cheval.",
-            "Kirsten parle avec le jockey de Klaus après sa victoire."
+            "Kenza regarde le jockey à cheval avec Karim près de la piste.",
+            "Kim dessine un jockey au départ avec les crayons de Kelly.",
+            "Kévin photographie le jockey en piste près du virage avec Katia.",
+            "Karim écoute un jockey au micro avec Kenza devant la tribune.",
+            "Katia choisit une image de jockey dans le journal de Kofi.",
+            "Kelly salue le jockey après la course avec Karim dans le public.",
+            "Kofi montre le casque du jockey à la classe de Kenza.",
+            "Kim compte les tours du jockey avec Kelly dans le public.",
+            "Kenza lit une histoire de jockey avec Katia pendant la pause.",
+            "Kévin compare deux photos de jockey avec l’aide de son frère Karim."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Kévin applaudit le jockey qui galope, mais Kim et Karim regardent le kangourou.",
-            "Quand le jockey de Karim gagne la course, Katia et Kevin applaudissent de joie.",
-            "Quand le jockey passe la ligne, Karim crie, Kévin applaudit et Katia filme.",
-            "Karim parle au jockey de Kim parce que Kevin organise une course le week-end.",
-            "Quand le jockey de Kenza gagne, Kofi hurle de joie et Kurt lance son bonnet.",
-            "Karima rêve de devenir jockey, mais Kahina et Kilian préfèrent qu’elle étudie d’abord.",
-            "Le jockey de Kassim est tombé, mais Kamil et Keira l’ont aidé à remonter.",
-            "Kyle photographie le jockey avant la course, mais Kayla et Karl préfèrent regarder les chevaux.",
-            "Kosta pèse soixante kilos, alors il peut devenir jockey, comme son ami Kamal.",
-            "Kirsten a gagné un week-end à Kandersteg, où elle observe le jockey de Klaus."
+            "Kenza regarde le jockey à cheval et montre à Katia son maillot vert kaki.",
+            "Kim dessine un jockey au départ et montre à Kenza et Kofi les couleurs choisies.",
+            "Kévin photographie le jockey en piste et envoie l’image à Karim et à Kelly.",
+            "Karim écoute un jockey au micro et donne le résultat à Kévin et Kim.",
+            "Katia choisit une image de jockey et l’apporte à Kelly pour le dessin de Kim.",
+            "Kelly salue le jockey après la course avant de retrouver Kévin et Kim dehors.",
+            "Kofi montre le casque du jockey et présente sa visière à Katia et Kim.",
+            "Kim compte les tours du jockey et annonce le résultat à Karim et à Kofi.",
+            "Kenza lit une histoire de jockey et cherche une photo avec Kévin et Kim.",
+            "Kévin compare deux photos de jockey et montre à Kelly quel casque plaît à Katia."
           ]
         }
       ]
@@ -493,48 +488,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Kim mange un kaki mûr.",
-            "Karim mange un kaki mûr.",
-            "Kenza coupe un kaki orange.",
-            "Kofi pèse un gros kaki.",
-            "Kurt cueille un kaki dans l’arbre.",
-            "Karima aime le kaki doux.",
-            "Le kaki de Klaus est sucré.",
-            "Kilian offre un kaki à Kamal.",
-            "Keira préfère le kaki au kiwi.",
-            "Kassim vend un kaki au marché."
+            "Kenza goûte un kaki mûr.",
+            "Kim lave un kaki au robinet.",
+            "Kévin pèse un kaki bien rond.",
+            "Karim choisit un kaki au marché.",
+            "Katia décrit un kaki à Lina.",
+            "Kelly coupe un kaki en deux.",
+            "Kofi dessine un kaki bien mûr.",
+            "Kim pose un kaki sur l’assiette.",
+            "Kenza retire la peau du kaki.",
+            "Kévin trouve un kaki au kiosque."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Karim achète un kaki pour Kim et un kiwi pour Kévin.",
-            "Kamel porte un pantalon kaki au kiosque de Karine.",
-            "Kim coupe un kaki pour Karim et Kevin au kiosque.",
-            "Kenny mange un kaki et un kiwi au petit déjeuner.",
-            "Kathy cueille un kaki dans le jardin de Klaus.",
-            "Kayla porte un anorak kaki pour son trek à Kandersteg.",
-            "Karl a acheté un kaki au kiosque avant le week-end.",
-            "Kiara goûte un kaki très mûr chez Kosta.",
-            "Kyle partage un kaki avec Kirsten pendant le karaoké.",
-            "Kamal presse un kaki pour préparer le milkshake de Kahina."
+            "Kenza goûte un kaki mûr avec Karim avant le dessert.",
+            "Kim lave un kaki au robinet avant la pause chez Kelly.",
+            "Kévin pèse un kaki bien rond devant la balance de Katia.",
+            "Karim choisit un kaki au marché sur l’étal du kiosque.",
+            "Katia décrit un kaki à Lina pendant le goûter de Kofi.",
+            "Kelly coupe un kaki en deux pour les amis de Kenza.",
+            "Kofi dessine un kaki bien mûr sur la fiche de Katia.",
+            "Kim pose un kaki sur l’assiette de Kévin après le repas.",
+            "Kenza retire la peau du kaki avec le couteau de Kofi.",
+            "Kévin trouve un kaki au kiosque sur l’étal que Karim tient."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Kévin coupe un kaki en deux, mais Kim et Karim préfèrent manger le kiwi.",
-            "Parce que le kaki est mûr, Karim le mange au kiosque avec Kelly.",
-            "Quand Kévin cueille un kaki, Kim le croque et Karine lui tend un mouchoir.",
-            "Kim achète un kaki au kiosque parce que Karim préfère ce fruit au kiwi.",
-            "Quand Kofi cueille un kaki, Kenza tient l’échelle et Kurt ramasse les feuilles.",
-            "Karima préfère le kaki au kiwi, mais Kilian dit que le kiwi est plus acide.",
-            "Kassim vend le kaki à trois francs le kilo, mais Keira le trouve trop cher.",
-            "Kenny a mangé un kaki trop mûr, alors Kathy et Kaïs lui préparent un thé.",
-            "Karl peint un kaki pour le concours de Kayla, mais Klaus préfère dessiner un kangourou.",
-            "Kosta hésite devant le kaki, mais Kiara l’encourage à le goûter avec un kiwi."
+            "Kenza goûte un kaki mûr et en propose un à Kim et à Kofi.",
+            "Kim lave un kaki au robinet et le sert à Karim et Kévin au dessert.",
+            "Kévin pèse un kaki bien rond et écrit le poids pour Kenza et Kofi.",
+            "Karim choisit un kaki au marché puis demande à Kelly si Kim préfère ce fruit.",
+            "Katia décrit un kaki à Lina et montre sa couleur à Karim et à Kelly.",
+            "Kelly coupe un kaki en deux et tend une moitié à Kim devant Katia.",
+            "Kofi dessine un kaki bien mûr et montre le dessin à Kim et Kévin.",
+            "Kim pose un kaki sur l’assiette et réserve le dernier fruit à Kenza et Karim.",
+            "Kenza retire la peau du kaki et garde la chair pour Kelly et Katia.",
+            "Kévin trouve un kaki au kiosque et demande à Kim lequel elle veut goûter."
           ]
         }
       ]
@@ -546,48 +541,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Katia regarde un kaléidoscope coloré.",
-            "Kim regarde le kaléidoscope de Karim.",
-            "Karim regarde un joli kaléidoscope.",
-            "Kenza tourne un kaléidoscope rose.",
-            "Kofi offre un kaléidoscope à Kurt.",
-            "Le kaléidoscope de Karima brille.",
-            "Kilian achète un kaléidoscope en bois.",
-            "Klaus admire un kaléidoscope ancien.",
-            "Keira cherche son kaléidoscope partout.",
-            "Kassim prête son kaléidoscope à Kamil."
+            "Kenza tourne doucement le kaléidoscope.",
+            "Kim regarde dans un kaléidoscope.",
+            "Kévin fabrique un petit kaléidoscope.",
+            "Karim prête son kaléidoscope à Lina.",
+            "Katia dessine le motif du kaléidoscope.",
+            "Kelly pose le kaléidoscope près du livre.",
+            "Kofi cherche un kaléidoscope au kiosque.",
+            "Kim range le kaléidoscope de Kenza.",
+            "Kenza observe les couleurs du kaléidoscope.",
+            "Kévin donne un kaléidoscope à Lina."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Karim offre un kaléidoscope à Kim et à Kévin ce week-end.",
-            "Kevin offre un kaléidoscope à Karim pour son anniversaire.",
-            "Karine offre un kaléidoscope à Karim pour son anniversaire.",
-            "Kevin offre un kaléidoscope à Kim pour son anniversaire.",
-            "Kathy et Kyle regardent dans le kaléidoscope du kiosque.",
-            "Kayla trouve un kaléidoscope dans le grenier de Karl.",
-            "Le kaléidoscope de Kenny coûte vingt francs au kiosque du zoo.",
-            "Kiara tourne le kaléidoscope pendant le trajet en train avec Kosta.",
-            "Kirsten fabrique un kaléidoscope en carton kraft avec les enfants.",
-            "Kamal montre son kaléidoscope à Kahina avant le week-end."
+            "Kenza tourne doucement le kaléidoscope pendant la visite avec Karim.",
+            "Kim regarde dans un kaléidoscope prêté par sa voisine Katia.",
+            "Kévin fabrique un petit kaléidoscope avec du carton chez Kofi.",
+            "Karim prête son kaléidoscope à Lina pour l’atelier de Katia.",
+            "Katia dessine le motif du kaléidoscope avec les crayons de Kenza.",
+            "Kelly pose le kaléidoscope près du livre de Kofi avant le cours.",
+            "Kofi cherche un kaléidoscope au kiosque pour le cadeau de Kévin.",
+            "Kim range le kaléidoscope de Kenza dans le carton de Karim.",
+            "Kenza observe les couleurs du kaléidoscope en attendant Katia devant l’école.",
+            "Kévin donne un kaléidoscope à Lina pendant la visite de Kofi."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Kévin tourne le kaléidoscope pour Kim, mais Karim préfère regarder la kermesse du kiosque.",
-            "Quand Kenza tourne le kaléidoscope, elle voit des formes kaki, et Karl crie de plaisir.",
-            "Quand Katia tourne le kaléidoscope, Kévin s’exclame et Kamel veut le garder.",
-            "Kim regarde le kaléidoscope de Karim parce que Kevin trouve les couleurs magnifiques.",
-            "Quand Kenza tourne le kaléidoscope, les couleurs changent et Kofi et Kurt rient.",
-            "Karima a acheté un kaléidoscope au kiosque, mais Kilian préfère les jeux vidéo.",
-            "Klaus offre un kaléidoscope à Kassim, parce que Kamil adore toutes les couleurs vives.",
-            "Keira regarde le kaléidoscope pendant que Kenny prépare un milkshake pour la petite Kayla.",
-            "Quand Kyle casse le kaléidoscope de Karl, Kosta le répare avec de la colle.",
-            "Kiara rêve d’un kaléidoscope géant, alors Kamal en construit un avec du carton kraft."
+            "Kenza tourne doucement le kaléidoscope et montre à Kim le motif choisi par Kévin.",
+            "Kim regarde dans un kaléidoscope et décrit les formes obtenues à Karim et à Kelly.",
+            "Kévin fabrique un petit kaléidoscope et demande à Kim de l’essayer devant Kenza.",
+            "Karim prête son kaléidoscope à Lina et explique les couleurs à Kelly et à Kim.",
+            "Katia dessine le motif du kaléidoscope et compare les couleurs avec Kofi et Kévin.",
+            "Kelly pose le kaléidoscope près du livre avant de rejoindre Kim et Karim dehors.",
+            "Kofi cherche un kaléidoscope au kiosque et demande à Kenza lequel elle préfère.",
+            "Kim range le kaléidoscope de Kenza et vérifie si la boîte de Kofi ferme bien.",
+            "Kenza observe les couleurs du kaléidoscope et décrit les formes à Karim et à Kelly.",
+            "Kévin donne un kaléidoscope à Lina et invite Katia et Kenza à regarder les couleurs."
           ]
         }
       ]
@@ -599,48 +594,48 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Kamel voit un kangourou au zoo.",
-            "Kim voit un kangourou gris.",
-            "Karim regarde un kangourou ici.",
-            "Kenza voit un kangourou au zoo.",
-            "Le kangourou de Kurt saute haut.",
-            "Karima nourrit un kangourou brun.",
-            "Kilian dessine un kangourou kaki.",
-            "Klaus suit un kangourou au zoo.",
-            "Keira a peur du kangourou.",
-            "Kassim regarde un bébé kangourou."
+            "Kenza observe le kangourou au parc.",
+            "Kim dessine un kangourou en mouvement.",
+            "Kévin lit la fiche du kangourou.",
+            "Karim filme un kangourou qui saute.",
+            "Katia photographie le kangourou à l’ombre.",
+            "Kelly cherche le kangourou sur l’image.",
+            "Kofi repère le kangourou derrière l’arbre.",
+            "Kim écoute une histoire de kangourou.",
+            "Kenza décrit le petit du kangourou.",
+            "Kévin compare le kangourou au lapin."
           ]
         },
         {
           "level": "a2",
           "number": "sing",
           "sentences": [
-            "Au zoo, Kenza regarde un kangourou sauter pendant le week-end.",
-            "Karim dessine un kangourou pour Kim et pour Kévin.",
-            "Karim regarde un kangourou sauter au parc de Kévin.",
-            "Kim regarde un kangourou au zoo avec Karim et Kevin.",
-            "Kathy donne une carotte au kangourou du zoo de Kandern.",
-            "Kayla regarde le kangourou porter son bébé, pendant que Kyle filme.",
-            "Karl lit un livre sur le kangourou et le koala.",
-            "Kiara achète un kangourou en peluche au kiosque du parc.",
-            "Kosta saute comme un kangourou sur le kilim du salon.",
-            "Le kangourou court vite pendant que Kirsten et Kamal le photographient."
+            "Kenza observe le kangourou au parc avec Karim et sa classe.",
+            "Kim dessine un kangourou en mouvement dans le carnet de Katia.",
+            "Kévin lit la fiche du kangourou près du groupe de Kenza.",
+            "Karim filme un kangourou qui saute avec son petit frère Kelly.",
+            "Katia photographie le kangourou à l’ombre pendant la pause de Kofi.",
+            "Kelly cherche le kangourou sur l’image du livre prêté par Karim.",
+            "Kofi repère le kangourou derrière l’arbre avec l’aide de sa voisine Kenza.",
+            "Kim écoute une histoire de kangourou avec Karim pendant la pause.",
+            "Kenza décrit le petit du kangourou après la visite avec Kelly.",
+            "Kévin compare le kangourou au lapin dans le cahier de Kofi."
           ]
         },
         {
           "level": "b1",
           "number": "sing",
           "sentences": [
-            "Kévin regarde le kangourou au zoo, mais Kim et Karim préfèrent le koala.",
-            "Quand le kangourou bondit sur la pelouse, Katia crie, Kader rit et Karine le filme.",
-            "Kim regarde le kangourou au zoo parce que Karim et Kevin adorent les animaux.",
-            "Quand le kangourou saute la barrière, Kenza rit, Kofi filme et Kurt regarde.",
-            "Karima rêve de voir un kangourou en Australie, mais Kilian préfère visiter le Kenya.",
-            "Klaus dessine un kangourou pour Kassim, parce que le zoo organise un concours ce week-end.",
-            "Keira a peur du kangourou, mais Kamal et Kyle la rassurent très calmement.",
-            "Kayla achète un kangourou en peluche au kiosque pour Kosta, qui adore l’Australie.",
-            "Kirsten regarde un kangourou faire du karaté dans le film, mais Kaïs doute.",
-            "Quand Kahina et Kenny visitent le zoo, le kangourou s’approche et Kaïs filme."
+            "Kenza observe le kangourou au parc et appelle Kévin et Kelly quand il saute.",
+            "Kim dessine un kangourou en mouvement et décrit les pattes du kangourou à Kofi.",
+            "Kévin lit la fiche du kangourou et décrit la poche à Karim et Kim.",
+            "Karim filme un kangourou qui saute et envoie le film à Kenza et à Katia.",
+            "Katia photographie le kangourou à l’ombre et montre l’image à Kim et Kévin.",
+            "Kelly cherche le kangourou sur l’image et fait signe à Kenza quand Kofi le trouve.",
+            "Kofi repère le kangourou derrière l’arbre et montre sa position à Kelly et à Katia.",
+            "Kim écoute une histoire de kangourou et lit la suite à Kévin et à Kofi.",
+            "Kenza décrit le petit du kangourou et montre sa poche à Katia et Kim.",
+            "Kévin compare le kangourou au lapin et montre à Kenza et Kim leurs différences."
           ]
         }
       ]
