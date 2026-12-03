@@ -76,12 +76,12 @@ Dans la banque Q, les 60 phrases de « pâquerette » sont regroupées sous la m
 
 ## Relecture à poursuivre
 
-- [ ] **S prononcé /s/** — 240 phrases relues sur 1 230.
+- [ ] **S prononcé /s/** — 540 phrases relues sur 1 230.
 - [ ] **Autres consonnes** — `s-z`, `t`, `v`, `w`, `x-ks`, `z`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **7 800 phrases dans 7 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **7 500 phrases dans 7 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
