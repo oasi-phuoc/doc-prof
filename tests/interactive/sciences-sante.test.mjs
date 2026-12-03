@@ -120,6 +120,11 @@ test('Sciences et santé propose des activités exploitables à chaque niveau', 
       assert(!group.some(({ id }) => id.includes('-phrases-orale-')))
     }
   }
+  assert(!SANTE_EXERCISE_TYPES.some(({ id }) => id === 'sante-corps-po-a1'))
+  assert(SANTE_EXERCISE_TYPES.findIndex(({ id }) => id === 'sante-corps-co-a1') <
+    SANTE_EXERCISE_TYPES.findIndex(({ id }) => id === 'sante-corps-ce-a1'))
+  assert(!SANTE_EXERCISE_TYPES.some(({ topic, label }) =>
+    ['sante-bien-etre', 'sante-stress'].includes(topic) && /^(PO|CO) —/.test(label)))
   for (const { id, topic } of SANTE_EXERCISE_TYPES) {
     const activity = santeActivityByType.get(id)
     const config = { ...defaultPage('santé'), topic, exerciseType: id }
@@ -249,18 +254,38 @@ test('la compréhension écrite propose 25 textes différents et garde les forme
   }
 })
 
-test('les activités d’anatomie gardent leurs questions dans le même aperçu', () => {
-  const base = { ...defaultPage('santé'), count: 10, questionGapPx: 32 }
+test('les activités d’anatomie conservent toutes leurs questions sur leurs feuilles A4', () => {
+  const base = { ...defaultPage('santé'), count: 10, questionGapPx: 50 }
+  const population = (items) => items.flatMap(({ santePractice: task }) =>
+    task?.kind === 'gender' ? task.entries : task?.kind === 'match' ? task.left
+      : task?.kind === 'number-table' ? task.rows : [task])
   for (const [topic, level] of [['corps', 'a1'], ['visage', 'a1'], ['organes', 'a2']]) {
     for (const kind of ['genre', 'relier', 'singulier', 'definition']) {
       const config = { ...base, topic: 'sante-' + topic, exerciseType: `sante-${topic}-${kind}-${level}` }
-      const [preview, ...rest] = buildWorksheets([config], 42, 1, { a5: true, santeContinuous: true })
-      assert.equal(rest.length, 0, config.exerciseType)
-      assert.equal(preview.santeContinuous, true, config.exerciseType)
-      assert.deepEqual(preview.items, buildPage(config, 42).items)
-      assert(buildWorksheets([config], 42, 1, { a5: true }).every(({ santeContinuous }) => !santeContinuous))
+      const pages = buildWorksheets([config], 42)
+      assert.deepEqual(population(pages.flatMap(({ items }) => items)), population(buildPage(config, 42).items))
+      assert(pages.every(({ configIndex }) => configIndex === 0))
     }
   }
+})
+
+test('les CE illustrées conservent les questions et les sauts manuels', async () => {
+  const { ceArtFor } = await server.ssrLoadModule('/src/tcf/ce-art.ts')
+  const formats = new Set()
+  for (const exercise of Object.values(bodyGameBank).flat()) {
+    const artwork = ceArtFor(exercise)
+    assert(artwork, exercise.id)
+    formats.add(artwork.genre)
+    await access(join('public', artwork.src))
+  }
+  assert.deepEqual([...formats].sort(), ['affiche', 'email', 'whatsapp'])
+  const config = { ...defaultPage('santé'), topic: 'sante-corps', exerciseType: 'sante-corps-ce-a1',
+    count: 8, tcfCeFormat: 'image', tcfPageBreakAfter: [true, false, true] }
+  const pages = buildWorksheets([config], 42)
+  assert.equal(pages[0].cePosterSheet, true)
+  assert.equal(pages[0].items.length, 1)
+  assert.equal(pages[1].items.length, 2)
+  assert.equal(pages.slice(1).flatMap(({ items }) => items).length, 8)
 })
 
 test('la production écrite et la production orale chargent le support choisi', async () => {

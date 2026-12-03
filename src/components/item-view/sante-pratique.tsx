@@ -22,13 +22,13 @@ function Choices({ choices, show, stacked = false }: { choices: readonly SanteCh
   </span>
 }
 
-function Answer({ text, show }: { text: string; show: boolean }) {
-  return <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? text : '\u00a0'}</span>
+function Answer({ text, show, inline = false }: { text: string; show: boolean; inline?: boolean }) {
+  return <span className={`answer-line-field${inline ? ' inline-answer-line' : ''}${show ? ' filled' : ''}`}>{show ? text : '\u00a0'}</span>
 }
 
 function Gaps({ parts, show }: { parts: readonly SanteGap[]; show: boolean }) {
   return <>{parts.map(({ text, blank, choices }, index) =>
-    <span key={index}>{text}{choices ? <Choices show={show} choices={choices} /> : blank ? <Answer text={blank} show={show} /> : null}</span>)}</>
+    <span key={index}>{text}{choices ? <Choices show={show} choices={choices} /> : blank ? <Answer text={blank} show={show} inline /> : null}</span>)}</>
 }
 
 function WordBank({ words, emphasized = false }: { words: readonly string[]; emphasized?: boolean }) {
@@ -173,7 +173,7 @@ export function SantePracticeView({ task, mode, number }: {
         <div className="sante-gaps">
           <span className="item-number">{number}.</span>{' '}
           {task.parts.map(({ text, blank }, index) =>
-            <span key={index}>{text}{blank && <Answer text={blank} show={show} />}</span>)}
+            <span key={index}>{text}{blank && <Answer text={blank} show={show} inline />}</span>)}
         </div>
       </div>
     case 'draw':

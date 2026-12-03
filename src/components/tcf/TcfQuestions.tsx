@@ -35,7 +35,7 @@ function InlineBlank({
   if (asDots && !shown) return <span className="tcf-blank-dots">. . .</span>
   return (
     <span
-      className={`answer-line-field tcf-blank-inline${shown ? ' filled' : ''}${
+      className={`answer-line-field tcf-blank-inline${toMargin ? '' : ' inline-answer-line'}${shown ? ' filled' : ''}${
         toMargin && !shown ? ' is-to-margin' : ''
       }`}
     >
@@ -452,15 +452,29 @@ export function AudioCadre({
   framePageBreakBefore?: boolean
   onTogglePageBreak?: (modeIndex: number) => void
 }) {
+  const pageBreakButton = (question: TcfCadreQuestion) => {
+    const index = question.formModeIndex
+    if (!onTogglePageBreak || index == null || index <= 1) return null
+    const active = Boolean(pageBreakBefore?.includes(index))
+    return <button type="button"
+      className={`no-print draft-grid-chip draft-grid-chip-margin tcf-page-chip tcf-question-page-chip ${active ? 'on' : 'off'}`}
+      aria-label={`Saut de page avant la question ${question.numeroLabel ?? question.numero} (${audioLabel})`}
+      aria-pressed={active}
+      title={active ? 'Remettre cette question et les suivantes sur la page précédente' : 'Passer cette question et les suivantes sur une nouvelle page'}
+      onClick={() => onTogglePageBreak(index)}>
+      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 2.5h5.2L12 5.3V13.5H4Z M8 7v4 M6 9h4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>
+    </button>
+  }
   if (santeListening) {
     return <div className="sante-listening-tables">
       {questions.map((question) => {
         const numero = question.formModeIndex ?? question.numero
         const forms = question.formSelect
         return <div key={numero} className="tcf-audio-cadre-q" data-tcf-question-index={numero}>
-          {forms && onSelectForm && <WorksheetSettings label={`Question ${numero}`}>
-            <TcfFormMarginIcons filled={forms.filled} active={forms.active} layout="cadre" onSelect={(form) => onSelectForm(numero, form)} />
-          </WorksheetSettings>}
+          <WorksheetSettings label={`Question ${numero}`}>
+            {forms && onSelectForm && <TcfFormMarginIcons filled={forms.filled} active={forms.active} layout="cadre" onSelect={(form) => onSelectForm(numero, form)} />}
+            {pageBreakButton(question)}
+          </WorksheetSettings>
           <SanteListeningTable question={question} numero={numero} audioSrc={audioSrc} withPrompt={santeListening === 'document'} mode={mode} />
         </div>
       })}
@@ -536,15 +550,7 @@ export function AudioCadre({
             <div key={q.numero} className="tcf-audio-cadre-q" data-tcf-question-index={q.formModeIndex}>
               <WorksheetSettings label={`Question ${q.numeroLabel ?? q.numero} · ${audioLabel}`}>
               {forms}
-              {onTogglePageBreak && q.formModeIndex != null && q.formModeIndex > 1 && !(questionIndex === 0 && framePageBreakBefore) ? <button
-                type="button"
-                className={`no-print draft-grid-chip draft-grid-chip-margin tcf-page-chip tcf-question-page-chip ${pageBreakBefore?.includes(q.formModeIndex) ? 'on' : 'off'}`}
-                aria-label={`Saut de page avant la question ${q.numero} (${audioLabel})`}
-                aria-pressed={Boolean(pageBreakBefore?.includes(q.formModeIndex))}
-                title={pageBreakBefore?.includes(q.formModeIndex) ? 'Remettre cette question et les suivantes sur la page précédente' : 'Passer cette question et les suivantes sur une nouvelle page'}
-                onClick={() => onTogglePageBreak(q.formModeIndex!)}>
-                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 2.5h5.2L12 5.3V13.5H4Z M8 7v4 M6 9h4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>
-              </button> : null}
+              {questionIndex !== 0 || !framePageBreakBefore ? pageBreakButton(q) : null}
               </WorksheetSettings>
               {body}
             </div>

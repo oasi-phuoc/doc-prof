@@ -27,7 +27,6 @@ import { logiqueBankOptions } from '@/logique/generate'
 import {
   isTcfConsignesType,
   tcfNiveauFromDifficulty,
-  tcfSlotByTypeId,
 } from '@/tcf/catalog'
 import {
   tcfCoAudioSlotCount,
@@ -35,8 +34,6 @@ import {
   tcfCoComposeQuestionCount,
   tcfCoPointsRowLabel,
 } from '@/tcf/co-audio-slots'
-import { tcfPeTagsForSlot, TCF_PE_TAG_MOTS_CLES } from '@/tcf/content-tags'
-import { TCF_PE_TEXTE_IMAGES_BLANK_PX } from '@/tcf/pe-defaults'
 import {
   tcfCeCanDifferentiatePoints,
   tcfCeQuestionCountHint,
@@ -46,13 +43,6 @@ import { isOralComprehensionExercise } from '@/components/generator/page-helpers
 import { useEffect, useId, useState } from 'react'
 import type { ExerciseBlock, WorksheetPage } from '@/math/types'
 import { SOUTIEN_LEVEL_FILTERS } from '@/francais/soutien/phrases-data'
-import {
-  clampInlineBlankPx,
-  hasInlineBlank,
-  INLINE_BLANK_PX_DEFAULT,
-  INLINE_BLANK_PX_MAX,
-  INLINE_BLANK_PX_MIN,
-} from '@/tcf/inline-blank'
 
 /** Total de formes CSC : la saisie reste libre, la valeur n’est retenue qu’entre 12 et 80. */
 const SOUTIEN_COUNT_HELP: Readonly<Partial<Record<string, string>>> = {
@@ -246,22 +236,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const hasOuterColumns = sheetItems.length > 1 &&
     (!sheetItems.some(({ layout }) => layout === 'coord') || activeBlock.exerciseType === 'transformations-tracer-axes')
   const hasTcfQuestionColumns = sheetItems.some(({ tcf }) => tcf?.kind === 'qcm' || tcf?.kind === 'lignes')
-  const sheetHasInlineBlank = sheetItems?.some((item) => {
-    if (!item.tcf) return false
-    if (item.tcf.kind === 'texte_images') return hasInlineBlank(item.tcf.texte)
-    if (item.tcf.kind === 'lignes') {
-      return hasInlineBlank(item.tcf.enonce)
-    }
-    return false
-  })
-  const peMotsClesSlot = tcfPeTagsForSlot(
-    tcfSlotByTypeId[activeBlock.exerciseType]?.numero,
-    tcfNiveauFromDifficulty(activeBlock.difficulty),
-  ).includes(
-    TCF_PE_TAG_MOTS_CLES,
-  )
-  const showInlineBlankWidth = libreMode && sheetHasInlineBlank &&
-    ((isGrammaireExercise && !isGramTheory) || (isTcf && peMotsClesSlot))
   const logistics = logistiqueType(activeBlock.exerciseType)
   const isLogistiqueTheory = logistics?.kind === 'theorie'
   const theoryView = activeBlock.logistiqueTheoryView ?? 'complet'
@@ -1006,41 +980,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                       </button>
                     ))}
                   </div>
-                </div>
-              ) : null}
-              {showInlineBlankWidth ? (
-                <div className="select-shell" data-control-help>
-                  <div className="help-field-heading"><span>Longueur du trait (px)</span>
-                    <FieldHelp label="la longueur du trait">
-                      Trait dans la phrase, de {INLINE_BLANK_PX_MIN} à {INLINE_BLANK_PX_MAX} px.
-                      Valeur initiale {peMotsClesSlot ? TCF_PE_TEXTE_IMAGES_BLANK_PX : INLINE_BLANK_PX_DEFAULT} px.
-                      En QCM, le blanc est marqué par trois points.
-                    </FieldHelp>
-                  </div>
-                  <input
-                    className="pill-input"
-                    type="number"
-                    inputMode="numeric"
-                    min={INLINE_BLANK_PX_MIN}
-                    max={INLINE_BLANK_PX_MAX}
-                    step={5}
-                    aria-label="Longueur du trait de réponse dans la phrase, en pixels"
-                    value={clampInlineBlankPx(
-                      activeBlock.inlineBlankPx ??
-                        (peMotsClesSlot ? TCF_PE_TEXTE_IMAGES_BLANK_PX : undefined),
-                    )}
-                    onChange={(event) => {
-                      const next = clampInlineBlankPx(Number(event.target.value))
-                      // PE texte à images : toujours stocker (défaut 150 ≠ défaut grammaire 200).
-                      if (peMotsClesSlot) {
-                        updatePage({ inlineBlankPx: next })
-                        return
-                      }
-                      updatePage({
-                        inlineBlankPx: next === INLINE_BLANK_PX_DEFAULT ? undefined : next,
-                      })
-                    }}
-                  />
                 </div>
               ) : null}
               {isLogistiqueTheory && (hasSummary || libreMode && theoryView === 'resume') && (

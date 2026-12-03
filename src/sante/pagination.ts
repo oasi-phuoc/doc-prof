@@ -1,29 +1,51 @@
 import type { WorksheetBlock, WorksheetPage } from '@/math/types'
 import { splitTcfAudioQuestionPages } from '@/tcf/audio-question-pages'
+import { ceArtFor } from '@/tcf/ce-art'
+import { paginateCePosters } from '@/tcf/ce-poster-pages'
 import { headingForSlice } from '@/math/page-break-heading'
 import { SANTE_TOPICS, santeActivityForType } from './catalog'
 import { BODY_GAME_TYPE } from './jeu-corps'
 
-function withSantePageBreaks(block: WorksheetBlock): WorksheetBlock {
+function withSantePageBreaks(block: WorksheetBlock, a5: boolean, fontScale: number): WorksheetBlock {
   const supportIndex = block.items.findIndex((item) => item.tcf?.kind === 'support')
   const support = block.items[supportIndex]?.tcf
   if (support?.kind === 'support' && support.exercise.competence === 'CE') {
+    const image = support.ceFormat === 'image' && ceArtFor(support.exercise)
+    const breaks = block.items.map((_, index) => block.tcfPageBreakAfter?.[index] ?? false)
     const questionsOnFirstPage = support.exercise.niveau === 'A2-B1' ? 1 : 2
     const cutAfter = supportIndex + questionsOnFirstPage
-    if (cutAfter < block.items.length - 1) {
-      return { ...block, tcfPageBreakAfter: block.items.map((_, index) => index === cutAfter) }
+    if (image && block.tcfPageBreakAfter?.[supportIndex] !== false) breaks[supportIndex] = true
+    if (!image && !block.tcfPageBreakAfter && cutAfter < block.items.length - 1) breaks[cutAfter] = true
+    const gap = block.questionGapPx ?? 12
+    const budget = a5 ? 425 : 740
+    const scale = Math.max(1, fontScale)
+    const charactersPerLine = (a5 ? 56 : 90) / scale
+    const textLines = support.exercise.support.texte.split('\n').reduce((count, line) =>
+      count + Math.max(1, Math.ceil(line.length / charactersPerLine)), 0)
+    let used = (image ? (a5 ? 230 : 510) : 70 + textLines * 24 * scale)
+    for (let index = supportIndex + 1; index < block.items.length; index++) {
+      const question = block.items[index]?.tcf
+      const height = question?.kind === 'qcm' && question.mode === 'image' ? 145
+        : question?.kind === 'lignes' ? 50 + question.nbLignes * 25 : 87
+      const required = height * scale + gap
+      if (breaks[index - 1] || used + required > budget) {
+        breaks[index - 1] = true
+        used = 0
+      }
+      used += required
     }
+    return { ...block, tcfPageBreakAfter: breaks }
   }
   if (support?.kind === 'support' && support.exercise.competence === 'CO') {
     const frame = block.items.find((item) => item.tcf?.kind === 'audio_cadre')?.tcf
     const nextIndex = frame?.kind === 'audio_cadre' ? frame.questions[4]?.formModeIndex : undefined
-    if (nextIndex != null) return { ...block, tcfQuestionPageBreakBefore: [nextIndex] }
+    if (nextIndex != null && !block.tcfQuestionPageBreakBefore) return { ...block, tcfQuestionPageBreakBefore: [nextIndex] }
   }
   return block
 }
 
 /** Une activité Santé garde son document et ses questions même si elle s’étend sur deux feuilles. */
-export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, fontScale = 1, santeContinuous = false } = {}): WorksheetPage[] {
+export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, fontScale = 1 } = {}): WorksheetPage[] {
   const pages = worksheet.blocks.flatMap((source, sourceBlockIndex) => {
     const activity = santeActivityForType(source.exerciseType)
     const practice = activity?.practice
@@ -37,16 +59,7 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, f
       ...(drawing ? { columns: 2 } : {}),
     }
     const title = topic && level ? `${topic.label} (${level})` : worksheet.title
-    if (santeContinuous && !vocabulary && ['corps', 'visage', 'organes'].some((id) => id === activity?.topic)) {
-      return [{ ...worksheet, blocks: [base], items: base.items, title, santeContinuous: true as const }]
-    }
-    let block = withSantePageBreaks(base)
-    if (bodyGame && (a5 || (block.questionGapPx ?? 0) > 20 || fontScale > 1.1)) {
-      const first = a5 ? 1 : 2
-      const step = a5 ? 2 : 3
-      block = { ...block, tcfPageBreakAfter: block.items.map((_, index) =>
-        index >= first && (index - first) % step === 0) }
-    }
+    let block = withSantePageBreaks(base, a5, fontScale)
     const audioQuestions = block.items.flatMap(({ tcf }) => tcf?.kind === 'audio_cadre' && tcf.santeListening ? tcf.questions : [])
     if (audioQuestions.length) {
       const cuts = new Set(block.tcfQuestionPageBreakBefore)
@@ -56,7 +69,7 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, f
       for (const question of audioQuestions) {
         const size = question.kind === 'qcm' && question.mode === 'image' ? (a5 ? 113 : 135) : (a5 ? 83 : 95)
         const required = size * Math.max(1, fontScale) + gap
-        if (used && used + required > budget && question.formModeIndex != null) {
+        if (question.formModeIndex != null && (cuts.has(question.formModeIndex) || used && used + required > budget)) {
           cuts.add(question.formModeIndex)
           used = 0
         }
@@ -65,6 +78,8 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, f
       block = { ...block, tcfQuestionPageBreakBefore: [...cuts] }
     }
     const page = { ...worksheet, blocks: [block], items: block.items, title }
+    const posterPages = paginateCePosters(page)
+    if (posterPages) return posterPages
     if (audioQuestions.length) return splitTcfAudioQuestionPages(page, true) ?? [page]
     const first = block.items[0]
     const table = first?.santePractice
@@ -170,7 +185,9 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, f
         santePractice?.kind === 'line' && santePractice.image ||
         santePractice?.kind === 'choice' && santePractice.choices.some(({ image }) => image))
       const capacity = drawing ? 6 : combined ? (a5 ? 2 : 4) : illustrated ? (a5 ? 3 : 4) : (a5 ? 4 : 8)
-      const size = drawing ? capacity : Math.max(1, Math.floor(capacity / Math.max(1, fontScale)))
+      const baseline = drawing ? (a5 ? 94 : 150) : illustrated || combined ? (a5 ? 96 : 132) : (a5 ? 65 : 72)
+      const gap = Math.max(0, (block.questionGapPx ?? 12) - 12)
+      const size = Math.max(1, Math.floor(capacity * baseline / (baseline * Math.max(1, fontScale) + gap)))
       return Array.from({ length: Math.ceil(block.items.length / size) }, (_, index) => {
         const offset = index * size
         const items = block.items.slice(offset, offset + size)

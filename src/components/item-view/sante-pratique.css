@@ -1,7 +1,4 @@
 .layout-sante-practice .item-content { min-width: 0; width: 100%; }
-.a4-frame.is-continuous { aspect-ratio: auto; height: var(--a4-flow-height); }
-.a4-frame.is-continuous > .worksheet-sheet { height: auto !important; max-height: none !important; overflow: visible !important; }
-.a4-frame.is-continuous .a5-half { height: auto; overflow: visible; }
 .layout-sante-practice p { margin: 0 0 4px; }
 .sante-match { display: grid; row-gap: var(--question-gap, 0px); }
 .sante-match.has-images { row-gap: var(--question-gap, 25px); }

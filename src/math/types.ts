@@ -1430,7 +1430,6 @@ export type WorksheetBlock = {
 
 export type WorksheetPage = PageConfig & {
   logistiqueCompactWording?: true
-  santeContinuous?: true
   title: string
   instruction: string
   items: MathItem[]

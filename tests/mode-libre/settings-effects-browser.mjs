@@ -58,7 +58,7 @@ try {
     if (await spacing.getAttribute('open') === null) await spacing.locator('summary').click()
   }
   await openSpacing()
-  const rows = spacing.getByRole('combobox', { name: 'Entre les lignes de questions', exact: true })
+  const rows = spacing.getByRole('slider', { name: 'Entre les lignes de questions', exact: true })
   const across = spacing.getByRole('combobox', { name: 'Entre les colonnes', exact: true })
 
   for (const value of [2, 3]) {
@@ -68,8 +68,8 @@ try {
 
   const unchanged = await screen.nth(1).evaluate(measureGrid)
   const statements = await screen.first().locator('.exercise-item').allTextContents()
-  for (const [rowGap, columnGap] of [[6, 8], [24, 20]]) {
-    await rows.selectOption(String(rowGap))
+  for (const [rowGap, columnGap] of [[5, 8], [50, 20], [24, 20]]) {
+    await rows.fill(String(rowGap))
     await across.selectOption(String(columnGap))
     const expected = { questions: 6, columns: 3, rowGap, columnGap }
     assert.deepEqual(await screen.first().evaluate(measureGrid), expected)
@@ -109,7 +109,7 @@ try {
   assert.equal(await across.count(), 0)
   const innerRows = '.syllable-match-table tr:nth-child(2) td'
   for (const value of [8, 25]) {
-    await rows.selectOption(String(value))
+    await rows.fill(String(value))
     assert.equal(await page.locator('.a4-frame ' + innerRows).first().evaluate((cell) => getComputedStyle(cell).paddingTop), `${value}px`)
     await page.emulateMedia({ media: 'print' })
     assert.equal(await page.locator('.print-only-sheets ' + innerRows).first().evaluate((cell) => getComputedStyle(cell).paddingTop), `${value}px`)

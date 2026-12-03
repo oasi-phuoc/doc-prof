@@ -1,3 +1,5 @@
+import { COLUMN_GAP_PX_MAX, QUESTION_GAP_PX_MAX, validActivityGap } from '../math/activity-spacing.ts'
+
 export const LIBRE_IMAGE_MAX_CHARS = 120_000
 export const FICHE_BODY_MAX_CHARS = 800_000
 
@@ -110,9 +112,8 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
       (!record(block.grammarScenarioExercises) || Object.entries(block.grammarScenarioExercises).some(([id, value]) =>
         !validId(id) || !record(value) || value.id !== id || !record(value.support) ||
         !Array.isArray(value.questions) || !validTcfMetadata(value)))) return false
-    for (const gap of [block.questionGapPx, block.columnGapPx]) {
-      if (gap !== undefined && (typeof gap !== 'number' || !Number.isInteger(gap) || gap < 0 || gap > 32)) return false
-    }
+    if (block.questionGapPx !== undefined && !validActivityGap(block.questionGapPx, QUESTION_GAP_PX_MAX)) return false
+    if (block.columnGapPx !== undefined && !validActivityGap(block.columnGapPx, COLUMN_GAP_PX_MAX)) return false
     if (block.santeMatchEdits !== undefined && (!record(block.santeMatchEdits) ||
       Object.entries(block.santeMatchEdits).some(([id, edit]) => !validId(id) || !record(edit) ||
         typeof edit.label !== 'string' || typeof edit.imageSrc !== 'string' ||

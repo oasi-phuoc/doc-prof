@@ -145,6 +145,8 @@ export function fallbackBlocks(page: WorksheetPage): WorksheetBlock[] {
       problemHelp: page.problemHelp,
       formulaireLetterGrid: page.formulaireLetterGrid,
       inlineBlankPx: page.inlineBlankPx,
+      questionGapPx: page.questionGapPx,
+      columnGapPx: page.columnGapPx,
       oralAnswerModes: page.oralAnswerModes,
     },
   ]
@@ -330,11 +332,20 @@ export function WorksheetSheet({
           const blockIndex = block.sourceBlockIndex ?? renderedBlockIndex
           const activitySettingsTarget = settingsTarget === undefined ? undefined
             : blockIndex === settingsBlockIndex ? settingsTarget : null
+          const blankPx = block.inlineBlankPx == null ? undefined : clampInlineBlankPx(block.inlineBlankPx)
+          const peBlank = tcfPeSlotDefaults(block.exerciseType)?.inlineBlankPx
+          const inlineBlankClass = blankPx == null ? '' : ' has-inline-blank-width'
+          const activityStyle = {
+            '--inline-blank-px': blankPx == null ? undefined : `${blankPx}px`,
+            '--tcf-blank-inline-px': peBlank == null ? undefined : `${peBlank}px`,
+            '--question-gap': block.questionGapPx == null ? undefined : `${block.questionGapPx}px`,
+          } as CSSProperties
           const map = block.items[0]?.sionMap
           if (block.realMapPart && map) {
             return (
-              <section key={`plan-${blockIndex}-${block.realMapPart}`} className="exercise-block real-map-sheet"
-                data-exercise-type={block.exerciseType} data-real-map-part={block.realMapPart}>
+              <section key={`plan-${blockIndex}-${block.realMapPart}`} className={`exercise-block real-map-sheet${inlineBlankClass}`}
+                data-exercise-type={block.exerciseType} data-real-map-part={block.realMapPart}
+                data-source-block-index={blockIndex} style={activityStyle}>
                 {block.realMapPart === 'map' ? <RealMapFigure data={map} mode={mode} /> : <RealMapQuestions data={map} mode={mode} />}
               </section>
             )
@@ -407,23 +418,13 @@ export function WorksheetSheet({
             parseGramExerciseType(block.exerciseType)?.kindId === 'verbe-pastilles' &&
             (dualActive === 'qcm_texte' ||
               (dualActive == null && dualFormSelect?.active === 'qcm_texte'))
-          const peBlank = tcfPeSlotDefaults(block.exerciseType)?.inlineBlankPx
-          const blankPx =
-            block.inlineBlankPx != null
-              ? clampInlineBlankPx(block.inlineBlankPx)
-              : peBlank != null
-                ? clampInlineBlankPx(peBlank)
-                : undefined
           return (
             <WorksheetSettingsScope target={activitySettingsTarget} key={`${block.exerciseType}-${block.exerciseIndex}`}>
             <section
-              className={`exercise-block${evalMode ? ' is-evaluation' : ''}${isGrammarScenario ? ' is-grammar-scenario' : ''}`}
+              className={`exercise-block${evalMode ? ' is-evaluation' : ''}${isGrammarScenario ? ' is-grammar-scenario' : ''}${inlineBlankClass}`}
               data-exercise-type={block.exerciseType}
-              style={
-                blankPx != null
-                  ? ({ '--tcf-blank-inline-px': `${blankPx}px` } as CSSProperties)
-                  : undefined
-              }
+              data-source-block-index={blockIndex}
+              style={activityStyle}
             >
               {continuedSlice && page.domain === 'tpf' && block.exerciseType.startsWith('tpf-ce-') ? (
                 <header className="exercise-heading">
@@ -568,7 +569,6 @@ export function WorksheetSheet({
                 style={
                   {
                     rowGap: block.questionGapPx,
-                    '--question-gap': block.questionGapPx == null ? undefined : `${block.questionGapPx}px`,
                     columnGap: blockColumns > 1 ? block.columnGapPx : undefined,
                     '--sheet-columns': blockColumns,
                   } as CSSProperties

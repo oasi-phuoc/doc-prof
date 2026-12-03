@@ -171,7 +171,7 @@ async function checkBatch(context) {
     assert.equal(await grids.count(), 2)
     const secondarySpacing = await grids.nth(1).evaluate((grid) => getComputedStyle(grid).rowGap)
     await page.getByText('Espacement de l’activité', { exact: true }).click()
-    await page.getByRole('combobox', { name: 'Entre les lignes de questions', exact: true }).selectOption('24')
+    await page.getByRole('slider', { name: 'Entre les lignes de questions', exact: true }).fill('24')
     await page.getByRole('combobox', { name: 'Entre les colonnes', exact: true }).selectOption('20')
     assert.equal(await grids.first().evaluate((grid) => getComputedStyle(grid).rowGap), '24px')
     assert.equal(await grids.first().evaluate((grid) => getComputedStyle(grid).columnGap), '20px')

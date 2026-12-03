@@ -383,7 +383,7 @@ function TheoryBlockContent({ block, mode }: { block: GrammarTheoryBlock; mode: 
           {block.items.map(({ prompt, answer, explanation }, index) => {
             const [before, after] = prompt.split('___', 2)
             return <li key={index}>
-              <span>{before}{mode === 'answers' ? <strong>{answer}</strong> : <span className="theory-practice-blank" aria-label="mot à compléter" role="img" />}{after}</span>
+              <span>{before}{mode === 'answers' ? <strong>{answer}</strong> : <span className="theory-practice-blank inline-answer-line" aria-label="mot à compléter" role="img" />}{after}</span>
               {mode === 'answers' && <p className="theory-practice-explanation">{explanation}</p>}
             </li>
           })}

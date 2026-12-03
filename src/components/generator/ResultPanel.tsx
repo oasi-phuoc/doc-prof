@@ -276,7 +276,7 @@ export function ResultPanel({
         isTcf || sheet.domain === 'santé' || sheet.domain === 'société' || sheet.domain === 'vie-scolaire' || (Boolean(isGrammaireExercise) && activeBlock.tcfExercise == null)
       }
       interactiveTcfPageBreaks={
-        sheet.domain === 'grammaire' || sheet.domain === 'société' || sheet.domain === 'vie-scolaire' || isLogistiqueDomain(sheet.domain) || isTcf ||
+        sheet.domain === 'grammaire' || sheet.domain === 'société' || sheet.domain === 'vie-scolaire' || sheet.domain === 'santé' || isLogistiqueDomain(sheet.domain) || isTcf ||
         pageExerciseBlocks.some(
           (block) =>
             block.grammarPresentation==='document-set' || block.grammarPresentation==='scenario-set' ||
@@ -576,7 +576,7 @@ export function ResultPanel({
                       return (
                         <A4Frame key={`a5-${activeConfig}-${seed}-${index}`}
                           ref={stackIndex === 0 ? previewFrameRef : undefined}
-                          className={left?.santeContinuous || right?.santeContinuous ? 'is-landscape is-continuous' : 'is-landscape'}>
+                          className="is-landscape">
                           <DualA5Sheet
                             leftPage={left}
                             rightPage={right}
@@ -593,7 +593,7 @@ export function ResultPanel({
                               left?.domain === 'société' || right?.domain === 'société' ||
                               left?.domain === 'vie-scolaire' || right?.domain === 'vie-scolaire' ||
                               (Boolean(isGrammaireExercise) && activeBlock.tcfExercise == null)}
-                            interactiveTcfPageBreaks={domain === 'grammaire' || domain === 'société' || domain === 'vie-scolaire' || (domain != null && isLogistiqueDomain(domain)) ||
+                            interactiveTcfPageBreaks={domain === 'grammaire' || domain === 'société' || domain === 'vie-scolaire' || domain === 'santé' || (domain != null && isLogistiqueDomain(domain)) ||
                               isTcf || pageExerciseBlocks.some((block) => block.grammarPresentation === 'document-set' ||
                                 block.grammarPresentation === 'scenario-set' || isGrammarReadingType(block.exerciseType) ||
                                 block.exerciseType === 'tcm-cfr-ex28')}
@@ -611,7 +611,7 @@ export function ResultPanel({
                         <A4Frame
                           key={`page-stack-${sheet.exerciseType}-${seed}-${index}`}
                           ref={(showCardStack ? index === activePreviewIndex : stackIdx === 0) ? previewFrameRef : undefined}
-                          className={sheet.santeContinuous ? 'is-continuous' : sheet.cePosterLandscape ? 'is-landscape' : undefined}
+                          className={sheet.cePosterLandscape ? 'is-landscape' : undefined}
                         >
                           {renderEditableSheet(sheet, index)}
                         </A4Frame>
@@ -619,7 +619,7 @@ export function ResultPanel({
                     ) : (
                       <A4Frame
                         ref={previewFrameRef}
-                        className={previewSheet?.santeContinuous ? 'is-continuous' : previewSheet?.cePosterLandscape ? 'is-landscape' : undefined}
+                        className={previewSheet?.cePosterLandscape ? 'is-landscape' : undefined}
                         key={`${previewSheet?.exerciseType}-${seed}-${safeSheetIndex}-${pageExerciseBlocks.length}`}
                       >
                         {previewSheet ? renderEditableSheet(previewSheet, safeSheetIndex) : null}

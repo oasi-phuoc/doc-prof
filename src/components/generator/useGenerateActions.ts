@@ -14,7 +14,7 @@ import { isGroupedTcfAudio, rerollUnlockedTcfTracks } from '@/tcf/co-regeneratio
 import { isGrammarCoType } from '@/grammaire/exercises/co-themes'
 import { isTpfFamilyDomain, tcfNiveauForConfig, TCF_B1_DOMAIN } from '@/tcf/catalog'
 import { buildTpfFamilyTestPages, nextLastPoExercise } from '@/tcf/generate'
-import { buildWorksheets } from '@/math/generate'
+import { buildPage, buildWorksheets } from '@/math/generate'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
 import { createRng, pick, randomSeed } from '@/math/rng'
 import { tpfPlacementExercises } from '@/tcf/tpf-content'
@@ -159,13 +159,11 @@ export function useGenerateActions({
       if (!libreMode) {
         return current.map((p, i) => (i !== pageIndex ? p : cleared))
       }
-      const builtSheets = buildWorksheets(
-        current.map((p, i) => (i !== pageIndex ? p : cleared)),
-        seed,
-        undefined,
-        { evaluation: evalMode, santeContinuous: true },
-      )
-      const builtBlock = blockItemsForConfig(builtSheets, pageIndex, safeBlockIndex)
+      const builtBlock = page.domain === 'santé'
+        ? buildPage(cleared, seed + pageIndex * 7919, 1, seed, evalMode).blocks[safeBlockIndex]
+        : blockItemsForConfig(buildWorksheets(
+            current.map((p, i) => (i !== pageIndex ? p : cleared)), seed, undefined, { evaluation: evalMode },
+          ), pageIndex, safeBlockIndex)
       if (!builtBlock || builtBlock.items.length === 0) {
         return current.map((p, i) => (i !== pageIndex ? p : cleared))
       }

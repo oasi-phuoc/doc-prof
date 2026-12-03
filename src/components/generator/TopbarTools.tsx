@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref } from 'react'
 import { CatalogMenu, SettingsIcon } from './CatalogNavigation'
+import { RangeSetting } from './RangeSetting'
 import { SheetFontSelect } from './SheetFontSelect'
 import type { SheetFontId } from '@/typography/font-families'
 import {
@@ -244,23 +245,8 @@ function FontSizeSection({
   return (
     <div className="settings-section" role="group" aria-label="Police et taille du texte">
       <SheetFontSelect value={sheetFont} onChange={onSheetFontChange} />
-      <label className="settings-font-label" htmlFor="base-font-size">
-        <span>Taille du corps du texte</span>
-        <output htmlFor="base-font-size">{fontSize} px</output>
-      </label>
-      <input
-        id="base-font-size"
-        type="range"
-        min={MIN_BASE_FONT_SIZE}
-        max={MAX_BASE_FONT_SIZE}
-        step="1"
-        value={fontSize}
-        onChange={(event) => onChange(Number(event.currentTarget.value))}
-      />
-      <div className="font-size-range-labels" aria-hidden="true">
-        <span>{MIN_BASE_FONT_SIZE} px</span>
-        <span>{MAX_BASE_FONT_SIZE} px</span>
-      </div>
+      <RangeSetting label="Taille du corps du texte" min={MIN_BASE_FONT_SIZE} max={MAX_BASE_FONT_SIZE}
+        value={fontSize} onChange={onChange} />
     </div>
   )
 }

@@ -1078,6 +1078,12 @@ html.is-margin-facing .worksheet-sheet.is-jeux.sheet-even{padding:10mm 12mm 8mm}
   font-variant-numeric:tabular-nums;font-weight:600;line-height:inherit;font-size:inherit;
   background:transparent;border-radius:0;box-sizing:border-box;color:inherit;text-align:left
 }
+.answer-line-field:where(.inline-answer-line) {
+  display: inline-block;
+  width: auto;
+  min-width: 5ch;
+  vertical-align: baseline;
+}
 /* Cases étroites seulement (trou dans une suite, case de division, opérande manquant). */
 .answer-line-field.compact{
   display:inline-block;width:auto;min-width:2.8em;margin:0 2px;vertical-align:baseline;text-align:center
@@ -1425,7 +1431,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .op-name-row .answer-line-field{
   flex:1 1 auto;width:auto;min-width:4em;display:block;margin:0
 }
-.property-lines{display:flex;flex-direction:column;gap:6px;width:100%}
+.property-lines{display:flex;flex-direction:column;gap:var(--question-gap,6px);width:100%}
 .property-line{display:grid;grid-template-columns:max-content minmax(4em,1fr);align-items:baseline;column-gap:8px}
 .property-label{font-weight:600}
 .property-blank{min-width:4em}
@@ -1564,7 +1570,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 }
 .geo-dual.is-tight .geo-dual-pad .draft-pad{flex:1 1 auto;height:100%;aspect-ratio:auto;max-height:100%}
 .geo-dual-answers{
-  display:grid;grid-template-columns:1fr 1fr;gap:15px;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:var(--question-gap,15px) 15px;width:100%;
   /* Espace sous le cadre de développement des calculs (ex. 22–26). */
   padding-top:30px
 }
@@ -3344,6 +3350,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .syllable-complete-affix{font-weight:400}
 .syllable-complete-blank{
   display:inline-block;
+  width:var(--syllable-blank-width);
   min-width:2.8ch;
   border-bottom:2px solid var(--purple);
   text-align:center;
@@ -5337,6 +5344,7 @@ textarea.pill-input,
 .settings-gap-hint{margin:0;color:var(--muted);font-size:calc(12px * var(--app-font-scale, 1));line-height:1.35}
 .settings-section input[type="range"]{display:block;width:100%;margin:4px 0;accent-color:var(--purple)}
 .font-size-range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:calc(12px * var(--app-font-scale, 1))}
+.font-size-range-labels .button{min-height:0;padding:2px 8px}
 .settings-format-list{display:flex;flex-direction:column;gap:8px}
 .settings-format-option{
   display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
@@ -6769,6 +6777,7 @@ textarea.pill-input,
 .grammar-match-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15mm, .35fr); gap: 6mm; }
 .grammar-match-columns ol { padding-left: 5mm; margin: 0; }
 .grammar-match-columns li { padding: 1mm 0; }
+.grammar-match-columns li + li { margin-top: var(--question-gap,0px); }
 .grammar-match-slot { color: var(--purple); margin-left: 3mm; }
 .grammar-match-answer { color: var(--purple); }
 .grammar-level-note { color: var(--muted); line-height: 1.5; }
@@ -7247,7 +7256,8 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .real-map-questions .real-map-title span { font-size: .72em; }
 .real-map-questions p { margin: 0; }
 .real-map-questions > ol { list-style: decimal outside; margin: 3mm 0 0; padding-inline-start: 7mm; }
-.real-map-questions > ol > li { padding-inline-start: 1mm; margin-bottom: 3mm; break-inside: avoid; }
+.real-map-questions > ol > li { padding-inline-start: 1mm; break-inside: avoid; }
+.real-map-questions > ol > li + li { margin-top: var(--question-gap, 3mm); }
 .real-map-questions > ol > li::marker, .real-map-questions strong { color: var(--purple); font-weight: 700; }
 .real-map-capitals { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1mm 4mm; margin: 2mm 0 0; padding: 0; font-size: 10pt; }
 .real-map-capitals strong { color: var(--purple); }
@@ -7258,11 +7268,12 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .real-map-answer.is-corrected { color: var(--purple); font-weight: 600; min-height: 0; }
 .real-map-options, .real-map-posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1mm 3mm; margin: 1mm 0 0; padding: 0; list-style: none; }
 .real-map-options li { display: flex; gap: 1.5mm; align-items: baseline; }
+.real-map-coordinate { display: inline-block; min-width: 2.4em; border-bottom: 1px solid currentColor; text-align: center; }
 .real-map-checkbox { flex: 0 0 3.7mm; height: 3.7mm; border: 1px solid currentColor; border-radius: .5mm; color: var(--purple); line-height: 1; text-align: center; }
 .a5-half .real-map-title { font-size: 15pt; }
 .a5-half .real-map-questions { font-size: 10.5pt; line-height: 1.23; }
 .a5-half .real-map-questions > ol { margin-top: 2mm; }
-.a5-half .real-map-questions > ol > li { margin-bottom: 1.8mm; }
+.a5-half .real-map-questions > ol > li + li { margin-top: var(--question-gap, 1.8mm); }
 .a5-half .real-map-answer:not(.is-corrected) { min-height: 5mm; }
 .a5-half .math-rectangle-question, .a5-half .math-rectangle-example { gap: 2mm; }
 .a5-half .math-translation-practice svg { width: min(100%, 68mm); }
@@ -7321,7 +7332,7 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .math-spatial-stacks td.is-pile-2{background:#dceccb}
 .math-spatial-stacks td.is-pile-3{background:#f8e3a9}
 .math-spatial-stacks td.is-occupied{background:#d4dce6;print-color-adjust:exact}
-.math-spatial-questions{display:grid;gap:1.5mm}
+.math-spatial-questions{display:grid;gap:var(--question-gap,1.5mm)}
 .math-spatial-questions p{text-align:justify}
 .math-spatial-view-list.is-solids img{width:29mm;border:0}
 .math-spatial-stack-list .math-square-grid td{width:3.7mm;height:3.7mm}
@@ -7343,3 +7354,27 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .grammar-word-vocab figcaption{overflow-wrap:anywhere;font-size:.9em}
 .grammar-word-clue{margin:0 0 .45em;text-align:left}
 .grammar-word-listen{margin-inline-start:.5em;padding:.12em .5em;border:1px solid currentColor;border-radius:.3em;background:transparent;color:var(--purple);font-size:.82em;cursor:pointer}
+
+/* Réponse insérée dans un énoncé ou un mot. Les traits sur une ligne dédiée gardent leur largeur. */
+.exercise-block.has-inline-blank-width .inline-answer-line {
+  box-sizing: border-box;
+  width: var(--inline-blank-px);
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+.exercise-block.has-inline-blank-width .inline-answer-line.filled {
+  width: max-content;
+  min-width: min(var(--inline-blank-px), 100%);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.exercise-block.has-inline-blank-width .inline-answer-line.is-attached { width: auto; min-width: 0; }
+.exercise-block.has-inline-blank-width .syllable-complete-text { flex-wrap: wrap; }
+.has-inline-blank-width .eq-row:has(.inline-answer-line) {
+  grid-template-columns: minmax(0, max-content) max-content minmax(0, max-content) max-content 3.8em;
+}
+.has-inline-blank-width .eq-num:has(.inline-answer-line) {
+  width: var(--inline-blank-px);
+  max-width: 100%;
+}

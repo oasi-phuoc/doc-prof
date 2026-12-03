@@ -9,7 +9,7 @@ export function paginateCePosters(sheet: WorksheetPage): WorksheetPage[] | null 
     const tcf = item?.tcf
     return tcf?.kind === 'support' && tcf.ceFormat === 'image' && tcf.exercise.competence === 'CE' ? ceArtFor(tcf.exercise) : undefined
   }
-  if (sheet.domain !== 'tcf-csc' || !sheet.blocks.some(block => artworkOf(block.items[0]))) return null
+  if ((sheet.domain !== 'tcf-csc' && sheet.domain !== 'santé') || !sheet.blocks.some(block => artworkOf(block.items[0]))) return null
   const pages: WorksheetPage[] = []
   for (const [sourceIndex, block] of sheet.blocks.entries()) {
     const support = block.items[0], tcf = support?.tcf, artwork = artworkOf(support)

@@ -197,7 +197,7 @@ export function CountIconsBlock({ item, mode }: { item: MathItem; mode: PreviewM
       </div>
       <p className="count-icons-caption">
         Il y a{' '}
-        <span className={`answer-line-field compact count-icons-blank${show ? ' filled' : ''}`}>
+        <span className={`answer-line-field compact count-icons-blank inline-answer-line${show ? ' filled' : ''}`}>
           {show ? String(scene.targetCount) : '\u00a0'}
         </span>{' '}
         {!isCsc && scene.label}{' '}
@@ -227,7 +227,7 @@ export function CountSoundBlock({ item, mode }: { item: MathItem; mode: PreviewM
                 <td className="count-sound-prompt-cell">
                   <span className="count-sound-prompt">
                     J’entends{' '}
-                    <span className={`count-sound-blank${show ? ' filled' : ''}`}>
+                    <span className={`count-sound-blank inline-answer-line${show ? ' filled' : ''}`}>
                       {show ? String(row.count) : '\u00a0'}
                     </span>{' '}
                     fois le son.
@@ -312,7 +312,7 @@ export function DeterminantFillBlock({ item, mode }: { item: MathItem; mode: Pre
                     return (
                       <span
                         key={`b-${pi}`}
-                        className={`determinant-blank${show ? ' filled' : ''}`}
+                        className={`determinant-blank inline-answer-line${show ? ' filled' : ''}`}
                       >
                         {show ? part.blank : '\u00a0'}
                       </span>
@@ -359,8 +359,8 @@ export function PhraseScrambleBlock({ item, mode }: { item: MathItem; mode: Prev
                     <span className="phrase-scramble-sentence">
                       {paint(row.before)}
                       <span
-                        className={`phrase-scramble-blank${show ? ' filled' : ''}`}
-                        style={{ width: `${blankCh}ch` }}
+                        className={`phrase-scramble-blank inline-answer-line${show ? ' filled' : ''}`}
+                        style={{ '--syllable-blank-width': `${blankCh}ch` } as CSSProperties}
                       >
                         {show ? paint(row.word) : '\u00a0'}
                       </span>
@@ -632,8 +632,8 @@ export function SyllableCompleteBlock({ item, mode }: { item: MathItem; mode: Pr
                   <span className="syllable-complete-affix">{paint(row.before)}</span>
                 ) : null}
                 <span
-                  className={`syllable-complete-blank${show ? ' filled' : ''}`}
-                  style={{ width: `${blankCh}ch` }}
+                  className={`syllable-complete-blank inline-answer-line${show ? ' filled' : ''}`}
+                  style={{ '--syllable-blank-width': `${blankCh}ch` } as CSSProperties}
                 >
                   {show ? paint(row.blank) : '\u00a0'}
                 </span>

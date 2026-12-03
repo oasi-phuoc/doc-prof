@@ -346,10 +346,10 @@ try {
   const teacher = await openSpacingFixture(context, 'alice', 'preferences-source')
   const fieldName = 'Entre les lignes de questions'
   const openSpacing = (tab) => tab.getByText('Espacement de l’activité', { exact: true }).click()
-  const gap = (tab) => tab.getByRole('combobox', { name: fieldName, exact: true })
+  const gap = (tab) => tab.getByRole('slider', { name: fieldName, exact: true })
   const addExercise = (tab) => tab.getByRole('button', { name: '+ Exercice', exact: true }).click()
   await openSpacing(teacher)
-  await gap(teacher).selectOption('24')
+  await gap(teacher).fill('24')
   await teacher.close()
   const reopened = await openSpacingFixture(context, 'alice', 'preferences-reopen')
   assert.equal(await gap(reopened).inputValue(), '8')
@@ -361,7 +361,7 @@ try {
   await openSpacing(separate)
   assert.equal(await gap(separate).inputValue(), '8')
   await addExercise(separate)
-  assert.equal(await gap(separate).inputValue(), '')
+  assert.equal(await gap(separate).inputValue(), '12')
   await separate.close()
 
   await context.close()

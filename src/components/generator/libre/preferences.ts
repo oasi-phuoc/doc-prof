@@ -1,6 +1,7 @@
 import type { Domain, ExerciseBlock } from '@/math/types'
 import { isCalculationProfile, liveEditorProfile } from './profiles'
 import type { SheetFormat } from '../sheet-format'
+import { COLUMN_GAP_PX_MAX, QUESTION_GAP_PX_MAX, validActivityGap } from '@/math/activity-spacing'
 
 export type SpacingPreferences = Pick<ExerciseBlock, 'questionGapPx' | 'columnGapPx'>
 
@@ -12,15 +13,13 @@ export function spacingPreferenceKey(owner: string | undefined, domain: Domain, 
   return `doc-prof:libre:espacement:v1:${encodeURIComponent(owner)}:${activity}`
 }
 
-const validGap = (value: unknown): value is number => typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 32
-
 export function readSpacingPreferences(key: string | undefined): SpacingPreferences {
   if (!key) return {}
   try {
     const stored: SpacingPreferences | null = JSON.parse(localStorage.getItem(key) ?? 'null')
     return {
-      questionGapPx: validGap(stored?.questionGapPx) ? stored.questionGapPx : undefined,
-      columnGapPx: validGap(stored?.columnGapPx) ? stored.columnGapPx : undefined,
+      questionGapPx: validActivityGap(stored?.questionGapPx, QUESTION_GAP_PX_MAX) ? stored.questionGapPx : undefined,
+      columnGapPx: validActivityGap(stored?.columnGapPx, COLUMN_GAP_PX_MAX) ? stored.columnGapPx : undefined,
     }
   } catch {
     return {}

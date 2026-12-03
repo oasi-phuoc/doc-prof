@@ -5,11 +5,12 @@ export const INLINE_BLANK_PX_DEFAULT = 200
 /** Largeur minimale réglable (px). */
 export const INLINE_BLANK_PX_MIN = 25
 /** Largeur maximale réglable (px). */
-export const INLINE_BLANK_PX_MAX = 500
+export const INLINE_BLANK_PX_MAX = 250
 
 export function clampInlineBlankPx(value: number | undefined | null): number {
   if (value == null || !Number.isFinite(value)) return INLINE_BLANK_PX_DEFAULT
-  return Math.max(INLINE_BLANK_PX_MIN, Math.min(INLINE_BLANK_PX_MAX, Math.round(value)))
+  // Conserve les largeurs enregistrées avec l’ancien réglage TCF.
+  return Math.max(INLINE_BLANK_PX_MIN, Math.min(500, Math.round(value)))
 }
 
 export function hasInlineBlank(text: string): boolean {

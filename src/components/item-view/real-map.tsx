@@ -136,7 +136,11 @@ export function RealMapQuestions({ data, mode }: { data: RealMapItem; mode: Prev
             </ul>}
             {(question.kind === 'place' || question.kind === 'read') && <ul className="real-map-posts">
               {question.posts.map(({ name, column, row }) => <li key={name}>
-                <strong>{name}</strong> {show || question.kind === 'place' ? `(${column} ; ${row})` : '(_____ ; _____)'}
+                <strong>{name}</strong> {question.kind === 'place' ? `(${column} ; ${row})` : <span>(
+                  <span className="real-map-coordinate inline-answer-line">{show ? column : '\u00a0'}</span>
+                  {' ; '}
+                  <span className="real-map-coordinate inline-answer-line">{show ? row : '\u00a0'}</span>
+                )</span>}
               </li>)}
             </ul>}
           </li>

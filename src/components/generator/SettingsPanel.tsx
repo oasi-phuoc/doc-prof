@@ -1,5 +1,5 @@
 import type { LogistiqueDiploma } from '@/logistique/catalog'
-import type { Dispatch, ReactNode, SetStateAction } from 'react'
+import { useEffect, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react'
 import { PageStructureTabs } from '@/components/generator/PageStructureTabs'
 import {
   DomainThemeTypeFields,
@@ -12,6 +12,9 @@ import { CoordLibreSettings } from '@/components/generator/CoordLibreSettings'
 import { DraftGridControls } from '@/components/generator/DraftGridControls'
 import { worksheetBlockColumns } from '@/components/generator/sheet-items'
 import { rememberSpacingPreferences, rememberSpacingSection, spacingSectionOpen } from '@/components/generator/libre/preferences'
+import { RangeSetting } from './RangeSetting'
+import { COLUMN_GAP_PX_MAX, QUESTION_GAP_PX_DEFAULT, QUESTION_GAP_PX_MAX, QUESTION_GAP_PX_MIN } from '@/math/activity-spacing'
+import { INLINE_BLANK_PX_DEFAULT, INLINE_BLANK_PX_MAX, INLINE_BLANK_PX_MIN } from '@/tcf/inline-blank'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import type { CoordTool } from '@/components/generator/useCoordEditing'
 import type { VocabWordEntry } from '@/francais/vocab-learn'
@@ -26,11 +29,15 @@ import type {
   Figure,
   PageConfig,
   PhraseVerbGroup,
+  PreviewMode,
   WorksheetPage,
 } from '@/math/types'
 
 export type SettingsPanelProps = {
   recovery?: ReactNode
+  previewFrameRef: RefObject<HTMLDivElement | null>
+  previewWorksheets: WorksheetPage[]
+  previewMode: PreviewMode
   spacingPreferenceKey?: string
   liveCoordQuestions?: boolean
   worksheets: WorksheetPage[]
@@ -180,11 +187,23 @@ export function SettingsPanel({ settings, header, presentation, children }: {
 
 function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) {
   const libre = p.libreMode
-  const rendered = p.activeSheet?.blocks.find((block, index) => (block.sourceBlockIndex ?? index) === p.safeBlockIndex)
+  const isActiveBlock = (block: WorksheetPage['blocks'][number], index: number) =>
+    (block.sourceBlockIndex ?? index) === p.safeBlockIndex
+  const rendered = p.activeSheet?.blocks.find(isActiveBlock) ?? p.previewWorksheets
+    .filter((sheet, index) => (sheet.configIndex ?? index) === p.pageIndex)
+    .flatMap((sheet) => sheet.blocks.filter(isActiveBlock))[0]
   const items = rendered?.items ?? []
   const columns = rendered ? worksheetBlockColumns(rendered) : 1
   const hasRowSpacing = items.length > columns || items.some(({ layout }) => layout !== 'inline')
   const hasColumnSpacing = columns > 1 && items.length > 1
+  const [inlineBlankWidth, setInlineBlankWidth] = useState<number>()
+  useEffect(() => {
+    const stage = p.previewFrameRef.current?.closest('.sheet-stage')
+    const blank = libre ? stage?.querySelector<HTMLElement>(
+      `[data-source-block-index="${p.safeBlockIndex}"] .inline-answer-line`,
+    ) : undefined
+    setInlineBlankWidth(blank ? blank.offsetWidth || INLINE_BLANK_PX_DEFAULT : undefined)
+  }, [libre, p.previewFrameRef, p.previewWorksheets, p.previewMode, p.safeSheetIndex, p.safeBlockIndex])
   return (
     <>
       {p.recovery}
@@ -367,16 +386,23 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
       </div>
       {libre && (
         <div className="libre-sheet-settings">
-          {(hasRowSpacing || hasColumnSpacing) && (
+          {(hasRowSpacing || hasColumnSpacing || inlineBlankWidth != null) && (
             <details className="libre-theory-block" key={p.spacingPreferenceKey}
               open={spacingSectionOpen(p.spacingPreferenceKey)}
               onToggle={(event) => rememberSpacingSection(p.spacingPreferenceKey, event.currentTarget.open)}>
               <summary>Espacement de l’activité</summary>
-              {hasRowSpacing && <SpacingField name="Entre les lignes de questions" value={p.activeBlock.questionGapPx}
-                onChange={(questionGapPx) => {
-                  p.updatePage({ questionGapPx })
-                  rememberSpacingPreferences(p.spacingPreferenceKey, { questionGapPx })
-                }} />}
+              {inlineBlankWidth != null && <div className="settings-section">
+                <RangeSetting label="Longueur du trait dans le texte" min={INLINE_BLANK_PX_MIN} max={INLINE_BLANK_PX_MAX}
+                  value={p.activeBlock.inlineBlankPx ?? inlineBlankWidth}
+                  onChange={(inlineBlankPx) => p.updatePage({ inlineBlankPx })}
+                  onReset={p.activeBlock.inlineBlankPx == null ? undefined : () => p.updatePage({ inlineBlankPx: undefined })} />
+              </div>}
+              {hasRowSpacing && <div className="settings-section">
+                <RangeSetting label="Entre les lignes de questions" min={QUESTION_GAP_PX_MIN} max={QUESTION_GAP_PX_MAX}
+                  value={p.activeBlock.questionGapPx ?? QUESTION_GAP_PX_DEFAULT}
+                  onChange={updateQuestionGap}
+                  onReset={p.activeBlock.questionGapPx == null ? undefined : () => updateQuestionGap(undefined)} />
+              </div>}
               {hasColumnSpacing && <SpacingField name="Entre les colonnes" value={p.activeBlock.columnGapPx}
                 onChange={(columnGapPx) => {
                   p.updatePage({ columnGapPx })
@@ -389,6 +415,11 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
       )}
     </>
   )
+
+  function updateQuestionGap(questionGapPx: number | undefined) {
+    p.updatePage({ questionGapPx })
+    rememberSpacingPreferences(p.spacingPreferenceKey, { questionGapPx })
+  }
 }
 
 function SpacingField({ name, value, onChange }: {
@@ -396,7 +427,7 @@ function SpacingField({ name, value, onChange }: {
   value?: number
   onChange: (value: number | undefined) => void
 }) {
-  const values = Array.from({ length: 33 }, (_, pixels) => pixels)
+  const values = Array.from({ length: COLUMN_GAP_PX_MAX + 1 }, (_, pixels) => pixels)
   return (
     <label className="libre-field is-line">
       <span>{name}</span>

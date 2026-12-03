@@ -577,9 +577,13 @@ export function buildPage(
         const sourceId = entry.sourceId ?? glossaryBank.find(({ term }) => term === entry.term)?.id
         return { ...clean, glossary: { ...entry, sourceId }, noPoints: true }
       }
-      return block.tcfCeTextFont && clean.tcf?.kind === 'support' && clean.tcf.exercise.competence === 'CE'
-        ? { ...clean, tcf: { ...clean.tcf, ceTextFont: block.tcfCeTextFont } }
-        : clean
+      if (clean.tcf?.kind === 'support' && clean.tcf.exercise.competence === 'CE') {
+        if (page.domain === 'santé') return { ...clean, tcf: {
+          ...clean.tcf, ceFormat: block.tcfCeFormat, ceTextFont: block.tcfCeTextFont,
+        } }
+        if (block.tcfCeTextFont) return { ...clean, tcf: { ...clean.tcf, ceTextFont: block.tcfCeTextFont } }
+      }
+      return clean
     })
     const libreGivens = rawItems.find((item) => item.schoolGivens)?.schoolGivens ?? givensFromEvaluerLibre(rawItems)
     const corrigeAudios = collectCorrigeAudioSrcs(items, result.document?.audioSrc)
@@ -710,7 +714,7 @@ function theoryPageSlices(items: MathItem[], breaks?: boolean[], continueOnNextP
 }
 
 export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints = 1,
-  logisticsLayout?: LogistiquePageLayout & { santeContinuous?: boolean },
+  logisticsLayout?: LogistiquePageLayout,
 ): WorksheetPage[] {
   let exerciseNo = 1
   const out: WorksheetPage[] = []

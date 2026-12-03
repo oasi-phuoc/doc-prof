@@ -68,7 +68,7 @@ const activities: SanteActivity[] = [
     sourceId: 'tcf-a1a2-po-img-medecin', instruction: 'Décrivez l’image. Jouez la consultation à deux.',
   },
   ...santeSequenceActivities.filter((activity) => activity.id !== 'corps-theorie-a2').map((activity) =>
-    activity.id === 'corps-co-a1' ? { ...activity, label: 'CO — Compréhension orale' } : activity,
+    activity.id === 'corps-co-a1' ? { ...activity, label: 'Compréhension orale' } : activity,
   ),
 ]
 
@@ -101,11 +101,28 @@ export function isSanteExerciseType(typeId: string): boolean {
   return Boolean(activity?.exercise || activity?.sourceId)
 }
 
-export const SANTE_EXERCISE_TYPES: ExerciseType[] = Array.from(santeActivityByType, ([id, activity]) => ({
+const menuActivities = SANTE_TOPICS.flatMap(({ id: topic }) => {
+  const entries = [...santeActivityByType].filter(([id, activity]) => `sante-${activity.topic}` === topic &&
+    id !== 'sante-corps-po-a1')
+  const isListening = ([id, activity]: [string, SanteActivity]) =>
+    id.includes('-co-') || activity.label.startsWith('CO —')
+  const firstReading = entries.findIndex(([id, activity]) => id.includes('-ce-') || activity.label.startsWith('CE —'))
+  if (firstReading < 0) return entries
+  const afterReading = entries.slice(firstReading)
+  return [
+    ...entries.slice(0, firstReading),
+    ...afterReading.filter(isListening),
+    ...afterReading.filter(entry => !isListening(entry)),
+  ]
+})
+
+export const SANTE_EXERCISE_TYPES: ExerciseType[] = menuActivities.map(([id, activity]) => ({
   id,
   topic: `sante-${activity.topic}`,
-  label: activity.practice?.kind === 'phrases' || id === 'sante-corps-ce-a1' || id === 'sante-corps-pe-a1'
-    ? activity.label : `${activity.label} (${activity.level})`,
+  label: activity.practice?.kind === 'phrases' || id === SANTE_BODY_LISTEN_TYPE ||
+    id === 'sante-corps-ce-a1' || id === 'sante-corps-pe-a1'
+    ? activity.label : `${['bien-etre', 'stress'].includes(activity.topic)
+      ? activity.label.replace(/^(PO|CO) — /, '') : activity.label} (${activity.level})`,
   description: activity.label,
   instruction: activity.instruction ?? '',
   visual: 'texte',

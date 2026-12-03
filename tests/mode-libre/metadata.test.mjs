@@ -11,6 +11,13 @@ test('les anciennes recettes et les questions identifiées sont compatibles', ()
   assert(validLibreMetadata([{ ...page, libreItems: [item], extraBlocks: [{ libreId: 'addition-b', libreItems: [item] }] }]))
 })
 
+test('le curseur de questions accepte 50 px et conserve les anciennes valeurs', () => {
+  assert(validLibreMetadata([{ ...page, questionGapPx: 0, columnGapPx: 32 }]))
+  assert(validLibreMetadata([{ ...page, questionGapPx: 50, extraBlocks: [{ questionGapPx: 50, inlineBlankPx: 250 }] }]))
+  assert(!validLibreMetadata([{ ...page, questionGapPx: 51 }]))
+  assert(!validLibreMetadata([{ ...page, columnGapPx: 33 }]))
+})
+
 test('les verrous et les identités incohérentes sont refusés', () => {
   assert(!validLibreMetadata([{ ...page, libreItems: [item, item] }]))
   assert(!validLibreMetadata([{ ...page, libreItems: [{ ...item, libreId: undefined }] }]))

@@ -1,7 +1,7 @@
 ---
 name: nouvel-exercice
 description: >-
-  Ajoute un type d'exercice maths ou FLE de bout en bout (entrée catalog.ts, branche
+  Ajoute un type d’exercice dans n’importe quel domaine de bout en bout (entrée catalog.ts, branche
   déterministe dans generate.ts, layout ItemView si besoin, colonnes /
   préférences). À utiliser dès qu'on demande d'ajouter, créer ou implémenter un
   exercice, un type de fiche, un générateur (addition en colonnes, fractions,
@@ -10,13 +10,13 @@ description: >-
 
 # Créer un type d’exercice
 
-Un type d'exercice = une entrée dans `src/math/catalog.ts` + une branche dans `src/math/generate.ts` (maths) ou un générateur dans `src/francais/` (FLE / phrase / lecture) + un rendu via un `layout` existant (ou nouveau) dans `ItemView.tsx`.
+Déclarer le type dans le catalogue du domaine, le raccorder au générateur et réutiliser un `layout` rendu par `ItemView.tsx` si possible. `src/math/catalog.ts` rassemble les types proposés par le générateur.
 
 ## Avant de coder
 
 Lire `CLAUDE.md` et un type proche dans `catalog.ts` / `generate.ts`. Fixer en une phrase chacun :
 
-1. **Thème** (`topic` id) et **domaine** (`français` | `algèbre` | `géométrie`).
+1. **Domaine** et identifiant de **thème** (`topic`).
 2. **Ce que l'élève fait sur le papier** (calculer, poser, comparer, mesurer sur figure…). En français : le type appartient à un thème communicatif + un `track` Voc / Gram / Com ; le code vit sous `src/francais/`.
 3. **Layout** : réutiliser un `Layout` existant (`inline`, `column`, `column-empty`, `division-column`, `text`, `compare`, `sequence`, `geo`, `coord`…) autant que possible.
 4. **Paramètres implicites** : bornes de nombres selon `PageConfig.difficulty`, `preferredColumns`, `figure` éventuelle.
@@ -63,7 +63,7 @@ Toujours lire `config.difficulty` dans `generate.ts` / `algebra.ts` (via `pairAd
 - Numéro simple (pas de pastille / cadre).
 - Réponses élèves : `.answer-line-field` (souligné), pas de boîte.
 - **Trait de réponse = pleine largeur par défaut** (`display: block; width: 100%`). Partout : texte, calculs après `=`, algèbre, géométrie, problèmes. Ne pas utiliser `med` / `wide` / `slim`.
-- Exception uniquement : `.answer-line-field.compact` pour un **trou local** (suite, case de division, opérande manquant dans une équation).
+- Un trou dans une phrase ou un mot utilise `.inline-answer-line`. Une case compacte (suite, division, opérande manquant) peut garder `.answer-line-field.compact` lorsque le gabarit le demande.
 - **Expressions algébriques** : grille de brouillon de 3 lignes sous l’expression (6 lignes en 2 colonnes).
 - **Périmètre, aire, volume** : grille de 3 lignes sous la figure, cotes en couleur du thème. Deux types par forme (calculer la mesure, retrouver une cote).
 - **Texte / écrire en chiffres ou en lettres** : layout `text` → énoncé au-dessus, trait pleine largeur dessous (`.prompt-stack`).
@@ -87,8 +87,16 @@ Variables CSS dans `:root` (`src/App.css`) — ne pas hardcoder d'autres padding
 
 Règles :
 - `.exercise-item` utilise uniquement `padding: var(--ex-pad-y) var(--ex-pad-x)` et `gap: var(--ex-num-gap)`.
-- `.answer-line-field` et `.write-line` : **toujours** `width: 100%` sauf `.compact`.
+- Une ligne de réponse dédiée utilise `.answer-line-field` ou `.write-line` à pleine largeur. Pour un blanc dans le texte, appliquer `.inline-answer-line`.
 - Ne pas réintroduire `min-height` fixe ni cadres autour des questions.
+
+## Réglages du mode libre
+
+Ces règles s’appliquent aux exercices de tous les domaines.
+
+- Pour un trait à compléter dans une phrase ou dans un mot, réutiliser `renderEnonceText` ou ajouter `inline-answer-line` à l’élément du trait. Le curseur commun apparaît dès qu’un trait de ce type est présent dans l’activité. Il règle `inlineBlankPx` de **25 à 250 px**. Si le gabarit a une largeur initiale spécifique, la définir dans sa feuille de style pour laisser le réglage prendre le relais.
+- Pour les questions successives, utiliser la grille de l’activité. Si une vue contient ses propres lignes ou sa propre liste de questions, utiliser `var(--question-gap, …)` pour espacer les questions, avec la valeur habituelle du gabarit en repli. Le curseur commun règle `questionGapPx` de **5 à 50 px**.
+- Vérifier que les curseurs agissent sur le bloc sélectionné dans l’aperçu et à l’impression, et que les valeurs sont reprises quand on rouvre la fiche.
 
 ## Gabarits
 

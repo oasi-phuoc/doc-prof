@@ -71,6 +71,7 @@ import type {
   Domain,
   MathItem,
   PageConfig,
+  WorksheetBlock,
   WorksheetPage,
 } from '@/math/types'
 
@@ -87,6 +88,7 @@ export type UsePageConfigParams = {
   inlineArithmetic: boolean
   doubleA5: boolean
   editorProfile: ReturnType<typeof liveEditorProfile>
+  santeSourceBlock?: WorksheetBlock
   fixedMathAssessment?: boolean
   fixedFrenchAssessment?: boolean
   preserveTcfFormModes?: boolean
@@ -111,6 +113,7 @@ export function usePageConfig({
   inlineArithmetic,
   doubleA5,
   editorProfile,
+  santeSourceBlock,
   fixedMathAssessment = false,
   fixedFrenchAssessment = false,
   preserveTcfFormModes = false,
@@ -382,7 +385,7 @@ export function usePageConfig({
             ...fixed,
             // Changement de type → lever le contenu figé (sinon refresh / type restent bloqués après le mode libre).
             ...(patch.exerciseType != null ? {
-              ...clearLibreContentFreeze(), libreId: undefined, questionGapPx: undefined, columnGapPx: undefined,
+              ...clearLibreContentFreeze(), libreId: undefined, questionGapPx: undefined, columnGapPx: undefined, inlineBlankPx: undefined,
               coordSymmetryAxis: undefined,
               ...spacingForType(patch.exerciseType, patch.domain),
             } : {}),
@@ -670,7 +673,7 @@ export function usePageConfig({
     if (isPhraseDomain && isPhraseLibreEditable(activeBlock.exerciseType)) return
     if (isCalliDomain || isJeuxDomain || isTcf) return
     if (activeBlock.libreItems && activeBlock.libreItems.length > 0) return
-    const full = blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)
+    const full = santeSourceBlock ?? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)
     const block = activeSheet?.blocks[safeBlockIndex]
     const items = full?.items?.length ? full.items : block?.items
     if (!items?.length) return
@@ -696,6 +699,7 @@ export function usePageConfig({
     activeBlock.libreItems,
     activeBlock.contentSeed,
     seed,
+    santeSourceBlock,
     activeSheet,
     worksheets,
     safeBlockIndex,

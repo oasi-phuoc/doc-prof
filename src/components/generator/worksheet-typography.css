@@ -470,7 +470,7 @@
 }
 
 .logistique-document-questions > li + li {
-  margin-top: 4px;
+  margin-top: var(--question-gap, 4px);
 }
 
 .logistique-document-questions .answer-line-field {

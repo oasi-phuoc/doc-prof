@@ -60,8 +60,6 @@ export function EquationRow({ item, mode }: { item: MathItem; mode: PreviewMode 
   const missing = item.missing ?? 'result'
   const operandA = item.a == null ? '' : fmtOperand(item.a, item.freeOperandPlaces?.[0])
   const operandB = item.b == null ? '' : fmtOperand(item.b, item.freeOperandPlaces?.[1])
-  const aText = missing === 'a' && !show ? null : operandA
-  const bText = missing === 'b' && !show ? null : operandB
   const resultMissing = missing === 'result'
   // Quand le trou est sur a ou b, on affiche le résultat en clair (pas de 2ᵉ trait).
   const resultShown = resultMissing
@@ -73,18 +71,18 @@ export function EquationRow({ item, mode }: { item: MathItem; mode: PreviewMode 
   return (
     <div className="eq-row" aria-label="Calcul">
       <span className="eq-cell eq-num">
-        {aText == null ? (
-          <span className={`answer-line-field compact ${show ? 'filled' : ''}`}>{show ? formatOperand(item.a) : '\u00a0'}</span>
+        {missing === 'a' ? (
+          <span className={`answer-line-field compact inline-answer-line${show ? ' filled' : ''}`}>{show ? operandA : '\u00a0'}</span>
         ) : (
-          aText
+          operandA
         )}
       </span>
       <span className="eq-cell eq-op">{item.op}</span>
       <span className="eq-cell eq-num">
-        {bText == null ? (
-          <span className={`answer-line-field compact ${show ? 'filled' : ''}`}>{show ? formatOperand(item.b) : '\u00a0'}</span>
+        {missing === 'b' ? (
+          <span className={`answer-line-field compact inline-answer-line${show ? ' filled' : ''}`}>{show ? operandB : '\u00a0'}</span>
         ) : (
-          bText
+          operandB
         )}
       </span>
       <span className="eq-cell eq-eq">=</span>
@@ -135,7 +133,7 @@ export function ParsedEquationRow({
     <div className="eq-row" aria-label="Calcul">
       <span className="eq-cell eq-num">
         {blankA ? (
-          <span className={`answer-line-field compact ${show ? 'filled' : ''}`}>
+          <span className={`answer-line-field compact inline-answer-line ${show ? 'filled' : ''}`}>
             {show ? <FractionView value={answer} /> : '\u00a0'}
           </span>
         ) : (
@@ -145,7 +143,7 @@ export function ParsedEquationRow({
       <span className="eq-cell eq-op">{op}</span>
       <span className="eq-cell eq-num">
         {blankB ? (
-          <span className={`answer-line-field compact ${show ? 'filled' : ''}`}>
+          <span className={`answer-line-field compact inline-answer-line ${show ? 'filled' : ''}`}>
             {show ? <FractionView value={answer} /> : '\u00a0'}
           </span>
         ) : (
