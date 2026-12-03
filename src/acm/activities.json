@@ -37453,5 +37453,1382 @@
         "alt": "Trois lettres collées et contrôlées."
       }
     ]
+  },
+  {
+    "id": "acm-dessin-cuillere-observee-par-axe",
+    "theme": "dessin",
+    "level": "simple",
+    "title": "Cuillère observée par son axe",
+    "description": "Observe où la cuillère est large et où elle devient étroite.",
+    "minutes": 20,
+    "materials": [
+      "Papier de brouillon",
+      "Crayon",
+      "Gomme",
+      "Cuillère"
+    ],
+    "steps": [
+      "Pose la cuillère à côté de ta feuille, le manche tourné vers toi.",
+      "Trace un trait léger de la pointe de la cuillère au bout du manche.",
+      "Dessine un ovale de part et d’autre du trait pour la partie creuse.",
+      "Trace le manche. Fais-le étroit près de la partie creuse et plus large à son bout.",
+      "Efface le trait de construction et ferme le contour de la cuillère."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-cuillere-observee-par-axe/etape-01.webp",
+        "alt": "Une cuillère en métal est posée à gauche et la moitié droite de la feuille est libre."
+      },
+      {
+        "src": "/lib/images/acm/dessin-cuillere-observee-par-axe/etape-02.webp",
+        "alt": "Ligne légère tracée de la pointe au bout du manche."
+      },
+      {
+        "src": "/lib/images/acm/dessin-cuillere-observee-par-axe/etape-03.webp",
+        "alt": "Ovale du cuilleron construit de part et d’autre de l’axe."
+      },
+      {
+        "src": "/lib/images/acm/dessin-cuillere-observee-par-axe/etape-04.webp",
+        "alt": "Manche rétréci près de l’ovale puis élargi à son bout."
+      },
+      {
+        "src": "/lib/images/acm/dessin-cuillere-observee-par-axe/etape-05.webp",
+        "alt": "Axe effacé, contour de la cuillère fermé."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-feuille-erable-etoile",
+    "theme": "dessin",
+    "level": "simple",
+    "title": "Feuille d’érable en forme d’étoile irrégulière",
+    "description": "Place les cinq grandes pointes avant de dessiner le bord de la feuille.",
+    "minutes": 20,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Gomme",
+      "Feuille d’érable observée ou dessin de référence"
+    ],
+    "steps": [
+      "Observe la feuille et marque les cinq grandes pointes et les creux entre elles.",
+      "Relie les repères avec des traits légers pour obtenir le contour.",
+      "Choisis deux bords et ajoute quelques petites dents.",
+      "Trace la tige à partir du milieu du bord inférieur.",
+      "Dessine les grandes nervures de la tige vers les cinq pointes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-feuille-erable-etoile/etape-01.webp",
+        "alt": "Cinq pointes et creux dessinés en points."
+      },
+      {
+        "src": "/lib/images/acm/dessin-feuille-erable-etoile/etape-02.webp",
+        "alt": "Périmètre esquissé de point en point."
+      },
+      {
+        "src": "/lib/images/acm/dessin-feuille-erable-etoile/etape-03.webp",
+        "alt": "Petites dents choisies sur deux bords."
+      },
+      {
+        "src": "/lib/images/acm/dessin-feuille-erable-etoile/etape-04.webp",
+        "alt": "Tige raccordée sous le contour."
+      },
+      {
+        "src": "/lib/images/acm/dessin-feuille-erable-etoile/etape-05.webp",
+        "alt": "Dessin final avec grandes directions des lobes bien perceptibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-lapin-assis-deux-ovales",
+    "theme": "dessin",
+    "level": "simple",
+    "title": "Lapin assis construit par deux ovales",
+    "description": "Dessine un lapin de profil en commençant par deux formes simples.",
+    "minutes": 20,
+    "materials": [
+      "Papier usagé",
+      "Crayon",
+      "Gomme"
+    ],
+    "steps": [
+      "Trace un grand ovale un peu incliné pour le corps.",
+      "Trace un ovale plus petit au-dessus et un peu à droite pour la tête.",
+      "Ajoute deux longues oreilles et fais dépasser une patte devant le corps.",
+      "Relie la tête au corps. Efface les lignes des ovales qui passent à l’intérieur.",
+      "Ajoute l’œil, le nez et un petit trait pour la patte arrière."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-lapin-assis-deux-ovales/etape-01.webp",
+        "alt": "Grand ovale du corps légèrement incliné."
+      },
+      {
+        "src": "/lib/images/acm/dessin-lapin-assis-deux-ovales/etape-02.webp",
+        "alt": "Petit ovale de la tête posé au-dessus."
+      },
+      {
+        "src": "/lib/images/acm/dessin-lapin-assis-deux-ovales/etape-03.webp",
+        "alt": "Deux longues oreilles et un pied saillant ajoutés."
+      },
+      {
+        "src": "/lib/images/acm/dessin-lapin-assis-deux-ovales/etape-04.webp",
+        "alt": "Ligne de chevauchement effacée à la jonction."
+      },
+      {
+        "src": "/lib/images/acm/dessin-lapin-assis-deux-ovales/etape-05.webp",
+        "alt": "Lapin de profil avec œil et silhouette lisibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-boite-allumettes-vue-biais",
+    "theme": "dessin",
+    "level": "simple",
+    "title": "Boîte d’allumettes vide vue de biais",
+    "description": "Dessine trois faces d’une boîte vide observée de côté.",
+    "minutes": 25,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Crayon",
+      "Boîte vide",
+      "Gomme"
+    ],
+    "steps": [
+      "Observe la boîte et trace un petit rectangle pour la face avant.",
+      "Depuis les deux coins du haut, trace deux lignes parallèles qui montent vers la droite.",
+      "Relie les bouts des lignes. Complète le côté droit et marque les arêtes cachées en traits légers.",
+      "Garde les arêtes visibles et efface les traits cachés pour dégager le dessus.",
+      "Ajoute un gris différent sur chacune des trois faces pour mieux les distinguer."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-boite-allumettes-vue-biais/etape-01.webp",
+        "alt": "Petit rectangle du devant tracé."
+      },
+      {
+        "src": "/lib/images/acm/dessin-boite-allumettes-vue-biais/etape-02.webp",
+        "alt": "Deux lignes obliques tirées vers le même côté."
+      },
+      {
+        "src": "/lib/images/acm/dessin-boite-allumettes-vue-biais/etape-03.webp",
+        "alt": "Arêtes arrière fermées en reliant les deux repères."
+      },
+      {
+        "src": "/lib/images/acm/dessin-boite-allumettes-vue-biais/etape-04.webp",
+        "alt": "Dessus dégagé en effaçant les traits cachés."
+      },
+      {
+        "src": "/lib/images/acm/dessin-boite-allumettes-vue-biais/etape-05.webp",
+        "alt": "Dessin final avec les trois parties lisibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-noeud-ruban-deux-boucles",
+    "theme": "dessin",
+    "level": "simple",
+    "title": "Nœud de ruban et deux boucles",
+    "description": "Repère les deux ouvertures qui donnent sa forme au nœud.",
+    "minutes": 25,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Ruban souple",
+      "Gomme"
+    ],
+    "steps": [
+      "Pose le ruban noué devant toi. Oriente les deux boucles de chaque côté.",
+      "Dessine le petit contour au milieu du nœud.",
+      "Dessine la première boucle en laissant le milieu vide.",
+      "Ajoute l’autre boucle et trace les deux bouts qui pendent.",
+      "Allège les traits qui se croisent. Ajoute un trait fin pour montrer l’intérieur de chaque boucle."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-noeud-ruban-deux-boucles/etape-01.webp",
+        "alt": "Nœud réel posé avec deux boucles ouvertes."
+      },
+      {
+        "src": "/lib/images/acm/dessin-noeud-ruban-deux-boucles/etape-02.webp",
+        "alt": "Petit contour du milieu relevé."
+      },
+      {
+        "src": "/lib/images/acm/dessin-noeud-ruban-deux-boucles/etape-03.webp",
+        "alt": "Première boucle tracée en gardant un vide."
+      },
+      {
+        "src": "/lib/images/acm/dessin-noeud-ruban-deux-boucles/etape-04.webp",
+        "alt": "Deuxième boucle et deux bouts ajoutés."
+      },
+      {
+        "src": "/lib/images/acm/dessin-noeud-ruban-deux-boucles/etape-05.webp",
+        "alt": "Chevauchements allégés pour distinguer les ouvertures."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-velo-formes-principales",
+    "theme": "dessin",
+    "level": "simple",
+    "title": "Grand vélo réduit à ses formes principales",
+    "description": "Construis un vélo en commençant par deux roues de même taille.",
+    "minutes": 25,
+    "materials": [
+      "Papier de récupération",
+      "Crayon",
+      "Gabarit rond",
+      "Règle",
+      "Gomme"
+    ],
+    "steps": [
+      "Trace deux cercles de même taille et à la même hauteur.",
+      "Marque le centre de chaque roue. Relie les deux centres par un trait léger.",
+      "Trace les triangles du cadre, la fourche avant et la barre qui monte au guidon.",
+      "Ajoute la selle et deux rayons dans chaque roue.",
+      "Efface le trait entre les centres. Renforce les roues et ajoute la pédale."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-velo-formes-principales/etape-01.webp",
+        "alt": "Deux cercles tracés à la même hauteur."
+      },
+      {
+        "src": "/lib/images/acm/dessin-velo-formes-principales/etape-02.webp",
+        "alt": "Centres marqués puis ligne entre eux allégée."
+      },
+      {
+        "src": "/lib/images/acm/dessin-velo-formes-principales/etape-03.webp",
+        "alt": "Triangle du cadre et barre du guidon ajoutés."
+      },
+      {
+        "src": "/lib/images/acm/dessin-velo-formes-principales/etape-04.webp",
+        "alt": "Selle et deux courtes lignes de rayons tracées."
+      },
+      {
+        "src": "/lib/images/acm/dessin-velo-formes-principales/etape-05.webp",
+        "alt": "Silhouette de vélo lisible avec la même taille de roues."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-trois-chaises-contour-detail",
+    "theme": "dessin",
+    "level": "simple",
+    "title": "Trois chaises rangées du contour au détail",
+    "description": "Dessine trois fois une chaise et ajoute un peu plus de détails à chaque fois.",
+    "minutes": 25,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Trois photos ou une chaise avec trois orientations"
+    ],
+    "steps": [
+      "Trace un petit cadre. Dessine seulement le contour de la première chaise.",
+      "Dans un deuxième cadre, ajoute le bord de l’assise de la chaise.",
+      "Dans le troisième cadre, dessine le dossier et les pieds que tu vois.",
+      "Renforce les petits traits aux endroits où les pieds touchent le sol.",
+      "Compare les trois croquis. Fais quelques hachures sur les deux assises dessinées."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-trois-chaises-contour-detail/etape-01.webp",
+        "alt": "Premier contour simple dessiné dans un petit cadre."
+      },
+      {
+        "src": "/lib/images/acm/dessin-trois-chaises-contour-detail/etape-02.webp",
+        "alt": "Deuxième forme avec une ligne d’assise ajoutée."
+      },
+      {
+        "src": "/lib/images/acm/dessin-trois-chaises-contour-detail/etape-03.webp",
+        "alt": "Troisième chaise dessinée avec appuis et dossier."
+      },
+      {
+        "src": "/lib/images/acm/dessin-trois-chaises-contour-detail/etape-04.webp",
+        "alt": "Petits points d’appui renforcés près du sol."
+      },
+      {
+        "src": "/lib/images/acm/dessin-trois-chaises-contour-detail/etape-05.webp",
+        "alt": "Trois croquis lisibles du plus simple au plus détaillé."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-vase-branches-inclinaisons",
+    "theme": "dessin",
+    "level": "simple",
+    "title": "Vase et branches observés en angles",
+    "description": "Compare l’inclinaison de deux tiges qui sortent d’un vase.",
+    "minutes": 25,
+    "materials": [
+      "Papier usagé",
+      "Crayon",
+      "Gomme",
+      "Bocal",
+      "Deux bouts de papier roulé"
+    ],
+    "steps": [
+      "Place deux tiges dans un bocal. Oriente-les dans deux directions différentes.",
+      "Marque le haut et le bas du bocal. Dessine le contour et l’ouverture.",
+      "Dessine la première tige. Fais-la partir du bord de l’ouverture.",
+      "Observe l’espace entre les tiges et dessine la seconde avec un autre angle.",
+      "Compare les deux inclinaisons avec ton modèle. Retouche un trait si besoin."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-vase-branches-inclinaisons/etape-01.webp",
+        "alt": "Deux tiges partent dans des directions différentes au-dessus d’un vase."
+      },
+      {
+        "src": "/lib/images/acm/dessin-vase-branches-inclinaisons/etape-02.webp",
+        "alt": "Contour du bocal construit avec repères haut et bas."
+      },
+      {
+        "src": "/lib/images/acm/dessin-vase-branches-inclinaisons/etape-03.webp",
+        "alt": "Première tige dessinée jusqu’au bord du col."
+      },
+      {
+        "src": "/lib/images/acm/dessin-vase-branches-inclinaisons/etape-04.webp",
+        "alt": "Seconde tige orientée d’après l’écart observé."
+      },
+      {
+        "src": "/lib/images/acm/dessin-vase-branches-inclinaisons/etape-05.webp",
+        "alt": "Dessin contrôlé en comparant les deux inclinaisons."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-trois-plis-papier-froisse",
+    "theme": "dessin",
+    "level": "simple",
+    "title": "Trois plis d’un papier froissé",
+    "description": "Dessine les trois arêtes les plus visibles d’une feuille froissée.",
+    "minutes": 25,
+    "materials": [
+      "Deux feuilles de brouillon",
+      "Crayon",
+      "Gomme"
+    ],
+    "steps": [
+      "Froisse légèrement une feuille de brouillon. Déplie-la un peu et pose-la devant toi.",
+      "Sur ta feuille à dessin, marque le départ, la rencontre et la fin des trois plis.",
+      "Relie les repères du premier pli avec un trait fin.",
+      "Ajoute les deux autres plis. Appuie moins sur le crayon pour les plis les moins marqués.",
+      "Ajoute quelques hachures du côté sombre. Garde les lignes des trois plis visibles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-trois-plis-papier-froisse/etape-01.webp",
+        "alt": "Une feuille légèrement froissée et posée en modèle."
+      },
+      {
+        "src": "/lib/images/acm/dessin-trois-plis-papier-froisse/etape-02.webp",
+        "alt": "Trois directions dominantes désignées par des marques sur la feuille à dessin."
+      },
+      {
+        "src": "/lib/images/acm/dessin-trois-plis-papier-froisse/etape-03.webp",
+        "alt": "Première arête tracée en trait fin."
+      },
+      {
+        "src": "/lib/images/acm/dessin-trois-plis-papier-froisse/etape-04.webp",
+        "alt": "Deux autres arêtes ajoutées avec un trait plus doux."
+      },
+      {
+        "src": "/lib/images/acm/dessin-trois-plis-papier-froisse/etape-05.webp",
+        "alt": "Croquis final montrant les trois rencontres de plis."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-allee-cinq-tailles",
+    "theme": "dessin",
+    "level": "simple",
+    "title": "Petite allée et silhouettes de cinq tailles",
+    "description": "Donne une impression de distance avec cinq poteaux de tailles différentes.",
+    "minutes": 25,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Trace une ligne oblique pour le bord de l’allée.",
+      "Place un poteau vertical et assez grand du côté le plus proche.",
+      "Marque la hauteur des quatre autres poteaux. Fais les repères de plus en plus bas.",
+      "Dessine les quatre poteaux de chaque repère jusqu’au bord de l’allée.",
+      "Ajoute l’autre bord de l’allée. Le poteau le plus éloigné doit paraître le plus petit."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-allee-cinq-tailles/etape-01.webp",
+        "alt": "Bord de l’allée dessiné par une ligne oblique."
+      },
+      {
+        "src": "/lib/images/acm/dessin-allee-cinq-tailles/etape-02.webp",
+        "alt": "Premier poteau placé au bord proche."
+      },
+      {
+        "src": "/lib/images/acm/dessin-allee-cinq-tailles/etape-03.webp",
+        "alt": "Hauteurs décroissantes marquées sur l’allée."
+      },
+      {
+        "src": "/lib/images/acm/dessin-allee-cinq-tailles/etape-04.webp",
+        "alt": "Quatre poteaux dessinés en gardant chaque verticale droite."
+      },
+      {
+        "src": "/lib/images/acm/dessin-allee-cinq-tailles/etape-05.webp",
+        "alt": "Croquis final où la rangée donne une impression d’éloignement."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-portrait-trois-quarts-axes",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Portrait de trois quarts aux axes guidés",
+    "description": "Dessine un visage tourné. Un œil paraît plus étroit que l’autre.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Gomme"
+    ],
+    "steps": [
+      "Commence par un ovale léger pour placer le volume de la tête.",
+      "Trace la courbe qui traverse les yeux et la ligne qui suit le milieu du visage tourné.",
+      "Place les deux yeux sur la même courbe. Dessine l’œil éloigné plus étroit.",
+      "Indique le nez et la bouche. Dessine la joue et relie le menton au contour.",
+      "Affirme le contour, les cheveux et l’oreille. Efface les traits de construction.",
+      "Ajoute des hachures légères du côté éloigné et sous le menton."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-portrait-trois-quarts-axes/etape-01.webp",
+        "alt": "Volume de tête construit."
+      },
+      {
+        "src": "/lib/images/acm/dessin-portrait-trois-quarts-axes/etape-02.webp",
+        "alt": "Axes courbes."
+      },
+      {
+        "src": "/lib/images/acm/dessin-portrait-trois-quarts-axes/etape-03.webp",
+        "alt": "Yeux alignés."
+      },
+      {
+        "src": "/lib/images/acm/dessin-portrait-trois-quarts-axes/etape-04.webp",
+        "alt": "Nez et mâchoire."
+      },
+      {
+        "src": "/lib/images/acm/dessin-portrait-trois-quarts-axes/etape-05.webp",
+        "alt": "Contours affinés."
+      },
+      {
+        "src": "/lib/images/acm/dessin-portrait-trois-quarts-axes/etape-06.webp",
+        "alt": "Ombrage léger sur le côté éloigné."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-main-saisit-objet",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Main qui saisit un objet, avec doigts raccourcis",
+    "description": "Dessine comment les doigts se plient autour d’un bouchon.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Gomme",
+      "Bouchon"
+    ],
+    "steps": [
+      "Pose un bouchon devant toi. Observe sa taille et sa forme.",
+      "Dessine une forme simple pour la paume. Place le bouchon au bord de la paume.",
+      "Trace les directions des doigts et marque les endroits où ils se plient.",
+      "Dessine le pouce et les doigts repliés. Laisse visible la partie du bouchon qu’ils ne couvrent pas.",
+      "Observe la prise et corrige les petits traits aux articulations.",
+      "Grise le dessous des doigts et le bord du bouchon au point de contact."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-main-saisit-objet/etape-01.webp",
+        "alt": "Objet posé en modèle."
+      },
+      {
+        "src": "/lib/images/acm/dessin-main-saisit-objet/etape-02.webp",
+        "alt": "Paume simplifiée."
+      },
+      {
+        "src": "/lib/images/acm/dessin-main-saisit-objet/etape-03.webp",
+        "alt": "Axes des doigts."
+      },
+      {
+        "src": "/lib/images/acm/dessin-main-saisit-objet/etape-04.webp",
+        "alt": "Les doigts repliés se chevauchent et la partie visible du bouchon est dessinée sous le pouce."
+      },
+      {
+        "src": "/lib/images/acm/dessin-main-saisit-objet/etape-05.webp",
+        "alt": "Articulations corrigées."
+      },
+      {
+        "src": "/lib/images/acm/dessin-main-saisit-objet/etape-06.webp",
+        "alt": "Main et objet reliés par l’ombre de contact."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-chaussure-ouverte-trois-quarts",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Chaussure ouverte vue de trois quarts",
+    "description": "Dessine la semelle, l’ouverture et les lacets d’une chaussure vue de biais.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Gomme",
+      "Chaussure"
+    ],
+    "steps": [
+      "Observe la chaussure. Esquisse une boîte qui pourrait la contenir.",
+      "Trace le contour de la semelle à l’intérieur de la boîte.",
+      "Dessine le dessus de la chaussure et l’ouverture du pied en forme d’ovale.",
+      "Trace les bords de la semelle et les lacets. Efface la boîte de construction.",
+      "Fais quelques hachures dans l’ouverture et sous les plis.",
+      "Ajoute un trait léger et une ombre là où la semelle touche la table."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-chaussure-ouverte-trois-quarts/etape-01.webp",
+        "alt": "Boîte de construction."
+      },
+      {
+        "src": "/lib/images/acm/dessin-chaussure-ouverte-trois-quarts/etape-02.webp",
+        "alt": "Courbe de la semelle."
+      },
+      {
+        "src": "/lib/images/acm/dessin-chaussure-ouverte-trois-quarts/etape-03.webp",
+        "alt": "Ouverture en ellipse."
+      },
+      {
+        "src": "/lib/images/acm/dessin-chaussure-ouverte-trois-quarts/etape-04.webp",
+        "alt": "Lacets et couches."
+      },
+      {
+        "src": "/lib/images/acm/dessin-chaussure-ouverte-trois-quarts/etape-05.webp",
+        "alt": "Hachures sous les plis."
+      },
+      {
+        "src": "/lib/images/acm/dessin-chaussure-ouverte-trois-quarts/etape-06.webp",
+        "alt": "Ligne de contact avec la table."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-oiseau-vol-construit-axes",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Oiseau en vol construit par axes",
+    "description": "Pars de la direction du vol pour construire les deux ailes.",
+    "minutes": 40,
+    "materials": [
+      "Papier de brouillon",
+      "Crayon",
+      "Gomme"
+    ],
+    "steps": [
+      "Trace un trait courbe qui indique le mouvement de l’oiseau.",
+      "Dessine le corps et la tête le long de ce trait.",
+      "Trace la direction de chaque aile à partir du corps.",
+      "Dessine le contour des ailes et indique le bout des grandes plumes.",
+      "Compare la largeur des deux ailes. Ajoute les traits des grandes plumes.",
+      "Efface les axes. Ajoute l’œil et une ombre légère sous le corps."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-oiseau-vol-construit-axes/etape-01.webp",
+        "alt": "Ligne du mouvement."
+      },
+      {
+        "src": "/lib/images/acm/dessin-oiseau-vol-construit-axes/etape-02.webp",
+        "alt": "Torse et tête."
+      },
+      {
+        "src": "/lib/images/acm/dessin-oiseau-vol-construit-axes/etape-03.webp",
+        "alt": "Axes des deux ailes."
+      },
+      {
+        "src": "/lib/images/acm/dessin-oiseau-vol-construit-axes/etape-04.webp",
+        "alt": "Silhouettes des plumes."
+      },
+      {
+        "src": "/lib/images/acm/dessin-oiseau-vol-construit-axes/etape-05.webp",
+        "alt": "Ailes comparées."
+      },
+      {
+        "src": "/lib/images/acm/dessin-oiseau-vol-construit-axes/etape-06.webp",
+        "alt": "Dernier tracé avec mouvement lisible."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-velo-observe-deux-ellipses",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Vélo observé en deux ellipses",
+    "description": "Dessine un vélo de biais en plaçant l’orientation des roues avant le cadre.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle",
+      "Gomme"
+    ],
+    "steps": [
+      "Trace deux axes inclinés. Repère le centre de chaque roue.",
+      "Dessine une ellipse autour de chaque centre. Fais l’ellipse proche plus grande.",
+      "Dessine les barres du cadre et relie-les au centre des roues.",
+      "Ajoute le guidon, la selle et le pédalier.",
+      "Trace quelques rayons à partir du centre de chaque roue.",
+      "Efface les traits de construction. Vérifie que les roues suivent la même orientation."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-velo-observe-deux-ellipses/etape-01.webp",
+        "alt": "Axes des roues."
+      },
+      {
+        "src": "/lib/images/acm/dessin-velo-observe-deux-ellipses/etape-02.webp",
+        "alt": "Deux ellipses comparées."
+      },
+      {
+        "src": "/lib/images/acm/dessin-velo-observe-deux-ellipses/etape-03.webp",
+        "alt": "Cadre triangulé."
+      },
+      {
+        "src": "/lib/images/acm/dessin-velo-observe-deux-ellipses/etape-04.webp",
+        "alt": "Guidon et pédalier."
+      },
+      {
+        "src": "/lib/images/acm/dessin-velo-observe-deux-ellipses/etape-05.webp",
+        "alt": "Rayons principaux."
+      },
+      {
+        "src": "/lib/images/acm/dessin-velo-observe-deux-ellipses/etape-06.webp",
+        "alt": "Traits de construction allégés."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-feuillage-espaces-negatifs",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Feuillage dessiné en espaces négatifs",
+    "description": "Fais apparaître les feuilles en grisant les espaces qui les séparent.",
+    "minutes": 35,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Gomme",
+      "Branche"
+    ],
+    "steps": [
+      "Trace un cadre autour de la partie du feuillage que tu veux dessiner.",
+      "Repère un espace entre deux feuilles. Dessine et grise cet espace.",
+      "Choisis trois autres espaces voisins et grise-les.",
+      "Étends le gris autour des feuilles. Laisse le papier clair pour les feuilles et la tige.",
+      "Ajoute quelques nervures et renforce quelques bords seulement.",
+      "Recule pour vérifier que la branche et ses feuilles se détachent du gris."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-feuillage-espaces-negatifs/etape-01.webp",
+        "alt": "Bord du dessin défini."
+      },
+      {
+        "src": "/lib/images/acm/dessin-feuillage-espaces-negatifs/etape-02.webp",
+        "alt": "Premier vide entre feuilles."
+      },
+      {
+        "src": "/lib/images/acm/dessin-feuillage-espaces-negatifs/etape-03.webp",
+        "alt": "Trois vides voisins."
+      },
+      {
+        "src": "/lib/images/acm/dessin-feuillage-espaces-negatifs/etape-04.webp",
+        "alt": "Silhouettes qui apparaissent."
+      },
+      {
+        "src": "/lib/images/acm/dessin-feuillage-espaces-negatifs/etape-05.webp",
+        "alt": "Contours partiels affinés."
+      },
+      {
+        "src": "/lib/images/acm/dessin-feuillage-espaces-negatifs/etape-06.webp",
+        "alt": "Lecture du feuillage à distance."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-tissu-tombant-objet",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Tissu tombant d’un objet",
+    "description": "Observe les plis d’un tissu qui pend et touche le sol.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Chute de tissu",
+      "Boîte"
+    ],
+    "steps": [
+      "Pose un tissu sur le haut d’une boîte. Laisse-le pendre jusqu’au sol ou à la table.",
+      "Marque les endroits où le tissu repose sur la boîte.",
+      "Trace les grands plis qui descendent de ces points et dessine le bord du tissu.",
+      "Ajoute de petits plis entre les grands. Laisse certains traits s’arrêter en chemin.",
+      "Hachure les zones sombres en suivant la direction des plis.",
+      "Ajoute l’ombre sous le tissu et le trait du sol pour montrer où il repose."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-tissu-tombant-objet/etape-01.webp",
+        "alt": "Support et tissu placés."
+      },
+      {
+        "src": "/lib/images/acm/dessin-tissu-tombant-objet/etape-02.webp",
+        "alt": "Points d’appui esquissés."
+      },
+      {
+        "src": "/lib/images/acm/dessin-tissu-tombant-objet/etape-03.webp",
+        "alt": "Grands plis convergents."
+      },
+      {
+        "src": "/lib/images/acm/dessin-tissu-tombant-objet/etape-04.webp",
+        "alt": "Plis secondaires interrompus."
+      },
+      {
+        "src": "/lib/images/acm/dessin-tissu-tombant-objet/etape-05.webp",
+        "alt": "Hachures suivant la pente."
+      },
+      {
+        "src": "/lib/images/acm/dessin-tissu-tombant-objet/etape-06.webp",
+        "alt": "Drapé posé au sol."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-visage-ovale-proportions",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Visage avec ovale et proportions comparées",
+    "description": "Observe un visage de face et compare les distances entre ses éléments.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Gomme",
+      "Miroir ou visage observé"
+    ],
+    "steps": [
+      "Dessine un ovale léger pour le contour de la tête.",
+      "Marque le milieu du visage et les hauteurs des yeux et du nez.",
+      "Place la bouche. Observe sa largeur sous le nez.",
+      "Trace la forme des cheveux, en gardant la place du front.",
+      "Dessine les yeux et vérifie la distance entre les yeux, le nez et la bouche.",
+      "Affirme les contours utiles. Efface les lignes de repère."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-visage-ovale-proportions/etape-01.webp",
+        "alt": "Ovale."
+      },
+      {
+        "src": "/lib/images/acm/dessin-visage-ovale-proportions/etape-02.webp",
+        "alt": "Repères des yeux et du nez."
+      },
+      {
+        "src": "/lib/images/acm/dessin-visage-ovale-proportions/etape-03.webp",
+        "alt": "Structure de la bouche."
+      },
+      {
+        "src": "/lib/images/acm/dessin-visage-ovale-proportions/etape-04.webp",
+        "alt": "Silhouette des cheveux."
+      },
+      {
+        "src": "/lib/images/acm/dessin-visage-ovale-proportions/etape-05.webp",
+        "alt": "Écarts comparés avec le modèle."
+      },
+      {
+        "src": "/lib/images/acm/dessin-visage-ovale-proportions/etape-06.webp",
+        "alt": "Contour final allégé."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-branche-profil-detail-agrandi",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Branche de profil et détail agrandi",
+    "description": "Dessine une branche, puis montre une feuille de plus près.",
+    "minutes": 35,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Petite branche"
+    ],
+    "steps": [
+      "Choisis une partie de la branche. Trace sa direction dans un cadre léger.",
+      "Dessine les contours des feuilles de part et d’autre de la tige.",
+      "Ajoute les petites tiges et les nervures principales.",
+      "Choisis une feuille et entoure-la légèrement pour repérer le détail.",
+      "Dessine cette feuille en plus grand à côté. Montre ses nervures.",
+      "Relie les deux dessins par un trait léger pour indiquer quelle feuille a été agrandie."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-branche-profil-detail-agrandi/etape-01.webp",
+        "alt": "Branche cadrée."
+      },
+      {
+        "src": "/lib/images/acm/dessin-branche-profil-detail-agrandi/etape-02.webp",
+        "alt": "Silhouettes de feuilles."
+      },
+      {
+        "src": "/lib/images/acm/dessin-branche-profil-detail-agrandi/etape-03.webp",
+        "alt": "Un trait fin prolonge la tige dans les feuilles en formant les nervures."
+      },
+      {
+        "src": "/lib/images/acm/dessin-branche-profil-detail-agrandi/etape-04.webp",
+        "alt": "Zone choisie pour agrandissement."
+      },
+      {
+        "src": "/lib/images/acm/dessin-branche-profil-detail-agrandi/etape-05.webp",
+        "alt": "Détail agrandi dessiné."
+      },
+      {
+        "src": "/lib/images/acm/dessin-branche-profil-detail-agrandi/etape-06.webp",
+        "alt": "Liaison visuelle entre les deux dessins."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-animal-trois-croquis-mouvement",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Animal en trois croquis de mouvement",
+    "description": "Montre trois moments du déplacement d’un animal.",
+    "minutes": 35,
+    "materials": [
+      "Papier de récup",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace trois cadres de même taille sur une ligne.",
+      "Dans chaque cadre, trace la direction du dos à un moment du déplacement.",
+      "Ajoute un ovale pour le corps et un plus petit pour la tête.",
+      "Dessine les pattes. Repère celles qui touchent le sol et celles qui se soulèvent.",
+      "Dessine les contours utiles et allège les formes de construction.",
+      "Lis les trois croquis de gauche à droite. Vérifie qu’on voit les appuis changer."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-animal-trois-croquis-mouvement/etape-01.webp",
+        "alt": "Trois rectangles de même taille."
+      },
+      {
+        "src": "/lib/images/acm/dessin-animal-trois-croquis-mouvement/etape-02.webp",
+        "alt": "Ligne d’action de chaque pose."
+      },
+      {
+        "src": "/lib/images/acm/dessin-animal-trois-croquis-mouvement/etape-03.webp",
+        "alt": "Masses principales."
+      },
+      {
+        "src": "/lib/images/acm/dessin-animal-trois-croquis-mouvement/etape-04.webp",
+        "alt": "Appuis des pattes."
+      },
+      {
+        "src": "/lib/images/acm/dessin-animal-trois-croquis-mouvement/etape-05.webp",
+        "alt": "Contours essentiels."
+      },
+      {
+        "src": "/lib/images/acm/dessin-animal-trois-croquis-mouvement/etape-06.webp",
+        "alt": "Poses relues comme une séquence."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-bouquet-contours-interrompus",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Bouquet dessiné sans fermer tous les contours",
+    "description": "Laisse des interruptions dans les contours pour suggérer la lumière.",
+    "minutes": 35,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Gommes"
+    ],
+    "steps": [
+      "Trace la direction des trois tiges du bouquet.",
+      "Esquisse la grande forme de chacune des fleurs.",
+      "Renforce le bord du côté où les pétales sont dans l’ombre.",
+      "Laisse des coupures dans le trait du côté éclairé. Ajoute les feuilles.",
+      "Dessine les centres et quelques pétales proches avec des traits fins.",
+      "Regarde le bouquet à distance. Garde les coupures si les fleurs restent lisibles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-bouquet-contours-interrompus/etape-01.webp",
+        "alt": "Axes des tiges."
+      },
+      {
+        "src": "/lib/images/acm/dessin-bouquet-contours-interrompus/etape-02.webp",
+        "alt": "Grandes formes des fleurs."
+      },
+      {
+        "src": "/lib/images/acm/dessin-bouquet-contours-interrompus/etape-03.webp",
+        "alt": "Contours des zones sombres."
+      },
+      {
+        "src": "/lib/images/acm/dessin-bouquet-contours-interrompus/etape-04.webp",
+        "alt": "Traits interrompus côté lumière."
+      },
+      {
+        "src": "/lib/images/acm/dessin-bouquet-contours-interrompus/etape-05.webp",
+        "alt": "Détails proches."
+      },
+      {
+        "src": "/lib/images/acm/dessin-bouquet-contours-interrompus/etape-06.webp",
+        "alt": "Bouquet encore lisible malgré les interruptions."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-abri-vu-du-sol",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Abri vu du sol dans un cadre vertical",
+    "description": "Dessine un abri comme si tu le regardais d’en bas.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle",
+      "Abri observé ou photo"
+    ],
+    "steps": [
+      "Trace un cadre haut et étroit sur la feuille.",
+      "Choisis un point haut dans le cadre pour le sommet du toit.",
+      "Trace les supports qui montent vers le toit. Incline un peu les supports extérieurs vers le haut.",
+      "Relie les supports et dessine les bords du toit. Laisse apparaître une partie du dessous.",
+      "Ajoute quelques traits parallèles pour montrer la matière du toit.",
+      "Renforce le bord du toit et l’ombre au pied des supports."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-abri-vu-du-sol/etape-01.webp",
+        "alt": "Cadre."
+      },
+      {
+        "src": "/lib/images/acm/dessin-abri-vu-du-sol/etape-02.webp",
+        "alt": "Centre d’intérêt très haut."
+      },
+      {
+        "src": "/lib/images/acm/dessin-abri-vu-du-sol/etape-03.webp",
+        "alt": "Verticales orientées."
+      },
+      {
+        "src": "/lib/images/acm/dessin-abri-vu-du-sol/etape-04.webp",
+        "alt": "Arête principale."
+      },
+      {
+        "src": "/lib/images/acm/dessin-abri-vu-du-sol/etape-05.webp",
+        "alt": "Matériaux évoqués par des traits."
+      },
+      {
+        "src": "/lib/images/acm/dessin-abri-vu-du-sol/etape-06.webp",
+        "alt": "Abri cadré en contre-plongée."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-source-lumineuse-hors-cadre",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Dessin d’une source lumineuse hors du cadre",
+    "description": "Fais comprendre d’où vient la lumière en dessinant l’ombre d’un cube.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Deux crayons"
+    ],
+    "steps": [
+      "Trace un cadre. Dessine une flèche de l’extérieur vers l’intérieur pour indiquer la lumière.",
+      "Dessine un cube dans le cadre en montrant trois faces.",
+      "Laisse claire la face tournée vers la lumière. Pose un gris léger sur le dessus.",
+      "Hachure la face opposée à la lumière avec un gris plus foncé.",
+      "Prolonge l’ombre du cube vers le bord du cadre, du côté opposé à la flèche.",
+      "Vérifie la direction de l’ombre et renforce le gris là où elle touche le cube."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-source-lumineuse-hors-cadre/etape-01.webp",
+        "alt": "Direction de la lumière choisie."
+      },
+      {
+        "src": "/lib/images/acm/dessin-source-lumineuse-hors-cadre/etape-02.webp",
+        "alt": "Silhouette du sujet."
+      },
+      {
+        "src": "/lib/images/acm/dessin-source-lumineuse-hors-cadre/etape-03.webp",
+        "alt": "Face claire gardée."
+      },
+      {
+        "src": "/lib/images/acm/dessin-source-lumineuse-hors-cadre/etape-04.webp",
+        "alt": "Face sombre hachurée."
+      },
+      {
+        "src": "/lib/images/acm/dessin-source-lumineuse-hors-cadre/etape-05.webp",
+        "alt": "Ombre qui sort du cadre."
+      },
+      {
+        "src": "/lib/images/acm/dessin-source-lumineuse-hors-cadre/etape-06.webp",
+        "alt": "Cohérence du dessin contrôlée."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-objets-emboites-premier-plan",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Objets emboîtés avec premier plan interrompu",
+    "description": "Fais voir quels objets sont devant en interrompant les traits derrière eux.",
+    "minutes": 35,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Trois objets de récup",
+      "Gomme"
+    ],
+    "steps": [
+      "Place trois objets de façon qu’ils se cachent un peu les uns les autres.",
+      "Trace un cadre qui contient le groupe entier.",
+      "Esquisse les contours des trois objets. Appuie peu sur les parties qui se croisent.",
+      "Repère les endroits où un objet cache le bord d’un autre.",
+      "Efface les traits qui passent derrière un objet et renforce les contours visibles.",
+      "Ajoute des hachures et un trait léger sous les objets pour montrer leur position."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-objets-emboites-premier-plan/etape-01.webp",
+        "alt": "Objets placés."
+      },
+      {
+        "src": "/lib/images/acm/dessin-objets-emboites-premier-plan/etape-02.webp",
+        "alt": "Espace d’ensemble cadré."
+      },
+      {
+        "src": "/lib/images/acm/dessin-objets-emboites-premier-plan/etape-03.webp",
+        "alt": "Premiers contours visibles."
+      },
+      {
+        "src": "/lib/images/acm/dessin-objets-emboites-premier-plan/etape-04.webp",
+        "alt": "Chevauchements repérés."
+      },
+      {
+        "src": "/lib/images/acm/dessin-objets-emboites-premier-plan/etape-05.webp",
+        "alt": "Lignes cachées allégées."
+      },
+      {
+        "src": "/lib/images/acm/dessin-objets-emboites-premier-plan/etape-06.webp",
+        "alt": "Profondeur lisible."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-coquillage-stries-serrees",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Coquillage au trait avec stries qui se resserrent",
+    "description": "Observe comment les stries du coquillage se rapprochent près de son point de départ.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Gomme",
+      "Coquillage ou photo"
+    ],
+    "steps": [
+      "Marque le point de départ des stries et dessine le contour général du coquillage.",
+      "Trace des courbes légères qui relient les deux bords.",
+      "Dessine les premières stries d’un côté en suivant la forme du coquillage.",
+      "Poursuis les stries en les rapprochant vers la pointe.",
+      "Dessine les stries du deuxième côté. Garde des espacements semblables.",
+      "Efface les grandes courbes de construction et renforce les stries utiles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-coquillage-stries-serrees/etape-01.webp",
+        "alt": "Centres et bord externe."
+      },
+      {
+        "src": "/lib/images/acm/dessin-coquillage-stries-serrees/etape-02.webp",
+        "alt": "Grandes courbes repères."
+      },
+      {
+        "src": "/lib/images/acm/dessin-coquillage-stries-serrees/etape-03.webp",
+        "alt": "Première famille de stries."
+      },
+      {
+        "src": "/lib/images/acm/dessin-coquillage-stries-serrees/etape-04.webp",
+        "alt": "Rapprochement près de la pointe."
+      },
+      {
+        "src": "/lib/images/acm/dessin-coquillage-stries-serrees/etape-05.webp",
+        "alt": "Second côté équilibré."
+      },
+      {
+        "src": "/lib/images/acm/dessin-coquillage-stries-serrees/etape-06.webp",
+        "alt": "Résultat sans grille."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-classe-memoire-observation",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Salle de classe en croquis de mémoire puis d’observation",
+    "description": "Dessine la même vue deux fois pour comparer tes souvenirs avec ce que tu observes.",
+    "minutes": 40,
+    "materials": [
+      "Deux feuilles",
+      "Crayon"
+    ],
+    "steps": [
+      "Choisis un angle de vue de la salle. Prépare deux cadres de même taille.",
+      "Dans le premier cadre, dessine de mémoire les murs, le tableau et une ouverture.",
+      "Ajoute les tables et les éléments dont tu te souviens.",
+      "Observe la salle depuis le même endroit. Refais le croquis dans le deuxième cadre.",
+      "Compare les deux dessins. Repère au crayon les objets qui ont changé de place.",
+      "Ajuste le deuxième croquis en regardant la salle. Renforce les détails qui t’aident à reconnaître l’endroit."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-classe-memoire-observation/etape-01.webp",
+        "alt": "Un premier cadre montre les grandes directions de la salle depuis le point de vue choisi."
+      },
+      {
+        "src": "/lib/images/acm/dessin-classe-memoire-observation/etape-02.webp",
+        "alt": "Premiers objets de mémoire."
+      },
+      {
+        "src": "/lib/images/acm/dessin-classe-memoire-observation/etape-03.webp",
+        "alt": "Croquis de mémoire terminé."
+      },
+      {
+        "src": "/lib/images/acm/dessin-classe-memoire-observation/etape-04.webp",
+        "alt": "Observation du même angle."
+      },
+      {
+        "src": "/lib/images/acm/dessin-classe-memoire-observation/etape-05.webp",
+        "alt": "Écarts de placement notés."
+      },
+      {
+        "src": "/lib/images/acm/dessin-classe-memoire-observation/etape-06.webp",
+        "alt": "Deux cadres montrent la même salle, avec les tables, les fenêtres et le tableau replacés dans le dessin de droite."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-fumee-imaginaire-fusain",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Nuage de fumée imaginaire au fusain sec",
+    "description": "Dessine une fumée dont les bords se mêlent au fond.",
+    "minutes": 35,
+    "materials": [
+      "Papier de récupération",
+      "Crayon tendre ou fusain",
+      "Gomme"
+    ],
+    "steps": [
+      "Trace légèrement une courbe pour indiquer le trajet de la fumée.",
+      "Avec le côté du fusain, fais une trace claire le long de la courbe.",
+      "Élargis certaines parties, surtout vers le haut, et garde le départ plus fin.",
+      "Frotte doucement le fusain pour rendre les bords plus doux.",
+      "Soulève un peu de fusain avec la gomme pour laisser des trous plus clairs.",
+      "Renforce quelques zones sombres sans enfermer la fumée dans un contour."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-fumee-imaginaire-fusain/etape-01.webp",
+        "alt": "Trajectoire courbe."
+      },
+      {
+        "src": "/lib/images/acm/dessin-fumee-imaginaire-fusain/etape-02.webp",
+        "alt": "Masse claire."
+      },
+      {
+        "src": "/lib/images/acm/dessin-fumee-imaginaire-fusain/etape-03.webp",
+        "alt": "Largeur qui change."
+      },
+      {
+        "src": "/lib/images/acm/dessin-fumee-imaginaire-fusain/etape-04.webp",
+        "alt": "Bords estompés."
+      },
+      {
+        "src": "/lib/images/acm/dessin-fumee-imaginaire-fusain/etape-05.webp",
+        "alt": "Ouvertures reprises à la gomme."
+      },
+      {
+        "src": "/lib/images/acm/dessin-fumee-imaginaire-fusain/etape-06.webp",
+        "alt": "Trajectoire visible sans contour fermé."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-vetement-coutures-plis",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Étude d’un vêtement par couture et plis",
+    "description": "Dessine un vêtement en partant de ses coutures et des plis qu’elles forment.",
+    "minutes": 35,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Vêtement"
+    ],
+    "steps": [
+      "Pose le vêtement à plat. Repère les plis et les coutures qui les rejoignent.",
+      "Marque l’emplacement des coutures au milieu et près des manches.",
+      "Dessine le contour du vêtement en te servant de ces repères.",
+      "Trace les plis les plus proches des coutures. Fais des traits courts.",
+      "Fais quelques hachures fines aux endroits où le tissu devient sombre.",
+      "Ajoute les détails utiles, comme le bas et les boutons, puis allège tes repères."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-vetement-coutures-plis/etape-01.webp",
+        "alt": "Plis du modèle repérés."
+      },
+      {
+        "src": "/lib/images/acm/dessin-vetement-coutures-plis/etape-02.webp",
+        "alt": "Axes des coutures."
+      },
+      {
+        "src": "/lib/images/acm/dessin-vetement-coutures-plis/etape-03.webp",
+        "alt": "Contour du vêtement."
+      },
+      {
+        "src": "/lib/images/acm/dessin-vetement-coutures-plis/etape-04.webp",
+        "alt": "Plis proches des coutures."
+      },
+      {
+        "src": "/lib/images/acm/dessin-vetement-coutures-plis/etape-05.webp",
+        "alt": "Textures courtes."
+      },
+      {
+        "src": "/lib/images/acm/dessin-vetement-coutures-plis/etape-06.webp",
+        "alt": "Structure visible sans remplir toute la feuille."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-personnage-assis-vu-dos",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Personnage assis vu de dos",
+    "description": "Dessine les appuis d’une personne assise et les plis de ses vêtements.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Gomme"
+    ],
+    "steps": [
+      "Trace la ligne centrale du dos depuis la nuque jusqu’au siège.",
+      "Indique l’inclinaison des épaules avec un trait de chaque côté.",
+      "Place l’assise, les pieds du siège et le bas des jambes.",
+      "Dessine la tête, le dos et les bras. Efface les axes à mesure.",
+      "Ajoute les plis du vêtement là où il se tasse sur l’assise.",
+      "Renforce les points de contact avec le siège et indique le sol sous les pieds."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-personnage-assis-vu-dos/etape-01.webp",
+        "alt": "Ligne de dos."
+      },
+      {
+        "src": "/lib/images/acm/dessin-personnage-assis-vu-dos/etape-02.webp",
+        "alt": "Inclinaison des épaules."
+      },
+      {
+        "src": "/lib/images/acm/dessin-personnage-assis-vu-dos/etape-03.webp",
+        "alt": "Assise et jambes."
+      },
+      {
+        "src": "/lib/images/acm/dessin-personnage-assis-vu-dos/etape-04.webp",
+        "alt": "Haut du corps."
+      },
+      {
+        "src": "/lib/images/acm/dessin-personnage-assis-vu-dos/etape-05.webp",
+        "alt": "Tissu comprimé visible."
+      },
+      {
+        "src": "/lib/images/acm/dessin-personnage-assis-vu-dos/etape-06.webp",
+        "alt": "Appuis précisés sur le siège."
+      }
+    ]
+  },
+  {
+    "id": "acm-dessin-trois-objets-fenetre-carton",
+    "theme": "dessin",
+    "level": "avance",
+    "title": "Dessin de trois objets cadrés par une fenêtre de carton",
+    "description": "Choisis ce qui entre dans le dessin en regardant à travers une fenêtre de carton.",
+    "minutes": 35,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Carton de récup",
+      "Ciseaux",
+      "Trois objets à dessiner"
+    ],
+    "steps": [
+      "Découpe une fenêtre rectangulaire dans un carton. Garde le cadre.",
+      "Place trois objets en les rapprochant pour qu’ils se cachent un peu.",
+      "Regarde les objets à travers la fenêtre. Essaie un cadrage qui laisse de la place autour.",
+      "Rapproche la fenêtre et choisis un cadrage plus serré.",
+      "Trace un cadre de même forme sur ta feuille et dessine ce que tu vois à travers la fenêtre.",
+      "Ajoute du contraste sur l’objet que tu veux faire remarquer en premier."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/dessin-trois-objets-fenetre-carton/etape-01.webp",
+        "alt": "Fenêtre de cadrage découpée."
+      },
+      {
+        "src": "/lib/images/acm/dessin-trois-objets-fenetre-carton/etape-02.webp",
+        "alt": "Trois objets placés."
+      },
+      {
+        "src": "/lib/images/acm/dessin-trois-objets-fenetre-carton/etape-03.webp",
+        "alt": "Premier cadrage vu."
+      },
+      {
+        "src": "/lib/images/acm/dessin-trois-objets-fenetre-carton/etape-04.webp",
+        "alt": "Cadrage resserré choisi."
+      },
+      {
+        "src": "/lib/images/acm/dessin-trois-objets-fenetre-carton/etape-05.webp",
+        "alt": "Dessin construit dans le rectangle."
+      },
+      {
+        "src": "/lib/images/acm/dessin-trois-objets-fenetre-carton/etape-06.webp",
+        "alt": "Le groupe d’objets cadré et son dessin final sont présentés côte à côte."
+      }
+    ]
   }
 ]

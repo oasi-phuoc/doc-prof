@@ -4,7 +4,7 @@ Observer et construire des formes au crayon, puis choisir les traits et les vale
 
 **20 fiches simples et 20 avancées** · 220 demandes de génération, dont 50 avec visuel de référence.
 
-**Suivi** · 10 fiches illustrées et intégrées, 30 fiches spécifiées.
+**Suivi** · Les 40 fiches sont illustrées et intégrées. Les 30 ajouts comportent 170 visuels issus de maquettes numériques qui montrent les axes, la construction et les traits du dessin final.
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
@@ -152,9 +152,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Cuillère observée par son axe
 
-**20 min** · Fiche spécifiée
+**20 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier de brouillon, crayon, gomme, cuillère
+**Matériel** · Papier de brouillon, Crayon, Gomme, Cuillère
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-cuillere-observee-par-axe/etape-01.webp).
 
 Une cuillère vue de dessus, long manche et bout ovale alignés.
 
@@ -168,9 +170,11 @@ Une cuillère vue de dessus, long manche et bout ovale alignés.
 
 ### Feuille d’érable en forme d’étoile irrégulière
 
-**20 min** · Fiche spécifiée
+**20 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, gomme, feuille d’érable observée ou dessin de référence
+**Matériel** · Papier, Crayon, Gomme, Feuille d’érable observée ou dessin de référence
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-feuille-erable-etoile/etape-01.webp).
 
 Pointe centrale et pointes latérales à hauteurs différentes, travail du contour.
 
@@ -184,9 +188,11 @@ Pointe centrale et pointes latérales à hauteurs différentes, travail du conto
 
 ### Lapin assis construit par deux ovales
 
-**20 min** · Fiche spécifiée
+**20 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier usagé, crayon, gomme
+**Matériel** · Papier usagé, Crayon, Gomme
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-lapin-assis-deux-ovales/etape-01.webp).
 
 Deux masses légèrement superposées, oreilles longues et bas du corps aplati.
 
@@ -200,9 +206,11 @@ Deux masses légèrement superposées, oreilles longues et bas du corps aplati.
 
 ### Boîte d’allumettes vide vue de biais
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, règle, crayon, boîte vide
+**Matériel** · Papier, Règle, Crayon, Boîte vide, Gomme
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-boite-allumettes-vue-biais/etape-01.webp).
 
 Rectangle de face et petite face visible sur le côté.
 
@@ -216,9 +224,11 @@ Rectangle de face et petite face visible sur le côté.
 
 ### Nœud de ruban et deux boucles
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, ruban souple
+**Matériel** · Papier, Crayon, Ruban souple, Gomme
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-noeud-ruban-deux-boucles/etape-01.webp).
 
 Petite forme centrale et deux boucles, chevauchements simples.
 
@@ -232,9 +242,11 @@ Petite forme centrale et deux boucles, chevauchements simples.
 
 ### Grand vélo réduit à ses formes principales
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier de récupération, crayon, gabarit rond, règle
+**Matériel** · Papier de récupération, Crayon, Gabarit rond, Règle, Gomme
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-velo-formes-principales/etape-01.webp).
 
 Profil à roues rondes et cadre triangulaire simplifié.
 
@@ -248,9 +260,11 @@ Profil à roues rondes et cadre triangulaire simplifié.
 
 ### Trois chaises rangées du contour au détail
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, trois photos ou une chaise avec trois orientations
+**Matériel** · Papier, Crayon, Trois photos ou une chaise avec trois orientations
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-trois-chaises-contour-detail/etape-01.webp).
 
 Faire trois croquis de la chaise avec une seule information supplémentaire à chaque vue.
 
@@ -264,9 +278,11 @@ Faire trois croquis de la chaise avec une seule information supplémentaire à c
 
 ### Vase et branches observés en angles
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier usagé, crayon, gomme, bocal, deux bouts de papier roulé
+**Matériel** · Papier usagé, Crayon, Gomme, Bocal, Deux bouts de papier roulé
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-vase-branches-inclinaisons/etape-01.webp).
 
 Deux tiges partent du même col et font des angles différents.
 
@@ -280,9 +296,11 @@ Deux tiges partent du même col et font des angles différents.
 
 ### Trois plis d’un papier froissé
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Deux feuilles de brouillon, crayon et gomme
+**Matériel** · Deux feuilles de brouillon, Crayon, Gomme
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-trois-plis-papier-froisse/etape-01.webp).
 
 Repérer les directions dominantes, trois plis suffisent.
 
@@ -296,9 +314,11 @@ Repérer les directions dominantes, trois plis suffisent.
 
 ### Petite allée et silhouettes de cinq tailles
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, règle
+**Matériel** · Papier, Crayon, Règle
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-allee-cinq-tailles/etape-01.webp).
 
 Comparer les tailles plutôt que multiplier les lignes de construction, cinq poteaux semblables.
 
@@ -314,9 +334,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Portrait de trois quarts aux axes guidés
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, gomme
+**Matériel** · Papier, Crayon, Gomme
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-portrait-trois-quarts-axes/etape-01.webp).
 
 **Demandes de génération**
 
@@ -329,9 +351,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Main qui saisit un objet, avec doigts raccourcis
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, gomme, bouchon
+**Matériel** · Papier, Crayon, Gomme, Bouchon
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-main-saisit-objet/etape-01.webp).
 
 **Demandes de génération**
 
@@ -344,9 +368,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Chaussure ouverte vue de trois quarts
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, gomme, chaussure
+**Matériel** · Papier, Crayon, Gomme, Chaussure
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-chaussure-ouverte-trois-quarts/etape-01.webp).
 
 **Demandes de génération**
 
@@ -359,9 +385,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Oiseau en vol construit par axes
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier de brouillon, crayon
+**Matériel** · Papier de brouillon, Crayon, Gomme
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-oiseau-vol-construit-axes/etape-01.webp).
 
 **Demandes de génération**
 
@@ -374,9 +402,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Vélo observé en deux ellipses
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, règle
+**Matériel** · Papier, Crayon, Règle, Gomme
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-velo-observe-deux-ellipses/etape-01.webp).
 
 **Demandes de génération**
 
@@ -389,9 +419,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Feuillage dessiné en espaces négatifs
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, gomme, branche
+**Matériel** · Papier, Crayon, Gomme, Branche
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-feuillage-espaces-negatifs/etape-01.webp).
 
 **Demandes de génération**
 
@@ -404,9 +436,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Tissu tombant d’un objet
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, chute de tissu
+**Matériel** · Papier, Crayon, Chute de tissu, Boîte
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-tissu-tombant-objet/etape-01.webp).
 
 **Demandes de génération**
 
@@ -419,9 +453,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Visage avec ovale et proportions comparées
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, gomme
+**Matériel** · Papier, Crayon, Gomme, Miroir ou visage observé
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-visage-ovale-proportions/etape-01.webp).
 
 **Demandes de génération**
 
@@ -434,9 +470,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Branche de profil et détail agrandi
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, petite branche
+**Matériel** · Papier, Crayon, Petite branche
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-branche-profil-detail-agrandi/etape-01.webp).
 
 **Demandes de génération**
 
@@ -449,9 +487,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Animal en trois croquis de mouvement
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier de récup, crayon
+**Matériel** · Papier de récup, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-animal-trois-croquis-mouvement/etape-01.webp).
 
 **Demandes de génération**
 
@@ -464,9 +504,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Bouquet dessiné sans fermer tous les contours
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, gommes
+**Matériel** · Papier, Crayon, Gommes
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-bouquet-contours-interrompus/etape-01.webp).
 
 **Demandes de génération**
 
@@ -479,9 +521,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Abri vu du sol dans un cadre vertical
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, règle
+**Matériel** · Papier, Crayon, Règle, Abri observé ou photo
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-abri-vu-du-sol/etape-01.webp).
 
 **Demandes de génération**
 
@@ -494,9 +538,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Dessin d’une source lumineuse hors du cadre
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, deux crayons
+**Matériel** · Papier, Deux crayons
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-source-lumineuse-hors-cadre/etape-01.webp).
 
 **Demandes de génération**
 
@@ -509,9 +555,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Objets emboîtés avec premier plan interrompu
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, trois objets de récup
+**Matériel** · Papier, Crayon, Trois objets de récup, Gomme
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-objets-emboites-premier-plan/etape-01.webp).
 
 **Demandes de génération**
 
@@ -524,9 +572,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Coquillage au trait avec stries qui se resserrent
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, gomme
+**Matériel** · Papier, Crayon, Gomme, Coquillage ou photo
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-coquillage-stries-serrees/etape-01.webp).
 
 **Demandes de génération**
 
@@ -539,9 +589,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Salle de classe en croquis de mémoire puis d’observation
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Deux feuilles, crayon
+**Matériel** · Deux feuilles, Crayon
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-classe-memoire-observation/etape-01.webp).
 
 **Demandes de génération**
 
@@ -554,9 +606,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Nuage de fumée imaginaire au fusain sec
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier de récupération, crayon tendre ou fusain, gomme
+**Matériel** · Papier de récupération, Crayon tendre ou fusain, Gomme
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-fumee-imaginaire-fusain/etape-01.webp).
 
 **Demandes de génération**
 
@@ -569,9 +623,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Étude d’un vêtement par couture et plis
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, vêtement
+**Matériel** · Papier, Crayon, Vêtement
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-vetement-coutures-plis/etape-01.webp).
 
 **Demandes de génération**
 
@@ -584,9 +640,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Personnage assis vu de dos
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, gomme
+**Matériel** · Papier, Crayon, Gomme
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-personnage-assis-vu-dos/etape-01.webp).
 
 **Demandes de génération**
 
@@ -599,9 +657,11 @@ Comparer les tailles plutôt que multiplier les lignes de construction, cinq pot
 
 ### Dessin de trois objets cadrés par une fenêtre de carton
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier, crayon, carton de récup, ciseaux
+**Matériel** · Papier, Crayon, Carton de récup, Ciseaux, Trois objets à dessiner
+
+[Voir la première étape](../../../public/lib/images/acm/dessin-trois-objets-fenetre-carton/etape-01.webp).
 
 **Demandes de génération**
 

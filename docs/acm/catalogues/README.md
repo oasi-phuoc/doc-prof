@@ -20,7 +20,7 @@ Le cahier des charges fixe 20 fiches simples et 20 avancées pour chacun des 23 
 | 12 | [Origami](origami.md) | 20 | 20 | 40 | 0 | 372 | Lot intégré | 276 nouveaux états de pliage sur maquettes, génération A4 et double A5 vérifiée | [Suivi](origami.md) |
 | 13 | [Peinture](peinture.md) | 20 | 20 | 40 | 0 | 257 | Lot intégré | 120 nouveaux visuels distincts. Mise en page A4 et double A5 et édition en mode Libre vérifiées | [Suivi](peinture.md) |
 | 14 | [Collage](collage.md) | 20 | 20 | 40 | 0 | 227 | Lot intégré | 170 nouveaux visuels distincts. Impression A4 et double A5 et édition en mode Libre vérifiées | [Suivi](collage.md) |
-| 15 | [Dessin au crayon](dessin.md) | 20 | 20 | 10 | 30 | 220 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
+| 15 | [Dessin au crayon](dessin.md) | 20 | 20 | 40 | 0 | 220 | Lot intégré | 170 nouveaux visuels distincts. Impression A4 et double A5 et édition en mode Libre vérifiées | [Suivi](dessin.md) |
 | 16 | [Quilling](quilling.md) | 20 | 20 | 20 | 20 | 281 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
 | 17 | [Paper layering](paper-layering.md) | 20 | 20 | 20 | 20 | 300 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
 | 18 | [Cartes pop-up](cartes-pop-up.md) | 20 | 20 | 20 | 20 | 346 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
@@ -29,4 +29,4 @@ Le cahier des charges fixe 20 fiches simples et 20 avancées pour chacun des 23 
 | 21 | [Perspective et espace](perspective-espace.md) | 20 | 20 | 20 | 20 | 280 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
 | 22 | [Ombrage, volume et lumière](ombrage-volume-lumiere.md) | 20 | 20 | 20 | 20 | 280 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
 | 23 | [Paysage en papier déchiré](paysage-papier-dechire.md) | 20 | 20 | 20 | 20 | 320 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
-| | **Total** | **460** | **460** | **730** | **190** | **5837** | | | |
+| | **Total** | **460** | **460** | **760** | **160** | **5837** | | | |
