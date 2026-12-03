@@ -8,8 +8,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-corps-lecture-chute-velo",
@@ -20,8 +21,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 557
   },
   {
     "id": "sante-corps-lecture-courriel-prof",
@@ -32,8 +34,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 806
   },
   {
     "id": "sante-corps-lecture-fiche-cabinet",
@@ -44,8 +47,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 742
   },
   {
     "id": "sante-corps-lecture-affiche-gymnase",
@@ -56,8 +60,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 695
   },
   {
     "id": "sante-corps-lecture-comptoir-pharmacie",
@@ -68,8 +73,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "sante-corps-lecture-sms-bus",
@@ -80,8 +86,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 766
   },
   {
     "id": "sante-corps-lecture-piscine",
@@ -92,8 +99,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 603
   },
   {
     "id": "sante-corps-lecture-atelier-argile",
@@ -104,8 +112,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 603
   },
   {
     "id": "sante-corps-lecture-invitation-gout",
@@ -116,8 +125,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 557
   },
   {
     "id": "sante-corps-lecture-reveil",
@@ -128,8 +138,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 557
   },
   {
     "id": "sante-corps-lecture-objets-trouves",
@@ -140,8 +151,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 557
   },
   {
     "id": "sante-corps-lecture-carte-exposition",
@@ -152,8 +164,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 603
   },
   {
     "id": "sante-corps-lecture-radio-audition",
@@ -164,8 +177,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "sante-corps-lecture-atelier-bac",
@@ -176,8 +190,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "sante-corps-lecture-sac-ecole",
@@ -188,8 +203,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "sante-corps-lecture-carte-randonnee",
@@ -200,8 +216,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 695
   },
   {
     "id": "sante-corps-lecture-course-guidee",
@@ -212,8 +229,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "sante-corps-lecture-rappel-kine",
@@ -224,8 +242,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "sante-corps-lecture-trajet-air",
@@ -236,8 +255,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "sante-corps-lecture-notice-gants",
@@ -248,8 +268,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "sante-corps-lecture-journal-ecran",
@@ -260,8 +281,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "sante-corps-lecture-theatre-bruitages",
@@ -272,8 +294,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "sante-corps-lecture-photographier-statue",
@@ -284,8 +307,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "sante-corps-lecture-station-meteo",
@@ -296,8 +320,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "sante-corps-ce-a2",
@@ -308,8 +333,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 603
   },
   {
     "id": "sante-douleurs-ce-a1",
@@ -320,8 +346,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-maladies-ce-a2",
@@ -332,8 +359,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 603
   },
   {
     "id": "sante-specialistes-ce-a1",
@@ -344,8 +372,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-soins-ce-a1",
@@ -356,8 +385,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-soins-ce-a2",
@@ -368,8 +398,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 603
   },
   {
     "id": "sante-hygiene-ce-a2",
@@ -380,8 +411,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 557
   },
   {
     "id": "sante-alimentation-ce-a2",
@@ -392,8 +424,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 557
   },
   {
     "id": "sante-alimentation-ce-b1",
@@ -404,8 +437,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 880
   },
   {
     "id": "sante-sante-mentale-ce-b1",
@@ -416,8 +450,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 926
   },
   {
     "id": "sante-bien-etre-ce-b1",
@@ -428,8 +463,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 926
   },
   {
     "id": "sante-stress-ce-b1",
@@ -440,8 +476,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 926
   },
   {
     "id": "sante-maladies-ce-a1",
@@ -452,8 +489,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 581
   },
   {
     "id": "sante-hygiene-ce-a1",
@@ -464,8 +502,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-alimentation-ce-a1",
@@ -476,8 +515,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-douleurs-ce-a2",
@@ -488,8 +528,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 603
   },
   {
     "id": "sante-specialistes-ce-a2",
@@ -500,8 +541,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "sante-sante-mentale-ce-a2",
@@ -512,8 +554,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "sante-bien-etre-ce-a2",
@@ -524,8 +567,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 603
   },
   {
     "id": "sante-stress-ce-a2",
@@ -536,8 +580,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 603
   },
   {
     "id": "sante-maladies-ce-b1",
@@ -548,8 +593,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 926
   },
   {
     "id": "delf-a1v-ce-032",
@@ -560,8 +606,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "sante-douleurs-lecture-01",
@@ -572,8 +619,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-specialistes-lecture-01",
@@ -584,8 +632,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-soins-lecture-01",
@@ -596,8 +645,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-maladies-lecture-01",
@@ -608,8 +658,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-hygiene-lecture-01",
@@ -620,8 +671,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-alimentation-lecture-01",
@@ -632,8 +684,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-sante-mentale-lecture-01",
@@ -644,8 +697,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-bien-etre-lecture-01",
@@ -656,8 +710,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-stress-lecture-01",
@@ -668,8 +723,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 720
   },
   {
     "id": "sante-organes-lecture-01",
@@ -680,8 +736,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-visage-lecture-01",
@@ -692,8 +749,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 627
   },
   {
     "id": "sante-visage-lecture-02",
@@ -704,8 +762,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-visage-lecture-03",
@@ -716,8 +775,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-visage-lecture-04",
@@ -728,8 +788,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-visage-lecture-05",
@@ -740,8 +801,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 627
   },
   {
     "id": "sante-visage-lecture-06",
@@ -752,8 +814,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-visage-lecture-07",
@@ -764,8 +827,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-visage-lecture-08",
@@ -776,8 +840,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 627
   },
   {
     "id": "sante-visage-lecture-09",
@@ -788,8 +853,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-visage-lecture-10",
@@ -800,8 +866,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-visage-lecture-11",
@@ -812,8 +879,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 627
   },
   {
     "id": "sante-visage-lecture-12",
@@ -824,8 +892,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-visage-lecture-13",
@@ -836,8 +905,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-visage-lecture-14",
@@ -848,8 +918,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-visage-lecture-15",
@@ -860,8 +931,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-visage-lecture-16",
@@ -872,8 +944,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-visage-lecture-17",
@@ -884,8 +957,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-visage-lecture-18",
@@ -896,8 +970,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 627
   },
   {
     "id": "sante-visage-lecture-19",
@@ -908,8 +983,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-visage-lecture-20",
@@ -920,8 +996,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-visage-lecture-21",
@@ -932,8 +1009,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-visage-lecture-22",
@@ -944,8 +1022,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-visage-lecture-23",
@@ -956,8 +1035,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-visage-lecture-24",
@@ -968,8 +1048,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-visage-lecture-25",
@@ -980,8 +1061,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-douleurs-lecture-02",
@@ -992,8 +1074,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-douleurs-lecture-03",
@@ -1004,8 +1087,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-douleurs-lecture-04",
@@ -1016,8 +1100,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-douleurs-lecture-05",
@@ -1028,8 +1113,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 627
   },
   {
     "id": "sante-douleurs-lecture-06",
@@ -1040,8 +1126,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-douleurs-lecture-07",
@@ -1052,8 +1139,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-douleurs-lecture-08",
@@ -1064,8 +1152,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-douleurs-lecture-09",
@@ -1076,8 +1165,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-douleurs-lecture-10",
@@ -1088,8 +1178,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-douleurs-lecture-11",
@@ -1100,8 +1191,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-douleurs-lecture-12",
@@ -1112,8 +1204,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-douleurs-lecture-13",
@@ -1124,8 +1217,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-douleurs-lecture-14",
@@ -1136,8 +1230,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-douleurs-lecture-15",
@@ -1148,8 +1243,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-douleurs-lecture-16",
@@ -1160,8 +1256,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-douleurs-lecture-17",
@@ -1172,8 +1269,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 627
   },
   {
     "id": "sante-douleurs-lecture-18",
@@ -1184,8 +1282,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-douleurs-lecture-19",
@@ -1196,8 +1295,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-douleurs-lecture-20",
@@ -1208,8 +1308,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 627
   },
   {
     "id": "sante-douleurs-lecture-21",
@@ -1220,8 +1321,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-douleurs-lecture-22",
@@ -1232,8 +1334,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-douleurs-lecture-23",
@@ -1244,8 +1347,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-organes-lecture-02",
@@ -1256,8 +1360,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-organes-lecture-03",
@@ -1268,8 +1373,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-organes-lecture-04",
@@ -1280,8 +1386,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-organes-lecture-05",
@@ -1292,8 +1399,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-organes-lecture-06",
@@ -1304,8 +1412,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-organes-lecture-07",
@@ -1316,8 +1425,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-organes-lecture-08",
@@ -1328,8 +1438,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-organes-lecture-09",
@@ -1340,8 +1451,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-organes-lecture-10",
@@ -1352,8 +1464,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-organes-lecture-11",
@@ -1364,8 +1477,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-organes-lecture-12",
@@ -1376,8 +1490,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-organes-lecture-13",
@@ -1388,8 +1503,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-organes-lecture-14",
@@ -1400,8 +1516,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-organes-lecture-15",
@@ -1412,8 +1529,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 720
   },
   {
     "id": "sante-organes-lecture-16",
@@ -1424,8 +1542,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-organes-lecture-17",
@@ -1436,8 +1555,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-organes-lecture-18",
@@ -1448,8 +1568,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-organes-lecture-19",
@@ -1460,8 +1581,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-organes-lecture-20",
@@ -1472,8 +1594,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-organes-lecture-21",
@@ -1484,8 +1607,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 720
   },
   {
     "id": "sante-organes-lecture-22",
@@ -1496,8 +1620,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-organes-lecture-23",
@@ -1508,8 +1633,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-organes-lecture-24",
@@ -1520,8 +1646,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-organes-lecture-25",
@@ -1532,8 +1659,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-maladies-lecture-02",
@@ -1544,8 +1672,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-maladies-lecture-03",
@@ -1556,8 +1685,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-maladies-lecture-04",
@@ -1568,8 +1698,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-maladies-lecture-05",
@@ -1580,8 +1711,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-maladies-lecture-06",
@@ -1592,8 +1724,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-maladies-lecture-07",
@@ -1604,8 +1737,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 627
   },
   {
     "id": "sante-maladies-lecture-08",
@@ -1616,8 +1750,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-maladies-lecture-09",
@@ -1628,8 +1763,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-maladies-lecture-10",
@@ -1640,8 +1776,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 709
   },
   {
     "id": "sante-maladies-lecture-11",
@@ -1652,8 +1789,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-maladies-lecture-12",
@@ -1664,8 +1802,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-maladies-lecture-13",
@@ -1676,8 +1815,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-maladies-lecture-14",
@@ -1688,8 +1828,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-maladies-lecture-15",
@@ -1700,8 +1841,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-maladies-lecture-16",
@@ -1712,8 +1854,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-maladies-lecture-17",
@@ -1724,8 +1867,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-maladies-lecture-18",
@@ -1736,8 +1880,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-maladies-lecture-19",
@@ -1748,8 +1893,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-maladies-lecture-20",
@@ -1760,8 +1906,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-maladies-lecture-21",
@@ -1772,8 +1919,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-maladies-lecture-22",
@@ -1784,8 +1932,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 627
   },
   {
     "id": "sante-specialistes-lecture-02",
@@ -1796,8 +1945,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-specialistes-lecture-03",
@@ -1808,8 +1958,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-specialistes-lecture-04",
@@ -1820,8 +1971,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-specialistes-lecture-05",
@@ -1832,8 +1984,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-specialistes-lecture-06",
@@ -1844,8 +1997,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-specialistes-lecture-07",
@@ -1856,8 +2010,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-specialistes-lecture-08",
@@ -1868,8 +2023,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-specialistes-lecture-09",
@@ -1880,8 +2036,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-specialistes-lecture-10",
@@ -1892,8 +2049,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-specialistes-lecture-11",
@@ -1904,8 +2062,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-specialistes-lecture-12",
@@ -1916,8 +2075,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-specialistes-lecture-13",
@@ -1928,8 +2088,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-specialistes-lecture-14",
@@ -1940,8 +2101,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-specialistes-lecture-15",
@@ -1952,8 +2114,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-specialistes-lecture-16",
@@ -1964,8 +2127,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-specialistes-lecture-17",
@@ -1976,8 +2140,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-specialistes-lecture-18",
@@ -1988,8 +2153,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-specialistes-lecture-19",
@@ -2000,8 +2166,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-specialistes-lecture-20",
@@ -2012,8 +2179,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 720
   },
   {
     "id": "sante-specialistes-lecture-21",
@@ -2024,8 +2192,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-specialistes-lecture-22",
@@ -2036,8 +2205,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-specialistes-lecture-23",
@@ -2048,8 +2218,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-soins-lecture-02",
@@ -2060,8 +2231,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-soins-lecture-03",
@@ -2072,8 +2244,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-soins-lecture-04",
@@ -2084,8 +2257,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-soins-lecture-05",
@@ -2096,8 +2270,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-soins-lecture-06",
@@ -2108,8 +2283,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-soins-lecture-07",
@@ -2120,8 +2296,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-soins-lecture-08",
@@ -2132,8 +2309,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-soins-lecture-09",
@@ -2144,8 +2322,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-soins-lecture-10",
@@ -2156,8 +2335,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-soins-lecture-11",
@@ -2168,8 +2348,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-soins-lecture-12",
@@ -2180,8 +2361,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-soins-lecture-13",
@@ -2192,8 +2374,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-soins-lecture-14",
@@ -2204,8 +2387,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-soins-lecture-15",
@@ -2216,8 +2400,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-soins-lecture-17",
@@ -2228,8 +2413,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-soins-lecture-18",
@@ -2240,8 +2426,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-soins-lecture-19",
@@ -2252,8 +2439,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-soins-lecture-20",
@@ -2264,8 +2452,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 720
   },
   {
     "id": "sante-soins-lecture-21",
@@ -2276,8 +2465,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-soins-lecture-22",
@@ -2288,8 +2478,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-hygiene-lecture-02",
@@ -2300,8 +2491,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-hygiene-lecture-03",
@@ -2312,8 +2504,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-hygiene-lecture-04",
@@ -2324,8 +2517,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-hygiene-lecture-05",
@@ -2336,8 +2530,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-hygiene-lecture-06",
@@ -2348,8 +2543,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-hygiene-lecture-07",
@@ -2360,8 +2556,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-hygiene-lecture-08",
@@ -2372,8 +2569,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-hygiene-lecture-09",
@@ -2384,8 +2582,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-hygiene-lecture-10",
@@ -2396,8 +2595,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-hygiene-lecture-11",
@@ -2408,8 +2608,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-hygiene-lecture-12",
@@ -2420,8 +2621,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-hygiene-lecture-13",
@@ -2432,8 +2634,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-hygiene-lecture-14",
@@ -2444,8 +2647,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-hygiene-lecture-15",
@@ -2456,8 +2660,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-hygiene-lecture-16",
@@ -2468,8 +2673,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-hygiene-lecture-17",
@@ -2480,8 +2686,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-hygiene-lecture-18",
@@ -2492,8 +2699,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-hygiene-lecture-19",
@@ -2504,8 +2712,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-hygiene-lecture-20",
@@ -2516,8 +2725,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-hygiene-lecture-21",
@@ -2528,8 +2738,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-hygiene-lecture-22",
@@ -2540,8 +2751,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-hygiene-lecture-23",
@@ -2552,8 +2764,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-alimentation-lecture-02",
@@ -2564,8 +2777,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-alimentation-lecture-03",
@@ -2576,8 +2790,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-alimentation-lecture-04",
@@ -2588,8 +2803,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-alimentation-lecture-05",
@@ -2600,8 +2816,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-alimentation-lecture-06",
@@ -2612,8 +2829,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-alimentation-lecture-07",
@@ -2624,8 +2842,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-alimentation-lecture-08",
@@ -2636,8 +2855,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-alimentation-lecture-09",
@@ -2648,8 +2868,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-alimentation-lecture-10",
@@ -2660,8 +2881,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-alimentation-lecture-11",
@@ -2672,8 +2894,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-alimentation-lecture-12",
@@ -2684,8 +2907,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "tcf-a1j-s2-ce-1",
@@ -2696,8 +2920,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 973
   },
   {
     "id": "tcf-a1-s3-ce-4",
@@ -2708,8 +2933,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 973
   },
   {
     "id": "delf-a1v-ce-001",
@@ -2720,8 +2946,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 714
   },
   {
     "id": "tcf-a2p-s2-ce-1",
@@ -2732,8 +2959,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 973
   },
   {
     "id": "tcf-a2p-s2-ce-3",
@@ -2744,8 +2972,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 1111
   },
   {
     "id": "delf-a2j-ce-036",
@@ -2756,8 +2985,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 973
   },
   {
     "id": "delf-a2r-ce-042",
@@ -2768,8 +2998,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 603
   },
   {
     "id": "delf-a2r-ce-051",
@@ -2780,8 +3011,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 649
   },
   {
     "id": "tcf-abc-b1-ce-discuter-12",
@@ -2792,8 +3024,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 1065
   },
   {
     "id": "tcf-abc-b1-ce-blanc-1-texte-3",
@@ -2804,8 +3037,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 1019
   },
   {
     "id": "sante-sante-mentale-lecture-02",
@@ -2816,8 +3050,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 627
   },
   {
     "id": "sante-sante-mentale-lecture-03",
@@ -2828,8 +3063,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-sante-mentale-lecture-04",
@@ -2840,8 +3076,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-sante-mentale-lecture-05",
@@ -2852,8 +3089,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-sante-mentale-lecture-06",
@@ -2864,8 +3102,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-sante-mentale-lecture-07",
@@ -2876,8 +3115,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-sante-mentale-lecture-08",
@@ -2888,8 +3128,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-sante-mentale-lecture-09",
@@ -2900,8 +3141,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 557
   },
   {
     "id": "sante-sante-mentale-lecture-10",
@@ -2912,8 +3154,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-sante-mentale-lecture-11",
@@ -2924,8 +3167,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-sante-mentale-lecture-12",
@@ -2936,8 +3180,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-sante-mentale-lecture-13",
@@ -2948,8 +3193,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-sante-mentale-lecture-14",
@@ -2960,8 +3206,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-sante-mentale-lecture-15",
@@ -2972,8 +3219,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-sante-mentale-lecture-16",
@@ -2984,8 +3232,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-sante-mentale-lecture-17",
@@ -2996,8 +3245,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-sante-mentale-lecture-18",
@@ -3008,8 +3258,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-sante-mentale-lecture-19",
@@ -3020,8 +3271,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-sante-mentale-lecture-20",
@@ -3032,8 +3284,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-sante-mentale-lecture-21",
@@ -3044,8 +3297,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-sante-mentale-lecture-22",
@@ -3056,8 +3310,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-sante-mentale-lecture-23",
@@ -3068,8 +3323,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 720
   },
   {
     "id": "sante-bien-etre-lecture-02",
@@ -3080,8 +3336,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-bien-etre-lecture-03",
@@ -3092,8 +3349,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-bien-etre-lecture-04",
@@ -3104,8 +3362,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-bien-etre-lecture-05",
@@ -3116,8 +3375,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-bien-etre-lecture-06",
@@ -3128,8 +3388,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-bien-etre-lecture-07",
@@ -3140,8 +3401,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-bien-etre-lecture-08",
@@ -3152,8 +3414,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-bien-etre-lecture-09",
@@ -3164,8 +3427,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-bien-etre-lecture-10",
@@ -3176,8 +3440,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-bien-etre-lecture-11",
@@ -3188,8 +3453,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-bien-etre-lecture-12",
@@ -3200,8 +3466,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-bien-etre-lecture-13",
@@ -3212,8 +3479,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-bien-etre-lecture-14",
@@ -3224,8 +3492,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-bien-etre-lecture-15",
@@ -3236,8 +3505,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-bien-etre-lecture-16",
@@ -3248,8 +3518,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-bien-etre-lecture-17",
@@ -3260,8 +3531,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-bien-etre-lecture-18",
@@ -3272,8 +3544,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-bien-etre-lecture-19",
@@ -3284,8 +3557,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-bien-etre-lecture-20",
@@ -3296,8 +3570,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-bien-etre-lecture-21",
@@ -3308,8 +3583,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-bien-etre-lecture-22",
@@ -3320,8 +3596,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "delf-a2r-ce-057",
@@ -3332,8 +3609,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 1157
   },
   {
     "id": "sante-stress-lecture-02",
@@ -3344,8 +3622,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-stress-lecture-03",
@@ -3356,8 +3635,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-stress-lecture-04",
@@ -3368,8 +3648,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-stress-lecture-05",
@@ -3380,8 +3661,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-stress-lecture-06",
@@ -3392,8 +3674,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-stress-lecture-07",
@@ -3404,8 +3687,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-stress-lecture-08",
@@ -3416,8 +3700,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-stress-lecture-09",
@@ -3428,8 +3713,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-stress-lecture-10",
@@ -3440,8 +3726,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-stress-lecture-11",
@@ -3452,8 +3739,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-stress-lecture-12",
@@ -3464,8 +3752,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-stress-lecture-13",
@@ -3476,8 +3765,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 720
   },
   {
     "id": "sante-stress-lecture-14",
@@ -3488,8 +3778,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-stress-lecture-15",
@@ -3500,8 +3791,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 464
   },
   {
     "id": "sante-stress-lecture-16",
@@ -3512,8 +3804,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-stress-lecture-17",
@@ -3524,8 +3817,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 483
   },
   {
     "id": "sante-stress-lecture-18",
@@ -3536,8 +3830,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-stress-lecture-19",
@@ -3548,8 +3843,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "sante-stress-lecture-20",
@@ -3560,8 +3856,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   },
   {
     "id": "sante-stress-lecture-21",
@@ -3572,8 +3869,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 511
   },
   {
     "id": "sante-stress-lecture-22",
@@ -3584,8 +3882,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 673
   },
   {
     "id": "delf-a2r-ce-055",
@@ -3596,8 +3895,9 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 1250
   },
   {
     "id": "sante-soins-lecture-16",
@@ -3608,7 +3908,8 @@
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
     "width": 1240,
-    "height": 1754
+    "height": 529
   }
 ]
