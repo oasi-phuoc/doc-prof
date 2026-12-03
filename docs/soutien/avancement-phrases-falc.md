@@ -39,7 +39,8 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 | [r](../../src/francais/soutien/phrases/r.json) | 76 | 76 | 72 | 224 |
 | [u](../../src/francais/soutien/phrases/u.json) | 116 | 122 | 110 | 348 |
 | [x-gz](../../src/francais/soutien/phrases/x-gz.json) | 210 | 210 | 210 | 630 |
-| **Total des banques partagées** | **4 312** | **4 372** | **4 223** | **12 907** |
+| [y](../../src/francais/soutien/phrases/y.json) | 690 | 690 | 690 | 2 070 |
+| **Total des banques partagées** | **5 002** | **5 062** | **4 913** | **14 977** |
 
 Les 15 récits du thème « Les phrases » ont aussi été relus. Les 80 phrases servent à la lecture et à la remise en ordre. Les identifiants, les titres et les niveaux des récits sont conservés. [Récits d’Alphabétisation](../../src/alphabetisation/data/stories.ts)
 
@@ -50,7 +51,7 @@ Soutien français et Alphabétisation s’ouvrent sur la série de la lettre A e
 ## Vérifications
 
 ```sh
-node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu f g-g g-j gn h i ill in j l m n o oi on ou p ph r u x-gz
+node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu f g-g g-j gn h i ill in j l m n o oi on ou p ph r u x-gz y
 node --test tests/soutien/shared-words.test.mjs
 node tests/soutien/series-browser.mjs
 ```
@@ -67,16 +68,15 @@ Dans la banque OU, les entrées de « chou-fleur », « boucles d’oreilles » 
 
 Dans la banque F, « cerf-volant » et « chou-fleur » regroupent chacun 60 phrases distinctes, soit 20 phrases par niveau.
 
-Pour les leçons I et Y, les listes de mots retiennent les marques prononcées /i/. Le compteur du Soutien français compte /i/ avec les deux graphies et propose des phrases de contraste avec « noyau », « crayon », « yoga » ou « voyage ». Les réponses tiennent compte des sons entendus dans le reste de la phrase.
+Pour les leçons I et Y, les listes de mots retiennent les marques prononcées /i/. Le compteur du Soutien français compte /i/ avec les deux graphies et propose des phrases de contraste avec « noyau », « crayon », « yoga » ou « voyage ». Les réponses tiennent compte des sons entendus dans le reste de la phrase. Les 69 mots cibles de la banque Y font entendre /i/ avec la lettre Y.
 
 ## Relecture à poursuivre
 
-- [ ] **Voyelles** — `y`. 1 290 phrases relues sur 2 070. Les 23 groupes dont le mot cible ne contenait pas de Y prononcé /i/ ont été remplacés.
 - [ ] **Consonnes** — `k`, `q`, `s-s`, `s-z`, `t`, `v`, `w`, `x-ks`, `z`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **10 980 phrases dans 10 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **10 200 phrases dans 9 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
