@@ -4,7 +4,7 @@ Lire des plis, suivre les changements de face et identifier les couches qui rest
 
 **20 fiches simples et 20 avancées** · 372 demandes de génération, dont 96 avec visuel de référence.
 
-**Suivi** · 28 fiches illustrées et intégrées. 12 fiches spécifiées.
+**Suivi** · 31 fiches illustrées et intégrées. 9 fiches spécifiées.
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
@@ -460,9 +460,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Lotus à pétales relevés
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 1 carré souple
+
+[Voir la première étape](../../../public/lib/images/acm/origami-lotus-a-petales-releves/etape-01.webp).
 
 **Demandes de génération**
 
@@ -577,9 +579,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Papillon à pointe de maintien
 
-**30 min** · Fiche spécifiée
+**30 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 1 carré
+
+[Voir la première étape](../../../public/lib/images/acm/origami-papillon-a-pointe-de-maintien/etape-01.webp).
 
 **Demandes de génération**
 
@@ -634,9 +638,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Ballon de papier gonflable
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 1 carré
+
+[Voir la première étape](../../../public/lib/images/acm/origami-ballon-de-papier-gonflable/etape-01.webp).
 
 **Demandes de génération**
 

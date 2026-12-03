@@ -21,7 +21,7 @@ Le catalogue cible compte **23 thèmes avec 20 fiches simples et 20 avancées ch
 | Lot intégré · Livres d’artiste | 1 | 20 | 20 | 40 |
 | **Catalogue cible** | **23** | **460** | **460** | **920** |
 
-**668 fiches sont intégrées et illustrées**. **252 fiches restent à réaliser**, dont 20 simples et 232 avancées. Les ajouts aux thèmes de départ comprennent 10 nouvelles fiches simples en origami, 10 en collage, 10 en dessin au crayon et 20 fiches avancées par thème. Le niveau « Simple » conserve l’accès aux 210 fiches de départ. Quand une technique se prête aux deux niveaux, chaque niveau a ses propres consignes et son propre résultat attendu.
+**671 fiches sont intégrées et illustrées**. **249 fiches restent à réaliser**, dont 20 simples et 229 avancées. Les ajouts aux thèmes de départ comprennent 10 nouvelles fiches simples en origami, 10 en collage, 10 en dessin au crayon et 20 fiches avancées par thème. Le niveau « Simple » conserve l’accès aux 210 fiches de départ. Quand une technique se prête aux deux niveaux, chaque niveau a ses propres consignes et son propre résultat attendu.
 
 - [Inventaire des 210 fiches de départ](inventaire.md)
 - [20 fiches avancées par thème · Origami, Peinture, Collage et Dessin](activites-avancees-pliage-arts-graphiques.md)

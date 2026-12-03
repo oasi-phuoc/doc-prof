@@ -34233,5 +34233,270 @@
         "alt": "Étoile retournée pour contrôler la fixation."
       }
     ]
+  },
+  {
+    "id": "acm-origami-lotus-a-petales-releves",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Lotus à pétales relevés",
+    "description": "Plie trois séries de pointes vers le milieu, puis relève doucement les pétales du dessous.",
+    "minutes": 35,
+    "materials": [
+      "1 carré souple"
+    ],
+    "steps": [
+      "Pose le carré à plat. Marque deux plis qui se croisent au milieu. Rouvre la feuille.",
+      "Rabats un premier coin jusqu’au point de croisement.",
+      "Ramène le deuxième coin vers le même point.",
+      "Rabats le troisième coin au centre.",
+      "Ramène le dernier coin contre les trois autres. Tu obtiens un plus petit carré.",
+      "Replie une pointe du nouveau carré vers le centre.",
+      "Ramène la pointe suivante au même endroit.",
+      "Replie la troisième pointe sans ouvrir les premiers plis.",
+      "Ramène la quatrième pointe. Les quatre pointes se rejoignent au milieu.",
+      "Retourne la feuille doucement. Garde les plis à plat avec la main.",
+      "Ramène le premier coin du revers vers le centre.",
+      "Ramène le coin suivant vers le même point.",
+      "Rabats le troisième coin du revers.",
+      "Ramène le dernier coin. Appuie pour que les quatre rabats restent à plat.",
+      "Tiens un rabat sur le dessus. Avec l’autre main, cherche la pointe placée dessous et relève-la tout doucement.",
+      "Fais la même chose avec la pointe opposée. Soutiens le pli en la relevant.",
+      "Relève le troisième pétale en gardant la base posée sur la table.",
+      "Relève le dernier pétale. Ajuste la base pour que le lotus puisse tenir à plat.",
+      "Observe les quatre pétales ouverts. Replace délicatement un pétale qui serait trop refermé."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-01.webp",
+        "alt": "Carré souple avec centre repéré par deux axes discrets."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-02.webp",
+        "alt": "Premier angle ramené au centre."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-03.webp",
+        "alt": "Deuxième angle joint au premier."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-04.webp",
+        "alt": "Troisième angle rabattu."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-05.webp",
+        "alt": "Quatrième angle refermant la première couche."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-06.webp",
+        "alt": "Premier angle du nouveau carré ramené au centre."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-07.webp",
+        "alt": "Deuxième angle de la seconde couche rabattu."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-08.webp",
+        "alt": "Troisième angle de la seconde couche rabattu."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-09.webp",
+        "alt": "Quatrième angle de la seconde couche rabattu."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-10.webp",
+        "alt": "Modèle retourné, plis gardés à plat."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-11.webp",
+        "alt": "Premier angle du revers ramené au centre."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-12.webp",
+        "alt": "Deuxième angle du revers rabattu."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-13.webp",
+        "alt": "Troisième angle du revers rabattu."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-14.webp",
+        "alt": "Dernier angle du revers abaissé, quatre rabats bien à plat."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-15.webp",
+        "alt": "Première pointe soulevée de dessous en tenant le pli adjacent."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-16.webp",
+        "alt": "Deuxième pointe relevée en face sans déchirer le papier."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-17.webp",
+        "alt": "Troisième pétale relevé."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-18.webp",
+        "alt": "Quatrième pétale relevé et base aplatie."
+      },
+      {
+        "src": "/lib/images/acm/origami-lotus-a-petales-releves/etape-19.webp",
+        "alt": "Lotus posé de biais, les quatre pétales ouverts autour du centre."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-papillon-a-pointe-de-maintien",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Papillon à pointe de maintien",
+    "description": "Transforme une base triangulaire en ailes et bloque le milieu avec une petite pointe.",
+    "minutes": 30,
+    "materials": [
+      "1 carré"
+    ],
+    "steps": [
+      "Pose le carré devant toi. Marque la première diagonale, puis rouvre la feuille.",
+      "Marque la seconde diagonale. Rouvre et retourne la feuille.",
+      "Marque un pli horizontal au milieu, dans l’autre sens que les diagonales.",
+      "Rapproche les deux côtés vers l’intérieur. Aplatis la feuille pour obtenir un triangle à deux volets, base en bas.",
+      "Sur le premier volet, lève le coin de gauche jusqu’au sommet.",
+      "Ramène le coin droit du premier volet au même sommet.",
+      "Retourne l’ensemble comme une page. Garde la base du triangle en bas.",
+      "Tire doucement la pointe libre du revers vers le haut. Elle dépasse du bord opposé pendant que les ailes se soulèvent.",
+      "Rabats le petit bout qui dépasse autour du bord. Presse légèrement au milieu pour garder le pli.",
+      "Ouvre les deux ailes et observe le papillon de biais. Le corps reste au milieu."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-papillon-a-pointe-de-maintien/etape-01.webp",
+        "alt": "Carré fin ouvert avec première diagonale marquée."
+      },
+      {
+        "src": "/lib/images/acm/origami-papillon-a-pointe-de-maintien/etape-02.webp",
+        "alt": "Seconde diagonale marquée et feuille retournée."
+      },
+      {
+        "src": "/lib/images/acm/origami-papillon-a-pointe-de-maintien/etape-03.webp",
+        "alt": "Pli horizontal médian marqué pour fermer la base."
+      },
+      {
+        "src": "/lib/images/acm/origami-papillon-a-pointe-de-maintien/etape-04.webp",
+        "alt": "Triangle à deux volets aplati, base horizontale."
+      },
+      {
+        "src": "/lib/images/acm/origami-papillon-a-pointe-de-maintien/etape-05.webp",
+        "alt": "Coin gauche du premier volet remonté vers la pointe du haut."
+      },
+      {
+        "src": "/lib/images/acm/origami-papillon-a-pointe-de-maintien/etape-06.webp",
+        "alt": "Coin droit de ce volet remonté vers le même repère."
+      },
+      {
+        "src": "/lib/images/acm/origami-papillon-a-pointe-de-maintien/etape-07.webp",
+        "alt": "Modèle retourné en gardant la base horizontale."
+      },
+      {
+        "src": "/lib/images/acm/origami-papillon-a-pointe-de-maintien/etape-08.webp",
+        "alt": "Pointe libre du revers tirée au-dessus du bord, ailes qui prennent du volume."
+      },
+      {
+        "src": "/lib/images/acm/origami-papillon-a-pointe-de-maintien/etape-09.webp",
+        "alt": "Petit bout de la pointe replié sur le bord pour tenir le corps."
+      },
+      {
+        "src": "/lib/images/acm/origami-papillon-a-pointe-de-maintien/etape-10.webp",
+        "alt": "Papillon posé de biais, deux ailes écartées et pli central visible."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-ballon-de-papier-gonflable",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Ballon de papier gonflable",
+    "description": "Ferme quatre petites languettes avant de gonfler le ballon par l’ouverture.",
+    "minutes": 35,
+    "materials": [
+      "1 carré"
+    ],
+    "steps": [
+      "Marque la première diagonale du carré fin. Rouvre la feuille.",
+      "Marque la deuxième diagonale, rouvre et retourne la feuille.",
+      "Marque le pli horizontal du milieu. Rapproche les deux côtés vers l’intérieur.",
+      "Aplatis la base pour obtenir un triangle composé de deux volets.",
+      "Sur le volet du dessus, lève le coin de gauche vers le sommet.",
+      "Soulève le coin droit à la même hauteur.",
+      "Retourne le modèle. Sur l’autre côté, lève le premier coin vers le sommet.",
+      "Lève le deuxième coin du revers pour obtenir un losange.",
+      "Ramène les deux pointes latérales du premier côté au milieu. Laisse les ouvertures des poches libres.",
+      "Retourne le losange et replie ses deux pointes latérales de la même façon.",
+      "Penche les deux petites pointes libres vers les poches du premier côté.",
+      "Rentre le premier bout dans sa poche. Aide-toi de l’ongle pour écarter la couche du dessus.",
+      "Rentre le deuxième bout de la même façon.",
+      "Répète le geste sur l’autre face. Repère la petite ouverture sans la fermer.",
+      "Souffle doucement par la petite ouverture de ton ballon et pose-le de biais. Observe les arêtes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-ballon-de-papier-gonflable/etape-01.webp",
+        "alt": "Carré fin ouvert avec première diagonale marquée."
+      },
+      {
+        "src": "/lib/images/acm/origami-ballon-de-papier-gonflable/etape-02.webp",
+        "alt": "Deuxième diagonale marquée puis carré retourné."
+      },
+      {
+        "src": "/lib/images/acm/origami-ballon-de-papier-gonflable/etape-03.webp",
+        "alt": "Pli horizontal médian préparé et côtés ramenés vers l’intérieur."
+      },
+      {
+        "src": "/lib/images/acm/origami-ballon-de-papier-gonflable/etape-04.webp",
+        "alt": "Base bombe à eau aplatie en triangle à deux épaisseurs."
+      },
+      {
+        "src": "/lib/images/acm/origami-ballon-de-papier-gonflable/etape-05.webp",
+        "alt": "Coin gauche du premier volet levé vers la pointe du triangle."
+      },
+      {
+        "src": "/lib/images/acm/origami-ballon-de-papier-gonflable/etape-06.webp",
+        "alt": "Coin droit de ce volet levé à la même hauteur."
+      },
+      {
+        "src": "/lib/images/acm/origami-ballon-de-papier-gonflable/etape-07.webp",
+        "alt": "Modèle retourné, premier coin du revers relevé."
+      },
+      {
+        "src": "/lib/images/acm/origami-ballon-de-papier-gonflable/etape-08.webp",
+        "alt": "Second coin du revers relevé."
+      },
+      {
+        "src": "/lib/images/acm/origami-ballon-de-papier-gonflable/etape-09.webp",
+        "alt": "Pointes latérales du losange ramenées au milieu sur le premier côté."
+      },
+      {
+        "src": "/lib/images/acm/origami-ballon-de-papier-gonflable/etape-10.webp",
+        "alt": "Modèle retourné, mêmes pointes latérales rabattues au revers."
+      },
+      {
+        "src": "/lib/images/acm/origami-ballon-de-papier-gonflable/etape-11.webp",
+        "alt": "Petites pointes libres supérieures penchées vers les poches de la première face."
+      },
+      {
+        "src": "/lib/images/acm/origami-ballon-de-papier-gonflable/etape-12.webp",
+        "alt": "Première pointe rentrée dans sa poche."
+      },
+      {
+        "src": "/lib/images/acm/origami-ballon-de-papier-gonflable/etape-13.webp",
+        "alt": "Seconde pointe de la première face rentrée."
+      },
+      {
+        "src": "/lib/images/acm/origami-ballon-de-papier-gonflable/etape-14.webp",
+        "alt": "Deux petites pointes rentrées au revers, point d’ouverture dégagé."
+      },
+      {
+        "src": "/lib/images/acm/origami-ballon-de-papier-gonflable/etape-15.webp",
+        "alt": "Ballon gonflé et posé de biais avec plis d’arêtes et petite ouverture visibles."
+      }
+    ]
   }
 ]
