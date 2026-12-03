@@ -42763,5 +42763,988 @@
       }
     ],
     "drying": "Plusieurs jours à l’air, jusqu’à ce que toute la pièce soit dure et sèche."
+  },
+  {
+    "id": "acm-creations-saisonnieres-printemps-frise-bourgeon-fleur",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Printemps · Frise de bourgeon à fleur en quatre états",
+    "description": "Quatre images montrent la même plante du bourgeon à la fleur ouverte.",
+    "minutes": 40,
+    "materials": [
+      "Carton",
+      "Journal",
+      "Crayon",
+      "Colle",
+      "Règle",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Trace quatre cadres de même taille, côte à côte sur le carton.",
+      "Dessine la même tige et la même feuille dans chaque cadre. Garde leur place et leur taille.",
+      "Découpe un petit bourgeon fermé et colle-le en haut de la première tige.",
+      "Dans les deux cadres suivants, montre quelques pétales qui s’écartent de plus en plus.",
+      "Ajoute la fleur ouverte et son centre dans le dernier cadre.",
+      "Relis les quatre images de gauche à droite. Trace des flèches si elles aident à suivre l’ordre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-frise-bourgeon-fleur/etape-01.webp",
+        "alt": "Quatre cadres alignés."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-frise-bourgeon-fleur/etape-02.webp",
+        "alt": "Même tige dessinée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-frise-bourgeon-fleur/etape-03.webp",
+        "alt": "Bourgeon fermé."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-frise-bourgeon-fleur/etape-04.webp",
+        "alt": "Première ouverture."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-frise-bourgeon-fleur/etape-05.webp",
+        "alt": "Fleur épanouie."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-frise-bourgeon-fleur/etape-06.webp",
+        "alt": "Quatre cadres montrent un bourgeon qui devient une fleur. Des flèches indiquent l’ordre de lecture."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-printemps-mobile-graines",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Printemps · Mobile de graines en équilibre",
+    "description": "Trois formes de graines se balancent sur une branche suspendue.",
+    "minutes": 45,
+    "materials": [
+      "Chutes",
+      "Ficelle",
+      "Branche tombée",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Découpe trois silhouettes de graines de tailles différentes dans des chutes de papier.",
+      "Noue une ficelle autour de la branche. Laisse un long bout pour la suspendre.",
+      "Suspends deux graines avec des fils, une de chaque côté du nœud.",
+      "Soulève la branche. Fais glisser le nœud jusqu’à ce qu’elle penche moins.",
+      "Ajoute la troisième graine. Déplace-la et ajuste le nœud jusqu’à ce que la branche reste droite.",
+      "Observe le mobile de face. Resserre les nœuds quand les trois graines restent bien en place."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-mobile-graines/etape-01.webp",
+        "alt": "Silhouettes taillées."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-mobile-graines/etape-02.webp",
+        "alt": "Premier nœud posé."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-mobile-graines/etape-03.webp",
+        "alt": "Deux formes suspendues."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-mobile-graines/etape-04.webp",
+        "alt": "Point d’équilibre déplacé."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-mobile-graines/etape-05.webp",
+        "alt": "Troisième forme équilibrée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-mobile-graines/etape-06.webp",
+        "alt": "Mobile stable vu de face."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-printemps-pluie-deux-fenetres",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Printemps · Pluie derrière deux fenêtres de papier",
+    "description": "Deux vitres transparentes séparent les gouttes des nuages du fond.",
+    "minutes": 40,
+    "materials": [
+      "Carton fin et papier transparent récupéré",
+      "Colle",
+      "Crayon",
+      "Ciseaux",
+      "Feutre",
+      "Chutes de papier"
+    ],
+    "steps": [
+      "Trace deux rectangles de même taille sur un carton.",
+      "Découpe les ouvertures et garde une bande de carton au milieu.",
+      "Découpe et colle quelques nuages sur le fond bleu.",
+      "Dessine de petites gouttes avec un feutre sur une feuille transparente.",
+      "Place le transparent devant les nuages. Fixe le cadre en laissant un petit espace entre le fond et les vitres.",
+      "Tiens la fenêtre contre la lumière. Vérifie que les gouttes restent visibles devant les nuages."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-pluie-deux-fenetres/etape-01.webp",
+        "alt": "Cadre tracé."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-pluie-deux-fenetres/etape-02.webp",
+        "alt": "Fenêtres ouvertes."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-pluie-deux-fenetres/etape-03.webp",
+        "alt": "Fond nuageux."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-pluie-deux-fenetres/etape-04.webp",
+        "alt": "Gouttes dessinées sur feuille transparente."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-pluie-deux-fenetres/etape-05.webp",
+        "alt": "Plans superposés."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-pluie-deux-fenetres/etape-06.webp",
+        "alt": "Les gouttes dessinées sur le transparent se détachent devant les nuages du fond."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-printemps-germination-silhouettes",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Printemps · Panneau de germination en silhouettes",
+    "description": "Le même panneau montre une graine qui produit une racine, puis une pousse.",
+    "minutes": 40,
+    "materials": [
+      "Chutes de trois teintes",
+      "Carton",
+      "Colle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Trace une ligne pour séparer le sol et le ciel. Marque la place de quatre étapes.",
+      "Découpe une graine et colle-la sous la ligne du sol, à gauche.",
+      "Pour la deuxième étape, place une autre graine et ajoute une racine qui descend.",
+      "Pour la troisième, ajoute une tige qui sort de terre et porte une première feuille.",
+      "Complète la quatrième étape avec une tige plus haute, d’autres feuilles et des racines.",
+      "Suis les quatre étapes de gauche à droite. Vérifie que le sol reste à la même hauteur."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-germination-silhouettes/etape-01.webp",
+        "alt": "Échelle du sol."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-germination-silhouettes/etape-02.webp",
+        "alt": "Graine découpée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-germination-silhouettes/etape-03.webp",
+        "alt": "Racine fixée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-germination-silhouettes/etape-04.webp",
+        "alt": "Pousse avec première feuille."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-germination-silhouettes/etape-05.webp",
+        "alt": "Stade suivant ajouté."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-germination-silhouettes/etape-06.webp",
+        "alt": "Croissance relue de gauche à droite."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-printemps-carnet-fleurs-accordeon",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Printemps · Carnet accordéon d’observations de fleurs",
+    "description": "Ouvre un petit carnet pour comparer deux fleurs et leurs détails.",
+    "minutes": 45,
+    "materials": [
+      "Papier de brouillon",
+      "Crayon",
+      "Règle",
+      "Deux fleurs à observer"
+    ],
+    "steps": [
+      "Plie une bande de papier en accordéon pour obtenir quatre volets.",
+      "Repère les deux premiers volets avec un petit trait en haut de chacun.",
+      "Observe une fleur. Dessine son contour, sa tige et ses pétales sur le premier volet.",
+      "Agrandis un pétale sur le deuxième volet. Dessine ce que tu y vois.",
+      "Dessine une deuxième fleur sur le troisième volet. Ajoute son détail sur le dernier.",
+      "Déplie tout le carnet pour comparer les fleurs. Ajoute un repère entre chaque fleur et son détail."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-carnet-fleurs-accordeon/etape-01.webp",
+        "alt": "Bande pliée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-carnet-fleurs-accordeon/etape-02.webp",
+        "alt": "Deux volets repérés."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-carnet-fleurs-accordeon/etape-03.webp",
+        "alt": "Contour d’une fleur."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-carnet-fleurs-accordeon/etape-04.webp",
+        "alt": "Détail agrandi."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-carnet-fleurs-accordeon/etape-05.webp",
+        "alt": "Deuxième fleur comparée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-printemps-carnet-fleurs-accordeon/etape-06.webp",
+        "alt": "Carnet déplié avec repères clairs."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-ete-moulinet-vent",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Été · Moulinet de papier orienté au vent",
+    "description": "Quatre pointes de papier forment un moulinet qui peut tourner.",
+    "minutes": 40,
+    "materials": [
+      "Carré de papier",
+      "Paille en carton",
+      "Attache parisienne",
+      "Crayon",
+      "Ciseaux",
+      "Règle"
+    ],
+    "steps": [
+      "Trace les deux diagonales d’un carré de papier. Marque le milieu et garde une petite zone autour.",
+      "Découpe depuis les quatre coins le long des diagonales. Arrête chaque coupe avant la zone du milieu.",
+      "Ramène une pointe sur deux au milieu. Courbe le papier sans écraser les ailes.",
+      "Fais passer une attache parisienne dans les quatre pointes et le milieu du carré.",
+      "Fixe l’attache à la paille en carton. Laisse assez de jeu pour que le papier puisse tourner.",
+      "Tiens la paille et souffle doucement sur un côté. Desserre un peu l’attache si le moulinet coince."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-moulinet-vent/etape-01.webp",
+        "alt": "Diagonales tracées."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-moulinet-vent/etape-02.webp",
+        "alt": "Découpes préparées."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-moulinet-vent/etape-03.webp",
+        "alt": "Pointes ramenées au centre selon le prototype."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-moulinet-vent/etape-04.webp",
+        "alt": "Pointes fixées sur l’attache."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-moulinet-vent/etape-05.webp",
+        "alt": "Attache posée sur la paille."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-moulinet-vent/etape-06.webp",
+        "alt": "Rotation testée avec un souffle léger."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-ete-carte-plage-plis-alternes",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Été · Carte de plage en plis alternés",
+    "description": "La carte montre la mer d’un côté et une plage au soleil de l’autre.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Journal",
+      "Deux couleurs de papier",
+      "Colle",
+      "Ciseaux",
+      "Règle",
+      "Carton de support"
+    ],
+    "steps": [
+      "Plie une bande de carton en accordéon avec des plis réguliers.",
+      "Pose du papier bleu sur une face sur deux pour montrer la mer et les vagues.",
+      "Sur les faces restées libres, compose une plage au soleil avec des morceaux de papier jaune.",
+      "Colle les motifs jusqu’aux bords des faces. Fixe les extrémités de l’accordéon sur un support.",
+      "Regarde la carte depuis la gauche. Ajuste l’angle des plis pour que les parties bleues se lisent ensemble.",
+      "Regarde depuis la droite. Vérifie que la plage se comprend dans les faces jaunes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-carte-plage-plis-alternes/etape-01.webp",
+        "alt": "Bande côtelée préparée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-carte-plage-plis-alternes/etape-02.webp",
+        "alt": "Premier paysage sur les faces paires."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-carte-plage-plis-alternes/etape-03.webp",
+        "alt": "Autre paysage sur les faces impaires."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-carte-plage-plis-alternes/etape-04.webp",
+        "alt": "Bords fixés."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-carte-plage-plis-alternes/etape-05.webp",
+        "alt": "Presque toutes les faces visibles sont bleues. Un bateau apparaît devant les vagues."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-carte-plage-plis-alternes/etape-06.webp",
+        "alt": "Presque toutes les faces visibles sont jaunes. Un soleil apparaît au-dessus de la plage."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-ete-cadran-ombres",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Été · Cercles d’ombre d’un cadran en papier",
+    "description": "Deux traits montrent comment l’ombre change de place au fil de la journée.",
+    "minutes": 35,
+    "materials": [
+      "Carton clair",
+      "Crayon",
+      "Règle",
+      "Ciseaux",
+      "Colle",
+      "Montre ou horloge"
+    ],
+    "steps": [
+      "Trace et découpe un disque dans du carton clair.",
+      "Plie une petite languette en carton. Fixe sa base au milieu du disque pour qu’elle reste debout.",
+      "Pose le disque au soleil. Trace le premier bord de l’ombre et note l’heure près du trait.",
+      "Laisse le disque à la même place et reviens plus tard. Trace le nouveau bord de l’ombre.",
+      "Compare les deux directions. Marque un petit point au bout de chaque trait.",
+      "Ajoute les heures à côté des traits. Vérifie que tu retrouves les deux observations."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-cadran-ombres/etape-01.webp",
+        "alt": "Disque tracé."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-cadran-ombres/etape-02.webp",
+        "alt": "Languette verticale pliée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-cadran-ombres/etape-03.webp",
+        "alt": "Premier trait d’ombre reporté."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-cadran-ombres/etape-04.webp",
+        "alt": "Seconde position repérée plus tard."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-cadran-ombres/etape-05.webp",
+        "alt": "Lignes comparées."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-cadran-ombres/etape-06.webp",
+        "alt": "Deux traits d’ombre partent de la languette du cadran. Ils sont repérés à 10 h et à 14 h."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-ete-rive-parasols-gradues",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Été · Maquette de rive à parasols de tailles graduées",
+    "description": "Des parasols de tailles différentes donnent une impression de distance.",
+    "minutes": 45,
+    "materials": [
+      "Papier usagé",
+      "Carton",
+      "Colle",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Prépare un fond bleu pour l’eau. Pose un papier jaune découpé pour le bord de la plage.",
+      "Découpe le plus grand parasol et place-le près du bord avant.",
+      "Découpe deux parasols moyens. Place-les un peu plus loin sur la plage.",
+      "Ajoute les plus petits parasols près de l’eau, là où ils paraissent éloignés.",
+      "Vérifie que les mâts sont orientés dans le même sens et que les parasols se touchent peu.",
+      "Colle les pièces. Regarde depuis le bord de la plage et compare les tailles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-rive-parasols-gradues/etape-01.webp",
+        "alt": "Rive posée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-rive-parasols-gradues/etape-02.webp",
+        "alt": "Plus grand parasol découpé."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-rive-parasols-gradues/etape-03.webp",
+        "alt": "Parasols moyens."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-rive-parasols-gradues/etape-04.webp",
+        "alt": "Petits parasols au loin."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-rive-parasols-gradues/etape-05.webp",
+        "alt": "Angles contrôlés."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-rive-parasols-gradues/etape-06.webp",
+        "alt": "Maquette vue depuis la rive."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-ete-carnet-vacances-poche",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Été · Carnet de vacances à poche intérieure pliée",
+    "description": "Une poche en papier retient un petit souvenir dans le carnet.",
+    "minutes": 45,
+    "materials": [
+      "Papier usagé",
+      "Couverture de boîte",
+      "Colle",
+      "Ciseaux",
+      "Règle"
+    ],
+    "steps": [
+      "Plie la feuille du carnet en deux. Appuie sur le pli avec le doigt.",
+      "Prépare le papier de la poche. Plie trois petites languettes sur les côtés et en bas.",
+      "Colle les languettes sur une moitié du carnet en gardant le haut ouvert.",
+      "Glisse un premier feuillet dans la poche sans forcer sur les bords.",
+      "Découpe une couverture en carton un peu plus grande. Colle le carnet à l’intérieur.",
+      "Ouvre la poche et retire le feuillet. Vérifie que les trois bords restent collés."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-carnet-vacances-poche/etape-01.webp",
+        "alt": "Feuille pliée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-carnet-vacances-poche/etape-02.webp",
+        "alt": "Languettes préparées."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-carnet-vacances-poche/etape-03.webp",
+        "alt": "Poche montée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-carnet-vacances-poche/etape-04.webp",
+        "alt": "Premier feuillet inséré."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-carnet-vacances-poche/etape-05.webp",
+        "alt": "Couverture fixée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-ete-carnet-vacances-poche/etape-06.webp",
+        "alt": "Poche ouverte pour vérifier la tenue."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-automne-arbre-feuilles-fil",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Automne · Arbre dont les feuilles se déplacent sur un fil",
+    "description": "Des feuilles descendent le long d’un fil, des branches jusqu’au sol.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Feuilles tombées ou papier",
+      "Ficelle",
+      "Ruban",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Dessine un tronc et des branches sur le carton.",
+      "Fixe les deux bouts d’une ficelle près de l’arbre. Tends-la du haut vers le bas avec du ruban adhésif.",
+      "Prépare trois feuilles de papier. Fixe une petite boucle derrière chacune.",
+      "Glisse une première boucle sur le fil et monte la feuille près d’une branche.",
+      "Fais descendre la feuille jusqu’en bas. Vérifie que sa boucle glisse facilement.",
+      "Place trois feuilles en haut, au milieu et en bas du fil. Vérifie que les attaches tiennent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-arbre-feuilles-fil/etape-01.webp",
+        "alt": "Arbre tracé."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-arbre-feuilles-fil/etape-02.webp",
+        "alt": "Rail de fil fixé."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-arbre-feuilles-fil/etape-03.webp",
+        "alt": "Feuilles munies d’une boucle."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-arbre-feuilles-fil/etape-04.webp",
+        "alt": "Feuille en haut."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-arbre-feuilles-fil/etape-05.webp",
+        "alt": "Feuille près du sol."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-arbre-feuilles-fil/etape-06.webp",
+        "alt": "Trois positions visibles et pièces stables."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-automne-triptyque-frottage",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Automne · Triptyque de feuilles en frottage gradué",
+    "description": "Trois frottages de feuilles passent du gris clair au gris foncé.",
+    "minutes": 40,
+    "materials": [
+      "Journal vierge au verso",
+      "Crayon",
+      "Trois feuilles tombées",
+      "Règle"
+    ],
+    "steps": [
+      "Choisis trois feuilles tombées de tailles différentes et range-les de la plus petite à la plus grande.",
+      "Glisse la première sous le papier. Frotte doucement avec le côté de la mine du crayon.",
+      "Recommence avec la deuxième feuille en appuyant un peu plus.",
+      "Fais un troisième frottage plus foncé. Garde les nervures lisibles.",
+      "Trace un cadre autour de chaque empreinte. Range les trois cadres côte à côte.",
+      "Compare le gris et les nervures des trois feuilles. Rapproche les cadres pour mieux voir les détails."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-triptyque-frottage/etape-01.webp",
+        "alt": "Feuilles rangées par taille."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-triptyque-frottage/etape-02.webp",
+        "alt": "Premier frottage clair."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-triptyque-frottage/etape-03.webp",
+        "alt": "Second plus dense."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-triptyque-frottage/etape-04.webp",
+        "alt": "Troisième contrasté."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-triptyque-frottage/etape-05.webp",
+        "alt": "Panneaux cadrés."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-triptyque-frottage/etape-06.webp",
+        "alt": "Nervures rapprochées pour comparer."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-automne-foret-ombres-allongent",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Automne · Forêt dont les ombres s’allongent",
+    "description": "La même forêt donne des ombres courtes ou longues selon la direction de la lumière.",
+    "minutes": 45,
+    "materials": [
+      "Carton",
+      "Papier brun",
+      "Crayon",
+      "Lumière de fenêtre",
+      "Ciseaux",
+      "Deux crayons"
+    ],
+    "steps": [
+      "Découpe trois petits arbres. Plie une languette au pied de chaque arbre pour le faire tenir debout.",
+      "Place les trois arbres sur le carton. Trace un petit repère au pied de chacun.",
+      "Quand la lumière arrive d’en haut, trace le bout de chaque ombre.",
+      "Observe la même forêt quand la lumière arrive plus de côté. Garde les arbres au même endroit.",
+      "Trace le bout des ombres plus longues au crayon d’une autre couleur.",
+      "Compare les deux tracés. Vérifie que les ombres courtes et longues partent du même pied d’arbre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-foret-ombres-allongent/etape-01.webp",
+        "alt": "Arbres pliés sur bases."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-foret-ombres-allongent/etape-02.webp",
+        "alt": "Arbres disposés."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-foret-ombres-allongent/etape-03.webp",
+        "alt": "Ombre courte relevée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-foret-ombres-allongent/etape-04.webp",
+        "alt": "Source plus latérale."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-foret-ombres-allongent/etape-05.webp",
+        "alt": "Ombre plus longue relevée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-foret-ombres-allongent/etape-06.webp",
+        "alt": "Les tracés courts et longs restent visibles à partir du même pied de chaque arbre."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-automne-nervure-cousue-papier",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Automne · Feuille en relief à nervure cousue de papier",
+    "description": "Des bandes de papier passent dessus et dessous pour former les nervures.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Chutes de papier",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine puis découpe une grande feuille dans du carton fin.",
+      "Plie légèrement le carton pour ouvrir de petites fentes le long du milieu. Déplie la feuille.",
+      "Glisse une bande claire dans les fentes en passant une fois dessus, une fois dessous.",
+      "Ajoute de petites bandes de chaque côté de la nervure du milieu. Fais passer un bout sous la bande centrale.",
+      "Colle les bouts au dos ou près du bord pour que les bandes restent en place.",
+      "Observe la feuille de biais. Vérifie que les parties tissées ressortent au-dessus du carton."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-nervure-cousue-papier/etape-01.webp",
+        "alt": "Contour tracé."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-nervure-cousue-papier/etape-02.webp",
+        "alt": "Petites fentes ouvertes à partir du pli."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-nervure-cousue-papier/etape-03.webp",
+        "alt": "Bande centrale passée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-nervure-cousue-papier/etape-04.webp",
+        "alt": "Bandes secondaires glissées."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-nervure-cousue-papier/etape-05.webp",
+        "alt": "Pointes fixées."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-nervure-cousue-papier/etape-06.webp",
+        "alt": "Nervures tissées visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-automne-lanterne-deux-ecrans-led",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Automne · Lanterne de papier à deux écrans pour LED",
+    "description": "Deux panneaux ajourés dévoilent des motifs avec une petite lampe LED.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Papier fin",
+      "Colle",
+      "Crayon",
+      "Ciseaux",
+      "Lampe LED à pile"
+    ],
+    "steps": [
+      "Découpe deux panneaux de carton et choisis un motif simple pour chacun.",
+      "Découpe les motifs en les espaçant pour que le carton reste solide.",
+      "Plie de petites languettes sur les côtés des panneaux. Colle du papier fin derrière les ouvertures.",
+      "Colle les languettes pour former deux côtés de la lanterne. Ajoute un fond pour la stabiliser.",
+      "Pose la lanterne à plat et vérifie qu’elle tient avant d’allumer la lampe.",
+      "Place une petite lampe LED à pile à l’intérieur. Regarde les deux motifs éclairés de biais."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-lanterne-deux-ecrans-led/etape-01.webp",
+        "alt": "Deux écrans découpés."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-lanterne-deux-ecrans-led/etape-02.webp",
+        "alt": "Motifs éloignés l’un de l’autre."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-lanterne-deux-ecrans-led/etape-03.webp",
+        "alt": "Premiers plis."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-lanterne-deux-ecrans-led/etape-04.webp",
+        "alt": "Écrans montés."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-lanterne-deux-ecrans-led/etape-05.webp",
+        "alt": "Forme testée sans éclairage."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-automne-lanterne-deux-ecrans-led/etape-06.webp",
+        "alt": "Une lumière douce éclaire les feuilles du premier côté et les motifs du côté voisin."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-hiver-cristal-six-branches",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Hiver · Cristal de papier à six branches",
+    "description": "Le même motif de découpe se répète sur les six branches du cristal.",
+    "minutes": 40,
+    "materials": [
+      "Papier de récupération",
+      "Ciseaux",
+      "Crayon",
+      "Règle",
+      "Gabarit rond"
+    ],
+    "steps": [
+      "Trace un cercle et marque six parts de même taille. Découpe le disque.",
+      "Plie le disque en deux. Replie le demi-disque en trois parts pour obtenir un secteur.",
+      "Fais une petite découpe près d’un bord. Garde la pointe du secteur entière.",
+      "Ajoute des découpes sur l’autre bord. Laisse de la place entre les découpes pour garder le papier attaché.",
+      "Déplie le papier lentement en tenant le centre.",
+      "Compte les six branches. Vérifie que les découpes se répètent autour du centre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-cristal-six-branches/etape-01.webp",
+        "alt": "Cercle repéré par six axes."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-cristal-six-branches/etape-02.webp",
+        "alt": "Secteur replié."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-cristal-six-branches/etape-03.webp",
+        "alt": "Découpe pilote."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-cristal-six-branches/etape-04.webp",
+        "alt": "Motif répété par le pliage."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-cristal-six-branches/etape-05.webp",
+        "alt": "Cristal déployé."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-cristal-six-branches/etape-06.webp",
+        "alt": "Six points autour du cristal servent à compter ses six branches."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-hiver-village-enneige-profondeur",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Hiver · Village enneigé à travers un cadre en profondeur",
+    "description": "Un cadre laisse voir deux rangées de maisons sous la neige.",
+    "minutes": 50,
+    "materials": [
+      "Carton",
+      "Papier blanc usagé",
+      "Ciseaux",
+      "Colle",
+      "Chutes de papier de couleur"
+    ],
+    "steps": [
+      "Découpe une fenêtre dans un carton pour faire le cadre.",
+      "Choisis un papier pour le ciel et fixe-le au fond.",
+      "Découpe une rangée de petites maisons et colle-les près du fond.",
+      "Fais une rangée de maisons plus grandes. Fixe-la sur des cales, devant la première.",
+      "Ajoute du papier blanc sur les toits et au sol pour la neige. Garde la rangée du fond visible.",
+      "Pose le cadre sur des cales. Regarde de biais pour distinguer les deux rangées."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-village-enneige-profondeur/etape-01.webp",
+        "alt": "Bord d’une fenêtre découpé."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-village-enneige-profondeur/etape-02.webp",
+        "alt": "Ciel de fond."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-village-enneige-profondeur/etape-03.webp",
+        "alt": "Rang de maisons éloignées."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-village-enneige-profondeur/etape-04.webp",
+        "alt": "Rang proche rehaussé."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-village-enneige-profondeur/etape-05.webp",
+        "alt": "Neige posée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-village-enneige-profondeur/etape-06.webp",
+        "alt": "Profondeur vue de biais."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-hiver-mobile-flocons-hauteurs",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Hiver · Mobile de flocons suspendus à deux hauteurs",
+    "description": "Des flocons suspendus à deux hauteurs bougent sans se toucher.",
+    "minutes": 45,
+    "materials": [
+      "Papier usagé",
+      "Ficelle",
+      "Deux baguettes de carton",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Découpe des flocons de deux tailles ou de deux couleurs.",
+      "Croise les deux baguettes de carton et noue-les au milieu.",
+      "Noue deux premiers fils courts aux baguettes et accroche deux flocons.",
+      "Ajoute deux fils plus longs pour suspendre les autres flocons plus bas.",
+      "Soulève le mobile par le milieu. Déplace un nœud si une baguette penche trop.",
+      "Suspends le mobile et regarde les flocons bouger. Vérifie qu’ils ne se touchent pas."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-mobile-flocons-hauteurs/etape-01.webp",
+        "alt": "Deux familles de motifs découpées."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-mobile-flocons-hauteurs/etape-02.webp",
+        "alt": "Baguettes croisées."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-mobile-flocons-hauteurs/etape-03.webp",
+        "alt": "Premiers fils noués."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-mobile-flocons-hauteurs/etape-04.webp",
+        "alt": "Hauteurs ajustées."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-mobile-flocons-hauteurs/etape-05.webp",
+        "alt": "Équilibre vérifié."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-mobile-flocons-hauteurs/etape-06.webp",
+        "alt": "Mobile suspendu stable."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-hiver-moufles-motifs-paire",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Hiver · Mains gantées en carton à motifs qui se répondent",
+    "description": "Deux moufles retournées forment une paire avec des motifs placés à la même hauteur.",
+    "minutes": 40,
+    "materials": [
+      "Carton de boîte",
+      "Papier coloré",
+      "Crayon",
+      "Colle",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Trace une moufle sur le carton. Retourne le modèle pour tracer l’autre moufle.",
+      "Marque le milieu de chaque moufle avec un trait léger.",
+      "Découpe deux motifs du même type et pose-les à la même hauteur sur les moufles.",
+      "Ajoute des petits motifs différents de chaque côté. Garde la même distance du bord.",
+      "Répartis les couleurs et colle les motifs des deux moufles.",
+      "Pose les moufles côte à côte. Vérifie que les pouces sont tournés l’un vers l’autre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-moufles-motifs-paire/etape-01.webp",
+        "alt": "Deux silhouettes inversées."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-moufles-motifs-paire/etape-02.webp",
+        "alt": "Axe de chaque moufle."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-moufles-motifs-paire/etape-03.webp",
+        "alt": "Motif de base répété."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-moufles-motifs-paire/etape-04.webp",
+        "alt": "Motifs complémentaires réglés."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-moufles-motifs-paire/etape-05.webp",
+        "alt": "Couleurs réparties."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-moufles-motifs-paire/etape-06.webp",
+        "alt": "Paire comparée côte à côte."
+      }
+    ]
+  },
+  {
+    "id": "acm-creations-saisonnieres-hiver-sapin-couches-emboitees",
+    "theme": "creations-saisonnieres",
+    "level": "avance",
+    "title": "Hiver · Sapin à couches emboîtées sur un tronc",
+    "description": "Trois triangles de tailles différentes s’emboîtent sur un tronc en carton.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin de récup",
+      "Règle",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace et découpe trois triangles de tailles différentes. Prépare une bande de carton pour le tronc.",
+      "Découpe une fente depuis le bord inférieur de chaque triangle. Prépare des fentes correspondantes sur le tronc.",
+      "Glisse le plus grand triangle dans la fente du bas du tronc.",
+      "Place les deux autres triangles au-dessus, du plus grand au plus petit.",
+      "Fixe le tronc dans un socle en carton. Mets le socle bien à plat.",
+      "Pose le sapin debout et vérifie qu’il reste droit avec ses trois étages."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-sapin-couches-emboitees/etape-01.webp",
+        "alt": "Trois triangles gradués."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-sapin-couches-emboitees/etape-02.webp",
+        "alt": "Encoches découpées depuis le bord."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-sapin-couches-emboitees/etape-03.webp",
+        "alt": "Première couche engagée."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-sapin-couches-emboitees/etape-04.webp",
+        "alt": "Autres couches emboîtées."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-sapin-couches-emboitees/etape-05.webp",
+        "alt": "Base mise à plat."
+      },
+      {
+        "src": "/lib/images/acm/creations-saisonnieres-hiver-sapin-couches-emboitees/etape-06.webp",
+        "alt": "Sapin debout à trois étages."
+      }
+    ]
   }
 ]
