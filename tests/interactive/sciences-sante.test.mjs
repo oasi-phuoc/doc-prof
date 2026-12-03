@@ -247,6 +247,8 @@ test('Blessures et douleurs conserve les mêmes questions en texte et en QCM', (
   }
   const selected = SANTE_EXERCISE_TYPES.filter(({ id }) => id.includes('douleurs-mal-preposition'))
   assert.deepEqual(selected.map(({ id }) => id), [SANTE_PAIN_FORM_TYPE])
+  assert.deepEqual([...buildPage(config, 42).instruction.matchAll(/\[\[em\]\](.*?)\[\[\/em\]\]/g)].map(match => match[1]),
+    ['à la', 'au', 'à l’', 'aux'])
   const text = buildPage(config, 42).items
   const qcm = buildWorksheets([{ ...config, santePainFormat: 'qcm', libreItems: text }], 42)
     .flatMap(({ items }) => items)
@@ -259,6 +261,8 @@ test('Blessures et douleurs conserve les mêmes questions en texte et en QCM', (
   const legacy = normalizeLegacySanteBlock({ ...config, exerciseType: 'sante-douleurs-mal-preposition-qcm-a2' })
   assert.equal(legacy.exerciseType, SANTE_PAIN_FORM_TYPE)
   assert.equal(legacy.santePainFormat, 'qcm')
+  const oldInstruction = 'Complétez les phrases avec « à la », « au », « à l’ » ou « aux ».'
+  assert.equal(normalizeLegacySanteBlock({ ...config, libreInstruction: oldInstruction }).libreInstruction, undefined)
   for (const columns of [1, 2]) {
     const [sheet] = buildWorksheets([{ ...config, columns }], 42)
     assert.equal(sheet.blocks[0].columns, columns)

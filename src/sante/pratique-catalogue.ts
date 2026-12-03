@@ -12,7 +12,7 @@ export const santeDefinitionInstructions: Record<SanteDefinitionFormat, string> 
 }
 
 const anatomyActivities: readonly Entry[] = [
-  ['vocabulaire', 'Vocabulaire illustré', 'Lisez le mot avec son article. Écoutez l’enregistrement lorsqu’il est proposé.', 1],
+  ['vocabulaire', 'Vocabulaire illustré', 'Lisez le mot avec son article.', 1],
   ['relier', 'Relier les images aux mots', 'Reliez avec la règle chaque image au bon mot.', 6],
   ['genre', 'Classer selon le genre', 'Placez les mots dans la colonne Masculin ou Féminin.', 10],
   ['reperes', 'Nommer les parties numérotées', 'Regardez l’image. Écrivez un mot pour chaque numéro.', 6],
@@ -32,7 +32,7 @@ export const SANTE_PAIN_ARTICLES = ['à la', 'au', 'à l’', 'aux'] as const
 
 const painActivities: readonly Entry[] = [
   ['vocabulaire', 'Vocabulaire illustré', 'Regardez les images. Lisez chaque mot avec son article.', 1],
-  ['mal-preposition', 'Compléter « avoir mal à »', 'Complétez les phrases avec « à la », « au », « à l’ » ou « aux ».', 10],
+  ['mal-preposition', 'Compléter « avoir mal à »', 'Complétez les phrases avec « [[em]]à la[[/em]] », « [[em]]au[[/em]] », « [[em]]à l’[[/em]] » ou « [[em]]aux[[/em]] ».', 10],
   ['mal-personne', 'Conjuguer « avoir mal à »', 'Écrivez une phrase avec le pronom et le nom donnés.\n[[em]]Exemple :[[/em]] « Je / tête » → « J’ai mal à la tête. »', 6],
   ['mal-nombre', 'Changer le pluriel et le singulier', 'Changez le pronom et le nombre du nom.\n[[em]]Exemple :[[/em]] « Il a mal au bras. » → « Ils ont mal aux bras. »', 4],
   ['mal-image', 'Écrire des phrases avec des images', 'Regardez chaque image et écrivez une phrase avec « avoir mal à ».', 6],
@@ -61,7 +61,7 @@ const dentistActivities: readonly Entry[] = [
 ]
 
 const movementActivities: readonly Entry[] = [
-  ['texte', 'Compléter avec le verbe aller', 'Complétez avec le verbe « aller ». Ajoutez « à la », « au », « à l’ », « aux » ou « chez » quand un lieu ou une personne suit le verbe.', 8],
+  ['texte', 'Compléter avec le verbe aller', 'Complétez avec le verbe « aller ». Ajoutez « [[em]]à la[[/em]] », « [[em]]au[[/em]] », « [[em]]à l’[[/em]] », « [[em]]aux[[/em]] » ou « chez » quand un lieu ou une personne suit le verbe.', 8],
   ['repondre', 'Remplacer le lieu par un professionnel', 'Remplacez le lieu en gras par un professionnel. Utilisez « chez ».', 3],
 ]
 

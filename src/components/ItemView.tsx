@@ -109,6 +109,7 @@ export function ItemView({
   hideNumber: hideNumberOverride = false,
   grammarTheory = false,
   letterOrder = false,
+  hideVocabAudioQr = false,
   algebraPadLeft = 0,
   draftGrid = true,
   problemHelp = false,
@@ -147,6 +148,7 @@ export function ItemView({
   hideNumber?: boolean
   grammarTheory?: boolean
   letterOrder?: boolean
+  hideVocabAudioQr?: boolean
   /** Cases vides à gauche pour aligner verticalement les atomes entre questions. */
   algebraPadLeft?: number
   /** Zone de brouillon avec grille 4×4 mm (problèmes). */
@@ -438,7 +440,7 @@ export function ItemView({
         {item.layout === 'phrase-write' && <PhraseWriteBlock item={item} mode={mode} />}
         {item.layout === 'phrase-images' && <PhraseImagesBlock item={item} mode={mode} />}
         {item.layout === 'gattegno-chart' && <GattegnoChart mode={item.chartMode} cells={item.chartCells} />}
-        {item.layout === 'vocab-table' && <VocabTable item={item} />}
+        {item.layout === 'vocab-table' && <VocabTable item={item} hideAudioQr={hideVocabAudioQr} />}
         {item.santePractice && <SantePracticeView task={item.santePractice} mode={mode} number={itemLabel ?? index + 1} />}
         {item.layout === 'vocab-match' && <VocabMatch item={item} mode={mode} />}
         {item.layout === 'vocab-write' && <VocabWrite item={item} mode={mode} />}

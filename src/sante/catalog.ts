@@ -214,11 +214,14 @@ export function normalizeLegacySanteBlock<T extends ExerciseBlock>(block: T): T 
   }
   const painForm = /^sante-douleurs-mal-preposition-(qcm-)?a[12]$/.exec(block.exerciseType)
   if (painForm) {
+    const oldInstructions = [
+      'Cochez « à la », « au », « à l’ » ou « aux » dans la phrase.',
+      'Complétez les phrases avec « à la », « au », « à l’ » ou « aux ».',
+    ]
     return {
       ...block, exerciseType: SANTE_PAIN_FORM_TYPE, columns: block.columns === 2 ? 2 : 1,
       santePainFormat: block.santePainFormat ?? (painForm[1] ? 'qcm' : undefined),
-      libreInstruction: block.libreInstruction === 'Cochez « à la », « au », « à l’ » ou « aux » dans la phrase.'
-        ? undefined : block.libreInstruction,
+      libreInstruction: oldInstructions.includes(block.libreInstruction ?? '') ? undefined : block.libreInstruction,
     }
   }
   if (/^sante-douleurs-(mal-.+|vocabulaire)-a2$/.test(block.exerciseType) && santeActivityByType.get(block.exerciseType)?.practice) {

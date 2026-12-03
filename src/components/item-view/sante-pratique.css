@@ -1,3 +1,15 @@
+[data-worksheet-domain="santé"] .vocab-card { padding: 1mm; }
+[data-worksheet-domain="santé"] .vocab-card-image { padding: .5mm; }
+[data-worksheet-domain="santé"] .vocab-card-word {
+  font-family: inherit;
+  font-size: calc(16px * var(--sheet-font-scale, 1));
+  font-weight: 700;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  overflow: visible;
+  line-height: 1.12;
+}
 .layout-sante-practice .item-content { min-width: 0; width: 100%; }
 .layout-sante-practice p { margin: 0 0 4px; }
 .sante-match { display: grid; row-gap: var(--question-gap, 0px); }

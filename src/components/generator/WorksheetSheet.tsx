@@ -648,6 +648,7 @@ export function WorksheetSheet({
                     <ItemView
                       grammarTheory={item.layout === 'theory' && isGrammaireTheoryType(block.exerciseType)}
                       letterOrder={block.exerciseType === 'alpha-alphabet-alphabet-ordre'}
+                      hideVocabAudioQr={page.domain === 'santé'}
                       key={`${block.exerciseType}-${block.exerciseIndex}-${index}-${item.answer}-${tcfFormMode ?? ''}`}
                       item={printableItem}
                       assessmentPoints={isLogistiqueDomain(page.domain) && evalMode && !isTheoryBlock && !subquestionRange?.start && !subquestionRange?.hideSupport && !item.noPoints && perQ > 0

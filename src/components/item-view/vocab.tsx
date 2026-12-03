@@ -7,7 +7,7 @@ import { syllableMatchOrder } from '@/francais/soutien/syllable-match'
 import { highlightReadingSyllable, highlightThemeLetters, highlightThemeParts } from './highlights'
 import { LogistiqueIllustratedPrompt } from './problems'
 
-export function VocabTable({ item }: { item: MathItem }) {
+export function VocabTable({ item, hideAudioQr = false }: { item: MathItem; hideAudioQr?: boolean }) {
   const rows = Math.max(1, item.vocabRows ?? 4)
   const cols = Math.max(1, item.vocabCols ?? 4)
   const entries = item.vocabEntries ?? []
@@ -17,17 +17,17 @@ export function VocabTable({ item }: { item: MathItem }) {
 
   return (
     <div
-      className={`vocab-table${highlight ? ' vocab-table--theme-letters' : ''} vocab-table--qr`}
+      className={`vocab-table${highlight ? ' vocab-table--theme-letters' : ''}${hideAudioQr ? '' : ' vocab-table--qr'}`}
       style={{ '--vocab-cols': cols, '--vocab-rows': rows } as CSSProperties}
       aria-label="Mots à apprendre"
     >
       {cells.map((entry, index) => (
         <div className="vocab-card" key={`card-${index}`}>
-          <div className="vocab-card-top">
+          {!hideAudioQr && <div className="vocab-card-top">
             <div className="vocab-card-qr">
               <AudioQr src={entry?.audioSrc} label={`Audio ${entry?.label ?? index + 1}`} placeholder="vocab-card-qr-ph" />
             </div>
-          </div>
+          </div>}
           <div className="vocab-card-image">
             {entry?.imageSrc ? (
               <WorksheetImage src={entry.imageSrc} alt="" />
