@@ -2865,6 +2865,19 @@ test('le lot v121 note les 145 questions ouvertes d’Approvisionnement', () => 
   assert.match(examples.get(620).unit.assessment.criteria, /baisse du stock disponible[\s\S]*hausse équivalente du stock réservé/)
 })
 
+test('le lot v122 note les 99 questions ouvertes de Stockage et manutention', () => {
+  const examples = validateHistoricalOpenRubrics('v121', 'v122', {
+    401: 12, 402: 20, 403: 18, 404: 11, 405: 15, 406: 6, 407: 6, 408: 3, 409: 4, 410: 4,
+  })
+  assert.equal(examples.get(485).unit.assessment.bloom, 'evaluer')
+  assert.match(examples.get(485).unit.assessment.criteria, /−15 °C est plus chaude que le maximum de −18 °C/)
+  assert.match(examples.get(525).unit.assessment.criteria, /montants[\s\S]*lisses[\s\S]*diagonales/)
+  assert.match(examples.get(530).unit.assessment.criteria, /butée[\s\S]*dispositif antichute adapté/)
+  assert.match(examples.get(569).unit.assessment.criteria, /consignation[\s\S]*redémarrage inopiné/)
+  assert.match(examples.get(577).unit.assessment.criteria, /rayonnage dynamique[\s\S]*drive-through[\s\S]*accès individuel/)
+  assert.equal(examples.get(313).unit.assessment.points, 2)
+})
+
 test('les variantes Libre de chaque trame conservent les modules, les notes et les données partagées', () => {
   const { logistiqueStoryTemplates, logistiqueStoryQuestions, logistiqueStoryQuestionChoices,
     originalLogistiqueStoryQuestion } = load(root + '/src/logistique/evaluation.ts')
