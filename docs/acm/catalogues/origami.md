@@ -4,7 +4,7 @@ Lire des plis, suivre les changements de face et identifier les couches qui rest
 
 **20 fiches simples et 20 avancées** · 372 demandes de génération, dont 96 avec visuel de référence.
 
-**Suivi** · 37 fiches illustrées et intégrées. 3 fiches spécifiées.
+**Suivi** · Les 40 fiches sont illustrées et intégrées. Les 30 nouvelles fiches ont 276 visuels d’étape issus de maquettes numériques.
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
@@ -414,9 +414,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Grue traditionnelle à plis inversés
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 1 carré
+
+[Voir la première étape](../../../public/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-01.webp).
 
 **Demandes de génération**
 
@@ -710,9 +712,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Renard debout à museau inversé
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 1 carré
+
+[Voir la première étape](../../../public/lib/images/acm/origami-renard-debout-a-museau-inverse/etape-01.webp).
 
 **Demandes de génération**
 
@@ -746,9 +750,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Éléphant à trompe relevée
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 1 carré fin
+
+[Voir la première étape](../../../public/lib/images/acm/origami-elephant-a-trompe-relevee/etape-01.webp).
 
 **Demandes de génération**
 

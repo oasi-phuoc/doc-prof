@@ -34830,5 +34830,265 @@
         "alt": "Poisson vu de profil."
       }
     ]
+  },
+  {
+    "id": "acm-origami-renard-debout-a-museau-inverse",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Renard debout à museau inversé",
+    "description": "Forme quatre appuis et inverse la petite pointe du museau entre deux couches.",
+    "minutes": 40,
+    "materials": [
+      "1 carré"
+    ],
+    "steps": [
+      "Marque les deux axes du carré placé comme un losange.",
+      "Plie le modèle en deux pour former la base du corps.",
+      "Rabats les premières pattes vers le bas. Garde la même hauteur aux deux extrémités.",
+      "Ouvre les pattes de l’autre face pour donner quatre appuis.",
+      "Bascule la pointe de la tête vers l’avant sans fermer les oreilles.",
+      "Ouvre un peu les deux couches du museau. Rentre la pointe vers le bas et referme.",
+      "Ajuste la queue de l’autre côté du corps. Le renard doit rester sur ses pattes.",
+      "Pose le renard et regarde-le de biais. Rectifie un pli si une patte ne touche pas la table."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-renard-debout-a-museau-inverse/etape-01.webp",
+        "alt": "Base marquée."
+      },
+      {
+        "src": "/lib/images/acm/origami-renard-debout-a-museau-inverse/etape-02.webp",
+        "alt": "Corps refermé."
+      },
+      {
+        "src": "/lib/images/acm/origami-renard-debout-a-museau-inverse/etape-03.webp",
+        "alt": "Premières pattes posées."
+      },
+      {
+        "src": "/lib/images/acm/origami-renard-debout-a-museau-inverse/etape-04.webp",
+        "alt": "Pattes opposées ouvertes."
+      },
+      {
+        "src": "/lib/images/acm/origami-renard-debout-a-museau-inverse/etape-05.webp",
+        "alt": "Tête basculée."
+      },
+      {
+        "src": "/lib/images/acm/origami-renard-debout-a-museau-inverse/etape-06.webp",
+        "alt": "Museau en pli intérieur."
+      },
+      {
+        "src": "/lib/images/acm/origami-renard-debout-a-museau-inverse/etape-07.webp",
+        "alt": "Queue équilibrée."
+      },
+      {
+        "src": "/lib/images/acm/origami-renard-debout-a-museau-inverse/etape-08.webp",
+        "alt": "Renard stable de biais."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-elephant-a-trompe-relevee",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Éléphant à trompe relevée",
+    "description": "Ouvre les deux oreilles et plie la trompe deux fois entre les épaisseurs.",
+    "minutes": 45,
+    "materials": [
+      "1 carré fin"
+    ],
+    "steps": [
+      "Marque les deux plis du losange. Garde les repères pour le dos et le corps.",
+      "Referme la silhouette le long du pli du corps. Rabats le petit bout qui dépasse.",
+      "Prépare la tête à l’avant. Garde la longue pointe libre pour la trompe.",
+      "Ouvre la première oreille sans tirer sur la trompe.",
+      "Déplie la seconde oreille et ajuste sa largeur.",
+      "Écarte les deux couches de la trompe. Rentre le premier pli vers le bas.",
+      "Inverse un deuxième petit pli au bout pour relever la pointe de la trompe.",
+      "Pose l’éléphant debout. Vérifie la hauteur des oreilles et les quatre appuis."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-elephant-a-trompe-relevee/etape-01.webp",
+        "alt": "Repères du corps."
+      },
+      {
+        "src": "/lib/images/acm/origami-elephant-a-trompe-relevee/etape-02.webp",
+        "alt": "Silhouette de base."
+      },
+      {
+        "src": "/lib/images/acm/origami-elephant-a-trompe-relevee/etape-03.webp",
+        "alt": "Tête préparée."
+      },
+      {
+        "src": "/lib/images/acm/origami-elephant-a-trompe-relevee/etape-04.webp",
+        "alt": "Première oreille ouverte."
+      },
+      {
+        "src": "/lib/images/acm/origami-elephant-a-trompe-relevee/etape-05.webp",
+        "alt": "Seconde oreille ouverte."
+      },
+      {
+        "src": "/lib/images/acm/origami-elephant-a-trompe-relevee/etape-06.webp",
+        "alt": "Premier pli inversé de trompe."
+      },
+      {
+        "src": "/lib/images/acm/origami-elephant-a-trompe-relevee/etape-07.webp",
+        "alt": "Second pli qui relève le bout."
+      },
+      {
+        "src": "/lib/images/acm/origami-elephant-a-trompe-relevee/etape-08.webp",
+        "alt": "Éléphant debout."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-grue-traditionnelle-a-plis-inverses",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Grue traditionnelle à plis inversés",
+    "description": "Transforme une base carrée en base oiseau avant de relever le cou et la queue.",
+    "minutes": 45,
+    "materials": [
+      "1 carré"
+    ],
+    "steps": [
+      "Marque la première diagonale du carré fin. Rouvre la feuille.",
+      "Marque la seconde diagonale et retourne la feuille.",
+      "Marque un pli du milieu en ramenant un bord sur le bord opposé. Rouvre.",
+      "Marque l’autre pli du milieu. Rapproche les côtés vers l’intérieur.",
+      "Aplatis la base carrée. Place les pointes libres en bas et la pointe fermée en haut.",
+      "Ramène le bord inférieur gauche de la couche du dessus vers le milieu.",
+      "Ramène le bord inférieur droit vers le même axe.",
+      "Rabats la petite pointe du haut un instant pour marquer sa ligne, puis rouvre-la.",
+      "Ouvre les bords que tu viens de plier. Soulève la pointe du dessus depuis le bas.",
+      "Fais rentrer les deux côtés sur les plis préparés. Aplatis la couche en losange fin.",
+      "Retourne le modèle. Sur cette face, soulève la pointe de la même manière pour former un second pli pétale.",
+      "Aplatis la base. Repère les deux pointes séparées en bas et les deux volets entiers en haut.",
+      "Resserre les deux pointes du bas en ramenant leurs bords vers le milieu.",
+      "Ouvre les couches de la première pointe. Relève-la entre elles pour former le cou, puis referme.",
+      "Inverse la seconde pointe de la même façon, dans l’autre sens, pour former la queue.",
+      "Rentre le petit bout du cou vers le bas entre les deux couches pour former le bec.",
+      "Déplie les deux ailes à la même hauteur. Observe la grue de biais pour vérifier le bec et la queue."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-01.webp",
+        "alt": "Carré fin rouvert avec première diagonale marquée."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-02.webp",
+        "alt": "Seconde diagonale marquée, puis carré retourné."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-03.webp",
+        "alt": "Premier pli médian bord contre bord marqué et rouvert."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-04.webp",
+        "alt": "Seconde médiane marquée puis carré prêt à s’affaisser."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-05.webp",
+        "alt": "Base carrée aplatie, pointes libres vers le bas et pointe fermée en haut."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-06.webp",
+        "alt": "Premier bord inférieur de la couche du dessus ramené vers le milieu."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-07.webp",
+        "alt": "Bord opposé de cette couche ramené à son tour."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-08.webp",
+        "alt": "Petite pointe fermée du haut rabattue pour marquer un repère puis rouverte."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-09.webp",
+        "alt": "Bords dépliés, pointe libre du dessus soulevée le long du repère du haut."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-10.webp",
+        "alt": "Deux côtés rentrés et premier losange fin mis à plat."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-11.webp",
+        "alt": "Modèle retourné, pli pétale répété sur le revers en montrant la pointe soulevée."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-12.webp",
+        "alt": "Base oiseau aplatie, deux pointes du bas séparées et deux volets entiers en haut."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-13.webp",
+        "alt": "Deux pointes inférieures affinées en ramenant leurs bords vers le milieu sur les deux faces."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-14.webp",
+        "alt": "Première pointe rentrée entre les couches et relevée pour le cou."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-15.webp",
+        "alt": "Seconde pointe rentrée et relevée dans le sens opposé pour la queue."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-16.webp",
+        "alt": "Petite pointe du cou inversée vers le bas pour le bec."
+      },
+      {
+        "src": "/lib/images/acm/origami-grue-traditionnelle-a-plis-inverses/etape-17.webp",
+        "alt": "Ailes déployées à la même hauteur, cou, bec et queue séparés en vue de biais."
+      }
+    ]
+  },
+  {
+    "id": "acm-peinture-riviere-brume-aquarelle",
+    "theme": "peinture",
+    "level": "avance",
+    "title": "Rivière dans la brume à l’aquarelle",
+    "description": "Pars d’un bleu très dilué et fonce les rives pour donner de la profondeur à la rivière.",
+    "minutes": 55,
+    "drying": "Laisse sécher chaque plan avant le suivant.",
+    "materials": [
+      "Papier épais",
+      "Aquarelle bleue",
+      "Pinceau",
+      "Eau",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace doucement l’horizon. Dessine les deux côtés de la rivière. Rapproche-les au loin et écarte-les vers le bas de la feuille.",
+      "Dilue un peu de bleu dans l’eau. Peins le ciel avec un bleu très pâle. Laisse le papier de la rivière clair.",
+      "Ajoute les collines à l’horizon avec du bleu dilué. Passe un pinceau humide sur les bords pour les adoucir.",
+      "Laisse sécher les collines. Utilise un bleu un peu plus foncé pour les terrains derrière les rives.",
+      "Mets moins d’eau dans le mélange pour obtenir un bleu plus sombre. Peins les deux rives au premier plan en gardant la rivière claire.",
+      "Trace quelques reflets courts et horizontaux avec du bleu dilué. Garde des espaces clairs entre les traits."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/peinture-riviere-brume-aquarelle/etape-01.webp",
+        "alt": "Deux courbes au crayon délimitent le lit de la rivière."
+      },
+      {
+        "src": "/lib/images/acm/peinture-riviere-brume-aquarelle/etape-02.webp",
+        "alt": "Un ciel bleu très pâle apparaît au-dessus du tracé."
+      },
+      {
+        "src": "/lib/images/acm/peinture-riviere-brume-aquarelle/etape-03.webp",
+        "alt": "Des collines aux bords fondus apparaissent de part et d’autre de l’horizon."
+      },
+      {
+        "src": "/lib/images/acm/peinture-riviere-brume-aquarelle/etape-04.webp",
+        "alt": "Les terrains du deuxième plan sont peints dans un bleu plus soutenu."
+      },
+      {
+        "src": "/lib/images/acm/peinture-riviere-brume-aquarelle/etape-05.webp",
+        "alt": "Les rives du premier plan sont sombres et la rivière reste claire."
+      },
+      {
+        "src": "/lib/images/acm/peinture-riviere-brume-aquarelle/etape-06.webp",
+        "alt": "Des reflets courts et horizontaux apparaissent dans l’espace clair de la rivière."
+      }
+    ]
   }
 ]

@@ -4,7 +4,7 @@ Explorer les traces, les valeurs, les couleurs et leur ordre d’application.
 
 **20 fiches simples et 20 avancées** · 257 demandes de génération, dont 137 avec visuel de référence.
 
-**Suivi** · 20 fiches illustrées et intégrées, 20 fiches spécifiées.
+**Suivi** · 21 fiches illustrées et intégrées. 19 fiches avancées spécifiées.
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
@@ -331,9 +331,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Rivière dans la brume à l’aquarelle
 
-**55 min** · Fiche spécifiée
+**55 min** · Six visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Papier épais, bleu, pinceau, eau
+**Matériel** · Papier épais, aquarelle bleue, pinceau, eau, crayon
+
+[Voir la première étape](../../../public/lib/images/acm/peinture-riviere-brume-aquarelle/etape-01.webp).
 
 **Demandes de génération**
 
