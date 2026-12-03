@@ -2809,7 +2809,7 @@ function validateHistoricalOpenRubrics(before, after, expectedByModule) {
     const sum = criteria.split('\n').reduce((total, line) => total + Number(line.split(' ')[0].replace(',', '.')), 0)
     assert.equal(sum, points, unit.id)
     const response = unit.numberedAnswers
-      ? { kind: 'numbered', answers: unit.numberedAnswers, ordered: true, columns: 2 } : { kind: 'simple', count: unit.responseLineCount }
+      ? { kind: 'numbered', answers: unit.numberedAnswers, ordered: unit.orderedAnswers, columns: 2 } : { kind: 'simple', count: unit.responseLineCount }
     assert(unit.numberedAnswers?.length === 6 || (unit.responseLineCount >= 1 && unit.responseLineCount <= 6), unit.id)
     for (const diploma of unit.approvedFor) for (const logistiqueWordingMode of ['normal', 'falc']) {
       const page = { ...config(diploma, unit.module, unit.kind), domain: 'logistique-eva',
@@ -2846,6 +2846,23 @@ test('le lot v120 attribue des critères aux 44 questions ouvertes de Service cl
   assert.equal(examples.get(78).unit.assessment.points, 2.5)
   assert.match(examples.get(78).unit.assessment.criteria, /dès la découverte du défaut caché/)
   assert.match(examples.get(78).unit.assessment.criteria, /deux ans[\s\S]*la livraison/)
+})
+
+test('le lot v121 note les 145 questions ouvertes d’Approvisionnement', () => {
+  const examples = validateHistoricalOpenRubrics('v120', 'v121', {
+    301: 10, 302: 5, 303: 8, 304: 17, 305: 2, 306: 37, 307: 15, 308: 30, 309: 5, 310: 4, 312: 12,
+  })
+  assert.equal(examples.get(237).unit.assessment.bloom, 'evaluer')
+  assert.match(examples.get(237).unit.assessment.criteria, /1 500 kg/)
+  assert.equal(examples.get(106).unit.assessment.points, 3)
+  assert.equal(examples.get(106).unit.orderedAnswers, false)
+  assert.match(examples.get(106).unit.assessment.criteria, /dimensions, le délai et les consignes de manutention/)
+  assert.match(examples.get(418).unit.assessment.criteria, /fiche de données de sécurité/)
+  assert.equal(examples.get(103).unit.assessment.bloom, 'creer')
+  assert.match(examples.get(103).unit.assessment.criteria, /contrôle différé et son motif/)
+  assert.match(examples.get(218).unit.answer, /recule, le volume de la chambre augmente/)
+  assert.match(examples.get(227).unit.assessment.criteria, /l’étalonnage[\s\S]*le tarage/)
+  assert.match(examples.get(620).unit.assessment.criteria, /baisse du stock disponible[\s\S]*hausse équivalente du stock réservé/)
 })
 
 test('les variantes Libre de chaque trame conservent les modules, les notes et les données partagées', () => {

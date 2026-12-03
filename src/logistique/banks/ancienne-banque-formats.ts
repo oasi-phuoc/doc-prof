@@ -13,7 +13,7 @@ export type BaremeHistoriqueOuvert = {
   bloom: LogistiqueQuestionAssessment['bloom']
   lignes: number
   criteres: readonly CritereHistorique[]
-  reponsesOrdonnees?: readonly string[]
+  reponsesNumerotees?: { exemples: readonly string[]; ordonnees: boolean }
 }
 export type CorrectionHistoriqueOuverte = { answer?: string; normal?: string; falc?: string }
 
@@ -60,8 +60,9 @@ export function evaluerQuestionsOuvertesHistoriques(units: readonly LogistiqueUn
     if (!bareme) return unit
     const correction = corrections[reference]
     const wording = { normal: correction?.normal ?? unit.wording.normal, falc: correction?.falc ?? unit.wording.falc }
-    const response = bareme.reponsesOrdonnees ? {
-      numberedAnswers: bareme.reponsesOrdonnees, orderedAnswers: true, shortAnswers: true as const,
+    const response = bareme.reponsesNumerotees ? {
+      numberedAnswers: bareme.reponsesNumerotees.exemples, orderedAnswers: bareme.reponsesNumerotees.ordonnees,
+      shortAnswers: true as const,
     } : { responseLineCount: bareme.lignes }
     const revised: Verification = { ...unit, prompt: wording.normal, wording, answer: correction?.answer ?? unit.answer, ...response }
     return questionEvaluee(revised, bareme.bloom, ...bareme.criteres)
