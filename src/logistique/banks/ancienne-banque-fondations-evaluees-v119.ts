@@ -1,26 +1,8 @@
 import type { LogistiqueUnit } from '../approved-banks'
-import type { LogistiqueQuestionAssessment } from '../tables'
-import { questionEvaluee, type CritereHistorique, type Verification } from './ancienne-banque-formats'
+import { citerPourBareme as citer, evaluerQuestionsOuvertesHistoriques, evaluerReponseOuverte as evaluer,
+  nommerPourBareme as nommer, type BaremeHistoriqueOuvert, type CorrectionHistoriqueOuverte } from './ancienne-banque-formats'
 
-type Bareme = {
-  bloom: LogistiqueQuestionAssessment['bloom']
-  lignes: number
-  criteres: readonly CritereHistorique[]
-}
-
-function evaluer(bloom: Bareme['bloom'], lignes: number, ...criteres: CritereHistorique[]): Bareme {
-  return { bloom, lignes, criteres }
-}
-
-function nommer(terme: string): Bareme {
-  return evaluer('memoriser', 1, [0.5, terme])
-}
-
-function citer(nombre: number, elements: string, lignes = nombre): Bareme {
-  return evaluer('memoriser', lignes, [nombre / 2, `${elements}, 0,5 point par élément distinct`])
-}
-
-const baremes: Readonly<Partial<Record<number, Bareme>>> = {
+const baremes: Readonly<Partial<Record<number, BaremeHistoriqueOuvert>>> = {
   // 101 à 104 · Les flux et leur organisation
   282: nommer('la roue'),
   49: evaluer('comprendre', 5, [1, 'l’entrée en Suisse de marchandises provenant de l’étranger'],
@@ -30,7 +12,8 @@ const baremes: Readonly<Partial<Record<number, Bareme>>> = {
   738: citer(2, 'l’approvisionnement et la production'),
   739: nommer('la logistique des retours, aussi appelée logistique inverse'),
   211: evaluer('comprendre', 2, [1, 'le résultat du contrôle'], [1, 'le rapport entre ce résultat et les moyens employés']),
-  593: evaluer('comprendre', 6, [3, 'les six étapes à la bonne position, 0,5 point par étape']),
+  593: { ...evaluer('comprendre', 6, [3, 'les six étapes à la bonne position, 0,5 point par étape']),
+    reponsesOrdonnees: ['Réception', 'Contrôle de réception', 'Stockage', 'Prélèvement', 'Emballage', 'Livraison'] },
   698: evaluer('comprendre', 2, [0.5, 'l’acheminement des marchandises'],
     [0.5, 'la remise au destinataire']),
   706: nommer('l’allotissement par destination ou par point de vente'),
@@ -154,7 +137,7 @@ const baremes: Readonly<Partial<Record<number, Bareme>>> = {
   488: nommer('Würenlingen'),
 }
 
-const corrections: Readonly<Partial<Record<number, { answer?: string; normal?: string; falc?: string }>>> = {
+const corrections: Readonly<Partial<Record<number, CorrectionHistoriqueOuverte>>> = {
   49: {
     falc: 'Expliquez ce que veut dire une importation en Suisse. Donnez quatre exemples de produits qui peuvent être importés.',
     answer: 'Importer en Suisse, c’est faire entrer des marchandises qui viennent de l’étranger. Par exemple, des voitures, des carburants, des agrumes ou des composants électroniques.',
@@ -210,20 +193,5 @@ const corrections: Readonly<Partial<Record<number, { answer?: string; normal?: s
 }
 
 export function evaluerFondationsHistoriquesV119(units: readonly LogistiqueUnit[]): LogistiqueUnit[] {
-  return units.map((unit) => {
-    if (unit.kind !== 'verification' || !unit.module.startsWith('1') || !unit.revision.startsWith('ancienne-banque-') ||
-      unit.assessment || !unit.wording) return unit
-    const reference = Number(unit.id.match(/-pdf-(\d+)-v\d+$/)?.[1])
-    const bareme = baremes[reference]
-    if (!bareme) return unit
-    const correction = corrections[reference]
-    const wording = { normal: correction?.normal ?? unit.wording.normal, falc: correction?.falc ?? unit.wording.falc }
-    const response = reference === 593 ? {
-      numberedAnswers: ['Réception', 'Contrôle de réception', 'Stockage', 'Prélèvement', 'Emballage', 'Livraison'],
-      orderedAnswers: true,
-      shortAnswers: true as const,
-    } : { responseLineCount: bareme.lignes }
-    const revised: Verification = { ...unit, prompt: wording.normal, wording, answer: correction?.answer ?? unit.answer, ...response }
-    return questionEvaluee(revised, bareme.bloom, ...bareme.criteres)
-  })
+  return evaluerQuestionsOuvertesHistoriques(units, '1', baremes, corrections)
 }

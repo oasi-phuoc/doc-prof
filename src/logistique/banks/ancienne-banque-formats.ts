@@ -9,6 +9,27 @@ export const deuxDiplomes = ['AFP', 'CFC'] as const
 
 export type CritereHistorique = readonly [points: number, label: string]
 
+export type BaremeHistoriqueOuvert = {
+  bloom: LogistiqueQuestionAssessment['bloom']
+  lignes: number
+  criteres: readonly CritereHistorique[]
+  reponsesOrdonnees?: readonly string[]
+}
+export type CorrectionHistoriqueOuverte = { answer?: string; normal?: string; falc?: string }
+
+export function evaluerReponseOuverte(bloom: BaremeHistoriqueOuvert['bloom'], lignes: number,
+  ...criteres: CritereHistorique[]): BaremeHistoriqueOuvert {
+  return { bloom, lignes, criteres }
+}
+
+export function nommerPourBareme(terme: string): BaremeHistoriqueOuvert {
+  return evaluerReponseOuverte('memoriser', 1, [0.5, terme])
+}
+
+export function citerPourBareme(nombre: number, elements: string, lignes = nombre): BaremeHistoriqueOuvert {
+  return evaluerReponseOuverte('memoriser', lignes, [nombre / 2, `${elements}, 0,5 point par élément distinct`])
+}
+
 export function etapeEvaluee(bloom: LogistiqueQuestionAssessment['bloom'], normal: string, falc: string, answer: string,
   ...bareme: CritereHistorique[]): LogistiqueDocumentQuestion {
   const criteria = bareme.map(([points, label]) => ({ points, label }))
@@ -26,6 +47,25 @@ export function questionEvaluee<T extends Verification | Calculation>(unit: T, b
     points: bareme.reduce((total, [points]) => total + points, 0),
     criteria: bareme.map(([points, label]) => `${formatPointsLabel(points)} pour ${label}`).join('\n'),
   } }
+}
+
+export function evaluerQuestionsOuvertesHistoriques(units: readonly LogistiqueUnit[], theme: string,
+  baremes: Readonly<Partial<Record<number, BaremeHistoriqueOuvert>>>,
+  corrections: Readonly<Partial<Record<number, CorrectionHistoriqueOuverte>>>): LogistiqueUnit[] {
+  return units.map((unit) => {
+    if (unit.kind !== 'verification' || !unit.module.startsWith(theme) || !unit.revision.startsWith('ancienne-banque-') ||
+      unit.assessment || !unit.wording) return unit
+    const reference = Number(unit.id.match(/-pdf-(\d+)-v\d+$/)?.[1])
+    const bareme = baremes[reference]
+    if (!bareme) return unit
+    const correction = corrections[reference]
+    const wording = { normal: correction?.normal ?? unit.wording.normal, falc: correction?.falc ?? unit.wording.falc }
+    const response = bareme.reponsesOrdonnees ? {
+      numberedAnswers: bareme.reponsesOrdonnees, orderedAnswers: true, shortAnswers: true as const,
+    } : { responseLineCount: bareme.lignes }
+    const revised: Verification = { ...unit, prompt: wording.normal, wording, answer: correction?.answer ?? unit.answer, ...response }
+    return questionEvaluee(revised, bareme.bloom, ...bareme.criteres)
+  })
 }
 
 export function formatsBanqueHistorique(revision: `v${number}`) {

@@ -2793,19 +2793,19 @@ test('le lot v118 note chaque sous-question historique et conserve la somme du b
   }
 })
 
-test('le lot v119 attribue un barème et un espace de réponse à 85 questions ouvertes des Fondations', () => {
-  const previous = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v118')
-  const reviewed = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v119')
+function validateHistoricalOpenRubrics(before, after, expectedByModule) {
+  const previous = logistiquePublications.find(({ revision }) => revision === `logistique-ancienne-banque-${before}`)
+  const reviewed = logistiquePublications.find(({ revision }) => revision === `logistique-ancienne-banque-${after}`)
   assert.deepEqual(reviewed.units.map(({ id }) => id), previous.units.map(({ id }) => id))
   const changes = reviewed.units.flatMap((unit, index) => unit === previous.units[index] ? [] : [[previous.units[index], unit]])
-  assert.equal(changes.length, 85)
+  const counts = {}
   for (const [old, unit] of changes) {
     const { bloom, points, criteria } = unit.assessment
     assert.equal(old.assessment, undefined, unit.id)
     assert.equal(unit.kind, 'verification', unit.id)
-    assert.match(unit.module, /^10[1-7]$/)
+    counts[unit.module] = (counts[unit.module] ?? 0) + 1
     assert.deepEqual(unit.approvedFor, old.approvedFor)
-    assert(['memoriser', 'comprendre', 'appliquer', 'analyser', 'creer'].includes(bloom), unit.id)
+    assert(['memoriser', 'comprendre', 'appliquer', 'analyser', 'evaluer', 'creer'].includes(bloom), unit.id)
     const sum = criteria.split('\n').reduce((total, line) => total + Number(line.split(' ')[0].replace(',', '.')), 0)
     assert.equal(sum, points, unit.id)
     const response = unit.numberedAnswers
@@ -2823,7 +2823,12 @@ test('le lot v119 attribue un barème et un espace de réponse à 85 questions o
       assert(validLogistiquePages([{ ...page, libreItems: [item] }]), unit.id)
     }
   }
-  const examples = new Map(changes.map(([old, unit]) => [Number(unit.id.match(/-pdf-(\d+)/)[1]), { old, unit }]))
+  assert.deepEqual(counts, expectedByModule)
+  return new Map(changes.map(([old, unit]) => [Number(unit.id.match(/-pdf-(\d+)/)[1]), { old, unit }]))
+}
+
+test('le lot v119 attribue un barème et un espace de réponse à 85 questions ouvertes des Fondations', () => {
+  const examples = validateHistoricalOpenRubrics('v118', 'v119', { 101: 1, 102: 4, 103: 1, 104: 11, 105: 64, 106: 1, 107: 3 })
   assert.match(examples.get(49).unit.answer, /entrer des marchandises/)
   assert.match(examples.get(50).unit.answer, /envoyer des marchandises vers un autre pays/)
   assert.deepEqual(examples.get(593).unit.numberedAnswers,
@@ -2831,6 +2836,16 @@ test('le lot v119 attribue un barème et un espace de réponse à 85 questions o
   assert.equal(examples.get(25).unit.assessment.bloom, 'creer')
   assert.match(examples.get(437).unit.wording.falc, /expliquez pourquoi/)
   assert.equal(examples.get(49).old.responseLineCount, undefined)
+})
+
+test('le lot v120 attribue des critères aux 44 questions ouvertes de Service client', () => {
+  const examples = validateHistoricalOpenRubrics('v119', 'v120', { 204: 7, 205: 13, 208: 18, 209: 6 })
+  assert.equal(examples.get(721).unit.assessment.bloom, 'analyser')
+  assert.match(examples.get(721).unit.assessment.criteria, /une marge/)
+  assert.equal(examples.get(110).unit.assessment.points, 1.5)
+  assert.equal(examples.get(78).unit.assessment.points, 2.5)
+  assert.match(examples.get(78).unit.assessment.criteria, /dès la découverte du défaut caché/)
+  assert.match(examples.get(78).unit.assessment.criteria, /deux ans[\s\S]*la livraison/)
 })
 
 test('les variantes Libre de chaque trame conservent les modules, les notes et les données partagées', () => {
