@@ -18,10 +18,10 @@ Le catalogue cible compte **23 thèmes avec 20 fiches simples et 20 avancées ch
 | Lot intégré · Bande dessinée sans paroles | 1 | 20 | 20 | 40 |
 | Lot intégré · Marionnettes articulées | 1 | 20 | 20 | 40 |
 | Lot intégré · Sculpture en papier mâché | 1 | 20 | 20 | 40 |
-| Nouveau thème · Livres d’artiste | 1 | 20 | 20 | 40 |
+| Lot intégré · Livres d’artiste | 1 | 20 | 20 | 40 |
 | **Catalogue cible** | **23** | **460** | **460** | **920** |
 
-**633 fiches sont intégrées et illustrées**. **287 fiches restent à réaliser**, dont 32 simples et 255 avancées. Les ajouts aux thèmes de départ comprennent 10 nouvelles fiches simples en origami, 10 en collage, 10 en dessin au crayon et 20 fiches avancées par thème. Le niveau « Simple » conserve l’accès aux 210 fiches de départ. Quand une technique se prête aux deux niveaux, chaque niveau a ses propres consignes et son propre résultat attendu.
+**650 fiches sont intégrées et illustrées**. **270 fiches restent à réaliser**, dont 30 simples et 240 avancées. Les ajouts aux thèmes de départ comprennent 10 nouvelles fiches simples en origami, 10 en collage, 10 en dessin au crayon et 20 fiches avancées par thème. Le niveau « Simple » conserve l’accès aux 210 fiches de départ. Quand une technique se prête aux deux niveaux, chaque niveau a ses propres consignes et son propre résultat attendu.
 
 - [Inventaire des 210 fiches de départ](inventaire.md)
 - [20 fiches avancées par thème · Origami, Peinture, Collage et Dessin](activites-avancees-pliage-arts-graphiques.md)
@@ -64,7 +64,7 @@ Pour l’origami et le carton, une photo du prototype convient si elle permet de
 
 ## Lots de réalisation et réception
 
-1. Suivre l’ordre du [tableau par thème](catalogues/README.md). Les dix premiers lots sont intégrés et vérifiés. Le lot « Livres d’artiste » est en cours.
+1. Suivre l’ordre du [tableau par thème](catalogues/README.md). Les onze premiers lots sont intégrés. Le prochain lot est « Origami ».
 2. Vérifier la série complète avant l’intégration de chaque fiche. Pour chaque activité, tenir à jour les états « spécifiée », « prototype contrôlé », « visuels contrôlés » et « intégrée ». Renseigner le commit d’intégration et les vérifications du thème avant de passer au suivant.
 3. Vérifier le filtre sur un même thème et après un changement de thème. Ouvrir une fiche existante enregistrée, une fiche avancée, une fiche personnalisée en mode Libre et un thème sans activité pour le niveau choisi.
 4. Tester la génération avec `tests/interactive/acm-activities.test.mjs` et `tests/mode-libre/acm.test.mjs`, puis dans le navigateur avec `tests/mode-libre/acm-browser.mjs`. Vérifier deux cartes sur la largeur, la description sous la bonne image, les suites de page et la lisibilité en noir et blanc. Ouvrir le modèle de symétrie sans afficher la moitié à reproduire.

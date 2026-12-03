@@ -56,6 +56,7 @@ for (const theme of [
   'acm-bande-dessinee-sans-paroles',
   'acm-marionnettes-articulees',
   'acm-sculpture-en-papier-mache',
+  'acm-livres-d-artiste',
 ]) {
   test(`${theme} offers twenty activities per level with a distinct image per step`, async () => {
     const activities = catalog.ACM_EXERCISE_TYPES

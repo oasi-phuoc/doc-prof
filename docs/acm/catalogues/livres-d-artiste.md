@@ -4,7 +4,7 @@ Utiliser le pli, la reliure ou le découpage pour agir sur l’ordre et le rythm
 
 **20 fiches simples et 20 avancées** · 222 demandes de génération.
 
-**Suivi** · 23 fiches illustrées et intégrées (18 simples, 5 avancées), 17 fiches spécifiées. Les 122 visuels intégrés proviennent de maquettes numériques. Chaque image montre un état de la construction.
+**Suivi** · Les 40 fiches sont illustrées et intégrées, parmi lesquelles 20 simples et 20 avancées. Les 222 visuels proviennent de maquettes numériques. Chaque image montre un état de la construction.
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
@@ -315,9 +315,11 @@ Couverture plus rigide et page fine liées par un pli commun.
 
 ### Livre à tourner de bas en haut
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Quatre petits papiers de récupération, pince, crayon
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-a-tourner-de-bas-en-haut/etape-01.webp) et les suivantes dans le générateur.
 
 Pince placée au bord haut, lecture verticale au lieu de latérale.
 
@@ -331,9 +333,11 @@ Pince placée au bord haut, lecture verticale au lieu de latérale.
 
 ### Petit répertoire à ouvertures alternées
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Deux feuilles de récupération, carton fin, ruban, crayon
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-petit-repertoire-a-ouvertures-alternees/etape-01.webp) et les suivantes dans le générateur.
 
 Une page s’ouvre à gauche et la suivante à droite sur le même carton.
 
@@ -440,9 +444,11 @@ Deux petits livrets opposés partagent une couverture centrale en pliage en Z.
 
 ### Tunnel de pages aux ouvertures superposées
 
-**50 min** · Fiche spécifiée
+**50 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Carton fin, papier, règle, ciseaux, colle
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-tunnel-de-pages-aux-ouvertures-superposees/etape-01.webp) et les suivantes dans le générateur.
 
 Trois plans verticaux reliés par deux soufflets, vue centrale à travers le tunnel.
 
@@ -457,9 +463,11 @@ Trois plans verticaux reliés par deux soufflets, vue centrale à travers le tun
 
 ### Livre plié d’une feuille avec fente centrale
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Une feuille de récupération, crayon, règle, ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-plie-dune-feuille-avec-fente-centrale/etape-01.webp) et les suivantes dans le générateur.
 
 Une feuille divisée en huit rectangles, fente intérieure sur deux cases.
 
@@ -474,9 +482,11 @@ Une feuille divisée en huit rectangles, fente intérieure sur deux cases.
 
 ### Accordéon à couvertures en matières contrastées
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Bande de papier, carton, chute de tissu, papier kraft, colle, crayon
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-accordeon-a-couvertures-en-matieres-contrastees/etape-01.webp) et les suivantes dans le générateur.
 
 Une couverture souple et une rigide, test de tenue de l’accordéon dans les deux positions.
 
@@ -491,9 +501,11 @@ Une couverture souple et une rigide, test de tenue de l’accordéon dans les de
 
 ### Livre de deux récits à volets alternés
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Papier de récupération, carton fin, ciseaux, colle, crayon
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-de-deux-recits-a-volets-alternes/etape-01.webp) et les suivantes dans le générateur.
 
 Six volets, lecture depuis le haut ou depuis le bas avec signes différents.
 
@@ -508,9 +520,11 @@ Six volets, lecture depuis le haut ou depuis le bas avec signes différents.
 
 ### Ligne de paysage à travers un pli montagne
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Bande de papier, crayon, règle, deux couleurs
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-ligne-de-paysage-a-travers-un-pli-montagne/etape-01.webp) et les suivantes dans le générateur.
 
 Une hauteur de montagne traverse trois plis, repérée avec la bande ouverte.
 
@@ -544,9 +558,11 @@ Pochette à chaque page et quatre images qui changent leur ordre.
 
 ### Reliure à boucles de papier réutilisables
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Carton fin, papiers usagés, bandes de papier fort, ciseaux, colle
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-reliure-a-boucles-de-papier-reutilisables/etape-01.webp) et les suivantes dans le générateur.
 
 Deux anneaux de papier ouvrables avec des pattes glissées, pages remplaçables.
 
@@ -561,9 +577,11 @@ Deux anneaux de papier ouvrables avec des pattes glissées, pages remplaçables.
 
 ### Carnet à intercalaires translucides
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Papiers usagés, chutes translucides, carton, ruban adhésif, crayon
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-carnet-a-intercalaires-translucides/etape-01.webp) et les suivantes dans le générateur.
 
 Deux silhouettes se complètent quand trois feuilles se recouvrent.
 
@@ -578,9 +596,11 @@ Deux silhouettes se complètent quand trois feuilles se recouvrent.
 
 ### Livre à tirettes cachées au revers
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Carton fin, papier, colle, ciseaux, crayon
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-a-tirettes-cachees-au-revers/etape-01.webp) et les suivantes dans le générateur.
 
 Deux tirettes indépendantes révèlent chacune un détail par une petite ouverture.
 
@@ -595,9 +615,11 @@ Deux tirettes indépendantes révèlent chacune un détail par une petite ouvert
 
 ### Livre dont les pages forment un cercle
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Papier de récupération, carton fin, règle, crayon, colle
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-dont-les-pages-forment-un-cercle/etape-01.webp) et les suivantes dans le générateur.
 
 Accordéon fermé en couronne, deux couvertures se rejoignent verticalement.
 
@@ -612,9 +634,11 @@ Accordéon fermé en couronne, deux couvertures se rejoignent verticalement.
 
 ### Livre de trajets lu par couches
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Quatre papiers, carton fin, crayons de couleur, ciseaux, colle
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-de-trajets-lu-par-couches/etape-01.webp) et les suivantes dans le générateur.
 
 Quatre pages découpées plus courtes vers le dessus, même repère de départ.
 
@@ -629,9 +653,11 @@ Quatre pages découpées plus courtes vers le dessus, même repère de départ.
 
 ### Double lecture par pages tournées à angle droit
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Papier usagé, carton, crayon, ciseaux, ruban
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-double-lecture-par-pages-tournees-a-angle-droit/etape-01.webp) et les suivantes dans le générateur.
 
 Un jeu de pages tourne verticalement et l’autre horizontalement autour du même fond.
 
@@ -646,9 +672,11 @@ Un jeu de pages tourne verticalement et l’autre horizontalement autour du mêm
 
 ### Carnet à dos souple et pages épaisses
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Carton de boîte, papier, chute de tissu, colle, règle
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-carnet-a-dos-souple-et-pages-epaisses/etape-01.webp) et les suivantes dans le générateur.
 
 Pages épaisses séparées par des charnières minces en tissu.
 
@@ -663,9 +691,11 @@ Pages épaisses séparées par des charnières minces en tissu.
 
 ### Livre en cascade avec une commande
 
-**50 min** · Fiche spécifiée
+**50 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Carton fin, papier usagé, colle, règle, ciseaux
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-en-cascade-avec-une-commande/etape-01.webp) et les suivantes dans le générateur.
 
 Quatre petits volets retenus sur une bande pliée, une tirette les retourne l’un après l’autre.
 
@@ -680,9 +710,11 @@ Quatre petits volets retenus sur une bande pliée, une tirette les retourne l’
 
 ### Livre des mêmes objets de face et de profil
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Feuilles usagées, carton de boîte, crayons, colle
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-des-memes-objets-de-face-et-de-profil/etape-01.webp) et les suivantes dans le générateur.
 
 Deux parcours de quatre pages séparés par une couverture centrale.
 
@@ -697,9 +729,11 @@ Deux parcours de quatre pages séparés par une couverture centrale.
 
 ### Livre de motifs gaufrés à lire au toucher
 
-**45 min** · Fiche spécifiée
+**45 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Papier épais de récupération, carton, crayon émoussé, ruban
+
+[Voir la première étape](../../../public/lib/images/acm/livres-artiste-livre-de-motifs-gaufres-a-lire-au-toucher/etape-01.webp) et les suivantes dans le générateur.
 
 Quatre reliefs originaux apparaissent selon le sens de lecture, suite sans écriture dans les visuels.
 

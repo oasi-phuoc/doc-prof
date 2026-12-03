@@ -32092,6 +32092,91 @@
     ]
   },
   {
+    "id": "acm-livres-artiste-livre-a-tourner-de-bas-en-haut",
+    "theme": "livres-d-artiste",
+    "level": "simple",
+    "title": "Livre à tourner de bas en haut",
+    "description": "Réunis des pages qui se soulèvent par le bas.",
+    "minutes": 25,
+    "materials": [
+      "Quatre petits papiers de récupération",
+      "Pince",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe quatre feuilles de même taille. Pose-les verticalement.",
+      "Aligne les quatre bords du haut et fixe-les avec une pince. Soulève la première feuille par le bas.",
+      "Dessine le départ du motif près du bord du bas sur la première page.",
+      "Soulève cette page. Poursuis le dessin un peu plus haut sur la suivante.",
+      "Soulève la dernière feuille et vérifie dans quel sens les dessins se suivent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-tourner-de-bas-en-haut/etape-01.webp",
+        "alt": "État de la maquette. Quatre feuilles de même taille disposées verticalement."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-tourner-de-bas-en-haut/etape-02.webp",
+        "alt": "État de la maquette. Pince posée en haut et premier rabat essayé."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-tourner-de-bas-en-haut/etape-03.webp",
+        "alt": "État de la maquette. Dessin de départ placé près du bas."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-tourner-de-bas-en-haut/etape-04.webp",
+        "alt": "Suite du motif dessinée plus haut sur la page suivante."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-tourner-de-bas-en-haut/etape-05.webp",
+        "alt": "Dernière page levée pour vérifier la lecture de bas en haut."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-petit-repertoire-a-ouvertures-alternees",
+    "theme": "livres-d-artiste",
+    "level": "simple",
+    "title": "Petit répertoire à ouvertures alternées",
+    "description": "Ouvre une page par la gauche et une autre par la droite.",
+    "minutes": 25,
+    "materials": [
+      "Deux feuilles de récupération",
+      "Carton fin",
+      "Ruban",
+      "Crayon"
+    ],
+    "steps": [
+      "Pose une feuille de carton devant toi. Prépare deux morceaux de ruban aux bords gauche et droit.",
+      "Fixe une page au bord gauche avec le premier morceau de ruban. Elle doit pouvoir s’ouvrir.",
+      "Fixe la deuxième page au bord droit. Vérifie qu’elle s’ouvre de l’autre côté.",
+      "Rapproche les deux bords libres. Dessine un motif qui se rejoint au milieu.",
+      "Ouvre les deux pages vers l’extérieur et regarde le carton qui apparaît entre les pages."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-petit-repertoire-a-ouvertures-alternees/etape-01.webp",
+        "alt": "État de la maquette. Carton posé avec deux bandes de fixation aux bords."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-petit-repertoire-a-ouvertures-alternees/etape-02.webp",
+        "alt": "Première page collée par le bord gauche."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-petit-repertoire-a-ouvertures-alternees/etape-03.webp",
+        "alt": "Deuxième page collée au bord droit."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-petit-repertoire-a-ouvertures-alternees/etape-04.webp",
+        "alt": "État de la maquette. Motifs dessinés pour se rencontrer au milieu."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-petit-repertoire-a-ouvertures-alternees/etape-05.webp",
+        "alt": "Deux pages ouvertes et carton visible au centre."
+      }
+    ]
+  },
+  {
     "id": "acm-livres-artiste-chemin-de-papier-avec-une-page-plus-longue",
     "theme": "livres-d-artiste",
     "level": "simple",
@@ -32335,6 +32420,250 @@
     ]
   },
   {
+    "id": "acm-livres-artiste-tunnel-de-pages-aux-ouvertures-superposees",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Tunnel de pages aux ouvertures superposées",
+    "description": "Fabrique un livre tunnel avec trois plans qu’on peut voir de face.",
+    "minutes": 50,
+    "materials": [
+      "Carton fin",
+      "Papier",
+      "Règle",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Découpe des bandes de carton. Colle-les pour former trois cadres de même taille.",
+      "Colle une silhouette dans chaque cadre. Laisse une ouverture pour qu’on puisse voir le cadre suivant.",
+      "Plie deux bandes latérales en accordéon. Garde les intervalles de même largeur.",
+      "Colle le premier cadre aux deux premiers plis qui se font face.",
+      "Fixe les deux autres cadres dans les plis suivants. Aligne le bas des trois cadres.",
+      "Ouvre le livre et regarde-le de face. Ajuste les soufflets pour distinguer les trois silhouettes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-tunnel-de-pages-aux-ouvertures-superposees/etape-01.webp",
+        "alt": "État de la maquette. Trois cadres obtenus avec des bandes assemblées."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-tunnel-de-pages-aux-ouvertures-superposees/etape-02.webp",
+        "alt": "État de la maquette. Silhouettes montées à des distances différentes dans les cadres."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-tunnel-de-pages-aux-ouvertures-superposees/etape-03.webp",
+        "alt": "État de la maquette. Soufflets latéraux pliés à intervalles égaux."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-tunnel-de-pages-aux-ouvertures-superposees/etape-04.webp",
+        "alt": "Premier cadre fixé au pli correspondant."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-tunnel-de-pages-aux-ouvertures-superposees/etape-05.webp",
+        "alt": "État de la maquette. Autres cadres alignés le long des soufflets."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-tunnel-de-pages-aux-ouvertures-superposees/etape-06.webp",
+        "alt": "Livre déployé de face pour distinguer les trois plans."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-livre-plie-dune-feuille-avec-fente-centrale",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Livre plié d’une feuille avec fente centrale",
+    "description": "Plie une seule feuille pour former un carnet, avec une fente au milieu.",
+    "minutes": 45,
+    "materials": [
+      "Une feuille de récupération",
+      "Crayon",
+      "Règle",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Fais trois plis dans la longueur et un pli dans la largeur pour marquer huit rectangles. Rouvre la feuille.",
+      "Plie la feuille pour rapprocher les bords courts. Repère le segment central à couper sur ce pli.",
+      "Coupe sur le segment central jusqu’au pli suivant seulement. Rouvre la feuille et repère la fente entre les deux rectangles du milieu.",
+      "Plie la feuille dans la longueur. Repousse les deux bouts vers le milieu pour ouvrir la fente en losange.",
+      "Rapproche les quatre volets formés autour de l’ouverture. Rabats-les pour former un petit carnet.",
+      "Feuillette le carnet. Vérifie l’ordre des pages avant de dessiner."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-plie-dune-feuille-avec-fente-centrale/etape-01.webp",
+        "alt": "Feuille pliée en huit parties puis rouverte."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-plie-dune-feuille-avec-fente-centrale/etape-02.webp",
+        "alt": "Pli médian rabattu pour préparer la seule fente."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-plie-dune-feuille-avec-fente-centrale/etape-03.webp",
+        "alt": "État de la maquette. Fente ouverte sur deux rectangles centraux."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-plie-dune-feuille-avec-fente-centrale/etape-04.webp",
+        "alt": "Feuille pliée en longueur, extrémités poussées vers le milieu."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-plie-dune-feuille-avec-fente-centrale/etape-05.webp",
+        "alt": "Volets rassemblés pour former le petit carnet."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-plie-dune-feuille-avec-fente-centrale/etape-06.webp",
+        "alt": "Carnet ouvert avec ordre des pages contrôlé."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-accordeon-a-couvertures-en-matieres-contrastees",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Accordéon à couvertures en matières contrastées",
+    "description": "Fabrique deux couvertures d’aspect différent autour d’une même bande en accordéon.",
+    "minutes": 45,
+    "materials": [
+      "Bande de papier",
+      "Carton",
+      "Chute de tissu",
+      "Papier kraft",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Marque six plis parallèles sur une longue bande. Alterne le sens des plis.",
+      "Découpe deux couvertures de la même taille. Laisse une petite marge autour de chaque volet.",
+      "Rabats les bords du tissu sur le premier carton. Colle seulement les bords du tissu.",
+      "Habille le second carton avec du papier kraft. Replie et colle les bords au dos.",
+      "Fixe une couverture à chaque bout de la bande. Vérifie que les premiers plis restent libres.",
+      "Pose le livre debout, puis referme-le. Vérifie que les couvertures dépassent sans gêner les plis."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-accordeon-a-couvertures-en-matieres-contrastees/etape-01.webp",
+        "alt": "Bande de six plis égaux préparée."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-accordeon-a-couvertures-en-matieres-contrastees/etape-02.webp",
+        "alt": "État de la maquette. Deux cartons de couverture découpés à la même taille."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-accordeon-a-couvertures-en-matieres-contrastees/etape-03.webp",
+        "alt": "État de la maquette. Tissu rabattu sur la première couverture."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-accordeon-a-couvertures-en-matieres-contrastees/etape-04.webp",
+        "alt": "État de la maquette. Kraft rabattu sur la seconde."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-accordeon-a-couvertures-en-matieres-contrastees/etape-05.webp",
+        "alt": "État de la maquette. Couvertures fixées aux extrémités en gardant les plis mobiles."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-accordeon-a-couvertures-en-matieres-contrastees/etape-06.webp",
+        "alt": "État de la maquette. Accordéon debout puis comprimé sans que les bords frottent."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-livre-de-deux-recits-a-volets-alternes",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Livre de deux récits à volets alternés",
+    "description": "Fais lire deux histoires avec des volets qui s’ouvrent depuis des côtés opposés.",
+    "minutes": 45,
+    "materials": [
+      "Papier de récupération",
+      "Carton fin",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Dispose six petits panneaux en deux rangées sur un fond de carton.",
+      "Fixe les trois volets du haut le long de leur bord supérieur.",
+      "Fixe les trois volets du bas le long de leur bord inférieur. Laisse les deux rangées s’ouvrir librement.",
+      "Répartis un premier récit sur les trois volets du haut.",
+      "Dessine le second récit sur les volets du bas. Commence de l’autre côté.",
+      "Soulève des volets en alternance. Vérifie que tu peux suivre chacune des deux histoires."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-deux-recits-a-volets-alternes/etape-01.webp",
+        "alt": "État de la maquette. Six panneaux alignés par hauteur sur le fond."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-deux-recits-a-volets-alternes/etape-02.webp",
+        "alt": "État de la maquette. Premiers volets collés au bord supérieur."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-deux-recits-a-volets-alternes/etape-03.webp",
+        "alt": "État de la maquette. Autres volets pendus au bord inférieur en décalage."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-deux-recits-a-volets-alternes/etape-04.webp",
+        "alt": "État de la maquette. Premier récit réparti sur les trois volets du haut."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-deux-recits-a-volets-alternes/etape-05.webp",
+        "alt": "État de la maquette. Deuxième récit construit depuis l’autre bord."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-deux-recits-a-volets-alternes/etape-06.webp",
+        "alt": "État de la maquette. Deux parcours vérifiés avec volets alternés."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-ligne-de-paysage-a-travers-un-pli-montagne",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Ligne de paysage à travers un pli montagne",
+    "description": "Fais passer un paysage d’un volet à l’autre malgré les plis.",
+    "minutes": 45,
+    "materials": [
+      "Bande de papier",
+      "Crayon",
+      "Règle",
+      "Deux couleurs"
+    ],
+    "steps": [
+      "Déplie la bande et trace une ligne de sol d’un bout à l’autre.",
+      "Trace un sommet au milieu de la bande. Fais passer la pente sur les deux côtés d’un pli.",
+      "Ajoute des plans sur d’autres volets pour prolonger le paysage.",
+      "Replie la bande sans la fermer. Vérifie que les traits voisins se rencontrent.",
+      "Colorie chaque plan et reprends la même couleur de l’autre côté du pli.",
+      "Ouvre le livre. Observe-le de biais et regarde où les traits continuent d’un volet au suivant."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-ligne-de-paysage-a-travers-un-pli-montagne/etape-01.webp",
+        "alt": "Ligne de sol continue sur la bande à plat."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-ligne-de-paysage-a-travers-un-pli-montagne/etape-02.webp",
+        "alt": "Premier sommet dessiné à cheval sur un pli."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-ligne-de-paysage-a-travers-un-pli-montagne/etape-03.webp",
+        "alt": "État de la maquette. Autres plans répartis sur plusieurs volets."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-ligne-de-paysage-a-travers-un-pli-montagne/etape-04.webp",
+        "alt": "Repli progressif de la bande pour choisir des raccords visibles."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-ligne-de-paysage-a-travers-un-pli-montagne/etape-05.webp",
+        "alt": "Couleurs reprises de chaque côté du pli."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-ligne-de-paysage-a-travers-un-pli-montagne/etape-06.webp",
+        "alt": "Livre ouvert de biais avec la continuité du paysage vérifiable."
+      }
+    ]
+  },
+  {
     "id": "acm-livres-artiste-livre-a-pochettes-dimages-repositionnables",
     "theme": "livres-d-artiste",
     "level": "avance",
@@ -32380,6 +32709,494 @@
       {
         "src": "/lib/images/acm/livres-artiste-livre-a-pochettes-dimages-repositionnables/etape-06.webp",
         "alt": "Livret ouvert avec bords de pochettes et images visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-reliure-a-boucles-de-papier-reutilisables",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Reliure à boucles de papier réutilisables",
+    "description": "Relie des pages avec des anneaux de papier que tu peux rouvrir.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Papiers usagés",
+      "Bandes de papier fort",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Empile des feuilles de même taille. Découpe deux encoches sur le bord gauche, exactement au même endroit sur chaque feuille.",
+      "Enroule une bande de papier fort. Passe-la dans la première série d’encoches.",
+      "Glisse la patte dans la fente de la bande pour fermer le premier anneau.",
+      "Prépare et place un second anneau à l’autre repère.",
+      "Ouvre les deux anneaux. Ajoute une page avec les mêmes encoches, puis referme les anneaux.",
+      "Ferme le livre et retourne-le. Vérifie que les anneaux tiennent ensemble les feuilles et la couverture."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-reliure-a-boucles-de-papier-reutilisables/etape-01.webp",
+        "alt": "Deux encoches de chaque page alignées."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-reliure-a-boucles-de-papier-reutilisables/etape-02.webp",
+        "alt": "Première bande roulée et positionnée dans les ouvertures."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-reliure-a-boucles-de-papier-reutilisables/etape-03.webp",
+        "alt": "Patte de fermeture glissée dans une fente de la bande."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-reliure-a-boucles-de-papier-reutilisables/etape-04.webp",
+        "alt": "État de la maquette. Deuxième anneau placé à l’autre repère."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-reliure-a-boucles-de-papier-reutilisables/etape-05.webp",
+        "alt": "Une page ajoutée après réouverture des anneaux."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-reliure-a-boucles-de-papier-reutilisables/etape-06.webp",
+        "alt": "Livre fermé et tourné de biais pour montrer la tenue du dos."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-carnet-a-intercalaires-translucides",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Carnet à intercalaires translucides",
+    "description": "Superpose deux feuilles translucides pour compléter le même dessin.",
+    "minutes": 45,
+    "materials": [
+      "Papiers usagés",
+      "Chutes translucides",
+      "Carton",
+      "Ruban adhésif",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe trois feuilles opaques au même format. Place-les sur le carton de couverture.",
+      "Dessine le contour d’une figure sur la feuille du dessous.",
+      "Pose une feuille translucide par-dessus le contour. Ajoute une partie de la figure sur cette feuille.",
+      "Pose le deuxième intercalaire au même endroit. Dessine un autre détail sur ce nouveau calque.",
+      "Aligne les trois feuilles. Fixe ensemble leurs bords gauches avec le ruban adhésif.",
+      "Ouvre le carnet. Soulève un calque, puis repose-le pour faire réapparaître le dessin entier."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-intercalaires-translucides/etape-01.webp",
+        "alt": "Pages opaques découpées à la même taille."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-intercalaires-translucides/etape-02.webp",
+        "alt": "Premier contour dessiné sur la page du dessous."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-intercalaires-translucides/etape-03.webp",
+        "alt": "Partie complémentaire dessinée sur une feuille translucide."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-intercalaires-translucides/etape-04.webp",
+        "alt": "État de la maquette. Autre détail dessiné sur un second intercalaire aligné."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-intercalaires-translucides/etape-05.webp",
+        "alt": "État de la maquette. Intercalaires fixés par leur bord gauche."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-intercalaires-translucides/etape-06.webp",
+        "alt": "Livre ouvert avec les trois plans alignés sur un même dessin."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-livre-a-tirettes-cachees-au-revers",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Livre à tirettes cachées au revers",
+    "description": "Prépare un livre dont une image se déplace derrière une fenêtre.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Papier",
+      "Colle",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Colle quatre bandes de carton pour former la première fenêtre.",
+      "Découpe une longue bande qui peut coulisser derrière la fenêtre. Dessine un détail sur cette bande.",
+      "Au dos de la fenêtre, fixe deux pattes de guidage en laissant la bande libre de glisser.",
+      "Monte un deuxième mécanisme de la même façon sur l’autre page.",
+      "Ajoute de petites butées aux extrémités. Elles empêchent les bandes de sortir des guides.",
+      "Ouvre le livre. Tire doucement la première bande et regarde le détail apparaître."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-tirettes-cachees-au-revers/etape-01.webp",
+        "alt": "Première fenêtre formée de quatre bandes de papier."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-tirettes-cachees-au-revers/etape-02.webp",
+        "alt": "Bande de tirage préparée avec un détail dessiné."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-tirettes-cachees-au-revers/etape-03.webp",
+        "alt": "État de la maquette. Deux pattes de guidage fixées au revers."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-tirettes-cachees-au-revers/etape-04.webp",
+        "alt": "Deuxième mécanisme de même type monté à l’autre page."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-tirettes-cachees-au-revers/etape-05.webp",
+        "alt": "État de la maquette. Longueur de course réglée avec petites butées."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-a-tirettes-cachees-au-revers/etape-06.webp",
+        "alt": "Livre ouvert et première tirette en action."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-livre-dont-les-pages-forment-un-cercle",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Livre dont les pages forment un cercle",
+    "description": "Ferme une bande pliée en couronne pour regarder les dessins en tournant le livre.",
+    "minutes": 45,
+    "materials": [
+      "Papier de récupération",
+      "Carton fin",
+      "Règle",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Marque huit volets de même largeur et plie la bande.",
+      "Commence un dessin autour d’un des plis. Garde le bord du bas libre.",
+      "Ajoute des motifs sur les autres volets. Garde le même bord comme base de tous les dessins.",
+      "Découpe deux couvertures. Replie une patte sur chacune pour les fixer à la bande.",
+      "Rapproche les couvertures pour faire un cercle. Laisse les volets s’écarter régulièrement.",
+      "Pose la couronne devant toi. Vérifie que tous les dessins se lisent en avançant dans le même sens."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-dont-les-pages-forment-un-cercle/etape-01.webp",
+        "alt": "État de la maquette. Huit volets pliés à largeur égale."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-dont-les-pages-forment-un-cercle/etape-02.webp",
+        "alt": "Premier dessin posé autour du pli d’un volet."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-dont-les-pages-forment-un-cercle/etape-03.webp",
+        "alt": "État de la maquette. Autres dessins placés avec un bord commun."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-dont-les-pages-forment-un-cercle/etape-04.webp",
+        "alt": "État de la maquette. Couvertures préparées avec deux pattes repliées."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-dont-les-pages-forment-un-cercle/etape-05.webp",
+        "alt": "État de la maquette. Couronne formée en rapprochant les couvertures."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-dont-les-pages-forment-un-cercle/etape-06.webp",
+        "alt": "État de la maquette. Vue de biais avec tous les volets ouverts dans le même sens."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-livre-de-trajets-lu-par-couches",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Livre de trajets lu par couches",
+    "description": "Superpose quatre pages de longueurs différentes pour comparer des chemins.",
+    "minutes": 45,
+    "materials": [
+      "Quatre papiers",
+      "Carton fin",
+      "Crayons de couleur",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Aligne les quatre feuilles à gauche. Marque le même point de départ sur chacune.",
+      "Découpe le bord droit d’une feuille en suivant une courbe.",
+      "Coupe deux autres bords courbes à des distances différentes du départ. Garde le quatrième bord entier.",
+      "Dessine de petits chemins qui partent du même point et arrivent à des endroits différents.",
+      "Aligne puis fixe les bords gauches. Laisse les bords coupés libres.",
+      "Ouvre le livre de biais. Vérifie qu’on voit les quatre couches et leurs chemins."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-trajets-lu-par-couches/etape-01.webp",
+        "alt": "Ligne de départ commune marquée sur quatre pages."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-trajets-lu-par-couches/etape-02.webp",
+        "alt": "Première page raccourcie en suivant une courbe."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-trajets-lu-par-couches/etape-03.webp",
+        "alt": "État de la maquette. Deux autres bords coupés à des longueurs progressives."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-trajets-lu-par-couches/etape-04.webp",
+        "alt": "État de la maquette. Petits chemins tracés avec début commun et fins différentes."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-trajets-lu-par-couches/etape-05.webp",
+        "alt": "État de la maquette. Bords reliés au dos en gardant les recouvrements."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-trajets-lu-par-couches/etape-06.webp",
+        "alt": "Livre de biais dont on voit les chemins et les quatre couches."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-double-lecture-par-pages-tournees-a-angle-droit",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Double lecture par pages tournées à angle droit",
+    "description": "Tourne deux séries de pages à angle droit sur le même support.",
+    "minutes": 45,
+    "materials": [
+      "Papier usagé",
+      "Carton",
+      "Crayon",
+      "Ciseaux",
+      "Ruban"
+    ],
+    "steps": [
+      "Prépare deux piles de pages de même largeur, dans deux couleurs.",
+      "Fixe la première pile au bord du haut du support de carton.",
+      "Fixe la seconde pile à un bord voisin du carton, à angle droit par rapport à la première.",
+      "Dessine une première suite qui se lit du haut vers le bas.",
+      "Dessine une seconde suite qui se lit en tournant les pages vers le côté.",
+      "Ouvre chaque série. Vérifie que les deux piles peuvent se soulever sans se gêner."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-double-lecture-par-pages-tournees-a-angle-droit/etape-01.webp",
+        "alt": "Deux piles de pages coupées à la même largeur."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-double-lecture-par-pages-tournees-a-angle-droit/etape-02.webp",
+        "alt": "État de la maquette. Première pile fixée au bord supérieur du fond."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-double-lecture-par-pages-tournees-a-angle-droit/etape-03.webp",
+        "alt": "État de la maquette. Seconde pile fixée à un côté voisin."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-double-lecture-par-pages-tournees-a-angle-droit/etape-04.webp",
+        "alt": "État de la maquette. Dessin A placé sur le parcours de haut en bas."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-double-lecture-par-pages-tournees-a-angle-droit/etape-05.webp",
+        "alt": "État de la maquette. Dessin B raccordé dans la rotation latérale."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-double-lecture-par-pages-tournees-a-angle-droit/etape-06.webp",
+        "alt": "État de la maquette. Deux orientations testées avec le même fond."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-carnet-a-dos-souple-et-pages-epaisses",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Carnet à dos souple et pages épaisses",
+    "description": "Relie trois pages en carton par deux charnières de tissu.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Papier",
+      "Chute de tissu",
+      "Colle",
+      "Règle"
+    ],
+    "steps": [
+      "Découpe trois panneaux de carton de même taille.",
+      "Prépare deux bandes de tissu. Laisse assez de tissu pour qu’un petit espace reste entre les panneaux.",
+      "Colle une bande derrière deux cartons en conservant l’espace entre eux.",
+      "Colle une seconde bande entre le carton du milieu et le troisième panneau.",
+      "Colle une feuille dessinée au centre de chaque panneau. Laisse libres les charnières.",
+      "Ouvre le livre à plat. Observe les deux petits espaces qui permettent aux cartons de se rabattre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-dos-souple-et-pages-epaisses/etape-01.webp",
+        "alt": "État de la maquette. Trois panneaux de carton mis au format."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-dos-souple-et-pages-epaisses/etape-02.webp",
+        "alt": "État de la maquette. Bandes de tissu préparées avec marge de jeu."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-dos-souple-et-pages-epaisses/etape-03.webp",
+        "alt": "État de la maquette. Première charnière collée au dos entre deux cartons."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-dos-souple-et-pages-epaisses/etape-04.webp",
+        "alt": "État de la maquette. Deuxième charnière installée sur le côté opposé du panneau central."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-dos-souple-et-pages-epaisses/etape-05.webp",
+        "alt": "État de la maquette. Feuilles dessinées collées au bord des panneaux."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-carnet-a-dos-souple-et-pages-epaisses/etape-06.webp",
+        "alt": "Livre ouvert à plat, espace et tissu visibles entre les pages."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-livre-en-cascade-avec-une-commande",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Livre en cascade avec une commande",
+    "description": "Prépare une tirette qui fait basculer quatre volets l’un après l’autre.",
+    "minutes": 50,
+    "materials": [
+      "Carton fin",
+      "Papier usagé",
+      "Colle",
+      "Règle",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Découpe une bande un peu plus longue que le support. Marque la ligne de départ.",
+      "Trace quatre plis courts à intervalles réguliers. Prépare les plis avec le doigt.",
+      "Colle le premier volet juste avant le premier pli. Laisse le pli libre.",
+      "Colle les trois volets suivants de la même façon. Ils se recouvrent par petites bandes.",
+      "Glisse la tirette sous la traverse collée au fond du livre sans y mettre de colle.",
+      "Tire doucement. Vérifie que les volets basculent l’un après l’autre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-en-cascade-avec-une-commande/etape-01.webp",
+        "alt": "Bande et ligne de départ mesurées."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-en-cascade-avec-une-commande/etape-02.webp",
+        "alt": "État de la maquette. Quatre plis courts tracés à intervalles égaux."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-en-cascade-avec-une-commande/etape-03.webp",
+        "alt": "Premier volet fixé juste avant le premier pli."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-en-cascade-avec-une-commande/etape-04.webp",
+        "alt": "État de la maquette. Trois autres volets montés en décalage."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-en-cascade-avec-une-commande/etape-05.webp",
+        "alt": "Bande glissée sous la traverse du fond."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-en-cascade-avec-une-commande/etape-06.webp",
+        "alt": "État de la maquette. Tirette actionnée, volets basculés dans l’ordre."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-livre-des-memes-objets-de-face-et-de-profil",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Livre des mêmes objets de face et de profil",
+    "description": "Compare les mêmes objets vus de face et vus de côté.",
+    "minutes": 45,
+    "materials": [
+      "Feuilles usagées",
+      "Carton de boîte",
+      "Crayons",
+      "Colle"
+    ],
+    "steps": [
+      "Dessine de face quatre objets simples à une taille que tu peux reproduire.",
+      "Dessine les mêmes objets de profil sur une autre feuille, dans le même ordre et à la même hauteur.",
+      "Prépare deux petits cahiers. Mets les vues de face dans le premier et les profils dans le second.",
+      "Prépare une couverture cartonnée. Fixe les deux cahiers par deux petites bandes de papier collées.",
+      "Ouvre une vue de face et retrouve son profil dans l’autre cahier.",
+      "Ouvre les deux cahiers ensemble. Vérifie que les deux vues d’un même objet se correspondent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-des-memes-objets-de-face-et-de-profil/etape-01.webp",
+        "alt": "État de la maquette. Quatre objets dessinés de face à taille constante."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-des-memes-objets-de-face-et-de-profil/etape-02.webp",
+        "alt": "État de la maquette. Même suite tracée de profil en gardant les hauteurs."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-des-memes-objets-de-face-et-de-profil/etape-03.webp",
+        "alt": "État de la maquette. Deux suites préparées en cahiers minces."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-des-memes-objets-de-face-et-de-profil/etape-04.webp",
+        "alt": "État de la maquette. Couverture centrale cartonnée et deux charnières fixées."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-des-memes-objets-de-face-et-de-profil/etape-05.webp",
+        "alt": "État de la maquette. Vues de face tournées et comparées aux profils."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-des-memes-objets-de-face-et-de-profil/etape-06.webp",
+        "alt": "État de la maquette. Deux cahiers ouverts avec un même objet au premier plan."
+      }
+    ]
+  },
+  {
+    "id": "acm-livres-artiste-livre-de-motifs-gaufres-a-lire-au-toucher",
+    "theme": "livres-d-artiste",
+    "level": "avance",
+    "title": "Livre de motifs gaufrés à lire au toucher",
+    "description": "Repousse des motifs dans le papier pour les reconnaître avec les doigts.",
+    "minutes": 45,
+    "materials": [
+      "Papier épais de récupération",
+      "Carton",
+      "Crayon émoussé",
+      "Ruban"
+    ],
+    "steps": [
+      "Trace quatre formes simples sur un gabarit de carton.",
+      "Pose un papier épais sur le gabarit. Repousse une forme en suivant son bord par le verso, avec la pointe émoussée du crayon.",
+      "Repousse les trois autres formes de la même manière. Évite de percer la feuille.",
+      "Réunis les feuilles avec une bande de ruban sur un côté.",
+      "Oriente le livre près d’une lumière latérale. Observe l’ombre des petits reliefs.",
+      "Ouvre le livre et fais reconnaître deux formes différentes en suivant le relief du bout du doigt."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-motifs-gaufres-a-lire-au-toucher/etape-01.webp",
+        "alt": "État de la maquette. Quatre formes simples tracées sur un gabarit rigide."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-motifs-gaufres-a-lire-au-toucher/etape-02.webp",
+        "alt": "État de la maquette. Première forme repoussée au crayon émoussé sur le verso."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-motifs-gaufres-a-lire-au-toucher/etape-03.webp",
+        "alt": "État de la maquette. Trois autres reliefs pressés avec la même méthode."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-motifs-gaufres-a-lire-au-toucher/etape-04.webp",
+        "alt": "Pages liées par un bord de ruban."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-motifs-gaufres-a-lire-au-toucher/etape-05.webp",
+        "alt": "État de la maquette. Chaque forme contrôlée avec une lumière latérale."
+      },
+      {
+        "src": "/lib/images/acm/livres-artiste-livre-de-motifs-gaufres-a-lire-au-toucher/etape-06.webp",
+        "alt": "Livre ouvert avec deux reliefs de directions différentes."
       }
     ]
   }
