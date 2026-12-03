@@ -2793,6 +2793,46 @@ test('le lot v118 note chaque sous-question historique et conserve la somme du b
   }
 })
 
+test('le lot v119 attribue un barème et un espace de réponse à 85 questions ouvertes des Fondations', () => {
+  const previous = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v118')
+  const reviewed = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v119')
+  assert.deepEqual(reviewed.units.map(({ id }) => id), previous.units.map(({ id }) => id))
+  const changes = reviewed.units.flatMap((unit, index) => unit === previous.units[index] ? [] : [[previous.units[index], unit]])
+  assert.equal(changes.length, 85)
+  for (const [old, unit] of changes) {
+    const { bloom, points, criteria } = unit.assessment
+    assert.equal(old.assessment, undefined, unit.id)
+    assert.equal(unit.kind, 'verification', unit.id)
+    assert.match(unit.module, /^10[1-7]$/)
+    assert.deepEqual(unit.approvedFor, old.approvedFor)
+    assert(['memoriser', 'comprendre', 'appliquer', 'analyser', 'creer'].includes(bloom), unit.id)
+    const sum = criteria.split('\n').reduce((total, line) => total + Number(line.split(' ')[0].replace(',', '.')), 0)
+    assert.equal(sum, points, unit.id)
+    const response = unit.numberedAnswers
+      ? { kind: 'numbered', answers: unit.numberedAnswers, ordered: true, columns: 2 } : { kind: 'simple', count: unit.responseLineCount }
+    assert(unit.numberedAnswers?.length === 6 || (unit.responseLineCount >= 1 && unit.responseLineCount <= 6), unit.id)
+    for (const diploma of unit.approvedFor) for (const logistiqueWordingMode of ['normal', 'falc']) {
+      const page = { ...config(diploma, unit.module, unit.kind), domain: 'logistique-eva',
+        logistiquePresentation: unit.numberedAnswers ? 'lignes-numerotees' : 'lignes-simples',
+        logistiqueWordingMode, logistiqueBankRevision: reviewed.revision }
+      const [item] = generateLogistique(page, 42, [unit]).items
+      assert.equal(item.prompt, unit.wording[logistiqueWordingMode], unit.id)
+      assert.equal(item.answer, unit.answer, unit.id)
+      assert.equal(item.points, points, unit.id)
+      assert.deepEqual(item.logistiqueResponseLines, response, unit.id)
+      assert(validLogistiquePages([{ ...page, libreItems: [item] }]), unit.id)
+    }
+  }
+  const examples = new Map(changes.map(([old, unit]) => [Number(unit.id.match(/-pdf-(\d+)/)[1]), { old, unit }]))
+  assert.match(examples.get(49).unit.answer, /entrer des marchandises/)
+  assert.match(examples.get(50).unit.answer, /envoyer des marchandises vers un autre pays/)
+  assert.deepEqual(examples.get(593).unit.numberedAnswers,
+    ['Réception', 'Contrôle de réception', 'Stockage', 'Prélèvement', 'Emballage', 'Livraison'])
+  assert.equal(examples.get(25).unit.assessment.bloom, 'creer')
+  assert.match(examples.get(437).unit.wording.falc, /expliquez pourquoi/)
+  assert.equal(examples.get(49).old.responseLineCount, undefined)
+})
+
 test('les variantes Libre de chaque trame conservent les modules, les notes et les données partagées', () => {
   const { logistiqueStoryTemplates, logistiqueStoryQuestions, logistiqueStoryQuestionChoices,
     originalLogistiqueStoryQuestion } = load(root + '/src/logistique/evaluation.ts')
