@@ -41,10 +41,11 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 | [r](../../src/francais/soutien/phrases/r.json) | 76 | 76 | 72 | 224 |
 | [s-s](../../src/francais/soutien/phrases/s-s.json) | 410 | 410 | 410 | 1 230 |
 | [s-z](../../src/francais/soutien/phrases/s-z.json) | 340 | 340 | 340 | 1 020 |
+| [t](../../src/francais/soutien/phrases/t.json) | 490 | 490 | 490 | 1 470 |
 | [u](../../src/francais/soutien/phrases/u.json) | 116 | 122 | 110 | 348 |
 | [x-gz](../../src/francais/soutien/phrases/x-gz.json) | 210 | 210 | 210 | 630 |
 | [y](../../src/francais/soutien/phrases/y.json) | 690 | 690 | 690 | 2 070 |
-| **Total des banques partagées** | **6 472** | **6 532** | **6 383** | **19 387** |
+| **Total des banques partagées** | **6 962** | **7 022** | **6 873** | **20 857** |
 
 Les 15 récits du thème « Les phrases » ont aussi été relus. Les 80 phrases servent à la lecture et à la remise en ordre. Les identifiants, les titres et les niveaux des récits sont conservés. [Récits d’Alphabétisation](../../src/alphabetisation/data/stories.ts)
 
@@ -55,7 +56,7 @@ Soutien français et Alphabétisation s’ouvrent sur la série de la lettre A e
 ## Vérifications
 
 ```sh
-node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu f g-g g-j gn h i ill in j k l m n o oi on ou p ph q r s-s s-z u x-gz y
+node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d e eu f g-g g-j gn h i ill in j k l m n o oi on ou p ph q r s-s s-z t u x-gz y
 node --test tests/soutien/shared-words.test.mjs
 node tests/soutien/series-browser.mjs
 ```
@@ -78,14 +79,15 @@ Dans la banque Q, les 60 phrases de « pâquerette » sont regroupées sous la m
 
 Dans la banque S prononcé /s/, « asperge » réunit les variantes au singulier et au pluriel. Les 60 phrases de « boucles d’oreilles » sont réunies sous la même entrée, avec 20 phrases par niveau.
 
+Dans la banque T, « tour Eiffel » et « agente d’entretien » regroupent chacune 60 phrases, soit 20 par niveau.
+
 ## Relecture à poursuivre
 
-- [ ] **T** — 1 110 phrases relues sur 1 470.
-- [ ] **Autres consonnes** — `v`, `w`, `x-ks`, `z`.
+- [ ] **Consonnes** — `v`, `w`, `x-ks`, `z`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **4 680 phrases dans 5 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **4 320 phrases dans 4 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
