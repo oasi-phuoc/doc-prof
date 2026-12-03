@@ -336,10 +336,12 @@ export function WorksheetSheet({
           const blankPx = block.inlineBlankPx == null ? undefined : clampInlineBlankPx(block.inlineBlankPx)
           const peBlank = tcfPeSlotDefaults(block.exerciseType)?.inlineBlankPx
           const inlineBlankClass = blankPx == null ? '' : ' has-inline-blank-width'
+          const answerLineClass = block.answerLineHeightPx == null ? '' : ' has-answer-line-height'
           const activityStyle = {
             '--inline-blank-px': blankPx == null ? undefined : `${blankPx}px`,
             '--tcf-blank-inline-px': peBlank == null ? undefined : `${peBlank}px`,
             '--question-gap': block.questionGapPx == null ? undefined : `${block.questionGapPx}px`,
+            '--activity-answer-line-height': block.answerLineHeightPx == null ? undefined : `${block.answerLineHeightPx}px`,
           } as CSSProperties
           const map = block.items[0]?.sionMap
           if (block.realMapPart && map) {
@@ -423,7 +425,7 @@ export function WorksheetSheet({
           return (
             <WorksheetSettingsScope target={activitySettingsTarget} key={`${block.exerciseType}-${block.exerciseIndex}`}>
             <section
-              className={`exercise-block${evalMode ? ' is-evaluation' : ''}${isGrammarScenario ? ' is-grammar-scenario' : ''}${inlineBlankClass}`}
+              className={`exercise-block${evalMode ? ' is-evaluation' : ''}${isGrammarScenario ? ' is-grammar-scenario' : ''}${inlineBlankClass}${answerLineClass}`}
               data-exercise-type={block.exerciseType}
               data-source-block-index={blockIndex}
               style={activityStyle}

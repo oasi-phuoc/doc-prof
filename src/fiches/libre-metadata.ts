@@ -1,4 +1,4 @@
-import { COLUMN_GAP_PX_MAX, QUESTION_GAP_PX_MAX, validActivityGap } from '../math/activity-spacing.ts'
+import { ANSWER_LINE_HEIGHT_PX_MAX, ANSWER_LINE_HEIGHT_PX_MIN, COLUMN_GAP_PX_MAX, QUESTION_GAP_PX_MAX, validActivityGap } from '../math/activity-spacing.ts'
 
 export const LIBRE_IMAGE_MAX_CHARS = 120_000
 export const FICHE_BODY_MAX_CHARS = 800_000
@@ -114,6 +114,9 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
         !Array.isArray(value.questions) || !validTcfMetadata(value)))) return false
     if (block.questionGapPx !== undefined && !validActivityGap(block.questionGapPx, QUESTION_GAP_PX_MAX)) return false
     if (block.columnGapPx !== undefined && !validActivityGap(block.columnGapPx, COLUMN_GAP_PX_MAX)) return false
+    if (block.sheetTitle !== undefined && typeof block.sheetTitle !== 'string') return false
+    if (block.answerLineHeightPx !== undefined && (!validActivityGap(block.answerLineHeightPx, ANSWER_LINE_HEIGHT_PX_MAX) ||
+      block.answerLineHeightPx < ANSWER_LINE_HEIGHT_PX_MIN)) return false
     if (block.santeMatchEdits !== undefined && (!record(block.santeMatchEdits) ||
       Object.entries(block.santeMatchEdits).some(([id, edit]) => !validId(id) || !record(edit) ||
         typeof edit.label !== 'string' || typeof edit.imageSrc !== 'string' ||

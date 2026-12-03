@@ -230,6 +230,8 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
   return {
     exerciseType: type.id,
     mathTheoryStepNumbering: prev?.exerciseType === type.id ? prev.mathTheoryStepNumbering : undefined,
+    sheetTitle: prev?.exerciseType === type.id ? prev.sheetTitle : undefined,
+    answerLineHeightPx: prev?.exerciseType === type.id ? prev.answerLineHeightPx : undefined,
     sionMapBackground: prev?.exerciseType === type.id ? prev.sionMapBackground : undefined,
     realMapId: prev?.exerciseType === type.id ? prev.realMapId : undefined,
     realMapColumns: prev?.exerciseType === type.id ? prev.realMapColumns : undefined,

@@ -623,8 +623,9 @@ export function buildPage(
             ? ((libre?.instruction ?? result.instruction)?.replace(/^Théorie — /, '') || `Théorie`)
             : isJeux
               ? (exerciseTypeById[block.exerciseType]?.label ?? `Jeu ${exerciseIndex}`)
-              : (block.sheetTitle ?? tpfPlacementTask(block.exerciseType)?.label ?? `Exercice ${exerciseIndex}`),
+              : (block.sheetTitle?.trim() || tpfPlacementTask(block.exerciseType)?.label || `Exercice ${exerciseIndex}`),
       instruction: libre?.instruction ?? result.instruction,
+      answerLineHeightPx: block.answerLineHeightPx,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
       columns: config.domain === 'gattegno' || items.some(item => item.spatialReasoning) ? 1 : block.columns,

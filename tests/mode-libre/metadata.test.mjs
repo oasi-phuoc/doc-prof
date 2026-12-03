@@ -16,6 +16,10 @@ test('le curseur de questions accepte 50 px et conserve les anciennes valeurs', 
   assert(validLibreMetadata([{ ...page, questionGapPx: 50, extraBlocks: [{ questionGapPx: 50, inlineBlankPx: 250 }] }]))
   assert(!validLibreMetadata([{ ...page, questionGapPx: 51 }]))
   assert(!validLibreMetadata([{ ...page, columnGapPx: 33 }]))
+  assert(validLibreMetadata([{ ...page, sheetTitle: 'Calcul flash', answerLineHeightPx: 16, extraBlocks: [{ answerLineHeightPx: 48 }] }]))
+  assert(!validLibreMetadata([{ ...page, sheetTitle: 42 }]))
+  assert(!validLibreMetadata([{ ...page, answerLineHeightPx: 15 }]))
+  assert(!validLibreMetadata([{ ...page, extraBlocks: [{ answerLineHeightPx: 49 }] }]))
 })
 
 test('les verrous et les identités incohérentes sont refusés', () => {

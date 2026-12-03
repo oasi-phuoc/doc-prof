@@ -22,7 +22,18 @@ function measureGrid(element) {
 try {
   const context = await browser.newContext({ baseURL, viewport: { width: 1440, height: 900 } })
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: baseURL }])
+  let savedRecipe
+  await context.route('**/fiches/effets-reglages', async (route) => {
+    assert.equal(route.request().method(), 'PUT')
+    const { name, recipe } = route.request().postDataJSON()
+    savedRecipe = recipe
+    await route.fulfill({ json: { fiche: { id: 'effets-reglages', name, recipe,
+      domains: recipe.pages.map(({ domain }) => domain), createdAt: '2026-12-03T08:00:00Z', updatedAt: '2026-12-03T08:00:00Z',
+    } } })
+  })
   await context.addInitScript(() => {
+    localStorage.setItem('clairfle-fiche-sync', 'libre-test-only')
+    if (history.state?.clairfleFiche) return
     const addition = { domain: 'algèbre', topic: 'addition', exerciseType: 'addition-ligne', difficulty: 'moyen', count: 6, columns: 2 }
     history.replaceState({ ...history.state, clairfleFiche: {
       id: 'effets-reglages', name: 'Réglages des additions',
@@ -33,6 +44,7 @@ try {
           { ...addition, extraBlocks: [{ ...addition, questionGapPx: 11, columnGapPx: 13 }] },
           { ...addition, exerciseType: 'math-theorie-addition', count: 1, columns: 1 },
           { domain: 'soutien-fr', topic: 'soutien-voyelles', exerciseType: 'soutien-a-relier', difficulty: 'moyen', count: 4, columns: 2 },
+          { domain: 'vie-scolaire', topic: 'vie-scolaire-reglement', exerciseType: 'vie-scolaire-reglement-pe', difficulty: 'facile', count: 1, columns: 1 },
         ],
       },
     } }, '')
@@ -44,6 +56,7 @@ try {
   const print = page.locator('.print-only-sheets ' + grids)
   await screen.nth(1).waitFor()
   await page.evaluate(() => document.fonts.ready)
+  assert.equal(await page.getByRole('textbox', { name: 'Titre de l’activité', exact: true }).count(), 0)
 
   const columns = () => page.getByRole('group', { name: 'Nombre de colonnes', exact: true })
   for (const value of [1, 3]) {
@@ -53,6 +66,24 @@ try {
 
   await button(page, 'Mode libre').click()
   const panel = page.locator('#activity-editor')
+  const title = panel.getByRole('textbox', { name: 'Titre de l’activité', exact: true })
+  const presentation = panel.locator('details.worksheet-settings')
+  const headings = '.exercise-block[data-exercise-type="addition-ligne"] > .exercise-heading h3'
+  const screenHeadings = page.locator(`.a4-frame ${headings}`)
+  const printHeadings = page.locator(`.print-only-sheets ${headings}`)
+  const originalTitles = await screenHeadings.allTextContents()
+  assert.equal(originalTitles.length, 2)
+  await presentation.locator('summary').click()
+  for (const value of ['Calcul flash', 'Additions du jour']) {
+    await title.fill(value)
+    assert.deepEqual(await screenHeadings.allTextContents(), [value, originalTitles[1]])
+    assert.deepEqual(await printHeadings.allTextContents(), [value, originalTitles[1]])
+  }
+  await button(panel, 'Rétablir le titre d’origine').click()
+  assert.deepEqual(await screenHeadings.allTextContents(), originalTitles)
+  await button(panel, 'Annuler').click()
+  assert.equal(await screenHeadings.first().textContent(), 'Additions du jour')
+  assert.equal(await panel.getByRole('slider', { name: 'Hauteur des lignes de réponse', exact: true }).count(), 0)
   const spacing = panel.locator('details').filter({ has: page.getByText('Espacement de l’activité', { exact: true }) })
   async function openSpacing() {
     if (await spacing.getAttribute('open') === null) await spacing.locator('summary').click()
@@ -105,6 +136,7 @@ try {
   await button(panel, 'Page 2').click()
   assert.equal(await quantity.count(), 0)
   assert.equal(await columns().count(), 0)
+  assert.equal(await title.count(), 0)
 
   await button(panel, 'Page 3').click()
   await openSpacing()
@@ -117,7 +149,51 @@ try {
     assert.equal(await page.locator('.print-only-sheets ' + innerRows).first().evaluate((cell) => getComputedStyle(cell).paddingTop), `${value}px`)
     await page.emulateMedia({ media: 'screen' })
   }
-  console.log('Colonnes et espacements mesurés à deux valeurs sur l’aperçu et le rendu imprimable, avec cas inapplicables.')
+
+  await button(panel, 'Page 4').click()
+  await openSpacing()
+  const answerHeight = spacing.getByRole('slider', { name: 'Hauteur des lignes de réponse', exact: true })
+  const writing = '[data-exercise-type="vie-scolaire-reglement-pe"] .tcf-lignes .tcf-ligne'
+  const screenLines = page.locator(`.a4-frame ${writing}`)
+  const printLines = page.locator(`.print-only-sheets ${writing}`)
+  const measured = (locator) => locator.evaluateAll(lines => lines.map(line => line.offsetHeight))
+  const originalHeights = await measured(screenLines)
+  assert(originalHeights.length > 1)
+  for (const value of [20, 38]) {
+    await answerHeight.fill(String(value))
+    const expected = originalHeights.map(() => value)
+    assert.deepEqual(await measured(screenLines), expected)
+    await page.emulateMedia({ media: 'print' })
+    assert.deepEqual(await measured(printLines), expected)
+    await page.emulateMedia({ media: 'screen' })
+  }
+  await button(spacing, 'Rétablir la valeur par défaut · Hauteur des lignes de réponse').click()
+  assert.deepEqual(await measured(screenLines), originalHeights)
+  await button(panel, 'Annuler').click()
+  assert.deepEqual(await measured(screenLines), originalHeights.map(() => 38))
+
+  await button(page, 'Enregistrer').click()
+  const dialog = page.getByRole('dialog', { name: 'Enregistrer la fiche' })
+  await dialog.getByRole('textbox', { name: 'Enregistré par', exact: true }).fill('Enseignante témoin')
+  await button(dialog, 'Mettre à jour').click()
+  await dialog.waitFor({ state: 'detached' })
+  assert.equal(savedRecipe.pages[0].sheetTitle, 'Additions du jour')
+  assert.equal(savedRecipe.pages[0].extraBlocks[0].sheetTitle, undefined)
+  assert.equal(savedRecipe.pages[3].answerLineHeightPx, 38)
+  await page.reload()
+  await panel.waitFor()
+  assert.equal(await screenHeadings.first().textContent(), 'Additions du jour')
+  await button(panel, 'Page 4').click()
+  assert.deepEqual(await measured(screenLines), originalHeights.map(() => 38))
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.reload()
+  await button(panel, 'Page 4').click()
+  await openSpacing()
+  assert.equal(await answerHeight.inputValue(), '38')
+  await answerHeight.fill('20')
+  await button(page.getByRole('group', { name: 'Afficher en mode libre' }), 'Aperçu').click()
+  assert.deepEqual(await measured(screenLines), originalHeights.map(() => 20))
+  console.log('Titres, colonnes, espacements et hauteur des lignes vérifiés dans l’aperçu, le rendu imprimable et la recette.')
 } finally {
   await browser.close()
 }

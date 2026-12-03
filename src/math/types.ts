@@ -1044,6 +1044,8 @@ export type ExerciseBlock = {
   exerciseNo?: number
   /** Titre de fiche à la place de « Exercice N » (ex. « Exercice 3 bis »). */
   sheetTitle?: string
+  /** Hauteur imprimée d’une ligne de réponse écrite. */
+  answerLineHeightPx?: number
   /** TCM CFR exercice 3 : sens imposé. Absent = les deux sens dans le même exercice. */
   orderAscending?: boolean
   /** TCM CFR exercices 26 et 27 : afficher la forme comme aide. Absent = affichée. */
@@ -1377,6 +1379,7 @@ export type WorksheetBlock = {
   exerciseIndex: number
   title: string
   instruction: string
+  answerLineHeightPx?: number
   items: MathItem[]
   columns: number
   questionGapPx?: number

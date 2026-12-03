@@ -728,3 +728,7 @@
 .a5-half .logistique-visual-photos li::after {
   display: none;
 }
+.exercise-block.has-answer-line-height :is(.tcf-lignes > .tcf-ligne, .tcf-lignes > li > .tcf-ligne, .grammar-production-lines > .answer-line-field) {
+  height: var(--activity-answer-line-height);
+  min-height: var(--activity-answer-line-height);
+}

@@ -32,6 +32,8 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     santeListeningTrack: page.santeListeningTrack,
     santeListeningPhrases: page.santeListeningPhrases,
     exerciseNo: page.exerciseNo,
+    sheetTitle: page.sheetTitle,
+    answerLineHeightPx: page.answerLineHeightPx,
     pointsPerQuestion: page.pointsPerQuestion,
     track: page.track,
     verbGroup: page.verbGroup,

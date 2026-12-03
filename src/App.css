@@ -2222,6 +2222,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   display:flex;align-items:flex-end;justify-content:flex-start;gap:8px;flex-wrap:wrap
 }
 .exercise-heading-title-row:has(h3){border-bottom:.5pt solid var(--purple);padding-bottom:2px}
+.exercise-heading-title-row h3{min-width:0;overflow-wrap:anywhere}
 .exercise-heading-audio{
   width:min(260px,100%);height:32px;margin:0 0 1px;flex:1 1 180px;max-width:280px
 }
@@ -5516,7 +5517,7 @@ textarea.pill-input,
 .libre-selection-filters>label:not(.libre-field),.libre-selection-filters>[role="status"]{
   min-height:40px;display:flex;align-items:center;gap:6px
 }
-.worksheet-settings:not(:has(.worksheet-settings-row)){display:none}
+.worksheet-settings:not(:has(.worksheet-settings-row,.activity-title-setting)){display:none}
 .worksheet-settings-list{display:grid;gap:6px}
 .worksheet-settings-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .worksheet-settings-row>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}

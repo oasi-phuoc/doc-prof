@@ -13,7 +13,7 @@ import { DraftGridControls } from '@/components/generator/DraftGridControls'
 import { worksheetBlockColumns } from '@/components/generator/sheet-items'
 import { rememberSpacingPreferences, rememberSpacingSection, spacingSectionOpen } from '@/components/generator/libre/preferences'
 import { RangeSetting } from './RangeSetting'
-import { COLUMN_GAP_PX_MAX, QUESTION_GAP_PX_DEFAULT, QUESTION_GAP_PX_MAX, QUESTION_GAP_PX_MIN } from '@/math/activity-spacing'
+import { ANSWER_LINE_HEIGHT_PX_MAX, ANSWER_LINE_HEIGHT_PX_MIN, COLUMN_GAP_PX_MAX, QUESTION_GAP_PX_DEFAULT, QUESTION_GAP_PX_MAX, QUESTION_GAP_PX_MIN } from '@/math/activity-spacing'
 import { INLINE_BLANK_PX_DEFAULT, INLINE_BLANK_PX_MAX, INLINE_BLANK_PX_MIN } from '@/tcf/inline-blank'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import type { CoordTool } from '@/components/generator/useCoordEditing'
@@ -38,6 +38,7 @@ export type SettingsPanelProps = {
   previewFrameRef: RefObject<HTMLDivElement | null>
   previewWorksheets: WorksheetPage[]
   previewMode: PreviewMode
+  onWorksheetSettingsTarget: (target: HTMLDivElement | null) => void
   spacingPreferenceKey?: string
   liveCoordQuestions?: boolean
   worksheets: WorksheetPage[]
@@ -199,14 +200,28 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
   const columns = rendered ? worksheetBlockColumns(rendered) : 1
   const hasRowSpacing = items.length > columns || items.some(({ layout }) => layout !== 'inline')
   const hasColumnSpacing = columns > 1 && items.length > 1
+  const standard = p.mathAssessment === 'standard' || p.frenchAssessment === 'standard'
+  const heading = libre && !standard && !p.isJeuxDomain
+    ? p.worksheets.filter((sheet, index) => (sheet.configIndex ?? index) === p.pageIndex)
+      .flatMap((sheet) => sheet.blocks.filter(isActiveBlock))
+      .find((block) => block.exerciseIndex > 0 && block.title && block.items.length > 0 &&
+        !block.items.some(({ layout, acm, logistiqueGlossaryEntry }) => layout === 'theory' || acm || logistiqueGlossaryEntry))
+    : undefined
   const [inlineBlankWidth, setInlineBlankWidth] = useState<number>()
+  const [answerLineHeight, setAnswerLineHeight] = useState<number>()
   useEffect(() => {
     const stage = p.previewFrameRef.current?.closest('.sheet-stage')
+    const active = `[data-source-block-index="${p.safeBlockIndex}"]`
     const blank = libre ? stage?.querySelector<HTMLElement>(
-      `[data-source-block-index="${p.safeBlockIndex}"] .inline-answer-line`,
+      `${active} .inline-answer-line`,
+    ) : undefined
+    const line = libre && !standard ? stage?.querySelector<HTMLElement>(
+      `${active} :is(.tcf-lignes > .tcf-ligne, .tcf-lignes > li > .tcf-ligne, .grammar-production-lines > .answer-line-field)`,
     ) : undefined
     setInlineBlankWidth(blank ? blank.offsetWidth || INLINE_BLANK_PX_DEFAULT : undefined)
-  }, [libre, p.previewFrameRef, p.previewWorksheets, p.previewMode, p.safeSheetIndex, p.safeBlockIndex])
+    // Sur téléphone, la feuille est masquée pendant l’édition.
+    setAnswerLineHeight(line ? line.offsetHeight || Number.parseFloat(getComputedStyle(line).height) || undefined : undefined)
+  }, [libre, standard, p.previewFrameRef, p.previewWorksheets, p.previewMode, p.safeSheetIndex, p.safeBlockIndex])
   return (
     <>
       {p.recovery}
@@ -392,7 +407,7 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
       </div>
       {libre && (
         <div className="libre-sheet-settings">
-          {(hasRowSpacing || hasColumnSpacing || inlineBlankWidth != null) && (
+          {(hasRowSpacing || hasColumnSpacing || inlineBlankWidth != null || answerLineHeight != null) && (
             <details className="libre-theory-block" key={p.spacingPreferenceKey}
               open={spacingSectionOpen(p.spacingPreferenceKey)}
               onToggle={(event) => rememberSpacingSection(p.spacingPreferenceKey, event.currentTarget.open)}>
@@ -402,6 +417,12 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
                   value={p.activeBlock.inlineBlankPx ?? inlineBlankWidth}
                   onChange={(inlineBlankPx) => p.updatePage({ inlineBlankPx })}
                   onReset={p.activeBlock.inlineBlankPx == null ? undefined : () => p.updatePage({ inlineBlankPx: undefined })} />
+              </div>}
+              {answerLineHeight != null && <div className="settings-section">
+                <RangeSetting label="Hauteur des lignes de réponse" min={ANSWER_LINE_HEIGHT_PX_MIN} max={ANSWER_LINE_HEIGHT_PX_MAX}
+                  value={p.activeBlock.answerLineHeightPx ?? answerLineHeight}
+                  onChange={(answerLineHeightPx) => p.updatePage({ answerLineHeightPx })}
+                  onReset={p.activeBlock.answerLineHeightPx == null ? undefined : () => p.updatePage({ answerLineHeightPx: undefined })} />
               </div>}
               {hasRowSpacing && <div className="settings-section">
                 <RangeSetting label="Entre les lignes de questions" min={QUESTION_GAP_PX_MIN} max={QUESTION_GAP_PX_MAX}
@@ -416,6 +437,20 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
                 }} />}
             </details>
           )}
+          <details className="libre-theory-block worksheet-settings">
+            <summary>Présentation du contenu</summary>
+            {heading && <div className="settings-section activity-title-setting">
+              <label className="libre-field">
+                <span>Titre de l’activité</span>
+                <input className="pill-input" type="text" maxLength={120} value={p.activeBlock.sheetTitle ?? ''}
+                  placeholder={heading.title}
+                  onChange={(event) => p.updatePage({ sheetTitle: event.currentTarget.value || undefined })} />
+              </label>
+              {p.activeBlock.sheetTitle && <button type="button" className="button small secondary"
+                onClick={() => p.updatePage({ sheetTitle: undefined })}>Rétablir le titre d’origine</button>}
+            </div>}
+            <div className="worksheet-settings-list" ref={p.onWorksheetSettingsTarget} />
+          </details>
           {p.presentation}
         </div>
       )}

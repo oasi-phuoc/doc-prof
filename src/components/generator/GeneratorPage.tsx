@@ -881,6 +881,7 @@ export function GeneratorPage({
     previewFrameRef,
     previewWorksheets,
     previewMode: mode,
+    onWorksheetSettingsTarget: setWorksheetSettingsTarget,
     mathAssessment: mathAssessment ? (mathAssessment.custom ? 'custom' : 'standard') as 'custom' | 'standard' : null,
     frenchAssessment: frenchAssessmentStatus,
     onCopyAssessment: assessment && !assessment.custom && libreMode ? () => copyAssessment() : undefined,
@@ -1198,10 +1199,6 @@ export function GeneratorPage({
                     <button type="button" className="button small secondary" disabled={assessmentGroup >= assessmentGroups.length - 1} onClick={() => moveAssessmentBlock(1)}>Descendre l’exercice</button>
                   </>}
                 </div>}
-                <details className="libre-theory-block worksheet-settings">
-                  <summary>Présentation du contenu</summary>
-                  <div className="worksheet-settings-list" ref={setWorksheetSettingsTarget} />
-                </details>
                 {ctx.isFormes && activeBlock.coordLibre && !activeBlock.libreItems?.length && (
                   <div role="group" aria-label="Formes à placer">
                     <FormesPalette
