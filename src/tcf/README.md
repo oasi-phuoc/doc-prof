@@ -35,8 +35,14 @@ Le domaine utilise l’en-tête, les fiches élève et corrigé, les réglages d
 | Compétence | Banque | Série proposée |
 |---|---:|---|
 | CE | 8 documents | Consignes, correspondance, comparaison d’offres, article |
-| CO | 130 exercices | Extraits courts, extraits moyens, document long, situations illustrées |
+| CO | 180 exercices | Extraits courts, extraits moyens, document long, situations illustrées |
 | PE | 9 sujets | Message, récit, comparaison et argumentation |
 | PO | 9 sujets | Entretien dirigé, interaction, expression d’un point de vue |
 
 Les nouveaux exercices de CE, PE et PO sont des adaptations pédagogiques. Les documents de lecture reprennent les tableaux de comparaison des pages 32 à 39, les exemples de rédaction des pages 61 à 66 et le script oral de la page 87. Les sujets de production reprennent les situations et les exemples des pages 61 à 75 et 87 à 88. Le projet d’ateliers citoyens s’appuie aussi sur le dialogue déjà en banque. [Corrigés DELF B1](../../docs/tcf/delf-actif-20261113/sources/transcriptions-corriges-b1.txt).
+
+### Écoutes Édito B1
+
+Les 47 enregistrements transmis avec le PDF de transcription alimentent 65 pistes et 229 questions originales. Les questions suivent l’ordre de l’écoute et proposent un QCM ou une réponse écrite courte. Les annonces et dialogues successifs sont découpés à partir de la première écoute, avec une transcription par extrait. Le registre `content/edito-b1-sources.json` conserve le nom du fichier reçu, son empreinte et les bornes des extraits.
+
+Ce lot est classé en A2–B1 dans la banque TCF. Le tag `niveau-strict` le réserve à ce niveau pour le choix manuel et les tirages. La Grammaire réutilise 42 enregistrements en B1 et Sciences et santé en réutilise 8 pour les habitudes alimentaires, le bien-être, la pharmacie et les soins.

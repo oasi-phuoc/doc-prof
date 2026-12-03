@@ -36,7 +36,7 @@ import {
   TCF_LONG_DEFAULT_QUESTIONS,
 } from './draw-series'
 import { filledForms, isTcfBaremeConsigne, resolveQuestionForm } from './formes'
-import { tcfBank, tcfExerciseById, tcfSlotBank } from './loader'
+import { tcfBank, tcfExerciseAllowedAtLevel, tcfExerciseById, tcfSlotBank } from './loader'
 import { melangerChoix } from './melanger'
 import { tcfPeSlotDefaults } from './pe-defaults'
 import { peEvaluation } from './pe-evaluation'
@@ -659,7 +659,7 @@ export function resolveTcfExercise(config: PageConfig, rng: Rng): TcfExercise | 
   const legacy = slot ? undefined : tcfTypeByTypeId[config.exerciseType]
   if (!slot && !legacy) return undefined
   const competence = (slot ?? legacy)!.competence
-  if (config.tcfExercise?.competence === competence && (!sameLevel || config.tcfExercise.niveau === niveau)) {
+  if (config.tcfExercise?.competence === competence && tcfExerciseAllowedAtLevel(config.tcfExercise, niveau, sameLevel)) {
     return finishTcfExercise(config.tcfExercise, config, true)
   }
   if (config.domain === TPF_DOMAIN && tpfPlacementTask(config.exerciseType)) {
@@ -728,7 +728,7 @@ export function resolveTcfExercise(config: PageConfig, rng: Rng): TcfExercise | 
   }
 
   const pinned = tcfExerciseById(config.tcfBankId)
-  if (pinned?.competence === competence && (!sameLevel || pinned.niveau === niveau)) {
+  if (pinned?.competence === competence && tcfExerciseAllowedAtLevel(pinned, niveau, sameLevel)) {
     return finishTcfExercise(pinned, config, false)
   }
   const chosen = bank.find((ex) => ex.id === config.tcfBankId)

@@ -13,7 +13,7 @@ import {
   tcfCoConsigneForType,
 } from './consignes'
 import { filledForms, switchQuestionForm } from './formes'
-import { tcfBank, tcfBankAllLevels } from './loader'
+import { tcfBank, tcfBankAllLevels, tcfCoBankForLevel } from './loader'
 import { tcfObjectTheme } from './object-pool'
 import { emptyTcfExercise, tcfExerciseId } from './templates'
 import type {
@@ -42,7 +42,7 @@ export type TcfComposeOpts = {
 }
 
 function coSources(niveau: TcfNiveau, opts: TcfComposeOpts): TcfExercise[] {
-  return opts.sameLevel ? tcfBank(niveau, 'CO') : tcfBankAllLevels('CO')
+  return tcfCoBankForLevel(niveau, opts.sameLevel)
 }
 
 /**

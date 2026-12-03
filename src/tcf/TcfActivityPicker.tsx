@@ -24,7 +24,7 @@ function activityOptions(typeId: string, niveau: TcfNiveau, sameLevel: boolean, 
   const slot = tcfSlotByTypeId[typeId]
   const kind = placement ? null : tcfCoAudioKind(typeId)
   if (kind) {
-    const pool = tcfCoAudioPool(kind, sameLevel ? niveau : undefined)
+    const pool = tcfCoAudioPool(kind, niveau, sameLevel)
     const slotCount = tcfCoAudioSlotCount(typeId) ?? 1
     const series = new Map<string, string[]>()
     if (kind === 'court' || kind === 'moyen') {

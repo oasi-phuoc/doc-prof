@@ -15,7 +15,7 @@ import { GrammarLevelControl } from './GrammarLevelControl'
 import { grammarSupportChange, GrammarSupportPicker } from './GrammarSupportPicker'
 import { CurriculumSupportPicker } from './CurriculumSupportPicker'
 import { canReplaceActivitySupport } from './SupportBankSelect'
-import { grammarCoThemeForType } from '@/grammaire/exercises/co-themes'
+import { GRAMMAR_CO_LEVELS, grammarCoThemeForType } from '@/grammaire/exercises/co-themes'
 import { defaultGrammarCoLevel, grammarCoEntries, hasGrammarCoTheme } from '@/grammaire/exercises/co-bank'
 import { grammarSkillGroupForType, grammarSkillSupports, grammarTypeForMenu } from '@/grammaire/exercises/skill-banks'
 import { grammarScenarioFor, grammarScenarios } from '@/grammaire/exercises/parcours'
@@ -691,8 +691,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               {isGrammaireDomain && showGrammarCoLevel ? (
                 <GrammarCoLevelControl
                   value={grammarCoLevel}
-                  a1Available={grammarCoBank.some(({ supports }) => supports.some(support => support.level === 'A1'))}
-                  a2Available={grammarCoBank.some(({ supports }) => supports.some(support => support.level === 'A2'))}
+                  levels={GRAMMAR_CO_LEVELS.filter(level => grammarCoBank.some(({ supports }) =>
+                    supports.some(support => support.level === level)))}
                   onChange={level => {
                     const eligible = grammarCoBank.filter(({ supports }) => supports.some(support => support.level === level))
                     const row = eligible.find(({ source }) => source.subthemeId === grammarCoTheme.subId) ?? eligible[0]

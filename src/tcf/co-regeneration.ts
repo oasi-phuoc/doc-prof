@@ -8,7 +8,7 @@ import {
 import { resolveTcfAudioReference } from './audio-replacements'
 import { asQcmTextePrefer, drawQuestionsInBankOrder } from './draw-series'
 import { hasTcfLockedQuestions } from './libre-questions'
-import { tcfBank, tcfBankAllLevels } from './loader'
+import { tcfCoBankForLevel } from './loader'
 import type { TcfCoSixCourts, TcfCoTroisMoyens, TcfExercise, TcfQuestion } from './types'
 
 type GroupedAudio = TcfCoSixCourts | TcfCoTroisMoyens
@@ -61,7 +61,7 @@ export function rerollUnlockedTcfTracks(exercise: TcfExercise, rng: Rng, sameLev
   if (!isGroupedTcfAudio(exercise)) return exercise
   const indices = freeTrackIndices(exercise)
   if (!indices.length) return exercise
-  const sources = sameLevel ? tcfBank(exercise.niveau, 'CO') : tcfBankAllLevels('CO')
+  const sources = tcfCoBankForLevel(exercise.niveau, sameLevel)
   const entries = exercise.type_exercice === 'six_courts' ? tcfCourtAudioEntries(sources) : tcfMoyenAudioEntries(sources)
   const used = new Set(exercise.support.audios.map(resolveTcfAudioReference))
   let next: TcfExercise = exercise

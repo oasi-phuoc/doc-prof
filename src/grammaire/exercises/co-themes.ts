@@ -40,7 +40,8 @@ export const GRAMMAR_CO_THEMES = [
   {id:'integration-entreprise',label:'S’intégrer dans l’entreprise',topic:'gram-demander',subId:'co-integration-entreprise'},
 ] as const
 export type GrammarCoThemeId = (typeof GRAMMAR_CO_THEMES)[number]['id']
-export type GrammarCoLevel = 'A1' | 'A2'
+export const GRAMMAR_CO_LEVELS = ['A1', 'A2', 'B1'] as const
+export type GrammarCoLevel = (typeof GRAMMAR_CO_LEVELS)[number]
 export function grammarCoTypeId(subId: string): string {return `gram-ex-${subId}-co-theme`}
 export function grammarCoThemeForType(typeId: string) {
   return GRAMMAR_CO_THEMES.find(theme=>grammarCoTypeId(theme.subId)===typeId||

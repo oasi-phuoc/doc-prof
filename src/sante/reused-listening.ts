@@ -1,4 +1,5 @@
 import { grammarCoEntries } from '@/grammaire/exercises/co-bank'
+import { editoB1ListeningSources } from '@/tcf/edito-b1'
 import type { SanteActivity, SanteLevel } from './types'
 
 const label = 'Compréhension orale'
@@ -38,4 +39,7 @@ export const santeReusedListeningActivities: readonly SanteActivity[] = [
   tcfTrack('bien-etre', 'ecrans', 'B1', 'tcf-delf-actif-b1-026-01', 'La télévision, la détente et le sommeil', [0, 5, 6, 7, 9]),
   tcfTrack('stress', 'controle', 'B1', 'tcf-ss-b1-s9-co-2', 'Le stress avant un contrôle', [0, 2, 3, 4, 5, 8]),
   tcfTrack('stress', 'charge-scolaire', 'B1', 'tcf-delf-actif-b1-016-01', 'Alléger et répartir le travail au lycée', [0, 1, 2, 3, 4, 6, 8, 9]),
+  ...editoB1ListeningSources.flatMap<SanteActivity>(({ exercise, source, healthTheme }) => healthTheme && exercise.scene
+    ? [tcfTrack(healthTheme, `edito-${source.filename.slice(0, 3)}`, 'B1', exercise.id, exercise.scene)]
+    : []),
 ]

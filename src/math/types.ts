@@ -1113,7 +1113,7 @@ export type ExerciseBlock = {
   /** Modes de réponse par question (compréhension orale) : QCM / texte / images. */
   oralAnswerModes?: Array<'qcm' | 'text' | 'images'>
   /** Imported grammar listening lots: all current sources are A1; A2 is separate. */
-  grammarCoLevel?: 'A1' | 'A2'
+  grammarCoLevel?: 'A1' | 'A2' | 'B1'
   grammarCoAudioId?: string
   grammarCoFormat?: 'questions' | 'true-false'
   grammarCoStatementSelection?: { audioId: string; ids: string[] }

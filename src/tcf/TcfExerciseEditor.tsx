@@ -37,7 +37,7 @@ import {
   toggleTcfBankQuestion,
 } from './ce-questions'
 import { drawTcfSeries } from './draw-series'
-import { tcfBank, tcfBankAllLevels, tcfExerciseById, tcfSlotBank } from './loader'
+import { tcfBank, tcfCoBankForLevel, tcfExerciseById, tcfSlotBank } from './loader'
 import { checkTcfSupport, hasTcfLockedQuestions, identifyTcfQuestions, isTcfStructuredCorrectionComplete, usesTcfStructuredCorrection } from './libre-questions'
 import { QuestionEditor } from './QuestionEditor'
 import { emptyTcfExercise, emptyTcfQuestion, tcfExerciseId } from './templates'
@@ -1189,11 +1189,11 @@ export function TcfExerciseEditor({
     return emptyTcfExercise(niveau, competence, first.typeExercice, tcfExerciseId(niveau, competence, 1))
   }, [placement, typeId, competence, legacy, bankId, shownId, bank, niveau, hasNativeSource, fallbackExercise, questionCount])
   const selected = assessment ? fallbackExercise : edited ? edits : fallback
-  /** Tous les audios CO, tous niveaux : choisir un audio recharge questions + transcription. */
+  /** Choisir un audio recharge ses questions et sa transcription. */
   const coAudioEntries = useMemo(
     () =>
-      competence === 'CO' || (isGrammaire && !live) ? tcfAudioEntries(placement ? bank : tcfBankAllLevels('CO')) : [],
-    [placement, bank, competence, isGrammaire, live],
+      competence === 'CO' || (isGrammaire && !live) ? tcfAudioEntries(placement ? bank : tcfCoBankForLevel(niveau)) : [],
+    [placement, bank, competence, isGrammaire, live, niveau],
   )
   const bankSource = useMemo(() => {
     if (!selected || fixedStructure || (selected.competence !== 'CE' && selected.competence !== 'CO')) return undefined

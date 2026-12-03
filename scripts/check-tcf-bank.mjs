@@ -1,15 +1,16 @@
 import {parseEditorialJson} from '../src/tcf/editorial-json.mjs'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import { createServer } from 'vite'
 
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
 try {
   const { validateTcfExercise, isTcfExerciseShape } = await vite.ssrLoadModule('/src/tcf/validate.ts')
-  const { tcfAudioEntries, tcfScenarioAudioEntries } = await vite.ssrLoadModule('/src/tcf/audio-bank.ts')
+  const { tcfAudioEntries, tcfCourtAudioEntries, tcfMoyenAudioEntries, tcfLongAudioEntries, tcfScenarioAudioEntries } =
+    await vite.ssrLoadModule('/src/tcf/audio-bank.ts')
   const { tcfExerciseItems } = await vite.ssrLoadModule('/src/tcf/generate.ts')
   const { createRng } = await vite.ssrLoadModule('/src/math/rng.ts')
-  const { tcfBankAllLevels } = await vite.ssrLoadModule('/src/tcf/loader.ts')
+  const { tcfBankAllLevels, tcfCoBankForLevel, tcfExerciseById } = await vite.ssrLoadModule('/src/tcf/loader.ts')
   const { tcfTagForAudioDuration } = await vite.ssrLoadModule('/src/tcf/audio-tags.ts')
   const { resolveTcfAudioReference } = await vite.ssrLoadModule('/src/tcf/audio-replacements.ts')
   const { drawUnLongCompose, drawTroisMoyensCompose } = await vite.ssrLoadModule('/src/tcf/draw-series.ts')
@@ -29,6 +30,36 @@ try {
   const durations = parseEditorialJson(readFileSync('src/tcf/content/audio-durations.json', 'utf8'))
   const reviewedPools = parseEditorialJson(readFileSync('src/tcf/content/co-reviewed-pools.json', 'utf8'))
   const audioEntries = tcfAudioEntries(all.filter(ex => ex.competence === 'CO'))
+  const editoSources = JSON.parse(readFileSync('src/tcf/content/edito-b1-sources.json', 'utf8'))
+  const { grammarCoEntries } = await vite.ssrLoadModule('/src/grammaire/exercises/co-bank.ts')
+  const { santeExerciseForType } = await vite.ssrLoadModule('/src/sante/generate.ts')
+  const edito = editoSources.map(({ id }) => tcfExerciseById(id))
+  const selectable = new Set([
+    ...tcfCourtAudioEntries(edito), ...tcfMoyenAudioEntries(edito), ...tcfLongAudioEntries(edito),
+  ].map(({ audio }) => audio))
+  assert.equal(edito.length, 47)
+  for (const { id, filename, excerpts, grammarTheme, healthTheme } of editoSources) {
+    const exercise = tcfExerciseById(id)
+    assert.equal(exercise.niveau, 'A2-B1', id)
+    assert(!tcfCoBankForLevel('A1-A2').some(entry => entry.id === id), id)
+    assert(!tcfCoBankForLevel('A0-A1').some(entry => entry.id === id), id)
+    const audios = exercise.support.audios ?? [exercise.support.audio]
+    assert.equal(excerpts.length, audios.length, id)
+    for (const audio of audios) {
+      assert(statSync(`public${audio}`).size > 0, audio)
+      assert(selectable.has(audio), audio)
+    }
+    const tracks = exercise.questions.map(({ audio = 1 }) => audio)
+    assert.deepEqual(tracks, tracks.toSorted((a, b) => a - b), id)
+    if (grammarTheme) {
+      assert(grammarCoEntries(grammarTheme, 'B1').some(entry => entry.exercise === exercise), id)
+      assert(!grammarCoEntries(grammarTheme, 'A2').some(entry => entry.exercise.id === id), id)
+    }
+    if (healthTheme) {
+      const healthId = `sante-${healthTheme}-co-edito-${filename.slice(0, 3)}-b1`
+      assert.deepEqual(santeExerciseForType(healthId)?.support, exercise.support, healthId)
+    }
+  }
   const aliases = parseEditorialJson(readFileSync('src/tcf/content/audio-replacements.json', 'utf8'))
   for (const [oldPath, currentPath] of Object.entries(aliases)) {
     assert.equal(resolveTcfAudioReference(oldPath), currentPath)

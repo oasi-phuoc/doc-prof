@@ -1,6 +1,7 @@
 import rawBank from './co-bank.json'
 import { normalizeEditorialBank } from '@/tcf/editorial-json.mjs'
-import { GRAMMAR_CO_THEMES, grammarCoThemeForType, type GrammarCoLevel, type GrammarCoThemeId } from './co-themes'
+import { editoB1ListeningSources } from '@/tcf/edito-b1'
+import { GRAMMAR_CO_LEVELS, GRAMMAR_CO_THEMES, grammarCoThemeForType, type GrammarCoLevel, type GrammarCoThemeId } from './co-themes'
 import type { TcfCoComplet } from '@/tcf/types'
 
 export type GrammarCoEntry = {
@@ -12,7 +13,11 @@ export type GrammarCoEntry = {
   source: { uploadId: string; filename: string; sha256: string; start: number; end: number }
   exercise: TcfCoComplet
 }
-export const GRAMMAR_CO_BANK = normalizeEditorialBank(rawBank) as GrammarCoEntry[]
+export const GRAMMAR_CO_BANK: GrammarCoEntry[] = [
+  ...normalizeEditorialBank(rawBank) as GrammarCoEntry[],
+  ...editoB1ListeningSources.flatMap<GrammarCoEntry>(({ exercise, source, grammarTheme }) =>
+    grammarTheme ? [{ theme: grammarTheme, level: 'B1', status: 'complete', audioChecked: true, source, exercise }] : []),
+]
 export function grammarCoEntries(theme: GrammarCoThemeId, level: GrammarCoLevel, bank: readonly GrammarCoEntry[] = GRAMMAR_CO_BANK) {
   return bank.filter(entry=>{
     const audio=entry.exercise.support.audio||entry.exercise.support.audios?.[0]
@@ -20,10 +25,10 @@ export function grammarCoEntries(theme: GrammarCoThemeId, level: GrammarCoLevel,
   })
 }
 export function hasGrammarCoTheme(theme: GrammarCoThemeId): boolean {
-  return grammarCoEntries(theme,'A1').length>0||grammarCoEntries(theme,'A2').length>0
+  return GRAMMAR_CO_LEVELS.some(level => grammarCoEntries(theme, level).length > 0)
 }
 export function defaultGrammarCoLevel(theme: GrammarCoThemeId, bank: readonly GrammarCoEntry[] = GRAMMAR_CO_BANK): GrammarCoLevel {
-  return grammarCoEntries(theme,'A1',bank).length>0 ? 'A1' : grammarCoEntries(theme,'A2',bank).length>0 ? 'A2' : 'A1'
+  return GRAMMAR_CO_LEVELS.find(level => grammarCoEntries(theme, level, bank).length > 0) ?? 'A1'
 }
 /** Audio-only lots are available immediately; transcripts/questions may be added later. */
 export function grammarCoSubthemes() {

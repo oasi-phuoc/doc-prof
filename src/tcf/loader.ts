@@ -64,6 +64,14 @@ export function tcfBankAllLevels(competence: TcfCompetence): TcfExercise[] {
   return TCF_NIVEAUX.flatMap((n) => tcfBank(n.id, competence))
 }
 
+export function tcfExerciseAllowedAtLevel(exercise: TcfExercise, niveau: TcfNiveau, sameLevel = false): boolean {
+  return exercise.niveau === niveau || (!sameLevel && !exercise.tags?.includes('niveau-strict'))
+}
+
+export function tcfCoBankForLevel(niveau: TcfNiveau, sameLevel = false): TcfExercise[] {
+  return sameLevel ? tcfBank(niveau, 'CO') : tcfBankAllLevels('CO').filter(ex => tcfExerciseAllowedAtLevel(ex, niveau))
+}
+
 /** Exercices proposés pour un emplacement (filtre par tag CE/PE, position CO héritée ailleurs). */
 export function tcfSlotBank(
   niveau: TcfNiveau | readonly TcfNiveau[],

@@ -4,7 +4,7 @@ import { GRAMMAR_ACTIVE_BANKS } from '../curriculum/registry'
 import type { GrammarBank, GrammarLevel, GrammarUnit } from '../curriculum/types'
 import { ALL_GRAM_SUBTHEMES } from './catalog-exercises'
 import { grammarCoEntries, type GrammarCoEntry } from './co-bank'
-import { grammarCoThemeForType, type GrammarCoLevel } from './co-themes'
+import { GRAMMAR_CO_LEVELS, grammarCoThemeForType, type GrammarCoLevel } from './co-themes'
 import { grammarCommunicationSupports, isCommunicationKind } from './communication'
 import { parseGramExerciseType } from './subthemes'
 
@@ -104,7 +104,7 @@ function addSource(skill: GrammarSkill, type: ExerciseType, subthemeId: string, 
 for (const type of GRAMMAIRE_EXERCISE_TYPES) {
   const theme = grammarCoThemeForType(type.id)
   if (theme) {
-    addSource('CO', type, theme.subId, () => (['A1', 'A2'] as const).flatMap(level =>
+    addSource('CO', type, theme.subId, () => GRAMMAR_CO_LEVELS.flatMap(level =>
       grammarCoEntries(theme.id, level).map(entry => ({
         kind: 'audio', id: entry.exercise.id, level, entry,
         label: entry.exercise.scene ?? entry.source.filename.replace(/\.mp3$/i, ''),

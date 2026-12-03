@@ -13,7 +13,7 @@ import {
   type TcfAudioEntry,
 } from './audio-bank'
 import { TCF_SCENARIOS, TCF_SCENARIO_AUTRE, tcfCoSlotNumber } from './catalog'
-import { tcfBank, tcfBankAllLevels } from './loader'
+import { tcfCoBankForLevel } from './loader'
 import { tcfGroupId } from './sources'
 import { TCF_LONG_DEFAULT_QUESTIONS } from './draw-series'
 import type { TcfNiveau } from './types'
@@ -69,8 +69,8 @@ export function tcfCoCanDifferentiatePoints(typeId: string): boolean {
   return tcfCoAudioKind(typeId) != null
 }
 
-export function tcfCoAudioPool(kind: TcfCoAudioKind, niveau?: TcfNiveau): TcfAudioEntry[] {
-  const all = niveau ? tcfBank(niveau, 'CO') : tcfBankAllLevels('CO')
+export function tcfCoAudioPool(kind: TcfCoAudioKind, niveau: TcfNiveau, sameLevel: boolean): TcfAudioEntry[] {
+  const all = tcfCoBankForLevel(niveau, sameLevel)
   if (kind === 'court') return tcfCourtAudioEntries(all)
   if (kind === 'moyen') return tcfMoyenAudioEntries(all)
   if (kind === 'scenario') return tcfScenarioAudioEntries(all)
@@ -138,8 +138,7 @@ export function TcfCoAudioSlotsPicker({
 }) {
   const kind = tcfCoAudioKind(typeId)
   const slotCount = tcfCoAudioSlotCount(typeId)
-  const level = sameLevel ? niveau : undefined
-  const pool = useMemo(() => (kind ? tcfCoAudioPool(kind, level) : []), [kind, level])
+  const pool = useMemo(() => (kind ? tcfCoAudioPool(kind, niveau, sameLevel) : []), [kind, niveau, sameLevel])
   const groups = useMemo(() => tcfCoAudioGroups(pool), [pool])
 
   if (!kind || !slotCount || pool.length === 0) return null
