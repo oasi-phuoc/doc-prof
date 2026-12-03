@@ -4,7 +4,7 @@ Lire des plis, suivre les changements de face et identifier les couches qui rest
 
 **20 fiches simples et 20 avancées** · 372 demandes de génération, dont 96 avec visuel de référence.
 
-**Suivi** · 16 fiches illustrées et intégrées. 24 fiches spécifiées.
+**Suivi** · 26 fiches illustrées et intégrées. 14 fiches spécifiées.
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
@@ -232,9 +232,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Bateau classique en papier
 
-**15 min** · Fiche spécifiée
+**15 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Une feuille rectangulaire
+
+[Voir la première étape](../../../public/lib/images/acm/origami-bateau-classique-en-papier/etape-01.webp).
 
 **Demandes de génération**
 
@@ -251,9 +253,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Cocotte à quatre volets
 
-**15 min** · Fiche spécifiée
+**15 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · Un carré, crayon
+
+[Voir la première étape](../../../public/lib/images/acm/origami-cocotte-a-quatre-volets/etape-01.webp).
 
 **Demandes de génération**
 
@@ -274,9 +278,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Chemise en papier à petit col
 
-**15 min** · Fiche spécifiée
+**15 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Un rectangle
+**Matériel** · Un rectangle, Crayon pour les boutons
+
+[Voir la première étape](../../../public/lib/images/acm/origami-chemise-en-papier-a-petit-col/etape-01.webp).
 
 **Demandes de génération**
 
@@ -358,9 +364,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Maison en papier à toit plié
 
-**15 min** · Fiche spécifiée
+**15 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
-**Matériel** · Un carré bicolore ou de récupération
+**Matériel** · Un carré bicolore ou de récupération, Crayon pour la porte et les fenêtres
+
+[Voir la première étape](../../../public/lib/images/acm/origami-maison-en-papier-a-toit-plie/etape-01.webp).
 
 **Demandes de génération**
 
@@ -378,9 +386,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Boîte masu sans colle
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 1 carré
+
+[Voir la première étape](../../../public/lib/images/acm/origami-boite-masu-sans-colle/etape-01.webp).
 
 **Demandes de génération**
 
@@ -527,9 +537,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Enveloppe carrée à rabats tournants
 
-**30 min** · Fiche spécifiée
+**30 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 1 carré
+
+[Voir la première étape](../../../public/lib/images/acm/origami-enveloppe-carree-a-rabats-tournants/etape-01.webp).
 
 **Demandes de génération**
 
@@ -597,9 +609,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Petite étoile gonflée en bande
 
-**25 min** · Fiche spécifiée
+**25 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 1 bande de journal
+
+[Voir la première étape](../../../public/lib/images/acm/origami-petite-etoile-gonflee-en-bande/etape-01.webp).
 
 **Demandes de génération**
 
@@ -640,9 +654,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Panier plié à anse amovible
 
-**40 min** · Fiche spécifiée
+**40 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 1 carré et 1 bande de papier
+
+[Voir la première étape](../../../public/lib/images/acm/origami-panier-plie-a-anse-amovible/etape-01.webp).
 
 **Demandes de génération**
 
@@ -725,9 +741,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Barque à deux pointes et fond ouvert
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 1 rectangle
+
+[Voir la première étape](../../../public/lib/images/acm/origami-barque-a-deux-pointes-et-fond-ouvert/etape-01.webp).
 
 **Demandes de génération**
 
@@ -742,9 +760,11 @@ Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-gén�
 
 ### Cadre photo à quatre coins pliés
 
-**35 min** · Fiche spécifiée
+**35 min** · Maquette et visuels contrôlés. Fiche intégrée.
 
 **Matériel** · 1 carré et 1 dessin de récupération
+
+[Voir la première étape](../../../public/lib/images/acm/origami-cadre-photo-a-quatre-coins-plies/etape-01.webp).
 
 **Demandes de génération**
 

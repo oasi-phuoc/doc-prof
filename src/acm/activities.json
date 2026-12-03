@@ -33480,5 +33480,643 @@
         "alt": "Yeux et bec ajoutés."
       }
     ]
+  },
+  {
+    "id": "acm-origami-chemise-en-papier-a-petit-col",
+    "theme": "origami",
+    "level": "simple",
+    "title": "Chemise en papier à petit col",
+    "description": "Plie les manches, puis coince le bas de la chemise sous le col.",
+    "minutes": 15,
+    "materials": [
+      "Un rectangle",
+      "Crayon pour les boutons"
+    ],
+    "steps": [
+      "Pose le rectangle verticalement. Plie-le en deux sur la longueur, puis ouvre-le pour garder le repère du milieu.",
+      "Ramène les deux bords longs jusqu’au repère. Place leurs bords l’un contre l’autre.",
+      "Au bas du rectangle, déplie un coin de chaque rabat vers l’extérieur. Les deux petites pointes serviront de manches.",
+      "Sur le bord opposé aux manches, plie une petite bande vers l’arrière. Elle forme la base du col.",
+      "Replie les deux coins du bord du haut vers le milieu. Laisse un petit espace entre les pointes du col.",
+      "Remonte le bas et glisse-le sous les pointes du col. Les manches dépassent des deux côtés."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-chemise-en-papier-a-petit-col/etape-01.webp",
+        "alt": "Axe de longueur marqué."
+      },
+      {
+        "src": "/lib/images/acm/origami-chemise-en-papier-a-petit-col/etape-02.webp",
+        "alt": "Bords longs pliés vers l’axe."
+      },
+      {
+        "src": "/lib/images/acm/origami-chemise-en-papier-a-petit-col/etape-03.webp",
+        "alt": "Coins du bas ouverts de côté pour les manches."
+      },
+      {
+        "src": "/lib/images/acm/origami-chemise-en-papier-a-petit-col/etape-04.webp",
+        "alt": "Bord opposé plié pour préparer le col."
+      },
+      {
+        "src": "/lib/images/acm/origami-chemise-en-papier-a-petit-col/etape-05.webp",
+        "alt": "Deux coins du col ramenés à l’avant."
+      },
+      {
+        "src": "/lib/images/acm/origami-chemise-en-papier-a-petit-col/etape-06.webp",
+        "alt": "Bas remonté sous le col."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-cocotte-a-quatre-volets",
+    "theme": "origami",
+    "level": "simple",
+    "title": "Cocotte à quatre volets",
+    "description": "Deux séries de plis vers le centre forment quatre poches pour les doigts.",
+    "minutes": 15,
+    "materials": [
+      "Un carré",
+      "Crayon"
+    ],
+    "steps": [
+      "Marque les deux diagonales du carré. Rouvre la feuille et repère où les plis se croisent.",
+      "Pose la feuille comme un losange. Rabats la première pointe sur le centre.",
+      "Ramène la deuxième pointe vers le centre, au contact de la première.",
+      "Ramène la troisième pointe sur le même point.",
+      "Ramène la dernière pointe au centre. Tu obtiens un carré plus petit.",
+      "Retourne ton carré comme une page. Place ses bords dans le même sens que les bords de la table.",
+      "Ramène le premier coin jusqu’au centre du revers.",
+      "Rabats le deuxième coin à côté du premier.",
+      "Rabats le troisième coin jusqu’au centre et marque bien le pli.",
+      "Rabats le dernier coin. Tu vois quatre triangles qui se rejoignent.",
+      "Plie en deux dans un sens puis ouvre pour marquer un premier axe.",
+      "Plie en deux dans l’autre sens et ouvre de nouveau.",
+      "Sur le dessous, repère les quatre poches. Glisse les pouces et les index dedans.",
+      "Rapproche tes doigts pour former les quatre pointes. Ouvre puis ferme la cocotte doucement."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-cocotte-a-quatre-volets/etape-01.webp",
+        "alt": "Carré avec centre repéré à l’intersection de deux plis."
+      },
+      {
+        "src": "/lib/images/acm/origami-cocotte-a-quatre-volets/etape-02.webp",
+        "alt": "Première pointe rabattue exactement au centre."
+      },
+      {
+        "src": "/lib/images/acm/origami-cocotte-a-quatre-volets/etape-03.webp",
+        "alt": "Deuxième pointe rabattue au contact de la première."
+      },
+      {
+        "src": "/lib/images/acm/origami-cocotte-a-quatre-volets/etape-04.webp",
+        "alt": "Troisième pointe rabattue au centre."
+      },
+      {
+        "src": "/lib/images/acm/origami-cocotte-a-quatre-volets/etape-05.webp",
+        "alt": "Dernière pointe rabattue, petit carré fermé."
+      },
+      {
+        "src": "/lib/images/acm/origami-cocotte-a-quatre-volets/etape-06.webp",
+        "alt": "Feuille retournée avec bords parallèles au cadre."
+      },
+      {
+        "src": "/lib/images/acm/origami-cocotte-a-quatre-volets/etape-07.webp",
+        "alt": "Première pointe du revers rabattue au centre."
+      },
+      {
+        "src": "/lib/images/acm/origami-cocotte-a-quatre-volets/etape-08.webp",
+        "alt": "Deuxième pointe du revers rabattue."
+      },
+      {
+        "src": "/lib/images/acm/origami-cocotte-a-quatre-volets/etape-09.webp",
+        "alt": "Troisième pointe du revers rabattue."
+      },
+      {
+        "src": "/lib/images/acm/origami-cocotte-a-quatre-volets/etape-10.webp",
+        "alt": "Dernière pointe du revers rabattue, quatre volets à plat."
+      },
+      {
+        "src": "/lib/images/acm/origami-cocotte-a-quatre-volets/etape-11.webp",
+        "alt": "Pli médian horizontal marqué puis rouvert."
+      },
+      {
+        "src": "/lib/images/acm/origami-cocotte-a-quatre-volets/etape-12.webp",
+        "alt": "Pli médian vertical marqué en changeant de sens."
+      },
+      {
+        "src": "/lib/images/acm/origami-cocotte-a-quatre-volets/etape-13.webp",
+        "alt": "Les quatre poches sont entrouvertes, prêtes à recevoir les pouces et les index."
+      },
+      {
+        "src": "/lib/images/acm/origami-cocotte-a-quatre-volets/etape-14.webp",
+        "alt": "Cocotte ouverte vue légèrement de biais, quatre pointes en place."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-bateau-classique-en-papier",
+    "theme": "origami",
+    "level": "simple",
+    "title": "Bateau classique en papier",
+    "description": "Transforme un rectangle en triangle puis en losange pour ouvrir le bateau.",
+    "minutes": 15,
+    "materials": [
+      "Une feuille rectangulaire"
+    ],
+    "steps": [
+      "Plie la feuille rectangulaire en deux. Pose le rectangle plus court avec le pli fermé en haut.",
+      "Descends l’angle du haut à gauche vers le milieu. Laisse une bande libre en bas.",
+      "Descends l’angle du haut à droite. Fais toucher les deux bords au milieu.",
+      "Relève la bande du bas de la première épaisseur. Elle couvre le bas des deux triangles.",
+      "Retourne l’ensemble et remonte l’autre bande. Replie les petites pointes qui dépassent.",
+      "Ouvre le triangle par le bas. Rapproche les deux coins et aplatis le losange avec son ouverture vers toi.",
+      "Remonte la pointe du bas de la couche qui est devant toi jusqu’à la pointe du haut.",
+      "Retourne le modèle. Remonte la seconde pointe du bas jusqu’au sommet.",
+      "Ouvre le petit triangle par le bas. Rapproche ses deux coins pour former un petit losange.",
+      "Tire les deux pointes du haut vers les côtés. Ouvre un peu le fond pour que le bateau tienne."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-bateau-classique-en-papier/etape-01.webp",
+        "alt": "Rectangle plus court obtenu en pliant la feuille au milieu, pli fermé en haut."
+      },
+      {
+        "src": "/lib/images/acm/origami-bateau-classique-en-papier/etape-02.webp",
+        "alt": "Angle supérieur gauche descendu vers le milieu de la feuille."
+      },
+      {
+        "src": "/lib/images/acm/origami-bateau-classique-en-papier/etape-03.webp",
+        "alt": "Angle supérieur droit descendu jusqu’au contact du premier."
+      },
+      {
+        "src": "/lib/images/acm/origami-bateau-classique-en-papier/etape-04.webp",
+        "alt": "Première bande du bas relevée contre les triangles."
+      },
+      {
+        "src": "/lib/images/acm/origami-bateau-classique-en-papier/etape-05.webp",
+        "alt": "Modèle retourné, seconde bande relevée au revers."
+      },
+      {
+        "src": "/lib/images/acm/origami-bateau-classique-en-papier/etape-06.webp",
+        "alt": "Triangle ouvert par le bas puis aplati en losange, ouverture vers le bas."
+      },
+      {
+        "src": "/lib/images/acm/origami-bateau-classique-en-papier/etape-07.webp",
+        "alt": "Pointe du bas de la couche avant remontée au sommet."
+      },
+      {
+        "src": "/lib/images/acm/origami-bateau-classique-en-papier/etape-08.webp",
+        "alt": "Modèle retourné, seconde pointe du bas remontée jusqu’au sommet."
+      },
+      {
+        "src": "/lib/images/acm/origami-bateau-classique-en-papier/etape-09.webp",
+        "alt": "Petit triangle ouvert par le bas puis aplati en losange."
+      },
+      {
+        "src": "/lib/images/acm/origami-bateau-classique-en-papier/etape-10.webp",
+        "alt": "Deux pointes écartées pour ouvrir le bateau, fond légèrement aplati."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-maison-en-papier-a-toit-plie",
+    "theme": "origami",
+    "level": "simple",
+    "title": "Maison en papier à toit plié",
+    "description": "Ouvre deux plis de côté et aplatis-les pour former les deux pans du toit.",
+    "minutes": 15,
+    "materials": [
+      "Un carré bicolore ou de récupération",
+      "Crayon pour la porte et les fenêtres"
+    ],
+    "steps": [
+      "Plie le carré en deux pour obtenir un rectangle avec le bord fermé en haut.",
+      "Marque l’axe vertical au milieu du rectangle puis rouvre-le.",
+      "Rabats le bord gauche sur cet axe.",
+      "Rabats le bord droit contre le bord gauche.",
+      "Prends la couche avant du rabat gauche. Écarte-la légèrement près du bord du haut.",
+      "Élargis l’ouverture et aplatis le petit triangle du toit à gauche.",
+      "Ouvre de la même manière la couche avant du rabat droit.",
+      "Aplatis le triangle de droite. Fais rejoindre les deux pans au milieu.",
+      "Pose la maison à plat pour observer le toit. Tu peux dessiner une porte et des fenêtres."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-maison-en-papier-a-toit-plie/etape-01.webp",
+        "alt": "Carré plié en rectangle dans le sens de la hauteur, pli fermé en haut."
+      },
+      {
+        "src": "/lib/images/acm/origami-maison-en-papier-a-toit-plie/etape-02.webp",
+        "alt": "Rectangle rouvert juste assez pour marquer l’axe vertical puis remis à plat."
+      },
+      {
+        "src": "/lib/images/acm/origami-maison-en-papier-a-toit-plie/etape-03.webp",
+        "alt": "Bord gauche du rectangle ramené à l’axe."
+      },
+      {
+        "src": "/lib/images/acm/origami-maison-en-papier-a-toit-plie/etape-04.webp",
+        "alt": "Bord droit ramené au contact du premier."
+      },
+      {
+        "src": "/lib/images/acm/origami-maison-en-papier-a-toit-plie/etape-05.webp",
+        "alt": "Couche avant du rabat gauche ouverte depuis le bord supérieur."
+      },
+      {
+        "src": "/lib/images/acm/origami-maison-en-papier-a-toit-plie/etape-06.webp",
+        "alt": "Rabat gauche aplati en petit triangle de toit."
+      },
+      {
+        "src": "/lib/images/acm/origami-maison-en-papier-a-toit-plie/etape-07.webp",
+        "alt": "Couche avant du rabat droit ouverte de la même manière."
+      },
+      {
+        "src": "/lib/images/acm/origami-maison-en-papier-a-toit-plie/etape-08.webp",
+        "alt": "Rabat droit aplati en laissant les deux pans se rejoindre au centre."
+      },
+      {
+        "src": "/lib/images/acm/origami-maison-en-papier-a-toit-plie/etape-09.webp",
+        "alt": "Maison à plat, façade carrée et deux pans de toit visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-enveloppe-carree-a-rabats-tournants",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Enveloppe carrée à rabats tournants",
+    "description": "Fais se recouvrir les quatre rabats. Glisse le dernier sous le premier pour fermer.",
+    "minutes": 30,
+    "materials": [
+      "1 carré"
+    ],
+    "steps": [
+      "Pose la feuille carrée comme un losange. Marque les deux plis entre les pointes opposées, puis rouvre.",
+      "Repère un petit carré au centre. Marque un pli au bord de chacun des quatre côtés du carré.",
+      "Replie la pointe de gauche sur le carré central.",
+      "Rabats la pointe du haut par-dessus le premier rabat.",
+      "Rabats la pointe de droite sur le deuxième rabat.",
+      "Remonte la pointe du bas. Glisse son bout sous le premier rabat pour fermer la boucle.",
+      "Rouvre le dernier rabat. Cherche les bords au-dessus et au-dessous de lui.",
+      "Remets le bout du dernier rabat sous le premier. Aplatis l’enveloppe à la main."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-enveloppe-carree-a-rabats-tournants/etape-01.webp",
+        "alt": "Axes marqués."
+      },
+      {
+        "src": "/lib/images/acm/origami-enveloppe-carree-a-rabats-tournants/etape-02.webp",
+        "alt": "Angles préparés."
+      },
+      {
+        "src": "/lib/images/acm/origami-enveloppe-carree-a-rabats-tournants/etape-03.webp",
+        "alt": "Premier rabat fermé."
+      },
+      {
+        "src": "/lib/images/acm/origami-enveloppe-carree-a-rabats-tournants/etape-04.webp",
+        "alt": "Deuxième rabat chevauché."
+      },
+      {
+        "src": "/lib/images/acm/origami-enveloppe-carree-a-rabats-tournants/etape-05.webp",
+        "alt": "Troisième rabat placé."
+      },
+      {
+        "src": "/lib/images/acm/origami-enveloppe-carree-a-rabats-tournants/etape-06.webp",
+        "alt": "Quatrième glissé sous le premier."
+      },
+      {
+        "src": "/lib/images/acm/origami-enveloppe-carree-a-rabats-tournants/etape-07.webp",
+        "alt": "Enveloppe rouverte pour repérer les couches."
+      },
+      {
+        "src": "/lib/images/acm/origami-enveloppe-carree-a-rabats-tournants/etape-08.webp",
+        "alt": "Fermeture à plat."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-petite-etoile-gonflee-en-bande",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Petite étoile gonflée en bande",
+    "description": "Enroule une bande autour d’un pentagone et pince les cinq bords pour faire les pointes.",
+    "minutes": 25,
+    "materials": [
+      "1 bande de journal"
+    ],
+    "steps": [
+      "Pose une longue bande de journal bien à plat. Les bords doivent rester parallèles.",
+      "Forme une boucle près d’un bout. Passe le bout court dans la boucle.",
+      "Resserre doucement et aplatis le nœud. Il forme un petit pentagone.",
+      "Replie le bout court. Glisse-le sous le rabat le plus proche.",
+      "Rabats le bout long le long du premier bord oblique.",
+      "Tourne le pentagone pour enrouler la bande sur le bord suivant. Répète jusqu’à couvrir les cinq bords.",
+      "Glisse le bout restant sous une couche de papier pour bloquer l’enroulement.",
+      "Pince le milieu d’un côté entre deux doigts. Deux pointes se dessinent à côté.",
+      "Pince le milieu du deuxième côté en gardant la même profondeur.",
+      "Pince les trois derniers côtés. Tourne l’étoile pour comparer les cinq pointes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-petite-etoile-gonflee-en-bande/etape-01.webp",
+        "alt": "Longue bande étroite de journal posée à plat."
+      },
+      {
+        "src": "/lib/images/acm/origami-petite-etoile-gonflee-en-bande/etape-02.webp",
+        "alt": "Boucle au premier bout de la bande avec le petit bout glissé à travers."
+      },
+      {
+        "src": "/lib/images/acm/origami-petite-etoile-gonflee-en-bande/etape-03.webp",
+        "alt": "Boucle resserrée à plat en forme de pentagone, bord court distinct."
+      },
+      {
+        "src": "/lib/images/acm/origami-petite-etoile-gonflee-en-bande/etape-04.webp",
+        "alt": "Petite extrémité rentrée dans le pentagone."
+      },
+      {
+        "src": "/lib/images/acm/origami-petite-etoile-gonflee-en-bande/etape-05.webp",
+        "alt": "Bande longue pliée le long du premier bord oblique."
+      },
+      {
+        "src": "/lib/images/acm/origami-petite-etoile-gonflee-en-bande/etape-06.webp",
+        "alt": "Bande tournée autour du pentagone à chaque nouveau bord."
+      },
+      {
+        "src": "/lib/images/acm/origami-petite-etoile-gonflee-en-bande/etape-07.webp",
+        "alt": "Extrémité restante rentrée dans une poche de papier."
+      },
+      {
+        "src": "/lib/images/acm/origami-petite-etoile-gonflee-en-bande/etape-08.webp",
+        "alt": "Premier côté pincé à son milieu pour relever deux pointes adjacentes."
+      },
+      {
+        "src": "/lib/images/acm/origami-petite-etoile-gonflee-en-bande/etape-09.webp",
+        "alt": "Deuxième côté pincé de la même manière."
+      },
+      {
+        "src": "/lib/images/acm/origami-petite-etoile-gonflee-en-bande/etape-10.webp",
+        "alt": "Trois derniers côtés pincés en montrant l’étoile gonflée de biais."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-boite-masu-sans-colle",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Boîte masu sans colle",
+    "description": "Forme un fond carré et bloque les quatre côtés avec les rabats de la même feuille.",
+    "minutes": 35,
+    "materials": [
+      "1 carré"
+    ],
+    "steps": [
+      "Pose le carré à plat. Marque un pli horizontal au milieu, puis rouvre.",
+      "Marque un pli vertical au milieu. Repère l’intersection des deux plis.",
+      "Rabats le coin du haut à gauche exactement sur l’intersection.",
+      "Rabats le coin du haut à droite au même endroit.",
+      "Ramène le coin du bas à droite près des deux premières pointes.",
+      "Rabats le dernier coin au centre. Les quatre pointes se touchent.",
+      "Tourne le petit carré de 45 degrés. Place un de ses bords à l’horizontale.",
+      "Rabats le bord gauche sur l’axe du milieu. Marque le pli.",
+      "Rabats le bord droit sur l’axe. Ouvre les deux bords pour garder les deux plis.",
+      "Rabats le bord du haut jusqu’à l’axe horizontal.",
+      "Ramène le bord du bas au contact du bord du haut. Rouvre les deux bords.",
+      "Déplie les grandes pointes de gauche et de droite. Laisse les deux autres pointes au centre.",
+      "Relève les deux longs côtés à la verticale le long des plis préparés.",
+      "Relève le bout gauche et pousse ses deux petits coins vers l’intérieur.",
+      "Rabats la pointe gauche contre le fond pour maintenir les coins.",
+      "Monte et rabats le bout droit de la même manière.",
+      "Pose la boîte. Vérifie que ses quatre côtés tiennent et que les deux rabats restent à plat au fond."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-01.webp",
+        "alt": "Carré fin sur table, un pli horizontal au centre puis carré rouvert."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-02.webp",
+        "alt": "Carré rouvert avec un deuxième pli perpendiculaire, centre à l’intersection."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-03.webp",
+        "alt": "Coin supérieur gauche rabattu exactement au centre."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-04.webp",
+        "alt": "Coin supérieur droit rabattu au même point."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-05.webp",
+        "alt": "Coin inférieur droit rabattu au centre."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-06.webp",
+        "alt": "Coin inférieur gauche rabattu au centre et pointes jointives."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-07.webp",
+        "alt": "Petit carré tourné de 45 degrés pour retrouver des bords horizontaux et verticaux."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-08.webp",
+        "alt": "Bord gauche du petit carré rabattu sur la médiane verticale."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-09.webp",
+        "alt": "Bord droit rabattu de la même façon puis deux plis verticaux rouverts."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-10.webp",
+        "alt": "Bord supérieur rabattu sur la médiane horizontale."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-11.webp",
+        "alt": "Bord inférieur ramené au contact du précédent puis deux plis rouverts."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-12.webp",
+        "alt": "Pointes de gauche et de droite dépliées à l’extérieur, pointes du haut et du bas encore au centre."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-13.webp",
+        "alt": "Deux parois du haut et du bas relevées le long des plis préparés."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-14.webp",
+        "alt": "Extrémité gauche relevée et ses deux angles pincés vers l’intérieur."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-15.webp",
+        "alt": "Pointe gauche rabattue à l’intérieur contre le fond pour bloquer les deux angles."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-16.webp",
+        "alt": "Extrémité droite relevée de la même manière, pointe droite ramenée contre le fond."
+      },
+      {
+        "src": "/lib/images/acm/origami-boite-masu-sans-colle/etape-17.webp",
+        "alt": "Boîte de biais avec quatre appuis alignés et rabats intérieurs en place."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-panier-plie-a-anse-amovible",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Panier plié à anse amovible",
+    "description": "Relève les côtés du panier et glisse les bouts de l’anse sous deux rabats opposés.",
+    "minutes": 40,
+    "materials": [
+      "1 carré et 1 bande de papier"
+    ],
+    "steps": [
+      "Marque les quatre plis qui délimitent le fond carré. Ouvre la feuille pour lire les repères.",
+      "Relève un premier côté en suivant l’un des plis du fond.",
+      "Monte les trois autres côtés. Rentre les petits coins pour tenir les parois.",
+      "Plie une bande de papier en deux dans la longueur. Courbe-la pour former l’anse.",
+      "Glisse un premier bout de la bande sous un rabat du panier.",
+      "Engage l’autre bout sous le rabat d’en face. Les deux bouts doivent tenir sans colle.",
+      "Pose le panier vide et vérifie que le fond reste plat.",
+      "Place une petite chute de papier dedans. Vérifie que l’anse tient sans se déformer."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-panier-plie-a-anse-amovible/etape-01.webp",
+        "alt": "Carré préplié."
+      },
+      {
+        "src": "/lib/images/acm/origami-panier-plie-a-anse-amovible/etape-02.webp",
+        "alt": "Premier côté relevé."
+      },
+      {
+        "src": "/lib/images/acm/origami-panier-plie-a-anse-amovible/etape-03.webp",
+        "alt": "Panier à quatre parois."
+      },
+      {
+        "src": "/lib/images/acm/origami-panier-plie-a-anse-amovible/etape-04.webp",
+        "alt": "Bande repliée en anse."
+      },
+      {
+        "src": "/lib/images/acm/origami-panier-plie-a-anse-amovible/etape-05.webp",
+        "alt": "Premier bout glissé sous un rabat."
+      },
+      {
+        "src": "/lib/images/acm/origami-panier-plie-a-anse-amovible/etape-06.webp",
+        "alt": "Deuxième bout engagé."
+      },
+      {
+        "src": "/lib/images/acm/origami-panier-plie-a-anse-amovible/etape-07.webp",
+        "alt": "Panier vide debout."
+      },
+      {
+        "src": "/lib/images/acm/origami-panier-plie-a-anse-amovible/etape-08.webp",
+        "alt": "Panier avec une petite chute de papier, tenue sans déformer l’anse."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-cadre-photo-a-quatre-coins-plies",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Cadre photo à quatre coins pliés",
+    "description": "Glisse un petit dessin sous quatre coins de papier pour pouvoir le retirer.",
+    "minutes": 35,
+    "materials": [
+      "1 carré et 1 dessin de récupération"
+    ],
+    "steps": [
+      "Prépare un petit dessin carré. Pose-le sur la feuille du cadre pour vérifier qu’elle dépasse sur les quatre côtés.",
+      "Trace ou marque un carré à l’intérieur de la grande feuille. Garde une marge régulière autour.",
+      "Rabats deux pointes opposées vers l’intérieur. Marque les plis.",
+      "Rabats les deux autres pointes. Les quatre coins doivent rester libres au bout.",
+      "Glisse un coin du dessin sous le premier rabat.",
+      "Centre le dessin et glisse les trois autres coins sous les rabats.",
+      "Pose le cadre à plat. Vérifie que les quatre coins du dessin tiennent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-cadre-photo-a-quatre-coins-plies/etape-01.webp",
+        "alt": "Format du dessin comparé au carré."
+      },
+      {
+        "src": "/lib/images/acm/origami-cadre-photo-a-quatre-coins-plies/etape-02.webp",
+        "alt": "Plis de l’encadrement."
+      },
+      {
+        "src": "/lib/images/acm/origami-cadre-photo-a-quatre-coins-plies/etape-03.webp",
+        "alt": "Deux angles préparés."
+      },
+      {
+        "src": "/lib/images/acm/origami-cadre-photo-a-quatre-coins-plies/etape-04.webp",
+        "alt": "Quatre coins repliés."
+      },
+      {
+        "src": "/lib/images/acm/origami-cadre-photo-a-quatre-coins-plies/etape-05.webp",
+        "alt": "Premier coin du dessin inséré."
+      },
+      {
+        "src": "/lib/images/acm/origami-cadre-photo-a-quatre-coins-plies/etape-06.webp",
+        "alt": "Autres coins glissés."
+      },
+      {
+        "src": "/lib/images/acm/origami-cadre-photo-a-quatre-coins-plies/etape-07.webp",
+        "alt": "Cadre de face avec dessin maintenu."
+      }
+    ]
+  },
+  {
+    "id": "acm-origami-barque-a-deux-pointes-et-fond-ouvert",
+    "theme": "origami",
+    "level": "avance",
+    "title": "Barque à deux pointes et fond ouvert",
+    "description": "Plie les deux extrémités de la même manière, puis ouvre la coque en gardant les pointes.",
+    "minutes": 35,
+    "materials": [
+      "1 rectangle"
+    ],
+    "steps": [
+      "Pose le rectangle horizontalement. Marque un pli au milieu, dans le sens de la longueur.",
+      "Rabats les deux coins du bout gauche sur l’axe. Ils forment une pointe à gauche.",
+      "Rabats les deux coins du bout droit sur le même axe. Vérifie que les deux pointes se font face.",
+      "Replie les deux bords longs vers l’axe pour resserrer la barque.",
+      "Retourne la barque. Repère de nouveau son pli dans la longueur.",
+      "Replie une moitié sur l’autre le long de l’axe. Garde les deux pointes libres.",
+      "Écarte les deux longs bords au milieu. Fais descendre le fond sans déplier les pointes.",
+      "Pose la barque et vérifie que le fond tient à plat et que les deux pointes remontent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/origami-barque-a-deux-pointes-et-fond-ouvert/etape-01.webp",
+        "alt": "Axe longitudinal repéré."
+      },
+      {
+        "src": "/lib/images/acm/origami-barque-a-deux-pointes-et-fond-ouvert/etape-02.webp",
+        "alt": "Coins d’un bout rabattus."
+      },
+      {
+        "src": "/lib/images/acm/origami-barque-a-deux-pointes-et-fond-ouvert/etape-03.webp",
+        "alt": "Coins opposés rabattus."
+      },
+      {
+        "src": "/lib/images/acm/origami-barque-a-deux-pointes-et-fond-ouvert/etape-04.webp",
+        "alt": "Bords resserrés."
+      },
+      {
+        "src": "/lib/images/acm/origami-barque-a-deux-pointes-et-fond-ouvert/etape-05.webp",
+        "alt": "Premier côté retourné."
+      },
+      {
+        "src": "/lib/images/acm/origami-barque-a-deux-pointes-et-fond-ouvert/etape-06.webp",
+        "alt": "Second côté retourné."
+      },
+      {
+        "src": "/lib/images/acm/origami-barque-a-deux-pointes-et-fond-ouvert/etape-07.webp",
+        "alt": "Coque ouverte."
+      },
+      {
+        "src": "/lib/images/acm/origami-barque-a-deux-pointes-et-fond-ouvert/etape-08.webp",
+        "alt": "Barque posée et pointes visibles."
+      }
+    ]
   }
 ]
