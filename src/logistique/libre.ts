@@ -238,7 +238,8 @@ export function drawLogistiqueToPoints(config: PageConfig, type: LogistiqueType,
     }
     sums = combined
   }
-  const best = Math.max(...sums.keys())
+  let best = 0
+  for (const score of sums.keys()) best = Math.max(best, score)
   const drawn: MathItem[] = []
   function unpack(selection?: PointSelection) {
     if (!selection) return

@@ -302,6 +302,7 @@ try {
   assert.equal((await table.getByRole('columnheader').allTextContents())[initialColumns - 1], 'Remarque au quai')
   await tableEditor.getByRole('button', { name: `Supprimer la colonne ${initialColumns}`, exact: true }).click()
   assert.equal(await table.getByRole('columnheader').count(), initialColumns)
+  await editor.getByRole('button', { name: 'Corrigé vérifié', exact: true }).click()
   await page.emulateMedia({ media: 'print' })
   assert.deepEqual(await page.locator('.print-only-sheets .logistique-table-answer .filled-answer').allTextContents(), ['800 millimètres'])
 

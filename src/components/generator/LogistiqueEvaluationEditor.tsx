@@ -146,14 +146,17 @@ export function LogistiqueEvaluationEditor({ config, type, story, modules, items
       {!story && <details>
         <summary>Tirer au barème</summary>
         <p className="muted">Le tirage renouvelle les questions automatiques et garde les questions protégées. Les quotas par module servent de limites.</p>
-        <div className="logistique-composition-actions">
+        <form className="logistique-composition-actions" noValidate onSubmit={(event) => {
+          event.preventDefault()
+          drawPoints()
+        }}>
           <label className="libre-field is-line">
             <span>Maximum de points</span>
             <input className="libre-line-input" type="number" min="0.5" max="1000" step="0.5" value={maximumPoints}
               onChange={(event) => setMaximumPoints(event.target.value)} />
           </label>
-          <button type="button" className="button small" onClick={drawPoints}>Tirer jusqu’au maximum</button>
-        </div>
+          <button type="submit" className="button small">Tirer jusqu’au maximum</button>
+        </form>
       </details>}
       {(notice || note) && <p role="status" className="muted">{note || notice}</p>}
       <ul className="logistique-composition-list" aria-label="Questions">
