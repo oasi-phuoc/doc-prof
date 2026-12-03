@@ -391,6 +391,7 @@ import { casIntentionsV101, casLettreV101, publicitesV101 } from './banks/ancien
 import { reviewLogistiquePrompts } from './banks/relecture-formulations'
 import { illustrateLogistiqueChapters, illustrateLogistiqueLists } from './banks/theory-list-illustrations'
 import { chapters100To400 } from './banks/chapitres-100-400-illustres-v106'
+import { chapters500To900 } from './banks/chapitres-500-900-illustres-v107'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
 import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
@@ -1266,6 +1267,11 @@ const illustratedChapters100To400Publication: LogistiquePublication = {
   units: illustrateLogistiqueChapters(clearDistributionWordingPublication.units, chapters100To400, 'v106'),
 }
 
+const illustratedChapters500To900Publication: LogistiquePublication = {
+  revision: 'logistique-chapitres-500-900-illustres-v107',
+  units: illustrateLogistiqueChapters(illustratedChapters100To400Publication.units, chapters500To900, 'v107'),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1451,6 +1457,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   clearProductionWordingPublication,
   clearDistributionWordingPublication,
   illustratedChapters100To400Publication,
+  illustratedChapters500To900Publication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!
