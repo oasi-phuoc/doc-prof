@@ -130,7 +130,7 @@ export const anatomyVocabulary: Record<AnatomyTopic, readonly AnatomyTerm[]> = {
     term('poumons', 'poumon', 'poumons', 'le', 'm', 'poumon', 'corps/poumon', 'Je remplis|mes poumons d’air.', [
       'Ces deux organes se remplissent d’air quand on inspire.', 'Ils se trouvent dans la poitrine, de chaque côté du cœur.', 'Ils permettent à l’oxygène de passer dans le sang.',
     ], true),
-    term('foie', 'foie', 'foies', 'le', 'm', '+foie', undefined, 'Je repère|le foie sur le dessin.', [
+    term('foie', 'foie', 'foies', 'le', 'm', '+foie', 'corps/foie', 'Je repère|le foie sur le dessin.', [
       'Ce grand organe se trouve surtout à droite, sous les côtes.', 'Il produit la bile, qui aide à digérer les graisses.', 'Il transforme et stocke certains nutriments.',
     ]),
     term('estomac', 'estomac', 'estomacs', 'l’', 'm', 'estomac', 'corps/estomac', 'Je repère|l’estomac sur le schéma.', [
@@ -139,16 +139,16 @@ export const anatomyVocabulary: Record<AnatomyTopic, readonly AnatomyTerm[]> = {
     term('reins', 'rein', 'reins', 'le', 'm', '+reins', 'objets/rein', 'Je repère|les reins sur le dessin.', [
       'Ces deux organes ressemblent à des haricots.', 'Ils filtrent le sang et produisent l’urine.', 'Ils sont situés derrière les autres organes du ventre, près du dos.',
     ], true),
-    term('intestin-grele', 'intestin grêle', 'intestins grêles', 'l’', 'm', '+intestin-grele', undefined, 'Je repère|l’intestin grêle au centre.', [
+    term('intestin-grele', 'intestin grêle', 'intestins grêles', 'l’', 'm', '+intestin-grele', 'corps/intestin-grele', 'Je repère|l’intestin grêle au centre.', [
       'Ce long tube fin forme des boucles dans le ventre.', 'Il reçoit le contenu de l’estomac.', 'Il absorbe la plupart des nutriments issus de la digestion.',
     ]),
-    term('gros-intestin', 'gros intestin', 'gros intestins', 'le', 'm', '+gros-intestin', undefined, 'Je repère|le gros intestin sur le schéma.', [
+    term('gros-intestin', 'gros intestin', 'gros intestins', 'le', 'm', '+gros-intestin', 'corps/gros-intestin', 'Je repère|le gros intestin sur le schéma.', [
       'Ce tube plus large entoure une grande partie de l’intestin grêle.', 'Il récupère une partie de l’eau qui reste après la digestion.', 'Il reçoit le contenu de l’intestin grêle et participe à la formation des selles.',
     ]),
-    term('vessie', 'vessie', 'vessies', 'la', 'f', '+vessie', undefined, 'Je montre|la vessie sous les reins.', [
+    term('vessie', 'vessie', 'vessies', 'la', 'f', '+vessie', 'corps/vessie', 'Je montre|la vessie sous les reins.', [
       'Cette poche contient l’urine avant son évacuation.', 'Elle se trouve tout en bas du ventre.', 'Deux tubes la relient aux reins.',
     ]),
-    term('rate', 'rate', 'rates', 'la', 'f', '+rate', undefined, 'Je repère|la rate à gauche du corps.', [
+    term('rate', 'rate', 'rates', 'la', 'f', '+rate', 'corps/rate', 'Je repère|la rate à gauche du corps.', [
       'Elle se situe sous les côtes à gauche du corps.', 'Elle aide à filtrer le sang et à se défendre contre certaines infections.', 'Elle se trouve près de l’estomac, à gauche.',
     ]),
   ],

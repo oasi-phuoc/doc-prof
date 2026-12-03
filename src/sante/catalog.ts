@@ -17,6 +17,7 @@ export const SANTE_PAIN_TOPIC = 'sante-douleurs'
 export const SANTE_PAIN_FORM_TYPE = 'sante-douleurs-mal-preposition-a1'
 export const SANTE_PAIN_COMPREHENSION_TYPE = 'sante-douleurs-mal-comprendre-a1'
 export const SANTE_PAIN_LISTENING_TYPE = 'sante-douleurs-mal-ecouter-a1'
+export const SANTE_PAIN_SITUATION_LISTENING_TYPE = 'sante-douleurs-mal-ecouter-situations-a1'
 export const SANTE_SKILL_ORDER = ['CO', 'CE', 'PE', 'PO'] as const
 const skillLabels: Record<TcfCompetence, string> = {
   CO: 'Compréhension orale', CE: 'Compréhension écrite', PE: 'Production écrite', PO: 'Production orale',
@@ -137,7 +138,7 @@ export const SANTE_EXERCISE_TYPES: ExerciseType[] = menuActivities.map(([id, act
   id,
   topic: `sante-${activity.topic}`,
   label: skill ? skillLabels[skill] : activity.practice?.kind === 'phrases' || activity.practice?.kind === 'mal-image' ||
-    id === SANTE_PAIN_COMPREHENSION_TYPE || id === SANTE_PAIN_LISTENING_TYPE ||
+    id === SANTE_PAIN_COMPREHENSION_TYPE || id === SANTE_PAIN_LISTENING_TYPE || id === SANTE_PAIN_SITUATION_LISTENING_TYPE ||
     activity.practice?.kind === 'mal-nombre' || id === SANTE_BODY_LISTEN_TYPE || id === santeOralType(activity.topic) ||
     id === 'sante-corps-ce-a1' || id === 'sante-corps-pe-a1'
     ? activity.label : `${['bien-etre', 'stress'].includes(activity.topic)

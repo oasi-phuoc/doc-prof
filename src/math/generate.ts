@@ -58,7 +58,7 @@ import { tryGenerateLogiqueBlock } from '@/logique/generate'
 import { tryGenerateSanteBlock } from '@/sante/generate'
 import { paginateSanteWorksheet } from '@/sante/pagination'
 import { painChoiceImage } from '@/sante/pratique'
-import { normalizeLegacySanteBlock, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_LISTENING_TYPE } from '@/sante/catalog'
+import { normalizeLegacySanteBlock, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_SITUATION_LISTENING_TYPE } from '@/sante/catalog'
 import { tryGenerateSocieteBlock } from '@/societe/generate'
 import { isSocieteTheoryType } from '@/societe/types'
 import { schoolPageBreaks, tryGenerateVieScolaireBlock } from '@/vie-scolaire/generate'
@@ -534,10 +534,11 @@ export function buildPage(
       if (block.exerciseType === SANTE_PAIN_FORM_TYPE && sanitized.santePractice?.kind === 'gaps') {
         return { ...sanitized, santePractice: { ...sanitized.santePractice, answerFormat: block.santePainFormat ?? 'texte' } }
       }
-      if ((block.exerciseType === SANTE_PAIN_COMPREHENSION_TYPE || block.exerciseType === SANTE_PAIN_LISTENING_TYPE) &&
+      if ((block.exerciseType === SANTE_PAIN_COMPREHENSION_TYPE || block.exerciseType === SANTE_PAIN_LISTENING_TYPE ||
+          block.exerciseType === SANTE_PAIN_SITUATION_LISTENING_TYPE) &&
           sanitized.santePractice?.kind === 'choice') {
         const task = sanitized.santePractice
-        return { ...sanitized, santePractice: { ...task, prompt: '', stacked: true,
+        return { ...sanitized, santePractice: { ...task, prompt: block.exerciseType === SANTE_PAIN_SITUATION_LISTENING_TYPE ? task.prompt : '', stacked: true,
           display: block.santePainComprehensionFormat ?? 'texte',
           choices: task.choices.map(choice => choice.image ? choice : { ...choice, image: painChoiceImage(choice.value) }) } }
       }

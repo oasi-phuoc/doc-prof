@@ -5,7 +5,7 @@ export type SantePracticeKind =
   | 'singulier' | 'pluriel' | 'articles' | 'definition' | 'definition-qcm' | 'definition-images' | 'definition-relier'
   | 'phrases' | 'dessiner' | 'verbes' | 'ecouter'
   | 'mal-preposition' | 'mal-personne' | 'mal-nombre'
-  | 'mal-image' | 'mal-comprendre' | 'mal-ecouter' | 'mal-situation' | 'mal-scene'
+  | 'mal-image' | 'mal-comprendre' | 'mal-ecouter' | 'mal-ecouter-situations' | 'mal-situation' | 'mal-scene'
 
 export type SantePracticeActivity = { kind: SantePracticeKind; anatomy?: AnatomyTopic; defaultCount: number }
 export type SanteDefinitionFormat = 'definition' | 'definition-qcm' | 'definition-images' | 'definition-relier'
@@ -31,4 +31,4 @@ export type SantePracticeItem =
   | { kind: 'image-phrase'; image: SanteImage; verb: string; parts: readonly SanteGap[] }
   | { kind: 'line'; prompt?: string; image?: SanteImage; prefix?: string; answer: string }
   | { kind: 'draw'; label: string; image: SanteImage }
-  | { kind: 'choice'; prompt: string; passage?: string; audio?: string; choices: readonly SanteChoice[]; stacked?: boolean; display?: 'texte' | 'images' }
+  | { kind: 'choice'; prompt: string; passage?: string; audio?: string; transcript?: string; choices: readonly SanteChoice[]; stacked?: boolean; display?: 'texte' | 'images' }

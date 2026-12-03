@@ -2,7 +2,7 @@ import { pick, shuffle, type Rng } from '@/math/rng'
 import { ANATOMY_IMAGES, anatomyVocabulary, type AnatomyTopic } from './anatomie'
 import scenes from './anatomie-scenes.json'
 
-const missingIllustrations = new Set(scenes.missingIllustrations)
+const missingIllustrations = new Set<string>(scenes.missingIllustrations)
 
 export const anatomyReadings = Object.fromEntries(
   Object.entries(scenes.phrases).map(([id, phrases]) => [id, phrases.flatMap(([sentence, alt], index) => {

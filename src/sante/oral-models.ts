@@ -108,18 +108,6 @@ export const oralModels: Readonly<Record<string, readonly string[]>> = {
     'Au deuxième essai, j’ai parlé plus lentement. Je bloque encore sur la fin, je vais la répéter.',
     'La présentation change de salle et je ne connais pas le lieu. On peut aller voir la salle avant le cours ?',
   ],
-  soins: [
-    'Bonjour, je m’appelle Maria Lopes. Je voudrais prendre rendez-vous pour un contrôle. Jeudi à neuf heures, c’est bien noté.',
-    'J’ai mal au genou droit depuis mardi. J’ai joué au football ce jour-là.',
-    'Mon nom est Morel, M O R E L. Oui, la dernière lettre est bien un L.',
-    'J’ai mal à la cheville. Je vais m’asseoir là où vous me montrez.',
-    'Bonjour, je tousse depuis hier soir. À qui puis-je expliquer ce que je ressens ?',
-    'Je voudrais déposer mon ordonnance. Pour la boîte qui manque, à quelle heure puis-je revenir demain ?',
-    'Par quelle entrée puis-je venir avec mon fauteuil ? Le cabinet est bien au rez-de-chaussée ?',
-    'Mon dos me fait mal quand je me penche. J’ai du mal à soulever le carton.',
-    'Excusez-moi pour le retard. J’avais rendez-vous à onze heures. Est-ce que je peux encore passer ?',
-    'Je connais sa date de naissance. Je n’ai pas son numéro de téléphone. Puis-je vous le donner plus tard ?',
-  ],
   visage: [
     'Les lunettes sont devant mes yeux, sur mon nez et au-dessus de mes oreilles. Est-ce qu’elles tiennent bien ?',
     'La sangle passe sous mon menton. Tu peux vérifier sa position ?',

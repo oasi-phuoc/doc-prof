@@ -35,7 +35,7 @@ import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/dom
 import { logistiqueEligibleCount } from '@/logistique/generate'
 import { LogistiqueEvaluationFields } from './LogistiqueEvaluationFields'
 import { exerciseTypeById } from '@/math/catalog'
-import { isSanteTheoryType, SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_TOPIC, santeActivityByType, santeActivityCompetence, santeActivityLevel, santeLevelsForTopic, santePracticeForType } from '@/sante/catalog'
+import { isSanteTheoryType, SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_SITUATION_LISTENING_TYPE, SANTE_PAIN_TOPIC, santeActivityByType, santeActivityCompetence, santeActivityLevel, santeLevelsForTopic, santePracticeForType } from '@/sante/catalog'
 import { anatomyLabel, anatomyVocabulary } from '@/sante/anatomie'
 import { BODY_GAME_TYPE } from '@/sante/jeu-corps'
 import { AcmActivityPicker } from '@/acm/AcmActivityPicker'
@@ -704,7 +704,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   </div>
                 </div>
               )}
-              {(activeBlock.exerciseType === SANTE_PAIN_COMPREHENSION_TYPE || activeBlock.exerciseType === SANTE_PAIN_LISTENING_TYPE) && (
+              {(activeBlock.exerciseType === SANTE_PAIN_COMPREHENSION_TYPE || activeBlock.exerciseType === SANTE_PAIN_LISTENING_TYPE ||
+                activeBlock.exerciseType === SANTE_PAIN_SITUATION_LISTENING_TYPE) && (
                 <div className="mode-toggle-block">
                   <b>Format du QCM</b>
                   <div className="mode-toggle is-2" role="group" aria-label="Format du QCM">

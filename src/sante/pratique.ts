@@ -240,11 +240,15 @@ function painExercises(activity: SantePracticeActivity, count: number, rng: Rng)
         return item({ kind: 'line', image: glossaryImage(term), answer }, answer)
       })
     case 'mal-comprendre':
-      return select(rng, painComprehension, count).map(({ text, person, places }) => {
+    case 'mal-ecouter-situations':
+      return select(rng, painComprehension, count).map(({ id, text, question, person, places }) => {
         const choices = places.map((place) => painAnswer(person, place))
         const media = new Map(places.map((place, index) => [choices[index], glossaryImage(interpret(place).term)]))
+        const support = activity.kind === 'mal-ecouter-situations'
+          ? { audio: `/lib/audio/sante/phrases/douleur-${id}.mp3`, transcript: text }
+          : { passage: text }
         return item({
-          kind: 'choice', passage: text, prompt: '', stacked: true,
+          kind: 'choice', ...support, prompt: question, stacked: true,
           choices: plainChoices(choices, choices[0]!, rng).map(choice => ({ ...choice, image: media.get(choice.value) })),
         }, choices[0]!)
       })
@@ -293,7 +297,8 @@ export function santePracticeMaxCount({ kind, anatomy }: SantePracticeActivity):
     case 'mal-nombre': return painNumber.length
     case 'mal-image': return painImageTerms.length
     case 'mal-ecouter': return painAudioTerms.length
-    case 'mal-comprendre': return painComprehension.length
+    case 'mal-comprendre':
+    case 'mal-ecouter-situations': return painComprehension.length
     case 'mal-situation': return painSituations.length
     case 'mal-scene': return painScenes.length
     default: return terms.length

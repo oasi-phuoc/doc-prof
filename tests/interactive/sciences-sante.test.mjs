@@ -420,15 +420,28 @@ test('la production écrite charge le support choisi', async () => {
   }
 })
 
-test('chaque thème de Santé a dix productions orales, en quatre images A1 ou une image A2', async () => {
+test('les productions orales de Santé comptent dix sujets par thème et soixante en soins', async () => {
   for (const { id: topic } of catalog.SANTE_TOPICS) {
     const exerciseType = oral.santeOralType(topic)
     const menu = catalog.SANTE_EXERCISE_TYPES.filter(type => type.topic === topic && catalog.santeActivityCompetence(type.id) === 'PO')
     assert.deepEqual(menu.map(({ id, label }) => [id, label]), [[exerciseType, 'Production orale']])
     const bank = oral.santeOralBank(exerciseType)
-    assert.equal(bank.length, 10)
-    assert.equal(new Set(bank.map(exercise => exercise.scene)).size, 10)
-    assert.equal(new Set(bank.map(exercise => exercise.support.images.join('|'))).size, 10)
+    const expectedCount = topic === 'sante-soins' ? 60 : 10
+    assert.equal(bank.length, expectedCount)
+    assert.equal(new Set(bank.map(exercise => exercise.scene)).size, expectedCount)
+    assert.equal(new Set(bank.map(exercise => exercise.support.images.join('|'))).size, expectedCount)
+    if (topic === 'sante-soins') {
+      for (const { id } of oral.santeCareOralGroups) {
+        const { sujets } = JSON.parse(await readFile(`docs/sciences-sante/po-illustree-${id}-medias.json`, 'utf8'))
+        assert.equal(sujets.length, 10)
+        for (const subject of sujets) {
+          const exercise = bank.find(({ id }) => id === subject.id)
+          assert(exercise, subject.id)
+          assert.deepEqual(exercise.support.images, subject.images.map(({ src }) => src))
+          assert(exercise.support.repliques.some(({ locuteur, texte }) => locuteur === 'eleve' && texte))
+        }
+      }
+    }
     for (const exercise of bank) {
       assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
       const expected = exercise.niveau === 'A0-A1' ? 4 : 1
@@ -438,6 +451,27 @@ test('chaque thème de Santé a dix productions orales, en quatre images A1 ou u
       const sheet = buildPage({ ...defaultPage('santé'), topic, exerciseType, santeBodyTextId: exercise.id }, 42)
       assert.equal(sheet.items[0].tcf.exercise.id, exercise.id)
       assert.equal(sheet.items[0].tcf.exercise.type_exercice, 'image_interaction')
+    }
+  }
+})
+
+test('les huit situations de douleur ont chacune une piste et une transcription pour le corrigé', async () => {
+  const base = { ...defaultPage('santé'), topic: 'sante-douleurs', exerciseType: catalog.SANTE_PAIN_SITUATION_LISTENING_TYPE,
+    count: 8 }
+  for (const display of ['texte', 'images']) {
+    const tasks = buildPage({ ...base, santePainComprehensionFormat: display }, 42).items.map(({ santePractice }) => santePractice)
+    assert.equal(tasks.length, 8)
+    assert.equal(new Set(tasks.map(({ audio }) => audio)).size, 8)
+    for (const task of tasks) {
+      assert.equal(task.kind, 'choice')
+      assert.equal(task.display, display)
+      assert(task.transcript)
+      assert(task.prompt.endsWith('?'))
+      assert.equal(task.passage, undefined)
+      assert.equal(task.choices.length, 3)
+      assert.equal(task.choices.filter(({ correct }) => correct).length, 1)
+      assert(task.choices.every(({ image }) => image))
+      await access(join('public', task.audio))
     }
   }
 })

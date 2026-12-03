@@ -27,14 +27,25 @@ const roles: Readonly<Partial<Record<string, [string, string]>>> = {
   'sante-mentale': ['une personne de confiance', 'une personne qui souhaite parler'],
 }
 
+export const santeCareOralGroups: readonly { id: string; label: string }[] = [
+  { id: 'rdv', label: 'Rendez-vous' },
+  { id: 'consultation', label: 'Consultation' },
+  { id: 'accueil', label: 'Accueil du cabinet' },
+  { id: 'urgences', label: 'Accueil des urgences' },
+  { id: 'pharmacie-conseil', label: 'Conseil à la pharmacie' },
+  { id: 'pharmacie-ordonnance', label: 'Ordonnance à la pharmacie' },
+]
+
+type OralSubject = (typeof scenes.corps)[number] & { model?: string }
+
 function descriptionOf(images: Array<{ alt: string }>): string {
   if (images.length === 1) return images[0]!.alt
   return images.map(({ alt }, index) => order[index] +
     alt.replace(/^(Le|La|Les|Une?|Deux|Elle|Il|Ils|Elles|Son|Sa|Ses|Dans|Au|Sur)\b/, word => word.toLowerCase())).join(' ')
 }
 
-function createOralBank(topic: string, subjects: typeof scenes.corps): readonly TcfPoImageInteraction[] {
-  return subjects.map(({ id, niveau, titre, task, images }, index) => {
+function createOralBank(topic: string, subjects: OralSubject[]): readonly TcfPoImageInteraction[] {
+  return subjects.map(({ id, niveau, titre, task, images, model }, index) => {
     const sequence = images.length === 4
     const [je_suis, vous_etes] = id === 'ss-po-douleurs-01' ? ['votre mère', 'un jeune qui vient de tomber à vélo']
       : roles[topic] ?? ['votre partenaire de dialogue', 'un des personnages']
@@ -55,7 +66,7 @@ function createOralBank(topic: string, subjects: typeof scenes.corps): readonly 
         vous_voulez: 'prendre la parole dans la situation proposée',
         repliques: [
           { locuteur: 'examinateur', texte: 'Que pouvez-vous dire dans cette situation ?' },
-          { locuteur: 'eleve', texte: oralModels[topic]![index]! },
+          { locuteur: 'eleve', texte: model ?? oralModels[topic]![index]! },
         ],
       },
     }

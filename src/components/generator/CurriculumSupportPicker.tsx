@@ -6,7 +6,7 @@ import { SANTE_BODY_LISTEN_TYPE, santeActivityByType } from '@/sante/catalog'
 import { santeExerciseForType } from '@/sante/generate'
 import { BODY_GAME_TYPE, bodyGameBank } from '@/sante/jeu-corps'
 import { BODY_WRITING_TYPE, bodyWritingBank } from '@/sante/production-corps'
-import { santeOralBank } from '@/sante/oral'
+import { santeCareOralGroups, santeOralBank, santeOralType } from '@/sante/oral'
 import { santeReadingBank } from '@/sante/reading'
 import { santeWritingBank } from '@/sante/writing'
 import { SOCIETE_UNITS } from '@/societe/parcours'
@@ -113,6 +113,17 @@ export function CurriculumSupportPicker({ domain, block, onChange }: {
       !writingFormats.some(({ id }) => id === support.exerciseFormat))
     return entries.length ? [{ id: level, label: level, options: entries }] : []
   })
+  if (domain === 'santé' && exerciseType === santeOralType('soins')) {
+    groups.splice(0, groups.length,
+      { id: 'tirage', label: 'Tous les scénarios', options: options.filter(({ bodyTextId }) => !bodyTextId) },
+      ...santeCareOralGroups.map(({ id, label }) => ({
+        id, label,
+        options: options.filter(({ bodyTextId }) => bodyTextId?.startsWith(`ss-po-${id}-`))
+          .sort((a, b) => a.bodyTextId!.localeCompare(b.bodyTextId!))
+          .map((support) => ({ ...support, label: `${support.level} · ${support.label}` })),
+      })),
+    )
+  }
   for (const group of writingFormats) {
     const entries = options.filter(({ exerciseFormat }) => exerciseFormat === group.id)
     if (entries.length) groups.push({ ...group, options: entries.map((support) => ({

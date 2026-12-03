@@ -1,5 +1,5 @@
 {
-  "missingIllustrations": ["foie-06", "foie-10", "estomac-02", "estomac-03", "estomac-04", "estomac-07", "estomac-10", "rate-02", "rate-03", "rate-05"],
+  "missingIllustrations": [],
   "phrases": {
     "tete": [
       ["Lina met un bonnet sur sa ___.", "Une jeune femme enfile un bonnet jaune sur le sommet de son crâne."],
@@ -379,23 +379,23 @@
       ["La maquette du ___ est brun rouge.", "La maquette du foie est brun rouge."],
       ["La classe emboîte le ___ sous les côtes du mannequin.", "La classe emboîte le foie sous les côtes du mannequin."],
       ["Une petite poche verte, la vésicule, est accrochée sous le ___.", "Une petite poche verte, la vésicule, est accrochée sous le foie."],
-      ["La maquette laisse voir les deux grandes parties du ___.", "La maquette laisse voir les deux grandes parties du foie."],
+      ["La maquette laisse voir les deux grandes parties du ___.", "Un homme montre la séparation entre les deux lobes de la maquette brun rouge."],
       ["Le dessin montre le tube par où la bile sort du ___.", "Le dessin montre le tube par où la bile sort du foie."],
       ["Le schéma montre les vaisseaux qui apportent le sang au ___.", "Le schéma montre les vaisseaux qui apportent le sang au foie."],
       ["La professeure compare la maquette du ___ et celle de l’estomac.", "La professeure compare la maquette du foie et celle de l’estomac."],
-      ["Le ___ stocke une partie du sucre que le corps pourra utiliser plus tard.", "Le foie stocke une partie du sucre que le corps pourra utiliser plus tard."]
+      ["Le ___ stocke une partie du sucre que le corps pourra utiliser plus tard.", "Des morceaux de sucre évoquent la réserve d’énergie de l’organe brun rouge."]
     ],
     "estomac": [
       ["La poche en forme de J représente l’___.", "La poche en forme de J représente l’estomac."],
-      ["Les aliments passent de l’œsophage à l’___.", "Les aliments passent de l’œsophage à l’estomac."],
-      ["Sur la maquette, je montre la sortie de l’___ vers l’intestin grêle.", "Sur la maquette, je montre la sortie de l’estomac vers l’intestin grêle."],
-      ["Le médecin présente une image de l’intérieur de l’___.", "Le médecin présente une image de l’intérieur de l’estomac."],
+      ["Les aliments passent de l’œsophage à l’___.", "Une petite flèche suit l’œsophage et va vers l’entrée de la poche digestive."],
+      ["Sur la maquette, je montre la sortie de l’___ vers l’intestin grêle.", "Une femme pointe la jonction entre la poche digestive et le début de l’intestin grêle."],
+      ["Le médecin présente une image de l’intérieur de l’___.", "Une médecin montre les plis à l’intérieur de la poche digestive sur une maquette."],
       ["Après un repas, l’___ contient plus d’aliments qu’avant.", "Après un repas, l’estomac contient plus d’aliments qu’avant."],
       ["L’___ mélange les aliments avec les sucs digestifs.", "L’estomac mélange les aliments avec les sucs digestifs."],
-      ["La classe place l’___ surtout à gauche, sous le diaphragme.", "La classe place l’estomac surtout à gauche, sous le diaphragme."],
+      ["La classe place l’___ surtout à gauche, sous le diaphragme.", "Une élève ajuste la poche digestive de la maquette sous le diaphragme, à gauche du corps."],
       ["La maquette ouverte montre les plis à l’intérieur de l’___.", "La maquette ouverte montre les plis à l’intérieur de l’estomac."],
       ["Deux modèles comparent l’___ avant et après un repas.", "Deux modèles comparent l’estomac avant et après un repas."],
-      ["Sur le puzzle, Léna place l’___ entre l’œsophage et l’intestin grêle.", "Sur le puzzle, Léna place l’estomac entre l’œsophage et l’intestin grêle."]
+      ["Sur le puzzle, Léna place l’___ entre l’œsophage et l’intestin grêle.", "Deux mains placent la poche digestive du puzzle entre l’œsophage et le début de l’intestin grêle."]
     ],
     "reins": [
       ["Les deux ___ ont la forme de gros haricots.", "Les deux reins ont la forme de gros haricots."],
@@ -447,10 +447,10 @@
     ],
     "rate": [
       ["La ___ se trouve près de l’estomac, du côté gauche.", "La rate se trouve près de l’estomac, du côté gauche."],
-      ["Sur la maquette, la ___ est un petit organe violet.", "Sur la maquette, la rate est un petit organe violet."],
-      ["Le médecin montre la ___ à côté de la maquette de l’estomac.", "Un médecin montre la petite maquette violette près de celle de l’estomac."],
+      ["Sur la maquette, la ___ est un petit organe violet.", "Un petit organe violet en forme d’ovale allongé est présenté sur un socle."],
+      ["Le médecin montre la ___ à côté de la maquette de l’estomac.", "Un soignant pointe la petite maquette violette, à côté du modèle de l’estomac."],
       ["La ___ est protégée par les côtes à gauche.", "La rate est protégée par les côtes à gauche."],
-      ["Sur le puzzle, Lina glisse la ___ à côté de l’estomac.", "Sur le puzzle, Lina glisse la rate à côté de l’estomac."],
+      ["Sur le puzzle, Lina glisse la ___ à côté de l’estomac.", "Une main place la pièce violette dans la maquette, à côté de l’estomac."],
       ["Les vaisseaux apportent du sang à la ___ pour qu’elle le filtre.", "Les vaisseaux apportent du sang à la rate pour qu’elle le filtre."],
       ["Sur le dessin, on voit une petite encoche sur le bord de la ___.", "Sur le dessin, on voit une petite encoche sur le bord de la rate."],
       ["Une main montre que la ___ est plus petite que le foie sur la maquette.", "Une main montre que la rate est plus petite que le foie sur la maquette."],

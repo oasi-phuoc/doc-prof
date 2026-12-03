@@ -37,6 +37,7 @@ const painActivities: readonly Entry[] = [
   ['mal-image', 'Écrire des phrases avec des images', 'Regardez chaque image et écrivez une phrase qui commence par « J’ai mal ».', 6],
   ['mal-comprendre', 'Comprendre une douleur', 'Lisez ce que dit chaque personne. Cochez la bonne réponse.', 8],
   ['mal-ecouter', 'Écouter et dire où j’ai mal', 'Écoutez le mot. Cochez la réponse qui indique la partie du corps entendue.', 8],
+  ['mal-ecouter-situations', 'Écouter des situations de douleur', 'Écoutez la situation. Cochez la bonne réponse.', 8],
   ['mal-situation', 'Décrire une situation avec « avoir mal »', 'Écrivez ce que ressent la personne. Utilisez le mot entre parenthèses.', 6],
   ['mal-scene', 'Décrire une douleur illustrée', 'Écrivez une phrase avec « avoir mal » pour chaque personne de l’image.', 6],
 ]
