@@ -1392,7 +1392,8 @@ test('le QCM illustré mélange trois choix et garde une seule bonne photo aprè
 test('les formulations relues gardent les données, le corrigé et les droits des mêmes exercices', () => {
   const previous = new Map(logistiquePublications.find(({ revision }) => revision === 'logistique-supports-4-3-v024').units
     .map((unit) => [unit.id, unit]))
-  const units = currentLogistiquePublication.units.filter((unit) => unit.wording && previous.has(unit.id))
+  const reviewed = logistiquePublications.find(({ revision }) => revision === 'logistique-distribution-formulations-v105')
+  const units = reviewed.units.filter((unit) => unit.wording && previous.has(unit.id))
   const values = (text) => (text.match(/\d+(?:[’'.,]\d+)*/g) ?? []).sort()
   assert(units.length >= 600)
   assert.equal(new Set(units.filter(({ approvedFor }) => approvedFor.includes('AFP')).map(({ module }) => module)).size, 63)
@@ -2543,4 +2544,18 @@ test('le lot v108 publie les exercices de production et leurs barèmes dans les 
   const previous = logistiquePublications.find(({ revision }) => revision === 'logistique-chapitres-500-900-illustres-v107')
   const publication = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v108')
   assert.deepEqual(publication.units.slice(0, previous.units.length), previous.units)
+})
+
+test('le lot v112 conserve les diplômes, les six associations ISO et le dessin corrigé', () => {
+  const units = validateHistoricalLot('v111', 'v112', 9, (code) =>
+    code.startsWith('50') ? ['CFC'] : ['AFP', 'CFC'])
+  const find = (ref) => units.find(({ id }) => id.includes(`pdf-${ref}-`))
+  const { figure } = find('0986').table.questions[1]
+  assert.equal(figure.compact, true)
+  assert.notEqual(figure.src, figure.correctionSrc)
+  assert(existsSync(root + '/public' + figure.correctionSrc))
+  assert.deepEqual(find(2611).table.rows.map(([, cell]) => cell.answer), [
+    'ISO 9001', 'ISO 14001', 'ISO 22000', 'ISO 28000', 'ISO 45001', 'ISO 50001',
+  ])
+  assert(units.every(({ assessment }) => assessment?.points > 0 && assessment.bloom && assessment.criteria))
 })

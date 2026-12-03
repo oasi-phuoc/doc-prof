@@ -1,0 +1,15 @@
+# Banque historique de logistique · Lot v112
+
+Le lot reprend **11 références**. Il ajoute neuf exercices au générateur, dont quatre sont proposés en AFP et en CFC. Chaque exercice a une formulation FALC et une formulation professionnelle, un corrigé et un barème. Deux références supplémentaires renvoient aux exercices sur la taille des lots et les variantes. Leur consigne complète reste à comparer au PDF. [Index v112](banque-historique-index-v112.csv) · [Exercices du lot](../../../src/logistique/banks/ancienne-banque-reperes-v112.ts)
+
+- Les modules 306 et 605 distinguent un repère historique précis sur le brevet américain de la palette à deux faces et l’appellation RX employée par La Poste. [Brevet américain US 2178646](https://patentimages.storage.googleapis.com/18/df/0a/a1a57efe060ad3/US2178646.pdf) · [La Poste · Abréviations postales](https://www.post.ch/-/media/portal-opp/pn/dokumente/factsheet-post-begriffe.pdf?sc_lang=fr)
+- Le module 602 fait lire le côté de prise d’une caisse, dessiner le repère et proposer une réponse si l’accès est bloqué. Le corrigé montre un repère d’atelier créé pour cette activité. Le document historique reste nécessaire pour comparer son symbole d’origine. [Dessin du corrigé](../../../public/assets/logistique/600/602/commun/log-602-diable-cote-schema-v112.webp)
+- Le module 204 compare le tirage aléatoire simple, le tirage systématique et le tirage stratifié. Les modules 504 à 506 reprennent le flux des matières, les délais de fabrication par lot, la prévention des arrêts, les nomenclatures de variantes et six exemples de normes ISO associées à des besoins précis. [Statistique Canada · Méthodes et pratiques d’enquête](https://www150.statcan.gc.ca/n1/fr/pub/12-587-x/12-587-x2003001-fra.pdf) · [ISO · Normes de systèmes de management](https://www.iso.org/fr/management-system-standards.html) · [ISO 28000](https://www.iso.org/standard/79612.html)
+
+Les 102 tests de génération passent. Les corrigés des associations d’échantillonnage et des normes ISO sont renseignés directement dans les cellules du tableau. Les six PDF de contrôle couvrent les sept modules en A4 et en double A5, avec les fiches élève et les corrigés. La réserve minimale mesurée avant le pied de page est de 44,19 px.
+
+## Références à reprendre avec le PDF
+
+**2 564 références sont couvertes sur 2 618. Il en reste 54, dont 24 avec un visuel signalé.** Les situations incomplètes, le bulletin de livraison, les calculs aux données tronquées, les pictogrammes à identifier et les nomenclatures demandent les pages originales. Les adaptations publiées restent comparables à l’original à partir des numéros et pages conservés dans l’index.
+
+Les **35 pages** du fichier à reprendre sont les pages **1, 3, 12–14, 191–194, 475, 478, 481–486, 489–490, 495–496, 498–499, 503–505, 507–508, 510–512, 514–515, 517 et 520**. [Index des références](banque-historique-index-v112.csv) · [Origine et empreinte du PDF](banque-historique-v079.md) · [Lot précédent](banque-historique-v111.md)
