@@ -1,22 +1,22 @@
 # Revue des mains, des bras et des prises
 
-Le [catalogue CSV](revue-mains-bras.csv) répertorie **8 843 fichiers** de TCF, Société, Grammaire et Science et santé. Les **9 images à reprendre** sont décrites ci-dessous avec leur emplacement et la correction attendue.
+Le [catalogue CSV](revue-mains-bras.csv) répertorie **8 843 fichiers** de TCF, Société, Grammaire et Science et santé. Les **14 images à reprendre** sont décrites ci-dessous avec leur emplacement et la correction attendue.
 
-Inventaire établi le 4 décembre 2026 à partir de e9ef89346. Il inclut les images suivies dans les dossiers des quatre domaines et les fichiers image partagés référencés explicitement dans leurs banques. Chaque chemin figure une seule fois. La colonne des domaines associés indique les réutilisations retrouvées dans les banques. Certains fichiers sont des réserves et certaines références sont construites par le code.
+Inventaire établi le 4 décembre 2026 à partir de 7c0251195. Il inclut les images suivies dans les dossiers des quatre domaines et les fichiers image partagés référencés explicitement dans leurs banques. Chaque chemin figure une seule fois. La colonne des domaines associés indique les réutilisations retrouvées dans les banques. Certains fichiers sont des réserves et certaines références sont construites par le code.
 
 ## Avancement de la revue
 
 | Domaine | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler | Triées sur vignettes | À examiner |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| TCF | 6 349 | 4 | 403 | 0 | 0 | 5 942 |
+| TCF | 6 349 | 5 | 911 | 1 169 | 410 | 3 854 |
 | Société | 419 | 0 | 92 | 327 | 0 | 0 |
 | Grammaire | 734 | 1 | 733 | 0 | 0 | 0 |
-| Science et santé | 1 341 | 4 | 457 | 393 | 487 | 0 |
-| **Total** | 8 843 | 9 | 1 685 | 720 | 487 | 5 942 |
+| Science et santé | 1 341 | 8 | 940 | 393 | 0 | 0 |
+| **Total** | 8 843 | 14 | 2 676 | 1 889 | 410 | 3 854 |
 
 - a_reprendre correspond à un défaut localisé qui gêne la lecture de la scène ou du geste.
 - revue correspond à une image examinée sur une planche de douze, avec agrandissement des détails lorsque nécessaire.
-- sans_geste correspond aux documents, cartes et autres visuels où la vérification sur planche a confirmé l’absence de geste à contrôler.
+- sans_geste correspond aux documents, cartes, décors et objets où la vérification sur planche a confirmé l’absence de geste à contrôler.
 - tri_vignette signale un premier passage par vignette. Les gestes et les mains restent à vérifier à une taille suffisante.
 - a_examiner indique les fichiers inventoriés qui restent à ouvrir.
 
@@ -32,6 +32,7 @@ Pour chaque remplacement, conserver le cadrage, les personnages et leurs accesso
 | [tc-0287](../../public/lib/images/tcf/po/a1/pause-cafe-travail-3.webp) | Pause-café au travail, scène 3 | **Prise d’objet.** La tasse semble suspendue devant le pull. Une main tient la bandoulière et l’autre poignet porte la montre regardée. | Poser la tasse sur le comptoir ou rendre sa prise visible avec la main libre. |
 | [tc-0345](../../public/lib/images/tcf/po/a2/a2r-013.webp) | Choisir une trousse dans une papeterie | **Prise d’objet.** La trousse bleue apparaît entre les deux trousses tenues, sans appui visible. [Signalement Vie scolaire](../vie-scolaire/illustrations-po.md#scènes-à-reprendre--mains-bras-et-prises) | Poser la trousse bleue à portée du doigt qui la désigne. |
 | [tc-0391](../../public/lib/images/tcf/po/a2/mot-de-passe.webp) | Mot de passe oublié | **Anatomie.** Trois manches semblent partir du corps de l’élève. [Signalement Vie scolaire](../vie-scolaire/illustrations-po.md#scènes-à-reprendre--mains-bras-et-prises) | Donner deux bras à l’élève et conserver le geste de l’adulte qui montre l’écran. |
+| [tc-0758](../../public/lib/images/tcf/co/scenes/magasins/les-achats-leurre-1.webp) | Chez le coiffeur, image leurre de « Les achats » | **Geste.** Les lames des ciseaux se referment contre les dents du peigne. | Montrer une petite mèche entre les lames en plaçant le peigne à côté de la zone de coupe. |
 
 ### Société
 
@@ -49,8 +50,12 @@ Aucun défaut confirmé dans les images examinées à ce stade.
 | --- | --- | --- | --- |
 | [sa-0063](../../public/lib/images/sante/po/a1/ss-po-corps-02-03.webp) | Imiter un geste simple, scène 3 | **Geste.** L’animatrice lève la main droite. L’élève à sa gauche lève la main gauche alors que les deux personnages regardent dans la même direction. | Faire lever la main droite à l’élève et à l’animatrice pour que le côté soit lisible. |
 | [sa-0301](../../public/lib/images/sante/po/a2/ss-po-douleurs-09.webp) | La douleur change de place | **Anatomie.** Sur le schéma du corps, un bras disparaît au niveau de l’épaule et un bord du tronc s’arrête au milieu de la silhouette. | Compléter la silhouette ou utiliser un dessin isolé du bras qui distingue le poignet de l’avant-bras. |
+| [sa-0439](../../public/lib/images/sante/blessures/chute.webp) | Chute | **Anatomie.** Sur la main tendue pour garder l’équilibre, deux doigts se confondent à l’extrémité. | Rendre les cinq doigts lisibles avec une main légèrement refermée ou un angle de vue de trois quarts. |
 | [sa-0642](../../public/lib/images/sante/anatomie/texte/transparent/estomac-09.webp) | Comparer un estomac vide et un estomac plein | **Anatomie.** Sous le grand modèle, cinq bouts de doigts et un pouce distinct sont visibles sur la même main. | Redessiner la prise avec cinq doigts et conserver les deux modèles sur fond transparent. |
+| [sa-0668](../../public/lib/images/sante/anatomie/texte/transparent/genou-05.webp) | Montrer le genou sur un modèle | **Geste.** L’index désigne le milieu de la jambe, nettement sous la rotule. | Faire pointer l’index vers la rotule pour que le geste illustre le mot « genou ». |
 | [sa-0743](../../public/lib/images/sante/anatomie/texte/transparent/main-10.webp) | Attraper un ballon avec des gants | **Prise d’objet.** Le contour du petit ballon se confond avec la paume du gant. L’appui et l’échelle du ballon se lisent mal. | Montrer un ballon de taille plausible devant le gant, avec un contact visible entre les deux. |
+| [sa-0821](../../public/lib/images/sante/anatomie/texte/transparent/rate-08.webp) | Montrer la rate sur un mannequin | **Geste.** L’index touche le foie. La rate est visible de l’autre côté du mannequin. | Placer le doigt sur la rate, à côté de l’estomac, en conservant la vue de face. |
+| [sa-0870](../../public/lib/images/sante/anatomie/texte/transparent/vessie-07.webp) | Montrer la vessie à l’échographie | **Anatomie.** Trois mains sont visibles sur la même personne. Une tient la sonde, une pointe l’écran et une porte l’appareil. | Poser l’appareil sur une table. Garder une main sur la sonde et l’autre pour montrer la vessie à l’écran. |
 
 ## Détail de la couverture par famille
 
@@ -59,12 +64,12 @@ Aucun défaut confirmé dans les images examinées à ce stade.
 | Famille | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler | Triées sur vignettes | À examiner |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Autres visuels | 4 | 0 | 0 | 0 | 0 | 4 |
-| Catalogue TCF | 1 079 | 0 | 0 | 0 | 0 | 1 079 |
-| ce-art-generated | 162 | 0 | 0 | 0 | 0 | 162 |
-| Compréhension orale | 473 | 0 | 0 | 0 | 0 | 473 |
-| partagees | 374 | 0 | 0 | 0 | 0 | 374 |
+| Catalogue TCF | 1 079 | 0 | 4 | 0 | 0 | 1 075 |
+| Supports illustrés de compréhension écrite | 162 | 0 | 0 | 0 | 0 | 162 |
+| Compréhension orale | 473 | 1 | 472 | 0 | 0 | 0 |
+| Visuels partagés | 374 | 0 | 0 | 0 | 0 | 374 |
 | Production orale | 407 | 4 | 403 | 0 | 0 | 0 |
-| Images de QCM | 3 850 | 0 | 0 | 0 | 0 | 3 850 |
+| Images de QCM | 3 850 | 0 | 32 | 1 169 | 410 | 2 239 |
 
 ### Société
 
@@ -82,8 +87,8 @@ Aucun défaut confirmé dans les images examinées à ce stade.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Communication écrite et orale | 160 | 0 | 160 | 0 | 0 | 0 |
 | Activités graduées | 183 | 0 | 183 | 0 | 0 | 0 |
-| documents | 1 | 0 | 1 | 0 | 0 | 0 |
-| partagees | 125 | 0 | 125 | 0 | 0 | 0 |
+| Documents | 1 | 0 | 1 | 0 | 0 | 0 |
+| Visuels partagés | 125 | 0 | 125 | 0 | 0 | 0 |
 | Production orale | 139 | 1 | 138 | 0 | 0 | 0 |
 | Théorie | 126 | 0 | 126 | 0 | 0 | 0 |
 
@@ -91,11 +96,11 @@ Aucun défaut confirmé dans les images examinées à ce stade.
 
 | Famille | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler | Triées sur vignettes | À examiner |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Anatomie et illustrations lexicales | 494 | 2 | 5 | 0 | 487 | 0 |
+| Anatomie et illustrations lexicales | 494 | 5 | 489 | 0 | 0 | 0 |
 | Autres visuels | 4 | 0 | 4 | 0 | 0 | 0 |
-| Blessures | 12 | 0 | 12 | 0 | 0 | 0 |
+| Blessures | 12 | 1 | 11 | 0 | 0 | 0 |
 | Cabinet médical | 25 | 0 | 25 | 0 | 0 | 0 |
 | Documents de compréhension écrite | 393 | 0 | 0 | 393 | 0 | 0 |
-| partagees | 5 | 0 | 5 | 0 | 0 | 0 |
+| Visuels partagés | 5 | 0 | 5 | 0 | 0 | 0 |
 | Production orale | 382 | 2 | 380 | 0 | 0 | 0 |
 | Symptômes | 26 | 0 | 26 | 0 | 0 | 0 |
