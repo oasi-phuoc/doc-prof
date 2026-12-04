@@ -16,3 +16,17 @@
   margin: 0;
   color: var(--purple);
 }
+
+.is-logistique-pq .exercise-document {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.is-logistique-pq .exercise-document-text {
+  font-size: 11pt;
+  line-height: 1.25;
+}
+
+.is-logistique-pq .exercise-document-text .sheet-num-text {
+  text-align: left;
+}

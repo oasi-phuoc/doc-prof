@@ -1,5 +1,5 @@
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
-import { generateLogistiquePq } from '@/logistique-pq/generate'
+import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logistique-pq/generate'
 import { mathTheoryLessons, mathTheoryTopic } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
 import { isShortProblemType } from './short-problems'
@@ -925,16 +925,27 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       return
     }
     if (page.domain === LOGISTIQUE_PQ_DOMAIN) {
-      // Une page A4 par sujet, y compris quand une recette contient plusieurs blocs.
       worksheet.blocks.forEach((block, sourceBlockIndex) => {
-        out.push({
-          ...worksheet,
-          columns: 1,
-          blocks: [{ ...block, sourceBlockIndex, columns: 1, questionGapPx: 4 }],
-          items: block.items,
-          configIndex: index,
-          isContinuation: sourceBlockIndex > 0,
-        })
+        for (let offset = 0; offset < block.items.length; offset += LOGISTIQUE_PQ_QUESTIONS_PER_PAGE) {
+          const items = block.items.slice(offset, offset + LOGISTIQUE_PQ_QUESTIONS_PER_PAGE)
+          out.push({
+            ...worksheet,
+            columns: 1,
+            blocks: [{
+              ...block,
+              title: offset === 0 ? block.title : `${block.title} (suite)`,
+              document: offset === 0 ? block.document : undefined,
+              sourceBlockIndex,
+              itemOffset: offset,
+              columns: 1,
+              questionGapPx: 4,
+              items,
+            }],
+            items,
+            configIndex: index,
+            isContinuation: sourceBlockIndex > 0 || offset > 0,
+          })
+        }
       })
       return
     }

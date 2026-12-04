@@ -499,7 +499,7 @@ export function GeneratorPage({
     const before = previewFrameRef.current?.closest('.sheet-stage')?.querySelectorAll('.a4-frame').length ?? 0
     flushSync(() => updatePage(change))
     const stage = previewFrameRef.current?.closest('.sheet-stage')
-    const allowsContinuation = activeBlock.continueOnNextPage || activeBlock.tcfPageBreakAfter?.some(Boolean) ||
+    const allowsContinuation = activePage.domain === LOGISTIQUE_PQ_DOMAIN || activeBlock.continueOnNextPage || activeBlock.tcfPageBreakAfter?.some(Boolean) ||
       activeBlock.tcfQuestionPageBreakBefore?.length || activeBlock.grammarPageBreakAfterQuestionIds?.length ||
       Boolean(santeReadingBank(activeBlock.exerciseType))
     const addsPage = stage && before > 0 && stage.querySelectorAll('.a4-frame').length > before

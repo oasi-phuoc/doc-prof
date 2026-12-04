@@ -1,5 +1,5 @@
 import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
-import type { ExerciseType, Topic } from '@/math/types'
+import type { ExerciseType, Topic, WorksheetDocument } from '@/math/types'
 import { distributionSubjects } from './distribution'
 import { gestionSubjects } from './gestion'
 import { preparationSubjects } from './preparation-commandes'
@@ -26,6 +26,10 @@ const method: InterviewSubject = {
     ['Pourquoi cette méthode ?', 'Comparez votre choix avec une autre méthode possible. Expliquez une conséquence sur la sécurité, le délai ou la qualité.'],
     ['Qu’est-ce qui aurait pu poser problème ?', 'Décrivez un problème plausible et son effet sur cette tâche ou sur le poste suivant.'],
     ['Que feriez-vous si vous aviez constaté un problème ?', 'Expliquez comment vous protégeriez les personnes, vérifieriez l’écart, le signaleriez et laisseriez une trace selon le cas.'],
+    ['Comment avez-vous décidé quoi faire en premier ?', 'Nommez votre priorité et expliquez ce qui vous a aidé à choisir, par exemple un délai ou un risque.'],
+    ['Sur quel document ou quelle donnée vous êtes-vous appuyé pour prendre une décision ?', 'Donnez un exemple précis et expliquez comment l’information a orienté votre décision.'],
+    ['Que transmettriez-vous à la personne qui reprend votre travail ?', 'Précisez ce qui est terminé, ce qui reste à faire et les points que la personne doit surveiller.'],
+    ['Quelle autre compétence du métier avez-vous utilisée et en quoi vous a-t-elle aidé ?', 'Faites un lien concret, par exemple avec la sécurité, la communication, le calcul ou la traçabilité.'],
   ],
 }
 
@@ -63,11 +67,24 @@ function exerciseType(subject: InterviewSubject, description: string, instructio
 }
 
 export const logistiquePqMethod = { ...method, id: methodId }
+
+export const logistiquePqMethodDocument: WorksheetDocument = {
+  kind: 'written',
+  title: 'Déroulement de l’entretien',
+  text: [
+    '1. [[b]]Accueil.[[/b]] Après la pratique, les deux experts vous accueillent. « Bonjour. Nous allons parler de votre travail. L’entretien dure 7,5 minutes. »',
+    '2. [[b]]Rôles des experts.[[/b]] Pour la simulation, l’expert 1 mène l’échange. L’expert 2 écoute, prend des notes et peut poser des questions. Les deux évaluent l’entretien.',
+    '3. [[b]]Confirmation du choix.[[/b]] Vous annoncez votre sujet. L’expert reprend votre choix. « Vous avez choisi le contrôle détaillé, c’est bien cela ? » Vous confirmez.',
+    '4. [[b]]Échange sur la pratique.[[/b]] Expliquez votre travail en cinq points à l’aide des questions 1 à 5. Les experts vous posent des questions ouvertes et peuvent aborder d’autres sujets de la même situation.',
+    '5. [[b]]Clôture.[[/b]] L’expert annonce la fin de l’entretien et vous remercie.',
+  ].join('\n'),
+}
+
 export const LOGISTIQUE_PQ_EXERCISE_TYPES: ExerciseType[] = [
   exerciseType(
     logistiquePqMethod,
     'Préparer l’entretien professionnel du TPP de logistique CFC, orientation Stockage.',
-    'L’entretien dure 7,5 minutes après chaque situation de travail. Choisissez un sujet principal et présentez ce que vous avez fait en cinq points. Les experts peuvent ensuite vous poser des questions sur d’autres sujets du même poste. Répondez à voix haute.',
+    'Entraînez-vous à voix haute. Les questions communes s’appliquent aux quatre postes.',
   ),
   ...logistiquePqPosts.flatMap(({ label, subjects }) => subjects.map((subject) =>
     exerciseType(
