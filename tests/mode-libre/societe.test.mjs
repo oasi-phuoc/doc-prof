@@ -117,6 +117,7 @@ test('une seule piste TCF conserve sa transcription et ses questions dans chaque
 })
 
 for (const [topic, label] of [
+  ['commune', 'À la commune'],
   ['transports', 'Se déplacer'],
   ['logement', 'Le logement et le voisinage'],
   ['formation', 'École et formation'],

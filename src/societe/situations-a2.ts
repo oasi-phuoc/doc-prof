@@ -47,9 +47,10 @@ export const situationsA2: Readonly<Record<string, SocietySituations>> = {
     },
     dialogue: {
       id: 'dossier-au-guichet', titre: 'Demander de l’aide avec un dossier',
-      illustration: { lieu: 'Au guichet communal', personne: 'Une personne qui a déménagé', interlocuteur: 'Une employée du service des habitants',
+      illustration: { lieu: 'Au guichet communal', personne: 'Une personne qui a déménagé', interlocuteur: 'Un employé du service des habitants',
         but: 'Annoncer votre changement d’adresse, demander où écrire la date du déménagement et comment rendre le dossier.',
-        description: 'Une employée de la commune montre une ligne du formulaire à une personne au guichet.' },
+        description: 'Un employé de la commune indique une ligne dans le dossier qu’une femme tient devant le guichet.',
+        image: '/lib/images/societe/po/a2/commune-guichet-dossier.webp' },
       situation: 'Vous avez déménagé. Au guichet, expliquez votre démarche et demandez où indiquer la date du déménagement, puis comment rendre le dossier.',
       echanges: [['Pour quelle démarche êtes-vous ici ?', 'Je voudrais annoncer mon changement d’adresse. Où dois-je écrire la date de mon déménagement ?'],
         ['Dans la première case, sous votre nom.', 'Merci. Est-ce que je remets le dossier ici ou en ligne ?']],

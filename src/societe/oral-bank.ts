@@ -1,6 +1,7 @@
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfPoImageInteraction, TcfReplique } from '@/tcf/types'
 import { societeTcfLevels } from './communication'
+import { communeOral } from './commune-oral'
 import { formationOral } from './formation-oral'
 import { logementOral } from './logement-oral'
 import { transportOral } from './transports-oral'
@@ -74,7 +75,12 @@ const extraReferences: Readonly<Record<string, readonly Reference[]>> = {
   eaux: [['delf-a1s-po-024', 'Louer un vélo pour longer le lac']],
   langues: [['tcf-a0a1-po-img-a-la-poste', 'Donner une adresse pour envoyer un colis'], ['delf-a1v-po-006', 'Choisir un livre en français']],
   histoire: [['delf-a2j-po-017', 'Se renseigner sur les visites de la ville']],
-  commune: [['tcf-a1a2-po-img-inscription-creche', 'Se renseigner sur une inscription à la crèche']],
+  commune: [
+    ['tcf-a1a2-po-img-inscription-creche', 'Se renseigner sur une inscription à la crèche'],
+    ['tcf-a1a2-po-img-bibliotheque', 'Rendre et emprunter des livres à la bibliothèque'],
+    ['delf-a2j-po-015', 'Décrire un sac aux objets trouvés'],
+    ['tcf-a1a2-po-img-club', 'S’inscrire à un cours de judo pour débutants'],
+  ],
   transports: [
     ['delf-a2j-po-014', 'Acheter un billet pour Zurich'], ['tcf-a1a2-po-img-gare', 'Demander un aller-retour au guichet'],
     ['tcf-a1a2-po-img-bus', 'Se renseigner sur le prochain bus'], ['tcf-a1a2-po-img-billet-bus-automate', 'Acheter un billet au distributeur'],
@@ -146,6 +152,7 @@ function importedExercise(unit: SocieteUnite, [sourceId, title, adaptation]: Ref
 }
 
 const extraOral: Readonly<Partial<Record<string, typeof transportOral>>> = {
+  commune: communeOral,
   transports: transportOral,
   logement: logementOral,
   formation: formationOral,
