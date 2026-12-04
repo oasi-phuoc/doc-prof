@@ -22,6 +22,30 @@ function track(
 }
 
 export const extraListening: Readonly<Partial<Record<string, readonly Listening[]>>> = {
+  salaire: [
+    track('horaire-apres-cloture', 'Faire vérifier des heures saisies après la clôture',
+      'Bonjour, ici le service du temps de travail. Nous avons retrouvé votre permanence du vingt-sept avril. Le relevé d’avril avait été arrêté deux jours plus tôt, donc cette permanence apparaît maintenant dans le suivi de mai. Vérifiez les heures de début et de fin sur la ligne. Si l’une des heures est différente de votre note, transmettez la date de la permanence et la bonne durée à votre responsable avant mercredi midi.',
+      [
+        ['À quelle date a eu lieu la permanence ?', 'Le 27 avril', 'Le 25 avril', 'Le 27 mai'],
+        ['Dans quel mois les heures apparaissent-elles ?', 'Dans le suivi de mai', 'Dans le suivi d’avril', 'Dans le suivi de juin'],
+        ['Que faut-il relire sur la ligne ?', 'Les heures de début et de fin', 'Le total des retenues', 'Le lieu de départ du train'],
+        ['Quand faut-il transmettre la correction éventuelle ?', 'Avant mercredi midi', 'Vendredi matin', 'Le dernier jour du mois'],
+      ], [
+        ['La clôture du relevé d’avril a eu lieu avant la permanence.', true, 'Le relevé d’avril avait été arrêté deux jours plus tôt, donc cette permanence apparaît maintenant dans le suivi de mai.'],
+        ['On vérifie la ligne en lisant le montant net.', false, 'Vérifiez les heures de début et de fin sur la ligne.'],
+      ]),
+    track('net-frais-virement', 'Rapprocher le salaire net et un remboursement de frais',
+      'Bonjour Madame. Votre fiche de juin indique trois mille neuf cent dix francs de salaire net. Le versement atteint trois mille neuf cent trente-quatre francs, car il inclut aussi le remboursement de votre billet de train de vingt-quatre francs. Vous trouverez ce remboursement sur une ligne séparée, après le net. Si vous cherchez le justificatif du déplacement, retrouvez la référence de la demande dans la rubrique Frais. Le décompte de salaire reste dans la rubrique Salaires.',
+      [
+        ['Quel montant est indiqué comme salaire net ?', '3 910 CHF', '3 934 CHF', '24 CHF'],
+        ['Pourquoi le montant versé est-il plus élevé ?', 'Le billet de train a été remboursé', 'Une cotisation a été retenue deux fois', 'Le salaire de juillet a été ajouté'],
+        ['Où se trouve le remboursement sur la fiche ?', 'Sur une ligne après le net', 'Au-dessus du brut', 'Dans la rubrique Congés'],
+        ['Dans quelle rubrique retrouver la référence du déplacement ?', 'Frais', 'Salaires', 'Horaires'],
+      ], [
+        ['Le virement inclut vingt-quatre francs de remboursement.', true, 'Le versement atteint trois mille neuf cent trente-quatre francs, car il inclut aussi le remboursement de votre billet de train de vingt-quatre francs.'],
+        ['La référence du déplacement se retrouve dans Salaires.', false, 'Si vous cherchez le justificatif du déplacement, retrouvez la référence de la demande dans la rubrique Frais.'],
+      ]),
+  ],
   pouvoirs: [
     track('visite-deux-chambres', 'Une visite des deux chambres du Parlement',
       'Bonjour et bienvenue. Pour cette visite de l’Assemblée fédérale, nous commencerons par la tribune du Conseil national, la chambre qui représente le peuple. Nous passerons ensuite du côté du Conseil des États, qui représente les cantons. Les deux conseils examinent des projets de loi fédérale. Regardez le nom de chaque chambre sur le plan. À la fin, nous reprendrons ensemble la différence entre le Parlement et le Conseil fédéral, qui dirige le gouvernement.',

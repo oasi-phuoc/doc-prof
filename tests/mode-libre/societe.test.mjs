@@ -149,6 +149,7 @@ for (const [topic, label, listeningCount, illustratedCount, sourceIds] of [
   ['societe-participer', 'Voter et participer', 6, 8, ['tcf-delf-actif-b1-038-01-01', 'tcf-delf-actif-b1-041-01-01']],
   ['societe-trois-piliers', 'Les trois piliers', 4, 9, []],
   ['societe-pouvoirs', 'Les niveaux et les pouvoirs', 4, 9, []],
+  ['societe-salaire', 'Travailler et lire sa fiche de salaire', 5, 9, []],
 ]) test(`${label} propose 25 supports distincts en CE, PE et PO et des pistes CO`, async () => {
   const selectors = {
     ce: ({ support }) => support.texte,
@@ -191,6 +192,10 @@ for (const [topicId, label, samples] of [
   ['pouvoirs', 'Les niveaux et les pouvoirs', [
     ['visite-deux-chambres', 'Bonjour et bienvenue.', 'Par quelle chambre commence la visite ?'],
     ['orientation-greffe', 'Bonjour Madame, vous avez appelé le greffe', 'Quelle entrée est accessible sans marche ?'],
+  ]],
+  ['salaire', 'Travailler et lire sa fiche de salaire', [
+    ['horaire-apres-cloture', 'Bonjour, ici le service du temps de travail.', 'À quelle date a eu lieu la permanence ?'],
+    ['net-frais-virement', 'Bonjour Madame.', 'Quel montant est indiqué comme salaire net ?'],
   ]],
 ]) test(`${label} recharge l’audio, la transcription et les questions de la piste sélectionnée`, () => {
   const topic = `societe-${topicId}`
