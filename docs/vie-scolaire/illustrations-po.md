@@ -8,6 +8,11 @@ Chaque rangée renvoie au scénario et aux fichiers utilisés. Les nouveaux suje
 |---|---|---:|
 | A1 | [Rapporter une écharpe trouvée](../../src/vie-scolaire/banks/reglement-oral.json) | 4 |
 | A1 | [Comprendre la consigne de découpage](../../src/vie-scolaire/banks/consignes-oral.json) | 4 |
+| A1 | [Emprunter puis rendre une règle](../../src/vie-scolaire/banks/materiel-oral.json) | 4 |
+| A1 | [Se donner rendez-vous à l’heure](../../src/vie-scolaire/banks/heure-oral.json) | 4 |
+| A1 | [Revenir à la bibliothèque](../../src/vie-scolaire/banks/horaires-oral.json) | 4 |
+| A1 | [Trouver sa salle avec une déléguée](../../src/vie-scolaire/banks/lieux-oral.json) | 4 |
+| A1 | [Préparer son sac pour le lendemain](../../src/vie-scolaire/banks/quotidien-oral.json) | 4 |
 | A2 | [Comprendre un énoncé à deux](../../src/vie-scolaire/banks/devoirs-oral.json) | 1 |
 | A2 | [Compléter un dossier d’inscription](../../src/vie-scolaire/banks/inscription-oral.json) | 1 |
 | A2 | [Échanger une pochette abîmée](../../src/vie-scolaire/banks/papeterie-oral.json) | 1 |

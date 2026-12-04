@@ -1,0 +1,24 @@
+[
+  {
+    "id": "emprunter-la-regle-jaune",
+    "title": "Emprunter puis rendre une règle",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-la-regle-jaune-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-la-regle-jaune-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-la-regle-jaune-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-emprunter-la-regle-jaune-04.webp"
+    ],
+    "description": "Nilan a un cahier et un crayon. Il ne trouve pas de règle dans sa trousse. Eren lui prête sa règle jaune. Nilan trace un trait, puis rend la règle.",
+    "questions": [
+      "Quel objet manque à Nilan ?",
+      "De quelle couleur est la règle ?",
+      "Que fait Nilan après le travail ?"
+    ],
+    "learner": "Nilan, un élève qui a oublié sa règle",
+    "partner": "Eren, le voisin de table",
+    "place": "la classe",
+    "task": "Demandez à emprunter la règle jaune. Rendez-la après le trait et remerciez votre camarade.",
+    "model": "Tu peux me prêter ta règle, s’il te plaît ? Je trace un trait et je te la rends. Merci !",
+    "reply": "Oui, prends-la. J’en ai besoin après toi."
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "revenir-chercher-un-livre",
+    "title": "Demander quand revenir à la bibliothèque",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-revenir-chercher-un-livre-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-revenir-chercher-un-livre-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-revenir-chercher-un-livre-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-revenir-chercher-un-livre-04.webp"
+    ],
+    "description": "Une élève arrive à la bibliothèque pour rendre un livre. La bibliothécaire lui montre les horaires. L’élève note quand elle peut revenir. Elle revient au comptoir et emprunte un livre.",
+    "questions": [
+      "Avec qui parle l’élève ?",
+      "Que fait-elle avec son carnet ?",
+      "Que reçoit-elle quand elle revient ?"
+    ],
+    "learner": "une élève qui veut revenir chercher un livre réservé",
+    "partner": "la bibliothécaire",
+    "place": "la bibliothèque de l’école",
+    "task": "Demandez quel jour la bibliothèque est ouverte et à quelle heure elle ferme.",
+    "model": "Je peux revenir jeudi ? À quelle heure ferme la bibliothèque ?",
+    "reply": "Oui. Tu peux revenir jeudi à quatorze heures et demie. La bibliothèque ferme à seize heures."
+  }
+]

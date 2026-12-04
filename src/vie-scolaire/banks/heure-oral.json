@@ -1,0 +1,24 @@
+[
+  {
+    "id": "se-retrouver-au-portail",
+    "title": "Se donner rendez-vous à l’heure",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-retrouver-au-portail-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-retrouver-au-portail-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-retrouver-au-portail-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-retrouver-au-portail-04.webp"
+    ],
+    "description": "Deux élèves parlent de l’heure. Dans le hall, elles vérifient l’horloge. Elles attendent près du portail, puis rejoignent leurs camarades.",
+    "questions": [
+      "Quelle heure montre l’horloge ?",
+      "Où attendent-elles les camarades ?",
+      "Qui arrive sur la dernière image ?"
+    ],
+    "learner": "une élève qui n’est plus sûre de l’heure ou du lieu",
+    "partner": "une camarade du groupe",
+    "place": "l’entrée de l’école",
+    "task": "Demandez à quelle heure et où le groupe se retrouve.",
+    "model": "À quelle heure on se retrouve ? C’est devant la grille ?",
+    "reply": "À trois heures et demie de l’après-midi. On attend devant la grille."
+  }
+]

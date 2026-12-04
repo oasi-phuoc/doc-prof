@@ -1,0 +1,24 @@
+[
+  {
+    "id": "preparer-son-sac-pour-demain",
+    "title": "Du retour de l’école au sac pour demain",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-son-sac-pour-demain-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-son-sac-pour-demain-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-son-sac-pour-demain-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-preparer-son-sac-pour-demain-04.webp"
+    ],
+    "description": "Après l’école, Dara fait ses devoirs. Sa sœur apporte le goûter. Le soir, Dara met son cahier et sa trousse dans son sac. Le matin, elle prend le sac et part à l’école.",
+    "questions": [
+      "Que fait Dara à la table ?",
+      "Que met-elle dans son sac ?",
+      "Que fait Dara le lendemain matin ?"
+    ],
+    "learner": "Dara, une élève qui raconte ce qu’elle fait après l’école",
+    "partner": "une camarade de classe",
+    "place": "la salle de classe",
+    "task": "Racontez trois actions dans l’ordre. Demandez à votre camarade quand elle prépare son sac.",
+    "model": "Après l’école, je fais mes devoirs puis je goûte. Le soir, je mets mes affaires dans mon sac. Et toi, quand prépares-tu ton sac ?",
+    "reply": "Je prépare mon sac le matin, avant de partir."
+  }
+]

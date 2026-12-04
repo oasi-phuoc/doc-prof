@@ -1,0 +1,24 @@
+[
+  {
+    "id": "trouver-sa-salle-de-cours",
+    "title": "Trouver sa salle avec une déléguée",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-sa-salle-de-cours-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-sa-salle-de-cours-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-sa-salle-de-cours-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-trouver-sa-salle-de-cours-04.webp"
+    ],
+    "description": "Mateo regarde le plan de l’école. Il demande où est sa salle. La déléguée lui montre une porte près de l’escalier. Mateo rejoint sa classe.",
+    "questions": [
+      "Que regarde Mateo au début ?",
+      "Où est la salle ?",
+      "Qui accueille Mateo à la fin ?"
+    ],
+    "learner": "Mateo, un élève qui découvre son école",
+    "partner": "la déléguée de la classe",
+    "place": "le hall du bâtiment",
+    "task": "Demandez où se trouve la salle et demandez si la déléguée peut vous montrer le chemin.",
+    "model": "Bonjour, où est ma salle de français ? Tu peux me montrer le chemin ?",
+    "reply": "Oui. Suis-moi. C’est la porte bleue à côté de l’escalier."
+  }
+]

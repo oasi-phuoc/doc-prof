@@ -28,7 +28,7 @@ Chaque écoute propose des questions et le mode Vrai ou faux. En mode Questions,
 
 Les 19 thèmes disposent chacun de **25 CE et 25 PE originales**, soit 475 sujets par compétence. La CE ajoute 130 supports de Grammaire et du TCF. Les 605 documents sont proposés en texte et en image dans le générateur. Les images de documents conservent le texte des supports et reprennent les mises en page du message WhatsApp, du mail, de l’affiche, de l’annonce, de la publicité et du panneau. Une vérification automatique des 605 rendus a comparé le texte et contrôlé le cadrage. [Banques](../../src/vie-scolaire/banks) · [Registre des reprises](../../src/vie-scolaire/banks/references.json)
 
-La banque de PO est en cours d’extension vers 25 sujets originaux par thème. Les 14 sujets originaux intégrés utilisent 20 illustrations. Les séquences A1 comptent quatre scènes individuelles. Les nouveaux sujets A2 et B1 s’appuient sur une scène unique. Les 45 reprises de Grammaire et du TCF restent proposées en complément. [Scènes originales et références](illustrations-po.md)
+La banque de PO compte **un sujet original dans chacun des 19 thèmes**, soit 40 illustrations. Les sept séquences A1 ont quatre scènes individuelles. Les neuf sujets A2 et les trois sujets B1 s’appuient sur une scène unique chacun. Les 45 reprises de Grammaire et du TCF s’ajoutent à ces sujets. Il reste 456 sujets originaux à réaliser pour atteindre 25 par thème. [Scènes originales et références](illustrations-po.md)
 
 ## Détail du lot du 29 novembre
 
