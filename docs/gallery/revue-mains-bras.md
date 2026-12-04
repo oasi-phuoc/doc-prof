@@ -1,24 +1,24 @@
 # Revue des mains, des bras et des prises
 
-Le [catalogue CSV](revue-mains-bras.csv) répertorie **8 843 fichiers** de TCF, Société, Grammaire et Science et santé. Les **18 images à reprendre** sont décrites ci-dessous avec leur emplacement et la correction attendue.
+Le [catalogue CSV](revue-mains-bras.csv) répertorie **10 528 fichiers** de TCF, Société, Grammaire et Science et santé. Les **24 images à reprendre** sont décrites ci-dessous avec leur emplacement et la correction attendue.
 
-Inventaire établi le 4 décembre 2026 à partir de 7c0251195. Il inclut les images suivies dans les dossiers des quatre domaines et les fichiers image partagés référencés explicitement dans leurs banques. Chaque chemin figure une seule fois. La colonne des domaines associés indique les réutilisations retrouvées dans les banques. Certains fichiers sont des réserves et certaines références sont construites par le code.
+Inventaire des images à la révision 7c0251195, revues le 4 décembre 2026. Il couvre les fichiers des quatre domaines, les références partagées relevées dans leurs banques et les visuels proposés dans le sélecteur d’images du TCF. Chaque chemin figure une seule fois. La colonne des domaines associés indique les réutilisations retrouvées dans le code et les banques.
 
 ## Avancement de la revue
 
-| Domaine | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler | Triées sur vignettes | À examiner |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| TCF | 6 349 | 9 | 3 018 | 3 322 | 0 | 0 |
-| Société | 419 | 0 | 92 | 327 | 0 | 0 |
-| Grammaire | 734 | 1 | 733 | 0 | 0 | 0 |
-| Science et santé | 1 341 | 8 | 940 | 393 | 0 | 0 |
-| **Total** | 8 843 | 18 | 4 783 | 4 042 | 0 | 0 |
+| Domaine | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler |
+| --- | ---: | ---: | ---: | ---: |
+| TCF | 8 034 | 15 | 3 549 | 4 470 |
+| Société | 419 | 0 | 92 | 327 |
+| Grammaire | 734 | 1 | 733 | 0 |
+| Science et santé | 1 341 | 8 | 940 | 393 |
+| **Total** | 10 528 | 24 | 5 314 | 5 190 |
 
 - a_reprendre correspond à un défaut localisé qui gêne la lecture de la scène ou du geste.
 - revue correspond à une image examinée sur une planche de douze, avec agrandissement des détails lorsque nécessaire.
 - sans_geste correspond aux documents, cartes, décors et objets où la vérification sur planche a confirmé l’absence de geste à contrôler.
-- tri_vignette signale un premier passage par vignette. Les gestes et les mains restent à vérifier à une taille suffisante.
-- a_examiner indique les fichiers inventoriés qui restent à ouvrir.
+
+Les formes partiellement masquées ou très petites dans l’original ont été jugées sur leur partie visible.
 
 ## Images à reprendre
 
@@ -37,6 +37,12 @@ Pour chaque remplacement, conserver le cadrage, les personnages et leurs accesso
 | [tc-2737](../../public/lib/images/tcf/qcm-audit/qcm-corr19-005-coiffure-sans-titre.png) | Salon de coiffure, QCM de compréhension orale | **Geste.** Les ciseaux sont orientés vers la pointe du peigne et l’une des lames vient sur ses dents. | Écarter le peigne de la trajectoire des lames et clarifier le contact avec les cheveux. |
 | [tc-3247](../../public/lib/images/tcf/qcm-audit/qcm-delf21-ouvrir-fenetre.png) | Ouvrir la fenêtre de la voiture | **Cadrage du geste.** La vue extérieure montre l’avant-bras en train d’actionner le bouton intérieur dans une découpe de la portière fermée. | Montrer la main sur le bouton depuis l’habitacle et garder la vitre partiellement ouverte. |
 | [tc-5906](../../public/lib/images/tcf/ce-art-generated/delf-a1v-ce-042.webp) | Panneau d’affichage de l’immeuble, annonce de cours de danse | **Anatomie.** Une manche sombre levée apparaît juste derrière l’épaule de la danseuse du premier plan. L’épaule de la personne à laquelle le bras appartient est masquée et le bras se lit comme un troisième bras de la danseuse. | Décaler le personnage du deuxième plan pour rendre visibles son épaule et le départ du bras levé. |
+| [tc-6430](../../public/lib/images/vocabulaire/actions/regarder-une-peinture.webp) | Regarder une peinture | **Tableau sans appui visible.** Le tableau apparaît devant le personnage debout, avec une main dans la poche et aucun support visible pour le cadre. | Accrocher le tableau au mur en face des deux personnages, ou montrer clairement la main de l’homme sous le cadre. |
+| [tc-6438](../../public/lib/images/vocabulaire/actions/se-saluer-sous-la-pluie.webp) | Se saluer sous la pluie | **Parapluies sans prise.** Les deux poignées restent libres devant les personnages alors que chacun garde la main visible dans une poche. | Montrer chaque personnage tenant le manche de son parapluie d’une main, près de la poitrine. |
+| [tc-7093](../../public/lib/images/vocabulaire/metiers/aide-soignante.webp) | Aide-soignante avec un fauteuil roulant | **Poignées détachées.** L’aide-soignante serre deux poignées qui flottent à l’écart du fauteuil. Les véritables poignées du fauteuil sont visibles derrière le dossier. | Placer l’aide-soignante derrière le dossier et poser ses deux mains sur les poignées réellement fixées au fauteuil. |
+| [tc-7936](../../public/lib/images/gattegno/verbe-partir.webp) | Partir et saluer à la porte | **Bras mal raccordé.** La main qui tient la bandoulière semble sortir du même côté que le bras levé. Le trajet de l’autre bras reste illisible. | Laisser la bandoulière reposer sur l’épaule. Montrer le bras libre le long du corps et conserver l’autre main levée. |
+| [tc-7973](../../public/lib/images/gattegno/verbe-s-offrir.webp) | S’offrir une guitare | **Troisième bras.** L’acheteur tient déjà la guitare à deux mains. Un avant-bras isolé présente une carte bancaire depuis le même côté. | Montrer la guitare posée sur le comptoir ou sur un support. L’acheteur tend la carte d’une main reliée à son épaule. |
+| [tc-8009](../../public/lib/images/gattegno/verbe-se-reserver.webp) | Se réserver un moment pour lire | **Deux bras sans personnage identifiable.** Deux bras sortent de derrière le fauteuil pour marquer le calendrier pendant que le personnage tient déjà son livre à deux mains. | Présenter le même personnage à deux moments distincts. Il marque le calendrier, puis lit dans son fauteuil. |
 
 ### Société
 
@@ -63,58 +69,61 @@ Aucun défaut confirmé lors de la revue.
 
 ## Images réutilisées entre domaines
 
-Ces lignes comptent les références partagées retrouvées dans les banques. Les fichiers figurent déjà dans le total du catalogue.
+Ces lignes comptent les fichiers partagés retrouvés dans le code et les banques. Les fichiers figurent déjà dans le total du catalogue.
 
-| Domaine qui réutilise les fichiers | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler | Triées sur vignettes | À examiner |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Société | 66 | 0 | 66 | 0 | 0 | 0 |
-| Grammaire | 704 | 0 | 424 | 280 | 0 | 0 |
-| Science et santé | 37 | 0 | 37 | 0 | 0 | 0 |
+| Domaine qui réutilise les fichiers | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler |
+| --- | ---: | ---: | ---: | ---: |
+| TCF | 120 | 0 | 120 | 0 |
+| Société | 72 | 0 | 66 | 6 |
+| Grammaire | 704 | 0 | 424 | 280 |
+| Science et santé | 57 | 0 | 44 | 13 |
 
 ## Détail de la couverture par famille
 
 ### TCF
 
-| Famille | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler | Triées sur vignettes | À examiner |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Autres visuels | 4 | 0 | 1 | 3 | 0 | 0 |
-| Catalogue TCF | 1 079 | 0 | 342 | 737 | 0 | 0 |
-| Supports illustrés de compréhension écrite | 162 | 1 | 117 | 44 | 0 | 0 |
-| Compréhension orale | 473 | 1 | 472 | 0 | 0 | 0 |
-| Visuels partagés | 374 | 0 | 104 | 270 | 0 | 0 |
-| Production orale | 407 | 4 | 403 | 0 | 0 | 0 |
-| Images de QCM | 3 850 | 3 | 1 579 | 2 268 | 0 | 0 |
+| Famille | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler |
+| --- | ---: | ---: | ---: | ---: |
+| Autres visuels | 4 | 0 | 1 | 3 |
+| Catalogue TCF | 1 079 | 0 | 342 | 737 |
+| Supports illustrés de compréhension écrite | 162 | 1 | 117 | 44 |
+| Compréhension orale | 473 | 1 | 472 | 0 |
+| Sélecteur TCF, vocabulaire | 1 479 | 3 | 328 | 1 148 |
+| Visuels partagés | 374 | 0 | 104 | 270 |
+| Sélecteur TCF, actions et pronoms | 206 | 3 | 203 | 0 |
+| Production orale | 407 | 4 | 403 | 0 |
+| Images de QCM | 3 850 | 3 | 1 579 | 2 268 |
 
 ### Société
 
-| Famille | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler | Triées sur vignettes | À examiner |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Atlas | 76 | 0 | 0 | 76 | 0 | 0 |
-| Autres visuels | 4 | 0 | 0 | 4 | 0 | 0 |
-| Documents de compréhension écrite | 247 | 0 | 0 | 247 | 0 | 0 |
-| Production orale | 56 | 0 | 56 | 0 | 0 | 0 |
-| Théorie | 36 | 0 | 36 | 0 | 0 | 0 |
+| Famille | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler |
+| --- | ---: | ---: | ---: | ---: |
+| Atlas | 76 | 0 | 0 | 76 |
+| Autres visuels | 4 | 0 | 0 | 4 |
+| Documents de compréhension écrite | 247 | 0 | 0 | 247 |
+| Production orale | 56 | 0 | 56 | 0 |
+| Théorie | 36 | 0 | 36 | 0 |
 
 ### Grammaire
 
-| Famille | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler | Triées sur vignettes | À examiner |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Communication écrite et orale | 160 | 0 | 160 | 0 | 0 | 0 |
-| Activités graduées | 183 | 0 | 183 | 0 | 0 | 0 |
-| Documents | 1 | 0 | 1 | 0 | 0 | 0 |
-| Visuels partagés | 125 | 0 | 125 | 0 | 0 | 0 |
-| Production orale | 139 | 1 | 138 | 0 | 0 | 0 |
-| Théorie | 126 | 0 | 126 | 0 | 0 | 0 |
+| Famille | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler |
+| --- | ---: | ---: | ---: | ---: |
+| Communication écrite et orale | 160 | 0 | 160 | 0 |
+| Activités graduées | 183 | 0 | 183 | 0 |
+| Documents | 1 | 0 | 1 | 0 |
+| Visuels partagés | 125 | 0 | 125 | 0 |
+| Production orale | 139 | 1 | 138 | 0 |
+| Théorie | 126 | 0 | 126 | 0 |
 
 ### Science et santé
 
-| Famille | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler | Triées sur vignettes | À examiner |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Anatomie et illustrations lexicales | 494 | 5 | 489 | 0 | 0 | 0 |
-| Autres visuels | 4 | 0 | 4 | 0 | 0 | 0 |
-| Blessures | 12 | 1 | 11 | 0 | 0 | 0 |
-| Cabinet médical | 25 | 0 | 25 | 0 | 0 | 0 |
-| Documents de compréhension écrite | 393 | 0 | 0 | 393 | 0 | 0 |
-| Visuels partagés | 5 | 0 | 5 | 0 | 0 | 0 |
-| Production orale | 382 | 2 | 380 | 0 | 0 | 0 |
-| Symptômes | 26 | 0 | 26 | 0 | 0 | 0 |
+| Famille | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler |
+| --- | ---: | ---: | ---: | ---: |
+| Anatomie et illustrations lexicales | 494 | 5 | 489 | 0 |
+| Autres visuels | 4 | 0 | 4 | 0 |
+| Blessures | 12 | 1 | 11 | 0 |
+| Cabinet médical | 25 | 0 | 25 | 0 |
+| Documents de compréhension écrite | 393 | 0 | 0 | 393 |
+| Visuels partagés | 5 | 0 | 5 | 0 |
+| Production orale | 382 | 2 | 380 | 0 |
+| Symptômes | 26 | 0 | 26 | 0 |
