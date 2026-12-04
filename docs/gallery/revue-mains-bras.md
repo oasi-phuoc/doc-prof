@@ -1,24 +1,26 @@
 # Revue des mains, des bras et des prises
 
-Le [catalogue CSV](revue-mains-bras.csv) répertorie **10 528 fichiers** de TCF, Société, Grammaire et Science et santé. La revue a relevé **24 images à reprendre**. **Les 24 ont été corrigées.**
+Le [catalogue CSV](revue-mains-bras.csv) répertorie **10 653 fichiers** de TCF, Société, Grammaire et Science et santé. La revue a relevé **24 images à reprendre**. **Les 24 ont été corrigées.**
 
-Inventaire des images à la révision 7c0251195, revues le 4 décembre 2026. Il couvre les fichiers des quatre domaines, les références partagées relevées dans leurs banques et les visuels proposés dans le sélecteur d’images du TCF. Chaque chemin figure une seule fois. La colonne des domaines associés indique les réutilisations retrouvées dans le code et les banques.
+Inventaire initial des images à la révision 7c0251195, revues le 4 décembre 2026. La mise à jour du même jour couvre les ajouts à la révision c9e753650. Le catalogue couvre les fichiers des quatre domaines, les références partagées relevées dans leurs banques et les visuels proposés dans le sélecteur d’images du TCF. Chaque chemin figure une seule fois. La colonne des domaines associés indique les réutilisations retrouvées dans le code et les banques.
 
 ## Avancement de la revue
 
 | Domaine | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler |
 | --- | ---: | ---: | ---: | ---: |
-| TCF | 8 034 | 0 | 3 564 | 4 470 |
-| Société | 419 | 0 | 92 | 327 |
+| TCF | 8 098 | 0 | 3 589 | 4 509 |
+| Société | 480 | 0 | 109 | 371 |
 | Grammaire | 734 | 0 | 734 | 0 |
 | Science et santé | 1 341 | 0 | 948 | 393 |
-| **Total** | 10 528 | 0 | 5 338 | 5 190 |
+| **Total** | 10 653 | 0 | 5 380 | 5 273 |
 
 - a_reprendre correspond à un défaut localisé qui gêne la lecture de la scène ou du geste.
-- revue correspond à une image examinée sur une planche de douze, avec agrandissement des détails lorsque nécessaire.
+- revue correspond à une image dont les gestes ont été examinés, avec agrandissement des détails lorsque nécessaire.
 - sans_geste correspond aux documents, cartes, décors et objets où la vérification sur planche a confirmé l’absence de geste à contrôler.
 
 Les formes partiellement masquées ou très petites dans l’original ont été jugées sur leur partie visible.
+
+La revue complémentaire couvre **125 nouvelles images**. Elle inclut les supports de compréhension écrite et les scènes de production orale de Société, ainsi que les choix illustrés des QCM Édito du TCF. Aucun nouveau défaut de main, de bras ou de prise n’a été relevé.
 
 ## Images corrigées
 
@@ -90,7 +92,7 @@ Ces lignes comptent les fichiers partagés retrouvés dans le code et les banque
 | Visuels partagés | 374 | 0 | 104 | 270 |
 | Sélecteur TCF, actions et pronoms | 206 | 0 | 206 | 0 |
 | Production orale | 407 | 0 | 407 | 0 |
-| Images de QCM | 3 850 | 0 | 1 582 | 2 268 |
+| Images de QCM | 3 914 | 0 | 1 607 | 2 307 |
 
 ### Société
 
@@ -98,8 +100,8 @@ Ces lignes comptent les fichiers partagés retrouvés dans le code et les banque
 | --- | ---: | ---: | ---: | ---: |
 | Atlas | 76 | 0 | 0 | 76 |
 | Autres visuels | 4 | 0 | 0 | 4 |
-| Documents de compréhension écrite | 247 | 0 | 0 | 247 |
-| Production orale | 56 | 0 | 56 | 0 |
+| Documents de compréhension écrite | 291 | 0 | 0 | 291 |
+| Production orale | 73 | 0 | 73 | 0 |
 | Théorie | 36 | 0 | 36 | 0 |
 
 ### Grammaire
