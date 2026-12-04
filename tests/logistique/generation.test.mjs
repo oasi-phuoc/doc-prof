@@ -2466,7 +2466,7 @@ test('la revue PDF Transport préserve les cours communs et valide les compléme
     assert(validLogistiquePages([saved]), module)
     assert(!validLogistiquePages([{ ...page, logistiqueBankRevision: previous }]), module)
     assert(!validLogistiquePages([{ ...config('AFP', module, 'theorie'), logistiqueTheoryView: option }]), module)
-    const common = generateLogistique(base, 7).items
+    const common = generateLogistique({ ...base, logistiqueBankRevision: 'logistique-revue-pdf-transport-v144' }, 7).items
     assert.deepEqual(common, generateLogistique({ ...base, logistiqueBankRevision: previous }, 7).items, module)
     const items = generateLogistique(saved, 7).items
     assert(items.some(({ theoryBlock }) => JSON.stringify(theoryBlock).includes(expected)), module)
@@ -2561,7 +2561,8 @@ test('la théorie FALC couvre les neuf thèmes et respecte les diplômes dans le
     }
     for (const view of ['complet', 'resume']) {
       const normal = { ...base, logistiqueTheoryView: view }
-      assert.deepEqual(generateLogistique(normal, 7).items,
+      const previousFalc = 'logistique-theorie-falc-v146'
+      assert.deepEqual(generateLogistique({ ...normal, logistiqueBankRevision: previousFalc }, 7).items,
         generateLogistique({ ...normal, logistiqueBankRevision: previous }, 7).items, id)
     }
   }
@@ -2614,6 +2615,39 @@ test('la pagination FALC conserve les idées, leur texte et le contexte des sch�
     }
   }
   assert.equal(diagrams.size, 7)
+})
+
+test('les schémas complètent toutes les présentations de théorie et respectent les options', () => {
+  const before = 'logistique-falc-illustrations-v147'
+  const isDiagram = (block) => block.kind === 'image' && block.src.includes('-schema-')
+  const seen = new Set()
+  const added = new Set()
+  for (const { id, kind, diploma, module } of catalog.logistiqueTypes) {
+    if (kind !== 'theorie') continue
+    seen.add(module)
+    const base = config(diploma, module, 'theorie')
+    const options = catalog.logistiqueTheoryOptions.filter((option) => logistiqueHasTheoryOption(id, option))
+    for (const logistiqueTheoryView of ['complet', 'resume', 'falc', ...options]) {
+      const page = { ...base, logistiqueTheoryView }
+      const current = generateLogistique(page, 43).items.map(({ theoryBlock }) => theoryBlock)
+      const previous = generateLogistique({ ...page, logistiqueBankRevision: before }, 43).items.map(({ theoryBlock }) => theoryBlock)
+      const diagrams = current.filter(isDiagram)
+      assert(diagrams.length > 0, `${id} · ${logistiqueTheoryView}`)
+      assert.equal(new Set(diagrams.map(({ src }) => src)).size, diagrams.length, `${id} · ${logistiqueTheoryView}`)
+      const original = new Set(previous.filter(isDiagram).map(({ src }) => src))
+      assert.deepEqual(current.filter((block) => !isDiagram(block) || original.has(block.src)), previous)
+      for (const diagram of diagrams.filter(({ src }) => !original.has(src))) {
+        assert(diagram.alt && diagram.caption && existsSync(root + '/public' + diagram.src), diagram.src)
+        if (diagram.src.endsWith('-schema-v148.webp')) added.add(diagram.src)
+      }
+      if (module === '409') {
+        assert.equal(diagrams.some(({ src }) => src.includes('simple-et-double-jeu')),
+          logistiqueTheoryView.endsWith('-stockage'))
+      }
+    }
+  }
+  assert.equal(seen.size, 91)
+  assert.equal(added.size, 30)
 })
 
 test('les nouvelles photos de fondations sont individuelles et ancrées sans modifier le cours', () => {

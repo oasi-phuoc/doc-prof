@@ -441,6 +441,7 @@ import { distributionIllustrations, illustrateDistribution } from './banks/distr
 import { summarizeDistribution } from './banks/distribution-resumes-v145'
 import { addLogistiqueFalc } from './banks/theorie-falc-v146'
 import { illustrateFalc } from './banks/falc-illustrations-v147'
+import { completeLogistiqueDiagrams } from './banks/schemas-transversaux-v148'
 import { postalDistributionAdditions, storageTransportAdditions, transportAndOperationsAdditions } from './banks/revue-pdf-600-800-v144'
 import { logistiqueOperationsPhotoChoices } from './banks/qcm-photos-v148'
 import { rewriteLogistiqueSummaries } from './theory-summary'
@@ -1771,6 +1772,11 @@ const operationsPhotoChoicesPublication: LogistiquePublication = {
   }), ...logistiqueOperationsPhotoChoices],
 }
 
+const diagramCoveragePublication: LogistiquePublication = {
+  revision: 'logistique-schemas-transversaux-v148',
+  units: operationsPhotoChoicesPublication.units.map(completeLogistiqueDiagrams),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1998,6 +2004,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   allTheoryFalcPublication,
   illustratedFalcPublication,
   operationsPhotoChoicesPublication,
+  diagramCoveragePublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!
