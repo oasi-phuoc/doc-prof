@@ -20,7 +20,7 @@
     "docs/tcf/corrections-regards-porte-20261120.json"
   ],
   "summary": {
-    "active_scenario_sources": 128,
+    "active_scenario_sources": 143,
     "delf_scenario_sources": 96,
     "remaining_scenes": 0,
     "pending_with_prepared_image": 0,
@@ -35,7 +35,8 @@
     "final_framing_corrections_20261115": 21,
     "requested_detail_replacements_20261120": 2,
     "additional_variants_20261120": 10,
-    "reussir_delf_a1_sources": 11
+    "reussir_delf_a1_sources": 11,
+    "edito_csc_sources": 15
   },
   "bindings": [
     {
@@ -1445,6 +1446,171 @@
       "source_sha256": "27c0cd32b7ef72f2eac121509b22fe8b9b40b62bd83c49cbb76f900f389d1e38",
       "selected_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json",
       "reason": "Deux adultes entiers échangent à un poteau d’arrêt devant une mairie ; le bâtiment municipal et le repère bus distinguent le lieu. La femme désigne l’arrêt, son interlocuteur tient un plan sans texte lisible. Aucun numéro de bus ni université à cet endroit ; seul le mot MAIRIE est affiché."
+    },
+    {
+      "exercise": "tcf-edito-csc-016",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/edito-csc/016-un-artiste-a-la-radio.mp3",
+      "audio_sha256": "3da2cea504b458e0ad412862b41511926d04d6d52f109c8d4c4984d1258dbd6e",
+      "image": "/lib/images/tcf/co/scenes/edito-csc/016-radio-festival-bd.png",
+      "image_sha256": "581fec9759d2626a0be914ec603ae091abbde471f336ca220470f7d02a42fb9f",
+      "source_sha256": "e3badcef4abf3eaa12822b6807401b5c4944360b60a7ada4d7b18c6117642b23",
+      "selected_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "reason": "L’artiste et la personne qui l’accueille sont assis face à face devant des micros. Des bandes dessinées donnent le sujet de l’entretien. La voix de la personne qui présente l’émission est le seul rôle parlant explicitement documenté."
+    },
+    {
+      "exercise": "tcf-edito-csc-027-1",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/edito-csc/027-1-chercher-le-cinema.mp3",
+      "audio_sha256": "7eb47285a2b9fa807d8883a76474a541814e491dd1454c979593edf02a7f837e",
+      "image": "/lib/images/tcf/co/scenes/edito-csc/027-1-indiquer-cinema.png",
+      "image_sha256": "8c51e09078ac1d400191fd98777437457bfc73d71c41ed9464e6c8ece65976e1",
+      "source_sha256": "bed9d1189b98cbb0788dccc52bd7411acc9fa13e975fea56a1196346ee922ee2",
+      "selected_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "reason": "Deux personnes échangent devant un cinéma. La personne qui répond montre l’entrée, le visiteur tient un plan."
+    },
+    {
+      "exercise": "tcf-edito-csc-027-2",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/edito-csc/027-2-une-photo-chez-marie.mp3",
+      "audio_sha256": "bb6bbde7f8a620e714ebe0a2c301f77e3ea574edf4f3a4ab5b3755ee3a9dbef2",
+      "image": "/lib/images/tcf/co/scenes/edito-csc/027-2-photo-grands-parents.png",
+      "image_sha256": "56cfc5e9da80d38676b72af92b1381ce2b5851228a9e53137327758284e989c5",
+      "source_sha256": "8dfc5141a2431b04a1545d4da30a74808a94db0b49d6803edca9784195ed8aea",
+      "selected_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "reason": "Deux adultes parlent dans un appartement. L’hôte montre le portrait encadré d’un couple âgé posé sur l’étagère."
+    },
+    {
+      "exercise": "tcf-edito-csc-027-3",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/edito-csc/027-3-parler-de-musique.mp3",
+      "audio_sha256": "3d73396c8433c981627cd2b7c7a228f5126e4dd1c7c8f8f2882a35d7e878e452",
+      "image": "/lib/images/tcf/co/scenes/edito-csc/027-3-parler-musique.png",
+      "image_sha256": "3422ac3f4e63069a7ea84f06d94231d7fc5947c552faccb5e1087705e1605b73",
+      "source_sha256": "c5313fa6bd3e58906a2536c07aef95f754fc1091c32cd959dd580134ccac4180",
+      "selected_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "reason": "Deux personnes assises discutent. L’une retire son écouteur, une guitare électrique est visible dans le salon."
+    },
+    {
+      "exercise": "tcf-edito-csc-027-4",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/edito-csc/027-4-une-actrice-et-sa-famille.mp3",
+      "audio_sha256": "a679d06493380e886ac916b0d0e594f98aefc34324b020f7a78249e6a507ff46",
+      "image": "/lib/images/tcf/co/scenes/edito-csc/027-4-actrice-fils-photographes.png",
+      "image_sha256": "3b802f6948a46cf4adf30e030c64c7877546b07b906cabcb40c5d621fe0af867",
+      "source_sha256": "a16da347f4e264223669a81b42adc42d73d90a917440a1db24749fcee629e8dd",
+      "selected_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "reason": "L’image montre l’actrice et son fils décrits par les deux personnes qui parlent hors scène. Les deux sujets sont en pied, à côté des photographes."
+    },
+    {
+      "exercise": "tcf-edito-csc-037",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/edito-csc/037-preparer-le-diner-a-la-maison.mp3",
+      "audio_sha256": "05e9f69b4fb58c68c4b48bb5628fa1e8ad2927874e502908b8867331cd5faa56",
+      "image": "/lib/images/tcf/co/scenes/edito-csc/037-preparer-omelette-salade.png",
+      "image_sha256": "6a4ee277fcc13076094b5826f85ab7753d383144e02abde1762ae600b8c369f7",
+      "source_sha256": "6e0d1f4d30c58f7b054e851aa062c00440fbb99748096c42d34294fe40a279e1",
+      "selected_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "reason": "Deux adultes préparent le dîner debout dans leur cuisine. L’omelette et les tomates sont visibles."
+    },
+    {
+      "exercise": "tcf-edito-csc-038",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/edito-csc/038-un-pique-nique-danniversaire.mp3",
+      "audio_sha256": "bedf631821717dfb980aaa9d6d83188c2a3543043aca6787dc39a9946a459664",
+      "image": "/lib/images/tcf/co/scenes/edito-csc/038-pique-nique-anniversaire.png",
+      "image_sha256": "25f8116e57793e8886c9009981dc897655d39242db9aedf6ea97c7b5ffc54d93",
+      "source_sha256": "e1e76b6222af4af2faaf7af5638b0c1b3c7ce740a028cc080f52fc75a7dd4e98",
+      "selected_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "reason": "Un homme appelle près d’un pique-nique préparé dans le parc. Le gâteau au chocolat, les bougies, la nappe et la boisson situent la scène."
+    },
+    {
+      "exercise": "tcf-edito-csc-047",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/edito-csc/047-un-retard-sur-la-ligne-de-tram-b.mp3",
+      "audio_sha256": "6a69344b1141a136771db1be02451d970757aa520ad6555ed3257400c297943c",
+      "image": "/lib/images/tcf/co/scenes/edito-csc/047-attente-tram.png",
+      "image_sha256": "6fa4a2810c62491cb4d26d4688b4f5dd32e03c907629d0e1ea4aacd05c88e78d",
+      "source_sha256": "9cc113217b6318d41eafff88d90d011637597b1f3677fe194b92b4ff744d1951",
+      "selected_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "reason": "Deux passagers entiers sont sur le quai d’un arrêt de tram. L’auteur de l’annonce est hors champ. L’image présente le lieu et la réaction des voyageurs."
+    },
+    {
+      "exercise": "tcf-edito-csc-056",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/edito-csc/056-faire-sa-valise-pour-nice.mp3",
+      "audio_sha256": "2f40aacf43e5f10fa70deb66ecca4434a04f2dd2b5422e9f0d2cb95a86467aa7",
+      "image": "/lib/images/tcf/co/scenes/edito-csc/056-preparer-valise-nice.png",
+      "image_sha256": "5299e1593bb944e3de818e62f28c530fde49c735bf6e69d495fdf8878200a1a0",
+      "source_sha256": "316f901add4808c9ecf119c725cd8aaf9a79fb1d285dce6f85d8875464aae1b5",
+      "selected_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "reason": "Deux adultes comparent les affaires à emporter. La valise, le short rouge, les baskets et la jupe jaune sont distincts."
+    },
+    {
+      "exercise": "tcf-edito-csc-057",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/edito-csc/057-preparer-un-week-end-en-bretagne.mp3",
+      "audio_sha256": "4a469d2fd1e83ffb85d90a7f89bbe38f053fe82cd6403a3a01ff7b2467546dc8",
+      "image": "/lib/images/tcf/co/scenes/edito-csc/057-appel-randonnee-bretagne.png",
+      "image_sha256": "3e5de14906c6303b2b480967a73a1f085225f18b97c4adb2cc30ffd3d32b114f",
+      "source_sha256": "4da488d5a59679a0215b5dac172c7fc4851c4a48d208c799f31cb3011084f9be",
+      "selected_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "reason": "L’auteur du message téléphone au bord d’un chemin côtier avec son imperméable et son sac. Une autre randonneuse se tient à côté de lui."
+    },
+    {
+      "exercise": "tcf-edito-csc-069",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/edito-csc/069-changer-un-rendez-vous-avec-un-ami.mp3",
+      "audio_sha256": "89ab1c9b07831868b540419acfa3ab694b1c3decff7fd5336e53652188619f8e",
+      "image": "/lib/images/tcf/co/scenes/edito-csc/069-proposer-visite-maison.png",
+      "image_sha256": "e642cdbd09efd8459d64d4670bd86c0e49a26b5a86cd3dc271b9a9dd8616ccf9",
+      "source_sha256": "c3e4786221259d178874cda0af19901f630049bc48d876f60530a52725e73de0",
+      "selected_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "reason": "Le père téléphone près de sa fille. La console, les manettes et la tarte illustrent l’invitation évoquée dans le message."
+    },
+    {
+      "exercise": "tcf-edito-csc-079",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/edito-csc/079-une-fuite-deau-au-bureau.mp3",
+      "audio_sha256": "be15e8c0f6658f1b3a8c21f92eab24bfc72cfffe7a98b5870bb48e831bfa26c3",
+      "image": "/lib/images/tcf/co/scenes/edito-csc/079-fuite-eau-bureau.png",
+      "image_sha256": "fb2ab1876e88d393464cec1569e230ba203d141cfe7a32fe6162c792ff866473",
+      "source_sha256": "8ebe43d4fc31e9614744ffb88583dd57beaf7c4c4151cd1bcf69d2a1d42d0236",
+      "selected_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "reason": "La personne qui appelle déplace des livres. Le seau, l’eau au sol et le mobilier situent la fuite au bureau."
+    },
+    {
+      "exercise": "tcf-edito-csc-088",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/edito-csc/088-preparer-ses-affaires-de-sport.mp3",
+      "audio_sha256": "4c2e35f6c3bbaa01a332c96333a8ec53b520be1213605b48d6c070f467036aca",
+      "image": "/lib/images/tcf/co/scenes/edito-csc/088-preparer-sac-sport.png",
+      "image_sha256": "1873f0b13da9989e9e2c98334859b59bb5bfd911f07ba1e051cc0f77a3661cd7",
+      "source_sha256": "b829edb1e1dedb842dc92cfbaa6f534569a78cf7f6c8abeddd9ce8adf7c942c8",
+      "selected_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "reason": "Le destinataire est représenté en train de préparer ses affaires au vestiaire. Une corde, une serviette, une bouteille et un livre sont visibles. L’auteur du message reste hors champ."
+    },
+    {
+      "exercise": "tcf-edito-csc-100",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/edito-csc/100-preparer-des-vacances-en-normandie.mp3",
+      "audio_sha256": "536c052b349066cb9603a19a74bcb007d4ce521475aecb885d0738837b4f8a6d",
+      "image": "/lib/images/tcf/co/scenes/edito-csc/100-appel-voyage-train.png",
+      "image_sha256": "a68fcad98a37962c189e11d19b6524a8da3a8a074ecdb17a2600716967dd95d9",
+      "source_sha256": "040b4045b706f71163d9384ca6d332daeac7ee4389541557d8c6a783fe14b017",
+      "selected_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "reason": "La personne qui appelle est en pied sur un quai avec une valise. Le train au second plan illustre le mode de transport annoncé."
+    },
+    {
+      "exercise": "tcf-edito-csc-111",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/edito-csc/111-larrivee-dune-nouvelle-stagiaire.mp3",
+      "audio_sha256": "74e3c777e72e1c6fe1b98bff9d73164a772e2512fb866a375aa1517c975ff586",
+      "image": "/lib/images/tcf/co/scenes/edito-csc/111-accueillir-stagiaire.png",
+      "image_sha256": "b62017c461facad449f143e2686bff767e905694d4fb8fb510157858a0992156",
+      "source_sha256": "f7abfd9d888c815a0d961413f3874313ca9831cf0075eb73f3a7d8869da367d0",
+      "selected_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "reason": "La cheffe d’équipe accueille la stagiaire près d’un collègue. Le bureau, les dossiers et l’échange sont lisibles. L’auteur du message reste hors champ."
     }
   ],
   "renamed_local_images": {
@@ -1456,6 +1622,7 @@
   },
   "human_audio_listening_performed": false,
   "supplemental_registers": [
-    "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
+    "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json",
+    "docs/tcf/edito-csc-20261203/scenes.json"
   ]
 }

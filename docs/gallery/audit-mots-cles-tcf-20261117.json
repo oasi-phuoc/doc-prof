@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9680,
-    "visually_reviewed": 6129,
+    "total": 9705,
+    "visually_reviewed": 6154,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 176,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 5875,
+      "TCF": 5900,
       "Vocabulaire": 2226,
       "Vie scolaire": 108
     }
@@ -168981,6 +168981,515 @@
       ],
       "review_note": "Vu après reprise : même homme à chemise moutarde et sac olive que les variantes marche/vélo ; voiture et corps entiers, portière avant ouverte avec charnières à son bord avant, portière arrière fermée ; regard et parole échangés avec le conducteur, passage libre sans corps traversant la porte.",
       "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/edito-csc/016-radio-festival-bd.png",
+      "sha256": "581fec9759d2626a0be914ec603ae091abbde471f336ca220470f7d02a42fb9f",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un artiste invité à la radio",
+      "previous_keywords": "radio studio micro bande dessinée casque interview festival",
+      "current_label": "Un artiste invité à la radio",
+      "current_keywords": "radio studio micro bande dessinée casque interview festival",
+      "visual_label": "Un artiste invité à la radio",
+      "visual_keywords": [
+        "radio",
+        "studio",
+        "micro",
+        "bande dessinée",
+        "casque",
+        "interview",
+        "festival"
+      ],
+      "review_note": "L’artiste et la personne qui l’accueille sont assis face à face devant des micros. Des bandes dessinées donnent le sujet de l’entretien. La voix de la personne qui présente l’émission est le seul rôle parlant explicitement documenté.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/edito-csc/027-1-indiquer-cinema.png",
+      "sha256": "8c51e09078ac1d400191fd98777437457bfc73d71c41ed9464e6c8ece65976e1",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Indiquer l’entrée du cinéma",
+      "previous_keywords": "cinéma rue entrée de cinéma itinéraire indiquer plan",
+      "current_label": "Indiquer l’entrée du cinéma",
+      "current_keywords": "cinéma rue entrée de cinéma itinéraire indiquer plan",
+      "visual_label": "Indiquer l’entrée du cinéma",
+      "visual_keywords": [
+        "cinéma",
+        "rue",
+        "entrée de cinéma",
+        "itinéraire",
+        "indiquer",
+        "plan"
+      ],
+      "review_note": "Deux personnes échangent devant un cinéma. La personne qui répond montre l’entrée, le visiteur tient un plan.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/edito-csc/027-2-photo-grands-parents.png",
+      "sha256": "56cfc5e9da80d38676b72af92b1381ce2b5851228a9e53137327758284e989c5",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une photo des grands-parents",
+      "previous_keywords": "appartement salon photo grands-parents étagère visite",
+      "current_label": "Une photo des grands-parents",
+      "current_keywords": "appartement salon photo grands-parents étagère visite",
+      "visual_label": "Une photo des grands-parents",
+      "visual_keywords": [
+        "appartement",
+        "salon",
+        "photo",
+        "grands-parents",
+        "étagère",
+        "visite"
+      ],
+      "review_note": "Deux adultes parlent dans un appartement. L’hôte montre le portrait encadré d’un couple âgé posé sur l’étagère.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/edito-csc/027-3-parler-musique.png",
+      "sha256": "3422ac3f4e63069a7ea84f06d94231d7fc5947c552faccb5e1087705e1605b73",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Parler de musique à la maison",
+      "previous_keywords": "musique écouter écouteurs guitare salon conversation",
+      "current_label": "Parler de musique à la maison",
+      "current_keywords": "musique écouter écouteurs guitare salon conversation",
+      "visual_label": "Parler de musique à la maison",
+      "visual_keywords": [
+        "musique",
+        "écouter",
+        "écouteurs",
+        "guitare",
+        "salon",
+        "conversation"
+      ],
+      "review_note": "Deux personnes assises discutent. L’une retire son écouteur, une guitare électrique est visible dans le salon.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/edito-csc/027-4-actrice-fils-photographes.png",
+      "sha256": "3b802f6948a46cf4adf30e030c64c7877546b07b906cabcb40c5d621fe0af867",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une actrice et son fils devant les photographes",
+      "previous_keywords": "cinéma actrice fils photographe tapis rouge appareil photo",
+      "current_label": "Une actrice et son fils devant les photographes",
+      "current_keywords": "cinéma actrice fils photographe tapis rouge appareil photo",
+      "visual_label": "Une actrice et son fils devant les photographes",
+      "visual_keywords": [
+        "cinéma",
+        "actrice",
+        "fils",
+        "photographe",
+        "tapis rouge",
+        "appareil photo"
+      ],
+      "review_note": "L’image montre l’actrice et son fils décrits par les deux personnes qui parlent hors scène. Les deux sujets sont en pied, à côté des photographes.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/edito-csc/037-preparer-omelette-salade.png",
+      "sha256": "6a4ee277fcc13076094b5826f85ab7753d383144e02abde1762ae600b8c369f7",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Préparer le dîner à la maison",
+      "previous_keywords": "cuisine omelette salade de tomates dîner poêle cuisiner",
+      "current_label": "Préparer le dîner à la maison",
+      "current_keywords": "cuisine omelette salade de tomates dîner poêle cuisiner",
+      "visual_label": "Préparer le dîner à la maison",
+      "visual_keywords": [
+        "cuisine",
+        "omelette",
+        "salade de tomates",
+        "dîner",
+        "poêle",
+        "cuisiner"
+      ],
+      "review_note": "Deux adultes préparent le dîner debout dans leur cuisine. L’omelette et les tomates sont visibles.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/edito-csc/038-pique-nique-anniversaire.png",
+      "sha256": "25f8116e57793e8886c9009981dc897655d39242db9aedf6ea97c7b5ffc54d93",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un pique-nique d’anniversaire au parc",
+      "previous_keywords": "pique-nique anniversaire parc gâteau au chocolat nappe boisson",
+      "current_label": "Un pique-nique d’anniversaire au parc",
+      "current_keywords": "pique-nique anniversaire parc gâteau au chocolat nappe boisson",
+      "visual_label": "Un pique-nique d’anniversaire au parc",
+      "visual_keywords": [
+        "pique-nique",
+        "anniversaire",
+        "parc",
+        "gâteau au chocolat",
+        "nappe",
+        "boisson"
+      ],
+      "review_note": "Un homme appelle près d’un pique-nique préparé dans le parc. Le gâteau au chocolat, les bougies, la nappe et la boisson situent la scène.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/edito-csc/047-attente-tram.png",
+      "sha256": "6fa4a2810c62491cb4d26d4688b4f5dd32e03c907629d0e1ea4aacd05c88e78d",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des passagers à l’arrêt du tram",
+      "previous_keywords": "tram quai arrêt transport voyageurs attente",
+      "current_label": "Des passagers à l’arrêt du tram",
+      "current_keywords": "tram quai arrêt transport voyageurs attente",
+      "visual_label": "Des passagers à l’arrêt du tram",
+      "visual_keywords": [
+        "tram",
+        "quai",
+        "arrêt",
+        "transport",
+        "voyageurs",
+        "attente"
+      ],
+      "review_note": "Deux passagers entiers sont sur le quai d’un arrêt de tram. L’auteur de l’annonce est hors champ. L’image présente le lieu et la réaction des voyageurs.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/edito-csc/056-preparer-valise-nice.png",
+      "sha256": "5299e1593bb944e3de818e62f28c530fde49c735bf6e69d495fdf8878200a1a0",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Préparer sa valise pour Nice",
+      "previous_keywords": "valise vêtements short rouge baskets jupe jaune vacances",
+      "current_label": "Préparer sa valise pour Nice",
+      "current_keywords": "valise vêtements short rouge baskets jupe jaune vacances",
+      "visual_label": "Préparer sa valise pour Nice",
+      "visual_keywords": [
+        "valise",
+        "vêtements",
+        "short rouge",
+        "baskets",
+        "jupe jaune",
+        "vacances"
+      ],
+      "review_note": "Deux adultes comparent les affaires à emporter. La valise, le short rouge, les baskets et la jupe jaune sont distincts.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/edito-csc/057-appel-randonnee-bretagne.png",
+      "sha256": "3e5de14906c6303b2b480967a73a1f085225f18b97c4adb2cc30ffd3d32b114f",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un appel avant la randonnée en Bretagne",
+      "previous_keywords": "randonnée littoral sac à dos imperméable téléphone",
+      "current_label": "Un appel avant la randonnée en Bretagne",
+      "current_keywords": "randonnée littoral sac à dos imperméable téléphone",
+      "visual_label": "Un appel avant la randonnée en Bretagne",
+      "visual_keywords": [
+        "randonnée",
+        "littoral",
+        "sac à dos",
+        "imperméable",
+        "téléphone"
+      ],
+      "review_note": "L’auteur du message téléphone au bord d’un chemin côtier avec son imperméable et son sac. Une autre randonneuse se tient à côté de lui.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/edito-csc/069-proposer-visite-maison.png",
+      "sha256": "e642cdbd09efd8459d64d4670bd86c0e49a26b5a86cd3dc271b9a9dd8616ccf9",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Inviter un ami à la maison",
+      "previous_keywords": "téléphone salon jeux vidéo manette tarte parent enfant",
+      "current_label": "Inviter un ami à la maison",
+      "current_keywords": "téléphone salon jeux vidéo manette tarte parent enfant",
+      "visual_label": "Inviter un ami à la maison",
+      "visual_keywords": [
+        "téléphone",
+        "salon",
+        "jeux vidéo",
+        "manette",
+        "tarte",
+        "parent",
+        "enfant"
+      ],
+      "review_note": "Le père téléphone près de sa fille. La console, les manettes et la tarte illustrent l’invitation évoquée dans le message.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/edito-csc/079-fuite-eau-bureau.png",
+      "sha256": "fb2ab1876e88d393464cec1569e230ba203d141cfe7a32fe6162c792ff866473",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une fuite d’eau au bureau",
+      "previous_keywords": "bureau fuite d’eau seau livres armoire téléphone",
+      "current_label": "Une fuite d’eau au bureau",
+      "current_keywords": "bureau fuite d’eau seau livres armoire téléphone",
+      "visual_label": "Une fuite d’eau au bureau",
+      "visual_keywords": [
+        "bureau",
+        "fuite d’eau",
+        "seau",
+        "livres",
+        "armoire",
+        "téléphone"
+      ],
+      "review_note": "La personne qui appelle déplace des livres. Le seau, l’eau au sol et le mobilier situent la fuite au bureau.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/edito-csc/088-preparer-sac-sport.png",
+      "sha256": "1873f0b13da9989e9e2c98334859b59bb5bfd911f07ba1e051cc0f77a3661cd7",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Préparer ses affaires de sport",
+      "previous_keywords": "sport vestiaire sac corde à sauter serviette bouteille livre",
+      "current_label": "Préparer ses affaires de sport",
+      "current_keywords": "sport vestiaire sac corde à sauter serviette bouteille livre",
+      "visual_label": "Préparer ses affaires de sport",
+      "visual_keywords": [
+        "sport",
+        "vestiaire",
+        "sac",
+        "corde à sauter",
+        "serviette",
+        "bouteille",
+        "livre"
+      ],
+      "review_note": "Le destinataire est représenté en train de préparer ses affaires au vestiaire. Une corde, une serviette, une bouteille et un livre sont visibles. L’auteur du message reste hors champ.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/edito-csc/100-appel-voyage-train.png",
+      "sha256": "a68fcad98a37962c189e11d19b6524a8da3a8a074ecdb17a2600716967dd95d9",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Préparer des vacances en train",
+      "previous_keywords": "gare train quai valise téléphone vacances",
+      "current_label": "Préparer des vacances en train",
+      "current_keywords": "gare train quai valise téléphone vacances",
+      "visual_label": "Préparer des vacances en train",
+      "visual_keywords": [
+        "gare",
+        "train",
+        "quai",
+        "valise",
+        "téléphone",
+        "vacances"
+      ],
+      "review_note": "La personne qui appelle est en pied sur un quai avec une valise. Le train au second plan illustre le mode de transport annoncé.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/edito-csc/111-accueillir-stagiaire.png",
+      "sha256": "b62017c461facad449f143e2686bff767e905694d4fb8fb510157858a0992156",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Accueillir une stagiaire au bureau",
+      "previous_keywords": "bureau stagiaire cheffe d’équipe collègue accueil dossier fauteuil roulant",
+      "current_label": "Accueillir une stagiaire au bureau",
+      "current_keywords": "bureau stagiaire cheffe d’équipe collègue accueil dossier fauteuil roulant",
+      "visual_label": "Accueillir une stagiaire au bureau",
+      "visual_keywords": [
+        "bureau",
+        "stagiaire",
+        "cheffe d’équipe",
+        "collègue",
+        "accueil",
+        "dossier",
+        "fauteuil roulant"
+      ],
+      "review_note": "La cheffe d’équipe accueille la stagiaire près d’un collègue. Le bureau, les dossiers et l’échange sont lisibles. L’auteur du message reste hors champ.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/short-rouge.png",
+      "sha256": "f136dedb5a7004a0e307a6af4f5349b63a07ded84ced88bafae5ecfba965c838",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un short rouge",
+      "previous_keywords": "short rouge vêtement coton",
+      "current_label": "Un short rouge",
+      "current_keywords": "short rouge vêtement coton",
+      "visual_label": "Un short rouge",
+      "visual_keywords": [
+        "short",
+        "rouge",
+        "vêtement",
+        "coton"
+      ],
+      "review_note": "Le short rouge est entier sur fond ivoire. La coupe et le cadrage sont comparables aux deux variantes.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/short-noir.png",
+      "sha256": "f11509b86dab5745aad68fdd7f40b711be78b1522c04099a358493ad35cdc497",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un short noir",
+      "previous_keywords": "short noir vêtement coton",
+      "current_label": "Un short noir",
+      "current_keywords": "short noir vêtement coton",
+      "visual_label": "Un short noir",
+      "visual_keywords": [
+        "short",
+        "noir",
+        "vêtement",
+        "coton"
+      ],
+      "review_note": "Le short noir est entier sur fond ivoire. La coupe et le cadrage sont comparables aux deux variantes.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/short-jaune.png",
+      "sha256": "648aa7b6726c540e40f5fde8977825d7006ee0a199cb8a750b82a3649d874ff3",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un short jaune",
+      "previous_keywords": "short jaune vêtement coton",
+      "current_label": "Un short jaune",
+      "current_keywords": "short jaune vêtement coton",
+      "visual_label": "Un short jaune",
+      "visual_keywords": [
+        "short",
+        "jaune",
+        "vêtement",
+        "coton"
+      ],
+      "review_note": "Le short jaune est entier sur fond ivoire. La coupe et le cadrage sont comparables aux deux variantes.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/robe-rouge.png",
+      "sha256": "98f4258b76b9245c0e240dca46723c9d4083a3e92f36d1fc3ad0e507c8803471",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une robe rouge",
+      "previous_keywords": "robe rouge vêtement manches courtes",
+      "current_label": "Une robe rouge",
+      "current_keywords": "robe rouge vêtement manches courtes",
+      "visual_label": "Une robe rouge",
+      "visual_keywords": [
+        "robe",
+        "rouge",
+        "vêtement",
+        "manches courtes"
+      ],
+      "review_note": "La robe rouge est entière sur fond ivoire. Les deux autres choix montrent le même type de robe.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/robe-jaune.png",
+      "sha256": "04cd2ad7e714b3940709417fe2374b549ed340fc35731785a2eb8b65b727233b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une robe jaune",
+      "previous_keywords": "robe jaune vêtement manches courtes",
+      "current_label": "Une robe jaune",
+      "current_keywords": "robe jaune vêtement manches courtes",
+      "visual_label": "Une robe jaune",
+      "visual_keywords": [
+        "robe",
+        "jaune",
+        "vêtement",
+        "manches courtes"
+      ],
+      "review_note": "La robe jaune est entière sur fond ivoire. Les deux autres choix montrent le même type de robe.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/robe-bleue.png",
+      "sha256": "51bf61947906f75b2fb0e44c9f4f236f47ac6ac7c7d2dc36e291202a5018670c",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une robe bleue",
+      "previous_keywords": "robe bleu vêtement manches courtes",
+      "current_label": "Une robe bleue",
+      "current_keywords": "robe bleu vêtement manches courtes",
+      "visual_label": "Une robe bleue",
+      "visual_keywords": [
+        "robe",
+        "bleu",
+        "vêtement",
+        "manches courtes"
+      ],
+      "review_note": "La robe bleue est entière sur fond ivoire. Les deux autres choix montrent le même type de robe.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-b1/tofu.png",
+      "sha256": "22d12d486c302ee7ff6c3dae1c7f8e1b8a7a9df0a42fdc1078dc1ad71f3b2e81",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Du tofu nature",
+      "previous_keywords": "tofu aliment soja assiette",
+      "current_label": "Du tofu nature",
+      "current_keywords": "tofu aliment soja assiette",
+      "visual_label": "Du tofu nature",
+      "visual_keywords": [
+        "tofu",
+        "aliment",
+        "soja",
+        "assiette"
+      ],
+      "review_note": "Les morceaux de tofu blanc sont visibles en entier sur une assiette. Aucun autre aliment.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-b1/legumes-grilles.png",
+      "sha256": "a23de9f1bb0d43f7fa9397b3fd421d935ffadd2ffe111154f98bb2a62803da42",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des légumes grillés",
+      "previous_keywords": "légumes grillés courgette aubergine poivron assiette",
+      "current_label": "Des légumes grillés",
+      "current_keywords": "légumes grillés courgette aubergine poivron assiette",
+      "visual_label": "Des légumes grillés",
+      "visual_keywords": [
+        "légumes grillés",
+        "courgette",
+        "aubergine",
+        "poivron",
+        "assiette"
+      ],
+      "review_note": "On voit les marques du gril sur les tranches de légumes. L’assiette entière reste visible.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-b1/bonnet-bain.png",
+      "sha256": "66383a1ac2e8ae58d999391cb421e19418c21bc3976913ab1c37c02a4db80e61",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un bonnet de bain",
+      "previous_keywords": "bonnet de bain natation bleu accessoire",
+      "current_label": "Un bonnet de bain",
+      "current_keywords": "bonnet de bain natation bleu accessoire",
+      "visual_label": "Un bonnet de bain",
+      "visual_keywords": [
+        "bonnet de bain",
+        "natation",
+        "bleu",
+        "accessoire"
+      ],
+      "review_note": "La calotte lisse et moulée du bonnet de bain se distingue d’un bonnet en tissu.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-b1/lunettes-natation.png",
+      "sha256": "b21bc34d411d2a1cbcfc3675c7bcf0c242a01e0e3db7fd7ff6994276bf553f03",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des lunettes de natation",
+      "previous_keywords": "lunettes de natation natation sangle accessoire",
+      "current_label": "Des lunettes de natation",
+      "current_keywords": "lunettes de natation natation sangle accessoire",
+      "visual_label": "Des lunettes de natation",
+      "visual_keywords": [
+        "lunettes de natation",
+        "natation",
+        "sangle",
+        "accessoire"
+      ],
+      "review_note": "Les deux oculaires et la sangle restent visibles en entier.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json"
     }
   ]
 }

@@ -1,0 +1,426 @@
+{
+  "date": "2026-12-03",
+  "scope": "Objets des QCM Édito CSC et B1",
+  "images": [
+    {
+      "id": "short-rouge",
+      "label": "Un short rouge",
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/short-rouge.png",
+      "source_png": "exec-95b731ad-eddc-4e50-aceb-4a7661454971.png",
+      "source_sha256": "f136dedb5a7004a0e307a6af4f5349b63a07ded84ced88bafae5ecfba965c838",
+      "sha256": "f136dedb5a7004a0e307a6af4f5349b63a07ded84ced88bafae5ecfba965c838",
+      "bytes": 1797783,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-csc-20261203",
+      "style_reference_commit": "5d5e3029",
+      "style_references": [
+        "/lib/images/vocabulaire/vetements/short.webp"
+      ],
+      "reference_images": [
+        {
+          "path": "/lib/images/vocabulaire/vetements/short.webp",
+          "sha256": "7055126e404e7125987b503bebd5e037b38b8f88ace84c026be930a814892886"
+        }
+      ],
+      "review_note": "Le short rouge est entier sur fond ivoire. La coupe et le cadrage sont comparables aux deux variantes.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "5d5e3029",
+        "references": [
+          "/lib/images/vocabulaire/vetements/short.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Vêtements et accessoires",
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "short-noir",
+      "label": "Un short noir",
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/short-noir.png",
+      "source_png": "exec-4044cb21-6c8c-4286-9157-4130bd662431.png",
+      "source_sha256": "f11509b86dab5745aad68fdd7f40b711be78b1522c04099a358493ad35cdc497",
+      "sha256": "f11509b86dab5745aad68fdd7f40b711be78b1522c04099a358493ad35cdc497",
+      "bytes": 1589857,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-csc-20261203",
+      "style_reference_commit": "5d5e3029",
+      "style_references": [
+        "/lib/images/vocabulaire/vetements/short.webp"
+      ],
+      "reference_images": [
+        {
+          "path": "/lib/images/vocabulaire/vetements/short.webp",
+          "sha256": "7055126e404e7125987b503bebd5e037b38b8f88ace84c026be930a814892886"
+        }
+      ],
+      "review_note": "Le short noir est entier sur fond ivoire. La coupe et le cadrage sont comparables aux deux variantes.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "5d5e3029",
+        "references": [
+          "/lib/images/vocabulaire/vetements/short.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Vêtements et accessoires",
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "short-jaune",
+      "label": "Un short jaune",
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/short-jaune.png",
+      "source_png": "exec-a96b6361-1239-4adb-b92b-8e690b528eb6.png",
+      "source_sha256": "648aa7b6726c540e40f5fde8977825d7006ee0a199cb8a750b82a3649d874ff3",
+      "sha256": "648aa7b6726c540e40f5fde8977825d7006ee0a199cb8a750b82a3649d874ff3",
+      "bytes": 1635149,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-csc-20261203",
+      "style_reference_commit": "5d5e3029",
+      "style_references": [
+        "/lib/images/vocabulaire/vetements/short.webp"
+      ],
+      "reference_images": [
+        {
+          "path": "/lib/images/vocabulaire/vetements/short.webp",
+          "sha256": "7055126e404e7125987b503bebd5e037b38b8f88ace84c026be930a814892886"
+        }
+      ],
+      "review_note": "Le short jaune est entier sur fond ivoire. La coupe et le cadrage sont comparables aux deux variantes.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "5d5e3029",
+        "references": [
+          "/lib/images/vocabulaire/vetements/short.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Vêtements et accessoires",
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "robe-rouge",
+      "label": "Une robe rouge",
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/robe-rouge.png",
+      "source_png": "exec-6079d8f6-1104-4cbc-8568-4dc9a1ce72f0.png",
+      "source_sha256": "98f4258b76b9245c0e240dca46723c9d4083a3e92f36d1fc3ad0e507c8803471",
+      "sha256": "98f4258b76b9245c0e240dca46723c9d4083a3e92f36d1fc3ad0e507c8803471",
+      "bytes": 1408869,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-csc-20261203",
+      "style_reference_commit": "5d5e3029",
+      "style_references": [
+        "/lib/images/vocabulaire/vetements/robe.webp"
+      ],
+      "reference_images": [
+        {
+          "path": "/lib/images/vocabulaire/vetements/robe.webp",
+          "sha256": "4ed9c1cfba5fbf398342f86a48042c69b148bc5923c5515e562d4e5078b5892a"
+        }
+      ],
+      "review_note": "La robe rouge est entière sur fond ivoire. Les deux autres choix montrent le même type de robe.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "5d5e3029",
+        "references": [
+          "/lib/images/vocabulaire/vetements/robe.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Vêtements et accessoires",
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "robe-jaune",
+      "label": "Une robe jaune",
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/robe-jaune.png",
+      "source_png": "exec-5b751f4e-e30a-4634-9f7e-3e53395d4c25.png",
+      "source_sha256": "04cd2ad7e714b3940709417fe2374b549ed340fc35731785a2eb8b65b727233b",
+      "sha256": "04cd2ad7e714b3940709417fe2374b549ed340fc35731785a2eb8b65b727233b",
+      "bytes": 1332848,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-csc-20261203",
+      "style_reference_commit": "5d5e3029",
+      "style_references": [
+        "/lib/images/vocabulaire/vetements/robe.webp"
+      ],
+      "reference_images": [
+        {
+          "path": "/lib/images/vocabulaire/vetements/robe.webp",
+          "sha256": "4ed9c1cfba5fbf398342f86a48042c69b148bc5923c5515e562d4e5078b5892a"
+        }
+      ],
+      "review_note": "La robe jaune est entière sur fond ivoire. Les deux autres choix montrent le même type de robe.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "5d5e3029",
+        "references": [
+          "/lib/images/vocabulaire/vetements/robe.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Vêtements et accessoires",
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "robe-bleue",
+      "label": "Une robe bleue",
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/robe-bleue.png",
+      "source_png": "exec-712a09e5-8b9d-4fd1-984b-99323a293dfb.png",
+      "source_sha256": "51bf61947906f75b2fb0e44c9f4f236f47ac6ac7c7d2dc36e291202a5018670c",
+      "sha256": "51bf61947906f75b2fb0e44c9f4f236f47ac6ac7c7d2dc36e291202a5018670c",
+      "bytes": 1485723,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-csc-20261203",
+      "style_reference_commit": "5d5e3029",
+      "style_references": [
+        "/lib/images/vocabulaire/vetements/robe.webp"
+      ],
+      "reference_images": [
+        {
+          "path": "/lib/images/vocabulaire/vetements/robe.webp",
+          "sha256": "4ed9c1cfba5fbf398342f86a48042c69b148bc5923c5515e562d4e5078b5892a"
+        }
+      ],
+      "review_note": "La robe bleue est entière sur fond ivoire. Les deux autres choix montrent le même type de robe.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "5d5e3029",
+        "references": [
+          "/lib/images/vocabulaire/vetements/robe.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Vêtements et accessoires",
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "tofu",
+      "label": "Du tofu nature",
+      "path": "/lib/images/tcf/qcm-audit/edito-b1/tofu.png",
+      "source_png": "exec-6694364f-0925-4113-9782-0c5d13b067af.png",
+      "source_sha256": "22d12d486c302ee7ff6c3dae1c7f8e1b8a7a9df0a42fdc1078dc1ad71f3b2e81",
+      "sha256": "22d12d486c302ee7ff6c3dae1c7f8e1b8a7a9df0a42fdc1078dc1ad71f3b2e81",
+      "bytes": 1425017,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-csc-20261203",
+      "style_reference_commit": "5d5e3029",
+      "style_references": [
+        "/lib/images/vocabulaire/aliments/œuf.webp"
+      ],
+      "reference_images": [
+        {
+          "path": "/lib/images/vocabulaire/aliments/œuf.webp",
+          "sha256": "d0521fd458b3dfddcc80cd4f00297b01cfcd94f410f1234cf2fb745dc8de69e2"
+        }
+      ],
+      "review_note": "Les morceaux de tofu blanc sont visibles en entier sur une assiette. Aucun autre aliment.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "5d5e3029",
+        "references": [
+          "/lib/images/vocabulaire/aliments/œuf.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Alimentation et boissons",
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "legumes-grilles",
+      "label": "Des légumes grillés",
+      "path": "/lib/images/tcf/qcm-audit/edito-b1/legumes-grilles.png",
+      "source_png": "exec-38b2201d-0069-4d7e-bc00-b1bfd36b31be.png",
+      "source_sha256": "a23de9f1bb0d43f7fa9397b3fd421d935ffadd2ffe111154f98bb2a62803da42",
+      "sha256": "a23de9f1bb0d43f7fa9397b3fd421d935ffadd2ffe111154f98bb2a62803da42",
+      "bytes": 1719325,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-csc-20261203",
+      "style_reference_commit": "5d5e3029",
+      "style_references": [
+        "/lib/images/vocabulaire/aliments/œuf.webp"
+      ],
+      "reference_images": [
+        {
+          "path": "/lib/images/vocabulaire/aliments/œuf.webp",
+          "sha256": "d0521fd458b3dfddcc80cd4f00297b01cfcd94f410f1234cf2fb745dc8de69e2"
+        }
+      ],
+      "review_note": "On voit les marques du gril sur les tranches de légumes. L’assiette entière reste visible.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "5d5e3029",
+        "references": [
+          "/lib/images/vocabulaire/aliments/œuf.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Alimentation et boissons",
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "bonnet-bain",
+      "label": "Un bonnet de bain",
+      "path": "/lib/images/tcf/qcm-audit/edito-b1/bonnet-bain.png",
+      "source_png": "exec-d23b7135-d87e-4114-a7f7-842d6ea456a7.png",
+      "source_sha256": "66383a1ac2e8ae58d999391cb421e19418c21bc3976913ab1c37c02a4db80e61",
+      "sha256": "66383a1ac2e8ae58d999391cb421e19418c21bc3976913ab1c37c02a4db80e61",
+      "bytes": 1286992,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-csc-20261203",
+      "style_reference_commit": "5d5e3029",
+      "style_references": [
+        "/lib/images/vocabulaire/vetements/baskets.webp"
+      ],
+      "reference_images": [
+        {
+          "path": "/lib/images/vocabulaire/vetements/baskets.webp",
+          "sha256": "9100f6ab07e7ebd18c8c81d58984cd07132ec39d4c865d7417978757f703552f"
+        }
+      ],
+      "review_note": "La calotte lisse et moulée du bonnet de bain se distingue d’un bonnet en tissu.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "5d5e3029",
+        "references": [
+          "/lib/images/vocabulaire/vetements/baskets.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Vêtements et accessoires",
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "lunettes-natation",
+      "label": "Des lunettes de natation",
+      "path": "/lib/images/tcf/qcm-audit/edito-b1/lunettes-natation.png",
+      "source_png": "exec-7ee71c83-cef9-4760-b3a1-cc22a95538c4.png",
+      "source_sha256": "b21bc34d411d2a1cbcfc3675c7bcf0c242a01e0e3db7fd7ff6994276bf553f03",
+      "sha256": "b21bc34d411d2a1cbcfc3675c7bcf0c242a01e0e3db7fd7ff6994276bf553f03",
+      "bytes": 1384539,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-csc-20261203",
+      "style_reference_commit": "5d5e3029",
+      "style_references": [
+        "/lib/images/vocabulaire/vetements/baskets.webp"
+      ],
+      "reference_images": [
+        {
+          "path": "/lib/images/vocabulaire/vetements/baskets.webp",
+          "sha256": "9100f6ab07e7ebd18c8c81d58984cd07132ec39d4c865d7417978757f703552f"
+        }
+      ],
+      "review_note": "Les deux oculaires et la sangle restent visibles en entier.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/objets-qcm.json",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "5d5e3029",
+        "references": [
+          "/lib/images/vocabulaire/vetements/baskets.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Vêtements et accessoires",
+        "Style TCF validé"
+      ]
+    }
+  ]
+}

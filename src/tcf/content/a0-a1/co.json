@@ -72613,12 +72613,39 @@
       "niveau-strict"
     ],
     "consigne": "Écoutez le document. Répondez aux questions.",
-    "points": 4,
+    "points": 7,
     "support": {
       "audio": "/lib/audio/tcf/co/edito-csc/016-un-artiste-a-la-radio.mp3",
       "transcription": "Pour le festival de bande dessinée, mon invité est l’artiste Henrik Müller. Il a 34 ans. Il est né en Allemagne et il habite en France depuis 22 ans. Il aime la musique espagnole et le sport. Pour poser des questions à Henrik, téléphonez à la radio avant 19 heures."
     },
     "questions": [
+      {
+        "enonce": "À quel événement l’invité participe-t-il ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "À un festival de bande dessinée",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "À un tournoi de sport"
+          },
+          {
+            "id": "c",
+            "texte": "À une foire aux vêtements"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "À un festival de bande dessinée"
+          }
+        }
+      },
       {
         "enonce": "Quel est le métier de l’invité ?",
         "type_reponse": "qcm_texte",
@@ -72647,6 +72674,33 @@
         }
       },
       {
+        "enonce": "Quel âge a l’invité ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "34 ans",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "22 ans"
+          },
+          {
+            "id": "c",
+            "texte": "19 ans"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "34 ans"
+          }
+        }
+      },
+      {
         "enonce": "Dans quel pays est-il né ?",
         "type_reponse": "qcm_texte",
         "points": 1,
@@ -72670,6 +72724,33 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "En Allemagne"
+          }
+        }
+      },
+      {
+        "enonce": "Dans quel pays habite-t-il aujourd’hui ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "En France",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "En Allemagne"
+          },
+          {
+            "id": "c",
+            "texte": "En Espagne"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "En France"
           }
         }
       },
@@ -72724,6 +72805,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "19 h"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-1900-dessinee.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-1700-dessinee.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-2000-dessinee.webp"
+              }
+            ]
           }
         }
       }
@@ -72771,6 +72870,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Le cinéma"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/co/bg/cinema.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/co/bg/gare.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/co/bg/poste.webp"
+              }
+            ]
           }
         }
       },
@@ -72798,6 +72915,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un bon film"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co834-seance-cinema-dessinee.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-cast-a2-05-2-co834-concert-dessine.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/vocab-exposition.webp"
+              }
+            ]
           }
         }
       }
@@ -72815,7 +72950,7 @@
       "niveau-strict"
     ],
     "consigne": "Écoutez le document. Répondez aux questions.",
-    "points": 2,
+    "points": 3,
     "support": {
       "audio": "/lib/audio/tcf/co/edito-csc/027-2-une-photo-chez-marie.mp3",
       "transcription": "— Il est très beau, ton appartement, Marie !\n— Merci. Il est grand et calme.\n— Et là, sur la photo, c’est qui ?\n— Ce sont mes grands-parents. Ils ont 86 ans."
@@ -72872,6 +73007,33 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Les grands-parents de Marie"
+          }
+        }
+      },
+      {
+        "enonce": "Quel âge ont les grands-parents sur la photo ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "86 ans",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "68 ans"
+          },
+          {
+            "id": "c",
+            "texte": "80 ans"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "86 ans"
           }
         }
       }
@@ -72963,7 +73125,7 @@
       "niveau-strict"
     ],
     "consigne": "Écoutez le document. Répondez aux questions.",
-    "points": 2,
+    "points": 3,
     "support": {
       "audio": "/lib/audio/tcf/co/edito-csc/027-4-une-actrice-et-sa-famille.mp3",
       "transcription": "— La femme là-bas, avec les photographes, c’est une célébrité ?\n— Oui, c’est une actrice de cinéma. Elle est japonaise.\n— Elle est avec son mari ?\n— Mais non, c’est son fils."
@@ -72993,6 +73155,51 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Actrice"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/vocabulaire/metiers/actrice.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/vocabulaire/metiers/chanteuse.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/vocabulaire/metiers/journaliste.webp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "enonce": "Quelle est la nationalité de l’actrice ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Japonaise",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Italienne"
+          },
+          {
+            "id": "c",
+            "texte": "Espagnole"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Japonaise"
           }
         }
       },
@@ -73037,7 +73244,7 @@
       "niveau-strict"
     ],
     "consigne": "Écoutez le document. Répondez aux questions.",
-    "points": 5,
+    "points": 6,
     "support": {
       "audio": "/lib/audio/tcf/co/edito-csc/037-preparer-le-diner-a-la-maison.mp3",
       "transcription": "— On mange à la maison ou au restaurant ?\n— À la maison. Je fais le dîner.\n— OK, chérie. Et qu’est-ce qu’on mange ?\n— Alors, qu’est-ce qu’on a ici ? Des œufs, du fromage, de la crème. Une quiche ou une omelette ?\n— Oh oui, j’adore ton omelette. Elle est délicieuse. Je voudrais manger une salade aussi.\n— On n’a pas de salade verte, mais on a des tomates. Je fais une salade de tomates.\n— Ah oui, une salade de tomates. C’est bon avec l’omelette. Moi, je fais le dessert. Une tarte aux pommes avec de la glace ?\n— Super ! Mais est-ce qu’on a de la glace ?\n— Je regarde. Oh non, pas de glace !\n— Pas de problème, ma chérie. Je vais à l’épicerie pour acheter un pot de glace."
@@ -73071,6 +73278,51 @@
         }
       },
       {
+        "enonce": "Quel aliment est déjà dans la cuisine ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Des œufs",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Des fraises"
+          },
+          {
+            "id": "c",
+            "texte": "Des pommes de terre"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Des œufs"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/vocabulaire/aliments/œuf.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/vocabulaire/fruits/fraise.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-pommes-terre-dessinees.webp"
+              }
+            ]
+          }
+        }
+      },
+      {
         "enonce": "Quel plat choisissent-elles ?",
         "type_reponse": "qcm_texte",
         "points": 1,
@@ -73094,6 +73346,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Une omelette"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/vocabulaire/aliments/omelette.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/vocabulaire/aliments/quiche.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-soupe-dessine.webp"
+              }
+            ]
           }
         }
       },
@@ -73148,6 +73418,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Une tarte aux pommes"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co834-tarte-pommes-4-3.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/40b742b7985d.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-salade-fruits-dessinee.webp"
+              }
+            ]
           }
         }
       },
@@ -73192,7 +73480,7 @@
       "niveau-strict"
     ],
     "consigne": "Écoutez le document. Répondez aux questions.",
-    "points": 6,
+    "points": 11,
     "support": {
       "audio": "/lib/audio/tcf/co/edito-csc/056-faire-sa-valise-pour-nice.mp3",
       "transcription": "— Jérémy, tu prends quels vêtements pour aller chez ma sœur, à Nice ?\n— Je prends des vêtements simples : mon jean noir, un tee-shirt et un pull.\n— Tu prends un pull ? Tu vas avoir chaud, non ? Il pleut à Lyon, mais à Nice, au printemps, il fait beau.\n— Une minute, je regarde la météo. Ah oui, il va faire très beau et chaud, 26 degrés. Alors, je prends mon short rouge et des tee-shirts. Je vais aussi prendre un pantalon pour aller au restaurant le soir. Et toi, qu’est-ce que tu mets dans la valise ?\n— Je prends ma belle robe rouge, ma jupe jaune et un tee-shirt.\n— Ah oui, la robe rouge te va bien. Tu prends tes chaussures noires ?\n— Non, je préfère mettre mes baskets. On va visiter la ville et on va beaucoup marcher.\n— D’accord. On prend aussi l’ordinateur ?\n— Oh non ! Pas l’ordinateur, il est lourd. On prend la tablette. Elle est légère.\n— Oui, c’est vrai. C’est plus pratique. Je vais mettre la tablette dans mon sac à dos. Ah ! Je prends aussi des lunettes de soleil et un chapeau."
@@ -73222,6 +73510,33 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "À Nice"
+          }
+        }
+      },
+      {
+        "enonce": "Quel vêtement Jérémy prévoit-il de prendre au début ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Un jean noir",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un pantalon blanc"
+          },
+          {
+            "id": "c",
+            "texte": "Un short bleu"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Un jean noir"
           }
         }
       },
@@ -73276,6 +73591,114 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un short rouge"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-csc/short-rouge.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-csc/short-noir.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-csc/short-jaune.png"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "enonce": "Où Jérémy veut-il mettre son pantalon le soir ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Au restaurant",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "À la plage"
+          },
+          {
+            "id": "c",
+            "texte": "À la piscine"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Au restaurant"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/co/bg/restaurant.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/co/bg/plage.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/co/bg/piscine.webp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "enonce": "Quelle robe la femme veut-elle prendre ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Une robe rouge",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Une robe jaune"
+          },
+          {
+            "id": "c",
+            "texte": "Une robe bleue"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une robe rouge"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-csc/robe-rouge.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-csc/robe-jaune.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-csc/robe-bleue.png"
+              }
+            ]
           }
         }
       },
@@ -73303,6 +73726,51 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Des baskets"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/vocabulaire/vetements/baskets.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/vocabulaire/vetements/bottes.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/vocabulaire/vetements/sandales.webp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "enonce": "Pourquoi la femme préfère-t-elle des baskets ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Elle va beaucoup marcher.",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Elle va faire du ski."
+          },
+          {
+            "id": "c",
+            "texte": "Elle va nager."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Elle va beaucoup marcher."
           }
         }
       },
@@ -73330,6 +73798,51 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Une tablette"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/vocabulaire/technologie/tablette.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-ordinateur-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-television-dessinee.webp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "enonce": "Où Jérémy va-t-il mettre la tablette ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Dans son sac à dos",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Dans sa poche"
+          },
+          {
+            "id": "c",
+            "texte": "Dans le coffre de la voiture"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Dans son sac à dos"
           }
         }
       },
@@ -73374,7 +73887,7 @@
       "niveau-strict"
     ],
     "consigne": "Écoutez le document. Répondez aux questions.",
-    "points": 5,
+    "points": 7,
     "support": {
       "audio": "/lib/audio/tcf/co/edito-csc/038-un-pique-nique-danniversaire.mp3",
       "transcription": "Salut, c’est Émile. Je t’appelle pour t’inviter à un pique-nique d’anniversaire. Zoé va avoir 18 ans. Rendez-vous mercredi au parc. Je prépare son gâteau au chocolat préféré. Est-ce que tu peux apporter une boisson, s’il te plaît ? Viens à 13 heures. Merci et à mercredi !"
@@ -73435,6 +73948,33 @@
         }
       },
       {
+        "enonce": "Quel jour a lieu le pique-nique ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Mercredi",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Mardi"
+          },
+          {
+            "id": "c",
+            "texte": "Jeudi"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Mercredi"
+          }
+        }
+      },
+      {
         "enonce": "Où a lieu le pique-nique ?",
         "type_reponse": "qcm_texte",
         "points": 1,
@@ -73458,6 +73998,51 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Au parc"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/co/bg/parc.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-ecole-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/co/bg/restaurant.webp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "enonce": "Quel gâteau Émile prépare-t-il ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Un gâteau au chocolat",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un gâteau au citron"
+          },
+          {
+            "id": "c",
+            "texte": "Un gâteau à la banane"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Un gâteau au chocolat"
           }
         }
       },
@@ -73485,6 +74070,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Une boisson"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/vocabulaire/boissons/boisson.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/vocabulaire/desserts/gâteau.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-fruits-dessines.webp"
+              }
+            ]
           }
         }
       },
@@ -73512,6 +74115,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "À 13 h"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-1300-dessinee.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-1100-dessinee.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-1500-dessinee.webp"
+              }
+            ]
           }
         }
       }
@@ -73529,7 +74150,7 @@
       "niveau-strict"
     ],
     "consigne": "Écoutez le document. Répondez aux questions.",
-    "points": 3,
+    "points": 5,
     "support": {
       "audio": "/lib/audio/tcf/co/edito-csc/047-un-retard-sur-la-ligne-de-tram-b.mp3",
       "transcription": "Attention, ce message est pour les passagers du tram B en direction de Bibliothèque universitaire. Le tram a un retard d’une heure. Vous pouvez prendre le bus 2 à la station Hôtel-de-Ville, juste à côté de la pharmacie, ou le bus 3 sur la place Victor-Hugo."
@@ -73559,6 +74180,33 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Le tram B"
+          }
+        }
+      },
+      {
+        "enonce": "À quel arrêt le tram B se dirige-t-il ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Bibliothèque universitaire",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Piscine municipale"
+          },
+          {
+            "id": "c",
+            "texte": "Aéroport"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Bibliothèque universitaire"
           }
         }
       },
@@ -73615,6 +74263,33 @@
             "reponse_modele": "À la station Hôtel-de-Ville"
           }
         }
+      },
+      {
+        "enonce": "Quel bus peut-on prendre sur la place Victor-Hugo ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Le bus 3",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Le bus 2"
+          },
+          {
+            "id": "c",
+            "texte": "Le bus 4"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Le bus 3"
+          }
+        }
       }
     ]
   },
@@ -73630,7 +74305,7 @@
       "niveau-strict"
     ],
     "consigne": "Écoutez le document. Répondez aux questions.",
-    "points": 5,
+    "points": 7,
     "support": {
       "audio": "/lib/audio/tcf/co/edito-csc/069-changer-un-rendez-vous-avec-un-ami.mp3",
       "transcription": "Salut, c’est Ludo. Je ne peux pas aller voir l’exposition avec toi demain. Célia travaille, alors je m’occupe de ma fille. Le matin, je fais les courses. Ça te dit de venir à la maison l’après-midi ? Nous pouvons jouer aux jeux vidéo. Je fais une tarte. Prends un jus de pomme."
@@ -73660,6 +74335,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "À l’exposition"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/vocab-exposition.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/co/bg/cinema.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/co/bg/restaurant.webp"
+              }
+            ]
           }
         }
       },
@@ -73687,6 +74380,33 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "De sa fille"
+          }
+        }
+      },
+      {
+        "enonce": "Que fait Ludo le matin ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Les courses",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Une promenade"
+          },
+          {
+            "id": "c",
+            "texte": "Du sport"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Les courses"
           }
         }
       },
@@ -73741,6 +74461,69 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Jouer aux jeux vidéo"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/vocabulaire/loisirs/jeux-vidéo.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-regarder-film-television-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-concert-dessine.webp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "enonce": "Que prépare Ludo pour l’après-midi ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Une tarte",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un gâteau au chocolat"
+          },
+          {
+            "id": "c",
+            "texte": "Une salade"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une tarte"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/vocabulaire/desserts/tarte.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/40b742b7985d.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-b1-salade-verte.png"
+              }
+            ]
           }
         }
       },
@@ -73768,6 +74551,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un jus de pomme"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co834-jus-pomme-dessine.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-jus-orange-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-bouteille-eau-dessinee.webp"
+              }
+            ]
           }
         }
       }
@@ -73785,7 +74586,7 @@
       "niveau-strict"
     ],
     "consigne": "Écoutez le document. Répondez aux questions.",
-    "points": 4,
+    "points": 5,
     "support": {
       "audio": "/lib/audio/tcf/co/edito-csc/079-une-fuite-deau-au-bureau.mp3",
       "transcription": "Salut, c’est Doria. Il y a une fuite d’eau au bureau et je dois déménager tes affaires. Il est déjà 17 h 30. Je dois vite partir. Je mets tes livres dans le couloir et ton ordinateur à gauche de l’armoire. N’oublie pas la réunion de mardi à 15 h 30. À demain !"
@@ -73815,6 +74616,51 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Il y a une fuite d’eau."
+          }
+        }
+      },
+      {
+        "enonce": "Quelle heure est-il quand Doria laisse le message ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "17 h 30",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "15 h 30"
+          },
+          {
+            "id": "c",
+            "texte": "19 h"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "17 h 30"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-1730-dessinee.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-1530-dessinee.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-1900-dessinee.webp"
+              }
+            ]
           }
         }
       },
@@ -73913,7 +74759,7 @@
       "niveau-strict"
     ],
     "consigne": "Écoutez le document. Répondez aux questions.",
-    "points": 4,
+    "points": 5,
     "support": {
       "audio": "/lib/audio/tcf/co/edito-csc/057-preparer-un-week-end-en-bretagne.mp3",
       "transcription": "Salut, c’est Victor. Je suis arrivé en Bretagne. Je t’attends. Il pleut souvent, prends ton imperméable. Pour les randonnées, il faut des baskets et un sac à dos. Tu peux prendre tes lunettes de soleil, il va faire beau ce week-end. Appelle-moi si ton train est en retard."
@@ -73997,6 +74843,69 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Des baskets"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/vocabulaire/vetements/baskets.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/vocabulaire/vetements/sandales.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/f9e55937da20.webp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "enonce": "Quel sac Victor conseille-t-il pour la randonnée ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Un sac à dos",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un sac à main"
+          },
+          {
+            "id": "c",
+            "texte": "Un sac de sport"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Un sac à dos"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/vocabulaire/accessoires/sac-a-dos.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/catalogue/quotidien/accessoires/sac-a-main.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/extension573-sac-sport-noir.png"
+              }
+            ]
           }
         }
       },
@@ -74041,7 +74950,7 @@
       "niveau-strict"
     ],
     "consigne": "Écoutez le document. Répondez aux questions.",
-    "points": 4,
+    "points": 5,
     "support": {
       "audio": "/lib/audio/tcf/co/edito-csc/088-preparer-ses-affaires-de-sport.mp3",
       "transcription": "Bonjour, c’est Marc. Aujourd’hui, on fait du sport et il ne faut rien oublier. Pour le sauna, apporte ta serviette de bain et une bouteille d’eau. Pour la gymnastique, prends une corde à sauter. Apporte aussi un livre, car lire fait perdre des calories. Merci !"
@@ -74071,6 +74980,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Faire du sport"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/co/bg/salle-de-sport.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/co/bg/cinema.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/co/bg/supermarche.webp"
+              }
+            ]
           }
         }
       },
@@ -74098,6 +75025,69 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "De l’eau"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/vocabulaire/boissons/eau.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/vocabulaire/boissons/jus.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/vocabulaire/boissons/lait.webp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "enonce": "Quoi d’autre faut-il apporter au sauna ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Une serviette de bain",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Un peignoir"
+          },
+          {
+            "id": "c",
+            "texte": "Une paire de gants"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une serviette de bain"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/catalogue/quotidien/hygiene/serviette-de-bain.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/catalogue/quotidien/vetements/peignoir.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/vocabulaire/vetements/gants.webp"
+              }
+            ]
           }
         }
       },
@@ -74125,6 +75115,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Une corde à sauter"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/vocabulaire/loisirs/corde-a-sauter.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-ballon-rugby-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/vocabulaire/sports/raquette.webp"
+              }
+            ]
           }
         }
       },
@@ -74152,6 +75160,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un livre"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co834-livre-dessine.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-telephone-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/vocabulaire/ecole-bureau/cahier.webp"
+              }
+            ]
           }
         }
       }
@@ -74169,7 +75195,7 @@
       "niveau-strict"
     ],
     "consigne": "Écoutez le document. Répondez aux questions.",
-    "points": 4,
+    "points": 7,
     "support": {
       "audio": "/lib/audio/tcf/co/edito-csc/100-preparer-des-vacances-en-normandie.mp3",
       "transcription": "Salut, c’est Flora. Je t’appelle pour nos vacances en Normandie. J’ai les billets de train. Arrivée à Rouen jeudi soir et retour mardi. Comme activité, on peut aller à la mer. Je m’occupe de la location de voiture. Tu peux réserver la chambre d’hôtes avec deux lits simples ? Merci !"
@@ -74203,6 +75229,51 @@
         }
       },
       {
+        "enonce": "Comment vont-ils voyager jusqu’à Rouen ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "En train",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "En avion"
+          },
+          {
+            "id": "c",
+            "texte": "À vélo"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "En train"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/vocabulaire/transports/train.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/vocabulaire/transports/avion.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/vocabulaire/transports/vélo.webp"
+              }
+            ]
+          }
+        }
+      },
+      {
         "enonce": "Quand le train arrive-t-il à Rouen ?",
         "type_reponse": "qcm_texte",
         "points": 1,
@@ -74230,6 +75301,33 @@
         }
       },
       {
+        "enonce": "Quel jour rentrent-ils ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Mardi",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Mercredi"
+          },
+          {
+            "id": "c",
+            "texte": "Vendredi"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Mardi"
+          }
+        }
+      },
+      {
         "enonce": "Que propose Flora comme activité ?",
         "type_reponse": "qcm_texte",
         "points": 1,
@@ -74253,6 +75351,51 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Aller à la mer"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/co/bg/plage.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/co/bg/musee.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/vocabulaire/sports/ski.webp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "enonce": "De quoi Flora va-t-elle s’occuper en plus des billets ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "De louer une voiture",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "De réserver un hôtel"
+          },
+          {
+            "id": "c",
+            "texte": "D’acheter les repas"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "De louer une voiture"
           }
         }
       },
@@ -74297,7 +75440,7 @@
       "niveau-strict"
     ],
     "consigne": "Écoutez le document. Répondez aux questions.",
-    "points": 5,
+    "points": 6,
     "support": {
       "audio": "/lib/audio/tcf/co/edito-csc/111-larrivee-dune-nouvelle-stagiaire.mp3",
       "transcription": "Bonjour, c’est monsieur Guybert. Notre nouvelle stagiaire, Ryoko, commence demain. Ses horaires de travail sont 9 heures – 17 h 30. Elle va télétravailler le vendredi. Vous pouvez lui envoyer un mail. Mardi, je suis en réunion chez un client jusqu’à 18 heures. La cheffe d’équipe va lui expliquer ses dossiers. Merci !"
@@ -74354,6 +75497,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "À 9 h"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-0900-dessinee.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-0800-dessinee.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-1000-dessinee.webp"
+              }
+            ]
           }
         }
       },
@@ -74408,6 +75569,51 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Par e-mail"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/vocabulaire/technologie/courriel.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/communication-lettre.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/vocabulaire/technologie/sms.webp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "enonce": "Chez qui monsieur Guybert a-t-il une réunion mardi ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "texte": "Chez un client",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "texte": "Chez la stagiaire"
+          },
+          {
+            "id": "c",
+            "texte": "Chez son frère"
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Chez un client"
           }
         }
       },
