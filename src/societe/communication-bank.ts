@@ -22,6 +22,8 @@ import { participerDocuments } from './participer-documents'
 import { participerOral } from './participer-oral'
 import { piliersDocuments } from './piliers-documents'
 import { piliersOral } from './piliers-oral'
+import { pouvoirsDocuments } from './pouvoirs-documents'
+import { pouvoirsOral } from './pouvoirs-oral'
 import type { SocieteNiveau, SocieteUnite } from './types'
 
 const contexteEcoute = new Set(['voisins', 'paysages', 'commune', 'transports', 'logement', 'formation', 'salaire'])
@@ -127,11 +129,13 @@ const extraDocuments: Readonly<Partial<Record<string, typeof transportDocuments>
   'assurance-maladie': caisseDocuments,
   participer: participerDocuments,
   'trois-piliers': piliersDocuments,
+  pouvoirs: pouvoirsDocuments,
 }
 const extraB1Oral: Readonly<Partial<Record<string, typeof caisseOral>>> = {
   'assurance-maladie': caisseOral,
   participer: participerOral,
   'trois-piliers': piliersOral,
+  pouvoirs: pouvoirsOral,
 }
 const banks = new Map<string, readonly SocieteBankSupport[]>()
 for (const unit of SOCIETE_UNITS) {

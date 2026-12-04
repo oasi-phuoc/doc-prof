@@ -22,6 +22,30 @@ function track(
 }
 
 export const extraListening: Readonly<Partial<Record<string, readonly Listening[]>>> = {
+  pouvoirs: [
+    track('visite-deux-chambres', 'Une visite des deux chambres du Parlement',
+      'Bonjour et bienvenue. Pour cette visite de l’Assemblée fédérale, nous commencerons par la tribune du Conseil national, la chambre qui représente le peuple. Nous passerons ensuite du côté du Conseil des États, qui représente les cantons. Les deux conseils examinent des projets de loi fédérale. Regardez le nom de chaque chambre sur le plan. À la fin, nous reprendrons ensemble la différence entre le Parlement et le Conseil fédéral, qui dirige le gouvernement.',
+      [
+        ['Par quelle chambre commence la visite ?', 'Le Conseil national', 'Le Conseil des États', 'Le Conseil fédéral'],
+        ['Qui le Conseil des États représente-t-il ?', 'Les cantons', 'Les tribunaux', 'Les visiteurs'],
+        ['De quel type de projets parlent les deux chambres ?', 'Des projets de loi fédérale', 'Des chantiers d’un seul quartier', 'Des jugements du tribunal'],
+        ['Quelle autorité dirige le gouvernement ?', 'Le Conseil fédéral', 'Le Conseil des États', 'Le greffe'],
+      ], [
+        ['La visite commence par le Conseil des États.', false, 'Pour cette visite de l’Assemblée fédérale, nous commencerons par la tribune du Conseil national, la chambre qui représente le peuple.'],
+        ['Le Conseil des États représente les cantons.', true, 'Nous passerons ensuite du côté du Conseil des États, qui représente les cantons.'],
+      ]),
+    track('orientation-greffe', 'S’orienter avant un rendez-vous au tribunal',
+      'Bonjour Madame, vous avez appelé le greffe au sujet de votre rendez-vous. Pour entrer sans marche, utilisez la porte côté cour, puis demandez la salle trois au guichet d’accueil. Gardez votre convocation à portée de main, elle indique la référence du dossier. Si votre question concerne les pièces à transmettre, relisez la marche à suivre indiquée sur la deuxième page. L’accueil peut vous renseigner sur l’accès et les horaires.',
+      [
+        ['Quelle entrée est accessible sans marche ?', 'La porte côté cour', 'L’entrée sur la rue principale', 'Le passage côté parking'],
+        ['Quelle salle faut-il demander ?', 'La salle 3', 'La salle 2', 'La salle 13'],
+        ['Sur quel document figure la référence du dossier ?', 'La convocation', 'Le plan du quartier', 'Le règlement cantonal'],
+        ['Où lire la démarche pour les pièces à transmettre ?', 'Sur la deuxième page de la convocation', 'Sur la porte de la salle', 'Sur la première page du plan de ville'],
+      ], [
+        ['La référence du dossier figure sur la convocation.', true, 'Gardez votre convocation à portée de main, elle indique la référence du dossier.'],
+        ['Pour entrer sans marche, il faut passer par la rue principale.', false, 'Pour entrer sans marche, utilisez la porte côté cour, puis demandez la salle trois au guichet d’accueil.'],
+      ]),
+  ],
   'trois-piliers': [
     track('transfert-reception', 'Suivre un transfert entre deux caisses',
       'Bonjour, ici la caisse de pension qui reprend votre dossier. Nous avons reçu le courrier de votre ancienne institution lundi. Le courrier annonce le transfert de votre avoir, mais il ne confirme pas la réception du montant. Pour suivre le transfert, ouvrez la rubrique Correspondance. Quand le versement sera enregistré, vous recevrez un second avis. Si vous devez nous rappeler, indiquez le numéro qui apparaît en haut du premier courrier.',
