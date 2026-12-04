@@ -427,6 +427,7 @@ import { resumesDistributionTransportsV134 } from './banks/resumes-distribution-
 import { resumesTransportsV135 } from './banks/resumes-distribution-transports-606-610-v135'
 import { resumesFinDistributionV136 } from './banks/resumes-distribution-transports-611-616-v136'
 import { resumesFicoV137 } from './banks/resumes-fico-701-705-v137'
+import { resumesIdentificationOutilsV138 } from './banks/resumes-ict-801-803-v138'
 import { rewriteLogistiqueSummaries } from './theory-summary'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
@@ -1469,6 +1470,11 @@ const resumesFicoPublication: LogistiquePublication = {
   units: rewriteLogistiqueSummaries(resumesDistributionTransportsPublication.units, resumesFicoV137),
 }
 
+const resumesIdentificationOutilsPublication: LogistiquePublication = {
+  revision: 'logistique-resumes-ict-v138',
+  units: rewriteLogistiqueSummaries(resumesFicoPublication.units, resumesIdentificationOutilsV138),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1685,6 +1691,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   resumesModesTransportPublication,
   resumesDistributionTransportsPublication,
   resumesFicoPublication,
+  resumesIdentificationOutilsPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

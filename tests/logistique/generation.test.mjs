@@ -484,6 +484,16 @@ test('les résumés FICO 701 à 705 reprennent 92 paragraphes et gardent les cal
   assert.match(text('705'), /coûts totaux ÷ chiffre d’affaires × 100[\s\S]*3 600 CHF[\s\S]*10 800 CHF[\s\S]*Point de commande = délai d’approvisionnement × consommation journalière \+ stock de sécurité[\s\S]*7,46 %[\s\S]*9,96 %/)
 })
 
+test('les résumés ICT 801 à 803 reprennent 55 paragraphes sur l’identification, le suivi et les logiciels', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-fico-v137', 'logistique-resumes-ict-v138',
+    { 801: 20, 802: 18, 803: 17 }, '../../docs/logistique/preparation/registre-resumes-801-803-v138.tsv')
+  const text = (code) => reviewed.find(({ module }) => code === module).summaryBlocks.map(({ text }) => text).join('\n')
+  assert(reviewed.every(({ approvedFor }) => approvedFor.includes('AFP') && approvedFor.includes('CFC')))
+  assert.match(text('801'), /SSCC[\s\S]*18 chiffres[\s\S]*\(00\)[\s\S]*9783765711114[\s\S]*Data Matrix[\s\S]*3 116 chiffres[\s\S]*400 et 800 mm[\s\S]*50 mm[\s\S]*RFID/)
+  assert.match(text('802'), /chaîne du froid[\s\S]*enregistreur[\s\S]*Track & Trace[\s\S]*dernier événement transmis[\s\S]*LIFO[\s\S]*en dernier/)
+  assert.match(text('803'), /ERP[\s\S]*CRM[\s\S]*PCP[\s\S]*CoFi[\s\S]*controlling[\s\S]*EDI[\s\S]*WebEDI/)
+})
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
