@@ -9,6 +9,7 @@
 | S4 | Médias et corrigés | Intégré · 15 pistes, 4 visuels, transcriptions et modèles de réponse |
 | S5 | Réception en classe et vérification des formats imprimés | À faire |
 | S6 | Enrichissement des banques CE, CO, PE et PO | Intégré · 53 CE, 51 CO, 53 PE et 41 PO |
+| S7 | Reprise du dessin PO sur les références TCF validées | Intégré · 12 scènes A1 individuelles |
 
 ## Vérifications
 
@@ -51,6 +52,7 @@ Les quatre banques sont accessibles depuis les paramètres du thème dans le pan
 ## Médias
 
 - Les pistes historiques utilisent les transcriptions du [parcours](../../src/societe/parcours/). Les 15 scénarios audio complémentaires sont des documents pédagogiques fictifs, enregistrés en français par synthèse vocale à partir des [transcriptions](../../src/societe/ecoutes-complementaires.ts). Les pistes importées gardent leurs lieux, leurs institutions et leur niveau d’origine. Les exemples réalisés en France servent de documents de langue.
+- Les séquences A1 des cantons, du Jura et du lac ont été redessinées à partir de l’illustration PO validée « Ordonnance à la pharmacie » et des visuels TCF approuvés du club photo et du club musique. Les quatre scènes de chaque séquence sont des images 4:3 autonomes. Les personnages se suivent au sein d’une séquence et changent d’une situation à l’autre. [Référence PO](../tcf/audit-images-po-tpf-20261127.md) · [Références validées](../tcf/style-images.md)
 - Synthèse des nouveaux enregistrements avec Piper. Le modèle [SIWIS](https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/siwis/medium/MODEL_CARD) s’appuie sur le [corpus SIWIS](https://datashare.is.ed.ac.uk/handle/10283/2353) sous CC BY 4.0 et est utilisé pour les thèmes Voisins, Eaux, Histoire, Logement, Caisse maladie et Participation. Les autres nouveaux enregistrements utilisent les voix Pierre et Jessica du modèle [UPMC](https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/upmc/medium/MODEL_CARD), à partir des corpus [UPMC Pierre](https://github.com/marytts/upmc-pierre-data) et [UPMC Jessica](https://github.com/marytts/upmc-jessica-data) sous CC BY-SA 4.0.
 - Les fonds des cartes utilisent les données ouvertes swissBOUNDARIES3D, édition de janvier 2026. Les lacs, cours d’eau, repères et flèches ont été simplifiés pour la classe. Le profil Jura–Plateau–Alpes est un dessin de principe. [swisstopo · Conditions d’utilisation](https://www.swisstopo.admin.ch/fr/conditions-geodonnees)
 
