@@ -435,6 +435,18 @@ test('les résumés CFC 501 à 506 reprennent 100 paragraphes et gardent les mé
   assert.match(text('506'), /management de la qualité \(MQ\)[\s\S]*assurance qualité \(AQ\)[\s\S]*contrôle qualité[\s\S]*PDCA[\s\S]*Pareto 20\/80[\s\S]*SN EN ISO 9001:2015[\s\S]*traçabilité[\s\S]*rappel/)
 })
 
+test('les résumés 601 à 605 reprennent 92 paragraphes et gardent les repères métier', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-production-v133', 'logistique-resumes-distribution-transports-v134',
+    { 601: 11, 602: 17, 603: 18, 604: 25, 605: 21 }, '../../docs/logistique/preparation/registre-resumes-601-605-v134.tsv')
+  const text = (code) => reviewed.find(({ module }) => code === module).summaryBlocks.map(({ text }) => text).join('\n')
+  assert.deepEqual(reviewed.filter(({ approvedFor }) => !approvedFor.includes('AFP')).map(({ module }) => module), ['604'])
+  assert.match(text('601'), /picking dynamique[\s\S]*temps réel[\s\S]*collecte multi-zones[\s\S]*ABC[\s\S]*Pick-and-Pack/)
+  assert.match(text('602'), /zone de déformation[\s\S]*VCI[\s\S]*ISPM-15[\s\S]*ISO 780:2015/)
+  assert.match(text('603'), /arrimage[\s\S]*section en mm² × résistance en N\/mm²[\s\S]*éprouvettes de laboratoire[\s\S]*200 à 210 mm[\s\S]*5 %/)
+  assert.match(text('604'), /vente directe[\s\S]*vente indirecte[\s\S]*Cross Docking[\s\S]*Incoterms 2020[\s\S]*EXW, FCA, CPT, CIP, DAP, DPU, DDP[\s\S]*FAS, FOB, CFR, CIF/)
+  assert.match(text('605'), /3 à 6 lignes[\s\S]*10 mm[\s\S]*1950 Sion[\s\S]*affranchissement[\s\S]*tri séquencé[\s\S]*My Post 24/)
+})
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
