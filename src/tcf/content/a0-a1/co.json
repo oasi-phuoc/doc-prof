@@ -72877,15 +72877,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/tcf/co/bg/cinema.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/salle-cinema.png"
               },
               {
                 "id": "b",
-                "image": "/lib/images/tcf/co/bg/gare.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
               },
               {
                 "id": "c",
-                "image": "/lib/images/tcf/co/bg/poste.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-bureau-poste-dessine.webp"
               }
             ]
           }
@@ -73162,15 +73162,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/metiers/actrice.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/actrice-plateau.png"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/metiers/chanteuse.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/chanteuse-scene.png"
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/metiers/journaliste.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/journaliste-interview.png"
               }
             ]
           }
@@ -73308,11 +73308,11 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/aliments/œuf.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-oeufs.webp"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/fruits/fraise.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-fraises.webp"
               },
               {
                 "id": "c",
@@ -73353,11 +73353,11 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/aliments/omelette.webp"
+                "image": "/lib/images/tcf/qcm-audit/extension573-omelette.png"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/aliments/quiche.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-quiche.webp"
               },
               {
                 "id": "c",
@@ -73643,15 +73643,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/tcf/co/bg/restaurant.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp"
               },
               {
                 "id": "b",
-                "image": "/lib/images/tcf/co/bg/plage.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-mer-plages-dessine.webp"
               },
               {
                 "id": "c",
-                "image": "/lib/images/tcf/co/bg/piscine.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-piscine-dessine.webp"
               }
             ]
           }
@@ -73733,15 +73733,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/vetements/baskets.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-baskets.webp"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/vetements/bottes.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-bottes.webp"
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/vetements/sandales.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-sandales-dessine.webp"
               }
             ]
           }
@@ -73805,7 +73805,7 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/technologie/tablette.webp"
+                "image": "/lib/images/tcf/qcm-audit/co834-tablette-dessinee.webp"
               },
               {
                 "id": "b",
@@ -74005,7 +74005,7 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/tcf/co/bg/parc.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-faire-promenade-dessine.webp"
               },
               {
                 "id": "b",
@@ -74013,7 +74013,7 @@
               },
               {
                 "id": "c",
-                "image": "/lib/images/tcf/co/bg/restaurant.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp"
               }
             ]
           }
@@ -74077,11 +74077,11 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/boissons/boisson.webp"
+                "image": "/lib/images/tcf/qcm-audit/co834-bouteille-jus-dessinee.webp"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/desserts/gâteau.webp"
+                "image": "/lib/images/tcf/qcm-audit/40b742b7985d.webp"
               },
               {
                 "id": "c",
@@ -74346,11 +74346,11 @@
               },
               {
                 "id": "b",
-                "image": "/lib/images/tcf/co/bg/cinema.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/salle-cinema.png"
               },
               {
                 "id": "c",
-                "image": "/lib/images/tcf/co/bg/restaurant.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp"
               }
             ]
           }
@@ -74468,7 +74468,7 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/loisirs/jeux-vidéo.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-jeux-video.png"
               },
               {
                 "id": "b",
@@ -74513,7 +74513,7 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/desserts/tarte.webp"
+                "image": "/lib/images/tcf/qcm-audit/co834-tarte-pommes-4-3.webp"
               },
               {
                 "id": "b",
@@ -74850,11 +74850,11 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/vetements/baskets.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-baskets.webp"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/vetements/sandales.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-sandales-dessine.webp"
               },
               {
                 "id": "c",
@@ -74895,7 +74895,7 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/accessoires/sac-a-dos.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-sac-dos.webp"
               },
               {
                 "id": "b",
@@ -74987,15 +74987,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/tcf/co/bg/salle-de-sport.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-professeure-sport-dessine.webp"
               },
               {
                 "id": "b",
-                "image": "/lib/images/tcf/co/bg/cinema.webp"
+                "image": "/lib/images/tcf/qcm-audit/co834-seance-cinema-dessinee.webp"
               },
               {
                 "id": "c",
-                "image": "/lib/images/tcf/co/bg/supermarche.webp"
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist1-discussion-supermarche.png"
               }
             ]
           }
@@ -75032,15 +75032,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/boissons/eau.webp"
+                "image": "/lib/images/tcf/qcm-audit/co834-bouteille-eau-dessinee.webp"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/boissons/jus.webp"
+                "image": "/lib/images/tcf/qcm-audit/co834-bouteille-jus-dessinee.webp"
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/boissons/lait.webp"
+                "image": "/lib/images/tcf/qcm-audit/co834-bouteille-lait-dessinee.webp"
               }
             ]
           }
@@ -75085,7 +75085,7 @@
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/vetements/gants.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-gants.webp"
               }
             ]
           }
@@ -75122,15 +75122,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/loisirs/corde-a-sauter.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-corde-sauter.webp"
               },
               {
                 "id": "b",
-                "image": "/lib/images/tcf/qcm-audit/co306-ballon-rugby-dessine.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-ballon-rond.webp"
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/sports/raquette.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-raquette.webp"
               }
             ]
           }
@@ -75175,7 +75175,7 @@
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/ecole-bureau/cahier.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-cahier-dessine.webp"
               }
             ]
           }
@@ -75259,15 +75259,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/transports/train.webp"
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/transports/avion.webp"
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-avion-ivoire.png"
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/transports/vélo.webp"
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-vtt-ivoire.png"
               }
             ]
           }
@@ -75358,15 +75358,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/tcf/co/bg/plage.webp"
+                "image": "/lib/images/tcf/qcm-audit/grammaire-partir-a-la-plage.webp"
               },
               {
                 "id": "b",
-                "image": "/lib/images/tcf/co/bg/musee.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-musee-dessine.webp"
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/sports/ski.webp"
+                "image": "/lib/images/tcf/qcm-audit/co834-ski-dessine.webp"
               }
             ]
           }
@@ -75576,7 +75576,7 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/technologie/courriel.webp"
+                "image": "/lib/images/tcf/qcm-audit/communication-courriel.webp"
               },
               {
                 "id": "b",
@@ -75584,7 +75584,7 @@
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/technologie/sms.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/sms.png"
               }
             ]
           }

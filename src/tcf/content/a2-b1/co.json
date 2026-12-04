@@ -23386,15 +23386,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/loisirs/jeux-vidéo.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-jeux-video.png"
               },
               {
                 "id": "b",
-                "image": "/lib/images/tcf/qcm-audit/grammaire-jeux-de-societe.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-jeux-societe.png"
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/sports/football.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-football.png"
               }
             ]
           }
@@ -24237,11 +24237,11 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/sports/volleyball.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-volleyball.webp"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/sports/judo.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-judo.webp"
               },
               {
                 "id": "c",
@@ -24336,15 +24336,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/ecole-bureau/cartable.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-cartables.png"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/objets/panier.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-paniers.png"
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/voyage/valise.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-valises.png"
               }
             ]
           }
@@ -25298,7 +25298,7 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/electromenager/frigo.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-refrigerateur.webp"
               },
               {
                 "id": "b",
@@ -25306,7 +25306,7 @@
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/electromenager/lave-linge.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-lave-linge.webp"
               }
             ]
           }
@@ -25343,15 +25343,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/electromenager/lave-linge.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-lave-linge.webp"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/electromenager/lave-vaisselle.webp"
+                "image": "/lib/images/tcf/qcm-audit/qcm-a2-lave-vaisselle.png"
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/electromenager/four.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/four-electrique.png"
               }
             ]
           }
@@ -25543,15 +25543,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/transports/vélo.webp"
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-vtt-ivoire.png"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/transports/voiture.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-voiture-blanche.webp"
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/transports/train.webp"
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
               }
             ]
           }
@@ -26146,15 +26146,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/tcf/co/bg/hotel.webp"
+                "image": "/lib/images/tcf/qcm-audit/qcm-delf2-hotel-peint.png"
               },
               {
                 "id": "b",
-                "image": "/lib/images/tcf/co/bg/gare.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
               },
               {
                 "id": "c",
-                "image": "/lib/images/tcf/co/bg/bibliotheque.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-universite-dessine.webp"
               }
             ]
           }
@@ -26514,7 +26514,7 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/vetements/écharpe.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-echarpe.webp"
               },
               {
                 "id": "b",
@@ -26522,7 +26522,7 @@
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/accessoires/collier.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-collier.webp"
               }
             ]
           }
@@ -28638,15 +28638,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/fruits/avocat.webp"
+                "image": "/lib/images/tcf/catalogue/vegetaux/avocat.webp"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/legumes/tomate.webp"
+                "image": "/lib/images/tcf/qcm-audit/co834-tomates-dessinees.webp"
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/legumes/maïs.webp"
+                "image": "/lib/images/tcf/catalogue/legumes/mais.webp"
               }
             ]
           }
@@ -28836,15 +28836,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/fruits/noix-de-coco.webp"
+                "image": "/lib/images/tcf/catalogue/vegetaux/noix-de-coco.webp"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/desserts/chocolat.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-chocolat-tablette.webp"
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/fruits/citron.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-citron.webp"
               }
             ]
           }
@@ -33480,15 +33480,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/transports/tramway.webp"
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-tramway-ivoire.png"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/transports/avion.webp"
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-avion-ivoire.png"
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/transports/train.webp"
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
               }
             ]
           }
@@ -33582,15 +33582,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/vetements/jupe.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-jupes.webp"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/vetements/bonnet.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-bonnets.png"
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/vetements/pyjama.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-pyjamas.png"
               }
             ]
           }
@@ -34391,15 +34391,15 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/tcf/co/bg/hopital.webp"
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/hall-hopital.png"
               },
               {
                 "id": "b",
-                "image": "/lib/images/tcf/co/bg/pharmacie.webp"
+                "image": "/lib/images/tcf/qcm-audit/co834-pharmacie-dessinee.webp"
               },
               {
                 "id": "c",
-                "image": "/lib/images/tcf/co/bg/hotel.webp"
+                "image": "/lib/images/tcf/qcm-audit/qcm-delf2-hotel-peint.png"
               }
             ]
           }

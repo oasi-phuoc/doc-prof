@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9705,
-    "visually_reviewed": 6154,
+    "total": 9720,
+    "visually_reviewed": 6169,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 176,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 5900,
+      "TCF": 5915,
       "Vocabulaire": 2226,
       "Vie scolaire": 108
     }
@@ -169503,6 +169503,319 @@
       ],
       "review_note": "Les deux oculaires bleus et la sangle sont visibles en entier et forment une paire de lunettes de natation.",
       "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/actrice-plateau.png",
+      "sha256": "ef06dc8c0b4da3d1167dc4ffdef0c0fdccb25b6b8793a648f63eaa0b55368672",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une actrice sur un plateau de tournage",
+      "previous_keywords": "actrice cinéma tournage caméra clap plateau",
+      "current_label": "Une actrice sur un plateau de tournage",
+      "current_keywords": "actrice cinéma tournage caméra clap plateau",
+      "visual_label": "Une actrice sur un plateau de tournage",
+      "visual_keywords": [
+        "actrice",
+        "cinéma",
+        "tournage",
+        "caméra",
+        "clap",
+        "plateau"
+      ],
+      "review_note": "L’actrice joue face à une caméra sur trépied. Le clap et la technicienne rendent le métier distinct du reportage ou du concert.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/chanteuse-scene.png",
+      "sha256": "b907d8712730167605dd9ac7125d82d3bcd7f1bf6fbdae11760a898a72330a6d",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une chanteuse sur scène",
+      "previous_keywords": "chanteuse chant concert micro guitariste rideau",
+      "current_label": "Une chanteuse sur scène",
+      "current_keywords": "chanteuse chant concert micro guitariste rideau",
+      "visual_label": "Une chanteuse sur scène",
+      "visual_keywords": [
+        "chanteuse",
+        "chant",
+        "concert",
+        "micro",
+        "guitariste",
+        "rideau"
+      ],
+      "review_note": "La chanteuse tient un microphone et chante sur une scène de musique identifiable. Les deux artistes sont visibles en entier.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-bonnets.png",
+      "sha256": "ac97c059d7d8c88648be8f968f10e7ec9d8fdc2a4ec94c0ba47cc6bd31684797",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux bonnets d’hiver",
+      "previous_keywords": "bonnet bonnets tricot bleu vert hiver",
+      "current_label": "Deux bonnets d’hiver",
+      "current_keywords": "bonnet bonnets tricot bleu vert hiver",
+      "visual_label": "Deux bonnets d’hiver",
+      "visual_keywords": [
+        "bonnet",
+        "bonnets",
+        "tricot",
+        "bleu",
+        "vert",
+        "hiver"
+      ],
+      "review_note": "Deux bonnets tricotés complets, cadrés à la même échelle sur le fond ivoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-cartables.png",
+      "sha256": "fde7287d90b3479cff32f2a40a75aa969462d4bdaddd5f333e4d6458f30eaab5",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux cartables d’école",
+      "previous_keywords": "cartable cartables école rabat boucle poignée",
+      "current_label": "Deux cartables d’école",
+      "current_keywords": "cartable cartables école rabat boucle poignée",
+      "visual_label": "Deux cartables d’école",
+      "visual_keywords": [
+        "cartable",
+        "cartables",
+        "école",
+        "rabat",
+        "boucle",
+        "poignée"
+      ],
+      "review_note": "Les deux cartables, bleu et rouge, sont entiers. Les rabats et les boucles restent lisibles, sur le même ivoire que les paniers et les valises.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-paniers.png",
+      "sha256": "6f5066c9f60b9f888a05fc1e110ad25ea64f155d356b53655c430c0b4860dcef",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux paniers en osier",
+      "previous_keywords": "panier paniers osier anse accessoire",
+      "current_label": "Deux paniers en osier",
+      "current_keywords": "panier paniers osier anse accessoire",
+      "visual_label": "Deux paniers en osier",
+      "visual_keywords": [
+        "panier",
+        "paniers",
+        "osier",
+        "anse",
+        "accessoire"
+      ],
+      "review_note": "Les deux paniers sont entiers. Les anses et la vannerie se distinguent à la taille du QCM.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-pyjamas.png",
+      "sha256": "49d293f21633a41c753dfde22486d6fd0a6ff62dd9f1ae14b94dcf7096aadc44",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux pyjamas complets",
+      "previous_keywords": "pyjama pyjamas coton manches longues pantalon nuit",
+      "current_label": "Deux pyjamas complets",
+      "current_keywords": "pyjama pyjamas coton manches longues pantalon nuit",
+      "visual_label": "Deux pyjamas complets",
+      "visual_keywords": [
+        "pyjama",
+        "pyjamas",
+        "coton",
+        "manches longues",
+        "pantalon",
+        "nuit"
+      ],
+      "review_note": "Chaque pyjama a un haut et un pantalon de couleur assortie. Les deux ensembles sont distincts sur le fond ivoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-valises.png",
+      "sha256": "d41106a6dc5f87b52e3a1c0f7e8a4937a11287de06a48ebdebf5fde904024a6d",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux valises à roulettes",
+      "previous_keywords": "valise valises bagage roulettes poignée voyage",
+      "current_label": "Deux valises à roulettes",
+      "current_keywords": "valise valises bagage roulettes poignée voyage",
+      "visual_label": "Deux valises à roulettes",
+      "visual_keywords": [
+        "valise",
+        "valises",
+        "bagage",
+        "roulettes",
+        "poignée",
+        "voyage"
+      ],
+      "review_note": "Les deux valises et leurs poignées sont entièrement visibles. Le format et les marges sont comparables aux deux autres choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/four-electrique.png",
+      "sha256": "448fe54cedb40230277c90d3c3ca9bb1cb8e39bb403bf93adc02f688a35d6b78",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un four électrique",
+      "previous_keywords": "four électrique porte vitrée grille cuisson électroménager",
+      "current_label": "Un four électrique",
+      "current_keywords": "four électrique porte vitrée grille cuisson électroménager",
+      "visual_label": "Un four électrique",
+      "visual_keywords": [
+        "four électrique",
+        "porte vitrée",
+        "grille",
+        "cuisson",
+        "électroménager"
+      ],
+      "review_note": "La cavité, la porte ouverte et la grille permettent de distinguer le four. L’appareil est cadré seul sur le fond ivoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/hall-hopital.png",
+      "sha256": "cffb5cf4996e9e894b636d6e7e0d38d3b7f9929b5f5d94865c8b89c764934d3c",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une infirmière accueille une patiente à l’hôpital",
+      "previous_keywords": "hôpital infirmière patiente fauteuil roulant réception brancard couloir",
+      "current_label": "Une infirmière accueille une patiente à l’hôpital",
+      "current_keywords": "hôpital infirmière patiente fauteuil roulant réception brancard couloir",
+      "visual_label": "Une infirmière accueille une patiente à l’hôpital",
+      "visual_keywords": [
+        "hôpital",
+        "infirmière",
+        "patiente",
+        "fauteuil roulant",
+        "réception",
+        "brancard",
+        "couloir"
+      ],
+      "review_note": "La tenue médicale et le brancard distinguent le hall d’hôpital. L’infirmière et la patiente en fauteuil roulant échangent, toutes deux visibles en entier.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-football.png",
+      "sha256": "ba7dd6784c1aa525f67d160fef5f51e83388254dca02ef3049155488147ba64e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux personnes jouent au football",
+      "previous_keywords": "football ballon pied but terrain sport",
+      "current_label": "Deux personnes jouent au football",
+      "current_keywords": "football ballon pied but terrain sport",
+      "visual_label": "Deux personnes jouent au football",
+      "visual_keywords": [
+        "football",
+        "ballon",
+        "pied",
+        "but",
+        "terrain",
+        "sport"
+      ],
+      "review_note": "Le geste du pied, le ballon rond et le but font reconnaître le football. Les deux personnes sont visibles en entier.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-jeux-societe.png",
+      "sha256": "cfd3efb9fe745a29a4fe3bc1ecfe2b94768f89f8dc6fd249955730687d467dc7",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux personnes jouent à un jeu de société",
+      "previous_keywords": "jeu de société plateau pions table salon partie",
+      "current_label": "Deux personnes jouent à un jeu de société",
+      "current_keywords": "jeu de société plateau pions table salon partie",
+      "visual_label": "Deux personnes jouent à un jeu de société",
+      "visual_keywords": [
+        "jeu de société",
+        "plateau",
+        "pions",
+        "table",
+        "salon",
+        "partie"
+      ],
+      "review_note": "Les deux personnes jouent avec les pions sur le plateau, visible au premier plan. Le décor peint et le cadrage correspondent au trio des loisirs.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-jeux-video.png",
+      "sha256": "fbcd78200dcfdb141f82515cee72fce1c886885208cc18e48489dbe2f127e4c2",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux personnes jouent aux jeux vidéo",
+      "previous_keywords": "jeu vidéo manettes télévision salon canapé jouer",
+      "current_label": "Deux personnes jouent aux jeux vidéo",
+      "current_keywords": "jeu vidéo manettes télévision salon canapé jouer",
+      "visual_label": "Deux personnes jouent aux jeux vidéo",
+      "visual_keywords": [
+        "jeu vidéo",
+        "manettes",
+        "télévision",
+        "salon",
+        "canapé",
+        "jouer"
+      ],
+      "review_note": "Deux personnes tiennent une manette face à une course affichée à l’écran. L’action est distincte du film et du concert.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/journaliste-interview.png",
+      "sha256": "67d625c0dd354b299e12269731b075d28cb173c9b4886a8835bf8090d7c16832",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une journaliste mène une interview",
+      "previous_keywords": "journaliste reportage interview micro caméra carnet",
+      "current_label": "Une journaliste mène une interview",
+      "current_keywords": "journaliste reportage interview micro caméra carnet",
+      "visual_label": "Une journaliste mène une interview",
+      "visual_keywords": [
+        "journaliste",
+        "reportage",
+        "interview",
+        "micro",
+        "caméra",
+        "carnet"
+      ],
+      "review_note": "La journaliste tient un carnet et tend le micro à la personne qui répond. Le reportage est distinct du plateau de tournage et de la scène de concert.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/salle-cinema.png",
+      "sha256": "88c6b1ab47257bcd7fb1925732551f6827ea8ede179e2987dbf3519d0146a671",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une salle de cinéma",
+      "previous_keywords": "cinéma salle écran fauteuils rouges allée rideaux",
+      "current_label": "Une salle de cinéma",
+      "current_keywords": "cinéma salle écran fauteuils rouges allée rideaux",
+      "visual_label": "Une salle de cinéma",
+      "visual_keywords": [
+        "cinéma",
+        "salle",
+        "écran",
+        "fauteuils rouges",
+        "allée",
+        "rideaux"
+      ],
+      "review_note": "Plusieurs rangées de fauteuils sont tournées vers le grand écran de projection. La composition est lisible immédiatement.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/sms.png",
+      "sha256": "885472db304a497d06e01febb11f67b1de3a2e51a84e7b768927ce45b255c11b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une conversation par SMS sur un téléphone",
+      "previous_keywords": "SMS message téléphone smartphone bulles de message",
+      "current_label": "Une conversation par SMS sur un téléphone",
+      "current_keywords": "SMS message téléphone smartphone bulles de message",
+      "visual_label": "Une conversation par SMS sur un téléphone",
+      "visual_keywords": [
+        "SMS",
+        "message",
+        "téléphone",
+        "smartphone",
+        "bulles de message"
+      ],
+      "review_note": "La conversation apparaît sous la forme de bulles sur l’écran d’un téléphone entier, distinct d’un courrier ou d’un courriel.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
     }
   ]
 }

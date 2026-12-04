@@ -194529,6 +194529,726 @@
         "Vêtements et accessoires",
         "Style TCF validé"
       ]
+    },
+    {
+      "id": "edito-qcm-actrice-plateau",
+      "label": "Une actrice sur un plateau de tournage",
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/actrice-plateau.png",
+      "source_png": "exec-f658639e-b616-4b82-b82f-2a222c15b40a.png",
+      "source_sha256": "ef06dc8c0b4da3d1167dc4ffdef0c0fdccb25b6b8793a648f63eaa0b55368672",
+      "sha256": "ef06dc8c0b4da3d1167dc4ffdef0c0fdccb25b6b8793a648f63eaa0b55368672",
+      "bytes": 2804841,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-harmonisation-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "sha256": "7d7736a51455a582260d466798296059b7feb4f8657b9ec090fec4e0f7bcf68d"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+        ]
+      },
+      "review_note": "L’actrice joue face à une caméra sur trépied. Le clap et la technicienne rendent le métier distinct du reportage ou du concert.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ]
+    },
+    {
+      "id": "edito-qcm-chanteuse-scene",
+      "label": "Une chanteuse sur scène",
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/chanteuse-scene.png",
+      "source_png": "exec-47bcbc83-2669-4ef0-bb87-508f360d3c49.png",
+      "source_sha256": "b907d8712730167605dd9ac7125d82d3bcd7f1bf6fbdae11760a898a72330a6d",
+      "sha256": "b907d8712730167605dd9ac7125d82d3bcd7f1bf6fbdae11760a898a72330a6d",
+      "bytes": 2179678,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-harmonisation-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "sha256": "7d7736a51455a582260d466798296059b7feb4f8657b9ec090fec4e0f7bcf68d"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+        ]
+      },
+      "review_note": "La chanteuse tient un microphone et chante sur une scène de musique identifiable. Les deux artistes sont visibles en entier.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ]
+    },
+    {
+      "id": "edito-qcm-deux-bonnets",
+      "label": "Deux bonnets d’hiver",
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-bonnets.png",
+      "source_png": "exec-dd0f2706-2645-45a5-8094-65d97613cf6b.png",
+      "source_sha256": "ac97c059d7d8c88648be8f968f10e7ec9d8fdc2a4ec94c0ba47cc6bd31684797",
+      "sha256": "ac97c059d7d8c88648be8f968f10e7ec9d8fdc2a4ec94c0ba47cc6bd31684797",
+      "bytes": 2074892,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-harmonisation-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "review_note": "Deux bonnets tricotés complets, cadrés à la même échelle sur le fond ivoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ]
+    },
+    {
+      "id": "edito-qcm-deux-cartables",
+      "label": "Deux cartables d’école",
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-cartables.png",
+      "source_png": "exec-b07ea2db-65ff-4e2f-9693-7b668f1a31ce.png",
+      "source_sha256": "fde7287d90b3479cff32f2a40a75aa969462d4bdaddd5f333e4d6458f30eaab5",
+      "sha256": "fde7287d90b3479cff32f2a40a75aa969462d4bdaddd5f333e4d6458f30eaab5",
+      "bytes": 1509257,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-harmonisation-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "review_note": "Les deux cartables, bleu et rouge, sont entiers. Les rabats et les boucles restent lisibles, sur le même ivoire que les paniers et les valises.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ]
+    },
+    {
+      "id": "edito-qcm-deux-paniers",
+      "label": "Deux paniers en osier",
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-paniers.png",
+      "source_png": "exec-e08cf1cd-7c97-4c9a-8730-99d25f6f9715.png",
+      "source_sha256": "6f5066c9f60b9f888a05fc1e110ad25ea64f155d356b53655c430c0b4860dcef",
+      "sha256": "6f5066c9f60b9f888a05fc1e110ad25ea64f155d356b53655c430c0b4860dcef",
+      "bytes": 1544368,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-harmonisation-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "review_note": "Les deux paniers sont entiers. Les anses et la vannerie se distinguent à la taille du QCM.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ]
+    },
+    {
+      "id": "edito-qcm-deux-pyjamas",
+      "label": "Deux pyjamas complets",
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-pyjamas.png",
+      "source_png": "exec-e0dd2d18-ad95-43f5-bbe5-77186ff569a2.png",
+      "source_sha256": "49d293f21633a41c753dfde22486d6fd0a6ff62dd9f1ae14b94dcf7096aadc44",
+      "sha256": "49d293f21633a41c753dfde22486d6fd0a6ff62dd9f1ae14b94dcf7096aadc44",
+      "bytes": 1715046,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-harmonisation-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "review_note": "Chaque pyjama a un haut et un pantalon de couleur assortie. Les deux ensembles sont distincts sur le fond ivoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ]
+    },
+    {
+      "id": "edito-qcm-deux-valises",
+      "label": "Deux valises à roulettes",
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-valises.png",
+      "source_png": "exec-8a4f62e3-b1ba-4e77-919c-c77246b0ca67.png",
+      "source_sha256": "d41106a6dc5f87b52e3a1c0f7e8a4937a11287de06a48ebdebf5fde904024a6d",
+      "sha256": "d41106a6dc5f87b52e3a1c0f7e8a4937a11287de06a48ebdebf5fde904024a6d",
+      "bytes": 1342977,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-harmonisation-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "review_note": "Les deux valises et leurs poignées sont entièrement visibles. Le format et les marges sont comparables aux deux autres choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ]
+    },
+    {
+      "id": "edito-qcm-four-electrique",
+      "label": "Un four électrique",
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/four-electrique.png",
+      "source_png": "exec-3a82904d-9e7a-4010-a368-0a39bd11d725.png",
+      "source_sha256": "448fe54cedb40230277c90d3c3ca9bb1cb8e39bb403bf93adc02f688a35d6b78",
+      "sha256": "448fe54cedb40230277c90d3c3ca9bb1cb8e39bb403bf93adc02f688a35d6b78",
+      "bytes": 1472205,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-harmonisation-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "review_note": "La cavité, la porte ouverte et la grille permettent de distinguer le four. L’appareil est cadré seul sur le fond ivoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ]
+    },
+    {
+      "id": "edito-qcm-hall-hopital",
+      "label": "Une infirmière accueille une patiente à l’hôpital",
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/hall-hopital.png",
+      "source_png": "exec-473fa2af-89f0-43c4-a3da-521bb3b77bc0.png",
+      "source_sha256": "cffb5cf4996e9e894b636d6e7e0d38d3b7f9929b5f5d94865c8b89c764934d3c",
+      "sha256": "cffb5cf4996e9e894b636d6e7e0d38d3b7f9929b5f5d94865c8b89c764934d3c",
+      "bytes": 2430608,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-harmonisation-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "review_note": "La tenue médicale et le brancard distinguent le hall d’hôpital. L’infirmière et la patiente en fauteuil roulant échangent, toutes deux visibles en entier.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ]
+    },
+    {
+      "id": "edito-qcm-jouer-football",
+      "label": "Deux personnes jouent au football",
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-football.png",
+      "source_png": "exec-6f5b31aa-2931-4173-90b1-c4e82f660b9d.png",
+      "source_sha256": "ba7dd6784c1aa525f67d160fef5f51e83388254dca02ef3049155488147ba64e",
+      "sha256": "ba7dd6784c1aa525f67d160fef5f51e83388254dca02ef3049155488147ba64e",
+      "bytes": 3101528,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-harmonisation-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "sha256": "7d7736a51455a582260d466798296059b7feb4f8657b9ec090fec4e0f7bcf68d"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+        ]
+      },
+      "review_note": "Le geste du pied, le ballon rond et le but font reconnaître le football. Les deux personnes sont visibles en entier.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ]
+    },
+    {
+      "id": "edito-qcm-jouer-jeux-societe",
+      "label": "Deux personnes jouent à un jeu de société",
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-jeux-societe.png",
+      "source_png": "exec-6b1269d3-1505-41bb-b79a-56e9a53995c8.png",
+      "source_sha256": "cfd3efb9fe745a29a4fe3bc1ecfe2b94768f89f8dc6fd249955730687d467dc7",
+      "sha256": "cfd3efb9fe745a29a4fe3bc1ecfe2b94768f89f8dc6fd249955730687d467dc7",
+      "bytes": 2737134,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-harmonisation-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "sha256": "7d7736a51455a582260d466798296059b7feb4f8657b9ec090fec4e0f7bcf68d"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+        ]
+      },
+      "review_note": "Les deux personnes jouent avec les pions sur le plateau, visible au premier plan. Le décor peint et le cadrage correspondent au trio des loisirs.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ]
+    },
+    {
+      "id": "edito-qcm-jouer-jeux-video",
+      "label": "Deux personnes jouent aux jeux vidéo",
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-jeux-video.png",
+      "source_png": "exec-7dfbeb80-7ec8-481e-861e-58faf7c95654.png",
+      "source_sha256": "fbcd78200dcfdb141f82515cee72fce1c886885208cc18e48489dbe2f127e4c2",
+      "sha256": "fbcd78200dcfdb141f82515cee72fce1c886885208cc18e48489dbe2f127e4c2",
+      "bytes": 2845911,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-harmonisation-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "sha256": "7d7736a51455a582260d466798296059b7feb4f8657b9ec090fec4e0f7bcf68d"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+        ]
+      },
+      "review_note": "Deux personnes tiennent une manette face à une course affichée à l’écran. L’action est distincte du film et du concert.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ]
+    },
+    {
+      "id": "edito-qcm-journaliste-interview",
+      "label": "Une journaliste mène une interview",
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/journaliste-interview.png",
+      "source_png": "exec-32893b39-5c76-49dc-b424-3649c9cd3772.png",
+      "source_sha256": "67d625c0dd354b299e12269731b075d28cb173c9b4886a8835bf8090d7c16832",
+      "sha256": "67d625c0dd354b299e12269731b075d28cb173c9b4886a8835bf8090d7c16832",
+      "bytes": 2640944,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-harmonisation-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "review_note": "La journaliste tient un carnet et tend le micro à la personne qui répond. Le reportage est distinct du plateau de tournage et de la scène de concert.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ]
+    },
+    {
+      "id": "edito-qcm-salle-cinema",
+      "label": "Une salle de cinéma",
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/salle-cinema.png",
+      "source_png": "exec-e71e42a9-512f-41a1-a486-24397c815315.png",
+      "source_sha256": "88c6b1ab47257bcd7fb1925732551f6827ea8ede179e2987dbf3519d0146a671",
+      "sha256": "88c6b1ab47257bcd7fb1925732551f6827ea8ede179e2987dbf3519d0146a671",
+      "bytes": 2222569,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-harmonisation-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "review_note": "Plusieurs rangées de fauteuils sont tournées vers le grand écran de projection. La composition est lisible immédiatement.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ]
+    },
+    {
+      "id": "edito-qcm-sms",
+      "label": "Une conversation par SMS sur un téléphone",
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/sms.png",
+      "source_png": "exec-966083ed-d1f1-4098-a45a-20f0fda8cdc6.png",
+      "source_sha256": "885472db304a497d06e01febb11f67b1de3a2e51a84e7b768927ce45b255c11b",
+      "sha256": "885472db304a497d06e01febb11f67b1de3a2e51a84e7b768927ce45b255c11b",
+      "bytes": 1161208,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-harmonisation-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "review_note": "La conversation apparaît sous la forme de bulles sur l’écran d’un téléphone entier, distinct d’un courrier ou d’un courriel.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ]
     }
   ]
 }

@@ -1,0 +1,1416 @@
+{
+  "date": "2026-12-04",
+  "scope": "Revue visuelle des 49 trios de compréhension orale Édito CSC et B1.",
+  "summary": {
+    "trios_reviewed": 49,
+    "trios_harmonised": 35,
+    "generated_images": 15,
+    "new_image_uses": 17,
+    "reused_image_uses": 66
+  },
+  "trios": [
+    {
+      "exercise": "tcf-edito-csc-016",
+      "question": "Avant quelle heure faut-il téléphoner ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "19 h",
+          "image": "/lib/images/tcf/qcm-audit/co834-horloge-1900-dessinee.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "17 h",
+          "image": "/lib/images/tcf/qcm-audit/co834-horloge-1700-dessinee.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "20 h",
+          "image": "/lib/images/tcf/qcm-audit/co834-horloge-2000-dessinee.webp"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "exercise": "tcf-edito-csc-027-1",
+      "question": "Quel lieu la personne cherche-t-elle ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Le cinéma",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/salle-cinema.png",
+          "previous_image": "/lib/images/tcf/co/bg/cinema.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "La gare",
+          "image": "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp",
+          "previous_image": "/lib/images/tcf/co/bg/gare.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "La poste",
+          "image": "/lib/images/tcf/qcm-audit/co306-bureau-poste-dessine.webp",
+          "previous_image": "/lib/images/tcf/co/bg/poste.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-027-1",
+      "question": "Qu’est-ce qu’on peut voir aujourd’hui ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un bon film",
+          "image": "/lib/images/tcf/qcm-audit/co834-seance-cinema-dessinee.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Un concert",
+          "image": "/lib/images/tcf/qcm-audit/qcm-cast-a2-05-2-co834-concert-dessine.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Une exposition",
+          "image": "/lib/images/tcf/qcm-audit/vocab-exposition.webp"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "exercise": "tcf-edito-csc-027-4",
+      "question": "Quel est le métier de la femme avec les photographes ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Actrice",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/actrice-plateau.png",
+          "previous_image": "/lib/images/vocabulaire/metiers/actrice.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Chanteuse",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/chanteuse-scene.png",
+          "previous_image": "/lib/images/vocabulaire/metiers/chanteuse.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Journaliste",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/journaliste-interview.png",
+          "previous_image": "/lib/images/vocabulaire/metiers/journaliste.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-037",
+      "question": "Quel aliment est déjà dans la cuisine ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Des œufs",
+          "image": "/lib/images/tcf/qcm-audit/vocab-oeufs.webp",
+          "previous_image": "/lib/images/vocabulaire/aliments/œuf.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Des fraises",
+          "image": "/lib/images/tcf/qcm-audit/vocab-fraises.webp",
+          "previous_image": "/lib/images/vocabulaire/fruits/fraise.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Des pommes de terre",
+          "image": "/lib/images/tcf/qcm-audit/co834-pommes-terre-dessinees.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-037",
+      "question": "Quel plat choisissent-elles ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une omelette",
+          "image": "/lib/images/tcf/qcm-audit/extension573-omelette.png",
+          "previous_image": "/lib/images/vocabulaire/aliments/omelette.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Une quiche",
+          "image": "/lib/images/tcf/qcm-audit/vocab-quiche.webp",
+          "previous_image": "/lib/images/vocabulaire/aliments/quiche.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Une soupe",
+          "image": "/lib/images/tcf/qcm-audit/co834-soupe-dessine.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-037",
+      "question": "Quel dessert proposent-elles ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une tarte aux pommes",
+          "image": "/lib/images/tcf/qcm-audit/co834-tarte-pommes-4-3.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Un gâteau au chocolat",
+          "image": "/lib/images/tcf/qcm-audit/40b742b7985d.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Une salade de fruits",
+          "image": "/lib/images/tcf/qcm-audit/co834-salade-fruits-dessinee.webp"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "exercise": "tcf-edito-csc-056",
+      "question": "Quel short Jérémy va-t-il prendre ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un short rouge",
+          "image": "/lib/images/tcf/qcm-audit/edito-csc/short-rouge.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Un short noir",
+          "image": "/lib/images/tcf/qcm-audit/edito-csc/short-noir.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Un short jaune",
+          "image": "/lib/images/tcf/qcm-audit/edito-csc/short-jaune.png"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "exercise": "tcf-edito-csc-056",
+      "question": "Où Jérémy veut-il mettre son pantalon le soir ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Au restaurant",
+          "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "previous_image": "/lib/images/tcf/co/bg/restaurant.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "À la plage",
+          "image": "/lib/images/tcf/qcm-audit/co306-mer-plages-dessine.webp",
+          "previous_image": "/lib/images/tcf/co/bg/plage.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "À la piscine",
+          "image": "/lib/images/tcf/qcm-audit/co306-piscine-dessine.webp",
+          "previous_image": "/lib/images/tcf/co/bg/piscine.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-056",
+      "question": "Quelle robe la femme veut-elle prendre ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une robe rouge",
+          "image": "/lib/images/tcf/qcm-audit/edito-csc/robe-rouge.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Une robe jaune",
+          "image": "/lib/images/tcf/qcm-audit/edito-csc/robe-jaune.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Une robe bleue",
+          "image": "/lib/images/tcf/qcm-audit/edito-csc/robe-bleue.png"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "exercise": "tcf-edito-csc-056",
+      "question": "Quelles chaussures la femme choisit-elle ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Des baskets",
+          "image": "/lib/images/tcf/qcm-audit/vocab-baskets.webp",
+          "previous_image": "/lib/images/vocabulaire/vetements/baskets.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Des bottes",
+          "image": "/lib/images/tcf/qcm-audit/vocab-bottes.webp",
+          "previous_image": "/lib/images/vocabulaire/vetements/bottes.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Des sandales",
+          "image": "/lib/images/tcf/qcm-audit/co306-sandales-dessine.webp",
+          "previous_image": "/lib/images/vocabulaire/vetements/sandales.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-056",
+      "question": "Quel appareil prennent-ils ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une tablette",
+          "image": "/lib/images/tcf/qcm-audit/co834-tablette-dessinee.webp",
+          "previous_image": "/lib/images/vocabulaire/technologie/tablette.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Un ordinateur",
+          "image": "/lib/images/tcf/qcm-audit/co834-ordinateur-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Une télévision",
+          "image": "/lib/images/tcf/qcm-audit/co834-television-dessinee.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-038",
+      "question": "Où a lieu le pique-nique ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Au parc",
+          "image": "/lib/images/tcf/qcm-audit/co306-faire-promenade-dessine.webp",
+          "previous_image": "/lib/images/tcf/co/bg/parc.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "À l’école",
+          "image": "/lib/images/tcf/qcm-audit/co306-ecole-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Au restaurant",
+          "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "previous_image": "/lib/images/tcf/co/bg/restaurant.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-038",
+      "question": "Que faut-il apporter ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une boisson",
+          "image": "/lib/images/tcf/qcm-audit/co834-bouteille-jus-dessinee.webp",
+          "previous_image": "/lib/images/vocabulaire/boissons/boisson.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Un gâteau",
+          "image": "/lib/images/tcf/qcm-audit/40b742b7985d.webp",
+          "previous_image": "/lib/images/vocabulaire/desserts/gâteau.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Des fruits",
+          "image": "/lib/images/tcf/qcm-audit/co834-fruits-dessines.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-038",
+      "question": "À quelle heure faut-il venir ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "À 13 h",
+          "image": "/lib/images/tcf/qcm-audit/co834-horloge-1300-dessinee.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "À 11 h",
+          "image": "/lib/images/tcf/qcm-audit/co834-horloge-1100-dessinee.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "À 15 h",
+          "image": "/lib/images/tcf/qcm-audit/co834-horloge-1500-dessinee.webp"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "exercise": "tcf-edito-csc-069",
+      "question": "Où Ludo ne peut-il pas aller demain ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "À l’exposition",
+          "image": "/lib/images/tcf/qcm-audit/vocab-exposition.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Au cinéma",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/salle-cinema.png",
+          "previous_image": "/lib/images/tcf/co/bg/cinema.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Au restaurant",
+          "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "previous_image": "/lib/images/tcf/co/bg/restaurant.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-069",
+      "question": "Quelle activité propose-t-il à son ami ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Jouer aux jeux vidéo",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-jeux-video.png",
+          "previous_image": "/lib/images/vocabulaire/loisirs/jeux-vidéo.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Regarder un film",
+          "image": "/lib/images/tcf/qcm-audit/co306-regarder-film-television-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Écouter un concert",
+          "image": "/lib/images/tcf/qcm-audit/co834-concert-dessine.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-069",
+      "question": "Que prépare Ludo pour l’après-midi ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une tarte",
+          "image": "/lib/images/tcf/qcm-audit/co834-tarte-pommes-4-3.webp",
+          "previous_image": "/lib/images/vocabulaire/desserts/tarte.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Un gâteau au chocolat",
+          "image": "/lib/images/tcf/qcm-audit/40b742b7985d.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Une salade",
+          "image": "/lib/images/tcf/qcm-audit/qcm-b1-salade-verte.png"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-069",
+      "question": "Que demande-t-il d’apporter ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un jus de pomme",
+          "image": "/lib/images/tcf/qcm-audit/co834-jus-pomme-dessine.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Un jus d’orange",
+          "image": "/lib/images/tcf/qcm-audit/co834-jus-orange-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Une bouteille d’eau",
+          "image": "/lib/images/tcf/qcm-audit/co834-bouteille-eau-dessinee.webp"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "exercise": "tcf-edito-csc-079",
+      "question": "Quelle heure est-il quand Doria laisse le message ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "17 h 30",
+          "image": "/lib/images/tcf/qcm-audit/co834-horloge-1730-dessinee.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "15 h 30",
+          "image": "/lib/images/tcf/qcm-audit/co834-horloge-1530-dessinee.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "19 h",
+          "image": "/lib/images/tcf/qcm-audit/co834-horloge-1900-dessinee.webp"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "exercise": "tcf-edito-csc-057",
+      "question": "Quelles chaussures faut-il pour la randonnée ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Des baskets",
+          "image": "/lib/images/tcf/qcm-audit/vocab-baskets.webp",
+          "previous_image": "/lib/images/vocabulaire/vetements/baskets.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Des sandales",
+          "image": "/lib/images/tcf/qcm-audit/co306-sandales-dessine.webp",
+          "previous_image": "/lib/images/vocabulaire/vetements/sandales.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Des chaussures de ville",
+          "image": "/lib/images/tcf/qcm-audit/f9e55937da20.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-057",
+      "question": "Quel sac Victor conseille-t-il pour la randonnée ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un sac à dos",
+          "image": "/lib/images/tcf/qcm-audit/vocab-sac-dos.webp",
+          "previous_image": "/lib/images/vocabulaire/accessoires/sac-a-dos.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Un sac à main",
+          "image": "/lib/images/tcf/catalogue/quotidien/accessoires/sac-a-main.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Un sac de sport",
+          "image": "/lib/images/tcf/qcm-audit/extension573-sac-sport-noir.png"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-088",
+      "question": "Quelle activité est prévue aujourd’hui ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Faire du sport",
+          "image": "/lib/images/tcf/qcm-audit/co306-professeure-sport-dessine.webp",
+          "previous_image": "/lib/images/tcf/co/bg/salle-de-sport.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Aller au cinéma",
+          "image": "/lib/images/tcf/qcm-audit/co834-seance-cinema-dessinee.webp",
+          "previous_image": "/lib/images/tcf/co/bg/cinema.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Faire des courses",
+          "image": "/lib/images/tcf/qcm-audit/qcm-hist1-discussion-supermarche.png",
+          "previous_image": "/lib/images/tcf/co/bg/supermarche.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-088",
+      "question": "Quelle boisson faut-il apporter au sauna ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "De l’eau",
+          "image": "/lib/images/tcf/qcm-audit/co834-bouteille-eau-dessinee.webp",
+          "previous_image": "/lib/images/vocabulaire/boissons/eau.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Du jus",
+          "image": "/lib/images/tcf/qcm-audit/co834-bouteille-jus-dessinee.webp",
+          "previous_image": "/lib/images/vocabulaire/boissons/jus.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Du lait",
+          "image": "/lib/images/tcf/qcm-audit/co834-bouteille-lait-dessinee.webp",
+          "previous_image": "/lib/images/vocabulaire/boissons/lait.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-088",
+      "question": "Quoi d’autre faut-il apporter au sauna ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une serviette de bain",
+          "image": "/lib/images/tcf/catalogue/quotidien/hygiene/serviette-de-bain.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Un peignoir",
+          "image": "/lib/images/tcf/catalogue/quotidien/vetements/peignoir.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Une paire de gants",
+          "image": "/lib/images/tcf/qcm-audit/vocab-gants.webp",
+          "previous_image": "/lib/images/vocabulaire/vetements/gants.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-088",
+      "question": "Quel objet faut-il prendre pour la gymnastique ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une corde à sauter",
+          "image": "/lib/images/tcf/qcm-audit/vocab-corde-sauter.webp",
+          "previous_image": "/lib/images/vocabulaire/loisirs/corde-a-sauter.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Un ballon",
+          "image": "/lib/images/tcf/qcm-audit/vocab-ballon-rond.webp",
+          "previous_image": "/lib/images/tcf/qcm-audit/co306-ballon-rugby-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Une raquette",
+          "image": "/lib/images/tcf/qcm-audit/vocab-raquette.webp",
+          "previous_image": "/lib/images/vocabulaire/sports/raquette.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-088",
+      "question": "Que demande encore Marc à la fin ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un livre",
+          "image": "/lib/images/tcf/qcm-audit/co834-livre-dessine.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Un téléphone",
+          "image": "/lib/images/tcf/qcm-audit/co834-telephone-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Un cahier",
+          "image": "/lib/images/tcf/qcm-audit/co306-cahier-dessine.webp",
+          "previous_image": "/lib/images/vocabulaire/ecole-bureau/cahier.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-100",
+      "question": "Comment vont-ils voyager jusqu’à Rouen ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "En train",
+          "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png",
+          "previous_image": "/lib/images/vocabulaire/transports/train.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "En avion",
+          "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-avion-ivoire.png",
+          "previous_image": "/lib/images/vocabulaire/transports/avion.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "À vélo",
+          "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-vtt-ivoire.png",
+          "previous_image": "/lib/images/vocabulaire/transports/vélo.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-100",
+      "question": "Que propose Flora comme activité ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Aller à la mer",
+          "image": "/lib/images/tcf/qcm-audit/grammaire-partir-a-la-plage.webp",
+          "previous_image": "/lib/images/tcf/co/bg/plage.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Visiter un musée",
+          "image": "/lib/images/tcf/qcm-audit/co306-musee-dessine.webp",
+          "previous_image": "/lib/images/tcf/co/bg/musee.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Faire du ski",
+          "image": "/lib/images/tcf/qcm-audit/co834-ski-dessine.webp",
+          "previous_image": "/lib/images/vocabulaire/sports/ski.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-csc-111",
+      "question": "À quelle heure commence sa journée de travail ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "À 9 h",
+          "image": "/lib/images/tcf/qcm-audit/co834-horloge-0900-dessinee.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "À 8 h",
+          "image": "/lib/images/tcf/qcm-audit/co834-horloge-0800-dessinee.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "À 10 h",
+          "image": "/lib/images/tcf/qcm-audit/co834-horloge-1000-dessinee.webp"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "exercise": "tcf-edito-csc-111",
+      "question": "Comment peut-on lui écrire ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Par e-mail",
+          "image": "/lib/images/tcf/qcm-audit/communication-courriel.webp",
+          "previous_image": "/lib/images/vocabulaire/technologie/courriel.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Par lettre",
+          "image": "/lib/images/tcf/qcm-audit/communication-lettre.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Par SMS",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/sms.png",
+          "previous_image": "/lib/images/vocabulaire/technologie/sms.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-b1-005",
+      "question": "À quoi les enfants de Christophe ont-ils joué le week-end ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Aux jeux vidéo",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-jeux-video.png",
+          "previous_image": "/lib/images/vocabulaire/loisirs/jeux-vidéo.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Aux jeux de société",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-jeux-societe.png",
+          "previous_image": "/lib/images/tcf/qcm-audit/grammaire-jeux-de-societe.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Au football",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-football.png",
+          "previous_image": "/lib/images/vocabulaire/sports/football.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-b1-010",
+      "question": "Pour quelle activité les inscriptions sont-elles ouvertes ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une sortie en canoë-kayak",
+          "image": "/lib/images/tcf/qcm-audit/co306-sortie-canoe-kayak-dessine.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Une sortie à vélo",
+          "image": "/lib/images/tcf/qcm-audit/grammaire-randonnee-a-velo.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Une randonnée à pied",
+          "image": "/lib/images/tcf/qcm-audit/vocab-randonnee.webp"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "exercise": "tcf-edito-b1-011",
+      "question": "Quel sport les deux femmes ont-elles pratiqué ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Le volley",
+          "image": "/lib/images/tcf/qcm-audit/vocab-volleyball.webp",
+          "previous_image": "/lib/images/vocabulaire/sports/volleyball.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Le judo",
+          "image": "/lib/images/tcf/qcm-audit/vocab-judo.webp",
+          "previous_image": "/lib/images/vocabulaire/sports/judo.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Le basket",
+          "image": "/lib/images/tcf/qcm-audit/co834-basketball-dessine.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-b1-011",
+      "question": "Qu’est-ce que les filles portent sur la photo où elles partent à l’école ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Des cartables",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-cartables.png",
+          "previous_image": "/lib/images/vocabulaire/ecole-bureau/cartable.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Des paniers",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-paniers.png",
+          "previous_image": "/lib/images/vocabulaire/objets/panier.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Des valises",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-valises.png",
+          "previous_image": "/lib/images/vocabulaire/voyage/valise.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-b1-024",
+      "question": "Quel appareil Nina cite-t-elle parmi les équipements de la cuisine ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un frigo",
+          "image": "/lib/images/tcf/qcm-audit/vocab-refrigerateur.webp",
+          "previous_image": "/lib/images/vocabulaire/electromenager/frigo.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Un lave-vaisselle",
+          "image": "/lib/images/tcf/qcm-audit/qcm-a2-lave-vaisselle.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Un lave-linge",
+          "image": "/lib/images/tcf/qcm-audit/vocab-lave-linge.webp",
+          "previous_image": "/lib/images/vocabulaire/electromenager/lave-linge.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-b1-024",
+      "question": "De quel appareil disposent-ils dans la salle de bains ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "D’un lave-linge",
+          "image": "/lib/images/tcf/qcm-audit/vocab-lave-linge.webp",
+          "previous_image": "/lib/images/vocabulaire/electromenager/lave-linge.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "D’un lave-vaisselle",
+          "image": "/lib/images/tcf/qcm-audit/qcm-a2-lave-vaisselle.png",
+          "previous_image": "/lib/images/vocabulaire/electromenager/lave-vaisselle.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "D’un four électrique",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/four-electrique.png",
+          "previous_image": "/lib/images/vocabulaire/electromenager/four.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-b1-026",
+      "question": "Quel moyen de déplacement est encouragé avec la marche ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Le vélo",
+          "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-vtt-ivoire.png",
+          "previous_image": "/lib/images/vocabulaire/transports/vélo.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "La voiture",
+          "image": "/lib/images/tcf/qcm-audit/vocab-voiture-blanche.webp",
+          "previous_image": "/lib/images/vocabulaire/transports/voiture.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Le train",
+          "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png",
+          "previous_image": "/lib/images/vocabulaire/transports/train.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-b1-032",
+      "question": "Quel lieu la femme cherche-t-elle ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un hôtel",
+          "image": "/lib/images/tcf/qcm-audit/qcm-delf2-hotel-peint.png",
+          "previous_image": "/lib/images/tcf/co/bg/hotel.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Une gare",
+          "image": "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp",
+          "previous_image": "/lib/images/tcf/co/bg/gare.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Une bibliothèque",
+          "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-universite-dessine.webp",
+          "previous_image": "/lib/images/tcf/co/bg/bibliotheque.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-b1-033",
+      "question": "Quel accessoire Juliette cite-t-elle pour complimenter sa voisine ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une écharpe",
+          "image": "/lib/images/tcf/qcm-audit/vocab-echarpe.webp",
+          "previous_image": "/lib/images/vocabulaire/vetements/écharpe.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Un chapeau",
+          "image": "/lib/images/tcf/qcm-audit/co834-chapeau-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Un collier",
+          "image": "/lib/images/tcf/qcm-audit/vocab-collier.webp",
+          "previous_image": "/lib/images/vocabulaire/accessoires/collier.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-b1-053",
+      "question": "Que met-il dans son couscous végétarien à la place de la viande ou du poisson ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Des œufs",
+          "image": "/lib/images/tcf/qcm-audit/vocab-oeufs.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Du fromage",
+          "image": "/lib/images/tcf/qcm-audit/co306-assiette-fromage-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Du tofu",
+          "image": "/lib/images/tcf/qcm-audit/edito-b1/tofu.png"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "exercise": "tcf-edito-b1-057",
+      "question": "Quel légume est à la base du plat décrit par la cheffe ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Le chou-fleur",
+          "image": "/lib/images/tcf/catalogue/vegetaux/chou-fleur.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Le brocoli",
+          "image": "/lib/images/tcf/catalogue/vegetaux/brocoli.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Le chou blanc",
+          "image": "/lib/images/tcf/catalogue/vegetaux/chou-blanc.webp"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "exercise": "tcf-edito-b1-059",
+      "question": "Quel ingrédient Benoît demande-t-il de retirer de son entrée ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "L’avocat",
+          "image": "/lib/images/tcf/catalogue/vegetaux/avocat.webp",
+          "previous_image": "/lib/images/vocabulaire/fruits/avocat.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Les tomates",
+          "image": "/lib/images/tcf/qcm-audit/co834-tomates-dessinees.webp",
+          "previous_image": "/lib/images/vocabulaire/legumes/tomate.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Le maïs",
+          "image": "/lib/images/tcf/catalogue/legumes/mais.webp",
+          "previous_image": "/lib/images/vocabulaire/legumes/maïs.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-b1-059",
+      "question": "Quel accompagnement Benoît choisit-il ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "De la salade",
+          "image": "/lib/images/tcf/qcm-audit/qcm-b1-salade-verte.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Du riz",
+          "image": "/lib/images/tcf/qcm-audit/co306-riz-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Des légumes grillés",
+          "image": "/lib/images/tcf/qcm-audit/edito-b1/legumes-grilles.png"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "exercise": "tcf-edito-b1-059",
+      "question": "À quoi est le dessert appelé « tourment d’amour » ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "À la noix de coco",
+          "image": "/lib/images/tcf/catalogue/vegetaux/noix-de-coco.webp",
+          "previous_image": "/lib/images/vocabulaire/fruits/noix-de-coco.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Au chocolat",
+          "image": "/lib/images/tcf/qcm-audit/vocab-chocolat-tablette.webp",
+          "previous_image": "/lib/images/vocabulaire/desserts/chocolat.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Au citron",
+          "image": "/lib/images/tcf/qcm-audit/vocab-citron.webp",
+          "previous_image": "/lib/images/vocabulaire/fruits/citron.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-b1-118",
+      "question": "Dans quel moyen de transport entend-on la première annonce ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Dans un tramway",
+          "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-tramway-ivoire.png",
+          "previous_image": "/lib/images/vocabulaire/transports/tramway.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Dans un avion",
+          "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-avion-ivoire.png",
+          "previous_image": "/lib/images/vocabulaire/transports/avion.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Dans un train",
+          "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png",
+          "previous_image": "/lib/images/vocabulaire/transports/train.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-b1-118",
+      "question": "Quel vêtement est cité dans la nouvelle collection ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Des jupes",
+          "image": "/lib/images/tcf/qcm-audit/vocab-jupes.webp",
+          "previous_image": "/lib/images/vocabulaire/vetements/jupe.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Des bonnets",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-bonnets.png",
+          "previous_image": "/lib/images/vocabulaire/vetements/bonnet.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Des pyjamas",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-pyjamas.png",
+          "previous_image": "/lib/images/vocabulaire/vetements/pyjama.webp"
+        }
+      ],
+      "status": "harmonised"
+    },
+    {
+      "exercise": "tcf-edito-b1-118",
+      "question": "Que doit-on porter pour entrer dans les bassins ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un bonnet de bain",
+          "image": "/lib/images/tcf/qcm-audit/edito-b1/bonnet-bain.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Des lunettes de natation",
+          "image": "/lib/images/tcf/qcm-audit/edito-b1/lunettes-natation.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Des chaussures de sport",
+          "image": "/lib/images/tcf/qcm-audit/156f40c5a624.webp"
+        }
+      ],
+      "status": "reviewed"
+    },
+    {
+      "exercise": "tcf-edito-b1-121",
+      "question": "Quel lieu la femme cherche-t-elle ?",
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un hôpital",
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/hall-hopital.png",
+          "previous_image": "/lib/images/tcf/co/bg/hopital.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Une pharmacie",
+          "image": "/lib/images/tcf/qcm-audit/co834-pharmacie-dessinee.webp",
+          "previous_image": "/lib/images/tcf/co/bg/pharmacie.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Un hôtel",
+          "image": "/lib/images/tcf/qcm-audit/qcm-delf2-hotel-peint.png",
+          "previous_image": "/lib/images/tcf/co/bg/hotel.webp"
+        }
+      ],
+      "status": "harmonised"
+    }
+  ],
+  "new_images": [
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/actrice-plateau.png",
+      "sha256": "ef06dc8c0b4da3d1167dc4ffdef0c0fdccb25b6b8793a648f63eaa0b55368672",
+      "label": "Une actrice sur un plateau de tournage",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "sha256": "7d7736a51455a582260d466798296059b7feb4f8657b9ec090fec4e0f7bcf68d"
+        }
+      ],
+      "review_note": "L’actrice joue face à une caméra sur trépied. Le clap et la technicienne rendent le métier distinct du reportage ou du concert."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/chanteuse-scene.png",
+      "sha256": "b907d8712730167605dd9ac7125d82d3bcd7f1bf6fbdae11760a898a72330a6d",
+      "label": "Une chanteuse sur scène",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "sha256": "7d7736a51455a582260d466798296059b7feb4f8657b9ec090fec4e0f7bcf68d"
+        }
+      ],
+      "review_note": "La chanteuse tient un microphone et chante sur une scène de musique identifiable. Les deux artistes sont visibles en entier."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-bonnets.png",
+      "sha256": "ac97c059d7d8c88648be8f968f10e7ec9d8fdc2a4ec94c0ba47cc6bd31684797",
+      "label": "Deux bonnets d’hiver",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Deux bonnets tricotés complets, cadrés à la même échelle sur le fond ivoire."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-cartables.png",
+      "sha256": "fde7287d90b3479cff32f2a40a75aa969462d4bdaddd5f333e4d6458f30eaab5",
+      "label": "Deux cartables d’école",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les deux cartables, bleu et rouge, sont entiers. Les rabats et les boucles restent lisibles, sur le même ivoire que les paniers et les valises."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-paniers.png",
+      "sha256": "6f5066c9f60b9f888a05fc1e110ad25ea64f155d356b53655c430c0b4860dcef",
+      "label": "Deux paniers en osier",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les deux paniers sont entiers. Les anses et la vannerie se distinguent à la taille du QCM."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-pyjamas.png",
+      "sha256": "49d293f21633a41c753dfde22486d6fd0a6ff62dd9f1ae14b94dcf7096aadc44",
+      "label": "Deux pyjamas complets",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Chaque pyjama a un haut et un pantalon de couleur assortie. Les deux ensembles sont distincts sur le fond ivoire."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/deux-valises.png",
+      "sha256": "d41106a6dc5f87b52e3a1c0f7e8a4937a11287de06a48ebdebf5fde904024a6d",
+      "label": "Deux valises à roulettes",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les deux valises et leurs poignées sont entièrement visibles. Le format et les marges sont comparables aux deux autres choix."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/four-electrique.png",
+      "sha256": "448fe54cedb40230277c90d3c3ca9bb1cb8e39bb403bf93adc02f688a35d6b78",
+      "label": "Un four électrique",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "La cavité, la porte ouverte et la grille permettent de distinguer le four. L’appareil est cadré seul sur le fond ivoire."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/hall-hopital.png",
+      "sha256": "cffb5cf4996e9e894b636d6e7e0d38d3b7f9929b5f5d94865c8b89c764934d3c",
+      "label": "Une infirmière accueille une patiente à l’hôpital",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "La tenue médicale et le brancard distinguent le hall d’hôpital. L’infirmière et la patiente en fauteuil roulant échangent, toutes deux visibles en entier."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-football.png",
+      "sha256": "ba7dd6784c1aa525f67d160fef5f51e83388254dca02ef3049155488147ba64e",
+      "label": "Deux personnes jouent au football",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "sha256": "7d7736a51455a582260d466798296059b7feb4f8657b9ec090fec4e0f7bcf68d"
+        }
+      ],
+      "review_note": "Le geste du pied, le ballon rond et le but font reconnaître le football. Les deux personnes sont visibles en entier."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-jeux-societe.png",
+      "sha256": "cfd3efb9fe745a29a4fe3bc1ecfe2b94768f89f8dc6fd249955730687d467dc7",
+      "label": "Deux personnes jouent à un jeu de société",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "sha256": "7d7736a51455a582260d466798296059b7feb4f8657b9ec090fec4e0f7bcf68d"
+        }
+      ],
+      "review_note": "Les deux personnes jouent avec les pions sur le plateau, visible au premier plan. Le décor peint et le cadrage correspondent au trio des loisirs."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-jeux-video.png",
+      "sha256": "fbcd78200dcfdb141f82515cee72fce1c886885208cc18e48489dbe2f127e4c2",
+      "label": "Deux personnes jouent aux jeux vidéo",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "sha256": "7d7736a51455a582260d466798296059b7feb4f8657b9ec090fec4e0f7bcf68d"
+        }
+      ],
+      "review_note": "Deux personnes tiennent une manette face à une course affichée à l’écran. L’action est distincte du film et du concert."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/journaliste-interview.png",
+      "sha256": "67d625c0dd354b299e12269731b075d28cb173c9b4886a8835bf8090d7c16832",
+      "label": "Une journaliste mène une interview",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "La journaliste tient un carnet et tend le micro à la personne qui répond. Le reportage est distinct du plateau de tournage et de la scène de concert."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/salle-cinema.png",
+      "sha256": "88c6b1ab47257bcd7fb1925732551f6827ea8ede179e2987dbf3519d0146a671",
+      "label": "Une salle de cinéma",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Plusieurs rangées de fauteuils sont tournées vers le grand écran de projection. La composition est lisible immédiatement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/sms.png",
+      "sha256": "885472db304a497d06e01febb11f67b1de3a2e51a84e7b768927ce45b255c11b",
+      "label": "Une conversation par SMS sur un téléphone",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "La conversation apparaît sous la forme de bulles sur l’écran d’un téléphone entier, distinct d’un courrier ou d’un courriel."
+    }
+  ]
+}
