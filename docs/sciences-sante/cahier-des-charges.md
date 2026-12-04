@@ -187,9 +187,9 @@ Objectif proposé pour un premier ensemble complet après inventaire. **Dix ense
 
 ### A2 – Hygiène corporelle et Habitudes alimentaires
 
-- Au niveau A2, chacun des deux thèmes propose 25 lectures et 25 productions écrites. Les sujets A1 et B1 apparaissent dans leurs groupes de niveau respectifs.
-- Le lot du 4 décembre 2026 ajoute 13 lectures et 13 sujets écrits à Hygiène corporelle, 11 lectures et 11 sujets écrits à Habitudes alimentaires. Chaque nouvelle lecture propose quatre questions et leur corrigé. Les 50 lectures A2 ont un support image imprimable sous forme d’affiche ou de publicité, avec le texte intégral.
-- Les illustrations des productions orales sont en cours. La banque actuelle propose sept scènes A2 par thème.
+- Au niveau A2, chacun des deux thèmes propose 25 lectures, 25 productions écrites et 25 productions orales. Les sujets A1 et B1 apparaissent dans leurs groupes de niveau respectifs.
+- Le lot du 4 décembre 2026 ajoute 13 lectures et 13 sujets écrits à Hygiène corporelle, 11 lectures et 11 sujets écrits à Habitudes alimentaires, et 18 scènes orales à chacun. Chaque nouvelle lecture propose quatre questions et leur corrigé. Les 50 lectures A2 ont un support image imprimable sous forme d’affiche ou de publicité, avec le texte intégral.
+- Les 36 nouvelles scènes orales et les quatre scènes du lot précédent ont une illustration couleur individuelle en 4:3. Les personnages fictifs incluent notamment des personnes d’origines somalienne, afghane et ukrainienne. Les scènes associent des apparences variées aux rôles du quotidien et disposent d’une réponse modèle. [Banque orale](../../src/sante/oral-scenes.json)
 - La compréhension orale ajoute deux pistes TCF sur les produits de toilette. Le thème Habitudes alimentaires reprend deux pistes TCF sur les repas et deux pistes de Grammaire sur la pause de midi et la semaine du goût. Les fichiers et leurs transcriptions proviennent des banques existantes. [Pistes et activités](../../src/sante/reused-listening.ts)
 
 ### B1 – Santé mentale, Bien-être et mal-être et Gestion du stress

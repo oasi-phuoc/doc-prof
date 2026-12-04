@@ -560,10 +560,10 @@ test('les productions orales séparent les banques du médecin, du dentiste et d
     const bank = oral.santeOralBank(exerciseType)
     const b1Theme = ['sante-sante-mentale', 'sante-bien-etre', 'sante-stress'].includes(topic)
     const a2Theme = ['sante-hygiene', 'sante-alimentation'].includes(topic)
-    const expectedCount = { 'sante-soins': 39, 'sante-pharmacie': 20 }[topic] ?? (b1Theme ? 13 : a2Theme ? 12 : 10)
+    const expectedCount = { 'sante-soins': 39, 'sante-pharmacie': 20 }[topic] ?? (b1Theme ? 13 : a2Theme ? 30 : 10)
     assert.equal(bank.length, expectedCount)
     if (b1Theme) assert.equal(bank.filter(({ niveau }) => niveau === 'A2-B1').length, 3, topic)
-    if (a2Theme) assert.equal(bank.filter(({ niveau }) => niveau === 'A1-A2').length, 7, topic)
+    if (a2Theme) assert.equal(bank.filter(({ niveau }) => niveau === 'A1-A2').length, 25, topic)
     assert.equal(new Set(bank.map(exercise => exercise.scene)).size, expectedCount)
     assert.equal(new Set(bank.map(exercise => exercise.support.images.join('|'))).size, expectedCount)
     if (topic === 'sante-dentiste') {
