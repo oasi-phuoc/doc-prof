@@ -368,6 +368,18 @@ test('les résumés 206 à 209 couvrent 123 paragraphes de la communication au s
   assert.match(text('209'), /geste commercial[\s\S]*un an pour un bien d’occasion[\s\S]*usage personnel ou familial[\s\S]*garantie commerciale/)
 })
 
+test('les résumés 301 à 306 suivent les 154 paragraphes, du besoin à l’échange des supports', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-service-client-v128', 'logistique-resumes-approvisionnement-v129',
+    { 301: 23, 302: 25, 303: 17, 304: 31, 305: 30, 306: 28 }, '../../docs/logistique/preparation/registre-resumes-301-306-v129.tsv')
+  const text = (code) => reviewed.find(({ module }) => code === module).summaryBlocks.map(({ text }) => text).join('\n')
+  assert.match(text('301'), /6B[\s\S]*Make or Buy[\s\S]*externalisation[\s\S]*nombre de commandes par an/)
+  assert.match(text('302'), /Cournot[\s\S]*élasticité[\s\S]*équilibre du marché[\s\S]*confirmation de commande/)
+  assert.match(text('303'), /art\. 184 CO[\s\S]*flux matériel[\s\S]*réception planifiée[\s\S]*réception non planifiée/)
+  assert.match(text('304'), /scellé douanier[\s\S]*trois exemplaires originaux[\s\S]*réception sous réserve[\s\S]*CVIM/)
+  assert.match(text('305'), /80 cm[\s\S]*120 cm[\s\S]*art\. 6 et 8 OPA[\s\S]*chariot \+ charge \+ conducteur/)
+  assert.match(text('306'), /1 200 × 800 × 144 mm[\s\S]*30 palettes[\s\S]*bon d’échange[\s\S]*compte courant[\s\S]*600 × 400 mm/)
+})
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
@@ -442,8 +454,18 @@ test('le 306 compare les palettes de formats différents et les supports spécia
       assert(index > 0)
       assert.deepEqual(blocks[index].cells.map(({ caption }) => caption), ['Palette synthétique', 'Box-palette métallique'])
       const previousHeading = blocks.slice(0, index).findLast((block) => block.kind === 'heading')
-      assert.equal(previousHeading?.text, logistiqueTheoryView === 'resume' ? palletPhoto.summaryAnchor : palletPhoto.anchor)
-      assert.equal(blocks[index + 1].text, palletPhoto.prose)
+      assert.equal(previousHeading?.text, palletPhoto.anchor)
+      if (logistiqueTheoryView === 'resume') {
+        assert.match(blocks[index + 1].text, /palette synthétique[\s\S]*box-palette métallique[\s\S]*entrées de fourches[\s\S]*CHEP/)
+        const previous = generateLogistique({ ...page, logistiqueBankRevision: 'logistique-resumes-service-client-v128' }, 7)
+          .items.map(({ theoryBlock }) => theoryBlock)
+        const oldIndex = previous.findIndex((block) => block.kind === 'image-row' && block.label === 'Support plat ou caisse-palette')
+        assert(oldIndex > 0)
+        assert.equal(previous.slice(0, oldIndex).findLast(({ kind }) => kind === 'heading')?.text, palletPhoto.summaryAnchor)
+        assert.equal(previous[oldIndex + 1].text, palletPhoto.prose)
+      } else {
+        assert.equal(blocks[index + 1].text, palletPhoto.prose)
+      }
       const formats = blocks.find((block) => block.kind === 'image-row' && block.label === 'Deux dimensions de palettes')
       assert.deepEqual(formats.cells.map(({ description }) => description), ['1 200 × 1 000 mm au sol.', '800 × 600 mm au sol.'])
       assert.equal(new Set([...blocks[index].cells, ...formats.cells].map(({ src }) => src)).size, 4)
