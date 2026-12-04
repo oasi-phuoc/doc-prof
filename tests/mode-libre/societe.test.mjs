@@ -87,7 +87,7 @@ test('les 15 thèmes ont plusieurs supports valides dont les documents et les sc
   }
   assert(totals.ce >= 25 && totals.pe >= 25 && totals.po >= 25)
   assert.deepEqual([...banks].sort(), ['grammaire', 'tcf'])
-  assert.deepEqual([...genres].sort(), ['affiche', 'annonce', 'email', 'panneau', 'publicite', 'whatsapp'])
+  assert.deepEqual([...genres].sort(), ['affiche', 'annonce', 'email', 'lettre', 'panneau', 'publicite', 'whatsapp'])
   for (const format of ['sms', 'email', 'annonce', 'formulaire', 'sms_reponse', 'email_reponse', 'dialogue', 'entretien', 'image_interaction']) {
     assert(formats.has(format), format)
   }
@@ -119,6 +119,7 @@ test('une seule piste TCF conserve sa transcription et ses questions dans chaque
 for (const [topic, label, oralLevel, imageCount] of [
   ['voisins', 'La Suisse et ses voisins', 'A0-A1', 4],
   ['cantons', 'Cantons et villes', 'A0-A1', 4],
+  ['paysages', 'Les paysages suisses', 'A0-A1', 4],
   ['histoire', 'Quelques repères d’histoire', 'A1-A2', 1],
   ['commune', 'À la commune', 'A1-A2', 1],
   ['transports', 'Se déplacer', 'A1-A2', 1],
@@ -195,6 +196,9 @@ for (const [topicId, label, samples] of [
   ['cantons', 'Cantons et villes', [
     ['train-ne-vaud', 'Bonjour. Notre train part de Neuchâtel', 'D’où part le train ?'],
     ['cartes-tessin-grisons', 'Prenez les deux cartes sur la table.', 'Quel sigle est sur la carte des Grisons ?'],
+  ]],
+  ['paysages', 'Les paysages suisses', [
+    ['plaine-broye', 'Bonjour à tous. Aujourd’hui, nous marchons dans la plaine de la Broye', 'Dans quelle région a lieu la sortie ?'],
   ]],
   ['trois-piliers', 'Les trois piliers', [
     ['transfert-reception', 'Bonjour, ici la caisse de pension', 'Qu’a reçu la nouvelle caisse lundi ?'],

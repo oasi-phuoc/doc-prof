@@ -66,6 +66,18 @@ export const extraListening: Readonly<Partial<Record<string, readonly Listening[
         ['On travaille d’abord sur les Grisons.', false, 'Commencez par la carte du Tessin.'],
       ]),
   ],
+  paysages: [
+    track('plaine-broye', 'Une sortie entre les champs de la Broye',
+      'Bonjour à tous. Aujourd’hui, nous marchons dans la plaine de la Broye, sur le Plateau suisse. Le chemin est plat et passe entre les champs. À midi, nous mangeons près de la grange. Le retour se fait en bus.',
+      [
+        ['Dans quelle région a lieu la sortie ?', 'Sur le Plateau', 'Dans le Jura', 'Dans les Alpes'],
+        ['Comment est le chemin ?', 'Il est plat', 'Il monte beaucoup', 'Il descend tout le temps'],
+        ['Où le groupe mange-t-il à midi ?', 'Près de la grange', 'À l’arrêt de bus', 'Au sommet'],
+      ], [
+        ['Le chemin passe entre des champs.', true, 'Le chemin est plat et passe entre les champs.'],
+        ['Le retour se fait à pied.', false, 'Le retour se fait en bus.'],
+      ]),
+  ],
   salaire: [
     track('horaire-apres-cloture', 'Faire vérifier des heures saisies après la clôture',
       'Bonjour, ici le service du temps de travail. Nous avons retrouvé votre permanence du vingt-sept avril. Le relevé d’avril avait été arrêté deux jours plus tôt, donc cette permanence apparaît maintenant dans le suivi de mai. Vérifiez les heures de début et de fin sur la ligne. Si l’une des heures est différente de votre note, transmettez la date de la permanence et la bonne durée à votre responsable avant mercredi midi.',

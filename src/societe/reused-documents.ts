@@ -4,6 +4,7 @@ import type { SocieteUnite } from './types'
 
 const readingReferences: Readonly<Record<string, readonly (readonly [string, string])[]>> = {
   cantons: [['tcf-a1-tpa-ce-2', 'publicite']],
+  paysages: [['delf-a1s-ce-050', 'lettre']],
   eaux: [['delf-a1v-ce-023', 'email'], ['delf-a1s-ce-040', 'publicite']],
   langues: [['delf-a1v-ce-062', 'panneau']],
   histoire: [
