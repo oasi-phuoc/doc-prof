@@ -199281,6 +199281,1062 @@
       ],
       "review_note": "Les trois passagers restent sur les sièges. La porte vitrée voisine de la cabine est fermée.",
       "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-metiers-autocollants-voyage",
+      "label": "Des autocollants de Carcassonne",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/autocollants-voyage.png",
+      "source_png": "exec-bdcc4814-386a-4aec-8445-197bd9d25bb4.png",
+      "source_sha256": "bbfab1d74e0b16e26a5b9612091247ff0ef6b1c14f1b5e0f206178b1b48af9e1",
+      "sha256": "bbfab1d74e0b16e26a5b9612091247ff0ef6b1c14f1b5e0f206178b1b48af9e1",
+      "bytes": 2206457,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les formes détourées et la pointe partiellement décollée rendent la planche d’autocollants reconnaissable.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-bureau-fermeture",
+      "label": "Fermer le bureau en fin de journée",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bureau-fermeture.png",
+      "source_png": "exec-b86e5d4c-ed26-47d1-a91d-ea82e3424685.png",
+      "source_sha256": "117bfe6a8a9013688bec0493e1e25e19b90fe602b123680f3c124751ad505f22",
+      "sha256": "117bfe6a8a9013688bec0493e1e25e19b90fe602b123680f3c124751ad505f22",
+      "bytes": 2200768,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La porte du bureau est fermée, Doria manipule la serrure et une collègue repart avec son sac.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-bureau-fuite",
+      "label": "Une fuite d’eau au bureau",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bureau-fuite.png",
+      "source_png": "exec-2e8ef2db-70fd-413f-8a66-0b9fa46e9a04.png",
+      "source_sha256": "087ea2bd94263020f668eec6aec572e08b406c77e593bbc70f3c106a5fa27e67",
+      "sha256": "087ea2bd94263020f668eec6aec572e08b406c77e593bbc70f3c106a5fa27e67",
+      "bytes": 2375840,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La fuite du plafond est visible jusqu’au seau. Doria éloigne les livres du poste de travail à côté de l’ordinateur protégé.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-bureau-reunion",
+      "label": "Le début d’une réunion au bureau",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bureau-reunion.png",
+      "source_png": "exec-c5f1307f-768d-44de-9268-3744baac74f8.png",
+      "source_sha256": "7add6828ad20c79cc87981544f8cfd5765c753c08e110ce0188779cc684d2b57",
+      "sha256": "7add6828ad20c79cc87981544f8cfd5765c753c08e110ce0188779cc684d2b57",
+      "bytes": 2567096,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Doria ouvre la réunion debout devant ses collègues qui lui font face autour de la table.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-bus-cadres",
+      "label": "Des cadres photo devant la fenêtre du bus",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bus-cadres.png",
+      "source_png": "exec-26ff40cc-5c97-4afb-8504-ac023df57455.png",
+      "source_sha256": "c844917699f418b1352fc2969f78870037adcc9f7b5ebe9e7dbad7767bf22c6e",
+      "sha256": "c844917699f418b1352fc2969f78870037adcc9f7b5ebe9e7dbad7767bf22c6e",
+      "bytes": 2882919,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les trois cadres se détachent sur le vitrage derrière le canapé. Leur position est identique à celle demandée dans la question.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-bus-etageres",
+      "label": "Des étagères devant la fenêtre du bus",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bus-etageres.png",
+      "source_png": "exec-d563a69d-7f50-41b1-8df0-c5bdf2550f6c.png",
+      "source_sha256": "adcd557f44d14f480c3a9eeb1031232e274c95c51f6b1c16428a7e4847216002",
+      "sha256": "adcd557f44d14f480c3a9eeb1031232e274c95c51f6b1c16428a7e4847216002",
+      "bytes": 2681905,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les deux étagères en bois traversent visiblement le vitrage. Le canapé et les coussins donnent les mêmes repères que dans les autres choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-bus-rideaux",
+      "label": "Des rideaux devant la fenêtre du bus",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bus-rideaux.png",
+      "source_png": "exec-df596497-c221-455f-bfc4-de607fa84006.png",
+      "source_sha256": "b6ad607620362c04be2c29d530f4127a6b245be7288cadce4b5669cea1bebf13",
+      "sha256": "b6ad607620362c04be2c29d530f4127a6b245be7288cadce4b5669cea1bebf13",
+      "bytes": 2988141,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Deux pans de tissu orange encadrent le vitrage et couvrent ses extrémités.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-cartes-postales",
+      "label": "Des cartes postales de Carcassonne",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/cartes-postales.png",
+      "source_png": "exec-65a9dee1-fbaf-4ddf-876c-3740e06b329d.png",
+      "source_sha256": "18f5a1f260a701eeaf54bae28dd3f3febb7ba9c507204b716871bd4be3f45943",
+      "sha256": "18f5a1f260a701eeaf54bae28dd3f3febb7ba9c507204b716871bd4be3f45943",
+      "bytes": 2339746,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le verso avec emplacement du timbre et lignes d’adresse permet d’identifier les cartes postales d’un coup d’œil.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-chambre-hotel-nuit",
+      "label": "Une chambre d’hôtel",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/chambre-hotel-nuit.png",
+      "source_png": "exec-2e305121-ead7-472c-ae93-5e73e5537773.png",
+      "source_sha256": "470522b1922eaaae34010e9985d7ee7d0d3eedeb6dd7a96ef9173c689d93b576",
+      "sha256": "470522b1922eaaae34010e9985d7ee7d0d3eedeb6dd7a96ef9173c689d93b576",
+      "bytes": 2348357,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co306-tentes-camping-dessine.webp",
+          "sha256": "66da1e60226a761960a5ce589d33bdbfee038ad718e3d92c1323d06fe2c2eecc"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-tentes-camping-dessine.webp",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-tentes-camping-dessine.webp",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La serrure à carte, le porte-bagage et le lit dressé avec les deux lampes situent le couchage à l’hôtel.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-chignon-lauryn",
+      "label": "Un chignon",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/chignon-lauryn.png",
+      "source_png": "exec-e24035f4-9bb4-4c62-a858-fdd5381d0837.png",
+      "source_sha256": "31bd52835d56bb40bdddea5a6a8a17e2c048cabc05a551e5dd08990d355dca36",
+      "sha256": "31bd52835d56bb40bdddea5a6a8a17e2c048cabc05a551e5dd08990d355dca36",
+      "bytes": 2218999,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les cheveux sont attachés en une seule boule à la nuque. Le cadrage et le pull reprennent le portrait de Lauryn.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-costume-ryan",
+      "label": "Un costume avec une cravate",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/costume-ryan.png",
+      "source_png": "exec-1c61b29f-b60d-4655-acac-6eb4f088df32.png",
+      "source_sha256": "c555678718e5624d220e3074a931f73e0006b32c9abe627788267ad8b28ec23a",
+      "sha256": "c555678718e5624d220e3074a931f73e0006b32c9abe627788267ad8b28ec23a",
+      "bytes": 1882289,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La veste et le pantalon sont assortis. La cravate bleue se détache sur la chemise.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-deux-tresses-lauryn",
+      "label": "Deux tresses",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/deux-tresses-lauryn.png",
+      "source_png": "exec-2d359514-c034-450e-8c65-ae4c184f8edb.png",
+      "source_sha256": "e6b4e4e7d08a4db09e17c9b197cb55185cf74cf1c51f74c7c689cf9601adab2c",
+      "sha256": "e6b4e4e7d08a4db09e17c9b197cb55185cf74cf1c51f74c7c689cf9601adab2c",
+      "bytes": 2180046,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les deux tresses se détachent de part et d’autre du cou. Le visage, le pull et la lumière sont cohérents avec les autres coiffures.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-ingenieur-numerique",
+      "label": "Un ingénieur du numérique",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/ingenieur-numerique.png",
+      "source_png": "exec-27f768eb-b910-4503-9a34-e2ed7cb45c98.png",
+      "source_sha256": "f952378ab6c735edfda51cbd3b62471d0ed8e4ded766a700e8bb36dc2e0ca35f",
+      "sha256": "f952378ab6c735edfda51cbd3b62471d0ed8e4ded766a700e8bb36dc2e0ca35f",
+      "bytes": 2465976,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/extension573-technicien-laboratoire.png",
+          "sha256": "aa18ba8aaa99c4a0fdfb35167aa69daa5d7b1bfb74fe354c6bb28cc8fc21307a"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/extension573-technicien-laboratoire.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/extension573-technicien-laboratoire.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le personnage travaille sur une carte reliée à son poste informatique. Les écrans montrent du code et un diagramme.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-livre-coloriage",
+      "label": "Un livre de coloriage de Carcassonne",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/livre-coloriage.png",
+      "source_png": "exec-e340f172-646b-4adc-9291-ed35d553e975.png",
+      "source_sha256": "595c563db87a34db5877853748e47354cb0e6d940a18cfc884fe451779456333",
+      "sha256": "595c563db87a34db5877853748e47354cb0e6d940a18cfc884fe451779456333",
+      "bytes": 1938180,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le livre est ouvert sur un dessin au trait où une partie est coloriée. Les crayons sont visibles sous les pages.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-professeur-biologie",
+      "label": "Un cours de biologie",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/professeur-biologie.png",
+      "source_png": "exec-bcfe4337-e083-484f-a45a-b4abb2256c36.png",
+      "source_sha256": "d722449cf8eed3640648da3dbe082082ee33c7fdfe4ba267bef0a7772a1446da",
+      "sha256": "d722449cf8eed3640648da3dbe082082ee33c7fdfe4ba267bef0a7772a1446da",
+      "bytes": 2576494,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/extension573-technicien-laboratoire.png",
+          "sha256": "aa18ba8aaa99c4a0fdfb35167aa69daa5d7b1bfb74fe354c6bb28cc8fc21307a"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/extension573-technicien-laboratoire.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/extension573-technicien-laboratoire.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le geste de l’enseignante vers la planche de botanique et les élèves assis distinguent le cours du travail en laboratoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-queue-cheval-lauryn",
+      "label": "Une queue de cheval",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/queue-cheval-lauryn.png",
+      "source_png": "exec-9d6eedb7-1279-41ec-8ec3-67229a4cbcc5.png",
+      "source_sha256": "16088b07d0f5e8dec63bd4b4a7791efc13f69b0c487ab3f4137eeb27a7d79c2e",
+      "sha256": "16088b07d0f5e8dec63bd4b4a7791efc13f69b0c487ab3f4137eeb27a7d79c2e",
+      "bytes": 2314660,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les cheveux sont rassemblés en une seule queue de cheval nettement visible de profil.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-roulotte-nuit",
+      "label": "Un lit dans une roulotte",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/roulotte-nuit.png",
+      "source_png": "exec-b138df93-46d0-45f3-9512-09c4588019a6.png",
+      "source_sha256": "6ef1054551ebf422dd6098066f667bac916f9f371189b014910a657433eda1e3",
+      "sha256": "6ef1054551ebf422dd6098066f667bac916f9f371189b014910a657433eda1e3",
+      "bytes": 3141060,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "d66f9483df202e64cf6ac7d5e6c79fc856e89828",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co306-tentes-camping-dessine.webp",
+          "sha256": "66da1e60226a761960a5ce589d33bdbfee038ad718e3d92c1323d06fe2c2eecc"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-lieux/roulotte-cheval.png",
+          "sha256": "4df9590b9f66cb7874b163ef60e31b03aa42ea5b7a6ff738df635425628497d3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-tentes-camping-dessine.webp",
+        "/lib/images/tcf/qcm-audit/edito-lieux/roulotte-cheval.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "d66f9483df202e64cf6ac7d5e6c79fc856e89828",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-tentes-camping-dessine.webp",
+          "/lib/images/tcf/qcm-audit/edito-lieux/roulotte-cheval.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La caisse en bois et les grandes roues reprennent la roulotte de la question sur le trajet. La porte ouverte laisse voir l’oreiller et la couverture.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-short-paillettes-ryan",
+      "label": "Un short à paillettes",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/short-paillettes-ryan.png",
+      "source_png": "exec-d61b7072-6644-410d-8272-9ebc3e4fe1ca.png",
+      "source_sha256": "cd77bc603275ac072bf2f39cb2920d0ac717abbc3ae282d100f11c62ab04a72e",
+      "sha256": "cd77bc603275ac072bf2f39cb2920d0ac717abbc3ae282d100f11c62ab04a72e",
+      "bytes": 1943012,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le vêtement s’arrête au-dessus des genoux. Les petits reflets métalliques se voient sur le tissu bleu.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-studio-balcon-ferme",
+      "label": "Un balcon fermé par des vitrages",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/studio-balcon-ferme.png",
+      "source_png": "exec-5e692922-a38f-47fb-a173-c3e2f4ddff6d.png",
+      "source_sha256": "731a4fee0f5abb436e7f6f93c09b0bc1720dbf7cfe833b5b42a29ef6595c0798",
+      "sha256": "731a4fee0f5abb436e7f6f93c09b0bc1720dbf7cfe833b5b42a29ef6595c0798",
+      "bytes": 2598400,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les vitrages ferment l’espace du balcon au-delà de la baie du salon. La chaise et le garde-corps indiquent sa fonction.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-studio-cheminee",
+      "label": "Une cheminée dans la pièce principale",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/studio-cheminee.png",
+      "source_png": "exec-743e6cbb-8874-496c-b300-24331eef3322.png",
+      "source_sha256": "67aa317a26a32afee048ec04e8038652ffac433fefd1e43a870c02b69a2441b1",
+      "sha256": "67aa317a26a32afee048ec04e8038652ffac433fefd1e43a870c02b69a2441b1",
+      "bytes": 2773446,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le foyer et le manteau de la cheminée occupent la même partie de la pièce que l’équipement demandé dans les autres choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-studio-cuisine",
+      "label": "Une cuisine équipée ouverte sur le salon",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/studio-cuisine.png",
+      "source_png": "exec-fd522a9d-5aea-4b2a-b8a6-57326aaeb21d.png",
+      "source_sha256": "e5d25abce5d89a90d5b8ab1a5e7c7c07128670651aa57b63c748943fe40b6630",
+      "sha256": "e5d25abce5d89a90d5b8ab1a5e7c7c07128670651aa57b63c748943fe40b6630",
+      "bytes": 2801984,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le four, les plaques, l’évier et le réfrigérateur sont visibles depuis le coin salon, dans la même pièce.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "id": "edito-metiers-veste-rouge-ryan",
+      "label": "Une veste rouge",
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/veste-rouge-ryan.png",
+      "source_png": "exec-600c0d8b-e877-43d9-9028-262a84faf59b.png",
+      "source_sha256": "e8c607391d553577c461e82d3940ce16342d767c9dbf77c8f7d47d518f7feb8e",
+      "sha256": "e8c607391d553577c461e82d3940ce16342d767c9dbf77c8f7d47d518f7feb8e",
+      "bytes": 2063557,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-logement-portraits-metiers-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La veste rouge décontractée et le jean se distinguent du costume et du short. La silhouette est cadrée de la tête aux pieds.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
     }
   ]
 }

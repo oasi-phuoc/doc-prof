@@ -1,0 +1,594 @@
+{
+  "date": "2026-12-04",
+  "scope": "Nouveaux formats Image pour la compréhension orale Édito CSC A1 et B1.",
+  "summary": {
+    "new_image_questions": 9,
+    "new_csc_questions": 1,
+    "new_b1_questions": 8,
+    "edito_image_questions_total": 109,
+    "generated_images": 22,
+    "generated_choices": 22,
+    "reused_choices": 5
+  },
+  "questions": [
+    {
+      "exercise": "tcf-edito-csc-079",
+      "question": "Pourquoi Doria déplace-t-elle les affaires ?",
+      "question_index": 1,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Il y a une fuite d’eau.",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/bureau-fuite.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Le bureau va fermer.",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/bureau-fermeture.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Une réunion commence.",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/bureau-reunion.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-010",
+      "question": "Quel événement va commencer dans la première annonce ?",
+      "question_index": 1,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un concert",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/qcm-lot20f-concert-classique.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Une séance de cinéma",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/salle-cinema.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Une conférence",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/qcm-hist2-085-conference-ecrivain-corrigee-1.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-014",
+      "question": "Où la famille dort-elle pendant ce voyage ?",
+      "question_index": 4,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Dans la roulotte",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/roulotte-nuit.png"
+        },
+        {
+          "choice": "b",
+          "answer": "À l’hôtel",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/chambre-hotel-nuit.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Sous une tente",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-tentes-camping-dessine.webp"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-017",
+      "question": "Sous quelle autre forme peut-on acheter ces illustrations ?",
+      "question_index": 6,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "En cartes postales",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/cartes-postales.png"
+        },
+        {
+          "choice": "b",
+          "answer": "En autocollants",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/autocollants-voyage.png"
+        },
+        {
+          "choice": "c",
+          "answer": "En livres de coloriage",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/livre-coloriage.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-024",
+      "question": "Qu’a placé Nina devant les fenêtres du bus ?",
+      "question_index": 3,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Des rideaux",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/bus-rideaux.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Des cadres photo",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/bus-cadres.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Des étagères",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/bus-etageres.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-030",
+      "question": "Quel équipement comprend la pièce principale ?",
+      "question_index": 3,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une cuisine équipée",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/studio-cuisine.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Une cheminée",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/studio-cheminee.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Un balcon fermé",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/studio-balcon-ferme.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-037",
+      "question": "Qu’a mis Ryan pour la photo ?",
+      "question_index": 6,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un costume-cravate",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/costume-ryan.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Une veste rouge",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/veste-rouge-ryan.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Un short à paillettes",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/short-paillettes-ryan.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-037",
+      "question": "Quelle coiffure Lauryn a-t-elle choisie ?",
+      "question_index": 7,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une queue de cheval",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/queue-cheval-lauryn.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Deux tresses",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/deux-tresses-lauryn.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Un chignon",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/chignon-lauryn.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-100",
+      "question": "Quel métier voulait-il exercer en choisissant l’informatique ?",
+      "question_index": 4,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Ingénieur du numérique",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/ingenieur-numerique.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Professeur de biologie",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-metiers/professeur-biologie.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Technicien de laboratoire",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/extension573-technicien-laboratoire.png"
+        }
+      ]
+    }
+  ],
+  "new_images": [
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/autocollants-voyage.png",
+      "sha256": "bbfab1d74e0b16e26a5b9612091247ff0ef6b1c14f1b5e0f206178b1b48af9e1",
+      "label": "Des autocollants de Carcassonne",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les formes détourées et la pointe partiellement décollée rendent la planche d’autocollants reconnaissable."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bureau-fermeture.png",
+      "sha256": "117bfe6a8a9013688bec0493e1e25e19b90fe602b123680f3c124751ad505f22",
+      "label": "Fermer le bureau en fin de journée",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "La porte du bureau est fermée, Doria manipule la serrure et une collègue repart avec son sac."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bureau-fuite.png",
+      "sha256": "087ea2bd94263020f668eec6aec572e08b406c77e593bbc70f3c106a5fa27e67",
+      "label": "Une fuite d’eau au bureau",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "La fuite du plafond est visible jusqu’au seau. Doria éloigne les livres du poste de travail à côté de l’ordinateur protégé."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bureau-reunion.png",
+      "sha256": "7add6828ad20c79cc87981544f8cfd5765c753c08e110ce0188779cc684d2b57",
+      "label": "Le début d’une réunion au bureau",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "Doria ouvre la réunion debout devant ses collègues qui lui font face autour de la table."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bus-cadres.png",
+      "sha256": "c844917699f418b1352fc2969f78870037adcc9f7b5ebe9e7dbad7767bf22c6e",
+      "label": "Des cadres photo devant la fenêtre du bus",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "Les trois cadres se détachent sur le vitrage derrière le canapé. Leur position est identique à celle demandée dans la question."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bus-etageres.png",
+      "sha256": "adcd557f44d14f480c3a9eeb1031232e274c95c51f6b1c16428a7e4847216002",
+      "label": "Des étagères devant la fenêtre du bus",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "Les deux étagères en bois traversent visiblement le vitrage. Le canapé et les coussins donnent les mêmes repères que dans les autres choix."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bus-rideaux.png",
+      "sha256": "b6ad607620362c04be2c29d530f4127a6b245be7288cadce4b5669cea1bebf13",
+      "label": "Des rideaux devant la fenêtre du bus",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "Deux pans de tissu orange encadrent le vitrage et couvrent ses extrémités."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/cartes-postales.png",
+      "sha256": "18f5a1f260a701eeaf54bae28dd3f3febb7ba9c507204b716871bd4be3f45943",
+      "label": "Des cartes postales de Carcassonne",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Le verso avec emplacement du timbre et lignes d’adresse permet d’identifier les cartes postales d’un coup d’œil."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/chambre-hotel-nuit.png",
+      "sha256": "470522b1922eaaae34010e9985d7ee7d0d3eedeb6dd7a96ef9173c689d93b576",
+      "label": "Une chambre d’hôtel",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co306-tentes-camping-dessine.webp",
+          "sha256": "66da1e60226a761960a5ce589d33bdbfee038ad718e3d92c1323d06fe2c2eecc"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        }
+      ],
+      "review_note": "La serrure à carte, le porte-bagage et le lit dressé avec les deux lampes situent le couchage à l’hôtel."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/chignon-lauryn.png",
+      "sha256": "31bd52835d56bb40bdddea5a6a8a17e2c048cabc05a551e5dd08990d355dca36",
+      "label": "Un chignon",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "review_note": "Les cheveux sont attachés en une seule boule à la nuque. Le cadrage et le pull reprennent le portrait de Lauryn."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/costume-ryan.png",
+      "sha256": "c555678718e5624d220e3074a931f73e0006b32c9abe627788267ad8b28ec23a",
+      "label": "Un costume avec une cravate",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "review_note": "La veste et le pantalon sont assortis. La cravate bleue se détache sur la chemise."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/deux-tresses-lauryn.png",
+      "sha256": "e6b4e4e7d08a4db09e17c9b197cb55185cf74cf1c51f74c7c689cf9601adab2c",
+      "label": "Deux tresses",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "review_note": "Les deux tresses se détachent de part et d’autre du cou. Le visage, le pull et la lumière sont cohérents avec les autres coiffures."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/ingenieur-numerique.png",
+      "sha256": "f952378ab6c735edfda51cbd3b62471d0ed8e4ded766a700e8bb36dc2e0ca35f",
+      "label": "Un ingénieur du numérique",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/extension573-technicien-laboratoire.png",
+          "sha256": "aa18ba8aaa99c4a0fdfb35167aa69daa5d7b1bfb74fe354c6bb28cc8fc21307a"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "Le personnage travaille sur une carte reliée à son poste informatique. Les écrans montrent du code et un diagramme."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/livre-coloriage.png",
+      "sha256": "595c563db87a34db5877853748e47354cb0e6d940a18cfc884fe451779456333",
+      "label": "Un livre de coloriage de Carcassonne",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Le livre est ouvert sur un dessin au trait où une partie est coloriée. Les crayons sont visibles sous les pages."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/professeur-biologie.png",
+      "sha256": "d722449cf8eed3640648da3dbe082082ee33c7fdfe4ba267bef0a7772a1446da",
+      "label": "Un cours de biologie",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/extension573-technicien-laboratoire.png",
+          "sha256": "aa18ba8aaa99c4a0fdfb35167aa69daa5d7b1bfb74fe354c6bb28cc8fc21307a"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "Le geste de l’enseignante vers la planche de botanique et les élèves assis distinguent le cours du travail en laboratoire."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/queue-cheval-lauryn.png",
+      "sha256": "16088b07d0f5e8dec63bd4b4a7791efc13f69b0c487ab3f4137eeb27a7d79c2e",
+      "label": "Une queue de cheval",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "review_note": "Les cheveux sont rassemblés en une seule queue de cheval nettement visible de profil."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/roulotte-nuit.png",
+      "sha256": "6ef1054551ebf422dd6098066f667bac916f9f371189b014910a657433eda1e3",
+      "label": "Un lit dans une roulotte",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co306-tentes-camping-dessine.webp",
+          "sha256": "66da1e60226a761960a5ce589d33bdbfee038ad718e3d92c1323d06fe2c2eecc"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-lieux/roulotte-cheval.png",
+          "sha256": "4df9590b9f66cb7874b163ef60e31b03aa42ea5b7a6ff738df635425628497d3"
+        }
+      ],
+      "review_note": "La caisse en bois et les grandes roues reprennent la roulotte de la question sur le trajet. La porte ouverte laisse voir l’oreiller et la couverture."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/short-paillettes-ryan.png",
+      "sha256": "cd77bc603275ac072bf2f39cb2920d0ac717abbc3ae282d100f11c62ab04a72e",
+      "label": "Un short à paillettes",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "review_note": "Le vêtement s’arrête au-dessus des genoux. Les petits reflets métalliques se voient sur le tissu bleu."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/studio-balcon-ferme.png",
+      "sha256": "731a4fee0f5abb436e7f6f93c09b0bc1720dbf7cfe833b5b42a29ef6595c0798",
+      "label": "Un balcon fermé par des vitrages",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "Les vitrages ferment l’espace du balcon au-delà de la baie du salon. La chaise et le garde-corps indiquent sa fonction."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/studio-cheminee.png",
+      "sha256": "67aa317a26a32afee048ec04e8038652ffac433fefd1e43a870c02b69a2441b1",
+      "label": "Une cheminée dans la pièce principale",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "Le foyer et le manteau de la cheminée occupent la même partie de la pièce que l’équipement demandé dans les autres choix."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/studio-cuisine.png",
+      "sha256": "e5d25abce5d89a90d5b8ab1a5e7c7c07128670651aa57b63c748943fe40b6630",
+      "label": "Une cuisine équipée ouverte sur le salon",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "Le four, les plaques, l’évier et le réfrigérateur sont visibles depuis le coin salon, dans la même pièce."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/veste-rouge-ryan.png",
+      "sha256": "e8c607391d553577c461e82d3940ce16342d767c9dbf77c8f7d47d518f7feb8e",
+      "label": "Une veste rouge",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "review_note": "La veste rouge décontractée et le jean se distinguent du costume et du short. La silhouette est cadrée de la tête aux pieds."
+    }
+  ]
+}

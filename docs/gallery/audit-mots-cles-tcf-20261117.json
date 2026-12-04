@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9808,
-    "visually_reviewed": 6264,
+    "total": 9830,
+    "visually_reviewed": 6286,
     "pending": 0,
     "not_started": 3544,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 179,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 5999,
+      "TCF": 6021,
       "Vocabulaire": 2226,
       "Vie scolaire": 108
     }
@@ -171786,6 +171786,449 @@
       ],
       "review_note": "Les trois passagers restent sur les sièges. La porte vitrée voisine de la cabine est fermée.",
       "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/autocollants-voyage.png",
+      "sha256": "bbfab1d74e0b16e26a5b9612091247ff0ef6b1c14f1b5e0f206178b1b48af9e1",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des autocollants de Carcassonne",
+      "previous_keywords": "autocollants Carcassonne forteresse planche adhésif",
+      "current_label": "Des autocollants de Carcassonne",
+      "current_keywords": "autocollants Carcassonne forteresse planche adhésif",
+      "visual_label": "Des autocollants de Carcassonne",
+      "visual_keywords": [
+        "autocollants",
+        "Carcassonne",
+        "forteresse",
+        "planche",
+        "adhésif"
+      ],
+      "review_note": "Les formes détourées et la pointe partiellement décollée rendent la planche d’autocollants reconnaissable.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bureau-fermeture.png",
+      "sha256": "117bfe6a8a9013688bec0493e1e25e19b90fe602b123680f3c124751ad505f22",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Fermer le bureau en fin de journée",
+      "previous_keywords": "bureau fermeture porte vitrée clés couloir",
+      "current_label": "Fermer le bureau en fin de journée",
+      "current_keywords": "bureau fermeture porte vitrée clés couloir",
+      "visual_label": "Fermer le bureau en fin de journée",
+      "visual_keywords": [
+        "bureau",
+        "fermeture",
+        "porte vitrée",
+        "clés",
+        "couloir"
+      ],
+      "review_note": "La porte du bureau est fermée, Doria manipule la serrure et une collègue repart avec son sac.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bureau-fuite.png",
+      "sha256": "087ea2bd94263020f668eec6aec572e08b406c77e593bbc70f3c106a5fa27e67",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une fuite d’eau au bureau",
+      "previous_keywords": "fuite d’eau plafond livres bureau seau ordinateur",
+      "current_label": "Une fuite d’eau au bureau",
+      "current_keywords": "fuite d’eau plafond livres bureau seau ordinateur",
+      "visual_label": "Une fuite d’eau au bureau",
+      "visual_keywords": [
+        "fuite d’eau",
+        "plafond",
+        "livres",
+        "bureau",
+        "seau",
+        "ordinateur"
+      ],
+      "review_note": "La fuite du plafond est visible jusqu’au seau. Doria éloigne les livres du poste de travail à côté de l’ordinateur protégé.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bureau-reunion.png",
+      "sha256": "7add6828ad20c79cc87981544f8cfd5765c753c08e110ce0188779cc684d2b57",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Le début d’une réunion au bureau",
+      "previous_keywords": "réunion bureau table collègues écran",
+      "current_label": "Le début d’une réunion au bureau",
+      "current_keywords": "réunion bureau table collègues écran",
+      "visual_label": "Le début d’une réunion au bureau",
+      "visual_keywords": [
+        "réunion",
+        "bureau",
+        "table",
+        "collègues",
+        "écran"
+      ],
+      "review_note": "Doria ouvre la réunion debout devant ses collègues qui lui font face autour de la table.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bus-cadres.png",
+      "sha256": "c844917699f418b1352fc2969f78870037adcc9f7b5ebe9e7dbad7767bf22c6e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des cadres photo devant la fenêtre du bus",
+      "previous_keywords": "cadres photo portraits fenêtre bus aménagé canapé",
+      "current_label": "Des cadres photo devant la fenêtre du bus",
+      "current_keywords": "cadres photo portraits fenêtre bus aménagé canapé",
+      "visual_label": "Des cadres photo devant la fenêtre du bus",
+      "visual_keywords": [
+        "cadres photo",
+        "portraits",
+        "fenêtre",
+        "bus aménagé",
+        "canapé"
+      ],
+      "review_note": "Les trois cadres se détachent sur le vitrage derrière le canapé. Leur position est identique à celle demandée dans la question.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bus-etageres.png",
+      "sha256": "adcd557f44d14f480c3a9eeb1031232e274c95c51f6b1c16428a7e4847216002",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des étagères devant la fenêtre du bus",
+      "previous_keywords": "étagères fenêtre bus aménagé canapé plantes",
+      "current_label": "Des étagères devant la fenêtre du bus",
+      "current_keywords": "étagères fenêtre bus aménagé canapé plantes",
+      "visual_label": "Des étagères devant la fenêtre du bus",
+      "visual_keywords": [
+        "étagères",
+        "fenêtre",
+        "bus aménagé",
+        "canapé",
+        "plantes"
+      ],
+      "review_note": "Les deux étagères en bois traversent visiblement le vitrage. Le canapé et les coussins donnent les mêmes repères que dans les autres choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/bus-rideaux.png",
+      "sha256": "b6ad607620362c04be2c29d530f4127a6b245be7288cadce4b5669cea1bebf13",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des rideaux devant la fenêtre du bus",
+      "previous_keywords": "rideaux fenêtre bus aménagé canapé salon",
+      "current_label": "Des rideaux devant la fenêtre du bus",
+      "current_keywords": "rideaux fenêtre bus aménagé canapé salon",
+      "visual_label": "Des rideaux devant la fenêtre du bus",
+      "visual_keywords": [
+        "rideaux",
+        "fenêtre",
+        "bus aménagé",
+        "canapé",
+        "salon"
+      ],
+      "review_note": "Deux pans de tissu orange encadrent le vitrage et couvrent ses extrémités.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/cartes-postales.png",
+      "sha256": "18f5a1f260a701eeaf54bae28dd3f3febb7ba9c507204b716871bd4be3f45943",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des cartes postales de Carcassonne",
+      "previous_keywords": "cartes postales Carcassonne forteresse verso timbre",
+      "current_label": "Des cartes postales de Carcassonne",
+      "current_keywords": "cartes postales Carcassonne forteresse verso timbre",
+      "visual_label": "Des cartes postales de Carcassonne",
+      "visual_keywords": [
+        "cartes postales",
+        "Carcassonne",
+        "forteresse",
+        "verso",
+        "timbre"
+      ],
+      "review_note": "Le verso avec emplacement du timbre et lignes d’adresse permet d’identifier les cartes postales d’un coup d’œil.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/chambre-hotel-nuit.png",
+      "sha256": "470522b1922eaaae34010e9985d7ee7d0d3eedeb6dd7a96ef9173c689d93b576",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une chambre d’hôtel",
+      "previous_keywords": "hôtel chambre lit bagage serrure électronique",
+      "current_label": "Une chambre d’hôtel",
+      "current_keywords": "hôtel chambre lit bagage serrure électronique",
+      "visual_label": "Une chambre d’hôtel",
+      "visual_keywords": [
+        "hôtel",
+        "chambre",
+        "lit",
+        "bagage",
+        "serrure électronique"
+      ],
+      "review_note": "La serrure à carte, le porte-bagage et le lit dressé avec les deux lampes situent le couchage à l’hôtel.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/chignon-lauryn.png",
+      "sha256": "31bd52835d56bb40bdddea5a6a8a17e2c048cabc05a551e5dd08990d355dca36",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un chignon",
+      "previous_keywords": "coiffure chignon boucles portrait",
+      "current_label": "Un chignon",
+      "current_keywords": "coiffure chignon boucles portrait",
+      "visual_label": "Un chignon",
+      "visual_keywords": [
+        "coiffure",
+        "chignon",
+        "boucles",
+        "portrait"
+      ],
+      "review_note": "Les cheveux sont attachés en une seule boule à la nuque. Le cadrage et le pull reprennent le portrait de Lauryn.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/costume-ryan.png",
+      "sha256": "c555678718e5624d220e3074a931f73e0006b32c9abe627788267ad8b28ec23a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un costume avec une cravate",
+      "previous_keywords": "costume cravate chemise veste portrait photo de classe",
+      "current_label": "Un costume avec une cravate",
+      "current_keywords": "costume cravate chemise veste portrait photo de classe",
+      "visual_label": "Un costume avec une cravate",
+      "visual_keywords": [
+        "costume",
+        "cravate",
+        "chemise",
+        "veste",
+        "portrait",
+        "photo de classe"
+      ],
+      "review_note": "La veste et le pantalon sont assortis. La cravate bleue se détache sur la chemise.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/deux-tresses-lauryn.png",
+      "sha256": "e6b4e4e7d08a4db09e17c9b197cb55185cf74cf1c51f74c7c689cf9601adab2c",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux tresses",
+      "previous_keywords": "coiffure deux tresses élastiques portrait",
+      "current_label": "Deux tresses",
+      "current_keywords": "coiffure deux tresses élastiques portrait",
+      "visual_label": "Deux tresses",
+      "visual_keywords": [
+        "coiffure",
+        "deux tresses",
+        "élastiques",
+        "portrait"
+      ],
+      "review_note": "Les deux tresses se détachent de part et d’autre du cou. Le visage, le pull et la lumière sont cohérents avec les autres coiffures.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/ingenieur-numerique.png",
+      "sha256": "f952378ab6c735edfda51cbd3b62471d0ed8e4ded766a700e8bb36dc2e0ca35f",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un ingénieur du numérique",
+      "previous_keywords": "ingénieur numérique circuit électronique ordinateur écrans",
+      "current_label": "Un ingénieur du numérique",
+      "current_keywords": "ingénieur numérique circuit électronique ordinateur écrans",
+      "visual_label": "Un ingénieur du numérique",
+      "visual_keywords": [
+        "ingénieur",
+        "numérique",
+        "circuit électronique",
+        "ordinateur",
+        "écrans"
+      ],
+      "review_note": "Le personnage travaille sur une carte reliée à son poste informatique. Les écrans montrent du code et un diagramme.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/livre-coloriage.png",
+      "sha256": "595c563db87a34db5877853748e47354cb0e6d940a18cfc884fe451779456333",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un livre de coloriage de Carcassonne",
+      "previous_keywords": "coloriage livre ouvert crayons de couleur Carcassonne forteresse",
+      "current_label": "Un livre de coloriage de Carcassonne",
+      "current_keywords": "coloriage livre ouvert crayons de couleur Carcassonne forteresse",
+      "visual_label": "Un livre de coloriage de Carcassonne",
+      "visual_keywords": [
+        "coloriage",
+        "livre ouvert",
+        "crayons de couleur",
+        "Carcassonne",
+        "forteresse"
+      ],
+      "review_note": "Le livre est ouvert sur un dessin au trait où une partie est coloriée. Les crayons sont visibles sous les pages.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/professeur-biologie.png",
+      "sha256": "d722449cf8eed3640648da3dbe082082ee33c7fdfe4ba267bef0a7772a1446da",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un cours de biologie",
+      "previous_keywords": "professeur biologie cours plante tableau élèves",
+      "current_label": "Un cours de biologie",
+      "current_keywords": "professeur biologie cours plante tableau élèves",
+      "visual_label": "Un cours de biologie",
+      "visual_keywords": [
+        "professeur",
+        "biologie",
+        "cours",
+        "plante",
+        "tableau",
+        "élèves"
+      ],
+      "review_note": "Le geste de l’enseignante vers la planche de botanique et les élèves assis distinguent le cours du travail en laboratoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/queue-cheval-lauryn.png",
+      "sha256": "16088b07d0f5e8dec63bd4b4a7791efc13f69b0c487ab3f4137eeb27a7d79c2e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une queue de cheval",
+      "previous_keywords": "coiffure queue de cheval boucles élastique portrait",
+      "current_label": "Une queue de cheval",
+      "current_keywords": "coiffure queue de cheval boucles élastique portrait",
+      "visual_label": "Une queue de cheval",
+      "visual_keywords": [
+        "coiffure",
+        "queue de cheval",
+        "boucles",
+        "élastique",
+        "portrait"
+      ],
+      "review_note": "Les cheveux sont rassemblés en une seule queue de cheval nettement visible de profil.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/roulotte-nuit.png",
+      "sha256": "6ef1054551ebf422dd6098066f667bac916f9f371189b014910a657433eda1e3",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un lit dans une roulotte",
+      "previous_keywords": "roulotte lit bois roues porte ouverte camping",
+      "current_label": "Un lit dans une roulotte",
+      "current_keywords": "roulotte lit bois roues porte ouverte camping",
+      "visual_label": "Un lit dans une roulotte",
+      "visual_keywords": [
+        "roulotte",
+        "lit",
+        "bois",
+        "roues",
+        "porte ouverte",
+        "camping"
+      ],
+      "review_note": "La caisse en bois et les grandes roues reprennent la roulotte de la question sur le trajet. La porte ouverte laisse voir l’oreiller et la couverture.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/short-paillettes-ryan.png",
+      "sha256": "cd77bc603275ac072bf2f39cb2920d0ac717abbc3ae282d100f11c62ab04a72e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un short à paillettes",
+      "previous_keywords": "short paillettes tenue portrait photo de classe",
+      "current_label": "Un short à paillettes",
+      "current_keywords": "short paillettes tenue portrait photo de classe",
+      "visual_label": "Un short à paillettes",
+      "visual_keywords": [
+        "short",
+        "paillettes",
+        "tenue",
+        "portrait",
+        "photo de classe"
+      ],
+      "review_note": "Le vêtement s’arrête au-dessus des genoux. Les petits reflets métalliques se voient sur le tissu bleu.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/studio-balcon-ferme.png",
+      "sha256": "731a4fee0f5abb436e7f6f93c09b0bc1720dbf7cfe833b5b42a29ef6595c0798",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un balcon fermé par des vitrages",
+      "previous_keywords": "balcon fermé vitrages studio garde-corps chaise",
+      "current_label": "Un balcon fermé par des vitrages",
+      "current_keywords": "balcon fermé vitrages studio garde-corps chaise",
+      "visual_label": "Un balcon fermé par des vitrages",
+      "visual_keywords": [
+        "balcon fermé",
+        "vitrages",
+        "studio",
+        "garde-corps",
+        "chaise"
+      ],
+      "review_note": "Les vitrages ferment l’espace du balcon au-delà de la baie du salon. La chaise et le garde-corps indiquent sa fonction.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/studio-cheminee.png",
+      "sha256": "67aa317a26a32afee048ec04e8038652ffac433fefd1e43a870c02b69a2441b1",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une cheminée dans la pièce principale",
+      "previous_keywords": "cheminée foyer salon studio feu",
+      "current_label": "Une cheminée dans la pièce principale",
+      "current_keywords": "cheminée foyer salon studio feu",
+      "visual_label": "Une cheminée dans la pièce principale",
+      "visual_keywords": [
+        "cheminée",
+        "foyer",
+        "salon",
+        "studio",
+        "feu"
+      ],
+      "review_note": "Le foyer et le manteau de la cheminée occupent la même partie de la pièce que l’équipement demandé dans les autres choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/studio-cuisine.png",
+      "sha256": "e5d25abce5d89a90d5b8ab1a5e7c7c07128670651aa57b63c748943fe40b6630",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une cuisine équipée ouverte sur le salon",
+      "previous_keywords": "cuisine équipée studio four évier réfrigérateur salon",
+      "current_label": "Une cuisine équipée ouverte sur le salon",
+      "current_keywords": "cuisine équipée studio four évier réfrigérateur salon",
+      "visual_label": "Une cuisine équipée ouverte sur le salon",
+      "visual_keywords": [
+        "cuisine équipée",
+        "studio",
+        "four",
+        "évier",
+        "réfrigérateur",
+        "salon"
+      ],
+      "review_note": "Le four, les plaques, l’évier et le réfrigérateur sont visibles depuis le coin salon, dans la même pièce.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-metiers/veste-rouge-ryan.png",
+      "sha256": "e8c607391d553577c461e82d3940ce16342d767c9dbf77c8f7d47d518f7feb8e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une veste rouge",
+      "previous_keywords": "veste rouge tenue jean portrait photo de classe",
+      "current_label": "Une veste rouge",
+      "current_keywords": "veste rouge tenue jean portrait photo de classe",
+      "visual_label": "Une veste rouge",
+      "visual_keywords": [
+        "veste rouge",
+        "tenue",
+        "jean",
+        "portrait",
+        "photo de classe"
+      ],
+      "review_note": "La veste rouge décontractée et le jean se distinguent du costume et du short. La silhouette est cadrée de la tête aux pieds.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
     }
   ]
 }

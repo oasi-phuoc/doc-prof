@@ -23847,6 +23847,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un concert"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/qcm-lot20f-concert-classique.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/salle-cinema.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-085-conference-ecrivain-corrigee-1.png"
+              }
+            ]
           }
         },
         "audio": 1
@@ -24673,6 +24691,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Dans la roulotte"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/roulotte-nuit.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/chambre-hotel-nuit.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co306-tentes-camping-dessine.webp"
+              }
+            ]
           }
         }
       },
@@ -25026,6 +25062,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "En cartes postales"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/cartes-postales.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/autocollants-voyage.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/livre-coloriage.png"
+              }
+            ]
           }
         }
       },
@@ -25480,6 +25534,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Des rideaux"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/bus-rideaux.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/bus-cadres.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/bus-etageres.png"
+              }
+            ]
           }
         }
       },
@@ -26006,6 +26078,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Une cuisine équipée"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/studio-cuisine.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/studio-cheminee.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/studio-balcon-ferme.png"
+              }
+            ]
           }
         }
       },
@@ -27249,6 +27339,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un costume-cravate"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/costume-ryan.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/veste-rouge-ryan.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/short-paillettes-ryan.png"
+              }
+            ]
           }
         }
       },
@@ -27276,6 +27384,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Une queue de cheval"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/queue-cheval-lauryn.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/deux-tresses-lauryn.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/chignon-lauryn.png"
+              }
+            ]
           }
         }
       },
@@ -32275,6 +32401,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Ingénieur du numérique"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/ingenieur-numerique.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-metiers/professeur-biologie.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/extension573-technicien-laboratoire.png"
+              }
+            ]
           }
         }
       },
