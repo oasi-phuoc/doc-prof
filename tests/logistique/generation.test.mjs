@@ -354,6 +354,20 @@ test('les résumés 201 à 205 reprennent les 112 paragraphes sur la relation cl
   assert.match(text('205'), /Product, Price, Place et Promotion[\s\S]*AIDA[\s\S]*taux de clics[\s\S]*taux de conversion/)
 })
 
+test('les résumés 206 à 209 couvrent 123 paragraphes de la communication au service après-vente', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-service-client-v127', 'logistique-resumes-service-client-v128',
+    { 206: 43, 207: 13, 208: 43, 209: 24 }, '../../docs/logistique/preparation/registre-resumes-206-209-v128.tsv')
+  const summary = (code) => reviewed.find(({ module }) => code === module).summaryBlocks
+  const text = (code) => summary(code).map(({ text }) => text).join('\n')
+  assert.match(text('206'), /émetteur[\s\S]*récepteur[\s\S]*feedback[\s\S]*écoute active[\s\S]*QQOQCP/)
+  assert.deepEqual(summary('206').find((block) => block.headers?.[0] === 'Niveau').rows.map(([level]) => level),
+    ['{g}Contenu factuel{/g}', '{g}Révélation de soi{/g}', '{g}Relation{/g}', '{g}Appel{/g}'])
+  assert.match(text('207'), /pyramide de Maslow[\s\S]*réalisation de soi[\s\S]*grille de scoring[\s\S]*pondération/)
+  assert.match(text('208'), /cross-selling[\s\S]*art\. 184, al\. 1, CO[\s\S]*conditions générales de vente \(CGV\)[\s\S]*art\. 8 LCD/)
+  assert.match(text('209'), /art\. 197 CO[\s\S]*deux ans[\s\S]*dès la livraison \(art\. 210 CO\)[\s\S]*dès la découverte[\s\S]*art\. 201 CO/)
+  assert.match(text('209'), /geste commercial[\s\S]*un an pour un bien d’occasion[\s\S]*usage personnel ou familial[\s\S]*garantie commerciale/)
+})
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
