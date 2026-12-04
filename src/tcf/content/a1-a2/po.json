@@ -1785,7 +1785,7 @@
         "Qu’est-ce qu’on voit sur l’écran de l’ordinateur ?",
         "Pourquoi le jeune homme a-t-il l’air embêté ?"
       ],
-      "description_modele": "Je vois une salle de cours avec une étagère, des classeurs, un globe et une plante. Un jeune homme en sweat gris est assis à une table. Il se gratte la tête et il ouvre la main : il a l’air perdu. Sur l’écran de l’ordinateur portable, on voit un cadenas rouge et un mot de passe caché. Une femme est assise en face de lui et elle montre l’écran avec un stylo. Peut-être que c’est son enseignante et qu’elle va l’aider.",
+      "description_modele": "Je vois une salle de cours avec une étagère, des classeurs, un globe et une plante. Un jeune homme en sweat gris est assis à une table. Il se gratte la tête et pose l’autre main sur la table. Il a l’air perdu. Sur l’écran de l’ordinateur portable, on voit un cadenas rouge et un mot de passe caché. Une femme est assise en face de lui et elle montre l’écran avec un stylo. Peut-être que c’est son enseignante et qu’elle va l’aider.",
       "je_suis": "l’enseignante",
       "vous_etes": "un apprenant ou une apprenante",
       "lieu": "dans une salle de l’école",
@@ -5298,7 +5298,7 @@
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?"
       ],
-      "description_modele": "La scène se passe dans une papeterie. Sur les étagères, il y a des cahiers, des trousses et des stylos de toutes les couleurs. Une vendeuse avec des lunettes montre trois trousses : une rouge, une bleue et une noire. Un homme tient des cahiers sous le bras. Il montre la trousse bleue avec le doigt. Peut-être qu’il achète des fournitures pour la rentrée de son enfant.",
+      "description_modele": "La scène se passe dans une papeterie. Sur les étagères, il y a des cahiers, des trousses et des stylos de toutes les couleurs. Une vendeuse avec des lunettes tient deux trousses, une rouge et une noire. Un homme tient des cahiers sous le bras. Il montre du doigt la trousse bleue posée sur le comptoir. Peut-être qu’il achète des fournitures pour la rentrée de son enfant.",
       "je_suis": "la vendeuse",
       "vous_etes": "un client ou une cliente",
       "lieu": "dans une papeterie",

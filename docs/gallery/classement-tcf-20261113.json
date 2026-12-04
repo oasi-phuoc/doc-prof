@@ -17582,15 +17582,15 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-delf21-ouvrir-fenetre.png",
-      "label": "Une conductrice ouvre la vitre de sa voiture rouge",
+      "label": "Une main actionne la vitre d’une voiture rouge",
       "types": [
         "Scène"
       ],
       "themes": [
         "Style TCF validé"
       ],
-      "sha256": "00213cd8b3434fb596d780b57b5d2c88b2642679831a78600fd4ec57ed5070a3",
-      "review_note": "Même voiture rouge et conductrice ; vitre latérale abaissée et traits bleus de circulation d’air, voiture arrêtée."
+      "sha256": "22416800d15479dc8028b3327eb2270dc9df7d817be8b6a3cd676c30cbc06833",
+      "review_note": "Depuis l’habitacle, on voit le doigt appuyer sur la commande de la portière. Le bord du verre reste visible à mi-hauteur."
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-delf21-freinage-zero.png",

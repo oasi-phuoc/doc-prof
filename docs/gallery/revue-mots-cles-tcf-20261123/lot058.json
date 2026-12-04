@@ -39,7 +39,7 @@
     {
       "index": 3,
       "path": "/lib/images/tcf/po/a1/pause-cafe-travail-3.webp",
-      "sha256": "0b17fb61af7013663fb804e464205fca1469f2e98206b9798dd04ad7a05a4731",
+      "sha256": "e0bfa2af0d132c9836ec61e89513b979efe52f9ba451eb3efbc6a8b356e2debe",
       "previous_audit_sha256": "0b17fb61af7013663fb804e464205fca1469f2e98206b9798dd04ad7a05a4731",
       "visual_label": "Une femme regarde sa montre pendant une pause café",
       "visual_keywords": [
@@ -49,7 +49,7 @@
         "pause",
         "café"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté."
+      "review_note": "La tasse de la femme qui regarde sa montre est posée sur le comptoir. Sa collègue garde sa propre tasse en main."
     },
     {
       "index": 4,
@@ -950,7 +950,7 @@
     {
       "index": 62,
       "path": "/lib/images/tcf/po/a2/mot-de-passe.webp",
-      "sha256": "6d66451e8aed73c8fbc96f386abf86d78713605b311d70fffd01e6be04c63f15",
+      "sha256": "7aa745bbb0730f0633863560ca6a56f2e49254b1d0fa05f441ad4c70a431076b",
       "previous_audit_sha256": "6d66451e8aed73c8fbc96f386abf86d78713605b311d70fffd01e6be04c63f15",
       "visual_label": "Une femme montre un écran de connexion à un jeune homme",
       "visual_keywords": [
@@ -961,7 +961,7 @@
         "jeune",
         "homme"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté."
+      "review_note": "L’élève a une main près de la tête et l’autre sur la table, avec deux manches reliées aux épaules. L’enseignante montre l’écran."
     },
     {
       "index": 63,

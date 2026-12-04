@@ -278,9 +278,9 @@
       "id": "885edeb02c7b",
       "label": null,
       "path": "/lib/images/tcf/qcm-audit/885edeb02c7b.webp",
-      "sha256": "50a8e02111348e95c66bf05909277bf928b5e400a44d1616ad89389379d019b6",
+      "sha256": "2f3f085e8b9fcd0319b0b8c2f0f1383b9abe5f0bdbafcf42294e24796ff6d0e4",
       "status": "aligned",
-      "review_note": "Comparaison visuelle avec les objets et scènes du commit 48a753d8 : modelé peint semi-réaliste et trait fin compatibles. La validation du format reste distincte.",
+      "review_note": "Une mèche passe entre les lames des ciseaux. Le peigne est tenu plus haut, à distance des lames.",
       "group": "other_ce_grammar_or_reuse",
       "user_approved_reference": false
     },

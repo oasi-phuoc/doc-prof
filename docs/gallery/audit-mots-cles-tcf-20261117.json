@@ -5,9 +5,9 @@
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
     "total": 9808,
-    "visually_reviewed": 6260,
+    "visually_reviewed": 6264,
     "pending": 0,
-    "not_started": 3548,
+    "not_started": 3544,
     "by_collection": {
       "Identité visuelle": 13,
       "Gattegno": 225,
@@ -1647,16 +1647,24 @@
     },
     {
       "path": "/lib/images/gattegno/verbe-partir.webp",
-      "sha256": "effea4fec2f9447070eccec761b0381c9f8e11c46fa29bfe84456f023dedc322",
+      "sha256": "b18a6a576b563a74ef2008d557dcf4f03ee1f00fde4054c0efee558af391dda2",
       "collection": "Gattegno",
-      "status": "not_started",
+      "status": "visually_reviewed",
       "previous_label": "partir",
       "previous_keywords": "partir",
-      "current_label": "partir",
-      "current_keywords": "partir Verbe partir",
-      "visual_label": null,
-      "visual_keywords": [],
-      "review_note": ""
+      "current_label": "Une femme salue en partant",
+      "current_keywords": "partir saluer porte sac amis groupe",
+      "visual_label": "Une femme salue en partant",
+      "visual_keywords": [
+        "partir",
+        "saluer",
+        "porte",
+        "sac",
+        "amis",
+        "groupe"
+      ],
+      "review_note": "La bandoulière repose sur l’épaule. La femme salue de la main droite et laisse le bras gauche détendu le long du corps.",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/gattegno/verbe-passer.webp",
@@ -2141,16 +2149,24 @@
     },
     {
       "path": "/lib/images/gattegno/verbe-s-offrir.webp",
-      "sha256": "49f3e2f9c3f4843293d9c7ef0d92f28b29089e96506a14049a24fbd2ecc37614",
+      "sha256": "81610ff8d4db0825662df3b569f6000b4df4384397b0820b51779df914026dc8",
       "collection": "Gattegno",
-      "status": "not_started",
+      "status": "visually_reviewed",
       "previous_label": "s’offrir",
       "previous_keywords": "s’offrir",
-      "current_label": "s’offrir",
-      "current_keywords": "s’offrir Verbe s offrir",
-      "visual_label": null,
-      "visual_keywords": [],
-      "review_note": ""
+      "current_label": "Un client paie une guitare avec sa carte",
+      "current_keywords": "guitare magasin de musique carte bancaire terminal acheter s’offrir",
+      "visual_label": "Un client paie une guitare avec sa carte",
+      "visual_keywords": [
+        "guitare",
+        "magasin de musique",
+        "carte bancaire",
+        "terminal",
+        "acheter",
+        "s’offrir"
+      ],
+      "review_note": "La guitare repose sur un support. Le client tend sa carte au terminal avec un bras relié à son épaule.",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/gattegno/verbe-s-organiser.webp",
@@ -2687,16 +2703,24 @@
     },
     {
       "path": "/lib/images/gattegno/verbe-se-reserver.webp",
-      "sha256": "783c4f2bd0fed42fd78e557030bb27931fe50dab83efb6dd81b281e7fb639a10",
+      "sha256": "4b9dc8885db41df3ef8d8cb6ad70fee7f27cb3eb32ad6eea28d03c31f6c462ca",
       "collection": "Gattegno",
-      "status": "not_started",
+      "status": "visually_reviewed",
       "previous_label": "se réserver",
       "previous_keywords": "se réserver",
-      "current_label": "se réserver",
-      "current_keywords": "se réserver Verbe se reserver",
-      "visual_label": null,
-      "visual_keywords": [],
-      "review_note": ""
+      "current_label": "Un homme lit à côté d’un calendrier où il a réservé du temps",
+      "current_keywords": "lire livre calendrier fauteuil bibliothèque se réserver",
+      "visual_label": "Un homme lit à côté d’un calendrier où il a réservé du temps",
+      "visual_keywords": [
+        "lire",
+        "livre",
+        "calendrier",
+        "fauteuil",
+        "bibliothèque",
+        "se réserver"
+      ],
+      "review_note": "Le lecteur tient son livre à deux mains. Sur la table, un calendrier déjà marqué rappelle le temps réservé à la lecture.",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/gattegno/verbe-se-reveiller.webp",
@@ -41387,7 +41411,7 @@
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-042.webp",
-      "sha256": "fd739c2c9fb3e65c1ffcc19322539f92ab59c31b56ba92326c20da2e04c317ca",
+      "sha256": "311404d8e0d0afe5e035d04448b653e2bf198fa4a56d662f78181cfb1c0b015a",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
@@ -41403,8 +41427,9 @@
         "ouverture",
         "boucherie"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Les danseuses sont espacées et leurs bras se distinguent. Les deux annonces gardent les horaires, la date et l’adresse e-mail de la banque.",
+      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-043.webp",
@@ -56004,7 +56029,7 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/arret-de-bus-4.webp",
-      "sha256": "c5abbac85b290f0da0c6006f0bd73c02bdc61f1c6ac245354bdbfd09c4ae36d8",
+      "sha256": "992eea100cdf3909436c985c182771646f418881731be643b65cf0e792bd69cf",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "À l’arrêt de bus — scène 4",
@@ -56022,8 +56047,9 @@
         "arrêt",
         "bus"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot053.json"
+      "review_note": "Le jeune salue de la main droite. Sa montre reste au poignet gauche, comme dans la scène précédente. La main baissée est détendue.",
+      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot053.json",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/po/a1/au-cafe-1.webp",
@@ -57711,7 +57737,7 @@
     },
     {
       "path": "/lib/images/tcf/po/a1/pause-cafe-travail-3.webp",
-      "sha256": "0b17fb61af7013663fb804e464205fca1469f2e98206b9798dd04ad7a05a4731",
+      "sha256": "e0bfa2af0d132c9836ec61e89513b979efe52f9ba451eb3efbc6a8b356e2debe",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "La pause café au travail — scène 3",
@@ -57726,8 +57752,9 @@
         "pause",
         "café"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot058.json"
+      "review_note": "La tasse de la femme qui regarde sa montre est posée sur le comptoir. Sa collègue garde sa propre tasse en main.",
+      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot058.json",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/po/a1/pause-cafe-travail-4.webp",
@@ -58943,25 +58970,28 @@
     },
     {
       "path": "/lib/images/tcf/po/a2/a2r-013.webp",
-      "sha256": "50cbf92e9de327dcadb9b238ab55ae1897c8b65f5f90134895e8fce2b97c3943",
+      "sha256": "cf0f0240bbb1fd61c85feb26096f2f1a941f1e9d3cb66d81474b34ef886052a6",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "À la papeterie — scène 1",
       "previous_keywords": "À la papeterie — scène 1",
-      "current_label": "Une vendeuse présente trois trousses à un client",
-      "current_keywords": "papeterie fournitures scolaires trousses cahiers stylos vendeuse client",
-      "visual_label": "Une vendeuse présente trois trousses à un client",
+      "current_label": "Un client désigne une trousse bleue dans une papeterie",
+      "current_keywords": "papeterie fournitures scolaires trousses trousse bleue comptoir cahiers stylos vendeuse client",
+      "visual_label": "Un client désigne une trousse bleue dans une papeterie",
       "visual_keywords": [
         "papeterie",
         "fournitures scolaires",
         "trousses",
+        "trousse bleue",
+        "comptoir",
         "cahiers",
         "stylos",
         "vendeuse",
         "client"
       ],
-      "review_note": "Image individuelle semi-réaliste contrôlée visuellement d’après l’ordonnance validée. Paysage 4:3 natif, WebP sans perte. Les mots-clés décrivent cette version.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot053.json"
+      "review_note": "La trousse bleue est posée sur le comptoir et le client la désigne. La vendeuse tient une trousse rouge et une trousse noire.",
+      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot053.json",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/po/a2/a2r-014.webp",
@@ -59947,7 +59977,7 @@
     },
     {
       "path": "/lib/images/tcf/po/a2/mot-de-passe.webp",
-      "sha256": "49c07a0140bc7a3be46b5cc90f6780ec5a07e3c18ee1e8e09f554c95082b101c",
+      "sha256": "7aa745bbb0730f0633863560ca6a56f2e49254b1d0fa05f441ad4c70a431076b",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Le mot de passe oublié — scène 1",
@@ -59964,8 +59994,9 @@
         "élève",
         "femme"
       ],
-      "review_note": "Image individuelle semi-réaliste contrôlée visuellement d’après l’ordonnance validée. Paysage 4:3 natif, WebP sans perte. Les mots-clés décrivent cette version.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot058.json"
+      "review_note": "L’élève a une main près de la tête et l’autre sur la table, avec deux manches reliées aux épaules. L’enseignante montre l’écran.",
+      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot058.json",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/po/a2/opticien.webp",
@@ -61788,7 +61819,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/885edeb02c7b.webp",
-      "sha256": "50a8e02111348e95c66bf05909277bf928b5e400a44d1616ad89389379d019b6",
+      "sha256": "2f3f085e8b9fcd0319b0b8c2f0f1383b9abe5f0bdbafcf42294e24796ff6d0e4",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "885edeb02c7b",
@@ -61803,8 +61834,9 @@
         "femme",
         "salon"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot052.json"
+      "review_note": "Une mèche passe entre les lames des ciseaux. Le peigne est tenu plus haut, à distance des lames.",
+      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot052.json",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/88a6b997029d.webp",
@@ -101427,24 +101459,26 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-delf21-ouvrir-fenetre.png",
-      "sha256": "00213cd8b3434fb596d780b57b5d2c88b2642679831a78600fd4ec57ed5070a3",
+      "sha256": "22416800d15479dc8028b3327eb2270dc9df7d817be8b6a3cd676c30cbc06833",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Une conductrice ouvre la vitre de sa voiture rouge",
       "previous_keywords": "voiture rouge, femme, vitre ouverte, portière, air, route",
-      "current_label": "Une conductrice ouvre la vitre de sa voiture rouge",
-      "current_keywords": "voiture rouge femme vitre ouverte portière air route",
-      "visual_label": "Une conductrice ouvre la vitre de sa voiture rouge",
+      "current_label": "Une main actionne la vitre d’une voiture rouge",
+      "current_keywords": "voiture rouge vitre ouverte portière bouton main habitacle campagne",
+      "visual_label": "Une main actionne la vitre d’une voiture rouge",
       "visual_keywords": [
         "voiture rouge",
-        "femme",
         "vitre ouverte",
         "portière",
-        "air",
-        "route"
+        "bouton",
+        "main",
+        "habitacle",
+        "campagne"
       ],
-      "review_note": "Même voiture rouge et conductrice ; vitre latérale abaissée et traits bleus de circulation d’air, voiture arrêtée.",
-      "visual_review_register": "docs/tcf/lots-images-20261124/delf-final21-preparation.json"
+      "review_note": "Depuis l’habitacle, on voit le doigt appuyer sur la commande de la portière. Le bord du verre reste visible à mi-hauteur.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/delf-final21-preparation.json",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-delf21-photo-filtres.png",
@@ -137727,16 +137761,23 @@
     },
     {
       "path": "/lib/images/vocabulaire/metiers/aide-soignante.webp",
-      "sha256": "2febc694cb4915b7f5e19ad37c16a4a9e3c4d19cabf0f8cce6e94871f7f07f5d",
+      "sha256": "84f49084547d6ba11c3c09b1242fe9847a87482a0c617c371f0f2df0bd06eb78",
       "collection": "Vocabulaire",
-      "status": "not_started",
+      "status": "visually_reviewed",
       "previous_label": "aide soignante",
       "previous_keywords": "aide soignante",
-      "current_label": "aide soignante",
-      "current_keywords": "aide soignante Aide soignante",
-      "visual_label": null,
-      "visual_keywords": [],
-      "review_note": ""
+      "current_label": "Une aide-soignante tient les poignées d’un fauteuil roulant",
+      "current_keywords": "aide-soignante fauteuil roulant poignées uniforme soins",
+      "visual_label": "Une aide-soignante tient les poignées d’un fauteuil roulant",
+      "visual_keywords": [
+        "aide-soignante",
+        "fauteuil roulant",
+        "poignées",
+        "uniforme",
+        "soins"
+      ],
+      "review_note": "L’aide-soignante est derrière le dossier. Ses deux mains tiennent les poignées fixées au cadre du fauteuil.",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/vocabulaire/metiers/architecte.webp",

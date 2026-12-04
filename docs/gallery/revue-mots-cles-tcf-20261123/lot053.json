@@ -154,7 +154,7 @@
     {
       "index": 10,
       "path": "/lib/images/tcf/po/a1/arret-de-bus-4.webp",
-      "sha256": "c5abbac85b290f0da0c6006f0bd73c02bdc61f1c6ac245354bdbfd09c4ae36d8",
+      "sha256": "992eea100cdf3909436c985c182771646f418881731be643b65cf0e792bd69cf",
       "previous_audit_sha256": "c5abbac85b290f0da0c6006f0bd73c02bdc61f1c6ac245354bdbfd09c4ae36d8",
       "visual_label": "Un homme avec un plan salue un jeune homme qui s’éloigne d’un arrêt de bus",
       "visual_keywords": [
@@ -167,7 +167,7 @@
         "arrêt",
         "bus"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté."
+      "review_note": "Le jeune salue de la main droite. Sa montre reste au poignet gauche, comme dans la scène précédente. La main baissée est détendue."
     },
     {
       "index": 11,
@@ -1382,18 +1382,21 @@
     {
       "index": 88,
       "path": "/lib/images/tcf/po/a2/a2r-013.webp",
-      "sha256": "cc14172a72895eb78d0a79df2e6557c3dbaaecd636c21f3c9219811cf397cd9e",
+      "sha256": "cf0f0240bbb1fd61c85feb26096f2f1a941f1e9d3cb66d81474b34ef886052a6",
       "previous_audit_sha256": "cc14172a72895eb78d0a79df2e6557c3dbaaecd636c21f3c9219811cf397cd9e",
-      "visual_label": "Une vendeuse montre une trousse rouge à un client avec des cahiers",
+      "visual_label": "Un client désigne une trousse bleue dans une papeterie",
       "visual_keywords": [
+        "papeterie",
+        "fournitures scolaires",
+        "trousses",
+        "trousse bleue",
+        "comptoir",
+        "cahiers",
+        "stylos",
         "vendeuse",
-        "montre",
-        "trousse",
-        "rouge",
-        "client",
-        "cahiers"
+        "client"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté."
+      "review_note": "La trousse bleue est posée sur le comptoir et le client la désigne. La vendeuse tient une trousse rouge et une trousse noire."
     },
     {
       "index": 89,

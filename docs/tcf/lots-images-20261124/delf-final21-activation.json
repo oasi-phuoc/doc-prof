@@ -658,13 +658,13 @@
     },
     {
       "id": "qcm-delf21-ouvrir-fenetre",
-      "label": "Une conductrice ouvre la vitre de sa voiture rouge",
+      "label": "Une main actionne la vitre d’une voiture rouge",
       "path": "/lib/images/tcf/qcm-audit/qcm-delf21-ouvrir-fenetre.png",
       "prompt": "Generate ONLY the target in ONE complete image. No future variants, extra panels, collage, inset or captions unless the target explicitly requests a comparative diagram. Native landscape PNG 1448x1086 exact4:3. SOFT detailed semi-realistic TWO-DIMENSIONAL DIGITALLY PAINTED TCF educational illustration, fine discreet contours, matte materials, diffuse natural light and warm natural colours matching actual reference painting. Never a photo, CGI, 3D render or glossy cartoon. Style references supply painting style only: do not copy their people, musicians, instruments or objects. Entire meaningful subjects and believable hands, feet, equipment and supports, generous margins. No words, numbers, prices, dates, names, watermarks or brands unless the exact target explicitly needs its recognition icon. Keep same red compact car and red-haired woman in blue jacket as seed. Car stationary in a quiet lay-by. Clearly show driver opening the SIDE WINDOW by pressing the door control; side glass visibly partly lowered with clean top edge, fresh air shown by two subtle curved blue airflow strokes. No parking sign, motion lines, phone or accident. Whole car and driver supported.",
-      "source_png": "/workspace/generated_images/exec-18f76bac-d1e2-49d0-996e-ee0a3f346d83.png",
-      "source_sha256": "00213cd8b3434fb596d780b57b5d2c88b2642679831a78600fd4ec57ed5070a3",
-      "sha256": "00213cd8b3434fb596d780b57b5d2c88b2642679831a78600fd4ec57ed5070a3",
-      "bytes": 2934287,
+      "source_png": "/workspace/generated_images/exec-ed60f905-4e8c-4765-8a88-c5663162bf67.png",
+      "source_sha256": "22416800d15479dc8028b3327eb2270dc9df7d817be8b6a3cd676c30cbc06833",
+      "sha256": "22416800d15479dc8028b3327eb2270dc9df7d817be8b6a3cd676c30cbc06833",
+      "bytes": 2684170,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
@@ -681,7 +681,7 @@
         "/lib/images/tcf/qcm-audit/qcm-delf21-conduite-vitesse.png",
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
       ],
-      "review_note": "Même voiture rouge et conductrice ; vitre latérale abaissée et traits bleus de circulation d’air, voiture arrêtée.",
+      "review_note": "Depuis l’habitacle, on voit le doigt appuyer sur la commande de la portière. Le bord du verre reste visible à mi-hauteur.",
       "style_review": {
         "status": "aligned",
         "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
@@ -2748,10 +2748,10 @@
       "image_sha256": [
         "9f2b7dc983ec1dd9c693edd32506f480d317b569654627c4ab7606a86e4290a4",
         "3241161beb1241c5ddcc7467cb7043dbbbe43b67b44ddb4f60a20d72c4241b75",
-        "00213cd8b3434fb596d780b57b5d2c88b2642679831a78600fd4ec57ed5070a3"
+        "22416800d15479dc8028b3327eb2270dc9df7d817be8b6a3cd676c30cbc06833"
       ],
       "reason": "Trois réponses complètes relues avec le support actif et les illustrations.",
-      "visual_review": "Le support cite la vitesse comme cause de mortalité. Même voiture rouge et conductrice : déplacement rapide, place de stationnement, puis vitre ouverte. Les deux leurres ne montrent pas de vitesse.",
+      "visual_review": "Le support cite la vitesse comme cause de mortalité. Les deux leurres montrent le stationnement et la commande de la vitre vue depuis l’habitacle.",
       "change_kind": "added_image_form",
       "before_image_form": null,
       "after_image_form": {

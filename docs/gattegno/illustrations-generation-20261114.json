@@ -1413,12 +1413,12 @@
       "path": "/lib/images/gattegno/verbe-partir.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 391738,
-      "sha256": "effea4fec2f9447070eccec761b0381c9f8e11c46fa29bfe84456f023dedc322",
+      "bytes": 350822,
+      "sha256": "b18a6a576b563a74ef2008d557dcf4f03ee1f00fde4054c0efee558af391dda2",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-8c941c99-581e-40b5-b14f-3b8c0be88727.png",
-      "sourceSha256": "df5f6464eaff89b669e7f1e8bce425c9b6069024ab10dc1b7f932a66cf845134",
-      "scene": "part/verbe après/preposition le/determinant cours/nom"
+      "sourceOriginal": "/workspace/generated_images/exec-8cdb2348-1c29-412d-993d-03ae62070b76.png",
+      "sourceSha256": "73813252f8dad82003e0b13c7d6464601a950c988936198e36ffe9a311b8318a",
+      "scene": "La bandoulière repose sur l’épaule. La femme salue de la main droite et laisse le bras gauche détendu le long du corps."
     },
     {
       "label": "passer",
@@ -2245,12 +2245,12 @@
       "path": "/lib/images/gattegno/verbe-se-reserver.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 462432,
-      "sha256": "783c4f2bd0fed42fd78e557030bb27931fe50dab83efb6dd81b281e7fb639a10",
+      "bytes": 403090,
+      "sha256": "4b9dc8885db41df3ef8d8cb6ad70fee7f27cb3eb32ad6eea28d03c31f6c462ca",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-11678e2d-0d81-4877-833a-2b92139e24be.png",
-      "sourceSha256": "7cc82a1987d6435e585958d0c04f9bcb5d995ae442b038184bb659981c1d997b",
-      "scene": "se_réserve/verbe une/determinant soirée/nom"
+      "sourceOriginal": "/workspace/generated_images/exec-6d823f88-11b9-4407-a7a4-259fb90b7ce1.png",
+      "sourceSha256": "cd222f50722d93ba11ccef059b58995aaea5cf3fd957483e803f692fb38566a6",
+      "scene": "Le lecteur tient son livre à deux mains. Sur la table, un calendrier déjà marqué rappelle le temps réservé à la lecture."
     },
     {
       "label": "se réveiller",
@@ -2713,12 +2713,12 @@
       "path": "/lib/images/gattegno/verbe-s-offrir.webp",
       "width": 1448,
       "height": 1086,
-      "bytes": 436962,
-      "sha256": "49f3e2f9c3f4843293d9c7ef0d92f28b29089e96506a14049a24fbd2ecc37614",
+      "bytes": 388348,
+      "sha256": "81610ff8d4db0825662df3b569f6000b4df4384397b0820b51779df914026dc8",
       "sourceKind": "individual",
-      "sourceOriginal": "/workspace/generated_images/exec-a302f644-99de-47e0-b691-b1345295084c.png",
-      "sourceSha256": "5434b12561b7613fae62ad4cb4be02792c3ac8ee7a7ee5e20c0e0d75b41dc1d8",
-      "scene": "s’offre/verbe une/determinant guitare/nom"
+      "sourceOriginal": "/workspace/generated_images/exec-90068eae-03aa-450c-99ec-b1582c53987b.png",
+      "sourceSha256": "52607e3d854c09e8eb7d8ac08b57576f4f4d80c046033c512420307de8f732e3",
+      "scene": "La guitare repose sur un support. Le client tend sa carte au terminal avec un bras relié à son épaule."
     },
     {
       "label": "s’organiser",

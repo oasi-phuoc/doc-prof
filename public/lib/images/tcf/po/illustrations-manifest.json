@@ -974,7 +974,7 @@
       "width": 1536,
       "height": 1024,
       "sequence_reviewed": true,
-      "sha256": "c5abbac85b290f0da0c6006f0bd73c02bdc61f1c6ac245354bdbfd09c4ae36d8",
+      "sha256": "992eea100cdf3909436c985c182771646f418881731be643b65cf0e792bd69cf",
       "style_reviewed": true
     },
     {
@@ -2442,7 +2442,7 @@
       "visual_reviewed": true,
       "width": 1536,
       "height": 1024,
-      "sha256": "0b17fb61af7013663fb804e464205fca1469f2e98206b9798dd04ad7a05a4731",
+      "sha256": "e0bfa2af0d132c9836ec61e89513b979efe52f9ba451eb3efbc6a8b356e2debe",
       "sequence_reviewed": true,
       "style_reviewed": true
     },
@@ -7893,7 +7893,7 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "49c07a0140bc7a3be46b5cc90f6780ec5a07e3c18ee1e8e09f554c95082b101c",
+      "sha256": "7aa745bbb0730f0633863560ca6a56f2e49254b1d0fa05f441ad4c70a431076b",
       "style_reviewed": true,
       "style_revision": "20261127-po-tpf-a1-a2-complet",
       "style_references": [
@@ -9221,7 +9221,7 @@
       "visual_reviewed": true,
       "width": 1448,
       "height": 1086,
-      "sha256": "50cbf92e9de327dcadb9b238ab55ae1897c8b65f5f90134895e8fce2b97c3943",
+      "sha256": "cf0f0240bbb1fd61c85feb26096f2f1a941f1e9d3cb66d81474b34ef886052a6",
       "style_reviewed": true,
       "style_revision": "20261127-po-tpf-a1-a2-complet",
       "style_references": [
