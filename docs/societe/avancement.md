@@ -16,6 +16,7 @@
 | S11 | À la commune · enrichissement du thème A2 | Intégré · 25 CE, 25 PE et 25 PO |
 | S12 | Quelques repères d’histoire · enrichissement du thème A2 | Intégré · 25 CE, 25 PE et 25 PO |
 | S13 | La caisse maladie · enrichissement du thème B1 | Intégré · 25 CE, 25 PE, 25 PO, 3 CO et théorie illustrée |
+| S14 | Voter et participer · enrichissement du thème B1 | Intégré · 25 CE, 25 PE, 25 PO, 6 CO et théorie illustrée |
 
 ## Vérifications
 
@@ -23,19 +24,13 @@ La génération a produit les 90 fiches à partir du point d’entrée du géné
 
 ## Théorie illustrée
 
-Les 15 théories produisent chacune deux pages. Le parcours contient 45 visuels utilisables et un emplacement réservé. Les 45 visuels comprennent 34 schémas ou documents de classe, 4 cartes et dessins de repérage et 7 scènes semi-réalistes. Chaque page de théorie présente au moins un visuel, avec une légende et un texte alternatif. La théorie sur la caisse maladie montre un assuré qui désigne une ligne du décompte à sa conseillère. [Auprès de la caisse](../../public/lib/images/societe/theorie/scene-caisse-maladie.webp)
-
-| Scène à produire | Emplacement | Action à rendre lisible |
-|---|---|---|
-| Participer à une consultation de quartier | [Une séance de quartier](../../public/lib/images/societe/theorie/scene-consultation.webp) | Des habitants autour d’une table discutent d’un plan de place. Au premier plan, une personne présente une proposition. |
-
-Pour la consultation, utiliser un visuel individuel 4:3 dans le style semi-réaliste de la banque PO. Conserver l’adresse du média et actualiser le texte alternatif. Le schéma de la consultation est déjà intégré aux fiches. [Théorie illustrée](../../src/societe/parcours/theorie-illustree.ts)
+Les 15 théories produisent chacune deux pages. Le parcours contient 46 visuels avec légende et texte alternatif, dont 34 schémas ou documents de classe, 4 cartes et dessins de repérage et 8 scènes semi-réalistes. Les deux dernières scènes de théorie sont intégrées. Un assuré montre une ligne de son décompte à sa conseillère et des habitants discutent d’un plan de place. [Auprès de la caisse](../../public/lib/images/societe/theorie/scene-caisse-maladie.webp) · [Une séance de quartier](../../public/lib/images/societe/theorie/scene-consultation.webp)
 
 ## Atlas des cantons et des paysages
 
 - Les quatre cartes isolent le contour suisse et les limites cantonales. Le générateur propose les variantes muette, avec sigles, avec écussons et avec les deux. Les activités de repérage ont un corrigé.
 - La liste présente les 26 cantons, leurs sigles, leurs écussons et leurs chefs-lieux. Les six anciens demi-cantons sont signalés. Chaque chef-lieu a aussi une vue réservée en grand format.
-- Les autres emplacements couvrent trois villes, sept lacs, sept cours d’eau et trois paysages. Les 46 vues géographiques et la scène de consultation de quartier restent à compléter. [Images à produire](images-a-produire.md)
+- Les autres emplacements couvrent trois villes, sept lacs, sept cours d’eau et trois paysages. Les 46 vues géographiques restent à compléter. [Images à produire](images-a-produire.md)
 - Les supports de compréhension écrite et de production ont été illustrés. Les exercices d’écoute utilisent un visuel de contexte lorsqu’il laisse l’information à trouver dans l’audio. [Sources de l’atlas](sources-atlas.md)
 
 ## Refonte des formats
@@ -43,10 +38,10 @@ Pour la consultation, utiliser un visuel individuel 4:3 dans le style semi-réal
 | Périmètre | État |
 |---|---|
 | Théorie et lexique | Les 15 thèmes ouvrent les théories par un exemple illustré et terminent par un essai. Les 15 vocabulaires reprennent les cartes de Grammaire. Deux présentations permettent de lire ou de retrouver les mots avec leurs définitions et leurs illustrations. |
-| CO | 52 pistes pour 15 thèmes. Les 15 audios historiques et 15 nouvelles écoutes situées en Suisse sont complétés par 22 pistes de Grammaire et du TCF. Le choix recharge l’audio, ses questions et sa transcription pour le corrigé. Le rendu Vrai ou faux est proposé lorsque la piste fournit des affirmations. |
-| CE | 181 documents avec version image et texte. Les 24 textes repris du TCF complètent les documents pédagogiques de Société. Les images reprennent à l’identique le contenu des courriels, messages WhatsApp, affiches, annonces, publicités et panneaux d’information. Les questions associent QCM et réponses courtes. |
-| PO | 174 scénarios. Les sujets A1 suivent quatre images individuelles numérotées. Les sujets A2 présentent une seule scène suivie d’un jeu de rôle. Les suites autour de la carte des cantons, de la marche dans le Jura et de la traversée d’un lac sont propres à Société. Le B1 propose des dialogues et des entretiens avec un modèle au corrigé. |
-| PE | 180 sujets. Chaque thème ajoute une réponse à un message et une démarche distincte, avec 23 sujets repris du TCF en complément. Le corrigé donne les renseignements à saisir ou un modèle de réponse. |
+| CO | 54 pistes pour 15 thèmes. Les 15 audios historiques et 15 nouvelles écoutes situées en Suisse sont complétés par 24 pistes de Grammaire et du TCF. Le choix recharge l’audio, ses questions et sa transcription pour le corrigé. Le rendu Vrai ou faux est proposé lorsque la piste fournit des affirmations. |
+| CE | 203 documents avec version image et texte. Les 26 textes repris du TCF complètent les documents pédagogiques de Société. Les images reprennent à l’identique le contenu des courriels, messages WhatsApp, affiches, annonces, publicités et panneaux d’information. Les questions associent QCM et réponses courtes. |
+| PO | 196 scénarios. Les sujets A1 suivent quatre images individuelles numérotées. Les sujets A2 présentent une seule scène suivie d’un jeu de rôle. Les suites autour de la carte des cantons, de la marche dans le Jura et de la traversée d’un lac sont propres à Société. Le B1 propose des dialogues et des entretiens avec un modèle au corrigé. |
+| PE | 202 sujets. Chaque thème ajoute une réponse à un message et une démarche distincte, avec 25 sujets repris du TCF en complément. Le corrigé donne les renseignements à saisir ou un modèle de réponse. |
 | Atlas et recettes | Les cartes avec questions utilisent le rendu QCM et Lacune de Grammaire. Les cartes à annoter, le tableau des 26 cantons et les galeries restent accessibles. Les identifiants existants et les contenus personnalisés sont conservés. |
 | Réception | La vérification d’impression A4 et double A5 et l’essai en classe restent à faire. |
 
@@ -65,6 +60,8 @@ Le thème « À la commune » propose 25 supports distincts en CE, PE et PO. Ils
 Les cinq thèmes A2 proposent chacun 25 supports distincts en CE, PE et PO. « Quelques repères d’histoire » ajoute des activités sur le pacte de 1291, la Constitution de 1848, le vote fédéral en 1971, la création du Jura et la mémoire des quartiers. Six scènes originales inspirées des références du TCF illustrent la consultation d’une copie, les bulletins de vote, la frise, la photo ancienne, l’entretien de mémoire et la maquette tactile. [Documents CE et PE](../../src/societe/histoire-documents.ts) · [Scénarios PO](../../src/societe/histoire-oral.ts)
 
 Au niveau B1, « La caisse maladie » propose 25 supports distincts en CE, PE et PO. Les situations traitent des décomptes, des primes, des contrats, de la réduction cantonale et de la transmission confidentielle des documents. Cinq nouvelles scènes illustrent les dialogues et une sixième ouvre la théorie. Une écoute TCF sur la carte d’assurance est ajoutée en complément avec son niveau A2. [Documents CE et PE](../../src/societe/caisse-documents.ts) · [Scénarios PO](../../src/societe/caisse-oral.ts)
+
+« Voter et participer » propose 25 supports distincts en CE, PE et PO. Les exercices couvrent la consultation de quartier, le bénévolat, la lecture d’un résultat de scrutin et la distinction entre élection, votation, initiative et référendum. Quatre scènes originales illustrent les dialogues et une cinquième ouvre la théorie. Deux écoutes TCF B1 sur les loisirs citoyens et les boîtes à livres complètent la banque. [Documents CE et PE](../../src/societe/participer-documents.ts) · [Scénarios PO](../../src/societe/participer-oral.ts)
 
 ## Médias
 

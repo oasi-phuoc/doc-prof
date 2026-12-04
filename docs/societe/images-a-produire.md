@@ -75,10 +75,4 @@ Pour remplacer un emplacement, enregistrer l’image au chemin indiqué. Pour un
 | Plateau suisse | Un paysage de campagne du Plateau entre Berne et Fribourg, avec cultures et collines basses. | [Ouvrir](../../public/lib/images/societe/atlas/vues/plateau.webp) |
 | Alpes | La vallée de Zermatt et les hautes montagnes, avec un repère visuel du relief alpin. | [Ouvrir](../../public/lib/images/societe/atlas/vues/alpes.webp) |
 
-## Scènes de société
-
-| Scène | Action | Emplacement |
-|---|---|---|
-| Consultation de quartier | Des habitants examinent le plan de la place et discutent d’une proposition. | [Ouvrir](../../public/lib/images/societe/theorie/scene-consultation.webp) |
-
 [Avancement et sources](avancement.md)

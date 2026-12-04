@@ -36,6 +36,10 @@ const readingReferences: Readonly<Record<string, readonly (readonly [string, str
     ['delf-a2r-ce-059', 'annonce'],
     ['delf-a2r-ce-063', 'annonce'],
   ],
+  participer: [
+    ['tcf-b1-ce-collecte-bouchons', 'affiche'],
+    ['tcf-b1-ce-ateliers-citoyens', 'annonce'],
+  ],
 }
 const writingReferences: Readonly<Record<string, readonly string[]>> = {
   paysages: ['delf-a1s-pe-027'],
@@ -46,6 +50,7 @@ const writingReferences: Readonly<Record<string, readonly string[]>> = {
   transports: ['tcf-a2-dlg-gare', 'tcf-a2-dlg-velo', 'delf-a2r-pe-038', 'delf-a2r-pe-045', 'delf-a2j-pe-024'],
   logement: ['delf-a1v-pe-043', 'delf-a2r-pe-043', 'tcf-a2p-s2-pe-2', 'tcf-a2-dlg-appartement'],
   formation: ['delf-a2r-pe-048', 'tcf-a2-dlg-secretariat', 'delf-a2j-pe-003', 'delf-a2j-pe-032', 'delf-a2j-pe-015'],
+  participer: ['tcf-b1-pe-message-benevolat', 'tcf-b1-pe-argumentation-quartier'],
 }
 
 const writingTitles: Readonly<Partial<Record<string, string>>> = {

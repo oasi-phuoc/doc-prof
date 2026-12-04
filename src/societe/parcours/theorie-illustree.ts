@@ -154,7 +154,7 @@ export const theoriesIllustrees: Record<string, TheorieIllustree> = {
   },
   participer: {
     contexte: [
-      visuel('scene-consultation', 'Emplacement réservé à une illustration. Des habitants échangent lors d’une séance de quartier.', 'À une séance ouverte, tu peux écouter les propositions et poser des questions.'),
+      visuel('scene-consultation', 'Autour d’une table, des habitants regardent le plan d’une place. Une participante indique un endroit du plan et présente son idée.', 'À une séance ouverte, tu peux écouter les propositions et poser des questions.'),
       visuel('election-ou-votation', 'Dans une élection, on choisit des personnes. Dans une votation, on répond à une question soumise au vote.', 'Regarde l’objet du choix. Une personne ou une question.'),
     ],
     exemple: [

@@ -1,20 +1,6 @@
-import type { TcfPoDialogue, TcfPoEntretien } from '@/tcf/types'
+import { societeB1Oral, type SocieteB1Dialogue, type SocieteB1Entretien } from './bank-oral-b1'
 
-type Dialogue = {
-  id: string
-  titre: string
-  image?: string
-  situation: string
-  echanges: readonly (readonly [examinateur: string, eleve: string])[]
-}
-type Entretien = {
-  id: string
-  titre: string
-  consigne: string
-  questions: readonly (readonly [question: string, reponse: string])[]
-}
-
-const dialogues: readonly Dialogue[] = [
+const dialogues: readonly SocieteB1Dialogue[] = [
   {
     id: 'preparer-subsides', titre: 'Préparer son dossier de réduction de primes',
     image: '/lib/images/societe/po/b1/caisse-dossier-subsides.webp',
@@ -167,7 +153,7 @@ const dialogues: readonly Dialogue[] = [
   },
 ]
 
-const entretiens: readonly Entretien[] = [
+const entretiens: readonly SocieteB1Entretien[] = [
   {
     id: 'franchise-exemple', titre: 'Expliquer le rôle de la franchise avec un exemple',
     consigne: 'Expliquez comment lire une franchise annuelle. Utilisez l’exemple de 300 CHF, dont 230 CHF sont déjà imputés. Distinguez le solde de la franchise et la quote-part.',
@@ -218,28 +204,6 @@ const entretiens: readonly Entretien[] = [
   },
 ]
 
-export function caisseOral(theme: string): (TcfPoDialogue | TcfPoEntretien)[] {
-  const base = (id: string, scene: string) => ({
-    id: `societe-assurance-maladie-po-${id}`, scene, theme, competence: 'PO' as const, niveau: 'A2-B1' as const, questions: [],
-  })
-  return [
-    ...dialogues.map<TcfPoDialogue>(({ id, titre, situation, image, echanges }) => ({
-      ...base(id, titre),
-      type_exercice: 'dialogue',
-      support: {
-        situation,
-        ...(image ? { images: [image] } : {}),
-        repliques_au_corrige: true,
-        repliques: echanges.flatMap(([examinateur, eleve]) => [
-          { locuteur: 'examinateur', texte: examinateur }, { locuteur: 'eleve', texte: eleve },
-        ]),
-      },
-    })),
-    ...entretiens.map<TcfPoEntretien>(({ id, titre, consigne, questions }) => ({
-      ...base(id, titre),
-      type_exercice: 'entretien',
-      consigne,
-      support: { questions: questions.map(([question]) => question), echanges: questions.map(([question, reponse]) => ({ question, reponse })) },
-    })),
-  ]
+export function caisseOral(theme: string) {
+  return societeB1Oral('assurance-maladie', theme, dialogues, entretiens)
 }

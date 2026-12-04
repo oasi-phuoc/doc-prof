@@ -18,6 +18,8 @@ import { communeDocuments } from './commune-documents'
 import { histoireDocuments } from './histoire-documents'
 import { caisseDocuments } from './caisse-documents'
 import { caisseOral } from './caisse-oral'
+import { participerDocuments } from './participer-documents'
+import { participerOral } from './participer-oral'
 import type { SocieteNiveau, SocieteUnite } from './types'
 
 const contexteEcoute = new Set(['voisins', 'paysages', 'commune', 'transports', 'logement', 'formation', 'salaire'])
@@ -81,6 +83,8 @@ const audioReferences: Partial<Record<string, SocieteListeningReference[]>> = {
   participer: [
     { bank: 'grammaire', bankId: 'gram-co-vie-associative-a2-piste_074', label: 'Se renseigner à la Maison du bénévolat' },
     { bank: 'tcf', bankId: 'tcf-delf-actif-b1-039-03-01', label: 'Émilie et le bénévolat' },
+    { bank: 'tcf', bankId: 'tcf-delf-actif-b1-038-01-01', label: 'Organiser des loisirs citoyens' },
+    { bank: 'tcf', bankId: 'tcf-delf-actif-b1-041-01-01', label: 'Donner son avis sur des boîtes à livres' },
   ],
   salaire: [
     { bank: 'grammaire', bankId: 'gram-co-entretien-embauche-a2-piste_186', label: 'Une offre avec salaire brut et net (France)', extraQuestions: [
@@ -119,9 +123,11 @@ const extraDocuments: Readonly<Partial<Record<string, typeof transportDocuments>
   logement: logementDocuments,
   formation: formationDocuments,
   'assurance-maladie': caisseDocuments,
+  participer: participerDocuments,
 }
 const extraB1Oral: Readonly<Partial<Record<string, typeof caisseOral>>> = {
   'assurance-maladie': caisseOral,
+  participer: participerOral,
 }
 const banks = new Map<string, readonly SocieteBankSupport[]>()
 for (const unit of SOCIETE_UNITS) {
