@@ -16,6 +16,8 @@ import { logementDocuments } from './logement-documents'
 import { formationDocuments } from './formation-documents'
 import { communeDocuments } from './commune-documents'
 import { histoireDocuments } from './histoire-documents'
+import { caisseDocuments } from './caisse-documents'
+import { caisseOral } from './caisse-oral'
 import type { SocieteNiveau, SocieteUnite } from './types'
 
 const contexteEcoute = new Set(['voisins', 'paysages', 'commune', 'transports', 'logement', 'formation', 'salaire'])
@@ -73,6 +75,9 @@ const audioReferences: Partial<Record<string, SocieteListeningReference[]>> = {
     { bank: 'tcf', bankId: 'tcf-ss-a1-s50-co-1', label: 'S’inscrire à l’école de langues ABC' },
     { bank: 'tcf', bankId: 'tcf-edito-b1-100', label: 'De l’école aux études d’informatique' },
   ],
+  'assurance-maladie': [
+    { bank: 'tcf', bankId: 'tcf-ss-a2-s50-co-3', label: 'Apporter sa carte d’assurance au cabinet' },
+  ],
   participer: [
     { bank: 'grammaire', bankId: 'gram-co-vie-associative-a2-piste_074', label: 'Se renseigner à la Maison du bénévolat' },
     { bank: 'tcf', bankId: 'tcf-delf-actif-b1-039-03-01', label: 'Émilie et le bénévolat' },
@@ -113,6 +118,10 @@ const extraDocuments: Readonly<Partial<Record<string, typeof transportDocuments>
   transports: transportDocuments,
   logement: logementDocuments,
   formation: formationDocuments,
+  'assurance-maladie': caisseDocuments,
+}
+const extraB1Oral: Readonly<Partial<Record<string, typeof caisseOral>>> = {
+  'assurance-maladie': caisseOral,
 }
 const banks = new Map<string, readonly SocieteBankSupport[]>()
 for (const unit of SOCIETE_UNITS) {
@@ -120,6 +129,7 @@ for (const unit of SOCIETE_UNITS) {
   const image = lecon.contexte[0] ?? unit.image ?? lecon.exemple[0]
   const extra = societyTasks(unit)
   const documents = extraDocuments[unit.id]?.(unit.titre)
+  const oral = extraB1Oral[unit.id]?.(unit.titre)
   const { id, title, transcript, questions, statements } = additionalListening[unit.id]!
   const listening: SocieteBankSupport = {
     level: unit.niveau,
@@ -140,7 +150,7 @@ for (const unit of SOCIETE_UNITS) {
       continue
     }
     const alternatives = kind === 'co' ? [listening, ...(audioReferences[unit.id] ?? []).flatMap((ref) => importedListening(unit, ref))]
-      : [...extra[kind], ...(kind === 'ce' || kind === 'pe' ? documents?.[kind] ?? [] : [])]
+      : [...extra[kind], ...(kind === 'po' ? oral ?? [] : documents?.[kind] ?? [])]
         .map((exercise) => ({ exercise, level: unit.niveau }))
     const imported = kind === 'ce' ? societeImportedReadings(unit) : kind === 'pe' ? societeImportedWriting(unit) : []
     banks.set(exercise.id, [{

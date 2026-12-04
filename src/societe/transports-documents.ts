@@ -1,6 +1,6 @@
-import { societeA2Documents, type A2Situation } from './a2-documents'
+import { societeBankDocuments, type SocieteDocumentScenario } from './bank-documents'
 
-const situations: readonly A2Situation[] = [
+const situations: readonly SocieteDocumentScenario[] = [
   {
     document: {
       id: 'ascenseur-gare', titre: 'Accès à la voie 4 pendant les travaux', genre: 'panneau',
@@ -280,5 +280,5 @@ const situations: readonly A2Situation[] = [
 ]
 
 export function transportDocuments(theme: string) {
-  return societeA2Documents('transports', theme, situations)
+  return societeBankDocuments('transports', theme, situations)
 }

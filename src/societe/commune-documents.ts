@@ -1,6 +1,6 @@
-import { societeA2Documents, type A2Situation } from './a2-documents'
+import { societeBankDocuments, type SocieteDocumentScenario } from './bank-documents'
 
-const situations: readonly A2Situation[] = [
+const situations: readonly SocieteDocumentScenario[] = [
   {
     document: {
       id: 'retirer-attestation', titre: 'Retirer une attestation de domicile', genre: 'email', de: 'Service des habitants', a: 'Elena Ruiz',
@@ -311,5 +311,5 @@ const situations: readonly A2Situation[] = [
 ]
 
 export function communeDocuments(theme: string) {
-  return societeA2Documents('commune', theme, situations)
+  return societeBankDocuments('commune', theme, situations)
 }

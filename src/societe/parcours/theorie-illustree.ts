@@ -121,7 +121,7 @@ export const theoriesIllustrees: Record<string, TheorieIllustree> = {
   },
   'assurance-maladie': {
     contexte: [
-      visuel('scene-caisse-maladie', 'Emplacement réservé à une illustration. Une personne demande une explication sur son décompte à la caisse.', 'Tu peux montrer le décompte et demander une explication sur une ligne.'),
+      visuel('scene-caisse-maladie', 'Un assuré montre une ligne de son décompte à une conseillère assise avec lui à un bureau de la caisse maladie.', 'Tu peux montrer le décompte et demander une explication sur une ligne.'),
       visuel('deux-documents-caisse', 'Dans l’exemple, le bulletin de prime indique 280 francs par mois. Le décompte de soins indique 115 francs à la charge de la personne.', 'La prime est le prix de ton assurance. Le décompte détaille les frais liés aux soins.'),
     ],
     exemple: [

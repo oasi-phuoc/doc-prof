@@ -1,6 +1,6 @@
-import { societeA2Documents, type A2Situation } from './a2-documents'
+import { societeBankDocuments, type SocieteDocumentScenario } from './bank-documents'
 
-const situations: readonly A2Situation[] = [
+const situations: readonly SocieteDocumentScenario[] = [
   {
     document: {
       id: 'pacte-copie', titre: 'Lire une copie du pacte de 1291', genre: 'panneau',
@@ -313,5 +313,5 @@ const situations: readonly A2Situation[] = [
 ]
 
 export function histoireDocuments(theme: string) {
-  return societeA2Documents('histoire', theme, situations)
+  return societeBankDocuments('histoire', theme, situations)
 }

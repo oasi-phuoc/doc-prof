@@ -24,11 +24,16 @@ type Ecriture = {
   consigne: string
   champs: readonly (readonly [libelle: string, reponse: string, ...alternatives: string[]])[]
 }
-export type A2Situation = { document: Document; ecriture: Ecriture }
+export type SocieteDocumentScenario = { document: Document; ecriture: Ecriture }
 
-export function societeA2Documents(topic: string, theme: string, situations: readonly A2Situation[]): { ce: TcfCeExercise[]; pe: TcfPeExercise[] } {
+export function societeBankDocuments(
+  topic: string,
+  theme: string,
+  situations: readonly SocieteDocumentScenario[],
+  niveau: 'A1-A2' | 'A2-B1' = 'A1-A2',
+): { ce: TcfCeExercise[]; pe: TcfPeExercise[] } {
   const base = (skill: 'ce' | 'pe', id: string, scene: string) => ({
-    id: `societe-${topic}-${skill}-${id}`, niveau: 'A1-A2' as const, theme, scene,
+    id: `societe-${topic}-${skill}-${id}`, niveau, theme, scene,
   })
   const ce = situations.map<TcfCeExercise>(({ document }) => {
     const { id, titre, texte, genre } = document
@@ -52,7 +57,8 @@ export function societeA2Documents(topic: string, theme: string, situations: rea
         label, corrige, ...(options.length ? { type: 'choix', options: [...options, corrige] } : { type: 'texte' }),
       })) },
     }
-    const writing = { consigne: ecriture.consigne, reponse_modele: ecriture.modele, nb_mots: { min: 25, max: 65 } }
+    const nb_mots = niveau === 'A2-B1' ? { min: 35, max: 80 } : { min: 25, max: 65 }
+    const writing = { consigne: ecriture.consigne, reponse_modele: ecriture.modele, nb_mots }
     if (ecriture.repondre && document.genre === 'whatsapp') return {
       ...common, type_exercice: 'sms_reponse', support: { ...writing, expediteur: document.de, sms_recu: document.texte },
     }

@@ -143,3 +143,36 @@ for (const [topic, label] of [
     }
   })
 }
+
+test('La caisse maladie propose 25 supports distincts par compétence et une écoute TCF', async () => {
+  const topic = 'societe-assurance-maladie'
+  const selectors = {
+    ce: ({ support }) => support.texte,
+    pe: ({ support, consigne }) => support.consigne ?? consigne,
+    po: ({ support, consigne }) => support.situation ?? consigne,
+  }
+  for (const [skill, key] of Object.entries(selectors)) {
+    const exercises = societeSupportBank(`${topic}-${skill}`).map(({ exercise }) => exercise)
+    assert.equal(exercises.length, 25, skill)
+    assert(exercises.every(exercise => exercise.niveau === 'A2-B1' && key(exercise)?.trim()), skill)
+    assert.equal(new Set(exercises.map(key)).size, 25, skill)
+    assert.equal(new Set(exercises.map(({ scene }) => scene)).size, 25, skill)
+    if (skill === 'po') {
+      const illustrated = exercises.filter(({ support }) => support.images?.length)
+      assert.equal(illustrated.length, 7)
+      assert.equal(new Set(illustrated.map(({ support }) => support.images[0])).size, 7)
+      for (const { support } of illustrated) {
+        assert.equal(support.images.length, 1)
+        assert((await stat(new URL('../../public' + support.images[0], import.meta.url))).size > 1000)
+      }
+    }
+  }
+  const source = tcfExerciseById('tcf-ss-a2-s50-co-3')
+  const bank = societeSupportBank(`${topic}-co`)
+  const { exercise } = bank.find(({ bank }) => bank === 'tcf')
+  assert.equal(bank.length, 3)
+  assert.equal(exercise.support.audio, source.support.audio)
+  assert.deepEqual(exercise.support.transcription, source.support.transcription)
+  assert.deepEqual(exercise.questions.map(question => question.enonce), source.questions.map(question => question.enonce))
+  assert((await stat(new URL('../../public' + exercise.support.audio, import.meta.url))).size > 1000)
+})

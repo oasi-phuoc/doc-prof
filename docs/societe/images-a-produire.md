@@ -79,7 +79,6 @@ Pour remplacer un emplacement, enregistrer l’image au chemin indiqué. Pour un
 
 | Scène | Action | Emplacement |
 |---|---|---|
-| À la caisse maladie | Une personne montre une ligne du décompte à une personne de la caisse. | [Ouvrir](../../public/lib/images/societe/theorie/scene-caisse-maladie.webp) |
 | Consultation de quartier | Des habitants examinent le plan de la place et discutent d’une proposition. | [Ouvrir](../../public/lib/images/societe/theorie/scene-consultation.webp) |
 
 [Avancement et sources](avancement.md)
