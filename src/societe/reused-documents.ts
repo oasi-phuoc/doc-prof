@@ -6,7 +6,11 @@ const readingReferences: Readonly<Record<string, readonly (readonly [string, str
   cantons: [['tcf-a1-tpa-ce-2', 'publicite']],
   eaux: [['delf-a1v-ce-023', 'email'], ['delf-a1s-ce-040', 'publicite']],
   langues: [['delf-a1v-ce-062', 'panneau']],
-  histoire: [['delf-a2j-ce-015', 'annonce']],
+  histoire: [
+    ['delf-a2j-ce-015', 'annonce'],
+    ['delf-a2r-ce-013', 'publicite'],
+    ['delf-a2r-ce-049', 'panneau'],
+  ],
   commune: [
     ['delf-a2j-ce-038', 'panneau'],
     ['delf-a2j-ce-013', 'affiche'],
@@ -37,7 +41,7 @@ const writingReferences: Readonly<Record<string, readonly string[]>> = {
   paysages: ['delf-a1s-pe-027'],
   eaux: ['delf-a1s-pe-031'],
   langues: ['delf-a1s-pe-038'],
-  histoire: ['delf-a2r-pe-007'],
+  histoire: ['delf-a2r-pe-007', 'delf-a2j-pe-028', 'tcf-a2-dlg-musee'],
   commune: ['delf-a1s-pe-029', 'delf-a1s-pe-039', 'tcf-a1-sem1-pe-1'],
   transports: ['tcf-a2-dlg-gare', 'tcf-a2-dlg-velo', 'delf-a2r-pe-038', 'delf-a2r-pe-045', 'delf-a2j-pe-024'],
   logement: ['delf-a1v-pe-043', 'delf-a2r-pe-043', 'tcf-a2p-s2-pe-2', 'tcf-a2-dlg-appartement'],
@@ -45,6 +49,8 @@ const writingReferences: Readonly<Record<string, readonly string[]>> = {
 }
 
 const writingTitles: Readonly<Partial<Record<string, string>>> = {
+  'delf-a2j-pe-028': 'Accepter une invitation au musée',
+  'tcf-a2-dlg-musee': 'Compléter un échange à la billetterie du musée',
   'delf-a1s-pe-029': 'S’inscrire au centre de loisirs des Pâquis',
   'delf-a1s-pe-039': 'Indiquer ses jours de cantine et ses allergies',
   'tcf-a1-sem1-pe-1': 'S’inscrire à un cours à la piscine de Sion',

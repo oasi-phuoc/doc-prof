@@ -3,6 +3,7 @@ import type { TcfPoImageInteraction, TcfReplique } from '@/tcf/types'
 import { societeTcfLevels } from './communication'
 import { communeOral } from './commune-oral'
 import { formationOral } from './formation-oral'
+import { histoireOral } from './histoire-oral'
 import { logementOral } from './logement-oral'
 import { transportOral } from './transports-oral'
 import type { SocieteUnite } from './types'
@@ -74,7 +75,37 @@ const extraReferences: Readonly<Record<string, readonly Reference[]>> = {
   paysages: [['tcf-a0a1-po-img-a-l-hotel', 'Demander un hébergement pour une sortie']],
   eaux: [['delf-a1s-po-024', 'Louer un vélo pour longer le lac']],
   langues: [['tcf-a0a1-po-img-a-la-poste', 'Donner une adresse pour envoyer un colis'], ['delf-a1v-po-006', 'Choisir un livre en français']],
-  histoire: [['delf-a2j-po-017', 'Se renseigner sur les visites de la ville']],
+  histoire: [
+    ['delf-a2j-po-017', 'Se renseigner sur les visites de la ville'],
+    ['delf-a2j-po-005', 'Proposer un concert de chansons d’autrefois', {
+      task: 'proposer le concert parce que vous vous intéressez aux chansons d’autrefois, puis convenir d’un lieu de rendez-vous',
+      echanges: [
+        ['Tu préfères le cirque ou le concert ?', 'Je choisirais le concert. La chanteuse reprend des chansons du répertoire ancien. Ça te dit ?'],
+        ['Oui, le concert commence à 19 h. On se retrouve où ?', 'Retrouvons-nous devant la salle à 18 h 45 pour lire le programme.'],
+      ],
+    }],
+    ['delf-a2j-po-023', 'Choisir un livre illustré sur le passé de la ville', {
+      task: 'demander un livre sur le passé de la ville à offrir et dire si vous préférez des photos ou de longs textes',
+      echanges: [
+        ['Bonjour, vous cherchez un livre à offrir ?', 'Oui. Ma famille d’accueil aime l’histoire de la ville. Avez-vous un livre facile à lire sur ce sujet ?'],
+        ['Celui-ci a surtout des photos, celui-là contient de longs textes.', 'Je vais prendre celui avec les photos. Pourriez-vous l’emballer, s’il vous plaît ?'],
+      ],
+    }],
+    ['delf-a2r-po-002', 'Choisir un souvenir qui montre l’évolution du village', {
+      task: 'choisir un souvenir à offrir et expliquer en quoi il montre comment le village a changé',
+      echanges: [
+        ['Quel souvenir veux-tu rapporter de Zermatt ?', 'Le livre de photos me plaît. On pourrait y voir le village avant les grandes constructions.'],
+        ['Regarde, il y a d’anciennes photos et des vues d’aujourd’hui.', 'Alors je prends le livre. On pourra comparer les maisons et les chemins.'],
+      ],
+    }],
+    ['delf-a2r-po-012', 'Vérifier les sous-titres d’un documentaire historique', {
+      task: 'demander un billet pour le documentaire et vérifier dans quelle langue vous pourrez lire les sous-titres',
+      echanges: [
+        ['Bonjour, pour quel film souhaitez-vous un billet ?', 'Pour le documentaire sur les habitantes de Lausanne, s’il vous plaît. Est-ce qu’il est sous-titré ?'],
+        ['Oui. La séance de 18 h a des sous-titres en français.', 'Je prends cette séance. Est-ce que je peux bénéficier du tarif étudiant ?'],
+      ],
+    }],
+  ],
   commune: [
     ['tcf-a1a2-po-img-inscription-creche', 'Se renseigner sur une inscription à la crèche'],
     ['tcf-a1a2-po-img-bibliotheque', 'Rendre et emprunter des livres à la bibliothèque'],
@@ -152,6 +183,7 @@ function importedExercise(unit: SocieteUnite, [sourceId, title, adaptation]: Ref
 }
 
 const extraOral: Readonly<Partial<Record<string, typeof transportOral>>> = {
+  histoire: histoireOral,
   commune: communeOral,
   transports: transportOral,
   logement: logementOral,
