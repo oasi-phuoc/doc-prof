@@ -1,5 +1,7 @@
 import type { TcfPeExercise } from '@/tcf/types'
 import { authoredWriting, type SanteWritingDraft } from './authored-writing'
+import { hygieneWritingDrafts } from './hygiene-writing'
+import { foodHabitsWritingDrafts } from './food-habits-writing'
 
 const drafts: Readonly<Record<string, readonly (SanteWritingDraft & { slug: string })[]>> = {
   hygiene: [
@@ -29,6 +31,7 @@ const drafts: Readonly<Record<string, readonly (SanteWritingDraft & { slug: stri
       prompt: 'Votre groupe organise une fête dans la cour. Rédigez une courte affiche pour indiquer où se laver les mains. Donnez le chemin, précisez le matériel disponible et dites à qui signaler un manque de savon.',
       model: 'Pour vous laver les mains, traversez la cour et suivez les flèches devant la porte bleue. Le lavabo se trouve à gauche dans le couloir. Il y a du savon et du papier pour les mains. Si le flacon est vide, prévenez une personne à l’accueil de la fête.',
     },
+    ...hygieneWritingDrafts,
   ],
   alimentation: [
     {
@@ -58,6 +61,7 @@ const drafts: Readonly<Record<string, readonly (SanteWritingDraft & { slug: stri
       prompt: 'Le stand prépare une seule formule pour la fête. Écrivez à l’équipe. Proposez une deuxième formule et expliquez pourquoi elle peut convenir à d’autres personnes. Demandez le prix prévu et la date pour confirmer la commande.',
       model: 'Bonjour,\n\nLe stand propose un sandwich au jambon. Est-ce qu’on peut aussi proposer un sandwich au fromage et aux crudités ? Plusieurs élèves mangent sans viande. Quel prix prévoyez-vous pour cette formule avec un fruit ? Dites-moi jusqu’à quel jour on peut confirmer le nombre de repas.\n\nMerci,\nNoé',
     },
+    ...foodHabitsWritingDrafts,
   ],
 }
 

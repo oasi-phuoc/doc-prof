@@ -1,4 +1,6 @@
 import type { SanteReadingDraft } from './types'
+import { foodHabitsPosters } from './food-habits-reading'
+import { hygienePosters } from './hygiene-reading'
 
 export const dailyLifeReadings: Readonly<Partial<Record<string, readonly SanteReadingDraft[]>>> = {
   hygiene: [
@@ -50,6 +52,7 @@ export const dailyLifeReadings: Readonly<Partial<Record<string, readonly SanteRe
         ['Où peut s’asseoir une personne qui veut observer sans participer ?', 'Près de la porte.', 'Près du miroir, à la place de Léon.', 'Au milieu du passage vers le panier.'],
       ],
     },
+    ...hygienePosters,
   ],
   alimentation: [
     {
@@ -100,5 +103,6 @@ export const dailyLifeReadings: Readonly<Partial<Record<string, readonly SanteRe
         ['À qui s’adresse une personne qui a besoin de conserver sa boîte jusqu’à son départ ?', 'À l’accueil.', 'Au groupe qui partage le pain.', 'À la personne dont le prénom est sur l’étagère du haut.'],
       ],
     },
+    ...foodHabitsPosters,
   ],
 }

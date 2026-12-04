@@ -24,7 +24,8 @@ export function CeMessageImage({ exercise, genre, title }: { exercise: TcfCeExer
     </dl>
     <div className="ce-message-source ce-email-text">{text}</div>
   </div></div>
-  if (medium === 'affiche') return <div className="ce-message-export"><article className="ce-poster-paper">
+  if (medium === 'affiche' || medium === 'publicite') return <div className="ce-message-export"><article
+    className={medium === 'publicite' ? 'ce-poster-paper ce-ad-paper' : 'ce-poster-paper'}>
     <header className="ce-poster-title">{title}</header>
     <div className="ce-message-source ce-poster-text">{text}</div>
   </article></div>

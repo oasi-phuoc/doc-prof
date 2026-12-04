@@ -1,0 +1,136 @@
+import type { SanteReadingDraft } from './types'
+
+export const foodHabitsPosters: readonly SanteReadingDraft[] = [
+  {
+    id: 'sante-alimentation-ce-a2-bon-du-marche',
+    title: 'Votre bon pour le marché de quartier',
+    genre: 'a',
+    text: 'Les élèves du centre reçoivent un bon de 5 francs pour le marché du mercredi. Choisissez des fruits ou des légumes aux stands qui portent un panneau vert. Montrez le bon avant de payer. Si le total dépasse 5 francs, vous payez la différence. Si le total est inférieur à 5 francs, le vendeur ne rend pas de monnaie sur le bon. Le marché ouvre de 15 h à 18 h sur la place. Le bon est valable jusqu’à la fin du mois.',
+    questions: [
+      ['Où peut-on utiliser le bon ?', 'Dans les stands avec un panneau vert.', 'Dans tous les magasins de la place.', 'Seulement à l’accueil du centre.'],
+      ['Que doit payer une personne si ses achats coûtent 7 francs ?', '2 francs en plus du bon.', '5 francs en plus du bon.', 'Rien du tout.'],
+      ['Que reçoit une personne si son achat coûte 4 francs ?', 'Les produits, sans monnaie sur le bon.', 'Les produits et 1 franc en monnaie.', 'Un nouveau bon de 5 francs.'],
+      ['Quand peut-on passer au marché avec le bon ?', 'Mercredi à 16 h, avant la fin du mois.', 'Mardi à 17 h, avant la fin du mois.', 'Mercredi à 19 h, le lendemain de sa date de fin.'],
+    ],
+  },
+  {
+    id: 'sante-alimentation-ce-a2-bar-a-salades',
+    title: 'Composez votre salade au marché couvert',
+    genre: 'p',
+    text: 'À la pause de midi, le bar à salades du marché couvert propose deux bols. Le petit bol à 7 francs contient une base et deux garnitures. Le grand bol à 10 francs contient une base et quatre garnitures. Choisissez une base de riz ou de salade verte. Les garnitures changent chaque jour. Aujourd’hui, vous pouvez ajouter des carottes, des pois chiches, du concombre ou des dés de fromage. Le prix de la sauce est compris.',
+    questions: [
+      ['Quelle formule permet de choisir toutes les garnitures du jour ?', 'Le grand bol à 10 francs.', 'Le petit bol à 7 francs.', 'Deux bases sans garniture.'],
+      ['Que choisit-on si on veut une salade verte sans riz ?', 'La salade verte comme base.', 'Le concombre comme base.', 'Le grand bol avec les deux bases.'],
+      ['Combien coûte un petit bol avec sa sauce ?', '7 francs.', '8 francs.', '10 francs.'],
+      ['Quel produit est disponible comme garniture aujourd’hui ?', 'Le concombre.', 'La pomme.', 'Le pain complet.'],
+    ],
+  },
+  {
+    id: 'sante-alimentation-ce-a2-formules-stade',
+    title: 'Deux formules au stand du stade',
+    genre: 'p',
+    text: 'Samedi, le stand du stade ouvre à 11 h. La formule Midi comprend une assiette de pommes de terre, une salade et un verre d’eau. Elle coûte 11 francs et se commande de 11 h à 13 h 30. La formule Pause coûte 5 francs. Elle comprend une petite part de gâteau et une pomme. Elle est disponible toute la journée. Les personnes qui prennent la formule Midi peuvent apporter leur propre assiette. Le stand ferme à 17 h.',
+    questions: [
+      ['Que peut encore acheter une personne qui arrive à 15 h ?', 'La formule Pause.', 'La formule Midi seulement.', 'Les deux formules.'],
+      ['Que reçoit-on dans la formule avec des pommes de terre ?', 'Une salade et un verre d’eau.', 'Un morceau de gâteau et une pomme.', 'Une salade et un jus de pomme.'],
+      ['Combien paient deux personnes qui choisissent la formule Pause ?', '10 francs.', '11 francs.', '16 francs.'],
+      ['Que pouvez-vous apporter pour la formule Midi ?', 'Votre propre assiette.', 'Les pommes de terre du repas.', 'Une pomme à la place de la salade.'],
+    ],
+  },
+  {
+    id: 'sante-alimentation-ce-a2-gouter-collectif',
+    title: 'Commandez un goûter pour votre groupe',
+    genre: 'p',
+    text: 'Le Fournil des Platanes prépare des goûters pour des groupes de six personnes ou plus. Le sac Découverte contient un petit pain et un fruit par personne. Il coûte 4 francs par personne. Vous pouvez ajouter une boisson pour 1 franc par personne. Commandez au plus tard la veille avant 16 h. Vous pouvez retirer le sac à partir de 8 h le lendemain. La livraison est possible uniquement pour les groupes de douze personnes ou plus.',
+    questions: [
+      ['Que reçoit chaque personne dans le sac sans supplément ?', 'Un petit pain et un fruit.', 'Un fruit et une boisson.', 'Deux petits pains et une boisson.'],
+      ['Combien coûte le goûter avec une boisson par personne ?', '5 francs par personne.', '4 francs pour le groupe.', '6 francs par personne.'],
+      ['Comment un groupe de huit personnes peut-il recevoir le goûter ?', 'En venant le retirer au fournil.', 'En demandant la livraison.', 'En attendant qu’un douzième sac soit vendu.'],
+      ['Quand commander un sac nécessaire vendredi à 9 h ?', 'Jeudi avant 16 h.', 'Vendredi à 8 h.', 'Jeudi après 16 h.'],
+    ],
+  },
+  {
+    id: 'sante-alimentation-ce-a2-etiquettes-repas-commun',
+    title: 'Indiquer ce que contient un plat partagé',
+    genre: 'a',
+    text: 'Vendredi, chacun peut apporter un plat pour le repas du groupe. Inscrivez le nom du plat et ses ingrédients sur une carte blanche. Fixez la carte devant le plat pour que les personnes puissent la lire. Placez les plats salés sur la table de gauche et les desserts sur la table de droite. Apportez aussi une cuillère pour servir votre plat. À la fin du repas, reprenez la cuillère et votre récipient. Les cartes restent sur la table pour l’équipe du foyer.',
+    questions: [
+      ['Quelles informations faut-il écrire sur la carte ?', 'Le nom du plat et ses ingrédients.', 'Le nom de l’élève et son numéro de table.', 'Le prix du plat et l’heure de départ.'],
+      ['Où faut-il placer un plat de riz salé ?', 'Sur la table de gauche, avec sa carte devant.', 'Sur la table de droite, avec sa carte dans le plat.', 'Sur une table libre, sans carte.'],
+      ['Quel objet faut-il apporter pour que les personnes puissent se servir ?', 'Une cuillère pour son plat.', 'Un couteau pour chaque élève.', 'Une deuxième carte blanche.'],
+      ['Que faut-il laisser sur la table en repartant ?', 'La carte.', 'La cuillère.', 'Le récipient.'],
+    ],
+  },
+  {
+    id: 'sante-alimentation-ce-a2-repas-apres-service',
+    title: 'Un repas après le service du soir',
+    genre: 'a',
+    text: 'Les équipes qui terminent leur stage après 19 h peuvent réserver un repas au foyer. Inscrivez votre prénom et votre heure d’arrivée sur la liste du jour avant 16 h. L’équipe garde les repas jusqu’à 20 h 30. À l’arrivée, montrez votre carte d’élève. Si vous êtes en retard, appelez l’accueil avant 20 h. En cas d’annulation, barrez votre nom sur la liste avant 18 h. Une autre personne pourra alors demander cette place.',
+    questions: [
+      ['Qui est concerné par ce repas ?', 'Les équipes qui terminent leur stage après 19 h.', 'Toutes les classes qui mangent à midi.', 'Les élèves qui arrivent le matin.'],
+      ['Que doit indiquer une personne qui veut manger à 19 h 45 ?', 'Son prénom et son heure d’arrivée.', 'Le nom du plat et son adresse.', 'Son heure de départ et son numéro de caisse.'],
+      ['Que faut-il montrer pour prendre le repas ?', 'Sa carte d’élève.', 'Une photo du menu.', 'Une preuve de paiement du stage.'],
+      ['Que faire si son bus est en retard et qu’on ne peut arriver qu’à 20 h 15 ?', 'Appeler l’accueil avant 20 h.', 'Attendre 20 h 30 pour donner son nom.', 'Se réinscrire après 20 h.'],
+    ],
+  },
+  {
+    id: 'sante-alimentation-ce-a2-bocal-consigne',
+    title: 'Une salade à emporter dans un bocal',
+    genre: 'p',
+    text: 'Le comptoir de la gare propose une salade de saison à emporter. La salade coûte 8 francs. Si vous choisissez le bocal réutilisable, vous payez 3 francs de plus au moment de l’achat. Nous vous rendons les 3 francs quand vous rapportez le bocal vide au comptoir. Gardez le couvercle et apportez le bocal du lundi au samedi. Vous pouvez aussi prendre la salade dans votre propre boîte, sans supplément. Les deux options sont disponibles jusqu’à 17 h.',
+    questions: [
+      ['Combien paie-t-on au départ si on utilise le bocal du comptoir ?', '11 francs.', '8 francs.', '3 francs.'],
+      ['Que faut-il rapporter pour recevoir les 3 francs ?', 'Le bocal vide avec son couvercle.', 'Une boîte personnelle et le ticket du train.', 'Le couvercle seulement.'],
+      ['Que paie une personne qui apporte sa propre boîte ?', 'Uniquement le prix de la salade.', 'Le prix de la salade et 3 francs.', 'Seulement les 3 francs du contenant.'],
+      ['Quel jour peut-on rapporter un bocal ?', 'Le samedi.', 'Le dimanche.', 'Seulement le lundi.'],
+    ],
+  },
+  {
+    id: 'sante-alimentation-ce-a2-cuisine-dimanche',
+    title: 'Cuisiner avec deux amis au foyer',
+    genre: 'a',
+    text: 'Dimanche matin, le foyer organise un atelier pour préparer un repas à trois. Chaque groupe choisit une recette sur place. Le foyer prête les bols et les ustensiles. Apportez un tablier et une boîte vide pour emporter une part. L’atelier commence à 10 h et le repas se termine à 13 h. Inscrivez les trois prénoms sur la même fiche jeudi au plus tard. Si vous venez seul, donnez seulement votre prénom. L’équipe vous proposera un groupe le dimanche.',
+    questions: [
+      ['Quand les groupes choisissent-ils leur recette ?', 'Sur place pendant l’atelier.', 'Jeudi au moment de l’inscription.', 'Après le repas de 13 h.'],
+      ['Que doit prendre une personne qui veut rapporter sa part ?', 'Une boîte vide.', 'Un bol du foyer.', 'Une fiche d’inscription de plus.'],
+      ['Comment trois amis doivent-ils s’inscrire ?', 'En donnant leurs trois prénoms sur la même fiche.', 'En choisissant chacun une recette différente.', 'En s’inscrivant seulement le dimanche matin.'],
+      ['Que propose le foyer aux personnes qui s’inscrivent seules ?', 'Un groupe le jour de l’atelier.', 'Un autre atelier en semaine.', 'Un repas à emporter sans participer.'],
+    ],
+  },
+  {
+    id: 'sante-alimentation-ce-a2-choix-avant-midi',
+    title: 'Réserver le repas du mercredi',
+    genre: 'a',
+    text: 'Mercredi, la cantine propose du couscous ou une tarte aux légumes. Le nombre de parts de tarte est limité. Pour réserver une part, choisissez votre plat sur la borne du couloir avant 10 h. Les tickets sont imprimés au moment du choix. À midi, prenez la file qui porte le nom de votre plat et montrez votre ticket. Si vous n’avez pas choisi le matin, passez à la caisse après 12 h 30. Elle vous indiquera ce qui reste.',
+    questions: [
+      ['Pourquoi réserver la tarte le matin ?', 'Le nombre de parts est limité.', 'La tarte coûte moins cher le matin.', 'La tarte est seulement servie à 10 h.'],
+      ['Qu’obtient-on à la borne après avoir choisi ?', 'Un ticket à montrer à midi.', 'Une part de tarte tout de suite.', 'Une carte qui permet de changer de plat.'],
+      ['Quelle file prend une élève qui a réservé du couscous ?', 'La file qui porte le nom du couscous.', 'La file de la tarte aux légumes.', 'La file de la caisse après 12 h 30.'],
+      ['Que fait un élève qui n’a pas réservé ?', 'Il demande à la caisse après 12 h 30 ce qui reste.', 'Il reprend son ticket à la borne après 13 h.', 'Il doit choisir une tarte dans la file du couscous.'],
+    ],
+  },
+  {
+    id: 'sante-alimentation-ce-a2-degustation-de-pains',
+    title: 'Goûtez trois pains à la boulangerie',
+    genre: 'p',
+    text: 'La boulangerie du Passage vous invite à goûter trois pains samedi de 14 h à 16 h. Il y a un pain blanc, un pain aux graines et un petit pain aux raisins. La dégustation est gratuite. Si vous aimez un pain, demandez une fiche avec son nom et ses ingrédients à la vendeuse. Les grands pains se vendent entiers ou par moitié. Le petit pain aux raisins se vend à l’unité et coûte 2 francs.',
+    questions: [
+      ['À quel moment peut-on goûter les pains ?', 'Samedi à 15 h.', 'Samedi à 12 h.', 'Dimanche à 15 h.'],
+      ['Que doit payer une personne qui veut seulement goûter ?', 'Rien.', '2 francs par pain goûté.', 'Le prix d’un grand pain.'],
+      ['Que demander pour connaître les ingrédients d’un pain ?', 'Une fiche à la vendeuse.', 'Une moitié de pain.', 'Une carte de réservation.'],
+      ['Combien paie-t-on pour deux petits pains aux raisins ?', '4 francs.', '2 francs.', '6 francs.'],
+    ],
+  },
+  {
+    id: 'sante-alimentation-ce-a2-paniers-du-match',
+    title: 'Les paniers du tournoi de dimanche',
+    genre: 'a',
+    text: 'Le club prévoit deux types de paniers pour le tournoi de dimanche. Le panier Avant-match contient un fruit et un petit pain. Il est distribué dès 8 h au stand d’accueil. Le panier Repas contient une grande salade ou un sandwich, selon le choix indiqué sur la fiche de l’équipe. Il se retire entre 11 h 30 et 13 h, près du terrain numéro 2. Le responsable de l’équipe retire les paniers et vérifie le nombre de joueurs avant la distribution.',
+    questions: [
+      ['Où se trouve le panier à prendre avant le premier match ?', 'Au stand d’accueil à partir de 8 h.', 'Près du terrain numéro 2 à partir de 11 h 30.', 'Au vestiaire après 13 h.'],
+      ['Qu’est-ce qui change selon la fiche de l’équipe ?', 'Le choix de la salade ou du sandwich.', 'L’heure du premier match.', 'Le fruit du panier Avant-match.'],
+      ['Quel panier retire-t-on à midi près du terrain numéro 2 ?', 'Le panier Repas.', 'Le panier Avant-match.', 'Les deux paniers au même endroit.'],
+      ['Que vérifie le responsable avant de distribuer ?', 'Le nombre de joueurs.', 'La liste des buts du matin.', 'Le prix de chaque fruit.'],
+    ],
+  },
+]

@@ -10,10 +10,11 @@ import { dentalReadingId, pharmacyReadingIds } from './soins-topics'
 import { wellbeingReadings } from './wellbeing-reading'
 import { dailyLifeReadings } from './daily-life-reading'
 
-export type SanteDocumentGenre = 'email' | 'whatsapp' | 'affiche'
+export type SanteDocumentGenre = 'email' | 'whatsapp' | 'affiche' | 'publicite'
 const levels: Readonly<Record<string, TcfNiveau>> = { A1: 'A0-A1', A2: 'A1-A2', B1: 'A2-B1' }
-const genres: Readonly<Record<string, SanteDocumentGenre>> = { e: 'email', w: 'whatsapp', a: 'affiche' }
+const genres: Readonly<Record<string, SanteDocumentGenre>> = { e: 'email', w: 'whatsapp', a: 'affiche', p: 'publicite' }
 const documentGenres = new Map<string, SanteDocumentGenre>()
+const posterReadingIds = new Set<string>()
 const types = new Map<string, string>([['corps', BODY_GAME_TYPE]])
 
 function question([enonce, answer, ...others]: string[]): TcfQuestion {
@@ -40,6 +41,9 @@ for (const [topic, documents] of Object.entries(byTopic)) {
   types.set(topic, type)
   banks.set(type, [...documents, ...supplemental].map(({ id, title, level, text, genre, questions }) => {
     documentGenres.set(id, genres[genre]!)
+    if (level === 'A2' && (topic === 'hygiene' || topic === 'alimentation') && (genre === 'e' || genre === 'w')) {
+      posterReadingIds.add(id)
+    }
     return {
       id, niveau: levels[level]!, competence: 'CE', type_exercice: 'annonce', scene: title,
       support: { titre: title, texte: text, image: null },
@@ -61,6 +65,10 @@ export function santeReadingBank(type: string): readonly TcfCeAnnonce[] | undefi
 
 export function santeReadingGenre(id: string): SanteDocumentGenre | undefined {
   return documentGenres.get(id)
+}
+
+export function santeReadingArtworkGenre(id: string): SanteDocumentGenre | undefined {
+  return posterReadingIds.has(id) ? 'affiche' : santeReadingGenre(id)
 }
 
 export const santeReadingActivities: SanteActivity[] = [...types].filter(([, type]) => type !== BODY_GAME_TYPE).map(([topic, type]) => {

@@ -190,14 +190,16 @@ test('les thèmes proposent leurs banques de lecture et de production écrite', 
     const exerciseType = healthWriting.santeWritingType(topic)
     const writing = healthWriting.santeWritingBank(exerciseType)
     const b1Theme = ['sante-sante-mentale', 'sante-bien-etre', 'sante-stress'].includes(topic)
-    const a2Count = { 'sante-hygiene': 12, 'sante-alimentation': 14 }[topic]
-    const readingCount = b1Theme || a2Count ? 29 : 25
+    const a2ThemeCount = { 'sante-hygiene': 42, 'sante-alimentation': 40 }[topic]
+    const readingCount = a2ThemeCount ?? (b1Theme ? 29 : 25)
     const writingCount = { 'sante-maladies': 28, 'sante-specialistes': 26 }[topic] ?? readingCount
     assert.equal(new Set(reading.map(doc => doc.support.texte)).size, readingCount, topic)
     assert.equal(new Set(writing.map(doc => doc.id)).size, writingCount, topic)
-    if (a2Count) {
-      assert.equal(reading.filter(({ niveau }) => niveau === 'A1-A2').length, a2Count, topic)
-      assert.equal(writing.filter(({ niveau }) => niveau === 'A1-A2').length, a2Count, topic)
+    if (a2ThemeCount) {
+      const a2Readings = reading.filter(({ niveau }) => niveau === 'A1-A2')
+      assert.equal(a2Readings.length, 25, topic)
+      assert.equal(writing.filter(({ niveau }) => niveau === 'A1-A2').length, 25, topic)
+      assert.deepEqual(new Set(a2Readings.map(document => ceArtFor(document)?.genre)), new Set(['affiche', 'publicite']), topic)
       const shortTopic = topic.slice('sante-'.length)
       for (const { id } of dailyLifeReadings[shortTopic]) {
         const exercise = reading.find(document => document.id === id)
@@ -247,7 +249,7 @@ test('les thèmes proposent leurs banques de lecture et de production écrite', 
       doc.type_exercice === 'image_question' ? doc.support.image : undefined,
     ]))
     assert.equal(new Set(writingPrompts).size, writingCount, topic)
-    assert.equal(new Set(reading.map(doc => artworks.find(art => art.id === doc.id)?.genre).filter(Boolean)).size, 3, topic)
+    assert.equal(new Set(reading.map(doc => artworks.find(art => art.id === doc.id)?.genre).filter(Boolean)).size, a2ThemeCount ? 4 : 3, topic)
     for (const document of reading) {
       if (document.support.tableau_vrai_faux) continue
       const artwork = artworks.find(art => art.id === document.id)

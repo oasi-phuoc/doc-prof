@@ -7,7 +7,7 @@ export type SanteLevel = 'A1' | 'A2' | 'B1'
 export type SanteReadingDraft = {
   id: string
   title: string
-  genre: 'e' | 'w' | 'a'
+  genre: 'e' | 'w' | 'a' | 'p'
   text: string
   questions: [question: string, answer: string, distractor1: string, distractor2: string][]
 }
