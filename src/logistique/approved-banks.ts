@@ -415,6 +415,7 @@ import { evaluerStockageManutentionHistoriqueV122 } from './banks/ancienne-banqu
 import { evaluerDistributionTransportsHistoriqueV123 } from './banks/ancienne-banque-distribution-transports-evaluee-v123'
 import { evaluerFicoIctHistoriquesV124 } from './banks/ancienne-banque-fico-ict-evaluee-v124'
 import { resumesFondationsV125 } from './banks/resumes-fondations-100-104-v125'
+import { resumesFondationsV126 } from './banks/resumes-fondations-105-110-v126'
 import { rewriteLogistiqueSummaries } from './theory-summary'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
@@ -1397,6 +1398,11 @@ const resumesPremieresFondationsPublication: LogistiquePublication = {
   units: rewriteLogistiqueSummaries(ancienneBanqueV124Publication.units, resumesFondationsV125),
 }
 
+const resumesFondationsPublication: LogistiquePublication = {
+  revision: 'logistique-resumes-fondations-v126',
+  units: rewriteLogistiqueSummaries(resumesPremieresFondationsPublication.units, resumesFondationsV126),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1601,6 +1607,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   ancienneBanqueV123Publication,
   ancienneBanqueV124Publication,
   resumesPremieresFondationsPublication,
+  resumesFondationsPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

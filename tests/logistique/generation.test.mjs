@@ -330,6 +330,18 @@ test('les résumés 100 à 104 reprennent les 115 paragraphes du cours dans l’
   assert.match(text('104'), /Approvisionnement → Transport \/ Transbordement \/ Stockage[\s\S]*méta-logistique/)
 })
 
+test('les résumés 105 à 110 reprennent les 214 paragraphes tout en gardant les références et les calculs', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-fondations-v125', 'logistique-resumes-fondations-v126',
+    { 105: 44, 106: 44, 107: 44, 108: 23, 109: 22, 110: 37 }, '../../docs/logistique/preparation/registre-resumes-105-110-v126.tsv')
+  const text = (code) => reviewed.find(({ module }) => code === module).summaryBlocks.map(({ text }) => text).join('\n')
+  assert.match(text('105'), /−18 °C[\s\S]*humidité relative[\s\S]*environ \{g\}90 %/)
+  assert.match(text('106'), /art\. 7, al\. 6[\s\S]*250 postes à plein temps[\s\S]*cinq types de décharges/)
+  assert.match(text('107'), /90 à 99 %[\s\S]*1983[\s\S]*OLED[\s\S]*OMoD[\s\S]*OREA/)
+  assert.match(text('108'), /ISO 14001[\s\S]*ISO 20121[\s\S]*17 objectifs[\s\S]*169 sous-objectifs/)
+  assert.match(text('109'), /179 CP[\s\S]*321ter CP[\s\S]*321a, al\. 4, CO[\s\S]*LPD/)
+  assert.match(text('110'), /250 pièces nécessaires − 100 disponibles − 50 attendues[\s\S]*360 ÷ 1,5[\s\S]*90,46 %[\s\S]*53,25 %/)
+})
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
