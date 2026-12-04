@@ -1,6 +1,6 @@
 # Revue des mains, des bras et des prises
 
-Le [catalogue CSV](revue-mains-bras.csv) répertorie **8 843 fichiers** de TCF, Société, Grammaire et Science et santé. Les **14 images à reprendre** sont décrites ci-dessous avec leur emplacement et la correction attendue.
+Le [catalogue CSV](revue-mains-bras.csv) répertorie **8 843 fichiers** de TCF, Société, Grammaire et Science et santé. Les **18 images à reprendre** sont décrites ci-dessous avec leur emplacement et la correction attendue.
 
 Inventaire établi le 4 décembre 2026 à partir de 7c0251195. Il inclut les images suivies dans les dossiers des quatre domaines et les fichiers image partagés référencés explicitement dans leurs banques. Chaque chemin figure une seule fois. La colonne des domaines associés indique les réutilisations retrouvées dans les banques. Certains fichiers sont des réserves et certaines références sont construites par le code.
 
@@ -8,11 +8,11 @@ Inventaire établi le 4 décembre 2026 à partir de 7c0251195. Il inclut les ima
 
 | Domaine | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler | Triées sur vignettes | À examiner |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| TCF | 6 349 | 5 | 911 | 1 169 | 410 | 3 854 |
+| TCF | 6 349 | 9 | 3 018 | 3 322 | 0 | 0 |
 | Société | 419 | 0 | 92 | 327 | 0 | 0 |
 | Grammaire | 734 | 1 | 733 | 0 | 0 | 0 |
 | Science et santé | 1 341 | 8 | 940 | 393 | 0 | 0 |
-| **Total** | 8 843 | 14 | 2 676 | 1 889 | 410 | 3 854 |
+| **Total** | 8 843 | 18 | 4 783 | 4 042 | 0 | 0 |
 
 - a_reprendre correspond à un défaut localisé qui gêne la lecture de la scène ou du geste.
 - revue correspond à une image examinée sur une planche de douze, avec agrandissement des détails lorsque nécessaire.
@@ -33,10 +33,14 @@ Pour chaque remplacement, conserver le cadrage, les personnages et leurs accesso
 | [tc-0345](../../public/lib/images/tcf/po/a2/a2r-013.webp) | Choisir une trousse dans une papeterie | **Prise d’objet.** La trousse bleue apparaît entre les deux trousses tenues, sans appui visible. [Signalement Vie scolaire](../vie-scolaire/illustrations-po.md#scènes-à-reprendre--mains-bras-et-prises) | Poser la trousse bleue à portée du doigt qui la désigne. |
 | [tc-0391](../../public/lib/images/tcf/po/a2/mot-de-passe.webp) | Mot de passe oublié | **Anatomie.** Trois manches semblent partir du corps de l’élève. [Signalement Vie scolaire](../vie-scolaire/illustrations-po.md#scènes-à-reprendre--mains-bras-et-prises) | Donner deux bras à l’élève et conserver le geste de l’adulte qui montre l’écran. |
 | [tc-0758](../../public/lib/images/tcf/co/scenes/magasins/les-achats-leurre-1.webp) | Chez le coiffeur, image leurre de « Les achats » | **Geste.** Les lames des ciseaux se referment contre les dents du peigne. | Montrer une petite mèche entre les lames en plaçant le peigne à côté de la zone de coupe. |
+| [tc-0956](../../public/lib/images/tcf/qcm-audit/885edeb02c7b.webp) | Coiffeur en gros plan | **Geste.** Les dents du peigne se trouvent entre les lames des ciseaux. La mèche tenue se trouve à côté. | Décaler le peigne et placer une petite mèche entre les lames. |
+| [tc-2737](../../public/lib/images/tcf/qcm-audit/qcm-corr19-005-coiffure-sans-titre.png) | Salon de coiffure, QCM de compréhension orale | **Geste.** Les ciseaux sont orientés vers la pointe du peigne et l’une des lames vient sur ses dents. | Écarter le peigne de la trajectoire des lames et clarifier le contact avec les cheveux. |
+| [tc-3247](../../public/lib/images/tcf/qcm-audit/qcm-delf21-ouvrir-fenetre.png) | Ouvrir la fenêtre de la voiture | **Cadrage du geste.** La vue extérieure montre l’avant-bras en train d’actionner le bouton intérieur dans une découpe de la portière fermée. | Montrer la main sur le bouton depuis l’habitacle et garder la vitre partiellement ouverte. |
+| [tc-5906](../../public/lib/images/tcf/ce-art-generated/delf-a1v-ce-042.webp) | Panneau d’affichage de l’immeuble, annonce de cours de danse | **Anatomie.** Une manche sombre levée apparaît juste derrière l’épaule de la danseuse du premier plan. L’épaule de la personne à laquelle le bras appartient est masquée et le bras se lit comme un troisième bras de la danseuse. | Décaler le personnage du deuxième plan pour rendre visibles son épaule et le départ du bras levé. |
 
 ### Société
 
-Aucun défaut confirmé dans les images examinées à ce stade.
+Aucun défaut confirmé lors de la revue.
 
 ### Grammaire
 
@@ -57,19 +61,29 @@ Aucun défaut confirmé dans les images examinées à ce stade.
 | [sa-0821](../../public/lib/images/sante/anatomie/texte/transparent/rate-08.webp) | Montrer la rate sur un mannequin | **Geste.** L’index touche le foie. La rate est visible de l’autre côté du mannequin. | Placer le doigt sur la rate, à côté de l’estomac, en conservant la vue de face. |
 | [sa-0870](../../public/lib/images/sante/anatomie/texte/transparent/vessie-07.webp) | Montrer la vessie à l’échographie | **Anatomie.** Trois mains sont visibles sur la même personne. Une tient la sonde, une pointe l’écran et une porte l’appareil. | Poser l’appareil sur une table. Garder une main sur la sonde et l’autre pour montrer la vessie à l’écran. |
 
+## Images réutilisées entre domaines
+
+Ces lignes comptent les références partagées retrouvées dans les banques. Les fichiers figurent déjà dans le total du catalogue.
+
+| Domaine qui réutilise les fichiers | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler | Triées sur vignettes | À examiner |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Société | 66 | 0 | 66 | 0 | 0 | 0 |
+| Grammaire | 704 | 0 | 424 | 280 | 0 | 0 |
+| Science et santé | 37 | 0 | 37 | 0 | 0 | 0 |
+
 ## Détail de la couverture par famille
 
 ### TCF
 
 | Famille | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler | Triées sur vignettes | À examiner |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Autres visuels | 4 | 0 | 0 | 0 | 0 | 4 |
-| Catalogue TCF | 1 079 | 0 | 4 | 0 | 0 | 1 075 |
-| Supports illustrés de compréhension écrite | 162 | 0 | 0 | 0 | 0 | 162 |
+| Autres visuels | 4 | 0 | 1 | 3 | 0 | 0 |
+| Catalogue TCF | 1 079 | 0 | 342 | 737 | 0 | 0 |
+| Supports illustrés de compréhension écrite | 162 | 1 | 117 | 44 | 0 | 0 |
 | Compréhension orale | 473 | 1 | 472 | 0 | 0 | 0 |
-| Visuels partagés | 374 | 0 | 0 | 0 | 0 | 374 |
+| Visuels partagés | 374 | 0 | 104 | 270 | 0 | 0 |
 | Production orale | 407 | 4 | 403 | 0 | 0 | 0 |
-| Images de QCM | 3 850 | 0 | 32 | 1 169 | 410 | 2 239 |
+| Images de QCM | 3 850 | 3 | 1 579 | 2 268 | 0 | 0 |
 
 ### Société
 
