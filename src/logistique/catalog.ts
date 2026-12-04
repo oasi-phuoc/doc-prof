@@ -234,7 +234,7 @@ export function logistiquePhotoPath(src: unknown, diploma?: LogistiqueDiploma): 
 export function logistiqueVisualPath(src: unknown, diploma?: LogistiqueDiploma): src is string {
   return logistiquePhotoPath(src, diploma) ||
     (typeof src === 'string' && (
-      /^\/assets\/logistique\/\d{3}\/\d{3}\/commun\/[a-z0-9-]+-schema-v\d+\.webp$/.test(src) ||
+      /^\/assets\/logistique\/\d{3}\/\d{3}\/commun\/[a-z0-9-]+-(?:schema|exemple)-v\d+\.webp$/.test(src) ||
       /^\/assets\/logistique\/\d{3}\/\d{3}\/glossaire\/[a-z0-9-]+-photo-v\d+\.webp$/.test(src) ||
       /^\/assets\/logistique\/100\/105\/commun\/log-105-ghs-0[1-9]-pictogramme-v001\.webp$/.test(src)
     ))

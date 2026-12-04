@@ -1280,7 +1280,8 @@ test('les neuf thèmes atteignent les cibles de banque pour chacun des modules C
     unit.module, new Set(unit.blocks.filter(({ kind }) => kind === 'heading').map(({ text }) => text)),
   ]))
   assert.deepEqual([...activeThemes].sort(), ['100', '200', '300', '400', '500', '600', '700', '800', '900'])
-  for (const module of new Set(units.map((unit) => unit.module))) {
+  const exerciseModules = new Set(catalog.logistiqueTypes.filter(({ kind }) => kind === 'maths').map(({ module }) => module))
+  for (const module of exerciseModules) {
     if (!activeThemes.has(module[0] + '00')) continue
     const additions = units.filter((unit) => unit.module === module && unit.revision.startsWith('dossiers-'))
     assert(additions.length > 0, module)
@@ -1689,7 +1690,7 @@ test('les trois activités du 105 reprennent une fois chacun des neuf pictogramm
 })
 
 test('le QCM illustré mélange trois choix et garde une seule bonne photo après enregistrement', () => {
-  for (const diploma of ['CFC', 'AFP']) for (const module of ['105', '306', '403', '405', '408', '608']) {
+  for (const diploma of ['CFC', 'AFP']) for (const module of ['105', '306', '403', '405', '408', '409', '410', '601', '602', '608', '801']) {
     for (const domain of [`logistique-${diploma.toLowerCase()}`, 'logistique-eva']) {
       const page = { ...config(diploma, module, 'verification'), domain, logistiquePresentation: 'qcm-photos' }
       const positions = new Set()
@@ -1733,6 +1734,54 @@ test('les QCM des supports de charge et des formes de stockage gardent les photo
       assert(unit.visualExercise.photos.every(({ src }) => existsSync(root + '/public' + src)))
     }
   }
+})
+
+test('les QCM illustrés v148 couvrent cinq modules et conservent les révisions précédentes', () => {
+  const previous = logistiquePublications.find(({ revision }) => revision === 'logistique-falc-illustrations-v147')
+  const publication = logistiquePublications.find(({ revision }) => revision === 'logistique-qcm-photos-v148')
+  const expectedSections = { 101: '1.1 Activités logistiques', 209: '9.1.1 Le droit de réclamation' }
+  const relinked = []
+  for (const [index, before] of previous.units.entries()) {
+    const after = publication.units[index]
+    if (before === after) continue
+    assert.equal(after.theorySection, expectedSections[before.module], before.id)
+    assert.notEqual(after.theorySection, before.theorySection, before.id)
+    assert.deepEqual(after, { ...before, theorySection: after.theorySection })
+    relinked.push(before.module)
+  }
+  assert.deepEqual(relinked.sort(), [...Array(14).fill('101'), '209'])
+  const additions = publication.units.slice(previous.units.length)
+  assert.equal(additions.length, 26)
+  assert.equal(new Set(additions.map(({ id }) => id)).size, additions.length)
+  const byModule = { 409: 6, 410: 6, 601: 5, 602: 5, 801: 4 }
+  for (const [module, count] of Object.entries(byModule)) {
+    const bank = additions.filter((unit) => unit.module === module)
+    assert.equal(bank.length, count)
+    assert.equal(new Set(bank.map(({ visualExercise }) => visualExercise.photos[0].src)).size, count)
+    for (const unit of bank) {
+      assert.equal(unit.kind, 'verification')
+      assert.deepEqual(unit.approvedFor, ['CFC', 'AFP'])
+      assert.equal(unit.assessment.points, 1)
+      assert(unit.assessment.criteria && unit.theorySection && unit.wording.falc !== unit.wording.normal)
+      assert.equal(unit.visualExercise.presentation, 'qcm-photos')
+      assert(unit.visualExercise.photos.every(({ src, alt }) => alt && existsSync(root + '/public' + src)))
+    }
+    for (const diploma of ['CFC', 'AFP']) {
+      const type = catalog.logistiqueType(config(diploma, module, 'verification').exerciseType)
+      assert.equal(logistiqueQuestionItems(type, [module], previous.revision, 'qcm-photos').length, 0)
+      const items = logistiqueQuestionItems(type, [module], publication.revision, 'qcm-photos')
+      assert.equal(items.length, count)
+      assert(items.every(({ logistiqueSource, points, logistiqueAssessment }) =>
+        logistiqueSource.module === module && points === 1 && logistiqueAssessment.bloom === 'comprendre'))
+    }
+  }
+
+  const page = { ...config('AFP', '409', 'verification'), logistiqueBankRevision: publication.revision,
+    logistiquePresentation: 'qcm-photos' }
+  const items = logistiqueQuestionItems(catalog.logistiqueType(page.exerciseType), ['409'], publication.revision, 'qcm-photos')
+  const sheets = splitLogistiquePages(buildPage({ ...page, count: items.length, libreItems: items }, 42))
+  assert.equal(sheets[0].items.length, 2)
+  assert.deepEqual(sheets.flatMap((sheet) => sheet.items), items)
 })
 
 test('les formulations relues gardent les données, le corrigé et les droits des mêmes exercices', () => {

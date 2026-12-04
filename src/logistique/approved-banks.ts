@@ -442,6 +442,7 @@ import { summarizeDistribution } from './banks/distribution-resumes-v145'
 import { addLogistiqueFalc } from './banks/theorie-falc-v146'
 import { illustrateFalc } from './banks/falc-illustrations-v147'
 import { postalDistributionAdditions, storageTransportAdditions, transportAndOperationsAdditions } from './banks/revue-pdf-600-800-v144'
+import { logistiqueOperationsPhotoChoices } from './banks/qcm-photos-v148'
 import { rewriteLogistiqueSummaries } from './theory-summary'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
@@ -1752,6 +1753,24 @@ const illustratedFalcPublication: LogistiquePublication = {
   units: allTheoryFalcPublication.units.map(illustrateFalc),
 }
 
+const updatedExerciseSections: Partial<Record<string, Record<string, string>>> = {
+  '101': {
+    'Chasser, transformer, consommer': '1.1 Activités logistiques',
+    'Approvisionnement, production, distribution': '1.1 Activités logistiques',
+  },
+  '209': { 'Différence plainte / réclamation': '9.1.1 Le droit de réclamation' },
+}
+
+const operationsPhotoChoicesPublication: LogistiquePublication = {
+  revision: 'logistique-qcm-photos-v148',
+  units: [...illustratedFalcPublication.units.map((unit) => {
+    const section = 'theorySection' in unit && unit.theorySection
+      ? updatedExerciseSections[unit.module]?.[unit.theorySection]
+      : undefined
+    return section ? { ...unit, theorySection: section } : unit
+  }), ...logistiqueOperationsPhotoChoices],
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1978,6 +1997,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   distributionFalcPublication,
   allTheoryFalcPublication,
   illustratedFalcPublication,
+  operationsPhotoChoicesPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!
