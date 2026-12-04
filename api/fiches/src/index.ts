@@ -1,7 +1,7 @@
 import { FICHE_BODY_MAX_CHARS, validLibreMetadata, validLibreRaster } from '../../../src/fiches/libre-metadata'
 import { validLogistiqueCataloguePages } from '../../../src/logistique/catalog'
 import { canonicalLogistiqueDomain, logistiqueAccessDomains, LOGISTIQUE_DOMAIN_OPTIONS, LOGISTIQUE_EVALUATION_DOMAIN } from '../../../src/logistique/domains'
-import { createPersonalAccount, handleAccounts, logistiqueSession, personalUser, safeEqual, type AccountsEnv } from './accounts'
+import { createPersonalAccount, handleAccounts, logistiqueSession, parsePersonalDomains, personalUser, safeEqual, type AccountsEnv } from './accounts'
 import { handleCompetitionRequest, type CompetitionEnv } from './competition'
 export { ClassroomCompetitionRoom } from './competition'
 
@@ -204,8 +204,9 @@ function allowedDomains(account: Account, env: Env): Set<string> {
   return partialDomains(env)
 }
 
-function canAccess(account: Account, domains: string[], env: Env): boolean {
+function canAccess(account: Account, domains: string[], env: Env, personalDomains?: ReadonlySet<string>): boolean {
   if (domains.length === 0) return false
+  if (personalDomains) return domains.every((domain) => personalDomains.has(domain))
   if (account === 'admin') {
     return domains.every((domain) => domain.length > 0 && domain.length < 40)
   }
@@ -493,28 +494,26 @@ export default {
           const raw = await request.text()
           if (raw.length > 4096) return json(request, 413, { error: 'La demande est trop volumineuse.' })
           let body: unknown; try { body=JSON.parse(raw) } catch { return json(request,400,{error:'La demande est illisible.'}) }
-          if (!isRecord(body) || !Array.isArray(body.domains) || !body.domains.every(d => typeof d === 'string' && (ALL_DOMAINS as readonly string[]).includes(d))) return json(request,400,{error:'Choisissez des domaines du catalogue.'})
+          const domains = isRecord(body) ? parsePersonalDomains(body.domains, ALL_DOMAINS) : null
+          if (!domains) return json(request,400,{error:'Choisissez des domaines du catalogue.'})
           const target = await env.DB.prepare('SELECT id FROM users WHERE id = ?').bind(parts[1]).first<{id:string}>()
           if (!target) return json(request,404,{error:'Ce compte n’existe plus.'})
-          const domains = [...new Set(['algèbre','géométrie','alphabetisation', ...body.domains])]
           await env.DB.prepare('UPDATE users SET domains = ? WHERE id = ?').bind(JSON.stringify(domains),parts[1]).run()
           return json(request,200,{domains})
         }
         return json(request,405,{error:'Méthode refusée.'})
       }
+      const personalDomains = user ? new Set(user.domains) : undefined
       if (request.method === 'GET' && parts.length === 1) {
+        if (personalDomains?.size === 0) return privateJson(request, 200, { fiches: [] })
         const rows = await listFicheRows(env, account, user?.id)
-        const personalDomains = user && new Set(user.domains)
         const fiches = rows
           .flatMap((row) => {
             const domains = ficheDomains(row)
             const readOnly = account === 'full' && row.shared_with_full === 1 && row.owner_id !== user?.id
             const scope = readOnly ? sharedFicheDomains(row, domains) : domains
-            if (!scope || (readOnly && !canAccess('full', scope, env))) return []
-            const hasDomainAccess = personalDomains
-              ? scope.every((domain) => personalDomains.has(domain))
-              : readOnly || canAccess(account, scope, env)
-            if (!hasDomainAccess) return []
+            if (!scope || !canAccess(account, scope, env, personalDomains)) return []
+            if (readOnly && personalDomains && !canAccess('full', scope, env)) return []
             return [toClient(row, domains, readOnly)]
           })
         return privateJson(request, 200, { fiches })
@@ -525,7 +524,7 @@ export default {
         if (isResponse(parsed)) return parsed
         if (user) parsed.recipe.savedBy = `${user.givenName} ${user.familyName}`
         const domains = domainsOf(parsed.recipe)
-        if (!(user ? domains.every(d => user.domains.includes(d)) : canAccess(account, domains, env))) {
+        if (!canAccess(account, domains, env, personalDomains)) {
           return json(request, 403, { error: 'Ce compte ne peut pas enregistrer cette fiche.' })
         }
         const id = crypto.randomUUID()
@@ -561,7 +560,7 @@ export default {
       if (existing && (user ? existing.owner_id !== user.id : account !== 'admin' && existing.owner_id !== null)) return json(request, 404, { error: 'Cette fiche n’existe plus.' })
       if (!existing) return json(request, 404, { error: 'Cette fiche n’existe plus.' })
       const existingDomains = JSON.parse(existing.domains) as string[]
-      if (!(user ? existingDomains.every(d => user.domains.includes(d)) : canAccess(account, existingDomains, env))) {
+      if (!canAccess(account, existingDomains, env, personalDomains)) {
         return json(request, 403, { error: 'Ce compte ne peut pas modifier cette fiche.' })
       }
 
@@ -575,7 +574,7 @@ export default {
         if (isResponse(parsed)) return parsed
         if (user) parsed.recipe.savedBy = `${user.givenName} ${user.familyName}`
         const domains = domainsOf(parsed.recipe)
-        if (!(user ? domains.every(d => user.domains.includes(d)) : canAccess(account, domains, env))) {
+        if (!canAccess(account, domains, env, personalDomains)) {
           return json(request, 403, { error: 'Ce compte ne peut pas enregistrer cette fiche.' })
         }
         const now = new Date().toISOString()

@@ -7,10 +7,10 @@ Les comptes personnels sont créés depuis **Catalogue → Comptes enseignants**
 1. Ouvrir **Comptes enseignants** avec l’accès admin.
 2. Saisir le prénom, le nom et l’adresse professionnelle `@admin.vs.ch` de la personne. Cette adresse sert d’identifiant ; l’application ne prétend pas en vérifier la propriété.
 3. Choisir un mot de passe de 8 à 128 caractères avec au moins une majuscule, une minuscule, un chiffre et un caractère spécial. Le saisir une seconde fois.
-4. Cocher les domaines supplémentaires souhaités. Algèbre, Géométrie et Alphabétisation sont incluses pour tous.
+4. Cocher chaque domaine à autoriser. Toutes les cases sont décochées au départ. Vous pouvez créer le compte sans domaine et lui en attribuer plus tard.
 5. Cliquer sur **Créer le compte**. Le compte est actif immédiatement. Communiquer directement à la personne son adresse de connexion et le mot de passe choisi ; l’application n’envoie aucun e-mail.
 
-La personne utilise ensuite **Mon compte** sur la page de connexion. Chaque compte voit ses propres fiches, et le nom du profil sert de nom d’enregistrement. Les anciennes fiches partagées restent accessibles avec les accès historiques. L’administrateur peut ajuster les domaines d’un compte ; les droits du serveur changent immédiatement, et la liste des domaines du navigateur est actualisée à la prochaine connexion.
+La personne utilise ensuite **Mon compte** sur la page de connexion. Un compte sans domaine peut se connecter et voit un message qui l’invite à contacter l’administrateur. Avec des domaines attribués, la personne retrouve ses propres fiches dans les domaines autorisés, et le nom du profil sert de nom d’enregistrement. L’administrateur peut ajouter ou retirer chaque domaine. Les droits du serveur changent immédiatement et les domaines affichés dans le navigateur sont actualisés à la prochaine connexion.
 
 Dans **Comptes enseignants → Accès aux fiches pour le compte Full**, cliquez sur **Afficher les fiches** puis sur **Donner l’accès Full** à côté de la fiche personnelle à partager. Le compte Full peut alors l’ouvrir dans le **Catalogue des fiches** si tous ses domaines sont autorisés. Le propriétaire garde la possibilité de modifier la fiche. L’administrateur peut retirer le partage au même endroit.
 

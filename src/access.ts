@@ -223,7 +223,7 @@ export function hasAccessCookie(): boolean {
 export function domainsForAccount(account: AccessAccount | null): Domain[] {
   if (!account) return []
   const user = readSessionUser()
-  if (user?.account === account && Array.isArray(user.domains)) return orderDomains(user.domains as Domain[])
+  if (user?.account === account) return orderDomains(Array.isArray(user.domains) ? user.domains as Domain[] : [])
   if (account === 'admin') return orderDomains(adminDomainsFromEnv())
   if (account === 'log') return orderDomains(readLogistiqueDomains())
   return orderDomains(domainsFromEnv(account))

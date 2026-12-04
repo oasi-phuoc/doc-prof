@@ -37,19 +37,35 @@ try{
  await test('admin-created accounts are immediately active, hashed and cannot gain an admin role',async()=>{
   const created=await request('POST','/users',{...person('a'),email:'  PERSON.A@ADMIN.VS.CH ',account:'admin'},'fixture-admin')
   assert.equal(created.status,201);assert(created.body.user.active);assert.equal(created.body.user.account,'partial');assert.equal(created.body.user.email,person('a').email)
+  assert.deepEqual(created.body.user.domains, [])
   assert(!JSON.stringify(created.body).includes('password'))
-  const row=db.prepare('SELECT * FROM users').get();assert(row.verified_at);assert.notEqual(row.password_hash,person('a').password);assert.equal(row.password_hash.length,64);assert.equal(row.password_salt.length,64)
+  const row=db.prepare('SELECT * FROM users').get();assert(row.verified_at);assert.notEqual(row.password_hash,person('a').password);assert.equal(row.password_hash.length,64);assert.equal(row.password_salt.length,64);assert.equal(row.domains,'[]')
   assert.equal((await register('a')).status,409);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM users').get().n,1)
  })
  const a=await login('a');assert.equal(a.status,200)
- await register('b');const b=await login('b');assert.equal(b.status,200)
+ await register('b')
+ const previouslyStoredDomains = ['algèbre', 'géométrie', 'alphabetisation']
+ db.prepare('UPDATE users SET domains=? WHERE email=?').run(JSON.stringify(previouslyStoredDomains), person('b').email)
+ const b=await login('b');assert.equal(b.status,200)
  assert.notEqual(db.prepare('SELECT password_salt FROM users WHERE email=?').get(person('a').email).password_salt,db.prepare('SELECT password_salt FROM users WHERE email=?').get(person('b').email).password_salt)
- await test('sessions grant the three minimum domains without allowing self-promotion',async()=>{
-  assert.deepEqual(new Set(a.body.user.domains),new Set(['algèbre','géométrie','alphabetisation']));assert.equal(a.body.user.account,'partial')
-  assert.equal((await request('POST','/fiches',worksheet('grammaire'),a.body.token)).status,403)
-  assert.equal((await request('POST','/fiches',worksheet('alphabetisation'),a.body.token)).status,201)
+ await test('new accounts have no automatic domains and previously stored grants are preserved', async () => {
+  assert.deepEqual(a.body.user.domains, [])
+  assert.equal(a.body.user.account, 'partial')
+  assert.deepEqual(b.body.user.domains, previouslyStoredDomains)
+  assert.deepEqual((await request('GET', '/auth/me', null, a.body.token)).body.user.domains, [])
+  assert.deepEqual((await request('GET', '/fiches', null, a.body.token)).body.fiches, [])
+  for (const domain of [...previouslyStoredDomains, 'grammaire']) {
+   assert.equal((await request('POST', '/fiches', worksheet(domain), a.body.token)).status, 403)
+  }
+  assert.equal((await request('PUT', `/users/${a.body.user.id}`, { domains: ['algèbre'] }, a.body.token)).status, 403)
   assert.equal((await request('GET','/users',null,a.body.token)).status,403)
   assert.equal((await request('POST','/users',person('self-create'),a.body.token)).status,403)
+
+  const updated = await request('PUT', `/users/${a.body.user.id}`, { domains: previouslyStoredDomains }, 'fixture-admin')
+  assert.equal(updated.status, 200)
+  assert.deepEqual(updated.body.domains, previouslyStoredDomains)
+  assert.deepEqual((await request('GET', '/auth/me', null, a.body.token)).body.user.domains, previouslyStoredDomains)
+  assert.equal((await request('POST','/fiches',worksheet('alphabetisation'),a.body.token)).status,201)
  })
  let saved
  await test('each user can save and reopen their own worksheets; names come from the authenticated profile',async()=>{
@@ -116,24 +132,44 @@ try{
    assert.notEqual(visible.readOnly, true)
   }
  })
- await test('admin access is preserved and only admin can assign extra domains per account',async()=>{
+ await test('admin access is preserved and only admin can replace a teacher’s domains',async()=>{
   const list=await request('GET','/users',null,'fixture-admin');assert.equal(list.status,200);assert.equal(list.body.users.length,2);assert(!JSON.stringify(list.body).includes('password_hash'))
   const id=a.body.user.id
   assert.equal((await request('PUT','/users/'+id,{domains:['grammaire']},b.body.token)).status,403)
   assert.equal((await request('PUT','/users/'+id,{domains:['not-a-domain']},'fixture-admin')).status,400)
-  assert.equal((await request('PUT','/users/'+id,{domains:['grammaire']},'fixture-admin')).status,200)
+  const updated = await request('PUT', '/users/'+id, { domains: ['grammaire'] }, 'fixture-admin')
+  assert.equal(updated.status, 200)
+  assert.deepEqual(updated.body.domains, ['grammaire'])
   assert.equal((await request('POST','/fiches',worksheet('grammaire'),a.body.token)).status,201)
   assert.equal((await request('POST','/fiches',worksheet('grammaire'),b.body.token)).status,403)
-  const me=await request('GET','/auth/me',null,a.body.token);assert(me.body.user.domains.includes('grammaire'));assert(me.body.user.domains.includes('alphabetisation'))
+  assert.equal((await request('POST','/fiches',worksheet('alphabetisation'),a.body.token)).status,403)
+  const me=await request('GET','/auth/me',null,a.body.token);assert.deepEqual(me.body.user.domains,['grammaire'])
   assert.equal((await request('GET','/fiches',null,'fixture-admin')).body.fiches.length,3)
  })
- await test('chosen access is applied at creation and minimum access cannot be removed',async()=>{
-  const created=await request('POST','/users',{...person('extra'),domains:['grammaire','grammaire']},'fixture-admin');assert.equal(created.status,201)
-  assert.deepEqual(created.body.user.domains,['algèbre','géométrie','alphabetisation','grammaire'])
-  const extra=await login('extra');assert.equal(extra.status,200);assert.equal((await request('POST','/fiches',worksheet('grammaire'),extra.body.token)).status,201)
-  await request('PUT','/users/'+extra.body.user.id,{domains:[]},'fixture-admin')
-  assert.equal((await request('POST','/fiches',worksheet('grammaire'),extra.body.token)).status,403)
-  assert.equal((await request('POST','/fiches',worksheet('alphabetisation'),extra.body.token)).status,201)
+ await test('chosen domains apply at creation and admin can remove the final domain', async () => {
+  const created = await request('POST', '/users', { ...person('extra'), domains: ['grammaire', 'grammaire'] }, 'fixture-admin')
+  assert.equal(created.status, 201)
+  assert.deepEqual(created.body.user.domains, ['grammaire'])
+  const extra = await login('extra')
+  assert.equal(extra.status, 200)
+  assert.deepEqual(extra.body.user.domains, ['grammaire'])
+  const token = extra.body.token
+  const fiche = await request('POST', '/fiches', worksheet('grammaire'), token)
+  assert.equal(fiche.status, 201)
+  const ficheId = fiche.body.fiche.id
+  const userPath = `/users/${extra.body.user.id}`
+  const revoked = await request('PUT', userPath, { domains: [] }, 'fixture-admin')
+  assert.equal(revoked.status, 200)
+  assert.deepEqual(revoked.body.domains, [])
+  assert.deepEqual((await request('GET', '/auth/me', null, token)).body.user.domains, [])
+  assert.deepEqual((await request('GET', '/fiches', null, token)).body.fiches, [])
+  assert.equal((await request('POST', '/fiches', worksheet('grammaire'), token)).status, 403)
+  assert.equal((await request('POST', '/fiches', worksheet('alphabetisation'), token)).status, 403)
+  assert.equal((await request('PUT', `/fiches/${ficheId}`, worksheet('grammaire'), token)).status, 403)
+  assert.equal((await request('DELETE', `/fiches/${ficheId}`, null, token)).status, 403)
+
+  assert.equal((await request('PUT', userPath, { domains: ['grammaire'] }, 'fixture-admin')).status, 200)
+  assert.deepEqual((await request('GET', '/fiches', null, token)).body.fiches.map(fiche => fiche.id), [ficheId])
  })
  await test('login throttles incorrect passwords and does not activate old pending accounts',async()=>{
   for(let i=0;i<5;i++)assert.equal((await request('POST','/auth/login',{...person('b'),password:'Incorrect!9'})).status,401)

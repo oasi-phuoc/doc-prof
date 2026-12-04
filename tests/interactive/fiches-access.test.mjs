@@ -148,7 +148,7 @@ try {
       assert.equal(legacy.status, 201)
       const legacyId = legacy.body.fiche.id
 
-      const owner = await activateOwner(h, ['grammaire'])
+      const owner = await activateOwner(h, ['algèbre', 'grammaire'])
       const personal = await h.request('POST', '/fiches', data('algèbre', 'grammaire'), owner)
       assert.equal(personal.status, 201)
       const personalId = personal.body.fiche.id
@@ -184,7 +184,7 @@ try {
     try {
       const legacy = await h.request('POST', '/fiches', data('algèbre'), 'admin')
       assert.equal(legacy.status, 201)
-      const owner = await activateOwner(h, [])
+      const owner = await activateOwner(h, ['algèbre'])
       const personal = await h.request('POST', '/fiches', data('algèbre'), owner)
       assert.equal(personal.status, 201)
 
@@ -207,7 +207,7 @@ try {
   await test('Full grant checks saved page and exercise domains after an edit', async () => {
     const h = harness('algèbre')
     try {
-      const owner = await activateOwner(h, [])
+      const owner = await activateOwner(h, ['algèbre', 'tpf'])
       const base = data('algèbre')
       const restrictedBlock = { ...base.recipe.pages[0], domain: 'tpf' }
       const recipes = [

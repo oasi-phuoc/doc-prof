@@ -6,13 +6,12 @@ import { Header } from './Header'
 import { CatalogPageTools } from './CatalogNavigation'
 import { AccountFicheAccess } from './AccountFicheAccess'
 type User = { id: string; givenName: string; familyName: string; email: string; active: boolean; domains: string[] }
-const BASE = ['algèbre', 'géométrie', 'alphabetisation']
 export function AccountsPage({ onOpenGenerator, onLogout }: { onOpenGenerator: () => void; onLogout: () => void }) {
  const account = readAccessAccount()
  const [users, setUsers] = useState<User[]>([]), [error, setError] = useState(''), [message, setMessage] = useState(''), [busy, setBusy] = useState<string | null>(null)
  const [needsPassword, setNeedsPassword] = useState(() => !readAccessPassword())
  const [syncPassword, setSyncPassword] = useState('')
- const [givenName, setGiven] = useState(''), [familyName, setFamily] = useState(''), [email, setEmail] = useState(''), [password, setPassword] = useState(''), [confirmation, setConfirmation] = useState(''), [domains, setDomains] = useState<string[]>(BASE)
+ const [givenName, setGiven] = useState(''), [familyName, setFamily] = useState(''), [email, setEmail] = useState(''), [password, setPassword] = useState(''), [confirmation, setConfirmation] = useState(''), [domains, setDomains] = useState<string[]>([])
  const handleRequestError = useCallback((caught: unknown, fallback: string) => {
   if (caught instanceof FichesApiError && (caught.code === 'password' || caught.code === 'unauthorized')) {
    setBusy(null)
@@ -43,7 +42,17 @@ export function AccountsPage({ onOpenGenerator, onLogout }: { onOpenGenerator: (
   setBusy('load')
   setNeedsPassword(false)
  }
- const save = async (user: User) => { setBusy(user.id); setError(''); setMessage(''); try { await request(`/users/${user.id}`, { method: 'PUT', body: JSON.stringify({ domains: user.domains }) }); setMessage(`Accès enregistrés pour ${user.givenName} ${user.familyName}. Ils seront disponibles à sa prochaine connexion.`) } catch (e) { handleRequestError(e, 'La modification a échoué.') } finally { setBusy(null) } }
+ const save = async (user: User) => {
+  setBusy(user.id)
+  setError('')
+  setMessage('')
+  try {
+   const data = await request(`/users/${user.id}`, { method: 'PUT', body: JSON.stringify({ domains: user.domains }) }) as { domains: string[] }
+   setUsers(current => current.map(entry => entry.id === user.id ? { ...entry, domains: data.domains } : entry))
+   setMessage(`Accès enregistrés pour ${user.givenName} ${user.familyName}. Les domaines affichés seront actualisés à sa prochaine connexion.`)
+  } catch (e) { handleRequestError(e, 'La modification a échoué.') }
+  finally { setBusy(null) }
+ }
  const create = async (event: FormEvent<HTMLFormElement>) => {
   event.preventDefault(); setError(''); setMessage('')
   if (password !== confirmation) { setError('Les deux mots de passe doivent être identiques.'); return }
@@ -51,13 +60,14 @@ export function AccountsPage({ onOpenGenerator, onLogout }: { onOpenGenerator: (
   try {
    const data = await request('/users', { method: 'POST', body: JSON.stringify({ givenName, familyName, email, password, domains }) }) as { user: User }
    setUsers(current => [...current, data.user]); setMessage(`Compte créé pour ${data.user.givenName} ${data.user.familyName}. Communiquez-lui son adresse de connexion et le mot de passe choisi. Aucun e-mail n’est envoyé.`)
-   setGiven(''); setFamily(''); setEmail(''); setPassword(''); setConfirmation(''); setDomains(BASE)
+   setGiven(''); setFamily(''); setEmail(''); setPassword(''); setConfirmation(''); setDomains([])
   } catch (e) { handleRequestError(e, 'La création a échoué.') }
   finally { setBusy(null) }
  }
- const options = (selected: string[], change: (next: string[]) => void) => ACTIVE_DOMAIN_OPTIONS.map(d => <label key={d.id}><input type="checkbox" checked={BASE.includes(d.id) || selected.includes(d.id)} disabled={BASE.includes(d.id)} onChange={e => change(e.target.checked ? [...selected, d.id] : selected.filter(x => x !== d.id))}/>{d.label}</label>)
+ const options = (selected: string[], change: (next: string[]) => void) => ACTIVE_DOMAIN_OPTIONS
+  .map(d => <label key={d.id}><input type="checkbox" checked={selected.includes(d.id)} onChange={e => change(e.target.checked ? [...selected, d.id] : selected.filter(x => x !== d.id))}/>{d.label}</label>)
  return <div><Header onCreate={onOpenGenerator} rightSlot={<CatalogPageTools onLogout={onLogout}/>}/><main className="fiches-main">
-  <h1>Comptes enseignants</h1><p>Créez les comptes et choisissez les accès de chaque personne. Algèbre, Géométrie et Alphabétisation sont incluses pour tous. Chaque personne retrouve ses propres fiches.</p>
+  <h1>Comptes enseignants</h1><p>Choisissez les domaines autorisés pour chaque compte. La création peut se faire sans domaine.</p>
   {error && <p role="alert" className="access-error">{error}</p>}{message && <p role="status">{message}</p>}{busy === 'load' && <p role="status">Chargement des comptes…</p>}
   {needsPassword ? <form className="access-card account-domain-card" aria-label="Accéder aux comptes enseignants" onSubmit={unlock}>
    <h2>Confirmer l’accès administrateur</h2>

@@ -2,11 +2,12 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import './App.css'
 import {
   clearAccessAccount,
+  domainsForAccount,
   hasAccessCookie,
   writeAccessAccount,
   type AccessAccount,
 } from '@/access'
-import { logoutPersonal } from '@/fiches/session'
+import { logoutPersonal, readSessionUser } from '@/fiches/session'
 import { AccessPage } from '@/components/generator/AccessPage'
 import { Landing } from '@/components/generator/Landing'
 import { navigateTo, resolveRoute } from '@/components/generator/routing'
@@ -69,7 +70,19 @@ export default function App() {
   }
   if (route === 'images') return <Suspense fallback={<LoadingScreen title="Ouverture de la galerie" description="Les images se préparent…" />}><ImageGalleryPage onOpenGenerator={showGenerator} /></Suspense>
   if (route === 'audios') return <Suspense fallback={<LoadingScreen title="Ouverture du catalogue audio" description="Les pistes et leurs documents se préparent…" />}><AudioCatalogPage onOpenGenerator={showGenerator}/></Suspense>
-  if (route === 'generator') return <Suspense fallback={<LoadingScreen title="Ouverture du créateur de fiches" description="Votre espace de création arrive…" />}><GeneratorPage key={navigationRevision} onLogout={logout} /></Suspense>
+  if (route === 'generator') {
+    const user = readSessionUser()
+    if (user && domainsForAccount(user.account).length === 0) {
+      return <main className="access-main">
+        <section className="access-card">
+          <h1>Aucun domaine attribué</h1>
+          <p className="access-lead">Demandez à votre administrateur de vous attribuer un domaine, puis reconnectez-vous.</p>
+          <button className="button" type="button" onClick={logout}>Se déconnecter</button>
+        </section>
+      </main>
+    }
+    return <Suspense fallback={<LoadingScreen title="Ouverture du créateur de fiches" description="Votre espace de création arrive…" />}><GeneratorPage key={navigationRevision} onLogout={logout} /></Suspense>
+  }
   if (route === 'access') return <AccessPage onSuccess={openGenerator} />
   return <Landing onCreate={goAccess} />
 }
