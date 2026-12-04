@@ -15,10 +15,14 @@ const args = process.argv.slice(2)
 const playwrightPackage = args[0] && !args[0].startsWith('--') ? args.shift() : 'playwright'
 const { chromium } = await import(playwrightPackage)
 const sante = args.includes('--sante')
+const societe = args.includes('--societe')
+const compact = sante || societe
 const verify = args.includes('--verify')
 const only = new Set(args.filter(arg => !arg.startsWith('--')))
-const outputDirectory = sante ? '/lib/images/sante/ce-documents' : '/lib/images/tcf/ce-art-generated'
-const catalogPath = resolve(root, sante ? 'src/sante/ce-art.json' : 'src/tcf/content/ce-art.json')
+const outputDirectory = societe ? '/lib/images/societe/ce-documents'
+  : sante ? '/lib/images/sante/ce-documents' : '/lib/images/tcf/ce-art-generated'
+const catalogPath = resolve(root, societe ? 'src/societe/ce-art.json'
+  : sante ? 'src/sante/ce-art.json' : 'src/tcf/content/ce-art.json')
 const catalog = existsSync(catalogPath) ? parseEditorialJson(readFileSync(catalogPath, 'utf8')) : []
 
 function healthDocumentGenre(exercise) {
@@ -28,6 +32,14 @@ function healthDocumentGenre(exercise) {
 }
 
 async function documentJobs() {
+  if (societe) {
+    const { SOCIETE_UNITS } = await server.ssrLoadModule('/src/societe/parcours/index.ts')
+    const { societeSupportBank } = await server.ssrLoadModule('/src/societe/communication-bank.ts')
+    const { societyReadingGenre } = await server.ssrLoadModule('/src/societe/situations.ts')
+    return SOCIETE_UNITS.flatMap(({ id }) => societeSupportBank(`societe-${id}-ce`).map(({ exercise }) => ({
+      exercise, genre: societyReadingGenre(exercise),
+    })))
+  }
   if (sante) {
     const { SANTE_TOPICS, santeActivityByType } = await server.ssrLoadModule('/src/sante/catalog.ts')
     const { santeExerciseForType } = await server.ssrLoadModule('/src/sante/generate.ts')
@@ -63,7 +75,8 @@ const css=`*{box-sizing:border-box}body{margin:0;background:#fff;font-family:Ari
 const posterCss = `.ce-poster-paper{width:1100px;min-height:1500px;max-height:1620px;border:1px solid #b9bdba;background:white;box-shadow:0 9px 22px #0001;border-radius:12px;overflow:hidden}.ce-poster-title{background:#346c65;color:white;padding:48px 60px;font-size:44px;line-height:1.26}.ce-poster-text{padding:50px 60px}`
 const compactCss = `.ce-message-export{height:auto;padding-block:36px}.ce-phone,.ce-phone-screen{height:auto}.ce-phone-conversation{flex:none;padding-block:28px}.ce-email-window,.ce-poster-paper{min-height:0;max-height:none}`
 const adCss = `.ce-ad-paper{border-color:#b35438;background:#fffaf2;border-bottom:16px solid #b35438}.ce-ad-paper .ce-poster-title{background:#a74128;color:white;border-bottom:8px solid #ecaf49;font-size:50px}.ce-ad-paper .ce-poster-text{color:#312419}`
-const documentLayout = sante ? 'compact' : undefined
+const noticeCss = `.ce-notice-paper{border:5px solid #364f67;background:#f5f8fa}.ce-notice-paper .ce-poster-title{background:#364f67}.ce-annonce-paper .ce-poster-title{background:#edefe9;color:#233632;border-bottom:4px solid #799187}`
+const documentLayout = compact ? 'compact' : undefined
 let browser
 try{
  const {CeMessageImage}=await server.ssrLoadModule('/src/components/tcf/CeMessageImage.tsx')
@@ -79,9 +92,9 @@ try{
   const upToDate = current?.engine === 'document-render' && current.sourceKey === sourceKey && current.genre === genre &&
     current.fontHash === fontHash && current.documentLayout === documentLayout && existsSync(resolve(root, 'public'+current.src))
   if(!verify&&upToDate){skipped++;continue}
-  const title = sante ? ex.support.titre ?? ex.scene : undefined
+  const title = compact ? (ex.type_exercice === 'sms' && societe ? ex.support.expediteur : ex.support.titre ?? ex.scene) : undefined
   const html=renderToStaticMarkup(createElement(CeMessageImage,{exercise:ex,genre:genre||ex.type_exercice,title}))
-  await page.setContent(`<style>${css}${posterCss}${adCss}${sante ? compactCss : ''}${fontCss}</style>${html}`)
+  await page.setContent(`<style>${css}${posterCss}${adCss}${noticeCss}${compact ? compactCss : ''}${fontCss}</style>${html}`)
   await page.evaluate(()=>document.fonts.ready)
   assert(await page.evaluate(()=>document.fonts.check('28px "TCF CE Gothic"')))
   const body=page.locator('.ce-message-source')

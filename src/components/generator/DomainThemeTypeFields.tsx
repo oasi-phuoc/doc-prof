@@ -2,6 +2,7 @@ import { PhraseSettings } from './PhraseSettings'
 import { isWordVocabType, wordVocabInstruction } from '@/grammaire/exercises/word-vocab'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import { hasSocieteAtlasQuestions } from '@/societe/atlas'
+import { societeSelectedSupport } from '@/societe/communication-bank'
 import { isSocieteCoType, isSocieteVocabType } from '@/societe/types'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
 import { selectedSchoolAudio } from '@/vie-scolaire/listening'
@@ -205,7 +206,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const painFormat = activeBlock.santePainFormat ?? 'texte'
   const painChoiceFormat = santePainChoiceFormat(activeBlock)
   const writing = libreMode && (activePage.domain === 'santé' && santeActivityCompetence(activeBlock.exerciseType) === 'PE' ||
-    activePage.domain === 'vie-scolaire' && isSchoolKind(activeBlock.exerciseType, 'pe'))
+    activePage.domain === 'vie-scolaire' && isSchoolKind(activeBlock.exerciseType, 'pe') ||
+    activePage.domain === 'société' && activeBlock.exerciseType.endsWith('-pe'))
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items.find(item => item.tcf?.kind === 'ecriture')?.tcf : undefined
   const santeBodyListen = activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE
   const listeningTrack = activeBlock.santeListeningTrack ?? 'echauffement'
@@ -276,7 +278,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const grammarScenario = isGrammaireDomain ? grammarScenarioFor(activeBlock.exerciseType) : undefined
   const grammarCoBank = grammarSkill?.skill === 'CO' ? grammarSkillSupports(grammarSkill) : []
   const schoolAudio = selectedSchoolAudio(activeBlock.exerciseType, activeBlock.grammarCoAudioId)
-  const fixedListening = isSocieteCoType(activeBlock.exerciseType) || Boolean(schoolAudio?.statements.length)
+  const societyListening = isSocieteCoType(activeBlock.exerciseType)
+    ? societeSelectedSupport(activeBlock.exerciseType, activeBlock.societeSupportId) : undefined
+  const fixedListening = Boolean(societyListening?.statements?.length || schoolAudio?.statements.length)
   const isSoutienOrder = isSoutienFr && parseSoutienType(activeBlock.exerciseType)?.kind === 'ordre'
   const isSanteOrder = isSanteOrderType(activeBlock.exerciseType)
   const showVerbAndFormControls = (isPhraseDomain && !isPhraseChart) || isSoutienOrder || isSanteOrder
@@ -286,12 +290,14 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const showGrammarCoLevel = grammarCoTheme && (activeBlock.exerciseType.endsWith('-co-theme') || hasGrammarCoTheme(grammarCoTheme.id))
   const grammarCoLevel = activeBlock.grammarCoLevel ?? (grammarCoTheme ? defaultGrammarCoLevel(grammarCoTheme.id) : 'A1')
   const grammarCoAudios = grammarCoTheme ? grammarCoEntries(grammarCoTheme.id,grammarCoLevel) : []
-  const ceSupport = activePage.domain === 'santé' || isTcf && activeBlock.exerciseType.startsWith('tcf-ce')
+  const ceSupport = activePage.domain === 'santé' || activePage.domain === 'société' ||
+    isTcf && activeBlock.exerciseType.startsWith('tcf-ce')
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items.find((item) => item.tcf?.kind === 'support')?.tcf
     : undefined
   const ceCanUseImage = ceSupport?.kind === 'support' && ceSupport.exercise.competence === 'CE' && Boolean(ceArtFor(ceSupport.exercise))
-  const canToggleCeFormat = (activePage.domain === 'tcf-csc' || activePage.domain === 'santé') && ceCanUseImage
-  const ceShowsImage = canToggleCeFormat && activeBlock.tcfCeFormat === 'image'
+  const canToggleCeFormat = (activePage.domain === 'tcf-csc' || activePage.domain === 'santé' || activePage.domain === 'société') && ceCanUseImage
+  const ceFormat = activeBlock.tcfCeFormat ?? (activePage.domain === 'société' ? 'image' : 'texte')
+  const ceShowsImage = canToggleCeFormat && ceFormat === 'image'
   const showDocumentPoints = evalMode && !isTpmLike && !isTcf && worksheets.some(({ blocks }) =>
     blocks.some(({ items, pointsPerQuestion }) => pointsPerQuestion == null && items.some((item) =>
       item.layout !== 'theory' && !item.noPoints && item.points == null)))
@@ -376,9 +382,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 onChange={changeTcfSource}
               />}
               {grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock} onChange={updatePage} />}
-              {activePage.domain === 'société' && (
-                <CurriculumSupportPicker domain={activePage.domain} block={activeBlock} onChange={updatePage} />
-              )}
               {grammarScenario && <SelectBox label="Parcours" value={grammarScenario.type.id} onChange={(id) => {
                 const next = grammarScenarioFor(id)
                 if (next && canReplaceActivitySupport(activeBlock)) updatePage(applyType(next.type, activeBlock))
@@ -583,7 +586,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   })}
               </SelectBox>
               )}
-              {(activePage.domain === 'santé' || activePage.domain === 'vie-scolaire') && (
+              {(activePage.domain === 'santé' || activePage.domain === 'vie-scolaire' || activePage.domain === 'société') && (
                 <CurriculumSupportPicker domain={activePage.domain} block={activeBlock} onChange={updatePage} />
               )}
               {writing?.kind === 'ecriture' && (
@@ -748,8 +751,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               ) : null}
               {(libreMode && ceSupport?.kind === 'support' && ceSupport.exercise.competence === 'CE' && !ceShowsImage) || placementTask?.competence === 'CE' ? <TcfCeTextFontControl value={activeBlock.tcfCeTextFont} onChange={tcfCeTextFont => updatePage({ tcfCeTextFont })} /> : null}
               {canToggleCeFormat ? (
-                <TcfCeFormatControl value={activeBlock.tcfCeFormat ?? 'texte'}
-                  onChange={(tcfCeFormat) => updatePage(activePage.domain === 'santé' ? { tcfCeFormat } : { tcfCeFormat, libreItems: undefined })} />
+                <TcfCeFormatControl value={ceFormat}
+                  onChange={(tcfCeFormat) => updatePage(activePage.domain === 'santé' || activePage.domain === 'société'
+                    ? { tcfCeFormat } : { tcfCeFormat, libreItems: undefined })} />
               ) : null}
               {showTcfBank && tcfAudioSlotCount != null && tcfAudioSlotCount > 1 ? (
                 <TcfCoAudioSlotsPicker

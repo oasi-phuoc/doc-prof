@@ -42,8 +42,7 @@ import { getAcmActivity } from '@/acm/catalog'
 import { santeExerciseForType } from '@/sante/generate'
 import { santeReadingBank } from '@/sante/reading'
 import { ImageField, TextField } from '@/tcf/fields'
-import { societeExerciseForType } from '@/societe/generate'
-import { listeningStatements } from '@/societe/ecoute'
+import { societeSelectedSupport, societeSupportWithEdits } from '@/societe/communication-bank'
 import { isSocieteVocabType } from '@/societe/types'
 import { grammarScenarioFor } from '@/grammaire/exercises/parcours'
 import { defaultGrammarCoLevel, grammarCoEntries } from '@/grammaire/exercises/co-bank'
@@ -292,13 +291,17 @@ export function LibreActivityEditor({
     activeSheet?.blocks[safeBlockIndex]?.instruction ?? ''
   const savedAcm = activeBlock.libreItems?.find((item) => item.acm && item.acmStepOffset === undefined)
   const acm = liveAcm ? savedAcm?.acm ?? getAcmActivity(activeBlock.exerciseType) : undefined
-  const communication = liveSociete && !activeBlock.libreItems?.length ? societeExerciseForType(activeBlock.exerciseType)
+  const societySource = liveSociete && !activeBlock.libreItems?.length
+    ? societeSelectedSupport(activeBlock.exerciseType, activeBlock.societeSupportId) : undefined
+  const societyExercise = societySource?.exercise
+  const legacySocietyExercise = societyExercise && activeBlock.tcfExercise?.type_exercice !== societyExercise.type_exercice
+    ? societeSupportWithEdits(societyExercise, activeBlock.tcfExercise) : undefined
+  const communication = liveSociete ? legacySocietyExercise ?? societyExercise
     : liveSante ? renderedExercise ?? santeExerciseForType(activeBlock.exerciseType) : undefined
   const healthReadingSource = liveSante && communication?.competence === 'CE'
     ? santeReadingBank(activeBlock.exerciseType)?.find(({ id }) => id === communication.id) : undefined
-  const societeTrueFalse = liveSociete && communication?.competence === 'CO' && activeBlock.grammarCoFormat === 'true-false'
-  const statements = societeTrueFalse ? activeBlock.societeCoStatements ??
-    listeningStatements(activeBlock.exerciseType.slice('societe-'.length, -'-co'.length)) : undefined
+  const societeTrueFalse = Boolean(societySource?.statements?.length) && activeBlock.grammarCoFormat === 'true-false'
+  const statements = societeTrueFalse ? activeBlock.societeCoStatements ?? societySource?.statements : undefined
   const tcfInformation = liveTcfInformation && activeItems.find(({ tcf }) => tcf?.kind === 'informations')
   const scenario = liveGrammarScenario ? grammarScenarioFor(activeBlock.exerciseType) : undefined
   const grammarAudioTheme = isGrammaireExercise ? grammarCoThemeForType(activeBlock.exerciseType) : undefined

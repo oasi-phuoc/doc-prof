@@ -546,7 +546,8 @@ export function buildPage(
         }
       }
       if (sanitized.tcf?.kind === 'ecriture' &&
-        (page.domain === 'santé' || page.domain === 'vie-scolaire' && block.santePeLines !== undefined)) {
+        (page.domain === 'santé' ||
+          (page.domain === 'vie-scolaire' || page.domain === 'société') && block.santePeLines !== undefined)) {
         const nbLignes = Math.min(24, Math.max(1, Math.round(block.santePeLines ?? 12)))
         return { ...sanitized, tcf: { ...sanitized.tcf, nbLignes } }
       }
@@ -596,8 +597,8 @@ export function buildPage(
         return { ...clean, glossary: { ...entry, sourceId }, noPoints: true }
       }
       if (clean.tcf?.kind === 'support' && clean.tcf.exercise.competence === 'CE') {
-        if (page.domain === 'santé') return { ...clean, tcf: {
-          ...clean.tcf, ceFormat: block.tcfCeFormat, ceTextFont: block.tcfCeTextFont,
+        if (page.domain === 'santé' || page.domain === 'société') return { ...clean, tcf: {
+          ...clean.tcf, ceFormat: block.tcfCeFormat ?? (page.domain === 'société' ? 'image' : undefined), ceTextFont: block.tcfCeTextFont,
         } }
         if (block.tcfCeTextFont) return { ...clean, tcf: { ...clean.tcf, ceTextFont: block.tcfCeTextFont } }
       }

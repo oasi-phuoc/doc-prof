@@ -8,6 +8,7 @@
 | S3 | Assurances, prévoyance, institutions, participation et salaire au B1 | Intégré · 5 thèmes et 30 fiches |
 | S4 | Médias et corrigés | Intégré · 15 pistes, 4 visuels, transcriptions et modèles de réponse |
 | S5 | Réception en classe et vérification des formats imprimés | À faire |
+| S6 | Enrichissement des banques CE, CO, PE et PO | Intégré · 53 CE, 51 CO, 53 PE et 41 PO |
 
 ## Vérifications
 
@@ -36,18 +37,21 @@ Pour chaque remplacement, utiliser un visuel individuel 4:3 dans le style semi-r
 | Périmètre | État |
 |---|---|
 | Théorie et lexique | Les 15 thèmes ouvrent les théories par un exemple illustré et terminent par un essai. Les 15 vocabulaires reprennent les cartes de Grammaire. Deux présentations permettent de lire ou de retrouver les mots avec leurs définitions et leurs illustrations. |
-| CO | Les 15 activités reprennent le cadre audio de TCF. Toutes proposent le tableau Vrai ou faux de Grammaire avec trois affirmations et leur correction. La piste garde son lecteur, son QR et sa transcription. |
-| CE | Les 15 documents et leurs questions utilisent le rendu TCF. |
-| PO | Les 15 activités utilisent la présentation TCF des situations orales. Le modèle apparaît dans le corrigé. |
-| PE | Les 15 activités reprennent le cadre d’écriture et la grille de correction de TCF. |
+| CO | 51 pistes pour 15 thèmes. Les 15 audios historiques et 15 nouvelles écoutes situées en Suisse sont complétés par 21 pistes de Grammaire et du TCF. Le choix recharge l’audio, ses questions et sa transcription pour le corrigé. Le rendu Vrai ou faux est proposé lorsque la piste fournit des affirmations. |
+| CE | 53 documents avec version image et texte. Les 8 textes repris du TCF complètent les documents pédagogiques de Société. Les images reprennent à l’identique le contenu des courriels, messages WhatsApp, affiches, annonces, publicités et panneaux d’information. Les questions associent QCM et réponses courtes. |
+| PO | 41 scénarios. Les sujets A1 suivent quatre images individuelles numérotées. Les sujets A2 présentent une seule scène suivie d’un jeu de rôle. Les suites autour de la carte des cantons, de la marche dans le Jura et de la traversée d’un lac sont propres à Société. Le B1 propose des dialogues et des entretiens avec un modèle au corrigé. |
+| PE | 53 sujets. Chaque thème ajoute une réponse à un message et une démarche distincte, avec 8 sujets repris du TCF en complément. Le corrigé donne les renseignements à saisir ou un modèle de réponse. |
 | Atlas et recettes | Les cartes avec questions utilisent le rendu QCM et Lacune de Grammaire. Les cartes à annoter, le tableau des 26 cantons et les galeries restent accessibles. Les identifiants existants et les contenus personnalisés sont conservés. |
 | Réception | La vérification d’impression A4 et double A5 et l’essai en classe restent à faire. |
 
 [Formats des fiches](formats-fiches.md)
 
+Les quatre banques sont accessibles depuis les paramètres du thème dans le panneau de gauche, en mode normal et en mode libre. La première entrée garde l’identifiant du support historique. Les anciens dialogues oraux modifiés restent accessibles dans leurs fiches enregistrées. Une fois le support sélectionné, les modifications en mode libre s’appliquent à ce support.
+
 ## Médias
 
-- Les pistes sont des voix françaises de synthèse, à partir des transcriptions de [la banque](../../src/societe/parcours/). Le corrigé affiche la transcription pour une lecture par l’enseignant.
+- Les pistes historiques utilisent les transcriptions du [parcours](../../src/societe/parcours/). Les 15 scénarios audio complémentaires sont des documents pédagogiques fictifs, enregistrés en français par synthèse vocale à partir des [transcriptions](../../src/societe/ecoutes-complementaires.ts). Les pistes importées gardent leurs lieux, leurs institutions et leur niveau d’origine. Les exemples réalisés en France servent de documents de langue.
+- Synthèse des nouveaux enregistrements avec Piper. Le modèle [SIWIS](https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/siwis/medium/MODEL_CARD) s’appuie sur le [corpus SIWIS](https://datashare.is.ed.ac.uk/handle/10283/2353) sous CC BY 4.0 et est utilisé pour les thèmes Voisins, Eaux, Histoire, Logement, Caisse maladie et Participation. Les autres nouveaux enregistrements utilisent les voix Pierre et Jessica du modèle [UPMC](https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/upmc/medium/MODEL_CARD), à partir des corpus [UPMC Pierre](https://github.com/marytts/upmc-pierre-data) et [UPMC Jessica](https://github.com/marytts/upmc-jessica-data) sous CC BY-SA 4.0.
 - Les fonds des cartes utilisent les données ouvertes swissBOUNDARIES3D, édition de janvier 2026. Les lacs, cours d’eau, repères et flèches ont été simplifiés pour la classe. Le profil Jura–Plateau–Alpes est un dessin de principe. [swisstopo · Conditions d’utilisation](https://www.swisstopo.admin.ch/fr/conditions-geodonnees)
 
 [Programme et critères](cahier-des-charges.md)

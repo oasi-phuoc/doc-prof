@@ -261,6 +261,8 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     completionPresentation: prev?.exerciseType === type.id ? prev.completionPresentation : undefined,
     grammarCoFormat: (isGrammarCoType(type.id) || isSocieteCoType(type.id) || isSchoolKind(type.id, 'co')) && prev?.exerciseType === type.id ? prev.grammarCoFormat : undefined,
     grammarCoAudioId: (isGrammarCoType(type.id) || isSchoolKind(type.id, 'co')) && prev?.exerciseType===type.id ? prev.grammarCoAudioId : undefined,
+    societeSupportId: prev?.exerciseType === type.id ? prev.societeSupportId : undefined,
+    societeCoStatements: prev?.exerciseType === type.id ? prev.societeCoStatements : undefined,
     grammarLevel: undefined,
     grammarActivityId: undefined,
     grammarPresentation: undefined,

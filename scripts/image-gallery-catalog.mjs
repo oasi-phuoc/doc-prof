@@ -104,6 +104,7 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
       add(image.src, { labels: [image.label], themes: [theme], types: ['Document'], keywords: [image.genre] })
     }
   }
+  for (const image of read(root, 'src/societe/ce-art.json')) add(image.src, { labels: [image.label], types: ['Document'] })
   for (const image of read(root, 'src/tcf/object-images.json')) add(image.image, { labels: [image.label], themes: [pretty(image.family ?? '')], types: ['Objet'], keywords: image.aliases })
   for (const image of classifications.values()) add(image.path, { labels: [image.label], themes: image.themes, keywords: image.aliases })
   const tcf = path.join(root, 'src/tcf/content')

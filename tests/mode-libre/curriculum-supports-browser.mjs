@@ -11,6 +11,7 @@ const { santeReadingBank } = load(root + '/src/sante/reading.ts')
 const { santeWritingBank } = load(root + '/src/sante/writing.ts')
 const { santeOralBank } = load(root + '/src/sante/oral.ts')
 const { tryGenerateSocieteBlock } = load(root + '/src/societe/generate.ts')
+const { societeSupportBank } = load(root + '/src/societe/communication-bank.ts')
 const { tryGenerateVieScolaireBlock } = load(root + '/src/vie-scolaire/generate.ts')
 const { vieScolaireAudiosForType } = load(root + '/src/vie-scolaire/listening.ts')
 
@@ -18,13 +19,16 @@ const labels = { ce: 'Texte de la banque', co: 'Audio principal de la banque',
   pe: 'Sujet de production écrite', po: 'Scénario de production orale' }
 const health = {
   ce: ['sante-corps-ce-a1', 'sante-corps-ce-a1', santeReadingBank('sante-corps-ce-a1')],
-  co: ['sante-soins-co-rendez-vous-a1', 'sante-soins-co-dentiste-a2'],
+  co: ['sante-soins-co-rendez-vous-a1', 'sante-soins-co-edito-065-b1'],
   pe: ['sante-soins-pe-a2', 'sante-soins-pe-a2', santeWritingBank('sante-soins-pe-a2').filter(({ type_exercice }) => type_exercice === 'question_texte')],
   po: ['sante-soins-po-rendez-vous-a1', 'sante-soins-po-rendez-vous-a1', santeOralBank('sante-soins-po-rendez-vous-a1')],
 }
 const cases = [
   ['santé', tryGenerateSanteBlock, (skill) => health[skill]],
-  ['société', tryGenerateSocieteBlock, (skill) => [`societe-voisins-${skill}`, `societe-paysages-${skill}`]],
+  ['société', tryGenerateSocieteBlock, (skill) => {
+    const type = skill === 'co' ? 'societe-langues-co' : `societe-voisins-${skill}`
+    return [type, type]
+  }],
   ['vie-scolaire', tryGenerateVieScolaireBlock,
     (skill) => [`vie-scolaire-reglement-${skill}`, skill === 'co' ? 'vie-scolaire-reglement-co' : `vie-scolaire-consignes-${skill}`]],
 ]
@@ -90,10 +94,15 @@ try {
       if (healthBank) assert(nextSupport, target)
       const targetAudio = skill === 'co' && domain === 'vie-scolaire'
         ? vieScolaireAudiosForType(target).find(({ id }) => id.startsWith('gram-co-')) : undefined
-      const targetId = targetAudio?.id ?? nextSupport?.id
+      const societyBank = domain === 'société' ? societeSupportBank(target) : []
+      const societySupport = domain === 'société' ? (skill === 'co'
+        ? societyBank.find(({ bank }) => bank === 'tcf')?.exercise : societyBank[1]?.exercise) : undefined
+      if (domain === 'société') assert(societySupport, target)
+      const targetId = targetAudio?.id ?? nextSupport?.id ?? societySupport?.id
       const targetValue = targetId ? `${target}:${targetId}` : target
       const expected = expectedContent(generate, config(domain, target, {
-        grammarCoAudioId: targetAudio?.id, santeBodyTextId: nextSupport?.id, count: nextSupport?.questions.length || 1,
+        grammarCoAudioId: targetAudio?.id, santeBodyTextId: nextSupport?.id,
+        societeSupportId: societySupport?.id, count: nextSupport?.questions.length || 1,
       }), skill)
       assert(expected.length > 0, target)
       const page = await context.newPage()
@@ -115,12 +124,36 @@ try {
         assert.equal(await normal.inputValue(), targetValue)
         const after = normalize(await printed(page).textContent())
         for (const content of expected) assert(after.includes(normalize(content)), `${target} · ${content}`)
+        if (domain === 'société' && skill === 'ce') {
+          const image = printed(page).locator('.tcf-ce-art img')
+          assert.equal(await image.count(), 1)
+          assert.match(await image.getAttribute('src'), /societe\/ce-documents\//)
+          const format = page.locator('#activity-settings').getByRole('group', { name: 'Format du document de compréhension écrite' })
+          await button(format, 'Texte').click()
+          assert.equal(await image.count(), 0)
+          await button(format, 'Image').click()
+          assert.equal(await image.count(), 1)
+        }
+        if (domain === 'société' && skill === 'po') {
+          const frames = await printed(page).locator('.tcf-timeline-step img').evaluateAll((images) => images.map((img) => img.src))
+          assert.equal(frames.length, 4)
+          assert.equal(new Set(frames).size, 4)
+        }
         if (skill === 'ce' && domain === 'santé') await checkHealthReadingQuantity(page, expected)
         else await button(page, 'Mode libre').click()
         const libre = page.locator('#activity-editor').getByLabel(label, { exact: true })
         if (skill === 'po' && domain === 'santé') assert.equal(await page.locator('#activity-editor')
           .getByRole('spinbutton', { name: 'Nombre de questions', exact: true }).count(), 0)
         assert.equal(await libre.inputValue(), targetValue)
+        if (societySupport?.type_exercice === 'complet') {
+          assert.equal(await page.locator('#activity-editor').getByRole('textbox', { name: 'Audio : Audio', exact: true }).count(), 1)
+          assert.equal(await page.locator('#activity-editor').getByRole('textbox', { name: 'Audio : Audio', exact: true })
+            .inputValue(), societySupport.support.audio)
+          const previousQuestions = expectedContent(generate, config(domain, origin), 'co')
+          assert(previousQuestions.every((question) => !after.includes(normalize(question))))
+          await page.locator('#activity-editor').getByRole('textbox', { name: 'Énoncé', exact: true }).first().fill('Question sur la nouvelle écoute')
+          assert(normalize(await printed(page).textContent()).includes('Question sur la nouvelle écoute'))
+        }
         await libre.selectOption(prior)
         assert.equal(await libre.inputValue(), prior)
         assert.notEqual(normalize(await printed(page).textContent()), after)

@@ -24,8 +24,9 @@ export function CeMessageImage({ exercise, genre, title }: { exercise: TcfCeExer
     </dl>
     <div className="ce-message-source ce-email-text">{text}</div>
   </div></div>
-  if (medium === 'affiche' || medium === 'publicite') return <div className="ce-message-export"><article
-    className={medium === 'publicite' ? 'ce-poster-paper ce-ad-paper' : 'ce-poster-paper'}>
+  const layouts: Partial<Record<string, string>> = { affiche: '', publicite: 'ce-ad-paper', panneau: 'ce-notice-paper', annonce: 'ce-annonce-paper' }
+  if (Object.hasOwn(layouts, medium)) return <div className="ce-message-export"><article
+    className={`ce-poster-paper ${layouts[medium]}`.trim()}>
     <header className="ce-poster-title">{title}</header>
     <div className="ce-message-source ce-poster-text">{text}</div>
   </article></div>

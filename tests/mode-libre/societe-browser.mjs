@@ -26,7 +26,7 @@ try {
         id: 'fixture', name: 'Société témoin',
         recipe: { version: 1, seed: 42, institutional: {}, evalMode: false, pointsPerQuestion: 1,
           libreMode: false, libreSnapshot: null, printCorrections,
-          pages: [{ domain: 'société', ...selection, grammarCoFormat, difficulty: 'moyen', count: 1, columns: 1 }],
+          pages: [{ domain: 'société', ...selection, grammarCoFormat, tcfCeFormat: 'texte', difficulty: 'moyen', count: 1, columns: 1 }],
         },
       } }, '')
     }, { selection, grammarCoFormat, printCorrections: Boolean(grammarCoFormat) || expected.endsWith('-ce') })
@@ -52,8 +52,9 @@ try {
     if (expected.endsWith('-ce')) {
       await panel.getByText('Exercice valide.', { exact: true }).waitFor()
       await observeWorksheetPdfDownload(page)
+      const sheets = await print.locator('.worksheet-sheet').count()
       await button(page, 'Imprimer la fiche et le corrigé').click()
-      await page.locator('html[data-printed-sheets="2"]').waitFor({ state: 'attached' })
+      await page.locator(`html[data-printed-sheets="${sheets}"]`).waitFor({ state: 'attached' })
     }
     await button(page, 'Annuler').click()
     assert.equal(await print.textContent(), before)

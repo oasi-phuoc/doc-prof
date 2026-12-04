@@ -9,7 +9,7 @@ import { BODY_WRITING_TYPE, bodyWritingBank } from '@/sante/production-corps'
 import { santeCareOralGroups, santeOralBank, santeOralType } from '@/sante/oral'
 import { santeReadingBank } from '@/sante/reading'
 import { santeWritingBank } from '@/sante/writing'
-import { SOCIETE_UNITS } from '@/societe/parcours'
+import { societeSupportBank } from '@/societe/communication-bank'
 import type { TcfCompetence, TcfExercise } from '@/tcf/types'
 import { vieScolaireAudiosForType } from '@/vie-scolaire/listening'
 import { SCHOOL_LESSONS } from '@/vie-scolaire/lecons'
@@ -29,6 +29,7 @@ type Support = {
   level: string
   audioId?: string
   hasTrueFalse?: boolean
+  societeSupportId?: string
   bodyTrack?: typeof bodyTracks[number]
   bodyTextId?: string
   questionCount?: number
@@ -76,10 +77,16 @@ function supportsFor(domain: Domain, competence: TcfCompetence, currentType: str
         level: activity.level, exerciseFormat: exercise.type_exercice }]
     })
   }
-  if (domain === 'société') return SOCIETE_UNITS.map((unit) => {
-    const typeId = `societe-${unit.id}-${skill}`
-    return { typeId, value: typeId, label: competence === 'CE' ? unit.document.titre : unit.titre, level: unit.niveau }
-  })
+  if (domain === 'société') return societeSupportBank(currentType).map(({ exercise, level, statements, bank }, index) => ({
+    typeId: currentType,
+    value: index === 0 ? currentType : `${currentType}:${exercise.id}`,
+    societeSupportId: index === 0 ? undefined : exercise.id,
+    label: `${exercise.scene ?? exercise.id}${bank ? ` · ${bank === 'tcf' ? 'TCF' : 'Grammaire'}` : ''}`,
+    level,
+    hasTrueFalse: Boolean(statements?.length),
+    exerciseFormat: exercise.type_exercice === 'question_texte' && exercise.support.email
+      ? 'email_reponse' : exercise.type_exercice,
+  }))
   if (domain === 'vie-scolaire' && competence === 'CO') {
     return vieScolaireAudiosForType(currentType).map((audio) => ({
       typeId: currentType, value: `${currentType}:${audio.id}`, audioId: audio.id,
@@ -106,11 +113,11 @@ export function CurriculumSupportPicker({ domain, block, onChange }: {
     [domain, competence, exerciseType, block.topic])
   if (!competence || options.length < 2) return null
   const current = options.filter(({ typeId }) => typeId === exerciseType)
-  const selected = current.find(({ audioId, bodyTrack, bodyTextId }) => bodyTrack
+  const selected = current.find(({ audioId, bodyTrack, bodyTextId, societeSupportId }) => bodyTrack
     ? bodyTrack.id === (block.santeListeningTrack ?? 'echauffement')
-    : bodyTextId === block.santeBodyTextId && audioId === block.grammarCoAudioId) ?? current[0]
+    : societeSupportId === block.societeSupportId && bodyTextId === block.santeBodyTextId && audioId === block.grammarCoAudioId) ?? current[0]
   if (!selected) return null
-  const writingFormats = domain === 'santé' && competence === 'PE' ? [
+  const writingFormats = (domain === 'santé' || domain === 'société') && competence === 'PE' ? [
     { id: 'formulaire', label: 'Formulaires' },
     { id: 'email_reponse', label: 'Courriels' },
   ] : []
@@ -148,6 +155,7 @@ export function CurriculumSupportPicker({ domain, block, onChange }: {
       grammarCoFormat: competence === 'CO' && domain !== 'santé' && support.hasTrueFalse !== false
         ? block.grammarCoFormat : undefined,
       grammarCoStatementSelection: undefined,
+      societeSupportId: support.societeSupportId,
       societeCoStatements: undefined,
       tcfFormModes: undefined,
       tcfPageBreakAfter: undefined,

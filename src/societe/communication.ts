@@ -2,12 +2,12 @@ import type { Rng } from '@/math/rng'
 import type { MathItem, PageConfig } from '@/math/types'
 import { ficheCommunicationItems, ficheQuestion } from '@/francais/fiches-communication'
 import type { TcfExercise, TcfNiveau } from '@/tcf/types'
-import { listeningStatements } from './ecoute'
+import type { GrammarCoStatement } from '@/grammaire/exercises/co-true-false'
 import type { SocieteImage, SocieteNiveau, SocieteProduction, SocieteUnite } from './types'
 
 export type SocieteCompetence = 'ce' | 'co' | 'po' | 'pe'
 
-const niveaux: Record<SocieteNiveau, TcfNiveau> = { A1: 'A0-A1', A2: 'A1-A2', B1: 'A2-B1' }
+export const societeTcfLevels: Record<SocieteNiveau, TcfNiveau> = { A1: 'A0-A1', A2: 'A1-A2', B1: 'A2-B1' }
 const lignes: Record<SocieteNiveau, number> = { A1: 4, A2: 6, B1: 9 }
 
 function productionPrompt({ consigne, actions }: SocieteProduction): string {
@@ -23,9 +23,9 @@ export function societeCommunicationExercise(
 ): TcfExercise {
   const common = {
     id: `societe-${unit.id}-${kind}`,
-    niveau: niveaux[unit.niveau],
+    niveau: societeTcfLevels[unit.niveau],
     theme: unit.titre,
-    scene: unit.titre,
+    scene: kind === 'ce' ? unit.document.titre : unit.titre,
     questions: [],
   }
   switch (kind) {
@@ -84,11 +84,11 @@ export function societeCommunicationItems(
   exercise: TcfExercise,
   config: PageConfig,
   rng: Rng,
+  statements?: readonly GrammarCoStatement[],
 ): MathItem[] {
   return ficheCommunicationItems(exercise, config, rng, {
     reference: 'Société suisse',
     writingLines: lignes[unit.niveau],
-    statements: exercise.competence === 'CO'
-      ? config.societeCoStatements ?? listeningStatements(unit.id) : undefined,
+    statements,
   })
 }

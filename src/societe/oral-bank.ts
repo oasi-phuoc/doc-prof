@@ -1,0 +1,117 @@
+import { tcfExerciseById } from '@/tcf/loader'
+import type { TcfPoImageInteraction, TcfReplique } from '@/tcf/types'
+import { societeTcfLevels } from './communication'
+import type { SocieteUnite } from './types'
+
+type Reference = readonly [exerciseId: string, label: string, adaptation?: { task: string; echanges: Scenario['echanges'] }]
+type Scenario = {
+  titre: string
+  consigne: string
+  task: string
+  lieu: string
+  eleve: string
+  interlocuteur: string
+  description: string
+  echanges: readonly (readonly [question: string, reponse: string])[]
+}
+const originalA1: Readonly<Record<string, Scenario>> = {
+  cantons: {
+    titre: 'Une carte des cantons à l’accueil',
+    consigne: 'Le visiteur cherche une ville et son canton. À votre tour, demandez où se trouvent Lausanne et le canton de Vaud sur une carte.',
+    task: 'situer Lausanne et le canton de Vaud sur une carte',
+    lieu: 'à l’accueil du musée', eleve: 'un visiteur', interlocuteur: 'une employée du musée',
+    description: 'D’abord, un visiteur montre une carte postale à l’accueil. Ensuite, l’employée pose une carte de la Suisse sur la table. Puis, le visiteur montre un point sur la carte. À la fin, il emporte une carte et ils se disent au revoir.',
+    echanges: [['Bonjour, que cherchez-vous ?', 'Je cherche Lausanne. Quels sont la ville et le canton sur la carte ?'],
+      ['Voici Lausanne. Elle se trouve dans le canton de Vaud.', 'Merci. Je peux prendre cette carte ?']],
+  },
+  paysages: {
+    titre: 'Une balade dans le Jura',
+    consigne: 'Racontez la promenade. Proposez ensuite une balade à une personne qui préfère un chemin facile en forêt.',
+    task: 'proposer une promenade facile et prévoir un arrêt',
+    lieu: 'sur un chemin dans le Jura', eleve: 'une personne qui prépare une balade', interlocuteur: 'une personne qui marche avec vous',
+    description: 'D’abord, les deux personnes préparent leurs sacs. Ensuite, elles marchent dans la forêt. Puis, elles s’arrêtent au-dessus d’une vallée. À la fin, elles boivent et mangent sur un banc.',
+    echanges: [['On fait quelle promenade ?', 'On peut marcher dans la forêt du Jura. Je propose un chemin facile.'],
+      ['On s’arrête où ?', 'On peut s’arrêter sur un banc près des arbres.']],
+  },
+  eaux: {
+    titre: 'La traversée du lac en bateau',
+    consigne: 'Suivez le voyage des deux personnes. Jouez ensuite le moment où une personne demande où embarquer et présente ses billets.',
+    task: 'montrer vos billets et vérifier où monter et descendre',
+    lieu: 'à l’embarcadère', eleve: 'une personne qui prend le bateau', interlocuteur: 'une personne qui contrôle les billets',
+    description: 'D’abord, les deux voyageurs arrivent au port au bord du lac. Ensuite, ils montrent leurs billets. Puis, ils regardent la rive depuis le bateau. À la fin, ils descendent sur l’autre rive.',
+    echanges: [['Bonjour ! Vos billets, s’il vous plaît.', 'Bonjour, voici nos deux billets. On monte par ici ?'],
+      ['Oui. Suivez la rampe jusqu’au bateau.', 'Merci. Est-ce qu’on descend au prochain arrêt ?']],
+  },
+}
+const primaryReferences: Readonly<Record<string, Reference>> = {
+  voisins: ['tcf-a0a1-po-img-a-la-gare', 'Acheter un billet pour un trajet transfrontalier', {
+    task: 'acheter un billet de Genève à Annemasse et vérifier dans quel pays vous arrivez',
+    echanges: [['Bonjour. Pour quelle ville ?', 'Bonjour, un billet de Genève à Annemasse, s’il vous plaît.'],
+      ['Voici votre billet. Vous arrivez à Annemasse.', 'Annemasse est en France, c’est bien ça ?']],
+  }],
+  langues: ['delf-a1s-po-022', 'Écrire à sa famille et donner son adresse', {
+    task: 'acheter une carte postale et vérifier l’adresse à écrire sur cette carte',
+    echanges: [['Bonjour, que souhaitez-vous ?', 'Je voudrais une carte et un timbre pour ma famille.'],
+      ['Voici le timbre et la carte. Vous avez l’adresse ?', 'Oui, rue du Parc 4, 2502 Bienne. Je dois écrire le code postal avant Bienne ?']],
+  }],
+  histoire: ['delf-a2j-po-002', 'Choisir une visite au musée'],
+  commune: ['tcf-a1a2-po-img-formulaire-admin', 'Remplir un formulaire à la commune'],
+  transports: ['tcf-a1a2-po-img-train', 'Vérifier une correspondance dans le train'],
+  logement: ['tcf-a1a2-po-img-immobilier', 'Se renseigner à l’agence immobilière'],
+  formation: ['delf-a2r-po-023', 'S’inscrire à une formation'],
+}
+const extraReferences: Readonly<Record<string, readonly Reference[]>> = {
+  voisins: [['tcf-a0a1-po-img-controle-train', 'Montrer son billet dans le train'], ['delf-a1s-po-023', 'Acheter les titres de transport en ville']],
+  cantons: [['delf-a1s-po-016', 'Choisir une visite à l’office du tourisme']],
+  paysages: [['tcf-a0a1-po-img-a-l-hotel', 'Demander un hébergement pour une sortie']],
+  eaux: [['delf-a1s-po-024', 'Louer un vélo pour longer le lac']],
+  langues: [['tcf-a0a1-po-img-a-la-poste', 'Donner une adresse pour envoyer un colis'], ['delf-a1v-po-006', 'Choisir un livre en français']],
+  histoire: [['delf-a2j-po-017', 'Se renseigner sur les visites de la ville']],
+  commune: [['tcf-a1a2-po-img-inscription-creche', 'Se renseigner sur une inscription à la crèche']],
+  transports: [['delf-a2j-po-014', 'Acheter un billet pour Zurich'], ['tcf-a1a2-po-img-gare', 'Demander un aller-retour au guichet']],
+  logement: [['tcf-a1a2-po-img-laverie', 'Comprendre le fonctionnement de la laverie']],
+  formation: [['delf-a2r-po-019', 'Choisir un cours de langue']],
+}
+
+function oralReplies(exchanges: Scenario['echanges']): TcfReplique[] {
+  return exchanges.flatMap(([question, reponse]) => [
+    { locuteur: 'examinateur', texte: question }, { locuteur: 'eleve', texte: reponse },
+  ])
+}
+
+function scenarioExercise(unit: SocieteUnite, scenario: Scenario): TcfPoImageInteraction {
+  return {
+    id: `societe-${unit.id}-po`, theme: unit.titre, competence: 'PO', type_exercice: 'image_interaction',
+    niveau: societeTcfLevels[unit.niveau], consigne: 'Regardez les quatre images. Racontez l’histoire dans l’ordre.\n' + scenario.consigne,
+    scene: scenario.titre, questions: [],
+    support: {
+      images: [1, 2, 3, 4].map(index => `/lib/images/societe/po/a1/${unit.id}-${index}.webp`),
+      questions: ['Où sont les personnes ?', 'Que font-elles sur la première image ?', 'Que se passe-t-il à la fin ?'],
+      description_modele: scenario.description,
+      lieu: scenario.lieu, vous_etes: scenario.eleve, je_suis: scenario.interlocuteur,
+      vous_voulez: scenario.task, repliques: oralReplies(scenario.echanges),
+    },
+  }
+}
+
+function importedExercise(unit: SocieteUnite, [sourceId, title, adaptation]: Reference, original = false): TcfPoImageInteraction[] {
+  const source = tcfExerciseById(sourceId)
+  const id = `societe-${unit.id}-po${original ? '' : '-' + sourceId}`
+  if (source?.type_exercice !== 'image_interaction' || source.niveau !== societeTcfLevels[unit.niveau] ||
+    source.support.images.length !== (unit.niveau === 'A1' ? 4 : 1)) return []
+  const instruction = unit.niveau === 'A1' ? 'Regardez les quatre images. Racontez l’histoire dans l’ordre, puis jouez la situation.'
+    : 'Regardez l’image. Décrivez la situation, puis jouez-la à deux.'
+  const support = adaptation ? {
+    ...source.support, vous_voulez: adaptation.task, repliques: oralReplies(adaptation.echanges),
+  } : source.support
+  return [{ ...source, id, scene: title, theme: unit.titre, consigne: instruction, support }]
+}
+
+export function societeIllustratedOral(unit: SocieteUnite): TcfPoImageInteraction[] {
+  const scenario = originalA1[unit.id]
+  const primary = primaryReferences[unit.id]
+  return [
+    ...(scenario ? [scenarioExercise(unit, scenario)] : primary ? importedExercise(unit, primary, true) : []),
+    ...(extraReferences[unit.id] ?? []).flatMap(reference => importedExercise(unit, reference)),
+  ]
+}

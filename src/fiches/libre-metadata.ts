@@ -103,6 +103,7 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
         !selection.ids.length || !selection.ids.every(validId) ||
         new Set(selection.ids).size !== selection.ids.length) return false
     }
+    if (block.societeSupportId !== undefined && !validId(block.societeSupportId)) return false
     if (block.societeCoStatements !== undefined) {
       const statements = block.societeCoStatements
       if (!Array.isArray(statements) || statements.length !== 3 || statements.some((statement) =>

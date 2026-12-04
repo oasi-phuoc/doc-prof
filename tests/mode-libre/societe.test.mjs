@@ -1,35 +1,117 @@
 import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { stat } from 'node:fs/promises'
 import { test } from 'node:test'
-import { createServer } from 'vite'
 
-test('les fiches de Société gardent leur type, leur support et les données Libre à la génération', async () => {
-  const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
-  try {
-    const [catalog, { defaultPage }, { buildWorksheets }, { societeExerciseForType }, { liveEditorProfile }] = await Promise.all([
-      server.ssrLoadModule('/src/societe/catalog.ts'),
-      server.ssrLoadModule('/src/math/catalog.ts'),
-      server.ssrLoadModule('/src/math/generate.ts'),
-      server.ssrLoadModule('/src/societe/generate.ts'),
-      server.ssrLoadModule('/src/components/generator/libre/profiles.ts'),
-    ])
-    let communicationCount = 0
-    for (const { id, topic } of catalog.SOCIETE_EXERCISE_TYPES) {
-      const config = { ...defaultPage('société'), exerciseType: id, topic }
-      const before = buildWorksheets([config], 42)
-      assert(before.length > 0 && before.some((page) => page.items.length > 0), id)
-      assert(before.every((page) => page.blocks[0].exerciseType === id), id)
-      const source = societeExerciseForType(id)
-      if (!source) continue
-      communicationCount += 1
-      assert.equal(liveEditorProfile('société', id, 'a4-portrait'), 'activite-societe', id)
-      const recipe = JSON.parse(JSON.stringify({ ...config, tcfExercise: { ...source, consigne: 'Consigne adaptée' } }))
-      const after = buildWorksheets([recipe], 42)
-      assert.equal(after[0].instruction, 'Consigne adaptée', id)
-      assert.equal(after.length, before.length, id)
-      assert(after.flatMap((page) => page.items).every((item) => item.tcfExerciseId === id), id)
-    }
-    assert.equal(communicationCount, 60)
-  } finally {
-    await server.close()
+const require = createRequire(import.meta.url)
+const { load } = require('../../scripts/gattegno-loader.cjs')
+const { SOCIETE_EXERCISE_TYPES } = load('./src/societe/catalog.ts')
+const { SOCIETE_UNITS } = load('./src/societe/parcours/index.ts')
+const { societeSupportBank } = load('./src/societe/communication-bank.ts')
+const { societeExerciseForType } = load('./src/societe/generate.ts')
+const { liveEditorProfile } = load('./src/components/generator/libre/profiles.ts')
+const { defaultPage } = load('./src/math/catalog.ts')
+const { buildWorksheets } = load('./src/math/generate.ts')
+const { tcfExerciseById } = load('./src/tcf/loader.ts')
+const { validateTcfExercise } = load('./src/tcf/validate.ts')
+const { ceArtFor } = load('./src/tcf/ce-art.ts')
+
+test('les fiches de Société gardent leur type, leur support et les données Libre à la génération', () => {
+  let communicationCount = 0
+  for (const { id, topic } of SOCIETE_EXERCISE_TYPES) {
+    const config = { ...defaultPage('société'), exerciseType: id, topic }
+    const before = buildWorksheets([config], 42)
+    assert(before.length > 0 && before.some((page) => page.items.length > 0), id)
+    assert(before.every((page) => page.blocks[0].exerciseType === id), id)
+    const source = societeExerciseForType(id)
+    if (!source) continue
+    communicationCount += 1
+    assert.equal(liveEditorProfile('société', id, 'a4-portrait'), 'activite-societe', id)
+    const recipe = JSON.parse(JSON.stringify({ ...config, tcfExercise: { ...source, consigne: 'Consigne adaptée' } }))
+    const after = buildWorksheets([recipe], 42)
+    assert.equal(after[0].instruction, 'Consigne adaptée', id)
+    assert.equal(after.length, before.length, id)
+    assert(after.flatMap((page) => page.items).every((item) => item.tcfExerciseId === id), id)
   }
+  assert.equal(communicationCount, 60)
+  const exerciseType = 'societe-voisins-po'
+  const tcfExercise = {
+    ...societeExerciseForType(exerciseType), type_exercice: 'dialogue',
+    support: { situation: 'Mon dialogue sauvegardé', repliques: [{ locuteur: 'eleve', texte: 'Une ancienne réponse.' }] },
+  }
+  const legacy = buildWorksheets([{ ...defaultPage('société'), exerciseType, topic: 'societe-voisins', tcfExercise }], 42)
+  assert(legacy[0].items.some(({ tcf }) => tcf?.kind === 'dialogue' && tcf.situation === 'Mon dialogue sauvegardé'))
+})
+
+test('les 15 thèmes ont plusieurs supports valides dont les documents et les scènes sont disponibles', async () => {
+  const totals = { ce: 0, co: 0, pe: 0, po: 0 }
+  const banks = new Set()
+  const formats = new Set()
+  const genres = new Set()
+  for (const { id, niveau } of SOCIETE_UNITS) {
+    for (const kind of ['co', 'ce', 'pe', 'po']) {
+      const topic = `societe-${id}`
+      const exerciseType = `${topic}-${kind}`
+      const entries = societeSupportBank(exerciseType)
+      assert(entries.length >= (kind === 'ce' || kind === 'pe' ? 3 : 2), exerciseType)
+      totals[kind] += entries.length
+      assert.equal(new Set(entries.map(({ exercise }) => exercise.id)).size, entries.length, exerciseType)
+      for (const { exercise, bank, statements } of entries) {
+        assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
+        formats.add(exercise.type_exercice)
+        if (bank) banks.add(bank)
+        if (exercise.type_exercice === 'complet' && !bank && exercise.id !== exerciseType) {
+          assert((await stat(new URL('../../public' + exercise.support.audio, import.meta.url))).size > 1000)
+          assert(statements.every(({ evidence }) => exercise.support.transcription.includes(evidence)), exercise.id)
+        }
+        if (kind === 'po' && niveau !== 'B1') {
+          assert.equal(exercise.type_exercice, 'image_interaction', exercise.id)
+          assert.equal(new Set(exercise.support.images).size, niveau === 'A1' ? 4 : 1, exercise.id)
+          for (const uri of exercise.support.images) {
+            assert((await stat(new URL('../../public' + uri, import.meta.url))).size > 1000, uri)
+          }
+        }
+        if (kind === 'ce') {
+          const art = ceArtFor(exercise)
+          assert(art, exercise.id)
+          genres.add(art.genre)
+          assert((await stat(new URL('../../public' + art.src, import.meta.url))).size > 1000)
+          assert.equal(ceArtFor({ ...exercise, support: { ...exercise.support, texte: 'Texte modifié' } }), undefined)
+        }
+        const config = { ...defaultPage('société'), topic, exerciseType, societeSupportId: exercise.id }
+        const recipe = JSON.parse(JSON.stringify(config))
+        const items = buildWorksheets([recipe], 42).flatMap(({ items }) => items)
+        assert(items.length > 0 && items.every(({ tcfExerciseId }) => tcfExerciseId === exercise.id), exercise.id)
+      }
+    }
+  }
+  assert(totals.ce >= 25 && totals.pe >= 25 && totals.po >= 25)
+  assert.deepEqual([...banks].sort(), ['grammaire', 'tcf'])
+  assert.deepEqual([...genres].sort(), ['affiche', 'annonce', 'email', 'panneau', 'publicite', 'whatsapp'])
+  for (const format of ['sms', 'email', 'annonce', 'formulaire', 'sms_reponse', 'email_reponse', 'dialogue', 'entretien', 'image_interaction']) {
+    assert(formats.has(format), format)
+  }
+})
+
+test('une seule piste TCF conserve sa transcription et ses questions dans chaque format', () => {
+  const exerciseType = 'societe-langues-co'
+  const selected = societeSupportBank(exerciseType).find(({ bank }) => bank === 'tcf').exercise
+  const source = tcfExerciseById('tcf-ssx-a2-conversation-22-co-4')
+  const expected = source.questions.filter(({ audio }) => audio === 4).map(({ enonce }) => enonce)
+  const page = { ...defaultPage('société'), exerciseType, topic: 'societe-langues', societeSupportId: selected.id }
+  for (const a5 of [false, true]) {
+    const items = buildWorksheets([page], 42, 1, { a5 }).flatMap(({ items }) => items)
+    const frames = items.filter(({ tcf }) => tcf?.kind === 'audio_cadre').map(({ tcf }) => tcf)
+    assert.deepEqual(frames.flatMap(({ questions }) => questions.map(({ enonce }) => enonce)), expected)
+    assert(frames.every(({ audioSrc }) => audioSrc === source.support.audios[3]))
+    const rendered = items.find(({ tcf }) => tcf?.kind === 'support').tcf.exercise
+    assert.equal(rendered.support.transcription, source.support.transcription[3])
+  }
+  const trueFalse = buildWorksheets([{ ...page, grammarCoFormat: 'true-false' }], 42).flatMap(({ items }) => items)
+  assert(trueFalse.some(({ grammarCoTrueFalse }) => grammarCoTrueFalse?.length))
+  const twoActivities = buildWorksheets([{ ...page,
+    extraBlocks: [{ exerciseType, topic: page.topic, difficulty: page.difficulty, count: 1, columns: 1 }],
+  }], 42).flatMap(({ blocks }) => blocks)
+  assert(twoActivities.some(({ items }) => items.some(({ tcfExerciseId }) => tcfExerciseId === selected.id)))
+  assert(twoActivities.some(({ items }) => items.some(({ tcfExerciseId }) => tcfExerciseId === exerciseType)))
 })
