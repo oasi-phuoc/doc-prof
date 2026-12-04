@@ -1,0 +1,837 @@
+{
+  "date": "2026-12-04",
+  "scope": "Nouveaux formats Image pour la compréhension orale Édito CSC A1 et B1.",
+  "summary": {
+    "new_image_questions": 20,
+    "new_csc_questions": 12,
+    "new_b1_questions": 8,
+    "edito_image_questions_total": 69,
+    "generated_images": 20,
+    "generated_choices": 20,
+    "reused_choices": 40
+  },
+  "questions": [
+    {
+      "exercise": "tcf-edito-csc-016",
+      "question": "Quel est le métier de l’invité ?",
+      "question_index": 2,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Il est artiste.",
+          "correct": true,
+          "image": "/lib/images/tcf/catalogue/metiers/illustrateur.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Il est médecin.",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co834-medecin-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Il est cuisinier.",
+          "correct": false,
+          "image": "/lib/images/tcf/catalogue/metiers/chef-cuisinier.webp"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-csc-016",
+      "question": "Qu’est-ce qu’il aime en plus de la musique ?",
+      "question_index": 6,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Le sport",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/co306-professeure-sport-dessine.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Le théâtre",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-theatre-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "La danse",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/vocab-danse.webp"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-csc-037",
+      "question": "Quelle salade vont-elles préparer ?",
+      "question_index": 4,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une salade de tomates",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/ffb4171c4e3e.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Une salade verte",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/qcm-b1-salade-verte.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Une salade de pommes de terre",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/salade-pommes-de-terre.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-csc-037",
+      "question": "Que vont-elles acheter à l’épicerie ?",
+      "question_index": 6,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un pot de glace",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/pot-glace.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Un paquet de riz",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/paquet-riz.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Une bouteille de lait",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co834-bouteille-lait-dessinee.webp"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-csc-056",
+      "question": "Quel vêtement Jérémy prévoit-il de prendre au début ?",
+      "question_index": 2,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un jean noir",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/jean-noir.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Un pantalon blanc",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/pantalon-blanc.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Un short bleu",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/qcm-vetements-short-bain.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-csc-056",
+      "question": "Pourquoi la femme préfère-t-elle des baskets ?",
+      "question_index": 8,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Elle va beaucoup marcher.",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/co834-marche-pied-dessinee.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Elle va faire du ski.",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co834-ski-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Elle va nager.",
+          "correct": false,
+          "image": "/lib/images/tcf/catalogue/actions/nager-a-la-piscine.webp"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-csc-038",
+      "question": "Quel gâteau Émile prépare-t-il ?",
+      "question_index": 5,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un gâteau au chocolat",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/40b742b7985d.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Un gâteau au citron",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/a14ef527c4c4.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Un gâteau à la banane",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/gateau-banane.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-csc-047",
+      "question": "À quel arrêt le tram B se dirige-t-il ?",
+      "question_index": 2,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Bibliothèque universitaire",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-universite-dessine.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Piscine municipale",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-piscine-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Aéroport",
+          "correct": false,
+          "image": "/lib/images/tcf/co/bg/aeroport.webp"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-csc-069",
+      "question": "Que fait Ludo le matin ?",
+      "question_index": 3,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Les courses",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/qcm-hist1-discussion-supermarche.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Une promenade",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-faire-promenade-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Du sport",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-professeure-sport-dessine.webp"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-csc-079",
+      "question": "Où met-elle l’ordinateur ?",
+      "question_index": 4,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "À gauche de l’armoire",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-gauche.png"
+        },
+        {
+          "choice": "b",
+          "answer": "À droite de l’armoire",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-droite.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Dans l’armoire",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-dans.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-csc-057",
+      "question": "Quel vêtement conseille-t-il pour la pluie ?",
+      "question_index": 2,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un imperméable",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/extension573-impermeable-simple.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Un maillot de bain",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/qcm-vetements-maillot-une-piece-ivoire.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Un pull à manches courtes",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/pull-manches-courtes.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-csc-100",
+      "question": "Que doit-on réserver ?",
+      "question_index": 7,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une chambre avec deux lits simples",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/chambre-deux-lits.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Une chambre avec un grand lit",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/chambre-grand-lit.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Une voiture pour deux personnes",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/voiture-deux-places.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-011",
+      "question": "De quelle couleur est l’album recherché ?",
+      "question_index": 1,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Bleu",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/album-bleu.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Vert",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/album-vert.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Rouge",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/album-rouge.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-021",
+      "question": "Quel objet les résidents peuvent-ils ranger dans un local prévu à cet effet ?",
+      "question_index": 8,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un vélo",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-vtt-ivoire.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Une valise",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/vocab-valise.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Une trottinette électrique",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/trottinette-electrique.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-024",
+      "question": "Quel meuble se trouve dans le salon du bus ?",
+      "question_index": 2,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un canapé-lit",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/canape-lit.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Un grand bureau",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/vocab-bureau.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Une armoire à vêtements",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/vocab-armoire.webp"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-032",
+      "question": "Quel objet l’homme est-il en train de fixer ?",
+      "question_index": 5,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une étagère",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/vocab-etagere.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Un miroir",
+          "correct": false,
+          "image": "/lib/images/tcf/catalogue/objets/maison/miroir.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Un tableau",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/tableau-encadre.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-033",
+      "question": "Dans quel lieu se déroule la scène racontée par Juliette ?",
+      "question_index": 2,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Dans une épicerie",
+          "correct": true,
+          "image": "/lib/images/tcf/co/bg/magasin.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Dans un hôpital",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/hall-hopital.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Dans un train",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/qcm-delf100-interieur-train.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-055",
+      "question": "De quel dessert Lison parle-t-elle pour taquiner Mattéo ?",
+      "question_index": 2,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "D’un fondant au chocolat",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/extension573-fondant-chocolat.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "D’une glace à la vanille",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co834-glace-vanille-dessinee.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "D’une tarte aux pommes",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co834-tarte-pommes-4-3.webp"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-059",
+      "question": "Quel fruit sert de base à la sauce maracuja ?",
+      "question_index": 5,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Le fruit de la passion",
+          "correct": true,
+          "image": "/lib/images/tcf/catalogue/vegetaux/fruit-de-la-passion.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "La mangue",
+          "correct": false,
+          "image": "/lib/images/tcf/catalogue/vegetaux/mangue.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "L’ananas",
+          "correct": false,
+          "image": "/lib/images/tcf/catalogue/vegetaux/ananas.webp"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-118",
+      "question": "Dans quel lieu cette consigne est-elle donnée ?",
+      "question_index": 9,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Dans un café-théâtre",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-extension/cafe-theatre.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Dans un musée",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-musee-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Dans une salle de sport",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-professeure-sport-dessine.webp"
+        }
+      ]
+    }
+  ],
+  "new_images": [
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/album-bleu.png",
+      "sha256": "328c4380d53cfa14b6932cec71d2876cfd2d2e46092e2329117e93ac999b2688",
+      "label": "Un album photo bleu",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "L’album bleu, son encart photo et sa reliure sont entiers. Cette image fournit la composition commune au trio."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/album-rouge.png",
+      "sha256": "9b9098d25de75bf240bf52b14f53c32503717234d3a005b62ae28de427654fad",
+      "label": "Un album photo rouge",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-extension/album-bleu.png",
+          "sha256": "328c4380d53cfa14b6932cec71d2876cfd2d2e46092e2329117e93ac999b2688"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        }
+      ],
+      "review_note": "Le même album, la même photo et le même cadrage sont repris. La couverture rouge distingue ce choix du bleu et du vert."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/album-vert.png",
+      "sha256": "3407664cd81b84a4beb8e3093a9edd8f37c167a63f740d425c6154c9c6244871",
+      "label": "Un album photo vert",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-extension/album-bleu.png",
+          "sha256": "328c4380d53cfa14b6932cec71d2876cfd2d2e46092e2329117e93ac999b2688"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        }
+      ],
+      "review_note": "Le modèle conserve l’encart photo, la pose et le cadrage de l’album bleu. La reliure verte distingue le choix."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/cafe-theatre.png",
+      "sha256": "08fee70c3b2734f0528a9664abe25964a4616432cf4b0887cf349f6069a2cdc3",
+      "label": "Un spectacle dans un café-théâtre",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "review_note": "La scène de théâtre et les petites tables du café apparaissent ensemble. Les deux comédiens sont visibles."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/canape-lit.png",
+      "sha256": "1e8439d13ce08b43e3b6e250f99b07c066e0886284b408ff1334bb2c88adbb8b",
+      "label": "Un canapé-lit déplié",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Le canapé, son dossier et le matelas déplié montrent les deux fonctions dans une seule image."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/chambre-deux-lits.png",
+      "sha256": "10de1365ddcfdb493a0eefd2d55cdbe87f5b6c4ae4431d289f3bdef5f512b081",
+      "label": "Une chambre avec deux lits simples",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "review_note": "Deux lits séparés avec un oreiller chacun sont visibles en entier, de part et d’autre de la table de chevet."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/chambre-grand-lit.png",
+      "sha256": "860ae1edb3436ee339192c6c83cf1b781eca76967c35bb8831a03d0771502e92",
+      "label": "Une chambre avec un grand lit",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "review_note": "Un seul lit double occupe le centre de la chambre. Les deux oreillers reposent sur le même matelas."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/gateau-banane.png",
+      "sha256": "d4c8cdfe6b3938123dbcb7a9c2035553c403c5dde390fb7db7d2a726bb0d290d",
+      "label": "Un gâteau à la banane",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les tranches de banane sur le gâteau et le fruit coupé permettent de distinguer le parfum."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/jean-noir.png",
+      "sha256": "da019e8b92be2dae9719035563bb963a9e9c361a6700de3a161e4d180d756d18",
+      "label": "Un jean noir",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Le denim, la coupe longue et la teinte noire sont visibles en entier."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-dans.png",
+      "sha256": "2742f0dc656ab3e98d23c824e92cd232e46a7b1a9038517e9d901b0119adb4bd",
+      "label": "Un ordinateur dans l’armoire",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-gauche.png",
+          "sha256": "a187d36e3af033a13ef40970087eaf377ebfea9e79c38136c2bee3da858e74e6"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        }
+      ],
+      "review_note": "Le seul ordinateur repose à l’intérieur de l’armoire ouverte. Les deux tables latérales sont vides."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-droite.png",
+      "sha256": "3cc6b50f363388ecbb5c4ec3154241fc2c84090dca8cc73ade373c2a8830d06b",
+      "label": "Un ordinateur à droite de l’armoire",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-gauche.png",
+          "sha256": "a187d36e3af033a13ef40970087eaf377ebfea9e79c38136c2bee3da858e74e6"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        }
+      ],
+      "review_note": "Le seul ordinateur est posé sur la table à droite du lecteur. Le cadrage et les meubles gardent leur disposition."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-gauche.png",
+      "sha256": "a187d36e3af033a13ef40970087eaf377ebfea9e79c38136c2bee3da858e74e6",
+      "label": "Un ordinateur à gauche de l’armoire",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "review_note": "L’ordinateur est posé sur la table à gauche du lecteur. L’armoire ouverte et la table de droite restent vides."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/pantalon-blanc.png",
+      "sha256": "9bfbd66bfbf40ddaf0338f1b5ed40dc652523633334d3063ba2dc0eff554a14a",
+      "label": "Un pantalon blanc",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Le pantalon blanc et ses deux jambes entières restent lisibles sur l’ivoire grâce aux ombres et aux coutures."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/paquet-riz.png",
+      "sha256": "7860b5b55141a6e7bdfeb6ded5062fa7595d14a6e0c7ab90f7f6b77937bdac44",
+      "label": "Un paquet de riz",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les grains de riz sec apparaissent à travers le sachet entier sur le fond ivoire."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/pot-glace.png",
+      "sha256": "11dd83948c5c87c5ca0947b5bb0a381b1718d37340cbd513bc0ecf3302d092cd",
+      "label": "Un pot de glace ouvert",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "La glace est contenue dans un pot et le couvercle est visible à côté. Le choix est distinct d’une glace en cornet."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/pull-manches-courtes.png",
+      "sha256": "cd68c6d50ca08e9dbe2ccd7f58022535438afd2059e7c56c073862ac64471a36",
+      "label": "Un pull vert à manches courtes",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "La maille du pull, les bords-côtes et les manches courtes sont visibles."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/salade-pommes-de-terre.png",
+      "sha256": "4cd43c6421d31a7ba972ed63ac3f61a1b950c62358a88e68961fb135bf9472ba",
+      "label": "Une salade de pommes de terre",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les dés de pommes de terre garnissent l’assiette entière. Leur forme et leur couleur distinguent le choix des deux autres salades."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/tableau-encadre.png",
+      "sha256": "281fa10085630f55d3410c67274409cee7e13449a06ff2ff185cc644aadeb4d2",
+      "label": "Un tableau de paysage encadré",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Le tableau encadré et son paysage sont distincts de la surface réfléchissante du miroir et des cases de l’étagère."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/trottinette-electrique.png",
+      "sha256": "44ed2624c39318c2639256238bafce17bcecf47551f5ad0672aeef81ff1c1ade",
+      "label": "Une trottinette électrique",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Le plateau de batterie et le guidon sont visibles en entier. La silhouette se distingue du vélo."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/voiture-deux-places.png",
+      "sha256": "baa4fa52c3a88d7f6cccff955b3d9d9b629b8195aba7537aabbb7f9a3aa0405b",
+      "label": "Un cabriolet avec deux sièges",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        }
+      ],
+      "review_note": "Le cadrage de trois quarts montre les deux sièges et l’absence de banquette arrière. La voiture entière est peinte devant une maison."
+    }
+  ]
+}

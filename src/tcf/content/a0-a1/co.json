@@ -72670,6 +72670,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Il est artiste."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/catalogue/metiers/illustrateur.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-medecin-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/catalogue/metiers/chef-cuisinier.webp"
+              }
+            ]
           }
         }
       },
@@ -72778,6 +72796,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Le sport"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co306-professeure-sport-dessine.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-theatre-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/vocab-danse.webp"
+              }
+            ]
           }
         }
       },
@@ -73391,6 +73427,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Une salade de tomates"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/ffb4171c4e3e.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-b1-salade-verte.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/salade-pommes-de-terre.png"
+              }
+            ]
           }
         }
       },
@@ -73463,6 +73517,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un pot de glace"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/pot-glace.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/paquet-riz.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-bouteille-lait-dessinee.webp"
+              }
+            ]
           }
         }
       }
@@ -73537,6 +73609,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un jean noir"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/jean-noir.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/pantalon-blanc.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-vetements-short-bain.png"
+              }
+            ]
           }
         }
       },
@@ -73771,6 +73861,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Elle va beaucoup marcher."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co834-marche-pied-dessinee.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-ski-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/catalogue/actions/nager-a-la-piscine.webp"
+              }
+            ]
           }
         }
       },
@@ -74043,6 +74151,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un gâteau au chocolat"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/40b742b7985d.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/a14ef527c4c4.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/gateau-banane.png"
+              }
+            ]
           }
         }
       },
@@ -74207,6 +74333,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Bibliothèque universitaire"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-universite-dessine.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-piscine-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/co/bg/aeroport.webp"
+              }
+            ]
           }
         }
       },
@@ -74407,6 +74551,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Les courses"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist1-discussion-supermarche.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-faire-promenade-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co306-professeure-sport-dessine.webp"
+              }
+            ]
           }
         }
       },
@@ -74715,6 +74877,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "À gauche de l’armoire"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-gauche.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-droite.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-dans.png"
+              }
+            ]
           }
         }
       },
@@ -74816,6 +74996,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un imperméable"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/extension573-impermeable-simple.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-vetements-maillot-une-piece-ivoire.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/pull-manches-courtes.png"
+              }
+            ]
           }
         }
       },
@@ -75423,6 +75621,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Une chambre avec deux lits simples"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/chambre-deux-lits.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/chambre-grand-lit.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/voiture-deux-places.png"
+              }
+            ]
           }
         }
       }

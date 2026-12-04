@@ -195249,6 +195249,966 @@
         "Style TCF validé",
         "Édito"
       ]
+    },
+    {
+      "id": "edito-extension-album-bleu",
+      "label": "Un album photo bleu",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/album-bleu.png",
+      "source_png": "exec-f39c1a4e-dba3-416c-b166-57edbeebb287.png",
+      "source_sha256": "328c4380d53cfa14b6932cec71d2876cfd2d2e46092e2329117e93ac999b2688",
+      "sha256": "328c4380d53cfa14b6932cec71d2876cfd2d2e46092e2329117e93ac999b2688",
+      "bytes": 2169440,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "L’album bleu, son encart photo et sa reliure sont entiers. Cette image fournit la composition commune au trio.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-album-rouge",
+      "label": "Un album photo rouge",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/album-rouge.png",
+      "source_png": "exec-3a1d692a-3a3c-419f-916e-86a30ca9db0a.png",
+      "source_sha256": "9b9098d25de75bf240bf52b14f53c32503717234d3a005b62ae28de427654fad",
+      "sha256": "9b9098d25de75bf240bf52b14f53c32503717234d3a005b62ae28de427654fad",
+      "bytes": 2289373,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-extension/album-bleu.png",
+          "sha256": "328c4380d53cfa14b6932cec71d2876cfd2d2e46092e2329117e93ac999b2688"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/edito-extension/album-bleu.png",
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/edito-extension/album-bleu.png",
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le même album, la même photo et le même cadrage sont repris. La couverture rouge distingue ce choix du bleu et du vert.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-album-vert",
+      "label": "Un album photo vert",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/album-vert.png",
+      "source_png": "exec-c2ec52f4-93d9-4018-b38f-278d5f8c3730.png",
+      "source_sha256": "3407664cd81b84a4beb8e3093a9edd8f37c167a63f740d425c6154c9c6244871",
+      "sha256": "3407664cd81b84a4beb8e3093a9edd8f37c167a63f740d425c6154c9c6244871",
+      "bytes": 2159847,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-extension/album-bleu.png",
+          "sha256": "328c4380d53cfa14b6932cec71d2876cfd2d2e46092e2329117e93ac999b2688"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/edito-extension/album-bleu.png",
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/edito-extension/album-bleu.png",
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le modèle conserve l’encart photo, la pose et le cadrage de l’album bleu. La reliure verte distingue le choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-cafe-theatre",
+      "label": "Un spectacle dans un café-théâtre",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/cafe-theatre.png",
+      "source_png": "exec-c73ddf2a-1146-49de-bc52-7da45ecf0361.png",
+      "source_sha256": "08fee70c3b2734f0528a9664abe25964a4616432cf4b0887cf349f6069a2cdc3",
+      "sha256": "08fee70c3b2734f0528a9664abe25964a4616432cf4b0887cf349f6069a2cdc3",
+      "bytes": 2668046,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La scène de théâtre et les petites tables du café apparaissent ensemble. Les deux comédiens sont visibles.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-canape-lit",
+      "label": "Un canapé-lit déplié",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/canape-lit.png",
+      "source_png": "exec-917d4b76-36dc-456d-9435-c1f4b74fca16.png",
+      "source_sha256": "1e8439d13ce08b43e3b6e250f99b07c066e0886284b408ff1334bb2c88adbb8b",
+      "sha256": "1e8439d13ce08b43e3b6e250f99b07c066e0886284b408ff1334bb2c88adbb8b",
+      "bytes": 1614509,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le canapé, son dossier et le matelas déplié montrent les deux fonctions dans une seule image.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-chambre-deux-lits",
+      "label": "Une chambre avec deux lits simples",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/chambre-deux-lits.png",
+      "source_png": "exec-958f312b-e53d-4785-8f21-4d1490b258fe.png",
+      "source_sha256": "10de1365ddcfdb493a0eefd2d55cdbe87f5b6c4ae4431d289f3bdef5f512b081",
+      "sha256": "10de1365ddcfdb493a0eefd2d55cdbe87f5b6c4ae4431d289f3bdef5f512b081",
+      "bytes": 2415375,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Deux lits séparés avec un oreiller chacun sont visibles en entier, de part et d’autre de la table de chevet.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-chambre-grand-lit",
+      "label": "Une chambre avec un grand lit",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/chambre-grand-lit.png",
+      "source_png": "exec-bb78eb7b-2da0-45cc-a994-2d4269bdb18e.png",
+      "source_sha256": "860ae1edb3436ee339192c6c83cf1b781eca76967c35bb8831a03d0771502e92",
+      "sha256": "860ae1edb3436ee339192c6c83cf1b781eca76967c35bb8831a03d0771502e92",
+      "bytes": 2531865,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Un seul lit double occupe le centre de la chambre. Les deux oreillers reposent sur le même matelas.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-gateau-banane",
+      "label": "Un gâteau à la banane",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/gateau-banane.png",
+      "source_png": "exec-8b78bd48-aaa2-454a-8efe-be4e875a1272.png",
+      "source_sha256": "d4c8cdfe6b3938123dbcb7a9c2035553c403c5dde390fb7db7d2a726bb0d290d",
+      "sha256": "d4c8cdfe6b3938123dbcb7a9c2035553c403c5dde390fb7db7d2a726bb0d290d",
+      "bytes": 1962029,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les tranches de banane sur le gâteau et le fruit coupé permettent de distinguer le parfum.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-jean-noir",
+      "label": "Un jean noir",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/jean-noir.png",
+      "source_png": "exec-295c633d-fe22-4921-bb49-0a4684a0a967.png",
+      "source_sha256": "da019e8b92be2dae9719035563bb963a9e9c361a6700de3a161e4d180d756d18",
+      "sha256": "da019e8b92be2dae9719035563bb963a9e9c361a6700de3a161e4d180d756d18",
+      "bytes": 1641166,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le denim, la coupe longue et la teinte noire sont visibles en entier.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-ordinateur-dans",
+      "label": "Un ordinateur dans l’armoire",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-dans.png",
+      "source_png": "exec-acb4b0f7-d99d-4e90-831c-9395440dd6c3.png",
+      "source_sha256": "2742f0dc656ab3e98d23c824e92cd232e46a7b1a9038517e9d901b0119adb4bd",
+      "sha256": "2742f0dc656ab3e98d23c824e92cd232e46a7b1a9038517e9d901b0119adb4bd",
+      "bytes": 1857183,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-gauche.png",
+          "sha256": "a187d36e3af033a13ef40970087eaf377ebfea9e79c38136c2bee3da858e74e6"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-gauche.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-gauche.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le seul ordinateur repose à l’intérieur de l’armoire ouverte. Les deux tables latérales sont vides.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-ordinateur-droite",
+      "label": "Un ordinateur à droite de l’armoire",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-droite.png",
+      "source_png": "exec-cbc4365b-6a38-4c22-81ed-f652dbb31e7c.png",
+      "source_sha256": "3cc6b50f363388ecbb5c4ec3154241fc2c84090dca8cc73ade373c2a8830d06b",
+      "sha256": "3cc6b50f363388ecbb5c4ec3154241fc2c84090dca8cc73ade373c2a8830d06b",
+      "bytes": 1855639,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-gauche.png",
+          "sha256": "a187d36e3af033a13ef40970087eaf377ebfea9e79c38136c2bee3da858e74e6"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-gauche.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-gauche.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le seul ordinateur est posé sur la table à droite du lecteur. Le cadrage et les meubles gardent leur disposition.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-ordinateur-gauche",
+      "label": "Un ordinateur à gauche de l’armoire",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-gauche.png",
+      "source_png": "exec-5bf6745e-2ca0-48ec-99c4-5ad306d84eaa.png",
+      "source_sha256": "a187d36e3af033a13ef40970087eaf377ebfea9e79c38136c2bee3da858e74e6",
+      "sha256": "a187d36e3af033a13ef40970087eaf377ebfea9e79c38136c2bee3da858e74e6",
+      "bytes": 2005848,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "L’ordinateur est posé sur la table à gauche du lecteur. L’armoire ouverte et la table de droite restent vides.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-pantalon-blanc",
+      "label": "Un pantalon blanc",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/pantalon-blanc.png",
+      "source_png": "exec-8eea9e83-dbc3-4a2a-8d7c-7e9cf7a5eed4.png",
+      "source_sha256": "9bfbd66bfbf40ddaf0338f1b5ed40dc652523633334d3063ba2dc0eff554a14a",
+      "sha256": "9bfbd66bfbf40ddaf0338f1b5ed40dc652523633334d3063ba2dc0eff554a14a",
+      "bytes": 1208465,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le pantalon blanc et ses deux jambes entières restent lisibles sur l’ivoire grâce aux ombres et aux coutures.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-paquet-riz",
+      "label": "Un paquet de riz",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/paquet-riz.png",
+      "source_png": "exec-9bcbbc42-9419-4f19-82fb-28c06706f4e7.png",
+      "source_sha256": "7860b5b55141a6e7bdfeb6ded5062fa7595d14a6e0c7ab90f7f6b77937bdac44",
+      "sha256": "7860b5b55141a6e7bdfeb6ded5062fa7595d14a6e0c7ab90f7f6b77937bdac44",
+      "bytes": 1483683,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les grains de riz sec apparaissent à travers le sachet entier sur le fond ivoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-pot-glace",
+      "label": "Un pot de glace ouvert",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/pot-glace.png",
+      "source_png": "exec-fe7fc5c0-2997-4be2-8a15-b14ad836c619.png",
+      "source_sha256": "11dd83948c5c87c5ca0947b5bb0a381b1718d37340cbd513bc0ecf3302d092cd",
+      "sha256": "11dd83948c5c87c5ca0947b5bb0a381b1718d37340cbd513bc0ecf3302d092cd",
+      "bytes": 1463598,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La glace est contenue dans un pot et le couvercle est visible à côté. Le choix est distinct d’une glace en cornet.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-pull-manches-courtes",
+      "label": "Un pull vert à manches courtes",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/pull-manches-courtes.png",
+      "source_png": "exec-5ff771d0-e600-47e5-bddb-838614ec2ef5.png",
+      "source_sha256": "cd68c6d50ca08e9dbe2ccd7f58022535438afd2059e7c56c073862ac64471a36",
+      "sha256": "cd68c6d50ca08e9dbe2ccd7f58022535438afd2059e7c56c073862ac64471a36",
+      "bytes": 2135090,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La maille du pull, les bords-côtes et les manches courtes sont visibles.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-salade-pommes-de-terre",
+      "label": "Une salade de pommes de terre",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/salade-pommes-de-terre.png",
+      "source_png": "exec-ce5e2900-a686-4805-bbf8-a02484a581cc.png",
+      "source_sha256": "4cd43c6421d31a7ba972ed63ac3f61a1b950c62358a88e68961fb135bf9472ba",
+      "sha256": "4cd43c6421d31a7ba972ed63ac3f61a1b950c62358a88e68961fb135bf9472ba",
+      "bytes": 1579324,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les dés de pommes de terre garnissent l’assiette entière. Leur forme et leur couleur distinguent le choix des deux autres salades.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-tableau-encadre",
+      "label": "Un tableau de paysage encadré",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/tableau-encadre.png",
+      "source_png": "exec-f1a38a14-0dda-4538-b8f2-98fa9ddbda46.png",
+      "source_sha256": "281fa10085630f55d3410c67274409cee7e13449a06ff2ff185cc644aadeb4d2",
+      "sha256": "281fa10085630f55d3410c67274409cee7e13449a06ff2ff185cc644aadeb4d2",
+      "bytes": 1554248,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le tableau encadré et son paysage sont distincts de la surface réfléchissante du miroir et des cases de l’étagère.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-trottinette-electrique",
+      "label": "Une trottinette électrique",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/trottinette-electrique.png",
+      "source_png": "exec-2cdbd56f-07ab-49c5-b035-fc7d8e6d0883.png",
+      "source_sha256": "44ed2624c39318c2639256238bafce17bcecf47551f5ad0672aeef81ff1c1ade",
+      "sha256": "44ed2624c39318c2639256238bafce17bcecf47551f5ad0672aeef81ff1c1ade",
+      "bytes": 1365094,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le plateau de batterie et le guidon sont visibles en entier. La silhouette se distingue du vélo.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-extension-voiture-deux-places",
+      "label": "Un cabriolet avec deux sièges",
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/voiture-deux-places.png",
+      "source_png": "exec-6c38d9aa-82b5-41fc-a0a5-5adebfcc25db.png",
+      "source_sha256": "baa4fa52c3a88d7f6cccff955b3d9d9b629b8195aba7537aabbb7f9a3aa0405b",
+      "sha256": "baa4fa52c3a88d7f6cccff955b3d9d9b629b8195aba7537aabbb7f9a3aa0405b",
+      "bytes": 3081757,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-extension-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le cadrage de trois quarts montre les deux sièges et l’absence de banquette arrière. La voiture entière est peinte devant une maison.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
     }
   ]
 }

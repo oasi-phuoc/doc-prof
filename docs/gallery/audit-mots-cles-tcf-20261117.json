@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9720,
-    "visually_reviewed": 6169,
+    "total": 9740,
+    "visually_reviewed": 6189,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 176,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 5915,
+      "TCF": 5935,
       "Vocabulaire": 2226,
       "Vie scolaire": 108
     }
@@ -169816,6 +169816,412 @@
       ],
       "review_note": "La conversation apparaît sous la forme de bulles sur l’écran d’un téléphone entier, distinct d’un courrier ou d’un courriel.",
       "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/album-bleu.png",
+      "sha256": "328c4380d53cfa14b6932cec71d2876cfd2d2e46092e2329117e93ac999b2688",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un album photo bleu",
+      "previous_keywords": "album photo bleu couverture photo paysage",
+      "current_label": "Un album photo bleu",
+      "current_keywords": "album photo bleu couverture photo paysage",
+      "visual_label": "Un album photo bleu",
+      "visual_keywords": [
+        "album photo",
+        "bleu",
+        "couverture",
+        "photo",
+        "paysage"
+      ],
+      "review_note": "L’album bleu, son encart photo et sa reliure sont entiers. Cette image fournit la composition commune au trio.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/album-rouge.png",
+      "sha256": "9b9098d25de75bf240bf52b14f53c32503717234d3a005b62ae28de427654fad",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un album photo rouge",
+      "previous_keywords": "album photo rouge couverture photo paysage",
+      "current_label": "Un album photo rouge",
+      "current_keywords": "album photo rouge couverture photo paysage",
+      "visual_label": "Un album photo rouge",
+      "visual_keywords": [
+        "album photo",
+        "rouge",
+        "couverture",
+        "photo",
+        "paysage"
+      ],
+      "review_note": "Le même album, la même photo et le même cadrage sont repris. La couverture rouge distingue ce choix du bleu et du vert.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/album-vert.png",
+      "sha256": "3407664cd81b84a4beb8e3093a9edd8f37c167a63f740d425c6154c9c6244871",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un album photo vert",
+      "previous_keywords": "album photo vert couverture photo paysage",
+      "current_label": "Un album photo vert",
+      "current_keywords": "album photo vert couverture photo paysage",
+      "visual_label": "Un album photo vert",
+      "visual_keywords": [
+        "album photo",
+        "vert",
+        "couverture",
+        "photo",
+        "paysage"
+      ],
+      "review_note": "Le modèle conserve l’encart photo, la pose et le cadrage de l’album bleu. La reliure verte distingue le choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/cafe-theatre.png",
+      "sha256": "08fee70c3b2734f0528a9664abe25964a4616432cf4b0887cf349f6069a2cdc3",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un spectacle dans un café-théâtre",
+      "previous_keywords": "café-théâtre spectacle scène tables spectateurs comédiens",
+      "current_label": "Un spectacle dans un café-théâtre",
+      "current_keywords": "café-théâtre spectacle scène tables spectateurs comédiens",
+      "visual_label": "Un spectacle dans un café-théâtre",
+      "visual_keywords": [
+        "café-théâtre",
+        "spectacle",
+        "scène",
+        "tables",
+        "spectateurs",
+        "comédiens"
+      ],
+      "review_note": "La scène de théâtre et les petites tables du café apparaissent ensemble. Les deux comédiens sont visibles.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/canape-lit.png",
+      "sha256": "1e8439d13ce08b43e3b6e250f99b07c066e0886284b408ff1334bb2c88adbb8b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un canapé-lit déplié",
+      "previous_keywords": "canapé-lit canapé convertible matelas meuble coussins",
+      "current_label": "Un canapé-lit déplié",
+      "current_keywords": "canapé-lit canapé convertible matelas meuble coussins",
+      "visual_label": "Un canapé-lit déplié",
+      "visual_keywords": [
+        "canapé-lit",
+        "canapé convertible",
+        "matelas",
+        "meuble",
+        "coussins"
+      ],
+      "review_note": "Le canapé, son dossier et le matelas déplié montrent les deux fonctions dans une seule image.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/chambre-deux-lits.png",
+      "sha256": "10de1365ddcfdb493a0eefd2d55cdbe87f5b6c4ae4431d289f3bdef5f512b081",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une chambre avec deux lits simples",
+      "previous_keywords": "chambre lits simples deux lits oreillers maison d’hôtes",
+      "current_label": "Une chambre avec deux lits simples",
+      "current_keywords": "chambre lits simples deux lits oreillers maison d’hôtes",
+      "visual_label": "Une chambre avec deux lits simples",
+      "visual_keywords": [
+        "chambre",
+        "lits simples",
+        "deux lits",
+        "oreillers",
+        "maison d’hôtes"
+      ],
+      "review_note": "Deux lits séparés avec un oreiller chacun sont visibles en entier, de part et d’autre de la table de chevet.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/chambre-grand-lit.png",
+      "sha256": "860ae1edb3436ee339192c6c83cf1b781eca76967c35bb8831a03d0771502e92",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une chambre avec un grand lit",
+      "previous_keywords": "chambre lit double oreillers fenêtre maison d’hôtes",
+      "current_label": "Une chambre avec un grand lit",
+      "current_keywords": "chambre lit double oreillers fenêtre maison d’hôtes",
+      "visual_label": "Une chambre avec un grand lit",
+      "visual_keywords": [
+        "chambre",
+        "lit double",
+        "oreillers",
+        "fenêtre",
+        "maison d’hôtes"
+      ],
+      "review_note": "Un seul lit double occupe le centre de la chambre. Les deux oreillers reposent sur le même matelas.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/gateau-banane.png",
+      "sha256": "d4c8cdfe6b3938123dbcb7a9c2035553c403c5dde390fb7db7d2a726bb0d290d",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un gâteau à la banane",
+      "previous_keywords": "gâteau banane dessert part assiette",
+      "current_label": "Un gâteau à la banane",
+      "current_keywords": "gâteau banane dessert part assiette",
+      "visual_label": "Un gâteau à la banane",
+      "visual_keywords": [
+        "gâteau",
+        "banane",
+        "dessert",
+        "part",
+        "assiette"
+      ],
+      "review_note": "Les tranches de banane sur le gâteau et le fruit coupé permettent de distinguer le parfum.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/jean-noir.png",
+      "sha256": "da019e8b92be2dae9719035563bb963a9e9c361a6700de3a161e4d180d756d18",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un jean noir",
+      "previous_keywords": "jean noir pantalon denim vêtement",
+      "current_label": "Un jean noir",
+      "current_keywords": "jean noir pantalon denim vêtement",
+      "visual_label": "Un jean noir",
+      "visual_keywords": [
+        "jean",
+        "noir",
+        "pantalon",
+        "denim",
+        "vêtement"
+      ],
+      "review_note": "Le denim, la coupe longue et la teinte noire sont visibles en entier.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-dans.png",
+      "sha256": "2742f0dc656ab3e98d23c824e92cd232e46a7b1a9038517e9d901b0119adb4bd",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un ordinateur dans l’armoire",
+      "previous_keywords": "ordinateur portable armoire étagère intérieur bureau",
+      "current_label": "Un ordinateur dans l’armoire",
+      "current_keywords": "ordinateur portable armoire étagère intérieur bureau",
+      "visual_label": "Un ordinateur dans l’armoire",
+      "visual_keywords": [
+        "ordinateur",
+        "portable",
+        "armoire",
+        "étagère",
+        "intérieur",
+        "bureau"
+      ],
+      "review_note": "Le seul ordinateur repose à l’intérieur de l’armoire ouverte. Les deux tables latérales sont vides.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-droite.png",
+      "sha256": "3cc6b50f363388ecbb5c4ec3154241fc2c84090dca8cc73ade373c2a8830d06b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un ordinateur à droite de l’armoire",
+      "previous_keywords": "ordinateur portable armoire table droite bureau",
+      "current_label": "Un ordinateur à droite de l’armoire",
+      "current_keywords": "ordinateur portable armoire table droite bureau",
+      "visual_label": "Un ordinateur à droite de l’armoire",
+      "visual_keywords": [
+        "ordinateur",
+        "portable",
+        "armoire",
+        "table",
+        "droite",
+        "bureau"
+      ],
+      "review_note": "Le seul ordinateur est posé sur la table à droite du lecteur. Le cadrage et les meubles gardent leur disposition.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/ordinateur-gauche.png",
+      "sha256": "a187d36e3af033a13ef40970087eaf377ebfea9e79c38136c2bee3da858e74e6",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un ordinateur à gauche de l’armoire",
+      "previous_keywords": "ordinateur portable armoire table gauche bureau",
+      "current_label": "Un ordinateur à gauche de l’armoire",
+      "current_keywords": "ordinateur portable armoire table gauche bureau",
+      "visual_label": "Un ordinateur à gauche de l’armoire",
+      "visual_keywords": [
+        "ordinateur",
+        "portable",
+        "armoire",
+        "table",
+        "gauche",
+        "bureau"
+      ],
+      "review_note": "L’ordinateur est posé sur la table à gauche du lecteur. L’armoire ouverte et la table de droite restent vides.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/pantalon-blanc.png",
+      "sha256": "9bfbd66bfbf40ddaf0338f1b5ed40dc652523633334d3063ba2dc0eff554a14a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un pantalon blanc",
+      "previous_keywords": "pantalon blanc vêtement plis pinces",
+      "current_label": "Un pantalon blanc",
+      "current_keywords": "pantalon blanc vêtement plis pinces",
+      "visual_label": "Un pantalon blanc",
+      "visual_keywords": [
+        "pantalon",
+        "blanc",
+        "vêtement",
+        "plis",
+        "pinces"
+      ],
+      "review_note": "Le pantalon blanc et ses deux jambes entières restent lisibles sur l’ivoire grâce aux ombres et aux coutures.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/paquet-riz.png",
+      "sha256": "7860b5b55141a6e7bdfeb6ded5062fa7595d14a6e0c7ab90f7f6b77937bdac44",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un paquet de riz",
+      "previous_keywords": "riz paquet sachet aliment grains secs",
+      "current_label": "Un paquet de riz",
+      "current_keywords": "riz paquet sachet aliment grains secs",
+      "visual_label": "Un paquet de riz",
+      "visual_keywords": [
+        "riz",
+        "paquet",
+        "sachet",
+        "aliment",
+        "grains secs"
+      ],
+      "review_note": "Les grains de riz sec apparaissent à travers le sachet entier sur le fond ivoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/pot-glace.png",
+      "sha256": "11dd83948c5c87c5ca0947b5bb0a381b1718d37340cbd513bc0ecf3302d092cd",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un pot de glace ouvert",
+      "previous_keywords": "glace pot vanille couvercle dessert",
+      "current_label": "Un pot de glace ouvert",
+      "current_keywords": "glace pot vanille couvercle dessert",
+      "visual_label": "Un pot de glace ouvert",
+      "visual_keywords": [
+        "glace",
+        "pot",
+        "vanille",
+        "couvercle",
+        "dessert"
+      ],
+      "review_note": "La glace est contenue dans un pot et le couvercle est visible à côté. Le choix est distinct d’une glace en cornet.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/pull-manches-courtes.png",
+      "sha256": "cd68c6d50ca08e9dbe2ccd7f58022535438afd2059e7c56c073862ac64471a36",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un pull vert à manches courtes",
+      "previous_keywords": "pull maille vert manches courtes vêtement",
+      "current_label": "Un pull vert à manches courtes",
+      "current_keywords": "pull maille vert manches courtes vêtement",
+      "visual_label": "Un pull vert à manches courtes",
+      "visual_keywords": [
+        "pull",
+        "maille",
+        "vert",
+        "manches courtes",
+        "vêtement"
+      ],
+      "review_note": "La maille du pull, les bords-côtes et les manches courtes sont visibles.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/salade-pommes-de-terre.png",
+      "sha256": "4cd43c6421d31a7ba972ed63ac3f61a1b950c62358a88e68961fb135bf9472ba",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une salade de pommes de terre",
+      "previous_keywords": "salade pommes de terre assiette cubes plat",
+      "current_label": "Une salade de pommes de terre",
+      "current_keywords": "salade pommes de terre assiette cubes plat",
+      "visual_label": "Une salade de pommes de terre",
+      "visual_keywords": [
+        "salade",
+        "pommes de terre",
+        "assiette",
+        "cubes",
+        "plat"
+      ],
+      "review_note": "Les dés de pommes de terre garnissent l’assiette entière. Leur forme et leur couleur distinguent le choix des deux autres salades.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/tableau-encadre.png",
+      "sha256": "281fa10085630f55d3410c67274409cee7e13449a06ff2ff185cc644aadeb4d2",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un tableau de paysage encadré",
+      "previous_keywords": "tableau cadre paysage peinture objet",
+      "current_label": "Un tableau de paysage encadré",
+      "current_keywords": "tableau cadre paysage peinture objet",
+      "visual_label": "Un tableau de paysage encadré",
+      "visual_keywords": [
+        "tableau",
+        "cadre",
+        "paysage",
+        "peinture",
+        "objet"
+      ],
+      "review_note": "Le tableau encadré et son paysage sont distincts de la surface réfléchissante du miroir et des cases de l’étagère.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/trottinette-electrique.png",
+      "sha256": "44ed2624c39318c2639256238bafce17bcecf47551f5ad0672aeef81ff1c1ade",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une trottinette électrique",
+      "previous_keywords": "trottinette électrique guidon roues plateau transport",
+      "current_label": "Une trottinette électrique",
+      "current_keywords": "trottinette électrique guidon roues plateau transport",
+      "visual_label": "Une trottinette électrique",
+      "visual_keywords": [
+        "trottinette",
+        "électrique",
+        "guidon",
+        "roues",
+        "plateau",
+        "transport"
+      ],
+      "review_note": "Le plateau de batterie et le guidon sont visibles en entier. La silhouette se distingue du vélo.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-extension/voiture-deux-places.png",
+      "sha256": "baa4fa52c3a88d7f6cccff955b3d9d9b629b8195aba7537aabbb7f9a3aa0405b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un cabriolet avec deux sièges",
+      "previous_keywords": "voiture cabriolet deux places sièges parking maison",
+      "current_label": "Un cabriolet avec deux sièges",
+      "current_keywords": "voiture cabriolet deux places sièges parking maison",
+      "visual_label": "Un cabriolet avec deux sièges",
+      "visual_keywords": [
+        "voiture",
+        "cabriolet",
+        "deux places",
+        "sièges",
+        "parking",
+        "maison"
+      ],
+      "review_note": "Le cadrage de trois quarts montre les deux sièges et l’absence de banquette arrière. La voiture entière est peinte devant une maison.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
     }
   ]
 }

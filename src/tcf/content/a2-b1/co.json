@@ -24149,6 +24149,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Bleu"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/album-bleu.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/album-vert.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/album-rouge.png"
+              }
+            ]
           }
         }
       },
@@ -25109,6 +25127,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un vélo"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-vtt-ivoire.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/vocab-valise.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/trottinette-electrique.png"
+              }
+            ]
           }
         }
       },
@@ -25237,6 +25273,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un canapé-lit"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/canape-lit.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/vocab-bureau.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/vocab-armoire.webp"
+              }
+            ]
           }
         }
       },
@@ -26213,6 +26267,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Une étagère"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/vocab-etagere.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/catalogue/objets/maison/miroir.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/tableau-encadre.png"
+              }
+            ]
           }
         },
         "audio": 3
@@ -26372,6 +26444,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Dans une épicerie"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/co/bg/magasin.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/hall-hopital.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-delf100-interieur-train.png"
+              }
+            ]
           }
         }
       },
@@ -28114,6 +28204,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "D’un fondant au chocolat"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/extension573-fondant-chocolat.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-glace-vanille-dessinee.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-tarte-pommes-4-3.webp"
+              }
+            ]
           }
         }
       },
@@ -28730,6 +28838,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Le fruit de la passion"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/catalogue/vegetaux/fruit-de-la-passion.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/catalogue/vegetaux/mangue.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/catalogue/vegetaux/ananas.webp"
+              }
+            ]
           }
         }
       },
@@ -33751,6 +33877,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Dans un café-théâtre"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-extension/cafe-theatre.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-musee-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co306-professeure-sport-dessine.webp"
+              }
+            ]
           }
         },
         "audio": 5
