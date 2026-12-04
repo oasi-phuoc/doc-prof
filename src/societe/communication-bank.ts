@@ -7,7 +7,7 @@ import { societeCommunicationExercise, societeTcfLevels, type SocieteCompetence 
 import { listeningStatements } from './ecoute'
 import { SOCIETE_UNITS } from './parcours'
 import { theoriesIllustrees } from './parcours/theorie-illustree'
-import { additionalListening } from './ecoutes-complementaires'
+import { additionalListening, extraListening } from './ecoutes-complementaires'
 import { societeIllustratedOral } from './oral-bank'
 import { societyTasks } from './situations'
 import { societeImportedReadings, societeImportedWriting } from './reused-documents'
@@ -20,6 +20,8 @@ import { caisseDocuments } from './caisse-documents'
 import { caisseOral } from './caisse-oral'
 import { participerDocuments } from './participer-documents'
 import { participerOral } from './participer-oral'
+import { piliersDocuments } from './piliers-documents'
+import { piliersOral } from './piliers-oral'
 import type { SocieteNiveau, SocieteUnite } from './types'
 
 const contexteEcoute = new Set(['voisins', 'paysages', 'commune', 'transports', 'logement', 'formation', 'salaire'])
@@ -124,10 +126,12 @@ const extraDocuments: Readonly<Partial<Record<string, typeof transportDocuments>
   formation: formationDocuments,
   'assurance-maladie': caisseDocuments,
   participer: participerDocuments,
+  'trois-piliers': piliersDocuments,
 }
 const extraB1Oral: Readonly<Partial<Record<string, typeof caisseOral>>> = {
   'assurance-maladie': caisseOral,
   participer: participerOral,
+  'trois-piliers': piliersOral,
 }
 const banks = new Map<string, readonly SocieteBankSupport[]>()
 for (const unit of SOCIETE_UNITS) {
@@ -136,8 +140,8 @@ for (const unit of SOCIETE_UNITS) {
   const extra = societyTasks(unit)
   const documents = extraDocuments[unit.id]?.(unit.titre)
   const oral = extraB1Oral[unit.id]?.(unit.titre)
-  const { id, title, transcript, questions, statements } = additionalListening[unit.id]!
-  const listening: SocieteBankSupport = {
+  const tracks = [additionalListening[unit.id]!, ...(extraListening[unit.id] ?? [])]
+  const listening = tracks.map<SocieteBankSupport>(({ id, title, transcript, questions, statements }) => ({
     level: unit.niveau,
     exercise: {
       id: `societe-${unit.id}-co-${id}`, competence: 'CO', type_exercice: 'complet',
@@ -146,7 +150,7 @@ for (const unit of SOCIETE_UNITS) {
       questions: questions.map((question) => ficheQuestion({ ...question, shuffleChoices: true })),
     },
     statements,
-  }
+  }))
   for (const kind of ['ce', 'co', 'pe', 'po'] as const satisfies SocieteCompetence[]) {
     const exercise = societeCommunicationExercise(unit, kind, image, unit.document.image ?? lecon.exemple[0],
       contexteEcoute.has(unit.id) ? image : undefined)
@@ -155,7 +159,7 @@ for (const unit of SOCIETE_UNITS) {
       banks.set(exercise.id, illustrated.map(exercise => ({ exercise, level: unit.niveau })))
       continue
     }
-    const alternatives = kind === 'co' ? [listening, ...(audioReferences[unit.id] ?? []).flatMap((ref) => importedListening(unit, ref))]
+    const alternatives = kind === 'co' ? [...listening, ...(audioReferences[unit.id] ?? []).flatMap((ref) => importedListening(unit, ref))]
       : [...extra[kind], ...(kind === 'po' ? oral ?? [] : documents?.[kind] ?? [])]
         .map((exercise) => ({ exercise, level: unit.niveau }))
     const imported = kind === 'ce' ? societeImportedReadings(unit) : kind === 'pe' ? societeImportedWriting(unit) : []

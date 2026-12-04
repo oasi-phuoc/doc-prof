@@ -147,7 +147,8 @@ for (const [topic, label] of [
 for (const [topic, label, listeningCount, illustratedCount, sourceIds] of [
   ['societe-assurance-maladie', 'La caisse maladie', 3, 7, ['tcf-ss-a2-s50-co-3']],
   ['societe-participer', 'Voter et participer', 6, 8, ['tcf-delf-actif-b1-038-01-01', 'tcf-delf-actif-b1-041-01-01']],
-]) test(`${label} propose 25 supports distincts en CE, PE et PO et reprend des pistes TCF`, async () => {
+  ['societe-trois-piliers', 'Les trois piliers', 4, 9, []],
+]) test(`${label} propose 25 supports distincts en CE, PE et PO et des pistes CO`, async () => {
   const selectors = {
     ce: ({ support }) => support.texte,
     pe: ({ support, consigne }) => support.consigne ?? consigne,
@@ -178,5 +179,23 @@ for (const [topic, label, listeningCount, illustratedCount, sourceIds] of [
     assert.deepEqual(exercise.support.transcription, source.support.transcription)
     assert.deepEqual(exercise.questions.map(question => question.enonce), source.questions.map(question => question.enonce))
     assert((await stat(new URL('../../public' + exercise.support.audio, import.meta.url))).size > 1000)
+  }
+})
+
+test('les deux nouvelles écoutes de prévoyance rechargent leur audio, leur transcription et leurs questions', () => {
+  const topic = 'societe-trois-piliers'
+  const exerciseType = `${topic}-co`
+  for (const [id, opening, firstQuestion] of [
+    ['transfert-reception', 'Bonjour, ici la caisse de pension', 'Qu’a reçu la nouvelle caisse lundi ?'],
+    ['attestation-privee', 'Bonjour Madame.', 'Quel document la personne cherche-t-elle ?'],
+  ]) {
+    const societeSupportId = `${exerciseType}-${id}`
+    const page = { ...defaultPage('société'), exerciseType, topic, societeSupportId }
+    const items = buildWorksheets([page], 42).flatMap(({ items }) => items)
+    const audio = items.find(({ tcf }) => tcf?.kind === 'audio_cadre').tcf
+    assert.equal(audio.audioSrc, `/lib/audio/societe/trois-piliers-${id}.mp3`)
+    assert.equal(audio.questions[0].enonce, firstQuestion)
+    const exercise = items.find(({ tcf }) => tcf?.kind === 'support').tcf.exercise
+    assert(exercise.support.transcription.startsWith(opening))
   }
 })

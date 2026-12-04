@@ -21,6 +21,33 @@ function track(
   }
 }
 
+export const extraListening: Readonly<Partial<Record<string, readonly Listening[]>>> = {
+  'trois-piliers': [
+    track('transfert-reception', 'Suivre un transfert entre deux caisses',
+      'Bonjour, ici la caisse de pension qui reprend votre dossier. Nous avons reçu le courrier de votre ancienne institution lundi. Le courrier annonce le transfert de votre avoir, mais il ne confirme pas la réception du montant. Pour suivre le transfert, ouvrez la rubrique Correspondance. Quand le versement sera enregistré, vous recevrez un second avis. Si vous devez nous rappeler, indiquez le numéro qui apparaît en haut du premier courrier.',
+      [
+        ['Qu’a reçu la nouvelle caisse lundi ?', 'Le courrier de l’ancienne institution', 'La confirmation du versement', 'Une demande de rente A V S'],
+        ['Où doit-on chercher les avis sur le transfert ?', 'Dans la rubrique Correspondance', 'Dans la rubrique Salaires', 'Dans la rubrique Épargne privée'],
+        ['Qu’est-ce qui arrive lorsque le versement est enregistré ?', 'Un second avis', 'Une nouvelle carte', 'Un certificat de salaire'],
+        ['Quel numéro faut-il donner en cas de rappel ?', 'Celui qui figure sur le premier courrier', 'Celui du compte bancaire', 'Celui du nouvel employeur'],
+      ], [
+        ['Le premier courrier confirme déjà la réception du montant.', false, 'Le courrier annonce le transfert de votre avoir, mais il ne confirme pas la réception du montant.'],
+        ['Un nouvel avis est prévu après l’enregistrement du versement.', true, 'Quand le versement sera enregistré, vous recevrez un second avis.'],
+      ]),
+    track('attestation-privee', 'Retrouver son attestation de prévoyance privée',
+      'Bonjour Madame. Pour votre dossier, vous cherchez l’attestation annuelle du pilier trois a. Vous trouverez les opérations et le solde sur le relevé courant. Pour l’attestation, ouvrez plutôt la rubrique Documents annuels, puis choisissez l’année demandée. Le titre doit mentionner les versements de prévoyance. Si vous ne voyez que le relevé, envoyez une demande depuis la messagerie en précisant l’année voulue. Une copie sera déposée dans votre espace.',
+      [
+        ['Quel document la personne cherche-t-elle ?', 'L’attestation annuelle du pilier 3a', 'Le certificat du deuxième pilier', 'L’extrait AVS'],
+        ['Quelles informations donne le relevé courant ?', 'Les opérations et le solde', 'La date de départ à la retraite', 'Les périodes de travail chez différents employeurs'],
+        ['Dans quelle rubrique chercher l’attestation ?', 'Documents annuels', 'Correspondance professionnelle', 'Informations bancaires'],
+        ['Que faut-il préciser dans une demande de copie ?', 'L’année voulue', 'Le salaire de l’employeur actuel', 'Le numéro de l’ancien certificat de prévoyance'],
+      ], [
+        ['Le document recherché appartient au deuxième pilier.', false, 'Pour votre dossier, vous cherchez l’attestation annuelle du pilier trois a.'],
+        ['Il faut indiquer l’année voulue pour demander une copie.', true, 'Si vous ne voyez que le relevé, envoyez une demande depuis la messagerie en précisant l’année voulue.'],
+      ]),
+  ],
+}
+
 export const additionalListening: Readonly<Record<string, Listening>> = {
   voisins: track('deux-trajets', 'Deux départs vers la frontière',
     'Bonjour, ici l’accueil. Pour aller à Chiasso, restez en Suisse. Pour aller à Côme, prenez le train pour l’Italie. Le point de rendez-vous est devant la gare de Chiasso, à neuf heures.',
