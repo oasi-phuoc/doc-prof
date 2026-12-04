@@ -420,6 +420,21 @@ test('les résumés 406 à 410 reprennent 128 paragraphes et gardent les calculs
   assert.match(text('410'), /convoyeur en S[\s\S]*portique roulant[\s\S]*mouflage[\s\S]*1:2[\s\S]*1:4[\s\S]*convoyeur à accumulation/)
 })
 
+test('les résumés CFC 501 à 506 reprennent 100 paragraphes et gardent les méthodes et les exemples', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-stockage-manutention-v132', 'logistique-resumes-production-v133',
+    { 501: 13, 502: 10, 503: 19, 504: 18, 505: 13, 506: 27 }, '../../docs/logistique/preparation/registre-resumes-501-506-v133.tsv')
+  assert(reviewed.every(({ approvedFor }) => approvedFor.length === 1 && approvedFor[0] === 'CFC'))
+  const text = (code) => reviewed.find(({ module }) => code === module).summaryBlocks.map(({ text }) => text).join('\n')
+  assert.match(text('501'), /inputs[\s\S]*outputs[\s\S]*4 à 9 ans[\s\S]*11,8 millions[\s\S]*modèle fonctionnel[\s\S]*modèle de série/)
+  assert.match(text('502'), /règle des 6B[\s\S]*prévention[\s\S]*valorisation[\s\S]*élimination/)
+  assert.match(text('503'), /fabrication unitaire[\s\S]*production de masse[\s\S]*production en série[\s\S]*production par lots[\s\S]*goulot[\s\S]*Lean Production/)
+  const comparison = reviewed.find(({ module }) => module === '503').summaryBlocks.find(({ label }) => label === 'Comparer trois tailles de fabrication')
+  assert.deepEqual(comparison?.cells.map(({ caption }) => caption), ['Fabrication unitaire', 'Fabrication par lots', 'Production de masse'])
+  assert.match(text('504'), /Kanban[\s\S]*flux tiré[\s\S]*Two-Bin[\s\S]*Just in Time[\s\S]*18 pièces[\s\S]*Just in Sequence[\s\S]*dans l’ordre du montage[\s\S]*Jidoka/)
+  assert.match(text('505'), /100 voitures[\s\S]*400 pneus[\s\S]*100 pneus en stock[\s\S]*300 pneus[\s\S]*quantitative[\s\S]*structurelle[\s\S]*modulaire[\s\S]*variantes/)
+  assert.match(text('506'), /management de la qualité \(MQ\)[\s\S]*assurance qualité \(AQ\)[\s\S]*contrôle qualité[\s\S]*PDCA[\s\S]*Pareto 20\/80[\s\S]*SN EN ISO 9001:2015[\s\S]*traçabilité[\s\S]*rappel/)
+})
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
