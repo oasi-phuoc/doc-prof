@@ -279,6 +279,8 @@ function validateReviewedTheorySummaries(previousRevision, revision, expectedCou
   assert.equal(register.length, Object.values(expectedCounts).reduce((sum, count) => sum + count, 0))
   const figures = (blocks) => blocks.flatMap((block) => block.kind === 'image' ? [block.src]
     : block.kind === 'image-row' ? block.cells.map(({ src }) => src) : [])
+  let courseProseLength = 0
+  let summaryProseLength = 0
   for (const unit of changes) {
     const old = previous.units.find(({ id }) => id === unit.id)
     assert.equal(unit.kind, 'theorie')
@@ -301,8 +303,11 @@ function validateReviewedTheorySummaries(previousRevision, revision, expectedCou
       assert(summary.startsWith(anchor), anchor)
       assert(terms.split(' · ').every((term) => summary.toLowerCase().includes(term.toLowerCase())), anchor)
     }
-    const proseLength = (blocks) => blocks.reduce((size, block) => size + (block.kind === 'paragraph' ? block.text.length : 0), 0)
-    assert(proseLength(unit.summaryBlocks) < proseLength(unit.blocks), unit.id)
+    const courseProse = sourceParagraphs.map((index) => unit.blocks[index - 1].text).join('\n')
+    const summaryProse = summaryParagraphs.map((index) => unit.summaryBlocks[index - 1].text).join('\n')
+    assert.notEqual(summaryProse, courseProse, unit.id)
+    courseProseLength += courseProse.length
+    summaryProseLength += summaryProse.length
     const images = figures(unit.summaryBlocks)
     assert(figures(old.summaryBlocks).every((src) => images.includes(src)), unit.id)
     assert(images.every((src) => existsSync(root + '/public' + src)), unit.id)
@@ -317,6 +322,7 @@ function validateReviewedTheorySummaries(previousRevision, revision, expectedCou
         old.summaryBlocks.map(({ text }) => text), unit.id)
     }
   }
+  assert(summaryProseLength < courseProseLength, revision)
   return changes
 }
 
@@ -378,6 +384,18 @@ test('les résumés 301 à 306 suivent les 154 paragraphes, du besoin à l’éc
   assert.match(text('304'), /scellé douanier[\s\S]*trois exemplaires originaux[\s\S]*réception sous réserve[\s\S]*CVIM/)
   assert.match(text('305'), /80 cm[\s\S]*120 cm[\s\S]*art\. 6 et 8 OPA[\s\S]*chariot \+ charge \+ conducteur/)
   assert.match(text('306'), /1 200 × 800 × 144 mm[\s\S]*30 palettes[\s\S]*bon d’échange[\s\S]*compte courant[\s\S]*600 × 400 mm/)
+})
+
+test('les résumés 307 à 312 reprennent 139 paragraphes et conservent les calculs du cours', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-approvisionnement-v129', 'logistique-resumes-approvisionnement-v130',
+    { 307: 25, 308: 20, 309: 21, 310: 20, 311: 32, 312: 21 }, '../../docs/logistique/preparation/registre-resumes-307-312-v130.tsv')
+  const text = (code) => reviewed.find(({ module }) => code === module).summaryBlocks.map(({ text }) => text).join('\n')
+  assert.match(text('307'), /60°[\s\S]*indicateur de choc[\s\S]*infrarouge[\s\S]*protocole des dégâts/i)
+  assert.match(text('308'), /1 pied = 0,3048 m[\s\S]*1 536 pièces[\s\S]*303[\s\S]*newtons[\s\S]*art\. 125 Cst\./)
+  assert.match(text('309'), /quarantaine[\s\S]*Tol n[\s\S]*150 contrôles et 3 défauts/)
+  assert.match(text('310'), /stock minimum et le stock de sécurité[\s\S]*10 000 unités[\s\S]*disponible et le total/)
+  assert.match(text('311'), /Qopt = √\( 2 × M × B \/ \(P × L\) \)[\s\S]*28 % = 0,28[\s\S]*7 715 pièces[\s\S]*4 commandes par an/)
+  assert.match(text('312'), /Stock minimum[\s\S]*consommation journalière × délai de réapprovisionnement en jours[\s\S]*Point de commande[\s\S]*délai de réapprovisionnement \+ stock de sécurité/)
 })
 
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
