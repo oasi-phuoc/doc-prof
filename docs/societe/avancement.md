@@ -11,6 +11,7 @@
 | S6 | Enrichissement des banques CE, CO, PE et PO | Intégré · 53 CE, 51 CO, 53 PE et 41 PO |
 | S7 | Reprise du dessin PO sur les références TCF validées | Intégré · 12 scènes A1 individuelles |
 | S8 | Se déplacer · enrichissement du thème A2 | Intégré · 25 CE, 25 PE et 25 PO |
+| S9 | Le logement et le voisinage · enrichissement du thème A2 | Intégré · 25 CE, 25 PE et 25 PO |
 
 ## Vérifications
 
@@ -40,9 +41,9 @@ Pour chaque remplacement, utiliser un visuel individuel 4:3 dans le style semi-r
 |---|---|
 | Théorie et lexique | Les 15 thèmes ouvrent les théories par un exemple illustré et terminent par un essai. Les 15 vocabulaires reprennent les cartes de Grammaire. Deux présentations permettent de lire ou de retrouver les mots avec leurs définitions et leurs illustrations. |
 | CO | 51 pistes pour 15 thèmes. Les 15 audios historiques et 15 nouvelles écoutes situées en Suisse sont complétés par 21 pistes de Grammaire et du TCF. Le choix recharge l’audio, ses questions et sa transcription pour le corrigé. Le rendu Vrai ou faux est proposé lorsque la piste fournit des affirmations. |
-| CE | 74 documents avec version image et texte. Les 12 textes repris du TCF complètent les documents pédagogiques de Société. Les images reprennent à l’identique le contenu des courriels, messages WhatsApp, affiches, annonces, publicités et panneaux d’information. Les questions associent QCM et réponses courtes. |
-| PO | 62 scénarios. Les sujets A1 suivent quatre images individuelles numérotées. Les sujets A2 présentent une seule scène suivie d’un jeu de rôle. Les suites autour de la carte des cantons, de la marche dans le Jura et de la traversée d’un lac sont propres à Société. Le B1 propose des dialogues et des entretiens avec un modèle au corrigé. |
-| PE | 74 sujets. Chaque thème ajoute une réponse à un message et une démarche distincte, avec 12 sujets repris du TCF en complément. Le corrigé donne les renseignements à saisir ou un modèle de réponse. |
+| CE | 96 documents avec version image et texte. Les 16 textes repris du TCF complètent les documents pédagogiques de Société. Les images reprennent à l’identique le contenu des courriels, messages WhatsApp, affiches, annonces, publicités et panneaux d’information. Les questions associent QCM et réponses courtes. |
+| PO | 84 scénarios. Les sujets A1 suivent quatre images individuelles numérotées. Les sujets A2 présentent une seule scène suivie d’un jeu de rôle. Les suites autour de la carte des cantons, de la marche dans le Jura et de la traversée d’un lac sont propres à Société. Le B1 propose des dialogues et des entretiens avec un modèle au corrigé. |
+| PE | 94 sujets. Chaque thème ajoute une réponse à un message et une démarche distincte, avec 14 sujets repris du TCF en complément. Le corrigé donne les renseignements à saisir ou un modèle de réponse. |
 | Atlas et recettes | Les cartes avec questions utilisent le rendu QCM et Lacune de Grammaire. Les cartes à annoter, le tableau des 26 cantons et les galeries restent accessibles. Les identifiants existants et les contenus personnalisés sont conservés. |
 | Réception | La vérification d’impression A4 et double A5 et l’essai en classe restent à faire. |
 
@@ -51,6 +52,8 @@ Pour chaque remplacement, utiliser un visuel individuel 4:3 dans le style semi-r
 Les quatre banques sont accessibles depuis les paramètres du thème dans le panneau de gauche, en mode normal et en mode libre. La première entrée garde l’identifiant du support historique. Les anciens dialogues oraux modifiés restent accessibles dans leurs fiches enregistrées. Une fois le support sélectionné, les modifications en mode libre s’appliquent à ce support.
 
 Le thème « Se déplacer » dispose de 25 supports distincts par compétence en CE, PE et PO. Les nouveaux documents traitent notamment de l’accès sans escalier, des vélos en libre-service, des bagages, des déviations, du covoiturage et des derniers départs. Les nouveaux sujets de PO utilisent des scènes du TCF et de Grammaire, avec trois illustrations originales pour la rampe du bus, le funiculaire et les casiers de gare. [Documents CE et PE](../../src/societe/transports-documents.ts) · [Scénarios PO](../../src/societe/transports-oral.ts)
+
+Le thème « Le logement et le voisinage » propose aussi 25 supports distincts en CE, PE et PO. Les exercices couvrent la recherche d’un logement, l’état des lieux, une intervention de la régie, les relations avec les voisins et l’usage des espaces communs. Cinq illustrations originales accompagnent la réservation d’un créneau de buanderie, le signalement d’un radiateur froid, l’état des lieux, l’arrosage d’un jardin commun et la visite par une entrée accessible. [Documents CE et PE](../../src/societe/logement-documents.ts) · [Scénarios PO](../../src/societe/logement-oral.ts)
 
 ## Médias
 

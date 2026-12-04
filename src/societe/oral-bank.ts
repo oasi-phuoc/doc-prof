@@ -1,6 +1,7 @@
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfPoImageInteraction, TcfReplique } from '@/tcf/types'
 import { societeTcfLevels } from './communication'
+import { logementOral } from './logement-oral'
 import { transportOral } from './transports-oral'
 import type { SocieteUnite } from './types'
 
@@ -75,7 +76,18 @@ const extraReferences: Readonly<Record<string, readonly Reference[]>> = {
     ['delf-a2j-po-012', 'S’orienter dans le métro'], ['delf-a2j-po-015', 'Récupérer un objet perdu'],
     ['delf-a2j-po-016', 'Louer un vélo pour l’après-midi'], ['tcf-a1a2-po-img-accident', 'Expliquer un accident de vélo'],
   ],
-  logement: [['tcf-a1a2-po-img-laverie', 'Comprendre le fonctionnement de la laverie']],
+  logement: [
+    ['tcf-a1a2-po-img-laverie', 'Comprendre le fonctionnement de la laverie'],
+    ['tcf-a1a2-po-img-fuite', 'Faire réparer une fuite sous l’évier'],
+    ['tcf-a1a2-po-img-appareil-defectueux', 'Expliquer la panne d’un appareil au magasin'],
+    ['tcf-a1a2-po-img-livraison-colis', 'Recevoir un colis devant chez soi'],
+    ['tcf-a1a2-po-img-cles-oubliees', 'Demander de l’aide après avoir oublié ses clés'],
+    ['tcf-a1a2-po-img-bruit-voisin', 'Demander calmement moins de bruit'],
+    ['tcf-a1a2-po-img-panne-ascenseur', 'Monter des courses quand l’ascenseur est en panne'],
+    ['tcf-a1a2-po-img-demenagement', 'Demander de l’aide pour porter un carton'],
+    ['delf-a2r-po-008', 'Demander à un voisin de l’aide pour ses courses'],
+    ['delf-a2j-po-020', 'Choisir une nouvelle décoration pour la chambre'],
+  ],
   formation: [['delf-a2r-po-019', 'Choisir un cours de langue']],
 }
 
@@ -113,12 +125,17 @@ function importedExercise(unit: SocieteUnite, [sourceId, title, adaptation]: Ref
   return [{ ...source, id, scene: title, theme: unit.titre, consigne: instruction, support }]
 }
 
+const extraOral: Readonly<Partial<Record<string, typeof transportOral>>> = {
+  transports: transportOral,
+  logement: logementOral,
+}
+
 export function societeIllustratedOral(unit: SocieteUnite): TcfPoImageInteraction[] {
   const scenario = originalA1[unit.id]
   const primary = primaryReferences[unit.id]
   return [
     ...(scenario ? [scenarioExercise(unit, scenario)] : primary ? importedExercise(unit, primary, true) : []),
     ...(extraReferences[unit.id] ?? []).flatMap(reference => importedExercise(unit, reference)),
-    ...(unit.id === 'transports' ? transportOral(unit.titre) : []),
+    ...(extraOral[unit.id]?.(unit.titre) ?? []),
   ]
 }

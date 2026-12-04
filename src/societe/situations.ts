@@ -36,7 +36,7 @@ type RolePlay = {
   titre: string
   situation: string
   echanges: readonly (readonly [examinateur: string, eleve: string])[]
-  illustration?: { lieu: string; personne: string; interlocuteur: string; but: string; description: string }
+  illustration?: { image?: string; lieu: string; personne: string; interlocuteur: string; but: string; description: string }
 }
 type Interview = {
   titre: string
@@ -119,12 +119,12 @@ export function societyTasks(unit: SocieteUnite) {
       { locuteur: 'examinateur', texte: examinateur }, { locuteur: 'eleve', texte: eleve },
     ])
     const role = { ...base('po', dialogue.id, dialogue.titre), competence: 'PO' as const }
-    const image = theoriesIllustrees[unit.id]?.contexte[0]
     const illustration = dialogue.illustration
+    const image = illustration?.image ?? theoriesIllustrees[unit.id]?.contexte[0]?.src
     po.push(illustration && image ? {
       ...role, type_exercice: 'image_interaction', consigne: 'Décrivez la scène, puis jouez la situation à deux.',
       support: {
-        images: [image.src], questions: ['Où sont les personnes ?', 'Que font-elles ?'],
+        images: [image], questions: ['Où sont les personnes ?', 'Que font-elles ?'],
         description_modele: illustration.description, lieu: illustration.lieu,
         vous_etes: illustration.personne, je_suis: illustration.interlocuteur,
         vous_voulez: illustration.but, repliques,

@@ -12,6 +12,7 @@ import { societeIllustratedOral } from './oral-bank'
 import { societyTasks } from './situations'
 import { societeImportedReadings, societeImportedWriting } from './reused-documents'
 import { transportDocuments } from './transports-documents'
+import { logementDocuments } from './logement-documents'
 import type { SocieteNiveau, SocieteUnite } from './types'
 
 const contexteEcoute = new Set(['voisins', 'paysages', 'commune', 'transports', 'logement', 'formation', 'salaire'])
@@ -103,12 +104,16 @@ function importedListening(unit: SocieteUnite, reference: SocieteListeningRefere
   }]
 }
 
+const extraDocuments: Readonly<Partial<Record<string, typeof transportDocuments>>> = {
+  transports: transportDocuments,
+  logement: logementDocuments,
+}
 const banks = new Map<string, readonly SocieteBankSupport[]>()
 for (const unit of SOCIETE_UNITS) {
   const lecon = theoriesIllustrees[unit.id]
   const image = lecon.contexte[0] ?? unit.image ?? lecon.exemple[0]
   const extra = societyTasks(unit)
-  const transport = unit.id === 'transports' ? transportDocuments(unit.titre) : undefined
+  const documents = extraDocuments[unit.id]?.(unit.titre)
   const { id, title, transcript, questions, statements } = additionalListening[unit.id]!
   const listening: SocieteBankSupport = {
     level: unit.niveau,
@@ -129,7 +134,7 @@ for (const unit of SOCIETE_UNITS) {
       continue
     }
     const alternatives = kind === 'co' ? [listening, ...(audioReferences[unit.id] ?? []).flatMap((ref) => importedListening(unit, ref))]
-      : [...extra[kind], ...(kind === 'ce' || kind === 'pe' ? transport?.[kind] ?? [] : [])]
+      : [...extra[kind], ...(kind === 'ce' || kind === 'pe' ? documents?.[kind] ?? [] : [])]
         .map((exercise) => ({ exercise, level: unit.niveau }))
     const imported = kind === 'ce' ? societeImportedReadings(unit) : kind === 'pe' ? societeImportedWriting(unit) : []
     banks.set(exercise.id, [{

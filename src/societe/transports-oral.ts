@@ -1,18 +1,6 @@
-import type { TcfPoImageInteraction, TcfReplique } from '@/tcf/types'
+import { societeA2Oral, type SocieteA2Scene } from './a2-oral'
 
-type Scene = {
-  id: string
-  titre: string
-  image: string
-  description: string
-  lieu: string
-  candidat: string
-  interlocuteur: string
-  tache: string
-  dialogue: readonly (readonly [examinateur: string, eleve: string])[]
-}
-
-const scenes: readonly Scene[] = [
+const scenes: readonly SocieteA2Scene[] = [
   {
     id: 'rampe-bus', titre: 'Monter dans le bus avec un fauteuil', image: 'societe/po/a2/rampe-bus.webp',
     description: 'Une femme en fauteuil est près d’un bus. Le conducteur lui montre la rampe ouverte entre le bus et le trottoir.',
@@ -165,19 +153,6 @@ const scenes: readonly Scene[] = [
   },
 ]
 
-export function transportOral(theme: string): TcfPoImageInteraction[] {
-  return scenes.map(({ id, titre, image, description, lieu, candidat, interlocuteur, tache, dialogue }) => {
-    const repliques: TcfReplique[] = dialogue.flatMap(([examinateur, eleve]) => [
-      { locuteur: 'examinateur', texte: examinateur }, { locuteur: 'eleve', texte: eleve },
-    ])
-    return {
-      id: `societe-transports-po-${id}`, competence: 'PO', type_exercice: 'image_interaction', niveau: 'A1-A2',
-      scene: titre, theme, consigne: 'Regardez l’image. Décrivez la situation, puis jouez-la à deux.', questions: [],
-      support: {
-        images: [`/lib/images/${image}`],
-        questions: ['Où se passe cette scène ?', 'Qui sont les personnes et que font-elles ?'],
-        description_modele: description, lieu, vous_etes: candidat, je_suis: interlocuteur, vous_voulez: tache, repliques,
-      },
-    }
-  })
+export function transportOral(theme: string) {
+  return societeA2Oral('transports', theme, scenes)
 }

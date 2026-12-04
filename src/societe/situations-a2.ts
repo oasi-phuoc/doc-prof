@@ -111,9 +111,10 @@ export const situationsA2: Readonly<Record<string, SocietySituations>> = {
     },
     dialogue: {
       id: 'horaire-buanderie', titre: 'Trouver un arrangement entre voisins',
-      illustration: { lieu: 'Dans la buanderie commune', personne: 'Une personne qui a réservé la buanderie', interlocuteur: 'Voisin qui utilise la machine',
+      illustration: { image: '/lib/images/societe/po/a2/logement-creneau-buanderie.webp',
+        lieu: 'Dans la buanderie commune', personne: 'Une personne qui a réservé la buanderie', interlocuteur: 'Voisin qui utilise la machine',
         but: 'Expliquer votre horaire réservé, écouter votre voisin et proposer un arrangement.',
-        description: 'Deux personnes sont dans une buanderie. L’une utilise une machine, l’autre plie du linge.' },
+        description: 'Deux personnes discutent dans la buanderie. L’une charge une machine et l’autre lui montre le planning au mur.' },
       situation: 'Un voisin a pris votre créneau de buanderie. Expliquez calmement l’horaire réservé, écoutez sa réponse et proposez une solution.',
       echanges: [['Bonjour. J’ai commencé une lessive, il y a un problème ?', 'Bonjour. J’ai réservé la machine de 18 h à 19 h. Votre lessive finit à quelle heure ?'],
         ['Dans dix minutes, je suis désolé.', 'D’accord, je reviens dans dix minutes. Merci de libérer la machine à ce moment-là.']],
