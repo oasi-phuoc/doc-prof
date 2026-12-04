@@ -429,7 +429,7 @@
             "status": "illustration_active",
             "reason": "Image individuelle native 4:3 produite, revue avec la transcription et liée au scénario actif ; réserves de voix conservées sans blocage.",
             "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/horaire-train-rennes-20261129.png",
-            "image_sha256": "fae31b5ccff2320a49263e2493548b0ec06571b683d98cd6d870304abd4a110b",
+            "image_sha256": "4d487960e40fdd59b034f66039e78b947c0a89d3f442b48102dc221130af5c3a",
             "review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
           },
           "transcription_review": {

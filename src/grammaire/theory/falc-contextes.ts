@@ -141,9 +141,9 @@ export const falcContextualLessons: Readonly<Record<string, ContextualLesson | u
 
   b3: lesson('Remercier et répondre dans la même scène', [
     scene('Je dis merci', 'Lila ramasse les cahiers de Ravi et les lui rend.', 'Ravi dit « {c}Merci{/c} ! »',
-      'Dans le couloir, Lila tend deux cahiers à Ravi, assis dans son fauteuil roulant.', '/lib/images/grammaire/theorie/rendre-des-cahiers.webp'),
+      'Dans le couloir, Lila tend deux cahiers à Ravi.', '/lib/images/grammaire/theorie/rendre-des-cahiers.webp'),
     scene('Je réponds à un merci', 'Ravi a récupéré ses cahiers. Lila lui répond.', 'Lila dit « {c}De rien{/c} ! »',
-      'Ravi tient les cahiers sur ses genoux et Lila lui sourit en répondant.', '/lib/images/grammaire/theorie/repondre-apres-un-remerciement.webp'),
+      'Ravi tient les cahiers contre lui et Lila lui sourit en répondant.', '/lib/images/grammaire/theorie/repondre-apres-un-remerciement.webp'),
   ], [
     'Pour remercier quelqu’un qui t’aide, dis {c}merci{/c} ou « merci beaucoup ».',
     'Tu peux répondre {c}de rien{/c} ou « avec plaisir » quand quelqu’un te remercie.',

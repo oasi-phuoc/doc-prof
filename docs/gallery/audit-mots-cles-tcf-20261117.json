@@ -4,19 +4,19 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9740,
-    "visually_reviewed": 6189,
+    "total": 9743,
+    "visually_reviewed": 6193,
     "pending": 0,
-    "not_started": 3551,
+    "not_started": 3550,
     "by_collection": {
-      "Identité visuelle": 12,
       "Gattegno": 225,
-      "Grammaire": 176,
+      "Grammaire": 179,
+      "Identité visuelle": 12,
       "Jeux et interactif": 106,
       "Logique": 952,
       "TCF": 5935,
-      "Vocabulaire": 2226,
-      "Vie scolaire": 108
+      "Vie scolaire": 108,
+      "Vocabulaire": 2226
     }
   },
   "images": [
@@ -4655,23 +4655,27 @@
     },
     {
       "path": "/lib/images/grammaire/communication/i4-08-un-homme-tend-une-photo-didentite-au-guichet.webp",
-      "sha256": "d7ff9fb0a2beb6ecaac03674dfd1931cfa19be5cf7bbdb5a57a910b95d042c0a",
+      "sha256": "fbedd5e6488b56e5048c2487c0fec4ad5a95396d51bf8c7554b7e223ed894cda",
       "collection": "Grammaire",
       "status": "visually_reviewed",
       "previous_label": "",
       "previous_keywords": "",
       "current_label": "Un homme tend une photo d’identité au guichet",
-      "current_keywords": "guichet photo portrait document identité",
+      "current_keywords": "guichet photo identité document demande homme employée",
       "visual_label": "Un homme tend une photo d’identité au guichet",
       "visual_keywords": [
         "guichet",
         "photo",
-        "portrait",
+        "identité",
         "document",
-        "identité"
+        "demande",
+        "homme",
+        "employée"
       ],
-      "review_note": "Un homme en fauteuil tend sa photo d’identité à l’employée du guichet. Le portrait sur la photo est reconnaissable.",
-      "visual_review_register": "docs/grammaire/illustrations.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "visual_review_register": "docs/grammaire/illustrations.json",
+      "previous_version_sha256": "d7ff9fb0a2beb6ecaac03674dfd1931cfa19be5cf7bbdb5a57a910b95d042c0a",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/grammaire/communication/i4-09-une-cliente-essaie-des-chaussures-dans-un-magasin.webp",
@@ -5494,23 +5498,26 @@
     },
     {
       "path": "/lib/images/grammaire/communication/k3-01-une-patiente-parle-a-laccueil-avec-un-bus-immobilise-dehors.webp",
-      "sha256": "fcaaf65df9e8de5d72f56e9e0b53ba298d499a32e54c69dd8c6ae626165fc550",
+      "sha256": "0a890aab5f36eb4e331b3345448decf86e3c322b170cb4f12ea01f8d9e5e83db",
       "collection": "Grammaire",
       "status": "visually_reviewed",
       "previous_label": "",
       "previous_keywords": "",
-      "current_label": "Une patiente parle à l’accueil avec un bus immobilisé dehors",
-      "current_keywords": "cabinet médical accueil bus panne absence",
-      "visual_label": "Une patiente parle à l’accueil avec un bus immobilisé dehors",
+      "current_label": "Une patiente parle du bus immobilisé à l’accueil",
+      "current_keywords": "accueil patiente guichet bus hôpital discussion",
+      "visual_label": "Une patiente parle du bus immobilisé à l’accueil",
       "visual_keywords": [
-        "cabinet médical",
         "accueil",
+        "patiente",
+        "guichet",
         "bus",
-        "panne",
-        "absence"
+        "hôpital",
+        "discussion"
       ],
-      "review_note": "Une patiente en fauteuil explique son absence à l’accueil. Le bus immobilisé et sa trappe ouverte sont visibles par la fenêtre.",
-      "visual_review_register": "docs/grammaire/illustrations.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "visual_review_register": "docs/grammaire/illustrations.json",
+      "previous_version_sha256": "fcaaf65df9e8de5d72f56e9e0b53ba298d499a32e54c69dd8c6ae626165fc550",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/grammaire/communication/k3-02-un-homme-explique-son-geste-pres-dune-fenetre-ouverte.webp",
@@ -5819,16 +5826,25 @@
     },
     {
       "path": "/lib/images/grammaire/communication/modaux-07.webp",
-      "sha256": "62da5eb290c3581ba09a391a67c4faf091ee94f46d18ebe48cd2fff40306fb1e",
+      "sha256": "ae03d41e36fd0bb2db9fb440391f46c2d35f9148279adbe1330ccb3ad2f9cf44",
       "collection": "Grammaire",
-      "status": "not_started",
+      "status": "visually_reviewed",
       "previous_label": "Modaux 07",
       "previous_keywords": "gram-modaux-07",
-      "current_label": "Modaux 07",
-      "current_keywords": "Modaux 07",
-      "visual_label": null,
-      "visual_keywords": [],
-      "review_note": ""
+      "current_label": "Deux personnes discutent à côté de la table livrée",
+      "current_keywords": "livraison déménagement table papier camion appartement",
+      "visual_label": "Deux personnes discutent à côté de la table livrée",
+      "visual_keywords": [
+        "livraison",
+        "déménagement",
+        "table",
+        "papier",
+        "camion",
+        "appartement"
+      ],
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "62da5eb290c3581ba09a391a67c4faf091ee94f46d18ebe48cd2fff40306fb1e",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/grammaire/communication/modaux-08.webp",
@@ -21935,21 +21951,24 @@
     },
     {
       "path": "/lib/images/tcf/catalogue/ajouts-20261117/actions/ouvrir-une-conserve.webp",
-      "sha256": "8cf7e4fe6e8ed5a968e9deeb45eb29ef81bbf480a7bc8f67f267681c824361e2",
+      "sha256": "a0d30fa2fc337a90de1f0f29cec094cd58bcf329b4f0249a7ef5f7b20f837881",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Image ChatGPT 17 nov. 2026, 16_37_40-7",
       "previous_keywords": "",
-      "current_label": "Ouvrir une boîte de conserve",
-      "current_keywords": "Ouvrir une boîte de conserve ouvre-boîte conserve cuisine",
-      "visual_label": "Ouvrir une boîte de conserve",
+      "current_label": "Une femme ouvre une boîte de conserve",
+      "current_keywords": "boîte conserve cuisine ouvre-boîte ouverture",
+      "visual_label": "Une femme ouvre une boîte de conserve",
       "visual_keywords": [
-        "Ouvrir une boîte de conserve",
-        "ouvre-boîte",
+        "boîte",
         "conserve",
-        "cuisine"
+        "cuisine",
+        "ouvre-boîte",
+        "ouverture"
       ],
-      "review_note": "Sujet et ?l?ments visibles contr?l?s sur l?image jointe; titre et mots-cl?s fond?s sur le visuel."
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "8cf7e4fe6e8ed5a968e9deeb45eb29ef81bbf480a7bc8f67f267681c824361e2",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/catalogue/ajouts-20261117/actions/rapper-du-fromage.webp",
@@ -30178,23 +30197,25 @@
     },
     {
       "path": "/lib/images/tcf/catalogue/metiers/avocate.webp",
-      "sha256": "0973a83529df9dcf5f2dd35f7f38ae4e6d6555f7882d2e43d2eb948a8c03115d",
+      "sha256": "2fb0cad3f6cae76a8b37253f4ba1c251265ed4657df640dbd923baf4bd432720",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "avocate",
       "previous_keywords": "avocate Avocate catalogue-20261113-metier-avocate Document 2 — Quel métier Monica exerce-t-elle ? Quel métier Lisa exerce-t-elle ?",
-      "current_label": "Une avocate en fauteuil roulant étudie des documents",
-      "current_keywords": "avocate fauteuil roulant étudie documents",
-      "visual_label": "Une avocate en fauteuil roulant étudie des documents",
+      "current_label": "Une avocate étudie un dossier",
+      "current_keywords": "avocate cabinet dossier documents droit bureau",
+      "visual_label": "Une avocate étudie un dossier",
       "visual_keywords": [
         "avocate",
-        "fauteuil",
-        "roulant",
-        "étudie",
-        "documents"
+        "cabinet",
+        "dossier",
+        "documents",
+        "droit",
+        "bureau"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot011.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "0973a83529df9dcf5f2dd35f7f38ae4e6d6555f7882d2e43d2eb948a8c03115d",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/catalogue/metiers/barista.webp",
@@ -31355,22 +31376,26 @@
     },
     {
       "path": "/lib/images/tcf/catalogue/metiers/juge.webp",
-      "sha256": "31b4b6671d8a1cf6059b7da761df84f0cabc489c1b81db07dc38ff37a6b6fbcc",
+      "sha256": "49d3886b8e1df93674107b3a5931fb59033ace4d4124515fcb0cd102aedfabe4",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "juge",
       "previous_keywords": "juge catalogue-20261113-metier-juge",
       "current_label": "Un juge consulte un document au tribunal",
-      "current_keywords": "juge consulte document tribunal",
+      "current_keywords": "juge tribunal jugement robe dossier balance justice",
       "visual_label": "Un juge consulte un document au tribunal",
       "visual_keywords": [
         "juge",
-        "consulte",
-        "document",
-        "tribunal"
+        "tribunal",
+        "jugement",
+        "robe",
+        "dossier",
+        "balance",
+        "justice"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot012.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "31b4b6671d8a1cf6059b7da761df84f0cabc489c1b81db07dc38ff37a6b6fbcc",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/catalogue/metiers/kinesitherapeute.webp",
@@ -31508,23 +31533,24 @@
     },
     {
       "path": "/lib/images/tcf/catalogue/metiers/notaire.webp",
-      "sha256": "f14d2a2f8567a8996e2abcbadf5d8bf038aba020f2b427a0061ae1ddc2eb4615",
+      "sha256": "f9a9e2b19b1f533a759de4dce184c39648503bca2571ed7add7acf3a68c36b4a",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "notaire",
       "previous_keywords": "notaire catalogue-20261113-metier-notaire",
-      "current_label": "Une notaire en fauteuil roulant travaille sur des documents",
-      "current_keywords": "notaire fauteuil roulant travaille documents",
-      "visual_label": "Une notaire en fauteuil roulant travaille sur des documents",
+      "current_label": "Une notaire examine un acte dans son bureau",
+      "current_keywords": "notaire signature acte documents bureau",
+      "visual_label": "Une notaire examine un acte dans son bureau",
       "visual_keywords": [
         "notaire",
-        "fauteuil",
-        "roulant",
-        "travaille",
-        "documents"
+        "signature",
+        "acte",
+        "documents",
+        "bureau"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot012.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "f14d2a2f8567a8996e2abcbadf5d8bf038aba020f2b427a0061ae1ddc2eb4615",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/catalogue/metiers/opticien.webp",
@@ -45490,22 +45516,25 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/delf-actif/dialogue-a1-anissa-et-enseignante.png",
-      "sha256": "2986902b4cab0a0602556bb85aa11301ae9e973b1e8f524ba13c61eee2d22fd2",
+      "sha256": "da2cc8f514d7e8fda3b177ee97264547517c26e4ef46bc308913b96b0d9d817d",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Anissa se présente avec son enseignante",
       "previous_keywords": "Anissa se présente avec son enseignante Dialogue a1 anissa et enseignante",
-      "current_label": "Une enseignante et une élève discutent devant une classe",
-      "current_keywords": "enseignante élève discutent classe",
-      "visual_label": "Une enseignante et une élève discutent devant une classe",
+      "current_label": "Une élève échange avec son enseignante en classe",
+      "current_keywords": "élève enseignante classe salle pupitres conversation",
+      "visual_label": "Une élève échange avec son enseignante en classe",
       "visual_keywords": [
-        "enseignante",
         "élève",
-        "discutent",
-        "classe"
+        "enseignante",
+        "classe",
+        "salle",
+        "pupitres",
+        "conversation"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot060.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "2986902b4cab0a0602556bb85aa11301ae9e973b1e8f524ba13c61eee2d22fd2",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/co/scenes/delf-actif/dialogue-a1-coureur-et-amie-regards.png",
@@ -45703,24 +45732,26 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/delf-actif/dialogue-a2-fleuriste-et-client-roses.png",
-      "sha256": "45e58059634f0f811fca96aa269cacd7ff573178d16077765fb2a792cb6e1c21",
+      "sha256": "126d9555939aa77d54352e493da61887d78592460da816692d93d5572bd0180e",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "La fleuriste reçoit une commande de roses",
       "previous_keywords": "La fleuriste reçoit une commande de roses Dialogue a2 fleuriste et client roses",
-      "current_label": "Une fleuriste remet une feuille à un client en fauteuil roulant",
-      "current_keywords": "fleuriste remet feuille client fauteuil roulant",
-      "visual_label": "Une fleuriste remet une feuille à un client en fauteuil roulant",
+      "current_label": "Une fleuriste échange avec son client",
+      "current_keywords": "fleuriste fleurs roses bouquet client commerce carte",
+      "visual_label": "Une fleuriste échange avec son client",
       "visual_keywords": [
         "fleuriste",
-        "remet",
-        "feuille",
+        "fleurs",
+        "roses",
+        "bouquet",
         "client",
-        "fauteuil",
-        "roulant"
+        "commerce",
+        "carte"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot060.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "45e58059634f0f811fca96aa269cacd7ff573178d16077765fb2a792cb6e1c21",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/co/scenes/delf-actif/dialogue-a2-pere-refuse-sortie-enfant.png",
@@ -46053,25 +46084,25 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/delf-actif/scenario-aide-expose.png",
-      "sha256": "f31d384ceb6143c76ecf050ee5ce6fb0a8a0609fd6c33a0071f1469bfd59f630",
+      "sha256": "2cd8d2dd42e73a0b62c0c7242c8d1d5611c6133d656d51a3a3042b7059505ccd",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Une professeure aide une élève à préparer un exposé",
       "previous_keywords": "Une professeure aide une élève à préparer un exposé scenario-aide-expose tcf-delf-actif-a1-029-06 Préparer un exposé Je peux t’aider Nina ? Oui madame, je dois préparer un exposé. Alors dis-moi ton sujet!",
-      "current_label": "Une femme aide une élève en fauteuil roulant à une table de classe",
-      "current_keywords": "femme aide élève fauteuil roulant table classe",
-      "visual_label": "Une femme aide une élève en fauteuil roulant à une table de classe",
+      "current_label": "Une enseignante aide une élève à préparer un exposé",
+      "current_keywords": "élève enseignante exposé aide classe notes",
+      "visual_label": "Une enseignante aide une élève à préparer un exposé",
       "visual_keywords": [
-        "femme",
-        "aide",
         "élève",
-        "fauteuil",
-        "roulant",
-        "table",
-        "classe"
+        "enseignante",
+        "exposé",
+        "aide",
+        "classe",
+        "notes"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot060.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "f31d384ceb6143c76ecf050ee5ce6fb0a8a0609fd6c33a0071f1469bfd59f630",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/co/scenes/delf-actif/scenario-attendre-previsions-meteo.png",
@@ -46558,25 +46589,25 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/delf-actif/scenario-biscuits-jaunes.png",
-      "sha256": "0352a5970f404ebd403c4ce535e25600b886ec26d0f2d74a10b49d17e3130288",
+      "sha256": "d55e46ae6be3ed510b21869fd6b2295b4815f79c6a17db95566aac88181752d7",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Se faire aider pour prendre deux paquets de biscuits",
       "previous_keywords": "Se faire aider pour prendre deux paquets de biscuits scenario-biscuits-jaunes tcf-delf-actif-a2-044-04-03 Les biscuits trop hauts Bonjour jeune homme, vous pourriez me prendre ces paquets de biscuits, ils sont trop en hauteur pour moi. Mais bien sûr, vous voulez deux paquets jaunes ? Oui, deux de la même marque. Tenez !",
-      "current_label": "Un jeune homme et une femme regardent des boîtes sur une étagère de magasin",
-      "current_keywords": "jeune homme femme regardent boîtes étagère magasin",
-      "visual_label": "Un jeune homme et une femme regardent des boîtes sur une étagère de magasin",
+      "current_label": "Deux personnes se renseignent devant les biscuits",
+      "current_keywords": "biscuits jaunes magasin rayons courses demande",
+      "visual_label": "Deux personnes se renseignent devant les biscuits",
       "visual_keywords": [
-        "jeune",
-        "homme",
-        "femme",
-        "regardent",
-        "boîtes",
-        "étagère",
-        "magasin"
+        "biscuits",
+        "jaunes",
+        "magasin",
+        "rayons",
+        "courses",
+        "demande"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot059.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "0352a5970f404ebd403c4ce535e25600b886ec26d0f2d74a10b49d17e3130288",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/co/scenes/delf-actif/scenario-cahier-oublie.png",
@@ -47033,22 +47064,25 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/delf-actif/scenario-film-en-classe-roles-documentes.png",
-      "sha256": "465d2c0fee8b14c5d40eab92faac6e1d29682a947c15c67bbdfcd309209250df",
+      "sha256": "a92e9140f6ff842e865a8753aad91cd45f5788138268d3a30a96f2ffca1894ab",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Finir de regarder un film en classe",
       "previous_keywords": "Finir de regarder un film en classe scenario-film-en-classe-roles-documentes",
-      "current_label": "Des élèves regardent une projection en classe",
-      "current_keywords": "élèves regardent projection classe",
-      "visual_label": "Des élèves regardent une projection en classe",
+      "current_label": "Une classe regarde un film projeté",
+      "current_keywords": "classe élèves école film écran projection",
+      "visual_label": "Une classe regarde un film projeté",
       "visual_keywords": [
+        "classe",
         "élèves",
-        "regardent",
-        "projection",
-        "classe"
+        "école",
+        "film",
+        "écran",
+        "projection"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot056.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "465d2c0fee8b14c5d40eab92faac6e1d29682a947c15c67bbdfcd309209250df",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/co/scenes/delf-actif/scenario-film-en-classe.png",
@@ -47563,25 +47597,26 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/delf-actif/scenario-projet-bateau-visiter-iles.png",
-      "sha256": "018bb5cae6f67b9b46263f47b8cb01b24f51ac47ae44a6dbac31e403cba32384",
+      "sha256": "8f8170d6ed3cab4ede8513e6fe5a9468f5e8d844960abe80c521f4fe1ced9e34",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Une visite des îles",
       "previous_keywords": "Une visite des îles scenario-projet-bateau-visiter-iles tcf-delf-actif-a2-046-04-01 Ces îles ne sont pas loin. On peut prendre un bateau pour aller les visiter. Tu viens ? Pourquoi pas, je veux bien. Alors on prend un billet pour demain ? Oui... mais pas le matin.",
-      "current_label": "Un homme et une femme en fauteuil roulant regardent un bateau sur un lac",
-      "current_keywords": "homme femme fauteuil roulant regardent bateau lac",
-      "visual_label": "Un homme et une femme en fauteuil roulant regardent un bateau sur un lac",
+      "current_label": "Deux voyageurs parlent d’une visite des îles",
+      "current_keywords": "îles bateau passagers port quai voyage discussion",
+      "visual_label": "Deux voyageurs parlent d’une visite des îles",
       "visual_keywords": [
-        "homme",
-        "femme",
-        "fauteuil",
-        "roulant",
-        "regardent",
+        "îles",
         "bateau",
-        "lac"
+        "passagers",
+        "port",
+        "quai",
+        "voyage",
+        "discussion"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot060.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "018bb5cae6f67b9b46263f47b8cb01b24f51ac47ae44a6dbac31e403cba32384",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/co/scenes/delf-actif/scenario-projet-pizza-aux-fromages.png",
@@ -64047,23 +64082,25 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co-personnages-20261112-2.png",
-      "sha256": "0b8636e429c218559e08af5d4894cb490cefafc6fbbc814c3a8af6eb920e19bf",
+      "sha256": "2e18ead09674677afe29012b89704ccf76b97dd63725fb1bf8a060d8db4657fb",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "03-bibliotheque-inscription",
       "previous_keywords": "03-bibliotheque-inscription co-personnages-20261112-2",
-      "current_label": "Un étudiant en fauteuil roulant parle à une bibliothécaire",
-      "current_keywords": "étudiant fauteuil roulant parle bibliothécaire",
-      "visual_label": "Un étudiant en fauteuil roulant parle à une bibliothécaire",
+      "current_label": "Un étudiant s’inscrit à la bibliothèque",
+      "current_keywords": "étudiant bibliothèque bibliothécaire inscription comptoir carte",
+      "visual_label": "Un étudiant s’inscrit à la bibliothèque",
       "visual_keywords": [
         "étudiant",
-        "fauteuil",
-        "roulant",
-        "parle",
-        "bibliothécaire"
+        "bibliothèque",
+        "bibliothécaire",
+        "inscription",
+        "comptoir",
+        "carte"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot051.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "0b8636e429c218559e08af5d4894cb490cefafc6fbbc814c3a8af6eb920e19bf",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co-personnages-20261112-3.png",
@@ -64108,24 +64145,26 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co-personnages-20261112-55.png",
-      "sha256": "036275321ba9818afbc9c0608f72618cb3200ab6613822567f4e49e0c383e89a",
+      "sha256": "2cc9d58c235bf20a8f4da85385c557105fe2e25a8463695098fdaeeb18c701a1",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "les-achats-2",
       "previous_keywords": "les-achats-2 co-personnages-20261112-55 tcf-a2-sb-co-4 Les achats Il est génial, ton nouvel aspirateur ! Oui, je l'ai acheté sur Internet. Et pas cher en plus. Ah oui ? Combien il t'a coûté ? 78 euros. Oh super ! Je vais acheter le même.",
-      "current_label": "Deux hommes discutent d’un aspirateur rouge dans un salon",
-      "current_keywords": "deux hommes discutent aspirateur rouge salon",
-      "visual_label": "Deux hommes discutent d’un aspirateur rouge dans un salon",
+      "current_label": "Deux amis discutent d’un nouvel aspirateur",
+      "current_keywords": "aspirateur rouge ordinateur salon deux amis discussion",
+      "visual_label": "Deux amis discutent d’un nouvel aspirateur",
       "visual_keywords": [
-        "deux",
-        "hommes",
-        "discutent",
         "aspirateur",
         "rouge",
-        "salon"
+        "ordinateur",
+        "salon",
+        "deux",
+        "amis",
+        "discussion"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot044.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "036275321ba9818afbc9c0608f72618cb3200ab6613822567f4e49e0c383e89a",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co-personnages-20261112-56.png",
@@ -64273,24 +64312,25 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co306-anniversaire-dessine.webp",
-      "sha256": "a12bec799deebc4950fbe72189a81dbb57537735c35a0e8322c8cc143fa03faa",
+      "sha256": "94af17482e96daed01df7885bc9f7cb3bf514390c75d1090f1f43a71757f4174",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Un anniversaire",
       "previous_keywords": "Un anniversaire co306-anniversaire-dessine Pour quelle occasion l'achète-t-elle ? Quel événement la personne annonce-t-elle ? Quel événement est commenté ?",
-      "current_label": "Un jeune souffle les bougies d’un gâteau avec deux adultes",
-      "current_keywords": "jeune souffle bougies gâteau deux adultes",
-      "visual_label": "Un jeune souffle les bougies d’un gâteau avec deux adultes",
+      "current_label": "Un homme souffle une bougie lors de son anniversaire",
+      "current_keywords": "anniversaire gâteau bougie cadeaux ballons fête",
+      "visual_label": "Un homme souffle une bougie lors de son anniversaire",
       "visual_keywords": [
-        "jeune",
-        "souffle",
-        "bougies",
+        "anniversaire",
         "gâteau",
-        "deux",
-        "adultes"
+        "bougie",
+        "cadeaux",
+        "ballons",
+        "fête"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot045.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "a12bec799deebc4950fbe72189a81dbb57537735c35a0e8322c8cc143fa03faa",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co306-appareil-medical-dessine.webp",
@@ -64469,24 +64509,25 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co306-avocat-dessine.webp",
-      "sha256": "e2e477f68ac04308ad31a731384ef3f104c104cf65c8452395a29984d415eae4",
+      "sha256": "07abf73b4fcd43ea0dd271630a91a5cedb20a3870c6497170ca011864f96f814",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "avocat",
       "previous_keywords": "L’avocat avocat Avocat co306-avocat-dessine Quel métier veut-il faire ?",
-      "current_label": "Un avocat en fauteuil roulant reçoit une cliente dans son bureau",
-      "current_keywords": "avocat fauteuil roulant reçoit cliente bureau",
-      "visual_label": "Un avocat en fauteuil roulant reçoit une cliente dans son bureau",
+      "current_label": "Un avocat conseille une cliente",
+      "current_keywords": "avocat cliente rendez-vous cabinet conseil droit",
+      "visual_label": "Un avocat conseille une cliente",
       "visual_keywords": [
         "avocat",
-        "fauteuil",
-        "roulant",
-        "reçoit",
         "cliente",
-        "bureau"
+        "rendez-vous",
+        "cabinet",
+        "conseil",
+        "droit"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot035.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "e2e477f68ac04308ad31a731384ef3f104c104cf65c8452395a29984d415eae4",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co306-badge-entreprise-dessine.webp",
@@ -65243,23 +65284,25 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co306-caisse-prioritaire-dessine.webp",
-      "sha256": "cc7eee6d540236ceda10663a37d4ef33c8f88f89d46b07ed8062a7181b6b5d16",
+      "sha256": "849062925fb21c4dc504ab2a31a53062e9839267ce3194d94c6a34ea29e2aa4b",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "La caisse prioritaire",
       "previous_keywords": "La caisse prioritaire co306-caisse-prioritaire-dessine Quelle caisse est fermée ?",
-      "current_label": "Un homme en fauteuil roulant à une caisse prioritaire",
-      "current_keywords": "homme fauteuil roulant caisse prioritaire",
-      "visual_label": "Un homme en fauteuil roulant à une caisse prioritaire",
+      "current_label": "Un client se présente à la caisse prioritaire",
+      "current_keywords": "priorité caisse supermarché caissière client produits",
+      "visual_label": "Un client se présente à la caisse prioritaire",
       "visual_keywords": [
-        "homme",
-        "fauteuil",
-        "roulant",
+        "priorité",
         "caisse",
-        "prioritaire"
+        "supermarché",
+        "caissière",
+        "client",
+        "produits"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot040.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "cc7eee6d540236ceda10663a37d4ef33c8f88f89d46b07ed8062a7181b6b5d16",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co306-caisse-rapide-dessine.webp",
@@ -72154,24 +72197,25 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co306-universite-dessine.webp",
-      "sha256": "d8f7ce704879fe6d98aea8d59f91c82203256f7bae6dfc1b95f31955c3bac77c",
+      "sha256": "be5b6e8b4e3d634f991b943d8871e2a0bc2efadcb4977226ace4c8658d85a767",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "À l'université",
       "previous_keywords": "À l'université L’université À l’université L'université co306-universite-dessine Où les élèves doivent-ils se présenter ? Pour quel établissement faut-il préparer un dossier ? Où la personne qui parle connaît-elle Fabien ? Où a-t-elle trouvé un travail ? Où la fête aura-t-elle lieu ? Quel organisme propose les tarifs intéressants ?",
-      "current_label": "Trois étudiants dont un en fauteuil roulant se dirigent vers une université",
-      "current_keywords": "trois étudiants fauteuil roulant dirigent université",
-      "visual_label": "Trois étudiants dont un en fauteuil roulant se dirigent vers une université",
+      "current_label": "Des étudiants rejoignent l’université",
+      "current_keywords": "université entrée étudiants allée bâtiment cours",
+      "visual_label": "Des étudiants rejoignent l’université",
       "visual_keywords": [
-        "trois",
+        "université",
+        "entrée",
         "étudiants",
-        "fauteuil",
-        "roulant",
-        "dirigent",
-        "université"
+        "allée",
+        "bâtiment",
+        "cours"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot034.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "d8f7ce704879fe6d98aea8d59f91c82203256f7bae6dfc1b95f31955c3bac77c",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co306-vanille-noix-coco-dessine.webp",
@@ -73028,23 +73072,26 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co57-exposition-grande-tente.webp",
-      "sha256": "3bfba0716071d3ad49ad14efb8a2d2ce53b3de00ca7ce76f7c428647ae70b807",
+      "sha256": "f81193db4780380a0b5c3fec965770ef9f6be4bad94001d748d93005eabb94d7",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Sous la grande tente",
       "previous_keywords": "Sous la grande tente co57-exposition-grande-tente Où les artistes exposent-ils leurs œuvres ?",
-      "current_label": "Des visiteurs regardent une exposition d’art sous une tente",
-      "current_keywords": "visiteurs regardent exposition art tente",
-      "visual_label": "Des visiteurs regardent une exposition d’art sous une tente",
+      "current_label": "Des visiteurs découvrent une exposition dans une tente",
+      "current_keywords": "exposition tente artistes peinture tableaux sculptures visiteurs",
+      "visual_label": "Des visiteurs découvrent une exposition dans une tente",
       "visual_keywords": [
-        "visiteurs",
-        "regardent",
         "exposition",
-        "art",
-        "tente"
+        "tente",
+        "artistes",
+        "peinture",
+        "tableaux",
+        "sculptures",
+        "visiteurs"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot045.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "3bfba0716071d3ad49ad14efb8a2d2ce53b3de00ca7ce76f7c428647ae70b807",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co57-fenetre.webp",
@@ -73111,25 +73158,26 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co57-fete-musique.webp",
-      "sha256": "1c0bef0db8a0dae2ee587705a64bc618a9474e4b96c66dfc9296a5cfb8073ed9",
+      "sha256": "fc9b5bee30fe9989be10b8435ef0014f943ad198e59a49e6dc4ad1e9aad89818",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "La fête de la musique",
       "previous_keywords": "La fête de la musique Dans les rues co57-fete-musique Quel événement le collège organise-t-il ? Quel événement a lieu aujourd'hui ? Quelle fête a lieu ce week-end ? Où peut-on écouter des concerts ?",
-      "current_label": "Trois musiciennes jouent devant un public lors d’une fête de la musique",
-      "current_keywords": "trois musiciennes jouent public lors fête musique",
-      "visual_label": "Trois musiciennes jouent devant un public lors d’une fête de la musique",
+      "current_label": "Des musiciens jouent pour la fête de la musique",
+      "current_keywords": "fête musique musiciens concert rue guitare public",
+      "visual_label": "Des musiciens jouent pour la fête de la musique",
       "visual_keywords": [
-        "trois",
-        "musiciennes",
-        "jouent",
-        "public",
-        "lors",
         "fête",
-        "musique"
+        "musique",
+        "musiciens",
+        "concert",
+        "rue",
+        "guitare",
+        "public"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot041.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "1c0bef0db8a0dae2ee587705a64bc618a9474e4b96c66dfc9296a5cfb8073ed9",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co57-fete-peres.webp",
@@ -73155,25 +73203,27 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co57-fete-sport.webp",
-      "sha256": "282067f29c6e1f0d17ecdac88d3b827297767765bc2bd4a07897585ec2d7e640",
+      "sha256": "714d5c42b9242fab7733480be6bcd0f5ac77e521026151beb4ad77b95251843b",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "La fête du sport",
       "previous_keywords": "La fête du sport co57-fete-sport Quel événement le collège organise-t-il ? Quel événement a lieu aujourd'hui ?",
-      "current_label": "Des personnes jouent et s’étirent lors d’une fête du sport",
-      "current_keywords": "personnes jouent s étirent lors fête sport",
-      "visual_label": "Des personnes jouent et s’étirent lors d’une fête du sport",
+      "current_label": "Des participants à une fête du sport",
+      "current_keywords": "fête du sport basket piste course entraîneur ballon",
+      "visual_label": "Des participants à une fête du sport",
       "visual_keywords": [
-        "personnes",
-        "jouent",
-        "s",
-        "étirent",
-        "lors",
         "fête",
-        "sport"
+        "du",
+        "sport",
+        "basket",
+        "piste",
+        "course",
+        "entraîneur",
+        "ballon"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot041.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "282067f29c6e1f0d17ecdac88d3b827297767765bc2bd4a07897585ec2d7e640",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co57-fete-ville.webp",
@@ -73462,25 +73512,25 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co57-maison-retraite.webp",
-      "sha256": "ab22a47180152a66de72773ef2b6bdecb403da0196777d73bec0d417f9716147",
+      "sha256": "7987f624789ec42c511b142e824a87d399e86c20a5ab2dfe305b8c6309ca0584",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Des maisons de retraite",
       "previous_keywords": "Des maisons de retraite co57-maison-retraite Dans quels établissements des chats sont-ils adoptés pour apaiser les résidents ?",
-      "current_label": "Une femme parle à deux personnes âgées devant une maison de retraite",
-      "current_keywords": "femme parle deux personnes âgées maison retraite",
-      "visual_label": "Une femme parle à deux personnes âgées devant une maison de retraite",
+      "current_label": "Des résidents échangent dans le jardin d’une maison de retraite",
+      "current_keywords": "maison retraite jardin résidents conversation accompagnante",
+      "visual_label": "Des résidents échangent dans le jardin d’une maison de retraite",
       "visual_keywords": [
-        "femme",
-        "parle",
-        "deux",
-        "personnes",
-        "âgées",
         "maison",
-        "retraite"
+        "retraite",
+        "jardin",
+        "résidents",
+        "conversation",
+        "accompagnante"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot038.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "ab22a47180152a66de72773ef2b6bdecb403da0196777d73bec0d417f9716147",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co57-marche-noel.webp",
@@ -74157,25 +74207,25 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co57-secretariat-mairie.webp",
-      "sha256": "8eb0434ef3d68245e58a102d9093bf4fc6d7e8cfeb8b523dee50a03550367745",
+      "sha256": "3555b8e3ee38f8f36b6ccc134d0a2e5e474508e8b77fdb9b0f7c5d7d8c0b082e",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Le secrétariat de la mairie",
       "previous_keywords": "Le secrétariat de la mairie co57-secretariat-mairie Vers quel secrétariat doit-elle aller ?",
-      "current_label": "Une femme en fauteuil roulant échange des documents au secrétariat de mairie",
-      "current_keywords": "femme fauteuil roulant échange documents secrétariat mairie",
-      "visual_label": "Une femme en fauteuil roulant échange des documents au secrétariat de mairie",
+      "current_label": "Une visiteuse présente un dossier au secrétariat de la mairie",
+      "current_keywords": "secrétariat mairie guichet documents agents visiteuse",
+      "visual_label": "Une visiteuse présente un dossier au secrétariat de la mairie",
       "visual_keywords": [
-        "femme",
-        "fauteuil",
-        "roulant",
-        "échange",
-        "documents",
         "secrétariat",
-        "mairie"
+        "mairie",
+        "guichet",
+        "documents",
+        "agents",
+        "visiteuse"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot043.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "8eb0434ef3d68245e58a102d9093bf4fc6d7e8cfeb8b523dee50a03550367745",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co57-secretariat-medical.webp",
@@ -74484,25 +74534,25 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co834-aller-stade-dessine.webp",
-      "sha256": "34237cbd11f8a648bf1c49a104d462ab33dd0eb7faf1d0969e3c4366dcf97ba6",
+      "sha256": "1969f356df1b06d4694b5e8f890d6c73f8f9fda106bbede998ad96179304e75a",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Aller au stade",
       "previous_keywords": "Aller au stade Le stade de foot Au stade Le stade Un stade co834-aller-stade-dessine Après quel lieu faut-il tourner à droite ? Où la personne fait-elle du sport maintenant ? Où a lieu le match ? Où la personne propose-t-elle de courir ? Dans quel équipement du club peut-on nager ? Où les élèves doivent-ils aller ? Où l’équipe joue-t-elle ? Dans quel lieu les élèves se trouvent-ils ? Quel lieu est cité comme destination ? Document 2 — Où faut-il se rendre pour s’inscrire ? Quel lieu de glace est visité ? Où les élèves vont-ils demain ? Où le rendez-vous est-il fixé ? Quel établissement présente une exposition ? Près de quel lieu Max habite-t-il ? Où sont les spectateurs ? Que propose l'enfant à son papa ? Quel lieu le voyageur veut-il rejoindre ?",
-      "current_label": "Trois spectateurs dont un en fauteuil roulant regardent un match au stade",
-      "current_keywords": "trois spectateurs fauteuil roulant regardent match stade",
-      "visual_label": "Trois spectateurs dont un en fauteuil roulant regardent un match au stade",
+      "current_label": "Trois spectateurs suivent un match au stade",
+      "current_keywords": "match stade football sièges spectateurs gradins",
+      "visual_label": "Trois spectateurs suivent un match au stade",
       "visual_keywords": [
-        "trois",
-        "spectateurs",
-        "fauteuil",
-        "roulant",
-        "regardent",
         "match",
-        "stade"
+        "stade",
+        "football",
+        "sièges",
+        "spectateurs",
+        "gradins"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot035.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "34237cbd11f8a648bf1c49a104d462ab33dd0eb7faf1d0969e3c4366dcf97ba6",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co834-appareil-photo-dessine.webp",
@@ -75104,24 +75154,25 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co834-coiffeur-dessine.webp",
-      "sha256": "e5f1c179541e95446b54f2b803c5deab003fa0a467f96d4462bfb044d6ae6bd1",
+      "sha256": "7af6fb3b6ebca2e93641aab472de43764d9289d634acaafaf36c77257a2cb01f",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "coiffeur",
       "previous_keywords": "Le coiffeur coiffeur Un coiffeur Chez le coiffeur co834-coiffeur-dessine Avec quel professionnel Karim a-t-il rendez-vous le soir ? Chez quel professionnel va-t-elle aller ? Chez quel professionnel la personne a-t-elle rendez-vous ? Chez quel professionnel Sylvain doit-il aller ensuite ?",
-      "current_label": "Une coiffeuse coupe les cheveux d’une cliente en fauteuil roulant",
-      "current_keywords": "coiffeuse coupe cheveux cliente fauteuil roulant",
-      "visual_label": "Une coiffeuse coupe les cheveux d’une cliente en fauteuil roulant",
+      "current_label": "Une coiffeuse coupe les cheveux d’une cliente",
+      "current_keywords": "coiffure coiffeuse cliente ciseaux miroir salon",
+      "visual_label": "Une coiffeuse coupe les cheveux d’une cliente",
       "visual_keywords": [
+        "coiffure",
         "coiffeuse",
-        "coupe",
-        "cheveux",
         "cliente",
-        "fauteuil",
-        "roulant"
+        "ciseaux",
+        "miroir",
+        "salon"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot036.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "e5f1c179541e95446b54f2b803c5deab003fa0a467f96d4462bfb044d6ae6bd1",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co834-concert-dessine.webp",
@@ -75389,23 +75440,27 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co834-cours-dessin-dessine.webp",
-      "sha256": "f71d43b39f03ba7eae24756f171a060de9ff47762b1e4440676162506d216f2d",
+      "sha256": "476ab071baa155795a5a40dd5819697a241ea53dcb06ed9de1776268139fdb4c",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Un cours de dessin",
       "previous_keywords": "Un cours de dessin Le cours de dessin co834-cours-dessin-dessine Quel cours lui est conseillé pour se préparer ? Quel cours madame Lenfant donnera-t-elle ? Quel cours suit-il pendant son temps libre ?",
-      "current_label": "Une professeure montre un dessin à trois élèves",
-      "current_keywords": "professeure montre dessin trois élèves",
-      "visual_label": "Une professeure montre un dessin à trois élèves",
+      "current_label": "Des élèves dessinent une nature morte en cours",
+      "current_keywords": "cours dessin élèves nature morte fruits crayons atelier",
+      "visual_label": "Des élèves dessinent une nature morte en cours",
       "visual_keywords": [
-        "professeure",
-        "montre",
+        "cours",
         "dessin",
-        "trois",
-        "élèves"
+        "élèves",
+        "nature",
+        "morte",
+        "fruits",
+        "crayons",
+        "atelier"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot046.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "f71d43b39f03ba7eae24756f171a060de9ff47762b1e4440676162506d216f2d",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co834-cours-gym-dessine.webp",
@@ -77416,19 +77471,28 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co834-seance-cinema-dessinee.webp",
-      "sha256": "adc515d9fc36b54ddc69488999f2ccaf16f18ebfa441a2c1e481552e0b298303",
+      "sha256": "cfe13379e9ffbc9a4b124afd93f9ecfef3c437e715b15d78d75ccc1e9adfc196",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Une séance de cinéma",
       "previous_keywords": "Une séance de cinéma Dans un cinéma Au cinéma Aller au cinéma Un cinéma Du cinéma Cinéma Le cinéma Au cinéma municipal Un film Dans les salles de cinéma co834-seance-cinema-dessinee Où les couples aiment-ils dîner en Suisse ? Où l'article propose-t-il aux célibataires d'aller ? Où Léa propose-t-elle d'aller après le repas ? Quelle activité Thomas adore-t-il ? Quel lieu est le Liliom ? En face de quoi se trouve la patinoire ? Où Catherine va-t-elle ce soir ? Dans quel lieu utilise-t-on cette borne ? D'où Véronique rentre-t-elle ? Où Kévin propose-t-il d'aller ? À quel arrêt de bus faut-il descendre ? Quel bâtiment se trouve en face de la salle ? Quelle sortie la personne propose-t-elle ? Où Gérald propose-t-il de sortir ? Où la personne veut-elle aller ? Où a lieu le spectacle ? Quelle sortie Samia propose-t-elle ? Que feront-ils le soir ? Quelle activité Anthony propose-t-il ? Quel rendez-vous est annulé ? Quelle sortie propose-t-elle pour demain ? Pour quel lieu a-t-elle des entrées gratuites ? Pour quel type de sortie les places sont-elles proposées ? Pour quelle sortie les places sont-elles proposées ? Quelle sortie envisagent-ils le soir ? Quelle sortie les amis choisissent-ils pour ce soir ? Que peut-on voir à La Comédie ? Dans quel lieu l’annonce est-elle diffusée ? Où propose-t-il de se retrouver ? Quelle activité Pauline propose-t-elle ensuite ? De quel lieu les personnes parlent-elles ? Quelle sortie propose Virginie ? Où la personne propose-t-elle d'aller ? Quelle sortie est proposée ? Où propose-t-il d'aller ? Pour quelle sortie a-t-elle les billets ? Quelle autre sortie est proposée ? Quelle sortie doit être annulée ? Où Gauthier propose-t-il d'aller ? Où va-t-elle après cette activité ? Sur quelle sortie porte la troisième question ? Quel thème les questions abordent-elles ? Où la personne aime-t-elle aller avec ses amis ? Où l’interlocuteur va-t-il le samedi ? Quelle sortie propose-t-il ? Où invite-t-il son ami ? Pour quelle sortie le rendez-vous est-il prévu ? Quel spectacle est proposé ? Quelle activité la personne déteste-t-elle ? Où les ateliers ont-ils lieu ? Dans quel commerce obtient-on des bons d’achat ? Où est-il proposé d’emmener Inès après le repas ? Devant quel lieu propose-t-elle un rendez-vous ? Où la sortie a-t-elle lieu ? Quel établissement présente une exposition ? Où propose-t-on d’aller ? Où la sortie du 6 novembre aura-t-elle lieu ? Près de quel lieu Max habite-t-il ? Quelle sortie prévoit-elle ? Quelle activité est proposée après le sport ? Dans quel type de lieu les visiteurs se trouvent-ils ? Quelle sortie était prévue ce soir ? Où Marion devait-elle aller avec son ami ? Quelle sortie est proposée d'abord ? Où est proposée cette offre ? Où sont les spectateurs ? Où la fille va-t-elle ? Que propose la première personne ? Quel spectacle vont-elles voir ? Quelle sortie culturelle est citée dans la question 13 ? Quel type de lieu est Le Studio ?",
-      "current_label": "Des spectateurs dans une salle de cinéma",
-      "current_keywords": "spectateurs dans une salle de cinéma",
-      "visual_label": "Des spectateurs dans une salle de cinéma",
+      "current_label": "Des spectateurs regardent un film au cinéma",
+      "current_keywords": "cinéma séance film écran spectateurs salles fauteuils rouges",
+      "visual_label": "Des spectateurs regardent un film au cinéma",
       "visual_keywords": [
-        "spectateurs dans une salle de cinéma"
+        "cinéma",
+        "séance",
+        "film",
+        "écran",
+        "spectateurs",
+        "salles",
+        "fauteuils",
+        "rouges"
       ],
-      "review_note": "Réemploi examiné visuellement dans les choix prévus pour ce lot. Titre et mots-clés limités au contenu visible ; fichier original conservé.",
-      "visual_review_register": "docs/tcf/delf-actif-20261113/lot2-100-20261123-preparation.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "visual_review_register": "docs/tcf/delf-actif-20261113/lot2-100-20261123-preparation.json",
+      "previous_version_sha256": "adc515d9fc36b54ddc69488999f2ccaf16f18ebfa441a2c1e481552e0b298303",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/co834-ski-dessine.webp",
@@ -79171,46 +79235,48 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/extension573-aquarium.png",
-      "sha256": "b2a56748b28b25514f43137303611f1f4ca3da9cf916edf27e056c1d0a0073c6",
+      "sha256": "f53c3eb36c1a0cf30cc8777695f977d3cc7af612f119717f248557c15e3ad2e4",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Un aquarium public",
       "previous_keywords": "Un aquarium public Un aquarium extension573-aquarium Quel lieu accueille les familles ?",
-      "current_label": "Une personne en fauteuil roulant et un jeune visitent un aquarium",
-      "current_keywords": "personne fauteuil roulant jeune visitent aquarium",
-      "visual_label": "Une personne en fauteuil roulant et un jeune visitent un aquarium",
+      "current_label": "Deux visiteuses observent les poissons d’un aquarium",
+      "current_keywords": "aquarium poissons vitre visite océan exposition",
+      "visual_label": "Deux visiteuses observent les poissons d’un aquarium",
       "visual_keywords": [
-        "personne",
-        "fauteuil",
-        "roulant",
-        "jeune",
-        "visitent",
-        "aquarium"
+        "aquarium",
+        "poissons",
+        "vitre",
+        "visite",
+        "océan",
+        "exposition"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot045.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "b2a56748b28b25514f43137303611f1f4ca3da9cf916edf27e056c1d0a0073c6",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/extension573-architecte-atelier.png",
-      "sha256": "dc3ace93e42962803312028f29c4d3a8e455d205555a5549f053970aa62bb5c1",
+      "sha256": "e2b515e20be6bb39bd9d0a529377ee7d89f4482783d89b4c29acf2d5aba5f411",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Architecte",
       "previous_keywords": "Architecte extension573-architecte-atelier Quel métier de l’audiovisuel est cité ?",
-      "current_label": "Un homme en fauteuil roulant dessine des plans près d’une maquette",
-      "current_keywords": "homme fauteuil roulant dessine plans près maquette",
-      "visual_label": "Un homme en fauteuil roulant dessine des plans près d’une maquette",
+      "current_label": "Un architecte montre un plan et une maquette",
+      "current_keywords": "architecte plan maquette dessin maison atelier bureau",
+      "visual_label": "Un architecte montre un plan et une maquette",
       "visual_keywords": [
-        "homme",
-        "fauteuil",
-        "roulant",
-        "dessine",
-        "plans",
-        "près",
-        "maquette"
+        "architecte",
+        "plan",
+        "maquette",
+        "dessin",
+        "maison",
+        "atelier",
+        "bureau"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot035.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "dc3ace93e42962803312028f29c4d3a8e455d205555a5549f053970aa62bb5c1",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/extension573-aula.webp",
@@ -83043,23 +83109,25 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/extension573-residence-universitaire.png",
-      "sha256": "b0dce3b549b6bb531ec30c239649697c10e57a7bc54da4594962b5e38b9ff017",
+      "sha256": "8f26def216514bb0c8fb4a353f42830b11bf793acbc09fdbf436d354cf94d9db",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Une résidence universitaire",
       "previous_keywords": "Une résidence universitaire extension573-residence-universitaire Dans quel type de logement habite-t-elle ?",
-      "current_label": "Une résidence universitaire avec deux étudiants devant l’entrée",
-      "current_keywords": "résidence universitaire deux étudiants entrée",
-      "visual_label": "Une résidence universitaire avec deux étudiants devant l’entrée",
+      "current_label": "Deux étudiants devant leur résidence universitaire",
+      "current_keywords": "résidence universitaire étudiants logement collectif bâtiment",
+      "visual_label": "Deux étudiants devant leur résidence universitaire",
       "visual_keywords": [
         "résidence",
         "universitaire",
-        "deux",
         "étudiants",
-        "entrée"
+        "logement",
+        "collectif",
+        "bâtiment"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot050.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "b0dce3b549b6bb531ec30c239649697c10e57a7bc54da4594962b5e38b9ff017",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/extension573-resultats-analyses.webp",
@@ -89548,24 +89616,25 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-a1-entraineur-sport.png",
-      "sha256": "f4e827fb3eedaa04e68a73c1af0a333d1f10c1f917395248ca794a92faf3a2d1",
+      "sha256": "7a4889f255e8be49721d7d9456a28a87fef712e50cbc3fd85d9415a078b4a8e8",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Un entraîneur de sport",
       "previous_keywords": "Un entraîneur de sport Son entraîneur qcm-a1-entraineur-sport Qui lui conseille-t-on de consulter ?",
-      "current_label": "Deux sportifs dont une en fauteuil roulant font des étirements",
-      "current_keywords": "deux sportifs fauteuil roulant font étirements",
-      "visual_label": "Deux sportifs dont une en fauteuil roulant font des étirements",
+      "current_label": "Un entraîneur montre un étirement à une sportive",
+      "current_keywords": "entraîneur entraînement sportive étirement piste athlétisme",
+      "visual_label": "Un entraîneur montre un étirement à une sportive",
       "visual_keywords": [
-        "deux",
-        "sportifs",
-        "fauteuil",
-        "roulant",
-        "font",
-        "étirements"
+        "entraîneur",
+        "entraînement",
+        "sportive",
+        "étirement",
+        "piste",
+        "athlétisme"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot046.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "f4e827fb3eedaa04e68a73c1af0a333d1f10c1f917395248ca794a92faf3a2d1",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-a1-faire-magasins.png",
@@ -90141,26 +90210,25 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-a1-lot20-concert-tv.png",
-      "sha256": "f740a117e9764ce2ec9d257bb591e94b274e70b97e64c8bba2fadf04787789cc",
+      "sha256": "04bdab093e1e971b63bb38fb373eec3f7a9456f95181dad76bcbe635715b28a7",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Un concert regardé sur écran",
       "previous_keywords": "Un concert regardé sur écran Un concert Qcm a1 lot20 concert tv",
-      "current_label": "Un groupe regarde un concert à la télévision",
-      "current_keywords": "concert télévision musique chanteuse guitariste salon public fauteuil roulant",
-      "visual_label": "Un groupe regarde un concert à la télévision",
+      "current_label": "Quatre personnes regardent un concert à la télévision",
+      "current_keywords": "concert télévision guitare musiciens salon spectateurs",
+      "visual_label": "Quatre personnes regardent un concert à la télévision",
       "visual_keywords": [
         "concert",
         "télévision",
-        "musique",
-        "chanteuse",
-        "guitariste",
+        "guitare",
+        "musiciens",
         "salon",
-        "public",
-        "fauteuil roulant"
+        "spectateurs"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot004.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "f740a117e9764ce2ec9d257bb591e94b274e70b97e64c8bba2fadf04787789cc",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-a1-lot20-cours-sciences.png",
@@ -108312,27 +108380,25 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20b-revues-entree.png",
-      "sha256": "63a0b6c4bcfff5adcd3e5115b4efe52fab7b1ecaaef59164f829f3856e9b4a56",
+      "sha256": "299025ec90cf3a906b522d394b6ec2884668654dc3de2bfe1fb677cefdc6f360",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Des revues à l’entrée de la bibliothèque",
       "previous_keywords": "Des revues à l’entrée de la bibliothèque À l’entrée Qcm lot20b revues entree",
-      "current_label": "Un présentoir de revues près de l’entrée d’une bibliothèque",
-      "current_keywords": "revues magazines présentoir bibliothèque entrée porte lecture table fauteuil roulant",
-      "visual_label": "Un présentoir de revues près de l’entrée d’une bibliothèque",
+      "current_label": "Des lecteurs près du présentoir de revues à l’entrée",
+      "current_keywords": "bibliothèque revues magazines présentoir entrée lecteurs",
+      "visual_label": "Des lecteurs près du présentoir de revues à l’entrée",
       "visual_keywords": [
+        "bibliothèque",
         "revues",
         "magazines",
         "présentoir",
-        "bibliothèque",
         "entrée",
-        "porte",
-        "lecture",
-        "table",
-        "fauteuil roulant"
+        "lecteurs"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot002.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "63a0b6c4bcfff5adcd3e5115b4efe52fab7b1ecaaef59164f829f3856e9b4a56",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20b-revues-etage.png",
@@ -109421,26 +109487,27 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20d-parc-marin.png",
-      "sha256": "9b7deba7b79af8a882c198df1b353f4304847cfd586c1981e7dcb1938237610a",
+      "sha256": "481e7ac547df6a26cd8cca7995ea8fbb51a55de8097f547229dba73928334def",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Un parc marin",
       "previous_keywords": "Un parc marin Qcm lot20d parc marin",
-      "current_label": "Des visiteurs devant les bassins d’un parc marin",
-      "current_keywords": "parc marin aquarium bassins tortues visiteurs enfants fauteuil roulant extérieur",
-      "visual_label": "Des visiteurs devant les bassins d’un parc marin",
+      "current_label": "Des visiteurs observent des tortues dans un parc marin",
+      "current_keywords": "parc marin aquarium bassins tortues visiteurs enfants extérieur",
+      "visual_label": "Des visiteurs observent des tortues dans un parc marin",
       "visual_keywords": [
-        "parc marin",
+        "parc",
+        "marin",
         "aquarium",
         "bassins",
         "tortues",
         "visiteurs",
         "enfants",
-        "fauteuil roulant",
         "extérieur"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot004.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "9b7deba7b79af8a882c198df1b353f4304847cfd586c1981e7dcb1938237610a",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20d-route-montagne.png",
@@ -109483,38 +109550,37 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20d-salon-musique.png",
-      "sha256": "1298698942eadb8d7b8d8ab46647ccdb45fdb6604515ddc63d73559733b7db14",
+      "sha256": "17e0ba52897e339b0190ded1c602436a91a6cb007c73cb8ca7348a9144982d68",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Un salon de musique",
       "previous_keywords": "Un salon de musique Qcm lot20d salon musique",
-      "current_label": "Un salon d’instruments de musique",
-      "current_keywords": "salon musique instruments guitares piano violons visiteurs exposition fauteuil roulant",
-      "visual_label": "Un salon d’instruments de musique",
+      "current_label": "Des visiteurs observent des instruments au salon de la musique",
+      "current_keywords": "salon musique instruments guitare stand visiteurs exposition",
+      "visual_label": "Des visiteurs observent des instruments au salon de la musique",
       "visual_keywords": [
         "salon",
         "musique",
         "instruments",
-        "guitares",
-        "piano",
-        "violons",
+        "guitare",
+        "stand",
         "visiteurs",
-        "exposition",
-        "fauteuil roulant"
+        "exposition"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot004.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "1298698942eadb8d7b8d8ab46647ccdb45fdb6604515ddc63d73559733b7db14",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20d-salon-sport.png",
-      "sha256": "3866e0c6f88e78a657d4a27e8a98094879946bc4a7862e1179cce82365373a60",
+      "sha256": "62f055f2d7095d8e2ab1c8a3c05ab046cd8a3e69f8328c57f89eff378f9aa5cc",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Un salon du sport",
       "previous_keywords": "Un salon du sport Qcm lot20d salon sport",
-      "current_label": "Un salon d’articles de sport",
-      "current_keywords": "salon sport raquettes vélos ballons chaussures visiteurs exposition fauteuil roulant",
-      "visual_label": "Un salon d’articles de sport",
+      "current_label": "Des visiteurs découvrent le matériel au salon du sport",
+      "current_keywords": "salon sport raquettes vélos ballons chaussures visiteurs",
+      "visual_label": "Des visiteurs découvrent le matériel au salon du sport",
       "visual_keywords": [
         "salon",
         "sport",
@@ -109522,12 +109588,11 @@
         "vélos",
         "ballons",
         "chaussures",
-        "visiteurs",
-        "exposition",
-        "fauteuil roulant"
+        "visiteurs"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot004.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "3866e0c6f88e78a657d4a27e8a98094879946bc4a7862e1179cce82365373a60",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20d-sandwichs-chocolat.png",
@@ -109689,37 +109754,37 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20e-chateau-interieur.png",
-      "sha256": "eca0122b28650c68b97d3fe1e234bb265a0fa6ec0a7e64d25aabbc01b6cb2933",
+      "sha256": "39cfe81410d7a80e367e7ff104f9cad07c1268536cf0e2a4996468ebe57920e5",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "L’intérieur d’un château",
       "previous_keywords": "L’intérieur d’un château L’intérieur Qcm lot20e chateau interieur",
-      "current_label": "Des visiteurs dans une salle de château dorée",
-      "current_keywords": "château visiteurs salle lustres dorures statues parquet fauteuil roulant",
-      "visual_label": "Des visiteurs dans une salle de château dorée",
+      "current_label": "Des visiteurs dans une salle de château",
+      "current_keywords": "château intérieur visiteurs lustres dorures statues parquet",
+      "visual_label": "Des visiteurs dans une salle de château",
       "visual_keywords": [
         "château",
+        "intérieur",
         "visiteurs",
-        "salle",
         "lustres",
         "dorures",
         "statues",
-        "parquet",
-        "fauteuil roulant"
+        "parquet"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot002.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "eca0122b28650c68b97d3fe1e234bb265a0fa6ec0a7e64d25aabbc01b6cb2933",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20e-chateau-jardin.png",
-      "sha256": "9bd667918ab4d356fc171aaf6dedc090a5f273cd339fc062146c2a82a7934cdb",
+      "sha256": "8ec683c852862cc8258774ad74fe08b2f9df86ac09d7e66de5cde6e60539165a",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Le jardin d’un château",
       "previous_keywords": "Le jardin d’un château Le jardin Qcm lot20e chateau jardin",
-      "current_label": "Des visiteurs dans le jardin d’un château",
-      "current_keywords": "château jardin visiteurs fontaine haies fleurs allée fauteuil roulant",
-      "visual_label": "Des visiteurs dans le jardin d’un château",
+      "current_label": "Des visiteurs se promènent dans les jardins d’un château",
+      "current_keywords": "château jardin visiteurs fontaine haies fleurs allée",
+      "visual_label": "Des visiteurs se promènent dans les jardins d’un château",
       "visual_keywords": [
         "château",
         "jardin",
@@ -109727,11 +109792,11 @@
         "fontaine",
         "haies",
         "fleurs",
-        "allée",
-        "fauteuil roulant"
+        "allée"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot003.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "9bd667918ab4d356fc171aaf6dedc090a5f273cd339fc062146c2a82a7934cdb",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20e-chateau-parking.png",
@@ -109846,25 +109911,26 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20e-monter-train.png",
-      "sha256": "6646718edbdcad71563c76d724c01e26509aa53d77e89b5d1fc831321ec48f66",
+      "sha256": "ed25364b5a758d28b9ce37a1ec7b05b566b4c0de29619dd93675ace2fb6fcbb6",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Monter dans le train",
       "previous_keywords": "Monter dans le train Monter Qcm lot20e monter train",
-      "current_label": "Des voyageurs montent dans un train",
-      "current_keywords": "train monter voyageurs porte quai gare fauteuil roulant",
-      "visual_label": "Des voyageurs montent dans un train",
+      "current_label": "Un voyageur monte dans le train depuis le quai",
+      "current_keywords": "train monter voyageur marche porte quai gare",
+      "visual_label": "Un voyageur monte dans le train depuis le quai",
       "visual_keywords": [
         "train",
         "monter",
-        "voyageurs",
+        "voyageur",
+        "marche",
         "porte",
         "quai",
-        "gare",
-        "fauteuil roulant"
+        "gare"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot003.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "6646718edbdcad71563c76d724c01e26509aa53d77e89b5d1fc831321ec48f66",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20e-naissance.png",
@@ -110469,25 +110535,26 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20f-depose-gare.png",
-      "sha256": "be73f0b306ca27f25aef257d0bbc6bdf4b63d3b0921ccdfa63da69890ec3590c",
+      "sha256": "438a20ad82a51b88dc7fb0082ab5e2651355461463beb706f0f4b7449bf50c91",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Le bus près de la gare",
       "previous_keywords": "Le bus près de la gare Près de la gare Qcm lot20f depose gare",
-      "current_label": "Un arrêt de bus devant une gare",
-      "current_keywords": "arrêt de bus bus gare voyageurs entrée transport collectif fauteuil roulant",
-      "visual_label": "Un arrêt de bus devant une gare",
+      "current_label": "Un bus dépose des voyageurs devant la gare",
+      "current_keywords": "bus gare voyageurs arrêt entrée transport collectif",
+      "visual_label": "Un bus dépose des voyageurs devant la gare",
       "visual_keywords": [
-        "arrêt de bus",
         "bus",
         "gare",
         "voyageurs",
+        "arrêt",
         "entrée",
-        "transport collectif",
-        "fauteuil roulant"
+        "transport",
+        "collectif"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot003.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "be73f0b306ca27f25aef257d0bbc6bdf4b63d3b0921ccdfa63da69890ec3590c",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20f-depose-musee.png",
@@ -110768,26 +110835,26 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20f-spectacle-humoristique.png",
-      "sha256": "505846cedf390324c70acc09b75ae7739422dc499ef697f93fddd5e31c90ecc1",
+      "sha256": "9e4e3258a2c2d380235b6bc45d16967822de518a293982443179a1f86c674e91",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Un spectacle humoristique",
       "previous_keywords": "Un spectacle humoristique Qcm lot20f spectacle humoristique",
-      "current_label": "Un artiste au micro fait rire un public assis",
-      "current_keywords": "spectacle humoristique humour microphone scène public rire sièges fauteuil roulant",
-      "visual_label": "Un artiste au micro fait rire un public assis",
+      "current_label": "Un humoriste joue devant son public",
+      "current_keywords": "spectacle humour humoriste microphone scène public sièges",
+      "visual_label": "Un humoriste joue devant son public",
       "visual_keywords": [
-        "spectacle humoristique",
+        "spectacle",
         "humour",
+        "humoriste",
         "microphone",
         "scène",
         "public",
-        "rire",
-        "sièges",
-        "fauteuil roulant"
+        "sièges"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot004.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "505846cedf390324c70acc09b75ae7739422dc499ef697f93fddd5e31c90ecc1",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-lot20f-voitures-anciennes.png",
@@ -114837,24 +114904,25 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/vocab-comptable.webp",
-      "sha256": "1c8863660ed1471c81dcd4fb2ffce6be8fdd334d8b8c16bd8bd250b08c0aaa37",
+      "sha256": "50ca47d1f920252d8e7fca9b7c71082bef8edac42c826c33821b6b37b907732c",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "comptable",
       "previous_keywords": "Comptable comptable vocab-comptable Quel métier exerce Célia ? Quel métier exerce Charlotte ? Quel métier exerce cette femme ? Quel métier Charles exerce-t-il ?",
-      "current_label": "Une femme en fauteuil roulant utilise une calculatrice devant un registre",
-      "current_keywords": "femme fauteuil roulant utilise calculatrice registre",
-      "visual_label": "Une femme en fauteuil roulant utilise une calculatrice devant un registre",
+      "current_label": "Une comptable vérifie un registre à la calculatrice",
+      "current_keywords": "comptable calculatrice registre chiffres ordinateur bureau",
+      "visual_label": "Une comptable vérifie un registre à la calculatrice",
       "visual_keywords": [
-        "femme",
-        "fauteuil",
-        "roulant",
-        "utilise",
+        "comptable",
         "calculatrice",
-        "registre"
+        "registre",
+        "chiffres",
+        "ordinateur",
+        "bureau"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot036.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "previous_version_sha256": "1c8863660ed1471c81dcd4fb2ffce6be8fdd334d8b8c16bd8bd250b08c0aaa37",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/vocab-concombre.webp",
@@ -163659,22 +163727,27 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-hist2-074-lieux-manifestation-animaux-2.png",
-      "sha256": "0b2d94e9f8536eb7946e17e75e68c6c5a5e26835cdd7eac38669ff18332093a9",
+      "sha256": "e1be80fe16f6bc0fcdc6a84fe3a48fd95ed6cb583a0ee937ccd297e4c28e501f",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Un rassemblement dans la cour d’un lycée",
       "previous_keywords": "rassemblement, lycée, cour, animaux",
       "current_label": "Un rassemblement dans la cour d’un lycée",
-      "current_keywords": "rassemblement, lycée, cour, animaux",
+      "current_keywords": "lycée cour école rassemblement exposition animaux affiches",
       "visual_label": "Un rassemblement dans la cour d’un lycée",
       "visual_keywords": [
-        "rassemblement",
         "lycée",
         "cour",
-        "animaux"
+        "école",
+        "rassemblement",
+        "exposition",
+        "animaux",
+        "affiches"
       ],
-      "review_note": "Même trio central que le parent, avec public varié et panneaux illustrés d’animaux. La façade et les fenêtres de classes identifient la cour scolaire ; le stade et la mairie ne sont pas montrés.",
-      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json",
+      "previous_version_sha256": "0b2d94e9f8536eb7946e17e75e68c6c5a5e26835cdd7eac38669ff18332093a9",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-hist2-074-lieux-manifestation-animaux-3.png",
@@ -168109,23 +168182,27 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/horaire-train-rennes-20261129.png",
-      "sha256": "fae31b5ccff2320a49263e2493548b0ec06571b683d98cd6d870304abd4a110b",
+      "sha256": "4d487960e40fdd59b034f66039e78b947c0a89d3f442b48102dc221130af5c3a",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Demander un horaire dans une gare",
       "previous_keywords": "gare, horaire, train, renseignement, fauteuil roulant",
-      "current_label": "Demander un horaire dans une gare",
-      "current_keywords": "gare, horaire, train, renseignement, fauteuil roulant",
-      "visual_label": "Demander un horaire dans une gare",
+      "current_label": "Deux voyageurs consultent le tableau des trains",
+      "current_keywords": "gare train départ tableau voyageurs bagage horaire",
+      "visual_label": "Deux voyageurs consultent le tableau des trains",
       "visual_keywords": [
         "gare",
-        "horaire",
         "train",
-        "renseignement",
-        "fauteuil roulant"
+        "départ",
+        "tableau",
+        "voyageurs",
+        "bagage",
+        "horaire"
       ],
-      "review_note": "Deux adultes fictifs se regardent et échangent devant un tableau muet dans une gare. Le fauteuil roulant manuel, ses roues, les repose-pieds et les chaussures sont entiers ; les gestes et les appuis sont cohérents. Aucun horaire, ville ou numéro lisible.",
-      "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json",
+      "previous_version_sha256": "fae31b5ccff2320a49263e2493548b0ec06571b683d98cd6d870304abd4a110b",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/paiement-monnaie-boutique-20261129.png",
@@ -169284,25 +169361,26 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/edito-csc/111-accueillir-stagiaire.png",
-      "sha256": "60516321ffb8026600ad335f59c500b82e36387bec28628ec4c4347d48d1290d",
+      "sha256": "a9ec0785521647bf5a2c239a248f406349bbfbce88055d0c3aa9ddc39e2b7209",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Accueillir une stagiaire au bureau",
       "previous_keywords": "bureau stagiaire cheffe d’équipe collègue accueil dossier fauteuil roulant",
       "current_label": "Accueillir une stagiaire au bureau",
-      "current_keywords": "bureau stagiaire cheffe d’équipe collègue accueil dossier fauteuil roulant",
+      "current_keywords": "stagiaire travail bureau accueil dossier équipe",
       "visual_label": "Accueillir une stagiaire au bureau",
       "visual_keywords": [
-        "bureau",
         "stagiaire",
-        "cheffe d’équipe",
-        "collègue",
+        "travail",
+        "bureau",
         "accueil",
         "dossier",
-        "fauteuil roulant"
+        "équipe"
       ],
-      "review_note": "La cheffe d’équipe montre un dossier à la nouvelle stagiaire. Un collègue en fauteuil roulant participe à l’accueil. Les corps et les roues sont entièrement dans le cadre.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
+      "previous_version_sha256": "60516321ffb8026600ad335f59c500b82e36387bec28628ec4c4347d48d1290d",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/edito-csc/short-rouge.png",
@@ -169672,25 +169750,26 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/hall-hopital.png",
-      "sha256": "cffb5cf4996e9e894b636d6e7e0d38d3b7f9929b5f5d94865c8b89c764934d3c",
+      "sha256": "eca92702e3eb3fcc8b911bfc05f6ebe5c5f3f7525395eac41819d6e704657acd",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Une infirmière accueille une patiente à l’hôpital",
       "previous_keywords": "hôpital infirmière patiente fauteuil roulant réception brancard couloir",
       "current_label": "Une infirmière accueille une patiente à l’hôpital",
-      "current_keywords": "hôpital infirmière patiente fauteuil roulant réception brancard couloir",
+      "current_keywords": "hôpital hall accueil infirmière patiente brancard",
       "visual_label": "Une infirmière accueille une patiente à l’hôpital",
       "visual_keywords": [
         "hôpital",
+        "hall",
+        "accueil",
         "infirmière",
         "patiente",
-        "fauteuil roulant",
-        "réception",
-        "brancard",
-        "couloir"
+        "brancard"
       ],
-      "review_note": "La tenue médicale et le brancard distinguent le hall d’hôpital. L’infirmière et la patiente en fauteuil roulant échangent, toutes deux visibles en entier.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json"
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/harmonisation-qcm-20261204.json",
+      "previous_version_sha256": "cffb5cf4996e9e894b636d6e7e0d38d3b7f9929b5f5d94865c8b89c764934d3c",
+      "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-football.png",
@@ -170222,6 +170301,75 @@
       ],
       "review_note": "Le cadrage de trois quarts montre les deux sièges et l’absence de banquette arrière. La voiture entière est peinte devant une maison.",
       "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "path": "/lib/images/grammaire/theorie/rendre-des-cahiers.webp",
+      "collection": "Grammaire",
+      "previous_label": "",
+      "previous_keywords": "",
+      "previous_version_sha256": "4c59ac200fe9d60f9a8600d8a97572dddac15cdb3d3c7183a68d0dc232284dea",
+      "sha256": "422c849f613b3fce5eb037e5771d24b176a309c7e26d2176085f74e4023f5d05",
+      "status": "visually_reviewed",
+      "visual_label": "Lila tend deux cahiers à Ravi dans le couloir",
+      "visual_keywords": [
+        "Lila",
+        "Ravi",
+        "cahiers",
+        "donner",
+        "couloir",
+        "cours",
+        "grammaire"
+      ],
+      "current_label": "Lila tend deux cahiers à Ravi dans le couloir",
+      "current_keywords": "Lila Ravi cahiers donner couloir cours grammaire",
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "review_date": "2026-12-04"
+    },
+    {
+      "path": "/lib/images/grammaire/theorie/repondre-apres-un-remerciement.webp",
+      "collection": "Grammaire",
+      "previous_label": "",
+      "previous_keywords": "",
+      "previous_version_sha256": "04ca094459214dbd631c8f92422250faa6cbbe1c04c83c34e2417a62d4281bec",
+      "sha256": "bc83b47b10ff907f7f8cfdd834bbab7083a13c96afb8be53c7fa580cf2e0c496",
+      "status": "visually_reviewed",
+      "visual_label": "Lila répond au remerciement de Ravi",
+      "visual_keywords": [
+        "cahiers",
+        "remerciement",
+        "Lila",
+        "Ravi",
+        "école",
+        "couloir",
+        "dialogue"
+      ],
+      "current_label": "Lila répond au remerciement de Ravi",
+      "current_keywords": "cahiers remerciement Lila Ravi école couloir dialogue",
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "review_date": "2026-12-04"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/grammaire/a2-137-parler-de-l-ecole.png",
+      "collection": "Grammaire",
+      "previous_label": "",
+      "previous_keywords": "",
+      "previous_version_sha256": "8cb06a4651bb328b5186acfaa1540d8538b20827e3d3973b40dc516e1adcc2dd",
+      "sha256": "e9615055349a19f0d63bdbcbb5f40f4ecce2ffe47acfaa110a19d26f72383e28",
+      "status": "visually_reviewed",
+      "visual_label": "Un père et son fils parlent de l’école",
+      "visual_keywords": [
+        "école",
+        "père",
+        "fils",
+        "élève",
+        "maison",
+        "sac",
+        "discussion"
+      ],
+      "current_label": "Un père et son fils parlent de l’école",
+      "current_keywords": "école père fils élève maison sac discussion",
+      "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
+      "review_date": "2026-12-04"
     }
   ]
 }

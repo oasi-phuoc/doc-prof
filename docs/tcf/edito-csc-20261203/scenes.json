@@ -363,7 +363,7 @@
       "transcription": "Bonjour, c’est monsieur Guybert. Notre nouvelle stagiaire, Ryoko, commence demain. Ses horaires de travail sont 9 heures – 17 h 30. Elle va télétravailler le vendredi. Vous pouvez lui envoyer un mail. Mardi, je suis en réunion chez un client jusqu’à 18 heures. La cheffe d’équipe va lui expliquer ses dossiers. Merci !",
       "sourceSha256": "f7abfd9d888c815a0d961413f3874313ca9831cf0075eb73f3a7d8869da367d0",
       "image": "/lib/images/tcf/co/scenes/edito-csc/111-accueillir-stagiaire.png",
-      "imageSha256": "60516321ffb8026600ad335f59c500b82e36387bec28628ec4c4347d48d1290d",
+      "imageSha256": "a9ec0785521647bf5a2c239a248f406349bbfbce88055d0c3aa9ddc39e2b7209",
       "audioSha256": "74e3c777e72e1c6fe1b98bff9d73164a772e2512fb866a375aa1517c975ff586",
       "themes": [
         "travail",
@@ -378,7 +378,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "La cheffe d’équipe montre un dossier à la nouvelle stagiaire. Un collègue en fauteuil roulant participe à l’accueil. Les corps et les roues sont entièrement dans le cadre."
+      "visualReview": "La cheffe d’équipe montre un dossier à Ryoko. Un collègue debout se tient à côté d’elles. Les trois personnages sont visibles en entier."
     }
   ],
   "new_images": [
@@ -1158,12 +1158,12 @@
       "path": "/lib/images/tcf/co/scenes/edito-csc/111-accueillir-stagiaire.png",
       "source_png": "exec-60f7917e-5859-4ad8-9995-f70663fa68d8.png",
       "source_sha256": "60516321ffb8026600ad335f59c500b82e36387bec28628ec4c4347d48d1290d",
-      "sha256": "60516321ffb8026600ad335f59c500b82e36387bec28628ec4c4347d48d1290d",
-      "bytes": 2496056,
+      "sha256": "a9ec0785521647bf5a2c239a248f406349bbfbce88055d0c3aa9ddc39e2b7209",
+      "bytes": 2371931,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
-      "original_bytes_preserved": true,
+      "original_bytes_preserved": false,
       "status": "visually_reviewed",
       "domain": "ce-co",
       "batch": "edito-style-20261204",
@@ -1187,7 +1187,7 @@
           "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "La cheffe d’équipe montre un dossier à la nouvelle stagiaire. Un collègue en fauteuil roulant participe à l’accueil. Les corps et les roues sont entièrement dans le cadre.",
+      "review_note": "La cheffe d’équipe montre un dossier à Ryoko. Un collègue debout se tient à côté d’elles. Les trois personnages sont visibles en entier.",
       "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
@@ -1205,7 +1205,11 @@
         "Édito CSC",
         "CO A1",
         "Style TCF validé"
-      ]
+      ],
+      "revision_20261204": {
+        "previous_sha256": "60516321ffb8026600ad335f59c500b82e36387bec28628ec4c4347d48d1290d",
+        "review_note": "La cheffe d’équipe montre un dossier à Ryoko. Un collègue debout se tient à côté d’elles. Les trois personnages sont visibles en entier."
+      }
     }
   ],
   "visual_refresh": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json"

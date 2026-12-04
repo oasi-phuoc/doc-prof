@@ -851,7 +851,7 @@
       "transcription": "Il est génial, ton nouvel aspirateur ! Oui, je l'ai acheté sur Internet. Et pas cher en plus. Ah oui ? Combien il t'a coûté ? 78 euros. Oh super ! Je vais acheter le même.",
       "sourceSha256": "17997ba387cb857b85373528a9bae8596bbc37000bb1c3a67e50403ad4c84273",
       "image": "/lib/images/tcf/qcm-audit/co-personnages-20261112-55.png",
-      "imageSha256": "036275321ba9818afbc9c0608f72618cb3200ab6613822567f4e49e0c383e89a",
+      "imageSha256": "2cc9d58c235bf20a8f4da85385c557105fe2e25a8463695098fdaeeb18c701a1",
       "themes": [
         "achats"
       ],
@@ -1647,7 +1647,7 @@
       "sceneKey": "aide-rayon",
       "reviewRegister": "docs/tcf/scenarios-audio-20261114.json",
       "image": "/lib/images/tcf/co/scenes/delf-actif/scenario-biscuits-jaunes.png",
-      "imageSha256": "0352a5970f404ebd403c4ce535e25600b886ec26d0f2d74a10b49d17e3130288",
+      "imageSha256": "d55e46ae6be3ed510b21869fd6b2295b4815f79c6a17db95566aac88181752d7",
       "review": "Deux paquets jaunes identiques seulement : l’un dans la main levée, l’autre dans la main basse. Rayon haut et espace accessible ; femme en fauteuil et jeune homme aux visages différents. Le fauteuil est un choix illustratif inclusif, pas une information à déduire de l’audio ou une réponse sur la cause de la difficulté.",
       "genderAudit": {
         "register": "docs/tcf/recontrole-genres-scenes-20261114.json",
@@ -1924,7 +1924,7 @@
       "sceneKey": "classe-cours",
       "reviewRegister": "docs/tcf/scenarios-audio-20261114.json",
       "image": "/lib/images/tcf/co/scenes/delf-actif/scenario-aide-expose.png",
-      "imageSha256": "f31d384ceb6143c76ecf050ee5ce6fb0a8a0609fd6c33a0071f1469bfd59f630",
+      "imageSha256": "2cd8d2dd42e73a0b62c0c7242c8d1d5611c6133d656d51a3a3042b7059505ccd",
       "review": "Enseignante et élève préparant un exposé, sans sujet inventé. Bureau accessible et fauteuil visibles en entier ; le fauteuil est un choix de représentation inclusive et ne constitue pas une information à tirer de l’audio.",
       "genderReview": {
         "status": "documented_roles_match",
@@ -3550,7 +3550,7 @@
       "sceneKey": "bateau-iles",
       "reviewRegister": "docs/tcf/scenarios-audio-20261114.json",
       "image": "/lib/images/tcf/co/scenes/delf-actif/scenario-projet-bateau-visiter-iles.png",
-      "imageSha256": "018bb5cae6f67b9b46263f47b8cb01b24f51ac47ae44a6dbac31e403cba32384",
+      "imageSha256": "8f8170d6ed3cab4ede8513e6fe5a9468f5e8d844960abe80c521f4fe1ced9e34",
       "review": "Réemploi de la version conservée à deux interlocuteurs en interaction, entiers ; Projet de visite depuis la jetée, bateau entièrement cadré et îles proches génériques. Personne à bord, aucun billet acheté ou horaire ; fauteuil entier avec repose-pieds. Reprise par génération du bateau initialement coupé ; genres à vérifier.",
       "genderReview": {
         "status": "needs_voice_review",
@@ -5031,7 +5031,7 @@
       "transcription": "Le prochain train pour Rennes, s’il vous plaît ? — Vous avez le temps, c’est dans une heure. À 20 h 06, précisément.",
       "sourceSha256": "6b1b2035c243118f2558beff8104554255d92e26ef2cbedee1cec69615f42436",
       "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/horaire-train-rennes-20261129.png",
-      "imageSha256": "fae31b5ccff2320a49263e2493548b0ec06571b683d98cd6d870304abd4a110b",
+      "imageSha256": "4d487960e40fdd59b034f66039e78b947c0a89d3f442b48102dc221130af5c3a",
       "audioSha256": "eaeab383a9d61932d50f932676b62873afe4b9d2bb63b9b323061f6c8aacd873",
       "themes": [
         "transports"
@@ -5060,7 +5060,7 @@
         "source_role_assignment": "documented_roles_and_illustrative_cast",
         "audio_listening_performed": false
       },
-      "visualReview": "Deux adultes fictifs se regardent et échangent devant un tableau muet dans une gare. Le fauteuil roulant manuel, ses roues, les repose-pieds et les chaussures sont entiers ; les gestes et les appuis sont cohérents. Aucun horaire, ville ou numéro lisible.",
+      "visualReview": "Deux voyageurs debout se regardent et échangent dans le hall de la gare. L’un montre le tableau des départs. Les silhouettes et les appuis sont cohérents. Aucun horaire, ville ou numéro lisible.",
       "sourceSnapshot": {
         "bank": "src/tcf/content/a0-a1/co.json",
         "exercise_sha256": "8cb978ec2300bcf4dfd307be496868ac8f98c047f18d4e45564261899c235c91"
@@ -5841,7 +5841,7 @@
       "transcription": "Bonjour, c’est monsieur Guybert. Notre nouvelle stagiaire, Ryoko, commence demain. Ses horaires de travail sont 9 heures – 17 h 30. Elle va télétravailler le vendredi. Vous pouvez lui envoyer un mail. Mardi, je suis en réunion chez un client jusqu’à 18 heures. La cheffe d’équipe va lui expliquer ses dossiers. Merci !",
       "sourceSha256": "f7abfd9d888c815a0d961413f3874313ca9831cf0075eb73f3a7d8869da367d0",
       "image": "/lib/images/tcf/co/scenes/edito-csc/111-accueillir-stagiaire.png",
-      "imageSha256": "60516321ffb8026600ad335f59c500b82e36387bec28628ec4c4347d48d1290d",
+      "imageSha256": "a9ec0785521647bf5a2c239a248f406349bbfbce88055d0c3aa9ddc39e2b7209",
       "audioSha256": "74e3c777e72e1c6fe1b98bff9d73164a772e2512fb866a375aa1517c975ff586",
       "themes": [
         "travail",
@@ -5856,7 +5856,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "La cheffe d’équipe montre un dossier à la nouvelle stagiaire. Un collègue en fauteuil roulant participe à l’accueil. Les corps et les roues sont entièrement dans le cadre."
+      "visualReview": "La cheffe d’équipe montre un dossier à Ryoko. Un collègue debout se tient à côté d’elles. Les trois personnages sont visibles en entier."
     }
   ],
   "decoys": [
@@ -6243,7 +6243,7 @@
     {
       "id": "audio-aspirateur",
       "image": "/lib/images/tcf/qcm-audit/co-personnages-20261112-55.png",
-      "sha256": "036275321ba9818afbc9c0608f72618cb3200ab6613822567f4e49e0c383e89a",
+      "sha256": "2cc9d58c235bf20a8f4da85385c557105fe2e25a8463695098fdaeeb18c701a1",
       "themes": [
         "achats"
       ],
@@ -6956,7 +6956,7 @@
     {
       "id": "audio-bateau-iles",
       "image": "/lib/images/tcf/co/scenes/delf-actif/scenario-projet-bateau-visiter-iles.png",
-      "sha256": "018bb5cae6f67b9b46263f47b8cb01b24f51ac47ae44a6dbac31e403cba32384",
+      "sha256": "8f8170d6ed3cab4ede8513e6fe5a9468f5e8d844960abe80c521f4fe1ced9e34",
       "themes": [
         "deplacements"
       ],

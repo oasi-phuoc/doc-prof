@@ -20,7 +20,7 @@
       "transcription": "Le prochain train pour Rennes, s’il vous plaît ? — Vous avez le temps, c’est dans une heure. À 20 h 06, précisément.",
       "sourceSha256": "6b1b2035c243118f2558beff8104554255d92e26ef2cbedee1cec69615f42436",
       "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/horaire-train-rennes-20261129.png",
-      "imageSha256": "fae31b5ccff2320a49263e2493548b0ec06571b683d98cd6d870304abd4a110b",
+      "imageSha256": "4d487960e40fdd59b034f66039e78b947c0a89d3f442b48102dc221130af5c3a",
       "audioSha256": "eaeab383a9d61932d50f932676b62873afe4b9d2bb63b9b323061f6c8aacd873",
       "themes": [
         "transports"
@@ -49,7 +49,7 @@
         "source_role_assignment": "documented_roles_and_illustrative_cast",
         "audio_listening_performed": false
       },
-      "visualReview": "Deux adultes fictifs se regardent et échangent devant un tableau muet dans une gare. Le fauteuil roulant manuel, ses roues, les repose-pieds et les chaussures sont entiers ; les gestes et les appuis sont cohérents. Aucun horaire, ville ou numéro lisible.",
+      "visualReview": "Deux voyageurs debout se regardent et échangent dans le hall de la gare. L’un montre le tableau des départs. Les silhouettes et les appuis sont cohérents. Aucun horaire, ville ou numéro lisible.",
       "sourceSnapshot": {
         "bank": "src/tcf/content/a0-a1/co.json",
         "exercise_sha256": "8cb978ec2300bcf4dfd307be496868ac8f98c047f18d4e45564261899c235c91"
@@ -501,12 +501,12 @@
       "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Une femme adulte à la peau brune, au visage long et aux cheveux poivre et sel courts porte un manteau bordeaux et tient son petit sac de voyage. Elle demande un horaire à un homme adulte de forte corpulence, aux cheveux très courts, dans un fauteuil roulant manuel entièrement visible. Il lui désigne un tableau ferroviaire muet. Ils se regardent en parlant. Hall de gare réel avec départ de quai et train visible derrière des vitrages ; pas de guichet de vente au premier plan.",
       "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-07-01-horaire-train-rennes-20261129.png",
       "source_sha256": "fae31b5ccff2320a49263e2493548b0ec06571b683d98cd6d870304abd4a110b",
-      "sha256": "fae31b5ccff2320a49263e2493548b0ec06571b683d98cd6d870304abd4a110b",
-      "bytes": 2871846,
+      "sha256": "4d487960e40fdd59b034f66039e78b947c0a89d3f442b48102dc221130af5c3a",
+      "bytes": 2396733,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
-      "original_bytes_preserved": true,
+      "original_bytes_preserved": false,
       "status": "visually_reviewed",
       "domain": "ce-co",
       "batch": "scenes-20261129-preparation",
@@ -533,7 +533,8 @@
       ],
       "gallery_themes": [
         "Style TCF validé"
-      ]
+      ],
+      "revision_20261204": "Deux voyageurs debout se regardent et échangent dans le hall de la gare. L’un montre le tableau des départs. Les silhouettes et les appuis sont cohérents. Aucun horaire, ville ou numéro lisible."
     },
     {
       "id": "scene-reussir-a1-08-01-paiement-monnaie-boutique",

@@ -411,7 +411,7 @@
       "id": "111",
       "path": "/lib/images/tcf/co/scenes/edito-csc/111-accueillir-stagiaire.png",
       "previous_sha256": "b62017c461facad449f143e2686bff767e905694d4fb8fb510157858a0992156",
-      "sha256": "60516321ffb8026600ad335f59c500b82e36387bec28628ec4c4347d48d1290d",
+      "sha256": "a9ec0785521647bf5a2c239a248f406349bbfbce88055d0c3aa9ddc39e2b7209",
       "generation_file": "exec-60f7917e-5859-4ad8-9995-f70663fa68d8.png",
       "references": [
         {
@@ -427,11 +427,15 @@
           "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "La cheffe d’équipe montre un dossier à la nouvelle stagiaire. Un collègue en fauteuil roulant participe à l’accueil. Les corps et les roues sont entièrement dans le cadre.",
+      "review_note": "La cheffe d’équipe montre un dossier à Ryoko. Un collègue debout se tient à côté d’elles. Les trois personnages sont visibles en entier.",
       "exercise": "tcf-edito-csc-111",
       "audio": "/lib/audio/tcf/co/edito-csc/111-larrivee-dune-nouvelle-stagiaire.mp3",
       "audio_sha256": "74e3c777e72e1c6fe1b98bff9d73164a772e2512fb866a375aa1517c975ff586",
-      "transcription_sha256": "f7abfd9d888c815a0d961413f3874313ca9831cf0075eb73f3a7d8869da367d0"
+      "transcription_sha256": "f7abfd9d888c815a0d961413f3874313ca9831cf0075eb73f3a7d8869da367d0",
+      "revision_20261204": {
+        "previous_sha256": "60516321ffb8026600ad335f59c500b82e36387bec28628ec4c4347d48d1290d",
+        "review_note": "La cheffe d’équipe montre un dossier à Ryoko. Un collègue debout se tient à côté d’elles. Les trois personnages sont visibles en entier."
+      }
     },
     {
       "id": "short-rouge",

@@ -1302,7 +1302,7 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/hall-hopital.png",
-      "sha256": "cffb5cf4996e9e894b636d6e7e0d38d3b7f9929b5f5d94865c8b89c764934d3c",
+      "sha256": "eca92702e3eb3fcc8b911bfc05f6ebe5c5f3f7525395eac41819d6e704657acd",
       "label": "Une infirmière accueille une patiente à l’hôpital",
       "references": [
         {
@@ -1314,7 +1314,11 @@
           "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "La tenue médicale et le brancard distinguent le hall d’hôpital. L’infirmière et la patiente en fauteuil roulant échangent, toutes deux visibles en entier."
+      "review_note": "L’infirmière et la patiente parlent debout près de l’accueil. La tenue médicale et le brancard identifient le hall d’hôpital.",
+      "revision_20261204": {
+        "previous_sha256": "cffb5cf4996e9e894b636d6e7e0d38d3b7f9929b5f5d94865c8b89c764934d3c",
+        "review_note": "L’infirmière et la patiente parlent debout près de l’accueil. La tenue médicale et le brancard identifient le hall d’hôpital."
+      }
     },
     {
       "path": "/lib/images/tcf/qcm-audit/edito-harmonisation/jouer-football.png",

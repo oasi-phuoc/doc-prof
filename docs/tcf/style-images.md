@@ -36,6 +36,8 @@ Pour une scène de groupe à table, attribuer une silhouette, un visage et une t
 
 La reprise ciblée du 7 novembre 2026 est préparée dans [co-character-refresh.json](co-character-refresh.json) : les quatre scènes de bibliothèque et les six situations de « Les achats ». Le plan distingue explicitement les remplacements encore en attente des images réellement produites et contrôlées.
 
+**Revue du 4 décembre 2026.** Dans les scènes TCF et Grammaire, représenter les personnages debout ou assis sur un siège ordinaire. Varier les origines, les nationalités lorsqu’elles figurent dans le support, les âges, les coiffures et les morphologies. Préserver les gestes, les lieux et les indices utiles à l’exercice.
+
 ## Validation directe demandée le 15 novembre 2026
 
 L’utilisateur demande : « Continue valide directement les scène et je les changerai au besoin ». Les scènes illustratives sont donc activées directement après contrôle du contexte, du style et des interlocuteurs visibles. Les réserves de personnes et de concordance restent des notes éditoriales non bloquantes ; elles ne sont pas présentées comme des voix écoutées ou des identités confirmées. Cette consigne remplace la mise en attente systématique des images préparées pour ce seul motif. Le registre de validation relie chaque activation à ses images, sources et empreintes. Les critères graphiques, les interlocuteurs visibles et les textes/réponses conservés restent applicables.
