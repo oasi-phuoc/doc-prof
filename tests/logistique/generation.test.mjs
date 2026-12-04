@@ -459,6 +459,19 @@ test('les résumés 606 à 610 reprennent 100 paragraphes et gardent les contrai
   assert.match(text('610'), /ferroutage accompagné \(ROLA\)[\s\S]*ferroutage non accompagné[\s\S]*1 pied = 30,48 cm[\s\S]*ACTS[\s\S]*Cargo Domino[\s\S]*Cargo Sous Terrain/)
 })
 
+test('les résumés 611 à 616 reprennent 82 paragraphes et gardent les calculs de picking et les contrôles de distribution', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-distribution-transports-v135', 'logistique-resumes-distribution-transports-v136',
+    { 611: 14, 612: 24, 613: 12, 614: 11, 615: 10, 616: 11 }, '../../docs/logistique/preparation/registre-resumes-611-616-v136.tsv')
+  const text = (code) => reviewed.find(({ module }) => code === module).summaryBlocks.map(({ text }) => text).join('\n')
+  assert.deepEqual(reviewed.filter(({ approvedFor }) => !approvedFor.includes('AFP')).map(({ module }) => module), ['612'])
+  assert.match(text('611'), /42,35 pos\.\/h[\s\S]*2 CHF\/pos\.[\s\S]*36,3 h[\s\S]*5 préparateurs[\s\S]*288 positions/)
+  assert.match(text('612'), /LIFO[\s\S]*Make or Buy[\s\S]*chaîne du froid[\s\S]*−18 °C[\s\S]*HACCP[\s\S]*CCP[\s\S]*documenter[\s\S]*Cross-Docking/)
+  assert.match(text('613'), /6B[\s\S]*LPMVM[\s\S]*flux monétaire net[\s\S]*entrées dépassent les sorties/)
+  assert.match(text('614'), /prise en charge[\s\S]*points non desservis[\s\S]*pick@home[\s\S]*confidentialité[\s\S]*personnel autorisé/)
+  assert.match(text('615'), /envoi spécial[\s\S]*sans toucher au contenu[\s\S]*NPA[\s\S]*quatre chiffres[\s\S]*hub[\s\S]*cross-docking/)
+  assert.match(text('616'), /tri séquentiel \(GFS\)[\s\S]*bandes transversales[\s\S]*9485–9498[\s\S]*IATA[\s\S]*Härkingen[\s\S]*Daillens/)
+})
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
