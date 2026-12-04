@@ -507,6 +507,17 @@ test('les résumés ICT 804 et 805 reprennent 102 paragraphes et gardent les ét
   assert.match(text(word), /Habillage du texte → Encadré[\s\S]*texte de remplacement[\s\S]*Première page différente[\s\S]*Références → Table des matières[\s\S]*Gérer les sources[\s\S]*Insérer une citation[\s\S]*Insérer une légende[\s\S]*Insérer une table des illustrations/)
 })
 
+test('les résumés ICT 806 à 809 reprennent 63 paragraphes avec les commandes et les cas d’usage', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-ict-v139', 'logistique-resumes-ict-v140',
+    { 806: 18, 807: 19, 808: 13, 809: 13 }, '../../docs/logistique/preparation/registre-resumes-806-809-v140.tsv')
+  const text = (code) => reviewed.find(({ module }) => code === module).summaryBlocks.map(({ text }) => text).join('\n')
+  assert.deepEqual(reviewed.filter(({ approvedFor }) => approvedFor.includes('AFP')).map(({ module }) => module).sort(), ['808', '809'])
+  assert.match(text('806'), /=C2-B2[\s\S]*\$A\$1[\s\S]*A\$1[\s\S]*\$A1[\s\S]*\[h\]:mm[\s\S]*Afficher les formules[\s\S]*Sélection des destinataires/)
+  assert.match(text('807'), /réception, rangement et expédition[\s\S]*masque des diapositives[\s\S]*Maj\+Entrée[\s\S]*transition[\s\S]*animation[\s\S]*Volet Animation/)
+  assert.match(text('808'), /section Réception[\s\S]*coédition[\s\S]*Fichier → Partager[\s\S]*Enregistrer l’audio[\s\S]*Personnaliser mes balises[\s\S]*modèle de page/)
+  assert.match(text('809'), /poste de contrôle[\s\S]*identifiant et le dernier mouvement[\s\S]*WMS[\s\S]*KPI[\s\S]*heure du relevé[\s\S]*contrôle opérationnel/)
+})
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
