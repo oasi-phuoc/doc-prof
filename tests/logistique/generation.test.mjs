@@ -472,6 +472,18 @@ test('les résumés 611 à 616 reprennent 82 paragraphes et gardent les calculs 
   assert.match(text('616'), /tri séquentiel \(GFS\)[\s\S]*bandes transversales[\s\S]*9485–9498[\s\S]*IATA[\s\S]*Härkingen[\s\S]*Daillens/)
 })
 
+test('les résumés FICO 701 à 705 reprennent 92 paragraphes et gardent les calculs de gestion', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-distribution-transports-v136', 'logistique-resumes-fico-v137',
+    { 701: 14, 702: 10, 703: 9, 704: 28, 705: 31 }, '../../docs/logistique/preparation/registre-resumes-701-705-v137.tsv')
+  const text = (code) => reviewed.find(({ module }) => code === module).summaryBlocks.map(({ text }) => text).join('\n')
+  assert.deepEqual(reviewed.filter(({ approvedFor }) => approvedFor.includes('AFP')).map(({ module }) => module), ['701'])
+  assert.match(text('701'), /958c, al\. 2[\s\S]*10 ans[\s\S]*inventaire permanent[\s\S]*échantillon représentatif[\s\S]*différence d’inventaire/)
+  assert.match(text('702'), /coûts fixes \+ coûts variables[\s\S]*5 000 CHF[\s\S]*2 %[\s\S]*amortissement linéaire[\s\S]*Valeur nette comptable/)
+  assert.match(text('703'), /brut[\s\S]*net[\s\S]*AVS, AI, APG, AC[\s\S]*4 800 CHF − 510 CHF = 4 290 CHF[\s\S]*EPI/)
+  assert.match(text('704'), /14 000 ÷ 2 000 = 7[\s\S]*51,4 jours[\s\S]*1 300 ÷ 150 ≈ 8,67 jours[\s\S]*98,4 %[\s\S]*22 ÷ 550 × 100 = 4 %/)
+  assert.match(text('705'), /coûts totaux ÷ chiffre d’affaires × 100[\s\S]*3 600 CHF[\s\S]*10 800 CHF[\s\S]*Point de commande = délai d’approvisionnement × consommation journalière \+ stock de sécurité[\s\S]*7,46 %[\s\S]*9,96 %/)
+})
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
