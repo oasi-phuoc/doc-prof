@@ -629,6 +629,10 @@ html,body,#root{
 .theory-examples{
   margin:0;padding:0;list-style:none;font-size:var(--theory-size);line-height:1.5
 }
+.theory-examples.is-two-columns{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;
+  column-gap:1em;align-items:start;break-inside:avoid
+}
 .theory-examples-block.is-border .theory-examples,
 .theory-examples-block.has-border .theory-examples{
   border-left:2pt solid var(--purple);padding-left:.7em
@@ -2253,6 +2257,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .sheet-instruction-main>b{font-weight:800}
 .sheet-instruction-main>p:not(.sheet-givens){display:block;margin:4px 0 0;text-align:justify}
 .mode-toggle.is-3{grid-template-columns:1fr 1fr 1fr}
+.mode-toggle .logistique-theory-option{grid-column:1 / -1;padding-block:7px}
 .mode-toggle.is-4{grid-template-columns:1fr 1fr 1fr 1fr}
 .exercise-block{margin:0;padding-top:var(--ex-block-before)}
 .exercise-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 var(--ex-heading-after)}

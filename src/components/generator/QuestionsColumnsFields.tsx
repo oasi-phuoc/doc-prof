@@ -5,8 +5,9 @@ import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/mat
 import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
 import { mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, realMapPlans } from '@/math/real-map-catalog'
 import { mapQuestionCount, mapQuestionLimit } from '@/math/real-map-practice'
-import { isLogistiqueReferenceType, logistiquePresentationFor, logistiquePresentationLabels, logistiqueType } from '@/logistique/catalog'
-import { logistiqueHasSummary, logistiqueHasWording, logistiqueModuleCapacities } from '@/logistique/generate'
+import { isLogistiqueReferenceType, logistiquePresentationFor, logistiquePresentationLabels,
+  logistiqueTheoryOptionLabels, logistiqueTheoryOptions, logistiqueType } from '@/logistique/catalog'
+import { logistiqueHasFalc, logistiqueHasSummary, logistiqueHasTheoryOption, logistiqueHasWording, logistiqueModuleCapacities } from '@/logistique/generate'
 import { applyLogistiqueWording, logistiqueWordingMode } from '@/logistique/wording'
 import { SelectBox } from './SelectBox'
 import { FieldHelp } from './FieldHelp'
@@ -253,6 +254,10 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const isLogistiqueTheory = logistics?.kind === 'theorie'
   const theoryView = activeBlock.logistiqueTheoryView ?? 'complet'
   const hasSummary = isLogistiqueTheory && logistiqueHasSummary(activeBlock.exerciseType, activeBlock.logistiqueBankRevision)
+  const theoryOptions = isLogistiqueTheory ? logistiqueTheoryOptions.filter((option) =>
+    logistiqueHasTheoryOption(activeBlock.exerciseType, option, activeBlock.logistiqueBankRevision)) : []
+  const hasFalc = isLogistiqueTheory && logistiqueHasFalc(activeBlock.exerciseType, activeBlock.logistiqueBankRevision)
+  const theoryViews = ['complet', 'resume', ...(hasFalc ? ['falc'] as const : []), ...theoryOptions] as const
   const presentation = logistiquePresentationFor(activeBlock)
   const supportsPresentation = (logistics?.kind === 'verification' || logistics?.kind === 'maths' || logistics?.kind === 'situation') &&
     !(evalMode && activeBlock.logistiqueEvaluation?.mode === 'histoire')
@@ -1038,15 +1043,17 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   </div>
                 </div>
               ) : null}
-              {isLogistiqueTheory && (hasSummary || libreMode && theoryView === 'resume') && (
+              {isLogistiqueTheory && (hasSummary || hasFalc || theoryOptions.length > 0 || libreMode && theoryView === 'resume') && (
                 <div className="mode-toggle-block">
                   <b>Version de la théorie</b>
-                  <div className="mode-toggle is-2" role="group" aria-label="Version de la théorie">
-                    {(['complet', 'resume'] as const).map((view) => (
+                  <div className={`mode-toggle is-${Math.min(theoryViews.length, 3)}`} role="group" aria-label="Version de la théorie">
+                    {theoryViews.map((view) => (
                       <button
                         key={view}
                         type="button"
-                        className={theoryView === view ? 'active' : ''}
+                        className={[theoryView === view ? 'active' : '',
+                          theoryViews.length > 3 && theoryOptions.some((option) => option === view) ? 'logistique-theory-option' : '',
+                        ].filter(Boolean).join(' ')}
                         aria-pressed={theoryView === view}
                         disabled={view === 'resume' && !hasSummary}
                         onClick={() => {
@@ -1062,7 +1069,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                           })
                         }}
                       >
-                        {view === 'complet' ? 'Complet' : 'Résumé'}
+                        {view === 'complet' ? 'Complet' : view === 'resume' ? 'Résumé' : view === 'falc' ? 'FALC' : logistiqueTheoryOptionLabels[view]}
                       </button>
                     ))}
                   </div>

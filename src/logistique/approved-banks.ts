@@ -431,6 +431,17 @@ import { resumesIdentificationOutilsV138 } from './banks/resumes-ict-801-803-v13
 import { resumesEntWordV139 } from './banks/resumes-ict-804-805-v139'
 import { resumesBureautiqueControleV140 } from './banks/resumes-ict-806-809-v140'
 import { resumesIntegrateV141 } from './banks/resumes-integrate-901-902-v141'
+import { foundationsAndServiceAdditions, storageOptionFoundations, type TheoryAdditions } from './banks/revue-pdf-100-200-v143'
+import { procurementAdditions, procurementCompleteAdditions, storageOptionProcurement } from './banks/revue-pdf-300-v143'
+import { storageOptionWarehouse, warehouseAndProductionAdditions } from './banks/revue-pdf-400-500-v143'
+import { distribution617To621 } from './banks/distribution-617-621-v144'
+import { distribution622To627 } from './banks/distribution-622-627-v144'
+import { distributionFalc } from './banks/distribution-falc-v145'
+import { distributionIllustrations, illustrateDistribution } from './banks/distribution-illustrations-v145'
+import { summarizeDistribution } from './banks/distribution-resumes-v145'
+import { addLogistiqueFalc } from './banks/theorie-falc-v146'
+import { illustrateFalc } from './banks/falc-illustrations-v147'
+import { postalDistributionAdditions, storageTransportAdditions, transportAndOperationsAdditions } from './banks/revue-pdf-600-800-v144'
 import { rewriteLogistiqueSummaries } from './theory-summary'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
@@ -458,7 +469,7 @@ import type { LogistiqueExerciseTable } from './tables'
 import type { LogistiqueVisualExercise } from './visual-exercises'
 import type { LogistiqueGlossaryFigure, LogistiquePhotoPresentation, LogistiqueQuestionImage } from '@/math/types'
 import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
-import type { LogistiqueDiploma } from './catalog'
+import { logistiqueTheoryOptionLabels, type LogistiqueDiploma, type LogistiqueTheoryOption } from './catalog'
 import { logistiqueGlossaryFigures } from './glossary'
 import type { LogistiqueWording } from './wording'
 import type { LogistiqueAssessment } from './evaluation'
@@ -468,7 +479,9 @@ type ReferenceBlock = Exclude<GrammarTheoryBlock, { kind: 'page' }>
 type UnitContent =
   | { kind: 'objectifs-apercu'; blocks: ReferenceBlock[] }
   | { kind: 'glossaire'; blocks: ReferenceBlock[]; illustrations?: Record<string, LogistiqueGlossaryFigure>; illustrationsVersioned?: true }
-  | { kind: 'theorie'; blocks: ReferenceBlock[]; summaryBlocks?: ReferenceBlock[] }
+  | { kind: 'theorie'; blocks: ReferenceBlock[]; summaryBlocks?: ReferenceBlock[];
+      falcBlocks?: Partial<Record<LogistiqueDiploma, ReferenceBlock[]>>;
+      optionBlocks?: Partial<Record<LogistiqueTheoryOption, ReferenceBlock[]>> }
   | { kind: 'maths'; prompt: string; calculation: string; answer: string; theorySection?: string; table?: LogistiqueExerciseTable }
   | { kind: 'verification'; prompt: string; answer: string; options?: readonly string[]; theorySection?: string;
       gaps?: { answers: readonly string[]; distractors?: readonly string[] }; table?: LogistiqueExerciseTable;
@@ -1493,6 +1506,252 @@ const resumesIntegratePublication: LogistiquePublication = {
   units: rewriteLogistiqueSummaries(resumesIctPublication.units, resumesIntegrateV141),
 }
 
+function compareHistoryExamples(blocks: ReferenceBlock[]): ReferenceBlock[] {
+  const before = blocks.find((block) => block.kind === 'image-row' && block.label === 'Chasser, transformer et consommer')
+  const now = blocks.find((block) => block.kind === 'image-row' && block.label === 'Approvisionnement, production, distribution')
+  if (before?.kind !== 'image-row' || now?.kind !== 'image-row' || before.cells.length !== now.cells.length) return blocks
+
+  const comparison: ReferenceBlock = {
+    kind: 'image-row',
+    label: 'Activités logistiques avant et maintenant',
+    headers: ['Avant', 'Maintenant'],
+    cells: before.cells.flatMap((cell, index) => [cell, now.cells[index]!]),
+  }
+  const separateHeadings = ['Chasser, transformer, consommer', now.label]
+  const separateIntroductions = [
+    'Il y a de nombreuses années, le processus logistique aurait pu être représenté comme suit :',
+    'La chaîne logistique moderne peut se représenter de la manière suivante :',
+  ]
+  return blocks.flatMap((block) => {
+    if (block === before) return [comparison]
+    if (block === now || (block.kind === 'heading' && separateHeadings.includes(block.text)) ||
+      (block.kind === 'paragraph' && separateIntroductions.includes(block.text))) return []
+    return [block]
+  })
+}
+
+function arrangeLogistiqueObjectives(blocks: ReferenceBlock[]): ReferenceBlock[] {
+  return blocks.map((block) => block.kind === 'list' && block.items[0] === '1. {g}Bonne marchandise{/g}' ? {
+    kind: 'examples',
+    marker: 'numeros',
+    columns: 2,
+    items: block.items.map((text) => text.replace(/^\d+\.\s+/, '')),
+  } : block)
+}
+
+function illustrateFoundationSections(blocks: ReferenceBlock[],
+  figures: Partial<Record<string, Extract<ReferenceBlock, { kind: 'image' }>>>): ReferenceBlock[] {
+  return blocks.flatMap((block) => {
+    const figure = block.kind === 'heading' ? figures[block.text] : undefined
+    return figure ? [block, figure] : [block]
+  })
+}
+
+function illustrateLogistiqueProcess(blocks: ReferenceBlock[]): ReferenceBlock[] {
+  const process = '{g}Approvisionnement → Transport / Transbordement / Stockage → Production → Transport / Transbordement / Stockage → Distribution → Élimination{/g}'
+  const chain: ReferenceBlock = {
+    kind: 'image',
+    src: '/assets/logistique/100/104/commun/log-104-chaine-processus-schema-v005.webp',
+    alt: 'La chaîne va de l’approvisionnement à l’élimination des déchets, en passant par la production et la distribution. Entre ces étapes, on transporte, on transborde ou on stocke les marchandises et on échange des informations.',
+    caption: 'Chaîne de processus de la logistique',
+  }
+  const revised = blocks.map((block) => block.kind === 'paragraph' && block.text === process ? chain : block)
+  return illustrateFoundationSections(revised, {
+    '4.6.1 Flux de marchandises — Prestataires de services': {
+      kind: 'image',
+      src: '/assets/logistique/100/104/commun/log-104-flux-prestataire-schema-v005.webp',
+      alt: 'Les marchandises entrent, sont contrôlées et stockées, puis les commandes sont préparées et emballées avant la sortie.',
+      caption: 'Flux de marchandises chez un prestataire de services',
+    },
+    '4.6.2 Flux de marchandises — Producteur': {
+      kind: 'image',
+      src: '/assets/logistique/100/104/commun/log-104-flux-producteur-schema-v005.webp',
+      alt: 'De l’entrée des marchandises, le déplacement de stock mène à la première production, puis au stock intermédiaire, à la seconde production, au stock en aval et à la sortie des marchandises.',
+      caption: 'Flux de marchandises chez un producteur',
+    },
+    '4.7 Tailles logistiques': {
+      kind: 'image',
+      src: '/assets/logistique/100/104/commun/log-104-tailles-logistiques-schema-v005.webp',
+      alt: 'Le globe représente la macro-logistique. Une loupe montre la méta-logistique entre entreprises à l’échelle d’un territoire. Dans ce territoire, un cube représente la micro-logistique à l’intérieur d’un site.',
+      caption: 'Les trois tailles logistiques',
+    },
+  })
+}
+
+function illustrateStorageConditions(blocks: ReferenceBlock[]): ReferenceBlock[] {
+  return illustrateFoundationSections(blocks, {
+    "5.4.4 L'humidité": {
+      kind: 'image',
+      src: '/assets/logistique/100/105/commun/log-105-humidite-photo-v005.webp',
+      alt: 'Des cartons sur une palette sont protégés par une housse étanche près d’un quai où il pleut.',
+      caption: 'Une housse étanche protège les cartons des projections d’eau.',
+      logistiquePlacement: 'droite',
+    },
+    '5.5.4 La lumière': {
+      kind: 'image',
+      src: '/assets/logistique/100/105/commun/log-105-lumiere-photo-v005.webp',
+      alt: 'Des bouteilles d’huile sont rangées dans une armoire ombragée, à l’écart de la lumière directe de la fenêtre.',
+      caption: 'Les produits sensibles à la lumière sont stockés à l’abri du soleil.',
+      logistiquePlacement: 'droite',
+    },
+    '5.5.5 Le vieillissement': {
+      kind: 'image',
+      src: '/assets/logistique/100/105/commun/log-105-vieillissement-photo-v005.webp',
+      alt: 'Des bouteilles de vin sont rangées à l’horizontale dans des casiers en bois, dans une cave.',
+      caption: 'Le vin peut mûrir en cave dans de bonnes conditions de stockage.',
+      logistiquePlacement: 'droite',
+    },
+  })
+}
+
+const foundationTheoryLayouts: Partial<Record<string, (blocks: ReferenceBlock[]) => ReferenceBlock[]>> = {
+  'log-101-theorie-source': compareHistoryExamples,
+  'log-103-theorie-source': arrangeLogistiqueObjectives,
+  'log-104-theorie-source': illustrateLogistiqueProcess,
+  'log-105-theorie-source': illustrateStorageConditions,
+}
+
+const foundationLayoutsPublication: LogistiquePublication = {
+  revision: 'logistique-mises-en-page-fondations-v142',
+  units: resumesIntegratePublication.units.map((unit) => {
+    if (unit.kind !== 'theorie') return unit
+    const arrange = foundationTheoryLayouts[unit.id]
+    if (!arrange) return unit
+    return {
+      ...unit,
+      revision: `${unit.module}-mise-en-page-v005`,
+      blocks: arrange(unit.blocks),
+      summaryBlocks: unit.summaryBlocks && arrange(unit.summaryBlocks),
+    }
+  }),
+}
+
+function reviewPdfSections(blocks: ReferenceBlock[], module: string, additions?: TheoryAdditions,
+  detailed?: TheoryAdditions): ReferenceBlock[] {
+  const reviewed: ReferenceBlock[] = []
+  let section = ''
+  let preservationMethod = 0
+  for (const block of blocks) {
+    const number = block.kind === 'heading' ? /^(\d+(?:\.\d+)*)(?=[. –])/.exec(block.text)?.[1] : undefined
+    if (number) {
+      reviewed.push(...(additions?.[section] ?? []), ...(detailed?.[section] ?? []))
+      section = number
+    }
+    if (module === '105' && section === '5.6' && block.kind === 'image-row') {
+      reviewed.push({ ...block, cells: block.cells.map((cell) => ({ ...cell, caption: `5.6.${++preservationMethod} ${cell.caption}` })) })
+    } else if (module === '206' && block.kind === 'paragraph' && block.text.startsWith("{g}Trois phases d'écoute active")) {
+      reviewed.push({ kind: 'paragraph', text: 'Pour écouter activement, percevoir le message, vérifier son interprétation et répondre par une reformulation ou une question.' })
+    } else if (module === '209' && block.kind === 'heading' && section === '9.1.2') {
+      reviewed.push({ ...block, text: '9.1.1 Le droit de réclamation' })
+    } else if (module === '309' && block.kind === 'paragraph' && block.text.includes('niveau de qualité{/g} (1–3')) {
+      reviewed.push({ ...block, text: block.text.replace('niveau de qualité{/g} (1–3 ; plus bas = plus strict)', 'niveau de qualité{/g} (0,65, 1,50 ou 2,50 dans l’exemple)') })
+    } else if (module === '407' && block.kind === 'paragraph' && block.text.startsWith('Sûr tant que')) {
+      reviewed.push({ kind: 'paragraph', text: 'Le calcul des moments explique le basculement. Pour utiliser un chariot, respectez la plaque de capacité, la notice et les conditions de travail.' })
+    } else if (module !== '309' || block.kind !== 'paragraph' || !block.text.startsWith('Ex. pratique (palette 980')) {
+      reviewed.push(block)
+    }
+  }
+  reviewed.push(...(additions?.[section] ?? []), ...(detailed?.[section] ?? []))
+  return reviewed
+}
+
+function optionTheory(blocks: ReferenceBlock[], module: string, additions: TheoryAdditions, option: LogistiqueTheoryOption): ReferenceBlock[] {
+  const [title, ...content] = reviewPdfSections(blocks, module, additions)
+  return [
+    ...(title ? [title] : []),
+    { kind: 'note', text: `{g}CFC · ${logistiqueTheoryOptionLabels[option]}{/g}` },
+    ...content,
+  ]
+}
+
+const reviewedPdfPublication: LogistiquePublication = {
+  revision: 'logistique-revue-pdf-v143',
+  units: foundationLayoutsPublication.units.map((unit) => {
+    if (unit.kind !== 'theorie') return unit
+    const { module } = unit
+    const additions = foundationsAndServiceAdditions[module] ?? procurementAdditions[module] ?? warehouseAndProductionAdditions[module]
+    const detailed = procurementCompleteAdditions[module]
+    const storageAdditions = module === '110' ? storageOptionFoundations : storageOptionProcurement[module] ?? storageOptionWarehouse[module]
+    if (!additions && !detailed && !storageAdditions && module !== '105') return unit
+    const blocks = reviewPdfSections(unit.blocks, module, additions, detailed)
+    return {
+      ...unit,
+      revision: `${module}-revue-pdf-v143`,
+      blocks,
+      summaryBlocks: unit.summaryBlocks && reviewPdfSections(unit.summaryBlocks, module, additions),
+      ...(storageAdditions && { optionBlocks: { 'option-stockage': optionTheory(blocks, module, storageAdditions, 'option-stockage') } }),
+    }
+  }),
+}
+
+const transportPdfPublication: LogistiquePublication = {
+  revision: 'logistique-revue-pdf-transport-v144',
+  units: [
+    ...reviewedPdfPublication.units.map((unit): LogistiqueUnit => {
+      if (unit.kind !== 'theorie') return unit
+      const { module } = unit
+      const common = transportAndOperationsAdditions[module]
+      const storage = storageTransportAdditions[module]
+      const distribution = postalDistributionAdditions[module]
+      if (!common && !storage && !distribution) return unit
+      const blocks = common ? reviewPdfSections(unit.blocks, module, common) : unit.blocks
+      return {
+        ...unit,
+        revision: `${module}-revue-pdf-v144`,
+        blocks,
+        summaryBlocks: common && unit.summaryBlocks ? reviewPdfSections(unit.summaryBlocks, module, common) : unit.summaryBlocks,
+        optionBlocks: {
+          ...unit.optionBlocks,
+          ...(storage && { 'option-stockage': optionTheory(blocks, module, storage, 'option-stockage') }),
+          ...(distribution && { 'option-distribution': optionTheory(blocks, module, distribution, 'option-distribution') }),
+        },
+      }
+    }),
+    ...distribution617To621,
+    ...distribution622To627,
+  ],
+}
+
+const distributionFalcPublication: LogistiquePublication = {
+  revision: 'logistique-distribution-falc-v145',
+  units: transportPdfPublication.units.map((unit): LogistiqueUnit => {
+    if (unit.kind !== 'theorie' || !distributionIllustrations[unit.module]) return unit
+    const { module } = unit
+    const revision = `${module}-distribution-v145`
+    const option = unit.optionBlocks?.['option-distribution']
+    const additions = postalDistributionAdditions[module]
+    if (option && additions && unit.summaryBlocks) {
+      const complete = illustrateDistribution(module, option)
+      const summary = optionTheory(unit.summaryBlocks, module, additions, 'resume-distribution')
+      return {
+        ...unit, revision,
+        optionBlocks: {
+          ...unit.optionBlocks,
+          'option-distribution': complete,
+          'resume-distribution': illustrateDistribution(module, summary),
+        },
+        falcBlocks: { CFC: distributionFalc(module, complete) },
+      }
+    }
+    const blocks = illustrateDistribution(module, unit.blocks)
+    return {
+      ...unit, revision, blocks,
+      summaryBlocks: summarizeDistribution(blocks, unit.summaryBlocks ?? []),
+      falcBlocks: { CFC: distributionFalc(module, blocks) },
+    }
+  }),
+}
+
+const allTheoryFalcPublication: LogistiquePublication = {
+  revision: 'logistique-theorie-falc-v146',
+  units: distributionFalcPublication.units.map(addLogistiqueFalc),
+}
+
+const illustratedFalcPublication: LogistiquePublication = {
+  revision: 'logistique-falc-illustrations-v147',
+  units: allTheoryFalcPublication.units.map(illustrateFalc),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1713,6 +1972,12 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   resumesEntWordPublication,
   resumesIctPublication,
   resumesIntegratePublication,
+  foundationLayoutsPublication,
+  reviewedPdfPublication,
+  transportPdfPublication,
+  distributionFalcPublication,
+  allTheoryFalcPublication,
+  illustratedFalcPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

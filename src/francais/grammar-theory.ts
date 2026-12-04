@@ -7,12 +7,20 @@ export type TheoryExampleItem = string | { text: string; wrong?: string }
 
 export type TheoryImageCell = { src: string; alt: string; caption: string; description?: string; example?: string }
 
+export type TheoryImageRow = { kind: 'image-row'; label: string; caption?: string; headers?: string[]; cells: TheoryImageCell[] }
+
+export function theoryImageRows({ headers, cells }: TheoryImageRow): TheoryImageCell[][] {
+  const columns = headers?.length || cells.length || 1
+  return Array.from({ length: Math.ceil(cells.length / columns) }, (_, row) =>
+    cells.slice(row * columns, (row + 1) * columns))
+}
+
 export type GrammarTheoryBlock =
   | { kind: 'section'; role: 'regarder' | 'expliquer' | 'retenir'; blocks: GrammarTheoryBlock[] }
   | { kind: 'image'; src: string; alt: string; caption: string; logistiquePlacement?: 'gauche' | 'droite' }
-  | { kind: 'image-row'; label: string; caption?: string; cells: TheoryImageCell[] }
+  | TheoryImageRow
   | { kind: 'practice'; instruction: string; items: { prompt: string; answer: string; explanation: string }[] }
-  | { kind: 'heading'; text: string; sub?: boolean }
+  | { kind: 'heading'; text: string; sub?: boolean; logistiqueFalcTone?: 'notion' | 'action' | 'vigilance' | 'chiffre' }
   | { kind: 'paragraph'; text: string }
   | { kind: 'note'; text: string }
   | { kind: 'rule'; text: string; examples?: Array<{ correct: string; wrong?: string }> }
@@ -20,6 +28,7 @@ export type GrammarTheoryBlock =
       kind: 'examples'
       items: TheoryExampleItem[]
       marker?: TheoryExamplesMarker
+      columns?: 2
       border?: boolean
       label?: string
     }

@@ -1,6 +1,7 @@
 import { isLogistiqueDomain, logistiqueType } from '@/logistique/catalog'
 import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { sliceLogistiqueMatch } from '@/logistique/matching'
+import { logistiquePageHasFalc } from '@/logistique/pagination'
 import { isLogistiqueChartPresentation, sliceLogistiqueTable } from '@/logistique/tables'
 import { isWrittenProblem } from '@/math/problem-help'
 import epcaLogo from '@/assets/logos/epca.svg'
@@ -292,7 +293,8 @@ export function WorksheetSheet({
   const isSoutienFr = page.domain === 'soutien-fr'
   const isAlphabetisation = page.domain === 'alphabetisation'
   const compactHeader = asHalf && (page.domain === 'acm' || page.domain === 'grammaire' || page.domain === 'société' ||
-    page.domain === 'vie-scolaire' || page.domain === 'santé' || isTpfFamilyDomain(page.domain))
+    page.domain === 'vie-scolaire' || page.domain === 'santé' || isTpfFamilyDomain(page.domain) ||
+    (isLogistiqueDomain(page.domain) && logistiquePageHasFalc(page)))
   const hasLogistiqueStory = isLogistiqueDomain(page.domain) && page.blocks.some((block) =>
     block.logistiqueDetachedNarratives?.length || block.items.some((item) => item.logistiqueNarrative))
   const hasCompactLogistiqueActivity = Boolean(asHalf && (page.logistiqueCompactWording || page.items.some(({ logistiqueTable }) =>
@@ -578,6 +580,11 @@ export function WorksheetSheet({
                   } as CSSProperties
                 }
               >
+                {block.logistiqueFalcContinuation && (
+                  <h4 className="theory-heading is-sub" data-logistique-falc={block.logistiqueFalcContinuation.logistiqueFalcTone}>
+                    {block.logistiqueFalcContinuation.text} (suite)
+                  </h4>
+                )}
                 {wrapLogistiqueFigures(block.logistiqueWrappedFigures, block.items.map((item, index) => {
                   const padLeft =
                     item.layout === 'algebra' ? Math.max(0, maxTokens - tokenizeAlgebra(item.prompt ?? '').length) : 0

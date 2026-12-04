@@ -1027,7 +1027,7 @@ export type ExerciseBlock = {
   a5RightLibre?: { id: string; items: MathItem[]; instruction?: string; count?: number }
   /** Publication logistique figée lors de l’enregistrement de la fiche. */
   logistiqueBankRevision?: string
-  logistiqueTheoryView?: 'complet' | 'resume'
+  logistiqueTheoryView?: 'complet' | 'resume' | 'falc' | import('@/logistique/catalog').LogistiqueTheoryOption
   /** Modules de l’activité en mode Évaluation, avec une répartition facultative. */
   logistiqueSelection?: { modules: string[]; quantities?: Record<string, number> }
   logistiqueEvaluation?: import('@/logistique/evaluation').LogistiqueEvaluation
@@ -1396,6 +1396,8 @@ export type WorksheetBlock = {
   logistiqueWrappedFigures?: { start: number; end: number; placement: 'gauche' | 'droite' }[]
   /** Nombre de notions de la source, avant pagination du tableau du glossaire. */
   logistiqueGlossaryLength?: number
+  /** Titre FALC repris quand son texte ou son schéma passe sur une autre feuille. */
+  logistiqueFalcContinuation?: Extract<GrammarTheoryBlock, { kind: 'heading' }>
   /** Disposition imprimée des listes et tableaux A5, avec l’index du bloc d’origine. */
   logistiqueSourceItemCount?: number
   logistiqueTheorySlices?: { sourceIndex: number; theoryBlock?: GrammarTheoryBlock;

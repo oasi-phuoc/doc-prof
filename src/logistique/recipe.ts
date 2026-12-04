@@ -1,14 +1,17 @@
 import { pageAsConfig, pageBlocks, replacePageBlock } from '@/math/page-model'
 import type { PageConfig } from '@/math/types'
 import { currentLogistiquePublication, logistiquePublication } from './approved-banks'
-import { isLogistiqueDomain, validLogistiqueCataloguePages } from './catalog'
-import { generateLogistique, logistiqueHasSummary } from './generate'
+import { isLogistiqueDomain, isLogistiqueTheoryOption, validLogistiqueCataloguePages } from './catalog'
+import { generateLogistique, logistiqueHasFalc, logistiqueHasTheoryOption, logistiqueHasSummary } from './generate'
 
 export function validLogistiquePages(pages: readonly PageConfig[]): boolean {
   return validLogistiqueCataloguePages(pages) && pages.every((page) =>
     !isLogistiqueDomain(page.domain) || pageBlocks(page).every((block) =>
       logistiquePublication(block.logistiqueBankRevision) &&
-      (block.logistiqueTheoryView !== 'resume' || logistiqueHasSummary(block.exerciseType, block.logistiqueBankRevision))),
+      (block.logistiqueTheoryView !== 'falc' || logistiqueHasFalc(block.exerciseType, block.logistiqueBankRevision)) &&
+      (block.logistiqueTheoryView !== 'resume' || logistiqueHasSummary(block.exerciseType, block.logistiqueBankRevision)) &&
+      (!isLogistiqueTheoryOption(block.logistiqueTheoryView) ||
+        logistiqueHasTheoryOption(block.exerciseType, block.logistiqueTheoryView, block.logistiqueBankRevision))),
   )
 }
 

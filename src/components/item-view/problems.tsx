@@ -4,7 +4,7 @@ import { Fragment, type ReactNode } from 'react'
 import { logistiqueVisualPath } from '@/logistique/catalog'
 import { validLibreRaster } from '@/fiches/libre-metadata'
 import { logistiqueQuestionImages, logistiqueQuestionImageUrl } from '@/logistique/question-images'
-import { theorySpacerDivisor, type GrammarTheoryBlock } from '@/francais/grammar-theory'
+import { theoryImageRows, theorySpacerDivisor, type GrammarTheoryBlock } from '@/francais/grammar-theory'
 import {
   TheoryFlow,
   TheoryInlineContent,
@@ -219,11 +219,13 @@ function theoryExampleEntries(
 function TheoryExamplesView({
   label,
   marker,
+  columns,
   border,
   entries,
 }: {
   label: string
   marker: 'border' | 'puces' | 'trait' | 'numeros'
+  columns?: 2
   border?: boolean
   entries: Array<{ text: string; wrong?: string }>
 }) {
@@ -247,7 +249,8 @@ function TheoryExamplesView({
   return (
     <div className={className}>
       {label === 'Exemples' ? null : <p className="theory-examples-label">{label}</p>}
-      <ListTag className="theory-examples">
+      <ListTag className={`theory-examples${columns ? ' is-two-columns' : ''}`}
+        style={columns ? { gridTemplateRows: `repeat(${Math.ceil(entries.length / columns)}, auto)` } : undefined}>
         {entries.map((ex, index) => {
           const segments = theorySegments(ex.text)
           if (!ex.wrong && theoryHasLigne(ex.text) && segments.every((segment) => segment.gap)) {
@@ -368,11 +371,13 @@ function TheoryBlockContent({ block, mode }: { block: GrammarTheoryBlock; mode: 
   }
   if (block.kind === 'image-row') {
     return (
-      <table className="theory-image-table" aria-label={block.label}>
+      <table className={`theory-image-table${block.headers?.length ? ' has-column-headings' : ''}`} aria-label={block.label}>
         {block.caption && <caption>{block.caption}</caption>}
+        {!!block.headers?.length && <thead><tr>{block.headers.map((heading, index) =>
+          <th key={index} scope="col">{heading}</th>)}</tr></thead>}
         <tbody>
-          <tr>
-            {block.cells.map(({ src, alt, caption, description, example }) => (
+          {theoryImageRows(block).map((row, index) => <tr key={index}>
+            {row.map(({ src, alt, caption, description, example }) => (
               <td key={caption}>
                 <figure>
                   {src ? <WorksheetImage src={src} alt={alt} /> : (
@@ -388,7 +393,7 @@ function TheoryBlockContent({ block, mode }: { block: GrammarTheoryBlock; mode: 
                 </figure>
               </td>
             ))}
-          </tr>
+          </tr>)}
         </tbody>
       </table>
     )
@@ -411,7 +416,7 @@ function TheoryBlockContent({ block, mode }: { block: GrammarTheoryBlock; mode: 
   }
   if (block.kind === 'heading') {
     const Tag = block.sub ? 'h4' : 'h3'
-    return <Tag className={`theory-heading${block.sub ? ' is-sub' : ''}`}>{block.text}</Tag>
+    return <Tag className={`theory-heading${block.sub ? ' is-sub' : ''}`} data-logistique-falc={block.logistiqueFalcTone}>{block.text}</Tag>
   }
   if (block.kind === 'tab') {
     return (
@@ -500,6 +505,7 @@ function TheoryBlockContent({ block, mode }: { block: GrammarTheoryBlock; mode: 
       <TheoryExamplesView
         label={block.label?.trim() || 'Exemples'}
         marker={block.marker ?? 'puces'}
+        columns={block.columns}
         border={block.border}
         entries={theoryExampleEntries(block.items)}
       />

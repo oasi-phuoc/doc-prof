@@ -1,5 +1,6 @@
 import type { ExerciseBlock, ExerciseType, LogistiquePhotoPresentation, LogistiquePresentation, LogistiqueQuestionImage, Topic } from '@/math/types'
 import curriculum from './curriculum.generated.json'
+import { distributionCurriculum } from './distribution-curriculum'
 import { validLogistiqueGaps } from './gaps'
 import { validLogistiqueChoice } from './choices'
 import { validLogistiqueMatching } from './matching'
@@ -16,6 +17,20 @@ import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from './domains'
 export type LogistiqueBankDomain = (typeof LOGISTIQUE_BANKS)[number]['id']
 export type LogistiqueDomain = LogistiqueBankDomain | typeof LOGISTIQUE_EVALUATION_DOMAIN
 export type LogistiqueDiploma = (typeof LOGISTIQUE_BANKS)[number]['diploma']
+
+export const logistiqueTheoryOptions = ['option-stockage', 'falc-stockage', 'option-distribution', 'resume-distribution'] as const
+export type LogistiqueTheoryOption = (typeof logistiqueTheoryOptions)[number]
+
+export const logistiqueTheoryOptionLabels: Record<LogistiqueTheoryOption, string> = {
+  'option-stockage': 'Option Stockage',
+  'falc-stockage': 'FALC Stockage',
+  'option-distribution': 'Option Distribution',
+  'resume-distribution': 'Résumé Distribution',
+}
+
+export function isLogistiqueTheoryOption(value: unknown): value is LogistiqueTheoryOption {
+  return logistiqueTheoryOptions.some((option) => option === value)
+}
 
 const kinds = [
   { id: 'objectifs-apercu', label: 'Objectifs et aperçu', instruction: '' },
@@ -38,16 +53,25 @@ function prefix(diploma: LogistiqueDiploma) {
   return `log-${diploma.toLowerCase()}`
 }
 
+const distributionModules = distributionCurriculum.map(({ code, title }) => ({
+  code, title: `Option Distribution — ${title}`, theme: '600', year: { CFC: 3, AFP: null }, theoryOnly: true,
+}))
+const curriculumModules = [...curriculum.modules, ...distributionModules].sort((a, b) => a.code.localeCompare(b.code))
+
 const subthemes = LOGISTIQUE_BANKS.flatMap(({ id: domain, diploma }) =>
-  curriculum.modules.flatMap(({ code, title, theme, year }) => year[diploma] == null ? [] : [{
-    domain,
-    diploma,
-    code,
-    id: `${prefix(diploma)}-sub-${code}`,
-    topic: `${prefix(diploma)}-theme-${theme}`,
-    label: `${code} — ${title}`,
-    year: year[diploma],
-  }]),
+  curriculumModules.flatMap((module) => {
+    const { code, title, theme, year } = module
+    return year[diploma] == null ? [] : [{
+      domain,
+      diploma,
+      code,
+      id: `${prefix(diploma)}-sub-${code}`,
+      topic: `${prefix(diploma)}-theme-${theme}`,
+      label: `${code} — ${title}`,
+      year: year[diploma],
+      theoryOnly: 'theoryOnly' in module && module.theoryOnly,
+    }]
+  }),
 )
 
 export const logistiqueTopics: Topic[] = LOGISTIQUE_BANKS.flatMap(({ id: domain, diploma }) =>
@@ -57,7 +81,8 @@ export const logistiqueTopics: Topic[] = LOGISTIQUE_BANKS.flatMap(({ id: domain,
   }),
 )
 
-export const logistiqueTypes: LogistiqueType[] = subthemes.flatMap((subtheme) => kinds.map((kind) => ({
+export const logistiqueTypes: LogistiqueType[] = subthemes.flatMap((subtheme) =>
+  (subtheme.theoryOnly ? kinds.filter(({ id }) => id === 'theorie') : kinds).map((kind) => ({
   domain: subtheme.domain,
   diploma: subtheme.diploma,
   module: subtheme.code,
@@ -106,7 +131,8 @@ export function logistiqueModules(domain: LogistiqueDomain) {
 export function logistiqueTypeForSubtheme(subthemeId: string, previousType: string) {
   const subtheme = subthemes.find(({ id }) => id === subthemeId)
   if (!subtheme) return undefined
-  return typesById.get(`${prefix(subtheme.diploma)}-${subtheme.code}-${logistiqueType(previousType)?.kind ?? kinds[0].id}`)
+  const kind = subtheme.theoryOnly ? 'theorie' : logistiqueType(previousType)?.kind ?? kinds[0].id
+  return typesById.get(`${prefix(subtheme.diploma)}-${subtheme.code}-${kind}`)
 }
 
 export function logistiqueTypeChoices(topic: string, typeId: string) {
@@ -124,7 +150,7 @@ export function validLogistiqueSelection(type: LogistiqueType, selection: unknow
   if (selection === undefined) return true
   if (!selection || typeof selection !== 'object' || Array.isArray(selection) ||
       isLogistiqueReferenceType(type.id) || !('modules' in selection) || !Array.isArray(selection.modules)) return false
-  const allowed = new Set(logistiqueModules(type.domain).map(({ code }) => code))
+  const allowed = new Set(logistiqueModules(type.domain).filter(({ theoryOnly }) => !theoryOnly).map(({ code }) => code))
   const modules = selection.modules
   if (modules.length > allowed.size || new Set(modules).size !== modules.length ||
       !modules.every((module) => typeof module === 'string' && allowed.has(module))) return false
@@ -302,7 +328,10 @@ export function validLogistiqueCataloguePages(pages: readonly CataloguePage[]): 
           validLogistiquePresentation(type, item.logistiqueTable.presentation) &&
           (logistiqueCasePoints(item.logistiqueTable) === undefined || item.points === logistiqueCasePoints(item.logistiqueTable)))) &&
         (item?.logistiqueGaps === undefined || (type.kind === 'verification' && validLogistiqueGaps(item.prompt, item.logistiqueGaps)))) &&
-      (view === undefined || (type.kind === 'theorie' && (view === 'complet' || view === 'resume')))
+      (view === undefined || (type.kind === 'theorie' && (
+        view === 'complet' || view === 'resume' || view === 'falc' ||
+        (isLogistiqueTheoryOption(view) && type.diploma === 'CFC')
+      )))
   }
   return pages.every((page) => page.domain === domain && validBlock(page) &&
     (page.extraBlocks === undefined || (Array.isArray(page.extraBlocks) && page.extraBlocks.every(validBlock))))

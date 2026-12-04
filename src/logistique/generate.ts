@@ -12,7 +12,8 @@ import { isLogistiqueVisualPresentation, logistiqueVisualAnswers, shuffleLogisti
 import { logistiqueStoryModules, logistiqueStoryQuestions, logistiqueStorySelectionCompatible, validLogistiqueEvaluation,
   type LogistiqueEvaluation } from './evaluation'
 import {
-  isLogistiqueReferenceType, logistiquePhotoPath, logistiquePresentationFor, logistiquePresentationLabels, logistiqueType,
+  isLogistiqueReferenceType, isLogistiqueTheoryOption, logistiquePhotoPath, logistiquePresentationFor, logistiquePresentationLabels, logistiqueType,
+  logistiqueTheoryOptionLabels, type LogistiqueDiploma, type LogistiqueTheoryOption,
   logistiqueTypeForDomain, logistiqueVisualPath, validLogistiqueFormatSelection, validLogistiquePresentation, validLogistiqueSelection, type LogistiqueType,
 } from './catalog'
 
@@ -22,7 +23,7 @@ function withAssetBase<T extends { src: string }>(figure: T): T {
   return { ...figure, src: import.meta.env.BASE_URL + figure.src.replace(/^\//, '') }
 }
 
-function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheoryView'],
+function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheoryView'], diploma: LogistiqueDiploma,
   presentation?: LogistiquePresentation, presentationRng?: Rng): MathItem[] {
   const logistiqueSource = { id: unit.id, module: unit.module, revision: unit.revision }
   const documentPoints = 'table' in unit ? logistiqueCasePoints(unit.table) : undefined
@@ -38,8 +39,13 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
   }
   switch (unit.kind) {
     case 'objectifs-apercu':
-    case 'theorie':
-      return (unit.kind === 'theorie' && view === 'resume' ? unit.summaryBlocks ?? [] : unit.blocks).map((block, index) => {
+    case 'theorie': {
+      const blocks = unit.kind === 'objectifs-apercu' ? unit.blocks
+        : view === 'resume' ? unit.summaryBlocks ?? []
+        : view === 'falc' ? unit.falcBlocks?.[diploma] ?? []
+        : isLogistiqueTheoryOption(view) ? unit.optionBlocks?.[view] ?? []
+        : unit.blocks
+      return blocks.map((block, index) => {
         return {
           layout: 'theory',
           prompt: `${unit.id}:${index}`,
@@ -49,6 +55,7 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
               : block,
         }
       })
+    }
     case 'glossaire':
       return unit.blocks.map((theoryBlock, index) => completeLogistiqueGlossaryItem({
         layout: 'theory', prompt: `${unit.id}:${index}`, answer: '', theoryBlock,
@@ -117,9 +124,9 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
   }
 }
 
-function unitItems(unit: LogistiqueUnit, view: PageConfig['logistiqueTheoryView'], presentation: LogistiquePresentation | undefined,
+function unitItems(unit: LogistiqueUnit, view: PageConfig['logistiqueTheoryView'], diploma: LogistiqueDiploma, presentation: LogistiquePresentation | undefined,
   presentationRng: Rng | undefined, wording: LogistiqueWordingMode): MathItem[] {
-  const items = materializeUnit(unit, view, presentation, presentationRng)
+  const items = materializeUnit(unit, view, diploma, presentation, presentationRng)
   const hasWording = unit.wording || ('table' in unit && unit.table?.questions?.some((question) => question.wording))
   if (!hasWording && !unit.assessment) return items
   return items.map((item) => {
@@ -199,7 +206,7 @@ export function logistiqueQuestionItems(type: LogistiqueType, modules: string[],
   const rng = createRng(20261127)
   return eligibleUnits(type, logistiquePublication(revision)?.units ?? [], modules, selection).flatMap((unit) => {
     const format = formats.find((candidate) => hasPresentation(unit, candidate))
-    return unitItems(unit, undefined, format, randomizePresentation(format) ? rng : undefined, wording)
+    return unitItems(unit, undefined, type.diploma, format, randomizePresentation(format) ? rng : undefined, wording)
   })
 }
 
@@ -262,6 +269,20 @@ export function logistiqueHasSummary(typeId: string, revision?: string): boolean
     .some((unit) => unit.kind === 'theorie' && unit.summaryBlocks?.length))
 }
 
+export function logistiqueHasFalc(typeId: string, revision?: string): boolean {
+  const type = logistiqueType(typeId)
+  const publication = logistiquePublication(revision)
+  return type?.kind === 'theorie' && Boolean(publication && eligibleUnits(type, publication.units)
+    .some((unit) => unit.kind === 'theorie' && unit.falcBlocks?.[type.diploma]?.length))
+}
+
+export function logistiqueHasTheoryOption(typeId: string, option: LogistiqueTheoryOption, revision?: string): boolean {
+  const type = logistiqueType(typeId)
+  const publication = logistiquePublication(revision)
+  return type?.kind === 'theorie' && type.diploma === 'CFC' && Boolean(publication &&
+    eligibleUnits(type, publication.units).some((unit) => unit.kind === 'theorie' && unit.optionBlocks?.[option]?.length))
+}
+
 export function logistiqueDocumentTitle(pages: readonly PageConfig[], evalMode = false, includeSelection = true): string {
   const activities = pages.flatMap((page) => pageBlocks(page).flatMap((block) => {
     const type = logistiqueTypeForDomain(block.exerciseType, page.domain)
@@ -271,7 +292,7 @@ export function logistiqueDocumentTitle(pages: readonly PageConfig[], evalMode =
       const code = logistiqueLocalModule ?? (logistiqueRetained ? logistiqueSource?.module : undefined)
       return code ? [code] : []
     }) ?? []
-    return [{ type, modules: [...selected, ...retained], summary: block.logistiqueTheoryView === 'resume' }]
+    return [{ type, modules: [...selected, ...retained], view: block.logistiqueTheoryView }]
   }))
   const first = activities[0]?.type
   const codes = [...new Set(activities.flatMap(({ modules }) => modules))].sort()
@@ -281,7 +302,12 @@ export function logistiqueDocumentTitle(pages: readonly PageConfig[], evalMode =
   if (!dedicated && activities.every(({ type }) => type.kind === first.kind)) {
     label = first.label
     if (first.kind === 'glossaire') label = 'Glossaire'
-    if (first.kind === 'theorie' && activities.every(({ summary }) => summary)) label = 'Théorie résumée'
+    if (first.kind === 'theorie' && activities.every(({ view }) => view === 'resume')) label = 'Théorie résumée'
+    if (first.kind === 'theorie' && activities.every(({ view }) => view === 'falc')) label = 'Théorie FALC'
+    const view = activities[0]?.view
+    if (first.kind === 'theorie' && isLogistiqueTheoryOption(view) && activities.every((entry) => entry.view === view)) {
+      label = `Théorie — ${logistiqueTheoryOptionLabels[view]}`
+    }
   }
   const list = new Intl.ListFormat('fr-CH').format(codes)
   return `${label} : ${codes.length === 1 ? 'module' : 'modules'} ${list}`
@@ -319,7 +345,11 @@ export function generateLogistique(
       items: quantities ? items : items.slice(0, count), bankQuestionCap: modules.length,
     }
   }
-  const eligible = eligibleUnits(type, units, modules, presentation)
+  const view = config.logistiqueTheoryView
+  const eligible = eligibleUnits(type, units, modules, presentation).filter((unit) =>
+    view === 'falc' ? unit.kind === 'theorie' && unit.falcBlocks?.[type.diploma]?.length
+    : !isLogistiqueTheoryOption(view) ||
+      (type.diploma === 'CFC' && unit.kind === 'theorie' && unit.optionBlocks?.[view]?.length))
   const reference = isLogistiqueReferenceType(type.id)
   const candidates = excludedIds?.size ? eligible.filter(({ id }) => !excludedIds.has(id)) : eligible
   const rng = createRng(seed)
@@ -336,7 +366,7 @@ export function generateLogistique(
         : mixed ? 'Suivez la consigne de chaque question.'
         : presentation === 'sans-liste' || presentation === 'avec-liste' ? 'Complétez les textes.' : type.instruction
       : modules.length ? 'Contenu à compléter pour cette sélection.' : 'Sélectionnez au moins un sous-thème.',
-    items: selected.flatMap(({ unit, format }) => unitItems(unit, config.logistiqueTheoryView, format,
+    items: selected.flatMap(({ unit, format }) => unitItems(unit, config.logistiqueTheoryView, type.diploma, format,
       randomizePresentation(format) ? rng : undefined,
       logistiqueWordingMode(config, type.diploma))),
     bankQuestionCap: reference && eligible.length ? undefined : eligible.length,

@@ -22,7 +22,7 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
 }) {
   const [theme, setTheme] = useState(type.topic)
   const [notice, setNotice] = useState('')
-  const modules = useMemo(() => logistiqueModules(type.domain), [type.domain])
+  const modules = useMemo(() => logistiqueModules(type.domain).filter(({ theoryOnly }) => !theoryOnly), [type.domain])
   const presentation = logistiquePresentationFor(activeBlock)
   const evaluation: LogistiqueEvaluation = activeBlock.logistiqueEvaluation ?? { mode: 'independantes' }
   const story = evaluation.mode === 'histoire' ? evaluation.story : undefined

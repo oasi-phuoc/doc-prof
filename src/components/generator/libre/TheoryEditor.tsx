@@ -88,6 +88,9 @@ function BlockFields({ block, update, removable, remove }: BlockEditing) {
       return (
         <>
           <TextField label="Titre des illustrations" value={block.label} onChange={(label) => update({ ...block, label })} />
+          {block.headers?.map((header, index, headers) => (
+            <TextField key={index} label={`En-tête ${index + 1}`} value={header} onChange={(text) => update({ ...block, headers: replaceAt(headers, index, text) })} />
+          ))}
           {block.cells.map((cell, index) => (
             <fieldset key={index}>
               <legend>Illustration {index + 1}</legend>

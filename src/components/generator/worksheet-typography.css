@@ -121,10 +121,66 @@
   max-height: 62mm;
 }
 
+.is-logistique .theory-grid .grammar-support-image:has(> img[src*="log-104-chaine-processus-schema-"]) {
+  width: 100%;
+}
+
+.is-logistique .theory-grid .grammar-support-image img[src*="log-104-chaine-processus-schema-"] {
+  display: block;
+  width: 100%;
+  max-height: 72mm;
+}
+
+.a5-half.is-logistique .theory-grid .grammar-support-image img[src*="log-104-chaine-processus-schema-"] {
+  max-height: 53mm;
+}
+
+.is-logistique .theory-grid .grammar-support-image img[src*="log-104-"][src*="-schema-v005"] {
+  display: block;
+  margin-inline: auto;
+}
+
+.is-logistique .theory-grid .grammar-support-image img[src*="log-104-"][src*="-schema-v005"]:not([src*="chaine-processus"]) {
+  max-height: 64mm;
+}
+
+.a5-half.is-logistique .theory-grid .grammar-support-image img[src*="log-104-"][src*="-schema-v005"]:not([src*="chaine-processus"]) {
+  max-height: 48mm;
+}
+
 .theory-image-table > caption {
   padding-bottom: 1mm;
   font-weight: 700;
   text-align: left;
+}
+
+.theory-image-table.has-column-headings th {
+  border: 1px solid #aaa;
+  padding: 1.5mm;
+  background: #f1eef6;
+  font-weight: 700;
+  text-align: center;
+}
+
+.theory-image-table.has-column-headings tr {
+  break-inside: avoid;
+}
+
+.a5-half.is-logistique .theory-image-table.has-column-headings {
+  font-size: min(var(--theory-size), 15px);
+}
+
+.a5-half.is-logistique .theory-image-table.has-column-headings :is(th, td) {
+  padding: 1mm;
+}
+
+.a5-half.is-logistique .theory-image-table.has-column-headings img {
+  height: 14mm;
+}
+
+.a5-half.is-logistique .theory-image-table.has-column-headings figcaption {
+  margin-top: 0.8mm;
+  line-height: 1.15;
 }
 
 .a5-half.is-logistique .theory-table {
@@ -731,4 +787,40 @@
 .exercise-block.has-answer-line-height :is(.tcf-lignes > .tcf-ligne, .tcf-lignes > li > .tcf-ligne, .grammar-production-lines > .answer-line-field) {
   height: var(--activity-answer-line-height);
   min-height: var(--activity-answer-line-height);
+}
+
+.is-logistique .theory-heading[data-logistique-falc] {
+  border-inline-start: 4px solid var(--falc-tone);
+  padding: .22em .5em;
+  background: var(--falc-background);
+  color: var(--falc-tone);
+  print-color-adjust: exact;
+}
+
+.theory-heading[data-logistique-falc="notion"] {
+  --falc-tone: #53338a;
+  --falc-background: #f0eafb;
+}
+
+.theory-heading[data-logistique-falc="action"] {
+  --falc-tone: #125b54;
+  --falc-background: #e1f2ec;
+}
+
+.theory-heading[data-logistique-falc="vigilance"] {
+  --falc-tone: #804612;
+  --falc-background: #f9edd9;
+}
+
+.theory-heading[data-logistique-falc="chiffre"] {
+  --falc-tone: #20557e;
+  --falc-background: #e5eff9;
+}
+
+.is-logistique .theory-grid .grammar-support-image img[src*="-separation-sept-schema-"] {
+  max-height: 62mm;
+}
+
+.a5-half.is-logistique .theory-grid .grammar-support-image img[src*="-separation-sept-schema-"] {
+  max-height: 47mm;
 }

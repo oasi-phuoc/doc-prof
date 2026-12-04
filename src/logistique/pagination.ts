@@ -1,6 +1,7 @@
-import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
+import { theoryImageRows, type GrammarTheoryBlock } from '@/francais/grammar-theory'
 import { headingForSlice } from '@/math/page-break-heading'
 import { isWrittenProblem } from '@/math/problem-help'
+import diagramRatios from './falc-diagram-ratios.json'
 import { sliceLogistiqueMatch } from './matching'
 import { logistiqueQuestionImages } from './question-images'
 import { isLogistiqueChartPresentation, sliceLogistiqueTable, type LogistiqueTableRange } from './tables'
@@ -18,6 +19,7 @@ const A4_CONTENT = 946
 const A4_HEADER = 287
 const A5_CONTENT = 654
 const A5_HEADER = 275
+const A5_FALC_HEADER = 224
 
 function lineCount(text: string, width: number): number {
   return text.split('\n').reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / width)), 0)
@@ -46,8 +48,9 @@ function splitNarrative(text: string, width: number, limit: number): string[] {
   return chunks
 }
 
-type A5TheoryBlock = Extract<GrammarTheoryBlock, { kind: 'table' | 'list' | 'examples' }>
-type TheoryLayoutSlice = { item: MathItem; sourceIndex: number; theoryBlock?: A5TheoryBlock;
+type A5TheoryBlock = Extract<GrammarTheoryBlock, { kind: 'table' | 'list' | 'examples' | 'image-row' }>
+type FalcHeading = Extract<GrammarTheoryBlock, { kind: 'heading' }>
+type TheoryLayoutSlice = { item: MathItem; sourceIndex: number; theoryBlock?: A5TheoryBlock; falcHeading?: FalcHeading;
   subquestionRange?: LogistiqueTableRange; isLast: boolean }
 
 function a5TheoryHeight(block: A5TheoryBlock, scale: number) {
@@ -55,7 +58,7 @@ function a5TheoryHeight(block: A5TheoryBlock, scale: number) {
     return 40 + block.items.reduce((sum, text) => sum + 8 +
       27 * scale * lineCount(text.replace(/\{\/?g\}/g, ''), 47 / scale), 0)
   }
-  if (block.kind === 'examples') {
+  if (block.kind === 'examples' || block.kind === 'image-row') {
     return theoryHeight(block, 47.7 / scale, scale, true)
   }
   const columns = Math.max(block.headers.length, ...block.rows.map((row) => row.length), 1)
@@ -70,10 +73,12 @@ function a5TheoryHeight(block: A5TheoryBlock, scale: number) {
     })), 0)
 }
 
-function splitA5Theory(block: A5TheoryBlock, maxHeight: number, scale: number): A5TheoryBlock[] {
-  const count = block.kind === 'table' ? block.rows.length : block.items.length
-  if (count < 2 || a5TheoryHeight(block, scale) <= maxHeight) return [block]
+function splitA5Theory(block: A5TheoryBlock, maxHeight: number, measure: (block: A5TheoryBlock) => number): A5TheoryBlock[] {
+  const imageRows = block.kind === 'image-row' ? theoryImageRows(block) : []
+  const count = block.kind === 'image-row' ? imageRows.length : block.kind === 'table' ? block.rows.length : block.items.length
+  if (count < 2 || measure(block) <= maxHeight) return [block]
   const segment = (start: number, end: number): A5TheoryBlock => {
+    if (block.kind === 'image-row') return { ...block, cells: imageRows.slice(start, end).flat() }
     if (block.kind === 'table') return { ...block, rows: block.rows.slice(start, end) }
     if (block.kind === 'list') return { ...block, items: block.items.slice(start, end) }
     return { ...block, items: block.items.slice(start, end) }
@@ -81,12 +86,38 @@ function splitA5Theory(block: A5TheoryBlock, maxHeight: number, scale: number): 
   const fragments: A5TheoryBlock[] = []
   let start = 0
   for (let end = 2; end <= count; end++) {
-    if (a5TheoryHeight(segment(start, end), scale) <= maxHeight) continue
+    if (measure(segment(start, end)) <= maxHeight) continue
     fragments.push(segment(start, end - 1))
     start = end - 1
   }
   fragments.push(segment(start, count))
   return fragments
+}
+
+function falcListHeight(block: Extract<A5TheoryBlock, { kind: 'list' }>, a5: boolean, scale: number) {
+  const columns = (a5 ? 53 : 69) / scale
+  return 11 + block.items.reduce((sum, text) => sum + 3 +
+    26 * scale * lineCount(text.replace(/\{\/?g\}/g, ''), columns), 0)
+}
+
+function falcImageHeight(block: Extract<GrammarTheoryBlock, { kind: 'image' }>, a5: boolean, scale: number) {
+  const name = block.src.split('/').at(-1)
+  const ratio = diagramRatios[name as keyof typeof diagramRatios]
+  if (!ratio) return theoryHeight(block, (a5 ? 47 : 72) / scale, scale, a5)
+  const imageWidth = a5 ? 485 : 635
+  const imageLimit = block.src.includes('-separation-sept-') ? (a5 ? 178 : 235)
+    : block.src.includes('log-104-chaine-processus-') ? (a5 ? 201 : 273)
+    : 171
+  const imageHeight = Math.min(imageLimit, ratio * imageWidth)
+  const captionWidth = Math.min(imageWidth, imageHeight / ratio)
+  return 24 + imageHeight + 17 * scale * lineCount(block.caption, Math.max(16, captionWidth / (7 * scale)))
+}
+
+export function logistiquePageHasFalc(page: WorksheetPage): boolean {
+  return page.logistiqueTheoryView === 'falc' || page.logistiqueTheoryView === 'falc-stockage' ||
+    page.blocks.some((block) => block.logistiqueFalcContinuation || block.items.some(
+      ({ theoryBlock }) => theoryBlock?.kind === 'heading' && theoryBlock.logistiqueFalcTone,
+    ))
 }
 
 function measureWrappedFigure(caption: string, paragraphs: string[], a5: boolean, scale: number) {
@@ -109,11 +140,24 @@ function theoryHeight(block: GrammarTheoryBlock, width: number, scale: number, a
   const lines = (text: string, columns = width) => lineCount(text.replace(/\{\/?g\}/g, ''), columns) * 26 * scale
   switch (block.kind) {
     case 'heading':
-      return 12 + (block.sub ? 28 : 32) * scale * lineCount(block.text, width * 0.8)
+      return (block.logistiqueFalcTone ? 20 : 12) + (block.sub ? 28 : 32) * scale * lineCount(block.text, width * 0.8)
     case 'image':
+      if (block.src.includes('-separation-sept-schema-')) return (a5 ? 194 : 252) + lines(block.caption)
       if (block.src.includes('log-103-objectifs-schema-')) return (a5 ? 250 : 295) + lines(block.caption)
+      if (block.src.includes('log-104-chaine-processus-schema-')) return (a5 ? 213 : 285) + lines(block.caption)
+      if (block.src.includes('log-104-') && block.src.includes('-schema-v005')) return (a5 ? 195 : 255) + lines(block.caption)
       return (block.src.includes('-carte-') ? (a5 ? 219 : 265) : a5 ? 190 : 184) + lines(block.caption, a5 ? width * 0.9 : width)
     case 'image-row': {
+      if (block.headers?.length) {
+        const cellWidth = width * (a5 ? 1.18 : 0.9) / block.headers.length
+        const headingHeight = 10 + (a5 ? 18 : 26) * scale * Math.max(...block.headers.map((text) => lineCount(text, cellWidth)))
+        const photoHeight = a5 ? 61 : 129
+        const lineHeight = (a5 ? 14 : 23) * scale
+        return headingHeight + (block.caption ? lines(block.caption) : 0) + theoryImageRows(block).reduce((height, row) =>
+          height + photoHeight + lineHeight * Math.max(...row.map(({ caption, description, example }) =>
+            lineCount(caption, cellWidth) + (description ? lineCount(description, cellWidth) : 0) +
+            (example ? lineCount(example, cellWidth) : 0))), 0)
+      }
       const cellWidth = width * 0.9 / block.cells.length
       const captionHeight = block.caption ? 4 + lines(block.caption) : 0
       return (a5 ? 151 : 143) + captionHeight + Math.max(...block.cells.map(({ caption, description, example }) =>
@@ -136,9 +180,16 @@ function theoryHeight(block: GrammarTheoryBlock, width: number, scale: number, a
         Math.max(...row.map((cell) => lines(cell, width * 0.84 / row.length))), 0)
     case 'section':
       return 58 + block.blocks.reduce((sum, child) => sum + theoryHeight(child, width, scale, a5), 0)
-    case 'examples':
+    case 'examples': {
+      if (block.columns === 2) {
+        const halfway = Math.ceil(block.items.length / 2)
+        const columnHeight = (items: typeof block.items) => items.reduce((total, item) =>
+          total + lines(typeof item === 'string' ? item : item.text, width * .42), 0)
+        return 12 + Math.max(columnHeight(block.items.slice(0, halfway)), columnHeight(block.items.slice(halfway)))
+      }
       return 30 + block.items.reduce((sum, item) => sum + (typeof item === 'string' ? lines(item) :
         lines(item.text) + (a5 && item.wrong ? lines(item.wrong) : 0)), 0)
+    }
     case 'tab':
       return 30 + block.rows.length * 32
     case 'page':
@@ -297,11 +348,13 @@ export function splitLogistiquePages(
   const pages: WorksheetPage[] = []
   let blocks: WorksheetBlock[] = []
   let used = 0
+  const a5Header = a5 && logistiquePageHasFalc(page) ? A5_FALC_HEADER : A5_HEADER
   const budget = (pageIndex = pages.length, scale = fontScale) => {
     const hasHeader = !hideChrome && (a5 || (firstPageHasHeader && pageIndex === 0))
     return (a5 ? A5_CONTENT : A4_CONTENT) + (hideChrome ? 45 : 0)
-      - (hasHeader ? (a5 ? A5_HEADER : A4_HEADER) + (scale - 1) * 92 : 0)
+      - (hasHeader ? (a5 ? a5Header : A4_HEADER) + (scale - 1) * 92 : 0)
   }
+  const falcHeadingHeight = (heading: FalcHeading) => theoryHeight(heading, (a5 ? 47.7 : 72) / fontScale, fontScale, a5)
   const flush = () => {
     if (!blocks.length) return
     pages.push({ ...page, blocks, items: blocks.flatMap((block) => block.items), isContinuation: pages.length > 0,
@@ -314,8 +367,17 @@ export function splitLogistiquePages(
   for (const [blockIndex, block] of page.blocks.entries()) {
     const glossary = block.items.length > 0 && block.items.every((item) => item.logistiqueGlossaryEntry)
     const glossaryHeadingHeight = glossary ? (a5 ? 29 : 34) + (fontScale - 1) * 45 : 0
+    let activeFalcHeading: FalcHeading | undefined
+    const firstIdea = block.items.findIndex(({ theoryBlock }) =>
+      theoryBlock?.kind === 'heading' && theoryBlock.logistiqueFalcTone)
+    const frontMatter = firstIdea > 0 && block.items.slice(0, firstIdea).every(({ theoryBlock }) =>
+      theoryBlock?.kind === 'heading' || theoryBlock?.kind === 'note')
+      ? 16 + block.items.slice(0, firstIdea).reduce((sum, item) => sum + height(item, a5, fontScale), 0)
+      : 0
     const slices = block.items.flatMap<TheoryLayoutSlice>((item, sourceIndex) => {
       const theory = item.theoryBlock
+      if (theory?.kind === 'heading') activeFalcHeading = theory.logistiqueFalcTone ? theory : undefined
+      const falcHeading = theory?.kind === 'list' || theory?.kind === 'image' ? activeFalcHeading : undefined
       const table = item.logistiqueTable
       const pairCount = item.logistiqueMatching ? item.vocabPairs?.length ?? 0 : 0
       const gradedCalculations = a5 && table?.presentation === 'tableau-donnees' && item.calcAnswer && item.logistiqueAssessment
@@ -362,13 +424,19 @@ export function splitLogistiquePages(
           return fragments
         }
       }
-      if (a5 && (theory?.kind === 'table' || theory?.kind === 'list' || theory?.kind === 'examples' && theory.marker !== 'numeros')) {
-        const fragments = splitA5Theory(theory, a5ItemLimit, fontScale)
+      if (a5 && (theory?.kind === 'table' || theory?.kind === 'list' ||
+        (theory?.kind === 'image-row' && theory.headers?.length) || (theory?.kind === 'examples' && theory.marker !== 'numeros'))) {
+        const introduction = sourceIndex === firstIdea + 1 ? frontMatter : 0
+        const maxHeight = theory.kind === 'image-row' ? budget(0) - 32
+          : falcHeading ? budget(0) - falcHeadingHeight(falcHeading) - 22 - introduction
+          : a5ItemLimit
+        const fragments = splitA5Theory(theory, maxHeight, (fragment) =>
+          falcHeading && fragment.kind === 'list' ? falcListHeight(fragment, true, fontScale) : a5TheoryHeight(fragment, fontScale))
         if (fragments.length > 1) {
-          return fragments.map((theoryBlock, index) => ({ item, sourceIndex, theoryBlock, isLast: index === fragments.length - 1 }))
+          return fragments.map((theoryBlock, index) => ({ item, sourceIndex, theoryBlock, falcHeading, isLast: index === fragments.length - 1 }))
         }
       }
-      return [{ item, sourceIndex, theoryBlock: undefined, isLast: true }]
+      return [{ item, sourceIndex, falcHeading, isLast: true }]
     })
     const hasSlices = slices.length !== block.items.length
     const detachedNarratives = new Map<number, string[]>()
@@ -399,6 +467,7 @@ export function splitLogistiquePages(
         logistiqueSourceItemCount: block.items.length,
         itemOffset: offset,
         items: slice.map(({ item }) => item),
+        ...(slice[0]?.falcHeading && { logistiqueFalcContinuation: slice[0].falcHeading }),
         ...(detachedNarratives.size ? {
           logistiqueDetachedNarratives: slice.flatMap(({ sourceIndex }) => detachedNarratives.has(sourceIndex) ? [sourceIndex] : []),
         } : {}),
@@ -415,12 +484,15 @@ export function splitLogistiquePages(
       start = end
       overhead = 0
     }
-    const heights = slices.map(({ item, sourceIndex, theoryBlock, subquestionRange }) => {
+    const heights = slices.map(({ item, sourceIndex, theoryBlock, subquestionRange, falcHeading }) => {
       const printable = theoryBlock ? { ...item, theoryBlock }
         : subquestionRange && item.logistiqueMatching ? sliceLogistiqueMatch(item, subquestionRange.start, subquestionRange.end)
         : subquestionRange && item.logistiqueTable ? sliceLogistiqueTable(item, item.logistiqueTable, subquestionRange)
         : detachedNarratives.has(sourceIndex) ? { ...item, logistiqueNarrative: undefined } : item
-      const base = height(printable, a5, a5 && item.logistiqueTable?.questions ? Math.min(fontScale, 1.125) : fontScale)
+      const theory = printable.theoryBlock
+      const base = falcHeading && theory?.kind === 'list' ? falcListHeight(theory, a5, fontScale)
+        : falcHeading && theory?.kind === 'image' ? falcImageHeight(theory, a5, fontScale)
+        : height(printable, a5, a5 && item.logistiqueTable?.questions ? Math.min(fontScale, 1.125) : fontScale)
       if (!evaluation || item.layout === 'theory' || item.noPoints) return base
       const criteria = item.logistiqueAssessment?.criteria
       return base + (criteria ? lineCount(criteria, (a5 ? 48 : 65) / fontScale) * 19 * fontScale + 7 : 0) + 16 * fontScale
@@ -460,8 +532,16 @@ export function splitLogistiquePages(
     const withFollowing = [...heights]
     for (let index = slices.length - 2; index >= 0; index--) {
       const slice = slices[index]!
-      if (slice.item.theoryBlock?.kind === 'heading' && !breakAfter(slice)) {
+      if (breakAfter(slice)) continue
+      const following = slices[index + 1]!
+      if (slice.item.theoryBlock?.kind === 'heading' || (frontMatter && slice.sourceIndex === firstIdea - 1)) {
         withFollowing[index]! += withFollowing[index + 1]!
+      } else if (slice.falcHeading && slice.isLast && slice.item.theoryBlock?.kind === 'list' &&
+          following.falcHeading === slice.falcHeading && following.item.theoryBlock?.kind === 'image') {
+        const introduction = slice.sourceIndex === firstIdea + 1 ? frontMatter : 0
+        if (heights[index]! + heights[index + 1]! + falcHeadingHeight(slice.falcHeading) + introduction <= budget(0) - 16) {
+          withFollowing[index]! += heights[index + 1]!
+        }
       }
     }
     for (const [index, slice] of slices.entries()) {
@@ -481,7 +561,14 @@ export function splitLogistiquePages(
         }
       }
       const itemHeight = heights[index]!
-      if (!wrappedParagraphs.has(index) && used > 0 && used + overhead + withFollowing[index]! + questionReserve > budget()) {
+      const continuation = slice.falcHeading ? falcHeadingHeight({
+        ...slice.falcHeading, text: `${slice.falcHeading.text} (suite)`,
+      }) : 0
+      const previous = slices[index - 1]
+      const firstFollowingTitle = slice.falcHeading && previous?.item.theoryBlock === slice.falcHeading && !breakAfter(previous)
+      const insideFalcIntro = frontMatter && start === 0 && index > start && slice.sourceIndex <= firstIdea
+      if (!insideFalcIntro && !firstFollowingTitle && !wrappedParagraphs.has(index) && used > 0 &&
+        used + overhead + withFollowing[index]! + questionReserve + (index === start ? continuation : 0) > budget()) {
         const previousHeight = heights[index - 1] ?? 0
         const balanceLastQuestion = !slice.item.theoryBlock && index === slices.length - 1 && index - start >= 3
           && previousHeight + itemHeight + questionReserve <= budget(pages.length + 1)
@@ -490,7 +577,7 @@ export function splitLogistiquePages(
         overhead = glossary ? glossaryHeadingHeight : overhead
         if (balanceLastQuestion) used = previousHeight
       }
-      used += overhead + itemHeight
+      used += overhead + itemHeight + (index === start ? continuation : 0)
       overhead = 0
       if (breakAfter(slice) || (slice.subquestionRange && !slice.isLast)) {
         append(index + 1)
