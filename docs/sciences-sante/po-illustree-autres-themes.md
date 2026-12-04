@@ -58,7 +58,7 @@ En A1, chaque ligne donne quatre fichiers à produire ou à vérifier dans l’o
 | `ss-po-douleurs-06` · A2 | Raconter un choc pendant un match | Au bord du terrain, une joueuse indique son côté à une amie, un ballon posé à proximité | Distinguez l’action en cours et le choc. Situez la douleur et précisez l’heure. | — |
 | `ss-po-douleurs-07` · A2 | Un poignet qui gêne pour écrire | Une personne pose son stylo à côté d’un cahier et soutient son poignet, devant une enseignante | Dites depuis quand le poignet vous gêne et demandez une adaptation pour l’activité. | — |
 | `ss-po-douleurs-08` · A2 | Un genou douloureux dans l’escalier | En bas d’un escalier, un usager indique son genou tandis qu’une collègue montre les marches | Comparez la gêne quand vous montez et quand vous descendez. | — |
-| `ss-po-douleurs-09` · A2 | La douleur change de place | Devant un schéma de silhouette, une patiente montre le poignet puis l’avant-bras à une interlocutrice | Expliquez où la douleur a commencé puis où vous la sentez maintenant. | — |
+| `ss-po-douleurs-09` · A2 | La douleur change de place | Sur un dessin de bras, deux personnes montrent le poignet et l’avant-bras | Expliquez où la douleur a commencé puis où vous la sentez maintenant. | — |
 | `ss-po-douleurs-10` · A2 | Une douleur et une sortie à modifier | À l’entrée d’un parc, un homme touche sa cheville. Une amie montre deux trajets sur un plan | Décrivez la gêne et proposez un trajet plus court en donnant une raison. | — |
 
 **Images prêtes.** Dix sujets, 25 images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-douleurs-medias.json)

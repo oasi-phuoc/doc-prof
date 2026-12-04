@@ -1,6 +1,6 @@
 # Revue des mains, des bras et des prises
 
-Le [catalogue CSV](revue-mains-bras.csv) répertorie **10 528 fichiers** de TCF, Société, Grammaire et Science et santé. La revue a relevé **24 images à reprendre**. **5 ont été remplacées** et **19 restent à corriger**.
+Le [catalogue CSV](revue-mains-bras.csv) répertorie **10 528 fichiers** de TCF, Société, Grammaire et Science et santé. La revue a relevé **24 images à reprendre**. **12 ont été corrigées** et **12 restent à corriger**.
 
 Inventaire des images à la révision 7c0251195, revues le 4 décembre 2026. Il couvre les fichiers des quatre domaines, les références partagées relevées dans leurs banques et les visuels proposés dans le sélecteur d’images du TCF. Chaque chemin figure une seule fois. La colonne des domaines associés indique les réutilisations retrouvées dans le code et les banques.
 
@@ -11,8 +11,8 @@ Inventaire des images à la révision 7c0251195, revues le 4 décembre 2026. Il 
 | TCF | 8 034 | 11 | 3 553 | 4 470 |
 | Société | 419 | 0 | 92 | 327 |
 | Grammaire | 734 | 1 | 733 | 0 |
-| Science et santé | 1 341 | 7 | 941 | 393 |
-| **Total** | 10 528 | 19 | 5 319 | 5 190 |
+| Science et santé | 1 341 | 0 | 948 | 393 |
+| **Total** | 10 528 | 12 | 5 326 | 5 190 |
 
 - a_reprendre correspond à un défaut localisé qui gêne la lecture de la scène ou du geste.
 - revue correspond à une image examinée sur une planche de douze, avec agrandissement des détails lorsque nécessaire.
@@ -52,15 +52,7 @@ Aucun défaut confirmé lors de la revue.
 
 ### Science et santé
 
-| Image | Situation | Défaut observé | Correction attendue |
-| --- | --- | --- | --- |
-| [sa-0063](../../public/lib/images/sante/po/a1/ss-po-corps-02-03.webp) | Imiter un geste simple, scène 3 | **Geste.** L’animatrice lève la main droite. L’élève à sa gauche lève la main gauche alors que les deux personnages regardent dans la même direction. | Faire lever la main droite à l’élève et à l’animatrice pour que le côté soit lisible. |
-| [sa-0301](../../public/lib/images/sante/po/a2/ss-po-douleurs-09.webp) | La douleur change de place | **Anatomie.** Sur le schéma du corps, un bras disparaît au niveau de l’épaule et un bord du tronc s’arrête au milieu de la silhouette. | Compléter la silhouette ou utiliser un dessin isolé du bras qui distingue le poignet de l’avant-bras. |
-| [sa-0439](../../public/lib/images/sante/blessures/chute.webp) | Chute | **Anatomie.** Sur la main tendue pour garder l’équilibre, deux doigts se confondent à l’extrémité. | Rendre les cinq doigts lisibles avec une main légèrement refermée ou un angle de vue de trois quarts. |
-| [sa-0642](../../public/lib/images/sante/anatomie/texte/transparent/estomac-09.webp) | Comparer un estomac vide et un estomac plein | **Anatomie.** Sous le grand modèle, cinq bouts de doigts et un pouce distinct sont visibles sur la même main. | Redessiner la prise avec cinq doigts et conserver les deux modèles sur fond transparent. |
-| [sa-0668](../../public/lib/images/sante/anatomie/texte/transparent/genou-05.webp) | Montrer le genou sur un modèle | **Geste.** L’index désigne le milieu de la jambe, nettement sous la rotule. | Faire pointer l’index vers la rotule pour que le geste illustre le mot « genou ». |
-| [sa-0743](../../public/lib/images/sante/anatomie/texte/transparent/main-10.webp) | Attraper un ballon avec des gants | **Prise d’objet.** Le contour du petit ballon se confond avec la paume du gant. L’appui et l’échelle du ballon se lisent mal. | Montrer un ballon de taille plausible devant le gant, avec un contact visible entre les deux. |
-| [sa-0870](../../public/lib/images/sante/anatomie/texte/transparent/vessie-07.webp) | Montrer la vessie à l’échographie | **Anatomie.** Trois mains sont visibles sur la même personne. Une tient la sonde, une pointe l’écran et une porte l’appareil. | Poser l’appareil sur une table. Garder une main sur la sonde et l’autre pour montrer la vessie à l’écran. |
+Les sept illustrations signalées ont été corrigées. [Voir les corrections](#illustrations-de-science-et-santé-retouchées)
 
 ## Images corrigées
 
@@ -73,6 +65,20 @@ Le 4 décembre 2026, cinq variantes déjà présentes dans Doc-Prof ont remplac�
 | [sa-0821](../../public/lib/images/sante/anatomie/texte/transparent/rate-08.webp) | Montrer la rate sur un mannequin | L’index montre la rate violette, à côté de l’estomac. Le foie est visible en entier pour comparer les tailles. | [Fichier source](../../public/lib/images/sante/anatomie/texte/transparent/rate-01.webp) |
 | [tc-6430](../../public/lib/images/vocabulaire/actions/regarder-une-peinture.webp) | Regarder une peinture | Le tableau est fixé au mur devant les deux visiteurs. Le sujet du tableau reste clairement visible. | [Fichier source](../../public/lib/images/tcf/catalogue/actions/regarder-une-peinture.webp) |
 | [tc-6438](../../public/lib/images/vocabulaire/actions/se-saluer-sous-la-pluie.webp) | Se saluer sous la pluie | Chaque personne tient son propre parapluie et serre la main de l’autre de sa main libre. | [Fichier source](../../public/lib/images/tcf/catalogue/actions/se-saluer-sous-la-pluie.webp) |
+
+### Illustrations de Science et santé retouchées
+
+Le 4 décembre 2026, les sept illustrations signalées ont été retouchées à partir des originaux. Les quatre scènes d’anatomie conservent leur fond transparent.
+
+| Image corrigée | Situation | Contrôle visuel |
+| --- | --- | --- |
+| [sa-0063](../../public/lib/images/sante/po/a1/ss-po-corps-02-03.webp) | Imiter un geste simple, scène 3 | L’élève lève la main droite, comme l’animatrice. L’autre élève regarde le geste, les bras baissés. |
+| [sa-0301](../../public/lib/images/sante/po/a2/ss-po-douleurs-09.webp) | La douleur change de place | Le dessin isolé du bras distingue l’avant-bras du poignet. Chaque personne désigne une zone différente. |
+| [sa-0439](../../public/lib/images/sante/blessures/chute.webp) | Chute | Les cinq doigts de la main tendue pour garder l’équilibre sont distincts. L’autre main prend appui au sol. |
+| [sa-0642](../../public/lib/images/sante/anatomie/texte/transparent/estomac-09.webp) | Comparer un estomac vide et un estomac plein | Les mains tiennent les socles par-dessous. Le modèle vide et le modèle plein se distinguent au premier regard. |
+| [sa-0668](../../public/lib/images/sante/anatomie/texte/transparent/genou-05.webp) | Montrer le genou sur un modèle | L’index touche la rotule, à la jonction de la cuisse et de la jambe. |
+| [sa-0743](../../public/lib/images/sante/anatomie/texte/transparent/main-10.webp) | Attraper un ballon avec des gants | Le ballon apparaît au premier plan entre les deux gants. Les doigts se referment sur ses côtés. |
+| [sa-0870](../../public/lib/images/sante/anatomie/texte/transparent/vessie-07.webp) | Montrer la vessie à l’échographie | L’échographe repose sur un support. La clinicienne tient la sonde d’une main et désigne la vessie à l’écran de l’autre. |
 
 ## Images réutilisées entre domaines
 
@@ -126,11 +132,11 @@ Ces lignes comptent les fichiers partagés retrouvés dans le code et les banque
 
 | Famille | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler |
 | --- | ---: | ---: | ---: | ---: |
-| Anatomie et illustrations lexicales | 494 | 4 | 490 | 0 |
+| Anatomie et illustrations lexicales | 494 | 0 | 494 | 0 |
 | Autres visuels | 4 | 0 | 4 | 0 |
-| Blessures | 12 | 1 | 11 | 0 |
+| Blessures | 12 | 0 | 12 | 0 |
 | Cabinet médical | 25 | 0 | 25 | 0 |
 | Documents de compréhension écrite | 393 | 0 | 0 | 393 |
 | Visuels partagés | 5 | 0 | 5 | 0 |
-| Production orale | 382 | 2 | 380 | 0 |
+| Production orale | 382 | 0 | 382 | 0 |
 | Symptômes | 26 | 0 | 26 | 0 |
