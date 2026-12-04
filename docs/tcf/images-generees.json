@@ -197265,6 +197265,1206 @@
       ],
       "review_note": "Deux verres transparents et deux assiettes bleues se distinguent sur le fond ivoire, sans autre catégorie de vaisselle.",
       "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-actions-accompagner-judo",
+      "label": "Un parent accompagne deux enfants au judo",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/accompagner-judo.png",
+      "source_png": "exec-9c34d2b6-ec98-4cbf-b456-bd0c756625bd.png",
+      "source_sha256": "77e237b8e9f02c3d85a9c608070004e4677ad97fabf5904640a166d546e10d4f",
+      "sha256": "77e237b8e9f02c3d85a9c608070004e4677ad97fabf5904640a166d546e10d4f",
+      "bytes": 2404206,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le parent et les deux enfants en kimono arrivent ensemble, entièrement visibles.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-boisson-chaude",
+      "label": "Une tasse de boisson chaude",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/boisson-chaude.png",
+      "source_png": "exec-41367438-941c-4a65-92d6-7e9a275b3324.png",
+      "source_sha256": "ffbf479fdd4c1d0ebf5d915f58db3336b7f6298fe96321b93c72436e8aa2e1de",
+      "sha256": "ffbf479fdd4c1d0ebf5d915f58db3336b7f6298fe96321b93c72436e8aa2e1de",
+      "bytes": 1392866,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La tasse et la soucoupe sont entières. La vapeur légère indique que la boisson est chaude.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-colombo-viande",
+      "label": "Un colombo de poulet",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/colombo-viande.png",
+      "source_png": "exec-8ca95e9a-f0fe-4f87-bce8-73749794c138.png",
+      "source_sha256": "01046b9922095813c84a9e9e6d788ee90bdce8ddfd1264438b85d324d767b2cb",
+      "sha256": "01046b9922095813c84a9e9e6d788ee90bdce8ddfd1264438b85d324d767b2cb",
+      "bytes": 1890678,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les morceaux de poulet mijotés dans la sauce jaune et le riz sont visibles sur la même assiette.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-competition-basket",
+      "label": "Deux joueuses disputent un match de basket",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/competition-basket.png",
+      "source_png": "exec-1d353a62-cb44-4ccd-886f-6d108e8ee23f.png",
+      "source_sha256": "16f6ff08a3fd5f486748b9e92f780ae98a947f9dc6fb7a69150083223cdca379",
+      "sha256": "16f6ff08a3fd5f486748b9e92f780ae98a947f9dc6fb7a69150083223cdca379",
+      "bytes": 2599414,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le ballon, le panier et la présence d’un arbitre sont visibles. Les deux joueuses sont entièrement dans le cadre.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-competition-judo",
+      "label": "Deux judokas en compétition",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/competition-judo.png",
+      "source_png": "exec-60568e63-5d32-41bf-88b4-28ef1821a335.png",
+      "source_sha256": "6bc13c84e1a70cc245bc31b3970cd4f713140636612ff85ca8cc0fc907b58869",
+      "sha256": "6bc13c84e1a70cc245bc31b3970cd4f713140636612ff85ca8cc0fc907b58869",
+      "bytes": 2459951,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La prise entre les deux judokas et la présence d’un arbitre distinguent la compétition.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-concert-jazz",
+      "label": "Des spectateurs à un concert de jazz",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/concert-jazz.png",
+      "source_png": "exec-a7963360-8ef4-4a1e-a2c2-894efb7e825b.png",
+      "source_sha256": "66f5ac1ecda035625240f1c0203bd3f835bf3b7dd75cede1144bae9a2040d353",
+      "sha256": "66f5ac1ecda035625240f1c0203bd3f835bf3b7dd75cede1144bae9a2040d353",
+      "bytes": 2583831,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La petite scène avec saxophone, contrebasse et batterie distingue le concert de jazz. Les deux spectateurs sont visibles.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-couscous-deux",
+      "label": "Deux assiettes de couscous",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-deux.png",
+      "source_png": "exec-9dde7fab-3463-4f36-a8ea-f33e9a2dee29.png",
+      "source_sha256": "e4dfa6b6e510e59f77069ac96928c08dff0dcd937a02c157ed4df80e75bd9b21",
+      "sha256": "e4dfa6b6e510e59f77069ac96928c08dff0dcd937a02c157ed4df80e75bd9b21",
+      "bytes": 1696068,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-quatre.png",
+          "sha256": "479648fd50c6c17ab571fbf302ffa538527b29e37f211f9c26b1d36e755362e2"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/edito-actions/couscous-quatre.png",
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/edito-actions/couscous-quatre.png",
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Exactement deux assiettes sont visibles et séparées sur le même fond.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-couscous-poisson",
+      "label": "Un couscous au poisson",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-poisson.png",
+      "source_png": "exec-94cc66a3-ee0c-451d-9e16-0867d2e39a23.png",
+      "source_sha256": "b63b9f1321cda7abafd9e4a1baa9152436988436df80822f33662e6e7617f4f4",
+      "sha256": "b63b9f1321cda7abafd9e4a1baa9152436988436df80822f33662e6e7617f4f4",
+      "bytes": 1901725,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le morceau de poisson et les crevettes se distinguent dans l’assiette de semoule.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-couscous-quatre",
+      "label": "Quatre assiettes de couscous",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-quatre.png",
+      "source_png": "exec-83fbaf9e-ae46-4657-97da-0479189fcae3.png",
+      "source_sha256": "479648fd50c6c17ab571fbf302ffa538527b29e37f211f9c26b1d36e755362e2",
+      "sha256": "479648fd50c6c17ab571fbf302ffa538527b29e37f211f9c26b1d36e755362e2",
+      "bytes": 2259273,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Quatre assiettes distinctes sont disposées deux par deux. Les garnitures permettent de distinguer les recettes.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-couscous-trois",
+      "label": "Trois assiettes de couscous",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-trois.png",
+      "source_png": "exec-81785b90-6688-4d38-8ca0-74606d97f528.png",
+      "source_sha256": "c3eef20587362a171db25dea0fefbb8b77d74524ff113fe8455fe010148c2ac2",
+      "sha256": "c3eef20587362a171db25dea0fefbb8b77d74524ff113fe8455fe010148c2ac2",
+      "bytes": 2146014,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-quatre.png",
+          "sha256": "479648fd50c6c17ab571fbf302ffa538527b29e37f211f9c26b1d36e755362e2"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/edito-actions/couscous-quatre.png",
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/edito-actions/couscous-quatre.png",
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les trois assiettes sont distinctes. Les garnitures permettent de reconnaître le poulet, le poisson et la recette végétarienne.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-couscous-vegetarien",
+      "label": "Un couscous végétarien",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-vegetarien.png",
+      "source_png": "exec-a037dccb-bebe-4e01-9879-8bf69167fd52.png",
+      "source_sha256": "38442bf702fca82ee259d98f2f198c5f648bb543d8cbd02a439fb345ec8f2c26",
+      "sha256": "38442bf702fca82ee259d98f2f198c5f648bb543d8cbd02a439fb345ec8f2c26",
+      "bytes": 2087578,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "L’assiette montre les aubergines, les amandes et les œufs avec la semoule. La recette se distingue du poisson et de la viande.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-couscous-viande",
+      "label": "Un couscous à la viande",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-viande.png",
+      "source_png": "exec-76084c39-bab0-4bad-9db8-fc90eab0f1d2.png",
+      "source_sha256": "9e90db2417dbc3890fb3d99be9d435f13b0849222c93734550b417cd0ec65bba",
+      "sha256": "9e90db2417dbc3890fb3d99be9d435f13b0849222c93734550b417cd0ec65bba",
+      "bytes": 1939994,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La cuisse de poulet et les légumes sont visibles avec la semoule. Le poulet distingue cette recette du poisson et du végétarien.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-eteindre-telephone",
+      "label": "Une spectatrice éteint son téléphone",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/eteindre-telephone.png",
+      "source_png": "exec-3d52b88b-21c7-4ee3-8cb7-c8713ee7d049.png",
+      "source_sha256": "d96518f35698f25709369ffe6afde05e7bf64ad250057c534348eed5c7bc0536",
+      "sha256": "d96518f35698f25709369ffe6afde05e7bf64ad250057c534348eed5c7bc0536",
+      "bytes": 2385510,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le bouton d’arrêt lumineux sur l’écran est visible. Le décor situe l’action dans une salle de concert.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-infusion-thym-miel",
+      "label": "Une infusion de thym avec du miel",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/infusion-thym-miel.png",
+      "source_png": "exec-d036693d-0cd6-4fb3-8af5-5ddcc698f657.png",
+      "source_sha256": "63ebe1c012a2efe6e4f17ee1b530c3b1ad7c187c41488722f31b11149beaa79d",
+      "sha256": "63ebe1c012a2efe6e4f17ee1b530c3b1ad7c187c41488722f31b11149beaa79d",
+      "bytes": 1640988,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le thym à petites feuilles, le pot de miel et la tasse chaude sont visibles dans la même image.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-lait-cacao",
+      "label": "Du lait chaud avec du cacao",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/lait-cacao.png",
+      "source_png": "exec-4ce396a3-b1ed-4350-959e-0eb13417699d.png",
+      "source_sha256": "43243368f8f53fb840c77eea4e5f5de51a7b86a790e44f19b3843710d8da02cb",
+      "sha256": "43243368f8f53fb840c77eea4e5f5de51a7b86a790e44f19b3843710d8da02cb",
+      "bytes": 1526031,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La tasse de boisson chaude, le petit pot de lait et le cacao en poudre sont visibles ensemble.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-massage-mains",
+      "label": "Un massage de la main",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/massage-mains.png",
+      "source_png": "exec-a4f218b9-2439-4cdc-a878-c4a15b21b33c.png",
+      "source_sha256": "0c29440b17623a1cb819398d25067683568c487ac08e53856a521d91fa30f591",
+      "sha256": "0c29440b17623a1cb819398d25067683568c487ac08e53856a521d91fa30f591",
+      "bytes": 2167524,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les deux mains de la praticienne soutiennent la main et massent sa paume. Le geste est visible sur fond ivoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-robots-onze",
+      "label": "Onze robots de football",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/robots-onze.png",
+      "source_png": "exec-66343fad-5c85-4ba0-9bec-925fda175036.png",
+      "source_sha256": "c472c5a376c73e7e7d94457a9f2fabc3618db29612128f9f246c8a29799db15d",
+      "sha256": "c472c5a376c73e7e7d94457a9f2fabc3618db29612128f9f246c8a29799db15d",
+      "bytes": 2942697,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le terrain comporte exactement onze robots distincts. Les rangées en contiennent quatre, quatre et trois, de l’arrière vers l’avant.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-robots-quatre",
+      "label": "Quatre robots de football",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/robots-quatre.png",
+      "source_png": "exec-75b8e874-3814-4c05-92c9-2e4952684398.png",
+      "source_sha256": "75a2ecd3669c3ec4124392dc23a777bf416bbab1c9158ecfb8d3d60bb8c1c257",
+      "sha256": "75a2ecd3669c3ec4124392dc23a777bf416bbab1c9158ecfb8d3d60bb8c1c257",
+      "bytes": 2743298,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-actions/robots-onze.png",
+          "sha256": "c472c5a376c73e7e7d94457a9f2fabc3618db29612128f9f246c8a29799db15d"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/edito-actions/robots-onze.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/edito-actions/robots-onze.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Une seule rangée compte quatre robots. Le terrain et le point de vue reprennent l’image de référence du trio.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-robots-six",
+      "label": "Six robots de football",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/robots-six.png",
+      "source_png": "exec-b7eecca9-805b-4a16-bf1e-d597cb6677f3.png",
+      "source_sha256": "5a9b87660196238d0398b88c2fa1427e9920d0f1692a09f62fba6139f82d6d5a",
+      "sha256": "5a9b87660196238d0398b88c2fa1427e9920d0f1692a09f62fba6139f82d6d5a",
+      "bytes": 2684666,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-actions/robots-onze.png",
+          "sha256": "c472c5a376c73e7e7d94457a9f2fabc3618db29612128f9f246c8a29799db15d"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/edito-actions/robots-onze.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/edito-actions/robots-onze.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Deux rangées de trois robots sont visibles. Les robots sont séparés et le fond reste comparable aux autres choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-samossas",
+      "label": "Des samossas dans une assiette",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/samossas.png",
+      "source_png": "exec-331ad5f1-72b1-4ca1-a8e5-4440446379f3.png",
+      "source_sha256": "7d4509d4e9a7b209463d72eee7d4517718cd11bc884261f94ca055df68b88ede",
+      "sha256": "7d4509d4e9a7b209463d72eee7d4517718cd11bc884261f94ca055df68b88ede",
+      "bytes": 1646499,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les trois beignets triangulaires sont visibles, dont un ouvert qui montre la farce.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-sortir-salle-concert",
+      "label": "Une personne sort d’une salle de concert",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/sortir-salle-concert.png",
+      "source_png": "exec-bbd0df2a-7329-4762-9be2-333dd0afca07.png",
+      "source_sha256": "69ba0546674f713d880d263ffb06e1833c09ed3aa0c9d4b9d463b63de52980ce",
+      "sha256": "69ba0546674f713d880d263ffb06e1833c09ed3aa0c9d4b9d463b63de52980ce",
+      "bytes": 2226331,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le spectateur franchit la porte de la salle vers le couloir. Les rangées de sièges restent derrière lui.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-tablette-coffre",
+      "label": "Une tablette déposée dans le coffre d’une voiture",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/tablette-coffre.png",
+      "source_png": "exec-eb4dc8a6-c9d9-4c42-abd5-742ea6f1e6bf.png",
+      "source_sha256": "c9310bd0f0b6feab3f83a73f2d17a6801db81e4ec642aca7016798d32826305a",
+      "sha256": "c9310bd0f0b6feab3f83a73f2d17a6801db81e4ec642aca7016798d32826305a",
+      "bytes": 2830017,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La tablette bleue apparaît dans le coffre arrière ouvert. La personne est en pied à côté du véhicule.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-tablette-poche",
+      "label": "Une tablette rangée dans une poche de manteau",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/tablette-poche.png",
+      "source_png": "exec-c10cbadf-2aa3-4b32-91ad-0c4c602db5c1.png",
+      "source_sha256": "e4373a19f630ef88d30529128637e327ade85f4633a2b5d8c1add0c98ee99182",
+      "sha256": "e4373a19f630ef88d30529128637e327ade85f4633a2b5d8c1add0c98ee99182",
+      "bytes": 2439383,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La tablette dépasse de la grande poche du manteau. Aucun autre accessoire ne masque le geste.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-tablette-sac",
+      "label": "Une tablette rangée dans un sac à dos",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/tablette-sac.png",
+      "source_png": "exec-0b48c1ec-6a47-40cc-8c91-b78cdbe9841e.png",
+      "source_sha256": "c3d79d5abf3eebcf60964444388c4571ce979982a17f7788cbdf613e85fd5d6a",
+      "sha256": "c3d79d5abf3eebcf60964444388c4571ce979982a17f7788cbdf613e85fd5d6a",
+      "bytes": 2734055,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le bord bleu de la tablette dépasse du compartiment ouvert du sac à dos. La main et le sac restent distincts.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-actions-tisane-menthe-citron",
+      "label": "Une tisane de menthe avec du citron",
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/tisane-menthe-citron.png",
+      "source_png": "exec-5f978e1c-e49e-48ff-bb48-5669a2caaeb1.png",
+      "source_sha256": "9d687773b27a27f0192ab54ddc9c054fd25cb0f558ab76c046f021b6534ed309",
+      "sha256": "9d687773b27a27f0192ab54ddc9c054fd25cb0f558ab76c046f021b6534ed309",
+      "bytes": 1610425,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-actions-quantites-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les feuilles de menthe et les rondelles de citron sont nettes à côté de la tasse.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
     }
   ]
 }

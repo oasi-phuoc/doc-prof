@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9766,
-    "visually_reviewed": 6218,
+    "total": 9791,
+    "visually_reviewed": 6243,
     "pending": 0,
     "not_started": 3548,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 179,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 5957,
+      "TCF": 5982,
       "Vocabulaire": 2226,
       "Vie scolaire": 108
     }
@@ -170877,6 +170877,532 @@
       ],
       "review_note": "Deux verres transparents et deux assiettes bleues se distinguent sur le fond ivoire, sans autre catégorie de vaisselle.",
       "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/accompagner-judo.png",
+      "sha256": "77e237b8e9f02c3d85a9c608070004e4677ad97fabf5904640a166d546e10d4f",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un parent accompagne deux enfants au judo",
+      "previous_keywords": "parent enfants judo kimonos gymnase sacs accompagner",
+      "current_label": "Un parent accompagne deux enfants au judo",
+      "current_keywords": "parent enfants judo kimonos gymnase sacs accompagner",
+      "visual_label": "Un parent accompagne deux enfants au judo",
+      "visual_keywords": [
+        "parent",
+        "enfants",
+        "judo",
+        "kimonos",
+        "gymnase",
+        "sacs",
+        "accompagner"
+      ],
+      "review_note": "Le parent et les deux enfants en kimono arrivent ensemble, entièrement visibles.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/boisson-chaude.png",
+      "sha256": "ffbf479fdd4c1d0ebf5d915f58db3336b7f6298fe96321b93c72436e8aa2e1de",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une tasse de boisson chaude",
+      "previous_keywords": "boisson chaude thé tasse soucoupe vapeur",
+      "current_label": "Une tasse de boisson chaude",
+      "current_keywords": "boisson chaude thé tasse soucoupe vapeur",
+      "visual_label": "Une tasse de boisson chaude",
+      "visual_keywords": [
+        "boisson chaude",
+        "thé",
+        "tasse",
+        "soucoupe",
+        "vapeur"
+      ],
+      "review_note": "La tasse et la soucoupe sont entières. La vapeur légère indique que la boisson est chaude.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/colombo-viande.png",
+      "sha256": "01046b9922095813c84a9e9e6d788ee90bdce8ddfd1264438b85d324d767b2cb",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un colombo de poulet",
+      "previous_keywords": "colombo poulet viande sauce riz assiette",
+      "current_label": "Un colombo de poulet",
+      "current_keywords": "colombo poulet viande sauce riz assiette",
+      "visual_label": "Un colombo de poulet",
+      "visual_keywords": [
+        "colombo",
+        "poulet",
+        "viande",
+        "sauce",
+        "riz",
+        "assiette"
+      ],
+      "review_note": "Les morceaux de poulet mijotés dans la sauce jaune et le riz sont visibles sur la même assiette.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/competition-basket.png",
+      "sha256": "16f6ff08a3fd5f486748b9e92f780ae98a947f9dc6fb7a69150083223cdca379",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux joueuses disputent un match de basket",
+      "previous_keywords": "basket basketball compétition ballon panier arbitre gymnase",
+      "current_label": "Deux joueuses disputent un match de basket",
+      "current_keywords": "basket basketball compétition ballon panier arbitre gymnase",
+      "visual_label": "Deux joueuses disputent un match de basket",
+      "visual_keywords": [
+        "basket",
+        "basketball",
+        "compétition",
+        "ballon",
+        "panier",
+        "arbitre",
+        "gymnase"
+      ],
+      "review_note": "Le ballon, le panier et la présence d’un arbitre sont visibles. Les deux joueuses sont entièrement dans le cadre.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/competition-judo.png",
+      "sha256": "6bc13c84e1a70cc245bc31b3970cd4f713140636612ff85ca8cc0fc907b58869",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux judokas en compétition",
+      "previous_keywords": "judo compétition tatami judokas arbitre gymnase",
+      "current_label": "Deux judokas en compétition",
+      "current_keywords": "judo compétition tatami judokas arbitre gymnase",
+      "visual_label": "Deux judokas en compétition",
+      "visual_keywords": [
+        "judo",
+        "compétition",
+        "tatami",
+        "judokas",
+        "arbitre",
+        "gymnase"
+      ],
+      "review_note": "La prise entre les deux judokas et la présence d’un arbitre distinguent la compétition.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/concert-jazz.png",
+      "sha256": "66f5ac1ecda035625240f1c0203bd3f835bf3b7dd75cede1144bae9a2040d353",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des spectateurs à un concert de jazz",
+      "previous_keywords": "concert jazz saxophone contrebasse batterie spectateurs",
+      "current_label": "Des spectateurs à un concert de jazz",
+      "current_keywords": "concert jazz saxophone contrebasse batterie spectateurs",
+      "visual_label": "Des spectateurs à un concert de jazz",
+      "visual_keywords": [
+        "concert",
+        "jazz",
+        "saxophone",
+        "contrebasse",
+        "batterie",
+        "spectateurs"
+      ],
+      "review_note": "La petite scène avec saxophone, contrebasse et batterie distingue le concert de jazz. Les deux spectateurs sont visibles.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-deux.png",
+      "sha256": "e4dfa6b6e510e59f77069ac96928c08dff0dcd937a02c157ed4df80e75bd9b21",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux assiettes de couscous",
+      "previous_keywords": "couscous deux assiettes poulet poisson",
+      "current_label": "Deux assiettes de couscous",
+      "current_keywords": "couscous deux assiettes poulet poisson",
+      "visual_label": "Deux assiettes de couscous",
+      "visual_keywords": [
+        "couscous",
+        "deux",
+        "assiettes",
+        "poulet",
+        "poisson"
+      ],
+      "review_note": "Exactement deux assiettes sont visibles et séparées sur le même fond.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-poisson.png",
+      "sha256": "b63b9f1321cda7abafd9e4a1baa9152436988436df80822f33662e6e7617f4f4",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un couscous au poisson",
+      "previous_keywords": "couscous poisson crevettes courgettes semoule assiette",
+      "current_label": "Un couscous au poisson",
+      "current_keywords": "couscous poisson crevettes courgettes semoule assiette",
+      "visual_label": "Un couscous au poisson",
+      "visual_keywords": [
+        "couscous",
+        "poisson",
+        "crevettes",
+        "courgettes",
+        "semoule",
+        "assiette"
+      ],
+      "review_note": "Le morceau de poisson et les crevettes se distinguent dans l’assiette de semoule.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-quatre.png",
+      "sha256": "479648fd50c6c17ab571fbf302ffa538527b29e37f211f9c26b1d36e755362e2",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Quatre assiettes de couscous",
+      "previous_keywords": "couscous quatre assiettes poulet poisson végétarien bœuf",
+      "current_label": "Quatre assiettes de couscous",
+      "current_keywords": "couscous quatre assiettes poulet poisson végétarien bœuf",
+      "visual_label": "Quatre assiettes de couscous",
+      "visual_keywords": [
+        "couscous",
+        "quatre",
+        "assiettes",
+        "poulet",
+        "poisson",
+        "végétarien",
+        "bœuf"
+      ],
+      "review_note": "Quatre assiettes distinctes sont disposées deux par deux. Les garnitures permettent de distinguer les recettes.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-trois.png",
+      "sha256": "c3eef20587362a171db25dea0fefbb8b77d74524ff113fe8455fe010148c2ac2",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Trois assiettes de couscous",
+      "previous_keywords": "couscous trois assiettes poulet poisson végétarien",
+      "current_label": "Trois assiettes de couscous",
+      "current_keywords": "couscous trois assiettes poulet poisson végétarien",
+      "visual_label": "Trois assiettes de couscous",
+      "visual_keywords": [
+        "couscous",
+        "trois",
+        "assiettes",
+        "poulet",
+        "poisson",
+        "végétarien"
+      ],
+      "review_note": "Les trois assiettes sont distinctes. Les garnitures permettent de reconnaître le poulet, le poisson et la recette végétarienne.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-vegetarien.png",
+      "sha256": "38442bf702fca82ee259d98f2f198c5f648bb543d8cbd02a439fb345ec8f2c26",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un couscous végétarien",
+      "previous_keywords": "couscous végétarien aubergines amandes œufs semoule",
+      "current_label": "Un couscous végétarien",
+      "current_keywords": "couscous végétarien aubergines amandes œufs semoule",
+      "visual_label": "Un couscous végétarien",
+      "visual_keywords": [
+        "couscous",
+        "végétarien",
+        "aubergines",
+        "amandes",
+        "œufs",
+        "semoule"
+      ],
+      "review_note": "L’assiette montre les aubergines, les amandes et les œufs avec la semoule. La recette se distingue du poisson et de la viande.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-viande.png",
+      "sha256": "9e90db2417dbc3890fb3d99be9d435f13b0849222c93734550b417cd0ec65bba",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un couscous à la viande",
+      "previous_keywords": "couscous viande poulet carottes navets assiette",
+      "current_label": "Un couscous à la viande",
+      "current_keywords": "couscous viande poulet carottes navets assiette",
+      "visual_label": "Un couscous à la viande",
+      "visual_keywords": [
+        "couscous",
+        "viande",
+        "poulet",
+        "carottes",
+        "navets",
+        "assiette"
+      ],
+      "review_note": "La cuisse de poulet et les légumes sont visibles avec la semoule. Le poulet distingue cette recette du poisson et du végétarien.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/eteindre-telephone.png",
+      "sha256": "d96518f35698f25709369ffe6afde05e7bf64ad250057c534348eed5c7bc0536",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une spectatrice éteint son téléphone",
+      "previous_keywords": "téléphone éteindre arrêt concert spectatrice salle",
+      "current_label": "Une spectatrice éteint son téléphone",
+      "current_keywords": "téléphone éteindre arrêt concert spectatrice salle",
+      "visual_label": "Une spectatrice éteint son téléphone",
+      "visual_keywords": [
+        "téléphone",
+        "éteindre",
+        "arrêt",
+        "concert",
+        "spectatrice",
+        "salle"
+      ],
+      "review_note": "Le bouton d’arrêt lumineux sur l’écran est visible. Le décor situe l’action dans une salle de concert.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/infusion-thym-miel.png",
+      "sha256": "63ebe1c012a2efe6e4f17ee1b530c3b1ad7c187c41488722f31b11149beaa79d",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une infusion de thym avec du miel",
+      "previous_keywords": "infusion thym miel tasse boisson chaude pot",
+      "current_label": "Une infusion de thym avec du miel",
+      "current_keywords": "infusion thym miel tasse boisson chaude pot",
+      "visual_label": "Une infusion de thym avec du miel",
+      "visual_keywords": [
+        "infusion",
+        "thym",
+        "miel",
+        "tasse",
+        "boisson chaude",
+        "pot"
+      ],
+      "review_note": "Le thym à petites feuilles, le pot de miel et la tasse chaude sont visibles dans la même image.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/lait-cacao.png",
+      "sha256": "43243368f8f53fb840c77eea4e5f5de51a7b86a790e44f19b3843710d8da02cb",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Du lait chaud avec du cacao",
+      "previous_keywords": "lait cacao lait chaud tasse coupelle boisson",
+      "current_label": "Du lait chaud avec du cacao",
+      "current_keywords": "lait cacao lait chaud tasse coupelle boisson",
+      "visual_label": "Du lait chaud avec du cacao",
+      "visual_keywords": [
+        "lait",
+        "cacao",
+        "lait chaud",
+        "tasse",
+        "coupelle",
+        "boisson"
+      ],
+      "review_note": "La tasse de boisson chaude, le petit pot de lait et le cacao en poudre sont visibles ensemble.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/massage-mains.png",
+      "sha256": "0c29440b17623a1cb819398d25067683568c487ac08e53856a521d91fa30f591",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un massage de la main",
+      "previous_keywords": "massage main mains paume serviette bien-être",
+      "current_label": "Un massage de la main",
+      "current_keywords": "massage main mains paume serviette bien-être",
+      "visual_label": "Un massage de la main",
+      "visual_keywords": [
+        "massage",
+        "main",
+        "mains",
+        "paume",
+        "serviette",
+        "bien-être"
+      ],
+      "review_note": "Les deux mains de la praticienne soutiennent la main et massent sa paume. Le geste est visible sur fond ivoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/robots-onze.png",
+      "sha256": "c472c5a376c73e7e7d94457a9f2fabc3618db29612128f9f246c8a29799db15d",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Onze robots de football",
+      "previous_keywords": "robots onze football robotique terrain roues équipe",
+      "current_label": "Onze robots de football",
+      "current_keywords": "robots onze football robotique terrain roues équipe",
+      "visual_label": "Onze robots de football",
+      "visual_keywords": [
+        "robots",
+        "onze",
+        "football robotique",
+        "terrain",
+        "roues",
+        "équipe"
+      ],
+      "review_note": "Le terrain comporte exactement onze robots distincts. Les rangées en contiennent quatre, quatre et trois, de l’arrière vers l’avant.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/robots-quatre.png",
+      "sha256": "75a2ecd3669c3ec4124392dc23a777bf416bbab1c9158ecfb8d3d60bb8c1c257",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Quatre robots de football",
+      "previous_keywords": "robots quatre football robotique terrain roues équipe",
+      "current_label": "Quatre robots de football",
+      "current_keywords": "robots quatre football robotique terrain roues équipe",
+      "visual_label": "Quatre robots de football",
+      "visual_keywords": [
+        "robots",
+        "quatre",
+        "football robotique",
+        "terrain",
+        "roues",
+        "équipe"
+      ],
+      "review_note": "Une seule rangée compte quatre robots. Le terrain et le point de vue reprennent l’image de référence du trio.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/robots-six.png",
+      "sha256": "5a9b87660196238d0398b88c2fa1427e9920d0f1692a09f62fba6139f82d6d5a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Six robots de football",
+      "previous_keywords": "robots six football robotique terrain roues équipe",
+      "current_label": "Six robots de football",
+      "current_keywords": "robots six football robotique terrain roues équipe",
+      "visual_label": "Six robots de football",
+      "visual_keywords": [
+        "robots",
+        "six",
+        "football robotique",
+        "terrain",
+        "roues",
+        "équipe"
+      ],
+      "review_note": "Deux rangées de trois robots sont visibles. Les robots sont séparés et le fond reste comparable aux autres choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/samossas.png",
+      "sha256": "7d4509d4e9a7b209463d72eee7d4517718cd11bc884261f94ca055df68b88ede",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des samossas dans une assiette",
+      "previous_keywords": "samossas samoussas beignets triangles assiette plat",
+      "current_label": "Des samossas dans une assiette",
+      "current_keywords": "samossas samoussas beignets triangles assiette plat",
+      "visual_label": "Des samossas dans une assiette",
+      "visual_keywords": [
+        "samossas",
+        "samoussas",
+        "beignets",
+        "triangles",
+        "assiette",
+        "plat"
+      ],
+      "review_note": "Les trois beignets triangulaires sont visibles, dont un ouvert qui montre la farce.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/sortir-salle-concert.png",
+      "sha256": "69ba0546674f713d880d263ffb06e1833c09ed3aa0c9d4b9d463b63de52980ce",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une personne sort d’une salle de concert",
+      "previous_keywords": "concert salle sortie porte seuil spectateur",
+      "current_label": "Une personne sort d’une salle de concert",
+      "current_keywords": "concert salle sortie porte seuil spectateur",
+      "visual_label": "Une personne sort d’une salle de concert",
+      "visual_keywords": [
+        "concert",
+        "salle",
+        "sortie",
+        "porte",
+        "seuil",
+        "spectateur"
+      ],
+      "review_note": "Le spectateur franchit la porte de la salle vers le couloir. Les rangées de sièges restent derrière lui.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/tablette-coffre.png",
+      "sha256": "c9310bd0f0b6feab3f83a73f2d17a6801db81e4ec642aca7016798d32826305a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une tablette déposée dans le coffre d’une voiture",
+      "previous_keywords": "tablette coffre voiture bagage conducteur ranger",
+      "current_label": "Une tablette déposée dans le coffre d’une voiture",
+      "current_keywords": "tablette coffre voiture bagage conducteur ranger",
+      "visual_label": "Une tablette déposée dans le coffre d’une voiture",
+      "visual_keywords": [
+        "tablette",
+        "coffre",
+        "voiture",
+        "bagage",
+        "conducteur",
+        "ranger"
+      ],
+      "review_note": "La tablette bleue apparaît dans le coffre arrière ouvert. La personne est en pied à côté du véhicule.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/tablette-poche.png",
+      "sha256": "e4373a19f630ef88d30529128637e327ade85f4633a2b5d8c1add0c98ee99182",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une tablette rangée dans une poche de manteau",
+      "previous_keywords": "tablette poche manteau bagage ranger voyage",
+      "current_label": "Une tablette rangée dans une poche de manteau",
+      "current_keywords": "tablette poche manteau bagage ranger voyage",
+      "visual_label": "Une tablette rangée dans une poche de manteau",
+      "visual_keywords": [
+        "tablette",
+        "poche",
+        "manteau",
+        "bagage",
+        "ranger",
+        "voyage"
+      ],
+      "review_note": "La tablette dépasse de la grande poche du manteau. Aucun autre accessoire ne masque le geste.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/tablette-sac.png",
+      "sha256": "c3d79d5abf3eebcf60964444388c4571ce979982a17f7788cbdf613e85fd5d6a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une tablette rangée dans un sac à dos",
+      "previous_keywords": "tablette sac à dos bagage banc voyage ranger",
+      "current_label": "Une tablette rangée dans un sac à dos",
+      "current_keywords": "tablette sac à dos bagage banc voyage ranger",
+      "visual_label": "Une tablette rangée dans un sac à dos",
+      "visual_keywords": [
+        "tablette",
+        "sac à dos",
+        "bagage",
+        "banc",
+        "voyage",
+        "ranger"
+      ],
+      "review_note": "Le bord bleu de la tablette dépasse du compartiment ouvert du sac à dos. La main et le sac restent distincts.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/tisane-menthe-citron.png",
+      "sha256": "9d687773b27a27f0192ab54ddc9c054fd25cb0f558ab76c046f021b6534ed309",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une tisane de menthe avec du citron",
+      "previous_keywords": "tisane menthe citron rondelles tasse boisson chaude",
+      "current_label": "Une tisane de menthe avec du citron",
+      "current_keywords": "tisane menthe citron rondelles tasse boisson chaude",
+      "visual_label": "Une tisane de menthe avec du citron",
+      "visual_keywords": [
+        "tisane",
+        "menthe",
+        "citron",
+        "rondelles",
+        "tasse",
+        "boisson chaude"
+      ],
+      "review_note": "Les feuilles de menthe et les rondelles de citron sont nettes à côté de la tasse.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
     }
   ]
 }

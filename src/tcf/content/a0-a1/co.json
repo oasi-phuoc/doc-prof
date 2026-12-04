@@ -73969,6 +73969,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Dans son sac à dos"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/tablette-sac.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/tablette-poche.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/tablette-coffre.png"
+              }
+            ]
           }
         }
       },

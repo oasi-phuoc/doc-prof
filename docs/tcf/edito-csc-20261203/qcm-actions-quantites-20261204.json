@@ -1,0 +1,692 @@
+{
+  "date": "2026-12-04",
+  "scope": "Nouveaux formats Image pour la compréhension orale Édito CSC A1 et B1.",
+  "summary": {
+    "new_image_questions": 11,
+    "new_csc_questions": 1,
+    "new_b1_questions": 10,
+    "edito_image_questions_total": 91,
+    "generated_images": 25,
+    "generated_choices": 25,
+    "reused_choices": 8
+  },
+  "questions": [
+    {
+      "exercise": "tcf-edito-csc-056",
+      "question": "Où Jérémy va-t-il mettre la tablette ?",
+      "question_index": 10,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Dans son sac à dos",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/tablette-sac.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Dans sa poche",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/tablette-poche.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Dans le coffre de la voiture",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/tablette-coffre.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-005",
+      "question": "Qu’est-ce que Christophe a fait le samedi soir ?",
+      "question_index": 5,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Il a regardé un match de football.",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/co57-regarder-match.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "Il a accompagné ses enfants au judo.",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/accompagner-judo.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Il est allé à un concert de jazz.",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/concert-jazz.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-005",
+      "question": "À quelle compétition Lucie accompagne-t-elle ses enfants le samedi ?",
+      "question_index": 6,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une compétition de judo",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/competition-judo.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Une compétition de basket",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/competition-basket.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Une compétition de natation",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/grammaire-ecole-competition-natation.webp"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-010",
+      "question": "Que demande l’annonce avant le concert ?",
+      "question_index": 2,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "D’éteindre les téléphones",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/eteindre-telephone.png"
+        },
+        {
+          "choice": "b",
+          "answer": "De préparer les billets",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co834-places-concert-dessinees.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "De sortir de la salle",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/sortir-salle-concert.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-047",
+      "question": "Combien de robots compte chaque équipe pendant un match ?",
+      "question_index": 4,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Quatre",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/robots-quatre.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Six",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/robots-six.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Onze",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/robots-onze.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-053",
+      "question": "Combien de couscous différents le traiteur propose-t-il ?",
+      "question_index": 2,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Trois",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/couscous-trois.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Deux",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/couscous-deux.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Quatre",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/couscous-quatre.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-053",
+      "question": "Dans quel couscous ajoute-t-il des aubergines et des amandes grillées ?",
+      "question_index": 6,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Dans le couscous végétarien",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/couscous-vegetarien.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Dans le couscous à la viande",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/couscous-viande.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Dans le couscous au poisson",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/couscous-poisson.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-059",
+      "question": "Quel plat de viande le serveur recommande-t-il à Amélie ?",
+      "question_index": 7,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Le colombo",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/colombo-viande.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Le gratin",
+          "correct": false,
+          "image": "/lib/images/tcf/catalogue/plats/gratin-de-pommes-de-terre.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Les samossas",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/samossas.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-062",
+      "question": "Que reçoit Victor à son réveil ?",
+      "question_index": 5,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une boisson chaude",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/boisson-chaude.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Un repas complet",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-menu-poisson-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Un massage des mains",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/massage-mains.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-064",
+      "question": "Qu’est-ce que la pharmacienne conseille de préparer à la maison, dans le dialogue ?",
+      "question_index": 9,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une infusion de thym avec du miel",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/infusion-thym-miel.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Du lait chaud avec du cacao",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/lait-cacao.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Une tisane de menthe avec du citron",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/tisane-menthe-citron.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-119",
+      "question": "À quel moment la radio donne-t-elle les informations ?",
+      "question_index": 1,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "À midi",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/co834-horloge-1200-dessinee.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "À huit heures",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co834-horloge-0800-dessinee.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "À dix-huit heures",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co834-horloge-1800-dessinee.webp"
+        }
+      ]
+    }
+  ],
+  "new_images": [
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/accompagner-judo.png",
+      "sha256": "77e237b8e9f02c3d85a9c608070004e4677ad97fabf5904640a166d546e10d4f",
+      "label": "Un parent accompagne deux enfants au judo",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Le parent et les deux enfants en kimono arrivent ensemble, entièrement visibles."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/boisson-chaude.png",
+      "sha256": "ffbf479fdd4c1d0ebf5d915f58db3336b7f6298fe96321b93c72436e8aa2e1de",
+      "label": "Une tasse de boisson chaude",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "La tasse et la soucoupe sont entières. La vapeur légère indique que la boisson est chaude."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/colombo-viande.png",
+      "sha256": "01046b9922095813c84a9e9e6d788ee90bdce8ddfd1264438b85d324d767b2cb",
+      "label": "Un colombo de poulet",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les morceaux de poulet mijotés dans la sauce jaune et le riz sont visibles sur la même assiette."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/competition-basket.png",
+      "sha256": "16f6ff08a3fd5f486748b9e92f780ae98a947f9dc6fb7a69150083223cdca379",
+      "label": "Deux joueuses disputent un match de basket",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Le ballon, le panier et la présence d’un arbitre sont visibles. Les deux joueuses sont entièrement dans le cadre."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/competition-judo.png",
+      "sha256": "6bc13c84e1a70cc245bc31b3970cd4f713140636612ff85ca8cc0fc907b58869",
+      "label": "Deux judokas en compétition",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "La prise entre les deux judokas et la présence d’un arbitre distinguent la compétition."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/concert-jazz.png",
+      "sha256": "66f5ac1ecda035625240f1c0203bd3f835bf3b7dd75cede1144bae9a2040d353",
+      "label": "Des spectateurs à un concert de jazz",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "La petite scène avec saxophone, contrebasse et batterie distingue le concert de jazz. Les deux spectateurs sont visibles."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-deux.png",
+      "sha256": "e4dfa6b6e510e59f77069ac96928c08dff0dcd937a02c157ed4df80e75bd9b21",
+      "label": "Deux assiettes de couscous",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-quatre.png",
+          "sha256": "479648fd50c6c17ab571fbf302ffa538527b29e37f211f9c26b1d36e755362e2"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        }
+      ],
+      "review_note": "Exactement deux assiettes sont visibles et séparées sur le même fond."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-poisson.png",
+      "sha256": "b63b9f1321cda7abafd9e4a1baa9152436988436df80822f33662e6e7617f4f4",
+      "label": "Un couscous au poisson",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Le morceau de poisson et les crevettes se distinguent dans l’assiette de semoule."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-quatre.png",
+      "sha256": "479648fd50c6c17ab571fbf302ffa538527b29e37f211f9c26b1d36e755362e2",
+      "label": "Quatre assiettes de couscous",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Quatre assiettes distinctes sont disposées deux par deux. Les garnitures permettent de distinguer les recettes."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-trois.png",
+      "sha256": "c3eef20587362a171db25dea0fefbb8b77d74524ff113fe8455fe010148c2ac2",
+      "label": "Trois assiettes de couscous",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-quatre.png",
+          "sha256": "479648fd50c6c17ab571fbf302ffa538527b29e37f211f9c26b1d36e755362e2"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        }
+      ],
+      "review_note": "Les trois assiettes sont distinctes. Les garnitures permettent de reconnaître le poulet, le poisson et la recette végétarienne."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-vegetarien.png",
+      "sha256": "38442bf702fca82ee259d98f2f198c5f648bb543d8cbd02a439fb345ec8f2c26",
+      "label": "Un couscous végétarien",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "L’assiette montre les aubergines, les amandes et les œufs avec la semoule. La recette se distingue du poisson et de la viande."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/couscous-viande.png",
+      "sha256": "9e90db2417dbc3890fb3d99be9d435f13b0849222c93734550b417cd0ec65bba",
+      "label": "Un couscous à la viande",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "La cuisse de poulet et les légumes sont visibles avec la semoule. Le poulet distingue cette recette du poisson et du végétarien."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/eteindre-telephone.png",
+      "sha256": "d96518f35698f25709369ffe6afde05e7bf64ad250057c534348eed5c7bc0536",
+      "label": "Une spectatrice éteint son téléphone",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Le bouton d’arrêt lumineux sur l’écran est visible. Le décor situe l’action dans une salle de concert."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/infusion-thym-miel.png",
+      "sha256": "63ebe1c012a2efe6e4f17ee1b530c3b1ad7c187c41488722f31b11149beaa79d",
+      "label": "Une infusion de thym avec du miel",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Le thym à petites feuilles, le pot de miel et la tasse chaude sont visibles dans la même image."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/lait-cacao.png",
+      "sha256": "43243368f8f53fb840c77eea4e5f5de51a7b86a790e44f19b3843710d8da02cb",
+      "label": "Du lait chaud avec du cacao",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "La tasse de boisson chaude, le petit pot de lait et le cacao en poudre sont visibles ensemble."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/massage-mains.png",
+      "sha256": "0c29440b17623a1cb819398d25067683568c487ac08e53856a521d91fa30f591",
+      "label": "Un massage de la main",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les deux mains de la praticienne soutiennent la main et massent sa paume. Le geste est visible sur fond ivoire."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/robots-onze.png",
+      "sha256": "c472c5a376c73e7e7d94457a9f2fabc3618db29612128f9f246c8a29799db15d",
+      "label": "Onze robots de football",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Le terrain comporte exactement onze robots distincts. Les rangées en contiennent quatre, quatre et trois, de l’arrière vers l’avant."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/robots-quatre.png",
+      "sha256": "75a2ecd3669c3ec4124392dc23a777bf416bbab1c9158ecfb8d3d60bb8c1c257",
+      "label": "Quatre robots de football",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-actions/robots-onze.png",
+          "sha256": "c472c5a376c73e7e7d94457a9f2fabc3618db29612128f9f246c8a29799db15d"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Une seule rangée compte quatre robots. Le terrain et le point de vue reprennent l’image de référence du trio."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/robots-six.png",
+      "sha256": "5a9b87660196238d0398b88c2fa1427e9920d0f1692a09f62fba6139f82d6d5a",
+      "label": "Six robots de football",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-actions/robots-onze.png",
+          "sha256": "c472c5a376c73e7e7d94457a9f2fabc3618db29612128f9f246c8a29799db15d"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Deux rangées de trois robots sont visibles. Les robots sont séparés et le fond reste comparable aux autres choix."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/samossas.png",
+      "sha256": "7d4509d4e9a7b209463d72eee7d4517718cd11bc884261f94ca055df68b88ede",
+      "label": "Des samossas dans une assiette",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les trois beignets triangulaires sont visibles, dont un ouvert qui montre la farce."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/sortir-salle-concert.png",
+      "sha256": "69ba0546674f713d880d263ffb06e1833c09ed3aa0c9d4b9d463b63de52980ce",
+      "label": "Une personne sort d’une salle de concert",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Le spectateur franchit la porte de la salle vers le couloir. Les rangées de sièges restent derrière lui."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/tablette-coffre.png",
+      "sha256": "c9310bd0f0b6feab3f83a73f2d17a6801db81e4ec642aca7016798d32826305a",
+      "label": "Une tablette déposée dans le coffre d’une voiture",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "La tablette bleue apparaît dans le coffre arrière ouvert. La personne est en pied à côté du véhicule."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/tablette-poche.png",
+      "sha256": "e4373a19f630ef88d30529128637e327ade85f4633a2b5d8c1add0c98ee99182",
+      "label": "Une tablette rangée dans une poche de manteau",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "La tablette dépasse de la grande poche du manteau. Aucun autre accessoire ne masque le geste."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/tablette-sac.png",
+      "sha256": "c3d79d5abf3eebcf60964444388c4571ce979982a17f7788cbdf613e85fd5d6a",
+      "label": "Une tablette rangée dans un sac à dos",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Le bord bleu de la tablette dépasse du compartiment ouvert du sac à dos. La main et le sac restent distincts."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-actions/tisane-menthe-citron.png",
+      "sha256": "9d687773b27a27f0192ab54ddc9c054fd25cb0f558ab76c046f021b6534ed309",
+      "label": "Une tisane de menthe avec du citron",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les feuilles de menthe et les rondelles de citron sont nettes à côté de la tasse."
+    }
+  ]
+}

@@ -23451,6 +23451,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Il a regardé un match de football."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co57-regarder-match.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/accompagner-judo.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/concert-jazz.png"
+              }
+            ]
           }
         }
       },
@@ -23478,6 +23496,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Une compétition de judo"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/competition-judo.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/competition-basket.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/grammaire-ecole-competition-natation.webp"
+              }
+            ]
           }
         }
       },
@@ -23803,6 +23839,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "D’éteindre les téléphones"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/eteindre-telephone.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-places-concert-dessinees.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/sortir-salle-concert.png"
+              }
+            ]
           }
         },
         "audio": 1
@@ -27768,6 +27822,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Quatre"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/robots-quatre.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/robots-six.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/robots-onze.png"
+              }
+            ]
           }
         }
       },
@@ -27950,6 +28022,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Trois"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/couscous-trois.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/couscous-deux.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/couscous-quatre.png"
+              }
+            ]
           }
         }
       },
@@ -28094,6 +28184,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Dans le couscous végétarien"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/couscous-vegetarien.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/couscous-viande.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/couscous-poisson.png"
+              }
+            ]
           }
         }
       },
@@ -28964,6 +29072,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Le colombo"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/colombo-viande.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/catalogue/plats/gratin-de-pommes-de-terre.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/samossas.png"
+              }
+            ]
           }
         }
       },
@@ -29209,6 +29335,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Une boisson chaude"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/boisson-chaude.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-menu-poisson-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/massage-mains.png"
+              }
+            ]
           }
         }
       },
@@ -29526,6 +29670,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Une infusion de thym avec du miel"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/infusion-thym-miel.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/lait-cacao.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/tisane-menthe-citron.png"
+              }
+            ]
           }
         }
       },
@@ -34143,6 +34305,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "À midi"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-1200-dessinee.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-0800-dessinee.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-1800-dessinee.webp"
+              }
+            ]
           }
         },
         "audio": 1
