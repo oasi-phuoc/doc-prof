@@ -4,6 +4,7 @@ import { FichesApiError, request, storeSyncPassword } from '@/fiches/api'
 import { readAccessPassword } from '@/fiches/password'
 import { Header } from './Header'
 import { CatalogPageTools } from './CatalogNavigation'
+import { AccountFicheAccess } from './AccountFicheAccess'
 type User = { id: string; givenName: string; familyName: string; email: string; active: boolean; domains: string[] }
 const BASE = ['algèbre', 'géométrie', 'alphabetisation']
 export function AccountsPage({ onOpenGenerator, onLogout }: { onOpenGenerator: () => void; onLogout: () => void }) {
@@ -64,6 +65,7 @@ export function AccountsPage({ onOpenGenerator, onLogout }: { onOpenGenerator: (
    <label className="access-field"><span>Mot de passe administrateur</span><input name="admin-password" type="password" autoComplete="current-password" value={syncPassword} onChange={e => setSyncPassword(e.target.value)} aria-describedby="accounts-sync-description" required autoFocus/></label>
    <button className="button" type="submit" disabled={busy !== null}>Accéder aux comptes</button>
   </form> : <>
+  <AccountFicheAccess onAuthError={(error) => handleRequestError(error, 'Confirmez votre accès administrateur.')} />
   <form className="access-card account-domain-card" aria-label="Créer un compte enseignant" onSubmit={create}>
    <h2>Créer un compte</h2><p>Le compte est actif dès sa création. Aucune confirmation par e-mail n’est demandée.</p>
    <fieldset disabled={busy !== null} className="account-create-fields"><legend>Identité et connexion</legend>

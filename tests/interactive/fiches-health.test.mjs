@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite'
 import test from 'node:test'
 import { createServer } from 'vite'
 
-const migrations = await Promise.all(['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0004_logistique_sessions.sql']
+const migrations = await Promise.all(['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0004_logistique_sessions.sql', '0005_fiche_access.sql']
   .map(name => readFile(`api/fiches/migrations/${name}`, 'utf8')))
 const descriptor = Object.getOwnPropertyDescriptor(crypto.subtle, 'timingSafeEqual')
 Object.defineProperty(crypto.subtle, 'timingSafeEqual', { value: timingSafeEqual, configurable: true })
@@ -89,6 +89,26 @@ try {
       assert.equal(body.checks.fichesSchemaReady, false)
       assert.equal(body.checks.accountsSchemaReady, false)
       assert.equal(h.db.prepare('SELECT name FROM fiches WHERE id = ?').get('historique').name, 'Fiche historique')
+    } finally { h.close() }
+  })
+
+  await test('health attend la migration du partage Full, qui préserve les fiches sans les partager', async () => {
+    const h = harness({ schema: migrations.slice(0, -1).join('') })
+    try {
+      h.db.prepare('INSERT INTO fiches (id, name, domains, recipe, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)')
+        .run('historique', 'Fiche historique', '[]', '{}', '2026-11-23', '2026-11-23')
+      const before = await h.request()
+      assert.equal(before.response.status, 503)
+      assert.equal(before.body.checks.fichesSchemaReady, false)
+      assert.equal(before.body.checks.accountsSchemaReady, true)
+
+      h.db.exec(migrations.at(-1))
+      const after = await h.request()
+      assert.equal(after.response.status, 200)
+      assert.equal(after.body.checks.fichesSchemaReady, true)
+      const row = h.db.prepare('SELECT name, shared_with_full FROM fiches WHERE id = ?').get('historique')
+      assert.equal(row.name, 'Fiche historique')
+      assert.equal(row.shared_with_full, 0)
     } finally { h.close() }
   })
 

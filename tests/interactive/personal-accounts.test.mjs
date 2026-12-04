@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises'
 import { DatabaseSync } from 'node:sqlite'
 import test from 'node:test'
 import { createServer } from 'vite'
-const schema=(await readFile('api/fiches/migrations/0001_fiches.sql','utf8'))+(await readFile('api/fiches/migrations/0002_personal_accounts.sql','utf8'))+(await readFile('api/fiches/migrations/0003_admin_accounts.sql','utf8'))
+const migrations = ['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0005_fiche_access.sql']
+const schema = (await Promise.all(migrations.map(name => readFile(`api/fiches/migrations/${name}`, 'utf8')))).join('')
 const recipe=JSON.parse(await readFile('docs/interactive/demo-source-recipe.json','utf8'))
 const descriptor=Object.getOwnPropertyDescriptor(crypto.subtle,'timingSafeEqual');Object.defineProperty(crypto.subtle,'timingSafeEqual',{value:timingSafeEqual,configurable:true})
 const originalFetch=globalThis.fetch
@@ -59,6 +60,61 @@ try{
   assert.equal((await request('DELETE','/fiches/'+saved.body.fiche.id,null,b.body.token)).status,404)
   assert.equal((await request('PUT','/fiches/'+saved.body.fiche.id,worksheet('géométrie'),a.body.token)).status,200)
   assert.equal((await request('GET','/fiches',null,'fixture-full')).body.fiches.length,0)
+ })
+ await test('admin can grant and revoke read-only Full access to a personal worksheet', async () => {
+  const id = saved.body.fiche.id
+  const accessPath = `/fiche-access/${id}`
+  const fichePath = `/fiches/${id}`
+  const grant = { sharedWithFull: true }
+  const admin = 'fixture-admin'
+  const full = 'fixture-full'
+  const partial = 'fixture-partial'
+
+  assert.equal((await request('GET', '/fiche-access')).status, 401)
+  assert.equal((await request('PUT', accessPath, grant)).status, 401)
+  for (const token of [full, partial, a.body.token]) {
+   assert.equal((await request('GET', '/fiche-access', null, token)).status, 403)
+   assert.equal((await request('PUT', accessPath, grant, token)).status, 403)
+  }
+
+  const listing = await request('GET', '/fiche-access', null, admin)
+  assert.equal(listing.status, 200)
+  const before = listing.body.fiches.find(fiche => fiche.id === id)
+  assert.deepEqual(before, {
+   id,
+   name: saved.body.fiche.name,
+   domains: ['géométrie'],
+   personal: true,
+   sharedWithFull: false,
+   fullDomainAccess: true,
+  })
+  assert.equal((await request('PUT', accessPath, { sharedWithFull: 'true' }, admin)).status, 400)
+  assert.deepEqual((await request('GET', '/fiches', null, full)).body.fiches, [])
+
+  const granted = await request('PUT', accessPath, grant, admin)
+  assert.equal(granted.status, 200)
+  assert.deepEqual(granted.body.fiche, { ...before, sharedWithFull: true })
+  const shared = await request('GET', '/fiches', null, full)
+  assert.equal(shared.status, 200)
+  assert.deepEqual(shared.body.fiches.map(fiche => [fiche.id, fiche.readOnly]), [[id, true]])
+  assert.equal(shared.body.fiches[0].recipe.savedBy, 'Prénom a Nom a')
+  for (const token of [partial, b.body.token]) {
+   assert.deepEqual((await request('GET', '/fiches', null, token)).body.fiches, [])
+  }
+  assert.equal((await request('PUT', fichePath, worksheet('géométrie'), full)).status, 404)
+  assert.equal((await request('DELETE', fichePath, null, full)).status, 404)
+  assert.equal((await request('PUT', fichePath, worksheet('géométrie'), a.body.token)).status, 200)
+
+  const revoked = await request('PUT', accessPath, { sharedWithFull: false }, admin)
+  assert.equal(revoked.status, 200)
+  assert.deepEqual(revoked.body.fiche, before)
+  assert.deepEqual((await request('GET', '/fiches', null, full)).body.fiches, [])
+
+  for (const token of [a.body.token, admin]) {
+   const visible = (await request('GET', '/fiches', null, token)).body.fiches.find(fiche => fiche.id === id)
+   assert(visible)
+   assert.notEqual(visible.readOnly, true)
+  }
  })
  await test('admin access is preserved and only admin can assign extra domains per account',async()=>{
   const list=await request('GET','/users',null,'fixture-admin');assert.equal(list.status,200);assert.equal(list.body.users.length,2);assert(!JSON.stringify(list.body).includes('password_hash'))

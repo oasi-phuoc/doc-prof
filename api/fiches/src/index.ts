@@ -77,6 +77,7 @@ const ALL_DOMAINS = [
   'jeux',
   'calligraphie',
   'grammaire',
+  'logique',
   ...LOGISTIQUE_DOMAIN_OPTIONS.map(({ id }) => id),
   'vocabulaire',
   'société',
@@ -110,6 +111,12 @@ function json(request: Request, status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), { status, headers })
 }
 
+function privateJson(request: Request, status: number, body: unknown): Response {
+  const response = json(request, status, body)
+  response.headers.set('Cache-Control', 'private, no-store')
+  return response
+}
+
 function adminAccessConfigured(env: Env): boolean {
   return typeof env.ACCESS_ADMIN === 'string' && env.ACCESS_ADMIN.trim().length > 0
 }
@@ -126,7 +133,7 @@ async function accountsHealth(request: Request, env: Env): Promise<Response> {
   }
   // LIMIT 0 vérifie les colonnes utilisées, sans lire de données personnelles.
   const [fichesReady, usersReady, sessionsReady] = await Promise.all([
-    checkQuery('SELECT id, name, domains, recipe, created_at, updated_at, owner_id FROM fiches LIMIT 0'),
+    checkQuery('SELECT id, name, domains, recipe, created_at, updated_at, owner_id, shared_with_full FROM fiches LIMIT 0'),
     checkQuery('SELECT id, given_name, family_name, email, password_hash, password_salt, domains, account, verified_at, created_at, failed_logins, locked_until FROM users LIMIT 0'),
     checkQuery('SELECT token_hash, user_id, expires_at FROM user_sessions LIMIT 0'),
   ])
@@ -262,8 +269,18 @@ type FicheRow = {
   owner_id: string | null
 }
 
-function toClient(row: FicheRow) {
-  const domains = (JSON.parse(row.domains) as string[]).map(migrateTpmToken)
+type FicheListRow = FicheRow & {
+  shared_with_full: number
+  recipe_domains: string
+}
+
+type FicheAccessRow = Pick<FicheListRow, 'id' | 'name' | 'domains' | 'owner_id' | 'shared_with_full' | 'recipe_domains'>
+
+function ficheDomains(row: Pick<FicheRow, 'domains'>): string[] {
+  return (JSON.parse(row.domains) as string[]).map(migrateTpmToken)
+}
+
+function toClient(row: FicheRow, domains: string[], readOnly: boolean) {
   return {
     id: row.id,
     name: row.name,
@@ -271,7 +288,117 @@ function toClient(row: FicheRow) {
     recipe: JSON.parse(row.recipe) as unknown,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
+    ...(readOnly ? { readOnly: true } : {}),
   }
+}
+
+// Le contenu d’un instantané ou d’un exercice ajouté peut dépasser les domaines enregistrés.
+const FICHE_RECIPE_DOMAINS = `(
+  WITH pages AS (
+    SELECT item.value
+    FROM json_each('["$.pages","$.libreSnapshot"]') AS section
+    JOIN json_each(fiches.recipe, section.value) AS item
+    WHERE item.type = 'object'
+  ), blocks AS (
+    SELECT value FROM pages
+    UNION ALL
+    SELECT extra.value FROM pages
+    JOIN json_each(pages.value, '$.extraBlocks') AS extra
+    WHERE extra.type = 'object'
+  )
+  SELECT json_group_array(DISTINCT json_extract(value, '$.domain'))
+  FROM blocks WHERE json_type(value, '$.domain') IS NOT NULL
+)`
+
+const FICHE_ACCESS_COLUMNS = `id, name, domains, owner_id, shared_with_full,
+  CASE WHEN owner_id IS NOT NULL THEN ${FICHE_RECIPE_DOMAINS} ELSE '[]' END AS recipe_domains`
+
+function sharedFicheDomains(row: FicheAccessRow, domains: string[]): string[] | null {
+  const recipeDomains = JSON.parse(row.recipe_domains) as unknown[]
+  if (!recipeDomains.every((domain): domain is string => typeof domain === 'string')) return null
+  return [...new Set([...domains, ...recipeDomains.map(migrateTpmToken)])]
+}
+
+function ficheAccessMigrationMissing(error: unknown): boolean {
+  return error instanceof Error && /no such column:\s*(?:fiches\.)?shared_with_full\b/i.test(error.message)
+}
+
+async function listFicheRows(env: Env, account: Account, ownerId: string | undefined): Promise<FicheListRow[]> {
+  const filter = ownerId ? 'WHERE owner_id = ?' : account === 'admin' ? '' : 'WHERE owner_id IS NULL'
+  const bindings = ownerId ? [ownerId] : []
+  const list = async (rowFilter: string, shareColumn: string) => {
+    const { results } = await env.DB.prepare(
+      `SELECT id, name, domains, recipe, created_at, updated_at, owner_id, ${shareColumn} FROM fiches ${rowFilter} ORDER BY updated_at DESC`,
+    ).bind(...bindings).all<FicheListRow>()
+    return results ?? []
+  }
+  if (account === 'full') {
+    try {
+      return await list(`${filter} OR shared_with_full = 1`, `shared_with_full,
+        CASE WHEN shared_with_full = 1 THEN ${FICHE_RECIPE_DOMAINS} ELSE '[]' END AS recipe_domains`)
+    } catch (error) {
+      if (!ficheAccessMigrationMissing(error)) throw error
+      // Le catalogue historique reste disponible avant l’application de la migration.
+    }
+  }
+  return list(filter, "0 AS shared_with_full, '[]' AS recipe_domains")
+}
+
+function toFicheAccess(row: FicheAccessRow, env: Env) {
+  const domains = ficheDomains(row)
+  const scope = sharedFicheDomains(row, domains)
+  return {
+    id: row.id,
+    name: row.name,
+    domains,
+    personal: row.owner_id !== null,
+    sharedWithFull: row.shared_with_full === 1,
+    fullDomainAccess: scope !== null && canAccess('full', scope, env),
+  }
+}
+
+async function handleFicheAccess(request: Request, parts: string[], env: Env): Promise<Response> {
+  const reply = (status: number, body: unknown) => privateJson(request, status, body)
+  if (request.method === 'GET' && parts.length === 1) {
+    const { results } = await env.DB.prepare(
+      `SELECT ${FICHE_ACCESS_COLUMNS} FROM fiches ORDER BY updated_at DESC`,
+    ).all<FicheAccessRow>()
+    return reply(200, { fiches: (results ?? []).map((row) => toFicheAccess(row, env)) })
+  }
+
+  if (request.method !== 'PUT' || parts.length !== 2) return reply(405, { error: 'Méthode refusée.' })
+  const id = parts[1] ?? ''
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return reply(400, { error: 'Identifiant de fiche invalide.' })
+
+  const raw = await request.text()
+  if (raw.length > 4096) return reply(413, { error: 'La demande est trop volumineuse.' })
+  let body: unknown
+  try { body = JSON.parse(raw) } catch { return reply(400, { error: 'La demande est illisible.' }) }
+  if (!isRecord(body) || typeof body.sharedWithFull !== 'boolean') {
+    return reply(400, { error: 'Indiquez si le compte Full peut consulter la fiche.' })
+  }
+
+  const existing = await env.DB.prepare(`SELECT ${FICHE_ACCESS_COLUMNS} FROM fiches WHERE id = ?`)
+    .bind(id).first<FicheAccessRow>()
+  if (!existing) return reply(404, { error: 'Cette fiche n’existe plus.' })
+  if (body.sharedWithFull) {
+    if (existing.owner_id === null) return reply(400, { error: 'Cette fiche appartient déjà au catalogue partagé.' })
+    if (!toFicheAccess(existing, env).fullDomainAccess) {
+      return reply(400, { error: 'Le compte Full ne peut pas accéder à tous les domaines de cette fiche.' })
+    }
+  }
+
+  const row = body.sharedWithFull
+    ? await env.DB.prepare(
+      `UPDATE fiches SET shared_with_full = 1
+       WHERE id = ? AND owner_id IS NOT NULL AND domains = ? AND ${FICHE_RECIPE_DOMAINS} = ?
+       RETURNING ${FICHE_ACCESS_COLUMNS}`,
+    ).bind(id, existing.domains, existing.recipe_domains).first<FicheAccessRow>()
+    : await env.DB.prepare(
+      `UPDATE fiches SET shared_with_full = 0 WHERE id = ? RETURNING ${FICHE_ACCESS_COLUMNS}`,
+    ).bind(id).first<FicheAccessRow>()
+  if (!row) return reply(409, { error: 'La fiche a changé. Actualisez le catalogue et réessayez.' })
+  return reply(200, { fiche: toFicheAccess(row, env) })
 }
 
 async function readBody(request: Request): Promise<{ name: string; recipe: Record<string, unknown> } | Response> {
@@ -328,7 +455,7 @@ export default {
       catch { return reply(503, { error: 'La gestion des comptes est indisponible. Réessayez plus tard.' }) }
     }
 
-    if (!['fiches', 'users'].includes(parts[0]) || parts.length > 2) {
+    if (!['fiches', 'users', 'fiche-access'].includes(parts[0]) || parts.length > 2) {
       return json(request, 404, { error: 'Adresse inconnue.' })
     }
 
@@ -344,13 +471,17 @@ export default {
       }
     } catch { return json(request, 503, { error: 'La synchronisation est indisponible.' }) }
     if (!account) {
-      if (parts[0] === 'users' && token && !token.startsWith('cfu_') && !token.startsWith('cfl_') && !adminAccessConfigured(env)) {
+      if (['users', 'fiche-access'].includes(parts[0]) && token && !token.startsWith('cfu_') && !token.startsWith('cfl_') && !adminAccessConfigured(env)) {
         return json(request, 503, { error: 'L’accès administrateur n’est pas configuré sur le serveur. Ajoutez ACCESS_ADMIN comme secret du Worker dans Variables and Secrets, en dehors de la section Builds.' })
       }
       return json(request, 401, { error: 'Mot de passe refusé.' })
     }
 
     try {
+      if (parts[0] === 'fiche-access') {
+        if (account !== 'admin') return privateJson(request, 403, { error: 'Cet accès est réservé à l’administrateur.' })
+        return await handleFicheAccess(request, parts, env)
+      }
       if (parts[0] === 'users') {
         if (account !== 'admin') return json(request, 403, { error: 'Cet accès est réservé à l’administrateur.' })
         if (request.method === 'POST' && parts.length === 1) return await createPersonalAccount(request, env, ALL_DOMAINS, (status, body) => json(request, status, body))
@@ -372,13 +503,21 @@ export default {
         return json(request,405,{error:'Méthode refusée.'})
       }
       if (request.method === 'GET' && parts.length === 1) {
-        const { results } = await env.DB.prepare(
-          `SELECT id, name, domains, recipe, created_at, updated_at, owner_id FROM fiches ${user ? 'WHERE owner_id = ?' : account === 'admin' ? '' : 'WHERE owner_id IS NULL'} ORDER BY updated_at DESC`,
-        ).bind(...(user ? [user.id] : [])).all<FicheRow>()
-        const fiches = (results ?? [])
-          .map(toClient)
-          .filter((fiche) => (user ? fiche.domains.every(d => user.domains.includes(d)) : canAccess(account, fiche.domains, env)))
-        return json(request, 200, { fiches })
+        const rows = await listFicheRows(env, account, user?.id)
+        const personalDomains = user && new Set(user.domains)
+        const fiches = rows
+          .flatMap((row) => {
+            const domains = ficheDomains(row)
+            const readOnly = account === 'full' && row.shared_with_full === 1 && row.owner_id !== user?.id
+            const scope = readOnly ? sharedFicheDomains(row, domains) : domains
+            if (!scope || (readOnly && !canAccess('full', scope, env))) return []
+            const hasDomainAccess = personalDomains
+              ? scope.every((domain) => personalDomains.has(domain))
+              : readOnly || canAccess(account, scope, env)
+            if (!hasDomainAccess) return []
+            return [toClient(row, domains, readOnly)]
+          })
+        return privateJson(request, 200, { fiches })
       }
 
       if (request.method === 'POST' && parts.length === 1) {
@@ -459,6 +598,9 @@ export default {
 
       return json(request, 405, { error: 'Méthode refusée.' })
     } catch (error) {
+      if (parts[0] === 'fiche-access' && ficheAccessMigrationMissing(error)) {
+        return privateJson(request, 503, { error: 'La gestion des accès aux fiches sera disponible après la migration 0005 de la base de données.' })
+      }
       console.error(error)
       return json(request, 500, { error: 'La synchronisation a échoué. Réessayez.' })
     }

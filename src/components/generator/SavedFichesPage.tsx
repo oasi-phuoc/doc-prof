@@ -1,6 +1,6 @@
 import { openInteractive } from '@/interactive/navigation'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
-import { ACCESS_DOMAIN_OPTIONS, domainsForAccount, readAccessAccount } from '@/access'
+import { ACCESS_DOMAIN_OPTIONS } from '@/access'
 import { Header } from '@/components/generator/Header'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { DEFAULT_INSTITUTIONAL } from '@/components/math/PrintDocumentChrome'
@@ -66,8 +66,6 @@ export function SavedFichesPage({
   onOpenGenerator: () => void
   onLogout: () => void
 }) {
-  const account = readAccessAccount()
-  const allowed = useMemo(() => new Set(domainsForAccount(account)), [account])
   const [password, setPassword] = useState('')
   const [unlocked, setUnlocked] = useState(() => Boolean(readAccessPassword()))
   const [configured] = useState(fichesApiConfigured)
@@ -89,7 +87,7 @@ export function SavedFichesPage({
     setError(null)
     try {
       const rows = await listFiches()
-      setFiches(rows.filter((fiche) => fiche.domains.every((domain) => allowed.has(domain))))
+      setFiches(rows)
       setUnlocked(true)
     } catch (caught) {
       if (caught instanceof FichesApiError && caught.code === 'logistique-session') {
@@ -115,7 +113,7 @@ export function SavedFichesPage({
       try {
         const rows = await listFiches()
         if (cancelled) return
-        setFiches(rows.filter((fiche) => fiche.domains.every((domain) => allowed.has(domain))))
+        setFiches(rows)
       } catch (caught) {
         if (cancelled) return
         if (caught instanceof FichesApiError && caught.code === 'logistique-session') {
@@ -134,7 +132,7 @@ export function SavedFichesPage({
     return () => {
       cancelled = true
     }
-  }, [allowed, configured, unlocked])
+  }, [configured, unlocked])
 
   const domainOptions = useMemo(() => {
     const present = new Set<Domain>()
@@ -185,7 +183,12 @@ export function SavedFichesPage({
   }
 
   const openFiche = (fiche: SavedFiche) => {
-    stageFicheNavigation({ id: fiche.id, name: fiche.name, recipe: fiche.recipe })
+    stageFicheNavigation({
+      id: fiche.readOnly ? null : fiche.id,
+      name: fiche.name,
+      recipe: fiche.recipe,
+      ...(fiche.readOnly && { notice: 'Cette fiche est partagée en lecture. Vous pouvez enregistrer une copie.' }),
+    })
     onOpenGenerator()
   }
 
@@ -338,6 +341,7 @@ export function SavedFichesPage({
                 <li key={fiche.id} className="fiches-row">
                   <div className="fiches-row-text">
                     <strong>{fiche.name}</strong>
+                    {fiche.readOnly && <span>Partagée en lecture</span>}
                     {(fiche.recipe.pages[0]?.customMathAssessment || fiche.recipe.pages[0]?.customFrenchAssessment) && <span>Évaluation personnalisée</span>}
                     {fiche.recipe.savedBy && <span>Enregistré par {fiche.recipe.savedBy}</span>}
                     <span>
@@ -386,9 +390,11 @@ export function SavedFichesPage({
                           </button>
                         )}
                         <button className="button small" type="button" onClick={() => openInteractive(fiche.recipe, fiche.name, fiche.id)}>Jouer cette fiche</button>
-                        <button className="topbar-text-btn" type="button" onClick={() => setPendingDelete(fiche.id)}>
-                          Supprimer
-                        </button>
+                        {!fiche.readOnly && (
+                          <button className="topbar-text-btn" type="button" onClick={() => setPendingDelete(fiche.id)}>
+                            Supprimer
+                          </button>
+                        )}
                       </>
                     )}
                   </div>

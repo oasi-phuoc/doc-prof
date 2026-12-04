@@ -12,6 +12,8 @@ Les comptes personnels sont créés depuis **Catalogue → Comptes enseignants**
 
 La personne utilise ensuite **Mon compte** sur la page de connexion. Chaque compte voit ses propres fiches, et le nom du profil sert de nom d’enregistrement. Les anciennes fiches partagées restent accessibles avec les accès historiques. L’administrateur peut ajuster les domaines d’un compte ; les droits du serveur changent immédiatement, et la liste des domaines du navigateur est actualisée à la prochaine connexion.
 
+Dans **Comptes enseignants → Accès aux fiches pour le compte Full**, cliquez sur **Afficher les fiches** puis sur **Donner l’accès Full** à côté de la fiche personnelle à partager. Le compte Full peut alors l’ouvrir dans le **Catalogue des fiches** si tous ses domaines sont autorisés. Le propriétaire garde la possibilité de modifier la fiche. L’administrateur peut retirer le partage au même endroit.
+
 Les mots de passe ne sont ni renvoyés par l’API ni enregistrés en clair : dérivation PBKDF2-SHA256 avec un sel aléatoire par utilisateur et 100 000 itérations. Les sessions durent sept jours et sont révocables à la déconnexion ; seuls leurs condensats sont stockés dans D1. Cinq échecs de connexion bloquent le compte quinze minutes. La création des comptes et la modification des accès exigent le rôle administrateur côté serveur.
 
 ## Activation du serveur
@@ -67,6 +69,8 @@ La réponse porte `service: "clairfle-fiches"`. Le statut HTTP est 200 quand tou
 Lors d’une demande de gestion des comptes avec un mot de passe saisi, l’absence de `ACCESS_ADMIN` renvoie désormais une erreur de configuration explicite (503), au lieu de signaler un mauvais mot de passe. Un mot de passe incorrect reste refusé (401) ; aucune authentification n’est contournée.
 
 La migration `0002_personal_accounts.sql` crée les utilisateurs, sessions et propriétaires des fiches. La migration `0003_admin_accounts.sql` retire uniquement la table des anciens liens de confirmation ; utilisateurs, sessions et fiches sont conservés. La colonne historique `verified_at` indique désormais l’activation lors de la création par l’administrateur. Les anciens comptes en attente ne sont pas activés automatiquement.
+
+La migration `0005_fiche_access.sql` ajoute le partage Full en lecture. Pour activer le réglage sur D1, exécutez `npm run db:apply` depuis `api/fiches` avec un accès Cloudflare autorisé. Les fiches personnelles existantes sont privées par défaut.
 
 Après déploiement : créer deux comptes depuis l’admin, vérifier leur connexion sans e-mail, enregistrer une fiche avec chacun, puis contrôler que chacun retrouve uniquement ses propres fiches. Vérifier aussi l’attribution et le retrait d’un domaine supplémentaire.
 

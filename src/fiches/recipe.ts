@@ -47,6 +47,7 @@ export type SavedFiche = {
   createdAt: string
   updatedAt: string
   recipe: FicheRecipe
+  readOnly?: boolean
 }
 
 export type StagedFiche = {

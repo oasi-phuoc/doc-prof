@@ -8,23 +8,35 @@ import { createServer } from 'vite'
 
 const tests = ['tcf-csc', 'tcf-cfr', 'tcf-b1', 'tcm-csc', 'tcm-cfr']
 const template = JSON.parse(await readFile('docs/interactive/demo-source-recipe.json', 'utf8'))
-const schema = (await readFile('api/fiches/migrations/0001_fiches.sql', 'utf8')) + (await readFile('api/fiches/migrations/0002_personal_accounts.sql', 'utf8') + await readFile('api/fiches/migrations/0003_admin_accounts.sql', 'utf8'))
+const migrations = await Promise.all(['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0005_fiche_access.sql']
+  .map(name => readFile(`api/fiches/migrations/${name}`, 'utf8')))
 const originalTimingSafeEqual = Object.getOwnPropertyDescriptor(crypto.subtle, 'timingSafeEqual')
 Object.defineProperty(crypto.subtle, 'timingSafeEqual', { value: timingSafeEqual, configurable: true })
-const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
+const vite = await createServer({
+  server: { middlewareMode: true, hmr: false, ws: false },
+  appType: 'custom',
+  optimizeDeps: { noDiscovery: true, include: [] },
+})
 
 async function clientAccess(domains) {
-  const server = await createServer({ configFile: false, resolve: { alias: { '@': resolve('src') } }, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', define: {
-    'import.meta.env.VITE_ACCESS_DOMAINS_FULL': domains === undefined ? 'undefined' : JSON.stringify(domains),
-  } })
+  const server = await createServer({
+    configFile: false,
+    resolve: { alias: { '@': resolve('src') } },
+    server: { middlewareMode: true, hmr: false, ws: false },
+    appType: 'custom',
+    optimizeDeps: { noDiscovery: true, include: [] },
+    define: {
+      'import.meta.env.VITE_ACCESS_DOMAINS_FULL': domains === undefined ? 'undefined' : JSON.stringify(domains),
+    },
+  })
   try { return await server.ssrLoadModule('/src/access.ts') } finally { await server.close() }
 }
 
 try {
   const worker = (await vite.ssrLoadModule('/api/fiches/src/index.ts')).default
-  function harness(fullDomains) {
+  function harness(fullDomains, { withSharingMigration = true } = {}) {
     const db = new DatabaseSync(':memory:')
-    db.exec(schema)
+    db.exec((withSharingMigration ? migrations : migrations.slice(0, -1)).join(''))
     const env = { ACCESS_ADMIN: 'admin-fixture', ACCESS_FULL: 'full-fixture', ACCESS_PARTIAL: 'partial-fixture', ACCESS_DOMAINS_FULL: fullDomains, DB: {
       prepare(sql) {
         let values = []
@@ -45,6 +57,17 @@ try {
     } }
   }
   const data = (...domains) => ({ name: 'Fiche de vérification', recipe: { ...template, libreMode: false, libreSnapshot: null, pages: domains.map(domain => ({ ...template.pages[0], domain })) } })
+
+  async function activateOwner(h, domains) {
+    const credentials = { email: 'fiche-access@admin.vs.ch', password: 'Temoin-2026!' }
+    const owner = await h.request('POST', '/users', {
+      ...credentials, givenName: 'Camille', familyName: 'Exemple', domains,
+    }, 'admin')
+    assert.equal(owner.status, 201)
+    const login = await h.request('POST', '/auth/login', credentials, null)
+    assert.equal(login.status, 200)
+    return login.body.token
+  }
 
   await test('full client access includes all TCF/TCM tests without a domain environment variable', async () => {
     const { domainsForAccount, accountCanAccessDomain } = await clientAccess()
@@ -115,6 +138,102 @@ try {
       assert.deepEqual((await h.request('GET')).body.fiches, [])
       assert.equal((await h.request('POST', '/fiches', data('tcf-csc', 'tpf'))).status, 403)
       assert.equal((await h.request('PUT', `/fiches/${restricted.body.fiche.id}`, data('tcf-csc'))).status, 403)
+    } finally { h.close() }
+  })
+
+  await test('Full fiche sharing respects its domains and preserves legacy worksheet access', async () => {
+    const h = harness('algèbre')
+    try {
+      const legacy = await h.request('POST', '/fiches', data('algèbre'), 'admin')
+      assert.equal(legacy.status, 201)
+      const legacyId = legacy.body.fiche.id
+
+      const owner = await activateOwner(h, ['grammaire'])
+      const personal = await h.request('POST', '/fiches', data('algèbre', 'grammaire'), owner)
+      assert.equal(personal.status, 201)
+      const personalId = personal.body.fiche.id
+
+      const management = await h.request('GET', '/fiche-access', undefined, 'admin')
+      assert.equal(management.status, 200)
+      const byId = new Map(management.body.fiches.map(fiche => [fiche.id, fiche]))
+      assert.equal(byId.get(legacyId).personal, false)
+      assert.equal(byId.get(legacyId).fullDomainAccess, true)
+      assert.equal(byId.get(personalId).personal, true)
+      assert.equal(byId.get(personalId).fullDomainAccess, false)
+
+      for (const id of [legacyId, personalId]) {
+        const refused = await h.request('PUT', `/fiche-access/${id}`, { sharedWithFull: true }, 'admin')
+        assert.equal(refused.status, 400)
+      }
+      for (const role of ['full', 'partial']) {
+        const list = await h.request('GET', '/fiches', undefined, role)
+        assert.equal(list.status, 200)
+        assert.deepEqual(list.body.fiches.map(fiche => fiche.id), [legacyId])
+        assert.notEqual(list.body.fiches[0].readOnly, true)
+      }
+      const updated = await h.request('PUT', `/fiches/${legacyId}`, {
+        ...data('algèbre'), name: 'Fiche historique modifiée',
+      }, 'full')
+      assert.equal(updated.status, 200)
+      assert.equal(updated.body.fiche.name, 'Fiche historique modifiée')
+    } finally { h.close() }
+  })
+
+  await test('Full keeps its legacy worksheet access while migration 0005 is pending', async () => {
+    const h = harness(undefined, { withSharingMigration: false })
+    try {
+      const legacy = await h.request('POST', '/fiches', data('algèbre'), 'admin')
+      assert.equal(legacy.status, 201)
+      const owner = await activateOwner(h, [])
+      const personal = await h.request('POST', '/fiches', data('algèbre'), owner)
+      assert.equal(personal.status, 201)
+
+      const full = await h.request('GET')
+      assert.equal(full.status, 200)
+      assert.deepEqual(full.body.fiches.map(fiche => fiche.id), [legacy.body.fiche.id])
+      const personalList = await h.request('GET', '/fiches', undefined, owner)
+      assert.equal(personalList.status, 200)
+      assert.deepEqual(personalList.body.fiches.map(fiche => fiche.id), [personal.body.fiche.id])
+
+      const access = await h.request('GET', '/fiche-access', undefined, 'admin')
+      assert.equal(access.status, 503)
+      assert.match(access.body.error, /migration 0005/)
+      const grant = await h.request('PUT', `/fiche-access/${personal.body.fiche.id}`, { sharedWithFull: true }, 'admin')
+      assert.equal(grant.status, 503)
+      assert.match(grant.body.error, /migration 0005/)
+    } finally { h.close() }
+  })
+
+  await test('Full grant checks saved page and exercise domains after an edit', async () => {
+    const h = harness('algèbre')
+    try {
+      const owner = await activateOwner(h, [])
+      const base = data('algèbre')
+      const restrictedBlock = { ...base.recipe.pages[0], domain: 'tpf' }
+      const recipes = [
+        { ...base.recipe, libreMode: true, libreSnapshot: [restrictedBlock] },
+        { ...base.recipe, pages: [{ ...base.recipe.pages[0], extraBlocks: [restrictedBlock] }] },
+      ]
+      for (const recipe of recipes) {
+        const created = await h.request('POST', '/fiches', base, owner)
+        assert.equal(created.status, 201)
+        const id = created.body.fiche.id
+        const accessPath = `/fiche-access/${id}`
+        const grant = { sharedWithFull: true }
+        assert.equal((await h.request('PUT', accessPath, grant, 'admin')).status, 200)
+        assert((await h.request('GET')).body.fiches.some(fiche => fiche.id === id))
+
+        const edited = await h.request('PUT', `/fiches/${id}`, { ...base, recipe }, owner)
+        assert.equal(edited.status, 200)
+        assert.deepEqual(edited.body.fiche.domains, ['algèbre'])
+        const full = await h.request('GET')
+        assert.equal(full.status, 200)
+        assert.deepEqual(full.body.fiches, [])
+        const listing = await h.request('GET', '/fiche-access', undefined, 'admin')
+        assert.equal(listing.status, 200)
+        assert.equal(listing.body.fiches.find(fiche => fiche.id === id).fullDomainAccess, false)
+        assert.equal((await h.request('PUT', accessPath, grant, 'admin')).status, 400)
+      }
     } finally { h.close() }
   })
 

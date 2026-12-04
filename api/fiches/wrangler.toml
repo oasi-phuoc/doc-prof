@@ -28,7 +28,7 @@ persist = true
 
 [vars]
 ACCESS_DOMAINS_PARTIAL = "algèbre,géométrie,alphabetisation"
-ACCESS_DOMAINS_FULL = "algèbre,géométrie,gattegno,jeux,calligraphie,soutien-fr,grammaire,vocabulaire,société,santé,tcm-cfr,tcm-csc,acm,alphabetisation,tcf-csc,tcf-cfr"
+ACCESS_DOMAINS_FULL = "algèbre,géométrie,gattegno,jeux,calligraphie,soutien-fr,grammaire,vocabulaire,société,vie-scolaire,santé,logique,tcm-cfr,tcm-csc,acm,alphabetisation,tcf-csc,tcf-cfr"
 COMPETITION_ORIGINS = "https://doc-prof.vercel.app"
 
 [[ratelimits]]

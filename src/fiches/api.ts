@@ -44,6 +44,7 @@ function parseSaved(value: unknown): SavedFiche | null {
     createdAt: value.createdAt,
     updatedAt: value.updatedAt,
     recipe,
+    ...(value.readOnly === true ? { readOnly: true } : {}),
   }
 }
 
@@ -89,9 +90,14 @@ export async function request(path: string, init?: RequestInit): Promise<unknown
     )
   }
   if (response.status === 403) {
-    throw new FichesApiError('forbidden', 'Ce compte ne peut pas enregistrer cette fiche.')
+    throw new FichesApiError('forbidden', path.startsWith('/fiche-access')
+      ? 'Le serveur n’autorise pas ce partage de fiche.'
+      : 'Ce compte ne peut pas enregistrer cette fiche.')
   }
   if (response.status === 404) {
+    if (path === '/fiche-access') {
+      throw new FichesApiError('missing', 'La gestion de l’accès aux fiches doit encore être activée sur le serveur.')
+    }
     throw new FichesApiError('missing', path.startsWith('/users') ? 'La gestion des comptes doit encore être activée sur le serveur.' : 'Cette fiche n’existe plus.')
   }
   if (response.status === 413) {
@@ -116,6 +122,48 @@ export async function listFiches(): Promise<SavedFiche[]> {
   const body = await request('/fiches')
   if (!isRecord(body) || !Array.isArray(body.fiches)) return []
   return body.fiches.map(parseSaved).filter((fiche): fiche is SavedFiche => fiche !== null)
+}
+
+export type FicheAccess = {
+  id: string
+  name: string
+  domains: string[]
+  personal: boolean
+  sharedWithFull: boolean
+  fullDomainAccess: boolean
+}
+
+function parseFicheAccess(value: unknown): FicheAccess {
+  if (!isRecord(value) || typeof value.id !== 'string' || typeof value.name !== 'string'
+    || !Array.isArray(value.domains) || !value.domains.every((domain) => typeof domain === 'string')
+    || typeof value.personal !== 'boolean' || typeof value.sharedWithFull !== 'boolean'
+    || typeof value.fullDomainAccess !== 'boolean') {
+    throw new FichesApiError('validation', 'Les accès à cette fiche sont illisibles.')
+  }
+  return {
+    id: value.id,
+    name: value.name,
+    domains: value.domains,
+    personal: value.personal,
+    sharedWithFull: value.sharedWithFull,
+    fullDomainAccess: value.fullDomainAccess,
+  }
+}
+
+export async function listFicheAccess(): Promise<FicheAccess[]> {
+  const body = await request('/fiche-access')
+  if (!isRecord(body) || !Array.isArray(body.fiches)) {
+    throw new FichesApiError('validation', 'La liste des accès aux fiches est illisible.')
+  }
+  return body.fiches.map(parseFicheAccess)
+}
+
+export async function setFicheFullAccess(id: string, sharedWithFull: boolean): Promise<FicheAccess> {
+  const body = await request(`/fiche-access/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    body: JSON.stringify({ sharedWithFull }),
+  })
+  return parseFicheAccess(isRecord(body) ? body.fiche : null)
 }
 
 function ficheRequestBody(name: string, recipe: FicheRecipe) {
