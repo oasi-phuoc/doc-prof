@@ -36,5 +36,24 @@
     "task": "Signalez la panne. Demandez où trouver une autre bouilloire pour ce soir.",
     "model": "Bonjour, je crois que la bouilloire ne chauffe plus. Est-ce qu’on peut en emprunter une autre pour ce soir ?",
     "reply": "Oui, je vais chercher celle de réserve. Je signalerai la panne demain."
+  },
+  {
+    "id": "partager-lusage-de-la-machine-a-laver",
+    "title": "Se mettre d’accord pour utiliser la machine à laver",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-partager-lusage-de-la-machine-a-laver.webp"
+    ],
+    "description": "Deux personnes se retrouvent à la buanderie du foyer. La machine est déjà utilisée. Elles comparent leurs horaires et se mettent d’accord sur un ordre.",
+    "questions": [
+      "Où se passe la scène ?",
+      "Qu’est-ce que les deux personnes ont apporté ?",
+      "Comment peuvent-elles éviter d’attendre trop longtemps ?"
+    ],
+    "learner": "une jeune résidente qui veut laver son linge",
+    "partner": "une personne qui attend la fin de sa lessive",
+    "place": "la buanderie commune",
+    "task": "Demandez quand la machine sera libre et proposez un moment pour commencer votre lessive.",
+    "model": "La machine sera libre dans combien de temps ? Si je reviens dans trente minutes, je peux mettre mon linge après toi ?",
+    "reply": "Oui. Je viens chercher mon linge dans vingt minutes. Tu peux utiliser la machine ensuite."
   }
 ]

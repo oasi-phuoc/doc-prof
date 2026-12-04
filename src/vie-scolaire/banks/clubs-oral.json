@@ -36,5 +36,24 @@
     "task": "Proposez un jour d’arrosage. Demandez quand votre camarade est libre.",
     "model": "Je peux arroser mardi après les cours. Tu serais libre jeudi ? On pourrait faire chacun un jour.",
     "reply": "Jeudi, c’est possible pour moi. On pose l’arrosoir dans la cabane après l’avoir utilisé."
+  },
+  {
+    "id": "aider-au-stand-du-club-photo",
+    "title": "Proposer son aide au stand du club photo",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-aider-au-stand-du-club-photo.webp"
+    ],
+    "description": "Deux élèves préparent le stand du club photo pour la journée des clubs. Une élève propose son aide et demande ce qu’elle doit apporter.",
+    "questions": [
+      "Quel matériel voit-on sur le stand ?",
+      "Pourquoi les deux élèves préparent-ils cette table ?",
+      "Que peuvent-ils faire pour accueillir les visiteurs ?"
+    ],
+    "learner": "une élève qui veut aider à la journée des clubs",
+    "partner": "un membre du club photo",
+    "place": "le stand photo dans le préau",
+    "task": "Proposez une tâche et demandez quoi apporter au stand.",
+    "model": "Je peux accueillir les visiteurs devant le stand. Il faut apporter mon appareil photo ou seulement quelques photos imprimées ?",
+    "reply": "Apporte quelques photos imprimées. On utilisera l’appareil du club pour la démonstration."
   }
 ]

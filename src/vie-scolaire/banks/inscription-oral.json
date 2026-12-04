@@ -36,5 +36,24 @@
     "task": "Signalez votre nouvelle adresse. Demandez où donner le formulaire et quand le dossier sera à jour.",
     "model": "Bonjour, j’ai déménagé la semaine dernière. Voici mon nouveau formulaire. Il faut le déposer ici ? À partir de quand recevrai-je le courrier à la nouvelle adresse ?",
     "reply": "Laissez-le ici, s’il vous plaît. Nous mettrons le dossier à jour avant vendredi."
+  },
+  {
+    "id": "demander-une-place-sur-liste-attente",
+    "title": "Demander une place sur la liste d’attente",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-une-place-sur-liste-attente.webp"
+    ],
+    "description": "À l’accueil de l’école, une élève souhaite suivre un cours qui est déjà complet. Elle demande comment laisser ses coordonnées au cas où une place se libérerait.",
+    "questions": [
+      "Où la jeune fille demande-t-elle de l’aide ?",
+      "Quels documents sont posés au comptoir ?",
+      "Que peut-elle demander si le cours est complet ?"
+    ],
+    "learner": "une élève qui veut s’inscrire à un cours complet",
+    "partner": "la secrétaire de l’école",
+    "place": "l’accueil de l’école",
+    "task": "Demandez comment rejoindre la liste d’attente et comment l’école vous préviendra.",
+    "model": "Bonjour, on m’a dit que le cours est complet. Est-ce que je peux m’inscrire sur la liste d’attente ? Vous me préviendrez par téléphone ou par courriel ?",
+    "reply": "Oui. Laissez votre adresse de courriel sur ce formulaire. On vous écrira si une place se libère."
   }
 ]

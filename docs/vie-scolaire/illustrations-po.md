@@ -53,3 +53,16 @@ Les 40 images de ce lot reprennent le rendu de l’ordonnance validée et les r�
 | B1 | [Demander un retour après un examen](../../src/vie-scolaire/banks/examens-oral.json) | 1 |
 | B1 | [Laisser chacun terminer dans une discussion](../../src/vie-scolaire/banks/respect-oral.json) | 1 |
 | B1 | [Proposer une autre visite quand le groupe est complet](../../src/vie-scolaire/banks/sortie-oral.json) | 1 |
+
+## Six nouveaux sujets A2 et B1
+
+Chaque situation s’appuie sur une scène individuelle au format 4:3. Les élèves s’entraînent à partager une tâche, à demander une information ou à expliquer leur besoin avant un oral. Les illustrations reprennent l’ordonnance originale validée et les deux scènes de référence Réussir DELF A1. [Skill Images TCF](../../.claude/skills/images-tcf/SKILL.md)
+
+| Niveau | Situation | Scènes |
+|---|---|---:|
+| A2 | [Répartir le travail d’une affiche](../../src/vie-scolaire/banks/devoirs-oral.json) | 1 |
+| A2 | [Demander une place sur la liste d’attente](../../src/vie-scolaire/banks/inscription-oral.json) | 1 |
+| A2 | [Choisir une enveloppe à la bonne taille](../../src/vie-scolaire/banks/papeterie-oral.json) | 1 |
+| A2 | [Se mettre d’accord pour utiliser la machine à laver](../../src/vie-scolaire/banks/foyer-oral.json) | 1 |
+| A2 | [Proposer son aide au stand du club photo](../../src/vie-scolaire/banks/clubs-oral.json) | 1 |
+| B1 | [Préparer un oral quand la lecture prend plus de temps](../../src/vie-scolaire/banks/examens-oral.json) | 1 |

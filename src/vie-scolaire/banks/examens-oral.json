@@ -36,5 +36,24 @@
     "task": "Demandez un exemple. Expliquez votre difficulté et proposez un exercice pour progresser.",
     "model": "Je comprends l’idée de la correction, mais je ne sais pas où mon raisonnement manque d’explications. Pourriez-vous me montrer un exemple ? Je pourrais refaire une question et vous montrer comment je justifie ma réponse.",
     "reply": "Oui. On reprend ensemble ton deuxième exercice. Ensuite, tu peux t’entraîner sur une question similaire."
+  },
+  {
+    "id": "demander-du-temps-pour-lire-la-consigne",
+    "title": "Préparer un oral quand la lecture prend plus de temps",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-demander-du-temps-pour-lire-la-consigne.webp"
+    ],
+    "description": "Avant un examen oral, Sacha explique à la responsable que la lecture des consignes lui prend du temps. Il demande quelle aide est prévue et comment la solliciter.",
+    "questions": [
+      "Quels documents sont devant l’élève ?",
+      "Quelle difficulté peut-il expliquer ?",
+      "Comment peut-il demander une aide de manière précise ?"
+    ],
+    "learner": "Sacha, un élève qui veut connaître les règles de l’oral",
+    "partner": "la personne chargée de préparer l’examen",
+    "place": "dans une petite salle avant l’épreuve",
+    "task": "Dites que la lecture vous prend du temps. Demandez quelle aide est possible.",
+    "model": "Je comprends les consignes, mais j’ai besoin de plus de temps pour les lire. Est-ce qu’il y a un temps de préparation prévu ? Si j’ai besoin d’aide, à quel moment dois-je en parler ?",
+    "reply": "Tu peux nous prévenir avant la date de l’oral. Je te montre les modalités prévues pour que tu saches quoi demander."
   }
 ]

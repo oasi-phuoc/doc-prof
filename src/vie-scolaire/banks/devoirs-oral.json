@@ -36,5 +36,24 @@
     "task": "Expliquez pourquoi le devoir est en retard. Proposez une nouvelle date.",
     "model": "Madame, je n’ai pas fini le devoir parce que l’ordinateur de la bibliothèque était en panne. Est-ce que je peux vous le rendre lundi matin ?",
     "reply": "D’accord pour lundi matin. Apporte ce que tu as déjà fait et demande de l’aide si tu bloques."
+  },
+  {
+    "id": "repartir-le-travail-dune-affiche",
+    "title": "Répartir le travail d’une affiche",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-repartir-le-travail-dune-affiche.webp"
+    ],
+    "description": "À la bibliothèque, deux élèves préparent une affiche à rendre ensemble. Ils regardent leur brouillon et se mettent d’accord sur les tâches de chacun.",
+    "questions": [
+      "Que préparent les deux élèves ?",
+      "Quel matériel ont-ils devant eux ?",
+      "Comment peuvent-ils partager le travail ?"
+    ],
+    "learner": "un élève qui travaille avec une camarade",
+    "partner": "la camarade qui prépare la même affiche",
+    "place": "une table de la bibliothèque",
+    "task": "Proposez qui écrit et qui fait les dessins. Fixez un moment pour réunir les deux parties.",
+    "model": "Je peux écrire le titre et les deux phrases. Tu fais les dessins ? On rassemble tout demain à midi à la bibliothèque.",
+    "reply": "D’accord. J’apporte les dessins et les feutres demain."
   }
 ]

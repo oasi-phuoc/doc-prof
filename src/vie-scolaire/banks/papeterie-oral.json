@@ -36,5 +36,24 @@
     "task": "Expliquez votre projet. Demandez quel carnet convient au feutre et combien il coûte.",
     "model": "Je voudrais faire un carnet de dessins au feutre. Est-ce que le papier de ce carnet blanc est assez épais ? Combien coûte-t-il ?",
     "reply": "Le carnet aux pages blanches convient. Le papier est plus épais et il coûte six francs."
+  },
+  {
+    "id": "choisir-une-enveloppe-sans-plier-la-feuille",
+    "title": "Choisir une enveloppe à la bonne taille",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-une-enveloppe-sans-plier-la-feuille.webp"
+    ],
+    "description": "À la papeterie, une élève veut envoyer une grande feuille sans la plier. Le vendeur lui montre deux enveloppes. Elle compare leur taille et demande le prix.",
+    "questions": [
+      "Quels objets le vendeur montre-t-il ?",
+      "Pourquoi la petite enveloppe pose-t-elle un problème ?",
+      "Que peut demander la jeune fille avant de payer ?"
+    ],
+    "learner": "une élève qui veut envoyer une feuille sans la plier",
+    "partner": "le vendeur de la papeterie",
+    "place": "le comptoir de la papeterie",
+    "task": "Demandez une enveloppe où la feuille entre sans pli, puis demandez le prix.",
+    "model": "Bonjour, je dois envoyer cette feuille sans la plier. Est-ce qu’elle entre dans la grande enveloppe ? Combien coûte cette enveloppe ?",
+    "reply": "Oui, cette grande enveloppe convient. Elle coûte un franc cinquante."
   }
 ]
