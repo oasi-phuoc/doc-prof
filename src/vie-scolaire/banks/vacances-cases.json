@@ -26,7 +26,7 @@
   {
     "id": "bateau-suspendu-sur-le-lac",
     "title": "Bateau suspendu sur le lac",
-    "genre": "panneau",
+    "genre": "annonce",
     "sender": "Embarcadère",
     "body": "Les départs de 11 h et de midi sont annulés à cause du vent fort. Les billets restent valables pour la prochaine traversée annoncée. Revenez près de la caisse à 13 h pour les nouvelles.",
     "questions": [
@@ -122,7 +122,7 @@
   {
     "id": "sentier-ferme-apres-lorage",
     "title": "Sentier fermé après l’orage",
-    "genre": "panneau",
+    "genre": "annonce",
     "sender": "Office du tourisme",
     "body": "Le sentier rouge est fermé à cause d’un arbre tombé. Le chemin bleu reste ouvert. Suivez-le au départ de la place du village. Comptez une heure de marche.",
     "questions": [

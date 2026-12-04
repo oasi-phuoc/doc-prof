@@ -122,7 +122,7 @@
   {
     "id": "depart-reporte-pour-neuchatel",
     "title": "Départ reporté pour Neuchâtel",
-    "genre": "panneau",
+    "genre": "annonce",
     "sender": "Gare régionale",
     "body": "Le train pour Neuchâtel prévu à 10 h 07 partira à 10 h 32 de la voie 3. Le café de la gare reste ouvert pendant l’attente.",
     "questions": [
@@ -506,7 +506,7 @@
   {
     "id": "nouveau-trajet-du-cortege",
     "title": "Nouveau trajet du cortège",
-    "genre": "panneau",
+    "genre": "annonce",
     "sender": "Organisateurs du défilé",
     "body": "À cause d’un chantier, le cortège n’entre plus dans la rue Haute. Il passe devant la poste à 15 h 20 puis se termine au parc. Voir le cortège reste gratuit.",
     "questions": [

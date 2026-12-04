@@ -9,7 +9,7 @@ import { schoolQuestion } from './questions'
 import type { SchoolLesson, SchoolLevel } from './types'
 import rawReferences from './banks/references.json'
 
-type DocumentGenre = 'email' | 'whatsapp' | 'affiche' | 'publicite' | 'panneau'
+type DocumentGenre = 'email' | 'whatsapp' | 'affiche' | 'annonce' | 'publicite' | 'panneau'
 type SchoolCase = {
   id: string
   title: string
@@ -114,11 +114,12 @@ function authoredWriting(lesson: SchoolLesson, entry: SchoolCase): SchoolCommuni
 }
 
 function authoredSpeaking(lesson: SchoolLesson, entry: OralCase): SchoolCommunicationSupport {
+  const observation = lesson.level === 'A1'
+    ? 'Regardez les quatre images. Racontez la situation dans l’ordre.'
+    : 'Regardez l’image. Décrivez la situation et jouez le dialogue.'
   const exercise: TcfPoImageInteraction = {
     ...core(lesson, 'po', entry.title, entry.id), competence: 'PO', type_exercice: 'image_interaction',
-    consigne: lesson.level === 'A1'
-      ? 'Regardez les quatre images. Racontez la situation dans l’ordre.'
-      : 'Regardez l’image. Décrivez la situation et jouez le dialogue.',
+    consigne: `${observation}\n${entry.task}`,
     support: {
       images: entry.images, description_modele: entry.description, questions: entry.questions,
       je_suis: entry.partner, vous_etes: entry.learner, lieu: entry.place, vous_voulez: entry.task,

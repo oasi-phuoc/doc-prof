@@ -1,0 +1,24 @@
+[
+  {
+    "id": "decouper-puis-coller",
+    "title": "Comprendre la consigne de découpage",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-decouper-puis-coller-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-decouper-puis-coller-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-decouper-puis-coller-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-decouper-puis-coller-04.webp"
+    ],
+    "description": "Imani a une feuille bleue. Elle demande ce qu’il faut faire. Son camarade lui montre le papier. Imani découpe la feuille, puis colle la forme sur une feuille blanche.",
+    "questions": [
+      "Que montre le camarade ?",
+      "Avec quoi Imani découpe-t-elle le papier ?",
+      "Que voit-on sur la dernière image ?"
+    ],
+    "learner": "Imani, une élève qui veut suivre la consigne",
+    "partner": "le camarade assis à côté de vous",
+    "place": "une table de la salle de classe",
+    "task": "Demandez ce qu’il faut faire d’abord. Vérifiez ce qu’il faut faire après.",
+    "model": "Qu’est-ce que je fais d’abord ? Je découpe la feuille ? Et après, je colle la forme ici ?",
+    "reply": "Oui. D’abord tu découpes. Puis tu colles la forme sur la feuille blanche."
+  }
+]

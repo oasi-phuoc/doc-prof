@@ -119,7 +119,7 @@ export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
     case 'ce':
     case 'po':
     case 'pe': {
-      const bank = schoolCommunicationBank(config.topic, kind)
+      const bank = schoolCommunicationBank(id, kind)
       const exercise = bank.find(({ exercise }) => exercise.id === config.schoolSupportId)?.exercise ?? bank[0]?.exercise
       if (!exercise) return null
       return {

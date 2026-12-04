@@ -88,3 +88,15 @@ test('les PO illustrées proposent quatre scènes en A1 et une scène en A2', ()
     }
   }
 })
+
+test('les scénarios originaux donnent une tâche orale et un modèle de dialogue', () => {
+  for (const id of ['reglement', 'devoirs']) {
+    const topic = `vie-scolaire-${id}`
+    const { exercise } = schoolCommunicationBank(topic, 'po')[0]
+    assert.equal(exercise.type_exercice, 'image_interaction')
+    const config = { ...defaultPage('vie-scolaire'), topic, exerciseType: `${topic}-po`, schoolSupportId: exercise.id }
+    const pages = buildWorksheets([config], 42)
+    assert(pages.some(({ blocks }) => blocks.some(({ instruction }) => instruction.includes(exercise.support.vous_voulez))))
+    assert.equal(exercise.support.repliques.length, 2)
+  }
+})

@@ -26,9 +26,9 @@ Chaque écoute propose des questions et le mode Vrai ou faux. En mode Questions,
 
 ### Banques de communication
 
-Les 19 thèmes disposent chacun de **25 CE et 25 PE originales**, soit 475 sujets par compétence. La CE ajoute 130 supports de Grammaire et du TCF. Les 605 documents sont proposés en texte et en image dans le générateur. Les images de documents conservent le texte des supports et reprennent les mises en page de la messagerie, du mail, de l’affiche, de la publicité et du panneau. Une vérification automatique des 605 rendus a comparé le texte et contrôlé le cadrage. [Banques](../../src/vie-scolaire/banks) · [Registre des reprises](../../src/vie-scolaire/banks/references.json)
+Les 19 thèmes disposent chacun de **25 CE et 25 PE originales**, soit 475 sujets par compétence. La CE ajoute 130 supports de Grammaire et du TCF. Les 605 documents sont proposés en texte et en image dans le générateur. Les images de documents conservent le texte des supports et reprennent les mises en page du message WhatsApp, du mail, de l’affiche, de l’annonce, de la publicité et du panneau. Une vérification automatique des 605 rendus a comparé le texte et contrôlé le cadrage. [Banques](../../src/vie-scolaire/banks) · [Registre des reprises](../../src/vie-scolaire/banks/references.json)
 
-La banque de PO est en cours d’extension vers 25 sujets originaux par thème. Les sujets intégrés disposent de quatre images individuelles au niveau A1, d’une image au niveau A2 et d’une situation à discuter au niveau B1. Les 45 reprises de Grammaire et du TCF restent proposées en complément. [Scènes originales et références](illustrations-po.md)
+La banque de PO est en cours d’extension vers 25 sujets originaux par thème. Les 14 sujets originaux intégrés utilisent 20 illustrations. Les séquences A1 comptent quatre scènes individuelles. Les nouveaux sujets A2 et B1 s’appuient sur une scène unique. Les 45 reprises de Grammaire et du TCF restent proposées en complément. [Scènes originales et références](illustrations-po.md)
 
 ## Détail du lot du 29 novembre
 

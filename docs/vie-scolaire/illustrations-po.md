@@ -1,12 +1,13 @@
 # Vie scolaire · illustrations de production orale
 
-Les nouvelles scènes sont des illustrations Photo-ImageGen au format paysage 4:3. Les références du TCF fixent le cadrage, le rendu des visages, la lumière naturelle et les couleurs. Les élèves ont des apparences, des parcours et des rôles divers. Les nationalités des personnages qui figurent dans un scénario se lisent dans le texte de présentation. Les vêtements, le lieu et la physionomie ne servent pas à les déduire. [Scène de référence au cinéma](../../public/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png) · [Scène de référence dans le bus](../../public/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png)
+Les scènes originales sont des illustrations numériques semi-réalistes produites avec ImageGen au format paysage 4:3. Le référentiel de **production orale du TCF** fixe le modelé doux, les contours fins, les matières mates et la lumière diffuse. Les scènes de classe et de bibliothèque aident à composer les situations scolaires. Les élèves ont des apparences, des parcours et des rôles divers. Les nationalités mentionnées dans un scénario figurent dans le texte de présentation. [Référence validée « Ordonnance à la pharmacie »](../../public/lib/images/tcf/po/a2/pharmacie-ordonnance.webp) · [Référentiel](../tcf/style-images.md) · [Présentation en classe A1](../../public/lib/images/tcf/po/a1/classe-presentation-1.webp) · [À la bibliothèque A2](../../public/lib/images/tcf/po/a2/bibliotheque.webp)
 
 Chaque rangée renvoie au scénario et aux fichiers utilisés. Les nouveaux sujets A1 gardent les personnages reconnaissables dans quatre actions successives. Les sujets A2 et B1 montrent une seule scène de départ.
 
 | Niveau | Situation | Scènes |
 |---|---|---:|
 | A1 | [Rapporter une écharpe trouvée](../../src/vie-scolaire/banks/reglement-oral.json) | 4 |
+| A1 | [Comprendre la consigne de découpage](../../src/vie-scolaire/banks/consignes-oral.json) | 4 |
 | A2 | [Comprendre un énoncé à deux](../../src/vie-scolaire/banks/devoirs-oral.json) | 1 |
 | A2 | [Compléter un dossier d’inscription](../../src/vie-scolaire/banks/inscription-oral.json) | 1 |
 | A2 | [Échanger une pochette abîmée](../../src/vie-scolaire/banks/papeterie-oral.json) | 1 |

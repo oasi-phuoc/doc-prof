@@ -2240,13 +2240,13 @@
     "label": "La permanence du secrétariat",
     "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-horaires-ce-la-permanence-du-secretariat.webp",
     "sourceKey": "{\"support\":{\"titre\":\"La permanence du secrétariat\",\"texte\":\"Le secrétariat ouvre le matin de 8 h à 11 h. Il est fermé le mercredi. L’après-midi, il reçoit sur rendez-vous.\",\"image\":null},\"scene\":\"La permanence du secrétariat\",\"theme\":\"Horaires de l’école\"}",
-    "genre": "affiche",
+    "genre": "annonce",
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 418
+    "height": 422
   },
   {
     "id": "vie-scolaire-horaires-ce-lhoraire-du-stage",
@@ -4424,13 +4424,13 @@
     "label": "Participer au tournoi sans jouer",
     "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-sport-ce-participer-au-tournoi-sans-jouer.webp",
     "sourceKey": "{\"support\":{\"titre\":\"Participer au tournoi sans jouer\",\"texte\":\"Les bénévoles tiennent la table des scores et accueillent les équipes. On peut aider une heure. Les jeunes bénévoles travaillent avec une personne adulte.\",\"image\":null},\"scene\":\"Participer au tournoi sans jouer\",\"theme\":\"Faire du sport\"}",
-    "genre": "affiche",
+    "genre": "annonce",
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 464
+    "height": 468
   },
   {
     "id": "vie-scolaire-sport-ce-une-licence-pour-le-championnat",
@@ -6946,13 +6946,13 @@
     "label": "Libérer le palier pour les travaux",
     "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-immeuble-ce-liberer-le-palier-pour-les-travaux.webp",
     "sourceKey": "{\"support\":{\"titre\":\"Libérer le palier pour les travaux\",\"texte\":\"Les peintres interviennent jeudi de 8 h à 12 h. Retirez les chaussures et les plantes du palier mercredi soir. Ne touchez pas les portes pendant le séchage.\",\"image\":null},\"scene\":\"Libérer le palier pour les travaux\",\"theme\":\"Le règlement de l’immeuble\"}",
-    "genre": "panneau",
+    "genre": "annonce",
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 472
+    "height": 468
   },
   {
     "id": "vie-scolaire-immeuble-ce-les-chaussures-sur-le-tapis-dentree",
@@ -7362,26 +7362,26 @@
     "label": "Départ reporté pour Neuchâtel",
     "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-weekend-ce-depart-reporte-pour-neuchatel.webp",
     "sourceKey": "{\"support\":{\"titre\":\"Départ reporté pour Neuchâtel\",\"texte\":\"Le train pour Neuchâtel prévu à 10 h 07 partira à 10 h 32 de la voie 3. Le café de la gare reste ouvert pendant l’attente.\",\"image\":null},\"scene\":\"Départ reporté pour Neuchâtel\",\"theme\":\"Raconter son week-end\"}",
-    "genre": "panneau",
+    "genre": "annonce",
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 426
+    "height": 422
   },
   {
     "id": "vie-scolaire-weekend-ce-nouveau-trajet-du-cortege",
     "label": "Nouveau trajet du cortège",
     "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-weekend-ce-nouveau-trajet-du-cortege.webp",
     "sourceKey": "{\"support\":{\"titre\":\"Nouveau trajet du cortège\",\"texte\":\"À cause d’un chantier, le cortège n’entre plus dans la rue Haute. Il passe devant la poste à 15 h 20 puis se termine au parc. Voir le cortège reste gratuit.\",\"image\":null},\"scene\":\"Nouveau trajet du cortège\",\"theme\":\"Raconter son week-end\"}",
-    "genre": "panneau",
+    "genre": "annonce",
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 472
+    "height": 468
   },
   {
     "id": "vie-scolaire-weekend-ce-delf-a1v-ce-023",
@@ -7440,26 +7440,26 @@
     "label": "Bateau suspendu sur le lac",
     "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-vacances-ce-bateau-suspendu-sur-le-lac.webp",
     "sourceKey": "{\"support\":{\"titre\":\"Bateau suspendu sur le lac\",\"texte\":\"Les départs de 11 h et de midi sont annulés à cause du vent fort. Les billets restent valables pour la prochaine traversée annoncée. Revenez près de la caisse à 13 h pour les nouvelles.\",\"image\":null},\"scene\":\"Bateau suspendu sur le lac\",\"theme\":\"Les vacances\"}",
-    "genre": "panneau",
+    "genre": "annonce",
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 472
+    "height": 468
   },
   {
     "id": "vie-scolaire-vacances-ce-sentier-ferme-apres-lorage",
     "label": "Sentier fermé après l’orage",
     "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-vacances-ce-sentier-ferme-apres-lorage.webp",
     "sourceKey": "{\"support\":{\"titre\":\"Sentier fermé après l’orage\",\"texte\":\"Le sentier rouge est fermé à cause d’un arbre tombé. Le chemin bleu reste ouvert. Suivez-le au départ de la place du village. Comptez une heure de marche.\",\"image\":null},\"scene\":\"Sentier fermé après l’orage\",\"theme\":\"Les vacances\"}",
-    "genre": "panneau",
+    "genre": "annonce",
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 472
+    "height": 468
   },
   {
     "id": "vie-scolaire-vacances-ce-deux-nuits-au-bord-du-village",
@@ -7752,13 +7752,13 @@
     "label": "Neige annoncée pendant la randonnée",
     "src": "/lib/images/vie-scolaire/ce-documents/vie-scolaire-sortie-ce-neige-annoncee-pendant-la-randonnee.webp",
     "sourceKey": "{\"support\":{\"titre\":\"Neige annoncée pendant la randonnée\",\"texte\":\"Si le bulletin prévoit de la neige sur le chemin, la randonnée est remplacée par une visite intérieure du centre. La décision est prise à 7 h le jour même. Le bus garde le même départ.\",\"image\":null},\"scene\":\"Neige annoncée pendant la randonnée\",\"theme\":\"Organiser une sortie\"}",
-    "genre": "panneau",
+    "genre": "annonce",
     "engine": "document-render",
     "fontFamily": "URW Gothic",
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 472
+    "height": 468
   },
   {
     "id": "vie-scolaire-sortie-ce-compter-avant-le-depart",
