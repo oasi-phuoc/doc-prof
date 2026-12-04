@@ -2878,6 +2878,22 @@ test('le lot v122 note les 99 questions ouvertes de Stockage et manutention', ()
   assert.equal(examples.get(313).unit.assessment.points, 2)
 })
 
+test('le lot v123 note les 144 questions ouvertes de Distribution et transports', () => {
+  const examples = validateHistoricalOpenRubrics('v122', 'v123', {
+    601: 5, 602: 62, 603: 3, 604: 20, 605: 20, 606: 2, 607: 3, 608: 2, 610: 9, 611: 8, 616: 10,
+  })
+  for (const { unit } of examples.values()) {
+    assert.equal(unit.approvedFor.includes('AFP'), unit.module !== '604', unit.id)
+    assert(unit.approvedFor.includes('CFC'), unit.id)
+  }
+  assert.match(examples.get(730).unit.assessment.criteria, /trajet physique[\s\S]*intermédiaire commercial/)
+  assert.match(examples.get(810).unit.assessment.criteria, /50 g inclus[\s\S]*trafic intérieur et le courrier importé/)
+  assert.match(examples.get(820).unit.assessment.criteria, /50 g inclus[\s\S]*20 kg[\s\S]*30 kg/)
+  assert.match(examples.get(806).unit.assessment.criteria, /sans réserve[\s\S]*paiement du transport/)
+  assert.match(examples.get(806).unit.answer, /exceptions.*dol ou de faute grave/)
+  assert.match(examples.get(827).unit.assessment.criteria, /trajets locaux[\s\S]*trajet principal[\s\S]*même unité de chargement/)
+})
+
 test('les variantes Libre de chaque trame conservent les modules, les notes et les données partagées', () => {
   const { logistiqueStoryTemplates, logistiqueStoryQuestions, logistiqueStoryQuestionChoices,
     originalLogistiqueStoryQuestion } = load(root + '/src/logistique/evaluation.ts')
