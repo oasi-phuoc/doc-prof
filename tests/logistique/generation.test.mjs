@@ -342,6 +342,18 @@ test('les résumés 105 à 110 reprennent les 214 paragraphes tout en gardant le
   assert.match(text('110'), /250 pièces nécessaires − 100 disponibles − 50 attendues[\s\S]*360 ÷ 1,5[\s\S]*90,46 %[\s\S]*53,25 %/)
 })
 
+test('les résumés 201 à 205 reprennent les 112 paragraphes sur la relation client, le marché et le marketing', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-fondations-v126', 'logistique-resumes-service-client-v127',
+    { 201: 14, 202: 29, 203: 24, 204: 16, 205: 29 }, '../../docs/logistique/preparation/registre-resumes-201-205-v127.tsv')
+  const text = (code) => reviewed.find(({ module }) => code === module).summaryBlocks
+    .map(({ text, items, caption }) => text ?? items?.join('\n') ?? caption).join('\n')
+  assert.match(text('201'), /acheteur[\s\S]*débiteur[\s\S]*client interne[\s\S]*chiffre d’affaires[\s\S]*encaissement/)
+  assert.match(text('202'), /Corporate Identity[\s\S]*Management by Objectives \(MbO\)[\s\S]*management by exception/)
+  assert.match(text('203'), /fenêtre de Johari[\s\S]*Zone aveugle[\s\S]*eustress[\s\S]*distress[\s\S]*ergonomie/)
+  assert.match(text('204'), /Monopole[\s\S]*Oligopole[\s\S]*Polypole[\s\S]*Monopsone[\s\S]*180 bacs sur 1 200[\s\S]*15 %/)
+  assert.match(text('205'), /Product, Price, Place et Promotion[\s\S]*AIDA[\s\S]*taux de clics[\s\S]*taux de conversion/)
+})
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
