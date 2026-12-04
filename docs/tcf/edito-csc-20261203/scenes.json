@@ -32,7 +32,7 @@
       "transcription": "Pour le festival de bande dessinée, mon invité est l’artiste Henrik Müller. Il a 34 ans. Il est né en Allemagne et il habite en France depuis 22 ans. Il aime la musique espagnole et le sport. Pour poser des questions à Henrik, téléphonez à la radio avant 19 heures.",
       "sourceSha256": "e3badcef4abf3eaa12822b6807401b5c4944360b60a7ada4d7b18c6117642b23",
       "image": "/lib/images/tcf/co/scenes/edito-csc/016-radio-festival-bd.png",
-      "imageSha256": "581fec9759d2626a0be914ec603ae091abbde471f336ca220470f7d02a42fb9f",
+      "imageSha256": "aa6ba7f54d87a79cd70cb601fa1556e7469a3d13a14ed0a44c36accd4b9c488e",
       "audioSha256": "3da2cea504b458e0ad412862b41511926d04d6d52f109c8d4c4984d1258dbd6e",
       "themes": [
         "culture",
@@ -47,7 +47,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "L’artiste et la personne qui l’accueille sont assis face à face devant des micros. Des bandes dessinées donnent le sujet de l’entretien. La voix de la personne qui présente l’émission est le seul rôle parlant explicitement documenté."
+      "visualReview": "Le présentateur et l’artiste échangent devant les microphones. Les planches dessinées, le mobilier mat et les pieds des personnes sont lisibles."
     },
     {
       "exercise": "tcf-edito-csc-027-1",
@@ -56,7 +56,7 @@
       "transcription": "— Bonjour, je n’habite pas dans le quartier. Où est le cinéma, s’il vous plaît ?\n— Il est ici. Il y a un bon film aujourd’hui.\n— Ah super, merci !",
       "sourceSha256": "bed9d1189b98cbb0788dccc52bd7411acc9fa13e975fea56a1196346ee922ee2",
       "image": "/lib/images/tcf/co/scenes/edito-csc/027-1-indiquer-cinema.png",
-      "imageSha256": "8c51e09078ac1d400191fd98777437457bfc73d71c41ed9464e6c8ece65976e1",
+      "imageSha256": "b7e6e58363ea050f75a06dff64ef8c0ba68322d636e9a79b1a82613d71fd51a4",
       "audioSha256": "7eb47285a2b9fa807d8883a76474a541814e491dd1454c979593edf02a7f837e",
       "themes": [
         "culture",
@@ -71,7 +71,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "Deux personnes échangent devant un cinéma. La personne qui répond montre l’entrée, le visiteur tient un plan."
+      "visualReview": "Deux adultes se parlent. La personne en veste brique désigne l’entrée du cinéma, identifiable aux affiches et aux portes."
     },
     {
       "exercise": "tcf-edito-csc-027-2",
@@ -80,7 +80,7 @@
       "transcription": "— Il est très beau, ton appartement, Marie !\n— Merci. Il est grand et calme.\n— Et là, sur la photo, c’est qui ?\n— Ce sont mes grands-parents. Ils ont 86 ans.",
       "sourceSha256": "8dfc5141a2431b04a1545d4da30a74808a94db0b49d6803edca9784195ed8aea",
       "image": "/lib/images/tcf/co/scenes/edito-csc/027-2-photo-grands-parents.png",
-      "imageSha256": "56cfc5e9da80d38676b72af92b1381ce2b5851228a9e53137327758284e989c5",
+      "imageSha256": "a6890c2614c9a931c607ac0f63776e59c5e28da59c32273be2152eee8ab1a331",
       "audioSha256": "bb6bbde7f8a620e714ebe0a2c301f77e3ea574edf4f3a4ab5b3755ee3a9dbef2",
       "themes": [
         "culture",
@@ -95,7 +95,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "Deux adultes parlent dans un appartement. L’hôte montre le portrait encadré d’un couple âgé posé sur l’étagère."
+      "visualReview": "Deux personnes en pied parlent du portrait encadré d’un couple âgé, bien visible sur l’étagère dans le salon."
     },
     {
       "exercise": "tcf-edito-csc-027-3",
@@ -104,7 +104,7 @@
       "transcription": "— Salut ! Qu’est-ce que tu écoutes ?\n— J’écoute de la musique. C’est du rock. Tu aimes la musique ?\n— Oui, mais je n’aime pas le rock. Je préfère la musique classique.",
       "sourceSha256": "c5313fa6bd3e58906a2536c07aef95f754fc1091c32cd959dd580134ccac4180",
       "image": "/lib/images/tcf/co/scenes/edito-csc/027-3-parler-musique.png",
-      "imageSha256": "3422ac3f4e63069a7ea84f06d94231d7fc5947c552faccb5e1087705e1605b73",
+      "imageSha256": "1e74e97e0d82cd797bda7b30a53c221ebd9f773dd4cfad62da102de9c7ea0f71",
       "audioSha256": "3d73396c8433c981627cd2b7c7a228f5126e4dd1c7c8f8f2882a35d7e878e452",
       "themes": [
         "culture",
@@ -119,7 +119,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "Deux personnes assises discutent. L’une retire son écouteur, une guitare électrique est visible dans le salon."
+      "visualReview": "Les deux jeunes adultes échangent en pied dans un salon. L’écouteur et la guitare électrique indiquent le sujet. La béquille repose au sol à côté du personnage."
     },
     {
       "exercise": "tcf-edito-csc-027-4",
@@ -128,7 +128,7 @@
       "transcription": "— La femme là-bas, avec les photographes, c’est une célébrité ?\n— Oui, c’est une actrice de cinéma. Elle est japonaise.\n— Elle est avec son mari ?\n— Mais non, c’est son fils.",
       "sourceSha256": "a16da347f4e264223669a81b42adc42d73d90a917440a1db24749fcee629e8dd",
       "image": "/lib/images/tcf/co/scenes/edito-csc/027-4-actrice-fils-photographes.png",
-      "imageSha256": "3b802f6948a46cf4adf30e030c64c7877546b07b906cabcb40c5d621fe0af867",
+      "imageSha256": "39f1121268ddbb75a9c5a9cd8f9754b8fdaba94013ae5db557959bf98d7cbc66",
       "audioSha256": "a679d06493380e886ac916b0d0e594f98aefc34324b020f7a78249e6a507ff46",
       "themes": [
         "culture",
@@ -137,13 +137,13 @@
       "sceneKey": "actrice-photographes",
       "reviewRegister": "docs/tcf/edito-csc-20261203/scenes.json",
       "sceneReview": {
-        "status": "situation_from_recorded_message",
-        "visible_interlocutors": 0,
+        "status": "all_main_interlocutors_visible",
+        "visible_interlocutors": 2,
         "full_body_visible": true,
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "L’image montre l’actrice et son fils décrits par les deux personnes qui parlent hors scène. Les deux sujets sont en pied, à côté des photographes."
+      "visualReview": "Les deux spectateurs échangent au premier plan. Ils observent l’actrice et son fils, côte à côte sur le tapis rouge, près de photographes."
     },
     {
       "exercise": "tcf-edito-csc-037",
@@ -152,7 +152,7 @@
       "transcription": "— On mange à la maison ou au restaurant ?\n— À la maison. Je fais le dîner.\n— OK, chérie. Et qu’est-ce qu’on mange ?\n— Alors, qu’est-ce qu’on a ici ? Des œufs, du fromage, de la crème. Une quiche ou une omelette ?\n— Oh oui, j’adore ton omelette. Elle est délicieuse. Je voudrais manger une salade aussi.\n— On n’a pas de salade verte, mais on a des tomates. Je fais une salade de tomates.\n— Ah oui, une salade de tomates. C’est bon avec l’omelette. Moi, je fais le dessert. Une tarte aux pommes avec de la glace ?\n— Super ! Mais est-ce qu’on a de la glace ?\n— Je regarde. Oh non, pas de glace !\n— Pas de problème, ma chérie. Je vais à l’épicerie pour acheter un pot de glace.",
       "sourceSha256": "6e0d1f4d30c58f7b054e851aa062c00440fbb99748096c42d34294fe40a279e1",
       "image": "/lib/images/tcf/co/scenes/edito-csc/037-preparer-omelette-salade.png",
-      "imageSha256": "6a4ee277fcc13076094b5826f85ab7753d383144e02abde1762ae600b8c369f7",
+      "imageSha256": "73366d66c7d53a86fc0d6f7f87e8fd5287a0de8184f05e920f2f729d93149864",
       "audioSha256": "05e9f69b4fb58c68c4b48bb5628fa1e8ad2927874e502908b8867331cd5faa56",
       "themes": [
         "alimentation"
@@ -166,7 +166,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "Deux adultes préparent le dîner debout dans leur cuisine. L’omelette et les tomates sont visibles."
+      "visualReview": "Deux adultes se parlent à côté du plan de travail. La poêle et le bol de tomates reposent sur le plan. La cuisine et les personnages ont le même traitement peint."
     },
     {
       "exercise": "tcf-edito-csc-038",
@@ -175,7 +175,7 @@
       "transcription": "Salut, c’est Émile. Je t’appelle pour t’inviter à un pique-nique d’anniversaire. Zoé va avoir 18 ans. Rendez-vous mercredi au parc. Je prépare son gâteau au chocolat préféré. Est-ce que tu peux apporter une boisson, s’il te plaît ? Viens à 13 heures. Merci et à mercredi !",
       "sourceSha256": "e1e76b6222af4af2faaf7af5638b0c1b3c7ce740a028cc080f52fc75a7dd4e98",
       "image": "/lib/images/tcf/co/scenes/edito-csc/038-pique-nique-anniversaire.png",
-      "imageSha256": "25f8116e57793e8886c9009981dc897655d39242db9aedf6ea97c7b5ffc54d93",
+      "imageSha256": "8be4f2a83bdaf72472b60309b89be9db7e5259d5247e3bdf1610042776ebffe0",
       "audioSha256": "bedf631821717dfb980aaa9d6d83188c2a3543043aca6787dc39a9946a459664",
       "themes": [
         "alimentation",
@@ -190,7 +190,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "Un homme appelle près d’un pique-nique préparé dans le parc. Le gâteau au chocolat, les bougies, la nappe et la boisson situent la scène."
+      "visualReview": "Un homme téléphone près d’une personne qui déploie la nappe dans le parc. Le gâteau chocolat et la boisson apparaissent ensemble au premier plan."
     },
     {
       "exercise": "tcf-edito-csc-047",
@@ -199,7 +199,7 @@
       "transcription": "Attention, ce message est pour les passagers du tram B en direction de Bibliothèque universitaire. Le tram a un retard d’une heure. Vous pouvez prendre le bus 2 à la station Hôtel-de-Ville, juste à côté de la pharmacie, ou le bus 3 sur la place Victor-Hugo.",
       "sourceSha256": "9cc113217b6318d41eafff88d90d011637597b1f3677fe194b92b4ff744d1951",
       "image": "/lib/images/tcf/co/scenes/edito-csc/047-attente-tram.png",
-      "imageSha256": "6fa4a2810c62491cb4d26d4688b4f5dd32e03c907629d0e1ea4aacd05c88e78d",
+      "imageSha256": "4e65f59b42d5924e97919dc4cf65df10b9cbbda5c7726416d34712dae7de0c56",
       "audioSha256": "6a69344b1141a136771db1be02451d970757aa520ad6555ed3257400c297943c",
       "themes": [
         "deplacements"
@@ -213,7 +213,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "Deux passagers entiers sont sur le quai d’un arrêt de tram. L’auteur de l’annonce est hors champ. L’image présente le lieu et la réaction des voyageurs."
+      "visualReview": "Deux voyageurs attendent près du siège de l’abribus, au bord des rails. Le haut-parleur situe l’annonce et le tram reste à distance. Les deux personnes sont en pied."
     },
     {
       "exercise": "tcf-edito-csc-056",
@@ -222,7 +222,7 @@
       "transcription": "— Jérémy, tu prends quels vêtements pour aller chez ma sœur, à Nice ?\n— Je prends des vêtements simples : mon jean noir, un tee-shirt et un pull.\n— Tu prends un pull ? Tu vas avoir chaud, non ? Il pleut à Lyon, mais à Nice, au printemps, il fait beau.\n— Une minute, je regarde la météo. Ah oui, il va faire très beau et chaud, 26 degrés. Alors, je prends mon short rouge et des tee-shirts. Je vais aussi prendre un pantalon pour aller au restaurant le soir. Et toi, qu’est-ce que tu mets dans la valise ?\n— Je prends ma belle robe rouge, ma jupe jaune et un tee-shirt.\n— Ah oui, la robe rouge te va bien. Tu prends tes chaussures noires ?\n— Non, je préfère mettre mes baskets. On va visiter la ville et on va beaucoup marcher.\n— D’accord. On prend aussi l’ordinateur ?\n— Oh non ! Pas l’ordinateur, il est lourd. On prend la tablette. Elle est légère.\n— Oui, c’est vrai. C’est plus pratique. Je vais mettre la tablette dans mon sac à dos. Ah ! Je prends aussi des lunettes de soleil et un chapeau.",
       "sourceSha256": "316f901add4808c9ecf119c725cd8aaf9a79fb1d285dce6f85d8875464aae1b5",
       "image": "/lib/images/tcf/co/scenes/edito-csc/056-preparer-valise-nice.png",
-      "imageSha256": "5299e1593bb944e3de818e62f28c530fde49c735bf6e69d495fdf8878200a1a0",
+      "imageSha256": "afee57b936d9b71bcf5011733bb43377b4a5096dee79cdcfa855cd55eb3171da",
       "audioSha256": "2f40aacf43e5f10fa70deb66ecca4434a04f2dd2b5422e9f0d2cb95a86467aa7",
       "themes": [
         "deplacements",
@@ -237,7 +237,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "Deux adultes comparent les affaires à emporter. La valise, le short rouge, les baskets et la jupe jaune sont distincts."
+      "visualReview": "Les deux personnes en pied comparent leurs vêtements autour de la valise. Le short rouge, les baskets et la jupe jaune restent visibles sur un décor peint de chambre."
     },
     {
       "exercise": "tcf-edito-csc-057",
@@ -246,7 +246,7 @@
       "transcription": "Salut, c’est Victor. Je suis arrivé en Bretagne. Je t’attends. Il pleut souvent, prends ton imperméable. Pour les randonnées, il faut des baskets et un sac à dos. Tu peux prendre tes lunettes de soleil, il va faire beau ce week-end. Appelle-moi si ton train est en retard.",
       "sourceSha256": "4da488d5a59679a0215b5dac172c7fc4851c4a48d208c799f31cb3011084f9be",
       "image": "/lib/images/tcf/co/scenes/edito-csc/057-appel-randonnee-bretagne.png",
-      "imageSha256": "3e5de14906c6303b2b480967a73a1f085225f18b97c4adb2cc30ffd3d32b114f",
+      "imageSha256": "99d24645365415ec9c28d39c0d0e52f880142cd2f12671b7d5db0777947e7d5a",
       "audioSha256": "4a469d2fd1e83ffb85d90a7f89bbe38f053fe82cd6403a3a01ff7b2467546dc8",
       "themes": [
         "deplacements",
@@ -261,7 +261,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "L’auteur du message téléphone au bord d’un chemin côtier avec son imperméable et son sac. Une autre randonneuse se tient à côté de lui."
+      "visualReview": "Un homme téléphone près du littoral, sac sur le dos et imperméable à la main. Une randonneuse attend un peu plus loin. Les deux silhouettes sont entières."
     },
     {
       "exercise": "tcf-edito-csc-069",
@@ -270,7 +270,7 @@
       "transcription": "Salut, c’est Ludo. Je ne peux pas aller voir l’exposition avec toi demain. Célia travaille, alors je m’occupe de ma fille. Le matin, je fais les courses. Ça te dit de venir à la maison l’après-midi ? Nous pouvons jouer aux jeux vidéo. Je fais une tarte. Prends un jus de pomme.",
       "sourceSha256": "c3e4786221259d178874cda0af19901f630049bc48d876f60530a52725e73de0",
       "image": "/lib/images/tcf/co/scenes/edito-csc/069-proposer-visite-maison.png",
-      "imageSha256": "e642cdbd09efd8459d64d4670bd86c0e49a26b5a86cd3dc271b9a9dd8616ccf9",
+      "imageSha256": "79a97436341fdfe123c0b374feebfd3c1b7ad462a3419827837dc8b3abf564fc",
       "audioSha256": "89ab1c9b07831868b540419acfa3ab694b1c3decff7fd5336e53652188619f8e",
       "themes": [
         "loisirs",
@@ -285,7 +285,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "Le père téléphone près de sa fille. La console, les manettes et la tarte illustrent l’invitation évoquée dans le message."
+      "visualReview": "Le père téléphone près de sa fille assise. Le salon, la télévision et la manette situent le jeu vidéo, et la tarte sur la table est visible."
     },
     {
       "exercise": "tcf-edito-csc-079",
@@ -294,7 +294,7 @@
       "transcription": "Salut, c’est Doria. Il y a une fuite d’eau au bureau et je dois déménager tes affaires. Il est déjà 17 h 30. Je dois vite partir. Je mets tes livres dans le couloir et ton ordinateur à gauche de l’armoire. N’oublie pas la réunion de mardi à 15 h 30. À demain !",
       "sourceSha256": "8ebe43d4fc31e9614744ffb88583dd57beaf7c4c4151cd1bcf69d2a1d42d0236",
       "image": "/lib/images/tcf/co/scenes/edito-csc/079-fuite-eau-bureau.png",
-      "imageSha256": "fb2ab1876e88d393464cec1569e230ba203d141cfe7a32fe6162c792ff866473",
+      "imageSha256": "c330f1cd509694778f4fc6abd01ed3f282462b3a7d6ece1127a3958b9d23bb48",
       "audioSha256": "be15e8c0f6658f1b3a8c21f92eab24bfc72cfffe7a98b5870bb48e831bfa26c3",
       "themes": [
         "travail"
@@ -308,7 +308,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "La personne qui appelle déplace des livres. Le seau, l’eau au sol et le mobilier situent la fuite au bureau."
+      "visualReview": "Doria téléphone en déplaçant les livres près du couloir. Le seau sous la fuite et l’ordinateur à gauche de l’armoire matérialisent la situation."
     },
     {
       "exercise": "tcf-edito-csc-088",
@@ -317,7 +317,7 @@
       "transcription": "Bonjour, c’est Marc. Aujourd’hui, on fait du sport et il ne faut rien oublier. Pour le sauna, apporte ta serviette de bain et une bouteille d’eau. Pour la gymnastique, prends une corde à sauter. Apporte aussi un livre, car lire fait perdre des calories. Merci !",
       "sourceSha256": "b829edb1e1dedb842dc92cfbaa6f534569a78cf7f6c8abeddd9ce8adf7c942c8",
       "image": "/lib/images/tcf/co/scenes/edito-csc/088-preparer-sac-sport.png",
-      "imageSha256": "1873f0b13da9989e9e2c98334859b59bb5bfd911f07ba1e051cc0f77a3661cd7",
+      "imageSha256": "e0901db6060c9318037a3704c9e0c93218bdcb736c243e0af202a65c4d4df78c",
       "audioSha256": "4c2e35f6c3bbaa01a332c96333a8ec53b520be1213605b48d6c070f467036aca",
       "themes": [
         "sport"
@@ -331,7 +331,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "Le destinataire est représenté en train de préparer ses affaires au vestiaire. Une corde, une serviette, une bouteille et un livre sont visibles. L’auteur du message reste hors champ."
+      "visualReview": "Au vestiaire, un homme prépare son sac sur un banc. La corde à sauter, la serviette, la bouteille et le livre sont visibles, comme ses appuis au sol."
     },
     {
       "exercise": "tcf-edito-csc-100",
@@ -340,7 +340,7 @@
       "transcription": "Salut, c’est Flora. Je t’appelle pour nos vacances en Normandie. J’ai les billets de train. Arrivée à Rouen jeudi soir et retour mardi. Comme activité, on peut aller à la mer. Je m’occupe de la location de voiture. Tu peux réserver la chambre d’hôtes avec deux lits simples ? Merci !",
       "sourceSha256": "040b4045b706f71163d9384ca6d332daeac7ee4389541557d8c6a783fe14b017",
       "image": "/lib/images/tcf/co/scenes/edito-csc/100-appel-voyage-train.png",
-      "imageSha256": "a68fcad98a37962c189e11d19b6524a8da3a8a074ecdb17a2600716967dd95d9",
+      "imageSha256": "31b7cb634ff3dbc7cd75dd3779d4e59249fe305b829e428eaf16a69c74f5b3fb",
       "audioSha256": "536c052b349066cb9603a19a74bcb007d4ce521475aecb885d0738837b4f8a6d",
       "themes": [
         "deplacements"
@@ -354,7 +354,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "La personne qui appelle est en pied sur un quai avec une valise. Le train au second plan illustre le mode de transport annoncé."
+      "visualReview": "Une voyageuse est en pied sur un quai, à distance du bord. Le train, la valise et le billet qu’elle tient distinguent la situation de départ en vacances."
     },
     {
       "exercise": "tcf-edito-csc-111",
@@ -363,7 +363,7 @@
       "transcription": "Bonjour, c’est monsieur Guybert. Notre nouvelle stagiaire, Ryoko, commence demain. Ses horaires de travail sont 9 heures – 17 h 30. Elle va télétravailler le vendredi. Vous pouvez lui envoyer un mail. Mardi, je suis en réunion chez un client jusqu’à 18 heures. La cheffe d’équipe va lui expliquer ses dossiers. Merci !",
       "sourceSha256": "f7abfd9d888c815a0d961413f3874313ca9831cf0075eb73f3a7d8869da367d0",
       "image": "/lib/images/tcf/co/scenes/edito-csc/111-accueillir-stagiaire.png",
-      "imageSha256": "b62017c461facad449f143e2686bff767e905694d4fb8fb510157858a0992156",
+      "imageSha256": "60516321ffb8026600ad335f59c500b82e36387bec28628ec4c4347d48d1290d",
       "audioSha256": "74e3c777e72e1c6fe1b98bff9d73164a772e2512fb866a375aa1517c975ff586",
       "themes": [
         "travail",
@@ -378,7 +378,7 @@
         "audio_listening_performed": false,
         "source_role_assignment": "documented_roles_and_illustrative_cast"
       },
-      "visualReview": "La cheffe d’équipe accueille la stagiaire près d’un collègue. Le bureau, les dossiers et l’échange sont lisibles. L’auteur du message reste hors champ."
+      "visualReview": "La cheffe d’équipe montre un dossier à la nouvelle stagiaire. Un collègue en fauteuil roulant participe à l’accueil. Les corps et les roues sont entièrement dans le cadre."
     }
   ],
   "new_images": [
@@ -386,46 +386,46 @@
       "id": "016-radio-festival-bd",
       "label": "Un artiste invité à la radio",
       "path": "/lib/images/tcf/co/scenes/edito-csc/016-radio-festival-bd.png",
-      "source_png": "exec-1d625c60-1a9d-4dd2-8f53-4861fe5ce26b.png",
-      "source_sha256": "581fec9759d2626a0be914ec603ae091abbde471f336ca220470f7d02a42fb9f",
-      "sha256": "581fec9759d2626a0be914ec603ae091abbde471f336ca220470f7d02a42fb9f",
-      "bytes": 2922305,
+      "source_png": "exec-47a2b695-510f-4c47-93ac-d813b4ada0d2.png",
+      "source_sha256": "aa6ba7f54d87a79cd70cb601fa1556e7469a3d13a14ed0a44c36accd4b9c488e",
+      "sha256": "aa6ba7f54d87a79cd70cb601fa1556e7469a3d13a14ed0a44c36accd4b9c488e",
+      "bytes": 2603688,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
       "original_bytes_preserved": true,
       "status": "visually_reviewed",
       "domain": "ce-co",
-      "batch": "edito-csc-20261203",
-      "style_reference_commit": "5d5e3029",
+      "batch": "edito-style-20261204",
+      "style_reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
       "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
         "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
           "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
         },
         {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
-        },
-        {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
-          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "L’artiste et la personne qui l’accueille sont assis face à face devant des micros. Des bandes dessinées donnent le sujet de l’entretien. La voix de la personne qui présente l’émission est le seul rôle parlant explicitement documenté.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "review_note": "Le présentateur et l’artiste échangent devant les microphones. Les planches dessinées, le mobilier mat et les pieds des personnes sont lisibles.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "5d5e3029",
+        "reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
         "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
           "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -441,22 +441,22 @@
       "id": "027-1-indiquer-cinema",
       "label": "Indiquer l’entrée du cinéma",
       "path": "/lib/images/tcf/co/scenes/edito-csc/027-1-indiquer-cinema.png",
-      "source_png": "exec-a9f4383c-1401-48b5-9d35-8b0e5060e614.png",
-      "source_sha256": "8c51e09078ac1d400191fd98777437457bfc73d71c41ed9464e6c8ece65976e1",
-      "sha256": "8c51e09078ac1d400191fd98777437457bfc73d71c41ed9464e6c8ece65976e1",
-      "bytes": 2808994,
+      "source_png": "exec-33d8b09d-a151-43d2-9fff-d84592b157ba.png",
+      "source_sha256": "b7e6e58363ea050f75a06dff64ef8c0ba68322d636e9a79b1a82613d71fd51a4",
+      "sha256": "b7e6e58363ea050f75a06dff64ef8c0ba68322d636e9a79b1a82613d71fd51a4",
+      "bytes": 2552321,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
       "original_bytes_preserved": true,
       "status": "visually_reviewed",
       "domain": "ce-co",
-      "batch": "edito-csc-20261203",
-      "style_reference_commit": "5d5e3029",
+      "batch": "edito-style-20261204",
+      "style_reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
       "style_references": [
         "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
         "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
         {
@@ -468,19 +468,19 @@
           "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
         },
         {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
-          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "Deux personnes échangent devant un cinéma. La personne qui répond montre l’entrée, le visiteur tient un plan.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "review_note": "Deux adultes se parlent. La personne en veste brique désigne l’entrée du cinéma, identifiable aux affiches et aux portes.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "5d5e3029",
+        "reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
         "references": [
           "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
           "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -496,46 +496,46 @@
       "id": "027-2-photo-grands-parents",
       "label": "Une photo des grands-parents",
       "path": "/lib/images/tcf/co/scenes/edito-csc/027-2-photo-grands-parents.png",
-      "source_png": "exec-c254a715-a8c4-47fc-aa94-c136e44691b9.png",
-      "source_sha256": "56cfc5e9da80d38676b72af92b1381ce2b5851228a9e53137327758284e989c5",
-      "sha256": "56cfc5e9da80d38676b72af92b1381ce2b5851228a9e53137327758284e989c5",
-      "bytes": 2906578,
+      "source_png": "exec-c679e0ad-9409-483c-b433-10a747838ba6.png",
+      "source_sha256": "a6890c2614c9a931c607ac0f63776e59c5e28da59c32273be2152eee8ab1a331",
+      "sha256": "a6890c2614c9a931c607ac0f63776e59c5e28da59c32273be2152eee8ab1a331",
+      "bytes": 2561986,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
       "original_bytes_preserved": true,
       "status": "visually_reviewed",
       "domain": "ce-co",
-      "batch": "edito-csc-20261203",
-      "style_reference_commit": "5d5e3029",
+      "batch": "edito-style-20261204",
+      "style_reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
       "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
         "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
           "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
         },
         {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
-        },
-        {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
-          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "Deux adultes parlent dans un appartement. L’hôte montre le portrait encadré d’un couple âgé posé sur l’étagère.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "review_note": "Deux personnes en pied parlent du portrait encadré d’un couple âgé, bien visible sur l’étagère dans le salon.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "5d5e3029",
+        "reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
         "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
           "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -551,46 +551,46 @@
       "id": "027-3-parler-musique",
       "label": "Parler de musique à la maison",
       "path": "/lib/images/tcf/co/scenes/edito-csc/027-3-parler-musique.png",
-      "source_png": "exec-e976a63a-2319-4a42-850e-96482b301ec7.png",
-      "source_sha256": "3422ac3f4e63069a7ea84f06d94231d7fc5947c552faccb5e1087705e1605b73",
-      "sha256": "3422ac3f4e63069a7ea84f06d94231d7fc5947c552faccb5e1087705e1605b73",
-      "bytes": 2861127,
+      "source_png": "exec-c8696c31-2860-4aca-a7ee-83ef47a405e6.png",
+      "source_sha256": "1e74e97e0d82cd797bda7b30a53c221ebd9f773dd4cfad62da102de9c7ea0f71",
+      "sha256": "1e74e97e0d82cd797bda7b30a53c221ebd9f773dd4cfad62da102de9c7ea0f71",
+      "bytes": 2515518,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
       "original_bytes_preserved": true,
       "status": "visually_reviewed",
       "domain": "ce-co",
-      "batch": "edito-csc-20261203",
-      "style_reference_commit": "5d5e3029",
+      "batch": "edito-style-20261204",
+      "style_reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
       "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
         "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
           "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
         },
         {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
-        },
-        {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
-          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "Deux personnes assises discutent. L’une retire son écouteur, une guitare électrique est visible dans le salon.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "review_note": "Les deux jeunes adultes échangent en pied dans un salon. L’écouteur et la guitare électrique indiquent le sujet. La béquille repose au sol à côté du personnage.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "5d5e3029",
+        "reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
         "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
           "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -606,22 +606,22 @@
       "id": "027-4-actrice-fils-photographes",
       "label": "Une actrice et son fils devant les photographes",
       "path": "/lib/images/tcf/co/scenes/edito-csc/027-4-actrice-fils-photographes.png",
-      "source_png": "exec-0e2be238-c993-4909-bbf6-41488336ff95.png",
-      "source_sha256": "3b802f6948a46cf4adf30e030c64c7877546b07b906cabcb40c5d621fe0af867",
-      "sha256": "3b802f6948a46cf4adf30e030c64c7877546b07b906cabcb40c5d621fe0af867",
-      "bytes": 2538849,
+      "source_png": "exec-592eb76b-47ae-4b3b-8caa-f5269170f3ad.png",
+      "source_sha256": "39f1121268ddbb75a9c5a9cd8f9754b8fdaba94013ae5db557959bf98d7cbc66",
+      "sha256": "39f1121268ddbb75a9c5a9cd8f9754b8fdaba94013ae5db557959bf98d7cbc66",
+      "bytes": 2815013,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
       "original_bytes_preserved": true,
       "status": "visually_reviewed",
       "domain": "ce-co",
-      "batch": "edito-csc-20261203",
-      "style_reference_commit": "5d5e3029",
+      "batch": "edito-style-20261204",
+      "style_reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
       "style_references": [
         "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
         {
@@ -629,23 +629,23 @@
           "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
         },
         {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
-        },
-        {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
           "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "L’image montre l’actrice et son fils décrits par les deux personnes qui parlent hors scène. Les deux sujets sont en pied, à côté des photographes.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "review_note": "Les deux spectateurs échangent au premier plan. Ils observent l’actrice et son fils, côte à côte sur le tapis rouge, près de photographes.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "5d5e3029",
+        "reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
         "references": [
           "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -661,46 +661,46 @@
       "id": "037-preparer-omelette-salade",
       "label": "Préparer le dîner à la maison",
       "path": "/lib/images/tcf/co/scenes/edito-csc/037-preparer-omelette-salade.png",
-      "source_png": "exec-e0e6ccda-770c-422d-829c-3cd1aecf173b.png",
-      "source_sha256": "6a4ee277fcc13076094b5826f85ab7753d383144e02abde1762ae600b8c369f7",
-      "sha256": "6a4ee277fcc13076094b5826f85ab7753d383144e02abde1762ae600b8c369f7",
-      "bytes": 2560766,
+      "source_png": "exec-af7fe40f-3419-4478-b71b-cdb060622cf8.png",
+      "source_sha256": "73366d66c7d53a86fc0d6f7f87e8fd5287a0de8184f05e920f2f729d93149864",
+      "sha256": "73366d66c7d53a86fc0d6f7f87e8fd5287a0de8184f05e920f2f729d93149864",
+      "bytes": 2347885,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
       "original_bytes_preserved": true,
       "status": "visually_reviewed",
       "domain": "ce-co",
-      "batch": "edito-csc-20261203",
-      "style_reference_commit": "5d5e3029",
+      "batch": "edito-style-20261204",
+      "style_reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
       "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
         "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
           "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
         },
         {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
-        },
-        {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
-          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "Deux adultes préparent le dîner debout dans leur cuisine. L’omelette et les tomates sont visibles.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "review_note": "Deux adultes se parlent à côté du plan de travail. La poêle et le bol de tomates reposent sur le plan. La cuisine et les personnages ont le même traitement peint.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "5d5e3029",
+        "reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
         "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
           "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -716,28 +716,24 @@
       "id": "038-pique-nique-anniversaire",
       "label": "Un pique-nique d’anniversaire au parc",
       "path": "/lib/images/tcf/co/scenes/edito-csc/038-pique-nique-anniversaire.png",
-      "source_png": "exec-e694ed84-07f3-4d55-96bc-c45cae9f873f.png",
-      "source_sha256": "25f8116e57793e8886c9009981dc897655d39242db9aedf6ea97c7b5ffc54d93",
-      "sha256": "25f8116e57793e8886c9009981dc897655d39242db9aedf6ea97c7b5ffc54d93",
-      "bytes": 3199930,
+      "source_png": "exec-45dea593-e787-4806-b4e1-d04ae76b9173.png",
+      "source_sha256": "8be4f2a83bdaf72472b60309b89be9db7e5259d5247e3bdf1610042776ebffe0",
+      "sha256": "8be4f2a83bdaf72472b60309b89be9db7e5259d5247e3bdf1610042776ebffe0",
+      "bytes": 2901021,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
       "original_bytes_preserved": true,
       "status": "visually_reviewed",
       "domain": "ce-co",
-      "batch": "edito-csc-20261203",
-      "style_reference_commit": "5d5e3029",
+      "batch": "edito-style-20261204",
+      "style_reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
       "style_references": [
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
         "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
-        {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
-        },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
           "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
@@ -745,17 +741,21 @@
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
           "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "Un homme appelle près d’un pique-nique préparé dans le parc. Le gâteau au chocolat, les bougies, la nappe et la boisson situent la scène.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "review_note": "Un homme téléphone près d’une personne qui déploie la nappe dans le parc. Le gâteau chocolat et la boisson apparaissent ensemble au premier plan.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "5d5e3029",
+        "reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
         "references": [
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
           "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -771,46 +771,46 @@
       "id": "047-attente-tram",
       "label": "Des passagers à l’arrêt du tram",
       "path": "/lib/images/tcf/co/scenes/edito-csc/047-attente-tram.png",
-      "source_png": "exec-4cc0076f-5832-4b02-89a5-bfbf7eafab35.png",
-      "source_sha256": "6fa4a2810c62491cb4d26d4688b4f5dd32e03c907629d0e1ea4aacd05c88e78d",
-      "sha256": "6fa4a2810c62491cb4d26d4688b4f5dd32e03c907629d0e1ea4aacd05c88e78d",
-      "bytes": 2872287,
+      "source_png": "exec-1b2720ac-c18c-4550-aeee-68e9476c013d.png",
+      "source_sha256": "4e65f59b42d5924e97919dc4cf65df10b9cbbda5c7726416d34712dae7de0c56",
+      "sha256": "4e65f59b42d5924e97919dc4cf65df10b9cbbda5c7726416d34712dae7de0c56",
+      "bytes": 2788885,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
       "original_bytes_preserved": true,
       "status": "visually_reviewed",
       "domain": "ce-co",
-      "batch": "edito-csc-20261203",
-      "style_reference_commit": "5d5e3029",
+      "batch": "edito-style-20261204",
+      "style_reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
       "style_references": [
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
         "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
-        {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
-        },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
           "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
         },
         {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
-          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "Deux passagers entiers sont sur le quai d’un arrêt de tram. L’auteur de l’annonce est hors champ. L’image présente le lieu et la réaction des voyageurs.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "review_note": "Deux voyageurs attendent près du siège de l’abribus, au bord des rails. Le haut-parleur situe l’annonce et le tram reste à distance. Les deux personnes sont en pied.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "5d5e3029",
+        "reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
         "references": [
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
           "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -826,46 +826,46 @@
       "id": "056-preparer-valise-nice",
       "label": "Préparer sa valise pour Nice",
       "path": "/lib/images/tcf/co/scenes/edito-csc/056-preparer-valise-nice.png",
-      "source_png": "exec-8fe0b478-804c-4f7b-932c-5b509bd0527c.png",
-      "source_sha256": "5299e1593bb944e3de818e62f28c530fde49c735bf6e69d495fdf8878200a1a0",
-      "sha256": "5299e1593bb944e3de818e62f28c530fde49c735bf6e69d495fdf8878200a1a0",
-      "bytes": 2868642,
+      "source_png": "exec-7e3cb9a5-a621-48a6-8cd3-e86a14c9cd3e.png",
+      "source_sha256": "afee57b936d9b71bcf5011733bb43377b4a5096dee79cdcfa855cd55eb3171da",
+      "sha256": "afee57b936d9b71bcf5011733bb43377b4a5096dee79cdcfa855cd55eb3171da",
+      "bytes": 2531521,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
       "original_bytes_preserved": true,
       "status": "visually_reviewed",
       "domain": "ce-co",
-      "batch": "edito-csc-20261203",
-      "style_reference_commit": "5d5e3029",
+      "batch": "edito-style-20261204",
+      "style_reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
       "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
         "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
           "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
         },
         {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
-        },
-        {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
-          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "Deux adultes comparent les affaires à emporter. La valise, le short rouge, les baskets et la jupe jaune sont distincts.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "review_note": "Les deux personnes en pied comparent leurs vêtements autour de la valise. Le short rouge, les baskets et la jupe jaune restent visibles sur un décor peint de chambre.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "5d5e3029",
+        "reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
         "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
           "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -879,30 +879,26 @@
     },
     {
       "id": "057-appel-randonnee-bretagne",
-      "label": "Un appel avant la randonnée en Bretagne",
+      "label": "Un appel avant la randonnée",
       "path": "/lib/images/tcf/co/scenes/edito-csc/057-appel-randonnee-bretagne.png",
-      "source_png": "exec-89d190ec-6318-4084-b073-88703b95a0e5.png",
-      "source_sha256": "3e5de14906c6303b2b480967a73a1f085225f18b97c4adb2cc30ffd3d32b114f",
-      "sha256": "3e5de14906c6303b2b480967a73a1f085225f18b97c4adb2cc30ffd3d32b114f",
-      "bytes": 3083223,
+      "source_png": "exec-2efc900b-64c5-4caf-b877-1f3a9e7cc921.png",
+      "source_sha256": "99d24645365415ec9c28d39c0d0e52f880142cd2f12671b7d5db0777947e7d5a",
+      "sha256": "99d24645365415ec9c28d39c0d0e52f880142cd2f12671b7d5db0777947e7d5a",
+      "bytes": 2911505,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
       "original_bytes_preserved": true,
       "status": "visually_reviewed",
       "domain": "ce-co",
-      "batch": "edito-csc-20261203",
-      "style_reference_commit": "5d5e3029",
+      "batch": "edito-style-20261204",
+      "style_reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
       "style_references": [
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
         "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
-        {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
-        },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
           "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
@@ -910,17 +906,21 @@
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
           "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "L’auteur du message téléphone au bord d’un chemin côtier avec son imperméable et son sac. Une autre randonneuse se tient à côté de lui.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "review_note": "Un homme téléphone près du littoral, sac sur le dos et imperméable à la main. Une randonneuse attend un peu plus loin. Les deux silhouettes sont entières.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "5d5e3029",
+        "reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
         "references": [
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
           "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -936,46 +936,46 @@
       "id": "069-proposer-visite-maison",
       "label": "Inviter un ami à la maison",
       "path": "/lib/images/tcf/co/scenes/edito-csc/069-proposer-visite-maison.png",
-      "source_png": "exec-38364ecd-81d7-472a-a5b0-7fd4ee6426ec.png",
-      "source_sha256": "e642cdbd09efd8459d64d4670bd86c0e49a26b5a86cd3dc271b9a9dd8616ccf9",
-      "sha256": "e642cdbd09efd8459d64d4670bd86c0e49a26b5a86cd3dc271b9a9dd8616ccf9",
-      "bytes": 2728761,
+      "source_png": "exec-925f6e6a-518c-4342-b7f8-e72e11164feb.png",
+      "source_sha256": "79a97436341fdfe123c0b374feebfd3c1b7ad462a3419827837dc8b3abf564fc",
+      "sha256": "79a97436341fdfe123c0b374feebfd3c1b7ad462a3419827837dc8b3abf564fc",
+      "bytes": 2351799,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
       "original_bytes_preserved": true,
       "status": "visually_reviewed",
       "domain": "ce-co",
-      "batch": "edito-csc-20261203",
-      "style_reference_commit": "5d5e3029",
+      "batch": "edito-style-20261204",
+      "style_reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
       "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
         "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
           "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
         },
         {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
-        },
-        {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
-          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "Le père téléphone près de sa fille. La console, les manettes et la tarte illustrent l’invitation évoquée dans le message.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "review_note": "Le père téléphone près de sa fille assise. Le salon, la télévision et la manette situent le jeu vidéo, et la tarte sur la table est visible.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "5d5e3029",
+        "reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
         "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
           "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -991,22 +991,22 @@
       "id": "079-fuite-eau-bureau",
       "label": "Une fuite d’eau au bureau",
       "path": "/lib/images/tcf/co/scenes/edito-csc/079-fuite-eau-bureau.png",
-      "source_png": "exec-db6c0af6-39a2-4491-b957-673e6834d0c2.png",
-      "source_sha256": "fb2ab1876e88d393464cec1569e230ba203d141cfe7a32fe6162c792ff866473",
-      "sha256": "fb2ab1876e88d393464cec1569e230ba203d141cfe7a32fe6162c792ff866473",
-      "bytes": 2431131,
+      "source_png": "exec-cdc76969-0880-4eee-a24a-c9dce949c326.png",
+      "source_sha256": "c330f1cd509694778f4fc6abd01ed3f282462b3a7d6ece1127a3958b9d23bb48",
+      "sha256": "c330f1cd509694778f4fc6abd01ed3f282462b3a7d6ece1127a3958b9d23bb48",
+      "bytes": 2288789,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
       "original_bytes_preserved": true,
       "status": "visually_reviewed",
       "domain": "ce-co",
-      "batch": "edito-csc-20261203",
-      "style_reference_commit": "5d5e3029",
+      "batch": "edito-style-20261204",
+      "style_reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
       "style_references": [
         "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
         {
@@ -1014,23 +1014,23 @@
           "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
         },
         {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
-        },
-        {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
           "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "La personne qui appelle déplace des livres. Le seau, l’eau au sol et le mobilier situent la fuite au bureau.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "review_note": "Doria téléphone en déplaçant les livres près du couloir. Le seau sous la fuite et l’ordinateur à gauche de l’armoire matérialisent la situation.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "5d5e3029",
+        "reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
         "references": [
           "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -1046,46 +1046,46 @@
       "id": "088-preparer-sac-sport",
       "label": "Préparer ses affaires de sport",
       "path": "/lib/images/tcf/co/scenes/edito-csc/088-preparer-sac-sport.png",
-      "source_png": "exec-d508366e-a97c-4e52-9e90-1f6226c62237.png",
-      "source_sha256": "1873f0b13da9989e9e2c98334859b59bb5bfd911f07ba1e051cc0f77a3661cd7",
-      "sha256": "1873f0b13da9989e9e2c98334859b59bb5bfd911f07ba1e051cc0f77a3661cd7",
-      "bytes": 2501773,
+      "source_png": "exec-6ca281f7-2589-4762-a116-5ec9c6dd0891.png",
+      "source_sha256": "e0901db6060c9318037a3704c9e0c93218bdcb736c243e0af202a65c4d4df78c",
+      "sha256": "e0901db6060c9318037a3704c9e0c93218bdcb736c243e0af202a65c4d4df78c",
+      "bytes": 2201835,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
       "original_bytes_preserved": true,
       "status": "visually_reviewed",
       "domain": "ce-co",
-      "batch": "edito-csc-20261203",
-      "style_reference_commit": "5d5e3029",
+      "batch": "edito-style-20261204",
+      "style_reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
       "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
         "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
           "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
         },
         {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
-        },
-        {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
-          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "Le destinataire est représenté en train de préparer ses affaires au vestiaire. Une corde, une serviette, une bouteille et un livre sont visibles. L’auteur du message reste hors champ.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "review_note": "Au vestiaire, un homme prépare son sac sur un banc. La corde à sauter, la serviette, la bouteille et le livre sont visibles, comme ses appuis au sol.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "5d5e3029",
+        "reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
         "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
           "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -1101,46 +1101,46 @@
       "id": "100-appel-voyage-train",
       "label": "Préparer des vacances en train",
       "path": "/lib/images/tcf/co/scenes/edito-csc/100-appel-voyage-train.png",
-      "source_png": "exec-b3dffd54-65ab-49fd-b420-ac393d4e3f93.png",
-      "source_sha256": "a68fcad98a37962c189e11d19b6524a8da3a8a074ecdb17a2600716967dd95d9",
-      "sha256": "a68fcad98a37962c189e11d19b6524a8da3a8a074ecdb17a2600716967dd95d9",
-      "bytes": 3004160,
+      "source_png": "exec-9637181d-3ff1-4748-8fef-97f3d93ccf8b.png",
+      "source_sha256": "31b7cb634ff3dbc7cd75dd3779d4e59249fe305b829e428eaf16a69c74f5b3fb",
+      "sha256": "31b7cb634ff3dbc7cd75dd3779d4e59249fe305b829e428eaf16a69c74f5b3fb",
+      "bytes": 2570202,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
       "original_bytes_preserved": true,
       "status": "visually_reviewed",
       "domain": "ce-co",
-      "batch": "edito-csc-20261203",
-      "style_reference_commit": "5d5e3029",
+      "batch": "edito-style-20261204",
+      "style_reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
       "style_references": [
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
         "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
-        {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
-        },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
           "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
         },
         {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
-          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "La personne qui appelle est en pied sur un quai avec une valise. Le train au second plan illustre le mode de transport annoncé.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "review_note": "Une voyageuse est en pied sur un quai, à distance du bord. Le train, la valise et le billet qu’elle tient distinguent la situation de départ en vacances.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "5d5e3029",
+        "reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
         "references": [
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
           "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -1156,46 +1156,46 @@
       "id": "111-accueillir-stagiaire",
       "label": "Accueillir une stagiaire au bureau",
       "path": "/lib/images/tcf/co/scenes/edito-csc/111-accueillir-stagiaire.png",
-      "source_png": "exec-6f409e78-10ee-47f8-a11b-e87c3bdc94f3.png",
-      "source_sha256": "b62017c461facad449f143e2686bff767e905694d4fb8fb510157858a0992156",
-      "sha256": "b62017c461facad449f143e2686bff767e905694d4fb8fb510157858a0992156",
-      "bytes": 2620859,
+      "source_png": "exec-60f7917e-5859-4ad8-9995-f70663fa68d8.png",
+      "source_sha256": "60516321ffb8026600ad335f59c500b82e36387bec28628ec4c4347d48d1290d",
+      "sha256": "60516321ffb8026600ad335f59c500b82e36387bec28628ec4c4347d48d1290d",
+      "bytes": 2496056,
       "width": 1448,
       "height": 1086,
       "aspect_ratio": "4:3",
       "original_bytes_preserved": true,
       "status": "visually_reviewed",
       "domain": "ce-co",
-      "batch": "edito-csc-20261203",
-      "style_reference_commit": "5d5e3029",
+      "batch": "edito-style-20261204",
+      "style_reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
       "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
         "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
         {
           "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
           "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
         },
         {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
-        },
-        {
-          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
-          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
         }
       ],
-      "review_note": "La cheffe d’équipe accueille la stagiaire près d’un collègue. Le bureau, les dossiers et l’échange sont lisibles. L’auteur du message reste hors champ.",
-      "visual_review_register": "docs/tcf/edito-csc-20261203/scenes.json",
+      "review_note": "La cheffe d’équipe montre un dossier à la nouvelle stagiaire. Un collègue en fauteuil roulant participe à l’accueil. Les corps et les roues sont entièrement dans le cadre.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json",
       "style_review": {
         "status": "aligned",
-        "reference_commit": "5d5e3029",
+        "reference_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
         "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
           "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
-          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
         ]
       },
       "gallery_types": [
@@ -1207,5 +1207,6 @@
         "Style TCF validé"
       ]
     }
-  ]
+  ],
+  "visual_refresh": "docs/tcf/edito-csc-20261203/reprise-graphique-20261204.json"
 }

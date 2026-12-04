@@ -27921,11 +27921,11 @@
               {
                 "id": "a",
                 "correct": true,
-                "image": "/lib/images/vocabulaire/aliments/œuf.webp"
+                "image": "/lib/images/tcf/qcm-audit/vocab-oeufs.webp"
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/aliments/fromage.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-assiette-fromage-dessine.webp"
               },
               {
                 "id": "c",
@@ -28768,7 +28768,7 @@
               },
               {
                 "id": "b",
-                "image": "/lib/images/vocabulaire/aliments/riz.webp"
+                "image": "/lib/images/tcf/qcm-audit/co306-riz-dessine.webp"
               },
               {
                 "id": "c",
@@ -33720,7 +33720,7 @@
               },
               {
                 "id": "c",
-                "image": "/lib/images/vocabulaire/vetements/baskets.webp"
+                "image": "/lib/images/tcf/qcm-audit/156f40c5a624.webp"
               }
             ]
           }

@@ -1,0 +1,659 @@
+{
+  "date": "2026-12-04",
+  "original_images_commit": "f649e2a1102fdca24a131125f2c7f24c872144f0",
+  "scope": "Reprise graphique des 15 scènes Édito CSC et des 10 choix de QCM Édito CSC et B1.",
+  "style": "Peinture numérique semi-réaliste d’après Réussir DELF A1. Objets sur l’ivoire des choix approuvés du catalogue.",
+  "human_audio_listening_performed": false,
+  "summary": {
+    "scene_images_replaced": 15,
+    "object_images_replaced": 10
+  },
+  "style_references": [
+    {
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+      "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+      "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+      "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+      "sha256": "7d7736a51455a582260d466798296059b7feb4f8657b9ec090fec4e0f7bcf68d"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+      "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+      "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+      "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/co834-pulls-bleus-dessines.webp",
+      "sha256": "77ae7042b9dc082fe5ecab1f3c88466f043dc1d02c05415a705ae82a88df2135"
+    }
+  ],
+  "images": [
+    {
+      "id": "016",
+      "path": "/lib/images/tcf/co/scenes/edito-csc/016-radio-festival-bd.png",
+      "previous_sha256": "581fec9759d2626a0be914ec603ae091abbde471f336ca220470f7d02a42fb9f",
+      "sha256": "aa6ba7f54d87a79cd70cb601fa1556e7469a3d13a14ed0a44c36accd4b9c488e",
+      "generation_file": "exec-47a2b695-510f-4c47-93ac-d813b4ada0d2.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Le présentateur et l’artiste échangent devant les microphones. Les planches dessinées, le mobilier mat et les pieds des personnes sont lisibles.",
+      "exercise": "tcf-edito-csc-016",
+      "audio": "/lib/audio/tcf/co/edito-csc/016-un-artiste-a-la-radio.mp3",
+      "audio_sha256": "3da2cea504b458e0ad412862b41511926d04d6d52f109c8d4c4984d1258dbd6e",
+      "transcription_sha256": "e3badcef4abf3eaa12822b6807401b5c4944360b60a7ada4d7b18c6117642b23"
+    },
+    {
+      "id": "027-1",
+      "path": "/lib/images/tcf/co/scenes/edito-csc/027-1-indiquer-cinema.png",
+      "previous_sha256": "8c51e09078ac1d400191fd98777437457bfc73d71c41ed9464e6c8ece65976e1",
+      "sha256": "b7e6e58363ea050f75a06dff64ef8c0ba68322d636e9a79b1a82613d71fd51a4",
+      "generation_file": "exec-33d8b09d-a151-43d2-9fff-d84592b157ba.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Deux adultes se parlent. La personne en veste brique désigne l’entrée du cinéma, identifiable aux affiches et aux portes.",
+      "exercise": "tcf-edito-csc-027-1",
+      "audio": "/lib/audio/tcf/co/edito-csc/027-1-chercher-le-cinema.mp3",
+      "audio_sha256": "7eb47285a2b9fa807d8883a76474a541814e491dd1454c979593edf02a7f837e",
+      "transcription_sha256": "bed9d1189b98cbb0788dccc52bd7411acc9fa13e975fea56a1196346ee922ee2"
+    },
+    {
+      "id": "027-2",
+      "path": "/lib/images/tcf/co/scenes/edito-csc/027-2-photo-grands-parents.png",
+      "previous_sha256": "56cfc5e9da80d38676b72af92b1381ce2b5851228a9e53137327758284e989c5",
+      "sha256": "a6890c2614c9a931c607ac0f63776e59c5e28da59c32273be2152eee8ab1a331",
+      "generation_file": "exec-c679e0ad-9409-483c-b433-10a747838ba6.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Deux personnes en pied parlent du portrait encadré d’un couple âgé, bien visible sur l’étagère dans le salon.",
+      "exercise": "tcf-edito-csc-027-2",
+      "audio": "/lib/audio/tcf/co/edito-csc/027-2-une-photo-chez-marie.mp3",
+      "audio_sha256": "bb6bbde7f8a620e714ebe0a2c301f77e3ea574edf4f3a4ab5b3755ee3a9dbef2",
+      "transcription_sha256": "8dfc5141a2431b04a1545d4da30a74808a94db0b49d6803edca9784195ed8aea"
+    },
+    {
+      "id": "027-3",
+      "path": "/lib/images/tcf/co/scenes/edito-csc/027-3-parler-musique.png",
+      "previous_sha256": "3422ac3f4e63069a7ea84f06d94231d7fc5947c552faccb5e1087705e1605b73",
+      "sha256": "1e74e97e0d82cd797bda7b30a53c221ebd9f773dd4cfad62da102de9c7ea0f71",
+      "generation_file": "exec-c8696c31-2860-4aca-a7ee-83ef47a405e6.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Les deux jeunes adultes échangent en pied dans un salon. L’écouteur et la guitare électrique indiquent le sujet. La béquille repose au sol à côté du personnage.",
+      "exercise": "tcf-edito-csc-027-3",
+      "audio": "/lib/audio/tcf/co/edito-csc/027-3-parler-de-musique.mp3",
+      "audio_sha256": "3d73396c8433c981627cd2b7c7a228f5126e4dd1c7c8f8f2882a35d7e878e452",
+      "transcription_sha256": "c5313fa6bd3e58906a2536c07aef95f754fc1091c32cd959dd580134ccac4180"
+    },
+    {
+      "id": "027-4",
+      "path": "/lib/images/tcf/co/scenes/edito-csc/027-4-actrice-fils-photographes.png",
+      "previous_sha256": "3b802f6948a46cf4adf30e030c64c7877546b07b906cabcb40c5d621fe0af867",
+      "sha256": "39f1121268ddbb75a9c5a9cd8f9754b8fdaba94013ae5db557959bf98d7cbc66",
+      "generation_file": "exec-592eb76b-47ae-4b3b-8caa-f5269170f3ad.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Les deux spectateurs échangent au premier plan. Ils observent l’actrice et son fils, côte à côte sur le tapis rouge, près de photographes.",
+      "exercise": "tcf-edito-csc-027-4",
+      "audio": "/lib/audio/tcf/co/edito-csc/027-4-une-actrice-et-sa-famille.mp3",
+      "audio_sha256": "a679d06493380e886ac916b0d0e594f98aefc34324b020f7a78249e6a507ff46",
+      "transcription_sha256": "a16da347f4e264223669a81b42adc42d73d90a917440a1db24749fcee629e8dd"
+    },
+    {
+      "id": "037",
+      "path": "/lib/images/tcf/co/scenes/edito-csc/037-preparer-omelette-salade.png",
+      "previous_sha256": "6a4ee277fcc13076094b5826f85ab7753d383144e02abde1762ae600b8c369f7",
+      "sha256": "73366d66c7d53a86fc0d6f7f87e8fd5287a0de8184f05e920f2f729d93149864",
+      "generation_file": "exec-af7fe40f-3419-4478-b71b-cdb060622cf8.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Deux adultes se parlent à côté du plan de travail. La poêle et le bol de tomates reposent sur le plan. La cuisine et les personnages ont le même traitement peint.",
+      "exercise": "tcf-edito-csc-037",
+      "audio": "/lib/audio/tcf/co/edito-csc/037-preparer-le-diner-a-la-maison.mp3",
+      "audio_sha256": "05e9f69b4fb58c68c4b48bb5628fa1e8ad2927874e502908b8867331cd5faa56",
+      "transcription_sha256": "6e0d1f4d30c58f7b054e851aa062c00440fbb99748096c42d34294fe40a279e1"
+    },
+    {
+      "id": "038",
+      "path": "/lib/images/tcf/co/scenes/edito-csc/038-pique-nique-anniversaire.png",
+      "previous_sha256": "25f8116e57793e8886c9009981dc897655d39242db9aedf6ea97c7b5ffc54d93",
+      "sha256": "8be4f2a83bdaf72472b60309b89be9db7e5259d5247e3bdf1610042776ebffe0",
+      "generation_file": "exec-45dea593-e787-4806-b4e1-d04ae76b9173.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Un homme téléphone près d’une personne qui déploie la nappe dans le parc. Le gâteau chocolat et la boisson apparaissent ensemble au premier plan.",
+      "exercise": "tcf-edito-csc-038",
+      "audio": "/lib/audio/tcf/co/edito-csc/038-un-pique-nique-danniversaire.mp3",
+      "audio_sha256": "bedf631821717dfb980aaa9d6d83188c2a3543043aca6787dc39a9946a459664",
+      "transcription_sha256": "e1e76b6222af4af2faaf7af5638b0c1b3c7ce740a028cc080f52fc75a7dd4e98"
+    },
+    {
+      "id": "047",
+      "path": "/lib/images/tcf/co/scenes/edito-csc/047-attente-tram.png",
+      "previous_sha256": "6fa4a2810c62491cb4d26d4688b4f5dd32e03c907629d0e1ea4aacd05c88e78d",
+      "sha256": "4e65f59b42d5924e97919dc4cf65df10b9cbbda5c7726416d34712dae7de0c56",
+      "generation_file": "exec-1b2720ac-c18c-4550-aeee-68e9476c013d.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Deux voyageurs attendent près du siège de l’abribus, au bord des rails. Le haut-parleur situe l’annonce et le tram reste à distance. Les deux personnes sont en pied.",
+      "exercise": "tcf-edito-csc-047",
+      "audio": "/lib/audio/tcf/co/edito-csc/047-un-retard-sur-la-ligne-de-tram-b.mp3",
+      "audio_sha256": "6a69344b1141a136771db1be02451d970757aa520ad6555ed3257400c297943c",
+      "transcription_sha256": "9cc113217b6318d41eafff88d90d011637597b1f3677fe194b92b4ff744d1951"
+    },
+    {
+      "id": "056",
+      "path": "/lib/images/tcf/co/scenes/edito-csc/056-preparer-valise-nice.png",
+      "previous_sha256": "5299e1593bb944e3de818e62f28c530fde49c735bf6e69d495fdf8878200a1a0",
+      "sha256": "afee57b936d9b71bcf5011733bb43377b4a5096dee79cdcfa855cd55eb3171da",
+      "generation_file": "exec-7e3cb9a5-a621-48a6-8cd3-e86a14c9cd3e.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Les deux personnes en pied comparent leurs vêtements autour de la valise. Le short rouge, les baskets et la jupe jaune restent visibles sur un décor peint de chambre.",
+      "exercise": "tcf-edito-csc-056",
+      "audio": "/lib/audio/tcf/co/edito-csc/056-faire-sa-valise-pour-nice.mp3",
+      "audio_sha256": "2f40aacf43e5f10fa70deb66ecca4434a04f2dd2b5422e9f0d2cb95a86467aa7",
+      "transcription_sha256": "316f901add4808c9ecf119c725cd8aaf9a79fb1d285dce6f85d8875464aae1b5"
+    },
+    {
+      "id": "057",
+      "path": "/lib/images/tcf/co/scenes/edito-csc/057-appel-randonnee-bretagne.png",
+      "previous_sha256": "3e5de14906c6303b2b480967a73a1f085225f18b97c4adb2cc30ffd3d32b114f",
+      "sha256": "99d24645365415ec9c28d39c0d0e52f880142cd2f12671b7d5db0777947e7d5a",
+      "generation_file": "exec-2efc900b-64c5-4caf-b877-1f3a9e7cc921.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Un homme téléphone près du littoral, sac sur le dos et imperméable à la main. Une randonneuse attend un peu plus loin. Les deux silhouettes sont entières.",
+      "exercise": "tcf-edito-csc-057",
+      "audio": "/lib/audio/tcf/co/edito-csc/057-preparer-un-week-end-en-bretagne.mp3",
+      "audio_sha256": "4a469d2fd1e83ffb85d90a7f89bbe38f053fe82cd6403a3a01ff7b2467546dc8",
+      "transcription_sha256": "4da488d5a59679a0215b5dac172c7fc4851c4a48d208c799f31cb3011084f9be"
+    },
+    {
+      "id": "069",
+      "path": "/lib/images/tcf/co/scenes/edito-csc/069-proposer-visite-maison.png",
+      "previous_sha256": "e642cdbd09efd8459d64d4670bd86c0e49a26b5a86cd3dc271b9a9dd8616ccf9",
+      "sha256": "79a97436341fdfe123c0b374feebfd3c1b7ad462a3419827837dc8b3abf564fc",
+      "generation_file": "exec-925f6e6a-518c-4342-b7f8-e72e11164feb.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Le père téléphone près de sa fille assise. Le salon, la télévision et la manette situent le jeu vidéo, et la tarte sur la table est visible.",
+      "exercise": "tcf-edito-csc-069",
+      "audio": "/lib/audio/tcf/co/edito-csc/069-changer-un-rendez-vous-avec-un-ami.mp3",
+      "audio_sha256": "89ab1c9b07831868b540419acfa3ab694b1c3decff7fd5336e53652188619f8e",
+      "transcription_sha256": "c3e4786221259d178874cda0af19901f630049bc48d876f60530a52725e73de0"
+    },
+    {
+      "id": "079",
+      "path": "/lib/images/tcf/co/scenes/edito-csc/079-fuite-eau-bureau.png",
+      "previous_sha256": "fb2ab1876e88d393464cec1569e230ba203d141cfe7a32fe6162c792ff866473",
+      "sha256": "c330f1cd509694778f4fc6abd01ed3f282462b3a7d6ece1127a3958b9d23bb48",
+      "generation_file": "exec-cdc76969-0880-4eee-a24a-c9dce949c326.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Doria téléphone en déplaçant les livres près du couloir. Le seau sous la fuite et l’ordinateur à gauche de l’armoire matérialisent la situation.",
+      "exercise": "tcf-edito-csc-079",
+      "audio": "/lib/audio/tcf/co/edito-csc/079-une-fuite-deau-au-bureau.mp3",
+      "audio_sha256": "be15e8c0f6658f1b3a8c21f92eab24bfc72cfffe7a98b5870bb48e831bfa26c3",
+      "transcription_sha256": "8ebe43d4fc31e9614744ffb88583dd57beaf7c4c4151cd1bcf69d2a1d42d0236"
+    },
+    {
+      "id": "088",
+      "path": "/lib/images/tcf/co/scenes/edito-csc/088-preparer-sac-sport.png",
+      "previous_sha256": "1873f0b13da9989e9e2c98334859b59bb5bfd911f07ba1e051cc0f77a3661cd7",
+      "sha256": "e0901db6060c9318037a3704c9e0c93218bdcb736c243e0af202a65c4d4df78c",
+      "generation_file": "exec-6ca281f7-2589-4762-a116-5ec9c6dd0891.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Au vestiaire, un homme prépare son sac sur un banc. La corde à sauter, la serviette, la bouteille et le livre sont visibles, comme ses appuis au sol.",
+      "exercise": "tcf-edito-csc-088",
+      "audio": "/lib/audio/tcf/co/edito-csc/088-preparer-ses-affaires-de-sport.mp3",
+      "audio_sha256": "4c2e35f6c3bbaa01a332c96333a8ec53b520be1213605b48d6c070f467036aca",
+      "transcription_sha256": "b829edb1e1dedb842dc92cfbaa6f534569a78cf7f6c8abeddd9ce8adf7c942c8"
+    },
+    {
+      "id": "100",
+      "path": "/lib/images/tcf/co/scenes/edito-csc/100-appel-voyage-train.png",
+      "previous_sha256": "a68fcad98a37962c189e11d19b6524a8da3a8a074ecdb17a2600716967dd95d9",
+      "sha256": "31b7cb634ff3dbc7cd75dd3779d4e59249fe305b829e428eaf16a69c74f5b3fb",
+      "generation_file": "exec-9637181d-3ff1-4748-8fef-97f3d93ccf8b.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Une voyageuse est en pied sur un quai, à distance du bord. Le train, la valise et le billet qu’elle tient distinguent la situation de départ en vacances.",
+      "exercise": "tcf-edito-csc-100",
+      "audio": "/lib/audio/tcf/co/edito-csc/100-preparer-des-vacances-en-normandie.mp3",
+      "audio_sha256": "536c052b349066cb9603a19a74bcb007d4ce521475aecb885d0738837b4f8a6d",
+      "transcription_sha256": "040b4045b706f71163d9384ca6d332daeac7ee4389541557d8c6a783fe14b017"
+    },
+    {
+      "id": "111",
+      "path": "/lib/images/tcf/co/scenes/edito-csc/111-accueillir-stagiaire.png",
+      "previous_sha256": "b62017c461facad449f143e2686bff767e905694d4fb8fb510157858a0992156",
+      "sha256": "60516321ffb8026600ad335f59c500b82e36387bec28628ec4c4347d48d1290d",
+      "generation_file": "exec-60f7917e-5859-4ad8-9995-f70663fa68d8.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "La cheffe d’équipe montre un dossier à la nouvelle stagiaire. Un collègue en fauteuil roulant participe à l’accueil. Les corps et les roues sont entièrement dans le cadre.",
+      "exercise": "tcf-edito-csc-111",
+      "audio": "/lib/audio/tcf/co/edito-csc/111-larrivee-dune-nouvelle-stagiaire.mp3",
+      "audio_sha256": "74e3c777e72e1c6fe1b98bff9d73164a772e2512fb866a375aa1517c975ff586",
+      "transcription_sha256": "f7abfd9d888c815a0d961413f3874313ca9831cf0075eb73f3a7d8869da367d0"
+    },
+    {
+      "id": "short-rouge",
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/short-rouge.png",
+      "previous_sha256": "f136dedb5a7004a0e307a6af4f5349b63a07ded84ced88bafae5ecfba965c838",
+      "sha256": "ae521e167310e3964e3d7dcc777901590a3ec21f4753b65c29d1b9cfc1cee03b",
+      "generation_file": "exec-d9301006-dc44-4800-b4e4-518d571819ce.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-pulls-bleus-dessines.webp",
+          "sha256": "77ae7042b9dc082fe5ecab1f3c88466f043dc1d02c05415a705ae82a88df2135"
+        }
+      ],
+      "review_note": "Le short de coton rouge est entier, peint à plat sur l’ivoire du catalogue. Le cadrage et la coupe servent de modèle aux deux variantes."
+    },
+    {
+      "id": "short-noir",
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/short-noir.png",
+      "previous_sha256": "f11509b86dab5745aad68fdd7f40b711be78b1522c04099a358493ad35cdc497",
+      "sha256": "65dd84bc4350b6b0ecabdfb3618dde35c954147b3771b473ea518ca92bda13a7",
+      "generation_file": "exec-79254d5e-35a1-465e-9230-ccdcdaefc951.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-pulls-bleus-dessines.webp",
+          "sha256": "77ae7042b9dc082fe5ecab1f3c88466f043dc1d02c05415a705ae82a88df2135"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-csc/short-rouge.png",
+          "sha256": "ae521e167310e3964e3d7dcc777901590a3ec21f4753b65c29d1b9cfc1cee03b"
+        }
+      ],
+      "review_note": "Le modèle du short rouge est repris en noir. Les poches, le cordon, la pose de face et les marges correspondent au trio."
+    },
+    {
+      "id": "short-jaune",
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/short-jaune.png",
+      "previous_sha256": "648aa7b6726c540e40f5fde8977825d7006ee0a199cb8a750b82a3649d874ff3",
+      "sha256": "ad44b9cb7644d19e17fd7f4accf4740df6a53fbf4a3163faf962616bbcc8aa31",
+      "generation_file": "exec-7dc01f2b-95bc-4a1f-bdd9-26c177847029.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-pulls-bleus-dessines.webp",
+          "sha256": "77ae7042b9dc082fe5ecab1f3c88466f043dc1d02c05415a705ae82a88df2135"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-csc/short-rouge.png",
+          "sha256": "ae521e167310e3964e3d7dcc777901590a3ec21f4753b65c29d1b9cfc1cee03b"
+        }
+      ],
+      "review_note": "Le modèle du short rouge est repris en jaune. Le vêtement et ses coutures sont distincts sur le fond ivoire."
+    },
+    {
+      "id": "robe-rouge",
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/robe-rouge.png",
+      "previous_sha256": "98f4258b76b9245c0e240dca46723c9d4083a3e92f36d1fc3ad0e507c8803471",
+      "sha256": "937bee90a8a3827edb670694130af116fad3358025e849d5e55d37fac3abe02e",
+      "generation_file": "exec-9a2ed924-ce63-4ca4-99b2-013d8303e39f.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-pulls-bleus-dessines.webp",
+          "sha256": "77ae7042b9dc082fe5ecab1f3c88466f043dc1d02c05415a705ae82a88df2135"
+        }
+      ],
+      "review_note": "La robe de coton rouge est entière sur le fond ivoire. Le même modèle et le même cadrage servent aux trois couleurs."
+    },
+    {
+      "id": "robe-jaune",
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/robe-jaune.png",
+      "previous_sha256": "04cd2ad7e714b3940709417fe2374b549ed340fc35731785a2eb8b65b727233b",
+      "sha256": "773c3ea9c73025177d39f2b8127a852e39832caa2e2b73966e244dc8b538e84c",
+      "generation_file": "exec-daa01110-0303-4c4f-b316-cb66ff5a666d.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-pulls-bleus-dessines.webp",
+          "sha256": "77ae7042b9dc082fe5ecab1f3c88466f043dc1d02c05415a705ae82a88df2135"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-csc/robe-rouge.png",
+          "sha256": "937bee90a8a3827edb670694130af116fad3358025e849d5e55d37fac3abe02e"
+        }
+      ],
+      "review_note": "Le modèle de robe à manches courtes est repris en jaune avec les mêmes proportions, plis et cadrage."
+    },
+    {
+      "id": "robe-bleue",
+      "path": "/lib/images/tcf/qcm-audit/edito-csc/robe-bleue.png",
+      "previous_sha256": "51bf61947906f75b2fb0e44c9f4f236f47ac6ac7c7d2dc36e291202a5018670c",
+      "sha256": "4e918d5ece5aaf6c6e94e19f927def3c162794ac489df392b3f8409c65354864",
+      "generation_file": "exec-ae58ecfe-5bf8-48b0-936e-d5f3b5d9f0f2.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-pulls-bleus-dessines.webp",
+          "sha256": "77ae7042b9dc082fe5ecab1f3c88466f043dc1d02c05415a705ae82a88df2135"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-csc/robe-rouge.png",
+          "sha256": "937bee90a8a3827edb670694130af116fad3358025e849d5e55d37fac3abe02e"
+        }
+      ],
+      "review_note": "Le modèle de robe à manches courtes est repris en bleu avec les mêmes proportions, plis et cadrage."
+    },
+    {
+      "id": "tofu",
+      "path": "/lib/images/tcf/qcm-audit/edito-b1/tofu.png",
+      "previous_sha256": "22d12d486c302ee7ff6c3dae1c7f8e1b8a7a9df0a42fdc1078dc1ad71f3b2e81",
+      "sha256": "f4b3891b161e55e62bc8c5e8bb40ad4dd2fd0259b4f614aff1876725cf20514e",
+      "generation_file": "exec-92c8b682-5570-412e-95b0-4f9d74d7b32b.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Trois morceaux de tofu nature à surface mate reposent dans une assiette entière."
+    },
+    {
+      "id": "legumes-grilles",
+      "path": "/lib/images/tcf/qcm-audit/edito-b1/legumes-grilles.png",
+      "previous_sha256": "a23de9f1bb0d43f7fa9397b3fd421d935ffadd2ffe111154f98bb2a62803da42",
+      "sha256": "1c855172f059a8369c604dad165fcb6cf2f1dd0b939d1c7f9219d280a7000acb",
+      "generation_file": "exec-adb484f1-7288-4be0-9bfb-82887420c4d1.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Des aubergines, courgettes et poivrons aux marques de gril sont réunis dans une assiette entière."
+    },
+    {
+      "id": "bonnet-bain",
+      "path": "/lib/images/tcf/qcm-audit/edito-b1/bonnet-bain.png",
+      "previous_sha256": "66383a1ac2e8ae58d999391cb421e19418c21bc3976913ab1c37c02a4db80e61",
+      "sha256": "3244625bdb5f23ea0aa77acea4b948d7bd61587f398f850723c35c4282966064",
+      "generation_file": "exec-d1e61175-6d38-4ba2-a0e1-27768188cec5.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "La calotte bleue en silicone est entièrement visible. Le rebord lisse correspond à un bonnet de bain."
+    },
+    {
+      "id": "lunettes-natation",
+      "path": "/lib/images/tcf/qcm-audit/edito-b1/lunettes-natation.png",
+      "previous_sha256": "b21bc34d411d2a1cbcfc3675c7bcf0c242a01e0e3db7fd7ff6994276bf553f03",
+      "sha256": "1b7992203f117e7ea833405ae4213bc5381051f5a9c7b43179959a3628bf971e",
+      "generation_file": "exec-276718bb-8379-405a-bcb4-566f756f4648.png",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les deux oculaires bleus et la sangle sont visibles en entier et forment une paire de lunettes de natation."
+    }
+  ],
+  "aligned_reuses": [
+    {
+      "exercise": "tcf-edito-b1-053",
+      "question": "Que met-il dans son couscous végétarien à la place de la viande ou du poisson ?",
+      "from": "/lib/images/vocabulaire/aliments/œuf.webp",
+      "to": "/lib/images/tcf/qcm-audit/vocab-oeufs.webp"
+    },
+    {
+      "exercise": "tcf-edito-b1-053",
+      "question": "Que met-il dans son couscous végétarien à la place de la viande ou du poisson ?",
+      "from": "/lib/images/vocabulaire/aliments/fromage.webp",
+      "to": "/lib/images/tcf/qcm-audit/co306-assiette-fromage-dessine.webp"
+    },
+    {
+      "exercise": "tcf-edito-b1-059",
+      "question": "Quel accompagnement Benoît choisit-il ?",
+      "from": "/lib/images/vocabulaire/aliments/riz.webp",
+      "to": "/lib/images/tcf/qcm-audit/co306-riz-dessine.webp"
+    },
+    {
+      "exercise": "tcf-edito-b1-118",
+      "question": "Que doit-on porter pour entrer dans les bassins ?",
+      "from": "/lib/images/vocabulaire/vetements/baskets.webp",
+      "to": "/lib/images/tcf/qcm-audit/156f40c5a624.webp"
+    }
+  ]
+}
