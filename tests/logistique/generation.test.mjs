@@ -409,6 +409,17 @@ test('les résumés 401 à 405 reprennent 121 paragraphes et gardent les repère
   assert.match(text('405'), /charge au sol[\s\S]*75 kg ≈ 750 N[\s\S]*STOP[\s\S]*Alerter → Sauver → Éteindre[\s\S]*fiche de données de sécurité/)
 })
 
+test('les résumés 406 à 410 reprennent 128 paragraphes et gardent les calculs et les consignes de manutention', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-stockage-manutention-v131', 'logistique-resumes-stockage-manutention-v132',
+    { 406: 12, 407: 20, 408: 34, 409: 36, 410: 26 }, '../../docs/logistique/preparation/registre-resumes-406-410-v132.tsv')
+  const text = (code) => reviewed.find(({ module }) => code === module).summaryBlocks.map(({ text }) => text).join('\n')
+  assert.match(text('406'), /FIFO[\s\S]*FEFO[\s\S]*LIFO[\s\S]*HIFO[\s\S]*48 CHF avant 32 CHF/)
+  assert.match(text('407'), /0,4 m × 200 N = 80 Nm = 0,8 m × 100 N[\s\S]*plaque de charge/)
+  assert.match(text('408'), /1 350 ÷ 2 650 × 100[\s\S]*51 %[\s\S]*2 160 ÷ 6 750 × 100[\s\S]*32 %[\s\S]*4 ÷ 6 × 100[\s\S]*67 %/)
+  assert.match(text('409'), /R4[\s\S]*R1[\s\S]*R2[\s\S]*R3[\s\S]*centre de gravité[\s\S]*double jeu[\s\S]*AutoStore/)
+  assert.match(text('410'), /convoyeur en S[\s\S]*portique roulant[\s\S]*mouflage[\s\S]*1:2[\s\S]*1:4[\s\S]*convoyeur à accumulation/)
+})
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
@@ -549,6 +560,7 @@ test('le râtelier vertical et le stockage en épis ont une illustration dans le
 
 test('le cours 408 compare les formes de stockage, les charges et les surfaces en photos', () => {
   const earlier = 'logistique-dangers-entrepot-illustres-v043'
+  const illustrated = 'logistique-resumes-stockage-manutention-v131'
   const text = (blocks) => blocks.filter(({ kind }) => kind !== 'image' && kind !== 'image-row')
   const topics = [
     ['Trois façons de ranger au sol', ['En blocs', 'En rangées', 'En épis']],
@@ -559,7 +571,9 @@ test('le cours 408 compare les formes de stockage, les charges et les surfaces e
     const page = { ...config(diploma, '408', 'theorie'), logistiqueTheoryView }
     const blocks = generateLogistique(page, 7).items.map(({ theoryBlock }) => theoryBlock)
     const previous = generateLogistique({ ...page, logistiqueBankRevision: earlier }, 7).items.map(({ theoryBlock }) => theoryBlock)
-    assert.deepEqual(text(blocks), text(previous))
+    const archived = generateLogistique({ ...page, logistiqueBankRevision: illustrated }, 7).items.map(({ theoryBlock }) => theoryBlock)
+    assert.deepEqual(text(archived), text(previous))
+    if (logistiqueTheoryView === 'complet') assert.deepEqual(text(blocks), text(archived))
     for (const [label, captions] of topics) {
       const row = blocks.find((block) => block.kind === 'image-row' && block.label === label)
       assert.deepEqual(row?.cells.map(({ caption }) => caption), captions)
