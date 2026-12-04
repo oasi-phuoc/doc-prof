@@ -54,9 +54,8 @@ export type ResultPanelProps = {
   downloadActiveSoutienEcouterAudio: () => void | Promise<void>
   downloadActiveSoutienMotsAudio: () => void | Promise<void>
   downloadActiveSoutienPhrases: () => void
-  drawTcfTest?: () => void
-  drawReadingSeries: () => void
-  generate: () => void
+  generateSheet: () => void
+  refreshSheet: () => void
   preparePrint: (includesCorrections: boolean) => boolean | null
   printName?: string
   pageOverflow?: boolean
@@ -135,9 +134,8 @@ export function ResultPanel({
   downloadActiveSoutienEcouterAudio,
   downloadActiveSoutienMotsAudio,
   downloadActiveSoutienPhrases,
-  drawTcfTest,
-  drawReadingSeries,
-  generate,
+  generateSheet,
+  refreshSheet,
   preparePrint,
   printName,
   pageOverflow,
@@ -559,32 +557,11 @@ export function ResultPanel({
                     </svg>
                   </button>
                 ) : null}
-                {libreMode || acmOnly || isTcf && !drawTcfTest ? null : (
-                  <button
-                    className="print-chip is-icon is-generate"
-                    type="button"
-                    onClick={
-                      isTcf
-                        ? drawTcfTest
-                        : isSoutienFr || isAlphabetisation
-                          ? drawReadingSeries
-                          : generate
-                    }
-                    aria-label={
-                      isTcf
-                        ? 'Tirer un test au hasard'
-                        : isSoutienFr || isAlphabetisation
-                          ? 'Préparer toutes les fiches du son'
-                          : 'Générer'
-                    }
-                    title={
-                      isTcf
-                        ? 'Tirer un test au hasard'
-                        : isSoutienFr || isAlphabetisation
-                          ? 'Préparer toutes les fiches du son'
-                          : 'Générer'
-                    }
-                  >
+                {!libreMode && <>
+                  <button className="print-chip is-generate" type="button" onClick={generateSheet}
+                    title="Générer la fiche complète">Générer</button>
+                  <button className="print-chip is-icon" type="button" onClick={refreshSheet}
+                    aria-label="Actualiser" title="Relancer le tirage des exercices de la fiche">
                     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
                       <path
                         fill="currentColor"
@@ -592,7 +569,7 @@ export function ResultPanel({
                       />
                     </svg>
                   </button>
-                )}
+                </>}
                 <button
                   className="print-chip is-icon is-generate"
                   type="button"

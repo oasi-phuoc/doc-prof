@@ -10,7 +10,7 @@ import { useEffect } from 'react'
 import {
   accountCanAccessDomain,
 } from '@/access'
-import { typeMenuChoicesForBlock } from '@/components/generator/generator-derived'
+import { santeLevelForMenu, santeMenuLevels, santeTypeMenuChoices, typeMenuChoicesForBlock } from '@/components/generator/generator-derived'
 import { applyType, isOralComprehensionExercise, isProblemExercise } from '@/components/generator/page-helpers'
 import { readingSeries, type ReadingSeriesSelection } from '@/components/generator/reading-series'
 import {
@@ -23,8 +23,9 @@ import {
 import {
   isTpfFamilyDomain,
   tpfDocumentTitle,
+  tpfNiveauxForDomain,
 } from '@/tcf/catalog'
-import { buildTpfFamilyTestPages } from '@/tcf/generate'
+import { buildTpfFamilyTestPages, tcfConsignesPage } from '@/tcf/generate'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import { randomSeed } from '@/math/rng'
 import {
@@ -61,6 +62,7 @@ import {
 import { GRAM_EXERCISE_KINDS } from '@/grammaire/exercises/kinds'
 import { isLogistiqueDomain, logistiqueEvaluationType, logistiqueSubthemes, logistiqueType, logistiqueTypeForDomain, logistiqueTypeForSubtheme, type LogistiqueDiploma } from '@/logistique/catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
+import { logistiqueEligibleCount } from '@/logistique/generate'
 import { addPageBlock, pageBlocks, stampExerciseNumbers } from '@/math/page-model'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import type {
@@ -94,6 +96,29 @@ export type UsePageNavigationParams = {
   setLibreSnapshot: Dispatch<SetStateAction<PageConfig[] | null>>
 }
 
+export function buildTopicWorksheetPages(
+  domain: Domain, block: ExerciseBlock, spacingForType: UsePageNavigationParams['spacingForType'],
+): PageConfig[] {
+  let choices = typeMenuChoicesForBlock(domain, block)
+  if (domain === 'santé') {
+    choices = santeTypeMenuChoices(choices, block.exerciseType, santeLevelForMenu(block.exerciseType, santeMenuLevels(block.topic)))
+  }
+  if (isLogistiqueDomain(domain)) choices = choices.filter(({ id }) => logistiqueEligibleCount(id) > 0)
+  if (!choices.length) return []
+  const defaults = defaultPage(domain)
+  const subtheme = domain === 'grammaire' ? resolveGramSubthemeAll(block.topic, block.exerciseType)?.id : undefined
+  const types = new Map(choices.map((choice) => {
+    const type = domain === 'grammaire' ? grammarTypeForMenu(block.topic, choice.id, subtheme) ?? choice : choice
+    return [type.id, type] as const
+  }))
+  return [...types.values()].map((type) => ({
+    ...defaults,
+    ...applyType(type, block),
+    ...spacingForType(type.id, domain),
+    difficulty: block.difficulty,
+  }))
+}
+
 export function usePageNavigation({
   accessAccount,
   allowedDomains,
@@ -116,8 +141,8 @@ export function usePageNavigation({
   setSeed,
   setLibreSnapshot,
 }: UsePageNavigationParams) {
-  function loadReadingSeries(series: NonNullable<ReturnType<typeof readingSeries>>) {
-    setSeed(randomSeed())
+  function loadReadingSeries(series: NonNullable<ReturnType<typeof readingSeries>>, nextSeed = randomSeed()) {
+    setSeed(nextSeed)
     setSheetIndex(0)
     setBlockIndex(0)
     setEvalMode(false)
@@ -136,24 +161,50 @@ export function usePageNavigation({
     return true
   }
 
-  function drawReadingSeries(): boolean {
-    return soutienSelection ? selectReadingSeries(soutienSelection) : false
-  }
-
-  function loadTpfFamilySeries(domain: Domain) {
-    const nextSeed = randomSeed()
+  function loadAssessmentTemplate(next: PageConfig[], course: string, title: string, nextSeed: number) {
     setSeed(nextSeed)
     setSheetIndex(0)
     setBlockIndex(0)
-    setPages(buildTpfFamilyTestPages(domain, nextSeed))
+    setPages(next)
     setEvalMode(true)
     setPointsPerQuestion(1)
     setMode('student')
-    setInstitutional((current) => ({
-      ...current,
-      course: 'Français',
-      documentTitle: tpfDocumentTitle(domain),
-    }))
+    setLibreSnapshot(null)
+    setInstitutional((current) => ({ ...current, course, documentTitle: title }))
+  }
+
+  function loadMathAssessment(domain: Domain, nextSeed?: number): boolean {
+    const template = isTpmDomain(domain) ? { pages: buildTpmTestPages(), title: TPM_DOCUMENT_TITLE }
+      : isTcmCscDomain(domain) ? { pages: buildTcmCscTestPages(), title: TCM_CSC_DOCUMENT_TITLE }
+        : isTcmCfrDomain(domain) ? { pages: buildTcmCfrTestPages(), title: TCM_CFR_DOCUMENT_TITLE } : undefined
+    if (!template) return false
+    loadAssessmentTemplate(template.pages, 'Mathématiques', template.title, nextSeed ?? randomSeed())
+    return true
+  }
+
+  function generateSheet() {
+    if (pages.some((page) => pageBlocks(page).some(hasLockedItems)) &&
+        !window.confirm('Remplacer la fiche et ses questions verrouillées ?')) return
+    const domain = activePage.domain
+    const nextSeed = randomSeed()
+    if (isTpfFamilyDomain(domain)) {
+      loadAssessmentTemplate(buildTpfFamilyTestPages(domain, nextSeed), 'Français', tpfDocumentTitle(domain), nextSeed)
+      return
+    }
+    if (loadMathAssessment(domain, nextSeed)) return
+    const series = readingSeries(domain, soutienSelection ?? undefined)
+    if (series) {
+      loadReadingSeries(series, nextSeed)
+      return
+    }
+    const next = buildTopicWorksheetPages(domain, activeBlock, spacingForType)
+    if (!next.length) return
+    setPages(next)
+    setSeed(nextSeed)
+    setMode('student')
+    setSheetIndex(0)
+    setBlockIndex(0)
+    setLibreSnapshot(null)
   }
   /** Prochain type du même thème (même logique que « + Exercice »). */
   const createNextExerciseBlock = (): ExerciseBlock | null => {
@@ -355,43 +406,15 @@ export function usePageNavigation({
       setEvalMode(next === LOGISTIQUE_EVALUATION_DOMAIN)
     }
     setBlockIndex(0)
-    if (isTpmDomain(next)) {
-      setSheetIndex(0)
-      setPages(buildTpmTestPages())
-      setEvalMode(true)
-      setPointsPerQuestion(1)
-      setMode('student')
-      setInstitutional((current) => ({
-        ...current,
-        course: 'Mathématiques',
-        documentTitle: TPM_DOCUMENT_TITLE,
-      }))
-      return
-    }
-    if (isTcmCscDomain(next)) {
-      setSheetIndex(0)
-      setPages(buildTcmCscTestPages())
-      setEvalMode(true)
-      setPointsPerQuestion(1)
-      setMode('student')
-      setInstitutional((current) => ({ ...current, course: 'Mathématiques', documentTitle: TCM_CSC_DOCUMENT_TITLE }))
-      return
-    }
-    if (isTcmCfrDomain(next)) {
-      setSheetIndex(0)
-      setPages(buildTcmCfrTestPages())
-      setEvalMode(true)
-      setPointsPerQuestion(1)
-      setMode('student')
-      setInstitutional((current) => ({
-        ...current,
-        course: 'Mathématiques',
-        documentTitle: TCM_CFR_DOCUMENT_TITLE,
-      }))
-      return
-    }
+    if (loadMathAssessment(next)) return
     if (isTpfFamilyDomain(next)) {
-      loadTpfFamilySeries(next)
+      setPages([tcfConsignesPage(tpfNiveauxForDomain(next)[0]!, next)])
+      setSheetIndex(0)
+      setEvalMode(false)
+      setPointsPerQuestion(1)
+      setMode('student')
+      setLibreSnapshot(null)
+      setInstitutional((current) => ({ ...current, course: 'Français', documentTitle: tpfDocumentTitle(next) }))
       return
     }
     if (reading) {
@@ -577,7 +600,7 @@ export function usePageNavigation({
     changeTopic,
     changeSoutienLetter,
     changeSoutienSound,
-    drawReadingSeries,
+    generateSheet,
     changeGramSubtheme,
   }
 }

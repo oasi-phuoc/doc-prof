@@ -150,6 +150,28 @@ test('Sciences et santé propose les quatre compétences à la fin de chaque th�
   }
 })
 
+test('la fiche complète de santé place les types visibles sur des pages séparées', async () => {
+  const { buildTopicWorksheetPages } = await server.ssrLoadModule('/src/components/generator/usePageNavigation.ts')
+  const parent = {
+    ...defaultPage('santé'), topic: 'sante-douleurs', exerciseType: 'sante-douleurs-theorie-a1',
+  }
+  const pages = buildTopicWorksheetPages('santé', parent, () => ({ questionGapPx: 20 }))
+  assert.equal(pages[0].exerciseType, parent.exerciseType)
+  assert.ok(pages.length > 7)
+  assert.equal(new Set(pages.map(({ exerciseType }) => exerciseType)).size, pages.length)
+  assert.deepEqual(pages.map(({ exerciseType }) => catalog.santeActivityCompetence(exerciseType)).filter(Boolean),
+    ['CO', 'CE', 'PE', 'PO'])
+  for (const page of pages) {
+    assert.equal(page.topic, parent.topic)
+    assert.equal(page.questionGapPx, 20)
+    assert.ok(!page.extraBlocks?.length)
+  }
+  const worksheets = buildWorksheets(pages, 42)
+  assert.equal(new Set(worksheets.map(({ configIndex }) => configIndex)).size, pages.length)
+  assert.ok(worksheets.every(({ blocks, configIndex }) =>
+    blocks.every(({ exerciseType }) => exerciseType === pages[configIndex].exerciseType)))
+})
+
 test('les théories de Santé suivent le gabarit FALC illustré des maths', async () => {
   for (const { id: topic } of catalog.SANTE_TOPICS) {
     const theories = catalog.SANTE_EXERCISE_TYPES.filter(type => type.topic === topic && catalog.isSanteTheoryType(type.id))

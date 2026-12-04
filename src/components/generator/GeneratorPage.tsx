@@ -559,7 +559,7 @@ export function GeneratorPage({
     changeTopic,
     changeSoutienLetter,
     changeSoutienSound,
-    drawReadingSeries,
+    generateSheet,
     changeGramSubtheme,
   } = usePageNavigation({
     accessAccount,
@@ -598,8 +598,7 @@ export function GeneratorPage({
 
   const {
     validateManual,
-    drawTcfTest,
-    generate,
+    refreshSheet,
     regenerateBlock,
     logistiqueDrawUnavailable,
   } = useGenerateActions({
@@ -607,10 +606,7 @@ export function GeneratorPage({
     worksheets,
     a5Worksheets: a5LeftWorksheets && a5RightWorksheets ? { left: a5LeftWorksheets, right: a5RightWorksheets } : undefined,
     setPages,
-    setSeed,
     setMode,
-    setEvalMode,
-    setSheetIndex,
     setBlockIndex,
     setLibreSnapshot,
     pageIndex,
@@ -619,13 +615,11 @@ export function GeneratorPage({
     evalMode,
     libreMode,
     activeBlock,
-    calliFieldsLength: ctx.calliFields.length,
     isPhraseDomain: ctx.isPhraseDomain,
     isCalliDomain: ctx.isCalliDomain,
     isJeuxDomain: ctx.isJeuxDomain,
     isTcf: ctx.isTcf,
     isGrammaireExercise: ctx.isGrammaireExercise,
-    updatePage,
   })
 
   function setVerbGroup(next: PhraseVerbGroup) {
@@ -1014,9 +1008,8 @@ export function GeneratorPage({
     downloadActiveSoutienEcouterAudio: audio.downloadActiveSoutienEcouterAudio,
     downloadActiveSoutienMotsAudio: audio.downloadActiveSoutienMotsAudio,
     downloadActiveSoutienPhrases: audio.downloadActiveSoutienPhrases,
-    drawTcfTest: frenchAssessment?.custom ? undefined : drawTcfTest,
-    drawReadingSeries: () => { if (!drawReadingSeries()) generate() },
-    generate,
+    generateSheet,
+    refreshSheet,
     preparePrint,
     printName: ficheRef?.name ?? openedFiche?.name,
     pageOverflow: usesWorksheetPageLimit(activePage.domain) && questionsOverflow,

@@ -34,6 +34,9 @@ import { COORD_LETTER_MAX, COORD_SHAPES } from '@/math/coord-reperage'
 import { TRANSFORM_MAX_POINTS } from '@/math/coord-transformations'
 import { MATH_THEORY_PREFIX } from '@/math/theory-lessons'
 import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueTypeChoices } from '@/logistique/catalog'
+import { santeActivityCompetence, santeActivityLevel, santeLevelsForTopic } from '@/sante/catalog'
+import { fixedSanteThemeLevels } from '@/sante/soins-topics'
+import type { SanteLevel } from '@/sante/types'
 import type { Domain, ExerciseBlock, WorksheetPage } from '@/math/types'
 
 /** Types d’exercice proposés pour le bloc actif. */
@@ -127,6 +130,30 @@ export function typeChoicesForBlock(
 export function typeMenuChoicesForBlock(domain: Domain, block: Pick<ExerciseBlock, 'exerciseType' | 'topic' | 'track'>) {
   const types = typeChoicesForBlock(domain, block)
   return domain === 'grammaire' ? grammarSkillMenuChoices(block.topic, types) : types
+}
+
+export function santeMenuLevels(topic: string) {
+  return fixedSanteThemeLevels[topic] ? [] : santeLevelsForTopic(topic)
+}
+
+export function santeLevelForMenu(exerciseType: string, levels: readonly SanteLevel[]) {
+  return levels.length > 1 ? santeActivityLevel(exerciseType) ?? levels[0] : levels[0]
+}
+
+export function santeTypeMenuChoices<T extends { id: string }>(
+  types: readonly T[], exerciseType: string, level: SanteLevel | undefined,
+): T[] {
+  const choices = types.filter(({ id }) =>
+    !level || id === exerciseType || santeActivityLevel(id) === level || santeActivityCompetence(id),
+  )
+  return choices.filter(({ id }) => {
+    const competence = santeActivityCompetence(id)
+    if (!competence) return true
+    const supports = choices.filter((choice) => santeActivityCompetence(choice.id) === competence)
+    const representative = supports.find((choice) => choice.id === exerciseType) ??
+      supports.find((choice) => santeActivityLevel(choice.id) === level) ?? supports[0]
+    return representative?.id === id
+  })
 }
 
 type MaxQuestionsFlags = {

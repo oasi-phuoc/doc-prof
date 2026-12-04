@@ -16,6 +16,7 @@ import { GrammarLevelControl } from './GrammarLevelControl'
 import { grammarSupportChange, GrammarSupportPicker } from './GrammarSupportPicker'
 import { CurriculumSupportPicker } from './CurriculumSupportPicker'
 import { canReplaceActivitySupport } from './SupportBankSelect'
+import { santeLevelForMenu, santeMenuLevels, santeTypeMenuChoices } from './generator-derived'
 import { GRAMMAR_CO_LEVELS, grammarCoThemeForType } from '@/grammaire/exercises/co-themes'
 import { defaultGrammarCoLevel, grammarCoEntries, hasGrammarCoTheme } from '@/grammaire/exercises/co-bank'
 import { grammarSkillGroupForType, grammarSkillSupports, grammarTypeForMenu } from '@/grammaire/exercises/skill-banks'
@@ -33,7 +34,6 @@ import { santeDefinitionFormatFor } from '@/sante/pratique-catalogue'
 import { isSanteTheoryType, SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_SITUATION_LISTENING_TYPE, santeActivityByType, santeActivityCompetence, santeActivityLevel, santeLevelsForTopic, santePainChoiceFormat, santePracticeForType, santeThemeDisplayLevels } from '@/sante/catalog'
 import { SANTE_DISEASES_THEORY, santeDiseases, selectedSanteDiseases } from '@/sante/maladies'
 import { isSanteOrderType } from '@/sante/phrases'
-import { fixedSanteThemeLevels } from '@/sante/soins-topics'
 import { anatomyLabel, anatomyVocabulary } from '@/sante/anatomie'
 import { BODY_GAME_TYPE } from '@/sante/jeu-corps'
 import { AcmActivityPicker } from '@/acm/AcmActivityPicker'
@@ -183,23 +183,12 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items
       .filter(item => item.grammar?.readingPart?.kind === 'question').length
     : undefined
-  const santeLevels = activePage.domain === 'santé' && !fixedSanteThemeLevels[activeBlock.topic]
-    ? santeLevelsForTopic(activeBlock.topic) : []
-  const santeMenuLevel = santeLevels.length > 1 ? santeActivityLevel(activeBlock.exerciseType) ?? santeLevels[0] : santeLevels[0]
+  const santeLevels = activePage.domain === 'santé' ? santeMenuLevels(activeBlock.topic) : []
+  const santeMenuLevel = santeLevelForMenu(activeBlock.exerciseType, santeLevels)
   const santeBodyGame = activeBlock.exerciseType === BODY_GAME_TYPE
   const santeLevel = santeBodyGame ? activeBlock.santeBodyGameLevel ?? 'A1' : santeMenuLevel
-  const levelTypeChoices = santeMenuLevel
-    ? typeChoices.filter((type) => type.id === activeBlock.exerciseType || santeActivityLevel(type.id) === santeMenuLevel ||
-      Boolean(santeActivityCompetence(type.id)))
-    : typeChoices
-  const visibleTypeChoices = activePage.domain === 'santé' ? levelTypeChoices.filter((type) => {
-    const competence = santeActivityCompetence(type.id)
-    if (!competence) return true
-    const choices = levelTypeChoices.filter(choice => santeActivityCompetence(choice.id) === competence)
-    const representative = choices.find(choice => choice.id === activeBlock.exerciseType) ??
-      choices.find(choice => santeActivityLevel(choice.id) === santeMenuLevel) ?? choices[0]
-    return representative?.id === type.id
-  }) : levelTypeChoices
+  const visibleTypeChoices = activePage.domain === 'santé'
+    ? santeTypeMenuChoices(typeChoices, activeBlock.exerciseType, santeMenuLevel) : typeChoices
   const santePractice = santePracticeForType(activeBlock.exerciseType)
   const definitionFormat = santeDefinitionFormatFor(activeBlock.santeDefinitionFormat)
   const diagramFormat = activeBlock.santeDiagramFormat ?? 'texte'
