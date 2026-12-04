@@ -12,7 +12,7 @@ export function paginateCePosters(sheet: WorksheetPage): WorksheetPage[] | null 
   const a5 = sheet.worksheetPaper === 'a5'
   const isSocieteReading = (item: MathItem | undefined) =>
     sheet.domain === 'société' && item?.tcf?.kind === 'support' && item.tcf.exercise.competence === 'CE'
-  if (sheet.domain !== 'tcf-csc' && sheet.domain !== 'santé' && sheet.domain !== 'société' ||
+  if (!['tcf-csc', 'santé', 'société', 'vie-scolaire'].includes(sheet.domain) ||
     !sheet.blocks.some(block => artworkOf(block.items[0]) || isSocieteReading(block.items[0]))) return null
   const pages: WorksheetPage[] = []
   for (const [sourceIndex, block] of sheet.blocks.entries()) {

@@ -290,12 +290,12 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const showGrammarCoLevel = grammarCoTheme && (activeBlock.exerciseType.endsWith('-co-theme') || hasGrammarCoTheme(grammarCoTheme.id))
   const grammarCoLevel = activeBlock.grammarCoLevel ?? (grammarCoTheme ? defaultGrammarCoLevel(grammarCoTheme.id) : 'A1')
   const grammarCoAudios = grammarCoTheme ? grammarCoEntries(grammarCoTheme.id,grammarCoLevel) : []
-  const ceSupport = activePage.domain === 'santé' || activePage.domain === 'société' ||
-    isTcf && activeBlock.exerciseType.startsWith('tcf-ce')
+  const curriculumReading = activePage.domain === 'santé' || activePage.domain === 'société' || activePage.domain === 'vie-scolaire'
+  const ceSupport = curriculumReading || isTcf && activeBlock.exerciseType.startsWith('tcf-ce')
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items.find((item) => item.tcf?.kind === 'support')?.tcf
     : undefined
   const ceCanUseImage = ceSupport?.kind === 'support' && ceSupport.exercise.competence === 'CE' && Boolean(ceArtFor(ceSupport.exercise))
-  const canToggleCeFormat = (activePage.domain === 'tcf-csc' || activePage.domain === 'santé' || activePage.domain === 'société') && ceCanUseImage
+  const canToggleCeFormat = (activePage.domain === 'tcf-csc' || curriculumReading) && ceCanUseImage
   const ceFormat = activeBlock.tcfCeFormat ?? (activePage.domain === 'société' ? 'image' : 'texte')
   const ceShowsImage = canToggleCeFormat && ceFormat === 'image'
   const showDocumentPoints = evalMode && !isTpmLike && !isTcf && worksheets.some(({ blocks }) =>
@@ -752,8 +752,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               {(libreMode && ceSupport?.kind === 'support' && ceSupport.exercise.competence === 'CE' && !ceShowsImage) || placementTask?.competence === 'CE' ? <TcfCeTextFontControl value={activeBlock.tcfCeTextFont} onChange={tcfCeTextFont => updatePage({ tcfCeTextFont })} /> : null}
               {canToggleCeFormat ? (
                 <TcfCeFormatControl value={ceFormat}
-                  onChange={(tcfCeFormat) => updatePage(activePage.domain === 'santé' || activePage.domain === 'société'
-                    ? { tcfCeFormat } : { tcfCeFormat, libreItems: undefined })} />
+                  onChange={(tcfCeFormat) => updatePage(curriculumReading ? { tcfCeFormat } : { tcfCeFormat, libreItems: undefined })} />
               ) : null}
               {showTcfBank && tcfAudioSlotCount != null && tcfAudioSlotCount > 1 ? (
                 <TcfCoAudioSlotsPicker

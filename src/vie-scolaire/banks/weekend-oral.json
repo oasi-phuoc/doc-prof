@@ -1,0 +1,21 @@
+[
+  {
+    "id": "transporter-des-livres-ensemble",
+    "title": "Organiser un transport de livres le week-end",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-transporter-des-livres-ensemble.webp"
+    ],
+    "description": "Devant la médiathèque, deux jeunes discutent à côté d’un chariot. Trois cartons de livres attendent près de la porte.",
+    "questions": [
+      "Qu’est-ce que les jeunes doivent transporter ?",
+      "Pourquoi un chariot est-il utile ?",
+      "Qui peut tenir la porte pendant que le chariot passe ?"
+    ],
+    "learner": "Yara, une bénévole qui prépare la collecte",
+    "partner": "Jules, un camarade bénévole",
+    "place": "l’entrée de la médiathèque",
+    "task": "Répartissez le travail avec Jules. Convenez d’un premier trajet et d’un second si nécessaire.",
+    "model": "Je peux pousser le chariot pendant que tu tiens la porte. On commence avec les deux cartons du bas et on revient pour le dernier, d’accord ?",
+    "reply": "D’accord. Je te montre ensuite où déposer les livres pour la vente de dimanche."
+  }
+]

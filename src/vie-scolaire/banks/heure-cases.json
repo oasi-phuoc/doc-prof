@@ -1,0 +1,458 @@
+[
+  {
+    "id": "la-montre-avance-de-cinq-minutes",
+    "title": "La montre avance de cinq minutes",
+    "genre": "whatsapp",
+    "sender": "Alex",
+    "body": "Ta montre affiche 8 h 05. L’horloge de la gare affiche 8 h juste. Ta montre avance de cinq minutes.",
+    "questions": [
+      {
+        "prompt": "Quelle heure est-il à l’horloge de la gare ?",
+        "answer": "8 h"
+      },
+      {
+        "prompt": "De combien la montre avance-t-elle ?",
+        "answer": "De cinq minutes"
+      }
+    ],
+    "task": "Écrivez à Alex l’heure correcte puis demandez-lui de régler sa montre.",
+    "model": "Il est 8 h juste. Peux-tu reculer ta montre de cinq minutes ?"
+  },
+  {
+    "id": "midi-et-minuit",
+    "title": "Midi et minuit",
+    "genre": "panneau",
+    "sender": "Salle de maths",
+    "body": "À midi, il est 12 h. À minuit, il est 0 h. Les deux aiguilles sont au même endroit, mais midi est dans la journée.",
+    "questions": [
+      {
+        "prompt": "Quelle heure écrit-on pour midi ?",
+        "answer": "12 h"
+      },
+      {
+        "prompt": "Quelle heure écrit-on pour minuit ?",
+        "answer": "0 h"
+      }
+    ],
+    "task": "Écrivez quelle heure il est à la moitié de la journée et quelle heure il est au passage au jour suivant dans l’exemple.",
+    "model": "La moitié de la journée, c’est midi : 12 h. Minuit, c’est 0 h."
+  },
+  {
+    "id": "partir-un-quart-dheure-avant",
+    "title": "Partir un quart d’heure avant",
+    "genre": "email",
+    "sender": "Animateur",
+    "body": "Le cours commence à 14 h. Il faut marcher quinze minutes de la maison à la salle. Pars à 13 h 45 pour arriver à l’heure.",
+    "questions": [
+      {
+        "prompt": "À quelle heure commence le cours ?",
+        "answer": "À 14 h"
+      },
+      {
+        "prompt": "À quelle heure faut-il partir ?",
+        "answer": "À 13 h 45"
+      }
+    ],
+    "task": "Confirmez à un ami l’heure du départ et le temps de trajet.",
+    "model": "Je pars à 13 h 45. J’ai un quart d’heure de marche."
+  },
+  {
+    "id": "la-pause-de-dix-minutes",
+    "title": "La pause de dix minutes",
+    "genre": "panneau",
+    "sender": "Salle 3",
+    "body": "La pause commence à 9 h 50. Elle dure dix minutes. Nous reprenons à 10 h.",
+    "questions": [
+      {
+        "prompt": "Quand commence la pause ?",
+        "answer": "À 9 h 50"
+      },
+      {
+        "prompt": "À quelle heure reprend la classe ?",
+        "answer": "À 10 h"
+      }
+    ],
+    "task": "Écrivez à quelqu’un qui croit que la pause se termine à 10 h 10.",
+    "model": "La pause se termine à 10 h. On reprend à dix heures juste."
+  },
+  {
+    "id": "changer-lheure-du-rendez-vous",
+    "title": "Changer l’heure du rendez-vous",
+    "genre": "whatsapp",
+    "sender": "Imani",
+    "body": "Je ne peux pas venir à 16 h. Est-ce que 16 h 30 te va ? Le lieu reste le même.",
+    "questions": [
+      {
+        "prompt": "Quelle heure propose Imani ?",
+        "answer": "16 h 30"
+      },
+      {
+        "prompt": "Qu’est-ce qui reste pareil ?",
+        "answer": "Le lieu"
+      }
+    ],
+    "task": "Répondez. Acceptez ou proposez une autre heure, et confirmez le lieu.",
+    "model": "D’accord pour 16 h 30. On se retrouve devant la salle."
+  },
+  {
+    "id": "la-grande-aiguille-sur-le-six",
+    "title": "La grande aiguille sur le six",
+    "genre": "affiche",
+    "sender": "Atelier horloges",
+    "body": "La grande aiguille indique les minutes. Quand elle montre le 6, il est l’heure et demie. Sur notre cadran, la petite aiguille est entre 2 et 3.",
+    "questions": [
+      {
+        "prompt": "Que montre la grande aiguille ?",
+        "answer": "Le 6"
+      },
+      {
+        "prompt": "Quelle heure indique ce cadran ?",
+        "answer": "Deux heures et demie"
+      }
+    ],
+    "task": "Écrivez la même heure en chiffres dans un message.",
+    "model": "Sur le cadran il est 2 h 30."
+  },
+  {
+    "id": "le-depart-du-dernier-bus",
+    "title": "Le départ du dernier bus",
+    "genre": "panneau",
+    "sender": "Arrêt des Tilleuls",
+    "body": "En semaine, le dernier bus part à 22 h 15. Le samedi il part à 23 h. Le dimanche, il n’y a pas de bus après 21 h.",
+    "questions": [
+      {
+        "prompt": "À quelle heure part le dernier bus le samedi ?",
+        "answer": "À 23 h"
+      },
+      {
+        "prompt": "Après quelle heure n’y a-t-il plus de bus le dimanche ?",
+        "answer": "Après 21 h"
+      }
+    ],
+    "task": "Votre ami prévoit de partir dimanche à 21 h 30. Écrivez-lui un rappel.",
+    "model": "Dimanche, il n’y a plus de bus à 21 h 30. Viens avant 21 h."
+  },
+  {
+    "id": "une-livraison-dans-une-plage-horaire",
+    "title": "Une livraison dans une plage horaire",
+    "genre": "email",
+    "sender": "Atelier réparation",
+    "body": "Votre vélo arrive entre 15 h et 17 h. La personne appelle dix minutes avant. Préparez le ticket à ce moment-là.",
+    "questions": [
+      {
+        "prompt": "Entre quelles heures le vélo arrive-t-il ?",
+        "answer": "Entre 15 h et 17 h"
+      },
+      {
+        "prompt": "Combien de minutes avant appelle-t-on ?",
+        "answer": "Dix minutes"
+      }
+    ],
+    "task": "Écrivez une réponse pour dire que vous êtes disponible et que vous préparerez le ticket.",
+    "model": "Je suis à la maison entre 15 h et 17 h. Je prépare mon ticket quand vous appelez."
+  },
+  {
+    "id": "le-reveil-du-dimanche",
+    "title": "Le réveil du dimanche",
+    "genre": "whatsapp",
+    "sender": "Mila",
+    "body": "Le dimanche, je règle mon réveil sur 9 h. Demain, nous partons plus tôt pour le tournoi. Je le règle sur 7 h 30.",
+    "questions": [
+      {
+        "prompt": "À quelle heure sonne le réveil un dimanche habituel ?",
+        "answer": "À 9 h"
+      },
+      {
+        "prompt": "Sur quelle heure est-il réglé pour demain ?",
+        "answer": "7 h 30"
+      }
+    ],
+    "task": "Rappelez par message l’heure du réveil et expliquez pourquoi elle change.",
+    "model": "Mets le réveil à 7 h 30. Il faut partir tôt pour le tournoi."
+  },
+  {
+    "id": "lhorloge-de-la-salle-est-arretee",
+    "title": "L’horloge de la salle est arrêtée",
+    "genre": "panneau",
+    "sender": "Salle 21",
+    "body": "L’horloge de la salle reste sur 11 h 10. Pour savoir l’heure, regarde l’écran près de la porte. Il indique 11 h 35.",
+    "questions": [
+      {
+        "prompt": "Sur quelle heure l’horloge est-elle arrêtée ?",
+        "answer": "11 h 10"
+      },
+      {
+        "prompt": "Quelle heure indique l’écran ?",
+        "answer": "11 h 35"
+      }
+    ],
+    "task": "Signalez que l’horloge est arrêtée et dites quelle heure montre l’écran.",
+    "model": "L’horloge est arrêtée à 11 h 10. Maintenant, l’écran indique 11 h 35."
+  },
+  {
+    "id": "une-entree-par-creneaux",
+    "title": "Une entrée par créneaux",
+    "genre": "affiche",
+    "sender": "Médiathèque",
+    "body": "Choisis une visite à 13 h, 14 h ou 15 h. Chaque visite dure une demi-heure. Arrive cinq minutes avant le début.",
+    "questions": [
+      {
+        "prompt": "Combien de temps dure une visite ?",
+        "answer": "Une demi-heure"
+      },
+      {
+        "prompt": "Combien de minutes avant faut-il arriver ?",
+        "answer": "Cinq minutes"
+      }
+    ],
+    "task": "Vous choisissez la visite de 14 h. Écrivez votre heure d’arrivée à un ami.",
+    "model": "Nous visitons à 14 h. Rendez-vous à 13 h 55 devant la médiathèque."
+  },
+  {
+    "id": "la-machine-indique-douze-minutes",
+    "title": "La machine indique douze minutes",
+    "genre": "whatsapp",
+    "sender": "Ana",
+    "body": "Il est 18 h 06. La machine indique encore douze minutes. Je reviens prendre le linge à 18 h 18.",
+    "questions": [
+      {
+        "prompt": "Quelle durée reste-t-il ?",
+        "answer": "Douze minutes"
+      },
+      {
+        "prompt": "À quelle heure Ana revient-elle ?",
+        "answer": "À 18 h 18"
+      }
+    ],
+    "task": "Écrivez un message pour confirmer que vous prendrez le linge à sa place à la bonne heure.",
+    "model": "Je prends le linge à ta place à 18 h 18."
+  },
+  {
+    "id": "les-heures-affichees-pour-deux-pays",
+    "title": "Les heures affichées pour deux pays",
+    "genre": "panneau",
+    "sender": "Maison des langues",
+    "body": "Le panneau indique 14 h à Genève et 13 h à Londres. Pour l’appel, utilise l’heure de Genève : 14 h.",
+    "questions": [
+      {
+        "prompt": "Quelle heure est-il à Londres sur le panneau ?",
+        "answer": "13 h"
+      },
+      {
+        "prompt": "Quelle heure faut-il utiliser pour l’appel ?",
+        "answer": "14 h à Genève"
+      }
+    ],
+    "task": "Invitez un ami de Genève à l’appel et indiquez l’heure pour son correspondant à Londres.",
+    "model": "On appelle à 14 h à Genève. Pour Londres, c’est à 13 h."
+  },
+  {
+    "id": "la-cuisson-au-minuteur",
+    "title": "La cuisson au minuteur",
+    "genre": "affiche",
+    "sender": "Atelier cuisine",
+    "body": "Mets le minuteur sur huit minutes. Quand il sonne, retire le pain. Attends encore deux minutes avant de le couper.",
+    "questions": [
+      {
+        "prompt": "Combien de minutes faut-il programmer au début ?",
+        "answer": "Huit"
+      },
+      {
+        "prompt": "Après avoir sorti le pain, combien faut-il attendre ?",
+        "answer": "Deux minutes"
+      }
+    ],
+    "task": "Écrivez à votre partenaire les deux durées à respecter.",
+    "model": "Fais cuire huit minutes. Quand le pain est sorti, attends encore deux minutes."
+  },
+  {
+    "id": "les-heures-du-concours",
+    "title": "Les heures du concours",
+    "genre": "email",
+    "sender": "Équipe du concours",
+    "body": "L’accueil ouvre à 8 h 30. La première épreuve commence à 9 h. À 9 h 10, la salle ferme pour l’épreuve.",
+    "questions": [
+      {
+        "prompt": "Quelle est l’heure d’ouverture de l’accueil ?",
+        "answer": "8 h 30"
+      },
+      {
+        "prompt": "À quelle heure la salle ferme-t-elle ?",
+        "answer": "À 9 h 10"
+      }
+    ],
+    "task": "Écrivez un message à votre binôme pour proposer une heure d’arrivée avant 9 h.",
+    "model": "Je te propose 8 h 45. On aura quinze minutes avant l’épreuve."
+  },
+  {
+    "id": "une-offre-avant-dix-sept-heures",
+    "title": "Une offre avant dix-sept heures",
+    "genre": "publicite",
+    "sender": "Librairie des Marronniers",
+    "body": "Aujourd’hui, deux livres coûtent 10 CHF jusqu’à 17 h. Après 17 h, le tarif normal revient. La librairie ferme à 18 h 30.",
+    "questions": [
+      {
+        "prompt": "Jusqu’à quelle heure peut-on profiter de l’offre ?",
+        "answer": "Jusqu’à 17 h"
+      },
+      {
+        "prompt": "À quelle heure ferme le magasin ?",
+        "answer": "À 18 h 30"
+      }
+    ],
+    "task": "Vous voulez profiter de l’offre avec un ami. Donnez une heure de rendez-vous avant sa fin.",
+    "model": "On se retrouve devant la librairie à 16 h 45, avant la fin de l’offre ?"
+  },
+  {
+    "id": "choisir-lappel-du-soir",
+    "title": "Choisir l’appel du soir",
+    "genre": "whatsapp",
+    "sender": "Kadi",
+    "body": "J’ai cours de 17 h à 18 h. Je dîne à 19 h. On peut s’appeler à 18 h 30.",
+    "questions": [
+      {
+        "prompt": "Quand le cours se termine-t-il ?",
+        "answer": "À 18 h"
+      },
+      {
+        "prompt": "Quelle heure est proposée pour l’appel ?",
+        "answer": "18 h 30"
+      }
+    ],
+    "task": "Vous êtes libre à l’heure proposée. Confirmez l’appel et précisez que ce sera avant le dîner.",
+    "model": "On s’appelle à 18 h 30, avant ton dîner."
+  },
+  {
+    "id": "preparer-la-sonnerie-de-lecole",
+    "title": "Préparer la sonnerie de l’école",
+    "genre": "panneau",
+    "sender": "Accueil",
+    "body": "La première sonnerie est à 7 h 55. Elle annonce l’entrée dans la salle. La deuxième, à 8 h, annonce le début du cours.",
+    "questions": [
+      {
+        "prompt": "Quelle sonnerie annonce l’entrée ?",
+        "answer": "Celle de 7 h 55"
+      },
+      {
+        "prompt": "Que marque la sonnerie de 8 h ?",
+        "answer": "Le début du cours"
+      }
+    ],
+    "task": "Expliquez à un nouvel élève ce qu’il doit faire à la première sonnerie.",
+    "model": "À 7 h 55, entre dans la salle. Le cours commence à 8 h."
+  },
+  {
+    "id": "dire-moins-vingt",
+    "title": "Dire moins vingt",
+    "genre": "email",
+    "sender": "Formatrice",
+    "body": "« Quatre heures moins vingt » signifie 3 h 40. Si c’est l’après-midi, on écrit 15 h 40. Dans le message, écrivez le moment de la journée.",
+    "questions": [
+      {
+        "prompt": "Quel horaire correspond à l’après-midi ?",
+        "answer": "15 h 40"
+      },
+      {
+        "prompt": "Qu’ajoute-t-on dans le message ?",
+        "answer": "Le moment de la journée"
+      }
+    ],
+    "task": "Écrivez à un ami un rendez-vous à quatre heures moins vingt de l’après-midi, en chiffres.",
+    "model": "On se retrouve cet après-midi à 15 h 40."
+  },
+  {
+    "id": "le-depart-a-lheure-pile",
+    "title": "Le départ à l’heure pile",
+    "genre": "panneau",
+    "sender": "Quai 2",
+    "body": "Le train part à 10 h pile. L’accès au quai ferme deux minutes avant. Présente ton billet avant 9 h 58.",
+    "questions": [
+      {
+        "prompt": "Quand le train part-il ?",
+        "answer": "À 10 h pile"
+      },
+      {
+        "prompt": "Quelle est la dernière limite pour montrer le billet ?",
+        "answer": "Avant 9 h 58"
+      }
+    ],
+    "task": "Envoyez un message pour dire d’arriver à 9 h 50 et expliquez pourquoi.",
+    "model": "Arrive à 9 h 50. Le quai ferme à 9 h 58."
+  },
+  {
+    "id": "lheure-dete",
+    "title": "L’heure d’été",
+    "genre": "whatsapp",
+    "sender": "Léon",
+    "body": "Cette nuit, à 2 h, il sera 3 h. Mon téléphone se règle tout seul. L’horloge de la cuisine doit être réglée à la main.",
+    "questions": [
+      {
+        "prompt": "Quel appareil se règle tout seul ?",
+        "answer": "Le téléphone"
+      },
+      {
+        "prompt": "Que faut-il régler à la main ?",
+        "answer": "L’horloge de la cuisine"
+      }
+    ],
+    "task": "Écrivez un rappel pour la maison. Dites de combien il faut avancer l’horloge.",
+    "model": "Avance l’horloge de la cuisine d’une heure."
+  },
+  {
+    "id": "le-cadran-pour-quatre-heures-et-quart",
+    "title": "Le cadran pour quatre heures et quart",
+    "genre": "affiche",
+    "sender": "Atelier de lecture de l’heure",
+    "body": "La grande aiguille est sur le 3. La petite aiguille est juste après le 4. Il est quatre heures et quart.",
+    "questions": [
+      {
+        "prompt": "Sur quel chiffre est la grande aiguille ?",
+        "answer": "Le 3"
+      },
+      {
+        "prompt": "Où se trouve la petite aiguille ?",
+        "answer": "Juste après le 4"
+      }
+    ],
+    "task": "Écrivez comment placer les aiguilles pour quatre heures et quart.",
+    "model": "Mets la grande aiguille sur le 3. Mets la petite juste après le 4."
+  },
+  {
+    "id": "la-promenade-dure-une-heure",
+    "title": "La promenade dure une heure",
+    "genre": "whatsapp",
+    "sender": "Lyes",
+    "body": "On part à 10 h 20. La promenade dure une heure. Le retour au point de départ est prévu à 11 h 20.",
+    "questions": [
+      {
+        "prompt": "À quelle heure commence la promenade ?",
+        "answer": "À 10 h 20"
+      },
+      {
+        "prompt": "Quand revient-on ?",
+        "answer": "À 11 h 20"
+      }
+    ],
+    "task": "Dites à la personne qui vient vous chercher quand elle doit arriver.",
+    "model": "Viens me chercher au point de départ à 11 h 20."
+  },
+  {
+    "id": "les-fermetures-du-bureau",
+    "title": "Les fermetures du bureau",
+    "genre": "panneau",
+    "sender": "Secrétariat",
+    "body": "Le bureau ferme à midi. Il ouvre de nouveau à 13 h 30. Le jeudi, il reste fermé tout l’après-midi.",
+    "questions": [
+      {
+        "prompt": "Quand le bureau rouvre-t-il les autres jours ?",
+        "answer": "À 13 h 30"
+      },
+      {
+        "prompt": "Quel jour le bureau reste-t-il fermé l’après-midi ?",
+        "answer": "Le jeudi"
+      }
+    ],
+    "task": "Vous devez y aller jeudi. Proposez une heure avant la fermeture de midi.",
+    "model": "Je passe jeudi à 11 h, avant la fermeture de midi."
+  }
+]

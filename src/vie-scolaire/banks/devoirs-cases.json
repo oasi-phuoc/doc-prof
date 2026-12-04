@@ -1,0 +1,458 @@
+[
+  {
+    "id": "rendre-le-devoir-en-deux-fichiers",
+    "title": "Rendre le devoir en deux fichiers",
+    "genre": "email",
+    "sender": "M. Rey",
+    "body": "Votre exposé comprend un texte et une photo légendée. Déposez le texte en PDF sur l’espace du cours et envoyez la photo par courriel. L’échéance pour les deux est jeudi à 17 h.",
+    "questions": [
+      {
+        "prompt": "Par quel moyen envoie-t-on la photo ?",
+        "answer": "Par courriel"
+      },
+      {
+        "prompt": "Quelle échéance s’applique aux deux fichiers ?",
+        "answer": "Jeudi à 17 h"
+      }
+    ],
+    "task": "Demandez au professeur s’il a reçu la photo et indiquez où vous avez déposé le texte.",
+    "model": "Bonjour Monsieur, le texte de mon exposé est sur l’espace du cours. Pouvez-vous me confirmer que ma photo envoyée par courriel est bien arrivée ?"
+  },
+  {
+    "id": "partager-le-travail-dun-expose",
+    "title": "Partager le travail d’un exposé",
+    "genre": "whatsapp",
+    "sender": "Maya",
+    "body": "Je prépare l’introduction et la conclusion. Peux-tu vérifier les deux exemples ? On compare nos parties mardi avant de les présenter jeudi.",
+    "questions": [
+      {
+        "prompt": "Que demande Maya à son binôme ?",
+        "answer": "De vérifier les deux exemples"
+      },
+      {
+        "prompt": "Quand comparent-ils leurs parties ?",
+        "answer": "Mardi"
+      }
+    ],
+    "task": "Acceptez de vérifier un exemple et proposez de chercher une autre source pour le second.",
+    "model": "Je vérifie le premier exemple ce soir. Pour le deuxième, je cherche une autre source. On pourra en parler mardi."
+  },
+  {
+    "id": "chercher-une-source-fiable",
+    "title": "Chercher une source fiable",
+    "genre": "panneau",
+    "sender": "Salle d’étude",
+    "body": "Pour votre affiche, indiquez le titre, la date et l’auteur de la source. Une image seule ne suffit pas. Ajoutez une phrase qui explique à quoi elle sert.",
+    "questions": [
+      {
+        "prompt": "Quels trois éléments indiquent la source ?",
+        "answer": "Le titre, la date et l’auteur"
+      },
+      {
+        "prompt": "Que faut-il ajouter à l’image ?",
+        "answer": "Une phrase qui explique à quoi elle sert"
+      }
+    ],
+    "task": "Écrivez une légende pour une photo du parc. Dites qui l’a prise et expliquez ce qu’elle montre.",
+    "model": "Photo du parc prise par Lila Morel, 4 avril. Elle montre l’entrée que les visiteurs utilisent depuis les travaux."
+  },
+  {
+    "id": "une-consigne-mal-comprise",
+    "title": "Une consigne mal comprise",
+    "genre": "whatsapp",
+    "sender": "Hassan",
+    "body": "Je comprends le début de l’exercice, mais pas le mot « comparer ». Je crois qu’il faut écrire deux différences et un point commun. Peux-tu demander au professeur ?",
+    "questions": [
+      {
+        "prompt": "Quel mot pose problème ?",
+        "answer": "Comparer"
+      },
+      {
+        "prompt": "Selon Hassan, quelles informations faut-il écrire ?",
+        "answer": "Deux différences et un point commun"
+      }
+    ],
+    "task": "Envoyez au professeur une question pour vérifier la consigne.",
+    "model": "Bonjour, pouvez-vous confirmer ce qu’il faut faire quand vous demandez de comparer les documents ? Faut-il noter deux différences et un point commun ?"
+  },
+  {
+    "id": "les-cartes-de-revision",
+    "title": "Les cartes de révision",
+    "genre": "affiche",
+    "sender": "Atelier apprendre",
+    "body": "Écrivez une question d’un côté de chaque carte et la réponse de l’autre. Formez deux piles : les réponses sûres et les réponses à revoir. Reprenez la deuxième pile demain.",
+    "questions": [
+      {
+        "prompt": "Où se trouve la réponse sur chaque carte ?",
+        "answer": "Au dos de la question"
+      },
+      {
+        "prompt": "Quelle pile reprend-on demain ?",
+        "answer": "Celle des réponses à revoir"
+      }
+    ],
+    "task": "Décrivez à un camarade comment utiliser vos cartes de révision avant le contrôle.",
+    "model": "Lis la question, réponds sans retourner la carte, puis vérifie. Mets en deuxième pile ce que tu dois revoir demain."
+  },
+  {
+    "id": "lecheance-repoussee-pour-la-classe",
+    "title": "L’échéance repoussée pour la classe",
+    "genre": "email",
+    "sender": "Enseignante de français",
+    "body": "L’atelier de correction de jeudi est annulé. Le devoir reste obligatoire, mais vous pouvez le rendre vendredi à midi. Je répondrai aux questions reçues avant mercredi soir.",
+    "questions": [
+      {
+        "prompt": "Jusqu’à quand peut-on rendre le devoir ?",
+        "answer": "Jusqu’à vendredi à midi"
+      },
+      {
+        "prompt": "Jusqu’à quand l’enseignante lit-elle les questions ?",
+        "answer": "Jusqu’à mercredi soir"
+      }
+    ],
+    "task": "Demandez à l’enseignante de vérifier un point avant la nouvelle échéance.",
+    "model": "Bonjour, j’ai vu la nouvelle date. Pourriez-vous me dire si je dois ajouter un titre à chaque partie ? Je rendrai le travail vendredi."
+  },
+  {
+    "id": "reviser-sans-connexion",
+    "title": "Réviser sans connexion",
+    "genre": "whatsapp",
+    "sender": "Dorian",
+    "body": "La connexion ne marche pas chez moi. J’ai téléchargé la fiche de vocabulaire, mais pas les exercices de maths. Tu peux les imprimer ? Je passe les prendre à la sortie.",
+    "questions": [
+      {
+        "prompt": "Quel document Dorian a-t-il déjà téléchargé ?",
+        "answer": "La fiche de vocabulaire"
+      },
+      {
+        "prompt": "Où propose-t-il de récupérer les exercices ?",
+        "answer": "À la sortie"
+      }
+    ],
+    "task": "Répondez que vous préparez les exercices et fixez un lieu devant l’école.",
+    "model": "Oui, j’imprime les exercices. Je t’attends devant le portail après le dernier cours."
+  },
+  {
+    "id": "laisser-une-place-pour-les-corrections",
+    "title": "Laisser une place pour les corrections",
+    "genre": "panneau",
+    "sender": "Tableau de maths",
+    "body": "Montrez le calcul à gauche. Laissez une colonne blanche à droite pour les corrections. Soulignez le dernier résultat, même s’il n’est pas juste.",
+    "questions": [
+      {
+        "prompt": "Où faut-il écrire le calcul ?",
+        "answer": "À gauche"
+      },
+      {
+        "prompt": "À quoi sert la colonne blanche ?",
+        "answer": "Aux corrections"
+      }
+    ],
+    "task": "Écrivez un rappel de mise en page à un membre du groupe qui doit refaire sa feuille.",
+    "model": "Garde la colonne de droite vide pour les corrections. Écris tes calculs à gauche et souligne chaque résultat final."
+  },
+  {
+    "id": "un-atelier-pour-apprendre-a-memoriser",
+    "title": "Un atelier pour apprendre à mémoriser",
+    "genre": "affiche",
+    "sender": "Salle d’étude",
+    "body": "Pendant l’atelier, testez deux méthodes sur dix mots : relire ou se poser des questions. Revenez le lendemain pour vérifier combien de mots vous retenez.",
+    "questions": [
+      {
+        "prompt": "Sur combien de mots fait-on l’essai ?",
+        "answer": "Dix"
+      },
+      {
+        "prompt": "Quand vérifie-t-on les résultats ?",
+        "answer": "Le lendemain"
+      }
+    ],
+    "task": "Écrivez quelle méthode vous voulez essayer et comment vous vérifierez si elle vous aide.",
+    "model": "Je vais me poser des questions sur les dix mots aujourd’hui. Demain, j’essaie de les redire sans regarder la liste."
+  },
+  {
+    "id": "distinguer-un-exemple-dune-citation",
+    "title": "Distinguer un exemple d’une citation",
+    "genre": "whatsapp",
+    "sender": "Sarah",
+    "body": "J’ai trouvé une phrase dans un livre. Comme je reprends les mots exacts, je vais mettre des guillemets. Mon exemple à moi vient après, dans un autre paragraphe.",
+    "questions": [
+      {
+        "prompt": "Pourquoi Sarah met-elle des guillemets ?",
+        "answer": "Elle reprend les mots exacts du livre"
+      },
+      {
+        "prompt": "Où va son propre exemple ?",
+        "answer": "Dans un autre paragraphe"
+      }
+    ],
+    "task": "Écrivez à Sarah en proposant comment noter le numéro de page avec la citation.",
+    "model": "Je te conseille d’ajouter le titre du livre et la page après les guillemets. Comme ça, on pourra retrouver la citation."
+  },
+  {
+    "id": "les-devoirs-en-cas-dabsence",
+    "title": "Les devoirs en cas d’absence",
+    "genre": "email",
+    "sender": "Professeure principale",
+    "body": "Mercredi, nous avons lu les pages 30 et 31. Les questions 1 à 3 sont obligatoires. L’exercice 4 est prévu pour celles et ceux qui veulent s’entraîner davantage.",
+    "questions": [
+      {
+        "prompt": "Quelles pages ont été lues ?",
+        "answer": "Les pages 30 et 31"
+      },
+      {
+        "prompt": "Quel exercice est facultatif ?",
+        "answer": "L’exercice 4"
+      }
+    ],
+    "task": "Écrivez à un camarade absent. Résumez le travail obligatoire et mentionnez l’exercice facultatif.",
+    "model": "Lis les pages 30 et 31 et fais les questions 1 à 3. Tu peux faire l’exercice 4 pour t’entraîner en plus."
+  },
+  {
+    "id": "un-brouillon-dans-la-boite-de-relecture",
+    "title": "Un brouillon dans la boîte de relecture",
+    "genre": "affiche",
+    "sender": "Atelier écriture",
+    "body": "Déposez votre brouillon avant la pause. Un autre élève le relit et signale un passage difficile à comprendre. Vous reprenez votre texte après la pause.",
+    "questions": [
+      {
+        "prompt": "Quand faut-il déposer le brouillon ?",
+        "answer": "Avant la pause"
+      },
+      {
+        "prompt": "Que doit signaler la personne qui relit ?",
+        "answer": "Un passage difficile à comprendre"
+      }
+    ],
+    "task": "Demandez à votre pair de vérifier un aspect de votre brouillon et de vous dire quel passage retravailler.",
+    "model": "Peux-tu lire mon introduction et me dire à quel moment tu as compris le sujet ? Dis-moi quelle phrase gagnerait à être plus claire."
+  },
+  {
+    "id": "la-repetition-prend-trop-de-temps",
+    "title": "La répétition prend trop de temps",
+    "genre": "whatsapp",
+    "sender": "Léna",
+    "body": "Notre présentation doit durer quatre minutes. À l’essai, elle a duré six minutes. Je propose d’enlever le deuxième exemple et de refaire un essai.",
+    "questions": [
+      {
+        "prompt": "Combien de temps la présentation doit-elle durer ?",
+        "answer": "Quatre minutes"
+      },
+      {
+        "prompt": "Quel changement propose Léna ?",
+        "answer": "Enlever le deuxième exemple"
+      }
+    ],
+    "task": "Proposez une autre façon de gagner deux minutes et donnez le moment du prochain essai.",
+    "model": "On peut garder les deux exemples et raccourcir l’introduction. Essayons cette version demain avant le cours."
+  },
+  {
+    "id": "lordre-des-taches-a-la-bibliotheque",
+    "title": "L’ordre des tâches à la bibliothèque",
+    "genre": "panneau",
+    "sender": "Planning de travail",
+    "body": "Cherchez d’abord le livre dans le catalogue. Si le livre est prêté, notez la date de retour. Choisissez ensuite un autre document pour commencer le travail.",
+    "questions": [
+      {
+        "prompt": "Que fait-on avant de chercher un autre document ?",
+        "answer": "On note la date de retour"
+      },
+      {
+        "prompt": "Quel outil utilise-t-on au début ?",
+        "answer": "Le catalogue"
+      }
+    ],
+    "task": "Écrivez au groupe pour expliquer que le livre est emprunté et proposer une solution provisoire.",
+    "model": "Le livre est emprunté jusqu’à lundi. En attendant, on peut commencer avec un article sur le même sujet."
+  },
+  {
+    "id": "un-corrige-a-utiliser-apres-lessai",
+    "title": "Un corrigé à utiliser après l’essai",
+    "genre": "email",
+    "sender": "Mme Wu",
+    "body": "Commencez sans le corrigé. Après dix minutes, comparez votre première réponse avec le modèle. Gardez une trace de l’erreur que vous avez comprise.",
+    "questions": [
+      {
+        "prompt": "Quand peut-on ouvrir le corrigé ?",
+        "answer": "Après dix minutes"
+      },
+      {
+        "prompt": "Quelle trace demande l’enseignante ?",
+        "answer": "Une erreur comprise"
+      }
+    ],
+    "task": "Expliquez par écrit une erreur que vous avez faite puis corrigée dans un calcul simple.",
+    "model": "J’ai ajouté 8 au lieu de l’enlever. En relisant le mot « reste », j’ai changé mon addition en soustraction."
+  },
+  {
+    "id": "la-fiche-annotee-au-mauvais-endroit",
+    "title": "La fiche annotée au mauvais endroit",
+    "genre": "whatsapp",
+    "sender": "Amadou",
+    "body": "J’ai ajouté les réponses sur le fichier partagé par erreur. J’ai remis la version vide dans le répertoire de la classe. Ma copie s’appelle « Amadou – travail ».",
+    "questions": [
+      {
+        "prompt": "Qu’a-t-il modifié par erreur ?",
+        "answer": "Le fichier partagé"
+      },
+      {
+        "prompt": "Comment s’appelle sa copie ?",
+        "answer": "Amadou – travail"
+      }
+    ],
+    "task": "Écrivez au groupe pour expliquer quel fichier utiliser et ce qu’il ne faut pas modifier.",
+    "model": "Utilisez la version vide dans le répertoire de la classe. Copiez-la avant de répondre pour laisser le fichier partagé intact."
+  },
+  {
+    "id": "la-seance-detude-a-trois",
+    "title": "La séance d’étude à trois",
+    "genre": "affiche",
+    "sender": "Horaire de la bibliothèque",
+    "body": "Commencez par cinq minutes pour nommer vos questions. Ensuite, chacun explique un exercice. Les dix dernières minutes servent à refaire seul l’exercice le plus difficile.",
+    "questions": [
+      {
+        "prompt": "À quoi servent les cinq premières minutes ?",
+        "answer": "À nommer les questions"
+      },
+      {
+        "prompt": "Que fait-on pendant les dernières minutes ?",
+        "answer": "On refait seul l’exercice le plus difficile"
+      }
+    ],
+    "task": "Invitez deux personnes à réviser et propose de commencer par lister les difficultés.",
+    "model": "On se retrouve à la bibliothèque après le cours ? On commence par dire ce qu’on ne comprend pas avant de s’expliquer les exercices."
+  },
+  {
+    "id": "un-devoir-qui-depend-de-la-meteo",
+    "title": "Un devoir qui dépend de la météo",
+    "genre": "email",
+    "sender": "Professeur de géographie",
+    "body": "Observez le ciel le soir et notez trois détails. S’il pleut, faites l’observation depuis une fenêtre. Ajoutez la date et l’heure à votre note.",
+    "questions": [
+      {
+        "prompt": "Que doit-on observer ?",
+        "answer": "Le ciel"
+      },
+      {
+        "prompt": "Où peut-on observer s’il pleut ?",
+        "answer": "Depuis une fenêtre"
+      }
+    ],
+    "task": "Rédigez une note d’observation avec l’heure et trois détails visibles.",
+    "model": "Lundi à 19 h, depuis la fenêtre : le ciel est gris, un nuage est très bas et les gouttes tombent presque droites."
+  },
+  {
+    "id": "un-controle-prepare-par-petites-etapes",
+    "title": "Un contrôle préparé par petites étapes",
+    "genre": "whatsapp",
+    "sender": "Myriam",
+    "body": "Il reste trois jours avant le contrôle. Ce soir, je relis les définitions. Demain, je fais deux exercices sans aide. La veille, je vérifie seulement les erreurs.",
+    "questions": [
+      {
+        "prompt": "Que prévoit Myriam pour demain ?",
+        "answer": "Deux exercices sans aide"
+      },
+      {
+        "prompt": "Que garde-t-elle pour la veille ?",
+        "answer": "La vérification des erreurs"
+      }
+    ],
+    "task": "Écrivez votre propre plan en trois étapes pour préparer un contrôle de français.",
+    "model": "Ce soir, j’apprends les verbes. Demain, j’écris cinq phrases. La veille, je corrige les phrases et je relis seulement les formes où je me suis trompée."
+  },
+  {
+    "id": "les-etapes-dun-devoir-maison",
+    "title": "Les étapes d’un devoir maison",
+    "genre": "panneau",
+    "sender": "Salle des devoirs",
+    "body": "Lisez la consigne, choisissez une idée, puis écrivez une première version. La deuxième version doit contenir une phrase nouvelle et deux corrections.",
+    "questions": [
+      {
+        "prompt": "Quand écrit-on la première version ?",
+        "answer": "Après avoir choisi une idée"
+      },
+      {
+        "prompt": "Que doit apporter la deuxième version ?",
+        "answer": "Une phrase nouvelle et deux corrections"
+      }
+    ],
+    "task": "Comparez deux versions de votre travail dans un bref message à votre enseignant.",
+    "model": "Dans ma deuxième version, j’ai expliqué pourquoi le personnage part. J’ai corrigé deux accords dans le premier paragraphe."
+  },
+  {
+    "id": "le-calendrier-du-projet-de-groupe",
+    "title": "Le calendrier du projet de groupe",
+    "genre": "whatsapp",
+    "sender": "L’équipe de sciences",
+    "body": "Noa peut préparer les photos mercredi. Samir ne peut écrire le texte que jeudi. Vendredi, on met tout ensemble avant d’imprimer.",
+    "questions": [
+      {
+        "prompt": "Qui peut préparer les photos mercredi ?",
+        "answer": "Noa"
+      },
+      {
+        "prompt": "Quand le groupe assemble-t-il le travail ?",
+        "answer": "Vendredi"
+      }
+    ],
+    "task": "Proposez votre rôle et précisez quand il doit être terminé.",
+    "model": "Je peux vérifier les légendes et préparer la mise en page. Je termine vendredi à midi, avant l’impression."
+  },
+  {
+    "id": "un-devoir-remis-sans-la-derniere-page",
+    "title": "Un devoir remis sans la dernière page",
+    "genre": "email",
+    "sender": "Étude dirigée",
+    "body": "Ton dossier a été ouvert, mais il manque la dernière page. Tu peux l’ajouter aujourd’hui dans le même dossier. N’envoie pas tout une deuxième fois.",
+    "questions": [
+      {
+        "prompt": "Quelle page manque ?",
+        "answer": "La dernière"
+      },
+      {
+        "prompt": "Où peut-elle être ajoutée ?",
+        "answer": "Dans le même dossier"
+      }
+    ],
+    "task": "Répondez en signalant que la page manquante est ajoutée et demandez une vérification.",
+    "model": "Bonjour, j’ai ajouté la dernière page dans le même dossier. Pouvez-vous me dire si vous voyez maintenant le dossier complet ?"
+  },
+  {
+    "id": "comprendre-les-symboles-du-corrige",
+    "title": "Comprendre les symboles du corrigé",
+    "genre": "affiche",
+    "sender": "Atelier corrections",
+    "body": "Une étoile signale un passage réussi. Un point d’interrogation signale une phrase à préciser. Un trait sous un mot demande de vérifier son orthographe.",
+    "questions": [
+      {
+        "prompt": "Que veut dire une étoile ?",
+        "answer": "Le passage est réussi"
+      },
+      {
+        "prompt": "Quel symbole demande de préciser une phrase ?",
+        "answer": "Un point d’interrogation"
+      }
+    ],
+    "task": "Écrivez à un binôme ce que vous allez modifier dans sa copie après avoir vu les deux symboles.",
+    "model": "Je garde le passage avec l’étoile. Pour la phrase marquée d’un point d’interrogation, je vais ajouter un exemple."
+  },
+  {
+    "id": "le-livre-est-prete-jusqua-vendredi",
+    "title": "Le livre est prêté jusqu’à vendredi",
+    "genre": "whatsapp",
+    "sender": "Alex",
+    "body": "Le roman demandé n’est plus sur le rayon. La bibliothécaire me l’a réservé pour vendredi. En attendant, je peux lire les deux premières pages sur le site de l’école.",
+    "questions": [
+      {
+        "prompt": "Quand Alex pourra-t-il emprunter le roman ?",
+        "answer": "Vendredi"
+      },
+      {
+        "prompt": "Que peut-il lire maintenant ?",
+        "answer": "Les deux premières pages"
+      }
+    ],
+    "task": "Prévenez le professeur du délai et expliquez ce que vous aurez lu avant vendredi.",
+    "model": "Le roman est réservé pour vendredi. Je lirai les deux premières pages sur le site avant de venir en classe."
+  }
+]

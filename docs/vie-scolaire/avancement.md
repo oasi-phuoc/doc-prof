@@ -24,6 +24,12 @@ La compréhension orale propose **353 choix dans les 19 thèmes**, avec 352 fich
 
 Chaque écoute propose des questions et le mode Vrai ou faux. En mode Questions, 1 390 questions proposent une réponse écrite et 378 disposent également d’un QCM en images. Les transcriptions restent dans le corrigé. Les fiches longues sont réparties sur plusieurs pages selon le format.
 
+### Banques de communication
+
+Les 19 thèmes disposent chacun de **25 CE et 25 PE originales**, soit 475 sujets par compétence. La CE ajoute 130 supports de Grammaire et du TCF. Les 605 documents sont proposés en texte et en image dans le générateur. Les images de documents conservent le texte des supports et reprennent les mises en page de la messagerie, du mail, de l’affiche, de la publicité et du panneau. Une vérification automatique des 605 rendus a comparé le texte et contrôlé le cadrage. [Banques](../../src/vie-scolaire/banks) · [Registre des reprises](../../src/vie-scolaire/banks/references.json)
+
+La banque de PO est en cours d’extension vers 25 sujets originaux par thème. Les sujets intégrés disposent de quatre images individuelles au niveau A1, d’une image au niveau A2 et d’une situation à discuter au niveau B1. Les 45 reprises de Grammaire et du TCF restent proposées en complément. [Scènes originales et références](illustrations-po.md)
+
 ## Détail du lot du 29 novembre
 
 | Niveau | Thème | Programme | Banque de la piste pilote | Pistes repérées | Scènes illustrées | Générateur |

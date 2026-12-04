@@ -1,0 +1,458 @@
+[
+  {
+    "id": "echanger-la-vaisselle-et-le-rangement",
+    "title": "Échanger la vaisselle et le rangement",
+    "genre": "whatsapp",
+    "sender": "Lina",
+    "body": "Je ne rentre qu’à 21 h. Peux-tu laver la vaisselle ce soir ? Demain je rangerai le salon à ta place. Dis-moi si l’échange te convient.",
+    "questions": [
+      {
+        "prompt": "Pourquoi Lina propose-t-elle un échange ?",
+        "answer": "Elle rentre tard"
+      },
+      {
+        "prompt": "Quelle tâche propose-t-elle de faire demain ?",
+        "answer": "Ranger le salon"
+      }
+    ],
+    "task": "Acceptez l’échange et indiquez ce qui doit rester dans l’évier.",
+    "model": "D’accord pour ce soir. Je lave la vaisselle. Laisse seulement la grande casserole à tremper."
+  },
+  {
+    "id": "faire-tourner-les-taches-de-la-semaine",
+    "title": "Faire tourner les tâches de la semaine",
+    "genre": "panneau",
+    "sender": "Tableau de la cuisine",
+    "body": "La personne qui prépare le dîner ne lave pas les plats le même jour. Le mardi, Rami cuisine et Jo essuie. Le jeudi, elles échangent les rôles.",
+    "questions": [
+      {
+        "prompt": "Quel jour Rami prépare-t-elle le dîner ?",
+        "answer": "Mardi"
+      },
+      {
+        "prompt": "Que se passe-t-il jeudi ?",
+        "answer": "Elles échangent les rôles"
+      }
+    ],
+    "task": "Votre partenaire cuisine deux soirs de suite. Proposez par écrit une répartition pour jeudi.",
+    "model": "Je peux cuisiner jeudi et tu peux essuyer. Comme ça, on partage les tâches."
+  },
+  {
+    "id": "le-linge-clair-et-le-linge-fonce",
+    "title": "Le linge clair et le linge foncé",
+    "genre": "email",
+    "sender": "Maison partagée",
+    "body": "Les chemises claires vont dans le panier blanc. Les jeans foncés vont dans le bleu. Le pull en laine doit être laissé de côté jusqu’à demain.",
+    "questions": [
+      {
+        "prompt": "Où vont les jeans foncés ?",
+        "answer": "Dans le panier bleu"
+      },
+      {
+        "prompt": "Quel vêtement doit attendre ?",
+        "answer": "Le pull en laine"
+      }
+    ],
+    "task": "Expliquez à votre colocataire comment séparer le linge avant de lancer une machine.",
+    "model": "Mets les chemises claires dans le blanc et les jeans dans le bleu. Garde le pull de côté pour demain."
+  },
+  {
+    "id": "les-courses-sans-voiture",
+    "title": "Les courses sans voiture",
+    "genre": "whatsapp",
+    "sender": "Adèle",
+    "body": "La voiture est au garage. On peut acheter le pain à pied. Pour le gros sac de riz, je propose la livraison. La commande doit être passée avant 17 h.",
+    "questions": [
+      {
+        "prompt": "Quelle course se fait à pied ?",
+        "answer": "L’achat du pain"
+      },
+      {
+        "prompt": "Avant quelle heure faut-il commander ?",
+        "answer": "Avant 17 h"
+      }
+    ],
+    "task": "Répondez en prenant en charge la commande et en demandant si un autre produit doit être livré.",
+    "model": "Je commande le riz avant 17 h. Est-ce que je dois ajouter du lait ?"
+  },
+  {
+    "id": "rendre-la-cuisine-disponible",
+    "title": "Rendre la cuisine disponible",
+    "genre": "affiche",
+    "sender": "Cuisine partagée",
+    "body": "Après avoir cuisiné, libérez une moitié du plan de travail. Rangez les couteaux secs dans le tiroir. Laissez la plaque refroidir avant de la nettoyer.",
+    "questions": [
+      {
+        "prompt": "Combien de place faut-il libérer ?",
+        "answer": "La moitié du plan de travail"
+      },
+      {
+        "prompt": "Quand nettoie-t-on la plaque ?",
+        "answer": "Quand elle a refroidi"
+      }
+    ],
+    "task": "Laissez un message pour une personne qui doit cuisiner juste après vous.",
+    "model": "La moitié de la table est libre et les couteaux sont rangés. La plaque est encore chaude."
+  },
+  {
+    "id": "nettoyer-avant-la-visite-du-dimanche",
+    "title": "Nettoyer avant la visite du dimanche",
+    "genre": "email",
+    "sender": "Talia",
+    "body": "Des amis viennent dimanche midi. La salle de bains est propre. Il faut encore passer l’aspirateur dans l’entrée et installer deux chaises.",
+    "questions": [
+      {
+        "prompt": "Quelle pièce est déjà propre ?",
+        "answer": "La salle de bains"
+      },
+      {
+        "prompt": "Combien de chaises faut-il installer ?",
+        "answer": "Deux"
+      }
+    ],
+    "task": "Proposez de faire une des tâches et de terminer avant l’arrivée des amis.",
+    "model": "Je passe l’aspirateur dans l’entrée dimanche matin. Tout sera prêt avant midi."
+  },
+  {
+    "id": "un-compost-a-descendre",
+    "title": "Un compost à descendre",
+    "genre": "panneau",
+    "sender": "Hall",
+    "body": "Le bac à compost est vidé le mardi. Descends le petit seau avant 8 h. Ne mets ni sac plastique ni verre dans le bac.",
+    "questions": [
+      {
+        "prompt": "Quel jour le bac est-il vidé ?",
+        "answer": "Mardi"
+      },
+      {
+        "prompt": "Quels matériaux sont interdits ?",
+        "answer": "Le plastique et le verre"
+      }
+    ],
+    "task": "Écrivez un rappel à la famille pour le jour de la collecte.",
+    "model": "Mardi, le seau doit être en bas avant 8 h. N’y mets ni plastique ni verre."
+  },
+  {
+    "id": "preparer-deux-repas-pour-demain",
+    "title": "Préparer deux repas pour demain",
+    "genre": "whatsapp",
+    "sender": "Nora",
+    "body": "Je prépare la soupe pour ce soir. Demain je déjeune au travail, mais le petit pot est trop petit. Peux-tu laisser une grande boîte vide dans la cuisine ?",
+    "questions": [
+      {
+        "prompt": "Quel repas Nora prépare-t-elle déjà ?",
+        "answer": "La soupe de ce soir"
+      },
+      {
+        "prompt": "Quel objet demande-t-elle ?",
+        "answer": "Une grande boîte vide"
+      }
+    ],
+    "task": "Répondez où vous avez mis la boîte et demandez si vous devez préparer autre chose.",
+    "model": "J’ai posé la grande boîte près du frigo. Dois-je aussi sortir des couverts pour demain ?"
+  },
+  {
+    "id": "aller-chercher-le-linge-chez-la-voisine",
+    "title": "Aller chercher le linge chez la voisine",
+    "genre": "email",
+    "sender": "Marwa",
+    "body": "La machine de la voisine était libre. Nos draps sont dans un panier près de sa porte. Elle rentre à 19 h et nous pouvons aller les chercher après.",
+    "questions": [
+      {
+        "prompt": "Où sont les draps ?",
+        "answer": "Dans un panier près de la porte de la voisine"
+      },
+      {
+        "prompt": "À partir de quand peut-on les chercher ?",
+        "answer": "Après 19 h"
+      }
+    ],
+    "task": "Écrivez à la voisine pour remercier et convenir d’une heure de retrait.",
+    "model": "Merci pour le prêt de la machine. Puis-je venir récupérer les draps vers 19 h 15 ?"
+  },
+  {
+    "id": "les-torchons-pour-deux-usages",
+    "title": "Les torchons pour deux usages",
+    "genre": "panneau",
+    "sender": "Armoire",
+    "body": "Le torchon bleu sert aux verres propres. Le torchon rouge sert à la table. Si un torchon est humide, étends-le près de la fenêtre.",
+    "questions": [
+      {
+        "prompt": "Quel torchon sert aux verres ?",
+        "answer": "Le bleu"
+      },
+      {
+        "prompt": "Où étendre un torchon humide ?",
+        "answer": "Près de la fenêtre"
+      }
+    ],
+    "task": "Écrivez une note pour éviter d’utiliser le même torchon pour les verres et la table.",
+    "model": "Prends le bleu pour les verres et le rouge pour la table. Mets-les à sécher après."
+  },
+  {
+    "id": "rentrer-apres-le-debut-du-diner",
+    "title": "Rentrer après le début du dîner",
+    "genre": "whatsapp",
+    "sender": "Lucas",
+    "body": "Mon cours finit tard ce soir. Je ne serai pas là pour préparer le riz. Il reste une portion au réfrigérateur. Je la réchaufferai en rentrant.",
+    "questions": [
+      {
+        "prompt": "Quelle tâche Lucas ne peut-il pas faire ?",
+        "answer": "Préparer le riz"
+      },
+      {
+        "prompt": "Où reste une portion ?",
+        "answer": "Au réfrigérateur"
+      }
+    ],
+    "task": "Dites que vous préparez votre repas plus tôt et gardez la portion au réfrigérateur.",
+    "model": "Je mange avant ton retour. Je laisse ta portion au réfrigérateur comme prévu."
+  },
+  {
+    "id": "laspirateur-a-partager-avec-le-voisin",
+    "title": "L’aspirateur à partager avec le voisin",
+    "genre": "affiche",
+    "sender": "Règle de l’immeuble",
+    "body": "L’aspirateur commun se réserve dans le carnet du hall. Un prêt dure une demi-journée. Après usage, videz le bac et remettez l’appareil en place.",
+    "questions": [
+      {
+        "prompt": "Où réserve-t-on l’appareil ?",
+        "answer": "Dans le carnet du hall"
+      },
+      {
+        "prompt": "Quelle action précède le retour de l’appareil ?",
+        "answer": "Vider le bac"
+      }
+    ],
+    "task": "Demandez à réserver l’aspirateur samedi matin et promettez de le rapporter propre.",
+    "model": "Je voudrais utiliser l’aspirateur samedi matin. Je viderai son bac et le remettrai dans le local avant midi."
+  },
+  {
+    "id": "le-colis-avant-la-lessive",
+    "title": "Le colis avant la lessive",
+    "genre": "email",
+    "sender": "Émile",
+    "body": "Le livreur passe entre 14 h et 16 h. Si tu quittes le salon pour faire la lessive, emporte ton téléphone. Il appelle avant de sonner.",
+    "questions": [
+      {
+        "prompt": "Quand vient le livreur ?",
+        "answer": "Entre 14 h et 16 h"
+      },
+      {
+        "prompt": "Que doit emporter la personne qui va à la lessive ?",
+        "answer": "Son téléphone"
+      }
+    ],
+    "task": "Proposez de rester près de la porte pendant que votre colocataire fait la lessive.",
+    "model": "Je reste au salon de 14 h à 16 h. Tu peux aller faire la lessive, je réceptionne le colis."
+  },
+  {
+    "id": "letat-du-frigo-avant-les-courses",
+    "title": "L’état du frigo avant les courses",
+    "genre": "whatsapp",
+    "sender": "Nadiya",
+    "body": "Il reste deux carottes et un citron. Le fromage est fini. Ne rachète pas de riz : un paquet entier est dans le placard.",
+    "questions": [
+      {
+        "prompt": "Quel produit manque ?",
+        "answer": "Le fromage"
+      },
+      {
+        "prompt": "Pourquoi ne faut-il pas acheter de riz ?",
+        "answer": "Il y a un paquet entier dans le placard"
+      }
+    ],
+    "task": "Écrivez une liste d’achats et proposez un plat avec ce qui reste.",
+    "model": "J’achète du fromage et du pain. On peut utiliser les carottes et le citron pour une salade."
+  },
+  {
+    "id": "le-materiel-dans-larmoire-de-nettoyage",
+    "title": "Le matériel dans l’armoire de nettoyage",
+    "genre": "panneau",
+    "sender": "Logement étudiant",
+    "body": "Les produits de nettoyage restent sur l’étagère du haut. La petite brosse jaune est réservée à la cuisine. Après usage, rincez-la et laissez-la sécher.",
+    "questions": [
+      {
+        "prompt": "Où sont les produits ?",
+        "answer": "Sur l’étagère du haut"
+      },
+      {
+        "prompt": "À quelle pièce sert la brosse jaune ?",
+        "answer": "À la cuisine"
+      }
+    ],
+    "task": "Demandez à un colocataire de remettre la brosse propre au bon endroit.",
+    "model": "Peux-tu rincer la brosse jaune après la cuisine et la laisser sécher dans l’armoire ouverte ?"
+  },
+  {
+    "id": "un-repas-sans-four",
+    "title": "Un repas sans four",
+    "genre": "email",
+    "sender": "Léonie",
+    "body": "Le four ne chauffe plus. J’ai acheté du pain et de quoi faire une salade. Le technicien vient mercredi après-midi et quelqu’un doit être à la maison.",
+    "questions": [
+      {
+        "prompt": "Quel appareil est en panne ?",
+        "answer": "Le four"
+      },
+      {
+        "prompt": "Quand vient le technicien ?",
+        "answer": "Mercredi après-midi"
+      }
+    ],
+    "task": "Dites que vous pouvez accueillir le technicien et proposez une heure pour préparer la salade.",
+    "model": "Je serai à la maison mercredi après-midi. Pour ce soir, on peut préparer la salade vers 18 h 30."
+  },
+  {
+    "id": "la-rotation-du-nettoyage-de-la-douche",
+    "title": "La rotation du nettoyage de la douche",
+    "genre": "affiche",
+    "sender": "Affiche de la colocation",
+    "body": "La douche se nettoie le samedi. La première semaine, c’est le tour d’Iman. La semaine suivante, le tour passe à David. Inscrivez la date après la tâche.",
+    "questions": [
+      {
+        "prompt": "Quand nettoie-t-on la douche ?",
+        "answer": "Le samedi"
+      },
+      {
+        "prompt": "Quel nom suit Iman ?",
+        "answer": "David"
+      }
+    ],
+    "task": "Vous êtes David et vous partez samedi. Proposez un échange clair à un autre colocataire.",
+    "model": "Je suis absent samedi. Est-ce que tu peux échanger ton tour ? Je nettoierai la douche le samedi suivant."
+  },
+  {
+    "id": "la-bouteille-de-lessive-est-vide",
+    "title": "La bouteille de lessive est vide",
+    "genre": "whatsapp",
+    "sender": "Nico",
+    "body": "La bouteille de lessive est vide. Le magasin vient de fermer. J’irai en acheter demain matin. Laisse la machine libre pour moi jusqu’à 10 h.",
+    "questions": [
+      {
+        "prompt": "Qu’est-ce qui est vide ?",
+        "answer": "La bouteille de lessive"
+      },
+      {
+        "prompt": "Jusqu’à quelle heure demande-t-il la machine ?",
+        "answer": "Jusqu’à 10 h"
+      }
+    ],
+    "task": "Confirmez que vous laisserez la machine libre et dites à partir de quelle heure vous l’utiliserez.",
+    "model": "D’accord, la machine est pour toi jusqu’à 10 h. J’y mets mon linge à 10 h 30."
+  },
+  {
+    "id": "ou-deposer-le-verre-et-le-papier",
+    "title": "Où déposer le verre et le papier",
+    "genre": "panneau",
+    "sender": "Agenda du foyer",
+    "body": "Le papier va dans le local du rez-de-chaussée. Le verre se dépose au conteneur près de l’arrêt de bus. Évitez de déposer le verre après 20 h.",
+    "questions": [
+      {
+        "prompt": "Où se dépose le papier ?",
+        "answer": "Dans le local du rez-de-chaussée"
+      },
+      {
+        "prompt": "Après quelle heure faut-il éviter le verre ?",
+        "answer": "Après 20 h"
+      }
+    ],
+    "task": "Écrivez un plan pour que deux personnes déposent chacune un type de déchet.",
+    "model": "Je dépose le papier au local. Peux-tu porter le verre près de l’arrêt de bus avant 20 h ?"
+  },
+  {
+    "id": "un-diner-a-preparer-sans-attendre",
+    "title": "Un dîner à préparer sans attendre",
+    "genre": "whatsapp",
+    "sender": "Eda",
+    "body": "Je sors du travail à 19 h 15. Lance les légumes avant 19 h. Je couperai le pain en arrivant. Il reste de l’huile dans la bouteille verte.",
+    "questions": [
+      {
+        "prompt": "Avant quelle heure faut-il lancer les légumes ?",
+        "answer": "Avant 19 h"
+      },
+      {
+        "prompt": "Que fera Eda en arrivant ?",
+        "answer": "Elle coupera le pain"
+      }
+    ],
+    "task": "Écrivez une réponse indiquant ce que vous aurez déjà fait quand Eda arrivera.",
+    "model": "Je lance les légumes à 18 h 50 et je mets la table. Tu pourras couper le pain en rentrant."
+  },
+  {
+    "id": "le-menage-avant-le-depart-en-vacances",
+    "title": "Le ménage avant le départ en vacances",
+    "genre": "email",
+    "sender": "Famille Tunç",
+    "body": "Videz le petit bac de cuisine et fermez les fenêtres. Le voisin vient arroser les plantes samedi. Laissez-lui l’arrosoir près de la porte de derrière.",
+    "questions": [
+      {
+        "prompt": "Qui arrose les plantes samedi ?",
+        "answer": "Le voisin"
+      },
+      {
+        "prompt": "Où laisser l’arrosoir ?",
+        "answer": "Près de la porte de derrière"
+      }
+    ],
+    "task": "Écrivez au voisin pour lui dire où trouver l’arrosoir et remerciez-le.",
+    "model": "Merci d’arroser les plantes samedi. L’arrosoir est près de la porte de derrière."
+  },
+  {
+    "id": "faire-reparer-un-fer-a-repasser",
+    "title": "Faire réparer un fer à repasser",
+    "genre": "publicite",
+    "sender": "Atelier du quartier",
+    "body": "Samedi, apportez un objet en panne et essayez de le réparer avec un bénévole. Le diagnostic est gratuit. Les pièces de remplacement sont à payer.",
+    "questions": [
+      {
+        "prompt": "Qui aide à réparer ?",
+        "answer": "Un bénévole"
+      },
+      {
+        "prompt": "Qu’est-ce qui reste à payer ?",
+        "answer": "Les pièces de remplacement"
+      }
+    ],
+    "task": "Écrivez pour savoir si un fer qui ne chauffe plus peut être examiné samedi.",
+    "model": "Bonjour, mon fer à repasser ne chauffe plus. Puis-je l’apporter samedi pour le diagnostic ?"
+  },
+  {
+    "id": "repartir-les-taches-du-gouter-collectif",
+    "title": "Répartir les tâches du goûter collectif",
+    "genre": "panneau",
+    "sender": "Salle commune",
+    "body": "Le groupe de Malik prépare les fruits. Le groupe de Jun nettoie la table après le goûter. Tous les groupes apportent leurs assiettes à la cuisine.",
+    "questions": [
+      {
+        "prompt": "Quel groupe prépare les fruits ?",
+        "answer": "Celui de Malik"
+      },
+      {
+        "prompt": "Qu’est-ce que tous les groupes doivent apporter à la cuisine ?",
+        "answer": "Leurs assiettes"
+      }
+    ],
+    "task": "Écrivez à votre groupe sa tâche si vous êtes l’équipe de Jun.",
+    "model": "Notre groupe nettoie la table après le goûter. Avant, chacun rapporte son assiette à la cuisine."
+  },
+  {
+    "id": "un-voisin-rend-la-cafetiere",
+    "title": "Un voisin rend la cafetière",
+    "genre": "whatsapp",
+    "sender": "Sofia",
+    "body": "La voisine a rapporté la cafetière. Je l’ai nettoyée et rangée dans le meuble du bas. Demain matin, elle sera disponible pour les invités.",
+    "questions": [
+      {
+        "prompt": "Qui a rapporté la cafetière ?",
+        "answer": "La voisine"
+      },
+      {
+        "prompt": "Où Sofia l’a-t-elle rangée ?",
+        "answer": "Dans le meuble du bas"
+      }
+    ],
+    "task": "Envoyez à une personne de la maison un rappel pour le petit déjeuner de demain.",
+    "model": "La cafetière est propre et dans le meuble du bas. On peut l’utiliser demain pour les invités."
+  }
+]

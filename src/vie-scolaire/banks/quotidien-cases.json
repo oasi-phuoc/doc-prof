@@ -1,0 +1,458 @@
+[
+  {
+    "id": "le-petit-dejeuner-est-pret",
+    "title": "Le petit déjeuner est prêt",
+    "genre": "whatsapp",
+    "sender": "Nassim",
+    "body": "Je pars tôt. Le lait est dans le frigo. Il reste du pain dans la boîte. Pense à prendre une pomme pour le trajet.",
+    "questions": [
+      {
+        "prompt": "Où est le lait ?",
+        "answer": "Dans le frigo"
+      },
+      {
+        "prompt": "Quel fruit faut-il prendre ?",
+        "answer": "Une pomme"
+      }
+    ],
+    "task": "Écrivez à Nassim ce que vous prenez pour le petit déjeuner et pour le trajet.",
+    "model": "Je prends du pain et du lait. Je mets une pomme dans mon sac."
+  },
+  {
+    "id": "ma-routine-du-matin",
+    "title": "Ma routine du matin",
+    "genre": "panneau",
+    "sender": "Agenda de Jules",
+    "body": "À 7 h, je me lève. Je m’habille avant le petit déjeuner. Quand je sors, je ferme la fenêtre.",
+    "questions": [
+      {
+        "prompt": "À quelle heure Jules se lève-t-il ?",
+        "answer": "À 7 h"
+      },
+      {
+        "prompt": "Que ferme-t-il en sortant ?",
+        "answer": "La fenêtre"
+      }
+    ],
+    "task": "Écrivez deux choses que vous faites normalement avant de sortir.",
+    "model": "Je m’habille. Je prends mon sac avant de sortir."
+  },
+  {
+    "id": "preparer-le-sac-la-veille",
+    "title": "Préparer le sac la veille",
+    "genre": "email",
+    "sender": "Yasmina",
+    "body": "Ce soir, prépare tes affaires pour demain. Mets la tenue de sport au fond du sac. Laisse ton abonnement de bus près de la porte.",
+    "questions": [
+      {
+        "prompt": "Où va la tenue de sport ?",
+        "answer": "Au fond du sac"
+      },
+      {
+        "prompt": "Quel objet doit rester près de la porte ?",
+        "answer": "L’abonnement de bus"
+      }
+    ],
+    "task": "Confirmez à Yasmina que votre sac et votre abonnement sont prêts.",
+    "model": "La tenue est dans le sac. Mon abonnement est près de la porte."
+  },
+  {
+    "id": "le-repas-apres-lecole",
+    "title": "Le repas après l’école",
+    "genre": "affiche",
+    "sender": "Cuisine",
+    "body": "Je rentre à 16 h. À 16 h 15, je prends une collation. Ensuite, je lave mon verre et je prépare mes devoirs.",
+    "questions": [
+      {
+        "prompt": "À quelle heure commence la collation ?",
+        "answer": "À 16 h 15"
+      },
+      {
+        "prompt": "Que lave la personne avant ses devoirs ?",
+        "answer": "Son verre"
+      }
+    ],
+    "task": "Écrivez à un camarade quand vous serez libre, après votre collation et vos devoirs.",
+    "model": "Je prends ma collation à 16 h 15. Je suis libre après les devoirs."
+  },
+  {
+    "id": "un-reveil-qui-ne-sonne-plus",
+    "title": "Un réveil qui ne sonne plus",
+    "genre": "whatsapp",
+    "sender": "Helena",
+    "body": "Mon réveil ne sonne plus. Demain, j’utilise celui du téléphone. Je le laisse sur le bureau, loin du lit.",
+    "questions": [
+      {
+        "prompt": "Quel réveil utilisera-t-elle demain ?",
+        "answer": "Celui du téléphone"
+      },
+      {
+        "prompt": "Où laisse-t-elle le téléphone ?",
+        "answer": "Sur le bureau"
+      }
+    ],
+    "task": "Répondez pour proposer de frapper à sa porte à 7 h.",
+    "model": "Si tu veux, je frappe à ta porte à 7 h pour te réveiller."
+  },
+  {
+    "id": "arroser-avant-de-partir",
+    "title": "Arroser avant de partir",
+    "genre": "panneau",
+    "sender": "Mémo du matin",
+    "body": "Mardi, je verse un verre d’eau dans le pot bleu. Le pot blanc n’a pas besoin d’eau. La soucoupe reste sous le pot.",
+    "questions": [
+      {
+        "prompt": "Quel pot faut-il arroser ?",
+        "answer": "Le pot bleu"
+      },
+      {
+        "prompt": "Quelle quantité utilise-t-on ?",
+        "answer": "Un verre d’eau"
+      }
+    ],
+    "task": "Laissez une note pour aider quelqu’un à arroser la bonne plante.",
+    "model": "Mardi, arrose seulement le pot bleu. Mets un verre d’eau."
+  },
+  {
+    "id": "les-cles-restent-au-meme-endroit",
+    "title": "Les clés restent au même endroit",
+    "genre": "whatsapp",
+    "sender": "Mila",
+    "body": "En rentrant, je pose les clés dans le bol de l’entrée. Le matin, je les prends avant de mettre mon manteau.",
+    "questions": [
+      {
+        "prompt": "Où sont les clés ?",
+        "answer": "Dans le bol de l’entrée"
+      },
+      {
+        "prompt": "À quel moment Mila les prend-elle ?",
+        "answer": "Avant de mettre son manteau"
+      }
+    ],
+    "task": "Vous trouvez les clés de Mila sur la table. Écrivez-lui où vous les avez remises.",
+    "model": "J’ai remis tes clés dans le bol de l’entrée."
+  },
+  {
+    "id": "une-demi-heure-de-lecture-le-soir",
+    "title": "Une demi-heure de lecture le soir",
+    "genre": "email",
+    "sender": "Famille Berset",
+    "body": "Après le repas, prends ton livre. Lis jusqu’à 20 h 30. Laisse le livre sur la table du salon pour demain.",
+    "questions": [
+      {
+        "prompt": "Jusqu’à quelle heure faut-il lire ?",
+        "answer": "Jusqu’à 20 h 30"
+      },
+      {
+        "prompt": "Où laisser le livre ?",
+        "answer": "Sur la table du salon"
+      }
+    ],
+    "task": "Écrivez une note pour dire où vous avez rangé le livre après votre lecture.",
+    "model": "J’ai terminé. Le livre est sur la table du salon."
+  },
+  {
+    "id": "le-trajet-du-matin-a-pied",
+    "title": "Le trajet du matin à pied",
+    "genre": "affiche",
+    "sender": "Carnet de marche",
+    "body": "Le lundi, je pars à pied avec Amir. On traverse le parc. Quand il pleut, on passe sous les arcades.",
+    "questions": [
+      {
+        "prompt": "Avec qui la personne marche-t-elle ?",
+        "answer": "Avec Amir"
+      },
+      {
+        "prompt": "Où passe le duo quand il pleut ?",
+        "answer": "Sous les arcades"
+      }
+    ],
+    "task": "Il pleut lundi. Écrivez à Amir pour convenir du trajet.",
+    "model": "Il pleut. On passe par les arcades ce matin."
+  },
+  {
+    "id": "une-pause-avant-les-devoirs",
+    "title": "Une pause avant les devoirs",
+    "genre": "whatsapp",
+    "sender": "Clarisse",
+    "body": "Je rentre de l’école. Je prends dix minutes pour me reposer. Ensuite, je commence par le devoir de français.",
+    "questions": [
+      {
+        "prompt": "Combien de minutes dure la pause ?",
+        "answer": "Dix minutes"
+      },
+      {
+        "prompt": "Quel devoir Clarisse fait-elle en premier ?",
+        "answer": "Le devoir de français"
+      }
+    ],
+    "task": "Proposez à Clarisse de l’appeler après son travail, vers 17 h.",
+    "model": "Je peux t’appeler vers 17 h, quand tu as fini ton devoir ?"
+  },
+  {
+    "id": "un-diner-plus-tot",
+    "title": "Un dîner plus tôt",
+    "genre": "email",
+    "sender": "Famille Rossi",
+    "body": "Ce soir, on mange à 18 h 30 au lieu de 19 h. Ensuite, on va chercher Malik à la gare. Merci de rentrer avant le repas.",
+    "questions": [
+      {
+        "prompt": "Quelle est la nouvelle heure du dîner ?",
+        "answer": "18 h 30"
+      },
+      {
+        "prompt": "Qui va-t-on chercher après ?",
+        "answer": "Malik"
+      }
+    ],
+    "task": "Répondez à votre famille et dites à quelle heure vous serez à la maison.",
+    "model": "Je rentre à 18 h 15. Je serai là avant le repas."
+  },
+  {
+    "id": "les-habits-du-lendemain",
+    "title": "Les habits du lendemain",
+    "genre": "panneau",
+    "sender": "Chambre",
+    "body": "Le soir, je prépare mes vêtements. S’il pleut, je sors les bottes. Je mets mes chaussures près de la porte.",
+    "questions": [
+      {
+        "prompt": "Quand prépare-t-on les vêtements ?",
+        "answer": "Le soir"
+      },
+      {
+        "prompt": "Que faut-il sortir s’il pleut ?",
+        "answer": "Les bottes"
+      }
+    ],
+    "task": "Écrivez un rappel pour une journée pluvieuse demain.",
+    "model": "Il va pleuvoir demain. Mets les bottes près de la porte ce soir."
+  },
+  {
+    "id": "preparer-la-table-avant-le-repas",
+    "title": "Préparer la table avant le repas",
+    "genre": "whatsapp",
+    "sender": "Hugo",
+    "body": "Je lance la soupe. Peux-tu poser quatre bols ? Les cuillères sont dans le tiroir au-dessus des serviettes.",
+    "questions": [
+      {
+        "prompt": "Combien de bols faut-il sortir ?",
+        "answer": "Quatre"
+      },
+      {
+        "prompt": "Où sont les cuillères ?",
+        "answer": "Dans le tiroir au-dessus des serviettes"
+      }
+    ],
+    "task": "Répondez à Hugo. Confirmez les bols et demandez s’il faut mettre des verres.",
+    "model": "Je prépare quatre bols. Je mets aussi des verres ?"
+  },
+  {
+    "id": "la-liste-des-courses-du-mercredi",
+    "title": "La liste des courses du mercredi",
+    "genre": "affiche",
+    "sender": "Frigo",
+    "body": "Il faut du pain et deux yaourts. Il reste des œufs, donc n’en achète pas. Prends le sac en tissu près de la porte.",
+    "questions": [
+      {
+        "prompt": "Combien de yaourts faut-il acheter ?",
+        "answer": "Deux"
+      },
+      {
+        "prompt": "Quel produit est déjà à la maison ?",
+        "answer": "Les œufs"
+      }
+    ],
+    "task": "Réécrivez la liste dans un message à la personne qui fait les courses.",
+    "model": "Prends le sac en tissu. Achète du pain et deux yaourts."
+  },
+  {
+    "id": "le-telephone-avant-le-coucher",
+    "title": "Le téléphone avant le coucher",
+    "genre": "email",
+    "sender": "Mme Jaton",
+    "body": "À 21 h, pose le téléphone dans le salon. Garde un réveil dans ta chambre. Si tu veux lire, prends la lampe de chevet.",
+    "questions": [
+      {
+        "prompt": "À quelle heure faut-il poser le téléphone ?",
+        "answer": "À 21 h"
+      },
+      {
+        "prompt": "Dans quelle pièce reste le téléphone ?",
+        "answer": "Dans le salon"
+      }
+    ],
+    "task": "Écrivez à Mme Jaton ce que vous utiliserez pour vous réveiller demain.",
+    "model": "Je laisse mon téléphone au salon. Je règle mon réveil pour demain."
+  },
+  {
+    "id": "changer-lheure-de-la-douche",
+    "title": "Changer l’heure de la douche",
+    "genre": "whatsapp",
+    "sender": "Vega",
+    "body": "Demain, je prends ma douche à 7 h 05. Après 7 h 15, la salle de bains est libre. Je laisse la serviette sur le crochet.",
+    "questions": [
+      {
+        "prompt": "À quelle heure la salle de bains est-elle libre ?",
+        "answer": "Après 7 h 15"
+      },
+      {
+        "prompt": "Où Vega met-elle sa serviette ?",
+        "answer": "Sur le crochet"
+      }
+    ],
+    "task": "Répondez que vous utiliserez la salle de bains après Vega. Précisez l’heure.",
+    "model": "D’accord. Je prends ma douche à 7 h 20."
+  },
+  {
+    "id": "le-chat-attend-pres-du-bol",
+    "title": "Le chat attend près du bol",
+    "genre": "affiche",
+    "sender": "Maison",
+    "body": "Avant de partir, donne à manger au chat. Verse une petite mesure dans le bol vert. Laisse le bol d’eau près de la fenêtre.",
+    "questions": [
+      {
+        "prompt": "Dans quel bol va la nourriture ?",
+        "answer": "Dans le bol vert"
+      },
+      {
+        "prompt": "Où se trouve le bol d’eau ?",
+        "answer": "Près de la fenêtre"
+      }
+    ],
+    "task": "Écrivez un rappel en deux phrases pour la personne qui donne à manger au chat.",
+    "model": "Verse une mesure dans le bol vert. Laisse l’eau près de la fenêtre."
+  },
+  {
+    "id": "un-arret-a-la-boulangerie",
+    "title": "Un arrêt à la boulangerie",
+    "genre": "whatsapp",
+    "sender": "Sima",
+    "body": "Après l’école, je passe à la boulangerie. Je prends une baguette. Le magasin ferme à 18 h, alors j’y vais avant de rentrer.",
+    "questions": [
+      {
+        "prompt": "Qu’achète Sima ?",
+        "answer": "Une baguette"
+      },
+      {
+        "prompt": "À quelle heure la boulangerie ferme-t-elle ?",
+        "answer": "À 18 h"
+      }
+    ],
+    "task": "Confirmez à Sima que vous l’attendez après son passage à la boulangerie.",
+    "model": "Je t’attends à la maison après la boulangerie."
+  },
+  {
+    "id": "le-linge-avant-lentrainement",
+    "title": "Le linge avant l’entraînement",
+    "genre": "panneau",
+    "sender": "Organisation du samedi",
+    "body": "Mets les vêtements de sport à sécher le matin. Range la tenue sèche dans le sac rouge. L’entraînement commence après déjeuner.",
+    "questions": [
+      {
+        "prompt": "Quand fait-on sécher les vêtements ?",
+        "answer": "Le matin"
+      },
+      {
+        "prompt": "Dans quel sac va la tenue ?",
+        "answer": "Dans le sac rouge"
+      }
+    ],
+    "task": "Laissez une note indiquant où prendre la tenue pour l’entraînement.",
+    "model": "La tenue sèche est dans le sac rouge. Prends le sac après déjeuner."
+  },
+  {
+    "id": "aller-a-la-bibliotheque-avant-de-rentrer",
+    "title": "Aller à la bibliothèque avant de rentrer",
+    "genre": "whatsapp",
+    "sender": "Tess",
+    "body": "Je vais rendre mon livre à la bibliothèque après le cours. Ensuite, je prends le bus de 17 h. J’arrive vers 17 h 20.",
+    "questions": [
+      {
+        "prompt": "Où va Tess d’abord ?",
+        "answer": "À la bibliothèque"
+      },
+      {
+        "prompt": "Quel bus prend-elle ?",
+        "answer": "Celui de 17 h"
+      }
+    ],
+    "task": "Écrivez un message à la maison pour donner l’heure de retour de Tess.",
+    "model": "Tess rend son livre puis prend le bus de 17 h. Elle arrive vers 17 h 20."
+  },
+  {
+    "id": "les-medicaments-sont-a-ladulte",
+    "title": "Les médicaments sont à l’adulte",
+    "genre": "email",
+    "sender": "M. Legrand",
+    "body": "Le soir, je prépare la tisane. Les enfants prennent les tasses. Les médicaments restent dans l’armoire fermée et sont donnés par un adulte.",
+    "questions": [
+      {
+        "prompt": "Qui prend les tasses ?",
+        "answer": "Les enfants"
+      },
+      {
+        "prompt": "Où restent les médicaments ?",
+        "answer": "Dans l’armoire fermée"
+      }
+    ],
+    "task": "Écrivez un mot pour expliquer à un plus jeune ce qu’il peut préparer pour la tisane.",
+    "model": "Tu peux prendre les tasses pour la tisane. Laisse l’armoire fermée."
+  },
+  {
+    "id": "un-sac-pour-le-lendemain-froid",
+    "title": "Un sac pour le lendemain froid",
+    "genre": "affiche",
+    "sender": "Entrée",
+    "body": "Ce soir, je lave ma gourde. Je prépare une écharpe et des gants. Le lendemain, je remplis la gourde avant de partir.",
+    "questions": [
+      {
+        "prompt": "Quels vêtements prépare la personne ?",
+        "answer": "Une écharpe et des gants"
+      },
+      {
+        "prompt": "Quand remplit-elle la gourde ?",
+        "answer": "Le lendemain avant de partir"
+      }
+    ],
+    "task": "Écrivez une liste des vêtements et de l’objet à prendre demain.",
+    "model": "Demain : une écharpe, des gants et une gourde pleine."
+  },
+  {
+    "id": "decaler-la-promenade-du-chien",
+    "title": "Décaler la promenade du chien",
+    "genre": "whatsapp",
+    "sender": "Maya",
+    "body": "Il fait encore très chaud à 16 h. Nous sortons le chien à 19 h. Je prends de l’eau dans la petite bouteille bleue.",
+    "questions": [
+      {
+        "prompt": "À quelle heure vont-ils sortir le chien ?",
+        "answer": "À 19 h"
+      },
+      {
+        "prompt": "Quelle bouteille Maya prend-elle ?",
+        "answer": "La petite bouteille bleue"
+      }
+    ],
+    "task": "Écrivez à Maya pour confirmer la nouvelle heure et le lieu de rendez-vous.",
+    "model": "D’accord pour 19 h. Je t’attends devant la maison avec le chien."
+  },
+  {
+    "id": "le-signal-pour-eteindre-la-lumiere",
+    "title": "Le signal pour éteindre la lumière",
+    "genre": "panneau",
+    "sender": "Chambre partagée",
+    "body": "Après 22 h, on éteint la grande lumière. Si quelqu’un lit encore, il prend la petite lampe. La porte reste fermée pour éviter le bruit.",
+    "questions": [
+      {
+        "prompt": "À quelle heure éteint-on la grande lumière ?",
+        "answer": "Après 22 h"
+      },
+      {
+        "prompt": "Quelle lampe peut-on garder ?",
+        "answer": "La petite lampe"
+      }
+    ],
+    "task": "Écrivez un mot poli pour demander la petite lampe quand vous voulez continuer à lire.",
+    "model": "Je voudrais finir ma page. Je peux garder la petite lampe ?"
+  }
+]

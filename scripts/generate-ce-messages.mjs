@@ -16,13 +16,13 @@ const playwrightPackage = args[0] && !args[0].startsWith('--') ? args.shift() : 
 const { chromium } = await import(playwrightPackage)
 const sante = args.includes('--sante')
 const societe = args.includes('--societe')
-const compact = sante || societe
+const school = args.includes('--vie-scolaire')
+const compact = sante || societe || school
 const verify = args.includes('--verify')
 const only = new Set(args.filter(arg => !arg.startsWith('--')))
-const outputDirectory = societe ? '/lib/images/societe/ce-documents'
-  : sante ? '/lib/images/sante/ce-documents' : '/lib/images/tcf/ce-art-generated'
-const catalogPath = resolve(root, societe ? 'src/societe/ce-art.json'
-  : sante ? 'src/sante/ce-art.json' : 'src/tcf/content/ce-art.json')
+const domain = school ? 'vie-scolaire' : societe ? 'societe' : sante ? 'sante' : undefined
+const outputDirectory = domain ? `/lib/images/${domain}/ce-documents` : '/lib/images/tcf/ce-art-generated'
+const catalogPath = resolve(root, domain ? `src/${domain}/ce-art.json` : 'src/tcf/content/ce-art.json')
 const catalog = existsSync(catalogPath) ? parseEditorialJson(readFileSync(catalogPath, 'utf8')) : []
 
 function healthDocumentGenre(exercise) {
@@ -32,6 +32,10 @@ function healthDocumentGenre(exercise) {
 }
 
 async function documentJobs() {
+  if (school) {
+    const { schoolReadingArtworkJobs } = await server.ssrLoadModule('/src/vie-scolaire/communication.ts')
+    return schoolReadingArtworkJobs()
+  }
   if (societe) {
     const { SOCIETE_UNITS } = await server.ssrLoadModule('/src/societe/parcours/index.ts')
     const { societeSupportBank } = await server.ssrLoadModule('/src/societe/communication-bank.ts')
@@ -92,7 +96,9 @@ try{
   const upToDate = current?.engine === 'document-render' && current.sourceKey === sourceKey && current.genre === genre &&
     current.fontHash === fontHash && current.documentLayout === documentLayout && existsSync(resolve(root, 'public'+current.src))
   if(!verify&&upToDate){skipped++;continue}
-  const title = compact ? (ex.type_exercice === 'sms' && societe ? ex.support.expediteur : ex.support.titre ?? ex.scene) : undefined
+  const title = school && genre === 'whatsapp' ? ex.support.expediteur || 'Message'
+    : compact ? (ex.type_exercice === 'sms' && societe ? ex.support.expediteur : ex.support.titre ?? ex.scene)
+    : undefined
   const html=renderToStaticMarkup(createElement(CeMessageImage,{exercise:ex,genre:genre||ex.type_exercice,title}))
   await page.setContent(`<style>${css}${posterCss}${adCss}${noticeCss}${compact ? compactCss : ''}${fontCss}</style>${html}`)
   await page.evaluate(()=>document.fonts.ready)

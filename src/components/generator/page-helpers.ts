@@ -282,6 +282,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     santePeLines: prev?.exerciseType === type.id ? prev.santePeLines : undefined,
     santeBodyGameLevel: type.id === BODY_GAME_TYPE ? 'A1' : undefined,
     santeBodyTextId: undefined,
+    schoolSupportId: undefined,
     santeBodyGameFormat: undefined,
     santeListeningTrack: undefined,
     santeListeningFormat: undefined,

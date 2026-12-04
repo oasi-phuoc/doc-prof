@@ -1,0 +1,21 @@
+[
+  {
+    "id": "choisir-une-activite-quand-il-pleut",
+    "title": "Choisir une activité de vacances sous la pluie",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-une-activite-quand-il-pleut.webp"
+    ],
+    "description": "Deux jeunes en tenue de randonnée regardent avec un employé des photos de sorties. On voit le temps gris depuis les fenêtres.",
+    "questions": [
+      "Quels vêtements les jeunes portent-ils ?",
+      "Que leur montre l’employé ?",
+      "Qu’est-ce qui peut faire changer le programme ?"
+    ],
+    "learner": "une personne en vacances qui a prévu une randonnée avec une amie",
+    "partner": "l’employé du centre de loisirs",
+    "place": "l’accueil près du lac",
+    "task": "Expliquez pourquoi vous voulez changer de programme. Demandez une activité à l’intérieur pour deux personnes.",
+    "model": "On voulait marcher près du lac, mais il pleut. Avez-vous une activité à l’intérieur pour deux personnes cet après-midi ?",
+    "reply": "L’atelier près de la galerie a deux places à 14 h. Je peux vous inscrire."
+  }
+]

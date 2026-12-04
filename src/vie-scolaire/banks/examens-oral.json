@@ -1,0 +1,21 @@
+[
+  {
+    "id": "faire-verifier-un-horaire-oral",
+    "title": "Vérifier deux horaires qui se chevauchent",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-faire-verifier-un-horaire-oral.webp"
+    ],
+    "description": "Un élève montre sa convocation à une enseignante assise devant les salles. Il lui explique sa difficulté.",
+    "questions": [
+      "Qu’est-ce que l’élève tient ?",
+      "Pourquoi s’adresse-t-il à cette personne ?",
+      "Comment peut-il présenter une proposition sans gêner les autres candidats ?"
+    ],
+    "learner": "Yanis, un élève qui a reçu deux convocations le même matin",
+    "partner": "l’enseignante chargée de l’accueil des candidats",
+    "place": "le couloir avant l’oral",
+    "task": "Expliquez le chevauchement, proposez un créneau réaliste et demandez une confirmation écrite.",
+    "model": "Mon oral commence à 10 h 10, mais mon autre examen se termine à 10 h 15. Serait-il possible de passer après un camarade qui est déjà là ? Pourrais-je recevoir le créneau confirmé par mail ?",
+    "reply": "Je vérifie le planning pour que personne ne perde son temps de préparation. Je vous enverrai le nouvel horaire par mail."
+  }
+]

@@ -1,0 +1,578 @@
+[
+  {
+    "id": "prendre-la-parole-au-conseil",
+    "title": "Prendre la parole au conseil",
+    "genre": "panneau",
+    "sender": "Conseil des élèves",
+    "body": "Inscrivez votre prénom sur la liste avant de parler. Une personne présente d’abord son idée pendant une minute. Les questions viennent après. Un élève différent tient la liste à chaque séance.",
+    "questions": [
+      {
+        "prompt": "Quand les questions sont-elles posées ?",
+        "answer": "Après la présentation.",
+        "options": [
+          "Après la présentation.",
+          "Avant la présentation.",
+          "En même temps."
+        ]
+      },
+      {
+        "prompt": "Pourquoi la personne qui tient la liste change-t-elle ?",
+        "answer": "Le rôle est partagé."
+      }
+    ],
+    "task": "Proposez un moyen simple d’appliquer cette règle à un groupe où les mêmes élèves parlent souvent.",
+    "model": "Gardons la liste et donnons d’abord la parole aux personnes qui ne se sont pas encore exprimées. À la prochaine séance, un autre élève gérera le tour de parole."
+  },
+  {
+    "id": "jaimerais-finir-mon-idee",
+    "title": "J’aimerais finir mon idée",
+    "genre": "whatsapp",
+    "sender": "Groupe du projet",
+    "body": "Lors de la répétition, plusieurs personnes se sont mises à parler ensemble. Mina n’a pas terminé sa partie. Pour demain, elle propose de faire un signe discret quand quelqu’un souhaite répondre.",
+    "questions": [
+      {
+        "prompt": "Quel problème Mina a-t-elle rencontré ?",
+        "answer": "Elle n’a pas terminé sa partie.",
+        "options": [
+          "Elle n’a pas terminé sa partie.",
+          "Elle a oublié sa fiche.",
+          "Elle a présenté deux fois."
+        ]
+      },
+      {
+        "prompt": "Quel moyen propose-t-elle ?",
+        "answer": "Faire un signe discret pour demander la parole."
+      }
+    ],
+    "task": "Répondez à Mina. Reconnaissez la difficulté et proposez aussi une règle pour que personne n’oublie sa question.",
+    "model": "Je comprends que ça t’ait gênée. On peut lever un doigt et noter un mot pour se rappeler la question. Comme ça, tu peux terminer avant notre réponse."
+  },
+  {
+    "id": "laccord-de-vie-de-la-classe",
+    "title": "L’accord de vie de la classe",
+    "genre": "affiche",
+    "sender": "Délégués de 11C",
+    "body": "Ajoutez une proposition sur une fiche avant mardi. Donnez un exemple concret du comportement voulu. La classe choisira ensemble quatre règles, puis essaiera le nouvel accord pendant deux semaines.",
+    "questions": [
+      {
+        "prompt": "Quel détail faut-il ajouter à sa proposition ?",
+        "answer": "Un exemple de comportement.",
+        "options": [
+          "Un exemple de comportement.",
+          "Une note sur 20.",
+          "Un nom de camarade."
+        ]
+      },
+      {
+        "prompt": "Combien de temps dure l’essai ?",
+        "answer": "Deux semaines."
+      }
+    ],
+    "task": "Rédigez une proposition avec un exemple observable pour améliorer le calme pendant les explications.",
+    "model": "Quand quelqu’un explique un exercice, nous posons les objets qui font du bruit sur la table. Par exemple, on arrête de faire rebondir une balle pendant la consigne."
+  },
+  {
+    "id": "decider-si-la-photo-peut-etre-publiee",
+    "title": "Décider si la photo peut être publiée",
+    "genre": "email",
+    "sender": "Rédaction du journal scolaire",
+    "body": "La photo de la chorale peut paraître si chaque personne reconnaissable donne son accord. En cas de refus, le journal peut choisir une photo où la personne n’apparaît pas, ou publier le texte seul.",
+    "questions": [
+      {
+        "prompt": "Qui doit donner son accord ?",
+        "answer": "Chaque personne reconnaissable.",
+        "options": [
+          "Chaque personne reconnaissable.",
+          "Le photographe seulement.",
+          "Le responsable de la chorale seulement."
+        ]
+      },
+      {
+        "prompt": "Que peut publier le journal si une personne refuse ?",
+        "answer": "Une autre photo sans cette personne ou le texte seul."
+      }
+    ],
+    "task": "Refusez que votre visage apparaisse dans le journal et proposez une solution qui permet de publier l’article.",
+    "model": "Bonjour, je préfère que mon visage ne soit pas publié. Vous pouvez utiliser la photo prise de dos ou publier seulement le texte sur notre concert."
+  },
+  {
+    "id": "bien-dire-mon-prenom",
+    "title": "Bien dire mon prénom",
+    "genre": "affiche",
+    "sender": "Atelier des langues",
+    "body": "Pour l’accueil, chacun peut dire son prénom à voix haute ou l’écrire comme on le prononce. Il est possible de demander une nouvelle écoute. L’animateur corrige les moqueries pour que chacun ose parler.",
+    "questions": [
+      {
+        "prompt": "Comment peut-on aider les autres à prononcer un prénom ?",
+        "answer": "En le disant ou en écrivant sa prononciation.",
+        "options": [
+          "En le disant ou en écrivant sa prononciation.",
+          "En lui donnant un autre prénom.",
+          "En ne le disant jamais."
+        ]
+      },
+      {
+        "prompt": "Que peut-on demander si on a mal entendu ?",
+        "answer": "Une nouvelle écoute."
+      }
+    ],
+    "task": "Écrivez une phrase ou deux à un camarade pour corriger poliment la prononciation de votre prénom fictif et lui offrir de le répéter.",
+    "model": "Mon prénom s’écrit Imani et se prononce « i-ma-ni ». Je peux te le redire lentement si tu veux. Merci d’essayer de le dire correctement."
+  },
+  {
+    "id": "un-match-avec-des-roles-varies",
+    "title": "Un match avec des rôles variés",
+    "genre": "affiche",
+    "sender": "Groupe sport pour tous",
+    "body": "Pour le tournoi, chaque joueur doit pouvoir choisir entre jouer, compter les points ou accueillir les équipes. Les bancs seront rapprochés du terrain et l’accès restera dégagé. Inscrivez-vous au rôle que vous souhaitez.",
+    "questions": [
+      {
+        "prompt": "Que permet l’organisation ?",
+        "answer": "De choisir entre plusieurs rôles.",
+        "options": [
+          "De choisir entre plusieurs rôles.",
+          "De changer le score après le match.",
+          "De réserver la salle entière."
+        ]
+      },
+      {
+        "prompt": "Pourquoi faut-il laisser l’accès dégagé ?",
+        "answer": "Pour permettre à chacun de rejoindre le terrain et les bancs."
+      }
+    ],
+    "task": "Une personne hésite à venir si elle ne peut pas courir. Invitez-la sans décider à sa place et expliquez les options.",
+    "model": "Tu peux venir si tu en as envie. Il est possible de jouer, de tenir le score ou d’accueillir les équipes. Tu peux choisir le rôle qui te convient."
+  },
+  {
+    "id": "une-dispute-dans-le-groupe",
+    "title": "Une dispute dans le groupe",
+    "genre": "whatsapp",
+    "sender": "Groupe de classe",
+    "body": "Un message ironique a vexé deux personnes. La déléguée demande d’arrêter de le transférer, puis propose une discussion en petit groupe avec une personne adulte. Les annonces de la classe restent visibles.",
+    "questions": [
+      {
+        "prompt": "Quelle action doit s’arrêter ?",
+        "answer": "Le transfert du message.",
+        "options": [
+          "Le transfert du message.",
+          "Toutes les annonces de la classe.",
+          "Le travail de la déléguée."
+        ]
+      },
+      {
+        "prompt": "Quel type de discussion propose-t-elle ?",
+        "answer": "Une discussion en petit groupe avec une personne adulte."
+      }
+    ],
+    "task": "Répondez dans le groupe avec un message qui ralentit la dispute. Proposez un moment pour clarifier calmement ce qui s’est passé.",
+    "model": "Arrêtons de transférer ce message pour éviter de blesser davantage. On peut en parler demain avec la déléguée et une personne adulte après le cours."
+  },
+  {
+    "id": "deux-usages-pour-une-meme-salle",
+    "title": "Deux usages pour une même salle",
+    "genre": "panneau",
+    "sender": "Vie scolaire",
+    "body": "Au fond de la salle, les élèves travaillent sans parler. Près de la porte, les groupes peuvent discuter à voix basse. Pour un appel, utilisez la cour ou le hall. Le mobilier ne doit pas bloquer le passage.",
+    "questions": [
+      {
+        "prompt": "Où peut-on discuter à voix basse ?",
+        "answer": "Près de la porte.",
+        "options": [
+          "Près de la porte.",
+          "Au fond de la salle.",
+          "Dans le passage."
+        ]
+      },
+      {
+        "prompt": "Où peut-on aller pour téléphoner ?",
+        "answer": "Dans la cour ou le hall."
+      }
+    ],
+    "task": "Demandez gentiment à un groupe de se déplacer pour continuer une discussion, en justifiant la demande par le règlement.",
+    "model": "Est-ce que vous pourriez continuer votre discussion près de la porte ? Ici, la zone du fond est réservée au travail en silence. Merci."
+  },
+  {
+    "id": "repartir-le-travail-de-laffiche",
+    "title": "Répartir le travail de l’affiche",
+    "genre": "email",
+    "sender": "Professeure de projet",
+    "body": "Certaines équipes ont laissé une seule personne écrire tout le texte. Pour la prochaine étape, répartissez la recherche, la rédaction et la mise en page. Chaque membre doit pouvoir expliquer sa contribution.",
+    "questions": [
+      {
+        "prompt": "Quel problème explique cette consigne ?",
+        "answer": "Une seule personne a souvent écrit le texte.",
+        "options": [
+          "Une seule personne a souvent écrit le texte.",
+          "Personne n’a pu imprimer.",
+          "Tout le monde a choisi le même dessin."
+        ]
+      },
+      {
+        "prompt": "Quelles tâches faut-il partager ?",
+        "answer": "La recherche, la rédaction et la mise en page."
+      }
+    ],
+    "task": "Proposez une répartition de travail pour quatre personnes en veillant à ce que chacun puisse expliquer ce qu’il a fait.",
+    "model": "Lian et moi cherchons chacun deux exemples. Ava écrit le texte et Bilal prépare la page. Puis chacun présente sa partie au groupe avant l’impression."
+  },
+  {
+    "id": "rendre-un-cahier-prete",
+    "title": "Rendre un cahier prêté",
+    "genre": "whatsapp",
+    "sender": "Céleste",
+    "body": "Je t’ai prêté mon cahier jusqu’à mercredi. J’ai besoin de le relire avant l’interro de jeudi. Si tu veux encore une page, tu peux la prendre en photo mercredi quand on se voit.",
+    "questions": [
+      {
+        "prompt": "Quand le cahier doit-il être rendu ?",
+        "answer": "Mercredi.",
+        "options": [
+          "Mercredi.",
+          "Jeudi après l’interro.",
+          "À la fin du mois."
+        ]
+      },
+      {
+        "prompt": "Quelle solution est proposée pour garder une page ?",
+        "answer": "La photographier mercredi."
+      }
+    ],
+    "task": "Répondez à Céleste. Fixez un lieu de retour et demandez l’autorisation de photographier une page précise.",
+    "model": "Je te rends le cahier mercredi à midi près de la bibliothèque. Est-ce que je peux prendre la page des exercices 4 et 5 en photo avant de te le donner ?"
+  },
+  {
+    "id": "refaire-le-choix-dune-salle",
+    "title": "Refaire le choix d’une salle",
+    "genre": "email",
+    "sender": "Comité de classe",
+    "body": "La salle proposée se trouve à l’étage sans ascenseur. Deux personnes du groupe ne peuvent pas y accéder. La réservation n’a pas été confirmée. La salle du rez-de-chaussée est libre le même jour une demi-heure plus tard.",
+    "questions": [
+      {
+        "prompt": "Pourquoi la première salle pose-t-elle problème ?",
+        "answer": "Deux personnes ne peuvent pas y accéder.",
+        "options": [
+          "Deux personnes ne peuvent pas y accéder.",
+          "Elle n’a pas de tableau.",
+          "Elle ne ferme pas."
+        ]
+      },
+      {
+        "prompt": "Quel inconvénient a la seconde salle ?",
+        "answer": "Elle est libre une demi-heure plus tard."
+      }
+    ],
+    "task": "Proposez un changement qui laisse à tout le monde la possibilité de participer. Demandez au groupe de confirmer l’horaire.",
+    "model": "Réservons la salle du rez-de-chaussée pour que tout le groupe puisse venir. Elle est libre une demi-heure plus tard. Pouvez-vous confirmer que le nouvel horaire vous convient ?"
+  },
+  {
+    "id": "donner-du-materiel-en-bon-etat",
+    "title": "Donner du matériel en bon état",
+    "genre": "affiche",
+    "sender": "Collecte de la classe",
+    "body": "La collecte accepte les cahiers peu utilisés, les trousses intactes et les crayons qui fonctionnent. Les personnes viennent choisir le matériel librement. Ne mettez pas d’étiquette avec le nom d’un bénéficiaire.",
+    "questions": [
+      {
+        "prompt": "Quel don est accepté ?",
+        "answer": "Une trousse intacte.",
+        "options": [
+          "Une trousse intacte.",
+          "Un stylo qui ne fonctionne plus.",
+          "Un cahier totalement rempli."
+        ]
+      },
+      {
+        "prompt": "Pourquoi ne faut-il pas nommer un bénéficiaire sur l’objet ?",
+        "answer": "Les personnes choisissent librement."
+      }
+    ],
+    "task": "Invitez votre classe à participer. Donnez deux objets acceptés et expliquez comment laisser le choix aux autres.",
+    "model": "Vous pouvez déposer un cahier presque neuf ou des crayons en état de marche. Laissez les objets sans nom, ainsi chacun pourra choisir selon ses besoins."
+  },
+  {
+    "id": "dejeuner-avec-une-nouvelle-eleve",
+    "title": "Déjeuner avec une nouvelle élève",
+    "genre": "whatsapp",
+    "sender": "Hana",
+    "body": "Les premières semaines, je ne savais pas où poser mon plateau. Iva vient d’arriver dans la classe et ne connaît pas encore le restaurant scolaire. Je propose de l’inviter mercredi avec nous, si elle en a envie.",
+    "questions": [
+      {
+        "prompt": "Pourquoi Hana propose-t-elle l’invitation ?",
+        "answer": "Iva ne connaît pas encore le restaurant scolaire.",
+        "options": [
+          "Iva ne connaît pas encore le restaurant scolaire.",
+          "Iva veut cuisiner pour la classe.",
+          "Le restaurant est fermé."
+        ]
+      },
+      {
+        "prompt": "À quel moment Hana propose-t-elle de l’inviter ?",
+        "answer": "Mercredi au déjeuner."
+      }
+    ],
+    "task": "Écrivez une invitation à Iva. Indiquez où vous asseoir et laissez-lui la possibilité de refuser.",
+    "model": "Bonjour Iva, mercredi on déjeune à la table près de l’entrée. Tu peux venir avec nous si tu veux. Si tu as déjà prévu autre chose, on pourra se voir un autre jour."
+  },
+  {
+    "id": "telephones-au-debat-du-vendredi",
+    "title": "Téléphones au débat du vendredi",
+    "genre": "panneau",
+    "sender": "Modération du débat",
+    "body": "Pour l’échange, le téléphone reste dans le sac sauf si l’on demande à vérifier une information. La personne qui modère choisit un seul téléphone pour la recherche. Le résultat est lu à voix haute.",
+    "questions": [
+      {
+        "prompt": "Quand peut-on sortir un téléphone ?",
+        "answer": "Pour vérifier une information avec l’accord de la modération.",
+        "options": [
+          "Pour vérifier une information avec l’accord de la modération.",
+          "Pour répondre à un message.",
+          "Dès qu’on prend la parole."
+        ]
+      },
+      {
+        "prompt": "Comment la réponse est-elle partagée ?",
+        "answer": "Elle est lue à voix haute."
+      }
+    ],
+    "task": "Proposez une manière d’utiliser la recherche sans que le groupe perde le fil de la discussion.",
+    "model": "La modératrice peut noter la question et demander à une seule personne de chercher. Pendant ce temps, on termine l’argument en cours avant de lire le résultat."
+  },
+  {
+    "id": "ou-donner-un-retour-personnel",
+    "title": "Où donner un retour personnel",
+    "genre": "email",
+    "sender": "Responsable de groupe",
+    "body": "Les remarques générales sur le projet se font devant l’équipe. Si la remarque concerne une erreur précise d’une personne, demandez-lui d’abord un moment à part. Décrivez le problème avec un exemple concret.",
+    "questions": [
+      {
+        "prompt": "Quel type de remarque se fait en privé ?",
+        "answer": "Une erreur précise d’une personne.",
+        "options": [
+          "Une erreur précise d’une personne.",
+          "Les dates du projet.",
+          "Une question sur le matériel commun."
+        ]
+      },
+      {
+        "prompt": "Que doit contenir le retour ?",
+        "answer": "Un exemple concret."
+      }
+    ],
+    "task": "Demandez à un camarade de parler en privé d’un problème dans une fiche. Dites ce que vous voulez vérifier sans le juger.",
+    "model": "As-tu cinq minutes après le cours ? J’aimerais vérifier avec toi les chiffres du tableau, surtout la ligne du lundi, qui ne correspond pas à nos notes."
+  },
+  {
+    "id": "un-avis-different-sur-la-pause",
+    "title": "Un avis différent sur la pause",
+    "genre": "whatsapp",
+    "sender": "Délégué de classe",
+    "body": "Certains souhaitent une pause dehors chaque jour. D’autres préfèrent garder la salle ouverte pour lire quand il pleut. Nous devons proposer une solution avant le vote de jeudi.",
+    "questions": [
+      {
+        "prompt": "Que préfère le deuxième groupe ?",
+        "answer": "Garder la salle ouverte pour lire quand il pleut.",
+        "options": [
+          "Garder la salle ouverte pour lire quand il pleut.",
+          "Fermer la cour tous les jours.",
+          "Supprimer la pause."
+        ]
+      },
+      {
+        "prompt": "Avant quel jour faut-il proposer une solution ?",
+        "answer": "Avant le vote de jeudi."
+      }
+    ],
+    "task": "Exprimez votre avis sans écarter l’autre besoin. Proposez un fonctionnement pour les jours de pluie.",
+    "model": "J’aime faire la pause dehors. Quand il pleut, on pourrait aussi ouvrir une salle calme pour les personnes qui préfèrent lire. Gardons le choix entre les deux lieux."
+  },
+  {
+    "id": "indiquer-la-source-dune-idee",
+    "title": "Indiquer la source d’une idée",
+    "genre": "email",
+    "sender": "Équipe du journal",
+    "body": "Le comité a trouvé deux phrases identiques à un article en ligne. Avant publication, ajoutez la source si vous gardez la citation ou reformulez l’idée avec vos mots et nommez l’article.",
+    "questions": [
+      {
+        "prompt": "Quel problème le comité a repéré ?",
+        "answer": "Deux phrases sont reprises mot pour mot.",
+        "options": [
+          "Deux phrases sont reprises mot pour mot.",
+          "Les titres sont trop longs.",
+          "L’article n’est pas fini."
+        ]
+      },
+      {
+        "prompt": "Que faire si l’on garde les phrases identiques ?",
+        "answer": "Les présenter comme une citation et ajouter la source."
+      }
+    ],
+    "task": "Écrivez à votre groupe pour proposer une correction et préciser où placer la source.",
+    "model": "Mettons les deux phrases entre guillemets et ajoutons le nom de l’article avec son adresse à la fin du paragraphe. Le lecteur saura d’où vient la citation."
+  },
+  {
+    "id": "signaler-la-disparition-dun-objet",
+    "title": "Signaler la disparition d’un objet",
+    "genre": "panneau",
+    "sender": "Accueil scolaire",
+    "body": "En cas de perte, indiquez la description, l’heure approximative et le dernier endroit où vous avez vu l’objet. L’accueil transmettra l’avis. Évitez de nommer un élève si vous ignorez ce qui s’est passé.",
+    "questions": [
+      {
+        "prompt": "Quelles informations sont demandées ?",
+        "answer": "La description, l’heure et le dernier lieu.",
+        "options": [
+          "La description, l’heure et le dernier lieu.",
+          "Le nom d’un suspect.",
+          "La valeur exacte de l’objet."
+        ]
+      },
+      {
+        "prompt": "Qui transmet l’avis ?",
+        "answer": "L’accueil scolaire."
+      }
+    ],
+    "task": "Signalez la disparition d’une calculatrice sans accuser personne. Donnez les informations qui aident à la retrouver.",
+    "model": "Bonjour, je ne retrouve plus ma calculatrice noire avec un autocollant rond. Je l’ai vue vers 10 h sur la table du fond en salle 12. Merci de me prévenir si elle est retrouvée."
+  },
+  {
+    "id": "remplacer-le-pot-casse",
+    "title": "Remplacer le pot cassé",
+    "genre": "whatsapp",
+    "sender": "Atelier des arts",
+    "body": "Un pot commun est tombé pendant le rangement. Il n’a blessé personne. L’enseignante propose que la personne qui l’a fait tomber prévienne le groupe et participe à une solution avec le matériel disponible.",
+    "questions": [
+      {
+        "prompt": "À quel moment le pot est-il tombé ?",
+        "answer": "Pendant le rangement.",
+        "options": [
+          "Pendant le rangement.",
+          "Pendant la pause dehors.",
+          "Avant l’ouverture de la salle."
+        ]
+      },
+      {
+        "prompt": "Qu’est-ce que l’enseignante attend de la personne ?",
+        "answer": "Qu’elle prévienne le groupe et aide à trouver une solution."
+      }
+    ],
+    "task": "Écrivez au groupe pour dire ce qui s’est passé. Proposez une solution réalisable avant le prochain cours.",
+    "model": "J’ai fait tomber le pot en rangeant le matériel. Je peux chercher un pot intact dans l’armoire et y remettre les pinceaux avant le prochain cours."
+  },
+  {
+    "id": "repeter-sans-gener-letude",
+    "title": "Répéter sans gêner l’étude",
+    "genre": "email",
+    "sender": "Responsable des locaux",
+    "body": "La salle de musique est prise à 15 h. Le couloir est proche de deux salles d’étude, où le silence est demandé. La scène du préau peut être utilisée pour répéter entre 15 h et 16 h.",
+    "questions": [
+      {
+        "prompt": "Pourquoi le couloir ne convient-il pas ?",
+        "answer": "Le bruit gênerait les salles d’étude.",
+        "options": [
+          "Le bruit gênerait les salles d’étude.",
+          "Il ferme à 15 h.",
+          "Il est réservé à un concert."
+        ]
+      },
+      {
+        "prompt": "Quel lieu reste disponible à 15 h ?",
+        "answer": "La scène du préau."
+      }
+    ],
+    "task": "Écrivez à votre troupe pour proposer un nouveau lieu de répétition. Expliquez le choix en tenant compte des élèves qui étudient.",
+    "model": "Retrouvons-nous à 15 h sur la scène du préau. La salle de musique est occupée et des élèves étudient près du couloir. Au préau, nous pourrons parler normalement."
+  },
+  {
+    "id": "decider-quand-repondre-aux-messages",
+    "title": "Décider quand répondre aux messages",
+    "genre": "whatsapp",
+    "sender": "Équipe du projet",
+    "body": "Le tableau doit être terminé jeudi à 18 h. Une personne ne peut pas consulter le groupe le soir. Les autres proposent de noter les décisions dans un texte partagé, accessible aussi pendant la pause de midi.",
+    "questions": [
+      {
+        "prompt": "Pourquoi propose-t-on un texte partagé ?",
+        "answer": "Une personne ne peut pas lire les messages le soir.",
+        "options": [
+          "Une personne ne peut pas lire les messages le soir.",
+          "Le tableau est déjà fini.",
+          "Il n’y a plus de pause."
+        ]
+      },
+      {
+        "prompt": "Quand peut-on aussi consulter les décisions ?",
+        "answer": "Pendant la pause de midi."
+      }
+    ],
+    "task": "Proposez des heures de lecture et de réponse compatibles avec la date limite.",
+    "model": "Écrivons les décisions avant midi mercredi et jeudi. Chacun pourra lire le texte à la pause. Gardons jeudi de 16 h à 18 h pour les dernières corrections."
+  },
+  {
+    "id": "choisir-une-contribution-abordable",
+    "title": "Choisir une contribution abordable",
+    "genre": "email",
+    "sender": "Comité de la fête",
+    "body": "Le groupe voulait demander 15 francs par personne. Plusieurs élèves ont signalé que le montant est trop élevé. Le comité propose une boîte de dons libres et une liste de tâches pour aider sans payer.",
+    "questions": [
+      {
+        "prompt": "Pourquoi le montant a-t-il été remis en question ?",
+        "answer": "Il est trop élevé pour plusieurs élèves.",
+        "options": [
+          "Il est trop élevé pour plusieurs élèves.",
+          "La fête est annulée.",
+          "La boîte est pleine."
+        ]
+      },
+      {
+        "prompt": "Comment peut-on aider sans donner d’argent ?",
+        "answer": "En se proposant pour une tâche de la liste."
+      }
+    ],
+    "task": "Soutenez ou modifiez la proposition du comité. Donnez un exemple de contribution sans argent et expliquez votre choix.",
+    "model": "Je préfère garder les dons libres. Ceux qui le souhaitent pourraient installer les tables ou préparer les panneaux. Ainsi chacun peut participer selon ses moyens."
+  },
+  {
+    "id": "demander-comment-sadresser-aux-autres",
+    "title": "Demander comment s’adresser aux autres",
+    "genre": "affiche",
+    "sender": "Groupe accueil",
+    "body": "Pour les équipes du premier jour, invitez chacun à donner le prénom qu’il souhaite utiliser. Si une personne ne veut pas répondre devant le groupe, elle peut en parler à l’adulte d’accueil après l’activité.",
+    "questions": [
+      {
+        "prompt": "Que choisit chacun ?",
+        "answer": "Le prénom qu’il souhaite utiliser.",
+        "options": [
+          "Le prénom qu’il souhaite utiliser.",
+          "Le prénom d’une autre personne.",
+          "Un numéro obligatoire."
+        ]
+      },
+      {
+        "prompt": "Quelle autre possibilité existe pour répondre ?",
+        "answer": "En parler à l’adulte d’accueil après l’activité."
+      }
+    ],
+    "task": "Rédigez une invitation simple à se présenter. Ajoutez une manière de répondre plus tard, sans obliger la personne à expliquer son choix.",
+    "model": "Tu peux donner le prénom par lequel tu veux qu’on t’appelle. Si tu préfères, tu peux en parler à l’adulte d’accueil après l’activité."
+  },
+  {
+    "id": "parler-dune-exclusion-qui-se-repete",
+    "title": "Parler d’une exclusion qui se répète",
+    "genre": "email",
+    "sender": "Équipe de médiation",
+    "body": "Si une personne est écartée plusieurs fois d’une activité, demandez un rendez-vous. Racontez des faits précis et des dates si possible. Vous pouvez venir avec une personne de confiance. Les rendez-vous se prennent à l’accueil.",
+    "questions": [
+      {
+        "prompt": "Que doit contenir le récit ?",
+        "answer": "Des faits précis et des dates si possible.",
+        "options": [
+          "Des faits précis et des dates si possible.",
+          "Des rumeurs.",
+          "Un choix de sanction."
+        ]
+      },
+      {
+        "prompt": "Peut-on venir accompagné ?",
+        "answer": "Oui, avec une personne de confiance."
+      }
+    ],
+    "task": "Demandez un rendez-vous de médiation en décrivant deux faits observés et dites si vous souhaitez être accompagné.",
+    "model": "Bonjour, je voudrais parler de deux matchs auxquels Lina n’a pas pu participer. Mardi et jeudi, les équipes étaient complètes avant son arrivée. Puis-je venir avec ma déléguée pour expliquer la situation ?"
+  }
+]

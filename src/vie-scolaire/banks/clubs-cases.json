@@ -1,0 +1,458 @@
+[
+  {
+    "id": "un-premier-cours-de-guitare",
+    "title": "Un premier cours de guitare",
+    "genre": "publicite",
+    "sender": "Maison des jeunes",
+    "body": "Viens essayer la guitare jeudi à 17 h. Les débutants sont les bienvenus. Le centre prête des instruments pendant l’essai.",
+    "questions": [
+      {
+        "prompt": "Quand a lieu l’essai ?",
+        "answer": "Jeudi à 17 h"
+      },
+      {
+        "prompt": "Faut-il posséder une guitare ?",
+        "answer": "Non, les instruments sont prêtés"
+      }
+    ],
+    "task": "Écrivez au club pour réserver l’essai et demandez s’il faut apporter quelque chose.",
+    "model": "Bonjour, je voudrais essayer jeudi à 17 h. Comme je n’ai pas de guitare, puis-je en emprunter une ?"
+  },
+  {
+    "id": "un-atelier-de-theatre-aux-memes-heures-que-le-bus",
+    "title": "Un atelier de théâtre aux mêmes heures que le bus",
+    "genre": "email",
+    "sender": "Club théâtre",
+    "body": "L’atelier finit à 18 h 45. Le bus de 18 h 50 passe devant le centre. Pour atteindre l’arrêt, prévoyez cinq minutes à pied. On peut partir de l’atelier un peu plus tôt.",
+    "questions": [
+      {
+        "prompt": "Quand l’atelier se termine-t-il normalement ?",
+        "answer": "À 18 h 45"
+      },
+      {
+        "prompt": "Combien de temps prend le trajet jusqu’à l’arrêt ?",
+        "answer": "Cinq minutes"
+      }
+    ],
+    "task": "Écrivez à l’animatrice pour demander de partir quelques minutes plus tôt. Donnez la raison.",
+    "model": "Bonjour, mon bus part à 18 h 50. Puis-je quitter l’atelier cinq minutes avant la fin pour l’attraper ?"
+  },
+  {
+    "id": "les-inscriptions-au-club-photo",
+    "title": "Les inscriptions au club photo",
+    "genre": "panneau",
+    "sender": "Panneau du centre",
+    "body": "L’inscription se fait le mardi dans la salle 2. Apportez un exemple de photo imprimée ou sur votre téléphone. Le club prête un appareil à deux personnes par séance.",
+    "questions": [
+      {
+        "prompt": "Où s’inscrit-on ?",
+        "answer": "Dans la salle 2"
+      },
+      {
+        "prompt": "Sous quelles formes la photo est-elle acceptée ?",
+        "answer": "Imprimée ou sur le téléphone"
+      }
+    ],
+    "task": "Demandez au club si un téléphone suffit pour venir à la première séance.",
+    "model": "Bonjour, j’ai une photo sur mon téléphone, mais pas d’appareil photo. Est-ce que je peux venir à l’essai ?"
+  },
+  {
+    "id": "inviter-une-amie-au-club-de-cuisine",
+    "title": "Inviter une amie au club de cuisine",
+    "genre": "whatsapp",
+    "sender": "Ibrahim",
+    "body": "L’atelier de cuisine prépare des soupes et du pain le vendredi. Il reste une place pour une personne de plus. Les participants rentrent avec une portion.",
+    "questions": [
+      {
+        "prompt": "Que cuisine l’atelier ?",
+        "answer": "Des soupes et du pain"
+      },
+      {
+        "prompt": "Que peut-on rapporter à la maison ?",
+        "answer": "Une portion"
+      }
+    ],
+    "task": "Invitez une amie, dites ce qu’on prépare et demandez-lui si elle est disponible vendredi.",
+    "model": "Tu veux venir à l’atelier vendredi ? On prépare de la soupe et du pain et on repart avec une portion."
+  },
+  {
+    "id": "des-horaires-pour-deux-groupes-de-danse",
+    "title": "Des horaires pour deux groupes de danse",
+    "genre": "affiche",
+    "sender": "Centre culturel",
+    "body": "La danse pour débutants commence à 16 h 30. Le groupe avancé commence à 18 h. Une séance d’essai coûte 5 CHF pour les deux groupes.",
+    "questions": [
+      {
+        "prompt": "À quelle heure commence le groupe débutant ?",
+        "answer": "À 16 h 30"
+      },
+      {
+        "prompt": "Quel est le prix de l’essai ?",
+        "answer": "5 CHF"
+      }
+    ],
+    "task": "Demandez le bon groupe si vous n’avez jamais dansé et confirmez le prix.",
+    "model": "Je n’ai jamais pris de cours. Puis-je essayer à 16 h 30 ? J’apporterai les 5 CHF."
+  },
+  {
+    "id": "reporter-une-seance-dessai",
+    "title": "Reporter une séance d’essai",
+    "genre": "email",
+    "sender": "Responsable d’atelier",
+    "body": "Vous êtes inscrit à l’essai de mercredi. Si vous êtes absent, prévenez avant mardi midi. La séance suivante est lundi à 16 h.",
+    "questions": [
+      {
+        "prompt": "Quand faut-il prévenir d’une absence ?",
+        "answer": "Avant mardi midi"
+      },
+      {
+        "prompt": "Quand se tient la séance suivante ?",
+        "answer": "Lundi à 16 h"
+      }
+    ],
+    "task": "Prévenez que vous ne pouvez pas venir et demandez à reporter à lundi.",
+    "model": "Bonjour, je ne peux pas venir mercredi. Puis-je faire la séance d’essai lundi à 16 h ?"
+  },
+  {
+    "id": "preter-un-instrument-entre-deux-seances",
+    "title": "Prêter un instrument entre deux séances",
+    "genre": "panneau",
+    "sender": "Salle de musique",
+    "body": "Les instruments peuvent rester chez vous une semaine avec l’accord de l’animatrice. Inscrivez le numéro de l’instrument sur la fiche. Rapportez-le à la séance suivante.",
+    "questions": [
+      {
+        "prompt": "Qui donne l’accord de prêt ?",
+        "answer": "L’animatrice"
+      },
+      {
+        "prompt": "Quand rapporte-t-on l’instrument ?",
+        "answer": "À la séance suivante"
+      }
+    ],
+    "task": "Demandez à emporter l’instrument et confirmez le numéro et la date de retour.",
+    "model": "Puis-je prendre la guitare 7 jusqu’à mercredi prochain ? Je noterai le numéro et la rapporterai à la séance."
+  },
+  {
+    "id": "decouvrir-les-jeux-de-societe",
+    "title": "Découvrir les jeux de société",
+    "genre": "publicite",
+    "sender": "Ludothèque",
+    "body": "Apportez votre jeu préféré ou choisissez un jeu sur place. L’animation est gratuite. À 18 h, il y aura une table spéciale pour apprendre les règles.",
+    "questions": [
+      {
+        "prompt": "Que peut-on faire si on n’apporte pas de jeu ?",
+        "answer": "Choisir un jeu sur place"
+      },
+      {
+        "prompt": "Quand peut-on apprendre les règles à la table spéciale ?",
+        "answer": "À 18 h"
+      }
+    ],
+    "task": "Invitez un ami qui ne connaît pas les jeux et indiquez à quelle heure venir.",
+    "model": "Viens à 18 h à la ludothèque. C’est gratuit et il y a une table pour apprendre les règles."
+  },
+  {
+    "id": "repartir-les-instruments-dans-un-groupe",
+    "title": "Répartir les instruments dans un groupe",
+    "genre": "whatsapp",
+    "sender": "Zoé",
+    "body": "Nous avons déjà un clavier et une batterie. Il nous manque une basse pour répéter jeudi. Si personne n’en apporte, nous pouvons répéter sans cette partie.",
+    "questions": [
+      {
+        "prompt": "Quel instrument manque ?",
+        "answer": "Une basse"
+      },
+      {
+        "prompt": "Quand le groupe répète-t-il ?",
+        "answer": "Jeudi"
+      }
+    ],
+    "task": "Écrivez une demande de prêt de basse pour jeudi en indiquant comment vous la rendrez.",
+    "model": "As-tu une basse que notre groupe pourrait emprunter jeudi ? Je te la rapporte vendredi après les cours."
+  },
+  {
+    "id": "les-places-pour-le-club-de-robotique",
+    "title": "Les places pour le club de robotique",
+    "genre": "panneau",
+    "sender": "Collège des Sources",
+    "body": "Le club a 12 places. Les élèves qui n’ont jamais participé sont prioritaires. Les autres peuvent s’inscrire sur la liste d’attente jusqu’à vendredi.",
+    "questions": [
+      {
+        "prompt": "Combien de places sont disponibles ?",
+        "answer": "12"
+      },
+      {
+        "prompt": "Qui peut s’inscrire sur la liste d’attente ?",
+        "answer": "Les élèves qui ont déjà participé"
+      }
+    ],
+    "task": "Demandez une inscription en indiquant si vous êtes débutant et votre motivation.",
+    "model": "Bonjour, je n’ai jamais participé au club. Je voudrais m’inscrire pour apprendre à faire avancer un petit robot."
+  },
+  {
+    "id": "acceder-au-club-en-fauteuil-roulant",
+    "title": "Accéder au club en fauteuil roulant",
+    "genre": "email",
+    "sender": "Centre ouvert",
+    "body": "L’atelier d’arts est au premier étage. L’ascenseur se prend dans le bâtiment B. La nouvelle salle a une table réglable en hauteur.",
+    "questions": [
+      {
+        "prompt": "Quel bâtiment donne accès à l’ascenseur ?",
+        "answer": "Le bâtiment B"
+      },
+      {
+        "prompt": "Qu’est-ce qui est réglable en hauteur ?",
+        "answer": "Une table"
+      }
+    ],
+    "task": "Demandez à l’accueil de vous confirmer le trajet et de réserver une table réglable.",
+    "model": "Bonjour, je viendrai à l’atelier d’arts. Pourriez-vous me confirmer l’accès par le bâtiment B et me réserver la table réglable ?"
+  },
+  {
+    "id": "un-essai-sans-materiel-personnel",
+    "title": "Un essai sans matériel personnel",
+    "genre": "whatsapp",
+    "sender": "Emi",
+    "body": "Pour l’atelier de dessin, ils ont des crayons et du papier. Si tu veux garder les dessins à plat, prends seulement une pochette.",
+    "questions": [
+      {
+        "prompt": "Que fournit l’atelier ?",
+        "answer": "Des crayons et du papier"
+      },
+      {
+        "prompt": "Quel objet peut servir à rapporter les dessins ?",
+        "answer": "Une pochette"
+      }
+    ],
+    "task": "Répondez à Emi en disant ce que vous prendrez et demandez si le papier est grand.",
+    "model": "Je prends une pochette. Tu sais si c’est du papier A3 ou A4 ?"
+  },
+  {
+    "id": "creer-une-affiche-pour-le-club",
+    "title": "Créer une affiche pour le club",
+    "genre": "affiche",
+    "sender": "Comité des élèves",
+    "body": "Chaque groupe prépare une affiche pour présenter son activité. Indiquez le jour, le lieu et une personne de contact. Apportez l’affiche lundi avant midi.",
+    "questions": [
+      {
+        "prompt": "Quelles informations l’affiche doit-elle contenir ?",
+        "answer": "Le jour, le lieu et un contact"
+      },
+      {
+        "prompt": "Quand doit-on l’apporter ?",
+        "answer": "Lundi avant midi"
+      }
+    ],
+    "task": "Écrivez le texte court d’une affiche pour un club de lecture.",
+    "model": "Club de lecture le mardi à 16 h, salle 8. Pour venir essayer, demandez à Leïla à l’accueil."
+  },
+  {
+    "id": "un-spectacle-avec-des-billets-en-avance",
+    "title": "Un spectacle avec des billets en avance",
+    "genre": "email",
+    "sender": "Atelier de théâtre",
+    "body": "Le spectacle est le 18 juin à 19 h. Les élèves sur scène reçoivent deux billets pour leurs proches. Les autres places sont disponibles à l’accueil.",
+    "questions": [
+      {
+        "prompt": "Quand a lieu le spectacle ?",
+        "answer": "Le 18 juin à 19 h"
+      },
+      {
+        "prompt": "Combien de billets reçoit chaque élève sur scène ?",
+        "answer": "Deux"
+      }
+    ],
+    "task": "Écrivez à la famille. Expliquez comment obtenir une troisième place.",
+    "model": "Je joue le 18 juin à 19 h. J’ai deux billets pour vous. Pour une troisième place, il faut demander à l’accueil."
+  },
+  {
+    "id": "sessayer-a-un-atelier-sans-sengager",
+    "title": "S’essayer à un atelier sans s’engager",
+    "genre": "whatsapp",
+    "sender": "Paul",
+    "body": "J’hésite entre le dessin et le théâtre. On peut faire une séance d’essai dans chaque club. Il faut prévenir séparément les deux responsables.",
+    "questions": [
+      {
+        "prompt": "Entre quelles activités hésite Paul ?",
+        "answer": "Le dessin et le théâtre"
+      },
+      {
+        "prompt": "Qui doit-il prévenir ?",
+        "answer": "Les deux responsables séparément"
+      }
+    ],
+    "task": "Écrivez à une responsable pour demander un essai et demander quel jour venir.",
+    "model": "Bonjour, j’hésite entre deux clubs et j’aimerais essayer le théâtre. Quel jour pourrais-je venir pour une séance ?"
+  },
+  {
+    "id": "une-regle-de-securite-a-latelier-bois",
+    "title": "Une règle de sécurité à l’atelier bois",
+    "genre": "panneau",
+    "sender": "Atelier du jeudi",
+    "body": "Attachez les cheveux longs avant l’activité. Pour utiliser une machine, demandez à l’animateur. Les outils à main se rangent dans le placard jaune.",
+    "questions": [
+      {
+        "prompt": "Que doivent faire les personnes aux cheveux longs ?",
+        "answer": "Les attacher"
+      },
+      {
+        "prompt": "Où ranger les outils à main ?",
+        "answer": "Dans le placard jaune"
+      }
+    ],
+    "task": "Rédigez deux rappels pour le groupe qui vient d’arriver à l’atelier.",
+    "model": "Attachez vos cheveux avant de commencer. Demandez l’accord de l’animateur avant d’utiliser une machine."
+  },
+  {
+    "id": "une-exposition-de-photos-a-preparer",
+    "title": "Une exposition de photos à préparer",
+    "genre": "publicite",
+    "sender": "Centre culturel",
+    "body": "Les jeunes exposants peuvent proposer deux photos sur « le quartier ». Envoyez vos images avant le 20 mai. Le centre imprime gratuitement les photos retenues.",
+    "questions": [
+      {
+        "prompt": "Quel est le thème des photos ?",
+        "answer": "Le quartier"
+      },
+      {
+        "prompt": "Jusqu’à quand peut-on envoyer les images ?",
+        "answer": "Jusqu’au 20 mai"
+      }
+    ],
+    "task": "Envoyez une proposition et décrivez brièvement une photo.",
+    "model": "Bonjour, je propose une photo de la place du quartier au lever du soleil. On y voit les premières personnes qui vont travailler."
+  },
+  {
+    "id": "animer-une-seance-du-club-lecture",
+    "title": "Animer une séance du club lecture",
+    "genre": "email",
+    "sender": "Bibliothécaire",
+    "body": "La prochaine séance dure 45 minutes. Un élève présente un livre pendant cinq minutes et pose une question au groupe. Les autres peuvent apporter leur livre.",
+    "questions": [
+      {
+        "prompt": "Combien de temps présente-t-on le livre ?",
+        "answer": "Cinq minutes"
+      },
+      {
+        "prompt": "Que fait l’élève après sa présentation ?",
+        "answer": "Il pose une question"
+      }
+    ],
+    "task": "Proposez un livre et écrivez la question que vous voulez poser au groupe.",
+    "model": "Je présenterai un roman sur un enfant qui change d’école. Ma question : que feriez-vous à sa place le premier jour ?"
+  },
+  {
+    "id": "chercher-quelquun-pour-remplacer-la-reception",
+    "title": "Chercher quelqu’un pour remplacer la réception",
+    "genre": "whatsapp",
+    "sender": "Mouna",
+    "body": "Je devais accueillir les nouveaux à 16 h, mais mon cours finit plus tard. La table d’accueil est près de la porte. Il suffit de noter les prénoms.",
+    "questions": [
+      {
+        "prompt": "Où se trouve la table d’accueil ?",
+        "answer": "Près de la porte"
+      },
+      {
+        "prompt": "Quelles informations faut-il noter ?",
+        "answer": "Les prénoms"
+      }
+    ],
+    "task": "Répondez que vous pouvez assurer l’accueil. Demandez quand passer le relais.",
+    "model": "Je peux accueillir les nouveaux à 16 h. Vers quelle heure viendras-tu reprendre la table ?"
+  },
+  {
+    "id": "materiel-offert-pour-le-club-couture",
+    "title": "Matériel offert pour le club couture",
+    "genre": "affiche",
+    "sender": "Atelier citoyen",
+    "body": "Les tissus et les aiguilles sont fournis. Apportez un vêtement à réparer qui n’est pas trop épais. L’animatrice peut vous montrer comment recoudre un bouton.",
+    "questions": [
+      {
+        "prompt": "Quels objets sont fournis ?",
+        "answer": "Les tissus et les aiguilles"
+      },
+      {
+        "prompt": "Quel type de vêtement peut-on apporter ?",
+        "answer": "Un vêtement pas trop épais"
+      }
+    ],
+    "task": "Écrivez à l’animatrice pour dire ce que vous voulez réparer et demander si c’est possible.",
+    "model": "Bonjour, le bouton de ma chemise est tombé. Puis-je apporter la chemise pour apprendre à le recoudre ?"
+  },
+  {
+    "id": "financer-une-sortie-avec-la-caisse-du-club",
+    "title": "Financer une sortie avec la caisse du club",
+    "genre": "email",
+    "sender": "Gestion du club",
+    "body": "Il reste 48 CHF dans la caisse. L’entrée au musée coûte 8 CHF par personne. Le club a six membres. Le trajet est gratuit avec la carte scolaire.",
+    "questions": [
+      {
+        "prompt": "Combien coûte l’entrée par personne ?",
+        "answer": "8 CHF"
+      },
+      {
+        "prompt": "Quel coût ne faut-il pas ajouter si tous ont leur carte ?",
+        "answer": "Le trajet"
+      }
+    ],
+    "task": "Proposez d’utiliser la caisse pour entrer au musée et expliquez le montant.",
+    "model": "Les six entrées coûtent 48 CHF. La caisse paie les billets, puis chacun utilise sa carte scolaire pour le trajet."
+  },
+  {
+    "id": "essayer-latelier-en-observant-dabord",
+    "title": "Essayer l’atelier en observant d’abord",
+    "genre": "panneau",
+    "sender": "Ateliers du centre",
+    "body": "Les personnes qui hésitent peuvent regarder quinze minutes. Ensuite, elles choisissent si elles veulent s’asseoir avec le groupe. L’entrée reste libre pendant ce début de séance.",
+    "questions": [
+      {
+        "prompt": "Combien de temps peut-on observer ?",
+        "answer": "Quinze minutes"
+      },
+      {
+        "prompt": "Que décide la personne ensuite ?",
+        "answer": "Si elle rejoint le groupe"
+      }
+    ],
+    "task": "Écrivez un message à une amie inquiète et expliquez comment venir sans participer tout de suite.",
+    "model": "Viens regarder les quinze premières minutes avec moi. Après, tu peux décider si tu veux rejoindre le groupe."
+  },
+  {
+    "id": "faire-connaitre-un-club-avec-une-video",
+    "title": "Faire connaître un club avec une vidéo",
+    "genre": "whatsapp",
+    "sender": "Sacha",
+    "body": "On peut tourner une courte vidéo après le cours. Il faut demander l’accord avant de filmer quelqu’un. Si une personne refuse, filmez ses mains ou le matériel, avec son accord.",
+    "questions": [
+      {
+        "prompt": "Quand peut-on tourner ?",
+        "answer": "Après le cours"
+      },
+      {
+        "prompt": "Que faut-il faire avant de filmer quelqu’un ?",
+        "answer": "Lui demander son accord"
+      }
+    ],
+    "task": "Écrivez une invitation aux membres du club pour filmer l’activité et rappelez que chacun peut refuser.",
+    "model": "On filme le club après le cours jeudi. Dites-nous si vous voulez apparaître : chacun peut choisir de ne pas être filmé."
+  },
+  {
+    "id": "une-salle-temporaire-pour-le-club-scientifique",
+    "title": "Une salle temporaire pour le club scientifique",
+    "genre": "email",
+    "sender": "Équipe du club",
+    "body": "La salle habituelle sert à un examen. Vendredi, nous utiliserons la salle 24. La séance commence à la même heure et le matériel vous attend dans l’armoire.",
+    "questions": [
+      {
+        "prompt": "Pourquoi la salle habituelle change-t-elle ?",
+        "answer": "Elle sert à un examen"
+      },
+      {
+        "prompt": "Où le matériel sera-t-il disponible ?",
+        "answer": "Dans l’armoire de la salle 24"
+      }
+    ],
+    "task": "Prévenez un membre qu’il n’a pas besoin d’apporter de matériel et rappelez la nouvelle salle.",
+    "model": "Vendredi, rendez-vous en salle 24 à l’heure habituelle. Le matériel est déjà dans l’armoire."
+  }
+]

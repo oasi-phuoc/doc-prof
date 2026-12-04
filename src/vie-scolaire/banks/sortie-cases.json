@@ -1,0 +1,578 @@
+[
+  {
+    "id": "choisir-entre-le-car-et-le-train",
+    "title": "Choisir entre le car et le train",
+    "genre": "email",
+    "sender": "Comité de sortie",
+    "body": "Pour 24 élèves, le car coûte 360 francs et s’arrête devant le musée. Le train coûte 288 francs pour le groupe, puis il faut marcher quinze minutes. Répondez vendredi pour choisir selon le budget et le temps disponible.",
+    "questions": [
+      {
+        "prompt": "Quel transport coûte le moins cher ?",
+        "answer": "Le train.",
+        "options": [
+          "Le train.",
+          "Le car.",
+          "Ils coûtent la même chose."
+        ]
+      },
+      {
+        "prompt": "Quel avantage le car présente-t-il ?",
+        "answer": "Il s’arrête devant le musée."
+      }
+    ],
+    "task": "Recommandez un transport au comité. Comparez les deux offres et donnez une condition qui pourrait vous faire changer de choix.",
+    "model": "Je propose le train, qui économise 72 francs. Si certains élèves ne peuvent pas marcher quinze minutes et qu’aucune solution accessible n’est disponible, le car sera préférable."
+  },
+  {
+    "id": "acces-au-lac-par-la-promenade",
+    "title": "Accès au lac par la promenade",
+    "genre": "panneau",
+    "sender": "Service des chemins",
+    "body": "Les travaux ferment le passage sous le pont. Les groupes scolaires prennent la promenade balisée au départ du parc. L’itinéraire ajoute dix minutes, mais évite de traverser la route principale.",
+    "questions": [
+      {
+        "prompt": "Pourquoi ne peut-on pas passer sous le pont ?",
+        "answer": "Des travaux ferment le passage.",
+        "options": [
+          "Des travaux ferment le passage.",
+          "Le musée ne veut pas recevoir le groupe.",
+          "Il n’y a plus de bus le matin."
+        ]
+      },
+      {
+        "prompt": "Quel avantage présente la promenade ?",
+        "answer": "Elle évite de traverser la route principale."
+      }
+    ],
+    "task": "Informez le groupe du nouveau chemin et expliquez comment adapter l’heure de départ pour arriver à temps.",
+    "model": "Nous prendrons la promenade depuis le parc, car le passage sous le pont est fermé. Partons dix minutes plus tôt pour garder l’heure d’arrivée prévue."
+  },
+  {
+    "id": "choisir-les-roles-de-la-visite",
+    "title": "Choisir les rôles de la visite",
+    "genre": "email",
+    "sender": "Enseignante",
+    "body": "Pendant la visite, une équipe observe les objets, une équipe prépare les questions au guide et une équipe note l’itinéraire. Après le retour, les trois équipes mettent leurs notes ensemble pour créer un compte rendu.",
+    "questions": [
+      {
+        "prompt": "Quelle équipe prépare l’échange avec le guide ?",
+        "answer": "Celle qui prépare les questions.",
+        "options": [
+          "Celle qui prépare les questions.",
+          "Celle qui note l’itinéraire.",
+          "Celle qui observe les objets."
+        ]
+      },
+      {
+        "prompt": "Que font les équipes après le retour ?",
+        "answer": "Elles réunissent leurs notes pour faire un compte rendu."
+      }
+    ],
+    "task": "Écrivez à la classe pour vous proposer dans une équipe. Donnez deux exemples de choses que vous pourriez noter.",
+    "model": "Je peux faire partie de l’équipe du trajet. Je noterai chaque changement de salle et le temps entre les arrêts, pour que le compte rendu soit plus clair."
+  },
+  {
+    "id": "soutenir-une-visite-au-musee",
+    "title": "Soutenir une visite au musée",
+    "genre": "affiche",
+    "sender": "Association des élèves",
+    "body": "La vente de biscuits finance une partie des billets. Les personnes qui ne souhaitent pas cuisiner peuvent tenir la caisse ou préparer les affiches. Nous publierons après la vente le montant récolté.",
+    "questions": [
+      {
+        "prompt": "Que finance la vente ?",
+        "answer": "Une partie des billets.",
+        "options": [
+          "Une partie des billets.",
+          "Les nouveaux uniformes.",
+          "Le repas du guide."
+        ]
+      },
+      {
+        "prompt": "Comment peut-on aider sans cuisiner ?",
+        "answer": "Tenir la caisse ou préparer les affiches."
+      }
+    ],
+    "task": "Proposez de participer et suggérez un moyen simple de montrer comment la somme sera utilisée.",
+    "model": "Je peux préparer les affiches et tenir la caisse une heure. Après la vente, indiquons la somme récoltée et le nombre de billets que nous pouvons financer."
+  },
+  {
+    "id": "verifier-le-repas-et-lacces",
+    "title": "Vérifier le repas et l’accès",
+    "genre": "email",
+    "sender": "Maison des expositions",
+    "body": "Il existe une entrée sans marches à l’arrière. Prévenez le musée un jour avant si vous avez besoin de l’utiliser, pour qu’une personne soit présente. Le repas se prend dans la salle du groupe et il faut signaler les besoins alimentaires.",
+    "questions": [
+      {
+        "prompt": "Quand faut-il prévenir pour l’entrée arrière ?",
+        "answer": "Un jour avant.",
+        "options": [
+          "Un jour avant.",
+          "Le mois suivant.",
+          "En partant du musée."
+        ]
+      },
+      {
+        "prompt": "Où le repas est-il prévu ?",
+        "answer": "Dans la salle du groupe."
+      }
+    ],
+    "task": "Écrivez au musée pour confirmer l’accès et demander s’il existe une option de repas précise. Indiquez la date de la visite.",
+    "model": "Bonjour, nous venons jeudi et utiliserons l’entrée sans marches. Une personne pourra-t-elle nous ouvrir à 10 h ? Serait-il aussi possible de prévoir un repas sans œufs ?"
+  },
+  {
+    "id": "prevoir-une-caution-pour-les-casiers",
+    "title": "Prévoir une caution pour les casiers",
+    "genre": "email",
+    "sender": "Centre des sciences",
+    "body": "La visite coûte 6 francs par élève. Les casiers demandent une caution de 20 francs pour le groupe. La somme est rendue à la fin si toutes les clés sont rapportées.",
+    "questions": [
+      {
+        "prompt": "Quelle somme est rendue ?",
+        "answer": "La caution de 20 francs.",
+        "options": [
+          "La caution de 20 francs.",
+          "Le prix des visites.",
+          "Le prix d’une seule clé."
+        ]
+      },
+      {
+        "prompt": "Dans quelle condition la reçoit-on ?",
+        "answer": "Si toutes les clés sont rapportées."
+      }
+    ],
+    "task": "Expliquez la dépense au groupe et proposez une méthode pour rendre toutes les clés.",
+    "model": "La visite coûte 6 francs chacun. Je note le numéro de chaque clé et qui la prend. En les rendant ensemble, notre groupe récupérera les 20 francs de caution."
+  },
+  {
+    "id": "modifier-la-reservation-sans-frais",
+    "title": "Modifier la réservation sans frais",
+    "genre": "email",
+    "sender": "Maison du théâtre",
+    "body": "Vous pouvez modifier la date sans frais jusqu’à sept jours avant la visite. Après ce délai, la moitié du prix reste due. Si le théâtre annule, il propose un échange ou un remboursement complet.",
+    "questions": [
+      {
+        "prompt": "Quel délai permet un changement sans frais ?",
+        "answer": "Jusqu’à sept jours avant la visite.",
+        "options": [
+          "Jusqu’à sept jours avant la visite.",
+          "La veille.",
+          "Le matin même."
+        ]
+      },
+      {
+        "prompt": "Quel choix est proposé si le théâtre annule ?",
+        "answer": "Un échange ou un remboursement complet."
+      }
+    ],
+    "task": "La classe ne pourra pas venir le 21 mai. Écrivez au théâtre avant le délai pour demander un autre jour et une confirmation du tarif.",
+    "model": "Bonjour, notre classe ne peut pas venir le 21 mai. Pourriez-vous déplacer la réservation au 28 mai ? Puisque nous écrivons le 10 mai, le changement peut-il se faire sans frais ?"
+  },
+  {
+    "id": "neige-annoncee-pendant-la-randonnee",
+    "title": "Neige annoncée pendant la randonnée",
+    "genre": "panneau",
+    "sender": "Responsable de la réserve",
+    "body": "Si le bulletin prévoit de la neige sur le chemin, la randonnée est remplacée par une visite intérieure du centre. La décision est prise à 7 h le jour même. Le bus garde le même départ.",
+    "questions": [
+      {
+        "prompt": "Où va le groupe si la neige est annoncée ?",
+        "answer": "Au centre pour une visite intérieure.",
+        "options": [
+          "Au centre pour une visite intérieure.",
+          "Au sommet.",
+          "À la gare."
+        ]
+      },
+      {
+        "prompt": "Quel élément reste identique ?",
+        "answer": "Le départ du bus."
+      }
+    ],
+    "task": "Prévenez une famille de la solution intérieure et précisez quand l’information finale sera communiquée.",
+    "model": "La décision sera prise à 7 h. Si la neige est annoncée sur le chemin, le groupe visitera le centre à l’intérieur. Le bus partira à l’heure prévue dans les deux cas."
+  },
+  {
+    "id": "une-mediatrice-remplace-le-guide",
+    "title": "Une médiatrice remplace le guide",
+    "genre": "email",
+    "sender": "Musée d’histoire",
+    "body": "Le guide des collections ne sera pas disponible mardi. La médiatrice propose une activité où les élèves choisissent un objet puis formulent une question. La durée et le prix ne changent pas.",
+    "questions": [
+      {
+        "prompt": "Que feront les élèves pendant la nouvelle activité ?",
+        "answer": "Ils choisiront un objet et poseront une question.",
+        "options": [
+          "Ils choisiront un objet et poseront une question.",
+          "Ils visiteront la ville seuls.",
+          "Ils devront acheter un objet."
+        ]
+      },
+      {
+        "prompt": "Quels éléments de la réservation ne changent pas ?",
+        "answer": "La durée et le prix."
+      }
+    ],
+    "task": "Confirmez la nouvelle activité au musée et demandez si vous pouvez prévoir des questions avant la visite.",
+    "model": "Bonjour, nous acceptons l’activité proposée mardi. Pour préparer quelques questions, serait-il possible de recevoir les noms de quelques objets de la collection ?"
+  },
+  {
+    "id": "compter-avant-le-depart",
+    "title": "Compter avant le départ",
+    "genre": "panneau",
+    "sender": "Responsable du transport",
+    "body": "Chaque sous-groupe s’aligne devant la porte du car à 16 h. Le responsable vérifie les prénoms et informe le conducteur quand la liste est complète. Le conducteur ne part pas tant qu’un sous-groupe manque.",
+    "questions": [
+      {
+        "prompt": "Qui vérifie les prénoms ?",
+        "answer": "Le responsable de chaque sous-groupe.",
+        "options": [
+          "Le responsable de chaque sous-groupe.",
+          "Le guide du musée.",
+          "Les parents."
+        ]
+      },
+      {
+        "prompt": "Quand le conducteur peut-il partir ?",
+        "answer": "Quand tous les sous-groupes sont complets."
+      }
+    ],
+    "task": "Un élève de votre sous-groupe est absent à l’appel. Écrivez un message à l’accompagnatrice pour donner son dernier lieu connu et demander la marche à suivre.",
+    "model": "Lina manque à l’appel de 16 h. Je l’ai vue près du vestiaire avec son sac. Nous restons devant le car. Faut-il qu’une personne adulte vérifie le vestiaire ?"
+  },
+  {
+    "id": "une-autorisation-pour-participer",
+    "title": "Une autorisation pour participer",
+    "genre": "email",
+    "sender": "Vie scolaire",
+    "body": "Pour la visite de vendredi, une autorisation signée est demandée avant mercredi à 17 h. Si une famille ne peut pas imprimer, elle peut signer une copie au bureau d’accueil.",
+    "questions": [
+      {
+        "prompt": "Quel délai est indiqué ?",
+        "answer": "Mercredi à 17 h.",
+        "options": [
+          "Mercredi à 17 h.",
+          "Vendredi à 17 h.",
+          "Jeudi à midi."
+        ]
+      },
+      {
+        "prompt": "Que peut faire une famille sans imprimante ?",
+        "answer": "Signer une copie au bureau d’accueil."
+      }
+    ],
+    "task": "Rappelez la date à une famille et donnez-lui la solution qui ne nécessite pas d’imprimante.",
+    "model": "Pour participer vendredi, remettez l’autorisation avant mercredi à 17 h. Vous pouvez la signer au bureau d’accueil si vous ne pouvez pas l’imprimer."
+  },
+  {
+    "id": "deux-groupes-permutent-a-midi",
+    "title": "Deux groupes permutent à midi",
+    "genre": "panneau",
+    "sender": "Ferme pédagogique",
+    "body": "Le groupe 1 visite l’étable pendant que le groupe 2 prépare le pain. Les groupes permutent à 11 h 30 après avoir passé dix minutes dehors. Les deux groupes mangent ensemble dans la grange.",
+    "questions": [
+      {
+        "prompt": "Que fait le groupe 2 au début ?",
+        "answer": "Il prépare le pain.",
+        "options": [
+          "Il prépare le pain.",
+          "Il visite l’étable.",
+          "Il mange dans la grange."
+        ]
+      },
+      {
+        "prompt": "Quand les groupes changent-ils d’activité ?",
+        "answer": "À 11 h 30."
+      }
+    ],
+    "task": "Écrivez un message pour rappeler à votre groupe l’ordre des activités. Dites où tout le monde se retrouve ensuite.",
+    "model": "Nous sommes le groupe 2. On commence par le pain, puis une pause dehors. À 11 h 30, on passe à l’étable. Ensuite, tout le monde déjeune dans la grange."
+  },
+  {
+    "id": "choisir-une-visite-de-secours",
+    "title": "Choisir une visite de secours",
+    "genre": "email",
+    "sender": "Coordinateur du projet",
+    "body": "La sortie en bateau dépend de la météo. En cas d’annulation, l’aquarium permet d’observer les poissons ou la bibliothèque propose une exposition sur le lac. L’aquarium coûte 4 francs de plus par élève.",
+    "questions": [
+      {
+        "prompt": "Quel lieu coûte plus cher ?",
+        "answer": "L’aquarium.",
+        "options": [
+          "L’aquarium.",
+          "La bibliothèque.",
+          "Le point de rendez-vous."
+        ]
+      },
+      {
+        "prompt": "Quel est le sujet de l’exposition de la bibliothèque ?",
+        "answer": "Le lac."
+      }
+    ],
+    "task": "Proposez un plan de secours en expliquant comment il reste lié au projet de classe et respecte le budget.",
+    "model": "Je choisirais l’exposition de la bibliothèque. Elle traite aussi du lac et évite d’augmenter le prix. Les élèves pourraient y chercher une information sur leur espèce préférée."
+  },
+  {
+    "id": "partager-une-decouverte-de-la-sortie",
+    "title": "Partager une découverte de la sortie",
+    "genre": "email",
+    "sender": "Projet de classe",
+    "body": "Le compte rendu doit présenter une découverte, son lien avec le cours et le nom de la personne qui a donné l’information. Le travail est envoyé lundi. Une illustration est facultative.",
+    "questions": [
+      {
+        "prompt": "Quels éléments le texte doit-il réunir ?",
+        "answer": "Une découverte, un lien avec le cours et la source de l’information.",
+        "options": [
+          "Une découverte, un lien avec le cours et la source de l’information.",
+          "Seulement une image.",
+          "Le prix et le nombre de visiteurs."
+        ]
+      },
+      {
+        "prompt": "Quand faut-il l’envoyer ?",
+        "answer": "Lundi."
+      }
+    ],
+    "task": "Écrivez un paragraphe qui présente une découverte fictive, la relie à une leçon et indique qui a fourni l’information.",
+    "model": "Au musée, la guide nous a montré une carte ancienne du quartier. On voyait une rivière aujourd’hui couverte. Cela explique pourquoi certains noms de rues de notre cours parlent encore de ponts."
+  },
+  {
+    "id": "confirmer-le-nombre-de-visiteurs",
+    "title": "Confirmer le nombre de visiteurs",
+    "genre": "email",
+    "sender": "Musée des techniques",
+    "body": "La salle accueille au plus 28 personnes. Confirmez votre effectif définitif lundi, adultes compris. Si votre groupe dépasse 28 personnes, choisissez deux visites successives.",
+    "questions": [
+      {
+        "prompt": "Qui faut-il inclure dans l’effectif ?",
+        "answer": "Les élèves et les adultes.",
+        "options": [
+          "Les élèves et les adultes.",
+          "Les élèves uniquement.",
+          "Les adultes uniquement."
+        ]
+      },
+      {
+        "prompt": "Que propose le musée pour un groupe trop grand ?",
+        "answer": "Deux visites successives."
+      }
+    ],
+    "task": "Réservez pour 27 élèves et deux adultes. Expliquez le dépassement et demandez deux heures de visite proches.",
+    "model": "Bonjour, nous serons 29 personnes, dont deux adultes. Pourriez-vous nous proposer deux visites successives, par exemple à 10 h et 10 h 45 ?"
+  },
+  {
+    "id": "choisir-lordre-du-parcours-libre",
+    "title": "Choisir l’ordre du parcours libre",
+    "genre": "affiche",
+    "sender": "Musée d’art",
+    "body": "La visite libre commence à 13 h. La salle des dessins ferme à 14 h, tandis que la salle des sculptures reste ouverte jusqu’à 16 h. La pause du groupe est prévue à 14 h 30.",
+    "questions": [
+      {
+        "prompt": "Quelle salle ferme la première ?",
+        "answer": "La salle des dessins.",
+        "options": [
+          "La salle des dessins.",
+          "La salle des sculptures.",
+          "La salle de pause."
+        ]
+      },
+      {
+        "prompt": "À quelle heure le groupe fait-il une pause ?",
+        "answer": "À 14 h 30."
+      }
+    ],
+    "task": "Proposez l’ordre de visite et expliquez pourquoi il vaut mieux commencer par une salle précise.",
+    "model": "Commençons par les dessins à 13 h, parce que cette salle ferme à 14 h. On pourra ensuite faire la pause à 14 h 30 et revenir voir les sculptures."
+  },
+  {
+    "id": "le-trajet-de-retour-prend-du-retard",
+    "title": "Le trajet de retour prend du retard",
+    "genre": "whatsapp",
+    "sender": "Équipe accompagnatrice",
+    "body": "Le car est immobilisé près de la gare à cause d’un embouteillage. Le retour prévu à 17 h est repoussé d’environ trente minutes. Le lieu de rendez-vous reste le portail de l’école.",
+    "questions": [
+      {
+        "prompt": "Pourquoi le retour est-il retardé ?",
+        "answer": "Il y a un embouteillage.",
+        "options": [
+          "Il y a un embouteillage.",
+          "Le car est parti sans l’équipe.",
+          "Le musée ferme tard."
+        ]
+      },
+      {
+        "prompt": "Vers quelle heure le car est-il attendu ?",
+        "answer": "Vers 17 h 30."
+      }
+    ],
+    "task": "Prévenez la personne qui vient vous chercher. Donnez l’heure estimée et dites comment vous confirmerez à l’approche.",
+    "model": "Le car est coincé dans un bouchon. Attends-moi au portail de l’école vers 17 h 30. Je t’écris quand on sort de la circulation."
+  },
+  {
+    "id": "aider-a-remettre-le-parc-en-ordre",
+    "title": "Aider à remettre le parc en ordre",
+    "genre": "affiche",
+    "sender": "Maison de quartier",
+    "body": "La matinée du jeudi se déroule par secteurs. Les bénévoles choisissent la zone des jeux, l’entrée ou les pelouses. Les gants sont prêtés. Restez à deux dans chaque zone et revenez à 11 h pour mettre le matériel en commun.",
+    "questions": [
+      {
+        "prompt": "Quelle règle vaut dans chaque zone ?",
+        "answer": "Rester à deux.",
+        "options": [
+          "Rester à deux.",
+          "Travailler seul.",
+          "Prendre son propre outil."
+        ]
+      },
+      {
+        "prompt": "À quelle heure faut-il revenir ?",
+        "answer": "À 11 h."
+      }
+    ],
+    "task": "Proposez une zone à votre binôme et organisez le retour du matériel.",
+    "model": "Faisons la zone des jeux. Nous prendrons les gants au départ et retournerons ensemble à la maison de quartier un peu avant 11 h pour les rendre."
+  },
+  {
+    "id": "tout-remporter-apres-le-pique-nique",
+    "title": "Tout remporter après le pique-nique",
+    "genre": "panneau",
+    "sender": "Gestion de la réserve",
+    "body": "Il n’y a pas de poubelle sur le chemin. Gardez vos déchets dans votre sac jusqu’au point de tri à la sortie. Le pain doit aussi être emporté, car il ne convient pas aux animaux.",
+    "questions": [
+      {
+        "prompt": "Où peut-on jeter les déchets ?",
+        "answer": "Au point de tri à la sortie.",
+        "options": [
+          "Au point de tri à la sortie.",
+          "Sur le chemin.",
+          "Dans l’eau."
+        ]
+      },
+      {
+        "prompt": "Pourquoi ne faut-il pas laisser le pain ?",
+        "answer": "Il ne convient pas aux animaux."
+      }
+    ],
+    "task": "Rédigez un rappel au groupe avant le repas. Expliquez quoi faire des restes et du sac de tri.",
+    "model": "Gardez les restes et les emballages dans votre sac jusqu’à la sortie. On séparera les déchets aux bacs. Ne donnez pas de pain aux animaux."
+  },
+  {
+    "id": "une-visite-en-francais-avec-soutien",
+    "title": "Une visite en français avec soutien",
+    "genre": "email",
+    "sender": "Centre culturel",
+    "body": "La visite est surtout en français. Le guide peut préparer un petit lexique avec les mots clés accompagnés d’images. Sur demande, il reformule aussi les passages difficiles. Envoyez les thèmes étudiés avant la visite.",
+    "questions": [
+      {
+        "prompt": "Que peut préparer le guide ?",
+        "answer": "Un lexique avec des images.",
+        "options": [
+          "Un lexique avec des images.",
+          "Le compte rendu des élèves.",
+          "Une traduction obligatoire du cours entier."
+        ]
+      },
+      {
+        "prompt": "Que faut-il lui envoyer ?",
+        "answer": "Les thèmes étudiés en classe."
+      }
+    ],
+    "task": "Demandez un lexique et précisez deux sujets que votre groupe étudie. Expliquez à quel moment vous souhaitez recevoir le document.",
+    "model": "Bonjour, nous étudions les métiers anciens et les objets du quotidien. Pourriez-vous nous envoyer le lexique une semaine avant la visite pour le découvrir en classe ?"
+  },
+  {
+    "id": "photographier-seulement-dans-la-cour",
+    "title": "Photographier seulement dans la cour",
+    "genre": "panneau",
+    "sender": "Galerie du Parc",
+    "body": "La photo est autorisée dans la cour et dans le hall. Il est interdit de photographier les œuvres de la salle 2. Les dessins rapides au crayon sont autorisés dans toutes les salles.",
+    "questions": [
+      {
+        "prompt": "Dans quel lieu ne peut-on pas photographier les œuvres ?",
+        "answer": "Dans la salle 2.",
+        "options": [
+          "Dans la salle 2.",
+          "Dans le hall.",
+          "Dans la cour."
+        ]
+      },
+      {
+        "prompt": "Quelle autre action est permise partout ?",
+        "answer": "Dessiner au crayon."
+      }
+    ],
+    "task": "Un camarade veut garder un souvenir d’une œuvre de la salle 2. Proposez une solution conforme aux consignes et partagez une idée de photo ailleurs.",
+    "model": "Dessine l’œuvre au crayon dans ton carnet. On pourra ensuite prendre une photo de notre groupe dans la cour si chacun est d’accord."
+  },
+  {
+    "id": "point-orange-dans-la-foule",
+    "title": "Point orange dans la foule",
+    "genre": "panneau",
+    "sender": "Organisateurs de la foire",
+    "body": "Si vous perdez votre groupe, restez à un endroit sûr et appelez l’accompagnatrice. Retrouvez-la au point orange près de l’entrée nord. Ne traversez pas seul le parking des cars.",
+    "questions": [
+      {
+        "prompt": "Où se trouve le point orange ?",
+        "answer": "Près de l’entrée nord.",
+        "options": [
+          "Près de l’entrée nord.",
+          "Derrière les cars.",
+          "Dans la grande salle."
+        ]
+      },
+      {
+        "prompt": "Qui faut-il appeler si l’on perd le groupe ?",
+        "answer": "L’accompagnatrice."
+      }
+    ],
+    "task": "Un camarade vous écrit qu’il est séparé du groupe. Répondez en rappelant deux actions et dites ce que vous allez faire.",
+    "model": "Reste à un endroit sûr et appelle l’accompagnatrice. Le point orange est près de l’entrée nord. Je préviens aussi le groupe et j’attends ses instructions."
+  },
+  {
+    "id": "demander-laccord-pour-larticle",
+    "title": "Demander l’accord pour l’article",
+    "genre": "email",
+    "sender": "Équipe du site scolaire",
+    "body": "Le compte rendu sera publié sans nom complet d’élève. Les photos reconnaissables demandent un accord séparé. Les élèves peuvent relire leur citation avant qu’elle soit publiée.",
+    "questions": [
+      {
+        "prompt": "À quel moment un accord séparé est-il nécessaire ?",
+        "answer": "Quand la photo permet de reconnaître un élève.",
+        "options": [
+          "Quand la photo permet de reconnaître un élève.",
+          "Pour écrire la date.",
+          "Pour nommer le musée."
+        ]
+      },
+      {
+        "prompt": "Quel droit est donné pour une citation ?",
+        "answer": "La relire avant publication."
+      }
+    ],
+    "task": "Autorisez la publication de votre citation, sans photo reconnaissable. Demandez à relire la version choisie.",
+    "model": "Vous pouvez publier ma citation sur la visite, mais merci de ne pas utiliser une photo où je suis reconnaissable. Pourriez-vous m’envoyer le passage pour que je le relise ?"
+  },
+  {
+    "id": "marche-couvert-ou-atelier-de-cuisine",
+    "title": "Marché couvert ou atelier de cuisine",
+    "genre": "email",
+    "sender": "Délégués de classe",
+    "body": "Le marché couvert est gratuit et permet de questionner les commerçants. L’atelier de cuisine coûte 9 francs et permet de préparer un plat. Le projet de classe porte sur les produits locaux et les choix des habitants.",
+    "questions": [
+      {
+        "prompt": "Quelle activité est gratuite ?",
+        "answer": "La visite du marché.",
+        "options": [
+          "La visite du marché.",
+          "L’atelier de cuisine.",
+          "Les deux activités."
+        ]
+      },
+      {
+        "prompt": "Quel avantage offre l’atelier ?",
+        "answer": "On y prépare un plat."
+      }
+    ],
+    "task": "Donnez votre préférence en vous appuyant sur le projet de classe. Reconnaissez aussi un avantage de l’autre option.",
+    "model": "Je préfère le marché pour interroger les commerçants sur les produits locaux. L’atelier permettrait de pratiquer une recette, mais il serait plus difficile de parler aux vendeurs."
+  }
+]

@@ -12,6 +12,7 @@ import { santeWritingBank } from '@/sante/writing'
 import { societeSupportBank } from '@/societe/communication-bank'
 import type { TcfCompetence, TcfExercise } from '@/tcf/types'
 import { vieScolaireAudiosForType } from '@/vie-scolaire/listening'
+import { schoolCommunicationBank } from '@/vie-scolaire/communication'
 import { SCHOOL_LESSONS } from '@/vie-scolaire/lecons'
 import { applyType, clearLibreContentFreeze } from './page-helpers'
 import { canReplaceActivitySupport, SupportBankSelect, supportBankLabels } from './SupportBankSelect'
@@ -32,12 +33,12 @@ type Support = {
   societeSupportId?: string
   bodyTrack?: typeof bodyTracks[number]
   bodyTextId?: string
+  schoolSupportId?: string
   questionCount?: number
   exerciseFormat?: TcfExercise['type_exercice']
 }
 
 function supportsFor(domain: Domain, competence: TcfCompetence, currentType: string, topic: string): Support[] {
-  const skill = competence.toLowerCase()
   if (domain === 'santé') {
     if (`sante-${santeActivityByType.get(currentType)?.topic}` !== topic) return []
     const bank = santeOralBank(currentType) ??
@@ -93,10 +94,15 @@ function supportsFor(domain: Domain, competence: TcfCompetence, currentType: str
       label: audio.label, level: audio.level, hasTrueFalse: audio.statements.length > 0,
     }))
   }
-  if (domain === 'vie-scolaire') return SCHOOL_LESSONS.map((lesson) => {
-    const typeId = `vie-scolaire-${lesson.id}-${skill}`
-    return { typeId, value: typeId, label: competence === 'CE' ? lesson.read.title : lesson.title, level: lesson.level }
-  })
+  if (domain === 'vie-scolaire') {
+    const lesson = SCHOOL_LESSONS.find(({ id }) => topic === `vie-scolaire-${id}`)
+    if (!lesson) return []
+    const kind = competence === 'CE' ? 'ce' : competence === 'PE' ? 'pe' : 'po'
+    return schoolCommunicationBank(topic, kind).map(({ exercise, label }) => ({
+      typeId: currentType, value: `${currentType}:${exercise.id}`,
+      label, level: lesson.level, schoolSupportId: exercise.id, exerciseFormat: exercise.type_exercice,
+    }))
+  }
   return []
 }
 
@@ -113,9 +119,10 @@ export function CurriculumSupportPicker({ domain, block, onChange }: {
     [domain, competence, exerciseType, block.topic])
   if (!competence || options.length < 2) return null
   const current = options.filter(({ typeId }) => typeId === exerciseType)
-  const selected = current.find(({ audioId, bodyTrack, bodyTextId, societeSupportId }) => bodyTrack
+  const selected = current.find(({ audioId, bodyTrack, bodyTextId, societeSupportId, schoolSupportId }) => bodyTrack
     ? bodyTrack.id === (block.santeListeningTrack ?? 'echauffement')
-    : societeSupportId === block.societeSupportId && bodyTextId === block.santeBodyTextId && audioId === block.grammarCoAudioId) ?? current[0]
+    : societeSupportId === block.societeSupportId && schoolSupportId === block.schoolSupportId &&
+      bodyTextId === block.santeBodyTextId && audioId === block.grammarCoAudioId) ?? current[0]
   if (!selected) return null
   const writingFormats = (domain === 'santé' || domain === 'société') && competence === 'PE' ? [
     { id: 'formulaire', label: 'Formulaires' },
@@ -164,6 +171,7 @@ export function CurriculumSupportPicker({ domain, block, onChange }: {
       ...(support.questionCount ? { count: support.questionCount } : {}),
       ...(support.value === exerciseType && block.santeBodyTextId ? { contentSeed: randomSeed() } : {}),
       santeBodyTextId: support.bodyTextId,
+      schoolSupportId: support.schoolSupportId,
       ...(support.bodyTextId && (support.level === 'A1' || support.level === 'A2') ? { santeBodyGameLevel: support.level } : {}),
     })
   }} />

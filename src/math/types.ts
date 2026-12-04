@@ -1343,6 +1343,7 @@ export type ExerciseBlock = {
   santePeLines?: number
   santeBodyGameLevel?: import('@/sante/jeu-corps').BodyGameLevel
   santeBodyTextId?: string
+  schoolSupportId?: string
   santeBodyGameFormat?: import('@/sante/jeu-corps').BodyGameFormat
   santeListeningFormat?: import('@/sante/pratique-types').SanteListeningFormat
   santeListeningTrack?: import('@/sante/pratique-types').SanteListeningTrack

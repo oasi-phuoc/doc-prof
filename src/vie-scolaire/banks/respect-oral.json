@@ -1,0 +1,21 @@
+[
+  {
+    "id": "decider-ensemble-pour-une-photo",
+    "title": "Décider ensemble de la publication d’une photo",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-decider-ensemble-pour-une-photo.webp"
+    ],
+    "description": "Après une activité sportive, Aya tient son téléphone baissé. Lina lui explique son hésitation et Robin écoute.",
+    "questions": [
+      "Que fait Aya avec son téléphone ?",
+      "Quel besoin Lina peut-elle exprimer ?",
+      "Quelle solution permettrait de garder un souvenir en respectant tout le groupe ?"
+    ],
+    "learner": "Lina, une joueuse qui ne souhaite pas apparaître dans une publication",
+    "partner": "Aya, qui voulait prendre une photo pour le compte du club",
+    "place": "devant le gymnase",
+    "task": "Faites connaître votre choix, dites ce qui vous convient et proposez une solution pour le groupe.",
+    "model": "Je veux bien garder une photo pour nous, mais je préfère que mon visage ne soit pas publié. Tu peux aussi prendre en photo le ballon et la coupe et écrire le résultat.",
+    "reply": "D’accord. Je demanderai à l’équipe ce qu’elle préfère et je vérifierai avec toi avant de publier une image."
+  }
+]

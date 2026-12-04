@@ -1,0 +1,458 @@
+[
+  {
+    "id": "liberer-le-palier-pour-les-travaux",
+    "title": "Libérer le palier pour les travaux",
+    "genre": "panneau",
+    "sender": "Régie des Acacias",
+    "body": "Les peintres interviennent jeudi de 8 h à 12 h. Retirez les chaussures et les plantes du palier mercredi soir. Ne touchez pas les portes pendant le séchage.",
+    "questions": [
+      {
+        "prompt": "Quand faut-il libérer le palier ?",
+        "answer": "Mercredi soir"
+      },
+      {
+        "prompt": "Pourquoi ne faut-il pas toucher les portes ?",
+        "answer": "Elles sèchent"
+      }
+    ],
+    "task": "Écrivez un rappel au voisin qui a laissé une plante sur le palier.",
+    "model": "Bonjour, les peintres arrivent jeudi matin. Pourriez-vous rentrer votre plante mercredi soir ?"
+  },
+  {
+    "id": "un-velo-devant-la-porte-principale",
+    "title": "Un vélo devant la porte principale",
+    "genre": "whatsapp",
+    "sender": "Nadia",
+    "body": "Un vélo bloque la porte principale. Le local à vélos est ouvert au sous-sol jusqu’à 20 h. Je cherche à qui appartient le vélo.",
+    "questions": [
+      {
+        "prompt": "Quel passage est bloqué ?",
+        "answer": "La porte principale"
+      },
+      {
+        "prompt": "Où peut-on mettre le vélo ?",
+        "answer": "Dans le local au sous-sol"
+      }
+    ],
+    "task": "Rédigez un message poli au propriétaire pour lui demander de déplacer le vélo.",
+    "model": "Bonjour, votre vélo gêne le passage de la porte principale. Pourriez-vous le mettre au local du sous-sol ?"
+  },
+  {
+    "id": "une-coupure-deau-annoncee",
+    "title": "Une coupure d’eau annoncée",
+    "genre": "email",
+    "sender": "Régie",
+    "body": "L’eau sera coupée de 9 h à 11 h mardi pour remplacer une conduite. Remplissez une carafe avant le début des travaux. Contactez la régie si l’eau ne revient pas à midi.",
+    "questions": [
+      {
+        "prompt": "À quelle heure commence la coupure ?",
+        "answer": "À 9 h"
+      },
+      {
+        "prompt": "Quand contacter la régie si nécessaire ?",
+        "answer": "Si l’eau ne revient pas à midi"
+      }
+    ],
+    "task": "Prévenez un voisin absent le matin. Donnez la durée prévue et un conseil pratique.",
+    "model": "L’eau est coupée mardi de 9 h à 11 h. Laisse une carafe pleine avant de partir."
+  },
+  {
+    "id": "les-chaussures-sur-le-tapis-dentree",
+    "title": "Les chaussures sur le tapis d’entrée",
+    "genre": "panneau",
+    "sender": "Entrée B",
+    "body": "Secouez la terre dehors avant d’entrer. Posez les chaussures mouillées sur le tapis de votre appartement. Le tapis du hall sert à essuyer ses semelles.",
+    "questions": [
+      {
+        "prompt": "Où faut-il secouer la terre ?",
+        "answer": "Dehors"
+      },
+      {
+        "prompt": "Où pose-t-on les chaussures mouillées ?",
+        "answer": "Sur le tapis de son appartement"
+      }
+    ],
+    "task": "Écrivez un rappel pour des visiteurs qui laissent leurs chaussures dans le hall.",
+    "model": "Merci de rentrer les chaussures mouillées dans l’appartement. Le hall doit rester libre."
+  },
+  {
+    "id": "reserver-la-buanderie",
+    "title": "Réserver la buanderie",
+    "genre": "email",
+    "sender": "Régie des Mimosas",
+    "body": "Inscrivez votre nom pour un créneau de deux heures dans le carnet du hall. Si vous annulez, barrez votre nom avant la veille au soir.",
+    "questions": [
+      {
+        "prompt": "Combien dure un créneau ?",
+        "answer": "Deux heures"
+      },
+      {
+        "prompt": "Où doit-on inscrire son nom ?",
+        "answer": "Dans le carnet du hall"
+      }
+    ],
+    "task": "Annoncez que vous avez libéré votre créneau et donnez son heure.",
+    "model": "Je ne peux plus utiliser la buanderie vendredi. Le créneau de 16 h à 18 h est libre."
+  },
+  {
+    "id": "deplacer-une-fete-dans-la-salle-commune",
+    "title": "Déplacer une fête dans la salle commune",
+    "genre": "affiche",
+    "sender": "Comité des locataires",
+    "body": "Les fêtes peuvent se tenir dans la salle commune sur réservation. Après 22 h, mettez la musique en sourdine. La clé est à rendre le lendemain matin.",
+    "questions": [
+      {
+        "prompt": "À partir de quelle heure baisse-t-on la musique ?",
+        "answer": "Après 22 h"
+      },
+      {
+        "prompt": "Quand rend-on la clé ?",
+        "answer": "Le lendemain matin"
+      }
+    ],
+    "task": "Demandez à réserver la salle pour samedi et confirmez que vous connaissez l’heure de calme.",
+    "model": "Bonjour, la salle commune est-elle disponible samedi ? Nous baisserons la musique après 22 h et rendrons la clé dimanche."
+  },
+  {
+    "id": "un-colis-devant-la-mauvaise-porte",
+    "title": "Un colis devant la mauvaise porte",
+    "genre": "whatsapp",
+    "sender": "Theo",
+    "body": "Le livreur a posé ton colis devant mon appartement au deuxième étage. Je l’ai rentré pour éviter qu’il disparaisse. Je suis là jusqu’à 19 h.",
+    "questions": [
+      {
+        "prompt": "Où le livreur a-t-il posé le colis ?",
+        "answer": "Devant l’appartement de Theo"
+      },
+      {
+        "prompt": "Jusqu’à quelle heure Theo est-il disponible ?",
+        "answer": "Jusqu’à 19 h"
+      }
+    ],
+    "task": "Répondez à Theo pour le remercier et proposer une heure de retrait.",
+    "model": "Merci d’avoir mis le colis à l’abri. Je viens le chercher à 18 h 15."
+  },
+  {
+    "id": "les-cles-pour-le-local-a-poussettes",
+    "title": "Les clés pour le local à poussettes",
+    "genre": "panneau",
+    "sender": "Entrée",
+    "body": "Le local à poussettes se trouve derrière l’ascenseur. Retirez une clé à l’accueil de la régie. Les vélos restent dans le local du sous-sol.",
+    "questions": [
+      {
+        "prompt": "Où est le local à poussettes ?",
+        "answer": "Derrière l’ascenseur"
+      },
+      {
+        "prompt": "Où doit rester un vélo ?",
+        "answer": "Dans le local du sous-sol"
+      }
+    ],
+    "task": "Écrivez à la régie pour demander une clé et précisez le local dont vous avez besoin.",
+    "model": "Bonjour, j’habite au premier étage. Pourrais-je obtenir une clé du local à poussettes derrière l’ascenseur ?"
+  },
+  {
+    "id": "un-ascenseur-repare-demain",
+    "title": "Un ascenseur réparé demain",
+    "genre": "email",
+    "sender": "Service technique",
+    "body": "L’ascenseur est arrêté. Le technicien intervient demain à 10 h. Si vous ne pouvez pas prendre l’escalier, contactez la régie pour organiser une aide.",
+    "questions": [
+      {
+        "prompt": "Quand vient le technicien ?",
+        "answer": "Demain à 10 h"
+      },
+      {
+        "prompt": "Qui faut-il contacter si l’escalier est inaccessible pour soi ?",
+        "answer": "La régie"
+      }
+    ],
+    "task": "Demandez à la régie une aide pour descendre après votre rendez-vous médical demain.",
+    "model": "Bonjour, je ne peux pas utiliser l’escalier. Pourriez-vous m’aider à descendre avant mon rendez-vous de 9 h ?"
+  },
+  {
+    "id": "le-tri-des-cartons-au-rez-de-chaussee",
+    "title": "Le tri des cartons au rez-de-chaussée",
+    "genre": "panneau",
+    "sender": "Local de recyclage",
+    "body": "Pliez les cartons et retirez le ruban épais. Les sacs de plastique ne vont pas dans le bac à carton. Le conteneur de verre est dehors.",
+    "questions": [
+      {
+        "prompt": "Que faut-il enlever avant de jeter le carton ?",
+        "answer": "Le ruban épais"
+      },
+      {
+        "prompt": "Où se trouve le conteneur de verre ?",
+        "answer": "Dehors"
+      }
+    ],
+    "task": "Écrivez deux consignes claires pour une personne qui vient d’emménager.",
+    "model": "Plie les cartons avant de les jeter dans le bac. Le verre se dépose au conteneur dehors."
+  },
+  {
+    "id": "des-pas-tard-le-soir",
+    "title": "Des pas tard le soir",
+    "genre": "whatsapp",
+    "sender": "Fatima",
+    "body": "Le bruit des pas après 23 h réveille le bébé. Je crois que ça vient du couloir. Peux-tu expliquer la situation au groupe de l’immeuble sans accuser quelqu’un ?",
+    "questions": [
+      {
+        "prompt": "Que provoque le bruit ?",
+        "answer": "Il réveille le bébé"
+      },
+      {
+        "prompt": "D’où semble venir le bruit ?",
+        "answer": "Du couloir"
+      }
+    ],
+    "task": "Rédigez un message de groupe qui décrit le problème et demande un geste simple.",
+    "model": "Bonsoir, les pas résonnent dans le couloir après 23 h et réveillent un enfant. Merci de marcher doucement le soir."
+  },
+  {
+    "id": "lautorisation-pour-une-livraison",
+    "title": "L’autorisation pour une livraison",
+    "genre": "email",
+    "sender": "Gardien",
+    "body": "Votre meuble sera livré jeudi. Le hall peut rester ouvert de 14 h à 14 h 30. Demandez au livreur de vous appeler pour que la porte ne reste pas ouverte plus longtemps.",
+    "questions": [
+      {
+        "prompt": "Durant quel créneau le hall peut-il rester ouvert ?",
+        "answer": "De 14 h à 14 h 30"
+      },
+      {
+        "prompt": "À qui doit-on demander d’appeler ?",
+        "answer": "Au livreur"
+      }
+    ],
+    "task": "Confirmez au livreur le créneau et demandez l’appel avant l’ouverture du hall.",
+    "model": "Bonjour, vous pouvez livrer jeudi de 14 h à 14 h 30. Appelez-moi quand vous arrivez pour que j’ouvre la porte."
+  },
+  {
+    "id": "un-pot-en-securite-sur-le-balcon",
+    "title": "Un pot en sécurité sur le balcon",
+    "genre": "affiche",
+    "sender": "Conseil des locataires",
+    "body": "Les pots de fleurs doivent être du côté intérieur du balcon. Arrosez sans laisser couler d’eau en dessous. Après un coup de vent, vérifiez les attaches.",
+    "questions": [
+      {
+        "prompt": "De quel côté doivent se trouver les pots ?",
+        "answer": "À l’intérieur du balcon"
+      },
+      {
+        "prompt": "Quand faut-il vérifier les attaches ?",
+        "answer": "Après un coup de vent"
+      }
+    ],
+    "task": "Écrivez au voisin pour l’avertir qu’un pot penche et lui proposer de le rentrer.",
+    "model": "Bonjour, un pot penche sur votre balcon après le vent. Pouvez-vous le rentrer avant qu’il tombe ?"
+  },
+  {
+    "id": "un-nom-absent-de-la-boite-aux-lettres",
+    "title": "Un nom absent de la boîte aux lettres",
+    "genre": "whatsapp",
+    "sender": "Jun",
+    "body": "J’ai reçu une lettre pour la personne qui habitait ici avant. Son nom est encore sur la boîte. Je vais prévenir la régie avant de changer l’étiquette.",
+    "questions": [
+      {
+        "prompt": "Pour qui était la lettre ?",
+        "answer": "Pour l’ancienne personne qui habitait là"
+      },
+      {
+        "prompt": "Qui Jun va-t-il prévenir ?",
+        "answer": "La régie"
+      }
+    ],
+    "task": "Écrivez à la régie pour demander le remplacement du nom et indiquer le numéro de boîte.",
+    "model": "Bonjour, l’ancien nom est encore sur la boîte 14. Puis-je poser une étiquette à mon nom ?"
+  },
+  {
+    "id": "lentree-pendant-la-livraison-des-meubles",
+    "title": "L’entrée pendant la livraison des meubles",
+    "genre": "panneau",
+    "sender": "Immeuble du Lac",
+    "body": "Le stationnement des déménageurs est réservé de 9 h à 11 h. Les habitants entrent en passant à gauche du camion. Le trottoir ne doit pas être bloqué.",
+    "questions": [
+      {
+        "prompt": "De quel côté faut-il passer ?",
+        "answer": "À gauche du camion"
+      },
+      {
+        "prompt": "Quel espace doit rester libre ?",
+        "answer": "Le trottoir"
+      }
+    ],
+    "task": "Demandez au responsable du déménagement de laisser le passage aux piétons.",
+    "model": "Pouvez-vous laisser le trottoir libre pendant le chargement ? Les habitants passent à gauche du camion."
+  },
+  {
+    "id": "les-travaux-dans-le-jardin-partage",
+    "title": "Les travaux dans le jardin partagé",
+    "genre": "email",
+    "sender": "Comité du jardin",
+    "body": "On répare la table du jardin samedi matin. Les outils attendent dans le local. Chacun peut venir quinze minutes, même s’il ne peut pas rester toute la matinée.",
+    "questions": [
+      {
+        "prompt": "Que faut-il réparer ?",
+        "answer": "La table du jardin"
+      },
+      {
+        "prompt": "Où sont les outils ?",
+        "answer": "Dans le local"
+      }
+    ],
+    "task": "Dites à quelle heure vous viendrez aider et précisez combien de temps vous pouvez rester.",
+    "model": "Je peux venir à 10 h et aider une demi-heure. Je prends les outils au local."
+  },
+  {
+    "id": "faire-garder-le-chien-pendant-une-visite",
+    "title": "Faire garder le chien pendant une visite",
+    "genre": "whatsapp",
+    "sender": "Leïla",
+    "body": "La visite de l’appartement dure trente minutes. On me demande de garder le chien hors du séjour. Peux-tu le promener pendant la visite ?",
+    "questions": [
+      {
+        "prompt": "Combien de temps dure la visite ?",
+        "answer": "Trente minutes"
+      },
+      {
+        "prompt": "Quelle aide demande Leïla ?",
+        "answer": "Promener le chien"
+      }
+    ],
+    "task": "Acceptez d’aider et donnez un point de rencontre avant la visite.",
+    "model": "Oui, je le promène. Retrouvons-nous à l’entrée dix minutes avant la visite."
+  },
+  {
+    "id": "un-panneau-a-remplacer",
+    "title": "Un panneau à remplacer",
+    "genre": "panneau",
+    "sender": "Entrée C",
+    "body": "Le panneau avec les heures de calme est illisible. La nouvelle affiche sera posée vendredi. En attendant, le règlement est dans la boîte vitrée près des sonnettes.",
+    "questions": [
+      {
+        "prompt": "Quel jour pose-t-on la nouvelle affiche ?",
+        "answer": "Vendredi"
+      },
+      {
+        "prompt": "Où se trouve le règlement en attendant ?",
+        "answer": "Dans la boîte vitrée près des sonnettes"
+      }
+    ],
+    "task": "Écrivez un mot pour orienter un nouveau voisin vers le règlement.",
+    "model": "Avant vendredi, le règlement est dans la boîte vitrée près des sonnettes. La nouvelle affiche arrive vendredi."
+  },
+  {
+    "id": "laisser-la-place-au-fauteuil-roulant",
+    "title": "Laisser la place au fauteuil roulant",
+    "genre": "affiche",
+    "sender": "Hall",
+    "body": "Gardez l’espace devant l’ascenseur libre. Les bancs restent le long du mur. Si un objet encombre le passage, contactez le gardien.",
+    "questions": [
+      {
+        "prompt": "Quel espace doit rester libre ?",
+        "answer": "Celui devant l’ascenseur"
+      },
+      {
+        "prompt": "Que faut-il faire si un objet encombre le passage ?",
+        "answer": "Contacter le gardien"
+      }
+    ],
+    "task": "Signalez au gardien un gros carton devant l’ascenseur et indiquez l’heure du constat.",
+    "model": "Bonjour, j’ai vu un gros carton devant l’ascenseur vers 16 h. Il empêche de passer facilement. Pouvez-vous le déplacer ?"
+  },
+  {
+    "id": "un-objet-trouve-dans-la-cour",
+    "title": "Un objet trouvé dans la cour",
+    "genre": "email",
+    "sender": "Gardien",
+    "body": "Un trousseau a été trouvé près du banc. Le gardien le garde au bureau. Pour le reprendre, décrivez le porte-clés avant de le demander.",
+    "questions": [
+      {
+        "prompt": "Près de quoi a-t-on trouvé le trousseau ?",
+        "answer": "Près du banc"
+      },
+      {
+        "prompt": "Que doit faire son propriétaire ?",
+        "answer": "Décrire le porte-clés"
+      }
+    ],
+    "task": "Écrivez au gardien pour reconnaître votre trousseau par un détail.",
+    "model": "Bonjour, je cherche des clés avec un porte-clés vert en forme de tortue. Je les ai perdues près du banc."
+  },
+  {
+    "id": "emprunter-un-outil-au-voisin",
+    "title": "Emprunter un outil au voisin",
+    "genre": "whatsapp",
+    "sender": "Léa",
+    "body": "Une poignée de mon placard s’est desserrée. Il me manque un petit tournevis. Je peux le rendre le même soir si le voisin accepte de le prêter.",
+    "questions": [
+      {
+        "prompt": "Quel est le problème ?",
+        "answer": "Une poignée s’est desserrée"
+      },
+      {
+        "prompt": "Quand l’outil pourrait-il être rendu ?",
+        "answer": "Le même soir"
+      }
+    ],
+    "task": "Demandez poliment le tournevis au voisin et proposez une heure de retour.",
+    "model": "Bonjour, auriez-vous un petit tournevis à me prêter ? Je vous le rends ce soir avant 19 h."
+  },
+  {
+    "id": "une-fuite-pres-des-caves",
+    "title": "Une fuite près des caves",
+    "genre": "panneau",
+    "sender": "Alerte régie",
+    "body": "Un peu d’eau coule dans le couloir des caves. Ne posez rien par terre dans ce couloir. Le gardien attend le plombier cet après-midi.",
+    "questions": [
+      {
+        "prompt": "Où l’eau coule-t-elle ?",
+        "answer": "Dans le couloir des caves"
+      },
+      {
+        "prompt": "Quand le plombier est-il attendu ?",
+        "answer": "Cet après-midi"
+      }
+    ],
+    "task": "Prévenez la personne qui stocke du carton dans la cave et proposez de le déplacer.",
+    "model": "Il y a de l’eau dans le couloir des caves. Je peux t’aider à mettre les cartons sur une étagère."
+  },
+  {
+    "id": "un-carton-donne-a-la-salle-commune",
+    "title": "Un carton donné à la salle commune",
+    "genre": "email",
+    "sender": "Association des habitants",
+    "body": "Les livres en bon état peuvent être laissés sur l’étagère de la salle commune. Indiquez s’ils peuvent être pris ou seulement empruntés. Les cartons vides vont au recyclage.",
+    "questions": [
+      {
+        "prompt": "Où dépose-t-on les livres ?",
+        "answer": "Sur l’étagère de la salle commune"
+      },
+      {
+        "prompt": "Quelle précision doit-on donner ?",
+        "answer": "S’ils sont à prendre ou à emprunter"
+      }
+    ],
+    "task": "Écrivez une étiquette pour trois livres que vous donnez définitivement.",
+    "model": "Ces trois livres sont à donner. Vous pouvez les prendre et les garder."
+  },
+  {
+    "id": "savoir-qui-appeler-apres-la-fermeture",
+    "title": "Savoir qui appeler après la fermeture",
+    "genre": "affiche",
+    "sender": "Hall",
+    "body": "Le gardien est au bureau de 8 h à 18 h. Le soir, utilisez le numéro de permanence pour une panne importante. Pour un prêt de clé, envoyez un courriel le lendemain.",
+    "questions": [
+      {
+        "prompt": "À qui s’adresse-t-on pour une panne importante le soir ?",
+        "answer": "À la permanence"
+      },
+      {
+        "prompt": "Comment demander une clé le lendemain ?",
+        "answer": "Par courriel"
+      }
+    ],
+    "task": "Vous avez besoin d’une clé, sans urgence. Écrivez une demande pour le lendemain.",
+    "model": "Bonjour, pourrais-je passer demain à 9 h pour emprunter la clé de la salle commune ?"
+  }
+]

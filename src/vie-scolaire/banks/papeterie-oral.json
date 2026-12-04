@@ -1,0 +1,21 @@
+[
+  {
+    "id": "changer-une-pochette-defectueuse",
+    "title": "Faire échanger une pochette abîmée",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-changer-une-pochette-defectueuse.webp"
+    ],
+    "description": "Une cliente montre la pochette bleue dont l’élastique est détaché. Le vendeur a posé une pochette intacte sur le comptoir.",
+    "questions": [
+      "Où se déroule la scène ?",
+      "Qu’est-ce qui ne fonctionne plus sur sa pochette ?",
+      "Que peut proposer le vendeur ?"
+    ],
+    "learner": "une cliente de la papeterie",
+    "partner": "le vendeur",
+    "place": "le comptoir de la papeterie",
+    "task": "Montrez le défaut. Demandez un échange et précisez que vous avez le ticket.",
+    "model": "Bonjour, j’ai acheté cette pochette hier. L’élastique est déjà cassé. J’ai le ticket. Pourriez-vous l’échanger contre celle-ci ?",
+    "reply": "Oui, je vérifie le ticket et vous donne la pochette avec l’élastique intact."
+  }
+]

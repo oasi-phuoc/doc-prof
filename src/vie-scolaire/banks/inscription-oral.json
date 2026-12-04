@@ -1,0 +1,21 @@
+[
+  {
+    "id": "un-dossier-incomplet",
+    "title": "Compléter un dossier d’inscription",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-un-dossier-incomplet.webp"
+    ],
+    "description": "Samira tient une chemise avec son formulaire. La personne de l’accueil lui montre une rubrique sur le document.",
+    "questions": [
+      "Que tient Samira ?",
+      "Que lui montre la personne de l’accueil ?",
+      "À qui Samira peut-elle demander un délai ?"
+    ],
+    "learner": "Samira, une élève qui veut s’inscrire",
+    "partner": "la personne du secrétariat",
+    "place": "l’accueil du centre",
+    "task": "Demandez quel document manque et convenez d’une date pour le remettre.",
+    "model": "Bonjour, voici mon dossier. Pouvez-vous me dire quel document manque ? Je peux revenir mercredi à midi, est-ce assez tôt ?",
+    "reply": "Il manque un justificatif de domicile. Mercredi à midi, c’est possible. Gardez le nom du dossier sur la première page."
+  }
+]

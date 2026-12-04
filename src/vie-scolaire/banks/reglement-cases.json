@@ -1,0 +1,493 @@
+[
+  {
+    "id": "le-telephone-pendant-un-controle",
+    "title": "Le téléphone pendant un contrôle",
+    "genre": "panneau",
+    "sender": "Salle 4",
+    "body": "Éteins ton téléphone avant le contrôle. Laisse-le dans ton sac. Après le contrôle, tu peux le rallumer dans la cour.",
+    "questions": [
+      {
+        "prompt": "Où reste le téléphone pendant le contrôle ?",
+        "answer": "Dans le sac",
+        "options": [
+          "Dans le sac",
+          "Sur la table",
+          "Dans la cour"
+        ]
+      },
+      {
+        "prompt": "Où peut-on le rallumer ?",
+        "answer": "Dans la cour"
+      }
+    ],
+    "task": "Écrivez à un camarade qui vient avec son téléphone. Dites quand l’éteindre et où le laisser.",
+    "model": "Avant le contrôle, éteins ton téléphone. Mets-le dans ton sac."
+  },
+  {
+    "id": "la-porte-fermee-apres-la-sonnerie",
+    "title": "La porte fermée après la sonnerie",
+    "genre": "whatsapp",
+    "sender": "Mme Saïd",
+    "body": "Si la porte de la classe est fermée, frappe une fois. Attends dans le couloir. Je viens ouvrir.",
+    "questions": [
+      {
+        "prompt": "Que faut-il faire avant d’attendre ?",
+        "answer": "Frapper une fois"
+      },
+      {
+        "prompt": "Qui vient ouvrir ?",
+        "answer": "Mme Saïd"
+      }
+    ],
+    "task": "Écrivez un message à votre enseignante. Dites que vous êtes devant la porte et que vous attendez.",
+    "model": "Bonjour Madame. Je suis devant la salle. La porte est fermée. J’attends dans le couloir."
+  },
+  {
+    "id": "une-gourde-dans-la-classe",
+    "title": "Une gourde dans la classe",
+    "genre": "affiche",
+    "sender": "Classe 12",
+    "body": "Tu peux boire de l’eau en classe. Ferme la gourde après avoir bu. Pour boire un jus de fruit, attends la pause.",
+    "questions": [
+      {
+        "prompt": "Quelle boisson est autorisée en classe ?",
+        "answer": "L’eau",
+        "options": [
+          "L’eau",
+          "Le jus de fruit",
+          "Le sirop"
+        ]
+      },
+      {
+        "prompt": "Quand peut-on boire du jus de fruit ?",
+        "answer": "Pendant la pause"
+      }
+    ],
+    "task": "Écrivez deux règles pour une affiche sur les boissons.",
+    "model": "Je peux boire de l’eau en classe. Je ferme ma gourde après avoir bu."
+  },
+  {
+    "id": "la-place-des-sacs",
+    "title": "La place des sacs",
+    "genre": "panneau",
+    "sender": "Entrée de la classe",
+    "body": "Pose ton sac sous ta chaise. Le passage près de la porte doit rester vide. Il sert aussi pour sortir en cas d’alarme.",
+    "questions": [
+      {
+        "prompt": "Où doit-on poser son sac ?",
+        "answer": "Sous sa chaise"
+      },
+      {
+        "prompt": "Quel passage doit rester vide ?",
+        "answer": "Le passage près de la porte"
+      }
+    ],
+    "task": "Un sac est devant la porte. Écrivez un mot poli pour demander de le déplacer.",
+    "model": "Ton sac est devant la porte. Peux-tu le mettre sous ta chaise, s’il te plaît ?"
+  },
+  {
+    "id": "sortir-pendant-la-lecon",
+    "title": "Sortir pendant la leçon",
+    "genre": "email",
+    "sender": "Mme Alvarez",
+    "body": "Pour sortir pendant la leçon, demande la permission. Prends le badge bleu près de la porte. Rapporte-le en revenant.",
+    "questions": [
+      {
+        "prompt": "Quel objet faut-il prendre ?",
+        "answer": "Le badge bleu",
+        "options": [
+          "Le badge bleu",
+          "Un cahier",
+          "Une clé"
+        ]
+      },
+      {
+        "prompt": "Quand faut-il rapporter le badge ?",
+        "answer": "En revenant"
+      }
+    ],
+    "task": "Écrivez une demande pour aller aux toilettes puis confirmez que vous rapporterez le badge.",
+    "model": "Madame, je peux aller aux toilettes, s’il vous plaît ? Je rapporte le badge en revenant."
+  },
+  {
+    "id": "la-table-apres-la-peinture",
+    "title": "La table après la peinture",
+    "genre": "affiche",
+    "sender": "Atelier d’arts",
+    "body": "À la fin de l’activité, lave le pinceau. Mets le papier sale dans le bac gris. Essuie la table avant de partir.",
+    "questions": [
+      {
+        "prompt": "Que faut-il laver ?",
+        "answer": "Le pinceau"
+      },
+      {
+        "prompt": "Dans quel bac va le papier sale ?",
+        "answer": "Le bac gris"
+      }
+    ],
+    "task": "Rédigez trois gestes pour que le groupe laisse sa place propre après la peinture.",
+    "model": "Lavez les pinceaux. Mettez le papier sale dans le bac gris. Essuyez la table."
+  },
+  {
+    "id": "le-retour-des-jeux-de-la-cour",
+    "title": "Le retour des jeux de la cour",
+    "genre": "panneau",
+    "sender": "Cour",
+    "body": "Prends un seul jeu dans le coffre. À la sonnerie, range-le dans le coffre. Si le jeu est cassé, montre-le à la personne qui surveille.",
+    "questions": [
+      {
+        "prompt": "Combien de jeux peut-on prendre ?",
+        "answer": "Un seul",
+        "options": [
+          "Un seul",
+          "Deux",
+          "Trois"
+        ]
+      },
+      {
+        "prompt": "À qui faut-il montrer un jeu cassé ?",
+        "answer": "À la personne qui surveille"
+      }
+    ],
+    "task": "Écrivez un mot à la personne qui surveille. Dites que le jeu que vous rapportez est cassé.",
+    "model": "Bonjour. Je rapporte le ballon. Il est cassé. Pouvez-vous regarder ?"
+  },
+  {
+    "id": "les-photos-de-la-classe",
+    "title": "Les photos de la classe",
+    "genre": "whatsapp",
+    "sender": "Déléguée de classe",
+    "body": "Tu peux photographier ton dessin, mais pas une autre personne sans lui demander. Pour la photo du groupe, demande à la professeure.",
+    "questions": [
+      {
+        "prompt": "Que peut-on photographier sans demander ?",
+        "answer": "Son dessin"
+      },
+      {
+        "prompt": "À qui demander pour photographier le groupe ?",
+        "answer": "À la professeure"
+      }
+    ],
+    "task": "Demandez par écrit à un camarade si vous pouvez le prendre en photo pour la classe.",
+    "model": "Est-ce que je peux prendre une photo de toi pour la classe ? Tu peux dire non."
+  },
+  {
+    "id": "la-regle-du-laboratoire",
+    "title": "La règle du laboratoire",
+    "genre": "affiche",
+    "sender": "Salle de sciences",
+    "body": "Mets tes lunettes de protection avant de toucher le matériel. Attends que l’enseignant dise de commencer. Ne mange pas à cette table.",
+    "questions": [
+      {
+        "prompt": "Qu’est-ce qu’il faut mettre avant de toucher le matériel ?",
+        "answer": "Les lunettes de protection"
+      },
+      {
+        "prompt": "Qui donne le signal de départ ?",
+        "answer": "L’enseignant"
+      }
+    ],
+    "task": "Écrivez à un camarade les deux premières choses à faire au laboratoire.",
+    "model": "Mets tes lunettes. Ensuite, attends le signal de l’enseignant."
+  },
+  {
+    "id": "un-objet-trouve-au-vestiaire",
+    "title": "Un objet trouvé au vestiaire",
+    "genre": "email",
+    "sender": "Secrétariat",
+    "body": "Tu trouves un objet au vestiaire ? Apporte-le au bureau d’accueil. Dis dans quel vestiaire tu l’as trouvé. Ne le garde pas.",
+    "questions": [
+      {
+        "prompt": "Où faut-il apporter l’objet ?",
+        "answer": "Au bureau d’accueil"
+      },
+      {
+        "prompt": "Quelle information faut-il donner ?",
+        "answer": "Le vestiaire où l’objet a été trouvé"
+      }
+    ],
+    "task": "Vous avez trouvé une écharpe dans le vestiaire 2. Écrivez au bureau d’accueil.",
+    "model": "Bonjour, j’ai trouvé une écharpe dans le vestiaire 2. Je l’apporte à l’accueil."
+  },
+  {
+    "id": "la-chaise-pres-de-la-fenetre",
+    "title": "La chaise près de la fenêtre",
+    "genre": "panneau",
+    "sender": "Classe 5",
+    "body": "Ne monte pas sur une chaise pour ouvrir la fenêtre. Elle s’ouvre avec une manivelle. Demande à l’enseignante si tu ne peux pas l’ouvrir.",
+    "questions": [
+      {
+        "prompt": "Avec quel objet ouvre-t-on la fenêtre ?",
+        "answer": "Une manivelle"
+      },
+      {
+        "prompt": "À qui demande-t-on de l’aide ?",
+        "answer": "À l’enseignante"
+      }
+    ],
+    "task": "Vous voulez ouvrir la fenêtre. Écrivez une demande d’aide et expliquez le problème.",
+    "model": "Madame, pouvez-vous ouvrir la fenêtre ? Je n’arrive pas à tourner la manivelle."
+  },
+  {
+    "id": "une-parole-qui-blesse",
+    "title": "Une parole qui blesse",
+    "genre": "whatsapp",
+    "sender": "Bilal, délégué",
+    "body": "Si un mot te blesse, tu peux dire « Arrête, s’il te plaît. » Tu peux aussi parler au délégué ou à l’enseignante après le cours.",
+    "questions": [
+      {
+        "prompt": "Que peut-on dire pour demander à l’autre d’arrêter ?",
+        "answer": "Arrête, s’il te plaît."
+      },
+      {
+        "prompt": "Quand peut-on parler à l’enseignante ?",
+        "answer": "Après le cours"
+      }
+    ],
+    "task": "Écrivez à l’enseignante pour lui demander un moment après le cours. Dites que vous voulez parler d’une remarque.",
+    "model": "Bonjour Madame. Puis-je vous parler après le cours ? Une remarque m’a blessé."
+  },
+  {
+    "id": "le-ballon-sous-le-preau",
+    "title": "Le ballon sous le préau",
+    "genre": "affiche",
+    "sender": "Zone de récréation",
+    "body": "Sous le préau, on marche. Le ballon se joue sur le terrain derrière la cour. S’il pleut, laisse le ballon dans le coffre.",
+    "questions": [
+      {
+        "prompt": "Où joue-t-on au ballon ?",
+        "answer": "Sur le terrain derrière la cour",
+        "options": [
+          "Sur le terrain derrière la cour",
+          "Sous le préau",
+          "Devant la porte"
+        ]
+      },
+      {
+        "prompt": "Où va le ballon quand il pleut ?",
+        "answer": "Dans le coffre"
+      }
+    ],
+    "task": "Votre ami commence à jouer sous le préau. Écrivez où aller quand il fait beau.",
+    "model": "Il fait beau. Va sur le terrain derrière la cour pour jouer au ballon."
+  },
+  {
+    "id": "lescalier-a-la-sortie",
+    "title": "L’escalier à la sortie",
+    "genre": "panneau",
+    "sender": "Bâtiment B",
+    "body": "À la sortie, marche dans l’escalier. Garde le côté droit. Ne bloque pas le palier pour parler.",
+    "questions": [
+      {
+        "prompt": "De quel côté marche-t-on ?",
+        "answer": "À droite",
+        "options": [
+          "À droite",
+          "À gauche",
+          "Au milieu"
+        ]
+      },
+      {
+        "prompt": "Où ne faut-il pas s’arrêter pour parler ?",
+        "answer": "Sur le palier"
+      }
+    ],
+    "task": "Préparez deux consignes à coller près de l’escalier.",
+    "model": "Marchez à droite. Laissez le palier libre."
+  },
+  {
+    "id": "arriver-avec-un-visiteur",
+    "title": "Arriver avec un visiteur",
+    "genre": "email",
+    "sender": "Accueil de l’école",
+    "body": "Une personne qui vient visiter l’école attend à l’accueil. Elle porte un badge orange. Un adulte de l’école lui montre la salle.",
+    "questions": [
+      {
+        "prompt": "Où la personne attend-elle ?",
+        "answer": "À l’accueil"
+      },
+      {
+        "prompt": "De quelle couleur est son badge ?",
+        "answer": "Orange"
+      }
+    ],
+    "task": "Votre tante vient visiter l’école. Écrivez-lui où attendre et qui l’accompagnera.",
+    "model": "Attends à l’accueil. Un adulte de l’école vient te chercher et te montre la salle."
+  },
+  {
+    "id": "les-fenetres-a-la-fin-du-cours",
+    "title": "Les fenêtres à la fin du cours",
+    "genre": "affiche",
+    "sender": "Classe 8",
+    "body": "À la fin du cours, la personne de service ferme les fenêtres. Elle vérifie les lumières. L’enseignant ferme la porte.",
+    "questions": [
+      {
+        "prompt": "Qui ferme les fenêtres ?",
+        "answer": "La personne de service"
+      },
+      {
+        "prompt": "Qui ferme la porte ?",
+        "answer": "L’enseignant"
+      }
+    ],
+    "task": "Vous êtes de service. Écrivez ce que vous avez vérifié et demandez à l’enseignant de fermer.",
+    "model": "Les fenêtres sont fermées et les lumières sont éteintes. Pouvez-vous fermer la porte ?"
+  },
+  {
+    "id": "demander-la-traduction-dun-mot",
+    "title": "Demander la traduction d’un mot",
+    "genre": "whatsapp",
+    "sender": "Mme Tan",
+    "body": "Pendant le travail seul, utilise ton dictionnaire. Si le mot manque, note-le sur une feuille. À la fin, je réponds aux questions.",
+    "questions": [
+      {
+        "prompt": "Quel outil peut-on utiliser pendant le travail ?",
+        "answer": "Un dictionnaire"
+      },
+      {
+        "prompt": "Quand l’enseignante répond-elle aux questions ?",
+        "answer": "À la fin"
+      }
+    ],
+    "task": "Écrivez un message à l’enseignante avec un mot que vous voulez comprendre.",
+    "model": "Madame, je cherche le mot « palier ». Pouvez-vous m’expliquer ce mot à la fin ?"
+  },
+  {
+    "id": "les-dechets-du-gouter",
+    "title": "Les déchets du goûter",
+    "genre": "affiche",
+    "sender": "Cour de l’école",
+    "body": "La bouteille vide va dans le bac bleu. La peau de banane va dans le bac vert. La cour doit rester propre.",
+    "questions": [
+      {
+        "prompt": "Dans quel bac va la bouteille vide ?",
+        "answer": "Le bac bleu",
+        "options": [
+          "Le bac bleu",
+          "Le bac vert",
+          "Le bac gris"
+        ]
+      },
+      {
+        "prompt": "Où va la peau de banane ?",
+        "answer": "Dans le bac vert"
+      }
+    ],
+    "task": "Écrivez une petite affiche pour montrer où jeter ces deux déchets.",
+    "model": "Mettez les bouteilles dans le bac bleu. Mettez les peaux de banane dans le bac vert."
+  },
+  {
+    "id": "le-lieu-de-rassemblement",
+    "title": "Le lieu de rassemblement",
+    "genre": "panneau",
+    "sender": "Sortie du bâtiment",
+    "body": "Quand l’alarme sonne, avance avec ta classe. Laisse tes affaires dans la salle. Attends près du grand arbre avec ton groupe.",
+    "questions": [
+      {
+        "prompt": "Que laisse-t-on dans la salle ?",
+        "answer": "Ses affaires"
+      },
+      {
+        "prompt": "Où le groupe attend-il ?",
+        "answer": "Près du grand arbre"
+      }
+    ],
+    "task": "Écrivez un rappel pour un élève absent le jour de l’exercice d’évacuation.",
+    "model": "Laisse tes affaires en classe. Marche avec le groupe jusqu’au grand arbre."
+  },
+  {
+    "id": "changer-de-place-en-classe",
+    "title": "Changer de place en classe",
+    "genre": "email",
+    "sender": "M. Nouri",
+    "body": "Si tu lis mal au tableau, demande une autre place avant le cours. Il reste une chaise au premier rang. Ne déplace pas les tables seul.",
+    "questions": [
+      {
+        "prompt": "Quand faut-il demander une autre place ?",
+        "answer": "Avant le cours"
+      },
+      {
+        "prompt": "Où reste-t-il une chaise ?",
+        "answer": "Au premier rang"
+      }
+    ],
+    "task": "Vous voyez mal le tableau. Écrivez un message pour demander la chaise du premier rang.",
+    "model": "Bonjour Monsieur. Je vois mal le tableau. Puis-je m’asseoir au premier rang ?"
+  },
+  {
+    "id": "une-regle-au-coin-lecture",
+    "title": "Une règle au coin lecture",
+    "genre": "affiche",
+    "sender": "Coin lecture",
+    "body": "Choisis un livre à la fois. Lis à voix basse. Remets le livre dans la boîte jaune avant de retourner à ta place.",
+    "questions": [
+      {
+        "prompt": "Comment faut-il lire au coin lecture ?",
+        "answer": "À voix basse"
+      },
+      {
+        "prompt": "Où remet-on le livre ?",
+        "answer": "Dans la boîte jaune"
+      }
+    ],
+    "task": "Affichez deux consignes à côté de la boîte à livres.",
+    "model": "Lis à voix basse. Remets le livre dans la boîte jaune."
+  },
+  {
+    "id": "un-commentaire-dans-le-groupe",
+    "title": "Un commentaire dans le groupe",
+    "genre": "whatsapp",
+    "sender": "Léonie",
+    "body": "Le groupe de la classe sert à poser des questions sur les cours. Écris ton prénom à la fin. Parle d’un désaccord en privé.",
+    "questions": [
+      {
+        "prompt": "À quoi sert le groupe ?",
+        "answer": "À poser des questions sur les cours"
+      },
+      {
+        "prompt": "Où faut-il parler d’un désaccord ?",
+        "answer": "En privé"
+      }
+    ],
+    "task": "Invitez un camarade à poursuivre un désaccord en privé, avec une formule polie.",
+    "model": "On peut en parler en privé, s’il te plaît ? Je préfère garder le groupe pour les cours."
+  },
+  {
+    "id": "une-salle-reservee-a-un-autre-groupe",
+    "title": "Une salle réservée à un autre groupe",
+    "genre": "panneau",
+    "sender": "Salle polyvalente",
+    "body": "Regarde la fiche sur la porte. Si la salle est réservée, reste dehors. La salle d’attente se trouve en face.",
+    "questions": [
+      {
+        "prompt": "Où est la fiche de réservation ?",
+        "answer": "Sur la porte"
+      },
+      {
+        "prompt": "Où se trouve la salle d’attente ?",
+        "answer": "En face"
+      }
+    ],
+    "task": "Écrivez à votre groupe que la salle est réservée et indiquez où attendre.",
+    "model": "La salle est réservée. Venez dans la salle d’attente en face."
+  },
+  {
+    "id": "les-ecouteurs-pretes-par-lecole",
+    "title": "Les écouteurs prêtés par l’école",
+    "genre": "email",
+    "sender": "Salle informatique",
+    "body": "Pour prendre des écouteurs, demande à l’enseignante. Après l’activité, replace-les dans la boîte avec le même numéro. Signale un câble abîmé.",
+    "questions": [
+      {
+        "prompt": "Où remet-on les écouteurs ?",
+        "answer": "Dans la boîte avec le même numéro"
+      },
+      {
+        "prompt": "Que faut-il signaler ?",
+        "answer": "Un câble abîmé"
+      }
+    ],
+    "task": "Vous rendez les écouteurs 6. Écrivez un mot pour signaler le câble abîmé.",
+    "model": "Bonjour, je rends les écouteurs 6. Le câble est abîmé."
+  }
+]

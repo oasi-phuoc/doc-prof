@@ -10,6 +10,12 @@ La réalisation est clôturée le 29 novembre 2026. Le générateur couvre les 1
 
 La liste des types de chaque thème se termine par **Compréhension orale, Compréhension écrite, Production écrite, Production orale**. Le support se choisit sous le type. La banque de CO regroupe les situations du thème par niveau. Elle reprend les pistes pertinentes de Grammaire et du TCF et conserve la transcription au corrigé. [Suivi du 4 décembre](avancement.md#mise-à-jour-du-4-décembre-2026)
 
+Chaque thème prévoit **25 supports originaux en CE, 25 en PE et 25 en PO**. Les reprises de Grammaire et du TCF s’ajoutent à ces objectifs. Un sujet change la situation, les informations à comprendre ou l’action à accomplir. Le choix du support reste dans le thème actif, dans le générateur et en mode Libre.
+
+En CE, chaque document existe en texte et en image. Choisir la présentation qui convient à la situation parmi le mail, le message WhatsApp, l’affiche, la publicité, l’annonce et le panneau. Garder le même contenu et les mêmes questions dans les deux formats. En PE, préciser le destinataire, le but du message et les éléments attendus, puis proposer un modèle au corrigé.
+
+En PO A1, présenter quatre images individuelles qui forment un récit dans l’ordre. Reconduire les personnages, les accessoires et les lieux quand la situation le demande. En A2, présenter une seule scène lisible qui prépare la description puis le dialogue. En B1, ancrer le dialogue dans une décision, une demande argumentée ou un désaccord concret. [Suivi des banques](avancement.md#banques-de-communication)
+
 ## Objectif et public
 
 Le domaine **Vie scolaire** aide les apprenants allophones à comprendre ce qui se passe à l’école et à agir avec les mots utiles. Ils commencent par les règles du cours. Ils apprennent à suivre une consigne, à utiliser le matériel, à lire l’heure et à se servir d’un emploi du temps. Ils réemploient ensuite ces acquis à la papeterie, dans un immeuble, durant les loisirs et pendant les vacances.
@@ -87,6 +93,8 @@ Les démarches de l’école et de l’université se travaillent avec des dossi
 ### Visuels
 
 Réutiliser les objets scolaires du catalogue quand ils correspondent au mot. Les futures scènes et les gestes ont un fichier WebP individuel au format 4:3. Le même personnage peut apparaître dans des étapes d’un même récit. Pour les scènes distinctes, varier les âges, les apparences, les morphologies, les genres et les contextes. Suivre le style semi-réaliste validé dans ClairFLE. Relire les mains, les visages, l’objet et la direction du geste.
+
+Pour les nouvelles scènes de PO, suivre les deux références de photo-illustration validées pour le TCF. Garder une lumière naturelle, des proportions réalistes et des gestes lisibles. Représenter des élèves d’origines et de nationalités diverses dans des rôles variés. Une nationalité citée dans un scénario vient du récit ou de la présentation du personnage. Éviter de l’associer à une apparence, à un vêtement ou à un lieu. [Références visuelles](illustrations-po.md)
 
 Pour une image manquante, réserver un emplacement au bon format dans le support. Le fichier provisoire présente le nom du visuel et la mention « Illustration à ajouter ». Conserver la place à l’impression. Lorsqu’une image sert à répondre, prévoir entre-temps un document, un cadran ou une description de travail qui permet de réaliser la tâche. Les cadrans et tableaux seront produits comme supports pédagogiques exacts dès l’intégration. Les images de contexte en compréhension orale ne donnent pas les réponses. [Inventaire des visuels](images-a-produire.md)
 

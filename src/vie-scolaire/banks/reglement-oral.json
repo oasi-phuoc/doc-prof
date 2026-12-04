@@ -1,0 +1,24 @@
+[
+  {
+    "id": "rapporter-une-echarpe",
+    "title": "Rapporter une écharpe trouvée à l’école",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-une-echarpe-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-une-echarpe-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-une-echarpe-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-une-echarpe-04.webp"
+    ],
+    "description": "Nisa voit une écharpe verte et blanche au vestiaire. Elle l’apporte à l’accueil et explique où elle l’a trouvée. Une autre élève récupère son écharpe.",
+    "questions": [
+      "Où est l’écharpe sur la première image ?",
+      "Où va Nisa avec l’écharpe ?",
+      "Qui récupère l’écharpe à la fin ?"
+    ],
+    "learner": "Nisa, une élève",
+    "partner": "la personne de l’accueil",
+    "place": "le hall de l’école",
+    "task": "Signalez ce que vous avez trouvé et dites où.",
+    "model": "Bonjour. J’ai trouvé cette écharpe verte et blanche sur le banc du vestiaire. Je peux la laisser ici ?",
+    "reply": "Oui, merci. Laisse-la à l’accueil. On la rendra à la personne qui la cherche."
+  }
+]

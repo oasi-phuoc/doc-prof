@@ -1,0 +1,21 @@
+[
+  {
+    "id": "comprendre-un-enonce-a-deux",
+    "title": "Comprendre un énoncé avec un camarade",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-comprendre-un-enonce-a-deux.webp"
+    ],
+    "description": "À la bibliothèque, Nour écrit dans son cahier et Diego lui montre un passage de l’exercice avec un crayon.",
+    "questions": [
+      "Où sont les deux élèves ?",
+      "Que montre Diego ?",
+      "Pourquoi Nour garde-t-il son crayon en main ?"
+    ],
+    "learner": "Nour, un élève qui hésite sur un mot",
+    "partner": "Diego, un camarade",
+    "place": "la bibliothèque",
+    "task": "Demandez ce que signifie « comparer ». Reformulez la consigne avec vos mots.",
+    "model": "Je bloque sur le mot « comparer ». Est-ce que je dois chercher ce qui est pareil et ce qui est différent ? Je vais noter un exemple de chaque.",
+    "reply": "Oui. Prends les deux documents ensemble, puis explique un point commun et une différence."
+  }
+]

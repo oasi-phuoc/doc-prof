@@ -1,0 +1,21 @@
+[
+  {
+    "id": "degager-le-passage-du-hall",
+    "title": "Dégager le passage dans le hall",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-degager-le-passage-du-hall.webp"
+    ],
+    "description": "Un vélo est posé dans le passage. Amel parle à son voisin et lui indique la porte du local à vélos.",
+    "questions": [
+      "Où est garé le vélo ?",
+      "Quelle autre place Amel montre-t-elle ?",
+      "Comment peut-elle demander que le passage soit libre ?"
+    ],
+    "learner": "Amel, une habitante de l’immeuble",
+    "partner": "un voisin qui vient de rentrer à vélo",
+    "place": "le hall de l’immeuble",
+    "task": "Expliquez qui doit passer, puis proposez au voisin de mettre son vélo dans le local.",
+    "model": "Le vélo gêne le passage pour les poussettes. Pourrais-tu le mettre dans le local, derrière cette porte ? Je peux te l’ouvrir.",
+    "reply": "Merci, je le déplace. Je ne savais pas que le local était ouvert."
+  }
+]

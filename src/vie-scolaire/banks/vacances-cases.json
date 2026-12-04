@@ -1,0 +1,578 @@
+[
+  {
+    "id": "inscription-a-la-semaine-du-cirque",
+    "title": "Inscription à la semaine du cirque",
+    "genre": "email",
+    "sender": "Centre de vacances",
+    "body": "Votre place à l’atelier de cirque est réservée du 12 au 16 août. Le premier matin, apportez l’autorisation signée. Le short et les baskets sont nécessaires chaque jour.",
+    "questions": [
+      {
+        "prompt": "Quel document faut-il apporter le premier jour ?",
+        "answer": "Une autorisation signée.",
+        "options": [
+          "Une autorisation signée.",
+          "Un billet de train.",
+          "Une carte de bibliothèque."
+        ]
+      },
+      {
+        "prompt": "Que faut-il porter chaque jour ?",
+        "answer": "Un short et des baskets."
+      }
+    ],
+    "task": "Confirmez au centre que vous avez reçu le message. Demandez s’il est possible de venir le premier matin avec cinq minutes de retard.",
+    "model": "Bonjour, merci pour la confirmation. J’aurai mon autorisation signée. Mon bus arrive juste après l’ouverture. Puis-je venir avec cinq minutes de retard ?"
+  },
+  {
+    "id": "bateau-suspendu-sur-le-lac",
+    "title": "Bateau suspendu sur le lac",
+    "genre": "panneau",
+    "sender": "Embarcadère",
+    "body": "Les départs de 11 h et de midi sont annulés à cause du vent fort. Les billets restent valables pour la prochaine traversée annoncée. Revenez près de la caisse à 13 h pour les nouvelles.",
+    "questions": [
+      {
+        "prompt": "Pourquoi les bateaux restent-ils au port ?",
+        "answer": "À cause du vent.",
+        "options": [
+          "À cause du vent.",
+          "À cause d’un manque de billets.",
+          "À cause de l’obscurité."
+        ]
+      },
+      {
+        "prompt": "Que doit faire une personne déjà munie d’un billet ?",
+        "answer": "Garder son billet et revenir à 13 h pour les nouvelles."
+      }
+    ],
+    "task": "Prévenez les personnes qui vous accompagnent. Proposez une activité courte pendant l’attente.",
+    "model": "Le bateau de midi est annulé. Gardons nos billets et mangeons près du port. On retourne à la caisse à 13 h."
+  },
+  {
+    "id": "un-pique-nique-apres-la-montee",
+    "title": "Un pique-nique après la montée",
+    "genre": "whatsapp",
+    "sender": "Rayan",
+    "body": "On part à vélo du camping à 9 h en direction du bois. La montée dure vingt minutes. Après, on mange près de la fontaine. Je prends le pain.",
+    "questions": [
+      {
+        "prompt": "Où le groupe mange-t-il ?",
+        "answer": "Près de la fontaine.",
+        "options": [
+          "Près de la fontaine.",
+          "Au camping.",
+          "Devant la gare."
+        ]
+      },
+      {
+        "prompt": "Qui prend le pain ?",
+        "answer": "Rayan."
+      }
+    ],
+    "task": "Dites à Rayan ce que vous apporterez. Demandez à quel moment vous pourrez remplir votre gourde.",
+    "model": "Je prends tomates et fromage. La fontaine permet-elle de remplir ma gourde ou dois-je prendre de l’eau avant le départ ?"
+  },
+  {
+    "id": "un-billet-valable-pour-trois-musees",
+    "title": "Un billet valable pour trois musées",
+    "genre": "publicite",
+    "sender": "Carte Découvertes",
+    "body": "Le billet à 12 francs permet de visiter trois musées dans les deux jours suivant l’achat. Le musée du lac est ouvert le dimanche. Les billets s’achètent seulement à la première caisse.",
+    "questions": [
+      {
+        "prompt": "Combien coûte le billet ?",
+        "answer": "12 francs.",
+        "options": [
+          "12 francs.",
+          "2 francs.",
+          "3 francs."
+        ]
+      },
+      {
+        "prompt": "Pendant combien de jours peut-on l’utiliser ?",
+        "answer": "Deux jours."
+      }
+    ],
+    "task": "Proposez à un ami d’acheter le billet avec vous. Donnez un musée et un jour pour une première visite.",
+    "model": "On peut acheter la carte à 12 francs. Je propose de commencer dimanche au musée du lac avant de choisir le deuxième."
+  },
+  {
+    "id": "un-repas-adapte-au-centre",
+    "title": "Un repas adapté au centre",
+    "genre": "email",
+    "sender": "Cuisine du camp",
+    "body": "Les groupes mangent à midi au centre. Pour un repas sans un ingrédient, écrivez jeudi à la cuisine et nommez l’ingrédient concerné. La cuisine confirme chaque demande par mail.",
+    "questions": [
+      {
+        "prompt": "À qui faut-il écrire ?",
+        "answer": "À la cuisine du camp.",
+        "options": [
+          "À la cuisine du camp.",
+          "Au conducteur.",
+          "Au guide du musée."
+        ]
+      },
+      {
+        "prompt": "Quel jour faut-il signaler la demande ?",
+        "answer": "Jeudi."
+      }
+    ],
+    "task": "Informez la cuisine qu’un repas doit être préparé sans un ingrédient précis. Demandez une confirmation.",
+    "model": "Bonjour, j’ai besoin d’un repas sans arachides au camp de lundi. Pouvez-vous me confirmer que c’est possible ? Merci."
+  },
+  {
+    "id": "sentier-ferme-apres-lorage",
+    "title": "Sentier fermé après l’orage",
+    "genre": "panneau",
+    "sender": "Office du tourisme",
+    "body": "Le sentier rouge est fermé à cause d’un arbre tombé. Le chemin bleu reste ouvert. Suivez-le au départ de la place du village. Comptez une heure de marche.",
+    "questions": [
+      {
+        "prompt": "Quel est le chemin encore ouvert ?",
+        "answer": "Le bleu.",
+        "options": [
+          "Le bleu.",
+          "Le rouge.",
+          "Le jaune."
+        ]
+      },
+      {
+        "prompt": "Pourquoi le sentier rouge est-il fermé ?",
+        "answer": "Un arbre est tombé."
+      }
+    ],
+    "task": "Expliquez le changement de trajet à votre groupe. Donnez le lieu de départ et le temps de marche.",
+    "model": "Le sentier rouge est fermé. Prenons le bleu depuis la place du village. Il faut prévoir une heure pour ce trajet."
+  },
+  {
+    "id": "un-sac-par-voyageur",
+    "title": "Un sac par voyageur",
+    "genre": "email",
+    "sender": "Équipe du car",
+    "body": "Chaque personne peut ranger un sac en soute et garder un petit sac près d’elle. Ajoutez votre nom au grand sac. Gardez votre médicament habituel avec vous si vous en avez besoin pendant le trajet.",
+    "questions": [
+      {
+        "prompt": "Combien de grands sacs peut-on ranger en soute par personne ?",
+        "answer": "Un.",
+        "options": [
+          "Un.",
+          "Deux.",
+          "Aucun."
+        ]
+      },
+      {
+        "prompt": "Que faut-il mettre sur le grand sac ?",
+        "answer": "Son nom."
+      }
+    ],
+    "task": "Écrivez à la personne qui prépare les bagages avec vous. Expliquez quels sacs prendre et rappelez d’identifier le grand.",
+    "model": "On prend chacun un grand sac pour la soute et un petit pour garder nos affaires. J’écrirai ton nom sur l’étiquette de ton gros sac."
+  },
+  {
+    "id": "changer-de-nuit-au-refuge",
+    "title": "Changer de nuit au refuge",
+    "genre": "email",
+    "sender": "Refuge des Crêtes",
+    "body": "Votre réservation est pour mercredi soir. Si vous voulez la passer au jeudi, répondez avant lundi à 18 h. Nous confirmerons seulement s’il reste des places.",
+    "questions": [
+      {
+        "prompt": "Quel soir est déjà réservé ?",
+        "answer": "Mercredi.",
+        "options": [
+          "Mercredi.",
+          "Jeudi.",
+          "Lundi."
+        ]
+      },
+      {
+        "prompt": "Jusqu’à quand peut-on demander un changement ?",
+        "answer": "Lundi à 18 h."
+      }
+    ],
+    "task": "Demandez à déplacer votre nuit de mercredi à jeudi. Expliquez la raison et demandez une confirmation.",
+    "model": "Bonjour, je dois attendre mon frère mercredi. Est-ce possible de déplacer nos deux places au jeudi soir ? Merci de me confirmer."
+  },
+  {
+    "id": "des-batons-de-marche-a-emprunter",
+    "title": "Des bâtons de marche à emprunter",
+    "genre": "affiche",
+    "sender": "Association des randonneurs",
+    "body": "Vous pouvez emprunter des bâtons avant la balade. Montrez votre carte au local à 8 h. Les bâtons doivent être rendus le même jour avant 17 h.",
+    "questions": [
+      {
+        "prompt": "À quelle heure le prêt commence-t-il ?",
+        "answer": "À 8 h.",
+        "options": [
+          "À 8 h.",
+          "À 17 h.",
+          "À midi."
+        ]
+      },
+      {
+        "prompt": "Quand rend-on les bâtons ?",
+        "answer": "Le même jour avant 17 h."
+      }
+    ],
+    "task": "Demandez à réserver deux bâtons et indiquez l’heure à laquelle vous pourrez les rapporter.",
+    "model": "Bonjour, je voudrais réserver deux bâtons pour la balade de samedi. Je peux les rendre vers 16 h. Est-ce possible ?"
+  },
+  {
+    "id": "une-matinee-sur-leau",
+    "title": "Une matinée sur l’eau",
+    "genre": "publicite",
+    "sender": "Base de loisirs",
+    "body": "L’initiation au paddle se fait lundi à 9 h ou jeudi à 11 h. Chaque cours compte six places. Le gilet est prêté. Inscrivez-vous à l’accueil.",
+    "questions": [
+      {
+        "prompt": "Combien de personnes peuvent participer à un cours ?",
+        "answer": "Six.",
+        "options": [
+          "Six.",
+          "Neuf.",
+          "Onze."
+        ]
+      },
+      {
+        "prompt": "Quel matériel est prêté ?",
+        "answer": "Le gilet."
+      }
+    ],
+    "task": "Écrivez à deux amis pour choisir entre les deux cours. Dites quand vous êtes libre et proposez de réserver.",
+    "model": "Je suis libre jeudi à 11 h pour le paddle. Si vous êtes d’accord, je demande trois places à l’accueil cet après-midi."
+  },
+  {
+    "id": "des-lunettes-trouvees-a-la-piscine",
+    "title": "Des lunettes trouvées à la piscine",
+    "genre": "whatsapp",
+    "sender": "Accueil piscine",
+    "body": "Des lunettes de natation vertes sont restées près des casiers dimanche. Elles sont à la réception. Pour les récupérer, dites si la sangle est rouge ou noire.",
+    "questions": [
+      {
+        "prompt": "Où les lunettes attendent-elles leur propriétaire ?",
+        "answer": "À la réception.",
+        "options": [
+          "À la réception.",
+          "Dans l’eau.",
+          "À la gare."
+        ]
+      },
+      {
+        "prompt": "Quel détail doit donner le propriétaire ?",
+        "answer": "La couleur de la sangle."
+      }
+    ],
+    "task": "Dites à la réception que vous pensez reconnaître vos lunettes. Précisez un détail et demandez jusqu’à quelle heure passer.",
+    "model": "Bonjour, mes lunettes sont vertes avec une sangle rouge. Jusqu’à quelle heure puis-je passer les chercher aujourd’hui ?"
+  },
+  {
+    "id": "tarif-famille-pour-un-enfant-de-plus",
+    "title": "Tarif famille pour un enfant de plus",
+    "genre": "publicite",
+    "sender": "Train touristique",
+    "body": "Le billet famille couvre deux adultes et deux enfants. Pour un troisième enfant, ajoutez un billet à 4 francs. Le dernier train quitte la gare à 16 h 45.",
+    "questions": [
+      {
+        "prompt": "Quel prix ajoute-t-on pour le troisième enfant ?",
+        "answer": "4 francs.",
+        "options": [
+          "4 francs.",
+          "16 francs.",
+          "Rien."
+        ]
+      },
+      {
+        "prompt": "À quelle heure part le dernier train ?",
+        "answer": "À 16 h 45."
+      }
+    ],
+    "task": "Demandez à l’accueil combien de billets prendre pour deux adultes et trois enfants. Précisez le départ souhaité.",
+    "model": "Bonjour, nous sommes deux adultes et trois enfants. Faut-il prendre un billet famille et un billet enfant à 4 francs ? Nous aimerions partir à 15 h."
+  },
+  {
+    "id": "musique-au-bord-de-leau",
+    "title": "Musique au bord de l’eau",
+    "genre": "affiche",
+    "sender": "Association du lac",
+    "body": "Concert gratuit vendredi à 19 h sur la place du Port. Apportez un coussin si vous voulez vous asseoir. Si la pluie commence, le concert continue dans la halle.",
+    "questions": [
+      {
+        "prompt": "Quel est le prix du concert ?",
+        "answer": "Il est gratuit.",
+        "options": [
+          "Il est gratuit.",
+          "Il coûte 19 francs.",
+          "Il coûte un coussin."
+        ]
+      },
+      {
+        "prompt": "Où se poursuit le concert en cas de pluie ?",
+        "answer": "Dans la halle."
+      }
+    ],
+    "task": "Invitez une amie au concert et fixez un lieu de rendez-vous aussi en cas de pluie.",
+    "model": "Tu veux écouter le concert vendredi ? Retrouvons-nous à 18 h 45 près de la fontaine. S’il pleut, je t’attends devant la halle."
+  },
+  {
+    "id": "deux-nuits-au-bord-du-village",
+    "title": "Deux nuits au bord du village",
+    "genre": "panneau",
+    "sender": "Aire des campeurs",
+    "body": "Le stationnement est possible deux nuits au maximum. Il est interdit de vider de l’eau usée sur le sol. Suivez les panneaux bleus pour trouver la borne prévue.",
+    "questions": [
+      {
+        "prompt": "Combien de nuits peut-on rester ?",
+        "answer": "Deux.",
+        "options": [
+          "Deux.",
+          "Une semaine.",
+          "Une seule."
+        ]
+      },
+      {
+        "prompt": "Où doit-on vider les eaux usées ?",
+        "answer": "À la borne indiquée par les panneaux bleus."
+      }
+    ],
+    "task": "Expliquez à la personne qui conduit où trouver la borne et quand votre camping-car devra partir.",
+    "model": "Nous sommes arrivés mardi. Il faut partir jeudi matin après deux nuits. La borne se trouve en suivant les panneaux bleus."
+  },
+  {
+    "id": "quitter-le-logement-vendredi",
+    "title": "Quitter le logement vendredi",
+    "genre": "email",
+    "sender": "Accueil de la résidence",
+    "body": "Libérez votre chambre avant 10 h. Mettez les draps dans le panier à l’entrée. Donnez la clé à l’accueil. Pour rester dans le bâtiment, le salon est ouvert jusqu’à midi.",
+    "questions": [
+      {
+        "prompt": "Où mettre les draps ?",
+        "answer": "Dans le panier à l’entrée.",
+        "options": [
+          "Dans le panier à l’entrée.",
+          "Sous le lit.",
+          "À l’accueil avec la clé."
+        ]
+      },
+      {
+        "prompt": "Jusqu’à quand peut-on utiliser le salon ?",
+        "answer": "Jusqu’à midi."
+      }
+    ],
+    "task": "Écrivez à votre camarade de chambre pour répartir les tâches du départ. Rappelez l’heure à laquelle la chambre doit être libérée.",
+    "model": "Je porterai les draps au panier. Peux-tu donner la clé à l’accueil après avoir vérifié les tiroirs ? Finissons avant 10 h."
+  },
+  {
+    "id": "cartes-postales-des-vacances",
+    "title": "Cartes postales des vacances",
+    "genre": "affiche",
+    "sender": "Atelier du village",
+    "body": "Fabriquez une carte le mercredi à 15 h. Le papier est fourni. Apportez une adresse si vous souhaitez envoyer votre carte. Les timbres sont vendus à l’accueil.",
+    "questions": [
+      {
+        "prompt": "Quel matériel est offert ?",
+        "answer": "Le papier.",
+        "options": [
+          "Le papier.",
+          "Le timbre.",
+          "L’adresse."
+        ]
+      },
+      {
+        "prompt": "Où achète-t-on un timbre ?",
+        "answer": "À l’accueil."
+      }
+    ],
+    "task": "Demandez à un membre de votre famille l’adresse qui vous manque pour envoyer votre carte.",
+    "model": "Salut, je vais fabriquer une carte mercredi pour mamie. Peux-tu me donner son adresse complète avec le code postal ?"
+  },
+  {
+    "id": "baignade-interdite-cet-apres-midi",
+    "title": "Baignade interdite cet après-midi",
+    "genre": "panneau",
+    "sender": "Surveillance de la plage",
+    "body": "Le drapeau rouge est levé à cause des vagues. La baignade est interdite. Vous pouvez marcher sur le sable et utiliser la douche près de l’entrée.",
+    "questions": [
+      {
+        "prompt": "Pourquoi la baignade est-elle interdite ?",
+        "answer": "À cause des vagues.",
+        "options": [
+          "À cause des vagues.",
+          "La douche ne marche pas.",
+          "La plage ferme."
+        ]
+      },
+      {
+        "prompt": "Que peut-on encore faire ?",
+        "answer": "Marcher sur le sable et se doucher."
+      }
+    ],
+    "task": "Écrivez à vos amis qui veulent venir se baigner. Expliquez l’interdiction et proposez une activité à sec.",
+    "model": "Ne venez pas pour nager, les vagues sont fortes et le drapeau rouge est levé. On peut faire une promenade sur le sable."
+  },
+  {
+    "id": "premiere-soiree-dans-la-famille-daccueil",
+    "title": "Première soirée dans la famille d’accueil",
+    "genre": "email",
+    "sender": "Famille Armand",
+    "body": "Nous vous attendons mardi à 18 h. Votre chambre est au premier étage, à gauche. Le dîner est à 19 h. Prévenez-nous si votre trajet se termine plus tard.",
+    "questions": [
+      {
+        "prompt": "Quel jour commence le séjour ?",
+        "answer": "Mardi.",
+        "options": [
+          "Mardi.",
+          "Mercredi.",
+          "Vendredi."
+        ]
+      },
+      {
+        "prompt": "Où est la chambre ?",
+        "answer": "Au premier étage à gauche."
+      }
+    ],
+    "task": "Annoncez à votre famille d’accueil que votre bus arrive à 18 h 40. Demandez si vous pouvez participer au dîner de 19 h.",
+    "model": "Bonjour, mon bus arrive à 18 h 40. Je marcherai directement jusque chez vous. Est-ce que je pourrai encore dîner avec vous à 19 h ?"
+  },
+  {
+    "id": "deux-facons-de-decouvrir-la-vieille-ville",
+    "title": "Deux façons de découvrir la vieille ville",
+    "genre": "affiche",
+    "sender": "Office du tourisme",
+    "body": "Le circuit des fontaines dure 45 minutes et revient sur la place. Le circuit des remparts dure deux heures et monte par un escalier. Les deux départs sont à 10 h.",
+    "questions": [
+      {
+        "prompt": "Quel circuit est le plus court ?",
+        "answer": "Celui des fontaines.",
+        "options": [
+          "Celui des fontaines.",
+          "Celui des remparts.",
+          "Ils durent pareil."
+        ]
+      },
+      {
+        "prompt": "Quel trajet comporte un escalier ?",
+        "answer": "Celui des remparts."
+      }
+    ],
+    "task": "Conseillez un des circuits à un ami qui a une heure. Donnez le temps et le lieu d’arrivée.",
+    "model": "Choisis les fontaines à 10 h. Le circuit dure 45 minutes et ramène sur la place, donc tu auras le temps avant ton rendez-vous."
+  },
+  {
+    "id": "plan-pour-un-jour-de-pluie",
+    "title": "Plan pour un jour de pluie",
+    "genre": "whatsapp",
+    "sender": "Celia",
+    "body": "Il pleut près du camping. La balade du matin n’aura pas lieu. Le musée des trains ouvre à 10 h et la salle de jeux à 14 h. On peut faire une activité avant le repas et une autre après.",
+    "questions": [
+      {
+        "prompt": "Quelle activité est annulée ?",
+        "answer": "La balade.",
+        "options": [
+          "La balade.",
+          "Le musée.",
+          "La salle de jeux."
+        ]
+      },
+      {
+        "prompt": "Quel lieu ouvre le matin ?",
+        "answer": "Le musée des trains."
+      }
+    ],
+    "task": "Proposez les deux activités dans le bon ordre et convenez d’un rendez-vous.",
+    "model": "Allons au musée des trains à 10 h puis à la salle de jeux à 14 h. Je t’attends à 9 h 45 devant le camping."
+  },
+  {
+    "id": "telephones-sans-reseau-au-refuge",
+    "title": "Téléphones sans réseau au refuge",
+    "genre": "panneau",
+    "sender": "Gardien du refuge",
+    "body": "Les portables captent mal près du dortoir. Pour joindre votre famille, demandez le téléphone de l’accueil entre 16 h et 19 h. Pensez à garder le numéro sur papier.",
+    "questions": [
+      {
+        "prompt": "Pourquoi conseille-t-on le téléphone de l’accueil ?",
+        "answer": "Les portables captent mal près du dortoir.",
+        "options": [
+          "Les portables captent mal près du dortoir.",
+          "Ils sont interdits au refuge.",
+          "Ils sont tous déchargés."
+        ]
+      },
+      {
+        "prompt": "Quand peut-on demander le téléphone ?",
+        "answer": "De 16 h à 19 h."
+      }
+    ],
+    "task": "Prévenez votre famille que vous appellerez depuis l’accueil. Précisez une heure et demandez qu’elle garde son téléphone près d’elle.",
+    "model": "Mon portable capte mal au refuge. Je vous appelle vers 17 h avec le téléphone de l’accueil. Gardez votre portable près de vous."
+  },
+  {
+    "id": "documents-pour-partir-en-train",
+    "title": "Documents pour partir en train",
+    "genre": "email",
+    "sender": "Accompagnement jeunesse",
+    "body": "Le groupe se retrouve à 7 h 15 sous la grande horloge de la gare. Gardez votre carte d’identité et le billet avec vous. Ne les mettez pas dans le sac déposé avec les valises.",
+    "questions": [
+      {
+        "prompt": "Où attend le groupe ?",
+        "answer": "Sous la grande horloge.",
+        "options": [
+          "Sous la grande horloge.",
+          "À la voie 7.",
+          "À la gare d’arrivée."
+        ]
+      },
+      {
+        "prompt": "Quels documents faut-il garder sur soi ?",
+        "answer": "La carte d’identité et le billet."
+      }
+    ],
+    "task": "Envoyez un rappel à une amie au sujet du rendez-vous et des deux documents.",
+    "model": "On se retrouve à 7 h 15 sous l’horloge. Garde ta carte d’identité et ton billet dans ton petit sac, pour les sortir rapidement."
+  },
+  {
+    "id": "le-calme-sur-laire-du-camping",
+    "title": "Le calme sur l’aire du camping",
+    "genre": "panneau",
+    "sender": "Camping de la Clairière",
+    "body": "À partir de 22 h, éteignez les enceintes et parlez doucement. Le salon commun permet de jouer aux cartes jusqu’à 23 h. Son entrée est derrière la réception.",
+    "questions": [
+      {
+        "prompt": "Quand faut-il éteindre les enceintes ?",
+        "answer": "À partir de 22 h.",
+        "options": [
+          "À partir de 22 h.",
+          "À partir de 23 h.",
+          "À partir de 20 h."
+        ]
+      },
+      {
+        "prompt": "Jusqu’à quand le salon reste-t-il ouvert ?",
+        "answer": "Jusqu’à 23 h."
+      }
+    ],
+    "task": "Demandez poliment à vos voisins de baisser le son et suggérez un endroit pour continuer leur soirée.",
+    "model": "Bonsoir, il est plus de 22 h et mes enfants dorment. Vous pouvez éteindre votre enceinte ? Le salon derrière la réception est encore ouvert."
+  },
+  {
+    "id": "vingt-cinq-francs-pour-la-journee",
+    "title": "Vingt-cinq francs pour la journée",
+    "genre": "email",
+    "sender": "Petra",
+    "body": "On a 25 francs chacun pour la sortie. Le bus coûte 8 francs aller-retour. La visite est à 10 francs. Si chacun prépare un sandwich, il restera de l’argent pour un goûter.",
+    "questions": [
+      {
+        "prompt": "Combien coûte le bus aller-retour ?",
+        "answer": "8 francs.",
+        "options": [
+          "8 francs.",
+          "10 francs.",
+          "25 francs."
+        ]
+      },
+      {
+        "prompt": "Combien reste-t-il après le bus et la visite ?",
+        "answer": "7 francs."
+      }
+    ],
+    "task": "Écrivez à Petra pour proposer de partager la préparation du repas et vérifier le budget.",
+    "model": "Je peux préparer deux sandwiches si tu prends les fruits. Avec le bus et la visite, il nous reste 7 francs chacun pour le goûter."
+  }
+]

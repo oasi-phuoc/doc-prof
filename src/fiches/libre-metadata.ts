@@ -132,6 +132,7 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
     if (block.santePeLines !== undefined && (!validActivityGap(block.santePeLines, 24) || block.santePeLines < 1)) return false
     if (block.santeBodyGameLevel !== undefined && block.santeBodyGameLevel !== 'A1' && block.santeBodyGameLevel !== 'A2') return false
     if (block.santeBodyTextId !== undefined && !validId(block.santeBodyTextId)) return false
+    if (block.schoolSupportId !== undefined && !validId(block.schoolSupportId)) return false
     if (block.santeBodyGameFormat !== undefined && block.santeBodyGameFormat !== 'qcm_texte' && block.santeBodyGameFormat !== 'qcm_image') return false
     if (block.santeListeningFormat !== undefined && block.santeListeningFormat !== 'images' && block.santeListeningFormat !== 'texte') return false
     if (block.santeListeningTrack !== undefined && !['echauffement', 'stand', 'phrases'].some((track) => track === block.santeListeningTrack)) return false

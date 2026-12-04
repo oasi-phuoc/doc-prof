@@ -1,0 +1,578 @@
+[
+  {
+    "id": "convocation-a-un-entretien-oral",
+    "title": "Convocation à un entretien oral",
+    "genre": "email",
+    "sender": "Secrétariat des examens",
+    "body": "Votre passage oral a lieu jeudi à 11 h 10 en salle 14. La préparation commence à 10 h 50. Présentez votre carte d’élève à la personne qui surveille le couloir. Les temps de préparation des autres candidats ne changent pas.",
+    "questions": [
+      {
+        "prompt": "Quand arrive-t-on pour la préparation ?",
+        "answer": "À 10 h 50.",
+        "options": [
+          "À 10 h 50.",
+          "À 11 h 10.",
+          "À 11 h 50."
+        ]
+      },
+      {
+        "prompt": "Quel document faut-il montrer avant d’entrer ?",
+        "answer": "La carte d’élève."
+      }
+    ],
+    "task": "Votre bus arrive à 10 h 48. Demandez au secrétariat si vous pouvez laisser votre sac avant la préparation. Indiquez l’heure de votre passage.",
+    "model": "Bonjour, je passe jeudi à 11 h 10. Mon bus arrive à 10 h 48. Est-il possible de déposer mon sac à l’entrée pour rejoindre rapidement la préparation à 10 h 50 ?"
+  },
+  {
+    "id": "signaler-une-addition-erronee",
+    "title": "Signaler une addition erronée",
+    "genre": "email",
+    "sender": "Responsable des notes",
+    "body": "Vous disposez de cinq jours après la remise des copies pour signaler une erreur de calcul. Écrivez au professeur en indiquant les points concernés. Une demande de nouvelle évaluation du contenu suit une autre procédure.",
+    "questions": [
+      {
+        "prompt": "Quel type d’erreur concerne ce message ?",
+        "answer": "Une erreur de calcul des points.",
+        "options": [
+          "Une erreur de calcul des points.",
+          "Une question jugée difficile.",
+          "Une faute dans la consigne."
+        ]
+      },
+      {
+        "prompt": "Combien de temps a-t-on après la remise ?",
+        "answer": "Cinq jours."
+      }
+    ],
+    "task": "Votre copie indique 12 points alors que les parties totalisent 14. Écrivez au professeur en donnant les points des trois parties.",
+    "model": "Bonjour, en relisant ma copie, j’ai compté 5, 4 et 5 points. Le total indiqué est de 12. Pourriez-vous vérifier si la somme devrait être 14 ? Merci."
+  },
+  {
+    "id": "choix-de-la-date-de-rattrapage",
+    "title": "Choix de la date de rattrapage",
+    "genre": "email",
+    "sender": "Coordinatrice des cours",
+    "body": "L’épreuve manquée peut être rattrapée mercredi à 14 h ou vendredi à 9 h. Un créneau peut être choisi jusqu’à mardi midi. Il faut joindre l’attestation d’absence avant la confirmation de la place.",
+    "questions": [
+      {
+        "prompt": "Quelle date permet de passer l’épreuve le matin ?",
+        "answer": "Vendredi.",
+        "options": [
+          "Vendredi.",
+          "Mercredi.",
+          "Mardi."
+        ]
+      },
+      {
+        "prompt": "Que faut-il envoyer avant la confirmation ?",
+        "answer": "L’attestation d’absence."
+      }
+    ],
+    "task": "Choisissez un créneau. Expliquez pourquoi l’autre ne vous convient pas et confirmez l’envoi de votre attestation.",
+    "model": "Bonjour, je choisis vendredi à 9 h, car mon stage m’occupe mercredi après-midi. Je joins mon attestation d’absence et attends votre confirmation."
+  },
+  {
+    "id": "prevenir-en-cas-de-maladie",
+    "title": "Prévenir en cas de maladie",
+    "genre": "panneau",
+    "sender": "Centre d’examen",
+    "body": "Si vous êtes malade le jour de l’épreuve, prévenez le secrétariat avant l’heure de convocation. Indiquez votre nom, votre classe et l’épreuve. Les justificatifs sont transmis dans les deux jours ouvrables.",
+    "questions": [
+      {
+        "prompt": "Quand doit-on signaler l’absence ?",
+        "answer": "Avant l’heure de convocation.",
+        "options": [
+          "Avant l’heure de convocation.",
+          "Le lendemain soir.",
+          "Après les résultats."
+        ]
+      },
+      {
+        "prompt": "Dans quel délai remet-on les justificatifs ?",
+        "answer": "Dans les deux jours ouvrables."
+      }
+    ],
+    "task": "Rédigez un message au secrétariat pour une absence à l’épreuve d’histoire. Donnez un nom fictif, la classe et l’heure.",
+    "model": "Bonjour, je suis Selim Kaya, classe 10B. Je suis malade et je ne pourrai pas passer l’épreuve d’histoire de 9 h aujourd’hui. Je transmettrai mon justificatif dans les deux jours ouvrables."
+  },
+  {
+    "id": "confirmer-une-salle-calme",
+    "title": "Confirmer une salle calme",
+    "genre": "email",
+    "sender": "Référente accessibilité",
+    "body": "Votre aménagement prévoit une salle calme avec un surveillant et quinze minutes supplémentaires pour l’écrit. Le bureau souhaite une confirmation avant lundi pour préparer la salle. L’horaire de départ reste celui de la convocation.",
+    "questions": [
+      {
+        "prompt": "Quel aménagement de temps est prévu ?",
+        "answer": "Quinze minutes supplémentaires.",
+        "options": [
+          "Quinze minutes supplémentaires.",
+          "Un départ quinze minutes plus tard.",
+          "Une pause de quinze minutes."
+        ]
+      },
+      {
+        "prompt": "Pourquoi faut-il confirmer avant lundi ?",
+        "answer": "Pour permettre au bureau de préparer la salle."
+      }
+    ],
+    "task": "Confirmez l’aménagement. Demandez comment repérer la salle en arrivant et vérifiez si l’heure de départ change.",
+    "model": "Bonjour, je confirme que j’utiliserai la salle calme. Pourriez-vous m’indiquer son numéro ? Je viendrai à l’heure prévue sur ma convocation."
+  },
+  {
+    "id": "une-entree-pour-chaque-rangee",
+    "title": "Une entrée pour chaque rangée",
+    "genre": "panneau",
+    "sender": "Direction du centre",
+    "body": "Les noms de A à M entrent par la cour à 8 h 30. Les noms de N à Z passent par le hall à 8 h 45. Les deux groupes commencent à 9 h. Cette organisation libère l’entrée principale.",
+    "questions": [
+      {
+        "prompt": "Quand les noms de N à Z arrivent-ils ?",
+        "answer": "À 8 h 45.",
+        "options": [
+          "À 8 h 45.",
+          "À 8 h 30.",
+          "À 9 h."
+        ]
+      },
+      {
+        "prompt": "Est-ce que le deuxième groupe commence plus tard ?",
+        "answer": "Non, les deux groupes commencent à 9 h."
+      }
+    ],
+    "task": "Donnez à un camarade nommé Noé le bon point d’entrée et comparez son heure d’arrivée à celle d’Anna.",
+    "model": "Noé, entre par le hall à 8 h 45. Anna entrera par la cour à 8 h 30. Vous commencerez tous les deux à 9 h."
+  },
+  {
+    "id": "calculer-la-note-du-module",
+    "title": "Calculer la note du module",
+    "genre": "affiche",
+    "sender": "Professeure de français",
+    "body": "L’écrit compte pour la moitié de la note. L’oral compte pour un quart et le dossier pour le dernier quart. Les trois notes sont données sur 20. Le calcul final est arrondi au demi-point.",
+    "questions": [
+      {
+        "prompt": "Quelle partie a le plus de poids ?",
+        "answer": "L’écrit.",
+        "options": [
+          "L’écrit.",
+          "L’oral.",
+          "Le dossier."
+        ]
+      },
+      {
+        "prompt": "Sur combien sont données les notes ?",
+        "answer": "Sur 20."
+      }
+    ],
+    "task": "Un camarade croit que l’oral et l’écrit comptent autant. Expliquez la différence et proposez une priorité de révision adaptée.",
+    "model": "L’écrit vaut la moitié de la note, alors que l’oral ne vaut qu’un quart. Je propose qu’on consacre un peu plus de temps à la rédaction tout en répétant l’oral."
+  },
+  {
+    "id": "ranger-les-objets-connectes",
+    "title": "Ranger les objets connectés",
+    "genre": "panneau",
+    "sender": "Commission des examens",
+    "body": "Les téléphones et les montres connectées sont rangés dans les sacs éteints. Si un objet médical doit rester sur vous, signalez-le au surveillant avant l’entrée. Une horloge est visible dans chaque salle.",
+    "questions": [
+      {
+        "prompt": "Que doit-on faire avec une montre connectée habituelle ?",
+        "answer": "L’éteindre et la ranger dans son sac.",
+        "options": [
+          "L’éteindre et la ranger dans son sac.",
+          "La laisser au poignet.",
+          "La poser sur la table allumée."
+        ]
+      },
+      {
+        "prompt": "À qui signale-t-on un objet médical nécessaire ?",
+        "answer": "Au surveillant."
+      }
+    ],
+    "task": "Un camarade doit garder un dispositif médical. Écrivez-lui à quel moment le signaler et rassurez-le sur le fait de pouvoir voir l’heure.",
+    "model": "Explique ton besoin au surveillant avant d’entrer. Une horloge est visible dans la salle, donc tu n’as pas besoin de garder ta montre habituelle."
+  },
+  {
+    "id": "acces-prive-aux-resultats",
+    "title": "Accès privé aux résultats",
+    "genre": "email",
+    "sender": "Portail des élèves",
+    "body": "Les résultats sont visibles vendredi dès 16 h dans votre espace personnel. Le tableau du hall affiche seulement les horaires de retrait des attestations. Le secrétariat n’envoie pas de notes par messagerie de groupe.",
+    "questions": [
+      {
+        "prompt": "Où les résultats sont-ils publiés ?",
+        "answer": "Dans l’espace personnel.",
+        "options": [
+          "Dans l’espace personnel.",
+          "Sur le tableau du hall.",
+          "Dans le groupe de discussion."
+        ]
+      },
+      {
+        "prompt": "Que trouve-t-on sur le tableau du hall ?",
+        "answer": "Les horaires de retrait des attestations."
+      }
+    ],
+    "task": "Votre ami vous demande de publier les notes de la classe dans le groupe. Répondez et indiquez comment il peut retrouver la sienne.",
+    "model": "Les notes sont privées. Tu peux voir ton résultat vendredi dès 16 h dans ton espace personnel. Le tableau du hall indique seulement quand retirer l’attestation."
+  },
+  {
+    "id": "essai-oral-sans-note",
+    "title": "Essai oral sans note",
+    "genre": "affiche",
+    "sender": "Salle d’étude",
+    "body": "Mardi, chaque volontaire joue un dialogue de cinq minutes devant un camarade. Il reçoit ensuite deux conseils. La simulation est facultative et aucun résultat ne figure dans le bulletin. Inscription au tableau avant lundi soir.",
+    "questions": [
+      {
+        "prompt": "Que reçoit le volontaire ?",
+        "answer": "Deux conseils.",
+        "options": [
+          "Deux conseils.",
+          "Une note au bulletin.",
+          "Une convocation officielle."
+        ]
+      },
+      {
+        "prompt": "Jusqu’à quand peut-on s’inscrire ?",
+        "answer": "Jusqu’à lundi soir."
+      }
+    ],
+    "task": "Invitez un camarade à faire l’essai avec vous. Expliquez l’intérêt de pratiquer sans note et indiquez comment s’inscrire.",
+    "model": "Veux-tu essayer le dialogue avec moi mardi ? On pourra repérer une difficulté et obtenir deux conseils sans conséquence pour le bulletin. Inscrivons-nous lundi au tableau."
+  },
+  {
+    "id": "comprendre-les-trois-criteres",
+    "title": "Comprendre les trois critères",
+    "genre": "email",
+    "sender": "Enseignante de langue",
+    "body": "Le dialogue est évalué selon trois critères. Vous devez répondre à la demande, soutenir l’échange et vous faire comprendre. Les hésitations courtes ne réduisent pas automatiquement la note si le message reste clair.",
+    "questions": [
+      {
+        "prompt": "Lequel de ces éléments est un critère ?",
+        "answer": "Soutenir l’échange.",
+        "options": [
+          "Soutenir l’échange.",
+          "Parler sans aucune pause.",
+          "Employer dix mots nouveaux."
+        ]
+      },
+      {
+        "prompt": "Une courte hésitation entraîne-t-elle toujours une baisse de note ?",
+        "answer": "Non, si le message reste clair."
+      }
+    ],
+    "task": "Rédigez trois conseils à un ami qui s’inquiète de ses hésitations. Utilisez les critères de la note.",
+    "model": "Réponds d’abord à la demande, puis pose une question pour poursuivre le dialogue. Si tu hésites, reformule avec un mot simple pour rester clair."
+  },
+  {
+    "id": "carte-oubliee-a-lexamen",
+    "title": "Carte oubliée à l’examen",
+    "genre": "panneau",
+    "sender": "Bureau d’accueil",
+    "body": "Si vous avez oublié votre carte d’élève, ouvrez votre espace personnel à l’accueil pour montrer votre photo de profil. Présentez-vous quinze minutes plus tôt. Les copies de cartes sur papier ne suffisent pas.",
+    "questions": [
+      {
+        "prompt": "Que montre-t-on si on a oublié sa carte ?",
+        "answer": "La photo dans son espace personnel.",
+        "options": [
+          "La photo dans son espace personnel.",
+          "Une copie papier.",
+          "Une photo de la classe."
+        ]
+      },
+      {
+        "prompt": "Pourquoi doit-on arriver plus tôt ?",
+        "answer": "Pour laisser le temps de vérifier son identité."
+      }
+    ],
+    "task": "Demandez au bureau si vous pouvez vérifier votre identité avec votre espace personnel. Indiquez à quelle heure vous comptez arriver pour une épreuve à 9 h.",
+    "model": "Bonjour, j’ai oublié ma carte. Je serai à l’accueil dès 8 h 45 pour montrer ma photo dans mon espace personnel avant l’épreuve de 9 h."
+  },
+  {
+    "id": "le-bus-ne-circule-plus",
+    "title": "Le bus ne circule plus",
+    "genre": "whatsapp",
+    "sender": "Groupe de la classe",
+    "body": "Le bus de 7 h 55 a été supprimé. Le suivant arrive devant le lycée après le début du test. Le professeur demande de prévenir le secrétariat et de garder la capture de l’annonce du transporteur.",
+    "questions": [
+      {
+        "prompt": "Pourquoi certains élèves risquent-ils d’être en retard ?",
+        "answer": "Leur premier bus a été supprimé.",
+        "options": [
+          "Leur premier bus a été supprimé.",
+          "Le test débute plus tôt.",
+          "Le lycée a changé de bâtiment."
+        ]
+      },
+      {
+        "prompt": "Quelle preuve doit-on conserver ?",
+        "answer": "Une capture de l’annonce du transporteur."
+      }
+    ],
+    "task": "Prévenez le secrétariat de votre retard. Proposez une heure d’arrivée et indiquez ce que vous pouvez montrer.",
+    "model": "Bonjour, le bus de 7 h 55 a été supprimé. J’arriverai vers 8 h 35. Je garde la capture de l’annonce et pourrai vous la montrer."
+  },
+  {
+    "id": "deux-revisions-en-quarante-minutes",
+    "title": "Deux révisions en quarante minutes",
+    "genre": "whatsapp",
+    "sender": "Naël",
+    "body": "On dispose de quarante minutes jeudi. Il reste à répéter les introductions et à vérifier les fiches de vocabulaire. La bibliothèque ferme à 17 h. Je préfère commencer par les introductions, qui nous posent plus de problèmes.",
+    "questions": [
+      {
+        "prompt": "Quelle partie inquiète le plus Naël ?",
+        "answer": "Les introductions.",
+        "options": [
+          "Les introductions.",
+          "Les fiches de vocabulaire.",
+          "L’ouverture de la bibliothèque."
+        ]
+      },
+      {
+        "prompt": "Combien de temps reste-t-il pour travailler ensemble ?",
+        "answer": "Quarante minutes."
+      }
+    ],
+    "task": "Proposez une répartition des quarante minutes et justifiez votre ordre.",
+    "model": "Faisons vingt-cinq minutes d’introductions, parce qu’on bloque encore, puis quinze minutes pour les mots difficiles. À 17 h, chacun pourra finir sa fiche chez lui."
+  },
+  {
+    "id": "recuperer-sa-copie-corrigee",
+    "title": "Récupérer sa copie corrigée",
+    "genre": "email",
+    "sender": "Professeur de mathématiques",
+    "body": "Les copies corrigées seront remises sur rendez-vous la semaine prochaine. Vous pouvez choisir mardi de 12 h à 13 h ou jeudi de 16 h à 17 h. Sans rendez-vous, le professeur peut être en cours.",
+    "questions": [
+      {
+        "prompt": "Quand peut-on récupérer une copie l’après-midi ?",
+        "answer": "Jeudi entre 16 h et 17 h.",
+        "options": [
+          "Jeudi entre 16 h et 17 h.",
+          "Mardi entre 12 h et 13 h.",
+          "Tous les jours à 16 h."
+        ]
+      },
+      {
+        "prompt": "Pourquoi prendre rendez-vous ?",
+        "answer": "Pour être sûr que le professeur est disponible."
+      }
+    ],
+    "task": "Demandez un rendez-vous pour récupérer votre copie. Dites quelle partie vous aimeriez revoir avec le professeur.",
+    "model": "Bonjour, puis-je passer jeudi à 16 h 15 pour récupérer ma copie ? J’aimerais comprendre pourquoi j’ai perdu deux points au problème sur les pourcentages."
+  },
+  {
+    "id": "rendez-vous-de-retour-sur-loral",
+    "title": "Rendez-vous de retour sur l’oral",
+    "genre": "email",
+    "sender": "Tuteur d’expression",
+    "body": "Le retour dure dix minutes. Apportez une question et un exemple de difficulté rencontrée pendant l’oral. Si vous souhaitez écouter un extrait de votre enregistrement, prévenez le tuteur dans votre réponse.",
+    "questions": [
+      {
+        "prompt": "Que faut-il préparer pour le rendez-vous ?",
+        "answer": "Une question et un exemple de difficulté.",
+        "options": [
+          "Une question et un exemple de difficulté.",
+          "Un nouveau dialogue complet.",
+          "L’autorisation du surveillant."
+        ]
+      },
+      {
+        "prompt": "Comment demander l’écoute d’un extrait ?",
+        "answer": "En le demandant dans la réponse au message."
+      }
+    ],
+    "task": "Préparez votre demande au tuteur. Décrivez la difficulté et sollicitez l’écoute d’un court passage.",
+    "model": "Bonjour, je voudrais revoir le moment où je dois négocier une autre heure. J’ai compris la question, mais j’ai répondu très vite. Pourrions-nous écouter ce passage ensemble ?"
+  },
+  {
+    "id": "demander-une-explication-sur-un-critere",
+    "title": "Demander une explication sur un critère",
+    "genre": "email",
+    "sender": "Professeur principal",
+    "body": "Après le retour des copies, vous pouvez demander une explication sur un critère précis. Citez un passage de votre réponse et formulez une question. L’enseignant explique le barème pendant un court échange.",
+    "questions": [
+      {
+        "prompt": "Sur quoi doit porter la demande ?",
+        "answer": "Sur un critère précis.",
+        "options": [
+          "Sur un critère précis.",
+          "Sur la réussite des autres.",
+          "Sur la date de l’examen suivant."
+        ]
+      },
+      {
+        "prompt": "Que faut-il citer ?",
+        "answer": "Un passage de sa propre réponse."
+      }
+    ],
+    "task": "Demandez pourquoi l’argument de votre second paragraphe a été jugé incomplet. Citez votre idée et formulez une question précise.",
+    "model": "Dans le second paragraphe, j’ai écrit que le bus évite de chercher une place de parking. Fallait-il aussi donner un exemple pour développer cet argument ?"
+  },
+  {
+    "id": "preparer-trois-soirees-de-travail",
+    "title": "Préparer trois soirées de travail",
+    "genre": "affiche",
+    "sender": "Tutorat des élèves",
+    "body": "Le tutorat organise une salle calme du lundi au mercredi. Lundi, une personne explique les notions. Mardi, on fait des exercices en groupe. Mercredi, la salle est réservée au travail individuel.",
+    "questions": [
+      {
+        "prompt": "Quel jour est réservé au travail individuel ?",
+        "answer": "Mercredi.",
+        "options": [
+          "Mercredi.",
+          "Mardi.",
+          "Lundi."
+        ]
+      },
+      {
+        "prompt": "Quand peut-on poser des questions sur les notions ?",
+        "answer": "Lundi."
+      }
+    ],
+    "task": "Proposez un programme à un camarade qui ne comprend pas la leçon et veut ensuite s’entraîner seul.",
+    "model": "Viens lundi pour poser tes questions sur la leçon. Mercredi, on pourra chacun refaire deux exercices au calme et comparer nos idées à la sortie."
+  },
+  {
+    "id": "lepreuve-pratique-en-atelier",
+    "title": "L’épreuve pratique en atelier",
+    "genre": "panneau",
+    "sender": "Coordination des ateliers",
+    "body": "Apportez un tablier et fermez vos cheveux longs. Les pinces et les lunettes de protection sont fournies. Les cinq premières minutes servent à lire la fiche avant de toucher les outils.",
+    "questions": [
+      {
+        "prompt": "Quel objet personnel doit-on apporter ?",
+        "answer": "Un tablier.",
+        "options": [
+          "Un tablier.",
+          "Des pinces.",
+          "Des lunettes de protection."
+        ]
+      },
+      {
+        "prompt": "Que fait-on pendant les cinq premières minutes ?",
+        "answer": "On lit la fiche."
+      }
+    ],
+    "task": "Un élève a prévu d’apporter ses propres pinces. Écrivez-lui ce qui est fourni et expliquez comment débute l’épreuve.",
+    "model": "Les pinces et les lunettes sont déjà fournies. Apporte surtout ton tablier. Au début, on lit la fiche pendant cinq minutes avant d’utiliser les outils."
+  },
+  {
+    "id": "resultats-decales-de-deux-jours",
+    "title": "Résultats décalés de deux jours",
+    "genre": "email",
+    "sender": "Direction des études",
+    "body": "Une panne a empêché la vérification de toutes les notes. Les résultats paraîtront jeudi à la place de mardi. Si une inscription se termine avant jeudi, demandez une attestation provisoire au secrétariat.",
+    "questions": [
+      {
+        "prompt": "Quand les résultats seront-ils disponibles ?",
+        "answer": "Jeudi.",
+        "options": [
+          "Jeudi.",
+          "Mardi.",
+          "Vendredi."
+        ]
+      },
+      {
+        "prompt": "Que peut-on demander si une inscription ferme mercredi ?",
+        "answer": "Une attestation provisoire."
+      }
+    ],
+    "task": "Demandez une attestation provisoire. Donnez la date de clôture de votre inscription et précisez le type de document nécessaire.",
+    "model": "Bonjour, mon inscription au stage se termine mercredi à 17 h. Pourriez-vous me délivrer une attestation provisoire de passage de l’examen avant cette date ?"
+  },
+  {
+    "id": "obtenir-le-releve-des-notes",
+    "title": "Obtenir le relevé des notes",
+    "genre": "email",
+    "sender": "Secrétariat du lycée",
+    "body": "Le relevé signé se retire sur présentation d’une carte d’identité. Si une autre personne vient à votre place, elle apporte votre autorisation signée et sa propre pièce d’identité. Le retrait est possible le matin.",
+    "questions": [
+      {
+        "prompt": "Que présente une personne qui vient pour vous ?",
+        "answer": "Votre autorisation et sa propre pièce d’identité.",
+        "options": [
+          "Votre autorisation et sa propre pièce d’identité.",
+          "Votre emploi du temps.",
+          "Le bulletin du mois précédent."
+        ]
+      },
+      {
+        "prompt": "À quel moment se fait le retrait ?",
+        "answer": "Le matin."
+      }
+    ],
+    "task": "Rédigez l’autorisation pour qu’un membre de votre famille retire le relevé. Donnez un nom fictif, la date et l’objet de l’autorisation.",
+    "model": "J’autorise mon frère David Lima à retirer mon relevé de notes au secrétariat le jeudi 12 juin. Il se présentera avec sa carte d’identité. Ana Lima."
+  },
+  {
+    "id": "un-observateur-pendant-loral",
+    "title": "Un observateur pendant l’oral",
+    "genre": "email",
+    "sender": "Responsables de l’épreuve",
+    "body": "Un formateur peut assister à certains oraux pour vérifier l’organisation. Il n’intervient pas dans le dialogue et ne donne aucune note. Vous serez informé de sa présence avant le début.",
+    "questions": [
+      {
+        "prompt": "Quel rôle remplit l’observateur ?",
+        "answer": "Il vérifie l’organisation.",
+        "options": [
+          "Il vérifie l’organisation.",
+          "Il conduit le dialogue.",
+          "Il note les candidats."
+        ]
+      },
+      {
+        "prompt": "Quand informe-t-on le candidat ?",
+        "answer": "Avant le début."
+      }
+    ],
+    "task": "Expliquez à une amie inquiète ce que fait l’observateur. Donnez une idée pour se concentrer sur le dialogue pendant l’épreuve.",
+    "model": "L’observateur vérifie comment l’épreuve se déroule et ne te note pas. Regarde surtout la personne avec qui tu parles et concentre-toi sur sa demande."
+  },
+  {
+    "id": "un-numero-a-la-place-du-nom",
+    "title": "Un numéro à la place du nom",
+    "genre": "panneau",
+    "sender": "Bureau des épreuves écrites",
+    "body": "Inscrivez le code de votre convocation sur la copie. Votre nom reste sur la feuille séparée, remise au surveillant. La correction se fait à partir du code pour que les copies restent anonymes.",
+    "questions": [
+      {
+        "prompt": "Que voit la personne qui corrige ?",
+        "answer": "Le code.",
+        "options": [
+          "Le code.",
+          "Le nom et l’adresse.",
+          "Le nom de la classe seulement."
+        ]
+      },
+      {
+        "prompt": "À qui remet-on la feuille avec son nom ?",
+        "answer": "Au surveillant."
+      }
+    ],
+    "task": "Rassurez un camarade qui hésite entre écrire le code ou son nom sur la copie. Expliquez l’objectif de cette organisation.",
+    "model": "Mets le code de la convocation sur ta copie. Garde ton nom sur la feuille remise au surveillant. Ainsi la personne qui corrige ne sait pas qui a écrit."
+  },
+  {
+    "id": "decouvrir-le-format-des-epreuves",
+    "title": "Découvrir le format des épreuves",
+    "genre": "publicite",
+    "sender": "Médiathèque du lycée",
+    "body": "Samedi, un atelier explique les durées et le matériel autorisé. Apportez une convocation ou le nom exact de votre épreuve. L’atelier présente des exemples, puis les participants essaient une courte tâche.",
+    "questions": [
+      {
+        "prompt": "Que présente l’atelier avant la pratique ?",
+        "answer": "Des exemples.",
+        "options": [
+          "Des exemples.",
+          "Les résultats.",
+          "Les listes des candidats."
+        ]
+      },
+      {
+        "prompt": "Quel document peut aider l’animateur ?",
+        "answer": "La convocation."
+      }
+    ],
+    "task": "Invitez une camarade à l’atelier et proposez une question à poser sur le matériel autorisé.",
+    "model": "Tu veux venir à la médiathèque samedi ? On pourra demander si un dictionnaire est permis à notre épreuve et essayer une tâche ensemble."
+  }
+]

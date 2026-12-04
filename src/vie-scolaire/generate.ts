@@ -4,11 +4,11 @@ import { completionFicheItems } from '@/grammaire/exercises/completion-fiche'
 import { grammarWordCards } from '@/grammaire/exercises/word-vocab'
 import { shuffle, type Rng } from '@/math/rng'
 import type { MathItem, PageConfig } from '@/math/types'
-import type { TcfCoComplet, TcfExercise } from '@/tcf/types'
+import type { TcfCoComplet } from '@/tcf/types'
 import { SCHOOL_KINDS, isSchoolKind } from './catalog'
 import { SCHOOL_LESSONS } from './lecons'
-import { schoolTcfLevels, selectedSchoolAudio } from './listening'
-import { schoolQuestion } from './questions'
+import { selectedSchoolAudio } from './listening'
+import { schoolCommunicationBank } from './communication'
 import { isVieScolaireType, type SchoolLesson, type SchoolLevel, type SchoolPicture } from './types'
 import vocabularyAudio from './vocabulaire-audio.json'
 
@@ -31,8 +31,11 @@ export function schoolPageBreaks(typeId: string, count: number, columns: number,
     const cardsPerPage = Math.max(1, columns) * rowsPerPage
     if (count > cardsPerPage) return Array.from({ length: count }, (_, index) => (index + 1) % cardsPerPage === 0)
   }
+  if (isSchoolKind(typeId, 'ce') && (a5 || count > 6)) {
+    const questionsPerPage = a5 ? 2 : 5
+    return Array.from({ length: count }, (_, index) => index % questionsPerPage === 0)
+  }
   if (!a5) return
-  if (isSchoolKind(typeId, 'ce')) return count > 4 ? [true, false, true] : [true]
   if (isSchoolKind(typeId, 'pratique') && count > 3) return [false, true]
 }
 
@@ -67,40 +70,6 @@ function theoryItems(lesson: SchoolLesson, a5: boolean): MathItem[] {
       : lesson.example),
     theory({ kind: 'practice', instruction: 'J’essaie', items: [lesson.practice] }),
   ]
-}
-
-function communication(lesson: SchoolLesson, kind: 'ce' | 'po' | 'pe'): TcfExercise {
-  const common = {
-    id: `vie-scolaire-${lesson.id}-${kind}`,
-    niveau: schoolTcfLevels[lesson.level],
-    theme: lesson.title,
-    scene: lesson.title,
-    questions: [],
-  }
-  switch (kind) {
-    case 'ce':
-      return {
-        ...common, competence: 'CE', type_exercice: 'annonce',
-        support: { titre: lesson.read.title, texte: lesson.read.lines.join('\n\n'), image: lesson.read.picture?.src ?? null },
-        questions: lesson.read.questions.map(schoolQuestion),
-      }
-    case 'po':
-      return {
-        ...common, competence: 'PO', type_exercice: 'dialogue',
-        support: {
-          situation: lesson.speak.prompt,
-          images: lesson.speak.picture ? [lesson.speak.picture.src] : undefined,
-          repliques: [{ locuteur: 'eleve', texte: lesson.speak.model }],
-          repliques_au_corrige: true,
-        },
-      }
-    case 'pe': {
-      const support = { consigne: lesson.write.prompt, reponse_modele: lesson.write.model, nb_mots: {} }
-      return lesson.write.picture
-        ? { ...common, competence: 'PE', type_exercice: 'image_question', support: { ...support, image: lesson.write.picture.src } }
-        : { ...common, competence: 'PE', type_exercice: 'question_texte', support }
-    }
-  }
 }
 
 export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
@@ -150,9 +119,12 @@ export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
     case 'ce':
     case 'po':
     case 'pe': {
+      const bank = schoolCommunicationBank(config.topic, kind)
+      const exercise = bank.find(({ exercise }) => exercise.id === config.schoolSupportId)?.exercise ?? bank[0]?.exercise
+      if (!exercise) return null
       return {
-        instruction,
-        items: ficheCommunicationItems(communication(lesson, kind), config, rng, {
+        instruction: exercise.consigne ?? instruction,
+        items: ficheCommunicationItems(exercise, config, rng, {
           reference: 'Vie scolaire',
           writingLines: config.santePeLines ?? writingLines[lesson.level],
         }),

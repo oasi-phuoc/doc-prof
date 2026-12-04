@@ -1,0 +1,21 @@
+[
+  {
+    "id": "modifier-le-chemin-du-groupe",
+    "title": "Adapter le trajet du groupe jusqu’au musée",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-modifier-le-chemin-du-groupe.webp"
+    ],
+    "description": "Le groupe consulte un plan devant le musée. Léane indique la rampe située près de l’escalier.",
+    "questions": [
+      "Quels sont les deux accès visibles ?",
+      "Pourquoi le groupe consulte-t-il le plan ?",
+      "Comment annoncer le nouvel itinéraire et vérifier qu’il convient à tout le monde ?"
+    ],
+    "learner": "Léane, une déléguée qui organise l’arrivée du groupe",
+    "partner": "Camila, qui a préparé le trajet à pied",
+    "place": "l’entrée du musée",
+    "task": "Proposez un chemin commun qui évite les marches. Vérifiez la longueur du détour et indiquez comment prévenir le guide.",
+    "model": "Le plan montre une rampe à droite. On peut passer tous ensemble de ce côté. Vérifions si le détour dure plus de cinq minutes, puis je signale au guide par quelle porte nous arrivons.",
+    "reply": "Oui, suivons la rampe ensemble. Si le passage est fermé, j’appellerai le guide pour demander l’accès au groupe."
+  }
+]

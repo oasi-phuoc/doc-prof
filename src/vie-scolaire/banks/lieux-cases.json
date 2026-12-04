@@ -1,0 +1,458 @@
+[
+  {
+    "id": "la-salle-de-musique-au-sous-sol",
+    "title": "La salle de musique au sous-sol",
+    "genre": "panneau",
+    "sender": "Plan de l’école",
+    "body": "Descends l’escalier à côté de l’accueil. Au sous-sol, tourne à gauche. La salle de musique est la deuxième porte.",
+    "questions": [
+      {
+        "prompt": "À quel étage se trouve la salle ?",
+        "answer": "Au sous-sol"
+      },
+      {
+        "prompt": "Après l’escalier, de quel côté faut-il tourner ?",
+        "answer": "À gauche"
+      }
+    ],
+    "task": "Écrivez à votre binôme comment rejoindre la salle depuis l’accueil.",
+    "model": "Descends l’escalier de l’accueil. Tourne à gauche : c’est la deuxième porte."
+  },
+  {
+    "id": "aller-au-bureau-de-la-doyenne",
+    "title": "Aller au bureau de la doyenne",
+    "genre": "email",
+    "sender": "Secrétariat",
+    "body": "Le bureau de la doyenne est au premier étage. Prends le couloir jaune. Le bureau est entre la salle 14 et l’escalier.",
+    "questions": [
+      {
+        "prompt": "À quel étage se trouve le bureau ?",
+        "answer": "Au premier étage"
+      },
+      {
+        "prompt": "Entre quels endroits est-il ?",
+        "answer": "La salle 14 et l’escalier"
+      }
+    ],
+    "task": "Un ami ne voit pas le couloir jaune. Précisez l’étage et le numéro de salle à repérer.",
+    "model": "Monte au premier étage et cherche la salle 14. Le bureau est juste à côté."
+  },
+  {
+    "id": "le-point-de-rendez-vous-sous-le-preau",
+    "title": "Le point de rendez-vous sous le préau",
+    "genre": "whatsapp",
+    "sender": "Rania",
+    "body": "Je suis sous le préau. Pour venir, traverse la cour. Je suis près du banc en bois, à gauche de la porte vitrée.",
+    "questions": [
+      {
+        "prompt": "Que faut-il traverser ?",
+        "answer": "La cour"
+      },
+      {
+        "prompt": "Près de quel objet Rania attend-elle ?",
+        "answer": "Près du banc en bois"
+      }
+    ],
+    "task": "Confirmez que vous retrouvez Rania au bon endroit.",
+    "model": "J’arrive sous le préau. Je te retrouve près du banc en bois."
+  },
+  {
+    "id": "trouver-les-objets-perdus",
+    "title": "Trouver les objets perdus",
+    "genre": "panneau",
+    "sender": "Hall des élèves",
+    "body": "Les objets trouvés sont à l’accueil. Entre par la porte de droite. Le casier est sous le comptoir.",
+    "questions": [
+      {
+        "prompt": "Par quelle porte entrer ?",
+        "answer": "La porte de droite"
+      },
+      {
+        "prompt": "Où se trouve le casier ?",
+        "answer": "Sous le comptoir"
+      }
+    ],
+    "task": "Écrivez à une camarade où trouver son écharpe perdue.",
+    "model": "Va à l’accueil par la porte de droite. Le casier est sous le comptoir."
+  },
+  {
+    "id": "les-toilettes-accessibles",
+    "title": "Les toilettes accessibles",
+    "genre": "affiche",
+    "sender": "Bâtiment A",
+    "body": "Les toilettes accessibles sont au rez-de-chaussée. Depuis le hall, suis le chemin bleu. Elles sont près de l’ascenseur.",
+    "questions": [
+      {
+        "prompt": "Quel chemin faut-il suivre depuis le hall ?",
+        "answer": "Le chemin bleu"
+      },
+      {
+        "prompt": "Près de quoi se trouvent les toilettes ?",
+        "answer": "Près de l’ascenseur"
+      }
+    ],
+    "task": "Envoyez le trajet de l’entrée aux toilettes accessibles.",
+    "model": "Depuis le hall, suis le chemin bleu. Les toilettes sont à côté de l’ascenseur."
+  },
+  {
+    "id": "lacces-a-la-cantine-pendant-les-travaux",
+    "title": "L’accès à la cantine pendant les travaux",
+    "genre": "email",
+    "sender": "Intendance",
+    "body": "L’entrée de la cantine côté cour est fermée. Entrez par la petite porte du gymnase. Suivez les flèches sur le sol.",
+    "questions": [
+      {
+        "prompt": "Quelle entrée est fermée ?",
+        "answer": "L’entrée côté cour"
+      },
+      {
+        "prompt": "Qu’est-ce qui indique le chemin ?",
+        "answer": "Les flèches sur le sol"
+      }
+    ],
+    "task": "Prévenez le groupe de l’entrée à prendre pour manger.",
+    "model": "Passez par la petite porte du gymnase. Suivez les flèches jusqu’à la cantine."
+  },
+  {
+    "id": "le-retour-des-livres-en-dehors-des-heures",
+    "title": "Le retour des livres en dehors des heures",
+    "genre": "panneau",
+    "sender": "Bibliothèque",
+    "body": "Quand la bibliothèque est fermée, utilise la boîte de retour. Elle se trouve à droite de l’entrée. Elle est noire avec une grande fente.",
+    "questions": [
+      {
+        "prompt": "De quelle couleur est la boîte de retour ?",
+        "answer": "Noire"
+      },
+      {
+        "prompt": "De quel côté de l’entrée est-elle ?",
+        "answer": "À droite"
+      }
+    ],
+    "task": "Expliquez à un ami où déposer un livre alors que la bibliothèque est fermée.",
+    "model": "Mets le livre dans la boîte noire à droite de l’entrée."
+  },
+  {
+    "id": "retrouver-la-cour-calme",
+    "title": "Retrouver la cour calme",
+    "genre": "whatsapp",
+    "sender": "Jade",
+    "body": "La cour calme est derrière le bâtiment B. Passe par l’allée le long de la grille. Ne passe pas par le parking.",
+    "questions": [
+      {
+        "prompt": "Derrière quel bâtiment est la cour ?",
+        "answer": "Le bâtiment B"
+      },
+      {
+        "prompt": "Par où ne faut-il pas passer ?",
+        "answer": "Par le parking"
+      }
+    ],
+    "task": "Dites par où vous allez passer pour rejoindre Jade.",
+    "model": "Je passe par l’allée le long de la grille. J’arrive derrière le bâtiment B."
+  },
+  {
+    "id": "une-autre-sortie-pour-le-cours-de-sport",
+    "title": "Une autre sortie pour le cours de sport",
+    "genre": "affiche",
+    "sender": "Gymnase",
+    "body": "Les vestiaires sont au fond à droite. La sortie habituelle près des vestiaires est fermée. Utilisez la porte vitrée devant les gradins.",
+    "questions": [
+      {
+        "prompt": "Où sont les vestiaires ?",
+        "answer": "Au fond à droite"
+      },
+      {
+        "prompt": "Quelle porte faut-il prendre pour sortir ?",
+        "answer": "La porte vitrée devant les gradins"
+      }
+    ],
+    "task": "Écrivez une consigne à votre équipe pour la sortie après l’activité.",
+    "model": "Sortez par la porte vitrée devant les gradins."
+  },
+  {
+    "id": "remettre-un-formulaire-dans-la-bonne-boite",
+    "title": "Remettre un formulaire dans la bonne boîte",
+    "genre": "email",
+    "sender": "Accueil des familles",
+    "body": "Le casier pour les formulaires est près de la salle 1. Cherchez la boîte verte. La boîte bleue est pour le courrier des enseignants.",
+    "questions": [
+      {
+        "prompt": "Où sont les boîtes ?",
+        "answer": "Près de la salle 1"
+      },
+      {
+        "prompt": "Quelle boîte reçoit les formulaires ?",
+        "answer": "La boîte verte"
+      }
+    ],
+    "task": "Dites à votre parent où déposer le formulaire signé.",
+    "model": "Dépose le formulaire dans la boîte verte près de la salle 1."
+  },
+  {
+    "id": "prendre-lascenseur-du-batiment-c",
+    "title": "Prendre l’ascenseur du bâtiment C",
+    "genre": "panneau",
+    "sender": "Travaux",
+    "body": "L’escalier du bâtiment C est fermé. L’ascenseur est derrière la colonne grise. Pour la salle 25, choisissez le deuxième étage.",
+    "questions": [
+      {
+        "prompt": "Où se trouve l’ascenseur ?",
+        "answer": "Derrière la colonne grise"
+      },
+      {
+        "prompt": "Quel étage faut-il choisir pour la salle 25 ?",
+        "answer": "Le deuxième étage"
+      }
+    ],
+    "task": "Envoyez à un visiteur les indications pour aller en salle 25.",
+    "model": "Prends l’ascenseur derrière la colonne grise et monte au deuxième étage."
+  },
+  {
+    "id": "une-salle-avec-le-meme-numero",
+    "title": "Une salle avec le même numéro",
+    "genre": "whatsapp",
+    "sender": "Nejma",
+    "body": "Ma salle est la 12 du bâtiment A. Il y a aussi une salle 12 dans le bâtiment B. Sur la porte de ma salle, il y a un cercle jaune.",
+    "questions": [
+      {
+        "prompt": "Dans quel bâtiment est la bonne salle ?",
+        "answer": "Le bâtiment A"
+      },
+      {
+        "prompt": "Quel signe se trouve sur la porte ?",
+        "answer": "Un cercle jaune"
+      }
+    ],
+    "task": "Écrivez une question pour vérifier le bâtiment et le signe avant d’entrer.",
+    "model": "C’est bien la salle 12 du bâtiment A, avec un cercle jaune ?"
+  },
+  {
+    "id": "le-point-deau-pres-du-terrain",
+    "title": "Le point d’eau près du terrain",
+    "genre": "affiche",
+    "sender": "Terrain de sport",
+    "body": "La fontaine est derrière le grillage du terrain. Passe par le petit portail. Le robinet à gauche est réservé au nettoyage.",
+    "questions": [
+      {
+        "prompt": "Où est la fontaine ?",
+        "answer": "Derrière le grillage"
+      },
+      {
+        "prompt": "Que trouve-t-on sur la gauche près de la fontaine ?",
+        "answer": "Le robinet de nettoyage"
+      }
+    ],
+    "task": "Donnez le chemin à un camarade qui veut remplir sa gourde.",
+    "model": "Passe par le petit portail du terrain. Prends de l’eau à la fontaine."
+  },
+  {
+    "id": "reperer-le-bureau-de-linfirmiere",
+    "title": "Repérer le bureau de l’infirmière",
+    "genre": "email",
+    "sender": "Accueil du collège",
+    "body": "L’infirmière reçoit au rez-de-chaussée, dans la salle 7. Son bureau est juste en face du secrétariat. Attendez sur la chaise bleue devant la porte.",
+    "questions": [
+      {
+        "prompt": "Quelle est la salle de l’infirmière ?",
+        "answer": "La salle 7"
+      },
+      {
+        "prompt": "Où faut-il attendre ?",
+        "answer": "Sur la chaise bleue"
+      }
+    ],
+    "task": "Écrivez à un ami où il peut vous attendre si vous allez voir l’infirmière.",
+    "model": "Attends-moi devant la salle 7, en face du secrétariat."
+  },
+  {
+    "id": "lentree-pour-les-visiteurs",
+    "title": "L’entrée pour les visiteurs",
+    "genre": "panneau",
+    "sender": "Visite de l’école",
+    "body": "Les élèves entrent par la cour. Les visiteurs entrent par la rue du Lac et s’arrêtent à l’accueil. L’accueil est après la première porte.",
+    "questions": [
+      {
+        "prompt": "Par où doivent entrer les visiteurs ?",
+        "answer": "Par la rue du Lac"
+      },
+      {
+        "prompt": "Où se trouve l’accueil ?",
+        "answer": "Après la première porte"
+      }
+    ],
+    "task": "Invitez une personne à venir à l’école et dites par où elle entre.",
+    "model": "Entre par la rue du Lac. Présente-toi à l’accueil après la première porte."
+  },
+  {
+    "id": "les-ordinateurs-pres-du-fond",
+    "title": "Les ordinateurs près du fond",
+    "genre": "whatsapp",
+    "sender": "Gabriel",
+    "body": "Je suis dans la salle informatique. La table libre est au fond à gauche. La prise est sous la table.",
+    "questions": [
+      {
+        "prompt": "Où est la table libre ?",
+        "answer": "Au fond à gauche"
+      },
+      {
+        "prompt": "Où se trouve la prise ?",
+        "answer": "Sous la table"
+      }
+    ],
+    "task": "Dites à votre partenaire où poser son ordinateur et où le brancher.",
+    "model": "Pose-le au fond à gauche. Branche-le à la prise sous la table."
+  },
+  {
+    "id": "le-coin-de-lecture-pendant-lexposition",
+    "title": "Le coin de lecture pendant l’exposition",
+    "genre": "panneau",
+    "sender": "Bibliothèque",
+    "body": "Le coin lecture déménage au premier étage pour la semaine. Prenez l’escalier de droite. Les coussins sont au fond du couloir.",
+    "questions": [
+      {
+        "prompt": "Quel étage faut-il rejoindre ?",
+        "answer": "Le premier étage"
+      },
+      {
+        "prompt": "Au fond du couloir, que peut-on repérer ?",
+        "answer": "Les coussins"
+      }
+    ],
+    "task": "Expliquez à un nouvel élève où se trouve le coin lecture cette semaine.",
+    "model": "Monte par l’escalier de droite. Au premier étage, va au fond du couloir."
+  },
+  {
+    "id": "recuperer-les-affaires-de-la-classe",
+    "title": "Récupérer les affaires de la classe",
+    "genre": "email",
+    "sender": "Responsable de salle",
+    "body": "Vos affaires ne sont plus en salle 6. Elles se trouvent dans le placard près de l’escalier vert. Demandez la clé au bureau 3.",
+    "questions": [
+      {
+        "prompt": "Où sont les affaires ?",
+        "answer": "Dans le placard près de l’escalier vert"
+      },
+      {
+        "prompt": "Où demander la clé ?",
+        "answer": "Au bureau 3"
+      }
+    ],
+    "task": "Demandez à un camarade d’aller chercher la clé avant de rejoindre le placard.",
+    "model": "Passe au bureau 3 pour la clé. Retrouve-moi près de l’escalier vert."
+  },
+  {
+    "id": "le-chemin-pour-la-salle-polyvalente",
+    "title": "Le chemin pour la salle polyvalente",
+    "genre": "affiche",
+    "sender": "Orientation dans le hall",
+    "body": "Suivez la ligne orange jusqu’à la grande fenêtre. La salle polyvalente est à votre droite. Il y a une double porte.",
+    "questions": [
+      {
+        "prompt": "Quelle ligne faut-il suivre ?",
+        "answer": "La ligne orange"
+      },
+      {
+        "prompt": "Quel type de porte faut-il chercher ?",
+        "answer": "Une double porte"
+      }
+    ],
+    "task": "Écrivez deux indications pour une personne qui part du hall.",
+    "model": "Suis la ligne orange. À la grande fenêtre, prends la double porte à droite."
+  },
+  {
+    "id": "un-casier-au-mauvais-etage",
+    "title": "Un casier au mauvais étage",
+    "genre": "whatsapp",
+    "sender": "Maël",
+    "body": "Je pensais que mon casier était au deuxième étage. Il est au premier, en face de la salle 10. C’est le numéro 27.",
+    "questions": [
+      {
+        "prompt": "À quel étage est le casier ?",
+        "answer": "Au premier étage"
+      },
+      {
+        "prompt": "Quel est le numéro du casier ?",
+        "answer": "27"
+      }
+    ],
+    "task": "Écrivez à Maël pour lui dire que vous l’attendez au bon étage, près du casier.",
+    "model": "Je suis au premier étage devant le casier 27, en face de la salle 10."
+  },
+  {
+    "id": "labri-a-velos-derriere-le-gymnase",
+    "title": "L’abri à vélos derrière le gymnase",
+    "genre": "panneau",
+    "sender": "École à vélo",
+    "body": "L’abri à vélos se trouve derrière le gymnase. L’entrée est à côté du grand arbre. Le portail ouvre vers l’extérieur.",
+    "questions": [
+      {
+        "prompt": "Où est l’abri ?",
+        "answer": "Derrière le gymnase"
+      },
+      {
+        "prompt": "Quel repère indique l’entrée ?",
+        "answer": "Le grand arbre"
+      }
+    ],
+    "task": "Expliquez à quelqu’un qui vient à vélo où rejoindre l’abri.",
+    "model": "Va derrière le gymnase. L’entrée de l’abri est près du grand arbre."
+  },
+  {
+    "id": "le-chemin-temporaire-entre-deux-batiments",
+    "title": "Le chemin temporaire entre deux bâtiments",
+    "genre": "email",
+    "sender": "Service des bâtiments",
+    "body": "Le passage couvert est fermé. Pour aller du bâtiment A au bâtiment B, traversez la cour en suivant les cônes orange.",
+    "questions": [
+      {
+        "prompt": "Quel passage est fermé ?",
+        "answer": "Le passage couvert"
+      },
+      {
+        "prompt": "Que faut-il suivre dans la cour ?",
+        "answer": "Les cônes orange"
+      }
+    ],
+    "task": "Prévenez un élève qui cherche le bâtiment B depuis le bâtiment A.",
+    "model": "Traverse la cour en suivant les cônes orange. Le passage couvert est fermé."
+  },
+  {
+    "id": "trouver-la-salle-du-club-apres-les-cours",
+    "title": "Trouver la salle du club après les cours",
+    "genre": "affiche",
+    "sender": "Club dessin",
+    "body": "Après 16 h, la grande porte du hall est fermée. Passe par la porte de la cour et monte jusqu’en salle 18.",
+    "questions": [
+      {
+        "prompt": "Quelle porte est fermée après 16 h ?",
+        "answer": "La grande porte du hall"
+      },
+      {
+        "prompt": "Dans quelle salle est le club ?",
+        "answer": "La salle 18"
+      }
+    ],
+    "task": "Invitez un ami au club. Dites quelle porte prendre et quel numéro chercher.",
+    "model": "Passe par la porte de la cour. Monte en salle 18 pour le club."
+  },
+  {
+    "id": "attendre-pres-du-tableau-des-menus",
+    "title": "Attendre près du tableau des menus",
+    "genre": "whatsapp",
+    "sender": "Ani",
+    "body": "J’ai rendez-vous avec toi à la cantine. Attends devant le tableau des menus, à droite des plateaux. Ne fais pas encore la queue.",
+    "questions": [
+      {
+        "prompt": "Quel tableau doit-on repérer ?",
+        "answer": "Le tableau des menus"
+      },
+      {
+        "prompt": "De quel côté des plateaux faut-il attendre ?",
+        "answer": "À droite"
+      }
+    ],
+    "task": "Répondez à Ani pour confirmer le lieu où vous attendez.",
+    "model": "Je t’attends devant le tableau des menus, à droite des plateaux."
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "essayer-le-club-de-musique",
+    "title": "Demander un essai au club de musique",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-essayer-le-club-de-musique.webp"
+    ],
+    "description": "L’élève porte un étui de guitare et parle à la personne qui anime le club. D’autres élèves jouent dans la salle.",
+    "questions": [
+      "Où a lieu l’échange ?",
+      "Qu’est-ce que l’élève a apporté ?",
+      "Que peut-elle demander avant de s’inscrire ?"
+    ],
+    "learner": "une élève qui joue quelques morceaux à la guitare",
+    "partner": "la responsable du club",
+    "place": "la salle de musique",
+    "task": "Demandez si vous pouvez essayer le club sans vous engager. Vérifiez ce que vous devez apporter.",
+    "model": "Bonjour, je débute à la guitare. Est-ce que je peux assister à une répétition avant de m’inscrire ? Je dois apporter seulement ma guitare ?",
+    "reply": "Oui. Apporte ta guitare mercredi à 16 h. Nous prêtons les partitions et tu pourras décider après la répétition."
+  }
+]

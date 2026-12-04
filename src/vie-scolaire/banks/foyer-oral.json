@@ -1,0 +1,21 @@
+[
+  {
+    "id": "changer-de-tour-de-vaisselle",
+    "title": "Échanger un tour de vaisselle au foyer",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-changer-de-tour-de-vaisselle.webp"
+    ],
+    "description": "Dans la cuisine du foyer, Alicia désigne la vaisselle près de l’évier pendant que Tenzin l’écoute.",
+    "questions": [
+      "Où sont les deux jeunes ?",
+      "Quel objet parmi les suivants les aide à comprendre la situation, le lit ou l’évier ?",
+      "Que peut suggérer Tenzin s’il est pris ce soir ?"
+    ],
+    "learner": "Tenzin, un résident qui finit les cours tard jeudi",
+    "partner": "Alicia, une colocataire",
+    "place": "la cuisine du foyer",
+    "task": "Demandez d’échanger votre tour. Proposez une date précise pour rendre le service.",
+    "model": "Est-ce que tu peux faire la vaisselle jeudi à ma place ? Je finis les cours tard. Je peux te remplacer dimanche après le repas.",
+    "reply": "D’accord pour jeudi et dimanche. On change les deux noms ensemble sur le tableau."
+  }
+]

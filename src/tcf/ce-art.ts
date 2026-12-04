@@ -2,6 +2,7 @@ import ARTWORKS from './content/ce-art.json'
 import FORMATS from './content/ce-document-formats.json'
 import SANTE_ARTWORKS from '@/sante/ce-art.json'
 import SOCIETE_ARTWORKS from '@/societe/ce-art.json'
+import SCHOOL_ARTWORKS from '@/vie-scolaire/ce-art.json'
 import type { TcfCeExercise } from './types'
 
 export type CeArtwork = {
@@ -19,7 +20,7 @@ export type CeArtwork = {
 }
 export const CE_ARTWORKS: CeArtwork[] = ARTWORKS as CeArtwork[]
 const formats: Record<string, { genre: string }> = FORMATS
-const domainArtById = new Map<string, CeArtwork>(([...SANTE_ARTWORKS, ...SOCIETE_ARTWORKS] as CeArtwork[]).map(art => [art.id, art]))
+const domainArtById = new Map<string, CeArtwork>(([...SANTE_ARTWORKS, ...SOCIETE_ARTWORKS, ...SCHOOL_ARTWORKS] as CeArtwork[]).map(art => [art.id, art]))
 export function ceArtKey(ex: TcfCeExercise): string {
   return JSON.stringify({ support: ex.support, scene: ex.scene, theme: ex.theme })
 }

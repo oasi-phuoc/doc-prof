@@ -27,6 +27,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     santePeLines: page.santePeLines,
     santeBodyGameLevel: page.santeBodyGameLevel,
     santeBodyTextId: page.santeBodyTextId,
+    schoolSupportId: page.schoolSupportId,
     santeBodyGameFormat: page.santeBodyGameFormat,
     santeListeningFormat: page.santeListeningFormat,
     santeListeningTrack: page.santeListeningTrack,
@@ -172,6 +173,7 @@ export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig
     santePainFormat: block.santePainFormat,
     santePainComprehensionFormat: block.santePainComprehensionFormat,
     santePeLines: block.santePeLines,
+    schoolSupportId: block.schoolSupportId,
     mathTheoryStepNumbering: block.mathTheoryStepNumbering, extraBlocks:undefined }
 }
 

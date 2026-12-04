@@ -1,0 +1,578 @@
+[
+  {
+    "id": "deux-jours-deux-envies",
+    "title": "Deux jours deux envies",
+    "genre": "whatsapp",
+    "sender": "Mila",
+    "body": "Samedi je garde mon frère jusqu’à 16 h. Dimanche, je suis libre dès 10 h. On peut aller à la piscine samedi soir ou pique-niquer le dimanche midi.",
+    "questions": [
+      {
+        "prompt": "Quand Mila garde-t-elle son frère ?",
+        "answer": "Samedi jusqu’à 16 h.",
+        "options": [
+          "Samedi jusqu’à 16 h.",
+          "Dimanche avant 10 h.",
+          "Tout le week-end."
+        ]
+      },
+      {
+        "prompt": "Quelle activité propose-t-elle le dimanche ?",
+        "answer": "Un pique-nique."
+      }
+    ],
+    "task": "Répondez à Mila. Choisissez une activité et proposez une heure de rendez-vous.",
+    "model": "Le pique-nique me plaît. Retrouvons-nous dimanche à 11 h 45 devant le parc. J’apporte du pain."
+  },
+  {
+    "id": "le-cinema-remplace-le-marche",
+    "title": "Le cinéma remplace le marché",
+    "genre": "email",
+    "sender": "Centre de loisirs",
+    "body": "Il pleuvra demain. La visite du marché est annulée. Les jeunes inscrits peuvent voir un film à la salle municipale à 14 h. Confirmez avant 11 h pour garder votre place.",
+    "questions": [
+      {
+        "prompt": "Pourquoi la visite est-elle annulée ?",
+        "answer": "À cause de la pluie.",
+        "options": [
+          "À cause de la pluie.",
+          "À cause d’une grève.",
+          "À cause d’un examen."
+        ]
+      },
+      {
+        "prompt": "Avant quelle heure faut-il confirmer ?",
+        "answer": "Avant 11 h."
+      }
+    ],
+    "task": "Confirmez votre présence au cinéma par mail. Demandez à quelle heure le film se termine.",
+    "model": "Bonjour, je confirme ma présence au film de 14 h. À quelle heure pourra-t-on venir me chercher ? Merci."
+  },
+  {
+    "id": "chacun-apporte-un-plat",
+    "title": "Chacun apporte un plat",
+    "genre": "whatsapp",
+    "sender": "Le groupe famille",
+    "body": "Le repas est chez Noura dimanche. Noura prépare le plat chaud. Je prends les verres et le pain. Il manque un dessert pour six personnes.",
+    "questions": [
+      {
+        "prompt": "Qui prépare le plat chaud ?",
+        "answer": "Noura.",
+        "options": [
+          "Noura.",
+          "Le voisin.",
+          "La personne qui apporte le dessert."
+        ]
+      },
+      {
+        "prompt": "Que manque-t-il ?",
+        "answer": "Un dessert pour six personnes."
+      }
+    ],
+    "task": "Proposez un dessert dans le groupe. Demandez si quelqu’un ne peut pas manger un ingrédient.",
+    "model": "Je peux apporter un gâteau aux pommes pour six. Est-ce que quelqu’un doit éviter les œufs ?"
+  },
+  {
+    "id": "le-tournoi-commence-au-gymnase",
+    "title": "Le tournoi commence au gymnase",
+    "genre": "panneau",
+    "sender": "Service des sports",
+    "body": "Les équipes de six se présentent à 8 h 45 au gymnase. Les matchs se jouent dehors après l’appel. Chaque équipe apporte une gourde par joueur.",
+    "questions": [
+      {
+        "prompt": "Où commence le rassemblement ?",
+        "answer": "Au gymnase.",
+        "options": [
+          "Au gymnase.",
+          "À la gare.",
+          "Sur le terrain."
+        ]
+      },
+      {
+        "prompt": "Combien de joueurs une équipe compte-t-elle ?",
+        "answer": "Six."
+      }
+    ],
+    "task": "Une joueuse vous demande où vous retrouver pour le tournoi. Donnez le lieu et rappelez quoi apporter.",
+    "model": "On se retrouve au gymnase vers 8 h 35. Pense à ta gourde. Les matchs se jouent dehors après l’appel."
+  },
+  {
+    "id": "echange-de-livres-en-plein-air",
+    "title": "Échange de livres en plein air",
+    "genre": "affiche",
+    "sender": "Les amis de la bibliothèque",
+    "body": "Dimanche, déposez jusqu’à cinq livres en bon état à la table centrale. Vous pouvez partir avec le même nombre de livres. Les romans abîmés ne sont pas acceptés.",
+    "questions": [
+      {
+        "prompt": "Où dépose-t-on les livres ?",
+        "answer": "À la table centrale.",
+        "options": [
+          "À la table centrale.",
+          "Au café.",
+          "Dans la boîte aux lettres."
+        ]
+      },
+      {
+        "prompt": "Puis-je prendre quatre livres si j’en apporte deux ?",
+        "answer": "Non, je peux en prendre deux."
+      }
+    ],
+    "task": "Écrivez à une amie pour l’inviter à l’échange. Dites combien de livres vous apporterez et demandez-lui ce qu’elle aime lire.",
+    "model": "J’apporte trois romans à l’échange dimanche. Tu viens avec moi ? Est-ce que tu aimes les histoires policières ?"
+  },
+  {
+    "id": "depart-reporte-pour-neuchatel",
+    "title": "Départ reporté pour Neuchâtel",
+    "genre": "panneau",
+    "sender": "Gare régionale",
+    "body": "Le train pour Neuchâtel prévu à 10 h 07 partira à 10 h 32 de la voie 3. Le café de la gare reste ouvert pendant l’attente.",
+    "questions": [
+      {
+        "prompt": "De quelle voie part le train ?",
+        "answer": "De la voie 3.",
+        "options": [
+          "De la voie 3.",
+          "De la voie 1.",
+          "De la voie 7."
+        ]
+      },
+      {
+        "prompt": "De combien de minutes le départ est-il retardé ?",
+        "answer": "De 25 minutes."
+      }
+    ],
+    "task": "Prévenez la personne qui vous attend à l’arrivée. Donnez la nouvelle heure de départ et proposez de confirmer l’arrivée plus tard.",
+    "model": "Mon train part à 10 h 32, avec 25 minutes de retard. Je te donne mon heure d’arrivée quand on sera en route."
+  },
+  {
+    "id": "une-place-de-theatre-se-libere",
+    "title": "Une place de théâtre se libère",
+    "genre": "whatsapp",
+    "sender": "Ilan",
+    "body": "Une amie est malade et j’ai une place libre pour le spectacle de 19 h. Je serai devant le théâtre à 18 h 40. Si tu viens, prends une pièce pour le vestiaire.",
+    "questions": [
+      {
+        "prompt": "Pourquoi y a-t-il une place libre ?",
+        "answer": "Une amie est malade.",
+        "options": [
+          "Une amie est malade.",
+          "Le spectacle change de salle.",
+          "Une place a été oubliée."
+        ]
+      },
+      {
+        "prompt": "Quand Ilan sera-t-il devant le théâtre ?",
+        "answer": "À 18 h 40."
+      }
+    ],
+    "task": "Acceptez ou refusez l’invitation. Donnez une raison si vous ne pouvez pas arriver à 18 h 40.",
+    "model": "J’aimerais venir. Je finis à 18 h 45, mais je pourrai être devant le théâtre à 18 h 55. C’est encore possible ?"
+  },
+  {
+    "id": "on-change-le-menu",
+    "title": "On change le menu",
+    "genre": "whatsapp",
+    "sender": "Zoé",
+    "body": "La tarte est tombée quand j’ai sorti le plat. Il reste du riz, des légumes et du fromage. Passe prendre les amis à 18 h, je prépare un autre plat.",
+    "questions": [
+      {
+        "prompt": "Qu’est-il arrivé à la tarte ?",
+        "answer": "Elle est tombée.",
+        "options": [
+          "Elle est tombée.",
+          "Elle est trop froide.",
+          "Elle a été mangée."
+        ]
+      },
+      {
+        "prompt": "À quelle heure faut-il passer prendre les amis ?",
+        "answer": "À 18 h."
+      }
+    ],
+    "task": "Rassurez Zoé et proposez une aide concrète avant le repas.",
+    "model": "Ne t’en fais pas pour la tarte. Je peux apporter une salade. Je prends les amis à 18 h et je t’aide à mettre la table."
+  },
+  {
+    "id": "sous-titres-a-la-seance-de-17-h",
+    "title": "Sous-titres à la séance de 17 h",
+    "genre": "publicite",
+    "sender": "Cinéma du quartier",
+    "body": "Samedi à 17 h, découvrez le film en français avec des sous-titres en français. Le même film passe à 20 h sans sous-titres. Tarif jeune sur présentation d’une carte.",
+    "questions": [
+      {
+        "prompt": "Quelle séance a des sous-titres ?",
+        "answer": "Celle de 17 h.",
+        "options": [
+          "Celle de 17 h.",
+          "Celle de 20 h.",
+          "Les deux séances."
+        ]
+      },
+      {
+        "prompt": "Que montre-t-on pour le tarif jeune ?",
+        "answer": "Une carte."
+      }
+    ],
+    "task": "Comparez les séances avec un ami et justifiez votre choix. Proposez un rendez-vous.",
+    "model": "Je préfère la séance de 17 h, parce que je comprends mieux avec les sous-titres. On se retrouve à 16 h 45 à la caisse ?"
+  },
+  {
+    "id": "une-visite-par-la-porte-du-jardin",
+    "title": "Une visite par la porte du jardin",
+    "genre": "email",
+    "sender": "Maison du patrimoine",
+    "body": "La porte principale possède cinq marches. Pour une entrée sans marches, sonnez à la porte du jardin, rue des Fleurs. Un guide viendra vous ouvrir samedi.",
+    "questions": [
+      {
+        "prompt": "Quelle porte n’a pas de marches ?",
+        "answer": "La porte du jardin.",
+        "options": [
+          "La porte du jardin.",
+          "La porte principale.",
+          "La porte du parking."
+        ]
+      },
+      {
+        "prompt": "Que doit-on faire à la porte du jardin ?",
+        "answer": "Sonner."
+      }
+    ],
+    "task": "Donnez à la personne qui vous accompagne le chemin et demandez-lui de vous attendre au bon endroit.",
+    "model": "Attends-moi rue des Fleurs devant la porte du jardin. On sonnera ensemble pour que le guide ouvre."
+  },
+  {
+    "id": "atelier-reparer-une-chambre-a-air",
+    "title": "Atelier réparer une chambre à air",
+    "genre": "affiche",
+    "sender": "Vélo libre",
+    "body": "Apportez votre vélo ou une roue seule dimanche de 10 h à midi. L’atelier prête les outils, mais chacun apporte une chambre à air de la bonne taille.",
+    "questions": [
+      {
+        "prompt": "Quel matériel est prêté ?",
+        "answer": "Les outils.",
+        "options": [
+          "Les outils.",
+          "Les vélos.",
+          "Les chambres à air."
+        ]
+      },
+      {
+        "prompt": "Avec une roue seule, puis-je participer ?",
+        "answer": "Oui."
+      }
+    ],
+    "task": "Écrivez à l’atelier pour annoncer votre venue. Demandez de l’aide pour trouver la taille de la chambre.",
+    "model": "Bonjour, je viendrai avec ma roue dimanche. Où puis-je lire la taille nécessaire sur le pneu ?"
+  },
+  {
+    "id": "le-bonnet-au-cafe",
+    "title": "Le bonnet au café",
+    "genre": "email",
+    "sender": "Café de la place",
+    "body": "Nous avons trouvé un bonnet gris sur la chaise près de la fenêtre. Il est dans le tiroir de la caisse. Passez avant 15 h dimanche et dites ce qui est cousu à l’intérieur.",
+    "questions": [
+      {
+        "prompt": "Où le bonnet a-t-il été trouvé ?",
+        "answer": "Près de la fenêtre.",
+        "options": [
+          "Près de la fenêtre.",
+          "Devant la porte.",
+          "Sous le comptoir."
+        ]
+      },
+      {
+        "prompt": "Quelle information faut-il donner pour le reprendre ?",
+        "answer": "Ce qui est cousu à l’intérieur."
+      }
+    ],
+    "task": "Réclamez poliment votre bonnet. Donnez un détail intérieur et l’heure à laquelle vous passerez.",
+    "model": "Bonjour, mon bonnet est gris avec ma première lettre cousue en bleu à l’intérieur. Je passerai dimanche à 14 h."
+  },
+  {
+    "id": "a-qui-appartient-cet-album",
+    "title": "À qui appartient cet album ?",
+    "genre": "affiche",
+    "sender": "Habitants du quartier",
+    "body": "Un album de photos a été trouvé samedi au pied du banc de l’arrêt des Marronniers. Il est bleu avec des fleurs sur la couverture. Contactez l’accueil de la mairie.",
+    "questions": [
+      {
+        "prompt": "La couverture est de quelle couleur ?",
+        "answer": "Bleue.",
+        "options": [
+          "Bleue.",
+          "Rouge.",
+          "Verte."
+        ]
+      },
+      {
+        "prompt": "Où faut-il s’adresser ?",
+        "answer": "À l’accueil de la mairie."
+      }
+    ],
+    "task": "Vous pensez que l’album appartient à votre tante. Écrivez-lui où il a été trouvé et demandez-lui de vérifier.",
+    "model": "Un album bleu à fleurs a été retrouvé à l’arrêt des Marronniers. C’est peut-être le tien. Peux-tu vérifier avant d’appeler la mairie ?"
+  },
+  {
+    "id": "planter-des-fraisiers-ensemble",
+    "title": "Planter des fraisiers ensemble",
+    "genre": "affiche",
+    "sender": "Le jardin collectif",
+    "body": "Samedi à 9 h, le jardin ouvre pour planter des fraisiers en bacs. Il reste quatre paires de gants à partager. Prévoyez des chaussures fermées.",
+    "questions": [
+      {
+        "prompt": "Que plante-t-on samedi ?",
+        "answer": "Des fraisiers.",
+        "options": [
+          "Des fraisiers.",
+          "Des sapins.",
+          "Des tulipes."
+        ]
+      },
+      {
+        "prompt": "Quelles chaussures faut-il porter ?",
+        "answer": "Des chaussures fermées."
+      }
+    ],
+    "task": "Invitez une voisine au jardin. Dites ce que vous avez déjà et posez une question sur un objet à apporter.",
+    "model": "Samedi on plante des fraisiers à 9 h. J’ai des chaussures fermées. Est-ce que tu as une paire de gants de jardin pour moi ?"
+  },
+  {
+    "id": "lheure-de-visite-a-la-residence",
+    "title": "L’heure de visite à la résidence",
+    "genre": "email",
+    "sender": "La résidence",
+    "body": "Les visites se font dimanche de 14 h à 16 h. L’entrée habituelle est fermée pour des travaux. Utilisez le portail derrière l’arrêt de bus.",
+    "questions": [
+      {
+        "prompt": "Pendant combien de temps les visites sont-elles possibles ?",
+        "answer": "Deux heures.",
+        "options": [
+          "Deux heures.",
+          "Une heure.",
+          "Trois heures."
+        ]
+      },
+      {
+        "prompt": "Pourquoi ne peut-on pas utiliser l’entrée habituelle ?",
+        "answer": "À cause de travaux."
+      }
+    ],
+    "task": "Écrivez à votre grand-père pour annoncer votre visite. Indiquez l’heure et l’entrée que vous prendrez.",
+    "model": "Bonjour papi, je viens dimanche à 14 h 30. Je passerai par le portail derrière l’arrêt de bus. Je t’apporte le journal."
+  },
+  {
+    "id": "un-coup-de-main-pour-letagere",
+    "title": "Un coup de main pour l’étagère",
+    "genre": "whatsapp",
+    "sender": "Voisins du 12",
+    "body": "Je monte une petite étagère dimanche. Il faut une deuxième personne pour tenir le côté gauche pendant que je visse. Je suis libre à 10 h ou à 17 h.",
+    "questions": [
+      {
+        "prompt": "Quel geste demande la personne ?",
+        "answer": "Tenir un côté de l’étagère.",
+        "options": [
+          "Tenir un côté de l’étagère.",
+          "Peindre l’étagère.",
+          "Acheter les vis."
+        ]
+      },
+      {
+        "prompt": "Quels créneaux sont proposés ?",
+        "answer": "10 h ou 17 h."
+      }
+    ],
+    "task": "Proposez votre aide à une heure et demandez combien de temps il faut prévoir.",
+    "model": "Je peux venir à 17 h pour tenir l’étagère. Dois-je prévoir une demi-heure ou plus ?"
+  },
+  {
+    "id": "latelier-photo-passe-au-dimanche",
+    "title": "L’atelier photo passe au dimanche",
+    "genre": "email",
+    "sender": "Animation jeunesse",
+    "body": "Le photographe ne peut pas venir samedi. L’atelier se fera dimanche de 11 h à 13 h, avec le même matériel. Si vous ne pouvez pas venir, signalez votre absence.",
+    "questions": [
+      {
+        "prompt": "Quel jour l’atelier aura-t-il lieu ?",
+        "answer": "Dimanche.",
+        "options": [
+          "Dimanche.",
+          "Samedi.",
+          "Vendredi."
+        ]
+      },
+      {
+        "prompt": "Que faire si on est absent ?",
+        "answer": "Le signaler."
+      }
+    ],
+    "task": "Prévenez le centre que vous ne pouvez pas venir dimanche et demandez s’il reste une autre date.",
+    "model": "Bonjour, je ne pourrai pas venir dimanche, car je serai avec ma famille. Cet atelier sera-t-il proposé une autre fois ?"
+  },
+  {
+    "id": "arrivee-apres-louverture",
+    "title": "Arrivée après l’ouverture",
+    "genre": "whatsapp",
+    "sender": "Anik",
+    "body": "Je me suis réveillé trop tard pour le départ du groupe. Allez au marché sans moi. Je prends le bus de 10 h 20 et vous rejoins au stand des fleurs.",
+    "questions": [
+      {
+        "prompt": "Pourquoi Anik ne part-il pas avec le groupe ?",
+        "answer": "Il s’est réveillé tard.",
+        "options": [
+          "Il s’est réveillé tard.",
+          "Il cherche de l’argent.",
+          "Il a déjà pris le bus."
+        ]
+      },
+      {
+        "prompt": "Où veut-il retrouver le groupe ?",
+        "answer": "Au stand des fleurs."
+      }
+    ],
+    "task": "Répondez à Anik en proposant un second lieu si le stand est fermé.",
+    "model": "On t’attend au stand des fleurs. S’il est fermé, viens devant la fontaine. Écris-moi en descendant du bus."
+  },
+  {
+    "id": "observer-les-etoiles-au-dessus-du-village",
+    "title": "Observer les étoiles au-dessus du village",
+    "genre": "affiche",
+    "sender": "Club d’astronomie",
+    "body": "Rendez-vous samedi à 20 h 30 au parking de la mairie. Le groupe monte à pied jusqu’au belvédère. Prenez une lampe et une veste chaude.",
+    "questions": [
+      {
+        "prompt": "D’où part le groupe ?",
+        "answer": "Du parking de la mairie.",
+        "options": [
+          "Du parking de la mairie.",
+          "Du belvédère.",
+          "Du restaurant."
+        ]
+      },
+      {
+        "prompt": "Pourquoi faut-il une lampe ?",
+        "answer": "Pour la marche dans le noir."
+      }
+    ],
+    "task": "Invitez un ami à venir. Proposez de lui prêter un des objets demandés.",
+    "model": "Tu viens voir les étoiles samedi ? Le groupe part à 20 h 30 de la mairie. J’ai une deuxième lampe si tu en as besoin."
+  },
+  {
+    "id": "un-jeu-contre-un-autre",
+    "title": "Un jeu contre un autre",
+    "genre": "publicite",
+    "sender": "Maison des familles",
+    "body": "Venez dimanche avec un jeu de société complet. Une table permet de vérifier les pièces avant l’échange. L’entrée est libre, mais la salle ferme à 16 h.",
+    "questions": [
+      {
+        "prompt": "Dans quel état faut-il apporter le jeu ?",
+        "answer": "Il doit être complet.",
+        "options": [
+          "Il doit être complet.",
+          "Il doit être neuf.",
+          "Il doit être sans boîte."
+        ]
+      },
+      {
+        "prompt": "Jusqu’à quelle heure la salle est-elle ouverte ?",
+        "answer": "Jusqu’à 16 h."
+      }
+    ],
+    "task": "Répondez à une amie qui hésite à apporter son jeu. Expliquez comment vérifier qu’il est accepté.",
+    "model": "Compte les cartes et les jetons avant de partir. Sur place, il y a une table pour les vérifier. Rejoins-moi avant 16 h."
+  },
+  {
+    "id": "trier-les-vetements-donnes",
+    "title": "Trier les vêtements donnés",
+    "genre": "affiche",
+    "sender": "Vestiaire solidaire",
+    "body": "Samedi, l’équipe cherche deux personnes de 9 h à midi pour trier les vêtements par taille. Apportez des chaussures confortables. Aucun travail en caisse n’est demandé.",
+    "questions": [
+      {
+        "prompt": "Quel travail font les bénévoles ?",
+        "answer": "Ils trient les vêtements.",
+        "options": [
+          "Ils trient les vêtements.",
+          "Ils tiennent la caisse.",
+          "Ils livrent des cartons."
+        ]
+      },
+      {
+        "prompt": "Combien de personnes sont nécessaires ?",
+        "answer": "Deux."
+      }
+    ],
+    "task": "Proposez votre aide le matin et indiquez si vous serez libre tout le créneau.",
+    "model": "Bonjour, je peux venir aider samedi à 9 h, mais je dois partir à 11 h. Puis-je participer pendant ces deux heures ?"
+  },
+  {
+    "id": "nouveau-trajet-du-cortege",
+    "title": "Nouveau trajet du cortège",
+    "genre": "panneau",
+    "sender": "Organisateurs du défilé",
+    "body": "À cause d’un chantier, le cortège n’entre plus dans la rue Haute. Il passe devant la poste à 15 h 20 puis se termine au parc. Voir le cortège reste gratuit.",
+    "questions": [
+      {
+        "prompt": "Pourquoi le trajet change-t-il ?",
+        "answer": "À cause d’un chantier.",
+        "options": [
+          "À cause d’un chantier.",
+          "À cause de la neige.",
+          "À cause d’un match."
+        ]
+      },
+      {
+        "prompt": "Où le cortège se termine-t-il ?",
+        "answer": "Au parc."
+      }
+    ],
+    "task": "Expliquez à votre groupe le changement et choisissez un endroit où vous attendre.",
+    "model": "Le cortège ne passe plus rue Haute. Attendons-nous au parc près de l’entrée sud à 15 h 15."
+  },
+  {
+    "id": "deux-piles-pour-lappareil-photo",
+    "title": "Deux piles pour l’appareil photo",
+    "genre": "whatsapp",
+    "sender": "Marwan",
+    "body": "J’ai chargé mon téléphone, mais l’appareil photo de ma sœur ne s’allume pas. Il faut deux piles neuves. Le magasin d’en face ferme à 12 h.",
+    "questions": [
+      {
+        "prompt": "Qu’est-ce qui ne s’allume pas ?",
+        "answer": "L’appareil photo.",
+        "options": [
+          "L’appareil photo.",
+          "Le téléphone.",
+          "La lumière du magasin."
+        ]
+      },
+      {
+        "prompt": "Quand le magasin ferme-t-il ?",
+        "answer": "À midi."
+      }
+    ],
+    "task": "Répondez à Marwan. Dites quand vous pouvez acheter les piles et clarifiez la taille.",
+    "model": "Je peux passer au magasin à 11 h 30. Peux-tu m’envoyer une photo des anciennes piles pour que je prenne la bonne taille ?"
+  },
+  {
+    "id": "ton-meilleur-souvenir-du-week-end",
+    "title": "Ton meilleur souvenir du week-end",
+    "genre": "email",
+    "sender": "L’équipe du journal",
+    "body": "Le journal du centre publie un court souvenir par élève. Écrivez une chose que vous avez faite et une émotion ressentie. Envoyez votre texte lundi avant midi.",
+    "questions": [
+      {
+        "prompt": "Que faut-il ajouter à l’activité racontée ?",
+        "answer": "Une émotion.",
+        "options": [
+          "Une émotion.",
+          "Un plan.",
+          "Un prix."
+        ]
+      },
+      {
+        "prompt": "Quand faut-il envoyer le texte ?",
+        "answer": "Lundi avant midi."
+      }
+    ],
+    "task": "Rédigez votre souvenir pour le journal. Indiquez où vous étiez, ce que vous avez fait et ce que vous avez ressenti.",
+    "model": "Samedi, j’ai appris à réparer une roue au parc. Au début j’avais peur de me tromper, puis j’étais fier de rouler avec ma roue réparée."
+  }
+]

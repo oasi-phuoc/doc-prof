@@ -597,7 +597,7 @@ export function buildPage(
         return { ...clean, glossary: { ...entry, sourceId }, noPoints: true }
       }
       if (clean.tcf?.kind === 'support' && clean.tcf.exercise.competence === 'CE') {
-        if (page.domain === 'santé' || page.domain === 'société') return { ...clean, tcf: {
+        if (page.domain === 'santé' || page.domain === 'société' || page.domain === 'vie-scolaire') return { ...clean, tcf: {
           ...clean.tcf, ceFormat: block.tcfCeFormat ?? (page.domain === 'société' ? 'image' : undefined), ceTextFont: block.tcfCeTextFont,
         } }
         if (block.tcfCeTextFont) return { ...clean, tcf: { ...clean.tcf, ceTextFont: block.tcfCeTextFont } }

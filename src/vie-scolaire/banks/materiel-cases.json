@@ -1,0 +1,463 @@
+[
+  {
+    "id": "une-regle-pour-le-plan",
+    "title": "Une règle pour le plan",
+    "genre": "whatsapp",
+    "sender": "Théo",
+    "body": "J’ai oublié ma règle. J’en ai besoin pour tracer le plan. Peux-tu m’en prêter une jusqu’à la pause ?",
+    "questions": [
+      {
+        "prompt": "Quel objet a-t-il oublié ?",
+        "answer": "La règle"
+      },
+      {
+        "prompt": "Jusqu’à quand veut-il la garder ?",
+        "answer": "Jusqu’à la pause"
+      }
+    ],
+    "task": "Répondez par message. Dites où il peut prendre votre règle et quand la rendre.",
+    "model": "Prends ma règle dans la trousse bleue. Rends-la-moi à la pause."
+  },
+  {
+    "id": "la-boite-a-feutres",
+    "title": "La boîte à feutres",
+    "genre": "affiche",
+    "sender": "Atelier d’art",
+    "body": "Les feutres sont dans la boîte rouge. Un feutre sec va dans le petit pot gris. Remets le bouchon après le dessin.",
+    "questions": [
+      {
+        "prompt": "Où sont les feutres prêts à servir ?",
+        "answer": "Dans la boîte rouge"
+      },
+      {
+        "prompt": "Où mettre un feutre sec ?",
+        "answer": "Dans le pot gris"
+      }
+    ],
+    "task": "Laissez une consigne pour ranger les feutres à la fin d’un dessin.",
+    "model": "Ferme chaque feutre avec son bouchon. Range-le dans la boîte rouge."
+  },
+  {
+    "id": "le-cahier-oublie-dans-la-salle",
+    "title": "Le cahier oublié dans la salle",
+    "genre": "email",
+    "sender": "Mme Haddad",
+    "body": "J’ai trouvé un cahier jaune sous la table 4. Il y a un prénom au dos. Je le dépose au secrétariat à midi.",
+    "questions": [
+      {
+        "prompt": "De quelle couleur est le cahier ?",
+        "answer": "Jaune"
+      },
+      {
+        "prompt": "Où se trouve le cahier à midi ?",
+        "answer": "Au secrétariat"
+      }
+    ],
+    "task": "Écrivez à votre professeure pour dire que le cahier est à vous et que vous allez le chercher.",
+    "model": "Bonjour Madame, le cahier jaune est à moi. Je vais le chercher au secrétariat."
+  },
+  {
+    "id": "le-compas-de-la-classe",
+    "title": "Le compas de la classe",
+    "genre": "panneau",
+    "sender": "Armoire des maths",
+    "body": "Prends le compas par le milieu. Utilise la petite protection pour ranger la pointe. Range-le dans le tiroir du haut.",
+    "questions": [
+      {
+        "prompt": "Où range-t-on le compas ?",
+        "answer": "Dans le tiroir du haut"
+      },
+      {
+        "prompt": "Que faut-il mettre sur la pointe ?",
+        "answer": "La petite protection"
+      }
+    ],
+    "task": "Écrivez à un camarade qui a laissé la pointe du compas dehors.",
+    "model": "Mets la protection sur la pointe du compas avant de le ranger."
+  },
+  {
+    "id": "un-kit-de-dessin-a-cinq-francs",
+    "title": "Un kit de dessin à cinq francs",
+    "genre": "publicite",
+    "sender": "Papeterie de la gare",
+    "body": "Kit de dessin 5 CHF. Il contient un crayon, une gomme et une règle. Les feutres se vendent à part.",
+    "questions": [
+      {
+        "prompt": "Combien coûte le kit ?",
+        "answer": "5 CHF"
+      },
+      {
+        "prompt": "Quel matériel faut-il acheter à part ?",
+        "answer": "Les feutres"
+      }
+    ],
+    "task": "Écrivez à la papeterie. Demandez un kit et le prix d’un paquet de feutres.",
+    "model": "Bonjour, je voudrais un kit à 5 CHF. Quel est le prix des feutres ?"
+  },
+  {
+    "id": "ou-sont-les-ciseaux",
+    "title": "Où sont les ciseaux ?",
+    "genre": "whatsapp",
+    "sender": "Oscar",
+    "body": "Je ne vois pas mes ciseaux. Ils ont un manche vert. Regarde dans le pot à côté de la colle.",
+    "questions": [
+      {
+        "prompt": "De quelle couleur est le manche ?",
+        "answer": "Vert"
+      },
+      {
+        "prompt": "Où Oscar demande-t-il de regarder ?",
+        "answer": "Dans le pot près de la colle"
+      }
+    ],
+    "task": "Dites à Oscar que vous avez trouvé ses ciseaux et où vous les posez.",
+    "model": "J’ai trouvé tes ciseaux verts. Ils sont sur ta table."
+  },
+  {
+    "id": "un-cahier-different-pour-chaque-cours",
+    "title": "Un cahier différent pour chaque cours",
+    "genre": "email",
+    "sender": "Professeure d’étude",
+    "body": "Apportez un cahier bleu pour le français. Pour les maths, prenez le cahier à carreaux. Vous pouvez laisser le cahier de sciences à la maison.",
+    "questions": [
+      {
+        "prompt": "Quel cahier faut-il pour les maths ?",
+        "answer": "Le cahier à carreaux"
+      },
+      {
+        "prompt": "Quel cahier reste à la maison ?",
+        "answer": "Celui de sciences"
+      }
+    ],
+    "task": "Préparez une liste de deux cahiers à mettre dans le sac.",
+    "model": "Français : le cahier bleu. Maths : le cahier à carreaux."
+  },
+  {
+    "id": "le-bon-cote-du-classeur",
+    "title": "Le bon côté du classeur",
+    "genre": "panneau",
+    "sender": "Salle d’appui",
+    "body": "Ouvre les anneaux. Mets la feuille de lecture derrière l’onglet vert. Les feuilles de vocabulaire vont derrière l’onglet orange.",
+    "questions": [
+      {
+        "prompt": "Derrière quel onglet va la feuille de lecture ?",
+        "answer": "L’onglet vert"
+      },
+      {
+        "prompt": "Derrière quel onglet va le vocabulaire ?",
+        "answer": "L’onglet orange"
+      }
+    ],
+    "task": "Écrivez à votre binôme où chercher la feuille de vocabulaire.",
+    "model": "Ouvre le classeur. La feuille de vocabulaire est derrière l’onglet orange."
+  },
+  {
+    "id": "la-colle-liquide-pour-le-carton",
+    "title": "La colle liquide pour le carton",
+    "genre": "affiche",
+    "sender": "Atelier maquette",
+    "body": "Pour le papier, utilise un bâton de colle. Pour le carton épais, prends la colle liquide. Ferme le flacon après usage.",
+    "questions": [
+      {
+        "prompt": "Quelle colle faut-il prendre pour le carton ?",
+        "answer": "La colle liquide"
+      },
+      {
+        "prompt": "Quel objet faut-il fermer après usage ?",
+        "answer": "Le flacon"
+      }
+    ],
+    "task": "Un camarade veut coller du carton avec le bâton. Écrivez quel matériel utiliser et ce qu’il faut faire après.",
+    "model": "Prends la colle liquide pour le carton. Ferme le flacon après."
+  },
+  {
+    "id": "une-feuille-de-remplacement",
+    "title": "Une feuille de remplacement",
+    "genre": "whatsapp",
+    "sender": "Mei",
+    "body": "Ma feuille s’est déchirée. Il reste des feuilles blanches dans le tiroir du bas. Peux-tu m’en apporter une ?",
+    "questions": [
+      {
+        "prompt": "Qu’est-il arrivé à sa feuille ?",
+        "answer": "Elle s’est déchirée"
+      },
+      {
+        "prompt": "Dans quel tiroir sont les feuilles ?",
+        "answer": "Dans le tiroir du bas"
+      }
+    ],
+    "task": "Écrivez à Mei. Dites que vous apportez une feuille et demandez si elle en veut une deuxième.",
+    "model": "Je t’apporte une feuille blanche. Tu en veux une deuxième ?"
+  },
+  {
+    "id": "les-affiches-au-tableau-dexposition",
+    "title": "Les affiches au tableau d’exposition",
+    "genre": "affiche",
+    "sender": "Club d’arts",
+    "body": "Accroche les petites affiches avec des aimants. Utilise les pinces pour les grandes. Laisse du ruban adhésif sur la table.",
+    "questions": [
+      {
+        "prompt": "Avec quoi accroche-t-on les petites affiches ?",
+        "answer": "Des aimants"
+      },
+      {
+        "prompt": "Avec quoi accroche-t-on les grandes ?",
+        "answer": "Des pinces"
+      }
+    ],
+    "task": "Donnez à un camarade la consigne pour accrocher une grande affiche.",
+    "model": "Prends deux pinces. Accroche la grande affiche au tableau."
+  },
+  {
+    "id": "la-boite-de-materiel-prete",
+    "title": "La boîte de matériel prêté",
+    "genre": "email",
+    "sender": "Secrétariat",
+    "body": "Les calculatrices prêtées portent un numéro. Écris le numéro sur la liste. Rends la calculatrice le jour même.",
+    "questions": [
+      {
+        "prompt": "Que faut-il écrire sur la liste ?",
+        "answer": "Le numéro de la calculatrice"
+      },
+      {
+        "prompt": "Quel jour la rend-on ?",
+        "answer": "Le jour même"
+      }
+    ],
+    "task": "Votre calculatrice ne s’allume pas. Demandez un appareil de prêt et indiquez quand vous le rendrez.",
+    "model": "Bonjour, ma calculatrice ne s’allume pas. Puis-je en prendre une et la rendre cet après-midi ?"
+  },
+  {
+    "id": "le-dictionnaire-au-rayon-francais",
+    "title": "Le dictionnaire au rayon français",
+    "genre": "panneau",
+    "sender": "Bibliothèque de classe",
+    "body": "Le dictionnaire de français est sur l’étagère du haut. Le dictionnaire bilingue est à côté. Après la recherche, mets les livres debout.",
+    "questions": [
+      {
+        "prompt": "Où est le dictionnaire de français ?",
+        "answer": "Sur l’étagère du haut"
+      },
+      {
+        "prompt": "Comment ranger les livres ?",
+        "answer": "Debout"
+      }
+    ],
+    "task": "Demandez par écrit un dictionnaire bilingue et indiquez à votre ami où le trouver.",
+    "model": "Peux-tu me passer le dictionnaire bilingue ? Il est à côté du dictionnaire de français."
+  },
+  {
+    "id": "les-feuilles-propres-a-reprendre",
+    "title": "Les feuilles propres à reprendre",
+    "genre": "affiche",
+    "sender": "Coin matériel",
+    "body": "Utilise le panier vert pour les feuilles propres au dos. Les feuilles sales des deux côtés vont dans le bac à papier. Les feuilles colorées restent sur la table.",
+    "questions": [
+      {
+        "prompt": "Où trouve-t-on du papier propre au dos ?",
+        "answer": "Dans le panier vert"
+      },
+      {
+        "prompt": "Où sont les feuilles colorées ?",
+        "answer": "Sur la table"
+      }
+    ],
+    "task": "Écrivez un petit panneau pour expliquer où ranger une feuille utilisable au dos.",
+    "model": "Si le dos est propre, mets la feuille dans le panier vert."
+  },
+  {
+    "id": "la-trousse-sans-fermeture",
+    "title": "La trousse sans fermeture",
+    "genre": "whatsapp",
+    "sender": "Samuel",
+    "body": "La fermeture de ma trousse est cassée. Mes stylos tombent dans le sac. Je vais mettre les stylos dans une petite boîte.",
+    "questions": [
+      {
+        "prompt": "Quelle partie de la trousse est cassée ?",
+        "answer": "La fermeture"
+      },
+      {
+        "prompt": "Où Samuel va-t-il mettre ses stylos ?",
+        "answer": "Dans une petite boîte"
+      }
+    ],
+    "task": "Confirmez par message que vous pouvez apporter la petite boîte demain.",
+    "model": "Je peux t’apporter une petite boîte demain pour tes stylos."
+  },
+  {
+    "id": "les-cartes-a-garder-au-sec",
+    "title": "Les cartes à garder au sec",
+    "genre": "email",
+    "sender": "Responsable du matériel",
+    "body": "Apportez les cartes d’images dans une pochette fermée. En cas de pluie, mettez la pochette dans le sac. À la fin, vérifiez qu’il y a douze cartes.",
+    "questions": [
+      {
+        "prompt": "Dans quoi transporte-t-on les cartes ?",
+        "answer": "Dans une pochette fermée"
+      },
+      {
+        "prompt": "Combien de cartes faut-il retrouver ?",
+        "answer": "Douze"
+      }
+    ],
+    "task": "Une carte manque. Écrivez un message pour annoncer combien il en reste et demander de vérifier la table.",
+    "model": "Il reste onze cartes. Peux-tu regarder sur la table ?"
+  },
+  {
+    "id": "echanger-un-taille-crayon",
+    "title": "Échanger un taille-crayon",
+    "genre": "publicite",
+    "sender": "Comptoir de la papeterie",
+    "body": "Les taille-crayons sous emballage se changent sous sept jours. Apportez le ticket. Le magasin est fermé le lundi.",
+    "questions": [
+      {
+        "prompt": "Quel document faut-il apporter ?",
+        "answer": "Le ticket"
+      },
+      {
+        "prompt": "Quel jour le magasin est-il fermé ?",
+        "answer": "Le lundi"
+      }
+    ],
+    "task": "Écrivez au magasin pour demander un échange mardi. Indiquez que vous avez le ticket.",
+    "model": "Bonjour, puis-je changer un taille-crayon mardi ? J’ai le ticket."
+  },
+  {
+    "id": "les-feuilles-qui-vont-au-dessin",
+    "title": "Les feuilles qui vont au dessin",
+    "genre": "panneau",
+    "sender": "Salle 9",
+    "body": "Les grandes feuilles A3 sont près de la fenêtre. Les petites feuilles A4 sont sur l’étagère blanche. Pour le plan, prenez une A3.",
+    "questions": [
+      {
+        "prompt": "Quel format faut-il prendre pour le plan ?",
+        "answer": "A3",
+        "options": [
+          "A3",
+          "A4",
+          "A5"
+        ]
+      },
+      {
+        "prompt": "Où se trouvent les grandes feuilles ?",
+        "answer": "Près de la fenêtre"
+      }
+    ],
+    "task": "Il manque une feuille pour le plan. Écrivez à votre voisin ce qu’il doit chercher et où.",
+    "model": "Prends une feuille A3 près de la fenêtre, s’il te plaît."
+  },
+  {
+    "id": "un-crayon-trop-court",
+    "title": "Un crayon trop court",
+    "genre": "whatsapp",
+    "sender": "Salomé",
+    "body": "Mon crayon est trop court pour tenir dans la main. J’en prends un dans le pot des crayons communs. Je remets celui-ci dans la boîte à recycler.",
+    "questions": [
+      {
+        "prompt": "Pourquoi Salomé change-t-elle de crayon ?",
+        "answer": "Il est trop court"
+      },
+      {
+        "prompt": "Où va son ancien crayon ?",
+        "answer": "Dans la boîte à recycler"
+      }
+    ],
+    "task": "Écrivez une demande à la personne de service pour prendre un crayon du pot.",
+    "model": "Je peux prendre un crayon du pot ? Le mien est trop court."
+  },
+  {
+    "id": "le-necessaire-pour-lexposition",
+    "title": "Le nécessaire pour l’exposition",
+    "genre": "affiche",
+    "sender": "Atelier photo",
+    "body": "Prends ton carnet pour noter les titres. Mets un crayon dans ta poche. Laisse la colle et les ciseaux en classe.",
+    "questions": [
+      {
+        "prompt": "À quoi sert le carnet ?",
+        "answer": "À noter les titres"
+      },
+      {
+        "prompt": "Quels objets restent en classe ?",
+        "answer": "La colle et les ciseaux"
+      }
+    ],
+    "task": "Écrivez une liste rapide pour préparer la visite.",
+    "model": "Pour la visite : un carnet et un crayon. La colle et les ciseaux restent en classe."
+  },
+  {
+    "id": "repartir-les-ardoises",
+    "title": "Répartir les ardoises",
+    "genre": "email",
+    "sender": "Mme Blanc",
+    "body": "Chaque élève reçoit une ardoise. Deux élèves partagent le chiffon. Les feutres restent au milieu de la table.",
+    "questions": [
+      {
+        "prompt": "Combien d’ardoises reçoit chaque élève ?",
+        "answer": "Une"
+      },
+      {
+        "prompt": "Que partagent deux élèves ?",
+        "answer": "Un chiffon"
+      }
+    ],
+    "task": "Demandez par écrit à votre partenaire de poser le chiffon entre vos deux ardoises.",
+    "model": "Peux-tu mettre le chiffon entre nos deux ardoises ?"
+  },
+  {
+    "id": "le-cahier-sans-nom",
+    "title": "Le cahier sans nom",
+    "genre": "panneau",
+    "sender": "Casier des objets trouvés",
+    "body": "Un cahier rouge est dans ce casier. Il n’a pas de nom. Pour le reprendre, dites le dessin de la première page à l’accueil.",
+    "questions": [
+      {
+        "prompt": "De quelle couleur est le cahier ?",
+        "answer": "Rouge"
+      },
+      {
+        "prompt": "Que faut-il décrire à l’accueil ?",
+        "answer": "Le dessin de la première page"
+      }
+    ],
+    "task": "Vous voyez votre cahier rouge. Écrivez un mot pour le reconnaître avec un dessin.",
+    "model": "C’est mon cahier rouge. Sur la première page, il y a un bateau."
+  },
+  {
+    "id": "rendre-les-ecouteurs-au-bon-numero",
+    "title": "Rendre les écouteurs au bon numéro",
+    "genre": "whatsapp",
+    "sender": "Eli",
+    "body": "J’ai les écouteurs numéro 8. Le câble est enroulé. Je ne trouve pas la boîte à côté de l’ordinateur.",
+    "questions": [
+      {
+        "prompt": "Quel est le numéro des écouteurs ?",
+        "answer": "8"
+      },
+      {
+        "prompt": "Près de quoi cherche-t-il la boîte ?",
+        "answer": "Près de l’ordinateur"
+      }
+    ],
+    "task": "Écrivez à Eli que vous avez rangé la boîte numéro 8 dans l’armoire.",
+    "model": "La boîte numéro 8 est dans l’armoire. Tu peux y ranger les écouteurs."
+  },
+  {
+    "id": "le-porte-mine-sans-mine",
+    "title": "Le porte-mine sans mine",
+    "genre": "affiche",
+    "sender": "Tiroir à réparer",
+    "body": "Si le porte-mine est vide, prends une mine dans la boîte bleue. Appuie une fois pour vérifier. Si la pointe reste bloquée, laisse-le dans ce tiroir.",
+    "questions": [
+      {
+        "prompt": "Où sont les mines ?",
+        "answer": "Dans la boîte bleue"
+      },
+      {
+        "prompt": "Que faire si la pointe reste bloquée ?",
+        "answer": "Laisser le porte-mine dans le tiroir"
+      }
+    ],
+    "task": "Écrivez au responsable pour signaler que le porte-mine est toujours bloqué.",
+    "model": "J’ai mis une mine, mais la pointe reste bloquée. Le porte-mine est dans le tiroir."
+  }
+]

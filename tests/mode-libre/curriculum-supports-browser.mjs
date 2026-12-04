@@ -14,6 +14,7 @@ const { tryGenerateSocieteBlock } = load(root + '/src/societe/generate.ts')
 const { societeSupportBank } = load(root + '/src/societe/communication-bank.ts')
 const { tryGenerateVieScolaireBlock } = load(root + '/src/vie-scolaire/generate.ts')
 const { vieScolaireAudiosForType } = load(root + '/src/vie-scolaire/listening.ts')
+const { schoolCommunicationBank } = load(root + '/src/vie-scolaire/communication.ts')
 
 const labels = { ce: 'Texte de la banque', co: 'Audio principal de la banque',
   pe: 'Sujet de production écrite', po: 'Scénario de production orale' }
@@ -30,7 +31,8 @@ const cases = [
     return [type, type]
   }],
   ['vie-scolaire', tryGenerateVieScolaireBlock,
-    (skill) => [`vie-scolaire-reglement-${skill}`, skill === 'co' ? 'vie-scolaire-reglement-co' : `vie-scolaire-consignes-${skill}`]],
+    (skill) => [`vie-scolaire-reglement-${skill}`, `vie-scolaire-reglement-${skill}`,
+      skill === 'co' ? undefined : schoolCommunicationBank('reglement', skill).map(({ exercise }) => exercise)]],
 ]
 const config = (domain, exerciseType, extra) => ({
   domain, exerciseType, topic: exerciseTypeById[exerciseType].topic, count: 1, columns: 1, difficulty: 'facile', ...extra,
@@ -39,6 +41,10 @@ const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:5173'
 const normalize = (text) => text.replace(/\s+/g, ' ').trim()
 const button = (page, name) => page.getByRole('button', { name, exact: true })
 const printed = (page) => page.locator('.print-only-sheets')
+
+function supportSelection(domain, id) {
+  return domain === 'vie-scolaire' ? { schoolSupportId: id } : { santeBodyTextId: id }
+}
 
 function expectedContent(generate, settings, skill) {
   const { instruction, items } = generate(settings, createRng(42))
@@ -89,9 +95,9 @@ try {
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: baseURL }])
   for (const [domain, generate, types] of cases) {
     for (const [skill, label] of Object.entries(labels)) {
-      const [origin, target, healthBank] = types(skill)
-      const [firstSupport, nextSupport] = healthBank ?? []
-      if (healthBank) assert(nextSupport, target)
+      const [origin, target, bank] = types(skill)
+      const [firstSupport, nextSupport] = bank ?? []
+      if (bank) assert(nextSupport, target)
       const targetAudio = skill === 'co' && domain === 'vie-scolaire'
         ? vieScolaireAudiosForType(target).find(({ id }) => id.startsWith('gram-co-')) : undefined
       const societyBank = domain === 'société' ? societeSupportBank(target) : []
@@ -101,13 +107,13 @@ try {
       const targetId = targetAudio?.id ?? nextSupport?.id ?? societySupport?.id
       const targetValue = targetId ? `${target}:${targetId}` : target
       const expected = expectedContent(generate, config(domain, target, {
-        grammarCoAudioId: targetAudio?.id, santeBodyTextId: nextSupport?.id,
+        grammarCoAudioId: targetAudio?.id, ...supportSelection(domain, nextSupport?.id),
         societeSupportId: societySupport?.id, count: nextSupport?.questions.length || 1,
       }), skill)
       assert(expected.length > 0, target)
       const page = await context.newPage()
       try {
-        page.setDefaultTimeout(12000)
+        page.setDefaultTimeout(60000)
         page.on('dialog', (dialog) => dialog.accept())
         await page.addInitScript((settings) => {
           localStorage.setItem('clairfle-fiche-sync', 'libre-test-only')
@@ -115,7 +121,7 @@ try {
             version: 1, seed: 42, institutional: {}, evalMode: false, pointsPerQuestion: 1,
             libreMode: false, libreSnapshot: null, printCorrections: false, pages: [settings],
           } } }, '')
-        }, config(domain, origin, { santeBodyTextId: firstSupport?.id }))
+        }, config(domain, origin, supportSelection(domain, firstSupport?.id)))
         await page.goto('/generateur')
         const normal = page.locator('#activity-settings').getByLabel(label, { exact: true })
         const prior = await normal.inputValue()

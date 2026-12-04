@@ -1,0 +1,458 @@
+[
+  {
+    "id": "le-cours-du-lundi-change-de-salle",
+    "title": "Le cours du lundi change de salle",
+    "genre": "email",
+    "sender": "Secrétariat",
+    "body": "Lundi, le cours commence à 9 h en salle 12. La salle 5 est fermée pour des travaux. L’horaire de fin reste 10 h 30.",
+    "questions": [
+      {
+        "prompt": "Dans quelle salle se déroule le cours ?",
+        "answer": "Salle 12"
+      },
+      {
+        "prompt": "Que se passe-t-il en salle 5 ?",
+        "answer": "Elle est fermée pour des travaux"
+      }
+    ],
+    "task": "Prévenez un élève du changement. Donnez le jour, l’heure et la salle.",
+    "model": "Lundi, le cours commence à 9 h en salle 12."
+  },
+  {
+    "id": "un-retard-a-cause-du-bus",
+    "title": "Un retard à cause du bus",
+    "genre": "whatsapp",
+    "sender": "Zoé",
+    "body": "Mon bus est en retard. Le cours commence à 8 h. Je pense arriver à 8 h 20. Peux-tu prévenir la professeure ?",
+    "questions": [
+      {
+        "prompt": "Pourquoi Zoé est-elle en retard ?",
+        "answer": "Son bus est en retard"
+      },
+      {
+        "prompt": "À quelle heure pense-t-elle arriver ?",
+        "answer": "À 8 h 20"
+      }
+    ],
+    "task": "Écrivez à la professeure pour la prévenir du retard de Zoé.",
+    "model": "Bonjour Madame, le bus de Zoé est en retard. Elle pense arriver à 8 h 20."
+  },
+  {
+    "id": "louverture-du-portail",
+    "title": "L’ouverture du portail",
+    "genre": "panneau",
+    "sender": "Entrée principale",
+    "body": "Le portail ouvre à 7 h 40. Si tu arrives avant, attends sur la place devant l’école. Le cours commence à 8 h 05.",
+    "questions": [
+      {
+        "prompt": "À quelle heure ouvre le portail ?",
+        "answer": "À 7 h 40"
+      },
+      {
+        "prompt": "Où attend-on avant l’ouverture ?",
+        "answer": "Sur la place devant l’école"
+      }
+    ],
+    "task": "Vous voulez arriver dès l’ouverture. Donnez à votre ami l’heure et le lieu de rendez-vous.",
+    "model": "Rendez-vous devant l’école à 7 h 40, à l’ouverture."
+  },
+  {
+    "id": "la-grande-pause-deplacee",
+    "title": "La grande pause déplacée",
+    "genre": "affiche",
+    "sender": "Salle des élèves",
+    "body": "Mercredi, la pause se fait de 10 h 15 à 10 h 30. À 10 h 30, rejoignez votre groupe au gymnase.",
+    "questions": [
+      {
+        "prompt": "Quel jour l’horaire de pause change-t-il ?",
+        "answer": "Mercredi"
+      },
+      {
+        "prompt": "Où faut-il aller après la pause ?",
+        "answer": "Au gymnase"
+      }
+    ],
+    "task": "Rappelez à un camarade l’heure et le lieu de reprise.",
+    "model": "Mercredi, on reprend à 10 h 30. Retrouvons-nous au gymnase."
+  },
+  {
+    "id": "annuler-une-seance-dappui",
+    "title": "Annuler une séance d’appui",
+    "genre": "email",
+    "sender": "M. Meyer",
+    "body": "L’appui de mardi est annulé. Vous pouvez venir jeudi de 16 h à 17 h. Inscrivez-vous par courriel avant mercredi midi.",
+    "questions": [
+      {
+        "prompt": "Quel jour l’appui est-il annulé ?",
+        "answer": "Mardi"
+      },
+      {
+        "prompt": "Jusqu’à quand peut-on s’inscrire ?",
+        "answer": "Jusqu’à mercredi midi"
+      }
+    ],
+    "task": "Demandez à vous inscrire à la séance de jeudi. Confirmez l’horaire.",
+    "model": "Bonjour Monsieur, puis-je venir à l’appui jeudi de 16 h à 17 h ?"
+  },
+  {
+    "id": "la-sortie-pres-de-la-bibliotheque",
+    "title": "La sortie près de la bibliothèque",
+    "genre": "panneau",
+    "sender": "Tableau des sorties",
+    "body": "Vendredi, les élèves sortent à 15 h 20 par la porte de la bibliothèque. Les familles attendent dehors. Le portail principal reste fermé.",
+    "questions": [
+      {
+        "prompt": "À quelle heure les élèves sortent-ils ?",
+        "answer": "À 15 h 20"
+      },
+      {
+        "prompt": "Par où les élèves sortent-ils ?",
+        "answer": "Par la porte de la bibliothèque"
+      }
+    ],
+    "task": "Informez un parent du lieu où venir vous chercher vendredi.",
+    "model": "Viens me chercher à 15 h 20 à la porte de la bibliothèque."
+  },
+  {
+    "id": "une-demi-journee-au-lieu-dun-jour",
+    "title": "Une demi-journée au lieu d’un jour",
+    "genre": "whatsapp",
+    "sender": "Famille Alvarez",
+    "body": "Jeudi, tu finis à midi. Il n’y a pas de cours l’après-midi. Je t’attends devant l’école à 12 h 10.",
+    "questions": [
+      {
+        "prompt": "Quand la journée de cours se termine-t-elle jeudi ?",
+        "answer": "À midi"
+      },
+      {
+        "prompt": "À quelle heure la personne attend-elle devant l’école ?",
+        "answer": "À 12 h 10"
+      }
+    ],
+    "task": "Confirmez la fin des cours à midi et votre disponibilité à l’heure proposée.",
+    "model": "Oui, je finis à midi. Je serai devant l’école à 12 h 10."
+  },
+  {
+    "id": "la-permanence-du-secretariat",
+    "title": "La permanence du secrétariat",
+    "genre": "affiche",
+    "sender": "Accueil",
+    "body": "Le secrétariat ouvre le matin de 8 h à 11 h. Il est fermé le mercredi. L’après-midi, il reçoit sur rendez-vous.",
+    "questions": [
+      {
+        "prompt": "Quel jour est-il fermé ?",
+        "answer": "Mercredi"
+      },
+      {
+        "prompt": "Que faut-il pour venir l’après-midi ?",
+        "answer": "Un rendez-vous"
+      }
+    ],
+    "task": "Demandez un rendez-vous l’après-midi et proposez un jour.",
+    "model": "Bonjour. Puis-je avoir un rendez-vous jeudi après-midi ?"
+  },
+  {
+    "id": "lhoraire-du-stage",
+    "title": "L’horaire du stage",
+    "genre": "email",
+    "sender": "Référente du stage",
+    "body": "Vendredi, commencez à 8 h 30 au lieu de 9 h. La personne qui vous reçoit part à 10 h. L’après-midi suit le programme habituel.",
+    "questions": [
+      {
+        "prompt": "À quelle heure faut-il commencer vendredi ?",
+        "answer": "À 8 h 30"
+      },
+      {
+        "prompt": "Pourquoi la personne ne sera-t-elle plus là après 10 h ?",
+        "answer": "Elle part à 10 h"
+      }
+    ],
+    "task": "Répondez à la référente. Confirmez l’arrivée à l’heure annoncée.",
+    "model": "Bonjour, merci. Je serai sur place vendredi à 8 h 30."
+  },
+  {
+    "id": "les-repas-des-deux-groupes",
+    "title": "Les repas des deux groupes",
+    "genre": "panneau",
+    "sender": "Cantine",
+    "body": "Le groupe vert mange à 11 h 45. Le groupe bleu mange à 12 h 10. Les deux groupes se retrouvent dans la cour à 12 h 40.",
+    "questions": [
+      {
+        "prompt": "À quelle heure mange le groupe vert ?",
+        "answer": "À 11 h 45"
+      },
+      {
+        "prompt": "Quand les deux groupes se retrouvent-ils ?",
+        "answer": "À 12 h 40"
+      }
+    ],
+    "task": "Vous êtes dans le groupe bleu. Dites à un camarade quand vous retrouver dans la cour.",
+    "model": "Je mange à 12 h 10. On se retrouve dans la cour à 12 h 40."
+  },
+  {
+    "id": "rattraper-un-cours-manque",
+    "title": "Rattraper un cours manqué",
+    "genre": "whatsapp",
+    "sender": "Fatou",
+    "body": "J’ai manqué le cours de mardi. Il y a un rattrapage vendredi à 12 h 15. On le fait dans la salle des ordinateurs.",
+    "questions": [
+      {
+        "prompt": "Quel cours Fatou a-t-elle manqué ?",
+        "answer": "Celui de mardi"
+      },
+      {
+        "prompt": "Où est le rattrapage ?",
+        "answer": "Dans la salle des ordinateurs"
+      }
+    ],
+    "task": "Écrivez un message à quelqu’un qui a aussi manqué le cours.",
+    "model": "Il y a un rattrapage vendredi à 12 h 15 dans la salle des ordinateurs."
+  },
+  {
+    "id": "un-rendez-vous-de-cinq-minutes",
+    "title": "Un rendez-vous de cinq minutes",
+    "genre": "affiche",
+    "sender": "Salle des rencontres",
+    "body": "Les familles sont reçues de 17 h à 18 h. Un échange dure cinq minutes. Arrivez deux minutes avant le créneau.",
+    "questions": [
+      {
+        "prompt": "Combien de temps dure un échange ?",
+        "answer": "Cinq minutes"
+      },
+      {
+        "prompt": "Combien de minutes avant faut-il arriver ?",
+        "answer": "Deux minutes"
+      }
+    ],
+    "task": "Votre créneau est à 17 h 35. Donnez à votre parent l’heure d’arrivée.",
+    "model": "Notre créneau est à 17 h 35. Arrive à 17 h 33."
+  },
+  {
+    "id": "le-portail-secondaire-apres-le-sport",
+    "title": "Le portail secondaire après le sport",
+    "genre": "panneau",
+    "sender": "Gymnase",
+    "body": "Les élèves du cours de sport terminent à 16 h 45. Ils sortent par le portail B. Pour attendre quelqu’un, utilisez le banc près du portail.",
+    "questions": [
+      {
+        "prompt": "À quelle heure le cours de sport finit-il ?",
+        "answer": "À 16 h 45"
+      },
+      {
+        "prompt": "Où peut-on attendre quelqu’un ?",
+        "answer": "Sur le banc près du portail B"
+      }
+    ],
+    "task": "Donnez à votre partenaire l’endroit où il peut vous attendre après le sport.",
+    "model": "Attends-moi sur le banc près du portail B à 16 h 45."
+  },
+  {
+    "id": "une-nouvelle-ligne-dans-lemploi-du-temps",
+    "title": "Une nouvelle ligne dans l’emploi du temps",
+    "genre": "email",
+    "sender": "Professeure d’arts",
+    "body": "À partir de jeudi, l’atelier dessin remplace l’atelier terre. Il commence toujours à 14 h. Le premier atelier se déroule au rez-de-chaussée.",
+    "questions": [
+      {
+        "prompt": "Quel atelier est remplacé ?",
+        "answer": "L’atelier terre"
+      },
+      {
+        "prompt": "Où a lieu le premier atelier dessin ?",
+        "answer": "Au rez-de-chaussée"
+      }
+    ],
+    "task": "Écrivez un rappel à quelqu’un qui a lu l’ancien emploi du temps.",
+    "model": "Jeudi, il y a dessin à 14 h au rez-de-chaussée. Il n’y a pas d’atelier terre."
+  },
+  {
+    "id": "a-lecole-apres-le-rendez-vous",
+    "title": "À l’école après le rendez-vous",
+    "genre": "whatsapp",
+    "sender": "Lina",
+    "body": "Mon rendez-vous se termine à 9 h 30. J’arrive en classe à la pause de 10 h. Veux-tu me garder la feuille distribuée à 8 h ?",
+    "questions": [
+      {
+        "prompt": "Quand finit le rendez-vous ?",
+        "answer": "À 9 h 30"
+      },
+      {
+        "prompt": "Quel document Lina demande-t-elle ?",
+        "answer": "La feuille distribuée à 8 h"
+      }
+    ],
+    "task": "Répondez que vous gardez la feuille et dites à quel endroit vous attendrez Lina.",
+    "model": "Je garde la feuille. Je t’attends dans la cour à 10 h."
+  },
+  {
+    "id": "les-heures-des-devoirs-surveilles",
+    "title": "Les heures des devoirs surveillés",
+    "genre": "affiche",
+    "sender": "Salle d’étude",
+    "body": "La salle ouvre à 15 h 45. La dernière entrée est à 16 h 15. Les devoirs surveillés se terminent à 17 h.",
+    "questions": [
+      {
+        "prompt": "Quelle est la dernière heure d’entrée ?",
+        "answer": "16 h 15"
+      },
+      {
+        "prompt": "À quelle heure se terminent les devoirs surveillés ?",
+        "answer": "À 17 h"
+      }
+    ],
+    "task": "Vous pouvez arriver à 16 h. Écrivez à un ami pour lui proposer de vous y retrouver.",
+    "model": "Je vais à la salle d’étude à 16 h. Tu veux venir ?"
+  },
+  {
+    "id": "la-bibliotheque-entre-deux-cours",
+    "title": "La bibliothèque entre deux cours",
+    "genre": "panneau",
+    "sender": "Centre de documentation",
+    "body": "Pendant la pause du matin, on peut seulement rendre des livres. L’emprunt se fait de 12 h à 13 h. Le jeudi, le centre ne ferme qu’à 14 h.",
+    "questions": [
+      {
+        "prompt": "Que peut-on faire pendant la pause du matin ?",
+        "answer": "Rendre des livres"
+      },
+      {
+        "prompt": "À quelle heure le centre ferme-t-il le jeudi ?",
+        "answer": "À 14 h"
+      }
+    ],
+    "task": "Informez un ami du meilleur moment pour emprunter un livre un jour normal.",
+    "model": "Viens emprunter ton livre entre midi et 13 h."
+  },
+  {
+    "id": "depart-retarde-pour-le-car",
+    "title": "Départ retardé pour le car",
+    "genre": "email",
+    "sender": "Service des sorties",
+    "body": "Le car de mardi part à 9 h 10, pas à 8 h 55. Rendez-vous à 9 h devant le portail A. Le lieu du retour reste le même.",
+    "questions": [
+      {
+        "prompt": "Quelle est la nouvelle heure de départ ?",
+        "answer": "9 h 10"
+      },
+      {
+        "prompt": "Quel portail sert de rendez-vous ?",
+        "answer": "Le portail A"
+      }
+    ],
+    "task": "Communiquez à votre groupe l’heure du rendez-vous et la nouvelle heure de départ.",
+    "model": "Rendez-vous à 9 h devant le portail A. Le car part à 9 h 10."
+  },
+  {
+    "id": "deux-cours-en-meme-temps",
+    "title": "Deux cours en même temps",
+    "genre": "whatsapp",
+    "sender": "Ben",
+    "body": "L’atelier de musique et l’aide en maths sont à 16 h. J’ai choisi l’aide en maths. Peux-tu prévenir la personne de l’atelier ?",
+    "questions": [
+      {
+        "prompt": "À quelle heure commencent les deux activités ?",
+        "answer": "À 16 h"
+      },
+      {
+        "prompt": "Quelle activité Ben choisit-il ?",
+        "answer": "L’aide en maths"
+      }
+    ],
+    "task": "Écrivez à la personne de l’atelier pour prévenir de l’absence de Ben et expliquer la raison.",
+    "model": "Bonjour, Ben sera à l’aide en maths à 16 h. Il ne pourra pas venir à l’atelier musique."
+  },
+  {
+    "id": "la-pause-apres-une-alerte-meteo",
+    "title": "La pause après une alerte météo",
+    "genre": "panneau",
+    "sender": "Direction",
+    "body": "À cause du vent, la pause de 10 h se fait en classe. La pause de midi se fait dans le préau. Le cours de l’après-midi commence à l’heure.",
+    "questions": [
+      {
+        "prompt": "Où se fait la pause de 10 h ?",
+        "answer": "En classe"
+      },
+      {
+        "prompt": "Quel lieu est prévu à midi ?",
+        "answer": "Le préau"
+      }
+    ],
+    "task": "Écrivez un rappel pour les deux pauses à un camarade.",
+    "model": "Reste en classe à 10 h. À midi, on va sous le préau."
+  },
+  {
+    "id": "la-fermeture-pendant-les-vacances",
+    "title": "La fermeture pendant les vacances",
+    "genre": "email",
+    "sender": "Administration",
+    "body": "L’école ferme vendredi à 17 h. Elle ouvre de nouveau lundi 7 janvier. Pendant la fermeture, utilisez le courriel du secrétariat.",
+    "questions": [
+      {
+        "prompt": "Quand l’école ouvre-t-elle de nouveau ?",
+        "answer": "Le lundi 7 janvier"
+      },
+      {
+        "prompt": "Quel moyen de contact utilise-t-on pendant la fermeture ?",
+        "answer": "Le courriel"
+      }
+    ],
+    "task": "Demandez par courriel quand vous pouvez venir récupérer une feuille après la fermeture.",
+    "model": "Bonjour, puis-je venir prendre ma feuille lundi 7 janvier ?"
+  },
+  {
+    "id": "une-exposition-montee-le-matin",
+    "title": "Une exposition montée le matin",
+    "genre": "affiche",
+    "sender": "Groupe d’élèves",
+    "body": "Le montage commence à 8 h 45. La visite des familles commence à 16 h. À midi, la salle reste fermée.",
+    "questions": [
+      {
+        "prompt": "À quelle heure commence le montage ?",
+        "answer": "À 8 h 45"
+      },
+      {
+        "prompt": "À qui la salle ouvre-t-elle à 16 h ?",
+        "answer": "Aux familles"
+      }
+    ],
+    "task": "Invitez votre famille et précisez qu’elle ne peut pas entrer à midi.",
+    "model": "Vous pouvez visiter à 16 h. À midi, la salle est fermée."
+  },
+  {
+    "id": "la-grille-des-oraux",
+    "title": "La grille des oraux",
+    "genre": "email",
+    "sender": "Équipe de français",
+    "body": "Ton oral est mercredi à 14 h 20. Présente-toi à l’accueil à 14 h 10. L’ordre des passages est affiché près de la salle.",
+    "questions": [
+      {
+        "prompt": "Quand devez-vous arriver à l’accueil ?",
+        "answer": "À 14 h 10"
+      },
+      {
+        "prompt": "Où est affiché l’ordre des passages ?",
+        "answer": "Près de la salle"
+      }
+    ],
+    "task": "Confirmez les deux heures au secrétariat.",
+    "model": "Bonjour, j’arrive à l’accueil à 14 h 10 pour mon oral de 14 h 20."
+  },
+  {
+    "id": "se-retrouver-au-debut-de-la-journee",
+    "title": "Se retrouver au début de la journée",
+    "genre": "panneau",
+    "sender": "Salle de classe",
+    "body": "Lundi, chaque groupe commence dans la cour à 8 h 15. S’il pleut, le groupe A va en salle 3 et le groupe B au gymnase.",
+    "questions": [
+      {
+        "prompt": "Quand commence la journée ?",
+        "answer": "À 8 h 15"
+      },
+      {
+        "prompt": "Où va le groupe B s’il pleut ?",
+        "answer": "Au gymnase"
+      }
+    ],
+    "task": "Vous êtes dans le groupe B et il pleut. Donnez le lieu et l’heure à votre ami.",
+    "model": "Il pleut. Rendez-vous à 8 h 15 au gymnase pour le groupe B."
+  }
+]

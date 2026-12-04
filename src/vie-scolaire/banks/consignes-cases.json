@@ -1,0 +1,473 @@
+[
+  {
+    "id": "le-titre-avant-la-date",
+    "title": "Le titre avant la date",
+    "genre": "panneau",
+    "sender": "Tableau de français",
+    "body": "Écris « Ma famille » au milieu. Écris la date sous le titre. Laisse une ligne vide avant la première phrase.",
+    "questions": [
+      {
+        "prompt": "Où écrit-on la date ?",
+        "answer": "Sous le titre"
+      },
+      {
+        "prompt": "Combien de lignes faut-il laisser vides ?",
+        "answer": "Une ligne"
+      }
+    ],
+    "task": "Écrivez à un ami absent. Expliquez où mettre le titre et la date.",
+    "model": "Écris « Ma famille » au milieu. Mets la date sous le titre."
+  },
+  {
+    "id": "ouvrir-au-bon-endroit",
+    "title": "Ouvrir au bon endroit",
+    "genre": "whatsapp",
+    "sender": "Aya",
+    "body": "Ouvre ton cahier à la page 12. Regarde la deuxième image. Ne commence pas le dessin tout de suite.",
+    "questions": [
+      {
+        "prompt": "À quelle page faut-il ouvrir le cahier ?",
+        "answer": "À la page 12",
+        "options": [
+          "À la page 12",
+          "À la page 2",
+          "À la page 20"
+        ]
+      },
+      {
+        "prompt": "Quelle image faut-il regarder ?",
+        "answer": "La deuxième"
+      }
+    ],
+    "task": "Vous avez ouvert à la page 20. Écrivez à Aya pour vérifier la bonne page et l’image.",
+    "model": "C’est bien la page 12 ? Je regarde la deuxième image ?"
+  },
+  {
+    "id": "deux-verbes-a-reperer",
+    "title": "Deux verbes à repérer",
+    "genre": "affiche",
+    "sender": "Atelier lecture",
+    "body": "Lis la phrase « Nora ouvre le sac et prend le livre ». Souligne « ouvre ». Entoure « prend ».",
+    "questions": [
+      {
+        "prompt": "Quel mot faut-il souligner ?",
+        "answer": "ouvre"
+      },
+      {
+        "prompt": "Quel mot faut-il entourer ?",
+        "answer": "prend"
+      }
+    ],
+    "task": "Donnez deux consignes, une pour faire un trait sous un mot et une pour faire un cercle autour d’un autre.",
+    "model": "Souligne « livre ». Entoure « sac »."
+  },
+  {
+    "id": "le-fichier-a-envoyer",
+    "title": "Le fichier à envoyer",
+    "genre": "email",
+    "sender": "Mme Vega",
+    "body": "Écris trois phrases dans un fichier. Nomme le fichier avec ton prénom. Envoie-le avant jeudi à midi.",
+    "questions": [
+      {
+        "prompt": "Combien de phrases faut-il écrire ?",
+        "answer": "Trois"
+      },
+      {
+        "prompt": "Que faut-il mettre dans le nom du fichier ?",
+        "answer": "Son prénom"
+      }
+    ],
+    "task": "Écrivez un courriel pour annoncer que vous envoyez le fichier et dites comment il s’appelle.",
+    "model": "Bonjour, je vous envoie mes trois phrases. Le fichier s’appelle Amel."
+  },
+  {
+    "id": "cocher-puis-signer",
+    "title": "Cocher puis signer",
+    "genre": "panneau",
+    "sender": "Bureau de classe",
+    "body": "Coche une seule case. Écris ton prénom au bas de la feuille. Donne la feuille à la personne près du tableau.",
+    "questions": [
+      {
+        "prompt": "Combien de cases faut-il cocher ?",
+        "answer": "Une seule"
+      },
+      {
+        "prompt": "Où va le prénom ?",
+        "answer": "Au bas de la feuille"
+      }
+    ],
+    "task": "Indiquez sur une note comment corriger votre feuille si vous avez coché deux cases.",
+    "model": "Barre la case en trop. Laisse une seule case cochée."
+  },
+  {
+    "id": "des-crayons-pour-relier",
+    "title": "Des crayons pour relier",
+    "genre": "whatsapp",
+    "sender": "Mina",
+    "body": "Relie chaque animal à sa maison. Utilise un crayon. Corrige les traits à la gomme si tu te trompes.",
+    "questions": [
+      {
+        "prompt": "Avec quoi faut-il relier les images ?",
+        "answer": "Un crayon"
+      },
+      {
+        "prompt": "Avec quoi peut-on corriger un trait ?",
+        "answer": "Une gomme"
+      }
+    ],
+    "task": "Votre binôme utilise un stylo. Proposez par message de changer d’outil et dites pourquoi.",
+    "model": "Prends un crayon. Tu peux effacer le trait avec la gomme."
+  },
+  {
+    "id": "trois-voix-a-ecouter",
+    "title": "Trois voix à écouter",
+    "genre": "panneau",
+    "sender": "Salle multimédia",
+    "body": "Écoute les trois personnes. Note le prénom de la dernière. Écoute encore une fois avant de répondre.",
+    "questions": [
+      {
+        "prompt": "Combien de personnes faut-il écouter ?",
+        "answer": "Trois"
+      },
+      {
+        "prompt": "Le prénom de quelle personne faut-il noter ?",
+        "answer": "Celui de la dernière"
+      }
+    ],
+    "task": "Écrivez à votre binôme ce qu’il faut noter au deuxième passage.",
+    "model": "Écoute encore les trois voix. Note le prénom de la dernière personne."
+  },
+  {
+    "id": "les-instruments-de-geometrie",
+    "title": "Les instruments de géométrie",
+    "genre": "affiche",
+    "sender": "Tableau de maths",
+    "body": "Trace un cercle avec le compas. Marque son centre. Écris la lettre O à côté de ce point.",
+    "questions": [
+      {
+        "prompt": "Quel outil faut-il prendre ?",
+        "answer": "Le compas",
+        "options": [
+          "Le compas",
+          "La règle",
+          "Les ciseaux"
+        ]
+      },
+      {
+        "prompt": "Quelle lettre va près du centre ?",
+        "answer": "O"
+      }
+    ],
+    "task": "Expliquez deux gestes pour retrouver le centre d’un cercle déjà tracé sur votre fiche.",
+    "model": "Regarde le point au milieu du cercle. Écris O près de ce point."
+  },
+  {
+    "id": "tester-une-phrase-a-deux",
+    "title": "Tester une phrase à deux",
+    "genre": "whatsapp",
+    "sender": "Arthur",
+    "body": "Lis ta phrase à voix basse. Ton binôme dit où il manque un mot. Relis la phrase après la correction.",
+    "questions": [
+      {
+        "prompt": "Qui indique où il manque un mot ?",
+        "answer": "Le binôme"
+      },
+      {
+        "prompt": "Que faut-il faire après la correction ?",
+        "answer": "Relire la phrase"
+      }
+    ],
+    "task": "Demandez à votre binôme d’écouter votre phrase et de vous signaler un mot manquant.",
+    "model": "Tu peux écouter ma phrase ? Dis-moi s’il manque un mot."
+  },
+  {
+    "id": "lordre-des-images",
+    "title": "L’ordre des images",
+    "genre": "panneau",
+    "sender": "Atelier histoire",
+    "body": "Place les quatre images sur la table. Mets l’arrivée en premier. Colle les images seulement quand ton binôme confirme l’ordre.",
+    "questions": [
+      {
+        "prompt": "Quelle image va en premier ?",
+        "answer": "L’arrivée"
+      },
+      {
+        "prompt": "Quand peut-on coller ?",
+        "answer": "Quand le binôme confirme l’ordre"
+      }
+    ],
+    "task": "Écrivez un mot pour demander à votre binôme de vérifier les deux dernières images.",
+    "model": "Peux-tu vérifier les deux dernières images avant que je les colle ?"
+  },
+  {
+    "id": "mesurer-un-trait",
+    "title": "Mesurer un trait",
+    "genre": "affiche",
+    "sender": "Bureau de maths",
+    "body": "Place le zéro de la règle au début du trait. Lis la mesure à l’autre bout. Écris le nombre suivi de « cm ».",
+    "questions": [
+      {
+        "prompt": "Où faut-il placer le zéro ?",
+        "answer": "Au début du trait"
+      },
+      {
+        "prompt": "Qu’écrit-on après le nombre ?",
+        "answer": "cm"
+      }
+    ],
+    "task": "Expliquez sur un pense-bête où mettre le zéro de la règle et quelle unité écrire.",
+    "model": "Mets le zéro au début du trait. Écris la mesure et ajoute « cm »."
+  },
+  {
+    "id": "numeroter-les-feuilles",
+    "title": "Numéroter les feuilles",
+    "genre": "email",
+    "sender": "Mme Martin",
+    "body": "Prends les deux feuilles de lecture. Note 1 sur la première et 2 sur la seconde. Agrafe-les dans cet ordre.",
+    "questions": [
+      {
+        "prompt": "Combien de feuilles faut-il prendre ?",
+        "answer": "Deux"
+      },
+      {
+        "prompt": "Quel numéro va sur la seconde ?",
+        "answer": "2"
+      }
+    ],
+    "task": "Votre feuille 2 se trouve devant la première. Écrivez un rappel sur l’ordre des feuilles.",
+    "model": "Mets la feuille 1 devant la feuille 2. Ensuite, agrafe les feuilles ensemble."
+  },
+  {
+    "id": "les-lignes-du-formulaire",
+    "title": "Les lignes du formulaire",
+    "genre": "panneau",
+    "sender": "Atelier d’écriture",
+    "body": "Écris ton nom sur la première ligne. Mets ton adresse sur la troisième ligne. Laisse la deuxième ligne vide.",
+    "questions": [
+      {
+        "prompt": "Sur quelle ligne va l’adresse ?",
+        "answer": "La troisième"
+      },
+      {
+        "prompt": "Que fait-on de la deuxième ligne ?",
+        "answer": "On la laisse vide"
+      }
+    ],
+    "task": "Préparez une mini-consigne pour dire où écrire le nom et quelle ligne laisser vide.",
+    "model": "Écris ton nom sur la première ligne. Laisse la deuxième ligne vide."
+  },
+  {
+    "id": "retrouver-le-debut-du-texte",
+    "title": "Retrouver le début du texte",
+    "genre": "whatsapp",
+    "sender": "Nisa",
+    "body": "Prends le livre sur la table. Cherche le titre « Une sortie ». Lis seulement le premier paragraphe.",
+    "questions": [
+      {
+        "prompt": "Quel titre faut-il chercher ?",
+        "answer": "Une sortie"
+      },
+      {
+        "prompt": "Quelle partie faut-il lire ?",
+        "answer": "Le premier paragraphe"
+      }
+    ],
+    "task": "Vous ne trouvez pas le titre. Demandez à Nisa la page, puis vérifiez la partie à lire.",
+    "model": "Sur quelle page est « Une sortie » ? Je lis seulement le premier paragraphe ?"
+  },
+  {
+    "id": "decouper-une-forme",
+    "title": "Découper une forme",
+    "genre": "affiche",
+    "sender": "Atelier créatif",
+    "body": "Découpe le rectangle le long du trait noir. Garde la petite bande blanche. Colle-la au dos du rectangle.",
+    "questions": [
+      {
+        "prompt": "Quel trait faut-il suivre ?",
+        "answer": "Le trait noir"
+      },
+      {
+        "prompt": "Où colle-t-on la bande ?",
+        "answer": "Au dos du rectangle"
+      }
+    ],
+    "task": "Votre camarade va jeter la bande. Écrivez ce qu’il doit en faire.",
+    "model": "Garde la bande blanche. Colle-la au dos du rectangle."
+  },
+  {
+    "id": "completer-avec-les-mots-de-la-boite",
+    "title": "Compléter avec les mots de la boîte",
+    "genre": "panneau",
+    "sender": "Fiche de français",
+    "body": "Lis les quatre mots dans la boîte. Choisis un mot pour chaque blanc. Barre le mot quand tu l’as utilisé.",
+    "questions": [
+      {
+        "prompt": "Combien de mots sont dans la boîte ?",
+        "answer": "Quatre"
+      },
+      {
+        "prompt": "Que fait-on d’un mot déjà placé ?",
+        "answer": "On le barre"
+      }
+    ],
+    "task": "Écrivez une règle simple pour éviter d’utiliser deux fois le même mot.",
+    "model": "Quand tu places un mot, barre-le dans la boîte."
+  },
+  {
+    "id": "le-tour-de-lecture",
+    "title": "Le tour de lecture",
+    "genre": "email",
+    "sender": "Mme Rahman",
+    "body": "Lisez une phrase chacun. Après avoir lu, passe le livre à la personne à ta droite. À la dernière phrase, ferme le livre.",
+    "questions": [
+      {
+        "prompt": "Combien de phrases chacun lit-il ?",
+        "answer": "Une"
+      },
+      {
+        "prompt": "À qui faut-il passer le livre ?",
+        "answer": "À la personne à sa droite"
+      }
+    ],
+    "task": "Écrivez un message pour expliquer la lecture en groupe à un élève qui vient d’arriver.",
+    "model": "Lis une phrase. Ensuite, passe le livre à ton voisin de droite."
+  },
+  {
+    "id": "comparer-deux-affiches",
+    "title": "Comparer deux affiches",
+    "genre": "affiche",
+    "sender": "Projet classe",
+    "body": "Observe les deux affiches. Trouve deux différences. Écris les différences sur ta feuille, sans dessiner les affiches.",
+    "questions": [
+      {
+        "prompt": "Combien de différences faut-il trouver ?",
+        "answer": "Deux"
+      },
+      {
+        "prompt": "Faut-il écrire ou dessiner ?",
+        "answer": "Écrire"
+      }
+    ],
+    "task": "Demandez à votre binôme de vérifier deux différences que vous avez déjà écrites.",
+    "model": "J’ai écrit deux différences. Peux-tu les vérifier avec les affiches ?"
+  },
+  {
+    "id": "prendre-une-photo-du-schema",
+    "title": "Prendre une photo du schéma",
+    "genre": "whatsapp",
+    "sender": "Professeure de sciences",
+    "body": "Attends la fin du cours. Prends une photo du schéma au tableau. Évite de photographier les autres élèves.",
+    "questions": [
+      {
+        "prompt": "Quand prend-on la photo ?",
+        "answer": "À la fin du cours"
+      },
+      {
+        "prompt": "Que faut-il éviter ?",
+        "answer": "De photographier les autres élèves"
+      }
+    ],
+    "task": "Écrivez à une amie qui veut votre photo du schéma. Dites quand vous pourrez l’envoyer.",
+    "model": "Je prends la photo du schéma à la fin du cours. Je te l’envoie après."
+  },
+  {
+    "id": "changer-de-role-dans-le-dialogue",
+    "title": "Changer de rôle dans le dialogue",
+    "genre": "panneau",
+    "sender": "Atelier oral",
+    "body": "Une personne joue le client. L’autre joue le vendeur. Après le premier dialogue, échangez les rôles.",
+    "questions": [
+      {
+        "prompt": "Quels sont les deux rôles ?",
+        "answer": "Le client et le vendeur"
+      },
+      {
+        "prompt": "Quand échange-t-on les rôles ?",
+        "answer": "Après le premier dialogue"
+      }
+    ],
+    "task": "Proposez par écrit l’ordre des rôles à votre partenaire.",
+    "model": "Je joue le client la première fois. Ensuite, tu joues le client et je joue le vendeur."
+  },
+  {
+    "id": "le-questionnaire-au-verso",
+    "title": "Le questionnaire au verso",
+    "genre": "email",
+    "sender": "Secrétariat pédagogique",
+    "body": "Lis le document sur la première face. Retourne la feuille. Réponds aux questions qui sont au verso.",
+    "questions": [
+      {
+        "prompt": "Sur quelle face se trouve le document ?",
+        "answer": "Sur la première face"
+      },
+      {
+        "prompt": "Où sont les questions ?",
+        "answer": "Au verso"
+      }
+    ],
+    "task": "Indiquez à un camarade qui ne voit aucune question où les trouver.",
+    "model": "Retourne ta feuille. Le questionnaire est au verso."
+  },
+  {
+    "id": "le-trait-sous-les-chiffres",
+    "title": "Le trait sous les chiffres",
+    "genre": "affiche",
+    "sender": "Tableau d’exercice",
+    "body": "Copie les nombres 18, 24 et 39. Souligne le plus grand. Entoure le plus petit.",
+    "questions": [
+      {
+        "prompt": "Quel nombre faut-il souligner ?",
+        "answer": "39",
+        "options": [
+          "39",
+          "18",
+          "24"
+        ]
+      },
+      {
+        "prompt": "Quel nombre faut-il entourer ?",
+        "answer": "18"
+      }
+    ],
+    "task": "Écrivez une nouvelle consigne avec « entoure » pour les nombres 4, 7 et 2.",
+    "model": "Entoure le plus petit des trois nombres : 4, 7 et 2."
+  },
+  {
+    "id": "revoir-le-travail-avant-de-rendre",
+    "title": "Revoir le travail avant de rendre",
+    "genre": "panneau",
+    "sender": "Salle d’étude",
+    "body": "Relis les deux dernières lignes. Vérifie les points à la fin des phrases. Pose ta feuille sur le bureau du professeur.",
+    "questions": [
+      {
+        "prompt": "Quelles lignes faut-il relire ?",
+        "answer": "Les deux dernières"
+      },
+      {
+        "prompt": "Où faut-il poser la feuille ?",
+        "answer": "Sur le bureau du professeur"
+      }
+    ],
+    "task": "Écrivez deux vérifications à faire avant de rendre une feuille.",
+    "model": "Relis tes deux dernières lignes. Vérifie les points à la fin des phrases."
+  },
+  {
+    "id": "chercher-les-mots-dans-le-dictionnaire",
+    "title": "Chercher les mots dans le dictionnaire",
+    "genre": "whatsapp",
+    "sender": "Sacha",
+    "body": "Cherche « classe » et « cahier ». Copie le mot qui apparaît le premier dans le dictionnaire. Écris ensuite la page où tu l’as trouvé.",
+    "questions": [
+      {
+        "prompt": "Quels mots doit-on chercher ?",
+        "answer": "Classe et cahier"
+      },
+      {
+        "prompt": "Après le mot, que faut-il écrire ?",
+        "answer": "La page"
+      }
+    ],
+    "task": "Expliquez à votre binôme quel mot arrive avant l’autre et selon quel indice.",
+    "model": "« Cahier » arrive avant « classe ». Après le c, le a vient avant le l."
+  }
+]

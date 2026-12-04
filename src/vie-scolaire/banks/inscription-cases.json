@@ -1,0 +1,458 @@
+[
+  {
+    "id": "la-piece-manquante-au-dossier",
+    "title": "La pièce manquante au dossier",
+    "genre": "email",
+    "sender": "Secrétariat des admissions",
+    "body": "Nous avons reçu votre formulaire et votre photo. Il manque la copie de votre pièce d’identité. Déposez-la à l’accueil avant vendredi à 16 h.",
+    "questions": [
+      {
+        "prompt": "Quelle pièce est manquante ?",
+        "answer": "La copie de la pièce d’identité"
+      },
+      {
+        "prompt": "Quelle est la date limite ?",
+        "answer": "Vendredi à 16 h"
+      }
+    ],
+    "task": "Répondez en annonçant quand vous apporterez la pièce et demandez un reçu.",
+    "model": "Bonjour, j’apporterai la copie jeudi matin. Pourriez-vous me donner un reçu qui confirme le dépôt ?"
+  },
+  {
+    "id": "deposer-le-dossier-a-la-bonne-adresse",
+    "title": "Déposer le dossier à la bonne adresse",
+    "genre": "panneau",
+    "sender": "Centre de formation",
+    "body": "Le bureau d’inscription se trouve au 8, rue du Midi. Les cours se donnent rue de l’Église. Le guichet est ouvert le matin, sauf le mercredi.",
+    "questions": [
+      {
+        "prompt": "Où dépose-t-on le dossier ?",
+        "answer": "Au 8, rue du Midi"
+      },
+      {
+        "prompt": "Quel matin le guichet est-il fermé ?",
+        "answer": "Le mercredi"
+      }
+    ],
+    "task": "Écrivez à un ami pour expliquer les deux adresses et proposer un jour pour déposer son dossier.",
+    "model": "Le dossier se dépose rue du Midi et les cours sont rue de l’Église. On peut aller au bureau jeudi matin."
+  },
+  {
+    "id": "un-compte-en-ligne-a-confirmer",
+    "title": "Un compte en ligne à confirmer",
+    "genre": "whatsapp",
+    "sender": "Yasna",
+    "body": "J’ai rempli le formulaire en ligne. Le secrétariat m’a envoyé un lien de confirmation. Le lien se ferme au bout de deux jours.",
+    "questions": [
+      {
+        "prompt": "Quel message doit-elle utiliser pour confirmer ?",
+        "answer": "Le message qui contient le lien"
+      },
+      {
+        "prompt": "Combien de temps le lien reste-t-il utilisable ?",
+        "answer": "Deux jours"
+      }
+    ],
+    "task": "Écrivez au secrétariat si vous avez laissé passer les deux jours. Demandez un nouveau lien.",
+    "model": "Bonjour, le lien a expiré avant que je puisse l’ouvrir. Pourriez-vous m’en envoyer un nouveau ?"
+  },
+  {
+    "id": "une-visite-avant-de-sinscrire",
+    "title": "Une visite avant de s’inscrire",
+    "genre": "affiche",
+    "sender": "Journée d’accueil",
+    "body": "Mercredi à 14 h, visitez deux salles de cours et rencontrez un formateur. La visite est gratuite. Réservez par courriel, car il y a douze places.",
+    "questions": [
+      {
+        "prompt": "À quel moment a lieu la visite ?",
+        "answer": "Mercredi à 14 h"
+      },
+      {
+        "prompt": "Pourquoi faut-il réserver ?",
+        "answer": "Il n’y a que douze places"
+      }
+    ],
+    "task": "Écrivez pour réserver une visite et demandez si vous pouvez venir avec un proche.",
+    "model": "Bonjour, je voudrais réserver la visite de mercredi à 14 h. Est-ce possible de venir avec mon frère ?"
+  },
+  {
+    "id": "choisir-entre-deux-horaires-de-cours",
+    "title": "Choisir entre deux horaires de cours",
+    "genre": "email",
+    "sender": "Responsable du cours",
+    "body": "Le groupe du matin se réunit de 9 h à 11 h. Le groupe du soir se réunit de 18 h à 20 h. Les deux ont le même programme. Répondez avant lundi.",
+    "questions": [
+      {
+        "prompt": "Quelle est l’heure de début du groupe du soir ?",
+        "answer": "18 h"
+      },
+      {
+        "prompt": "Qu’est-ce qui est identique dans les deux groupes ?",
+        "answer": "Le programme"
+      }
+    ],
+    "task": "Choisissez un groupe, justifiez votre choix et confirmez que vous répondez dans le délai.",
+    "model": "Bonjour, je préfère le cours du soir, car je travaille le matin. Je vous confirme mon choix dès aujourd’hui."
+  },
+  {
+    "id": "le-test-de-placement",
+    "title": "Le test de placement",
+    "genre": "panneau",
+    "sender": "Accueil pédagogique",
+    "body": "Le test sert à trouver un groupe à votre niveau. Il dure trente minutes. Apportez un stylo et votre confirmation d’inscription.",
+    "questions": [
+      {
+        "prompt": "À quoi sert le test ?",
+        "answer": "À trouver le groupe de niveau"
+      },
+      {
+        "prompt": "Quel document doit-on apporter ?",
+        "answer": "La confirmation d’inscription"
+      }
+    ],
+    "task": "Demandez par courriel s’il faut préparer le test et ce qu’il faut apporter.",
+    "model": "Bonjour, faut-il réviser avant le test de placement ? Je viendrai avec un stylo et ma confirmation."
+  },
+  {
+    "id": "une-carte-detudiante-provisoire",
+    "title": "Une carte d’étudiante provisoire",
+    "genre": "email",
+    "sender": "Bureau des cartes",
+    "body": "La carte définitive est prête dans dix jours. En attendant, présentez ce courriel à l’entrée. Vous pouvez déjà emprunter deux livres avec votre numéro provisoire.",
+    "questions": [
+      {
+        "prompt": "Quand reçoit-on la carte définitive ?",
+        "answer": "Dans dix jours"
+      },
+      {
+        "prompt": "Que présente-t-on à l’entrée en attendant ?",
+        "answer": "Ce courriel"
+      }
+    ],
+    "task": "Prévenez la bibliothèque que vous avez un numéro provisoire. Demandez comment emprunter un livre.",
+    "model": "Bonjour, j’ai un numéro provisoire, mais je n’ai pas encore ma carte. Comment puis-je emprunter un livre ?"
+  },
+  {
+    "id": "rejoindre-la-liste-dattente",
+    "title": "Rejoindre la liste d’attente",
+    "genre": "whatsapp",
+    "sender": "Sami",
+    "body": "Le groupe du mercredi est complet. On m’a proposé la liste d’attente. Une place peut se libérer jusqu’au lundi qui précède le cours.",
+    "questions": [
+      {
+        "prompt": "Pourquoi Sami ne peut-il pas s’inscrire au groupe du mercredi ?",
+        "answer": "Le groupe est complet"
+      },
+      {
+        "prompt": "Jusqu’à quand une place peut-elle se libérer ?",
+        "answer": "Jusqu’au lundi qui précède le cours"
+      }
+    ],
+    "task": "Demandez une place sur la liste d’attente et indiquez une autre disponibilité.",
+    "model": "Je souhaite être sur la liste d’attente du mercredi. Si aucune place ne se libère, je peux aussi venir vendredi."
+  },
+  {
+    "id": "sinscrire-a-latelier-de-francais",
+    "title": "S’inscrire à l’atelier de français",
+    "genre": "publicite",
+    "sender": "Maison de quartier",
+    "body": "L’atelier du mardi commence le 3 octobre et coûte 20 CHF pour quatre séances. Le matériel est prêté. L’inscription se fait le jeudi de 16 h à 18 h.",
+    "questions": [
+      {
+        "prompt": "Combien coûtent les quatre séances ?",
+        "answer": "20 CHF"
+      },
+      {
+        "prompt": "Quand peut-on s’inscrire ?",
+        "answer": "Le jeudi de 16 h à 18 h"
+      }
+    ],
+    "task": "Écrivez à la maison de quartier pour dire que vous viendrez vous inscrire et demander comment régler.",
+    "model": "Bonjour, je passerai jeudi à 17 h pour l’atelier de français. Puis-je payer sur place ?"
+  },
+  {
+    "id": "verifier-les-informations-du-formulaire",
+    "title": "Vérifier les informations du formulaire",
+    "genre": "email",
+    "sender": "Administration",
+    "body": "Le numéro de téléphone de votre formulaire n’est pas lisible. Envoyez un nouveau numéro par courriel. Ne remplissez pas un deuxième formulaire.",
+    "questions": [
+      {
+        "prompt": "Quelle information pose problème ?",
+        "answer": "Le numéro de téléphone"
+      },
+      {
+        "prompt": "Comment faut-il l’envoyer ?",
+        "answer": "Par courriel"
+      }
+    ],
+    "task": "Répondez en donnant un numéro fictif et en demandant la confirmation de sa mise à jour.",
+    "model": "Bonjour, vous pouvez me joindre au 079 000 12 34. Merci de me confirmer que ce numéro est enregistré."
+  },
+  {
+    "id": "la-photographie-pour-le-badge",
+    "title": "La photographie pour le badge",
+    "genre": "panneau",
+    "sender": "Bureau d’accueil",
+    "body": "Apportez une photo récente sur fond clair. Écrivez votre nom au dos. Les photos de groupe ne sont pas acceptées.",
+    "questions": [
+      {
+        "prompt": "Sur quel fond la photo doit-elle être prise ?",
+        "answer": "Un fond clair"
+      },
+      {
+        "prompt": "Quelle information écrire au dos ?",
+        "answer": "Le nom"
+      }
+    ],
+    "task": "Écrivez au bureau pour demander si une photo numérique sur fond clair suffit.",
+    "model": "Bonjour, j’ai une photo numérique récente sur fond clair. Puis-je vous l’envoyer par courriel ou dois-je l’imprimer ?"
+  },
+  {
+    "id": "accompagnement-au-rendez-vous",
+    "title": "Accompagnement au rendez-vous",
+    "genre": "whatsapp",
+    "sender": "Fatou",
+    "body": "Mon rendez-vous est mardi à 11 h. Une autre personne peut venir avec moi, mais le formulaire doit porter mon nom. Je retrouve mon amie devant l’accueil.",
+    "questions": [
+      {
+        "prompt": "À quelle heure est le rendez-vous ?",
+        "answer": "Mardi à 11 h"
+      },
+      {
+        "prompt": "Quel nom doit être sur le formulaire ?",
+        "answer": "Celui de Fatou"
+      }
+    ],
+    "task": "Confirmez à Fatou que vous viendrez. Proposez de la retrouver dix minutes avant.",
+    "model": "D’accord pour t’accompagner. On se retrouve devant l’accueil à 10 h 50 ?"
+  },
+  {
+    "id": "le-dossier-pour-un-cours-a-distance",
+    "title": "Le dossier pour un cours à distance",
+    "genre": "email",
+    "sender": "Service des cours en ligne",
+    "body": "Remplissez le formulaire puis vérifiez votre adresse électronique. Le lien du cours sera envoyé la veille de la première séance. Aucun déplacement n’est demandé.",
+    "questions": [
+      {
+        "prompt": "Que faut-il vérifier après le formulaire ?",
+        "answer": "L’adresse électronique"
+      },
+      {
+        "prompt": "Quand arrive le lien du cours ?",
+        "answer": "La veille de la première séance"
+      }
+    ],
+    "task": "Écrivez au service si le lien n’est pas arrivé. Indiquez l’adresse à utiliser.",
+    "model": "Bonjour, ma première séance est demain et je n’ai pas reçu le lien. Mon adresse est nour.exemple@example.org."
+  },
+  {
+    "id": "laide-pour-remplir-un-formulaire",
+    "title": "L’aide pour remplir un formulaire",
+    "genre": "affiche",
+    "sender": "Permanence des familles",
+    "body": "Un bénévole aide à remplir les formulaires le mercredi matin. Il ne choisit pas le cours à votre place. Apportez la liste des groupes qui vous intéressent.",
+    "questions": [
+      {
+        "prompt": "Quand se tient la permanence ?",
+        "answer": "Mercredi matin"
+      },
+      {
+        "prompt": "Quelle liste faut-il apporter ?",
+        "answer": "La liste des groupes qui vous intéressent"
+      }
+    ],
+    "task": "Demandez un créneau et indiquez ce qui vous pose difficulté dans le formulaire.",
+    "model": "Bonjour, puis-je venir mercredi vers 10 h ? Je ne comprends pas les deux cases sur l’horaire."
+  },
+  {
+    "id": "une-inscription-annulee",
+    "title": "Une inscription annulée",
+    "genre": "email",
+    "sender": "Bureau des admissions",
+    "body": "Votre place est réservée jusqu’au 9 septembre. Si vous changez de décision, prévenez-nous par écrit. Nous pourrons proposer la place à la personne suivante.",
+    "questions": [
+      {
+        "prompt": "Jusqu’à quelle date la place est-elle réservée ?",
+        "answer": "Jusqu’au 9 septembre"
+      },
+      {
+        "prompt": "Comment faut-il annoncer une annulation ?",
+        "answer": "Par écrit"
+      }
+    ],
+    "task": "Annulez votre inscription par courriel et expliquez brièvement la raison.",
+    "model": "Bonjour, je souhaite libérer ma place au cours du mardi. Mon nouvel horaire de travail ne me permet plus d’y assister."
+  },
+  {
+    "id": "lentree-pour-un-premier-jour",
+    "title": "L’entrée pour un premier jour",
+    "genre": "panneau",
+    "sender": "Campus",
+    "body": "Le premier jour, présentez la confirmation au bâtiment A. Un étudiant vous guide jusqu’à la salle. Si vous arrivez après 9 h, suivez les panneaux verts.",
+    "questions": [
+      {
+        "prompt": "Où présente-t-on la confirmation ?",
+        "answer": "Au bâtiment A"
+      },
+      {
+        "prompt": "Quel repère suivra une personne en retard ?",
+        "answer": "Les panneaux verts"
+      }
+    ],
+    "task": "Écrivez au secrétariat pour prévenir d’une arrivée après 9 h et vérifier le trajet.",
+    "model": "Bonjour, mon bus arrive après 9 h. Je me présenterai au bâtiment A et suivrai les panneaux verts. Est-ce le bon trajet ?"
+  },
+  {
+    "id": "changer-de-groupe-apres-la-premiere-semaine",
+    "title": "Changer de groupe après la première semaine",
+    "genre": "email",
+    "sender": "Coordination",
+    "body": "Envoyez une demande après le premier cours, avant vendredi. Donnez votre groupe actuel, le groupe souhaité et un motif. Un changement dépend des places disponibles.",
+    "questions": [
+      {
+        "prompt": "Quand peut-on faire la demande ?",
+        "answer": "Après le premier cours et avant vendredi"
+      },
+      {
+        "prompt": "De quoi dépend le changement ?",
+        "answer": "Des places disponibles"
+      }
+    ],
+    "task": "Demandez à quitter le groupe 3 pour le groupe 1 et expliquez la raison.",
+    "model": "Bonjour, je suis dans le groupe 3. Puis-je passer au groupe 1 ? Le nouvel horaire du groupe 3 finit après mon dernier bus."
+  },
+  {
+    "id": "obtenir-une-attestation-provisoire",
+    "title": "Obtenir une attestation provisoire",
+    "genre": "whatsapp",
+    "sender": "Chan",
+    "body": "Mon employeur demande une preuve du cours. La carte n’est pas prête, mais le secrétariat peut faire une attestation. Il faut donner le nom de l’employeur.",
+    "questions": [
+      {
+        "prompt": "Quel document peut remplacer la carte ?",
+        "answer": "Une attestation"
+      },
+      {
+        "prompt": "Quelle information doit donner Chan ?",
+        "answer": "Le nom de l’employeur"
+      }
+    ],
+    "task": "Écrivez au secrétariat pour demander une attestation à remettre à votre employeur fictif.",
+    "model": "Bonjour, puis-je obtenir une attestation d’inscription pour l’Atelier des Peupliers ? Mon employeur la demande pour aménager mon horaire."
+  },
+  {
+    "id": "suivre-un-cours-sans-acheter-de-manuel",
+    "title": "Suivre un cours sans acheter de manuel",
+    "genre": "affiche",
+    "sender": "Bibliothèque du centre",
+    "body": "Le centre prête les manuels pendant un semestre. Les étudiants inscrits montrent leur carte. Rendez le manuel au dernier cours, sauf si vous renouvelez le prêt.",
+    "questions": [
+      {
+        "prompt": "Combien de temps dure le prêt ?",
+        "answer": "Un semestre"
+      },
+      {
+        "prompt": "Quand doit-on rendre le manuel ?",
+        "answer": "Au dernier cours, sauf renouvellement"
+      }
+    ],
+    "task": "Demandez à la bibliothèque comment renouveler le prêt après vous être réinscrit.",
+    "model": "Bonjour, je poursuis le cours le semestre prochain. Comment puis-je renouveler le prêt de mon manuel ?"
+  },
+  {
+    "id": "date-differente-sur-deux-messages",
+    "title": "Date différente sur deux messages",
+    "genre": "email",
+    "sender": "Admission universitaire",
+    "body": "L’ancienne convocation indiquait le 5 septembre. Votre nouveau rendez-vous est le 7 septembre à 10 h. Utilisez le dernier courriel pour accéder au bâtiment.",
+    "questions": [
+      {
+        "prompt": "Quelle est la date du nouveau rendez-vous ?",
+        "answer": "Le 7 septembre"
+      },
+      {
+        "prompt": "Quel message faut-il montrer à l’entrée ?",
+        "answer": "Le dernier courriel"
+      }
+    ],
+    "task": "Confirmez le nouveau rendez-vous et demandez si l’ancienne convocation doit être annulée.",
+    "model": "Bonjour, je confirme le 7 septembre à 10 h. Je montrerai le dernier courriel. Dois-je encore annuler l’ancienne convocation ?"
+  },
+  {
+    "id": "choisir-un-cours-dessai-accessible",
+    "title": "Choisir un cours d’essai accessible",
+    "genre": "panneau",
+    "sender": "Atelier ouvert",
+    "body": "L’essai du samedi se fait au rez-de-chaussée. L’essai du lundi est au premier étage sans ascenseur. Les deux séances durent une heure et sont gratuites.",
+    "questions": [
+      {
+        "prompt": "Quel jour l’essai se déroule-t-il au rez-de-chaussée ?",
+        "answer": "Le samedi"
+      },
+      {
+        "prompt": "Combien coûte un essai ?",
+        "answer": "Il est gratuit"
+      }
+    ],
+    "task": "Réservez le cours du samedi et demandez où se trouve l’entrée sans marche.",
+    "model": "Bonjour, je voudrais essayer le cours du samedi. Pouvez-vous m’indiquer l’entrée sans marche ?"
+  },
+  {
+    "id": "ladresse-postale-a-change",
+    "title": "L’adresse postale a changé",
+    "genre": "whatsapp",
+    "sender": "Mouna",
+    "body": "Nous avons déménagé pendant la période d’inscription. La confirmation papier est partie à l’ancienne adresse. La version en ligne reste disponible.",
+    "questions": [
+      {
+        "prompt": "Où est partie la confirmation papier ?",
+        "answer": "À l’ancienne adresse"
+      },
+      {
+        "prompt": "Quelle version reste accessible ?",
+        "answer": "La version en ligne"
+      }
+    ],
+    "task": "Prévenez le service du changement et demandez la marche à suivre pour envoyer la nouvelle adresse.",
+    "model": "Bonjour, j’ai déménagé. Pouvez-vous m’indiquer comment modifier mon adresse et télécharger une nouvelle confirmation ?"
+  },
+  {
+    "id": "un-diplome-traduit-pour-ladmission",
+    "title": "Un diplôme traduit pour l’admission",
+    "genre": "email",
+    "sender": "Accueil des études",
+    "body": "Envoyez le document original et sa traduction. Une photo floue ne sera pas lue. Si vous scannez le document à l’accueil, gardez une copie numérique pour vous.",
+    "questions": [
+      {
+        "prompt": "Quels documents faut-il envoyer ?",
+        "answer": "L’original et sa traduction"
+      },
+      {
+        "prompt": "Quel type de photo est refusé ?",
+        "answer": "Une photo floue"
+      }
+    ],
+    "task": "Demandez un rendez-vous pour scanner le diplôme et confirmez que vous avez sa traduction.",
+    "model": "Bonjour, est-il possible de scanner mon diplôme jeudi à l’accueil ? J’apporterai le document et sa traduction."
+  },
+  {
+    "id": "une-inscription-a-la-seance-dorientation",
+    "title": "Une inscription à la séance d’orientation",
+    "genre": "affiche",
+    "sender": "Service d’orientation",
+    "body": "Choisissez l’entretien individuel si vous hésitez entre deux formations. Choisissez la réunion collective si vous cherchez les dates. Les deux se réservent auprès de l’accueil.",
+    "questions": [
+      {
+        "prompt": "Quel choix aide à départager deux formations ?",
+        "answer": "L’entretien individuel"
+      },
+      {
+        "prompt": "Où réserve-t-on une séance ?",
+        "answer": "À l’accueil"
+      }
+    ],
+    "task": "Expliquez votre hésitation et demandez un entretien.",
+    "model": "Bonjour, j’hésite entre une formation en cuisine et une formation en vente. Pourrais-je réserver un entretien individuel ?"
+  }
+]

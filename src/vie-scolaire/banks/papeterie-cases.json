@@ -1,0 +1,458 @@
+[
+  {
+    "id": "une-remise-sur-les-cahiers-recycles",
+    "title": "Une remise sur les cahiers recyclés",
+    "genre": "publicite",
+    "sender": "Papeterie du Marché",
+    "body": "Le lot contient trois cahiers A4 en papier recyclé. Il coûte 9 CHF jusqu’à samedi. L’offre ne concerne pas les cahiers à spirale.",
+    "questions": [
+      {
+        "prompt": "Combien de cahiers contient le lot ?",
+        "answer": "Trois"
+      },
+      {
+        "prompt": "Quel type n’est pas en promotion ?",
+        "answer": "Les cahiers à spirale"
+      }
+    ],
+    "task": "Écrivez une demande de réservation de deux lots et demandez le total.",
+    "model": "Bonjour, pouvez-vous me réserver deux lots de cahiers recyclés ? Je viendrai samedi. Le total est-il bien de 18 CHF ?"
+  },
+  {
+    "id": "un-retrait-dans-un-autre-magasin",
+    "title": "Un retrait dans un autre magasin",
+    "genre": "email",
+    "sender": "Le Coin du Papier",
+    "body": "Votre commande est prête à la boutique de la gare. La boutique du centre est fermée jusqu’à jeudi. Munissez-vous du numéro de commande 124.",
+    "questions": [
+      {
+        "prompt": "Dans quelle boutique faut-il aller ?",
+        "answer": "À la boutique de la gare"
+      },
+      {
+        "prompt": "Quel numéro faut-il montrer ?",
+        "answer": "Le 124"
+      }
+    ],
+    "task": "Confirmez le retrait et demandez si une autre personne peut venir avec le numéro.",
+    "model": "Bonjour, je ne serai pas près de la gare. Mon ami peut-il retirer la commande 124 avec mon nom ?"
+  },
+  {
+    "id": "une-liste-pour-latelier-de-dessin",
+    "title": "Une liste pour l’atelier de dessin",
+    "genre": "whatsapp",
+    "sender": "Emma",
+    "body": "J’ai déjà le bloc de papier. Il me faut un pinceau fin et deux crayons noirs. Si le cône de colle est en rayon, note son prix mais ne l’achète pas.",
+    "questions": [
+      {
+        "prompt": "Quels articles Emma demande-t-elle d’acheter ?",
+        "answer": "Un pinceau fin et deux crayons noirs"
+      },
+      {
+        "prompt": "Que faut-il faire si la colle est en rayon ?",
+        "answer": "Noter son prix sans l’acheter"
+      }
+    ],
+    "task": "Écrivez votre réponse avec le nombre de crayons et une précision sur la colle.",
+    "model": "Je prends le pinceau fin et les deux crayons noirs. Je note le prix de la colle si elle est disponible."
+  },
+  {
+    "id": "comparer-les-deux-formats-de-feuilles",
+    "title": "Comparer les deux formats de feuilles",
+    "genre": "panneau",
+    "sender": "Rayon papier",
+    "body": "Le paquet A4 contient cent feuilles. Le paquet A3 en contient cinquante. Les deux paquets coûtent 6 CHF. L’A3 est plus grand.",
+    "questions": [
+      {
+        "prompt": "Quel paquet a le plus de feuilles ?",
+        "answer": "Le paquet A4"
+      },
+      {
+        "prompt": "Quel format est le plus grand ?",
+        "answer": "A3"
+      }
+    ],
+    "task": "Demandez à la vendeuse le format A3 pour une affiche et dites combien vous comptez dépenser.",
+    "model": "Bonjour, il me faut un paquet de feuilles A3 pour une affiche. Est-ce bien celui à 6 CHF ?"
+  },
+  {
+    "id": "la-pochette-est-arrivee-abimee",
+    "title": "La pochette est arrivée abîmée",
+    "genre": "email",
+    "sender": "Service des commandes",
+    "body": "Si un article arrive abîmé, envoyez-nous une photo et le numéro de commande. Attendez notre réponse avant de retourner le colis.",
+    "questions": [
+      {
+        "prompt": "Quelles informations faut-il envoyer ?",
+        "answer": "Une photo et le numéro de commande"
+      },
+      {
+        "prompt": "Que faut-il attendre avant de retourner le colis ?",
+        "answer": "La réponse du magasin"
+      }
+    ],
+    "task": "Écrivez au magasin pour signaler l’élastique cassé de votre pochette. Joignez un numéro fictif.",
+    "model": "Bonjour, l’élastique de la pochette de la commande 61 est cassé. Je joins une photo. Pouvez-vous proposer un échange ?"
+  },
+  {
+    "id": "les-impressions-en-noir-et-en-couleur",
+    "title": "Les impressions en noir et en couleur",
+    "genre": "affiche",
+    "sender": "Comptoir des impressions",
+    "body": "Une page en noir et blanc coûte 20 centimes. Une page en couleur coûte 60 centimes. Pour plus de vingt pages, apportez le fichier le matin.",
+    "questions": [
+      {
+        "prompt": "Combien coûte une page en couleur ?",
+        "answer": "60 centimes"
+      },
+      {
+        "prompt": "Quand faut-il apporter un travail de plus de vingt pages ?",
+        "answer": "Le matin"
+      }
+    ],
+    "task": "Demandez une impression de cinq pages en noir et une couverture en couleur.",
+    "model": "Bonjour, pouvez-vous imprimer cinq pages en noir et blanc et la couverture en couleur ? Merci de me dire le prix."
+  },
+  {
+    "id": "le-tube-de-colle-de-la-classe",
+    "title": "Le tube de colle de la classe",
+    "genre": "whatsapp",
+    "sender": "Amal",
+    "body": "Le professeur demande une colle en bâton, pas la colle liquide. Un petit tube suffit. Il faut le prendre avant le cours de mercredi.",
+    "questions": [
+      {
+        "prompt": "Quel type de colle faut-il choisir ?",
+        "answer": "La colle en bâton"
+      },
+      {
+        "prompt": "Avant quel cours faut-il la prendre ?",
+        "answer": "Le cours de mercredi"
+      }
+    ],
+    "task": "Confirmez que vous avez compris le modèle et demandez si vous pouvez en acheter un pour deux.",
+    "model": "Je prends un petit bâton de colle avant mercredi. Peut-on en partager un ?"
+  },
+  {
+    "id": "un-compas-avec-pieces-de-rechange",
+    "title": "Un compas avec pièces de rechange",
+    "genre": "publicite",
+    "sender": "Vitrine",
+    "body": "Le compas coûte 7 CHF. Il est vendu avec une petite boîte de mines. La règle et le rapporteur sont vendus séparément.",
+    "questions": [
+      {
+        "prompt": "Que contient la boîte vendue avec le compas ?",
+        "answer": "Des mines"
+      },
+      {
+        "prompt": "Quel matériel n’est pas compris dans l’offre ?",
+        "answer": "La règle et le rapporteur"
+      }
+    ],
+    "task": "Demandez à la papeterie un compas et le prix d’un rapporteur séparé.",
+    "model": "Bonjour, je souhaite prendre le compas à 7 CHF. Combien coûte le rapporteur vendu à part ?"
+  },
+  {
+    "id": "retirer-un-classeur-avant-la-fermeture",
+    "title": "Retirer un classeur avant la fermeture",
+    "genre": "email",
+    "sender": "Boutique des Pâquis",
+    "body": "Votre classeur est arrivé. La boutique ferme à 18 h aujourd’hui, mais le comptoir des retraits ferme à 17 h 30. La réservation reste valable demain.",
+    "questions": [
+      {
+        "prompt": "À quelle heure ferme le comptoir des retraits ?",
+        "answer": "À 17 h 30"
+      },
+      {
+        "prompt": "La réservation est-elle encore valable demain ?",
+        "answer": "Oui"
+      }
+    ],
+    "task": "Vous finissez les cours à 17 h 45. Écrivez au magasin pour dire quand vous viendrez chercher le classeur.",
+    "model": "Bonjour, je ne peux pas arriver avant 17 h 30 aujourd’hui. Je passerai demain avec mon numéro de réservation."
+  },
+  {
+    "id": "les-etiquettes-a-coller-sur-les-crayons",
+    "title": "Les étiquettes à coller sur les crayons",
+    "genre": "panneau",
+    "sender": "Rayon rentrée",
+    "body": "Les étiquettes transparentes vont sur les crayons et les stylos. Les grandes étiquettes blanches sont prévues pour les cahiers. Un paquet contient vingt étiquettes.",
+    "questions": [
+      {
+        "prompt": "Quelles étiquettes vont sur les stylos ?",
+        "answer": "Les transparentes"
+      },
+      {
+        "prompt": "Combien y a-t-il d’étiquettes par paquet ?",
+        "answer": "Vingt"
+      }
+    ],
+    "task": "Écrivez votre besoin à la vendeuse pour étiqueter des crayons fins et six cahiers.",
+    "model": "Il me faut des étiquettes transparentes pour les crayons et six grandes blanches pour mes cahiers."
+  },
+  {
+    "id": "photocopies-pour-une-association",
+    "title": "Photocopies pour une association",
+    "genre": "publicite",
+    "sender": "Comptoir services",
+    "body": "La papeterie imprime en recto verso. Les associations obtiennent un prix de groupe dès cinquante feuilles. Présentez le nom de l’association à la caisse.",
+    "questions": [
+      {
+        "prompt": "À partir de combien de feuilles s’applique le prix de groupe ?",
+        "answer": "Cinquante"
+      },
+      {
+        "prompt": "Quelle information est demandée à la caisse ?",
+        "answer": "Le nom de l’association"
+      }
+    ],
+    "task": "Demandez un devis pour soixante feuilles en recto verso au nom d’un club fictif.",
+    "model": "Bonjour, le club des Érables voudrait soixante feuilles en recto verso. Quel serait le prix de groupe ?"
+  },
+  {
+    "id": "un-cahier-doit-entrer-dans-la-poche",
+    "title": "Un cahier doit entrer dans la poche",
+    "genre": "whatsapp",
+    "sender": "Elif",
+    "body": "Ma poche est trop petite pour un cahier A4. Il me faut un A5, mais les pages doivent être à carreaux. Peux-tu vérifier au rayon avant d’acheter ?",
+    "questions": [
+      {
+        "prompt": "Quel format faut-il acheter ?",
+        "answer": "A5"
+      },
+      {
+        "prompt": "Comment doivent être les pages ?",
+        "answer": "À carreaux"
+      }
+    ],
+    "task": "Répondez à Elif. Dites qu’il reste un cahier ligné et demandez son avis.",
+    "model": "Je ne vois plus de cahier A5 à carreaux. Il en reste un ligné. Tu le veux ou j’attends ?"
+  },
+  {
+    "id": "une-boite-de-crayons-incomplete",
+    "title": "Une boîte de crayons incomplète",
+    "genre": "email",
+    "sender": "Comptoir après-vente",
+    "body": "Il manque une couleur dans votre boîte. Nous pouvons remplacer la boîte entière avec le ticket. Si vous préférez, vous pouvez récupérer le crayon manquant samedi.",
+    "questions": [
+      {
+        "prompt": "Quelle preuve demande-t-on pour remplacer la boîte ?",
+        "answer": "Le ticket"
+      },
+      {
+        "prompt": "Quel jour peut-on récupérer le crayon ?",
+        "answer": "Samedi"
+      }
+    ],
+    "task": "Choisissez une solution et confirmez quand vous passerez au comptoir.",
+    "model": "Je préfère récupérer le crayon manquant samedi. Je passerai vers 11 h avec la boîte."
+  },
+  {
+    "id": "apporter-un-sac-pour-les-cartons",
+    "title": "Apporter un sac pour les cartons",
+    "genre": "affiche",
+    "sender": "Rayon maquettes",
+    "body": "Les cartons de grand format se vendent à l’unité. Le magasin donne un tube pour les feuilles souples, mais aucun grand sac pour le carton.",
+    "questions": [
+      {
+        "prompt": "Comment achète-t-on le carton ?",
+        "answer": "À l’unité"
+      },
+      {
+        "prompt": "Pour quel matériel le magasin donne-t-il un tube ?",
+        "answer": "Les feuilles souples"
+      }
+    ],
+    "task": "Demandez à un camarade d’apporter un sac pour transporter deux grands cartons.",
+    "model": "Peux-tu apporter un grand sac solide ? Nous devons transporter deux cartons et le magasin n’en fournit pas."
+  },
+  {
+    "id": "une-couleur-reservee-par-erreur",
+    "title": "Une couleur réservée par erreur",
+    "genre": "whatsapp",
+    "sender": "Alicia",
+    "body": "J’ai réservé une chemise violette, mais c’est la verte qu’il faut pour le cours. La boutique peut changer la réservation avant 15 h.",
+    "questions": [
+      {
+        "prompt": "Quelle couleur veut Alicia ?",
+        "answer": "Verte"
+      },
+      {
+        "prompt": "Jusqu’à quelle heure la réservation peut-elle changer ?",
+        "answer": "Jusqu’à 15 h"
+      }
+    ],
+    "task": "Écrivez à la boutique pour demander le changement et donner votre prénom.",
+    "model": "Bonjour, la réservation est au prénom d’Alicia. Pourriez-vous remplacer la chemise violette par la verte ?"
+  },
+  {
+    "id": "des-crayons-vendus-a-lunite",
+    "title": "Des crayons vendus à l’unité",
+    "genre": "panneau",
+    "sender": "Rayon dessin",
+    "body": "Les crayons 2B et 4B sont à l’unité. Les crayons de couleur sont vendus par six. Les prix sont affichés sous chaque boîte.",
+    "questions": [
+      {
+        "prompt": "Quels crayons se vendent par six ?",
+        "answer": "Les crayons de couleur"
+      },
+      {
+        "prompt": "Où voit-on le prix ?",
+        "answer": "Sous chaque boîte"
+      }
+    ],
+    "task": "Demandez deux crayons de duretés différentes et précisez que vous les voulez à l’unité.",
+    "model": "Bonjour, je voudrais un 2B et un 4B à l’unité, s’il vous plaît."
+  },
+  {
+    "id": "preparer-une-commande-a-deux-noms",
+    "title": "Préparer une commande à deux noms",
+    "genre": "email",
+    "sender": "Boutique du Rond-Point",
+    "body": "Le retrait d’une commande se fait avec le nom inscrit sur la réservation. Si une autre personne vient, communiquez son nom au magasin avant 12 h le jour du retrait.",
+    "questions": [
+      {
+        "prompt": "Quel nom faut-il communiquer si l’on délègue le retrait ?",
+        "answer": "Le nom de la personne qui va venir"
+      },
+      {
+        "prompt": "Quand faut-il le communiquer ?",
+        "answer": "Avant 12 h le jour du retrait"
+      }
+    ],
+    "task": "Envoyez le nom fictif de la personne qui viendra à votre place et l’heure prévue.",
+    "model": "Bonjour, Mila Rousseau retirera la commande à ma place aujourd’hui vers 16 h. Merci d’ajouter son nom à la réservation."
+  },
+  {
+    "id": "profiter-de-la-trousse-offerte",
+    "title": "Profiter de la trousse offerte",
+    "genre": "publicite",
+    "sender": "Vitrine d’août",
+    "body": "La trousse est offerte pour un achat de fournitures à partir de 30 CHF. Les livres n’entrent pas dans le calcul. L’offre s’arrête à la fin du mois.",
+    "questions": [
+      {
+        "prompt": "Combien faut-il dépenser en fournitures ?",
+        "answer": "Au moins 30 CHF"
+      },
+      {
+        "prompt": "Quel article ne compte pas ?",
+        "answer": "Les livres"
+      }
+    ],
+    "task": "Votre panier contient des fournitures et un manuel. Demandez comment vérifier si vous avez droit à la trousse.",
+    "model": "J’ai des cahiers, des stylos et un manuel. Pouvez-vous me dire si les fournitures seules atteignent 30 CHF ?"
+  },
+  {
+    "id": "payer-le-montant-exact-en-plusieurs-fois",
+    "title": "Payer le montant exact en plusieurs fois",
+    "genre": "panneau",
+    "sender": "Caisse",
+    "body": "Le magasin accepte les paiements séparés. Prévenez avant de passer les articles à la caisse. Un seul ticket sera imprimé pour toute la commande.",
+    "questions": [
+      {
+        "prompt": "Quand faut-il demander le paiement séparé ?",
+        "answer": "Avant de passer les articles"
+      },
+      {
+        "prompt": "Combien de tickets sortent ?",
+        "answer": "Un seul"
+      }
+    ],
+    "task": "Préparez une demande pour que vous payiez la moitié et votre ami l’autre moitié.",
+    "model": "Bonjour, nous aimerions partager le total en deux paiements. Un seul ticket nous suffit."
+  },
+  {
+    "id": "remplacer-le-carnet-trop-lourd",
+    "title": "Remplacer le carnet trop lourd",
+    "genre": "whatsapp",
+    "sender": "Gabriel",
+    "body": "Le carnet de deux cents pages est trop lourd pour la sortie. La professeure accepte un petit carnet de cinquante pages. Il doit tenir dans la poche de la veste.",
+    "questions": [
+      {
+        "prompt": "Pourquoi faut-il remplacer le premier carnet ?",
+        "answer": "Il est trop lourd"
+      },
+      {
+        "prompt": "Combien de pages peut faire le petit carnet ?",
+        "answer": "Cinquante"
+      }
+    ],
+    "task": "Demandez à la papeterie un carnet léger pour prendre des notes dehors.",
+    "model": "Bonjour, je cherche un carnet d’une cinquantaine de pages qui tient dans une poche de veste."
+  },
+  {
+    "id": "faire-decouper-du-papier-a-une-taille",
+    "title": "Faire découper du papier à une taille",
+    "genre": "affiche",
+    "sender": "Atelier découpe",
+    "body": "Le magasin coupe seulement le papier acheté sur place. Indiquez la largeur et la hauteur en centimètres. Restez au comptoir pour vérifier la première feuille.",
+    "questions": [
+      {
+        "prompt": "Quel papier le magasin accepte-t-il de couper ?",
+        "answer": "Le papier acheté sur place"
+      },
+      {
+        "prompt": "Quelles dimensions faut-il indiquer ?",
+        "answer": "La largeur et la hauteur en centimètres"
+      }
+    ],
+    "task": "Demandez de découper trois feuilles et donnez des dimensions précises.",
+    "model": "Pouvez-vous couper trois feuilles de 20 cm de large et 25 cm de haut ? Je vérifierai la première avec vous."
+  },
+  {
+    "id": "changer-larticle-de-la-liste",
+    "title": "Changer l’article de la liste",
+    "genre": "email",
+    "sender": "Enseignante d’arts",
+    "body": "Le feutre à pointe moyenne manque dans plusieurs magasins. Vous pouvez prendre un feutre à pointe fine. Évitez le marqueur permanent, car il traverse le papier.",
+    "questions": [
+      {
+        "prompt": "Quel produit remplace le feutre moyen ?",
+        "answer": "Un feutre à pointe fine"
+      },
+      {
+        "prompt": "Pourquoi faut-il éviter le marqueur permanent ?",
+        "answer": "Il traverse le papier"
+      }
+    ],
+    "task": "Écrivez à un camarade parti au magasin et indiquez l’alternative.",
+    "model": "S’il n’y a pas de feutre moyen, prends un feutre fin. Le marqueur permanent n’est pas adapté au papier."
+  },
+  {
+    "id": "le-tampon-personnalise",
+    "title": "Le tampon personnalisé",
+    "genre": "publicite",
+    "sender": "Atelier en magasin",
+    "body": "Un petit tampon avec le prénom coûte 12 CHF. La fabrication prend trois jours. Pour commander, écrivez les lettres du prénom en majuscules sur le formulaire.",
+    "questions": [
+      {
+        "prompt": "Combien de jours prend la fabrication ?",
+        "answer": "Trois jours"
+      },
+      {
+        "prompt": "Comment doit-on écrire le prénom ?",
+        "answer": "En majuscules"
+      }
+    ],
+    "task": "Commandez un tampon pour un prénom fictif, demandez le jour du retrait et épeler le prénom.",
+    "model": "Bonjour, je souhaite un tampon pour NORA, N–O–R–A. Quel jour pourrai-je le retirer ?"
+  },
+  {
+    "id": "acheter-la-recharge-compatible",
+    "title": "Acheter la recharge compatible",
+    "genre": "whatsapp",
+    "sender": "Daria",
+    "body": "Mon stylo se recharge, mais il ne prend que les cartouches courtes. Je préfère l’encre bleue. Apporte le stylo au vendeur si tu n’es pas sûr du modèle.",
+    "questions": [
+      {
+        "prompt": "Quelles cartouches faut-il prendre ?",
+        "answer": "Des cartouches courtes"
+      },
+      {
+        "prompt": "Quelle couleur préfère Daria ?",
+        "answer": "Le bleu"
+      }
+    ],
+    "task": "Écrivez le message que vous pouvez montrer au vendeur.",
+    "model": "Bonjour, je cherche des cartouches courtes d’encre bleue pour ce stylo. Pouvez-vous vérifier qu’elles conviennent ?"
+  }
+]

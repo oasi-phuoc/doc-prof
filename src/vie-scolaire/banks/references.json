@@ -1,0 +1,1104 @@
+{
+  "clubs": {
+    "ce": [
+      {
+        "id": "tcf-a1j-s1-ce-3",
+        "label": "Atelier vidéo",
+        "genre": "affiche"
+      },
+      {
+        "id": "tcf-a1j-s1-ce-4",
+        "label": "Bienvenue à la Maison des loisirs et de la culture (MLC) !",
+        "genre": "publicite"
+      },
+      {
+        "id": "tcf-a1p-s4-ce-3",
+        "label": "Panneau d’affichage",
+        "genre": "panneau"
+      },
+      {
+        "id": "delf-a1v-ce-010",
+        "label": "Concours de photos",
+        "genre": "affiche"
+      },
+      {
+        "id": "delf-a1v-ce-015",
+        "label": "Professeure de piano",
+        "genre": "publicite"
+      },
+      {
+        "id": "delf-a1v-ce-033",
+        "label": "Panneau d’affichage de l’école",
+        "genre": "panneau"
+      },
+      {
+        "id": "delf-a1v-ce-036",
+        "label": "Petites annonces",
+        "genre": "panneau"
+      },
+      {
+        "id": "delf-a1s-ce-004",
+        "label": "Spectacle de théâtre au collège",
+        "genre": "affiche"
+      },
+      {
+        "id": "delf-a1s-ce-015",
+        "label": "Panneau d’information",
+        "genre": "panneau"
+      },
+      {
+        "id": "delf-a1s-ce-017",
+        "label": "Appel aux volontaires !",
+        "genre": "affiche"
+      },
+      {
+        "id": "delf-a2r-ce-011",
+        "label": "Centre culturel",
+        "genre": "publicite"
+      },
+      {
+        "id": "delf-a2r-ce-034",
+        "label": "Le centre culturel",
+        "genre": "email"
+      },
+      {
+        "id": "delf-a2r-ce-066",
+        "label": "Le Salon du livre de Genève",
+        "genre": "affiche"
+      },
+      {
+        "id": "gram-ex-d1-communication-ce-a1-bricolage",
+        "label": "L’étagère de la classe",
+        "genre": "whatsapp",
+        "grammarReading": {
+          "activityId": "gram-ex-d1-communication-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-d1-communication-ce-a1-expo",
+        "label": "Des tableaux pour la bibliothèque",
+        "genre": "email",
+        "grammarReading": {
+          "activityId": "gram-ex-d1-communication-ce",
+          "level": "A1"
+        }
+      }
+    ],
+    "po": [
+      {
+        "id": "delf-a2j-po-008",
+        "label": "Les activités de l’école"
+      },
+      {
+        "id": "delf-a2r-po-010",
+        "label": "Le groupe de musique"
+      }
+    ]
+  },
+  "consignes": {
+    "ce": [
+      {
+        "id": "delf-a1v-ce-062",
+        "label": "Comment retirer votre certificat ?",
+        "genre": "panneau"
+      },
+      {
+        "id": "delf-a1s-ce-008",
+        "label": "Le petit bac – règle du jeu (dès 7 ans)",
+        "genre": "affiche"
+      },
+      {
+        "id": "gram-ex-e1-communication-ce-a1-bureau",
+        "label": "Une salle prête",
+        "genre": "email",
+        "grammarReading": {
+          "activityId": "gram-ex-e1-communication-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-e1-communication-ce-a1-photo-groupe",
+        "label": "Une photo de classe",
+        "genre": "panneau",
+        "grammarReading": {
+          "activityId": "gram-ex-e1-communication-ce",
+          "level": "A1"
+        }
+      }
+    ]
+  },
+  "devoirs": {
+    "ce": [
+      {
+        "id": "tcf-a1-s4-ce-4",
+        "label": "La lecture et les jeunes",
+        "genre": "affiche"
+      },
+      {
+        "id": "delf-a2r-ce-055",
+        "label": "Au revoir le stress !",
+        "genre": "affiche"
+      },
+      {
+        "id": "gp-h8-a2-doc-001",
+        "label": "Le sac bleu retrouvé",
+        "genre": "email",
+        "grammarReading": {
+          "activityId": "gram-ex-imparfait-ou-pc-communication-ce",
+          "level": "A2"
+        }
+      }
+    ],
+    "po": [
+      {
+        "id": "tcf-a1a2-po-img-mot-de-passe",
+        "label": "Le mot de passe oublié"
+      },
+      {
+        "id": "delf-a2j-po-007",
+        "label": "Les devoirs"
+      }
+    ]
+  },
+  "examens": {
+    "ce": [
+      {
+        "id": "delf-a1s-ce-001",
+        "label": "L’examen",
+        "genre": "email"
+      },
+      {
+        "id": "delf-a2r-ce-032",
+        "label": "L’examen",
+        "genre": "email"
+      },
+      {
+        "id": "tcf-b1-ce-preparer-evaluation-orale",
+        "label": "Se préparer à un oral",
+        "genre": "panneau"
+      }
+    ],
+    "po": [
+      {
+        "id": "tcf-b1-po-entretien-parcours",
+        "label": "Présenter son parcours et son projet"
+      },
+      {
+        "id": "tcf-b1-po-interaction-voyage",
+        "label": "Négocier sa participation à un voyage de classe"
+      }
+    ]
+  },
+  "foyer": {
+    "ce": [
+      {
+        "id": "delf-a1v-ce-008",
+        "label": "Les tâches ménagères",
+        "genre": "whatsapp"
+      },
+      {
+        "id": "delf-a1s-ce-012",
+        "label": "La famille d’accueil",
+        "genre": "email"
+      }
+    ],
+    "po": [
+      {
+        "id": "tcf-a1a2-po-img-courses-supermarche",
+        "label": "Au supermarché"
+      },
+      {
+        "id": "tcf-a1a2-po-img-laverie",
+        "label": "À la laverie automatique"
+      }
+    ]
+  },
+  "heure": {
+    "ce": [
+      {
+        "id": "delf-a1v-ce-028",
+        "label": "Modifications de lignes pour cause de travaux",
+        "genre": "panneau"
+      },
+      {
+        "id": "delf-a1v-ce-017",
+        "label": "À la piscine",
+        "genre": "email"
+      }
+    ],
+    "po": [
+      {
+        "id": "tcf-a0a1-po-img-prendre-rendez-vous",
+        "label": "Prendre rendez-vous"
+      }
+    ]
+  },
+  "horaires": {
+    "ce": [
+      {
+        "id": "tcf-a1-s2-ce-3",
+        "label": "Panneau d’information",
+        "genre": "panneau"
+      },
+      {
+        "id": "tcf-a1p-s4-ce-1",
+        "label": "La garde d’enfant",
+        "genre": "email"
+      },
+      {
+        "id": "tcf-a1-s2-ce-4",
+        "label": "Nouvelle salle informatique",
+        "genre": "panneau"
+      },
+      {
+        "id": "delf-a1s-ce-001",
+        "label": "L’examen",
+        "genre": "email"
+      },
+      {
+        "id": "famille-fam-email-absence",
+        "label": "Signaler une absence à l’école",
+        "genre": "email",
+        "grammarReading": {
+          "activityId": "gram-ex-famille-fam-email",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-c3-question-reading-ce-a1-05",
+        "label": "La semaine de classe de Zoé",
+        "genre": "panneau",
+        "grammarReading": {
+          "activityId": "gram-ex-c3-question-reading-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-e2-communication-ce-a1-fetes",
+        "label": "Les horaires pendant les fêtes",
+        "genre": "panneau",
+        "grammarReading": {
+          "activityId": "gram-ex-e2-communication-ce",
+          "level": "A1"
+        }
+      }
+    ],
+    "po": [
+      {
+        "id": "tcf-a0a1-po-img-arret-de-bus",
+        "label": "À l’arrêt de bus"
+      },
+      {
+        "id": "changer-billet",
+        "label": "Choisir une nouvelle heure de départ",
+        "grammarSubtheme": "modaux"
+      }
+    ]
+  },
+  "immeuble": {
+    "ce": [
+      {
+        "id": "tcf-a1-tpa-ce-1",
+        "label": "Message de votre voisine",
+        "genre": "email"
+      },
+      {
+        "id": "delf-a1v-ce-041",
+        "label": "Panneau d’affichage de l’immeuble",
+        "genre": "panneau"
+      },
+      {
+        "id": "delf-a1v-ce-042",
+        "label": "Panneau d’affichage de l’immeuble",
+        "genre": "panneau"
+      },
+      {
+        "id": "a1-ce-nouvelle-voisine",
+        "label": "Une nouvelle voisine à Cully",
+        "genre": "panneau",
+        "grammarReading": {
+          "activityId": "gram-ex-a1-ce-texte",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-c1-question-reading-ce-a1-20",
+        "label": "Le repas entre voisins",
+        "genre": "email",
+        "grammarReading": {
+          "activityId": "gram-ex-c1-question-reading-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-c2-question-reading-ce-a1-12",
+        "label": "Une brocante entre voisins",
+        "genre": "affiche",
+        "grammarReading": {
+          "activityId": "gram-ex-c2-question-reading-ce",
+          "level": "A1"
+        }
+      }
+    ],
+    "po": [
+      {
+        "id": "delf-a2r-po-003",
+        "label": "La fête"
+      },
+      {
+        "id": "delf-a2r-po-008",
+        "label": "Les voisins"
+      },
+      {
+        "id": "tcf-a1a2-po-img-bruit-voisin",
+        "label": "Chez le voisin"
+      },
+      {
+        "id": "tcf-a1a2-po-img-panne-ascenseur",
+        "label": "Dans le hall"
+      },
+      {
+        "id": "tcf-a1a2-po-img-demenagement",
+        "label": "Devant l’immeuble"
+      }
+    ]
+  },
+  "inscription": {
+    "ce": [
+      {
+        "id": "tcf-a1p-s4-ce-2",
+        "label": "Cours de français",
+        "genre": "panneau"
+      },
+      {
+        "id": "delf-a2r-ce-035",
+        "label": "Le cours de langue",
+        "genre": "email"
+      },
+      {
+        "id": "delf-a2r-ce-059",
+        "label": "Partir étudier en Suisse",
+        "genre": "affiche"
+      },
+      {
+        "id": "gp-i4-a2-doc-004",
+        "label": "Le dossier d’inscription",
+        "genre": "email",
+        "grammarReading": {
+          "activityId": "gram-ex-i4-communication-ce",
+          "level": "A2"
+        }
+      },
+      {
+        "id": "famille-fam-email-ecole",
+        "label": "Inscrire sa fille à l’école",
+        "genre": "email",
+        "grammarReading": {
+          "activityId": "gram-ex-famille-fam-email",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-e5-curriculum-d-a2-inscription",
+        "label": "Les étapes : inscription",
+        "genre": "email",
+        "grammarReading": {
+          "activityId": "gram-ex-e5-curriculum-d",
+          "level": "A2"
+        }
+      }
+    ],
+    "po": [
+      {
+        "id": "delf-a2r-po-019",
+        "label": "Le cours de langue"
+      },
+      {
+        "id": "tcf-a1a2-po-img-inscription-cours-langue",
+        "label": "À l’école de langues"
+      },
+      {
+        "id": "inscription-formation",
+        "label": "S’inscrire à un cours du soir",
+        "grammarSubtheme": "modaux"
+      }
+    ]
+  },
+  "lieux": {
+    "ce": [
+      {
+        "id": "tcf-a1-tpa-ce-4",
+        "label": "Les étudiants aiment leur restaurant universitaire",
+        "genre": "panneau"
+      },
+      {
+        "id": "delf-a1v-ce-018",
+        "label": "Inauguration de notre bibliothèque",
+        "genre": "affiche"
+      },
+      {
+        "id": "delf-a1v-ce-029",
+        "label": "Carte de lecteur",
+        "genre": "panneau"
+      },
+      {
+        "id": "modaux-a1-reading-001",
+        "label": "À la bibliothèque",
+        "genre": "panneau",
+        "grammarReading": {
+          "activityId": "gram-ex-modaux-communication-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "modaux-a1-reading-017",
+        "label": "La salle de lecture",
+        "genre": "affiche",
+        "grammarReading": {
+          "activityId": "gram-ex-modaux-communication-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-c1-question-reading-ce-a1-02",
+        "label": "La bibliothèque du quartier",
+        "genre": "panneau",
+        "grammarReading": {
+          "activityId": "gram-ex-c1-question-reading-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-e1-communication-ce-a1-cles",
+        "label": "Les clés de la salle",
+        "genre": "whatsapp",
+        "grammarReading": {
+          "activityId": "gram-ex-e1-communication-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-j1-communication-ce-a1-roman",
+        "label": "Une pause à la bibliothèque",
+        "genre": "whatsapp",
+        "grammarReading": {
+          "activityId": "gram-ex-j1-communication-ce",
+          "level": "A1"
+        }
+      }
+    ],
+    "po": [
+      {
+        "id": "tcf-a0a1-po-img-a-la-bibliotheque",
+        "label": "À la bibliothèque"
+      },
+      {
+        "id": "delf-a1v-po-017",
+        "label": "À la cantine"
+      },
+      {
+        "id": "delf-a1s-po-025",
+        "label": "À la bibliothèque"
+      }
+    ]
+  },
+  "materiel": {
+    "ce": [
+      {
+        "id": "tcf-a1-s2-ce-4",
+        "label": "Nouvelle salle informatique",
+        "genre": "panneau"
+      },
+      {
+        "id": "gram-ex-c2-question-reading-ce-a1-02",
+        "label": "Un sac oublié",
+        "genre": "panneau",
+        "grammarReading": {
+          "activityId": "gram-ex-c2-question-reading-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-e1-communication-ce-a1-sac",
+        "label": "Un sac oublié",
+        "genre": "panneau",
+        "grammarReading": {
+          "activityId": "gram-ex-e1-communication-ce",
+          "level": "A1"
+        }
+      }
+    ],
+    "po": [
+      {
+        "id": "delf-a1v-po-008",
+        "label": "À la papeterie"
+      },
+      {
+        "id": "delf-a1s-po-005",
+        "label": "À la papeterie"
+      }
+    ]
+  },
+  "papeterie": {
+    "ce": [
+      {
+        "id": "delf-a2r-ce-025",
+        "label": "L’achat en ligne",
+        "genre": "email"
+      }
+    ],
+    "po": [
+      {
+        "id": "delf-a2r-po-013",
+        "label": "À la papeterie"
+      },
+      {
+        "id": "delf-a2j-po-023",
+        "label": "À la librairie"
+      }
+    ]
+  },
+  "quotidien": {
+    "ce": [
+      {
+        "id": "tcf-a1-s3-ce-4",
+        "label": "Conseils pour un petit-déjeuner équilibré",
+        "genre": "affiche"
+      },
+      {
+        "id": "tcf-a1-sem1-ce-3",
+        "label": "Vacances chez ma tante",
+        "genre": "whatsapp"
+      },
+      {
+        "id": "delf-a1s-ce-005",
+        "label": "La famille d’accueil",
+        "genre": "email"
+      },
+      {
+        "id": "gram-ex-j1-communication-ce-a1-repos",
+        "label": "Une pause à la maison",
+        "genre": "whatsapp",
+        "grammarReading": {
+          "activityId": "gram-ex-j1-communication-ce",
+          "level": "A1"
+        }
+      }
+    ]
+  },
+  "reglement": {
+    "ce": [
+      {
+        "id": "delf-a1s-ce-003",
+        "label": "Règlement : merci de le lire attentivement",
+        "genre": "panneau"
+      },
+      {
+        "id": "word-regles-de-classe-91",
+        "label": "Les règles en classe",
+        "genre": "panneau",
+        "grammarReading": {
+          "activityId": "gram-ex-modaux-communication-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-e1-communication-ce-a1-bibliotheque",
+        "label": "Les sacs à la bibliothèque",
+        "genre": "panneau",
+        "grammarReading": {
+          "activityId": "gram-ex-e1-communication-ce",
+          "level": "A1"
+        }
+      }
+    ],
+    "po": [
+      {
+        "id": "tcf-a0a1-po-img-a-l-ecole",
+        "label": "À l’école"
+      }
+    ]
+  },
+  "respect": {
+    "ce": [
+      {
+        "id": "tcf-b1-ce-collecte-bouchons",
+        "label": "Participer à la collecte de bouchons",
+        "genre": "affiche"
+      },
+      {
+        "id": "tcf-b1-ce-ados-internet",
+        "label": "Internet dans la vie des adolescents",
+        "genre": "affiche"
+      },
+      {
+        "id": "tcf-abc-b1-ce-discuter-07",
+        "label": "Les jeunes et la lecture en 2024",
+        "genre": "panneau"
+      },
+      {
+        "id": "tcf-abc-b1-ce-discuter-08",
+        "label": "Bouger chaque jour à l’école primaire",
+        "genre": "affiche"
+      },
+      {
+        "id": "tcf-abc-b1-ce-controle-instruction-famille",
+        "label": "L’instruction en famille en France",
+        "genre": "affiche"
+      },
+      {
+        "id": "gram-ex-i9-curriculum-d-b1-projets",
+        "label": "Deux projets de classe",
+        "genre": "panneau",
+        "grammarReading": {
+          "activityId": "gram-ex-i9-curriculum-d",
+          "level": "B1"
+        }
+      },
+      {
+        "id": "gram-ex-k2-communication-ce-b1-cour",
+        "label": "Où prendre la pause ?",
+        "genre": "panneau",
+        "grammarReading": {
+          "activityId": "gram-ex-k2-communication-ce",
+          "level": "B1"
+        }
+      }
+    ],
+    "po": [
+      {
+        "id": "tcf-b1-po-avis-langues",
+        "label": "Argumenter sur le choix d’une langue à apprendre"
+      },
+      {
+        "id": "tcf-abc-b1-po-expose-06",
+        "label": "Apprendre une langue en jouant"
+      },
+      {
+        "id": "tcf-abc-b1-po-expose-07",
+        "label": "Les smartphones dans les conversations"
+      },
+      {
+        "id": "tcf-delf-b1-scolaire-web-po-avis-cours-en-ligne",
+        "label": "Évaluer les avantages et les limites des cours en ligne"
+      }
+    ]
+  },
+  "sortie": {
+    "ce": [
+      {
+        "id": "tcf-a1j-s1-ce-1",
+        "label": "Musée de la magie de Fribourg",
+        "genre": "publicite"
+      },
+      {
+        "id": "tcf-a1j-s3-ce-2",
+        "label": "La sortie en bateau",
+        "genre": "whatsapp"
+      },
+      {
+        "id": "tcf-a1-s4-ce-3",
+        "label": "Journée en montgolfière",
+        "genre": "affiche"
+      },
+      {
+        "id": "tcf-a1p-s4-ce-4",
+        "label": "Visitez le Liliom !",
+        "genre": "publicite"
+      },
+      {
+        "id": "tcf-a1p-s3-ce-4",
+        "label": "Que faire à Zurich ?",
+        "genre": "panneau"
+      },
+      {
+        "id": "delf-a1v-ce-019",
+        "label": "La sortie scolaire",
+        "genre": "email"
+      },
+      {
+        "id": "delf-a2r-ce-013",
+        "label": "Visite d’un musée",
+        "genre": "publicite"
+      },
+      {
+        "id": "delf-a2r-ce-049",
+        "label": "Règlement du musée des sciences",
+        "genre": "panneau"
+      },
+      {
+        "id": "delf-a2r-ce-062",
+        "label": "Voyage au cœur des Alpes, au pied du Cervin",
+        "genre": "publicite"
+      },
+      {
+        "id": "tcf-abc-b1-ce-controle-parcs",
+        "label": "Choisir un parc aquatique en famille",
+        "genre": "publicite"
+      },
+      {
+        "id": "tcf-abc-b1-ce-orientation-16",
+        "label": "Choisir un séjour linguistique",
+        "genre": "panneau"
+      },
+      {
+        "id": "tcf-abc-b1-ce-blanc-3-texte-2",
+        "label": "Des journées pour découvrir les bibliothèques",
+        "genre": "affiche"
+      },
+      {
+        "id": "tcf-delf-b1-scolaire-web-ce-voyage-scolaire-etats-unis",
+        "label": "Des lycéens préparent un voyage aux États-Unis",
+        "genre": "affiche"
+      },
+      {
+        "id": "gp-i4-a2-doc-007",
+        "label": "Une autorisation pour la sortie",
+        "genre": "email",
+        "grammarReading": {
+          "activityId": "gram-ex-i4-communication-ce",
+          "level": "A2"
+        }
+      },
+      {
+        "id": "modaux-a1-reading-002",
+        "label": "Une sortie au musée",
+        "genre": "email",
+        "grammarReading": {
+          "activityId": "gram-ex-modaux-communication-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-c1-question-reading-ce-a1-10",
+        "label": "La sortie au musée",
+        "genre": "email",
+        "grammarReading": {
+          "activityId": "gram-ex-c1-question-reading-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-e2-communication-ce-a1-sortie",
+        "label": "Une sortie de classe",
+        "genre": "email",
+        "grammarReading": {
+          "activityId": "gram-ex-e2-communication-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-j6-curriculum-d-b1-tableau",
+        "label": "Une œuvre quitte la salle bleue",
+        "genre": "email",
+        "grammarReading": {
+          "activityId": "gram-ex-j6-curriculum-d",
+          "level": "B1"
+        }
+      },
+      {
+        "id": "gram-ex-j6-curriculum-d-b1-sortie",
+        "label": "Une sortie reportée au mois suivant",
+        "genre": "email",
+        "grammarReading": {
+          "activityId": "gram-ex-j6-curriculum-d",
+          "level": "B1"
+        }
+      }
+    ],
+    "po": [
+      {
+        "id": "tcf-b1-po-interaction-voyage",
+        "label": "Négocier sa participation à un voyage de classe"
+      },
+      {
+        "id": "tcf-abc-b1-po-interaction-10",
+        "label": "Proposer une sortie un jour férié"
+      },
+      {
+        "id": "tcf-abc-b1-po-blanc-01-interaction",
+        "label": "Convaincre un ami de voir une comédie musicale"
+      },
+      {
+        "id": "tcf-delf-b1-scolaire-web-po-interaction-sortie-classe",
+        "label": "Convaincre son professeur d’organiser une sortie"
+      }
+    ]
+  },
+  "sport": {
+    "ce": [
+      {
+        "id": "tcf-a1j-s2-ce-4",
+        "label": "Chessboxing : un nouveau sport très original !",
+        "genre": "affiche"
+      },
+      {
+        "id": "delf-a1v-ce-012",
+        "label": "Course du Lac – Informations pratiques",
+        "genre": "affiche"
+      },
+      {
+        "id": "delf-a1v-ce-024",
+        "label": "Le sport",
+        "genre": "whatsapp"
+      },
+      {
+        "id": "delf-a1v-ce-027",
+        "label": "Activités du Centre sportif de Morges",
+        "genre": "publicite"
+      },
+      {
+        "id": "delf-a1v-ce-061",
+        "label": "Forum – forum-natation.ch",
+        "genre": "panneau"
+      },
+      {
+        "id": "delf-a1s-ce-002",
+        "label": "Un sport nouveau : l’Ultimate",
+        "genre": "email"
+      },
+      {
+        "id": "delf-a1s-ce-010",
+        "label": "Course à pied du lac",
+        "genre": "affiche"
+      },
+      {
+        "id": "delf-a1s-ce-013",
+        "label": "Règlement de la piscine municipale de Morges",
+        "genre": "panneau"
+      },
+      {
+        "id": "delf-a2r-ce-005",
+        "label": "Activités sportives",
+        "genre": "publicite"
+      },
+      {
+        "id": "delf-a2r-ce-033",
+        "label": "À la piscine",
+        "genre": "email"
+      },
+      {
+        "id": "delf-a2r-ce-043",
+        "label": "Piscine du Rhône — Règlement",
+        "genre": "panneau"
+      },
+      {
+        "id": "delf-a2r-ce-070",
+        "label": "Suisse romande : le plein air en hiver",
+        "genre": "publicite"
+      },
+      {
+        "id": "modaux-a1-reading-010",
+        "label": "La sortie à vélo",
+        "genre": "whatsapp",
+        "grammarReading": {
+          "activityId": "gram-ex-modaux-communication-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-d1-communication-ce-a1-velo",
+        "label": "Une sortie en sécurité",
+        "genre": "panneau",
+        "grammarReading": {
+          "activityId": "gram-ex-d1-communication-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-d1-communication-ce-a1-sortie-escalade",
+        "label": "La sortie est déplacée",
+        "genre": "whatsapp",
+        "grammarReading": {
+          "activityId": "gram-ex-d1-communication-ce",
+          "level": "A1"
+        }
+      }
+    ],
+    "po": [
+      {
+        "id": "tcf-a1a2-po-img-club",
+        "label": "Au club de sport"
+      },
+      {
+        "id": "delf-a2j-po-016",
+        "label": "Le vélo"
+      },
+      {
+        "id": "delf-a2r-po-001",
+        "label": "Le club de sport"
+      }
+    ]
+  },
+  "vacances": {
+    "ce": [
+      {
+        "id": "tcf-a1j-s3-ce-3",
+        "label": "Informations de l’hôtel",
+        "genre": "panneau"
+      },
+      {
+        "id": "tcf-a1-tpb-ce-2",
+        "label": "Camping Les Flots bleus",
+        "genre": "publicite"
+      },
+      {
+        "id": "delf-a1s-ce-006",
+        "label": "Concours RTS Jeunesse",
+        "genre": "affiche"
+      },
+      {
+        "id": "delf-a2r-ce-007",
+        "label": "Hébergement pour les vacances",
+        "genre": "publicite"
+      },
+      {
+        "id": "delf-a2r-ce-008",
+        "label": "Hébergement pour les vacances",
+        "genre": "publicite"
+      },
+      {
+        "id": "delf-a2r-ce-027",
+        "label": "La location de vacances",
+        "genre": "email"
+      },
+      {
+        "id": "delf-a2r-ce-028",
+        "label": "Les vacances chez un ami",
+        "genre": "email"
+      },
+      {
+        "id": "delf-a2r-ce-060",
+        "label": "Se loger à Genève",
+        "genre": "affiche"
+      },
+      {
+        "id": "tcf-abc-b1-ce-informer-01",
+        "label": "Échanger son logement pendant les vacances",
+        "genre": "affiche"
+      },
+      {
+        "id": "gram-ex-c2-question-reading-ce-a1-14",
+        "label": "Des vacances à la ferme",
+        "genre": "whatsapp",
+        "grammarReading": {
+          "activityId": "gram-ex-c2-question-reading-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-c3-question-reading-ce-a1-08",
+        "label": "Le stage de vacances",
+        "genre": "panneau",
+        "grammarReading": {
+          "activityId": "gram-ex-c3-question-reading-ce",
+          "level": "A1"
+        }
+      }
+    ],
+    "po": [
+      {
+        "id": "tcf-a1a2-po-img-hotel",
+        "label": "À la réception de l’hôtel"
+      },
+      {
+        "id": "delf-a2j-po-017",
+        "label": "À l’office du tourisme"
+      },
+      {
+        "id": "delf-a2j-po-024",
+        "label": "Le magasin de bagages"
+      }
+    ]
+  },
+  "weekend": {
+    "ce": [
+      {
+        "id": "tcf-a1j-s2-ce-2",
+        "label": "À la plage",
+        "genre": "whatsapp"
+      },
+      {
+        "id": "tcf-a1-s3-ce-1",
+        "label": "Le week-end",
+        "genre": "email"
+      },
+      {
+        "id": "delf-a1v-ce-005",
+        "label": "La sortie en bateau",
+        "genre": "email"
+      },
+      {
+        "id": "delf-a1v-ce-023",
+        "label": "La randonnée",
+        "genre": "whatsapp"
+      },
+      {
+        "id": "delf-a1v-ce-060",
+        "label": "À la montagne",
+        "genre": "email"
+      },
+      {
+        "id": "delf-a2j-ce-066",
+        "label": "Au cinéma",
+        "genre": "email"
+      },
+      {
+        "id": "delf-a2r-ce-050",
+        "label": "La sortie entre amis",
+        "genre": "email"
+      },
+      {
+        "id": "delf-a2r-ce-067",
+        "label": "Un week-end à Vevey",
+        "genre": "publicite"
+      },
+      {
+        "id": "gram-ex-c1-question-reading-ce-a1-11",
+        "label": "Un week-end chez notre tante",
+        "genre": "whatsapp",
+        "grammarReading": {
+          "activityId": "gram-ex-c1-question-reading-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "gram-ex-d1-communication-ce-a1-invitation",
+        "label": "Une sortie dimanche",
+        "genre": "whatsapp",
+        "grammarReading": {
+          "activityId": "gram-ex-d1-communication-ce",
+          "level": "A1"
+        }
+      },
+      {
+        "id": "word-loisirs-week-end-124",
+        "label": "Mes activités du week-end",
+        "genre": "whatsapp",
+        "grammarReading": {
+          "activityId": "gram-ex-d1-communication-ce",
+          "level": "A1"
+        }
+      }
+    ],
+    "po": [
+      {
+        "id": "delf-a2j-po-001",
+        "label": "Au cinéma"
+      },
+      {
+        "id": "delf-a2r-po-002",
+        "label": "Le souvenir de vacances"
+      },
+      {
+        "id": "delf-a2r-po-004",
+        "label": "À la montagne"
+      },
+      {
+        "id": "delf-a2r-po-009",
+        "label": "La sortie entre amis"
+      }
+    ]
+  }
+}

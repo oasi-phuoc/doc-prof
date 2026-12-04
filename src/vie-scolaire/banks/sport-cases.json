@@ -1,0 +1,458 @@
+[
+  {
+    "id": "prevenir-dune-absence-au-dernier-entrainement",
+    "title": "Prévenir d’une absence au dernier entraînement",
+    "genre": "email",
+    "sender": "Samia, entraîneuse",
+    "body": "La dernière séance avant le match a lieu vendredi. Si vous manquez la séance, confirmez par écrit votre présence au match. Rendez-vous le dimanche à 8 h 45.",
+    "questions": [
+      {
+        "prompt": "Quand a lieu la dernière séance ?",
+        "answer": "Vendredi"
+      },
+      {
+        "prompt": "Quel rendez-vous faut-il confirmer ?",
+        "answer": "Le match de dimanche à 8 h 45"
+      }
+    ],
+    "task": "Prévenez que vous serez absent vendredi mais que vous pouvez venir dimanche.",
+    "model": "Bonjour, je serai absent vendredi. Je confirme ma présence dimanche à 8 h 45 pour le match."
+  },
+  {
+    "id": "sentrainer-avec-des-chaussures-propres",
+    "title": "S’entraîner avec des chaussures propres",
+    "genre": "panneau",
+    "sender": "Salle omnisports",
+    "body": "Utilisez des chaussures réservées à la salle. Laissez les chaussures de ville au vestiaire. En cas d’oubli, des chaussures propres peuvent être empruntées à l’accueil.",
+    "questions": [
+      {
+        "prompt": "Où laisse-t-on les chaussures de ville ?",
+        "answer": "Au vestiaire"
+      },
+      {
+        "prompt": "Où trouver une paire de prêt ?",
+        "answer": "À l’accueil"
+      }
+    ],
+    "task": "Demandez par écrit une paire de secours et indiquez votre pointure.",
+    "model": "Bonjour, j’ai oublié mes chaussures de salle. Avez-vous une paire de prêt en taille 39 ?"
+  },
+  {
+    "id": "repartir-les-passagers-pour-un-tournoi",
+    "title": "Répartir les passagers pour un tournoi",
+    "genre": "whatsapp",
+    "sender": "Pablo",
+    "body": "Le tournoi est à Yverdon. Je peux prendre deux personnes en voiture. Départ à 8 h devant le gymnase, retour prévu à 15 h.",
+    "questions": [
+      {
+        "prompt": "Combien de personnes Pablo peut-il prendre ?",
+        "answer": "Deux"
+      },
+      {
+        "prompt": "Où est le départ ?",
+        "answer": "Devant le gymnase"
+      }
+    ],
+    "task": "Demandez une place à Pablo et indiquez si vous pouvez arriver cinq minutes avant.",
+    "model": "Il reste une place pour moi ? Je peux être devant le gymnase à 7 h 55."
+  },
+  {
+    "id": "choisir-entre-deux-groupes-de-natation",
+    "title": "Choisir entre deux groupes de natation",
+    "genre": "affiche",
+    "sender": "Piscine des Sports",
+    "body": "Le groupe débutant apprend à flotter dans le petit bassin. Le groupe intermédiaire s’entraîne dans le grand bassin. Un essai est possible vendredi à 17 h.",
+    "questions": [
+      {
+        "prompt": "Dans quel bassin s’entraînent les débutants ?",
+        "answer": "Le petit bassin"
+      },
+      {
+        "prompt": "Quand peut-on venir pour essayer ?",
+        "answer": "Vendredi à 17 h"
+      }
+    ],
+    "task": "Dites à l’accueil dans quel groupe vous voulez essayer et expliquez votre niveau.",
+    "model": "Je ne suis pas encore à l’aise dans l’eau. Je voudrais faire l’essai de vendredi dans le petit bassin."
+  },
+  {
+    "id": "preter-un-casque-au-club-de-velo",
+    "title": "Prêter un casque au club de vélo",
+    "genre": "publicite",
+    "sender": "Club des Collines",
+    "body": "Le casque est obligatoire. Des casques sont prêtés pour la première sortie, mais les tailles sont limitées. Indiquez votre tour de tête en réservant.",
+    "questions": [
+      {
+        "prompt": "Quel équipement est obligatoire ?",
+        "answer": "Le casque"
+      },
+      {
+        "prompt": "Quelle mesure demande-t-on ?",
+        "answer": "Le tour de tête"
+      }
+    ],
+    "task": "Réservez un casque avec une taille fictive et demandez où le prendre.",
+    "model": "Bonjour, puis-je réserver un casque pour un tour de tête de 56 cm ? Où doit-on le prendre avant la sortie ?"
+  },
+  {
+    "id": "le-terrain-change-apres-la-pluie",
+    "title": "Le terrain change après la pluie",
+    "genre": "whatsapp",
+    "sender": "Aïcha",
+    "body": "Le terrain près de la rivière est trop mouillé. On joue sur le terrain 3 au centre sportif. Le coup d’envoi reste à 14 h.",
+    "questions": [
+      {
+        "prompt": "Pourquoi change-t-on de terrain ?",
+        "answer": "Le premier terrain est trop mouillé"
+      },
+      {
+        "prompt": "Où se joue la rencontre ?",
+        "answer": "Sur le terrain 3 du centre sportif"
+      }
+    ],
+    "task": "Écrivez à un coéquipier qui n’a pas reçu le message et donnez le nouvel endroit.",
+    "model": "Le match est sur le terrain 3 au centre sportif à 14 h. Ne va pas au terrain de la rivière."
+  },
+  {
+    "id": "reprendre-apres-une-pause",
+    "title": "Reprendre après une pause",
+    "genre": "email",
+    "sender": "Préparateur",
+    "body": "Si vous reprenez après un arrêt, commencez par le groupe qui marche. Vous pourrez courir sur la deuxième partie si vous vous sentez prêt. Prévenez l’encadrant à votre arrivée.",
+    "questions": [
+      {
+        "prompt": "Par quelle activité commence une personne qui reprend ?",
+        "answer": "La marche"
+      },
+      {
+        "prompt": "Quand pourra-t-elle courir ?",
+        "answer": "Pendant la deuxième partie si elle se sent prête"
+      }
+    ],
+    "task": "Écrivez à l’encadrant pour prévenir de votre reprise et demander à commencer par la marche.",
+    "model": "Bonjour, je reprends après une pause. Puis-je rester avec le groupe qui marche au début ?"
+  },
+  {
+    "id": "les-etapes-avant-un-match",
+    "title": "Les étapes avant un match",
+    "genre": "panneau",
+    "sender": "Vestiaire",
+    "body": "Arrivez trente minutes avant le début. Dix minutes sont réservées pour changer de tenue. L’échauffement commence vingt minutes avant le match.",
+    "questions": [
+      {
+        "prompt": "Combien de temps avant le match faut-il arriver ?",
+        "answer": "Trente minutes"
+      },
+      {
+        "prompt": "Quand commence l’échauffement ?",
+        "answer": "Vingt minutes avant le match"
+      }
+    ],
+    "task": "Si le match commence à 10 h, écrivez l’heure d’arrivée et l’heure de l’échauffement.",
+    "model": "Arrivons à 9 h 30. L’échauffement commence à 9 h 40."
+  },
+  {
+    "id": "preter-un-maillot-au-dernier-moment",
+    "title": "Prêter un maillot au dernier moment",
+    "genre": "whatsapp",
+    "sender": "Ayoub",
+    "body": "J’ai oublié mon maillot bleu. L’équipe adverse joue en rouge, donc je ne peux pas prendre le maillot de secours rouge. Quelqu’un a-t-il un bleu en taille M ?",
+    "questions": [
+      {
+        "prompt": "Pourquoi ne peut-il pas prendre le maillot rouge ?",
+        "answer": "L’équipe adverse joue en rouge"
+      },
+      {
+        "prompt": "Quelle taille demande-t-il ?",
+        "answer": "M"
+      }
+    ],
+    "task": "Répondez en proposant un maillot de la bonne couleur et un lieu de retrait.",
+    "model": "J’ai un maillot bleu en M. Passe me voir dans le vestiaire avant l’échauffement."
+  },
+  {
+    "id": "participer-au-tournoi-sans-jouer",
+    "title": "Participer au tournoi sans jouer",
+    "genre": "affiche",
+    "sender": "Centre sportif",
+    "body": "Les bénévoles tiennent la table des scores et accueillent les équipes. On peut aider une heure. Les jeunes bénévoles travaillent avec une personne adulte.",
+    "questions": [
+      {
+        "prompt": "Quelles tâches sont possibles ?",
+        "answer": "Tenir les scores et accueillir les équipes"
+      },
+      {
+        "prompt": "Avec qui les jeunes travaillent-ils ?",
+        "answer": "Avec une personne adulte"
+      }
+    ],
+    "task": "Proposez de tenir les scores pendant une heure et demandez quand venir.",
+    "model": "Je voudrais aider à la table des scores pendant une heure. À quelle heure avez-vous besoin de quelqu’un ?"
+  },
+  {
+    "id": "une-licence-pour-le-championnat",
+    "title": "Une licence pour le championnat",
+    "genre": "email",
+    "sender": "Secrétariat du club",
+    "body": "Pour jouer en championnat, envoyez un formulaire signé et une photo. Les entraînements restent ouverts pendant la préparation de votre licence.",
+    "questions": [
+      {
+        "prompt": "Que faut-il envoyer pour la licence ?",
+        "answer": "Un formulaire signé et une photo"
+      },
+      {
+        "prompt": "Peut-on s’entraîner en attendant ?",
+        "answer": "Oui"
+      }
+    ],
+    "task": "Demandez si le formulaire doit être signé à la main et dites que vous avez la photo.",
+    "model": "Bonjour, la photo est prête. Dois-je signer le formulaire à la main ou puis-je le signer en ligne ?"
+  },
+  {
+    "id": "le-parcours-adapte-au-gymnase",
+    "title": "Le parcours adapté au gymnase",
+    "genre": "panneau",
+    "sender": "Activité inclusive",
+    "body": "Les participants peuvent faire le parcours en marchant ou en roulant. Les plots rouges indiquent un virage large. Une aide est disponible près du départ.",
+    "questions": [
+      {
+        "prompt": "Que signalent les plots rouges ?",
+        "answer": "Un virage large"
+      },
+      {
+        "prompt": "Où se trouve l’aide ?",
+        "answer": "Près du départ"
+      }
+    ],
+    "task": "Invitez un camarade à faire le parcours avec vous et précisez qu’il est possible de rouler.",
+    "model": "On peut faire le parcours ensemble en roulant. Si tu veux, on demande d’abord à la personne près du départ."
+  },
+  {
+    "id": "les-reperes-sur-la-piste-de-course",
+    "title": "Les repères sur la piste de course",
+    "genre": "whatsapp",
+    "sender": "Helena",
+    "body": "On s’échauffe sur la piste intérieure. Pendant la course, reste dans le couloir donné au départ. Les sacs doivent rester sous le banc.",
+    "questions": [
+      {
+        "prompt": "Où se fait l’échauffement ?",
+        "answer": "Sur la piste intérieure"
+      },
+      {
+        "prompt": "Où faut-il laisser les sacs ?",
+        "answer": "Sous le banc"
+      }
+    ],
+    "task": "Rappelez à votre groupe où s’échauffer et où poser les sacs.",
+    "model": "Mettez vos sacs sous le banc. On s’échauffe sur la piste intérieure."
+  },
+  {
+    "id": "decouvrir-une-activite-sans-competition",
+    "title": "Découvrir une activité sans compétition",
+    "genre": "publicite",
+    "sender": "Sport pour tous",
+    "body": "Le vendredi, une heure d’activité se déroule sans score. On peut essayer le badminton ou des jeux d’équilibre. Le centre prête les raquettes.",
+    "questions": [
+      {
+        "prompt": "Quel jour a lieu l’activité ?",
+        "answer": "Vendredi"
+      },
+      {
+        "prompt": "Quel matériel est prêté ?",
+        "answer": "Les raquettes"
+      }
+    ],
+    "task": "Écrivez pour inviter une personne qui n’aime pas la compétition et expliquer le principe.",
+    "model": "Viens vendredi : on peut essayer des jeux ou du badminton sans compter les points. Les raquettes sont prêtées."
+  },
+  {
+    "id": "demander-une-place-en-tribune",
+    "title": "Demander une place en tribune",
+    "genre": "email",
+    "sender": "Accueil du tournoi",
+    "body": "L’entrée des joueurs est au portail A. Les accompagnants entrent par le portail B. Une place accessible peut être réservée par courriel.",
+    "questions": [
+      {
+        "prompt": "Par où entrent les accompagnants ?",
+        "answer": "Par le portail B"
+      },
+      {
+        "prompt": "Comment réserve-t-on une place accessible ?",
+        "answer": "Par courriel"
+      }
+    ],
+    "task": "Demandez une place accessible et confirmez l’entrée à utiliser.",
+    "model": "Bonjour, je voudrais une place accessible en tribune. Est-ce que je dois bien passer par le portail B ?"
+  },
+  {
+    "id": "la-pause-eau-sous-le-preau",
+    "title": "La pause eau sous le préau",
+    "genre": "panneau",
+    "sender": "Course scolaire",
+    "body": "Deux points d’eau sont sur le parcours. Le premier est après le pont. Le dernier est à l’arrivée sous le préau. Apportez une gourde vide à remplir.",
+    "questions": [
+      {
+        "prompt": "Où se trouve le premier point d’eau ?",
+        "answer": "Après le pont"
+      },
+      {
+        "prompt": "Où se trouve le dernier ?",
+        "answer": "À l’arrivée sous le préau"
+      }
+    ],
+    "task": "Prévenez un coureur qui ne sait pas où remplir sa gourde à l’arrivée.",
+    "model": "À la fin de la course, il y a un point d’eau sous le préau. Tu peux y remplir ta gourde."
+  },
+  {
+    "id": "resultat-dun-match-serre",
+    "title": "Résultat d’un match serré",
+    "genre": "whatsapp",
+    "sender": "Leïla",
+    "body": "Nous avons gagné 3 à 2. À la pause, nous étions menés 2 à 1. Le dernier but est venu dans les deux dernières minutes.",
+    "questions": [
+      {
+        "prompt": "Quel est le score final ?",
+        "answer": "3 à 2"
+      },
+      {
+        "prompt": "Quand le dernier but a-t-il été marqué ?",
+        "answer": "Dans les deux dernières minutes"
+      }
+    ],
+    "task": "Écrivez à un ami absent pour raconter le changement de score.",
+    "model": "Nous étions menés 2 à 1 à la pause, mais nous avons gagné 3 à 2 grâce au dernier but."
+  },
+  {
+    "id": "essayer-les-sports-dhiver-sans-acheter",
+    "title": "Essayer les sports d’hiver sans acheter",
+    "genre": "affiche",
+    "sender": "Maison des loisirs",
+    "body": "Le centre prête les skis et les bâtons. Les participants apportent des gants et des vêtements chauds. L’activité dure jusqu’à 15 h.",
+    "questions": [
+      {
+        "prompt": "Quels équipements le centre prête-t-il ?",
+        "answer": "Les skis et les bâtons"
+      },
+      {
+        "prompt": "Quelle est l’heure de fin ?",
+        "answer": "15 h"
+      }
+    ],
+    "task": "Écrivez une liste de ce que vous devez apporter et notez l’heure de fin à votre proche.",
+    "model": "Je prends des gants et des vêtements chauds. Les skis sont prêtés et je termine à 15 h."
+  },
+  {
+    "id": "un-changement-dequipe-pour-une-seance",
+    "title": "Un changement d’équipe pour une séance",
+    "genre": "email",
+    "sender": "Coach",
+    "body": "Mercredi, nous ferons des équipes mêlant débutants et joueurs habitués. Essayez une position différente de la vôtre. Demandez de l’aide si les règles ne sont pas claires.",
+    "questions": [
+      {
+        "prompt": "Comment les équipes sont-elles composées ?",
+        "answer": "Avec des débutants et des joueurs habitués"
+      },
+      {
+        "prompt": "Que chacun doit-il essayer ?",
+        "answer": "Une position différente"
+      }
+    ],
+    "task": "Dites à l’entraîneur le poste que vous connaissez et celui que vous voudriez essayer.",
+    "model": "Je joue souvent derrière. Mercredi, j’aimerais essayer de jouer devant et apprendre à me placer."
+  },
+  {
+    "id": "preparer-le-sac-pour-la-piscine",
+    "title": "Préparer le sac pour la piscine",
+    "genre": "panneau",
+    "sender": "École de natation",
+    "body": "Pour la piscine, prenez un maillot, des lunettes et une serviette. Un bonnet est disponible à l’accueil. Laissez les bijoux à la maison.",
+    "questions": [
+      {
+        "prompt": "Quel objet est disponible à l’accueil ?",
+        "answer": "Un bonnet"
+      },
+      {
+        "prompt": "Que faut-il laisser à la maison ?",
+        "answer": "Les bijoux"
+      }
+    ],
+    "task": "Rappelez les trois affaires à emporter à votre binôme et ce qu’il peut demander sur place.",
+    "model": "N’oublie pas le maillot, les lunettes et la serviette. Tu peux demander un bonnet à l’accueil."
+  },
+  {
+    "id": "la-balade-se-transforme-en-entrainement-a-labri",
+    "title": "La balade se transforme en entraînement à l’abri",
+    "genre": "whatsapp",
+    "sender": "Diego",
+    "body": "Nous n’irons pas au parc à cause de l’orage. Je propose vingt minutes de jeux de passes dans la salle couverte. On garde le départ de 16 h.",
+    "questions": [
+      {
+        "prompt": "Pourquoi le groupe ne va-t-il plus au parc ?",
+        "answer": "À cause de l’orage"
+      },
+      {
+        "prompt": "Quel exercice Diego propose-t-il ?",
+        "answer": "Vingt minutes de jeux de passes"
+      }
+    ],
+    "task": "Acceptez la proposition et demandez si quelqu’un apporte un ballon.",
+    "model": "D’accord pour les passes à 16 h dans la salle. Est-ce que quelqu’un peut apporter un ballon ?"
+  },
+  {
+    "id": "ramener-le-materiel-apres-une-course",
+    "title": "Ramener le matériel après une course",
+    "genre": "email",
+    "sender": "Organisatrice",
+    "body": "Deux gilets et le chronomètre doivent être rendus en fin de séance. Laissez le chronomètre à la table d’arrivée. Donnez les gilets à la personne près du départ.",
+    "questions": [
+      {
+        "prompt": "Où faut-il laisser le chronomètre ?",
+        "answer": "À la table d’arrivée"
+      },
+      {
+        "prompt": "Où remet-on les gilets ?",
+        "answer": "Près du départ"
+      }
+    ],
+    "task": "Écrivez à l’équipe pour répartir le retour des deux types de matériel.",
+    "model": "Je dépose le chronomètre à l’arrivée. Pouvez-vous rendre les gilets près du départ ?"
+  },
+  {
+    "id": "un-tournoi-modifie-pour-les-plus-jeunes",
+    "title": "Un tournoi modifié pour les plus jeunes",
+    "genre": "publicite",
+    "sender": "Club du Stade",
+    "body": "Les jeunes jouent des matchs de dix minutes. Chaque équipe fait deux matchs puis une pause. Un animateur explique les règles avant le premier tour.",
+    "questions": [
+      {
+        "prompt": "Combien dure un match des jeunes ?",
+        "answer": "Dix minutes"
+      },
+      {
+        "prompt": "Quand les équipes font-elles une pause ?",
+        "answer": "Après deux matchs"
+      }
+    ],
+    "task": "Expliquez à une personne qui vient pour la première fois quand les règles sont présentées.",
+    "model": "Viens avant le premier tour : un animateur explique les règles. Votre équipe joue deux fois avant la pause."
+  },
+  {
+    "id": "faire-un-bilan-apres-lentrainement",
+    "title": "Faire un bilan après l’entraînement",
+    "genre": "whatsapp",
+    "sender": "Zayn",
+    "body": "Aujourd’hui, je réussis mieux les passes, mais je regarde encore trop le ballon. La prochaine fois je vais essayer de regarder les autres plus souvent.",
+    "questions": [
+      {
+        "prompt": "Quel geste Zayn réussit-il mieux ?",
+        "answer": "Les passes"
+      },
+      {
+        "prompt": "Que veut-il changer ?",
+        "answer": "Regarder les autres plus souvent"
+      }
+    ],
+    "task": "Écrivez un bilan bref de votre séance avec une réussite et une chose à améliorer.",
+    "model": "J’ai réussi à donner la balle sans courir. La prochaine fois, je veux annoncer plus clairement à qui je la passe."
+  }
+]
