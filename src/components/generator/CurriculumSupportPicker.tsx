@@ -11,7 +11,7 @@ import { santeReadingBank } from '@/sante/reading'
 import { santeWritingBank } from '@/sante/writing'
 import { SOCIETE_UNITS } from '@/societe/parcours'
 import type { TcfCompetence, TcfExercise } from '@/tcf/types'
-import { vieScolaireAudiosForType } from '@/vie-scolaire/generate'
+import { vieScolaireAudiosForType } from '@/vie-scolaire/listening'
 import { SCHOOL_LESSONS } from '@/vie-scolaire/lecons'
 import { applyType, clearLibreContentFreeze } from './page-helpers'
 import { canReplaceActivitySupport, SupportBankSelect, supportBankLabels } from './SupportBankSelect'
@@ -28,6 +28,7 @@ type Support = {
   label: string
   level: string
   audioId?: string
+  hasTrueFalse?: boolean
   bodyTrack?: typeof bodyTracks[number]
   bodyTextId?: string
   questionCount?: number
@@ -79,12 +80,15 @@ function supportsFor(domain: Domain, competence: TcfCompetence, currentType: str
     const typeId = `societe-${unit.id}-${skill}`
     return { typeId, value: typeId, label: competence === 'CE' ? unit.document.titre : unit.titre, level: unit.niveau }
   })
-  if (domain === 'vie-scolaire') return SCHOOL_LESSONS.flatMap((lesson): Support[] => {
-    const typeId = `vie-scolaire-${lesson.id}-${skill}`
-    if (competence === 'CO') return vieScolaireAudiosForType(typeId).map((audio) => ({
-      typeId, value: `${typeId}:${audio.id}`, audioId: audio.id, label: audio.label, level: lesson.level,
+  if (domain === 'vie-scolaire' && competence === 'CO') {
+    return vieScolaireAudiosForType(currentType).map((audio) => ({
+      typeId: currentType, value: `${currentType}:${audio.id}`, audioId: audio.id,
+      label: audio.label, level: audio.level, hasTrueFalse: audio.statements.length > 0,
     }))
-    return [{ typeId, value: typeId, label: competence === 'CE' ? lesson.read.title : lesson.title, level: lesson.level }]
+  }
+  if (domain === 'vie-scolaire') return SCHOOL_LESSONS.map((lesson) => {
+    const typeId = `vie-scolaire-${lesson.id}-${skill}`
+    return { typeId, value: typeId, label: competence === 'CE' ? lesson.read.title : lesson.title, level: lesson.level }
   })
   return []
 }
@@ -141,7 +145,8 @@ export function CurriculumSupportPicker({ domain, block, onChange }: {
     onChange({
       ...(changeType ? applyType(type, block) : clearLibreContentFreeze()),
       grammarCoAudioId: support.audioId,
-      grammarCoFormat: competence === 'CO' && domain !== 'santé' ? block.grammarCoFormat : undefined,
+      grammarCoFormat: competence === 'CO' && domain !== 'santé' && support.hasTrueFalse !== false
+        ? block.grammarCoFormat : undefined,
       grammarCoStatementSelection: undefined,
       societeCoStatements: undefined,
       tcfFormModes: undefined,

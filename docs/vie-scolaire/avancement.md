@@ -16,7 +16,15 @@ Le programme couvre 19 thèmes. Le registre recense 230 pistes de compréhension
 | 8 | Réception en classe et vérification des impressions | PDF A4 et double A5 contrôlés en niveaux de gris. L’essai papier et la réception en classe restent à faire. |
 | 9 | Prononciation du vocabulaire | Les 126 cartes disposent d’un bouton Écouter. |
 
-## Détail par thème
+## Mise à jour du 4 décembre 2026
+
+Chaque thème affiche ses quatre compétences en fin de menu dans l’ordre **CO, CE, PE, PO**. Le choix du support figure sous le type d’exercice. En CO, il propose les pistes du thème et indique leur niveau. En PE, le mode Libre permet de régler le nombre de lignes.
+
+La compréhension orale propose **353 choix dans les 19 thèmes**, avec 352 fichiers distincts. Les 63 choix de départ conservent leur identifiant. Les 290 ajouts comprennent les 168 références de l’inventaire qui manquaient au générateur et 122 rapprochements supplémentaires. Ils réutilisent 41 écoutes de Grammaire et 249 écoutes du TCF, classées selon la situation. Les extraits de séries reprennent le fichier découpé, la transcription et les questions propres à cette piste. [Références des ajouts](../../src/vie-scolaire/reused-audios.json) · [Inventaire des 230 pistes](inventaire-audios.md)
+
+Chaque écoute propose des questions et le mode Vrai ou faux. En mode Questions, 1 390 questions proposent une réponse écrite et 378 disposent également d’un QCM en images. Les transcriptions restent dans le corrigé. Les fiches longues sont réparties sur plusieurs pages selon le format.
+
+## Détail du lot du 29 novembre
 
 | Niveau | Thème | Programme | Banque de la piste pilote | Pistes repérées | Scènes illustrées | Générateur |
 |---|---|---|---|---:|---:|---|

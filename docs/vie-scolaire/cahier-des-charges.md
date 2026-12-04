@@ -6,6 +6,10 @@
 
 La réalisation est clôturée le 29 novembre 2026. Le générateur couvre les 19 thèmes A1 à B1 avec 133 activités. Les 63 pistes de compréhension orale sont proposées en QCM à trois choix et en Vrai ou faux. Les 72 scènes et les 12 schémas sont disponibles. Les 126 cartes de vocabulaire sont illustrées et sonorisées. Les essais papier et les retours en classe restent à consigner au moment de la réception pédagogique. [Suivi](avancement.md)
 
+## Harmonisation avec Sciences et santé
+
+La liste des types de chaque thème se termine par **Compréhension orale, Compréhension écrite, Production écrite, Production orale**. Le support se choisit sous le type. La banque de CO regroupe les situations du thème par niveau. Elle reprend les pistes pertinentes de Grammaire et du TCF et conserve la transcription au corrigé. [Suivi du 4 décembre](avancement.md#mise-à-jour-du-4-décembre-2026)
+
 ## Objectif et public
 
 Le domaine **Vie scolaire** aide les apprenants allophones à comprendre ce qui se passe à l’école et à agir avec les mots utiles. Ils commencent par les règles du cours. Ils apprennent à suivre une consigne, à utiliser le matériel, à lire l’heure et à se servir d’un emploi du temps. Ils réemploient ensuite ces acquis à la papeterie, dans un immeuble, durant les loisirs et pendant les vacances.

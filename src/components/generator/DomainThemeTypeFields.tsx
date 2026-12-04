@@ -4,7 +4,7 @@ import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import { hasSocieteAtlasQuestions } from '@/societe/atlas'
 import { isSocieteCoType, isSocieteVocabType } from '@/societe/types'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
-import { vieScolaireAudiosForType } from '@/vie-scolaire/generate'
+import { selectedSchoolAudio } from '@/vie-scolaire/listening'
 import { isMathReferenceType, mathTheoryTopic } from '@/math/theory-lessons'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isMathProblemHelpType } from '@/math/problem-help'
@@ -204,7 +204,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const diagramFormat = activeBlock.santeDiagramFormat ?? 'texte'
   const painFormat = activeBlock.santePainFormat ?? 'texte'
   const painChoiceFormat = santePainChoiceFormat(activeBlock)
-  const santeWriting = libreMode && activePage.domain === 'santé' && santeActivityCompetence(activeBlock.exerciseType) === 'PE'
+  const writing = libreMode && (activePage.domain === 'santé' && santeActivityCompetence(activeBlock.exerciseType) === 'PE' ||
+    activePage.domain === 'vie-scolaire' && isSchoolKind(activeBlock.exerciseType, 'pe'))
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items.find(item => item.tcf?.kind === 'ecriture')?.tcf : undefined
   const santeBodyListen = activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE
   const listeningTrack = activeBlock.santeListeningTrack ?? 'echauffement'
@@ -274,8 +275,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const grammarSkill = isGrammaireDomain ? grammarSkillGroupForType(activeBlock.topic, activeBlock.exerciseType) : undefined
   const grammarScenario = isGrammaireDomain ? grammarScenarioFor(activeBlock.exerciseType) : undefined
   const grammarCoBank = grammarSkill?.skill === 'CO' ? grammarSkillSupports(grammarSkill) : []
-  const schoolAudios = vieScolaireAudiosForType(activeBlock.exerciseType)
-  const fixedListening = isSocieteCoType(activeBlock.exerciseType) || schoolAudios.length > 0
+  const schoolAudio = selectedSchoolAudio(activeBlock.exerciseType, activeBlock.grammarCoAudioId)
+  const fixedListening = isSocieteCoType(activeBlock.exerciseType) || Boolean(schoolAudio?.statements.length)
   const isSoutienOrder = isSoutienFr && parseSoutienType(activeBlock.exerciseType)?.kind === 'ordre'
   const isSanteOrder = isSanteOrderType(activeBlock.exerciseType)
   const showVerbAndFormControls = (isPhraseDomain && !isPhraseChart) || isSoutienOrder || isSanteOrder
@@ -375,7 +376,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 onChange={changeTcfSource}
               />}
               {grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock} onChange={updatePage} />}
-              {activePage.domain !== 'santé' && (
+              {activePage.domain === 'société' && (
                 <CurriculumSupportPicker domain={activePage.domain} block={activeBlock} onChange={updatePage} />
               )}
               {grammarScenario && <SelectBox label="Parcours" value={grammarScenario.type.id} onChange={(id) => {
@@ -582,14 +583,14 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   })}
               </SelectBox>
               )}
-              {activePage.domain === 'santé' && (
+              {(activePage.domain === 'santé' || activePage.domain === 'vie-scolaire') && (
                 <CurriculumSupportPicker domain={activePage.domain} block={activeBlock} onChange={updatePage} />
               )}
-              {santeWriting?.kind === 'ecriture' && (
+              {writing?.kind === 'ecriture' && (
                 <label className="libre-field is-line">
                   <span>Nombre de lignes</span>
                   <input className="libre-line-input" type="number" min={1} max={24} step={1}
-                    value={activeBlock.santePeLines ?? santeWriting.nbLignes}
+                    value={activeBlock.santePeLines ?? writing.nbLignes}
                     onChange={(event) => {
                       const value = event.currentTarget.valueAsNumber
                       if (Number.isInteger(value) && value >= 1 && value <= 24) updatePage({ santePeLines: value })

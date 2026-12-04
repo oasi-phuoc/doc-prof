@@ -1,25 +1,28 @@
 import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
-import { ficheCommunicationItems, ficheQuestion } from '@/francais/fiches-communication'
+import { ficheCommunicationItems } from '@/francais/fiches-communication'
 import { completionFicheItems } from '@/grammaire/exercises/completion-fiche'
 import { grammarWordCards } from '@/grammaire/exercises/word-vocab'
 import { shuffle, type Rng } from '@/math/rng'
 import type { MathItem, PageConfig } from '@/math/types'
-import type { TcfExercise, TcfNiveau } from '@/tcf/types'
-import audioBank from './audios.json'
+import type { TcfCoComplet, TcfExercise } from '@/tcf/types'
 import { SCHOOL_KINDS, isSchoolKind } from './catalog'
 import { SCHOOL_LESSONS } from './lecons'
-import { isVieScolaireType, type SchoolAudio, type SchoolLesson, type SchoolLevel, type SchoolPicture } from './types'
+import { schoolTcfLevels, selectedSchoolAudio } from './listening'
+import { schoolQuestion } from './questions'
+import { isVieScolaireType, type SchoolLesson, type SchoolLevel, type SchoolPicture } from './types'
 import vocabularyAudio from './vocabulaire-audio.json'
 
 const lessonSources = { A1: 'lecons.ts', A2: 'lecons-a2.ts', B1: 'lecons-b1.ts' }
-const levels: Record<SchoolLevel, TcfNiveau> = { A1: 'A0-A1', A2: 'A1-A2', B1: 'A2-B1' }
 const writingLines: Record<SchoolLevel, number> = { A1: 4, A2: 6, B1: 9 }
 const lessons = new Map(SCHOOL_LESSONS.map((lesson) => [lesson.id, lesson]))
-const audios: Record<string, readonly SchoolAudio[]> = audioBank
 const pronunciation: Readonly<Record<string, string>> = vocabularyAudio
 
-export function vieScolaireAudiosForType(typeId: string): readonly SchoolAudio[] {
-  return isSchoolKind(typeId, 'co') ? audios[typeId.slice('vie-scolaire-'.length, -'-co'.length)] ?? [] : []
+function questionPageBreaks(exercise: TcfCoComplet, config: PageConfig): number[] | undefined {
+  const a5 = config.worksheetPaper === 'a5'
+  const visual = exercise.questions.some((question, index) => question.image || question.images?.length ||
+    (config.tcfFormModes?.[index + 1] ?? question.type_reponse) === 'qcm_image')
+  const perPage = a5 ? (visual ? 1 : 2) : (visual ? 3 : 6)
+  return exercise.questions.flatMap((_, index) => index > 0 && index % perPage === 0 ? [index + 1] : [])
 }
 
 export function schoolPageBreaks(typeId: string, count: number, columns: number, a5: boolean): boolean[] | undefined {
@@ -66,10 +69,10 @@ function theoryItems(lesson: SchoolLesson, a5: boolean): MathItem[] {
   ]
 }
 
-function communication(lesson: SchoolLesson, kind: 'ce' | 'co' | 'po' | 'pe', audio?: SchoolAudio): TcfExercise | undefined {
+function communication(lesson: SchoolLesson, kind: 'ce' | 'po' | 'pe'): TcfExercise {
   const common = {
-    id: `vie-scolaire-${lesson.id}-${kind}${audio ? `-${audio.id}` : ''}`,
-    niveau: levels[lesson.level],
+    id: `vie-scolaire-${lesson.id}-${kind}`,
+    niveau: schoolTcfLevels[lesson.level],
     theme: lesson.title,
     scene: lesson.title,
     questions: [],
@@ -79,14 +82,7 @@ function communication(lesson: SchoolLesson, kind: 'ce' | 'co' | 'po' | 'pe', au
       return {
         ...common, competence: 'CE', type_exercice: 'annonce',
         support: { titre: lesson.read.title, texte: lesson.read.lines.join('\n\n'), image: lesson.read.picture?.src ?? null },
-        questions: lesson.read.questions.map((question) => ficheQuestion({ ...question, shuffleChoices: true })),
-      }
-    case 'co':
-      if (!audio) return undefined
-      return {
-        ...common, competence: 'CO', type_exercice: 'complet',
-        support: { audio: audio.src, transcription: audio.transcript },
-        questions: audio.questions.map((question) => ficheQuestion({ ...question, shuffleChoices: true })),
+        questions: lesson.read.questions.map(schoolQuestion),
       }
     case 'po':
       return {
@@ -136,24 +132,29 @@ export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
         instruction: config.completionPresentation === 'gap' ? instruction : 'Choisissez une réponse par phrase.',
         items: completionFicheItems(lesson.completion.slice(0, Math.max(1, config.count)), config, `src/vie-scolaire/${lessonSources[lesson.level]}`, rng),
       }
-    case 'ce':
-    case 'co':
-    case 'po':
-    case 'pe': {
-      const choices = vieScolaireAudiosForType(config.exerciseType)
-      const audio = choices.find((candidate) => candidate.id === config.grammarCoAudioId) ?? choices[0]
-      const exercise = communication(lesson, kind, audio)
-      if (!exercise) return null
+    case 'co': {
+      const track = selectedSchoolAudio(config.exerciseType, config.grammarCoAudioId)
+      if (!track) return null
+      const trueFalse = config.grammarCoFormat === 'true-false' && track.statements.length > 0
+      const { exercise } = track
       return {
-        instruction: kind === 'co' && config.grammarCoFormat === 'true-false'
-          ? 'Écoutez l’enregistrement. Pour chaque phrase, cochez Vrai ou Faux.'
-          : instruction,
-        tcfQuestionPageBreakBefore: kind === 'co' && config.grammarCoFormat !== 'true-false'
-          && config.worksheetPaper === 'a5' && lesson.level === 'B1' ? [3] : undefined,
+        instruction: trueFalse ? 'Écoutez l’enregistrement. Pour chaque phrase, cochez Vrai ou Faux.' : instruction,
+        tcfQuestionPageBreakBefore: trueFalse ? undefined : questionPageBreaks(exercise, config),
         items: ficheCommunicationItems(exercise, config, rng, {
           reference: 'Vie scolaire',
           writingLines: writingLines[lesson.level],
-          statements: audio?.statements,
+          statements: track.statements,
+        }),
+      }
+    }
+    case 'ce':
+    case 'po':
+    case 'pe': {
+      return {
+        instruction,
+        items: ficheCommunicationItems(communication(lesson, kind), config, rng, {
+          reference: 'Vie scolaire',
+          writingLines: config.santePeLines ?? writingLines[lesson.level],
         }),
       }
     }

@@ -545,7 +545,8 @@ export function buildPage(
           santePractice: { ...task, prompt: block.exerciseType === SANTE_PAIN_SITUATION_LISTENING_TYPE ? task.prompt : '', stacked: true, display: santePainChoiceFormat(block), choices },
         }
       }
-      if (page.domain === 'santé' && sanitized.tcf?.kind === 'ecriture') {
+      if (sanitized.tcf?.kind === 'ecriture' &&
+        (page.domain === 'santé' || page.domain === 'vie-scolaire' && block.santePeLines !== undefined)) {
         const nbLignes = Math.min(24, Math.max(1, Math.round(block.santePeLines ?? 12)))
         return { ...sanitized, tcf: { ...sanitized.tcf, nbLignes } }
       }

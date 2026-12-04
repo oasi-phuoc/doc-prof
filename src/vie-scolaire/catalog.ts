@@ -6,10 +6,10 @@ export const SCHOOL_KINDS = [
   ['theorie', 'Théorie', 'Lisez la fiche.'],
   ['lexique', 'Vocabulaire illustré', 'Lisez les mots et leur définition.'],
   ['pratique', 'Phrases à compléter', 'Complétez les phrases.'],
-  ['ce', 'Compréhension écrite', 'Lisez le document. Répondez aux questions.'],
   ['co', 'Compréhension orale', 'Écoutez deux fois. Répondez aux questions.'],
-  ['po', 'Production orale', 'Préparez vos idées. Jouez la situation à deux.'],
+  ['ce', 'Compréhension écrite', 'Lisez le document. Répondez aux questions.'],
   ['pe', 'Production écrite', 'Écrivez le message demandé.'],
+  ['po', 'Production orale', 'Préparez vos idées. Jouez la situation à deux.'],
 ] as const
 
 export type SchoolKind = typeof SCHOOL_KINDS[number][0]

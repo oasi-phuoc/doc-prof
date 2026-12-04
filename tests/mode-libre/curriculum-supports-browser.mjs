@@ -11,7 +11,8 @@ const { santeReadingBank } = load(root + '/src/sante/reading.ts')
 const { santeWritingBank } = load(root + '/src/sante/writing.ts')
 const { santeOralBank } = load(root + '/src/sante/oral.ts')
 const { tryGenerateSocieteBlock } = load(root + '/src/societe/generate.ts')
-const { tryGenerateVieScolaireBlock, vieScolaireAudiosForType } = load(root + '/src/vie-scolaire/generate.ts')
+const { tryGenerateVieScolaireBlock } = load(root + '/src/vie-scolaire/generate.ts')
+const { vieScolaireAudiosForType } = load(root + '/src/vie-scolaire/listening.ts')
 
 const labels = { ce: 'Texte de la banque', co: 'Audio principal de la banque',
   pe: 'Sujet de production écrite', po: 'Scénario de production orale' }
@@ -25,7 +26,7 @@ const cases = [
   ['santé', tryGenerateSanteBlock, (skill) => health[skill]],
   ['société', tryGenerateSocieteBlock, (skill) => [`societe-voisins-${skill}`, `societe-paysages-${skill}`]],
   ['vie-scolaire', tryGenerateVieScolaireBlock,
-    (skill) => [`vie-scolaire-reglement-${skill}`, `vie-scolaire-consignes-${skill}`]],
+    (skill) => [`vie-scolaire-reglement-${skill}`, skill === 'co' ? 'vie-scolaire-reglement-co' : `vie-scolaire-consignes-${skill}`]],
 ]
 const config = (domain, exerciseType, extra) => ({
   domain, exerciseType, topic: exerciseTypeById[exerciseType].topic, count: 1, columns: 1, difficulty: 'facile', ...extra,
@@ -87,7 +88,8 @@ try {
       const [origin, target, healthBank] = types(skill)
       const [firstSupport, nextSupport] = healthBank ?? []
       if (healthBank) assert(nextSupport, target)
-      const targetAudio = skill === 'co' && domain === 'vie-scolaire' ? vieScolaireAudiosForType(target)[1] : undefined
+      const targetAudio = skill === 'co' && domain === 'vie-scolaire'
+        ? vieScolaireAudiosForType(target).find(({ id }) => id.startsWith('gram-co-')) : undefined
       const targetId = targetAudio?.id ?? nextSupport?.id
       const targetValue = targetId ? `${target}:${targetId}` : target
       const expected = expectedContent(generate, config(domain, target, {
