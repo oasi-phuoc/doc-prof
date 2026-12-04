@@ -17,5 +17,24 @@
     "task": "Faites connaître votre choix, dites ce qui vous convient et proposez une solution pour le groupe.",
     "model": "Je veux bien garder une photo pour nous, mais je préfère que mon visage ne soit pas publié. Tu peux aussi prendre en photo le ballon et la coupe et écrire le résultat.",
     "reply": "D’accord. Je demanderai à l’équipe ce qu’elle préfère et je vérifierai avec toi avant de publier une image."
+  },
+  {
+    "id": "rendre-la-parole-a-un-camarade",
+    "title": "Laisser chacun terminer dans une discussion",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-rendre-la-parole-a-un-camarade.webp"
+    ],
+    "description": "Pendant un travail de groupe, un élève est interrompu. Maya le remarque. Elle propose un tour de parole et invite le groupe à écouter son camarade jusqu’au bout.",
+    "questions": [
+      "Que font les élèves autour de la table ?",
+      "Comment voit-on que plusieurs personnes essaient de parler ?",
+      "Comment Maya peut-elle redonner la parole à son camarade ?"
+    ],
+    "learner": "Maya, une élève qui veut aider son groupe à mieux s’écouter",
+    "partner": "un membre du groupe qui a parlé trop vite",
+    "place": "une table de travail en classe",
+    "task": "Décrivez ce qui s’est passé. Proposez une règle pour que chacun puisse parler.",
+    "model": "On a répondu avant que Sami puisse finir son idée. Je propose qu’on l’écoute encore un instant, puis qu’on donne notre avis à tour de rôle. Ça vous convient ?",
+    "reply": "D’accord. Sami, continue. Je donnerai mon idée juste après toi."
   }
 ]

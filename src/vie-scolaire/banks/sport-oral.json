@@ -17,5 +17,24 @@
     "task": "Proposez de mêler débutants et joueurs expérimentés. Expliquez comment chacun pourra jouer.",
     "model": "Je propose de mettre des débutants dans les deux équipes et de changer les joueurs toutes les cinq minutes. Comme ça, tout le monde joue.",
     "reply": "Bonne idée. Choisissons deux équipes équilibrées et annonçons chaque changement avec un geste visible."
+  },
+  {
+    "id": "proposer-un-autre-terrain",
+    "title": "Changer de terrain quand il est occupé",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-proposer-un-autre-terrain.webp"
+    ],
+    "description": "Deux camarades arrivent pour jouer au basket. Un autre groupe utilise déjà le terrain. Ils décident de chercher une autre place pour jouer ensemble.",
+    "questions": [
+      "Pourquoi les deux camarades ne jouent-ils pas tout de suite ?",
+      "Quel matériel ont-ils apporté ?",
+      "Quelle activité peuvent-ils proposer en attendant ?"
+    ],
+    "learner": "un élève venu jouer au basket",
+    "partner": "une camarade du groupe",
+    "place": "à l’entrée du terrain de sport",
+    "task": "Dites pourquoi il faut changer le programme. Proposez une autre activité.",
+    "model": "Le terrain de basket est déjà occupé. On peut faire des passes sur le terrain libre derrière l’école. Ça te va ?",
+    "reply": "Oui, et on revient dans vingt minutes pour voir si la partie est terminée."
   }
 ]

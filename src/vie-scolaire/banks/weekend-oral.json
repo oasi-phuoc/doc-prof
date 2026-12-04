@@ -17,5 +17,24 @@
     "task": "Répartissez le travail avec Jules. Convenez d’un premier trajet et d’un second si nécessaire.",
     "model": "Je peux pousser le chariot pendant que tu tiens la porte. On dépose d’abord deux cartons et on revient chercher le troisième, d’accord ?",
     "reply": "D’accord. Je te montre ensuite où déposer les livres pour la vente de dimanche."
+  },
+  {
+    "id": "inviter-a-un-echange-de-jeux",
+    "title": "Inviter un ami à un échange de jeux",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-inviter-a-un-echange-de-jeux.webp"
+    ],
+    "description": "Deux camarades parlent du week-end. L’une montre la boîte d’un jeu qu’elle peut apporter. Ils préparent un rendez-vous pour aller ensemble à un échange de jeux.",
+    "questions": [
+      "Que tient la jeune fille ?",
+      "Que pourraient-ils apporter à l’échange ?",
+      "Comment peuvent-ils décider où se retrouver ?"
+    ],
+    "learner": "une élève qui veut inviter un ami à un échange de jeux",
+    "partner": "un camarade",
+    "place": "devant une maison de quartier",
+    "task": "Proposez l’activité, précisez le jour et fixez un lieu de rendez-vous.",
+    "model": "Samedi, il y a un échange de jeux à la maison de quartier. Tu veux venir avec moi ? On se retrouve à deux heures devant l’entrée ?",
+    "reply": "Oui. J’apporte aussi un jeu que je n’utilise plus et je serai devant l’entrée à deux heures."
   }
 ]

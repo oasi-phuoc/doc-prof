@@ -17,5 +17,24 @@
     "task": "Demandez d’échanger votre tour. Proposez une date précise pour rendre le service.",
     "model": "Est-ce que tu peux faire la vaisselle jeudi à ma place ? Je finis les cours tard. Je peux te remplacer dimanche après le repas.",
     "reply": "D’accord pour jeudi et dimanche. On change les deux noms ensemble sur le tableau."
+  },
+  {
+    "id": "signaler-une-bouilloire-en-panne",
+    "title": "Signaler une panne dans la cuisine commune",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-signaler-une-bouilloire-en-panne.webp"
+    ],
+    "description": "Dans la cuisine du foyer, une résidente montre la bouilloire à la personne de permanence. Elle explique que l’eau ne chauffe plus et demande une solution pour ce soir.",
+    "questions": [
+      "Quel objet pose problème ?",
+      "Qui la résidente vient-elle prévenir ?",
+      "Quelle solution pourrait convenir pour ce soir ?"
+    ],
+    "learner": "une jeune résidente du foyer",
+    "partner": "la personne de permanence",
+    "place": "la cuisine commune",
+    "task": "Signalez la panne. Demandez où trouver une autre bouilloire pour ce soir.",
+    "model": "Bonjour, je crois que la bouilloire ne chauffe plus. Est-ce qu’on peut en emprunter une autre pour ce soir ?",
+    "reply": "Oui, je vais chercher celle de réserve. Je signalerai la panne demain."
   }
 ]

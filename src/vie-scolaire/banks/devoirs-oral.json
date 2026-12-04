@@ -17,5 +17,24 @@
     "task": "Demandez ce que signifie « comparer ». Reformulez la consigne avec vos mots.",
     "model": "Je bloque sur le mot « comparer ». Est-ce que je dois chercher ce qui est pareil et ce qui est différent ? Je vais noter un exemple de chaque.",
     "reply": "Oui. Prends les deux documents ensemble, puis explique un point commun et une différence."
+  },
+  {
+    "id": "demander-un-delai-pour-un-devoir",
+    "title": "Demander un délai pour rendre un devoir",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-un-delai-pour-un-devoir.webp"
+    ],
+    "description": "À la fin du cours, Lina montre son travail encore incomplet à l’enseignante. Elle lui explique qu’elle a perdu du temps et demande une nouvelle date pour le rendre.",
+    "questions": [
+      "Quel document tient Lina ?",
+      "À qui Lina demande-t-elle un délai ?",
+      "Quelle solution Lina peut-elle proposer ?"
+    ],
+    "learner": "Lina, une élève qui n’a pas fini son devoir",
+    "partner": "l’enseignante",
+    "place": "la salle de classe après le cours",
+    "task": "Expliquez pourquoi le devoir est en retard. Proposez une nouvelle date.",
+    "model": "Madame, je n’ai pas fini le devoir parce que l’ordinateur de la bibliothèque était en panne. Est-ce que je peux vous le rendre lundi matin ?",
+    "reply": "D’accord pour lundi matin. Apporte ce que tu as déjà fait et demande de l’aide si tu bloques."
   }
 ]

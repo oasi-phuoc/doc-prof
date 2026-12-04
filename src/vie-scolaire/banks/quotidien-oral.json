@@ -20,5 +20,27 @@
     "task": "Racontez trois actions dans l’ordre. Demandez à votre camarade quand elle prépare son sac.",
     "model": "Après l’école, je fais mes devoirs puis je goûte. Le soir, je mets mes affaires dans mon sac. Et toi, quand prépares-tu ton sac ?",
     "reply": "Je prépare mon sac le matin, avant de partir."
+  },
+  {
+    "id": "mettre-la-table-pour-le-diner",
+    "title": "Mettre la table pour le dîner",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-mettre-la-table-pour-le-diner-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-mettre-la-table-pour-le-diner-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-mettre-la-table-pour-le-diner-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-mettre-la-table-pour-le-diner-04.webp"
+    ],
+    "description": "Nora rejoint son frère à la cuisine. Il prépare le dîner. Nora demande combien de couverts il faut. Elle pose les assiettes et les verres. Enfin, elle appelle son frère à table.",
+    "questions": [
+      "Que prépare le frère de Nora ?",
+      "Que met Nora sur la table ?",
+      "Que fait-elle quand la table est prête ?"
+    ],
+    "learner": "Nora, une élève qui aide à préparer le dîner",
+    "partner": "son frère",
+    "place": "la cuisine de la maison",
+    "task": "Demandez combien de personnes mangent et dites quand la table est prête.",
+    "model": "On mange à deux ? Je mets deux assiettes et deux verres. La table est prête !",
+    "reply": "Oui, on est deux. Merci, j’apporte le dîner."
   }
 ]

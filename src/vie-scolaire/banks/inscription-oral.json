@@ -17,5 +17,24 @@
     "task": "Demandez quel document manque et convenez d’une date pour le remettre.",
     "model": "Bonjour, voici mon dossier. Pouvez-vous me dire quel document manque ? Je peux revenir mercredi à midi, est-ce assez tôt ?",
     "reply": "Il manque un justificatif de domicile. Mercredi à midi, c’est possible. Gardez le nom du dossier sur la première page."
+  },
+  {
+    "id": "signaler-son-changement-adresse",
+    "title": "Donner sa nouvelle adresse à l’école",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-signaler-son-changement-adresse.webp"
+    ],
+    "description": "Une élève vient de déménager. Elle apporte un formulaire au secrétariat. La personne de l’accueil écoute sa demande et lui montre où laisser ses coordonnées.",
+    "questions": [
+      "Quel document l’élève apporte-t-elle ?",
+      "À qui s’adresse-t-elle ?",
+      "Que doit-elle demander avant de repartir ?"
+    ],
+    "learner": "une élève qui vient de déménager",
+    "partner": "une secrétaire de l’école",
+    "place": "le secrétariat",
+    "task": "Signalez votre nouvelle adresse. Demandez où donner le formulaire et quand le dossier sera à jour.",
+    "model": "Bonjour, j’ai déménagé la semaine dernière. Voici mon nouveau formulaire. Il faut le déposer ici ? À partir de quand recevrai-je le courrier à la nouvelle adresse ?",
+    "reply": "Laissez-le ici, s’il vous plaît. Nous mettrons le dossier à jour avant vendredi."
   }
 ]

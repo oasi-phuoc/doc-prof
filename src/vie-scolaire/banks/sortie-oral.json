@@ -17,5 +17,24 @@
     "task": "Proposez un chemin commun qui évite les marches. Vérifiez la longueur du détour et indiquez comment prévenir le guide.",
     "model": "Le plan montre une rampe à droite. On peut passer tous ensemble de ce côté. Vérifions si le détour dure plus de cinq minutes, puis je signale au guide par quelle porte nous arrivons.",
     "reply": "Oui, suivons la rampe ensemble. Si le passage est fermé, j’appellerai le guide pour demander l’accès au groupe."
+  },
+  {
+    "id": "trouver-une-autre-visite-pour-la-classe",
+    "title": "Proposer une autre visite quand le groupe est complet",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-trouver-une-autre-visite-pour-la-classe.webp"
+    ],
+    "description": "À l’accueil d’un centre culturel, une élève apprend que la visite prévue est complète. Elle compare deux possibilités avec un camarade et cherche une solution pour le groupe.",
+    "questions": [
+      "Pourquoi les élèves hésitent-ils au comptoir ?",
+      "De quels documents se servent-ils pour comparer les options ?",
+      "Que faut-il vérifier pour rentrer à l’heure ?"
+    ],
+    "learner": "une élève chargée de trouver un autre programme pour la sortie",
+    "partner": "un camarade qui doit prévenir le reste du groupe",
+    "place": "à l’accueil d’un centre culturel",
+    "task": "Comparez deux choix. Justifiez votre proposition par le trajet et l’heure de retour.",
+    "model": "La visite guidée est complète. On peut visiter l’exposition seuls ou aller au jardin botanique. Je préfère l’exposition ici, parce que le jardin est plus loin et qu’on doit revenir à l’école avant quatre heures.",
+    "reply": "D’accord, l’exposition prend moins de temps. Je demande au groupe si ce choix lui convient."
   }
 ]

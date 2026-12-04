@@ -20,5 +20,27 @@
     "task": "Demandez ce qu’il faut faire d’abord. Vérifiez ce qu’il faut faire après.",
     "model": "Qu’est-ce que je fais d’abord ? Je découpe la feuille ? Et après, je colle la forme ici ?",
     "reply": "Oui. D’abord tu découpes. Puis tu colles la forme sur la feuille blanche."
+  },
+  {
+    "id": "entourer-le-carre-colorier-le-triangle",
+    "title": "Suivre deux consignes dans l’ordre",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-entourer-le-carre-colorier-le-triangle-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-entourer-le-carre-colorier-le-triangle-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-entourer-le-carre-colorier-le-triangle-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-entourer-le-carre-colorier-le-triangle-04.webp"
+    ],
+    "description": "Léo reçoit une feuille. Il ne sait pas ce qu’il doit faire d’abord. L’enseignante lui explique. Léo entoure le carré, puis colorie le triangle.",
+    "questions": [
+      "Quels objets vois-tu sur la table ?",
+      "Quelle forme Léo entoure-t-il ?",
+      "Quelle forme colorie-t-il à la fin ?"
+    ],
+    "learner": "Léo, un élève qui demande dans quel ordre faire l’exercice",
+    "partner": "l’enseignante",
+    "place": "la salle de classe",
+    "task": "Demandez quoi faire d’abord, puis quoi faire ensuite.",
+    "model": "Madame, je fais quoi d’abord ? J’entoure le carré ? Et après, je colorie le triangle ?",
+    "reply": "Oui. D’abord, entoure le carré. Ensuite, colorie le triangle."
   }
 ]

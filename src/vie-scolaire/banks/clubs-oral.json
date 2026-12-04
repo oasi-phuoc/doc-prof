@@ -17,5 +17,24 @@
     "task": "Demandez si vous pouvez essayer le club sans vous engager. Vérifiez ce que vous devez apporter.",
     "model": "Bonjour, je débute à la guitare. Est-ce que je peux assister à une répétition avant de m’inscrire ? Je dois apporter seulement ma guitare ?",
     "reply": "Oui. Apporte ta guitare mercredi à 16 h. Nous prêtons les partitions et tu pourras décider après la répétition."
+  },
+  {
+    "id": "organiser-arrosage-du-club",
+    "title": "Proposer un tour d’arrosage au club",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-organiser-arrosage-du-club.webp"
+    ],
+    "description": "Dans le jardin de l’école, deux membres du club se partagent les tâches. L’une propose de venir mardi et demande quand l’autre peut arroser.",
+    "questions": [
+      "Où se déroule la scène ?",
+      "De quels objets ont-ils besoin pour arroser ?",
+      "Comment peuvent-ils partager le travail ?"
+    ],
+    "learner": "une élève qui aide au jardin de l’école",
+    "partner": "un autre membre du club de jardinage",
+    "place": "le jardin de l’école",
+    "task": "Proposez un jour d’arrosage. Demandez quand votre camarade est libre.",
+    "model": "Je peux arroser mardi après les cours. Tu serais libre jeudi ? On pourrait faire chacun un jour.",
+    "reply": "Jeudi, c’est possible pour moi. On pose l’arrosoir dans la cabane après l’avoir utilisé."
   }
 ]

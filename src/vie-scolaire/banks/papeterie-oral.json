@@ -17,5 +17,24 @@
     "task": "Montrez le défaut. Demandez un échange et précisez que vous avez le ticket.",
     "model": "Bonjour, j’ai acheté cette pochette hier. L’élastique est déjà cassé. J’ai le ticket. Pourriez-vous l’échanger contre celle-ci ?",
     "reply": "Oui, je vérifie le ticket et vous donne la pochette avec l’élastique intact."
+  },
+  {
+    "id": "choisir-un-cahier-pour-dessiner",
+    "title": "Comparer deux cahiers pour un projet d’arts",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-choisir-un-cahier-pour-dessiner.webp"
+    ],
+    "description": "À la papeterie, un élève compare un cahier quadrillé avec un carnet aux pages blanches. Il explique ce qu’il veut dessiner et demande conseil.",
+    "questions": [
+      "Quels articles compare-t-il ?",
+      "Quel cahier vous semble le plus pratique pour dessiner ?",
+      "Quelles informations peut-il demander au vendeur ?"
+    ],
+    "learner": "un élève qui cherche un carnet pour le cours de dessin",
+    "partner": "le vendeur de la papeterie",
+    "place": "une papeterie",
+    "task": "Expliquez votre projet. Demandez quel carnet convient au feutre et combien il coûte.",
+    "model": "Je voudrais faire un carnet de dessins au feutre. Est-ce que le papier de ce carnet blanc est assez épais ? Combien coûte-t-il ?",
+    "reply": "Le carnet aux pages blanches convient. Le papier est plus épais et il coûte six francs."
   }
 ]

@@ -20,5 +20,27 @@
     "task": "Demandez à emprunter la règle jaune. Rendez-la après le trait et remerciez votre camarade.",
     "model": "Tu peux me prêter ta règle, s’il te plaît ? Je trace un trait et je te la rends. Merci !",
     "reply": "Oui, prends-la. J’en ai besoin après toi."
+  },
+  {
+    "id": "choisir-le-materiel-pour-peindre",
+    "title": "Trouver le matériel pour peindre",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-materiel-pour-peindre-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-materiel-pour-peindre-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-materiel-pour-peindre-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-choisir-le-materiel-pour-peindre-04.webp"
+    ],
+    "description": "Yuna veut peindre à l’atelier. Elle demande où trouver le pinceau, le papier et un gobelet. Elle transporte le matériel à sa place, puis elle peint.",
+    "questions": [
+      "Quels objets Yuna cherche-t-elle ?",
+      "Sur quelle table trouve-t-elle le pinceau ?",
+      "Que fait-elle quand le matériel est prêt ?"
+    ],
+    "learner": "Yuna, une élève qui prépare sa place à l’atelier",
+    "partner": "l’animatrice de l’atelier",
+    "place": "la salle d’arts",
+    "task": "Demandez où sont le pinceau, le papier et le gobelet.",
+    "model": "Bonjour, où sont les pinceaux et le papier ? Est-ce que je peux prendre un gobelet aussi ?",
+    "reply": "Oui. Le pinceau et le gobelet sont sur la grande table. Tu peux prendre une feuille dans la boîte."
   }
 ]

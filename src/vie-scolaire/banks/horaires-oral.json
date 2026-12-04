@@ -20,5 +20,27 @@
     "task": "Demandez quel jour la bibliothèque est ouverte et à quelle heure elle ferme.",
     "model": "Je peux revenir jeudi ? À quelle heure ferme la bibliothèque ?",
     "reply": "Oui. Tu peux revenir jeudi à quatorze heures et demie. La bibliothèque ferme à seize heures."
+  },
+  {
+    "id": "demander-quand-se-termine-la-pause",
+    "title": "Demander quand reprendre le cours",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-quand-se-termine-la-pause-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-quand-se-termine-la-pause-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-quand-se-termine-la-pause-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-demander-quand-se-termine-la-pause-04.webp"
+    ],
+    "description": "Le cours du matin se termine. Jana regarde l’emploi du temps. Elle demande quand le cours reprend. Elle boit de l’eau pendant la pause, puis retourne en classe.",
+    "questions": [
+      "Que regardent les deux élèves dans le couloir ?",
+      "Que fait Jana pendant la pause ?",
+      "Où retourne-t-elle après la pause ?"
+    ],
+    "learner": "Jana, une élève qui ne connaît pas l’heure de reprise",
+    "partner": "une camarade de la classe",
+    "place": "le couloir de l’école",
+    "task": "Demandez quand finit la pause et quel cours vient après.",
+    "model": "La pause finit à quelle heure ? Après la pause, on a quel cours ?",
+    "reply": "On revient à dix heures et quart. Après, on a français."
   }
 ]

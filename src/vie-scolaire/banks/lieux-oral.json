@@ -20,5 +20,27 @@
     "task": "Demandez où se trouve la salle et demandez si la déléguée peut vous montrer le chemin.",
     "model": "Bonjour, où est ma salle de français ? Tu peux me montrer le chemin ?",
     "reply": "Oui. Suis-moi. C’est la porte bleue à côté de l’escalier."
+  },
+  {
+    "id": "guider-une-visiteuse-au-refectoire",
+    "title": "Montrer le chemin du réfectoire",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-guider-une-visiteuse-au-refectoire-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-guider-une-visiteuse-au-refectoire-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-guider-une-visiteuse-au-refectoire-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-guider-une-visiteuse-au-refectoire-04.webp"
+    ],
+    "description": "Milan rencontre une visiteuse à l’entrée de l’école. Elle cherche le réfectoire. Milan lui montre le couloir et marche avec elle. À la fin, ils arrivent devant le réfectoire.",
+    "questions": [
+      "Où la visiteuse demande-t-elle le chemin ?",
+      "Qui lui montre le chemin ?",
+      "À quoi reconnaît-on le réfectoire à la fin ?"
+    ],
+    "learner": "Milan, un élève qui connaît l’école",
+    "partner": "une visiteuse qui cherche le réfectoire",
+    "place": "à l’entrée de l’école",
+    "task": "Montrez le chemin et proposez d’accompagner la visiteuse.",
+    "model": "Allez tout droit dans le couloir. Le réfectoire est à gauche, près de la porte vitrée. Je peux vous accompagner.",
+    "reply": "Merci, je viens avec toi."
   }
 ]

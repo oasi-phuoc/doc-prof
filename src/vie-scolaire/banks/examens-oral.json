@@ -17,5 +17,24 @@
     "task": "Expliquez le chevauchement, proposez un créneau réaliste et demandez une confirmation écrite.",
     "model": "Mon oral commence à 10 h 10, mais mon autre examen se termine à 10 h 15. Serait-il possible de passer après un camarade qui est déjà là ? Pourrais-je recevoir le créneau confirmé par mail ?",
     "reply": "Je vérifie le planning pour que personne ne perde son temps de préparation. Je vous enverrai le nouvel horaire par mail."
+  },
+  {
+    "id": "demander-comment-ameliorer-sa-copie",
+    "title": "Demander un retour après un examen",
+    "images": [
+      "/lib/images/vie-scolaire/po/b1/vs-po-demander-comment-ameliorer-sa-copie.webp"
+    ],
+    "description": "Après avoir reçu sa copie, Marwa demande à son enseignant ce qu’elle pourrait améliorer. Ensemble, ils cherchent une manière de se préparer au prochain examen.",
+    "questions": [
+      "Quel document les deux personnes regardent-elles ?",
+      "Pourquoi Marwa demande-t-elle un retour ?",
+      "Comment peut-elle préparer le prochain examen ?"
+    ],
+    "learner": "Marwa, une élève qui a reçu sa copie corrigée",
+    "partner": "l’enseignant qui a corrigé l’examen",
+    "place": "une salle de classe après la remise des copies",
+    "task": "Demandez un exemple. Expliquez votre difficulté et proposez un exercice pour progresser.",
+    "model": "Je comprends l’idée de la correction, mais je ne sais pas où mon raisonnement manque d’explications. Pourriez-vous me montrer un exemple ? Je pourrais refaire une question et vous montrer comment je justifie ma réponse.",
+    "reply": "Oui. On reprend ensemble ton deuxième exercice. Ensuite, tu peux t’entraîner sur une question similaire."
   }
 ]

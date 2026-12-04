@@ -27,3 +27,29 @@ Chaque rangée renvoie au scénario et aux fichiers utilisés. Les sujets A1 gar
 | B1 | [Vérifier deux horaires d’examen](../../src/vie-scolaire/banks/examens-oral.json) | 1 |
 | B1 | [Décider ensemble de la publication d’une photo](../../src/vie-scolaire/banks/respect-oral.json) | 1 |
 | B1 | [Adapter le trajet jusqu’au musée](../../src/vie-scolaire/banks/sortie-oral.json) | 1 |
+
+## Deuxième sujet original par thème
+
+Les 40 images de ce lot reprennent le rendu de l’ordonnance validée et les références de composition du TCF. Les sept récits A1 montrent chacun quatre actions. Les sujets A2 et B1 donnent une situation de départ à décrire et des rôles pour jouer le dialogue. [Skill Images TCF](../../.claude/skills/images-tcf/SKILL.md)
+
+| Niveau | Situation | Scènes |
+|---|---|---:|
+| A1 | [Demander où ranger son téléphone](../../src/vie-scolaire/banks/reglement-oral.json) | 4 |
+| A1 | [Suivre deux consignes dans l’ordre](../../src/vie-scolaire/banks/consignes-oral.json) | 4 |
+| A1 | [Trouver le matériel pour peindre](../../src/vie-scolaire/banks/materiel-oral.json) | 4 |
+| A1 | [Prévenir l’école quand le bus est en retard](../../src/vie-scolaire/banks/heure-oral.json) | 4 |
+| A1 | [Demander quand reprendre le cours](../../src/vie-scolaire/banks/horaires-oral.json) | 4 |
+| A1 | [Montrer le chemin du réfectoire](../../src/vie-scolaire/banks/lieux-oral.json) | 4 |
+| A1 | [Mettre la table pour le dîner](../../src/vie-scolaire/banks/quotidien-oral.json) | 4 |
+| A2 | [Demander un délai pour rendre un devoir](../../src/vie-scolaire/banks/devoirs-oral.json) | 1 |
+| A2 | [Donner sa nouvelle adresse à l’école](../../src/vie-scolaire/banks/inscription-oral.json) | 1 |
+| A2 | [Comparer deux cahiers pour un projet d’arts](../../src/vie-scolaire/banks/papeterie-oral.json) | 1 |
+| A2 | [Signaler une panne dans la cuisine commune](../../src/vie-scolaire/banks/foyer-oral.json) | 1 |
+| A2 | [Demander à un voisin de baisser le son](../../src/vie-scolaire/banks/immeuble-oral.json) | 1 |
+| A2 | [Proposer un tour d’arrosage au club](../../src/vie-scolaire/banks/clubs-oral.json) | 1 |
+| A2 | [Changer de terrain quand il est occupé](../../src/vie-scolaire/banks/sport-oral.json) | 1 |
+| A2 | [Inviter un ami à un échange de jeux](../../src/vie-scolaire/banks/weekend-oral.json) | 1 |
+| A2 | [Demander où laisser son sac après le départ](../../src/vie-scolaire/banks/vacances-oral.json) | 1 |
+| B1 | [Demander un retour après un examen](../../src/vie-scolaire/banks/examens-oral.json) | 1 |
+| B1 | [Laisser chacun terminer dans une discussion](../../src/vie-scolaire/banks/respect-oral.json) | 1 |
+| B1 | [Proposer une autre visite quand le groupe est complet](../../src/vie-scolaire/banks/sortie-oral.json) | 1 |

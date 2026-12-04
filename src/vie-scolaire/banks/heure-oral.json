@@ -20,5 +20,27 @@
     "task": "Demandez à quelle heure et où le groupe se retrouve.",
     "model": "À quelle heure on se retrouve ? C’est devant la grille ?",
     "reply": "À trois heures et demie de l’après-midi. On attend devant la grille."
+  },
+  {
+    "id": "prevenir-du-retard-du-bus",
+    "title": "Prévenir l’école quand le bus est en retard",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-prevenir-du-retard-du-bus-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-prevenir-du-retard-du-bus-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-prevenir-du-retard-du-bus-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-prevenir-du-retard-du-bus-04.webp"
+    ],
+    "description": "Noah attend le bus pour aller à l’école. L’horloge de l’arrêt indique huit heures. Le bus est en retard. Noah téléphone à l’école. À la fin, il arrive en classe et s’excuse.",
+    "questions": [
+      "Où attend Noah au début ?",
+      "Quelle heure montre l’horloge ?",
+      "Que fait Noah quand le bus n’arrive pas ?"
+    ],
+    "learner": "Noah, un élève dont le bus a du retard",
+    "partner": "une personne à l’accueil de l’école",
+    "place": "par téléphone, à l’arrêt de bus",
+    "task": "Dites où vous êtes et pourquoi vous êtes en retard.",
+    "model": "Bonjour, c’est Noah. Je suis à l’arrêt de bus. Il est huit heures et le bus n’est pas là. Je vais arriver en retard.",
+    "reply": "Merci d’avoir prévenu. Je transmets le message à ta classe."
   }
 ]

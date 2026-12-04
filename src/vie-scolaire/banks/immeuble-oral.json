@@ -17,5 +17,24 @@
     "task": "Expliquez qui doit passer, puis proposez au voisin de mettre son vélo dans le local.",
     "model": "Le vélo gêne le passage pour les poussettes. Pourrais-tu le mettre dans le local, derrière cette porte ? Je peux te l’ouvrir.",
     "reply": "Merci, je le déplace. Je ne savais pas que le local était ouvert."
+  },
+  {
+    "id": "demander-de-baisser-le-son",
+    "title": "Demander à un voisin de baisser le son",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-demander-de-baisser-le-son.webp"
+    ],
+    "description": "À la porte d’un appartement, Amel parle calmement à son voisin. La musique gêne son travail. Ils cherchent une solution qui convient aux deux.",
+    "questions": [
+      "Où parlent les deux personnes ?",
+      "Quel objet peut expliquer le bruit ?",
+      "Quelle solution peuvent-elles proposer ?"
+    ],
+    "learner": "Amel, une habitante qui a besoin de calme pour travailler",
+    "partner": "un voisin",
+    "place": "devant la porte du voisin",
+    "task": "Expliquez quand le bruit vous gêne. Demandez de baisser le son et proposez un horaire.",
+    "model": "Bonjour, je révise ce soir et j’entends la musique depuis chez moi. Tu pourrais baisser le son jusqu’à neuf heures ? Après, j’aurai fini.",
+    "reply": "Bien sûr, je baisse le volume maintenant. Je mettrai mon casque plus tard."
   }
 ]

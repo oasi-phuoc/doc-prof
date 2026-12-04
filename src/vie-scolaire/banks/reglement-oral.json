@@ -20,5 +20,27 @@
     "task": "Dites ce que vous avez trouvé et où. Demandez si vous pouvez le laisser à l’accueil.",
     "model": "Bonjour, j’ai trouvé cette écharpe verte sur le banc du vestiaire. Je peux la laisser ici ?",
     "reply": "Oui, merci. On va la rendre à la personne qui la cherche."
+  },
+  {
+    "id": "ranger-son-telephone-en-classe",
+    "title": "Demander où ranger son téléphone",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-son-telephone-en-classe-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-son-telephone-en-classe-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-son-telephone-en-classe-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-ranger-son-telephone-en-classe-04.webp"
+    ],
+    "description": "Avant le cours, Aylin tient son téléphone à la main. Elle demande à son enseignant où le ranger. Elle le dépose dans une case. Puis elle s’assoit et ouvre son cahier.",
+    "questions": [
+      "Qu’est-ce qu’Aylin a dans la main au début ?",
+      "Où range-t-elle son téléphone ?",
+      "Que fait-elle quand le cours commence ?"
+    ],
+    "learner": "Aylin, une élève qui arrive au début du cours",
+    "partner": "l’enseignant",
+    "place": "la salle de classe",
+    "task": "Demandez où ranger le téléphone. Dites que vous êtes prête.",
+    "model": "Bonjour, où est-ce que je mets mon téléphone ? Dans cette case ? C’est fait, je suis prête.",
+    "reply": "Oui, dans cette case. Merci. Tu peux t’asseoir et ouvrir ton cahier."
   }
 ]

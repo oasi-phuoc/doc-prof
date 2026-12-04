@@ -17,5 +17,24 @@
     "task": "Expliquez pourquoi vous voulez changer de programme. Demandez une activité à l’intérieur pour deux personnes.",
     "model": "On voulait marcher près du lac, mais il pleut. Avez-vous une activité à l’intérieur pour deux personnes cet après-midi ?",
     "reply": "L’atelier près de la galerie a deux places à 14 h. Je peux vous inscrire."
+  },
+  {
+    "id": "laisser-son-sac-a-la-reception",
+    "title": "Demander où laisser son sac après le départ",
+    "images": [
+      "/lib/images/vie-scolaire/po/a2/vs-po-laisser-son-sac-a-la-reception.webp"
+    ],
+    "description": "Après avoir rendu la clé de sa chambre, un voyageur demande où déposer son sac. Le réceptionniste montre un espace de rangement. Ils précisent ensemble l’heure de reprise.",
+    "questions": [
+      "Quel bagage voit-on au comptoir ?",
+      "À qui le voyageur parle-t-il ?",
+      "Pourquoi doit-il préciser son heure de retour ?"
+    ],
+    "learner": "un voyageur qui quitte sa chambre le matin",
+    "partner": "la personne à la réception",
+    "place": "une petite auberge",
+    "task": "Demandez où laisser le sac après le départ et jusqu’à quelle heure le reprendre.",
+    "model": "Bonjour. Mon train part à cinq heures et je rends ma chambre maintenant. Je peux garder mon sac ici jusqu’à quatre heures ? Où dois-je le poser ?",
+    "reply": "Oui. On le garde dans le local derrière la réception. Vous pourrez venir le chercher avant quatre heures et demie."
   }
 ]
