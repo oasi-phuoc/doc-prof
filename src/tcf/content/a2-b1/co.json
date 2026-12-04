@@ -28049,6 +28049,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "La semoule et les pois chiches"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/semoule-pois-chiches.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/carottes-raisins-secs.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/aubergines-amandes.png"
+              }
+            ]
           }
         }
       },
@@ -28130,6 +28148,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Le cumin"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/catalogue/vegetaux/cumin.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/catalogue/vegetaux/cannelle.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/muscade.png"
+              }
+            ]
           }
         }
       }
@@ -29128,6 +29164,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un fauteuil massant"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/fauteuil-massant.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-grande-chaise-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co306-fauteuil-roulant-dessine.webp"
+              }
+            ]
           }
         }
       },
@@ -30962,6 +31016,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Des accessoires et des vêtements"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/accessoires-vetements.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-livres-jeux-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/verres-assiettes.png"
+              }
+            ]
           }
         }
       },
@@ -33951,6 +34023,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Une foire de printemps"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/foire-printemps.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co57-marche-noel.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/concours-cuisine.png"
+              }
+            ]
           }
         },
         "audio": 6
@@ -33979,6 +34069,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Du miel et des biscuits de la région"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/miel-biscuits.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-pain-fromage-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/fruits-jus.png"
+              }
+            ]
           }
         },
         "audio": 6
@@ -34334,6 +34442,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "S’il y a des tables et des chaises"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co306-tables-chaises-dessine.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/lits-armoires.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/tabourets-canape.png"
+              }
+            ]
           }
         }
       },
@@ -34361,6 +34487,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Du matériel informatique"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/materiel-informatique.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-tables-chaises-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/eclairages-scene.png"
+              }
+            ]
           }
         }
       },

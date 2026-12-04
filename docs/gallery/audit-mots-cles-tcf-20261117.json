@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9744,
-    "visually_reviewed": 6196,
+    "total": 9766,
+    "visually_reviewed": 6218,
     "pending": 0,
     "not_started": 3548,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 179,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 5935,
+      "TCF": 5957,
       "Vocabulaire": 2226,
       "Vie scolaire": 108
     }
@@ -170417,6 +170417,466 @@
         "fond transparent"
       ],
       "review_note": "L’index montre la rate violette, à côté de l’estomac. Le foie est visible en entier pour comparer les tailles. Réemploi du visuel /lib/images/sante/anatomie/texte/transparent/rate-01.webp."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/accessoires-vetements.png",
+      "sha256": "92cc3f1b852b7432986bb420efae7979fc83bb3870ccbfcff223413c49462fb7",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des vêtements avec une ceinture et une montre",
+      "previous_keywords": "vêtements pull chemise ceinture montre accessoires",
+      "current_label": "Des vêtements avec une ceinture et une montre",
+      "current_keywords": "vêtements pull chemise ceinture montre accessoires",
+      "visual_label": "Des vêtements avec une ceinture et une montre",
+      "visual_keywords": [
+        "vêtements",
+        "pull",
+        "chemise",
+        "ceinture",
+        "montre",
+        "accessoires"
+      ],
+      "review_note": "Les deux vêtements et les deux accessoires restent lisibles comme groupes distincts sur le même fond.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/aubergines-amandes.png",
+      "sha256": "a7ba7e6152f2e8a4b7e502e5ccaa559ff08ddbd55bec6e4c28f9ae6f4f89e6f7",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des aubergines et des amandes grillées",
+      "previous_keywords": "aubergines amandes ingrédients bol aliments",
+      "current_label": "Des aubergines et des amandes grillées",
+      "current_keywords": "aubergines amandes ingrédients bol aliments",
+      "visual_label": "Des aubergines et des amandes grillées",
+      "visual_keywords": [
+        "aubergines",
+        "amandes",
+        "ingrédients",
+        "bol",
+        "aliments"
+      ],
+      "review_note": "Deux aubergines entières et les amandes grillées dans leur bol sont distinctes sur le fond ivoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/carottes-raisins-secs.png",
+      "sha256": "f9cbd678af1df3829ecc2d75654ace677e96512e81f5f23581cf4ff24b0bf652",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des carottes et des raisins secs",
+      "previous_keywords": "carottes raisins secs ingrédients bol aliments",
+      "current_label": "Des carottes et des raisins secs",
+      "current_keywords": "carottes raisins secs ingrédients bol aliments",
+      "visual_label": "Des carottes et des raisins secs",
+      "visual_keywords": [
+        "carottes",
+        "raisins secs",
+        "ingrédients",
+        "bol",
+        "aliments"
+      ],
+      "review_note": "Les carottes entières se distinguent des raisins secs dans une coupelle. Les deux ingrédients sont visibles ensemble.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/concours-cuisine.png",
+      "sha256": "1eb08026557ad174f75d1511528a52d8ba518f97a5c62b1c69b12ace20d0552e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un concours de cuisine",
+      "previous_keywords": "cuisine concours plats jury tabliers dégustation",
+      "current_label": "Un concours de cuisine",
+      "current_keywords": "cuisine concours plats jury tabliers dégustation",
+      "visual_label": "Un concours de cuisine",
+      "visual_keywords": [
+        "cuisine",
+        "concours",
+        "plats",
+        "jury",
+        "tabliers",
+        "dégustation"
+      ],
+      "review_note": "Deux postes de préparation séparés, des assiettes et une personne qui les compare rendent le concours reconnaissable.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/eclairages-scene.png",
+      "sha256": "c4743e9dc2c201448e508ee420668fd1893f31aece2529e89bf1472a2e99f6b6",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux éclairages de scène",
+      "previous_keywords": "éclairage projecteurs scène trépieds volets théâtre",
+      "current_label": "Deux éclairages de scène",
+      "current_keywords": "éclairage projecteurs scène trépieds volets théâtre",
+      "visual_label": "Deux éclairages de scène",
+      "visual_keywords": [
+        "éclairage",
+        "projecteurs",
+        "scène",
+        "trépieds",
+        "volets",
+        "théâtre"
+      ],
+      "review_note": "Les deux projecteurs avec volets et supports sont entièrement visibles. Ils se distinguent du matériel informatique et du mobilier.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/fauteuil-massant.png",
+      "sha256": "638048b069ff9fe5275e606fb7c2a4244cd39daa3924380ede8a918adecdfab8",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un fauteuil massant brun",
+      "previous_keywords": "fauteuil massant fauteuil massage repose-jambes assise brun",
+      "current_label": "Un fauteuil massant brun",
+      "current_keywords": "fauteuil massant fauteuil massage repose-jambes assise brun",
+      "visual_label": "Un fauteuil massant brun",
+      "visual_keywords": [
+        "fauteuil massant",
+        "fauteuil",
+        "massage",
+        "repose-jambes",
+        "assise",
+        "brun"
+      ],
+      "review_note": "Les compartiments pour les jambes et l’assise rembourrée distinguent le fauteuil des deux sièges à roues.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/festival-bd.png",
+      "sha256": "b5820273cabb82101fcae7c23716fdf472a7e56a6cb613a36dc7e4ba52f094fc",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des visiteurs à un festival de bande dessinée",
+      "previous_keywords": "festival bande dessinée BD planches albums stands illustration",
+      "current_label": "Des visiteurs à un festival de bande dessinée",
+      "current_keywords": "festival bande dessinée BD planches albums stands illustration",
+      "visual_label": "Des visiteurs à un festival de bande dessinée",
+      "visual_keywords": [
+        "festival",
+        "bande dessinée",
+        "BD",
+        "planches",
+        "albums",
+        "stands",
+        "illustration"
+      ],
+      "review_note": "Les albums et les planches à cases sont reconnaissables sur plusieurs stands. Les visiteurs découvrent les bandes dessinées.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/foire-printemps.png",
+      "sha256": "44db8f9f1653dde4df885c9e371f9debb51e3e85db03c99c24a4e22ddfc282a2",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une foire au printemps",
+      "previous_keywords": "foire printemps fleurs stands place village fête",
+      "current_label": "Une foire au printemps",
+      "current_keywords": "foire printemps fleurs stands place village fête",
+      "visual_label": "Une foire au printemps",
+      "visual_keywords": [
+        "foire",
+        "printemps",
+        "fleurs",
+        "stands",
+        "place",
+        "village",
+        "fête"
+      ],
+      "review_note": "Les stands de foire et les arbres en fleurs situent l’événement au printemps. Les personnes au premier plan sont en pied.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/foire-vetements.png",
+      "sha256": "8f842a7f7c93c6c0ed8c52a2a2825f5fc7d0bb7710949129509dd1864878a666",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une foire aux vêtements",
+      "previous_keywords": "foire vêtements portants vestes robes stands halle",
+      "current_label": "Une foire aux vêtements",
+      "current_keywords": "foire vêtements portants vestes robes stands halle",
+      "visual_label": "Une foire aux vêtements",
+      "visual_keywords": [
+        "foire",
+        "vêtements",
+        "portants",
+        "vestes",
+        "robes",
+        "stands",
+        "halle"
+      ],
+      "review_note": "Les portants et les stands de vêtements sont distincts. Deux personnes regardent un vêtement en pied au premier plan.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/fruits-jus.png",
+      "sha256": "c7c9efa69fc84c5961aa1ff199f0f6f7f510ea024ff2c38159d9bcac36c2e16e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des fruits et des bouteilles de jus",
+      "previous_keywords": "fruits pomme poire jus bouteilles boisson",
+      "current_label": "Des fruits et des bouteilles de jus",
+      "current_keywords": "fruits pomme poire jus bouteilles boisson",
+      "visual_label": "Des fruits et des bouteilles de jus",
+      "visual_keywords": [
+        "fruits",
+        "pomme",
+        "poire",
+        "jus",
+        "bouteilles",
+        "boisson"
+      ],
+      "review_note": "Deux fruits entiers et deux bouteilles de jus sont alignés et visibles ensemble.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/lits-armoires.png",
+      "sha256": "2c6fba67645b8d1dc79d9a3046d984c4a98a2451f50948835b05edad38f54536",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux lits et deux armoires",
+      "previous_keywords": "lits armoires meubles mobilier couvertures bois",
+      "current_label": "Deux lits et deux armoires",
+      "current_keywords": "lits armoires meubles mobilier couvertures bois",
+      "visual_label": "Deux lits et deux armoires",
+      "visual_keywords": [
+        "lits",
+        "armoires",
+        "meubles",
+        "mobilier",
+        "couvertures",
+        "bois"
+      ],
+      "review_note": "Deux lits et deux armoires sont chacun visibles en entier. Le nombre et les deux catégories restent lisibles à la taille de la fiche.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/livres-armoire.png",
+      "sha256": "1830e4533a2d7ecdf87e57e3d983334a3d77605e59bc91016307095fd1d3127b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des livres dans l’armoire",
+      "previous_keywords": "livres pile armoire étagère meuble bureau",
+      "current_label": "Des livres dans l’armoire",
+      "current_keywords": "livres pile armoire étagère meuble bureau",
+      "visual_label": "Des livres dans l’armoire",
+      "visual_keywords": [
+        "livres",
+        "pile",
+        "armoire",
+        "étagère",
+        "meuble",
+        "bureau"
+      ],
+      "review_note": "Les trois livres sont sur une étagère à l’intérieur de l’armoire. Le bureau et le banc du couloir restent vides.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/livres-bureau.png",
+      "sha256": "f5eb4bc877223e468249faf2f3e9d9605e8f6dcddbee0aebdbf4a952d9e6eeee",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des livres sur le bureau",
+      "previous_keywords": "livres pile bureau table plateau meuble",
+      "current_label": "Des livres sur le bureau",
+      "current_keywords": "livres pile bureau table plateau meuble",
+      "visual_label": "Des livres sur le bureau",
+      "visual_keywords": [
+        "livres",
+        "pile",
+        "bureau",
+        "table",
+        "plateau",
+        "meuble"
+      ],
+      "review_note": "Les trois livres sont posés au-dessus des tiroirs sur le plateau du bureau. L’armoire et le banc sont vides.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/livres-couloir.png",
+      "sha256": "7423fd7ac410d2816d2f3a207d3b1965fc460e38b92a417a2bf2d8a65ee6ce9c",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des livres dans le couloir",
+      "previous_keywords": "livres pile couloir seuil banc bureau armoire",
+      "current_label": "Des livres dans le couloir",
+      "current_keywords": "livres pile couloir seuil banc bureau armoire",
+      "visual_label": "Des livres dans le couloir",
+      "visual_keywords": [
+        "livres",
+        "pile",
+        "couloir",
+        "seuil",
+        "banc",
+        "bureau",
+        "armoire"
+      ],
+      "review_note": "La pile se trouve après le seuil, sur le banc du couloir. L’armoire et le bureau sont vides. Le décor fournit le modèle des trois choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/lunettes-chapeau.png",
+      "sha256": "bbcd27c4e4294f2d4847b3f918efacea756f880f27190e2bf1d8d9c18b0e4f8b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des lunettes de soleil et un chapeau",
+      "previous_keywords": "lunettes de soleil chapeau paille accessoires soleil",
+      "current_label": "Des lunettes de soleil et un chapeau",
+      "current_keywords": "lunettes de soleil chapeau paille accessoires soleil",
+      "visual_label": "Des lunettes de soleil et un chapeau",
+      "visual_keywords": [
+        "lunettes de soleil",
+        "chapeau",
+        "paille",
+        "accessoires",
+        "soleil"
+      ],
+      "review_note": "Les lunettes teintées et le chapeau de paille se trouvent côte à côte, sans autre accessoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/materiel-informatique.png",
+      "sha256": "40908f2f3034768e2ac14260857359097987352f94d8cc243de071441b66857e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Du matériel informatique",
+      "previous_keywords": "ordinateur portable clavier souris câbles informatique",
+      "current_label": "Du matériel informatique",
+      "current_keywords": "ordinateur portable clavier souris câbles informatique",
+      "visual_label": "Du matériel informatique",
+      "visual_keywords": [
+        "ordinateur portable",
+        "clavier",
+        "souris",
+        "câbles",
+        "informatique"
+      ],
+      "review_note": "L’ordinateur, le clavier, la souris et les câbles sont identifiables dans une seule composition.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/miel-biscuits.png",
+      "sha256": "18421140a1604a79bd8ce7021b7c91c99135870d0f445bbf691bb2b497fb1b4d",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un pot de miel et des biscuits",
+      "previous_keywords": "miel biscuits pot bocal assiette produits artisanaux",
+      "current_label": "Un pot de miel et des biscuits",
+      "current_keywords": "miel biscuits pot bocal assiette produits artisanaux",
+      "visual_label": "Un pot de miel et des biscuits",
+      "visual_keywords": [
+        "miel",
+        "biscuits",
+        "pot",
+        "bocal",
+        "assiette",
+        "produits artisanaux"
+      ],
+      "review_note": "Le pot de miel ambré et l’assiette de biscuits secs sont entièrement visibles côte à côte.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/muscade.png",
+      "sha256": "3b169662d6f9196ff8510e649583edb6e0f77cfe38b509e2e4e3e4f024b0bb52",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "De la muscade entière et moulue",
+      "previous_keywords": "muscade épice noix moulue coupelle",
+      "current_label": "De la muscade entière et moulue",
+      "current_keywords": "muscade épice noix moulue coupelle",
+      "visual_label": "De la muscade entière et moulue",
+      "visual_keywords": [
+        "muscade",
+        "épice",
+        "noix",
+        "moulue",
+        "coupelle"
+      ],
+      "review_note": "Les noix et la coupe rainurée présentent la même épice à côté de la muscade moulue.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/parapluie-manteau.png",
+      "sha256": "a3fa976a34f1021518ee6a612a232350d74772b617d168eb18a99aa3cddfe086",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un parapluie et un manteau",
+      "previous_keywords": "parapluie manteau pluie bleu bordeaux capuche",
+      "current_label": "Un parapluie et un manteau",
+      "current_keywords": "parapluie manteau pluie bleu bordeaux capuche",
+      "visual_label": "Un parapluie et un manteau",
+      "visual_keywords": [
+        "parapluie",
+        "manteau",
+        "pluie",
+        "bleu",
+        "bordeaux",
+        "capuche"
+      ],
+      "review_note": "Le manteau et le parapluie fermé sont distincts et visibles en entier, ensemble sur fond ivoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/semoule-pois-chiches.png",
+      "sha256": "f21c156fe6db26c699734eb067143d5a1f6a9ffcf601ddab0d2aaab9778b595b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "De la semoule et des pois chiches",
+      "previous_keywords": "semoule pois chiches grains bols couscous ingrédients",
+      "current_label": "De la semoule et des pois chiches",
+      "current_keywords": "semoule pois chiches grains bols couscous ingrédients",
+      "visual_label": "De la semoule et des pois chiches",
+      "visual_keywords": [
+        "semoule",
+        "pois chiches",
+        "grains",
+        "bols",
+        "couscous",
+        "ingrédients"
+      ],
+      "review_note": "La semoule fine et les pois chiches entiers figurent dans deux bols distincts. Les deux ingrédients tiennent dans une seule composition.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/tabourets-canape.png",
+      "sha256": "d9b901ca0c94beb251077df77b542c55d66de669ea9c08b4f1f62e961726d8b3",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux tabourets et un canapé",
+      "previous_keywords": "tabourets canapé meubles mobilier bois bleu",
+      "current_label": "Deux tabourets et un canapé",
+      "current_keywords": "tabourets canapé meubles mobilier bois bleu",
+      "visual_label": "Deux tabourets et un canapé",
+      "visual_keywords": [
+        "tabourets",
+        "canapé",
+        "meubles",
+        "mobilier",
+        "bois",
+        "bleu"
+      ],
+      "review_note": "Les deux tabourets sans dossier et le canapé à accoudoirs apparaissent séparément dans le même cadre.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/verres-assiettes.png",
+      "sha256": "0b7d17189a1763b37a54ef176425e872c547f0fcebe2f31320bbe4bc3befb8b2",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des verres et des assiettes",
+      "previous_keywords": "verres assiettes vaisselle bleu transparent",
+      "current_label": "Des verres et des assiettes",
+      "current_keywords": "verres assiettes vaisselle bleu transparent",
+      "visual_label": "Des verres et des assiettes",
+      "visual_keywords": [
+        "verres",
+        "assiettes",
+        "vaisselle",
+        "bleu",
+        "transparent"
+      ],
+      "review_note": "Deux verres transparents et deux assiettes bleues se distinguent sur le fond ivoire, sans autre catégorie de vaisselle.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
     }
   ]
 }

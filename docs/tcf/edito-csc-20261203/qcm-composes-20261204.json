@@ -1,0 +1,644 @@
+{
+  "date": "2026-12-04",
+  "scope": "Nouveaux formats Image pour la compréhension orale Édito CSC A1 et B1.",
+  "summary": {
+    "new_image_questions": 11,
+    "new_csc_questions": 3,
+    "new_b1_questions": 8,
+    "edito_image_questions_total": 80,
+    "generated_images": 22,
+    "generated_choices": 22,
+    "reused_choices": 11
+  },
+  "questions": [
+    {
+      "exercise": "tcf-edito-csc-016",
+      "question": "À quel événement l’invité participe-t-il ?",
+      "question_index": 1,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "À un festival de bande dessinée",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/festival-bd.png"
+        },
+        {
+          "choice": "b",
+          "answer": "À un tournoi de sport",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/grammaire-tournoi-sportif.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "À une foire aux vêtements",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/foire-vetements.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-csc-056",
+      "question": "Que prend Jérémy en plus à la fin ?",
+      "question_index": 11,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Des lunettes de soleil et un chapeau",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/lunettes-chapeau.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Un parapluie et un manteau",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/parapluie-manteau.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Une écharpe et des gants",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/extension573-echarpe-gants-duo.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-csc-079",
+      "question": "Où met-elle les livres ?",
+      "question_index": 3,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Dans le couloir",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/livres-couloir.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Dans l’armoire",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/livres-armoire.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Sur son bureau",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/livres-bureau.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-053",
+      "question": "Quels aliments sont présents dans les trois recettes ?",
+      "question_index": 5,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "La semoule et les pois chiches",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/semoule-pois-chiches.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Les carottes et les raisins secs uniquement",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/carottes-raisins-secs.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Les aubergines et les amandes grillées",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/aubergines-amandes.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-053",
+      "question": "Quelle épice utilise-t-il en grande quantité ?",
+      "question_index": 8,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Le cumin",
+          "correct": true,
+          "image": "/lib/images/tcf/catalogue/vegetaux/cumin.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "La cannelle",
+          "correct": false,
+          "image": "/lib/images/tcf/catalogue/vegetaux/cannelle.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "La muscade",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/muscade.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-062",
+      "question": "Quel type de fauteuil utilise-t-il pour la sieste ?",
+      "question_index": 4,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un fauteuil massant",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/fauteuil-massant.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Un fauteuil de bureau",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-grande-chaise-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Un fauteuil roulant",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-fauteuil-roulant-dessine.webp"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-088",
+      "question": "Qu’a apporté l’homme interrogé ?",
+      "question_index": 4,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Des accessoires et des vêtements",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/accessoires-vetements.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Des livres et des jeux",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-livres-jeux-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Des verres et des assiettes",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/verres-assiettes.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-118",
+      "question": "Quel événement présente la dernière annonce ?",
+      "question_index": 11,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une foire de printemps",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/foire-printemps.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Un marché de Noël",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co57-marche-noel.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Un concours de cuisine",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/concours-cuisine.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-118",
+      "question": "Quels produits l’annonce invite-t-elle à découvrir ?",
+      "question_index": 12,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Du miel et des biscuits de la région",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/miel-biscuits.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Du pain et du fromage de la région",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-pain-fromage-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Des fruits et des jus de la région",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/fruits-jus.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-120",
+      "question": "Que demande Mme Orsini au sujet du mobilier ?",
+      "question_index": 2,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "S’il y a des tables et des chaises",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/co306-tables-chaises-dessine.webp"
+        },
+        {
+          "choice": "b",
+          "answer": "S’il y a des lits et des armoires",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/lits-armoires.png"
+        },
+        {
+          "choice": "c",
+          "answer": "S’il y a des tabourets et un canapé",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/tabourets-canape.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-120",
+      "question": "Quel équipement souhaite-t-elle apporter ?",
+      "question_index": 3,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Du matériel informatique",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/materiel-informatique.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Des tables et des chaises",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-tables-chaises-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Des éclairages de scène",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-composes/eclairages-scene.png"
+        }
+      ]
+    }
+  ],
+  "new_images": [
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/accessoires-vetements.png",
+      "sha256": "92cc3f1b852b7432986bb420efae7979fc83bb3870ccbfcff223413c49462fb7",
+      "label": "Des vêtements avec une ceinture et une montre",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les deux vêtements et les deux accessoires restent lisibles comme groupes distincts sur le même fond."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/aubergines-amandes.png",
+      "sha256": "a7ba7e6152f2e8a4b7e502e5ccaa559ff08ddbd55bec6e4c28f9ae6f4f89e6f7",
+      "label": "Des aubergines et des amandes grillées",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Deux aubergines entières et les amandes grillées dans leur bol sont distinctes sur le fond ivoire."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/carottes-raisins-secs.png",
+      "sha256": "f9cbd678af1df3829ecc2d75654ace677e96512e81f5f23581cf4ff24b0bf652",
+      "label": "Des carottes et des raisins secs",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les carottes entières se distinguent des raisins secs dans une coupelle. Les deux ingrédients sont visibles ensemble."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/concours-cuisine.png",
+      "sha256": "1eb08026557ad174f75d1511528a52d8ba518f97a5c62b1c69b12ace20d0552e",
+      "label": "Un concours de cuisine",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Deux postes de préparation séparés, des assiettes et une personne qui les compare rendent le concours reconnaissable."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/eclairages-scene.png",
+      "sha256": "c4743e9dc2c201448e508ee420668fd1893f31aece2529e89bf1472a2e99f6b6",
+      "label": "Deux éclairages de scène",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les deux projecteurs avec volets et supports sont entièrement visibles. Ils se distinguent du matériel informatique et du mobilier."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/fauteuil-massant.png",
+      "sha256": "638048b069ff9fe5275e606fb7c2a4244cd39daa3924380ede8a918adecdfab8",
+      "label": "Un fauteuil massant brun",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les compartiments pour les jambes et l’assise rembourrée distinguent le fauteuil des deux sièges à roues."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/festival-bd.png",
+      "sha256": "b5820273cabb82101fcae7c23716fdf472a7e56a6cb613a36dc7e4ba52f094fc",
+      "label": "Des visiteurs à un festival de bande dessinée",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Les albums et les planches à cases sont reconnaissables sur plusieurs stands. Les visiteurs découvrent les bandes dessinées."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/foire-printemps.png",
+      "sha256": "44db8f9f1653dde4df885c9e371f9debb51e3e85db03c99c24a4e22ddfc282a2",
+      "label": "Une foire au printemps",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Les stands de foire et les arbres en fleurs situent l’événement au printemps. Les personnes au premier plan sont en pied."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/foire-vetements.png",
+      "sha256": "8f842a7f7c93c6c0ed8c52a2a2825f5fc7d0bb7710949129509dd1864878a666",
+      "label": "Une foire aux vêtements",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Les portants et les stands de vêtements sont distincts. Deux personnes regardent un vêtement en pied au premier plan."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/fruits-jus.png",
+      "sha256": "c7c9efa69fc84c5961aa1ff199f0f6f7f510ea024ff2c38159d9bcac36c2e16e",
+      "label": "Des fruits et des bouteilles de jus",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Deux fruits entiers et deux bouteilles de jus sont alignés et visibles ensemble."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/lits-armoires.png",
+      "sha256": "2c6fba67645b8d1dc79d9a3046d984c4a98a2451f50948835b05edad38f54536",
+      "label": "Deux lits et deux armoires",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Deux lits et deux armoires sont chacun visibles en entier. Le nombre et les deux catégories restent lisibles à la taille de la fiche."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/livres-armoire.png",
+      "sha256": "1830e4533a2d7ecdf87e57e3d983334a3d77605e59bc91016307095fd1d3127b",
+      "label": "Des livres dans l’armoire",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-composes/livres-couloir.png",
+          "sha256": "7423fd7ac410d2816d2f3a207d3b1965fc460e38b92a417a2bf2d8a65ee6ce9c"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        }
+      ],
+      "review_note": "Les trois livres sont sur une étagère à l’intérieur de l’armoire. Le bureau et le banc du couloir restent vides."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/livres-bureau.png",
+      "sha256": "f5eb4bc877223e468249faf2f3e9d9605e8f6dcddbee0aebdbf4a952d9e6eeee",
+      "label": "Des livres sur le bureau",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-composes/livres-couloir.png",
+          "sha256": "7423fd7ac410d2816d2f3a207d3b1965fc460e38b92a417a2bf2d8a65ee6ce9c"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        }
+      ],
+      "review_note": "Les trois livres sont posés au-dessus des tiroirs sur le plateau du bureau. L’armoire et le banc sont vides."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/livres-couloir.png",
+      "sha256": "7423fd7ac410d2816d2f3a207d3b1965fc460e38b92a417a2bf2d8a65ee6ce9c",
+      "label": "Des livres dans le couloir",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "review_note": "La pile se trouve après le seuil, sur le banc du couloir. L’armoire et le bureau sont vides. Le décor fournit le modèle des trois choix."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/lunettes-chapeau.png",
+      "sha256": "bbcd27c4e4294f2d4847b3f918efacea756f880f27190e2bf1d8d9c18b0e4f8b",
+      "label": "Des lunettes de soleil et un chapeau",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les lunettes teintées et le chapeau de paille se trouvent côte à côte, sans autre accessoire."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/materiel-informatique.png",
+      "sha256": "40908f2f3034768e2ac14260857359097987352f94d8cc243de071441b66857e",
+      "label": "Du matériel informatique",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "L’ordinateur, le clavier, la souris et les câbles sont identifiables dans une seule composition."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/miel-biscuits.png",
+      "sha256": "18421140a1604a79bd8ce7021b7c91c99135870d0f445bbf691bb2b497fb1b4d",
+      "label": "Un pot de miel et des biscuits",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Le pot de miel ambré et l’assiette de biscuits secs sont entièrement visibles côte à côte."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/muscade.png",
+      "sha256": "3b169662d6f9196ff8510e649583edb6e0f77cfe38b509e2e4e3e4f024b0bb52",
+      "label": "De la muscade entière et moulue",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les noix et la coupe rainurée présentent la même épice à côté de la muscade moulue."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/parapluie-manteau.png",
+      "sha256": "a3fa976a34f1021518ee6a612a232350d74772b617d168eb18a99aa3cddfe086",
+      "label": "Un parapluie et un manteau",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Le manteau et le parapluie fermé sont distincts et visibles en entier, ensemble sur fond ivoire."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/semoule-pois-chiches.png",
+      "sha256": "f21c156fe6db26c699734eb067143d5a1f6a9ffcf601ddab0d2aaab9778b595b",
+      "label": "De la semoule et des pois chiches",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "La semoule fine et les pois chiches entiers figurent dans deux bols distincts. Les deux ingrédients tiennent dans une seule composition."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/tabourets-canape.png",
+      "sha256": "d9b901ca0c94beb251077df77b542c55d66de669ea9c08b4f1f62e961726d8b3",
+      "label": "Deux tabourets et un canapé",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Les deux tabourets sans dossier et le canapé à accoudoirs apparaissent séparément dans le même cadre."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/verres-assiettes.png",
+      "sha256": "0b7d17189a1763b37a54ef176425e872c547f0fcebe2f31320bbe4bc3befb8b2",
+      "label": "Des verres et des assiettes",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "Deux verres transparents et deux assiettes bleues se distinguent sur le fond ivoire, sans autre catégorie de vaisselle."
+    }
+  ]
+}

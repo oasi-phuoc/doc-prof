@@ -196209,6 +196209,1062 @@
       ],
       "review_note": "Le cadrage de trois quarts montre les deux sièges et l’absence de banquette arrière. La voiture entière est peinte devant une maison.",
       "visual_review_register": "docs/tcf/edito-csc-20261203/extension-qcm-20261204.json"
+    },
+    {
+      "id": "edito-composes-accessoires-vetements",
+      "label": "Des vêtements avec une ceinture et une montre",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/accessoires-vetements.png",
+      "source_png": "exec-4171e675-f568-46d0-8d57-bbb641462fa1.png",
+      "source_sha256": "92cc3f1b852b7432986bb420efae7979fc83bb3870ccbfcff223413c49462fb7",
+      "sha256": "92cc3f1b852b7432986bb420efae7979fc83bb3870ccbfcff223413c49462fb7",
+      "bytes": 1809831,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les deux vêtements et les deux accessoires restent lisibles comme groupes distincts sur le même fond.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-aubergines-amandes",
+      "label": "Des aubergines et des amandes grillées",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/aubergines-amandes.png",
+      "source_png": "exec-ecaed5c3-f3e1-4185-863b-cec5db2a47a6.png",
+      "source_sha256": "a7ba7e6152f2e8a4b7e502e5ccaa559ff08ddbd55bec6e4c28f9ae6f4f89e6f7",
+      "sha256": "a7ba7e6152f2e8a4b7e502e5ccaa559ff08ddbd55bec6e4c28f9ae6f4f89e6f7",
+      "bytes": 1505742,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Deux aubergines entières et les amandes grillées dans leur bol sont distinctes sur le fond ivoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-carottes-raisins-secs",
+      "label": "Des carottes et des raisins secs",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/carottes-raisins-secs.png",
+      "source_png": "exec-efcbd920-c5ab-48c6-bae2-ed8c88c826f7.png",
+      "source_sha256": "f9cbd678af1df3829ecc2d75654ace677e96512e81f5f23581cf4ff24b0bf652",
+      "sha256": "f9cbd678af1df3829ecc2d75654ace677e96512e81f5f23581cf4ff24b0bf652",
+      "bytes": 1416517,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les carottes entières se distinguent des raisins secs dans une coupelle. Les deux ingrédients sont visibles ensemble.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-concours-cuisine",
+      "label": "Un concours de cuisine",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/concours-cuisine.png",
+      "source_png": "exec-93b98ce4-2691-4e28-aecb-ea33dc1bec12.png",
+      "source_sha256": "1eb08026557ad174f75d1511528a52d8ba518f97a5c62b1c69b12ace20d0552e",
+      "sha256": "1eb08026557ad174f75d1511528a52d8ba518f97a5c62b1c69b12ace20d0552e",
+      "bytes": 2612158,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Deux postes de préparation séparés, des assiettes et une personne qui les compare rendent le concours reconnaissable.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-eclairages-scene",
+      "label": "Deux éclairages de scène",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/eclairages-scene.png",
+      "source_png": "exec-f9c4ad76-f50c-45ea-899f-7463f59ecdaf.png",
+      "source_sha256": "c4743e9dc2c201448e508ee420668fd1893f31aece2529e89bf1472a2e99f6b6",
+      "sha256": "c4743e9dc2c201448e508ee420668fd1893f31aece2529e89bf1472a2e99f6b6",
+      "bytes": 1530811,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les deux projecteurs avec volets et supports sont entièrement visibles. Ils se distinguent du matériel informatique et du mobilier.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-fauteuil-massant",
+      "label": "Un fauteuil massant brun",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/fauteuil-massant.png",
+      "source_png": "exec-51da3a84-b8b1-4e29-be73-a53eba8b4ebf.png",
+      "source_sha256": "638048b069ff9fe5275e606fb7c2a4244cd39daa3924380ede8a918adecdfab8",
+      "sha256": "638048b069ff9fe5275e606fb7c2a4244cd39daa3924380ede8a918adecdfab8",
+      "bytes": 1662082,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les compartiments pour les jambes et l’assise rembourrée distinguent le fauteuil des deux sièges à roues.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-festival-bd",
+      "label": "Des visiteurs à un festival de bande dessinée",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/festival-bd.png",
+      "source_png": "exec-1304dd49-6891-4886-a622-00f755f61382.png",
+      "source_sha256": "b5820273cabb82101fcae7c23716fdf472a7e56a6cb613a36dc7e4ba52f094fc",
+      "sha256": "b5820273cabb82101fcae7c23716fdf472a7e56a6cb613a36dc7e4ba52f094fc",
+      "bytes": 2960364,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les albums et les planches à cases sont reconnaissables sur plusieurs stands. Les visiteurs découvrent les bandes dessinées.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-foire-printemps",
+      "label": "Une foire au printemps",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/foire-printemps.png",
+      "source_png": "exec-a9f53667-6354-4c51-b1f6-c14d009e9c53.png",
+      "source_sha256": "44db8f9f1653dde4df885c9e371f9debb51e3e85db03c99c24a4e22ddfc282a2",
+      "sha256": "44db8f9f1653dde4df885c9e371f9debb51e3e85db03c99c24a4e22ddfc282a2",
+      "bytes": 3264220,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les stands de foire et les arbres en fleurs situent l’événement au printemps. Les personnes au premier plan sont en pied.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-foire-vetements",
+      "label": "Une foire aux vêtements",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/foire-vetements.png",
+      "source_png": "exec-6b712ea0-b823-4d77-b0f8-99ffd7ba1186.png",
+      "source_sha256": "8f842a7f7c93c6c0ed8c52a2a2825f5fc7d0bb7710949129509dd1864878a666",
+      "sha256": "8f842a7f7c93c6c0ed8c52a2a2825f5fc7d0bb7710949129509dd1864878a666",
+      "bytes": 2916171,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les portants et les stands de vêtements sont distincts. Deux personnes regardent un vêtement en pied au premier plan.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-fruits-jus",
+      "label": "Des fruits et des bouteilles de jus",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/fruits-jus.png",
+      "source_png": "exec-ffe2439b-cf08-49f2-9822-c775a77bcd96.png",
+      "source_sha256": "c7c9efa69fc84c5961aa1ff199f0f6f7f510ea024ff2c38159d9bcac36c2e16e",
+      "sha256": "c7c9efa69fc84c5961aa1ff199f0f6f7f510ea024ff2c38159d9bcac36c2e16e",
+      "bytes": 1426378,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Deux fruits entiers et deux bouteilles de jus sont alignés et visibles ensemble.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-lits-armoires",
+      "label": "Deux lits et deux armoires",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/lits-armoires.png",
+      "source_png": "exec-deb20b8a-545a-4ad0-ac0f-f8a4dbefe67e.png",
+      "source_sha256": "2c6fba67645b8d1dc79d9a3046d984c4a98a2451f50948835b05edad38f54536",
+      "sha256": "2c6fba67645b8d1dc79d9a3046d984c4a98a2451f50948835b05edad38f54536",
+      "bytes": 1403231,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Deux lits et deux armoires sont chacun visibles en entier. Le nombre et les deux catégories restent lisibles à la taille de la fiche.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-livres-armoire",
+      "label": "Des livres dans l’armoire",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/livres-armoire.png",
+      "source_png": "exec-ae48a976-9ec5-4a0a-9606-b16e1eeef7ca.png",
+      "source_sha256": "1830e4533a2d7ecdf87e57e3d983334a3d77605e59bc91016307095fd1d3127b",
+      "sha256": "1830e4533a2d7ecdf87e57e3d983334a3d77605e59bc91016307095fd1d3127b",
+      "bytes": 2013292,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-composes/livres-couloir.png",
+          "sha256": "7423fd7ac410d2816d2f3a207d3b1965fc460e38b92a417a2bf2d8a65ee6ce9c"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/edito-composes/livres-couloir.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/edito-composes/livres-couloir.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les trois livres sont sur une étagère à l’intérieur de l’armoire. Le bureau et le banc du couloir restent vides.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-livres-bureau",
+      "label": "Des livres sur le bureau",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/livres-bureau.png",
+      "source_png": "exec-5b16a8b8-ac48-40e1-b2d0-e4dfd35a3df9.png",
+      "source_sha256": "f5eb4bc877223e468249faf2f3e9d9605e8f6dcddbee0aebdbf4a952d9e6eeee",
+      "sha256": "f5eb4bc877223e468249faf2f3e9d9605e8f6dcddbee0aebdbf4a952d9e6eeee",
+      "bytes": 1997663,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/edito-composes/livres-couloir.png",
+          "sha256": "7423fd7ac410d2816d2f3a207d3b1965fc460e38b92a417a2bf2d8a65ee6ce9c"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/edito-composes/livres-couloir.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/edito-composes/livres-couloir.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les trois livres sont posés au-dessus des tiroirs sur le plateau du bureau. L’armoire et le banc sont vides.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-livres-couloir",
+      "label": "Des livres dans le couloir",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/livres-couloir.png",
+      "source_png": "exec-88436323-5ea1-403c-a16e-ba9c1fdd48f5.png",
+      "source_sha256": "7423fd7ac410d2816d2f3a207d3b1965fc460e38b92a417a2bf2d8a65ee6ce9c",
+      "sha256": "7423fd7ac410d2816d2f3a207d3b1965fc460e38b92a417a2bf2d8a65ee6ce9c",
+      "bytes": 2104382,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+          "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La pile se trouve après le seuil, sur le banc du couloir. L’armoire et le bureau sont vides. Le décor fournit le modèle des trois choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-lunettes-chapeau",
+      "label": "Des lunettes de soleil et un chapeau",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/lunettes-chapeau.png",
+      "source_png": "exec-40447a0b-158d-4529-80d1-147f843a9221.png",
+      "source_sha256": "bbcd27c4e4294f2d4847b3f918efacea756f880f27190e2bf1d8d9c18b0e4f8b",
+      "sha256": "bbcd27c4e4294f2d4847b3f918efacea756f880f27190e2bf1d8d9c18b0e4f8b",
+      "bytes": 1655263,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les lunettes teintées et le chapeau de paille se trouvent côte à côte, sans autre accessoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-materiel-informatique",
+      "label": "Du matériel informatique",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/materiel-informatique.png",
+      "source_png": "exec-701cd994-2e78-408b-8ec4-54fcb986d47e.png",
+      "source_sha256": "40908f2f3034768e2ac14260857359097987352f94d8cc243de071441b66857e",
+      "sha256": "40908f2f3034768e2ac14260857359097987352f94d8cc243de071441b66857e",
+      "bytes": 1516848,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "L’ordinateur, le clavier, la souris et les câbles sont identifiables dans une seule composition.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-miel-biscuits",
+      "label": "Un pot de miel et des biscuits",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/miel-biscuits.png",
+      "source_png": "exec-01a46f2b-e8fa-47c5-b428-ac4f6b6a81a6.png",
+      "source_sha256": "18421140a1604a79bd8ce7021b7c91c99135870d0f445bbf691bb2b497fb1b4d",
+      "sha256": "18421140a1604a79bd8ce7021b7c91c99135870d0f445bbf691bb2b497fb1b4d",
+      "bytes": 1489168,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le pot de miel ambré et l’assiette de biscuits secs sont entièrement visibles côte à côte.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-muscade",
+      "label": "De la muscade entière et moulue",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/muscade.png",
+      "source_png": "exec-66abf0ec-c24b-4322-96cb-fc2d5a2b77f9.png",
+      "source_sha256": "3b169662d6f9196ff8510e649583edb6e0f77cfe38b509e2e4e3e4f024b0bb52",
+      "sha256": "3b169662d6f9196ff8510e649583edb6e0f77cfe38b509e2e4e3e4f024b0bb52",
+      "bytes": 1590968,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les noix et la coupe rainurée présentent la même épice à côté de la muscade moulue.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-parapluie-manteau",
+      "label": "Un parapluie et un manteau",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/parapluie-manteau.png",
+      "source_png": "exec-c2ffe711-e555-4855-9c68-c51c40a2b3c1.png",
+      "source_sha256": "a3fa976a34f1021518ee6a612a232350d74772b617d168eb18a99aa3cddfe086",
+      "sha256": "a3fa976a34f1021518ee6a612a232350d74772b617d168eb18a99aa3cddfe086",
+      "bytes": 1429850,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le manteau et le parapluie fermé sont distincts et visibles en entier, ensemble sur fond ivoire.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-semoule-pois-chiches",
+      "label": "De la semoule et des pois chiches",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/semoule-pois-chiches.png",
+      "source_png": "exec-d4c02de0-2766-464e-a2e1-8c706c2e073a.png",
+      "source_sha256": "f21c156fe6db26c699734eb067143d5a1f6a9ffcf601ddab0d2aaab9778b595b",
+      "sha256": "f21c156fe6db26c699734eb067143d5a1f6a9ffcf601ddab0d2aaab9778b595b",
+      "bytes": 1465299,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La semoule fine et les pois chiches entiers figurent dans deux bols distincts. Les deux ingrédients tiennent dans une seule composition.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-tabourets-canape",
+      "label": "Deux tabourets et un canapé",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/tabourets-canape.png",
+      "source_png": "exec-ae9a32cf-a892-4c85-b2a2-04cd4356c7f3.png",
+      "source_sha256": "d9b901ca0c94beb251077df77b542c55d66de669ea9c08b4f1f62e961726d8b3",
+      "sha256": "d9b901ca0c94beb251077df77b542c55d66de669ea9c08b4f1f62e961726d8b3",
+      "bytes": 1711230,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les deux tabourets sans dossier et le canapé à accoudoirs apparaissent séparément dans le même cadre.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
+    },
+    {
+      "id": "edito-composes-verres-assiettes",
+      "label": "Des verres et des assiettes",
+      "path": "/lib/images/tcf/qcm-audit/edito-composes/verres-assiettes.png",
+      "source_png": "exec-f5c2febb-75ce-4dfb-a7e2-f6fb21585ad3.png",
+      "source_sha256": "0b7d17189a1763b37a54ef176425e872c547f0fcebe2f31320bbe4bc3befb8b2",
+      "sha256": "0b7d17189a1763b37a54ef176425e872c547f0fcebe2f31320bbe4bc3befb8b2",
+      "bytes": 1391997,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-composes-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Deux verres transparents et deux assiettes bleues se distinguent sur le fond ivoire, sans autre catégorie de vaisselle.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-composes-20261204.json"
     }
   ]
 }

@@ -72643,6 +72643,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "À un festival de bande dessinée"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/festival-bd.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/grammaire-tournoi-sportif.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/foire-vetements.png"
+              }
+            ]
           }
         }
       },
@@ -73978,6 +73996,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Des lunettes de soleil et un chapeau"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/lunettes-chapeau.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/parapluie-manteau.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/extension573-echarpe-gants-duo.png"
+              }
+            ]
           }
         }
       }
@@ -74850,6 +74886,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Dans le couloir"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/livres-couloir.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/livres-armoire.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-composes/livres-bureau.png"
+              }
+            ]
           }
         }
       },
