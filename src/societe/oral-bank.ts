@@ -1,11 +1,16 @@
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfPoImageInteraction, TcfReplique } from '@/tcf/types'
 import { societeTcfLevels } from './communication'
+import { formationOral } from './formation-oral'
 import { logementOral } from './logement-oral'
 import { transportOral } from './transports-oral'
 import type { SocieteUnite } from './types'
 
-type Reference = readonly [exerciseId: string, label: string, adaptation?: { task: string; echanges: Scenario['echanges'] }]
+type Reference = readonly [
+  exerciseId: string,
+  label: string,
+  adaptation?: { task: string; echanges: Scenario['echanges']; description?: string },
+]
 type Scenario = {
   titre: string
   consigne: string
@@ -88,7 +93,21 @@ const extraReferences: Readonly<Record<string, readonly Reference[]>> = {
     ['delf-a2r-po-008', 'Demander à un voisin de l’aide pour ses courses'],
     ['delf-a2j-po-020', 'Choisir une nouvelle décoration pour la chambre'],
   ],
-  formation: [['delf-a2r-po-019', 'Choisir un cours de langue']],
+  formation: [
+    ['delf-a2r-po-019', 'Choisir un cours de langue'],
+    ['tcf-a1a2-po-img-bibliotheque', 'Rendre et emprunter des livres'],
+    ['tcf-a1a2-po-img-ecole', 'Expliquer son retard en classe'],
+    ['delf-a2j-po-008', 'Choisir une activité après les cours'],
+    ['delf-a2r-po-021', 'Demander à un collègue quelles tâches effectuer'],
+    ['tcf-a1a2-po-img-inscription-cours-langue', 'Retirer une attestation au secrétariat', {
+      task: 'demander votre attestation, vérifier la période de cours et décider comment recevoir le document',
+      description: 'Au secrétariat d’une école, une personne et une employée parlent devant un dossier ouvert.',
+      echanges: [
+        ['Bonjour, quel document souhaitez-vous ?', 'Je voudrais mon attestation pour le cours du mardi, d’avril à juin. Est-ce que cette période est bien indiquée ?'],
+        ['Oui, le document est prêt. Vous le voulez sur papier ?', 'Merci. Je préfère le recevoir par courriel pour l’envoyer avec mon dossier.'],
+      ],
+    }],
+  ],
 }
 
 function oralReplies(exchanges: Scenario['echanges']): TcfReplique[] {
@@ -121,6 +140,7 @@ function importedExercise(unit: SocieteUnite, [sourceId, title, adaptation]: Ref
     : 'Regardez l’image. Décrivez la situation, puis jouez-la à deux.'
   const support = adaptation ? {
     ...source.support, vous_voulez: adaptation.task, repliques: oralReplies(adaptation.echanges),
+    description_modele: adaptation.description ?? source.support.description_modele,
   } : source.support
   return [{ ...source, id, scene: title, theme: unit.titre, consigne: instruction, support }]
 }
@@ -128,6 +148,7 @@ function importedExercise(unit: SocieteUnite, [sourceId, title, adaptation]: Ref
 const extraOral: Readonly<Partial<Record<string, typeof transportOral>>> = {
   transports: transportOral,
   logement: logementOral,
+  formation: formationOral,
 }
 
 export function societeIllustratedOral(unit: SocieteUnite): TcfPoImageInteraction[] {

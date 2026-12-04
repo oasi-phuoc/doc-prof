@@ -21,7 +21,13 @@ const readingReferences: Readonly<Record<string, readonly (readonly [string, str
     ['delf-a2r-ce-027', 'email'],
     ['delf-a1-2022-ce-ex4-voisins', 'affiche'],
   ],
-  formation: [['delf-a2j-ce-004', 'affiche']],
+  formation: [
+    ['delf-a2j-ce-004', 'affiche'],
+    ['delf-a2j-ce-001', 'affiche'],
+    ['delf-a2j-ce-047', 'panneau'],
+    ['delf-a2r-ce-059', 'annonce'],
+    ['delf-a2r-ce-063', 'annonce'],
+  ],
 }
 const writingReferences: Readonly<Record<string, readonly string[]>> = {
   paysages: ['delf-a1s-pe-027'],
@@ -30,10 +36,14 @@ const writingReferences: Readonly<Record<string, readonly string[]>> = {
   histoire: ['delf-a2r-pe-007'],
   transports: ['tcf-a2-dlg-gare', 'tcf-a2-dlg-velo', 'delf-a2r-pe-038', 'delf-a2r-pe-045', 'delf-a2j-pe-024'],
   logement: ['delf-a1v-pe-043', 'delf-a2r-pe-043', 'tcf-a2p-s2-pe-2', 'tcf-a2-dlg-appartement'],
-  formation: ['delf-a2r-pe-048'],
+  formation: ['delf-a2r-pe-048', 'tcf-a2-dlg-secretariat', 'delf-a2j-pe-003', 'delf-a2j-pe-032', 'delf-a2j-pe-015'],
 }
 
 const writingTitles: Readonly<Partial<Record<string, string>>> = {
+  'tcf-a2-dlg-secretariat': 'Expliquer une absence au secrétariat',
+  'delf-a2j-pe-003': 'Raconter un séjour dans une école de langue',
+  'delf-a2j-pe-032': 'Répondre à une invitation au cours de guitare',
+  'delf-a2j-pe-015': 'Raconter la fête de fin d’année',
   'delf-a1v-pe-043': 'Déposer sa candidature pour un logement',
   'delf-a2r-pe-043': 'Décrire son nouveau logement à une amie',
   'tcf-a2p-s2-pe-2': 'Répondre à une demande d’aide pour des cartons',

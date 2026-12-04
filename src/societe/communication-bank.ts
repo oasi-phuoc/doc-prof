@@ -13,6 +13,7 @@ import { societyTasks } from './situations'
 import { societeImportedReadings, societeImportedWriting } from './reused-documents'
 import { transportDocuments } from './transports-documents'
 import { logementDocuments } from './logement-documents'
+import { formationDocuments } from './formation-documents'
 import type { SocieteNiveau, SocieteUnite } from './types'
 
 const contexteEcoute = new Set(['voisins', 'paysages', 'commune', 'transports', 'logement', 'formation', 'salaire'])
@@ -107,6 +108,7 @@ function importedListening(unit: SocieteUnite, reference: SocieteListeningRefere
 const extraDocuments: Readonly<Partial<Record<string, typeof transportDocuments>>> = {
   transports: transportDocuments,
   logement: logementDocuments,
+  formation: formationDocuments,
 }
 const banks = new Map<string, readonly SocieteBankSupport[]>()
 for (const unit of SOCIETE_UNITS) {

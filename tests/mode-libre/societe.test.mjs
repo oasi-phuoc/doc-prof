@@ -116,7 +116,11 @@ test('une seule piste TCF conserve sa transcription et ses questions dans chaque
   assert(twoActivities.some(({ items }) => items.some(({ tcfExerciseId }) => tcfExerciseId === exerciseType)))
 })
 
-for (const [topic, label] of [['transports', 'Se déplacer'], ['logement', 'Le logement et le voisinage']]) {
+for (const [topic, label] of [
+  ['transports', 'Se déplacer'],
+  ['logement', 'Le logement et le voisinage'],
+  ['formation', 'École et formation'],
+]) {
   test(`${label} propose 25 supports distincts en CE, PE et PO`, () => {
     const selectors = {
       ce: ({ support }) => support.texte,
