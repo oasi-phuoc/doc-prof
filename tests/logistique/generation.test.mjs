@@ -398,6 +398,17 @@ test('les résumés 307 à 312 reprennent 139 paragraphes et conservent les calc
   assert.match(text('312'), /Stock minimum[\s\S]*consommation journalière × délai de réapprovisionnement en jours[\s\S]*Point de commande[\s\S]*délai de réapprovisionnement \+ stock de sécurité/)
 })
 
+test('les résumés 401 à 405 reprennent 121 paragraphes et gardent les repères de sécurité', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-approvisionnement-v130', 'logistique-resumes-stockage-manutention-v131',
+    { 401: 11, 402: 27, 403: 32, 404: 16, 405: 35 }, '../../docs/logistique/preparation/registre-resumes-401-405-v131.tsv')
+  const text = (code) => reviewed.find(({ module }) => code === module).summaryBlocks.map(({ text }) => text).join('\n')
+  assert.match(text('401'), /réserves obligatoires[\s\S]*stock de sécurité[\s\S]*fonction de transformation[\s\S]*entrepôts de maturation/)
+  assert.match(text('402'), /en amont[\s\S]*intermédiaire[\s\S]*en aval[\s\S]*transbordement[\s\S]*consignation/i)
+  assert.match(text('403'), /drive-in[\s\S]*drive-through[\s\S]*FIFO[\s\S]*push-back[\s\S]*LIFO[\s\S]*AutoStore/)
+  assert.match(text('404'), /à ciel ouvert[\s\S]*couvert[\s\S]*fermé[\s\S]*15 m[\s\S]*45 m/)
+  assert.match(text('405'), /charge au sol[\s\S]*75 kg ≈ 750 N[\s\S]*STOP[\s\S]*Alerter → Sauver → Éteindre[\s\S]*fiche de données de sécurité/)
+})
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
@@ -507,7 +518,8 @@ test('les palettes spéciales et les formes de stockage ont des vues propres dan
       const current = figures(page).filter(({ src }) => matches(src))
       const reviewed = figures({ ...page, logistiqueBankRevision: 'logistique-service-client-tableaux-v069' }).filter(({ src }) => matches(src))
       assert.equal(reviewed.length, count)
-      assert(reviewed.every(({ src, caption }) => current.some(figure => figure.src === src && figure.caption === caption)))
+      assert(reviewed.every(({ src, caption }) => current.some((figure) =>
+        figure.src === src && (figure.caption === caption || figure.caption.startsWith(caption + '.')))))
       assert(current.every(({ src, alt, caption }) => alt && caption && existsSync(root + '/public' + src)))
       const legacy = figures({ ...page, logistiqueBankRevision: 'logistique-tableaux-v007' })
       assert(legacy.every(({ src }) => !matches(src)))
