@@ -27,6 +27,7 @@ import { pouvoirsOral } from './pouvoirs-oral'
 import { salaireDocuments } from './salaire-documents'
 import { salaireOral } from './salaire-oral'
 import { voisinsDocuments } from './voisins-documents'
+import { cantonsDocuments } from './cantons-documents'
 import type { SocieteNiveau, SocieteUnite } from './types'
 
 const contexteEcoute = new Set(['voisins', 'paysages', 'commune', 'transports', 'logement', 'formation', 'salaire'])
@@ -44,6 +45,12 @@ type SocieteListeningReference = ListeningReference & { extraQuestions?: readonl
 const audioReferences: Partial<Record<string, SocieteListeningReference[]>> = {
   voisins: [
     { bank: 'tcf', bankId: 'tcf-ssx-a2-annonce-7-1-co-2', label: 'De Paris à Zurich' },
+  ],
+  cantons: [
+    { bank: 'tcf', bankId: 'tcf-ss-a1-s19-co-2', label: 'Repérer Lausanne, Fribourg et Genève dans un bulletin sportif', extraQuestions: [
+      { prompt: 'Dans quelle ville la victoire est-elle célébrée toute la nuit ?', answer: 'À Genève',
+        options: ['À Genève', 'À Lausanne', 'À Fribourg'], shuffleChoices: true },
+    ] },
   ],
   paysages: [
     { bank: 'tcf', bankId: 'tcf-delf-actif-a1-023-01', label: 'Un séjour à la montagne' },
@@ -125,6 +132,7 @@ function importedListening(unit: SocieteUnite, reference: SocieteListeningRefere
 
 const extraDocuments: Readonly<Partial<Record<string, typeof transportDocuments>>> = {
   voisins: voisinsDocuments,
+  cantons: cantonsDocuments,
   histoire: histoireDocuments,
   commune: communeDocuments,
   transports: transportDocuments,

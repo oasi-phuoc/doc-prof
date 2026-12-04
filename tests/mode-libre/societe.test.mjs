@@ -118,6 +118,7 @@ test('une seule piste TCF conserve sa transcription et ses questions dans chaque
 
 for (const [topic, label, oralLevel, imageCount] of [
   ['voisins', 'La Suisse et ses voisins', 'A0-A1', 4],
+  ['cantons', 'Cantons et villes', 'A0-A1', 4],
   ['histoire', 'Quelques repères d’histoire', 'A1-A2', 1],
   ['commune', 'À la commune', 'A1-A2', 1],
   ['transports', 'Se déplacer', 'A1-A2', 1],
@@ -190,6 +191,10 @@ for (const [topicId, label, samples] of [
   ['voisins', 'La Suisse et ses voisins', [
     ['rheinfelden-a-pied', 'Bonjour. Nous sommes à Rheinfelden', 'Dans quel pays est le groupe au départ ?'],
     ['correspondance-schaan', 'Salut. Nous partons de Buchs', 'De quelle ville part le groupe ?'],
+  ]],
+  ['cantons', 'Cantons et villes', [
+    ['train-ne-vaud', 'Bonjour. Notre train part de Neuchâtel', 'D’où part le train ?'],
+    ['cartes-tessin-grisons', 'Prenez les deux cartes sur la table.', 'Quel sigle est sur la carte des Grisons ?'],
   ]],
   ['trois-piliers', 'Les trois piliers', [
     ['transfert-reception', 'Bonjour, ici la caisse de pension', 'Qu’a reçu la nouvelle caisse lundi ?'],

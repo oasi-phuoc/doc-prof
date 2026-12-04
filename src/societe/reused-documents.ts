@@ -42,6 +42,7 @@ const readingReferences: Readonly<Record<string, readonly (readonly [string, str
   ],
 }
 const writingReferences: Readonly<Record<string, readonly string[]>> = {
+  cantons: ['delf-a1s-pe-026'],
   paysages: ['delf-a1s-pe-027'],
   eaux: ['delf-a1s-pe-031'],
   langues: ['delf-a1s-pe-038'],
@@ -54,6 +55,7 @@ const writingReferences: Readonly<Record<string, readonly string[]>> = {
 }
 
 const writingTitles: Readonly<Partial<Record<string, string>>> = {
+  'delf-a1s-pe-026': 'S’inscrire au club de jeux de société de Fribourg',
   'delf-a2j-pe-028': 'Accepter une invitation au musée',
   'tcf-a2-dlg-musee': 'Compléter un échange à la billetterie du musée',
   'delf-a1s-pe-029': 'S’inscrire au centre de loisirs des Pâquis',

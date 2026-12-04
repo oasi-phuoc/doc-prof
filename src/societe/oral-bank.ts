@@ -7,6 +7,7 @@ import { histoireOral } from './histoire-oral'
 import { logementOral } from './logement-oral'
 import { transportOral } from './transports-oral'
 import { voisinsReferences, voisinsSequences } from './voisins-oral'
+import { cantonsReferences, cantonsSequences } from './cantons-oral'
 import type { SocieteUnite } from './types'
 
 export type Reference = readonly [
@@ -76,7 +77,10 @@ const extraReferences: Readonly<Record<string, readonly Reference[]>> = {
     ['delf-a1s-po-023', 'Acheter les titres de transport en ville'],
     ...voisinsReferences,
   ],
-  cantons: [['delf-a1s-po-016', 'Choisir une visite à l’office du tourisme']],
+  cantons: [
+    ['delf-a1s-po-016', 'Choisir une visite à l’office du tourisme'],
+    ...cantonsReferences,
+  ],
   paysages: [['tcf-a0a1-po-img-a-l-hotel', 'Demander un hébergement pour une sortie']],
   eaux: [['delf-a1s-po-024', 'Louer un vélo pour longer le lac']],
   langues: [['tcf-a0a1-po-img-a-la-poste', 'Donner une adresse pour envoyer un colis'], ['delf-a1v-po-006', 'Choisir un livre en français']],
@@ -197,6 +201,7 @@ const extraOral: Readonly<Partial<Record<string, typeof transportOral>>> = {
 }
 const extraA1: Readonly<Partial<Record<string, Readonly<Record<string, Scenario>>>>> = {
   voisins: voisinsSequences,
+  cantons: cantonsSequences,
 }
 
 export function societeIllustratedOral(unit: SocieteUnite): TcfPoImageInteraction[] {

@@ -44,6 +44,28 @@ export const extraListening: Readonly<Partial<Record<string, readonly Listening[
         ['Le rendez-vous est à la gare.', false, 'Je vous attends devant le musée à onze heures.'],
       ]),
   ],
+  cantons: [
+    track('train-ne-vaud', 'De Neuchâtel à Yverdon, deux cantons',
+      'Bonjour. Notre train part de Neuchâtel à neuf heures. Nous arrivons à Yverdon-les-Bains, dans le canton de Vaud. À la gare, attendez devant la sortie. Nous allons au musée à pied.',
+      [
+        ['D’où part le train ?', 'De Neuchâtel', 'De Berne', 'De Sion'],
+        ['Dans quel canton arrive le groupe ?', 'Dans le canton de Vaud', 'Dans le canton du Tessin', 'Dans le canton de Neuchâtel'],
+        ['Où retrouve-t-on le groupe ?', 'Devant la sortie de la gare', 'Dans le train', 'Devant le musée'],
+      ], [
+        ['Le groupe arrive dans le canton de Vaud.', true, 'Nous arrivons à Yverdon-les-Bains, dans le canton de Vaud.'],
+        ['Le groupe va au musée en bus.', false, 'Nous allons au musée à pied.'],
+      ]),
+    track('cartes-tessin-grisons', 'Deux cartes, deux sigles cantonaux',
+      'Prenez les deux cartes sur la table. La carte du Tessin porte les lettres T I. Montrez Bellinzone sur cette carte. La carte des Grisons porte les lettres G R. Sur celle-ci, cherchez Coire. Commencez par la carte du Tessin.',
+      [
+        ['Quel sigle est sur la carte des Grisons ?', 'GR', 'TI', 'GE'],
+        ['Sur quelle carte cherche-t-on Bellinzone ?', 'Sur la carte du Tessin', 'Sur la carte des Grisons', 'Sur la carte du Jura'],
+        ['Par quelle carte commence-t-on ?', 'Par la carte du Tessin', 'Par la carte des Grisons', 'Par la carte du Valais'],
+      ], [
+        ['On cherche Coire sur la carte des Grisons.', true, 'Sur celle-ci, cherchez Coire.'],
+        ['On travaille d’abord sur les Grisons.', false, 'Commencez par la carte du Tessin.'],
+      ]),
+  ],
   salaire: [
     track('horaire-apres-cloture', 'Faire vérifier des heures saisies après la clôture',
       'Bonjour, ici le service du temps de travail. Nous avons retrouvé votre permanence du vingt-sept avril. Le relevé d’avril avait été arrêté deux jours plus tôt, donc cette permanence apparaît maintenant dans le suivi de mai. Vérifiez les heures de début et de fin sur la ligne. Si l’une des heures est différente de votre note, transmettez la date de la permanence et la bonne durée à votre responsable avant mercredi midi.',
