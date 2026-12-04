@@ -8,7 +8,13 @@ const readingReferences: Readonly<Record<string, readonly (readonly [string, str
   langues: [['delf-a1v-ce-062', 'panneau']],
   histoire: [['delf-a2j-ce-015', 'annonce']],
   commune: [['delf-a2j-ce-038', 'panneau']],
-  transports: [['delf-a1v-ce-053', 'annonce']],
+  transports: [
+    ['delf-a1v-ce-053', 'annonce'],
+    ['delf-a2j-ce-030', 'panneau'],
+    ['delf-a2j-ce-031', 'panneau'],
+    ['delf-a2j-ce-032', 'email'],
+    ['delf-a2j-ce-049', 'annonce'],
+  ],
   formation: [['delf-a2j-ce-004', 'affiche']],
 }
 const writingReferences: Readonly<Record<string, readonly string[]>> = {
@@ -16,9 +22,15 @@ const writingReferences: Readonly<Record<string, readonly string[]>> = {
   eaux: ['delf-a1s-pe-031'],
   langues: ['delf-a1s-pe-038'],
   histoire: ['delf-a2r-pe-007'],
-  transports: ['tcf-a2-dlg-gare'],
+  transports: ['tcf-a2-dlg-gare', 'tcf-a2-dlg-velo', 'delf-a2r-pe-038', 'delf-a2r-pe-045', 'delf-a2j-pe-024'],
   logement: ['delf-a1v-pe-043', 'delf-a2r-pe-043'],
   formation: ['delf-a2r-pe-048'],
+}
+
+const writingTitles: Readonly<Partial<Record<string, string>>> = {
+  'delf-a2r-pe-038': 'Répondre à une proposition de balade à vélo',
+  'delf-a2r-pe-045': 'Répondre à un ami qui part en train',
+  'delf-a2j-pe-024': 'Répondre à une invitation en voiture dans le Valais',
 }
 
 export function societeImportedReadings(unit: SocieteUnite): TcfCeExercise[] {
@@ -35,6 +47,8 @@ export function societeImportedReadings(unit: SocieteUnite): TcfCeExercise[] {
 export function societeImportedWriting(unit: SocieteUnite): TcfPeExercise[] {
   return (writingReferences[unit.id] ?? []).flatMap(id => {
     const exercise = tcfExerciseById(id)
-    return exercise?.competence === 'PE' ? [{ ...exercise, id: `societe-${unit.id}-pe-${id}`, theme: unit.titre }] : []
+    return exercise?.competence === 'PE' ? [{
+      ...exercise, id: `societe-${unit.id}-pe-${id}`, theme: unit.titre, scene: writingTitles[id] ?? exercise.scene,
+    }] : []
   })
 }

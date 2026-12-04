@@ -115,3 +115,23 @@ test('une seule piste TCF conserve sa transcription et ses questions dans chaque
   assert(twoActivities.some(({ items }) => items.some(({ tcfExerciseId }) => tcfExerciseId === selected.id)))
   assert(twoActivities.some(({ items }) => items.some(({ tcfExerciseId }) => tcfExerciseId === exerciseType)))
 })
+
+test('Se déplacer propose 25 supports distincts en CE, PE et PO', () => {
+  const selectors = {
+    ce: ({ support }) => support.texte,
+    pe: ({ support, consigne }) => support.consigne ?? support.situation ?? consigne,
+    po: ({ support }) => support.images[0],
+  }
+  for (const [skill, key] of Object.entries(selectors)) {
+    const bank = societeSupportBank(`societe-transports-${skill}`)
+    const exercises = bank.map(({ exercise }) => exercise)
+    assert.equal(exercises.length, 25, skill)
+    assert(exercises.every(exercise => typeof key(exercise) === 'string' && key(exercise).trim()), skill)
+    assert.equal(new Set(exercises.map(exercise => key(exercise).trim())).size, 25, skill)
+    assert.equal(new Set(exercises.map(exercise => exercise.scene)).size, 25, skill)
+    if (skill === 'po') {
+      assert(exercises.every(({ niveau, support }) => niveau === 'A1-A2' && support.images.length === 1))
+      assert.equal(new Set(exercises.map(({ support }) => support.vous_voulez)).size, 25)
+    }
+  }
+})

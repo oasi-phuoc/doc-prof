@@ -11,6 +11,7 @@ import { additionalListening } from './ecoutes-complementaires'
 import { societeIllustratedOral } from './oral-bank'
 import { societyTasks } from './situations'
 import { societeImportedReadings, societeImportedWriting } from './reused-documents'
+import { transportDocuments } from './transports-documents'
 import type { SocieteNiveau, SocieteUnite } from './types'
 
 const contexteEcoute = new Set(['voisins', 'paysages', 'commune', 'transports', 'logement', 'formation', 'salaire'])
@@ -107,6 +108,7 @@ for (const unit of SOCIETE_UNITS) {
   const lecon = theoriesIllustrees[unit.id]
   const image = lecon.contexte[0] ?? unit.image ?? lecon.exemple[0]
   const extra = societyTasks(unit)
+  const transport = unit.id === 'transports' ? transportDocuments(unit.titre) : undefined
   const { id, title, transcript, questions, statements } = additionalListening[unit.id]!
   const listening: SocieteBankSupport = {
     level: unit.niveau,
@@ -127,7 +129,8 @@ for (const unit of SOCIETE_UNITS) {
       continue
     }
     const alternatives = kind === 'co' ? [listening, ...(audioReferences[unit.id] ?? []).flatMap((ref) => importedListening(unit, ref))]
-      : extra[kind].map((exercise) => ({ exercise, level: unit.niveau }))
+      : [...extra[kind], ...(kind === 'ce' || kind === 'pe' ? transport?.[kind] ?? [] : [])]
+        .map((exercise) => ({ exercise, level: unit.niveau }))
     const imported = kind === 'ce' ? societeImportedReadings(unit) : kind === 'pe' ? societeImportedWriting(unit) : []
     banks.set(exercise.id, [{
       exercise, level: unit.niveau, statements: kind === 'co' ? listeningStatements(unit.id) : undefined,

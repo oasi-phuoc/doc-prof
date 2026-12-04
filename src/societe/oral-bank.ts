@@ -1,6 +1,7 @@
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfPoImageInteraction, TcfReplique } from '@/tcf/types'
 import { societeTcfLevels } from './communication'
+import { transportOral } from './transports-oral'
 import type { SocieteUnite } from './types'
 
 type Reference = readonly [exerciseId: string, label: string, adaptation?: { task: string; echanges: Scenario['echanges'] }]
@@ -68,7 +69,12 @@ const extraReferences: Readonly<Record<string, readonly Reference[]>> = {
   langues: [['tcf-a0a1-po-img-a-la-poste', 'Donner une adresse pour envoyer un colis'], ['delf-a1v-po-006', 'Choisir un livre en français']],
   histoire: [['delf-a2j-po-017', 'Se renseigner sur les visites de la ville']],
   commune: [['tcf-a1a2-po-img-inscription-creche', 'Se renseigner sur une inscription à la crèche']],
-  transports: [['delf-a2j-po-014', 'Acheter un billet pour Zurich'], ['tcf-a1a2-po-img-gare', 'Demander un aller-retour au guichet']],
+  transports: [
+    ['delf-a2j-po-014', 'Acheter un billet pour Zurich'], ['tcf-a1a2-po-img-gare', 'Demander un aller-retour au guichet'],
+    ['tcf-a1a2-po-img-bus', 'Se renseigner sur le prochain bus'], ['tcf-a1a2-po-img-billet-bus-automate', 'Acheter un billet au distributeur'],
+    ['delf-a2j-po-012', 'S’orienter dans le métro'], ['delf-a2j-po-015', 'Récupérer un objet perdu'],
+    ['delf-a2j-po-016', 'Louer un vélo pour l’après-midi'], ['tcf-a1a2-po-img-accident', 'Expliquer un accident de vélo'],
+  ],
   logement: [['tcf-a1a2-po-img-laverie', 'Comprendre le fonctionnement de la laverie']],
   formation: [['delf-a2r-po-019', 'Choisir un cours de langue']],
 }
@@ -113,5 +119,6 @@ export function societeIllustratedOral(unit: SocieteUnite): TcfPoImageInteractio
   return [
     ...(scenario ? [scenarioExercise(unit, scenario)] : primary ? importedExercise(unit, primary, true) : []),
     ...(extraReferences[unit.id] ?? []).flatMap(reference => importedExercise(unit, reference)),
+    ...(unit.id === 'transports' ? transportOral(unit.titre) : []),
   ]
 }
