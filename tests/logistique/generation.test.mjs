@@ -494,6 +494,19 @@ test('les résumés ICT 801 à 803 reprennent 55 paragraphes sur l’identificat
   assert.match(text('803'), /ERP[\s\S]*CRM[\s\S]*PCP[\s\S]*CoFi[\s\S]*controlling[\s\S]*EDI[\s\S]*WebEDI/)
 })
 
+test('les résumés ICT 804 et 805 reprennent 102 paragraphes et gardent les étapes illustrées', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-ict-v138', 'logistique-resumes-ict-v139',
+    { 804: 39, 805: 63 }, '../../docs/logistique/preparation/registre-resumes-804-805-v139.tsv')
+  const ent = reviewed.find(({ module }) => module === '804')
+  const word = reviewed.find(({ module }) => module === '805')
+  const text = (unit) => unit.summaryBlocks.map(({ text }) => text).join('\n')
+  assert(ent.approvedFor.includes('AFP') && ent.approvedFor.includes('CFC'))
+  assert.deepEqual(word.approvedFor, ['CFC'])
+  assert(ent.summaryBlocks.some(({ caption }) => caption === 'Teams · Remettre le devoir'))
+  assert.match(text(ent), /ent\.vs\.ch[\s\S]*10 à 50 signes[\s\S]*Affectations[\s\S]*Joindre[\s\S]*Remettre[\s\S]*Corbeille → Restaurer[\s\S]*Éléments envoyés[\s\S]*plagiat/)
+  assert.match(text(word), /Habillage du texte → Encadré[\s\S]*texte de remplacement[\s\S]*Première page différente[\s\S]*Références → Table des matières[\s\S]*Gérer les sources[\s\S]*Insérer une citation[\s\S]*Insérer une légende[\s\S]*Insérer une table des illustrations/)
+})
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
