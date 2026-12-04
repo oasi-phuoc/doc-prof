@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { test } from 'node:test'
@@ -207,17 +208,19 @@ test('chaque notion de glossaire a son propre visuel et garde la définition de 
     .reduce((sum, { illustrations }) => sum + Object.keys(illustrations).length, 0), 1170)
 })
 
-test('les résumés illustrés sont distincts du cours et figés dans la recette', () => {
-  const publishedTheories = currentLogistiquePublication.units.filter((unit) => unit.kind === 'theorie' && unit.summaryBlocks)
+test('la version des résumés illustrés v124 reste distincte du cours et figée dans les recettes', () => {
+  const revision = 'logistique-ancienne-banque-v124'
+  const publication = logistiquePublications.find((entry) => entry.revision === revision)
+  const publishedTheories = publication.units.filter((unit) => unit.kind === 'theorie' && unit.summaryBlocks)
   assert.equal(publishedTheories.length, 80)
   assert.equal(new Set(publishedTheories.map(({ module }) => module)).size, 80)
   const images = (blocks) => blocks.flatMap((block) => block.kind === 'image' ? [block] : block.kind === 'image-row' ? block.cells : [])
   const textBlocks = (blocks) => blocks.filter((block) => block.kind !== 'image' && block.kind !== 'image-row')
   for (const { module: code, approvedFor } of publishedTheories) {
     for (const diploma of approvedFor) {
-      const full = config(diploma, code, 'theorie')
+      const full = { ...config(diploma, code, 'theorie'), logistiqueBankRevision: revision }
       const [summary] = freezeLogistiquePages([{ ...full, logistiqueTheoryView: 'resume' }])
-      assert(logistiqueHasSummary(full.exerciseType))
+      assert(logistiqueHasSummary(full.exerciseType, revision))
       assert(validLogistiquePages([summary]))
       assert.equal(summary.logistiqueTheoryView, 'resume')
       const blocks = generateLogistique(summary, 7).items.map((item) => item.theoryBlock)
@@ -264,6 +267,67 @@ test('les résumés illustrés sont distincts du cours et figés dans la recette
     }
   }
   assert(!validLogistiquePages([{ ...config('AFP', '101', 'maths'), logistiqueTheoryView: 'resume' }]))
+})
+
+function validateReviewedTheorySummaries(previousRevision, revision, expectedCounts, registerPath) {
+  const previous = logistiquePublications.find((entry) => entry.revision === previousRevision)
+  const publication = logistiquePublications.find((entry) => entry.revision === revision)
+  const changes = publication.units.filter((unit, index) => unit !== previous.units[index])
+  assert.deepEqual(changes.map(({ module }) => module).sort(), Object.keys(expectedCounts).sort())
+  const register = readFileSync(new URL(registerPath, import.meta.url), 'utf8').trim().split('\n')
+    .slice(1).map((row) => row.split('\t'))
+  assert.equal(register.length, Object.values(expectedCounts).reduce((sum, count) => sum + count, 0))
+  const figures = (blocks) => blocks.flatMap((block) => block.kind === 'image' ? [block.src]
+    : block.kind === 'image-row' ? block.cells.map(({ src }) => src) : [])
+  for (const unit of changes) {
+    const old = previous.units.find(({ id }) => id === unit.id)
+    assert.equal(unit.kind, 'theorie')
+    assert.equal(unit.blocks, old.blocks, unit.id)
+    assert.equal(unit.approvedFor, old.approvedFor, unit.id)
+    assert.equal(unit.revision, old.revision, unit.id)
+    const entries = register.filter(([id]) => id.startsWith(unit.module + '-P'))
+    const sourceParagraphs = unit.blocks.flatMap(({ kind }, index) => kind === 'paragraph' ? [index + 1] : [])
+    const summaryParagraphs = unit.summaryBlocks.flatMap(({ kind }, index) => kind === 'paragraph' ? [index + 1] : [])
+    assert.equal(entries.length, expectedCounts[unit.module])
+    assert.deepEqual(entries.map((row) => Number(row[5])), sourceParagraphs, unit.id)
+    assert.deepEqual(entries.map((row) => Number(row[6])), summaryParagraphs, unit.id)
+    const sha = createHash('sha256').update(JSON.stringify(unit.blocks)).digest('hex')
+    for (const [, diplomas, sourceRevision, sourceSha, section, , target, anchor, terms] of entries) {
+      assert.equal(diplomas, unit.approvedFor.join('/'))
+      assert.equal(sourceRevision, unit.revision)
+      assert.equal(sourceSha, sha)
+      assert(section && anchor)
+      const summary = unit.summaryBlocks[Number(target) - 1].text.replace(/\{\/?g\}/g, '')
+      assert(summary.startsWith(anchor), anchor)
+      assert(terms.split(' · ').every((term) => summary.toLowerCase().includes(term.toLowerCase())), anchor)
+    }
+    const proseLength = (blocks) => blocks.reduce((size, block) => size + (block.kind === 'paragraph' ? block.text.length : 0), 0)
+    assert(proseLength(unit.summaryBlocks) < proseLength(unit.blocks), unit.id)
+    const images = figures(unit.summaryBlocks)
+    assert(figures(old.summaryBlocks).every((src) => images.includes(src)), unit.id)
+    assert(images.every((src) => existsSync(root + '/public' + src)), unit.id)
+    for (const diploma of unit.approvedFor) {
+      const page = { ...config(diploma, unit.module, 'theorie'), logistiqueTheoryView: 'resume', logistiqueBankRevision: revision }
+      const [saved] = freezeLogistiquePages([page])
+      assert(validLogistiquePages([saved]), unit.id)
+      assert.deepEqual(generateLogistique(saved, 7).items.map(({ theoryBlock }) => theoryBlock.text),
+        unit.summaryBlocks.map(({ text }) => text), unit.id)
+      const [archived] = freezeLogistiquePages([{ ...page, logistiqueBankRevision: previousRevision }])
+      assert.deepEqual(generateLogistique(archived, 7).items.map(({ theoryBlock }) => theoryBlock.text),
+        old.summaryBlocks.map(({ text }) => text), unit.id)
+    }
+  }
+  return changes
+}
+
+test('les résumés 100 à 104 reprennent les 115 paragraphes du cours dans l’ordre', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-ancienne-banque-v124', 'logistique-resumes-fondations-v125',
+    { 100: 5, 101: 23, 102: 48, 103: 16, 104: 23 }, '../../docs/logistique/preparation/registre-resumes-100-104-v125.tsv')
+  const text = (code) => reviewed.find(({ module }) => code === module).summaryBlocks.map((block) => block.text ?? block.items?.join('\n')).join('\n')
+  assert.match(text('101'), /Gizeh[\s\S]*plusieurs dizaines de tonnes[\s\S]*Assouan/)
+  assert.match(text('102'), /Organisation mondiale du commerce \(OMC\)[\s\S]*Supply Chain Management \(SCM\)[\s\S]*flux financiers/)
+  assert.match(text('103'), /efficacité[\s\S]*efficience[\s\S]*6B[\s\S]*7B[\s\S]*8B/)
+  assert.match(text('104'), /Approvisionnement → Transport \/ Transbordement \/ Stockage[\s\S]*méta-logistique/)
 })
 
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
@@ -1956,7 +2020,7 @@ test('le 103 place les objectifs avant les activités et illustre les 6 + 2 B s�
     const objectives = blocks.findIndex((block) => block.kind === 'heading' && block.text === 'Objectifs de la logistique')
     assert(objectives >= 0)
     assert(blocks[objectives + 1].src.endsWith('log-103-objectifs-schema-v004.webp'))
-    assert.match(blocks[objectives + 2].text, logistiqueTheoryView === 'complet' ? /^Les principales activités/ : /^Un dépôt cherche/)
+    assert.match(blocks[objectives + 2].text, logistiqueTheoryView === 'complet' ? /^Les principales activités/ : /^Les activités principales/)
 
     const rows = blocks.filter((block) => block.kind === 'image-row' && /^Les [26] B de la logistique/.test(block.label))
     assert.deepEqual(rows.map(({ cells }) => cells.length), [3, 3, 2])

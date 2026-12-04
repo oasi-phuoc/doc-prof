@@ -6,7 +6,7 @@ Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charge
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-ancienne-banque-v124`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts)
+Repartir de `origin/main`. La publication active est `logistique-resumes-fondations-v125`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts)
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
@@ -19,7 +19,7 @@ Repartir de `origin/main`. La publication active est `logistique-ancienne-banque
 | Français clair des exercices | La relecture est complète dans les neuf thèmes. La banque active contient 10 457 énoncés à deux formulations en CFC, dont 8 344 utilisables en AFP. | Relire les nouvelles entrées à chaque publication et vérifier les données, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
 | Activités visuelles et évaluations | Les associations et classements sont actifs. Les QCM à choix illustrés couvrent les modules 105, 306, 403, 405, 408 et 608. Le choix manuel et le tirage automatique sont disponibles pour les questions indépendantes et pour les 21 étapes des sept trames suivies. L’activité accepte plusieurs formats et les questions Libre acceptent des images importées. | Étendre la couverture des QCM illustrés dans la banque. [QCM de supports et de stockage](preparation/qcm-photos-v115.md) · [Lots L1c à L1f](#avancement-par-lot) |
 | Théorie numérique | Le 804 couvre l’ENT et l’accès à Word. Les 805 à 809 appliquent le style pratique et illustré pour Word, Excel, PowerPoint, OneNote et le poste de contrôle. | Inclure ces modules dans les contrôles de non-régression de l’habillage lors d’une modification de la mise en page. [Relecture du guide et mise en page](#habillage-des-photos-dans-la-théorie). |
-| Résumés du cours complet | À reprendre en dernière tâche. | Reprendre chaque paragraphe dans l’ordre, résumer l’idée essentielle et garder les termes techniques exacts, les sigles et les valeurs utiles. Vérifier la correspondance pour chaque module AFP et CFC. [Exigence dans le cahier des charges](cahier-des-charges.md#131-dernière-tâche--refaire-les-résumés-de-théorie) |
+| Résumés du cours complet | Les modules 100 à 104 ont été repris en AFP et CFC. Le registre relie les 115 paragraphes du cours aux résumés. Les 20 exports A4 et double A5 passent. | Terminer le thème Fondations avec les modules 105 à 110, puis reprendre le thème Service client. [Lot 100–104](preparation/resumes-fondations-100-104-v125.md) · [Exigence dans le cahier des charges](cahier-des-charges.md#131-dernière-tâche--refaire-les-résumés-de-théorie) |
 
 Les compteurs se recalculent avec `node scripts/prepare-logistique-glossaire.mjs --audit` et `node scripts/report-logistique-exercise-coverage.mjs --wording`. Ajouter un thème ou des codes de module à la deuxième commande pour cibler un lot, par exemple `--wording 102 103`. Exécuter `npm run test:logistique` et contrôler dans Chromium les fiches concernées en A4 et en double A5. Reporter le résultat, la prochaine reprise et la révision dans ce suivi lors de chaque publication sur `origin/main`.
 
