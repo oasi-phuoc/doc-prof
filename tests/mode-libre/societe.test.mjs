@@ -116,12 +116,13 @@ test('une seule piste TCF conserve sa transcription et ses questions dans chaque
   assert(twoActivities.some(({ items }) => items.some(({ tcfExerciseId }) => tcfExerciseId === exerciseType)))
 })
 
-for (const [topic, label] of [
-  ['histoire', 'Quelques repères d’histoire'],
-  ['commune', 'À la commune'],
-  ['transports', 'Se déplacer'],
-  ['logement', 'Le logement et le voisinage'],
-  ['formation', 'École et formation'],
+for (const [topic, label, oralLevel, imageCount] of [
+  ['voisins', 'La Suisse et ses voisins', 'A0-A1', 4],
+  ['histoire', 'Quelques repères d’histoire', 'A1-A2', 1],
+  ['commune', 'À la commune', 'A1-A2', 1],
+  ['transports', 'Se déplacer', 'A1-A2', 1],
+  ['logement', 'Le logement et le voisinage', 'A1-A2', 1],
+  ['formation', 'École et formation', 'A1-A2', 1],
 ]) {
   test(`${label} propose 25 supports distincts en CE, PE et PO`, () => {
     const selectors = {
@@ -137,7 +138,8 @@ for (const [topic, label] of [
       assert.equal(new Set(exercises.map(exercise => key(exercise).trim())).size, 25, skill)
       assert.equal(new Set(exercises.map(exercise => exercise.scene)).size, 25, skill)
       if (skill === 'po') {
-        assert(exercises.every(({ niveau, support }) => niveau === 'A1-A2' && support.images.length === 1))
+        assert(exercises.every(({ niveau, support }) => niveau === oralLevel && support.images.length === imageCount))
+        assert.equal(new Set(exercises.flatMap(({ support }) => support.images)).size, 25 * imageCount)
         assert.equal(new Set(exercises.map(({ support }) => support.vous_voulez)).size, 25)
       }
     }
@@ -185,6 +187,10 @@ for (const [topic, label, listeningCount, illustratedCount, sourceIds] of [
 })
 
 for (const [topicId, label, samples] of [
+  ['voisins', 'La Suisse et ses voisins', [
+    ['rheinfelden-a-pied', 'Bonjour. Nous sommes à Rheinfelden', 'Dans quel pays est le groupe au départ ?'],
+    ['correspondance-schaan', 'Salut. Nous partons de Buchs', 'De quelle ville part le groupe ?'],
+  ]],
   ['trois-piliers', 'Les trois piliers', [
     ['transfert-reception', 'Bonjour, ici la caisse de pension', 'Qu’a reçu la nouvelle caisse lundi ?'],
     ['attestation-privee', 'Bonjour Madame.', 'Quel document la personne cherche-t-elle ?'],

@@ -22,6 +22,28 @@ function track(
 }
 
 export const extraListening: Readonly<Partial<Record<string, readonly Listening[]>>> = {
+  voisins: [
+    track('rheinfelden-a-pied', 'Traverser le pont à Rheinfelden',
+      'Bonjour. Nous sommes à Rheinfelden, en Suisse. À dix heures, nous traversons le pont sur le Rhin à pied. De l’autre côté, nous sommes en Allemagne. Le groupe s’arrête près du premier banc.',
+      [
+        ['Dans quel pays est le groupe au départ ?', 'En Suisse', 'En Allemagne', 'En Italie'],
+        ['Comment le groupe traverse-t-il le pont ?', 'À pied', 'En bus', 'En train'],
+        ['Où le groupe s’arrête-t-il ?', 'Près du premier banc', 'À la gare', 'Devant un musée'],
+      ], [
+        ['Le groupe traverse le pont à dix heures.', true, 'À dix heures, nous traversons le pont sur le Rhin à pied.'],
+        ['Le groupe arrive en Italie.', false, 'De l’autre côté, nous sommes en Allemagne.'],
+      ]),
+    track('correspondance-schaan', 'Changer de bus pour Vaduz',
+      'Salut. Nous partons de Buchs, en Suisse. On prend le premier bus jusqu’à Schaan. À Schaan, on change de bus pour Vaduz. Vaduz est au Liechtenstein. Je vous attends devant le musée à onze heures.',
+      [
+        ['De quelle ville part le groupe ?', 'De Buchs', 'De Schaan', 'De Vaduz'],
+        ['À quel arrêt le groupe change-t-il de bus ?', 'À Schaan', 'À Genève', 'À Chiasso'],
+        ['À quelle heure est le rendez-vous ?', 'À 11 h', 'À 10 h', 'À 9 h'],
+      ], [
+        ['Le groupe change de bus à Schaan.', true, 'À Schaan, on change de bus pour Vaduz.'],
+        ['Le rendez-vous est à la gare.', false, 'Je vous attends devant le musée à onze heures.'],
+      ]),
+  ],
   salaire: [
     track('horaire-apres-cloture', 'Faire vérifier des heures saisies après la clôture',
       'Bonjour, ici le service du temps de travail. Nous avons retrouvé votre permanence du vingt-sept avril. Le relevé d’avril avait été arrêté deux jours plus tôt, donc cette permanence apparaît maintenant dans le suivi de mai. Vérifiez les heures de début et de fin sur la ligne. Si l’une des heures est différente de votre note, transmettez la date de la permanence et la bonne durée à votre responsable avant mercredi midi.',

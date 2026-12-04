@@ -26,6 +26,7 @@ import { pouvoirsDocuments } from './pouvoirs-documents'
 import { pouvoirsOral } from './pouvoirs-oral'
 import { salaireDocuments } from './salaire-documents'
 import { salaireOral } from './salaire-oral'
+import { voisinsDocuments } from './voisins-documents'
 import type { SocieteNiveau, SocieteUnite } from './types'
 
 const contexteEcoute = new Set(['voisins', 'paysages', 'commune', 'transports', 'logement', 'formation', 'salaire'])
@@ -123,6 +124,7 @@ function importedListening(unit: SocieteUnite, reference: SocieteListeningRefere
 }
 
 const extraDocuments: Readonly<Partial<Record<string, typeof transportDocuments>>> = {
+  voisins: voisinsDocuments,
   histoire: histoireDocuments,
   commune: communeDocuments,
   transports: transportDocuments,

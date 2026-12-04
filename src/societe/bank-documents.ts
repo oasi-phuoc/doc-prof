@@ -1,5 +1,5 @@
 import { ficheQuestion } from '@/francais/fiches-communication'
-import type { TcfCeExercise, TcfChampFormulaire, TcfPeExercise } from '@/tcf/types'
+import type { TcfCeExercise, TcfChampFormulaire, TcfNiveau, TcfPeExercise } from '@/tcf/types'
 
 type Question = readonly [question: string, reponse: string, ...distracteurs: string[]]
 type Document = {
@@ -26,11 +26,17 @@ type Ecriture = {
 }
 export type SocieteDocumentScenario = { document: Document; ecriture: Ecriture }
 
+const writingLengths: Record<TcfNiveau, { min: number; max: number }> = {
+  'A0-A1': { min: 10, max: 30 },
+  'A1-A2': { min: 25, max: 65 },
+  'A2-B1': { min: 35, max: 80 },
+}
+
 export function societeBankDocuments(
   topic: string,
   theme: string,
   situations: readonly SocieteDocumentScenario[],
-  niveau: 'A1-A2' | 'A2-B1' = 'A1-A2',
+  niveau: TcfNiveau = 'A1-A2',
 ): { ce: TcfCeExercise[]; pe: TcfPeExercise[] } {
   const base = (skill: 'ce' | 'pe', id: string, scene: string) => ({
     id: `societe-${topic}-${skill}-${id}`, niveau, theme, scene,
@@ -57,8 +63,7 @@ export function societeBankDocuments(
         label, corrige, ...(options.length ? { type: 'choix', options: [...options, corrige] } : { type: 'texte' }),
       })) },
     }
-    const nb_mots = niveau === 'A2-B1' ? { min: 35, max: 80 } : { min: 25, max: 65 }
-    const writing = { consigne: ecriture.consigne, reponse_modele: ecriture.modele, nb_mots }
+    const writing = { consigne: ecriture.consigne, reponse_modele: ecriture.modele, nb_mots: writingLengths[niveau] }
     if (ecriture.repondre && document.genre === 'whatsapp') return {
       ...common, type_exercice: 'sms_reponse', support: { ...writing, expediteur: document.de, sms_recu: document.texte },
     }

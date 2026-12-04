@@ -6,14 +6,15 @@ import { formationOral } from './formation-oral'
 import { histoireOral } from './histoire-oral'
 import { logementOral } from './logement-oral'
 import { transportOral } from './transports-oral'
+import { voisinsReferences, voisinsSequences } from './voisins-oral'
 import type { SocieteUnite } from './types'
 
-type Reference = readonly [
+export type Reference = readonly [
   exerciseId: string,
   label: string,
   adaptation?: { task: string; echanges: Scenario['echanges']; description?: string },
 ]
-type Scenario = {
+export type Scenario = {
   titre: string
   consigne: string
   task: string
@@ -70,7 +71,11 @@ const primaryReferences: Readonly<Record<string, Reference>> = {
   formation: ['delf-a2r-po-023', 'S’inscrire à une formation'],
 }
 const extraReferences: Readonly<Record<string, readonly Reference[]>> = {
-  voisins: [['tcf-a0a1-po-img-controle-train', 'Montrer son billet dans le train'], ['delf-a1s-po-023', 'Acheter les titres de transport en ville']],
+  voisins: [
+    ['tcf-a0a1-po-img-controle-train', 'Montrer son billet dans le train'],
+    ['delf-a1s-po-023', 'Acheter les titres de transport en ville'],
+    ...voisinsReferences,
+  ],
   cantons: [['delf-a1s-po-016', 'Choisir une visite à l’office du tourisme']],
   paysages: [['tcf-a0a1-po-img-a-l-hotel', 'Demander un hébergement pour une sortie']],
   eaux: [['delf-a1s-po-024', 'Louer un vélo pour longer le lac']],
@@ -153,13 +158,14 @@ function oralReplies(exchanges: Scenario['echanges']): TcfReplique[] {
   ])
 }
 
-function scenarioExercise(unit: SocieteUnite, scenario: Scenario): TcfPoImageInteraction {
+function scenarioExercise(unit: SocieteUnite, scenario: Scenario, variant?: string): TcfPoImageInteraction {
+  const suffix = variant ? `-${variant}` : ''
   return {
-    id: `societe-${unit.id}-po`, theme: unit.titre, competence: 'PO', type_exercice: 'image_interaction',
+    id: `societe-${unit.id}-po${suffix}`, theme: unit.titre, competence: 'PO', type_exercice: 'image_interaction',
     niveau: societeTcfLevels[unit.niveau], consigne: 'Regardez les quatre images. Racontez l’histoire dans l’ordre.\n' + scenario.consigne,
     scene: scenario.titre, questions: [],
     support: {
-      images: [1, 2, 3, 4].map(index => `/lib/images/societe/po/a1/${unit.id}-${index}.webp`),
+      images: [1, 2, 3, 4].map(index => `/lib/images/societe/po/a1/${unit.id}${suffix}-${index}.webp`),
       questions: ['Où sont les personnes ?', 'Que font-elles sur la première image ?', 'Que se passe-t-il à la fin ?'],
       description_modele: scenario.description,
       lieu: scenario.lieu, vous_etes: scenario.eleve, je_suis: scenario.interlocuteur,
@@ -189,6 +195,9 @@ const extraOral: Readonly<Partial<Record<string, typeof transportOral>>> = {
   logement: logementOral,
   formation: formationOral,
 }
+const extraA1: Readonly<Partial<Record<string, Readonly<Record<string, Scenario>>>>> = {
+  voisins: voisinsSequences,
+}
 
 export function societeIllustratedOral(unit: SocieteUnite): TcfPoImageInteraction[] {
   const scenario = originalA1[unit.id]
@@ -196,6 +205,7 @@ export function societeIllustratedOral(unit: SocieteUnite): TcfPoImageInteractio
   return [
     ...(scenario ? [scenarioExercise(unit, scenario)] : primary ? importedExercise(unit, primary, true) : []),
     ...(extraReferences[unit.id] ?? []).flatMap(reference => importedExercise(unit, reference)),
+    ...Object.entries(extraA1[unit.id] ?? {}).map(([id, sequence]) => scenarioExercise(unit, sequence, id)),
     ...(extraOral[unit.id]?.(unit.titre) ?? []),
   ]
 }
