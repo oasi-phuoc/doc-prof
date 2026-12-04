@@ -413,6 +413,7 @@ import { evaluerServiceClientHistoriqueV120 } from './banks/ancienne-banque-serv
 import { evaluerApprovisionnementHistoriqueV121 } from './banks/ancienne-banque-approvisionnement-evaluee-v121'
 import { evaluerStockageManutentionHistoriqueV122 } from './banks/ancienne-banque-stockage-manutention-evaluee-v122'
 import { evaluerDistributionTransportsHistoriqueV123 } from './banks/ancienne-banque-distribution-transports-evaluee-v123'
+import { evaluerFicoIctHistoriquesV124 } from './banks/ancienne-banque-fico-ict-evaluee-v124'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
 import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
@@ -1384,6 +1385,11 @@ const ancienneBanqueV123Publication: LogistiquePublication = {
   units: evaluerDistributionTransportsHistoriqueV123(ancienneBanqueV122Publication.units),
 }
 
+const ancienneBanqueV124Publication: LogistiquePublication = {
+  revision: 'logistique-ancienne-banque-v124',
+  units: evaluerFicoIctHistoriquesV124(ancienneBanqueV123Publication.units),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1586,6 +1592,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   ancienneBanqueV121Publication,
   ancienneBanqueV122Publication,
   ancienneBanqueV123Publication,
+  ancienneBanqueV124Publication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

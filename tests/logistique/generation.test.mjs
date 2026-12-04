@@ -2894,6 +2894,20 @@ test('le lot v123 note les 144 questions ouvertes de Distribution et transports'
   assert.match(examples.get(827).unit.assessment.criteria, /trajets locaux[\s\S]*trajet principal[\s\S]*même unité de chargement/)
 })
 
+test('le lot v124 note les 42 dernières questions ouvertes historiques de FICO et ICT', () => {
+  const examples = validateHistoricalOpenRubrics('v123', 'v124', { 701: 20, 801: 21, 803: 1 })
+  assert.match(examples.get(633).unit.assessment.criteria, /dettes et les capitaux propres/)
+  assert.match(examples.get(642).unit.assessment.criteria, /relevé initial conservé[\s\S]*la date et la personne/)
+  assert.match(examples.get(654).unit.assessment.criteria, /dix ans[\s\S]*fin de l’exercice/)
+  assert.match(examples.get(339).unit.assessment.criteria, /400 à 800 mm[\s\S]*50 mm/)
+  assert.match(examples.get(340).unit.assessment.criteria, /32 mm[\s\S]*19 mm/)
+  assert.match(examples.get(341).unit.assessment.criteria, /fabrication impossible à établir[\s\S]*attribution du numéro GS1/)
+  const publication = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v124')
+  const remaining = publication.units.filter((unit) => unit.revision.startsWith('ancienne-banque-')
+    && ['verification', 'situation', 'maths'].includes(unit.kind) && !unit.assessment?.bloom && !unit.table?.questions?.length)
+  assert.deepEqual(remaining.map(({ id }) => id), [])
+})
+
 test('les variantes Libre de chaque trame conservent les modules, les notes et les données partagées', () => {
   const { logistiqueStoryTemplates, logistiqueStoryQuestions, logistiqueStoryQuestionChoices,
     originalLogistiqueStoryQuestion } = load(root + '/src/logistique/evaluation.ts')
