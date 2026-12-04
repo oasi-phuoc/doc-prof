@@ -1,18 +1,18 @@
 # Revue des mains, des bras et des prises
 
-Le [catalogue CSV](revue-mains-bras.csv) répertorie **10 653 fichiers** de TCF, Société, Grammaire et Science et santé. La revue a relevé **24 images à reprendre**. **Les 24 ont été corrigées.**
+Le [catalogue CSV](revue-mains-bras.csv) répertorie **10 686 fichiers** de TCF, Société, Grammaire et Science et santé. La revue a relevé **24 images à reprendre**. **Les 24 ont été corrigées.**
 
-Inventaire initial des images à la révision 7c0251195, revues le 4 décembre 2026. La mise à jour du même jour couvre les ajouts à la révision c9e753650. Le catalogue couvre les fichiers des quatre domaines, les références partagées relevées dans leurs banques et les visuels proposés dans le sélecteur d’images du TCF. Chaque chemin figure une seule fois. La colonne des domaines associés indique les réutilisations retrouvées dans le code et les banques.
+Inventaire initial des images à la révision 7c0251195, revues le 4 décembre 2026. La revue a été prolongée jusqu’aux ajouts de la révision 131b065d6. Le catalogue couvre les fichiers des quatre domaines, les références partagées relevées dans leurs banques et les visuels proposés dans le sélecteur d’images du TCF. Chaque chemin figure une seule fois. La colonne des domaines associés indique les réutilisations retrouvées dans le code et les banques.
 
 ## Avancement de la revue
 
 | Domaine | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler |
 | --- | ---: | ---: | ---: | ---: |
 | TCF | 8 098 | 0 | 3 589 | 4 509 |
-| Société | 480 | 0 | 109 | 371 |
+| Société | 513 | 0 | 121 | 392 |
 | Grammaire | 734 | 0 | 734 | 0 |
 | Science et santé | 1 341 | 0 | 948 | 393 |
-| **Total** | 10 653 | 0 | 5 380 | 5 273 |
+| **Total** | 10 686 | 0 | 5 392 | 5 294 |
 
 - a_reprendre correspond à un défaut localisé qui gêne la lecture de la scène ou du geste.
 - revue correspond à une image dont les gestes ont été examinés, avec agrandissement des détails lorsque nécessaire.
@@ -20,7 +20,7 @@ Inventaire initial des images à la révision 7c0251195, revues le 4 décembre 2
 
 Les formes partiellement masquées ou très petites dans l’original ont été jugées sur leur partie visible.
 
-La revue complémentaire couvre **125 nouvelles images**. Elle inclut les supports de compréhension écrite et les scènes de production orale de Société, ainsi que les choix illustrés des QCM Édito du TCF. Aucun nouveau défaut de main, de bras ou de prise n’a été relevé.
+Les revues complémentaires couvrent **158 nouvelles images**, dont les choix des QCM Édito du TCF et les visuels de Société. Le dernier passage porte sur les 21 documents de compréhension écrite et les 12 images de production orale de « Cantons et villes ». Aucun nouveau défaut de main, de bras ou de prise n’a été relevé.
 
 ## Images corrigées
 
@@ -74,7 +74,7 @@ Ces lignes comptent les fichiers partagés retrouvés dans le code et les banque
 | Domaine qui réutilise les fichiers | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler |
 | --- | ---: | ---: | ---: | ---: |
 | TCF | 120 | 0 | 120 | 0 |
-| Société | 72 | 0 | 66 | 6 |
+| Société | 159 | 0 | 150 | 9 |
 | Grammaire | 704 | 0 | 424 | 280 |
 | Science et santé | 57 | 0 | 44 | 13 |
 
@@ -100,8 +100,8 @@ Ces lignes comptent les fichiers partagés retrouvés dans le code et les banque
 | --- | ---: | ---: | ---: | ---: |
 | Atlas | 76 | 0 | 0 | 76 |
 | Autres visuels | 4 | 0 | 0 | 4 |
-| Documents de compréhension écrite | 291 | 0 | 0 | 291 |
-| Production orale | 73 | 0 | 73 | 0 |
+| Documents de compréhension écrite | 312 | 0 | 0 | 312 |
+| Production orale | 85 | 0 | 85 | 0 |
 | Théorie | 36 | 0 | 36 | 0 |
 
 ### Grammaire
