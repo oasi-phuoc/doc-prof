@@ -518,6 +518,32 @@ test('les résumés ICT 806 à 809 reprennent 63 paragraphes avec les commandes 
   assert.match(text('809'), /poste de contrôle[\s\S]*identifiant et le dernier mouvement[\s\S]*WMS[\s\S]*KPI[\s\S]*heure du relevé[\s\S]*contrôle opérationnel/)
 })
 
+test('les résumés Integrate reprennent 31 paragraphes et terminent la couverture des 80 modules', () => {
+  const revision = 'logistique-resumes-integrate-v141'
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-ict-v140', revision,
+    { 901: 12, 902: 19 }, '../../docs/logistique/preparation/registre-resumes-901-902-v141.tsv')
+  const text = (code) => reviewed.find(({ module }) => code === module).summaryBlocks.map(({ text }) => text).join('\n')
+  assert(reviewed.every(({ approvedFor }) => approvedFor.length === 1 && approvedFor[0] === 'CFC'))
+  assert.match(text('901'), /étude de faisabilité[\s\S]*mandat écrit[\s\S]*chemin critique[\s\S]*2 \+ 6 \+ 2 = 10 jours[\s\S]*coût réel et le budget sur le même périmètre/)
+  assert.match(text('902'), /contraintes impératives[\s\S]*quantité reçue − quantité attendue[\s\S]*manque[\s\S]*dommage[\s\S]*stock physique[\s\S]*stock disponible[\s\S]*plus petit nombre de lots[\s\S]*coût par colis[\s\S]*Taux de livraisons à l’heure/)
+
+  const earlier = logistiquePublications.find((entry) => entry.revision === 'logistique-ancienne-banque-v124')
+  const publication = logistiquePublications.find((entry) => entry.revision === revision)
+  const original = new Map(earlier.units.filter(({ kind }) => kind === 'theorie').map((unit) => [unit.id, unit]))
+  const theories = publication.units.filter(({ kind }) => kind === 'theorie')
+  assert.equal(theories.length, 80)
+  assert.equal(theories.filter(({ approvedFor }) => approvedFor.includes('AFP')).length, 63)
+  let paragraphs = 0
+  for (const unit of theories) {
+    assert.equal(unit.blocks, original.get(unit.id).blocks, unit.id)
+    assert.notEqual(unit.summaryBlocks, original.get(unit.id).summaryBlocks, unit.id)
+    const count = (blocks) => blocks.filter(({ kind }) => kind === 'paragraph').length
+    assert.equal(count(unit.summaryBlocks), count(unit.blocks), unit.id)
+    paragraphs += count(unit.summaryBlocks)
+  }
+  assert.equal(paragraphs, 1823)
+})
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {

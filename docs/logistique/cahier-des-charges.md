@@ -1860,7 +1860,9 @@ Ce document est le cahier des charges de référence, à placer dans `docs/logis
 
 ### 13.1 Dernière tâche · Refaire les résumés de théorie
 
-À faire à la fin du chantier Logistique en AFP et CFC. Prendre la version publiée du cours complet de chaque module et reprendre **chaque paragraphe**, dans l’ordre des sections. Faire ressortir son idée essentielle en une ou plusieurs phrases courtes. Chaque paragraphe source doit pouvoir être retrouvé dans le résumé ou dans le tableau qui le synthétise.
+Reprise terminée avec la révision `logistique-resumes-integrate-v141`. Les registres couvrent 1 823 paragraphes dans les 80 modules CFC, dont les 63 communs avec l’AFP. [Suivi et registres par lot](avancement-cahier-des-charges-20261126.md#reprise-du-chantier)
+
+Prendre la version publiée du cours complet de chaque module et reprendre **chaque paragraphe**, dans l’ordre des sections. Faire ressortir son idée essentielle en une ou plusieurs phrases courtes. Chaque paragraphe source doit pouvoir être retrouvé dans le résumé ou dans le tableau qui le synthétise.
 
 Conserver **les termes techniques exacts**, les sigles et le nom des méthodes, même lorsque le reste de la phrase est reformulé. Expliquer les termes difficiles avec des mots simples. Garder les unités, les valeurs, les relations entre les étapes et les conditions qui changent le sens. Placer les illustrations utiles près du passage correspondant. Vérifier la couverture paragraphe par paragraphe dans le registre du §4.4 et contrôler l’impression en A4 et en double A5.
 

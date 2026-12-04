@@ -1,0 +1,47 @@
+import type { LogistiqueTheorySummary } from '../theory-summary'
+
+export const resumesIntegrateV141: Readonly<Record<string, LogistiqueTheorySummary>> = {
+  'log-901-theorie-source': {
+    sourceRevision: '901-v107',
+    illustrations: [4, 5, 6, 13, 14, 15, 16, 21, 25, 26, 27],
+    paragraphs: {
+      1: 'Le logisticien organise les tâches du projet. L’{g}étude de faisabilité{/g} aide à décider si le projet peut réussir.',
+      2: 'Le projet suit quatre phases : {g}faisabilité{/g}, {g}planification{/g}, {g}exécution{/g} et {g}évaluation{/g}. Retrouvez le cycle PDCA au module 506.',
+      7: 'Comparez les solutions, repérez les risques et estimez les chances de réussite. Adaptez l’étude à la complexité du projet.',
+      8: 'Vérifiez les {g}conditions cadres{/g} de chaque solution. Une {g}analyse coûts-bénéfices{/g} peut compléter l’étude pour évaluer l’intérêt économique.',
+      10: 'Une étude courte peut suffire pour un petit projet. Pour un projet complexe, vérifiez les dimensions de la faisabilité indiquées dans le tableau.',
+      17: 'Planifiez après une étude favorable et un {g}mandat écrit{/g} convenu avec le mandant.',
+      18: 'Inscrivez durée, responsable, ressources, dépendances et critères de fin pour chaque tâche. Repérez le {g}chemin critique{/g} et prévoyez une réserve adaptée.',
+      19: 'Après 2 jours de diagnostic, l’installation (6 jours) et la formation (4 jours) avancent en parallèle. Le contrôle prend 2 jours et attend les deux tâches. Durée minimale : {g}2 + 6 + 2 = 10 jours{/g}.',
+      22: 'Pendant l’{g}exécution{/g}, faites des points avec l’équipe. Détectez les écarts tôt et appliquez la procédure pour les traiter.',
+      23: 'Le responsable conserve les traces du travail et des écarts pour préparer les prochains mandats.',
+      28: 'Dès la fin, comparez objectifs et résultats. L’{g}évaluation{/g} aide à améliorer les projets suivants.',
+      29: 'Comparez le coût réel et le budget sur le même périmètre, avec FICO. Présentez au mandant les résultats, les causes des écarts et les actions à suivre.',
+    },
+  },
+  'log-902-theorie-source': {
+    sourceRevision: '902-v107',
+    illustrations: [2, 6, 10, 14, 17, 19, 23, 24, 28, 30, 34, 35, 39, 41, 42, 46, 50],
+    paragraphs: {
+      3: 'Repérez la question, la date, les unités et la source des données. La commande donne l’attendu. Le relevé donne le reçu. Les contrôles prévus déterminent ce qui peut être utilisé.',
+      4: 'Respectez d’abord les {g}contraintes impératives{/g}, par exemple une capacité, une heure limite ou un envoi indivisible. Les {g}critères de comparaison{/g}, comme le coût, départagent les solutions possibles.',
+      7: 'Mettez les quantités dans la même unité et comparez les durées. Précisez les postes de coût retenus. Gardez assez de décimales si l’arrondi peut changer le choix.',
+      8: '{g}Écart de réception = quantité reçue − quantité attendue{/g}. Avec cette convention, un nombre négatif signifie un manque.',
+      11: 'Écartez les offres incompatibles avec les contraintes. Justifiez le choix parmi les autres avec un calcul, une condition du cas et l’action à mener.',
+      12: 'S’il manque une donnée, indiquez le contrôle nécessaire. L’action provisoire suit la procédure et protège la suite du travail.',
+      15: 'Notez l’identifiant, les unités, le résultat et l’état du dossier. Informez la bonne personne. Vérifiez ensuite avec un recomptage ou une preuve de livraison selon le cas.',
+      20: 'Rapprochez la commande, le bon et le comptage physique. Pour convertir des cartons en pièces, vérifiez leur contenance et comptez les cartons ouverts séparément.',
+      25: 'Le {g}manque{/g} concerne la quantité livrée. Le {g}dommage{/g} concerne l’état des pièces reçues. Consignez les deux écarts séparément.',
+      26: 'Identifiez le lot, comptez les pièces endommagées et suivez la procédure d’isolement. Transmettez les deux écarts. Les accords déterminent ensuite la facturation ou le retour.',
+      31: 'Le {g}stock physique{/g} est présent lors du comptage. Pour le {g}stock disponible{/g}, déduisez les réservations et blocages applicables, une seule fois par pièce.',
+      32: 'Une entrée prévue compte dans une {g}projection{/g} si son statut et sa date le permettent. Elle rejoint le stock physique à la réception.',
+      36: 'Multipliez la consommation prévue par jour par le nombre de jours. Ajoutez le {g}stock de sécurité{/g} si demandé. Comparez ce besoin au disponible de la période.',
+      37: 'Calculez le manque et retenez le {g}plus petit nombre de lots{/g} qui le couvre. Si l’envoi arrive tard, indiquez le risque de rupture avant la réception.',
+      43: 'Vérifiez la capacité, l’heure d’arrivée, le fractionnement et la manutention. Ajoutez à l’heure de départ la durée du trajet et des étapes prévues.',
+      44: 'Comparez des services équivalents. Le {g}coût par colis{/g} divise le coût de la tournée par le nombre de colis du périmètre retenu.',
+      47: '{g}Taux de livraisons à l’heure{/g} = livraisons dans le délai ÷ livraisons retenues × 100, sur la période étudiée. Pour comparer, gardez le même périmètre et la même définition du retard.',
+      48: 'En cas de retard, indiquez le statut vérifié, la nouvelle estimation et la personne qui suit le dossier. Consultez la preuve de livraison pour décider de la suite.',
+      52: 'L’{g}étude de cas{/g} relie dans une même situation la quantité, le coût, le délai et la qualité de service.',
+    },
+  },
+}
