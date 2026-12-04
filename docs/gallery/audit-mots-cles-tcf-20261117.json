@@ -4,19 +4,19 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9743,
-    "visually_reviewed": 6193,
+    "total": 9744,
+    "visually_reviewed": 6196,
     "pending": 0,
-    "not_started": 3550,
+    "not_started": 3548,
     "by_collection": {
+      "Identité visuelle": 13,
       "Gattegno": 225,
       "Grammaire": 179,
-      "Identité visuelle": 12,
       "Jeux et interactif": 106,
       "Logique": 952,
       "TCF": 5935,
-      "Vie scolaire": 108,
-      "Vocabulaire": 2226
+      "Vocabulaire": 2226,
+      "Vie scolaire": 108
     }
   },
   "images": [
@@ -49489,22 +49489,25 @@
     },
     {
       "path": "/lib/images/tcf/co/scenes/magasins/les-achats-leurre-1.webp",
-      "sha256": "d76b438253eb04fc4f0db4ec08951a6cbaa8fbc3ac5d3a86aaf1f72eea4a2e7d",
+      "sha256": "7af6fb3b6ebca2e93641aab472de43764d9289d634acaafaf36c77257a2cb01f",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Se faire couper les cheveux chez le coiffeur",
       "previous_keywords": "Se faire couper les cheveux chez le coiffeur co834-scene-achats-leurre-1",
-      "current_label": "Un coiffeur coupe les cheveux d’une cliente devant un miroir",
-      "current_keywords": "coiffeur coupe cheveux cliente miroir",
-      "visual_label": "Un coiffeur coupe les cheveux d’une cliente devant un miroir",
+      "current_label": "Une coupe de cheveux au salon de coiffure",
+      "current_keywords": "coiffeuse cliente salon de coiffure coupe de cheveux ciseaux cape de coiffure miroir fauteuil",
+      "visual_label": "Une coupe de cheveux au salon de coiffure",
       "visual_keywords": [
-        "coiffeur",
-        "coupe",
-        "cheveux",
+        "coiffeuse",
         "cliente",
-        "miroir"
+        "salon de coiffure",
+        "coupe de cheveux",
+        "ciseaux",
+        "cape de coiffure",
+        "miroir",
+        "fauteuil"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
+      "review_note": "La coiffeuse coupe une mèche sous le peigne. Les lames touchent les cheveux, à distance du peigne. Réemploi du visuel /lib/images/tcf/qcm-audit/co834-coiffeur-dessine.webp.",
       "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot059.json"
     },
     {
@@ -122470,16 +122473,26 @@
     },
     {
       "path": "/lib/images/vocabulaire/actions/regarder-une-peinture.webp",
-      "sha256": "8d1b6c84c827cc7894bfb208a44ef86ee1d878385f2879d1df70d95e25f40d6a",
+      "sha256": "6a5890470412d8626649a31a05c9f3cb0801b5a57c4225d464e024c949e467a4",
       "collection": "Vocabulaire",
-      "status": "not_started",
+      "status": "visually_reviewed",
       "previous_label": "regarder une peinture",
       "previous_keywords": "regarder une peinture",
-      "current_label": "regarder une peinture",
-      "current_keywords": "regarder une peinture Regarder une peinture",
-      "visual_label": null,
-      "visual_keywords": [],
-      "review_note": ""
+      "current_label": "Deux visiteurs regardent un tableau dans une galerie",
+      "current_keywords": "galerie tableau peinture exposition regarder visiteurs fleurs cadre mur",
+      "visual_label": "Deux visiteurs regardent un tableau dans une galerie",
+      "visual_keywords": [
+        "galerie",
+        "tableau",
+        "peinture",
+        "exposition",
+        "regarder",
+        "visiteurs",
+        "fleurs",
+        "cadre",
+        "mur"
+      ],
+      "review_note": "Le tableau est fixé au mur devant les deux visiteurs. Le sujet du tableau reste clairement visible. Réemploi du visuel /lib/images/tcf/catalogue/actions/regarder-une-peinture.webp."
     },
     {
       "path": "/lib/images/vocabulaire/actions/rencontre-devant-l-ecole.webp",
@@ -122574,16 +122587,24 @@
     },
     {
       "path": "/lib/images/vocabulaire/actions/se-saluer-sous-la-pluie.webp",
-      "sha256": "d59720eedab052f77c576606a216554cea83e23fff9867e291b31e9c74de9b3b",
+      "sha256": "38b25d448b7e8c2cab26f30c75309778b8b2f79c26235651272e88d60b032f24",
       "collection": "Vocabulaire",
-      "status": "not_started",
+      "status": "visually_reviewed",
       "previous_label": "se saluer sous la pluie",
       "previous_keywords": "se saluer sous la pluie",
-      "current_label": "se saluer sous la pluie",
-      "current_keywords": "se saluer sous la pluie Se saluer sous la pluie",
-      "visual_label": null,
-      "visual_keywords": [],
-      "review_note": ""
+      "current_label": "Deux personnes se serrent la main sous la pluie",
+      "current_keywords": "saluer bonjour poignée de main pluie parapluies manteaux trottoir mouillé",
+      "visual_label": "Deux personnes se serrent la main sous la pluie",
+      "visual_keywords": [
+        "saluer",
+        "bonjour",
+        "poignée de main",
+        "pluie",
+        "parapluies",
+        "manteaux",
+        "trottoir mouillé"
+      ],
+      "review_note": "Chaque personne tient son propre parapluie et serre la main de l’autre de sa main libre. Réemploi du visuel /lib/images/tcf/catalogue/actions/se-saluer-sous-la-pluie.webp."
     },
     {
       "path": "/lib/images/vocabulaire/actions/se-serrer-la-main.webp",
@@ -168461,21 +168482,25 @@
     },
     {
       "path": "/lib/images/tcf/qcm-audit/qcm-corr19-005-coiffure-sans-titre.png",
-      "sha256": "bba6851977932060883d69fce394295b6b75eccf36d3c2b9a2f59da8ca6e6008",
+      "sha256": "52460f6fe66f6d4bb71513a655f7e631e260202f36debfdf24c211166b5b4c2b",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Un coiffeur coupe les cheveux d’une cliente",
       "previous_keywords": "coiffeur, cliente, coupe de cheveux, salon",
-      "current_label": "Un coiffeur coupe les cheveux d’une cliente",
-      "current_keywords": "coiffeur, cliente, coupe de cheveux, salon",
-      "visual_label": "Un coiffeur coupe les cheveux d’une cliente",
+      "current_label": "Une coiffeuse conseille une cliente au salon",
+      "current_keywords": "coiffeuse cliente salon de coiffure ciseaux peigne cape de coiffure miroir fauteuil",
+      "visual_label": "Une coiffeuse conseille une cliente au salon",
       "visual_keywords": [
-        "coiffeur",
+        "coiffeuse",
         "cliente",
-        "coupe de cheveux",
-        "salon"
+        "salon de coiffure",
+        "ciseaux",
+        "peigne",
+        "cape de coiffure",
+        "miroir",
+        "fauteuil"
       ],
-      "review_note": "La scène conserve le coiffeur et la cliente rousse, le fauteuil et le geste aux ciseaux. Le bandeau SALON DE LA COIFFURE a disparu ; aucun titre ou prix lisible, pieds et appuis cohérents.",
+      "review_note": "La coiffeuse tient séparément le peigne et les ciseaux. Le salon est reconnaissable sans légende. Réemploi du visuel /lib/images/tcf/po/a2/coiffeur.webp.",
       "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
     },
     {
@@ -170370,6 +170395,28 @@
       "current_keywords": "école père fils élève maison sac discussion",
       "review_note": "Version du 4 décembre 2026 relue individuellement. Le titre et les mots-clés décrivent les gestes, objets et décors visibles.",
       "review_date": "2026-12-04"
+    },
+    {
+      "path": "/lib/images/sante/anatomie/texte/transparent/rate-08.webp",
+      "sha256": "0b76228ab873c99bb467be7382781db59321338cae7df87c4eba846c5a829647",
+      "collection": "Identité visuelle",
+      "status": "visually_reviewed",
+      "previous_label": "Rate 08",
+      "previous_keywords": "Rate 08",
+      "current_label": "Une femme montre la rate sur un mannequin d’anatomie",
+      "current_keywords": "rate foie estomac mannequin maquette anatomique index organes fond transparent",
+      "visual_label": "Une femme montre la rate sur un mannequin d’anatomie",
+      "visual_keywords": [
+        "rate",
+        "foie",
+        "estomac",
+        "mannequin",
+        "maquette anatomique",
+        "index",
+        "organes",
+        "fond transparent"
+      ],
+      "review_note": "L’index montre la rate violette, à côté de l’estomac. Le foie est visible en entier pour comparer les tailles. Réemploi du visuel /lib/images/sante/anatomie/texte/transparent/rate-01.webp."
     }
   ]
 }

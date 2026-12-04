@@ -1,6 +1,6 @@
 # Revue des mains, des bras et des prises
 
-Le [catalogue CSV](revue-mains-bras.csv) répertorie **10 528 fichiers** de TCF, Société, Grammaire et Science et santé. Les **24 images à reprendre** sont décrites ci-dessous avec leur emplacement et la correction attendue.
+Le [catalogue CSV](revue-mains-bras.csv) répertorie **10 528 fichiers** de TCF, Société, Grammaire et Science et santé. La revue a relevé **24 images à reprendre**. **5 ont été remplacées** et **19 restent à corriger**.
 
 Inventaire des images à la révision 7c0251195, revues le 4 décembre 2026. Il couvre les fichiers des quatre domaines, les références partagées relevées dans leurs banques et les visuels proposés dans le sélecteur d’images du TCF. Chaque chemin figure une seule fois. La colonne des domaines associés indique les réutilisations retrouvées dans le code et les banques.
 
@@ -8,11 +8,11 @@ Inventaire des images à la révision 7c0251195, revues le 4 décembre 2026. Il 
 
 | Domaine | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler |
 | --- | ---: | ---: | ---: | ---: |
-| TCF | 8 034 | 15 | 3 549 | 4 470 |
+| TCF | 8 034 | 11 | 3 553 | 4 470 |
 | Société | 419 | 0 | 92 | 327 |
 | Grammaire | 734 | 1 | 733 | 0 |
-| Science et santé | 1 341 | 8 | 940 | 393 |
-| **Total** | 10 528 | 24 | 5 314 | 5 190 |
+| Science et santé | 1 341 | 7 | 941 | 393 |
+| **Total** | 10 528 | 19 | 5 319 | 5 190 |
 
 - a_reprendre correspond à un défaut localisé qui gêne la lecture de la scène ou du geste.
 - revue correspond à une image examinée sur une planche de douze, avec agrandissement des détails lorsque nécessaire.
@@ -32,13 +32,9 @@ Pour chaque remplacement, conserver le cadrage, les personnages et leurs accesso
 | [tc-0287](../../public/lib/images/tcf/po/a1/pause-cafe-travail-3.webp) | Pause-café au travail, scène 3 | **Prise d’objet.** La tasse semble suspendue devant le pull. Une main tient la bandoulière et l’autre poignet porte la montre regardée. | Poser la tasse sur le comptoir ou rendre sa prise visible avec la main libre. |
 | [tc-0345](../../public/lib/images/tcf/po/a2/a2r-013.webp) | Choisir une trousse dans une papeterie | **Prise d’objet.** La trousse bleue apparaît entre les deux trousses tenues, sans appui visible. [Signalement Vie scolaire](../vie-scolaire/illustrations-po.md#scènes-à-reprendre--mains-bras-et-prises) | Poser la trousse bleue à portée du doigt qui la désigne. |
 | [tc-0391](../../public/lib/images/tcf/po/a2/mot-de-passe.webp) | Mot de passe oublié | **Anatomie.** Trois manches semblent partir du corps de l’élève. [Signalement Vie scolaire](../vie-scolaire/illustrations-po.md#scènes-à-reprendre--mains-bras-et-prises) | Donner deux bras à l’élève et conserver le geste de l’adulte qui montre l’écran. |
-| [tc-0758](../../public/lib/images/tcf/co/scenes/magasins/les-achats-leurre-1.webp) | Chez le coiffeur, image leurre de « Les achats » | **Geste.** Les lames des ciseaux se referment contre les dents du peigne. | Montrer une petite mèche entre les lames en plaçant le peigne à côté de la zone de coupe. |
 | [tc-0956](../../public/lib/images/tcf/qcm-audit/885edeb02c7b.webp) | Coiffeur en gros plan | **Geste.** Les dents du peigne se trouvent entre les lames des ciseaux. La mèche tenue se trouve à côté. | Décaler le peigne et placer une petite mèche entre les lames. |
-| [tc-2737](../../public/lib/images/tcf/qcm-audit/qcm-corr19-005-coiffure-sans-titre.png) | Salon de coiffure, QCM de compréhension orale | **Geste.** Les ciseaux sont orientés vers la pointe du peigne et l’une des lames vient sur ses dents. | Écarter le peigne de la trajectoire des lames et clarifier le contact avec les cheveux. |
 | [tc-3247](../../public/lib/images/tcf/qcm-audit/qcm-delf21-ouvrir-fenetre.png) | Ouvrir la fenêtre de la voiture | **Cadrage du geste.** La vue extérieure montre l’avant-bras en train d’actionner le bouton intérieur dans une découpe de la portière fermée. | Montrer la main sur le bouton depuis l’habitacle et garder la vitre partiellement ouverte. |
 | [tc-5906](../../public/lib/images/tcf/ce-art-generated/delf-a1v-ce-042.webp) | Panneau d’affichage de l’immeuble, annonce de cours de danse | **Anatomie.** Une manche sombre levée apparaît juste derrière l’épaule de la danseuse du premier plan. L’épaule de la personne à laquelle le bras appartient est masquée et le bras se lit comme un troisième bras de la danseuse. | Décaler le personnage du deuxième plan pour rendre visibles son épaule et le départ du bras levé. |
-| [tc-6430](../../public/lib/images/vocabulaire/actions/regarder-une-peinture.webp) | Regarder une peinture | **Tableau sans appui visible.** Le tableau apparaît devant le personnage debout, avec une main dans la poche et aucun support visible pour le cadre. | Accrocher le tableau au mur en face des deux personnages, ou montrer clairement la main de l’homme sous le cadre. |
-| [tc-6438](../../public/lib/images/vocabulaire/actions/se-saluer-sous-la-pluie.webp) | Se saluer sous la pluie | **Parapluies sans prise.** Les deux poignées restent libres devant les personnages alors que chacun garde la main visible dans une poche. | Montrer chaque personnage tenant le manche de son parapluie d’une main, près de la poitrine. |
 | [tc-7093](../../public/lib/images/vocabulaire/metiers/aide-soignante.webp) | Aide-soignante avec un fauteuil roulant | **Poignées détachées.** L’aide-soignante serre deux poignées qui flottent à l’écart du fauteuil. Les véritables poignées du fauteuil sont visibles derrière le dossier. | Placer l’aide-soignante derrière le dossier et poser ses deux mains sur les poignées réellement fixées au fauteuil. |
 | [tc-7936](../../public/lib/images/gattegno/verbe-partir.webp) | Partir et saluer à la porte | **Bras mal raccordé.** La main qui tient la bandoulière semble sortir du même côté que le bras levé. Le trajet de l’autre bras reste illisible. | Laisser la bandoulière reposer sur l’épaule. Montrer le bras libre le long du corps et conserver l’autre main levée. |
 | [tc-7973](../../public/lib/images/gattegno/verbe-s-offrir.webp) | S’offrir une guitare | **Troisième bras.** L’acheteur tient déjà la guitare à deux mains. Un avant-bras isolé présente une carte bancaire depuis le même côté. | Montrer la guitare posée sur le comptoir ou sur un support. L’acheteur tend la carte d’une main reliée à son épaule. |
@@ -64,8 +60,19 @@ Aucun défaut confirmé lors de la revue.
 | [sa-0642](../../public/lib/images/sante/anatomie/texte/transparent/estomac-09.webp) | Comparer un estomac vide et un estomac plein | **Anatomie.** Sous le grand modèle, cinq bouts de doigts et un pouce distinct sont visibles sur la même main. | Redessiner la prise avec cinq doigts et conserver les deux modèles sur fond transparent. |
 | [sa-0668](../../public/lib/images/sante/anatomie/texte/transparent/genou-05.webp) | Montrer le genou sur un modèle | **Geste.** L’index désigne le milieu de la jambe, nettement sous la rotule. | Faire pointer l’index vers la rotule pour que le geste illustre le mot « genou ». |
 | [sa-0743](../../public/lib/images/sante/anatomie/texte/transparent/main-10.webp) | Attraper un ballon avec des gants | **Prise d’objet.** Le contour du petit ballon se confond avec la paume du gant. L’appui et l’échelle du ballon se lisent mal. | Montrer un ballon de taille plausible devant le gant, avec un contact visible entre les deux. |
-| [sa-0821](../../public/lib/images/sante/anatomie/texte/transparent/rate-08.webp) | Montrer la rate sur un mannequin | **Geste.** L’index touche le foie. La rate est visible de l’autre côté du mannequin. | Placer le doigt sur la rate, à côté de l’estomac, en conservant la vue de face. |
 | [sa-0870](../../public/lib/images/sante/anatomie/texte/transparent/vessie-07.webp) | Montrer la vessie à l’échographie | **Anatomie.** Trois mains sont visibles sur la même personne. Une tient la sonde, une pointe l’écran et une porte l’appareil. | Poser l’appareil sur une table. Garder une main sur la sonde et l’autre pour montrer la vessie à l’écran. |
+
+## Images corrigées
+
+Le 4 décembre 2026, cinq variantes déjà présentes dans Doc-Prof ont remplacé des images signalées. Chaque variante a été vérifiée dans le contexte de l’activité ou du sélecteur.
+
+| Image corrigée | Situation | Contrôle visuel | Variante réutilisée |
+| --- | --- | --- | --- |
+| [tc-0758](../../public/lib/images/tcf/co/scenes/magasins/les-achats-leurre-1.webp) | Chez le coiffeur, image leurre de « Les achats » | La coiffeuse coupe une mèche sous le peigne. Les lames touchent les cheveux, à distance du peigne. | [Fichier source](../../public/lib/images/tcf/qcm-audit/co834-coiffeur-dessine.webp) |
+| [tc-2737](../../public/lib/images/tcf/qcm-audit/qcm-corr19-005-coiffure-sans-titre.png) | Salon de coiffure, QCM de compréhension orale | La coiffeuse tient séparément le peigne et les ciseaux. Le salon est reconnaissable sans légende. | [Fichier source](../../public/lib/images/tcf/po/a2/coiffeur.webp) |
+| [sa-0821](../../public/lib/images/sante/anatomie/texte/transparent/rate-08.webp) | Montrer la rate sur un mannequin | L’index montre la rate violette, à côté de l’estomac. Le foie est visible en entier pour comparer les tailles. | [Fichier source](../../public/lib/images/sante/anatomie/texte/transparent/rate-01.webp) |
+| [tc-6430](../../public/lib/images/vocabulaire/actions/regarder-une-peinture.webp) | Regarder une peinture | Le tableau est fixé au mur devant les deux visiteurs. Le sujet du tableau reste clairement visible. | [Fichier source](../../public/lib/images/tcf/catalogue/actions/regarder-une-peinture.webp) |
+| [tc-6438](../../public/lib/images/vocabulaire/actions/se-saluer-sous-la-pluie.webp) | Se saluer sous la pluie | Chaque personne tient son propre parapluie et serre la main de l’autre de sa main libre. | [Fichier source](../../public/lib/images/tcf/catalogue/actions/se-saluer-sous-la-pluie.webp) |
 
 ## Images réutilisées entre domaines
 
@@ -87,12 +94,12 @@ Ces lignes comptent les fichiers partagés retrouvés dans le code et les banque
 | Autres visuels | 4 | 0 | 1 | 3 |
 | Catalogue TCF | 1 079 | 0 | 342 | 737 |
 | Supports illustrés de compréhension écrite | 162 | 1 | 117 | 44 |
-| Compréhension orale | 473 | 1 | 472 | 0 |
-| Sélecteur TCF, vocabulaire | 1 479 | 3 | 328 | 1 148 |
+| Compréhension orale | 473 | 0 | 473 | 0 |
+| Sélecteur TCF, vocabulaire | 1 479 | 1 | 330 | 1 148 |
 | Visuels partagés | 374 | 0 | 104 | 270 |
 | Sélecteur TCF, actions et pronoms | 206 | 3 | 203 | 0 |
 | Production orale | 407 | 4 | 403 | 0 |
-| Images de QCM | 3 850 | 3 | 1 579 | 2 268 |
+| Images de QCM | 3 850 | 2 | 1 580 | 2 268 |
 
 ### Société
 
@@ -119,7 +126,7 @@ Ces lignes comptent les fichiers partagés retrouvés dans le code et les banque
 
 | Famille | Inventoriées | À reprendre | Vérifiées sans défaut relevé | Sans geste à contrôler |
 | --- | ---: | ---: | ---: | ---: |
-| Anatomie et illustrations lexicales | 494 | 5 | 489 | 0 |
+| Anatomie et illustrations lexicales | 494 | 4 | 490 | 0 |
 | Autres visuels | 4 | 0 | 4 | 0 |
 | Blessures | 12 | 1 | 11 | 0 |
 | Cabinet médical | 25 | 0 | 25 | 0 |
