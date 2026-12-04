@@ -1,5 +1,6 @@
 import { hasLockedItems } from '@/components/generator/libre/flat-items'
 import { TabRemoveButton } from '@/components/generator/TabRemoveButton'
+import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { removePageBlock } from '@/math/page-model'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import type { Dispatch, SetStateAction } from 'react'
@@ -78,6 +79,7 @@ export function PageStructureTabs({
             return (
               <button key={`${config}-main-${index}`} type="button" className={active ? 'active' : ''}
                 aria-pressed={active} aria-label={isJeux && cue ? cue : `Page ${config + 1}`}
+                title={sheet.domain === LOGISTIQUE_PQ_DOMAIN ? sheet.blocks[0]?.title : undefined}
                 onClick={() => {
                   setSheetIndex(index)
                   setBlockIndex(0)
@@ -93,7 +95,7 @@ export function PageStructureTabs({
         {!fixedStructure && (
           <div className="page-structure-actions">
             <button className="button secondary" type="button" onClick={addPage}>+ Page</button>
-            {pages[pageIndex]?.domain !== 'acm' && pages[pageIndex]?.domain !== 'société' && (
+            {pages[pageIndex]?.domain !== 'acm' && pages[pageIndex]?.domain !== 'société' && pages[pageIndex]?.domain !== LOGISTIQUE_PQ_DOMAIN && (
               <button className="button secondary" type="button" onClick={addExerciseOnPage}>+ Exercice</button>
             )}
           </div>

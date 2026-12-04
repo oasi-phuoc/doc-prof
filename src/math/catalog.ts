@@ -1,4 +1,5 @@
-import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
+import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
+import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
 import { MATH_THEORY_PREFIX, mathTheoryLessons } from './theory-lessons'
 import { DECIMAL_LINE_PRACTICE, LENGTH_PRACTICE, PLACE_VALUE_PRACTICE, SHAPE_PRACTICE } from './fundamental-practice'
 import { SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
@@ -94,6 +95,7 @@ export const topics: Topic[] = [
   ...ACM_TOPICS,
   ...LOGIQUE_TOPICS,
   ...logistiqueTopics,
+  ...LOGISTIQUE_PQ_TOPICS,
   // —— TCM CSC / TCM CFR (stubs vides, pas une copie de TPM) ——
   ...TCM_CSC_TOPICS,
   ...TCM_CFR_TOPICS,
@@ -955,6 +957,7 @@ export const exerciseTypes: ExerciseType[] = [
   ...ACM_EXERCISE_TYPES,
   ...LOGIQUE_EXERCISE_TYPES,
   ...logistiqueTypes,
+  ...LOGISTIQUE_PQ_EXERCISE_TYPES,
   ...TCM_CSC_EXERCISE_TYPES,
   ...TCM_CFR_EXERCISE_TYPES,
 ]
@@ -1144,7 +1147,7 @@ export function defaultPage(domain: Domain = 'algèbre'): PageConfigLike {
     difficulty: isTpfFamilyDomain(domain)
       ? tcfDifficultyFromNiveau(tpfNiveauxForDomain(domain)[0]!)
       : 'moyen',
-    count,
+    count: domain === LOGISTIQUE_PQ_DOMAIN ? (type.preferredCount ?? 1) : count,
     columns: type.preferredColumns ?? 2,
     track: type.track,
     problemDraftGrids: isDraftPadExercise(type.id)

@@ -61,7 +61,7 @@ import {
 } from '@/grammaire/exercises'
 import { GRAM_EXERCISE_KINDS } from '@/grammaire/exercises/kinds'
 import { isLogistiqueDomain, logistiqueEvaluationType, logistiqueSubthemes, logistiqueType, logistiqueTypeForDomain, logistiqueTypeForSubtheme, type LogistiqueDiploma } from '@/logistique/catalog'
-import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
+import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { logistiqueEligibleCount } from '@/logistique/generate'
 import { addPageBlock, pageBlocks, stampExerciseNumbers } from '@/math/page-model'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
@@ -235,8 +235,8 @@ export function usePageNavigation({
       : nextChoice
     const fields = applyType(nextType, activeBlock)
     const isSoutienNext = nextType.topic.startsWith('soutien-')
-    const count = isSoutienNext
-      ? (fields.count ?? 6)
+    const count = isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN
+      ? (fields.count ?? nextType.preferredCount ?? 6)
       : Math.min(fields.count ?? 4, 4)
     return {
       topic: nextType.topic,
@@ -447,6 +447,11 @@ export function usePageNavigation({
     }
     if (next === 'santé') {
       setInstitutional((current) => ({ ...current, course: 'Sciences et santé' }))
+    }
+    if (next === LOGISTIQUE_PQ_DOMAIN) {
+      setInstitutional((current) => ({ ...current, course: 'Logistique' }))
+      setEvalMode(false)
+      setMode('student')
     }
     if (next === 'logique') {
       setInstitutional((current) =>

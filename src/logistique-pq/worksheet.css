@@ -1,0 +1,18 @@
+/* Une liste orale numérotée par page A4, avec ses repères sur la page du corrigé. */
+.is-logistique-pq {
+  --ex-pad-y: 0px;
+}
+
+.is-logistique-pq :is(.logistique-pq-question, .logistique-pq-answer, .item-number) {
+  font-size: 11pt;
+  line-height: 1.2;
+}
+
+.is-logistique-pq .logistique-pq-question {
+  text-align: left;
+}
+
+.is-logistique-pq .logistique-pq-answer {
+  margin: 0;
+  color: var(--purple);
+}

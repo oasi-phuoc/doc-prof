@@ -1,4 +1,5 @@
 export const LOGISTIQUE_EVALUATION_DOMAIN = 'logistique-eva'
+export const LOGISTIQUE_PQ_DOMAIN = 'logistique-pq'
 
 export const LOGISTIQUE_BANKS = [
   { id: 'logistique-afp', label: 'Logistique AFP', diploma: 'AFP' },
@@ -8,6 +9,7 @@ export const LOGISTIQUE_BANKS = [
 export const LOGISTIQUE_DOMAIN_OPTIONS = [
   ...LOGISTIQUE_BANKS,
   { id: LOGISTIQUE_EVALUATION_DOMAIN, label: 'Logistique Évaluation' },
+  { id: LOGISTIQUE_PQ_DOMAIN, label: 'Logistique PQ' },
 ] as const
 
 export function canonicalLogistiqueDomain(value: string) {

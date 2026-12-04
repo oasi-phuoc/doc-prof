@@ -1,5 +1,5 @@
 import { isLogistiqueDomain, logistiqueType } from '@/logistique/catalog'
-import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
+import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { sliceLogistiqueMatch } from '@/logistique/matching'
 import { logistiquePageHasFalc } from '@/logistique/pagination'
 import { isLogistiqueChartPresentation, sliceLogistiqueTable } from '@/logistique/tables'
@@ -10,6 +10,7 @@ import { grammarScenarioFor } from '@/grammaire/exercises/parcours'
 import { isGrammaireTheoryType } from '@/grammaire/types'
 import { Children, type CSSProperties, type HTMLAttributes, type ReactElement } from 'react'
 import './worksheet-typography.css'
+import '@/logistique-pq/worksheet.css'
 import { ExerciseFrame } from '@/components/math/ExerciseFrame'
 import { renderSheetCopy } from '@/components/sheet-copy'
 import { ItemView, tokenizeAlgebra } from '@/components/ItemView'
@@ -292,6 +293,7 @@ export function WorksheetSheet({
     : page.columns
   const isSoutienFr = page.domain === 'soutien-fr'
   const isAlphabetisation = page.domain === 'alphabetisation'
+  const interview = page.domain === LOGISTIQUE_PQ_DOMAIN
   const compactHeader = asHalf && (page.domain === 'acm' || page.domain === 'grammaire' || page.domain === 'société' ||
     page.domain === 'vie-scolaire' || page.domain === 'santé' || isTpfFamilyDomain(page.domain) ||
     (isLogistiqueDomain(page.domain) && logistiquePageHasFalc(page)))
@@ -300,7 +302,8 @@ export function WorksheetSheet({
   const hasCompactLogistiqueActivity = Boolean(asHalf && (page.logistiqueCompactWording || page.items.some(({ logistiqueTable }) =>
     logistiqueTable?.presentation === 'cas-mixte' || logistiqueTable?.presentation === 'processus-a-completer' ||
     isLogistiqueChartPresentation(logistiqueTable?.presentation))))
-  const domainClass = isLogistiqueDomain(page.domain) ? ' is-logistique'
+  const domainClass = interview ? ' is-logistique-pq'
+    : isLogistiqueDomain(page.domain) ? ' is-logistique'
     : page.domain === 'tcm-csc' ? ' is-tcm-csc' : page.domain === 'tcm-cfr' ? ' is-tcm-cfr' : page.domain === 'tpm' ? ' is-tpm' : ''
   const posterClass = page.cePosterSheet
     ? ` is-ce-poster${page.cePosterLandscape && !asHalf ? ' is-ce-poster-landscape' : ''}`
@@ -384,7 +387,8 @@ export function WorksheetSheet({
             (institutional.documentTitle.trim() || page.title) !== blockHeading
           const sideProblemInstruction = cfrSideProblemInstruction(block)
           const cscCopy = sideProblemInstruction == null && block.instruction && (/^tcm-c(?:sc|fr)-/.test(block.exerciseType) || block.exerciseType.startsWith('tpm-decompose')) ? cscSheetCopy(block.exerciseType, block.instruction) : null
-          const instructionText = sideProblemInstruction ?? (cscCopy ? cscCopy.text : block.instruction)
+          const instructionText = interview && mode === 'answers' ? 'Repères de réponse'
+            : sideProblemInstruction ?? (cscCopy ? cscCopy.text : block.instruction)
           const shortProblem = block.items[0]?.shortProblem
           const isTheoryBlock = block.items.some((item) => item.layout === 'theory')
           const blockColumns = worksheetBlockColumns(block)
@@ -668,7 +672,7 @@ export function WorksheetSheet({
                       itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
                       seriesNumber={/^tcm-csc-ex16$/.test(block.exerciseType)||/^tcm-cfr-ex16$/.test(block.exerciseType)?index+itemOffset+1:undefined}
                       hideNumber={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)||/^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
-                      index={block.problemHelp || shortProblem || isLogistiqueDomain(page.domain) || page.domain === 'grammaire' ||
+                      index={block.problemHelp || shortProblem || isLogistiqueDomain(page.domain) || interview || page.domain === 'grammaire' ||
                         page.domain === 'santé' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
                       algebraPadLeft={padLeft}
                       draftGrid={draftGrid}

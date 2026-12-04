@@ -703,6 +703,9 @@ function LogistiqueResponseFields({ response, answer, show }: { response: Logist
 export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem; mode: PreviewMode; showHelp?: boolean }) {
   const show = mode === 'answers'
   const prompt = item.prompt ?? ''
+  if (item.labels?.includes('logistique-pq-oral')) return show
+    ? <p className="logistique-pq-answer">{item.answer}</p>
+    : <p className="prompt-stack-text logistique-pq-question">{prompt}</p>
   if (item.readingText) return <p className="prompt-stack-text">{prompt}</p>
   if (item.logistiqueVisualExercise) return (
     <div className="prompt-stack logistique-visual-prompt">

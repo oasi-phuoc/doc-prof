@@ -1,4 +1,5 @@
-import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
+import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
+import { generateLogistiquePq } from '@/logistique-pq/generate'
 import { mathTheoryLessons, mathTheoryTopic } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
 import { isShortProblemType } from './short-problems'
@@ -136,6 +137,7 @@ function buildSingleBlock(
   tcfQuestionPageBreakBefore?: number[]
 } {
   if (isLogistiqueDomain(config.domain)) return generateLogistique(config, seed)
+  if (config.domain === LOGISTIQUE_PQ_DOMAIN) return generateLogistiquePq(config, seed)
   const rng = createRng(seed)
   const topic = topicById[config.topic]
   const type = exerciseTypeById[config.exerciseType]
@@ -629,7 +631,8 @@ export function buildPage(
             ? ((libre?.instruction ?? result.instruction)?.replace(/^Théorie — /, '') || `Théorie`)
             : isJeux
               ? (exerciseTypeById[block.exerciseType]?.label ?? `Jeu ${exerciseIndex}`)
-              : (block.sheetTitle?.trim() || tpfPlacementTask(block.exerciseType)?.label || `Exercice ${exerciseIndex}`),
+              : (block.sheetTitle?.trim() || (config.domain === LOGISTIQUE_PQ_DOMAIN ? result.title : undefined) ||
+                tpfPlacementTask(block.exerciseType)?.label || `Exercice ${exerciseIndex}`),
       instruction: libre?.instruction ?? result.instruction,
       answerLineHeightPx: block.answerLineHeightPx,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
@@ -665,7 +668,8 @@ export function buildPage(
   const isTpmConsignesPage = isInfoPageType(config.exerciseType)
   return {
     ...config,
-    title: first?.items[0]?.acm?.title ?? (isLogistiqueDomain(config.domain) ? logistiqueDocumentTitle([config], false, logistiqueEvaluation) : isTpmConsignesPage
+    title: first?.items[0]?.acm?.title ?? (config.domain === LOGISTIQUE_PQ_DOMAIN ? 'Entretien professionnel · Stockage'
+      : isLogistiqueDomain(config.domain) ? logistiqueDocumentTitle([config], false, logistiqueEvaluation) : isTpmConsignesPage
       ? 'Informations'
       : isTheoryPage
         ? (first?.title ?? type?.label ?? 'Théorie')
@@ -918,6 +922,20 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
     const cscPages = splitCscColumnPages(worksheet)
     if (cscPages) {
       out.push(...cscPages.map(sheet=>({...sheet,configIndex:index})))
+      return
+    }
+    if (page.domain === LOGISTIQUE_PQ_DOMAIN) {
+      // Une page A4 par sujet, y compris quand une recette contient plusieurs blocs.
+      worksheet.blocks.forEach((block, sourceBlockIndex) => {
+        out.push({
+          ...worksheet,
+          columns: 1,
+          blocks: [{ ...block, sourceBlockIndex, columns: 1, questionGapPx: 4 }],
+          items: block.items,
+          configIndex: index,
+          isContinuation: sourceBlockIndex > 0,
+        })
+      })
       return
     }
     if (isLogistiqueDomain(page.domain)) {

@@ -26,7 +26,8 @@ import { SelectBox } from '@/components/generator/SelectBox'
 import { applyType, clearLibreContentFreeze } from '@/components/generator/page-helpers'
 import { DIFFICULTY_OPTIONS } from '@/math/difficulty'
 import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueSubthemes, logistiqueType, logistiqueTypeForDomain, logistiqueTypeForSubtheme, type LogistiqueDiploma } from '@/logistique/catalog'
-import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
+import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
+import { logistiquePqMethod, logistiquePqPosts } from '@/logistique-pq/catalog'
 import { logistiqueEligibleCount } from '@/logistique/generate'
 import { LogistiqueEvaluationFields } from './LogistiqueEvaluationFields'
 import { exerciseTypeById } from '@/math/catalog'
@@ -242,6 +243,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     return true
   }
   const logisticsDomain = isLogistiqueDomain(activePage.domain)
+  const interview = activePage.domain === LOGISTIQUE_PQ_DOMAIN
+  const interviewPost = interview ? logistiquePqPosts.find(({ subjects }) =>
+    subjects.some(({ id }) => id === activeBlock.exerciseType)) : undefined
   const dedicatedEvaluation = activePage.domain === LOGISTIQUE_EVALUATION_DOMAIN
   const logisticsSubthemes = logisticsDomain ? logistiqueSubthemes(activeBlock.topic) : []
   const logisticsType = logistiqueType(activeBlock.exerciseType)
@@ -386,7 +390,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   themes={available} activeBlock={activeBlock} updatePage={updatePage} defaultPoints={pointsPerQuestion}
                   applyQuestionIncrease={applyQuestionIncrease}
                   items={blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items ?? []} />
-              ) : isTpmLike || frenchAssessment || available.length < 2 ? null : (
+              ) : isTpmLike || frenchAssessment || (available.length < 2 && !interview) ? null : (
                 <SelectBox
                   label={isTcf ? 'Compétence' : 'Thème'}
                   value={soutienSelection?.theme.id ?? activeBlock.topic}
@@ -491,6 +495,16 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   </div>
                 </div>
               ) : null}
+              {interview && (
+                <SelectBox label="Poste de travail" value={interviewPost?.id ?? logistiquePqMethod.id} onChange={(value) => {
+                  const subjectId = logistiquePqPosts.find(({ id }) => id === value)?.subjects[0]?.id ?? logistiquePqMethod.id
+                  const type = exerciseTypeById[subjectId]
+                  if (type && type.id !== activeBlock.exerciseType) updatePage(applyType(type, activeBlock))
+                }}>
+                  <option value={logistiquePqMethod.id}>{logistiquePqMethod.label}</option>
+                  {logistiquePqPosts.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+                </SelectBox>
+              )}
               {activePage.domain === 'acm' ? (
                 <AcmActivityPicker
                   key={`${pageIndex}:${safeBlockIndex}:${activeBlock.topic}`}
@@ -501,9 +515,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     if (type && value !== activeBlock.exerciseType) updatePage(applyType(type, activeBlock))
                   }}
                 />
-              ) : isTpmLike || frenchAssessment || visibleTypeChoices.length <= 1 && !grammarSkill ? null : (
+              ) : isTpmLike || frenchAssessment || (interview && !interviewPost) || visibleTypeChoices.length <= 1 && !grammarSkill ? null : (
               <SelectBox
-                label={isTcf ? 'Exercice' : 'Type d’exercice'}
+                label={interview ? 'Sujet de l’entretien' : isTcf ? 'Exercice' : 'Type d’exercice'}
                 value={grammarSkill?.menuType.id ?? activeBlock.exerciseType}
                 onChange={(value) => {
                   const groupedType = isGrammaireDomain ? grammarTypeForMenu(activeBlock.topic, value, gramSubtheme?.id) : undefined
@@ -563,7 +577,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   updatePage(patch)
                 }}
               >
-                {visibleTypeChoices
+                {(interviewPost?.subjects ?? visibleTypeChoices)
                   .filter((type) => !isTcf || tcfSlotShownInMenu(type.id, tcfNiveau))
                   .map((type) => {
                     const pending = logisticsDomain && logistiqueEligibleCount(type.id) === 0

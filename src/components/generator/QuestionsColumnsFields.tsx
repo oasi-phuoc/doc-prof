@@ -233,7 +233,9 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     : activeBlock.exerciseType === 'tcm-csc-ex19' ? 'Formes dont on écrit les coordonnées.'
     : activeBlock.exerciseType === 'tcm-csc-ex20' ? 'Formes à placer, 1 point chacune.'
     : null
-  const quantityHelp = cscQuestionHint ?? (isSoutienRelier ? 'Les mots proviennent du type 1 de la banque.'
+  const quantityHelp = activeBlock.exerciseType.startsWith('logistique-pq-')
+    ? `Choisissez ${maxQuestions} pour afficher toutes les questions de ce sujet.`
+    : cscQuestionHint ?? (isSoutienRelier ? 'Les mots proviennent du type 1 de la banque.'
     : soutienKind && (!isSoutienCompleter || !activeBlock.soutienCompleterLibre) ? SOUTIEN_COUNT_HELP[soutienKind] : undefined)
   const hideTcmCscColumns = activeBlock.exerciseType.startsWith('tcm-csc-') && !['tcm-csc-ex07', 'tcm-csc-ex10', 'tcm-csc-ex11'].includes(activeBlock.exerciseType)
   const grammarSituations=activeBlock.grammarPresentation==='scenario-set'
@@ -1076,7 +1078,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   {!hasSummary && <small className="muted">Résumé indisponible dans cette révision.</small>}
                 </div>
               )}
-              {(!hasOuterColumns && !painFormColumns) || isLogistiqueTheory ||
+              {(!hasOuterColumns && !painFormColumns) || isLogistiqueTheory || activeBlock.exerciseType.startsWith('logistique-pq-') ||
               isPhraseChart ||
               isVocabLearn ||
               isVocabPool ||

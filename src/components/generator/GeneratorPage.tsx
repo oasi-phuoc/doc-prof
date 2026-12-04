@@ -1,4 +1,4 @@
-import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
+import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { isLogistiqueDomain } from '@/logistique/catalog'
 import { logistiqueDocumentTitle } from '@/logistique/generate'
 import { completeLogistiquePrompt } from '@/logistique/libre'
@@ -159,9 +159,11 @@ export function GeneratorPage({
   const [fontSizes, setFontSizes] = useState(() => ({default:readBaseFontSize(),csc:readBaseFontSize('tcm-csc'),cfr:readBaseFontSize('tcm-cfr')}))
   const [sheetFont, setSheetFont] = useState(() => openedFiche?.recipe.sheetFont ?? readSheetFont())
   useEffect(() => { applySheetFont(sheetFont, false) }, [sheetFont])
-  const [sheetFormat, setSheetFormat] = useState<SheetFormat>(
+  const [preferredSheetFormat, setSheetFormat] = useState<SheetFormat>(
     () => openedFiche?.recipe.sheetFormat ?? 'a4-portrait',
   )
+  const portraitOnly = pages.some(({ domain }) => domain === LOGISTIQUE_PQ_DOMAIN)
+  const sheetFormat = portraitOnly ? 'a4-portrait' : preferredSheetFormat
   const independentLogistique = pages[0]?.domain === LOGISTIQUE_EVALUATION_DOMAIN
   const libreAvailable = !isA5DoubleFormat(sheetFormat) || independentLogistique
   const [hideChrome, setHideChrome] = useState(
@@ -974,6 +976,7 @@ export function GeneratorPage({
     onSheetFontChange: (font) => setSheetFont(applySheetFont(font)),
     sheetFormat,
     onSheetFormatChange: changeSheetFormat,
+    portraitOnly,
     printCorrections,
     onPrintCorrectionsChange: setPrintCorrections,
     hideChrome,

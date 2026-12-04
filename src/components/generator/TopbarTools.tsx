@@ -254,11 +254,13 @@ function FontSizeSection({
 function FormatSection({
   sheetFormat,
   onChange,
+  portraitOnly,
 }: {
   sheetFormat: SheetFormat
   onChange: (format: SheetFormat) => void
+  portraitOnly?: boolean
 }) {
-  const formats: SheetFormat[] = ['a4-portrait', 'a5-double-landscape']
+  const formats: SheetFormat[] = portraitOnly ? ['a4-portrait'] : ['a4-portrait', 'a5-double-landscape']
   return (
     <div className="settings-section" role="radiogroup" aria-label="Format de page">
       <p className="settings-section-title">Format de page</p>
@@ -443,6 +445,7 @@ export type SheetSettingsProps = {
   onSheetFontChange: (font: SheetFontId) => void
   sheetFormat: SheetFormat
   onSheetFormatChange: (format: SheetFormat) => void
+  portraitOnly?: boolean
   printCorrections: boolean
   onPrintCorrectionsChange: (include: boolean) => void
   hideChrome: boolean
@@ -464,6 +467,7 @@ export function SheetSettings({
   onSheetFontChange,
   sheetFormat,
   onSheetFormatChange,
+  portraitOnly,
   printCorrections,
   onPrintCorrectionsChange,
   hideChrome,
@@ -480,7 +484,7 @@ export function SheetSettings({
     <>
       <FontSizeSection fontSize={fontSize} onChange={onFontSizeChange} sheetFont={sheetFont} onSheetFontChange={onSheetFontChange} />
       <ColorSection themeColor={themeColor} onChange={onThemeColor} />
-      <FormatSection sheetFormat={sheetFormat} onChange={onSheetFormatChange} />
+      <FormatSection sheetFormat={sheetFormat} onChange={onSheetFormatChange} portraitOnly={portraitOnly} />
       <PageBorderSection pageBorder={pageBorder} onChange={onPageBorderChange} />
       <MarginSection sheetMargin={sheetMargin} onChange={onSheetMarginChange} />
       <PrintCorrectionsSection printCorrections={printCorrections} onChange={onPrintCorrectionsChange} />
