@@ -447,6 +447,18 @@ test('les résumés 601 à 605 reprennent 92 paragraphes et gardent les repères
   assert.match(text('605'), /3 à 6 lignes[\s\S]*10 mm[\s\S]*1950 Sion[\s\S]*affranchissement[\s\S]*tri séquencé[\s\S]*My Post 24/)
 })
 
+test('les résumés 606 à 610 reprennent 100 paragraphes et gardent les contraintes des modes de transport', () => {
+  const reviewed = validateReviewedTheorySummaries('logistique-resumes-distribution-transports-v134', 'logistique-resumes-distribution-transports-v135',
+    { 606: 23, 607: 28, 608: 18, 609: 18, 610: 13 }, '../../docs/logistique/preparation/registre-resumes-606-610-v135.tsv')
+  const text = (code) => reviewed.find(({ module }) => code === module).summaryBlocks.map(({ text }) => text).join('\n')
+  assert(reviewed.every(({ approvedFor }) => approvedFor.includes('AFP') && approvedFor.includes('CFC')))
+  assert.match(text('606'), /9,81 m\/s²[\s\S]*20 %[\s\S]*25 %[\s\S]*zone verte[\s\S]*122 km[\s\S]*98,35 CHF[\s\S]*72,30 CHF/)
+  assert.match(text('607'), /Lötschberg[\s\S]*34,7 km[\s\S]*Saint-Gothard[\s\S]*57 km[\s\S]*Ceneri[\s\S]*15,4 km[\s\S]*1:2[\s\S]*1:3[\s\S]*25 %[\s\S]*RID[\s\S]*numéro ONU/)
+  assert.match(text('608'), /BUP[\s\S]*ULD[\s\S]*belly freight[\s\S]*DGR[\s\S]*Air Waybill \(AWB\)[\s\S]*non négociable/)
+  assert.match(text('609'), /2 800 t[\s\S]*147 camions[\s\S]*1 mile nautique \(NM\) = 1,852 km[\s\S]*1 TEU[\s\S]*2 TEU[\s\S]*spreader[\s\S]*roulis[\s\S]*tangage/)
+  assert.match(text('610'), /ferroutage accompagné \(ROLA\)[\s\S]*ferroutage non accompagné[\s\S]*1 pied = 30,48 cm[\s\S]*ACTS[\s\S]*Cargo Domino[\s\S]*Cargo Sous Terrain/)
+})
+
 test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
   for (const diploma of ['CFC', 'AFP']) {
     for (const logistiqueTheoryView of ['complet', 'resume']) {
