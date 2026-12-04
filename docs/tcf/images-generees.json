@@ -198465,6 +198465,822 @@
       ],
       "review_note": "Les feuilles de menthe et les rondelles de citron sont nettes à côté de la tasse.",
       "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "id": "edito-lieux-accrobranche",
+      "label": "Faire de l’accrobranche en forêt",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/accrobranche.png",
+      "source_png": "exec-9ab94e24-95d2-4ae3-a218-067d732ecc82.png",
+      "source_sha256": "79c85f76aba4f29a7ea48f5de7c5442f4246bffa7197228fec73f9b7943af335",
+      "sha256": "79c85f76aba4f29a7ea48f5de7c5442f4246bffa7197228fec73f9b7943af335",
+      "bytes": 3121890,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les casques, les lignes de sécurité et le pont de rondins entre deux plateformes situent clairement l’activité.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-acheter-repas",
+      "label": "Payer des repas à emporter",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/acheter-repas.png",
+      "source_png": "exec-847ea687-094f-49b1-a3c7-39aa439c361b.png",
+      "source_sha256": "ec504fdae814ae8b0f861ee0c6768e3adca44546f139fcdd5c31256585dc71c6",
+      "sha256": "ec504fdae814ae8b0f861ee0c6768e3adca44546f139fcdd5c31256585dc71c6",
+      "bytes": 2520000,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les deux barquettes et la carte tendue vers le terminal montrent l’achat. Flora porte la même veste que dans les deux autres choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-cabane-arbres",
+      "label": "Une cabane dans les arbres",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/cabane-arbres.png",
+      "source_png": "exec-7fdf5c3f-b763-4c99-9bea-4cb398f56e84.png",
+      "source_sha256": "aa8476a1ba11f6ef3ec43691abf4a02d4f2fbde31766b2795a9bc3f0bef3c51a",
+      "sha256": "aa8476a1ba11f6ef3ec43691abf4a02d4f2fbde31766b2795a9bc3f0bef3c51a",
+      "bytes": 3500407,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "L’escalier monte à une terrasse soutenue entre deux troncs, au-dessus du sol de la forêt.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-chalet-montagne",
+      "label": "Un chalet à la montagne",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/chalet-montagne.png",
+      "source_png": "exec-8f71196c-a752-4953-9666-74b3f6c1480a.png",
+      "source_sha256": "1d2bbf4235069c2e19ef3cbba57cd33ec6061a196d4d0c7025c5b295a555a2f4",
+      "sha256": "1d2bbf4235069c2e19ef3cbba57cd33ec6061a196d4d0c7025c5b295a555a2f4",
+      "bytes": 3258331,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le balcon en bois et les montagnes placent le chalet dans un environnement alpin.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-exposition-maquettes",
+      "label": "Visiter une exposition de maquettes",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-maquettes.png",
+      "source_png": "exec-efae7cd1-38ea-4f29-aaf0-f9c5642f61bc.png",
+      "source_sha256": "17c0b5630561bd5f39c43c252e25e4658b0a2446675f3dfbde9c273d60d2f2ab",
+      "sha256": "17c0b5630561bd5f39c43c252e25e4658b0a2446675f3dfbde9c273d60d2f2ab",
+      "bytes": 2602341,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les petits bâtiments, un pont et une gare sont disposés sur des tables. Les mêmes visiteurs servent de repère pour leur échelle.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-exposition-peintures",
+      "label": "Visiter une exposition de peintures",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-peintures.png",
+      "source_png": "exec-6ec35adc-021f-47cd-a03c-32e0000bc7de.png",
+      "source_sha256": "ef59c035bbcf3818c36d3aaa20419ab3015b8dc49a6286116de81ac57b4d9685",
+      "sha256": "ef59c035bbcf3818c36d3aaa20419ab3015b8dc49a6286116de81ac57b4d9685",
+      "bytes": 2851312,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les deux visiteurs regardent des paysages et une nature morte peints, tous encadrés sur le mur.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-exposition-photographies",
+      "label": "Visiter une exposition de photographies",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-photographies.png",
+      "source_png": "exec-f7585ab5-4c1c-4826-90e1-de2e2866f969.png",
+      "source_sha256": "7c9180aa1859f6068905461f097646cb7263caf0b05c504a30f6ccdafcccbeb7",
+      "sha256": "7c9180aa1859f6068905461f097646cb7263caf0b05c504a30f6ccdafcccbeb7",
+      "bytes": 2333586,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les portraits et les scènes urbaines sont reconnaissables comme des tirages photographiques en noir et blanc. Les deux visiteurs gardent les mêmes silhouettes que devant les tableaux.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-lagon",
+      "label": "Un vaste lagon tropical",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/lagon.png",
+      "source_png": "exec-408d924b-9bd7-407d-9ceb-d8095ee4093b.png",
+      "source_sha256": "e1510421962aa3377692b03c60cabd18200c549ad736e45f66dc045e840470c1",
+      "sha256": "e1510421962aa3377692b03c60cabd18200c549ad736e45f66dc045e840470c1",
+      "bytes": 2896860,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co306-deserts-dunes-dessine.webp",
+          "sha256": "173c4b22c27810b2b6e2a0865a57e35bb69862378da0e365dbb346eda514edfd"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co306-glaciers-sommets-dessine.webp",
+          "sha256": "6cedd9be041b85e629249ddd81a7ef67cf1be26fa2922ae8c8fb0ee27de62472"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-deserts-dunes-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-glaciers-sommets-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-deserts-dunes-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co306-glaciers-sommets-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le récif sépare l’eau claire du lagon de l’océan plus sombre. Le cadrage montre le paysage seul, comme les deux autres choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-louer-voiture",
+      "label": "Louer une voiture au comptoir",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/louer-voiture.png",
+      "source_png": "exec-a0c6e4d6-56fa-4d66-a2fa-e4866fba4d30.png",
+      "source_sha256": "7383928df105405067b882952e62940e17bb08c2d48fa3d48c64189b28261b92",
+      "sha256": "7383928df105405067b882952e62940e17bb08c2d48fa3d48c64189b28261b92",
+      "bytes": 2621024,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Le contrat et la remise des clés occupent le centre de la scène. Le pictogramme et les voitures visibles derrière la vitre précisent le service.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-maison-plage",
+      "label": "Une maison sur la plage",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/maison-plage.png",
+      "source_png": "exec-d90a6180-e04f-4da1-bcc5-281f4ba6c048.png",
+      "source_sha256": "0f8db7c726a677cb66f30203f34925cd4a74cd93b9b87df46ee3405ea7b6b61c",
+      "sha256": "0f8db7c726a677cb66f30203f34925cd4a74cd93b9b87df46ee3405ea7b6b61c",
+      "bytes": 2732007,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "L’escalier de la maison donne directement sur le sable. La mer est visible sur le côté.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-peniche-logement",
+      "label": "Une péniche aménagée",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/peniche-logement.png",
+      "source_png": "exec-714d6222-269b-40a7-93ba-951a45287012.png",
+      "source_sha256": "eb20aba20d79109229821226e6baeffbc2a86bcc06bda28b316c268c3b13b775",
+      "sha256": "eb20aba20d79109229821226e6baeffbc2a86bcc06bda28b316c268c3b13b775",
+      "bytes": 3202078,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les grandes fenêtres, la passerelle et le mobilier de terrasse donnent à la péniche un aspect habité.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-reserver-hotel",
+      "label": "Réserver un hôtel sur un ordinateur",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/reserver-hotel.png",
+      "source_png": "exec-4ced1d6c-5d11-4055-9226-f57571f516a2.png",
+      "source_sha256": "7008ff60a62f8c1350caec93be5fef45563fd0e58bec2932793dedd99432dbb8",
+      "sha256": "7008ff60a62f8c1350caec93be5fef45563fd0e58bec2932793dedd99432dbb8",
+      "bytes": 2929090,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La photo de la chambre et les cases de sélection se lisent sur le même écran. L'action repose sur l'image et le geste.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-roulotte-cheval",
+      "label": "Une roulotte tirée par un cheval",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/roulotte-cheval.png",
+      "source_png": "exec-ce175dcf-9c13-410a-a536-acf94e87e09f.png",
+      "source_sha256": "4df9590b9f66cb7874b163ef60e31b03aa42ea5b7a6ff738df635425628497d3",
+      "sha256": "4df9590b9f66cb7874b163ef60e31b03aa42ea5b7a6ff738df635425628497d3",
+      "bytes": 1931637,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "La roulotte en bois et son attelage se lisent de profil sur le même fond ivoire que les autres véhicules.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-spectacle-cirque",
+      "label": "Un spectacle sous le chapiteau",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/spectacle-cirque.png",
+      "source_png": "exec-e501eac8-060a-411c-a56e-ea62dc827ba1.png",
+      "source_sha256": "73e5153200817a13b07232fbd52eedf62f0a7676c3814850c89f9c59bbcece89",
+      "sha256": "73e5153200817a13b07232fbd52eedf62f0a7676c3814850c89f9c59bbcece89",
+      "bytes": 2713786,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les balles de jonglage, la piste ronde et la toile rayée distinguent le cirque de la salle de concert et du théâtre.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-tram-descendre-avant",
+      "label": "Descendre par la porte avant du tramway",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/tram-descendre-avant.png",
+      "source_png": "exec-ce3f85e1-abaf-47d7-84ce-f52c8d8058b1.png",
+      "source_sha256": "e9d83a8cb86d4cc17197fe555ea089b40a13d2689e41bb54b94ca34a39f59f57",
+      "sha256": "e9d83a8cb86d4cc17197fe555ea089b40a13d2689e41bb54b94ca34a39f59f57",
+      "bytes": 2637980,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Un voyageur pose le pied sur le quai en passant par la porte ouverte juste derrière la cabine.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-tram-rejoindre-conducteur",
+      "label": "Rejoindre le conducteur du tramway",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/tram-rejoindre-conducteur.png",
+      "source_png": "exec-3167348d-ffcb-47c1-b7d2-f6668ccef792.png",
+      "source_sha256": "a125d425334328f4a02816b58b3b727ece0f1dabcb4e2e022ab23d6f758a3ca2",
+      "sha256": "a125d425334328f4a02816b58b3b727ece0f1dabcb4e2e022ab23d6f758a3ca2",
+      "bytes": 2483853,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Un passager debout dans l’allée parle au conducteur resté derrière les commandes à l’avant.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "id": "edito-lieux-tram-rester-assis",
+      "label": "Rester assis dans le tramway",
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/tram-rester-assis.png",
+      "source_png": "exec-05d624ac-ef2e-4acb-ad52-2d59bbb149d0.png",
+      "source_sha256": "50b90bce0ebcfcea47a2f8c0cf808c833a9ef114415dcac28d8615959a2ad991",
+      "sha256": "50b90bce0ebcfcea47a2f8c0cf808c833a9ef114415dcac28d8615959a2ad991",
+      "bytes": 2620857,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "edito-qcm-lieux-deplacements-20261204",
+      "style_reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+      "reference_images": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "style_references": [
+        "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ],
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "81d63cf24bfea62988f0b470b038413b8eea4e9a",
+        "references": [
+          "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé",
+        "Édito"
+      ],
+      "review_note": "Les trois passagers restent sur les sièges. La porte vitrée voisine de la cabine est fermée.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
     }
   ]
 }

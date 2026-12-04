@@ -23595,6 +23595,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "De l’accrobranche"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-lieux/accrobranche.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/salle-cinema.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-actions/competition-judo.png"
+              }
+            ]
           }
         }
       },
@@ -23723,6 +23741,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Une exposition de peinture"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-peintures.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-photographies.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-maquettes.png"
+              }
+            ]
           }
         }
       },
@@ -23997,6 +24033,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un spectacle de cirque"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-lieux/spectacle-cirque.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-lot20f-concert-classique.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co306-theatre-dessine.webp"
+              }
+            ]
           }
         },
         "audio": 4
@@ -24520,6 +24574,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "En roulotte"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-lieux/roulotte-cheval.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/catalogue/vehicules/camping-car.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+              }
+            ]
           }
         }
       },
@@ -24628,6 +24700,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Dans les arbres"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-lieux/cabane-arbres.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-chateau-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-lieux/maison-plage.png"
+              }
+            ]
           }
         }
       },
@@ -24709,6 +24799,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un chalet en montagne"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-lieux/chalet-montagne.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-a1-hotel-facade.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-lieux/peniche-logement.png"
+              }
+            ]
           }
         }
       },
@@ -33165,6 +33273,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Un très grand lagon"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-lieux/lagon.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-deserts-dunes-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co306-glaciers-sommets-dessine.webp"
+              }
+            ]
           }
         }
       },
@@ -33879,6 +34005,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Rester à leur place sans ouvrir les portes"
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/edito-lieux/tram-rester-assis.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/edito-lieux/tram-descendre-avant.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/edito-lieux/tram-rejoindre-conducteur.png"
+              }
+            ]
           }
         },
         "audio": 1

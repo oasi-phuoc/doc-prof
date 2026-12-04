@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9791,
-    "visually_reviewed": 6243,
+    "total": 9808,
+    "visually_reviewed": 6260,
     "pending": 0,
     "not_started": 3548,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 179,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 5982,
+      "TCF": 5999,
       "Vocabulaire": 2226,
       "Vie scolaire": 108
     }
@@ -171403,6 +171403,348 @@
       ],
       "review_note": "Les feuilles de menthe et les rondelles de citron sont nettes à côté de la tasse.",
       "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-actions-quantites-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/accrobranche.png",
+      "sha256": "79c85f76aba4f29a7ea48f5de7c5442f4246bffa7197228fec73f9b7943af335",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Faire de l’accrobranche en forêt",
+      "previous_keywords": "accrobranche forêt harnais casque pont suspendu",
+      "current_label": "Faire de l’accrobranche en forêt",
+      "current_keywords": "accrobranche forêt harnais casque pont suspendu",
+      "visual_label": "Faire de l’accrobranche en forêt",
+      "visual_keywords": [
+        "accrobranche",
+        "forêt",
+        "harnais",
+        "casque",
+        "pont suspendu"
+      ],
+      "review_note": "Les casques, les lignes de sécurité et le pont de rondins entre deux plateformes situent clairement l’activité.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/acheter-repas.png",
+      "sha256": "ec504fdae814ae8b0f861ee0c6768e3adca44546f139fcdd5c31256585dc71c6",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Payer des repas à emporter",
+      "previous_keywords": "repas plat à emporter paiement carte comptoir traiteur",
+      "current_label": "Payer des repas à emporter",
+      "current_keywords": "repas plat à emporter paiement carte comptoir traiteur",
+      "visual_label": "Payer des repas à emporter",
+      "visual_keywords": [
+        "repas",
+        "plat à emporter",
+        "paiement",
+        "carte",
+        "comptoir",
+        "traiteur"
+      ],
+      "review_note": "Les deux barquettes et la carte tendue vers le terminal montrent l’achat. Flora porte la même veste que dans les deux autres choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/cabane-arbres.png",
+      "sha256": "aa8476a1ba11f6ef3ec43691abf4a02d4f2fbde31766b2795a9bc3f0bef3c51a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une cabane dans les arbres",
+      "previous_keywords": "cabane arbres forêt bois escalier",
+      "current_label": "Une cabane dans les arbres",
+      "current_keywords": "cabane arbres forêt bois escalier",
+      "visual_label": "Une cabane dans les arbres",
+      "visual_keywords": [
+        "cabane",
+        "arbres",
+        "forêt",
+        "bois",
+        "escalier"
+      ],
+      "review_note": "L’escalier monte à une terrasse soutenue entre deux troncs, au-dessus du sol de la forêt.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/chalet-montagne.png",
+      "sha256": "1d2bbf4235069c2e19ef3cbba57cd33ec6061a196d4d0c7025c5b295a555a2f4",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un chalet à la montagne",
+      "previous_keywords": "chalet bois montagne balcon alpage",
+      "current_label": "Un chalet à la montagne",
+      "current_keywords": "chalet bois montagne balcon alpage",
+      "visual_label": "Un chalet à la montagne",
+      "visual_keywords": [
+        "chalet",
+        "bois",
+        "montagne",
+        "balcon",
+        "alpage"
+      ],
+      "review_note": "Le balcon en bois et les montagnes placent le chalet dans un environnement alpin.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-maquettes.png",
+      "sha256": "17c0b5630561bd5f39c43c252e25e4658b0a2446675f3dfbde9c273d60d2f2ab",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Visiter une exposition de maquettes",
+      "previous_keywords": "maquettes miniatures bâtiments exposition galerie",
+      "current_label": "Visiter une exposition de maquettes",
+      "current_keywords": "maquettes miniatures bâtiments exposition galerie",
+      "visual_label": "Visiter une exposition de maquettes",
+      "visual_keywords": [
+        "maquettes",
+        "miniatures",
+        "bâtiments",
+        "exposition",
+        "galerie"
+      ],
+      "review_note": "Les petits bâtiments, un pont et une gare sont disposés sur des tables. Les mêmes visiteurs servent de repère pour leur échelle.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-peintures.png",
+      "sha256": "ef59c035bbcf3818c36d3aaa20419ab3015b8dc49a6286116de81ac57b4d9685",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Visiter une exposition de peintures",
+      "previous_keywords": "peinture tableaux exposition galerie visite",
+      "current_label": "Visiter une exposition de peintures",
+      "current_keywords": "peinture tableaux exposition galerie visite",
+      "visual_label": "Visiter une exposition de peintures",
+      "visual_keywords": [
+        "peinture",
+        "tableaux",
+        "exposition",
+        "galerie",
+        "visite"
+      ],
+      "review_note": "Les deux visiteurs regardent des paysages et une nature morte peints, tous encadrés sur le mur.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-photographies.png",
+      "sha256": "7c9180aa1859f6068905461f097646cb7263caf0b05c504a30f6ccdafcccbeb7",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Visiter une exposition de photographies",
+      "previous_keywords": "photographies portraits noir et blanc exposition galerie",
+      "current_label": "Visiter une exposition de photographies",
+      "current_keywords": "photographies portraits noir et blanc exposition galerie",
+      "visual_label": "Visiter une exposition de photographies",
+      "visual_keywords": [
+        "photographies",
+        "portraits",
+        "noir et blanc",
+        "exposition",
+        "galerie"
+      ],
+      "review_note": "Les portraits et les scènes urbaines sont reconnaissables comme des tirages photographiques en noir et blanc. Les deux visiteurs gardent les mêmes silhouettes que devant les tableaux.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/lagon.png",
+      "sha256": "e1510421962aa3377692b03c60cabd18200c549ad736e45f66dc045e840470c1",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un vaste lagon tropical",
+      "previous_keywords": "lagon îlots récif océan eau turquoise",
+      "current_label": "Un vaste lagon tropical",
+      "current_keywords": "lagon îlots récif océan eau turquoise",
+      "visual_label": "Un vaste lagon tropical",
+      "visual_keywords": [
+        "lagon",
+        "îlots",
+        "récif",
+        "océan",
+        "eau turquoise"
+      ],
+      "review_note": "Le récif sépare l’eau claire du lagon de l’océan plus sombre. Le cadrage montre le paysage seul, comme les deux autres choix.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/louer-voiture.png",
+      "sha256": "7383928df105405067b882952e62940e17bb08c2d48fa3d48c64189b28261b92",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Louer une voiture au comptoir",
+      "previous_keywords": "voiture location clés contrat comptoir valise",
+      "current_label": "Louer une voiture au comptoir",
+      "current_keywords": "voiture location clés contrat comptoir valise",
+      "visual_label": "Louer une voiture au comptoir",
+      "visual_keywords": [
+        "voiture",
+        "location",
+        "clés",
+        "contrat",
+        "comptoir",
+        "valise"
+      ],
+      "review_note": "Le contrat et la remise des clés occupent le centre de la scène. Le pictogramme et les voitures visibles derrière la vitre précisent le service.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/maison-plage.png",
+      "sha256": "0f8db7c726a677cb66f30203f34925cd4a74cd93b9b87df46ee3405ea7b6b61c",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une maison sur la plage",
+      "previous_keywords": "maison plage sable mer pilotis",
+      "current_label": "Une maison sur la plage",
+      "current_keywords": "maison plage sable mer pilotis",
+      "visual_label": "Une maison sur la plage",
+      "visual_keywords": [
+        "maison",
+        "plage",
+        "sable",
+        "mer",
+        "pilotis"
+      ],
+      "review_note": "L’escalier de la maison donne directement sur le sable. La mer est visible sur le côté.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/peniche-logement.png",
+      "sha256": "eb20aba20d79109229821226e6baeffbc2a86bcc06bda28b316c268c3b13b775",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une péniche aménagée",
+      "previous_keywords": "péniche canal logement bateau passerelle",
+      "current_label": "Une péniche aménagée",
+      "current_keywords": "péniche canal logement bateau passerelle",
+      "visual_label": "Une péniche aménagée",
+      "visual_keywords": [
+        "péniche",
+        "canal",
+        "logement",
+        "bateau",
+        "passerelle"
+      ],
+      "review_note": "Les grandes fenêtres, la passerelle et le mobilier de terrasse donnent à la péniche un aspect habité.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/reserver-hotel.png",
+      "sha256": "7008ff60a62f8c1350caec93be5fef45563fd0e58bec2932793dedd99432dbb8",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Réserver un hôtel sur un ordinateur",
+      "previous_keywords": "hôtel réservation chambre calendrier ordinateur",
+      "current_label": "Réserver un hôtel sur un ordinateur",
+      "current_keywords": "hôtel réservation chambre calendrier ordinateur",
+      "visual_label": "Réserver un hôtel sur un ordinateur",
+      "visual_keywords": [
+        "hôtel",
+        "réservation",
+        "chambre",
+        "calendrier",
+        "ordinateur"
+      ],
+      "review_note": "La photo de la chambre et les cases de sélection se lisent sur le même écran. L'action repose sur l'image et le geste.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/roulotte-cheval.png",
+      "sha256": "4df9590b9f66cb7874b163ef60e31b03aa42ea5b7a6ff738df635425628497d3",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une roulotte tirée par un cheval",
+      "previous_keywords": "roulotte cheval attelage bois roues",
+      "current_label": "Une roulotte tirée par un cheval",
+      "current_keywords": "roulotte cheval attelage bois roues",
+      "visual_label": "Une roulotte tirée par un cheval",
+      "visual_keywords": [
+        "roulotte",
+        "cheval",
+        "attelage",
+        "bois",
+        "roues"
+      ],
+      "review_note": "La roulotte en bois et son attelage se lisent de profil sur le même fond ivoire que les autres véhicules.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/spectacle-cirque.png",
+      "sha256": "73e5153200817a13b07232fbd52eedf62f0a7676c3814850c89f9c59bbcece89",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un spectacle sous le chapiteau",
+      "previous_keywords": "cirque jonglage chapiteau piste public",
+      "current_label": "Un spectacle sous le chapiteau",
+      "current_keywords": "cirque jonglage chapiteau piste public",
+      "visual_label": "Un spectacle sous le chapiteau",
+      "visual_keywords": [
+        "cirque",
+        "jonglage",
+        "chapiteau",
+        "piste",
+        "public"
+      ],
+      "review_note": "Les balles de jonglage, la piste ronde et la toile rayée distinguent le cirque de la salle de concert et du théâtre.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/tram-descendre-avant.png",
+      "sha256": "e9d83a8cb86d4cc17197fe555ea089b40a13d2689e41bb54b94ca34a39f59f57",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Descendre par la porte avant du tramway",
+      "previous_keywords": "tramway descendre porte avant arrêt quai",
+      "current_label": "Descendre par la porte avant du tramway",
+      "current_keywords": "tramway descendre porte avant arrêt quai",
+      "visual_label": "Descendre par la porte avant du tramway",
+      "visual_keywords": [
+        "tramway",
+        "descendre",
+        "porte avant",
+        "arrêt",
+        "quai"
+      ],
+      "review_note": "Un voyageur pose le pied sur le quai en passant par la porte ouverte juste derrière la cabine.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/tram-rejoindre-conducteur.png",
+      "sha256": "a125d425334328f4a02816b58b3b727ece0f1dabcb4e2e022ab23d6f758a3ca2",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Rejoindre le conducteur du tramway",
+      "previous_keywords": "tramway conducteur cabine passager allée",
+      "current_label": "Rejoindre le conducteur du tramway",
+      "current_keywords": "tramway conducteur cabine passager allée",
+      "visual_label": "Rejoindre le conducteur du tramway",
+      "visual_keywords": [
+        "tramway",
+        "conducteur",
+        "cabine",
+        "passager",
+        "allée"
+      ],
+      "review_note": "Un passager debout dans l’allée parle au conducteur resté derrière les commandes à l’avant.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/tram-rester-assis.png",
+      "sha256": "50b90bce0ebcfcea47a2f8c0cf808c833a9ef114415dcac28d8615959a2ad991",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Rester assis dans le tramway",
+      "previous_keywords": "tramway passagers assis portes fermées conducteur",
+      "current_label": "Rester assis dans le tramway",
+      "current_keywords": "tramway passagers assis portes fermées conducteur",
+      "visual_label": "Rester assis dans le tramway",
+      "visual_keywords": [
+        "tramway",
+        "passagers",
+        "assis",
+        "portes fermées",
+        "conducteur"
+      ],
+      "review_note": "Les trois passagers restent sur les sièges. La porte vitrée voisine de la cabine est fermée.",
+      "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-lieux-deplacements-20261204.json"
     }
   ]
 }

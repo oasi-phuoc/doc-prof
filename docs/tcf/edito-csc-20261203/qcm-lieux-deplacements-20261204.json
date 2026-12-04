@@ -1,0 +1,514 @@
+{
+  "date": "2026-12-04",
+  "scope": "Nouveaux formats Image pour la compréhension orale Édito CSC A1 et B1.",
+  "summary": {
+    "new_image_questions": 9,
+    "new_csc_questions": 1,
+    "new_b1_questions": 8,
+    "edito_image_questions_total": 100,
+    "generated_images": 17,
+    "generated_choices": 17,
+    "reused_choices": 10
+  },
+  "questions": [
+    {
+      "exercise": "tcf-edito-csc-100",
+      "question": "De quoi Flora va-t-elle s’occuper en plus des billets ?",
+      "question_index": 6,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "De louer une voiture",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/louer-voiture.png"
+        },
+        {
+          "choice": "b",
+          "answer": "De réserver un hôtel",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/reserver-hotel.png"
+        },
+        {
+          "choice": "c",
+          "answer": "D’acheter les repas",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/acheter-repas.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-005",
+      "question": "Quelle sortie la famille de Lucie a-t-elle faite le dimanche ?",
+      "question_index": 9,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "De l’accrobranche",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/accrobranche.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Une séance de cinéma",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/salle-cinema.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Une compétition de judo",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-actions/competition-judo.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-009",
+      "question": "Quel genre d’exposition Louise a-t-elle visitée ?",
+      "question_index": 3,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Une exposition de peinture",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-peintures.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Une exposition de photos",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-photographies.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Une exposition de maquettes",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-maquettes.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-010",
+      "question": "Pour quel type de spectacle faut-il s’installer ?",
+      "question_index": 7,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un spectacle de cirque",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/spectacle-cirque.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Un concert de musique classique",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/qcm-lot20f-concert-classique.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Une pièce de théâtre",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-theatre-dessine.webp"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-014",
+      "question": "Comment Charlotte est-elle partie avec sa famille ?",
+      "question_index": 1,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "En roulotte",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/roulotte-cheval.png"
+        },
+        {
+          "choice": "b",
+          "answer": "En camping-car",
+          "correct": false,
+          "image": "/lib/images/tcf/catalogue/vehicules/camping-car.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "En train",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-014",
+      "question": "Où Achille a-t-il séjourné ?",
+      "question_index": 5,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Dans les arbres",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/cabane-arbres.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Dans un château",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co834-chateau-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Dans une maison sur la plage",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/maison-plage.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-014",
+      "question": "Quel logement Achille envisage-t-il pour ses prochaines vacances ?",
+      "question_index": 8,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un chalet en montagne",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/chalet-montagne.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Un hôtel en ville",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/qcm-a1-hotel-facade.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Une péniche",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/peniche-logement.png"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-110",
+      "question": "Quel milieu naturel Clément Katoa cite-t-il parmi les richesses de l’archipel ?",
+      "question_index": 3,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Un très grand lagon",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/lagon.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Un désert de dunes",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-deserts-dunes-dessine.webp"
+        },
+        {
+          "choice": "c",
+          "answer": "Une région de glaciers",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/co306-glaciers-sommets-dessine.webp"
+        }
+      ]
+    },
+    {
+      "exercise": "tcf-edito-b1-118",
+      "question": "Que doivent faire les voyageurs dans le tramway à l’arrêt ?",
+      "question_index": 2,
+      "choices": [
+        {
+          "choice": "a",
+          "answer": "Rester à leur place sans ouvrir les portes",
+          "correct": true,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/tram-rester-assis.png"
+        },
+        {
+          "choice": "b",
+          "answer": "Descendre par la porte avant",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/tram-descendre-avant.png"
+        },
+        {
+          "choice": "c",
+          "answer": "Rejoindre le conducteur en tête du tramway",
+          "correct": false,
+          "image": "/lib/images/tcf/qcm-audit/edito-lieux/tram-rejoindre-conducteur.png"
+        }
+      ]
+    }
+  ],
+  "new_images": [
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/accrobranche.png",
+      "sha256": "79c85f76aba4f29a7ea48f5de7c5442f4246bffa7197228fec73f9b7943af335",
+      "label": "Faire de l’accrobranche en forêt",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "Les casques, les lignes de sécurité et le pont de rondins entre deux plateformes situent clairement l’activité."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/acheter-repas.png",
+      "sha256": "ec504fdae814ae8b0f861ee0c6768e3adca44546f139fcdd5c31256585dc71c6",
+      "label": "Payer des repas à emporter",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Les deux barquettes et la carte tendue vers le terminal montrent l’achat. Flora porte la même veste que dans les deux autres choix."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/cabane-arbres.png",
+      "sha256": "aa8476a1ba11f6ef3ec43691abf4a02d4f2fbde31766b2795a9bc3f0bef3c51a",
+      "label": "Une cabane dans les arbres",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "L’escalier monte à une terrasse soutenue entre deux troncs, au-dessus du sol de la forêt."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/chalet-montagne.png",
+      "sha256": "1d2bbf4235069c2e19ef3cbba57cd33ec6061a196d4d0c7025c5b295a555a2f4",
+      "label": "Un chalet à la montagne",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "Le balcon en bois et les montagnes placent le chalet dans un environnement alpin."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-maquettes.png",
+      "sha256": "17c0b5630561bd5f39c43c252e25e4658b0a2446675f3dfbde9c273d60d2f2ab",
+      "label": "Visiter une exposition de maquettes",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Les petits bâtiments, un pont et une gare sont disposés sur des tables. Les mêmes visiteurs servent de repère pour leur échelle."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-peintures.png",
+      "sha256": "ef59c035bbcf3818c36d3aaa20419ab3015b8dc49a6286116de81ac57b4d9685",
+      "label": "Visiter une exposition de peintures",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Les deux visiteurs regardent des paysages et une nature morte peints, tous encadrés sur le mur."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/exposition-photographies.png",
+      "sha256": "7c9180aa1859f6068905461f097646cb7263caf0b05c504a30f6ccdafcccbeb7",
+      "label": "Visiter une exposition de photographies",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Les portraits et les scènes urbaines sont reconnaissables comme des tirages photographiques en noir et blanc. Les deux visiteurs gardent les mêmes silhouettes que devant les tableaux."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/lagon.png",
+      "sha256": "e1510421962aa3377692b03c60cabd18200c549ad736e45f66dc045e840470c1",
+      "label": "Un vaste lagon tropical",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co306-deserts-dunes-dessine.webp",
+          "sha256": "173c4b22c27810b2b6e2a0865a57e35bb69862378da0e365dbb346eda514edfd"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co306-glaciers-sommets-dessine.webp",
+          "sha256": "6cedd9be041b85e629249ddd81a7ef67cf1be26fa2922ae8c8fb0ee27de62472"
+        }
+      ],
+      "review_note": "Le récif sépare l’eau claire du lagon de l’océan plus sombre. Le cadrage montre le paysage seul, comme les deux autres choix."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/louer-voiture.png",
+      "sha256": "7383928df105405067b882952e62940e17bb08c2d48fa3d48c64189b28261b92",
+      "label": "Louer une voiture au comptoir",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Le contrat et la remise des clés occupent le centre de la scène. Le pictogramme et les voitures visibles derrière la vitre précisent le service."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/maison-plage.png",
+      "sha256": "0f8db7c726a677cb66f30203f34925cd4a74cd93b9b87df46ee3405ea7b6b61c",
+      "label": "Une maison sur la plage",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "L’escalier de la maison donne directement sur le sable. La mer est visible sur le côté."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/peniche-logement.png",
+      "sha256": "eb20aba20d79109229821226e6baeffbc2a86bcc06bda28b316c268c3b13b775",
+      "label": "Une péniche aménagée",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "Les grandes fenêtres, la passerelle et le mobilier de terrasse donnent à la péniche un aspect habité."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/reserver-hotel.png",
+      "sha256": "7008ff60a62f8c1350caec93be5fef45563fd0e58bec2932793dedd99432dbb8",
+      "label": "Réserver un hôtel sur un ordinateur",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "La photo de la chambre et les cases de sélection se lisent sur le même écran. L'action repose sur l'image et le geste."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/roulotte-cheval.png",
+      "sha256": "4df9590b9f66cb7874b163ef60e31b03aa42ea5b7a6ff738df635425628497d3",
+      "label": "Une roulotte tirée par un cheval",
+      "references": [
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "sha256": "1c5390e6f99375b91ca2d8d43ae0b768a997d65730cc9546e287b183a97f7542"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-chemises-dessinees.webp",
+          "sha256": "6beffd32d3752fbcb126ee351cf85ffdf5ac5b27b1324b17561087f471cb42dd"
+        }
+      ],
+      "review_note": "La roulotte en bois et son attelage se lisent de profil sur le même fond ivoire que les autres véhicules."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/spectacle-cirque.png",
+      "sha256": "73e5153200817a13b07232fbd52eedf62f0a7676c3814850c89f9c59bbcece89",
+      "label": "Un spectacle sous le chapiteau",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+          "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+        }
+      ],
+      "review_note": "Les balles de jonglage, la piste ronde et la toile rayée distinguent le cirque de la salle de concert et du théâtre."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/tram-descendre-avant.png",
+      "sha256": "e9d83a8cb86d4cc17197fe555ea089b40a13d2689e41bb54b94ca34a39f59f57",
+      "label": "Descendre par la porte avant du tramway",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Un voyageur pose le pied sur le quai en passant par la porte ouverte juste derrière la cabine."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/tram-rejoindre-conducteur.png",
+      "sha256": "a125d425334328f4a02816b58b3b727ece0f1dabcb4e2e022ab23d6f758a3ca2",
+      "label": "Rejoindre le conducteur du tramway",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Un passager debout dans l’allée parle au conducteur resté derrière les commandes à l’avant."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/edito-lieux/tram-rester-assis.png",
+      "sha256": "50b90bce0ebcfcea47a2f8c0cf808c833a9ef114415dcac28d8615959a2ad991",
+      "label": "Rester assis dans le tramway",
+      "references": [
+        {
+          "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+          "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+        },
+        {
+          "path": "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+          "sha256": "3912297b79fc7fa60d1c2722afdeba242d2f2c504e8140e08f8ce28ce9d71538"
+        }
+      ],
+      "review_note": "Les trois passagers restent sur les sièges. La porte vitrée voisine de la cabine est fermée."
+    }
+  ]
+}
