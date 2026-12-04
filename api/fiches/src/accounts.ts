@@ -9,7 +9,6 @@ export interface AccountsEnv {
  ACCESS_DOMAINS_LOG?: string
  ACCESS_LOG_RATE_LIMIT?: { limit(input: { key: string }): Promise<{ success: boolean }> }
 }
-export const MINIMUM_DOMAINS = ['algèbre', 'géométrie', 'alphabetisation']
 export type PersonalUser = { id: string; givenName: string; familyName: string; email: string; account: 'partial' | 'full' | 'admin'; domains: string[] }
 type UserRow = { domains: string; id: string; given_name: string; family_name: string; email: string; account: PersonalUser['account']; password_hash: string; password_salt: string; verified_at: string | null; failed_logins: number; locked_until: number }
 type Reply = (status: number, body: unknown) => Response
@@ -30,7 +29,7 @@ async function passwordHash(password: string, salt: string) {
  const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits'])
  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', iterations: 100000, salt: encoder.encode(salt) }, key, 256))
 }
-const profile = (r: UserRow): PersonalUser => ({ id: r.id, givenName: r.given_name, familyName: r.family_name, email: r.email, account: r.account, domains: [...new Set([...MINIMUM_DOMAINS, ...JSON.parse(r.domains)])] })
+const profile = (r: UserRow): PersonalUser => ({ id: r.id, givenName: r.given_name, familyName: r.family_name, email: r.email, account: r.account, domains: [...new Set<string>(JSON.parse(r.domains))] })
 const validEmail = (s: string) => s.length <= 254 && /^[a-z0-9]+(?:[.!#$%&'*+/=?^_`{|}~-][a-z0-9]+)*@admin\.vs\.ch$/i.test(s)
 const validPassword = (s: string) => s.length >= 8 && s.length <= 128 && /[A-Z]/.test(s) && /[a-z]/.test(s) && /[0-9]/.test(s) && /[^\p{L}\p{N}\s]/u.test(s)
 const name = (v: unknown) => typeof v === 'string' ? v.trim().replace(/\s+/g, ' ') : ''
@@ -67,7 +66,7 @@ async function loginLogistique(request: Request, env: AccountsEnv, reply: Reply)
  if (body instanceof Response) return body
  const code = typeof body.code === 'string' ? body.code.trim() : ''
  if (!code || code.length > 128 || !safeEqual(code, secret)) {
-  return reply(401, { error: 'Code Logistique incorrect. Vérifiez-le et réessayez.' })
+  return reply(401, { error: 'Mot de passe incorrect. Vérifiez et réessayez.' })
  }
 
  const token = 'cfl_' + random()
@@ -89,8 +88,9 @@ export async function createPersonalAccount(request: Request, env: AccountsEnv, 
  if (!validEmail(email)) return reply(400, { error: 'Utilisez une adresse professionnelle @admin.vs.ch.' })
  if (!given || !family || given.length > 60 || family.length > 60) return reply(400, { error: 'Saisissez le prénom et le nom (60 caractères maximum chacun).' })
  if (!validPassword(password)) return reply(400, { error: 'Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.' })
- if (body.domains !== undefined && (!Array.isArray(body.domains) || !body.domains.every(d => typeof d === 'string' && allowedDomains.includes(d)))) return reply(400, { error: 'Choisissez des domaines du catalogue.' })
- const domains = [...new Set([...MINIMUM_DOMAINS, ...(body.domains as string[] | undefined ?? [])])]
+ if (!Array.isArray(body.domains) || !body.domains.length) return reply(400, { error: 'Sélectionnez au moins un module.' })
+ if (!body.domains.every(d => typeof d === 'string' && allowedDomains.includes(d))) return reply(400, { error: 'Choisissez des modules du catalogue.' })
+ const domains = [...new Set(body.domains)]
  const id = crypto.randomUUID(), salt = random(), now = new Date().toISOString()
  // verified_at conserve le schéma historique : il signifie désormais « activé par l’administrateur ».
  const row = await env.DB.prepare("INSERT INTO users (id, given_name, family_name, email, password_hash, password_salt, domains, account, verified_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'partial', ?, ?) ON CONFLICT(email) DO NOTHING RETURNING *").bind(id, given, family, email, await passwordHash(password, salt), salt, JSON.stringify(domains), now, now).first<UserRow>()

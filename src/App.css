@@ -6916,6 +6916,12 @@ textarea.pill-input,
 .account-create-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .account-create-fields .access-field { min-width: 0; }
 .account-create-fields input { min-width: 0; }
+.account-identifier { grid-column: 1 / -1; }
+.account-identifier-control { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: #faf9f6; }
+.account-identifier-control > input { flex: 1 1 0; border: 0; background: transparent; }
+.account-identifier-control > span { padding-inline: 4px 16px; white-space: nowrap; }
+.account-identifier-control:focus-within { outline: 2px solid color-mix(in srgb, var(--purple) 45%, #fff); outline-offset: 1px; }
+.account-identifier-control > input:focus { outline: none; }
 .account-create-fields > p { grid-column: 1 / -1; margin: 0; }
 @media (max-width: 600px) { .account-create-fields { grid-template-columns: minmax(0, 1fr); } }
 

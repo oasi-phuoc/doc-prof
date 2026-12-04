@@ -365,7 +365,7 @@ export default {
           if (!isRecord(body) || !Array.isArray(body.domains) || !body.domains.every(d => typeof d === 'string' && (ALL_DOMAINS as readonly string[]).includes(d))) return json(request,400,{error:'Choisissez des domaines du catalogue.'})
           const target = await env.DB.prepare('SELECT id FROM users WHERE id = ?').bind(parts[1]).first<{id:string}>()
           if (!target) return json(request,404,{error:'Ce compte n’existe plus.'})
-          const domains = [...new Set(['algèbre','géométrie','alphabetisation', ...body.domains])]
+          const domains = [...new Set(body.domains)]
           await env.DB.prepare('UPDATE users SET domains = ? WHERE id = ?').bind(JSON.stringify(domains),parts[1]).run()
           return json(request,200,{domains})
         }
