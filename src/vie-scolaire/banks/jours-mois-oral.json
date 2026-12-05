@@ -42,5 +42,181 @@
     "task": "Demandez si le 12 mai est possible. La secrétaire propose le 12 juin. Répétez la date pour montrer que vous avez compris.",
     "model": "Bonjour, je voudrais un rendez-vous le 12 mai. D’accord, je note le 12 juin. Merci !",
     "reply": "En mai, le cabinet est complet. Je peux vous donner le 12 juin."
+  },
+  {
+    "id": "choisir-le-jour-de-l-atelier",
+    "title": "Choisir le jour de l’atelier de théâtre",
+    "images": [
+      "/lib/images/tcf/po/a1/a1s-019-1.webp",
+      "/lib/images/tcf/po/a1/a1s-019-2.webp",
+      "/lib/images/tcf/po/a1/a1s-019-3.webp",
+      "/lib/images/tcf/po/a1/a1s-019-4.webp"
+    ],
+    "description": "Une élève arrive au secrétariat. La secrétaire lui montre la liste des activités. L’élève indique le théâtre. Elle paie son inscription et prend le reçu.",
+    "questions": [
+      "Où l’élève s’informe-t-elle ?",
+      "Quelle activité choisit-elle ?",
+      "Quel jour pouvez-vous proposer pour le premier atelier ?"
+    ],
+    "learner": "une élève libre le mercredi",
+    "partner": "la secrétaire de l’école",
+    "place": "au secrétariat",
+    "task": "Demandez si le théâtre a lieu le lundi ou le mercredi. Dites quel jour vous pouvez venir.",
+    "model": "Bonjour, l’atelier de théâtre, c’est le lundi ou le mercredi ? Je peux venir le mercredi.",
+    "reply": "C’est tous les mercredis après le cours. Je peux t’inscrire."
+  },
+  {
+    "id": "noter-la-date-de-retour-des-livres",
+    "title": "Noter la date de retour des livres",
+    "images": [
+      "/lib/images/tcf/po/a1/a1s-025-1.webp",
+      "/lib/images/tcf/po/a1/a1s-025-2.webp",
+      "/lib/images/tcf/po/a1/a1s-025-3.webp",
+      "/lib/images/tcf/po/a1/a1s-025-4.webp"
+    ],
+    "description": "Une personne arrive à la médiathèque. Elle remplit une fiche. Elle choisit des livres et un DVD. Elle revient au comptoir avec ses documents.",
+    "questions": [
+      "Où la personne va-t-elle ?",
+      "Que choisit-elle dans les rayons ?",
+      "Quelle date faut-il noter pour rendre les livres ?"
+    ],
+    "learner": "un lecteur qui emprunte des livres",
+    "partner": "le bibliothécaire",
+    "place": "au comptoir de la médiathèque",
+    "task": "Demandez la date de retour. Le bibliothécaire indique le 18 octobre. Répétez cette date pour la vérifier.",
+    "model": "Bonjour, pour quand dois-je rendre les livres ? D’accord, je note le 18 octobre.",
+    "reply": "Il faut rapporter les livres le 18 octobre."
+  },
+  {
+    "id": "preparer-un-cadeau-pour-juin",
+    "title": "Acheter un cadeau avant la fête de juin",
+    "images": [
+      "/lib/images/tcf/po/a1/a1v-002-1.webp",
+      "/lib/images/tcf/po/a1/a1v-002-2.webp",
+      "/lib/images/tcf/po/a1/a1v-002-3.webp",
+      "/lib/images/tcf/po/a1/a1v-002-4.webp"
+    ],
+    "description": "Une personne arrive dans une boutique de cadeaux. Elle regarde un livre de photos, puis une tasse et des chocolats. À la caisse, un cadeau est prêt dans un paquet rouge.",
+    "questions": [
+      "Où la personne achète-t-elle le cadeau ?",
+      "Quels objets peut-elle choisir ?",
+      "Quel mois mentionne-t-elle pour la fête ?"
+    ],
+    "learner": "un élève qui prépare l’anniversaire d’un ami",
+    "partner": "la vendeuse du magasin",
+    "place": "dans une boutique de cadeaux",
+    "task": "Dites que la fête est le 1er juin. Demandez si vous pouvez prendre le cadeau aujourd’hui.",
+    "model": "Bonjour, je cherche un cadeau pour le 1er juin. Est-ce que je peux prendre ce cadeau aujourd’hui ?",
+    "reply": "Oui, je peux vous le préparer tout de suite."
+  },
+  {
+    "id": "deplacer-un-billet-au-dimanche",
+    "title": "Changer le jour d’un concert",
+    "images": [
+      "/lib/images/tcf/po/a1/a1v-014-1.webp",
+      "/lib/images/tcf/po/a1/a1v-014-2.webp",
+      "/lib/images/tcf/po/a1/a1v-014-3.webp",
+      "/lib/images/tcf/po/a1/a1v-014-4.webp"
+    ],
+    "description": "Une personne va à la billetterie. La caissière montre les affiches. La personne choisit une place sur le plan. Elle paie et reçoit son billet.",
+    "questions": [
+      "Où la personne achète-t-elle le billet ?",
+      "Que montre la caissière avant le plan de la salle ?",
+      "Quel jour peut remplacer le samedi ?"
+    ],
+    "learner": "une personne libre le dimanche",
+    "partner": "la caissière de la salle",
+    "place": "à la billetterie",
+    "task": "Le concert est annoncé samedi et dimanche. Expliquez que vous êtes occupé le samedi et demandez une place pour le dimanche.",
+    "model": "Bonjour, samedi je ne peux pas venir. Il reste une place pour dimanche ?",
+    "reply": "Oui, il reste des places au concert de dimanche."
+  },
+  {
+    "id": "verifier-le-message-du-mardi",
+    "title": "Expliquer une erreur de jour à l’école",
+    "images": [
+      "/lib/images/tcf/po/a1/a-l-ecole-1.webp",
+      "/lib/images/tcf/po/a1/a-l-ecole-2.webp",
+      "/lib/images/tcf/po/a1/a-l-ecole-3.webp",
+      "/lib/images/tcf/po/a1/a-l-ecole-4.webp"
+    ],
+    "description": "Une élève retrouve son enseignante dans le couloir. Elle explique son retard. Elle lui montre un message sur son téléphone. L’enseignante lui indique la salle de classe.",
+    "questions": [
+      "Où l’élève retrouve-t-elle l’enseignante ?",
+      "Quel objet l’élève montre-t-elle ?",
+      "Si le message disait lundi et qu’aujourd’hui c’est mardi, quand l’élève a-t-elle lu le message ?"
+    ],
+    "learner": "une élève qui a lu un ancien message",
+    "partner": "son enseignante",
+    "place": "dans le couloir de l’école",
+    "task": "Dites qu’aujourd’hui c’est mardi et que le dernier message concernait le cours de lundi. Demandez si vous pouvez entrer.",
+    "model": "Aujourd’hui, c’est mardi. Hier, j’ai lu le message du cours de lundi. Pardon pour mon retard. Je peux entrer ?",
+    "reply": "Oui, tu peux rejoindre ta classe."
+  },
+  {
+    "id": "dire-sa-date-de-naissance",
+    "title": "Donner une date de naissance pour un formulaire",
+    "images": [
+      "/lib/images/tcf/po/a1/formulaire-admin-1.webp",
+      "/lib/images/tcf/po/a1/formulaire-admin-2.webp",
+      "/lib/images/tcf/po/a1/formulaire-admin-3.webp",
+      "/lib/images/tcf/po/a1/formulaire-admin-4.webp"
+    ],
+    "description": "Une personne arrive au guichet de la commune. Elle prend un formulaire. L’employé lui montre une ligne. Elle remplit la ligne, puis lui rend le document.",
+    "questions": [
+      "Où la personne remplit-elle le formulaire ?",
+      "Que montre l’employé ?",
+      "Quel numéro et quel mois faut-il mettre pour une naissance le 8 avril ?"
+    ],
+    "learner": "une personne née le 8 avril qui remplit un formulaire",
+    "partner": "l’employé au guichet",
+    "place": "à l’accueil de la commune",
+    "task": "Demandez où écrire votre date de naissance, puis dites le jour et le mois.",
+    "model": "Où est-ce que j’écris ma date de naissance ? Je suis née le 8 avril.",
+    "reply": "Écrivez « 8 avril » sur la ligne « Date de naissance »."
+  },
+  {
+    "id": "commencer-son-abonnement-le-premier",
+    "title": "Choisir le premier jour d’un abonnement",
+    "images": [
+      "/lib/images/tcf/po/a1/a1s-023-1.webp",
+      "/lib/images/tcf/po/a1/a1s-023-2.webp",
+      "/lib/images/tcf/po/a1/a1s-023-3.webp",
+      "/lib/images/tcf/po/a1/a1s-023-4.webp"
+    ],
+    "description": "Une famille arrive au guichet des transports. L’employée montre plusieurs titres. Une personne explique ce qu’elle veut. L’employée prépare l’achat et la personne paie.",
+    "questions": [
+      "Où va la famille ?",
+      "Qu’est-ce que l’employée présente ?",
+      "Quelle date pouvez-vous choisir pour commencer au premier jour de novembre ?"
+    ],
+    "learner": "un adulte qui veut un abonnement pour novembre",
+    "partner": "l’employée des transports",
+    "place": "au guichet du métro",
+    "task": "Demandez un abonnement pour le mois de novembre. Précisez que votre abonnement doit commencer le 1er novembre.",
+    "model": "Bonjour, je voudrais un abonnement pour novembre. Je peux le faire commencer le 1er novembre ?",
+    "reply": "Oui, il commence le 1er novembre et il se termine le 30 novembre."
+  },
+  {
+    "id": "confirmer-le-dernier-jour-du-sejour",
+    "title": "Confirmer les dates d’un séjour",
+    "images": [
+      "/lib/images/tcf/po/a1/a-l-hotel-1.webp",
+      "/lib/images/tcf/po/a1/a-l-hotel-2.webp",
+      "/lib/images/tcf/po/a1/a-l-hotel-3.webp",
+      "/lib/images/tcf/po/a1/a-l-hotel-4.webp"
+    ],
+    "description": "Une famille arrive à la réception avec une valise. La réceptionniste montre un plan et indique où se trouve la chambre. Elle donne la clé de la chambre à la famille.",
+    "questions": [
+      "Quel objet la famille apporte-t-elle ?",
+      "Que reçoit-elle à la fin ?",
+      "Si la réservation va du 5 au 7 août, quelle est la date de départ ?"
+    ],
+    "learner": "une personne qui arrive avec sa famille",
+    "partner": "la réceptionniste",
+    "place": "à la réception d’un hôtel",
+    "task": "Dites que la chambre est réservée du 5 au 7 août. Vérifiez la date du départ.",
+    "model": "Bonjour, nous avons réservé du 5 au 7 août. Nous partons bien le 7 août ?",
+    "reply": "Oui. Voici la clé. Vous rendez la chambre le 7 août."
   }
 ]

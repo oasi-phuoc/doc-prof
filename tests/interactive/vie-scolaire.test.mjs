@@ -128,8 +128,9 @@ test('après les lieux, les deux thèmes A1 proposent le lexique complet et les 
   for (const lesson of SCHOOL_LESSONS.slice(start + 1, start + 3)) {
     const topic = `vie-scolaire-${lesson.id}`
     const types = typesForTopic(topic)
+    const articles = lesson.id === 'temps-saisons' ? ['articles'] : []
     assert.deepEqual(types.map(({ id }) => id.replace(topic + '-', '')),
-      ['theorie', 'lexique', 'pratique', 'relier', 'classer', 'ordre', 'co', 'ce', 'pe', 'po'])
+      ['theorie', 'lexique', 'pratique', 'relier', 'classer', 'definition', ...articles, 'ordre', 'co', 'ce', 'pe', 'po'])
     assert.equal(lesson.level, 'A1')
     assert.equal(vieScolaireAudiosForType(`${topic}-co`).length, 6)
     const kinds = { lexique: undefined, relier: 'match', classer: 'classification' }
@@ -154,7 +155,56 @@ test('après les lieux, les deux thèmes A1 proposent le lexique complet et les 
     const phrases = buildWorksheets([order], 42).flatMap(({ items }) => items)
     assert.equal(phrases.length, 5)
     assert(phrases.every(({ layout, answer, responseAnswer }) => layout === 'phrase-order' && answer === responseAnswer))
-    assert.equal(schoolCommunicationBank(topic, 'po').length, 2)
+    const oral = schoolCommunicationBank(topic, 'po')
+    assert.equal(oral.length, 10)
+    for (const { exercise } of oral) {
+      assert.equal(exercise.type_exercice, 'image_interaction')
+      assert.equal(new Set(exercise.support.images).size, 4)
+      for (const image of exercise.support.images) assert(existsSync(root + '/public' + image), image)
+    }
+  }
+})
+
+test('les définitions de Vie scolaire gardent le même tirage en QCM et en association', () => {
+  for (const topic of ['vie-scolaire-jours-mois', 'vie-scolaire-temps-saisons']) {
+    const config = { ...defaultPage('vie-scolaire'), topic, exerciseType: `${topic}-definition`, count: 4, columns: 1 }
+    for (const worksheetPaper of ['a4', 'a5']) {
+      const questions = buildWorksheets([{ ...config, worksheetPaper }], 24).flatMap(({ items }) => items)
+      assert.equal(questions.length, 4)
+      for (const { santePractice: task, answer } of questions) {
+        assert.equal(task.kind, 'choice')
+        assert.equal(task.choices.length, 3)
+        assert.deepEqual(task.choices.filter(({ correct }) => correct).map(({ value }) => value), [answer])
+        assert(task.choices.every(({ image }) => image && existsSync(root + '/public' + image.src)))
+      }
+      const [{ santePractice: match }] = buildWorksheets([{ ...config, worksheetPaper,
+        santeDefinitionFormat: 'definition-relier' }], 24).flatMap(({ items }) => items)
+      assert.equal(match.kind, 'match')
+      assert.deepEqual(match.left.map(({ image }) => image.alt), questions.map(({ answer }) => answer))
+      assert.deepEqual(match.links.map((position) => match.right[position]), questions.map(({ prompt }) => prompt))
+      const [entry] = match.left
+      const edited = { ...config, worksheetPaper, santeDefinitionFormat: 'definition-relier',
+        santeMatchEdits: { [entry.id]: { label: 'Définition adaptée par le professeur.', imageSrc: entry.image.src } } }
+      const recipe = parseFicheRecipe({ version: 1, pages: [edited], seed: 24, institutional: {}, evalMode: false,
+        pointsPerQuestion: 1, libreMode: true, libreSnapshot: null })
+      assert(recipe, 'L’association modifiée doit pouvoir être rouverte')
+      const [{ santePractice: saved }] = buildWorksheets(recipe.pages, recipe.seed).flatMap(({ items }) => items)
+      assert.equal(saved.right[saved.links[0]], 'Définition adaptée par le professeur.')
+    }
+  }
+})
+
+test('les articles du thème météo donnent une phrase corrigée avec la bonne élision', () => {
+  const topic = 'vie-scolaire-temps-saisons'
+  const config = { ...defaultPage('vie-scolaire'), topic, exerciseType: `${topic}-articles`, count: 12, columns: 1 }
+  const questions = buildWorksheets([config], 24).flatMap(({ items }) => items)
+  assert.equal(questions.length, 12)
+  assert.deepEqual(new Set(questions.map(({ answer }) => answer.toLowerCase())), new Set(['le', 'la', 'l’', 'les']))
+  for (const { santePractice: task, prompt, answer } of questions) {
+    assert.equal(task.kind, 'gaps')
+    assert.equal(task.parts[0].blank, answer)
+    assert.equal(task.parts.map(({ text, blank }) => text + (blank ?? '')).join(''), prompt.replace('___', answer))
+    assert.equal(task.parts[1].text.startsWith(' '), answer !== 'l’')
   }
 })
 

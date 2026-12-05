@@ -614,7 +614,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   </div>
                 </div>
               )}
-              {santePractice?.kind === 'definition' && (
+              {(santePractice?.kind === 'definition' || isSchoolKind(activeBlock.exerciseType, 'definition')) && (
                 <div className="mode-toggle-block">
                   <b>Format des définitions</b>
                   <div className="mode-toggle is-2" role="group" aria-label="Format des définitions">

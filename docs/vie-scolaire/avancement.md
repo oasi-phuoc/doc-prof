@@ -1,5 +1,11 @@
 # Vie scolaire · suivi
 
+## Enrichissement des thèmes « Jours et mois » et « Temps et saisons »
+
+Les deux thèmes disposent d’un exercice de **définitions**. Les apprenants choisissent l’image en QCM ou relient les mêmes images à leurs définitions. **Temps et saisons** ajoute **Choisir l’article** avec douze phrases sur le temps qu’il fait. Vie scolaire compte désormais **149 types d’activité**.
+
+La production orale propose **10 sujets par thème**. Les nouvelles consignes s’appuient sur des suites de quatre images du TCF. Selon le sujet, les élèves fixent une date, vérifient une période, disent quel temps il fait ou choisissent une activité adaptée. Le suivi de l’objectif de 25 sujets reste ouvert pour ces deux banques. [Jours et mois](../../src/vie-scolaire/banks/jours-mois-oral.json) · [Temps et saisons](../../src/vie-scolaire/banks/temps-saisons-oral.json)
+
 ## Mise à jour du 5 décembre 2026
 
 Après le regroupement de la lecture de l’heure et des horaires scolaires, le générateur propose **20 thèmes et 146 types d’activité**. Les deux thèmes A1 **Jours et mois** et **Temps et saisons** suivent **Se repérer dans l’école**.

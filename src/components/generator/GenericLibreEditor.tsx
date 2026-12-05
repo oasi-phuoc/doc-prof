@@ -71,10 +71,26 @@ export function GenericLibreEditor({
   const TextField = logistique ? 'textarea' : 'input'
 
   const patchItem = (index: number, patch: Partial<MathItem>) => {
-    onChangeItems(items.map((item, i) => i === index ? {
+    const item = items[index]!
+    const task = item.santePractice
+    const next: MathItem = {
       ...item, ...patch,
       ...(logistique && patch.libreLocked === undefined ? { logistiqueRetained: true } : {}),
-    } : item))
+    }
+    if (item.prompt !== undefined && task?.kind === 'choice') {
+      next.santePractice = { ...task, prompt: next.prompt ?? task.prompt,
+        choices: patch.answer === undefined ? task.choices : task.choices.map((choice) => ({
+          ...choice, correct: choice.value === patch.answer,
+        })) }
+    }
+    if (item.prompt !== undefined && task?.kind === 'gaps' && task.parts.length === 2 && task.parts[0]?.blank !== undefined) {
+      const [before, ...rest] = (next.prompt ?? item.prompt).split('___')
+      next.santePractice = { ...task, parts: [
+        { ...task.parts[0], text: before!, blank: next.answer },
+        { ...task.parts[1], text: rest.join('___') },
+      ] }
+    }
+    onChangeItems(items.with(index, next))
   }
 
   function moveItem(index: number, offset: number) {
@@ -193,7 +209,11 @@ export function GenericLibreEditor({
                     }
                   />
                 </label>
-                {!(direct && item.layout === 'select') && item.logistiqueResponseLines?.kind !== 'numbered' &&
+                {item.prompt !== undefined && item.santePractice?.kind === 'choice' ? (
+                  <SelectBox label="Réponse" value={item.answer} onChange={(answer) => patchItem(index, { answer })}>
+                    {item.santePractice.choices.map(({ value }) => <option key={value} value={value}>{value}</option>)}
+                  </SelectBox>
+                ) : !(direct && item.layout === 'select') && item.logistiqueResponseLines?.kind !== 'numbered' &&
                   !item.logistiqueTable?.questions && !item.logistiqueMatching && !item.logistiqueVisualExercise ? <label className="libre-field is-line">
                   <span>Réponse</span>
                   <TextField

@@ -3,6 +3,7 @@ import type { StudyTheoryRole } from '@/francais/theory-study'
 import { ficheCommunicationItems } from '@/francais/fiches-communication'
 import { completionFicheItems } from '@/grammaire/exercises/completion-fiche'
 import { grammarWordCards } from '@/grammaire/exercises/word-vocab'
+import { santeDefinitionFormatFor, santeDefinitionInstructions } from '@/sante/pratique-catalogue'
 import { shuffle, type Rng } from '@/math/rng'
 import type { MathItem, PageConfig } from '@/math/types'
 import type { TcfCoComplet } from '@/tcf/types'
@@ -57,6 +58,9 @@ export function schoolPageBreaks(typeId: string, count: number, columns: number,
   if (isSchoolKind(typeId, 'ce') && (a5 || count > 6)) {
     const questionsPerPage = a5 ? 2 : 5
     return Array.from({ length: count }, (_, index) => index % questionsPerPage === 0)
+  }
+  if (isSchoolKind(typeId, 'definition') && a5 && count > 2) {
+    return Array.from({ length: count }, (_, index) => (index + 1) % 2 === 0)
   }
   if (isSchoolKind(typeId, 'pratique')) {
     const questionsPerPage = a5 ? 2 : 6
@@ -133,9 +137,16 @@ export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
       }
     case 'relier':
     case 'classer':
+    case 'definition':
+    case 'articles':
     case 'ordre': {
       const cap = schoolQuestionLimits(lesson, kind).maxCount
-      return { instruction, items: schoolCalendarPractice(lesson, kind, Math.min(cap, Math.max(1, config.count)), rng, config.santeMatchEdits) }
+      const practice = kind === 'definition' ? santeDefinitionFormatFor(config.santeDefinitionFormat) : kind
+      return {
+        instruction: config.libreInstruction ?? (practice === 'definition-images' || practice === 'definition-relier'
+          ? santeDefinitionInstructions[practice] : instruction),
+        items: schoolCalendarPractice(lesson, practice, Math.min(cap, Math.max(1, config.count)), rng, config.santeMatchEdits),
+      }
     }
     case 'co': {
       const track = selectedSchoolAudio(config.exerciseType, config.grammarCoAudioId)

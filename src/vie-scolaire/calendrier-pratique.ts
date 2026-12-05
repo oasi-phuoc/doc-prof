@@ -47,15 +47,72 @@ const weatherSentences = [
   'Le/determinant soleil/nom revient/verbe après/preposition la/determinant pluie/nom',
 ]
 
+const weatherArticles = [
+  ['Avant de sortir, je regarde ', 'la', 'météo.'],
+  ['Nous observons ', 'les', 'nuages dans le ciel.'],
+  ['On entend ', 'le', 'tonnerre depuis la salle.'],
+  ['Les flocons tombent. ', 'La', 'neige couvre la cour.'],
+  ['Je plie mon parapluie quand ', 'la', 'pluie s’arrête.'],
+  ['À la récréation, je préfère ', 'l’', 'ombre.'],
+  ['Après le printemps, c’est ', 'l’', 'été.'],
+  ['En septembre, ', 'l’', 'automne commence.'],
+  ['Je ferme la fenêtre parce que ', 'le', 'vent souffle fort.'],
+  ['Quand ', 'le', 'soleil brille, je mets ma casquette.'],
+  ['En automne, ', 'les', 'feuilles changent de couleur.'],
+  ['Derrière les vitres, nous voyons ', 'l’', 'orage au loin.'],
+] as const
+
+function calendarWordId(label: string): string {
+  return label.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('fr').replace(/[^a-z0-9]+/g, '-')
+}
+
+function calendarDefinitions(lesson: SchoolLesson, format: 'definition-images' | 'definition-relier', count: number, rng: Rng,
+  edits?: Readonly<Record<string, SanteMatchEdit>>,
+): MathItem[] {
+  const groups = lesson.id === 'jours-mois' ? classifications['jours-mois'] : classifications['temps-saisons']
+  const bank = lesson.words.flatMap(({ label, clue, image }, index) => {
+    const id = calendarWordId(label)
+    const edit = edits?.[id]
+    const src = edit?.imageSrc || image
+    if (!src) return []
+    return [{ id, label, definition: edit?.label ?? clue, image: { src, alt: label },
+      category: groups.findIndex(({ start, end }) => index >= start && index < end) }]
+  })
+  const selected = shuffle(rng, bank).slice(0, count)
+  if (format === 'definition-relier') {
+    return [santeMatchingItem(selected.map(({ id, image }) => ({ id, image })),
+      selected.map(({ definition }) => definition), rng)]
+  }
+  return selected.map((word) => {
+    const peers = bank.filter((other) => other !== word && other.category === word.category)
+    const distractors = shuffle(rng, peers.length >= 2 ? peers : bank.filter((other) => other !== word)).slice(0, 2)
+    return {
+      layout: 'sante-practice', prompt: word.definition, answer: word.label,
+      santePractice: { kind: 'choice', prompt: word.definition, stacked: true,
+        choices: shuffle(rng, [word, ...distractors]).map(({ label, image }) => ({ value: label, image, correct: label === word.label })) },
+    }
+  })
+}
+
 export function schoolCalendarPractice(
   lesson: SchoolLesson,
-  kind: 'relier' | 'classer' | 'ordre',
+  kind: 'relier' | 'classer' | 'ordre' | 'articles' | 'definition-images' | 'definition-relier',
   count: number,
   rng: Rng,
   matchEdits?: Readonly<Record<string, SanteMatchEdit>>,
 ): MathItem[] {
   const id = lesson.id
   if (id !== 'jours-mois' && id !== 'temps-saisons') return []
+  if (kind === 'definition-images' || kind === 'definition-relier') {
+    return calendarDefinitions(lesson, kind, count, rng, matchEdits)
+  }
+  if (kind === 'articles') {
+    return shuffle(rng, weatherArticles).slice(0, count).map(([before, answer, noun]) => {
+      const after = answer === 'l’' ? noun : ` ${noun}`
+      return { layout: 'sante-practice', prompt: `${before}___${after}`, answer,
+        santePractice: { kind: 'gaps', parts: [{ text: before, blank: answer }, { text: after }] } }
+    })
+  }
   const groups = classifications[id]
   if (kind === 'ordre') {
     return shuffle(rng, id === 'jours-mois' ? calendarSentences : weatherSentences)
@@ -71,11 +128,12 @@ export function schoolCalendarPractice(
     words: shuffle(rng, lesson.words.slice(start, end)).slice(0, index === 0 ? Math.ceil(count / 2) : Math.floor(count / 2)),
   }))
   if (kind === 'relier') {
-    const words = shuffle(rng, vocabulary.flatMap((group) => group.words)).flatMap(({ label, image }) => image ? [{
-      id: label,
-      label: matchEdits?.[label]?.label ?? label,
-      src: matchEdits?.[label]?.imageSrc || image,
-    }] : [])
+    const words = shuffle(rng, vocabulary.flatMap((group) => group.words)).flatMap(({ label, image }) => {
+      const id = calendarWordId(label)
+      const edit = matchEdits?.[id]
+      const src = edit?.imageSrc || image
+      return src ? [{ id, label: edit?.label ?? label, src }] : []
+    })
     return [santeMatchingItem(words.map(({ id, label, src }) => ({ id, image: { src, alt: label } })),
       words.map(({ label }) => label), rng)]
   }

@@ -71,18 +71,18 @@ Les exemples écrits ci-dessous sont fictifs. Les faits des activités d’écou
 **Objectif.** Nommer les sept jours et les douze mois dans l’ordre. Lire et dire une date d’école.
 
 - **Théorie et lexique.** Lire un calendrier et situer hier, aujourd’hui et demain. Retrouver les jours et les mois sur les cartes illustrées avec leur prononciation. Distinguer « en mars », « le 14 mars » et « le 1er mars ».
-- **Pratique.** Compléter une phrase, relier les images aux mots, classer les jours et les mois, puis remettre les mots dans l’ordre pour dire une date.
+- **Pratique.** Compléter une phrase, relier les images aux mots, classer les jours et les mois, retrouver une image à partir d’une définition et remettre les mots dans l’ordre pour dire une date.
 - **CE et CO.** Repérer la date sur une affiche, dans un mail ou un message. À l’oral, retrouver le jour d’une réunion, la date d’un anniversaire ou le début des vacances.
-- **PE et PO.** Signaler un changement de jour ou confirmer une date. Les deux dialogues illustrés font choisir un jour de rendez-vous et répéter une date au téléphone.
+- **PE et PO.** Signaler un changement de jour ou confirmer une date. Les dialogues illustrés font aussi vérifier une date de retour, choisir le jour d’un atelier ou préciser le mois d’un abonnement.
 
 ### 7. Temps et saisons
 
 **Objectif.** Nommer les quatre saisons, décrire le temps et choisir une tenue pour une activité scolaire.
 
 - **Théorie et lexique.** Comparer les saisons en Suisse à partir de scènes illustrées. Lire les prévisions, puis dire « Il fait froid », « Il pleut » ou « Il neige ».
-- **Pratique.** Associer les illustrations au vocabulaire, séparer les saisons des mots de la météo, compléter et remettre en ordre des phrases sur le temps.
+- **Pratique.** Associer les illustrations au vocabulaire, séparer les saisons des mots de la météo, associer les définitions aux images, choisir l’article et remettre en ordre des phrases sur le temps.
 - **CE et CO.** Repérer la météo dans un bulletin ou dans un avis qui modifie une sortie. Choisir les vêtements ou le lieu adapté.
-- **PE et PO.** Prévenir un camarade d’un changement de programme ou lui conseiller une tenue. Les deux dialogues en quatre images présentent la neige au moment de s’habiller et une écharpe égarée avant la sortie.
+- **PE et PO.** Prévenir un camarade d’un changement de programme ou lui conseiller une tenue. Les dialogues en quatre images font choisir une tenue, demander où s’abriter ou adapter une sortie à la météo.
 
 ### 8. Une journée à la maison
 

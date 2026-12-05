@@ -42,5 +42,181 @@
     "task": "Il fait froid dehors. Dites pourquoi vous avez besoin de votre écharpe. Décrivez-la et demandez si elle est à l’accueil.",
     "model": "Bonjour, il fait froid et je cherche mon écharpe pour la sortie. Elle est verte, avec deux rayures claires. Est-elle ici ?",
     "reply": "Oui. Une élève l’a trouvée dans le vestiaire et l’a rapportée ici."
+  },
+  {
+    "id": "camper-quand-la-pluie-arrive",
+    "title": "Trouver un abri au camping sous la pluie",
+    "images": [
+      "/lib/images/tcf/po/a1/a1v-015-1.webp",
+      "/lib/images/tcf/po/a1/a1v-015-2.webp",
+      "/lib/images/tcf/po/a1/a1v-015-3.webp",
+      "/lib/images/tcf/po/a1/a1v-015-4.webp"
+    ],
+    "description": "Une personne arrive au camping avec un grand sac à dos. L’employée montre les douches, puis la piscine. La personne paie son séjour.",
+    "questions": [
+      "Que porte la personne en arrivant ?",
+      "Quels lieux l’employée montre-t-elle ?",
+      "Où pourriez-vous manger si la pluie commence ?"
+    ],
+    "learner": "une personne qui va dormir sous une tente",
+    "partner": "l’employée de l’accueil",
+    "place": "dans un camping",
+    "task": "La météo annonce de la pluie pour le repas. Demandez où vous abriter pour manger.",
+    "model": "Bonjour, il va pleuvoir à midi. Est-ce qu’il y a un abri où on peut manger ?",
+    "reply": "Oui, il y a des tables sous un abri près des douches."
+  },
+  {
+    "id": "faire-une-pause-a-l-ombre",
+    "title": "Se protéger du soleil à la piscine",
+    "images": [
+      "/lib/images/tcf/po/a1/a1v-012-1.webp",
+      "/lib/images/tcf/po/a1/a1v-012-2.webp",
+      "/lib/images/tcf/po/a1/a1v-012-3.webp",
+      "/lib/images/tcf/po/a1/a1v-012-4.webp"
+    ],
+    "description": "Deux amis arrivent à la piscine. L’employée montre les heures d’ouverture. L’un des amis demande deux entrées et paie au guichet.",
+    "questions": [
+      "Combien d’amis veulent se baigner ?",
+      "Que montre l’employée ?",
+      "Quand il fait chaud, où pouvez-vous faire une pause ?"
+    ],
+    "learner": "une personne qui vient se baigner avec un ami",
+    "partner": "l’employée de la piscine",
+    "place": "au guichet",
+    "task": "Il fait très chaud et il y a du soleil. Demandez un endroit à l’ombre et dites ce que vous prenez pour boire.",
+    "model": "Bonjour, est-ce qu’il y a un banc à l’ombre ? Il fait chaud. J’ai une gourde d’eau.",
+    "reply": "Oui, il y a des bancs à l’ombre près de la sortie."
+  },
+  {
+    "id": "choisir-des-chaussures-pour-la-pluie",
+    "title": "Essayer des chaussures pour un jour de pluie",
+    "images": [
+      "/lib/images/tcf/po/a1/magasin-chaussure-1.webp",
+      "/lib/images/tcf/po/a1/magasin-chaussure-2.webp",
+      "/lib/images/tcf/po/a1/magasin-chaussure-3.webp",
+      "/lib/images/tcf/po/a1/magasin-chaussure-4.webp"
+    ],
+    "description": "Une personne essaie des chaussures dans un magasin. La vendeuse apporte une paire noire. La personne marche avec les chaussures pour les essayer et prend la boîte.",
+    "questions": [
+      "Que veut acheter la personne ?",
+      "Que fait-elle pour essayer les chaussures ?",
+      "Quel temps lui donne une raison de demander une paire qui protège de l’eau ?"
+    ],
+    "learner": "une personne qui va à l’école à pied sous la pluie",
+    "partner": "la vendeuse du magasin",
+    "place": "dans un magasin de chaussures",
+    "task": "Dites que vous marchez souvent sous la pluie. Demandez si la paire protège de l’eau et si vous pouvez marcher un peu avec.",
+    "model": "Je marche souvent sous la pluie. Ces chaussures protègent de l’eau ? Je peux marcher un peu avec ?",
+    "reply": "Oui, vous pouvez les essayer sur le tapis."
+  },
+  {
+    "id": "changer-de-visite-quand-il-y-a-du-vent",
+    "title": "Choisir une visite quand il y a du vent",
+    "images": [
+      "/lib/images/tcf/po/a1/a1s-016-1.webp",
+      "/lib/images/tcf/po/a1/a1s-016-2.webp",
+      "/lib/images/tcf/po/a1/a1s-016-3.webp",
+      "/lib/images/tcf/po/a1/a1s-016-4.webp"
+    ],
+    "description": "À l’office du tourisme, un employé ouvre une brochure. Il montre des photos d’une ville et d’un bateau. Une personne choisit la visite de la ville et paie.",
+    "questions": [
+      "Quelles sont les deux visites proposées ?",
+      "Quelle visite la personne choisit-elle ?",
+      "Quel temps peut rendre la sortie en bateau moins agréable ?"
+    ],
+    "learner": "une personne qui prépare une sortie avec sa classe",
+    "partner": "l’employé de l’office du tourisme",
+    "place": "à l’office du tourisme",
+    "task": "Il y a beaucoup de vent sur le lac. Dites quelle visite vous préférez et demandez si elle a lieu aujourd’hui.",
+    "model": "Il y a du vent sur le lac. Je préfère visiter la vieille ville. Est-ce qu’il y a une visite aujourd’hui ?",
+    "reply": "Oui, il y a une visite à 14 h."
+  },
+  {
+    "id": "preparer-un-gouter-d-automne",
+    "title": "Choisir des fruits pour un goûter d’automne",
+    "images": [
+      "/lib/images/tcf/po/a1/au-marche-1.webp",
+      "/lib/images/tcf/po/a1/au-marche-2.webp",
+      "/lib/images/tcf/po/a1/au-marche-3.webp",
+      "/lib/images/tcf/po/a1/au-marche-4.webp"
+    ],
+    "description": "Une personne arrive au marché. Elle montre les pommes à un vendeur. Le vendeur pèse les pommes sur une balance, puis donne un sachet à la cliente.",
+    "questions": [
+      "Quels fruits la cliente regarde-t-elle ?",
+      "Que fait le vendeur avant de donner le sachet ?",
+      "En automne, quel fruit pouvez-vous proposer pour le goûter ?"
+    ],
+    "learner": "une élève qui organise un goûter d’automne",
+    "partner": "le vendeur de fruits",
+    "place": "au marché",
+    "task": "Dites que vous préparez un goûter d’automne. Demandez si les pommes sont des fruits de la saison et commandez-en quatre.",
+    "model": "Bonjour, je prépare un goûter d’automne. Les pommes sont de saison ? J’en voudrais quatre, s’il vous plaît.",
+    "reply": "Oui, c’est la saison des pommes. Voici quatre pommes."
+  },
+  {
+    "id": "un-bouquet-pour-le-printemps",
+    "title": "Choisir des couleurs pour la fête du printemps",
+    "images": [
+      "/lib/images/tcf/po/a1/a1s-013-1.webp",
+      "/lib/images/tcf/po/a1/a1s-013-2.webp",
+      "/lib/images/tcf/po/a1/a1s-013-3.webp",
+      "/lib/images/tcf/po/a1/a1s-013-4.webp"
+    ],
+    "description": "Une personne arrive chez la fleuriste. Elle montre des roses jaunes. La fleuriste prépare un bouquet avec un ruban. La personne paie et emporte le bouquet.",
+    "questions": [
+      "De quelle couleur sont les roses ?",
+      "Que fait la fleuriste avec les roses ?",
+      "Quelle autre couleur aimeriez-vous pour un bouquet de printemps ?"
+    ],
+    "learner": "une personne qui prépare une fête du printemps à l’école",
+    "partner": "la fleuriste",
+    "place": "chez la fleuriste",
+    "task": "Dites que votre école fête le printemps. Demandez un petit bouquet jaune ou blanc. Choisissez une couleur et remerciez.",
+    "model": "Bonjour, on fête le printemps à l’école. Vous avez un petit bouquet jaune ou blanc ? Je prends le jaune, merci.",
+    "reply": "Oui, j’ai les deux couleurs. Je prépare le bouquet jaune."
+  },
+  {
+    "id": "prendre-le-bus-quand-il-pleut",
+    "title": "Attendre le bus à l’abri de la pluie",
+    "images": [
+      "/lib/images/tcf/po/a1/arret-de-bus-1.webp",
+      "/lib/images/tcf/po/a1/arret-de-bus-2.webp",
+      "/lib/images/tcf/po/a1/arret-de-bus-3.webp",
+      "/lib/images/tcf/po/a1/arret-de-bus-4.webp"
+    ],
+    "description": "À l’arrêt de bus, une personne tient un plan. Un autre voyageur montre la direction, puis regarde sa montre. Les deux personnes se disent au revoir.",
+    "questions": [
+      "Quel document porte la première personne ?",
+      "Que regarde le voyageur pour donner l’heure ?",
+      "Quel moyen de transport choisissez-vous quand il pleut et que l’école est loin ?"
+    ],
+    "learner": "une personne qui se rend à l’école un jour de pluie",
+    "partner": "un autre voyageur",
+    "place": "à l’arrêt de bus",
+    "task": "Dites pourquoi vous prenez le bus aujourd’hui. Demandez quand il arrive et où attendre à l’abri.",
+    "model": "Il pleut alors je prends le bus. Il arrive quand ? Est-ce qu’on peut attendre à l’abri ?",
+    "reply": "Il arrive dans cinq minutes. On peut attendre sous le toit de l’arrêt."
+  },
+  {
+    "id": "choisir-un-atelier-quand-il-pleut",
+    "title": "Prévoir une activité à l’intérieur quand il pleut",
+    "images": [
+      "/lib/images/tcf/po/a1/a1v-013-1.webp",
+      "/lib/images/tcf/po/a1/a1v-013-2.webp",
+      "/lib/images/tcf/po/a1/a1v-013-3.webp",
+      "/lib/images/tcf/po/a1/a1v-013-4.webp"
+    ],
+    "description": "Une personne discute à l’accueil du centre de loisirs. L’employé montre les images du théâtre, du dessin, du tennis et de la danse. La personne choisit une activité et paie son inscription.",
+    "questions": [
+      "Quelles activités voyez-vous sur les images ?",
+      "Quelle activité pourrait se faire dehors ?",
+      "Quelle activité peut se faire dans une salle ?"
+    ],
+    "learner": "une personne qui cherche une activité pour un après-midi pluvieux",
+    "partner": "l’employé du centre de loisirs",
+    "place": "à l’accueil du centre",
+    "task": "Le terrain est mouillé. Dites pourquoi vous préférez une activité à l’intérieur et demandez si le dessin se fait en salle.",
+    "model": "Il pleut et le terrain est mouillé. Je préfère dessiner. Est-ce que le dessin se fait en salle ?",
+    "reply": "Oui. L’atelier de dessin a lieu au premier étage, dans une salle."
   }
 ]
