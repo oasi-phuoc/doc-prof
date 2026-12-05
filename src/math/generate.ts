@@ -930,7 +930,8 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           const item = block.items[0]
           const workshop = item?.geometryWorkshop
           if (item && workshop) {
-            append([{ ...block, sourceBlockIndex, instruction: 'Observe les dix figures et leurs lettres.', geometryWorkshopPart: 'figures' }])
+            append([{ ...block, sourceBlockIndex, instruction: 'Observe les dix figures et leurs lettres.',
+              geometryWorkshopPart: 'figures', items: [{ ...item, noPoints: true }] }])
             append([{ ...block, sourceBlockIndex, title: '', geometryWorkshopPart: 'clues' }])
             return
           }
