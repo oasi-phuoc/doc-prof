@@ -288,6 +288,11 @@ export function TheoryBlockView({ item, mode = 'student' }: { item: MathItem; mo
   const block = item.theoryBlock
   if (!block) return null
   const figure = item.logistiqueGlossaryFigure
+  if (item.grammarTheoryPart) return (
+    <div className="grammar-falc-step" data-falc-part={item.grammarTheoryPart}>
+      <TheoryBlockContent block={block} mode={mode} />
+    </div>
+  )
   if (figure) {
     const diagram = figure.src.includes('-schema-')
     return (

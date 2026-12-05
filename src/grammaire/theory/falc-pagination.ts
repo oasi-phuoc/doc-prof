@@ -1,10 +1,11 @@
 // Coupures vérifiées sur les feuilles à leur taille d’impression.
 // Chaque index désigne le premier bloc de la page suivante, hors sauts de page.
 export const falcA4Cuts: Readonly<Record<string, readonly number[] | undefined>> = {
+  m2: [9],
   m4: [9],
   m5: [9],
   m6: [10],
-  m7: [9, 15],
+  m7: [10],
   modaux: [8],
   pronominaux: [8],
   a9: [8],
@@ -55,11 +56,13 @@ export const falcA4Cuts: Readonly<Record<string, readonly number[] | undefined>>
   k6: [6],
   k7: [5],
   k10: [9],
+  k11: [7],
   k12: [7],
   k13: [9],
 }
 
 export const falcA5Cuts: Readonly<Record<string, readonly number[] | undefined>> = {
+  b1: [5, 7],
   m4: [6, 12, 16],
   m5: [6, 11, 16],
   m6: [7, 12, 16],

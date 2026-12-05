@@ -1,3 +1,4 @@
+import { BLOCK_SEED_STEP } from './rng'
 import type { ExerciseBlock, PageConfig } from './types'
 
 export function blockFromPage(page: PageConfig): ExerciseBlock {
@@ -206,6 +207,23 @@ export function addPageBlock(page: PageConfig, block: ExerciseBlock): PageConfig
   return { ...page, extraBlocks: [...(page.extraBlocks ?? []), block] }
 }
 
+function preserveBlockDraw(block: ExerciseBlock, movedBy: number): ExerciseBlock {
+  const offset = movedBy * BLOCK_SEED_STEP
+  return {
+    ...block,
+    contentSeed: (block.contentSeed ?? 0) - offset,
+    contentSeedTwin: block.contentSeedTwin == null ? undefined : block.contentSeedTwin - offset,
+  }
+}
+
+/** Ajoute des blocs avant une activité sans changer le tirage des activités décalées. */
+export function insertPageBlocks(page: PageConfig, blockIndex: number, inserted: ExerciseBlock[]): PageConfig {
+  if (!inserted.length) return page
+  const blocks = pageBlocks(page)
+  const following = blocks.slice(blockIndex).map((block) => preserveBlockDraw(block, inserted.length))
+  return replacePageBlocks(page, [...blocks.slice(0, blockIndex), ...inserted, ...following])
+}
+
 /** Fige les numéros affichés (1, 2, 3…) pour qu’un retrait ne décale pas les autres. */
 export function stampExerciseNumbers(page: PageConfig, numbers: number[]): PageConfig {
   const blocks = pageBlocks(page).map((block, index) => {
@@ -225,7 +243,11 @@ export function removePageBlock(
 ): PageConfig {
   const blocks = numbers ? pageBlocks(stampExerciseNumbers(page, numbers)) : pageBlocks(page)
   if (blocks.length <= 1 || blockIndex < 0 || blockIndex >= blocks.length) return page
-  return replacePageBlocks(page, blocks.filter((_, index) => index !== blockIndex))
+  const insertedTheory = page.domain === 'grammaire' && blocks[blockIndex]?.exerciseNo === 0
+  return replacePageBlocks(page, [
+    ...blocks.slice(0, blockIndex),
+    ...blocks.slice(blockIndex + 1).map((block) => insertedTheory ? preserveBlockDraw(block, -1) : block),
+  ])
 }
 
 export function replacePageBlocks(page: PageConfig, blocks: ExerciseBlock[]): PageConfig {
@@ -246,5 +268,6 @@ export function replacePageBlocks(page: PageConfig, blocks: ExerciseBlock[]): Pa
 }
 
 export function exerciseStartIndex(pages: PageConfig[], pageIndex: number): number {
-  return pages.slice(0, pageIndex).reduce((sum, page) => sum + pageBlocks(page).length, 1)
+  return pages.slice(0, pageIndex).reduce((sum, page) =>
+    sum + pageBlocks(page).filter((block) => block.exerciseNo !== 0).length, 1)
 }

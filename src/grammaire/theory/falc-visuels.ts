@@ -186,4 +186,16 @@ export const falcVisualPlans: Readonly<Record<string, Scene[] | undefined>> = {
   k5: [{ caption: 'Un but à la poste', alt: 'Au bureau de poste, un client tient une enveloppe devant l’employée du guichet.', src: '/lib/images/grammaire/theorie/entrer-a-la-poste-avec-une-lettre.webp' }],
   k6: [{ caption: 'Deux manières de se déplacer', alt: 'Lina pose le pied sur la marche du bus. À côté de l’arrêt, Sami continue à pied sur le trottoir.', src: '/lib/images/grammaire/theorie/prendre-le-bus-et-aller-a-pied.webp' }],
   k7: [{ caption: 'Un obstacle et l’action qui arrive quand même', alt: 'Une cycliste en veste jaune continue de pédaler. La pluie tombe autour d’elle.', src: '/lib/images/grammaire/theorie/partir-a-velo-malgre-la-pluie.webp' }],
+  k11: [
+    {
+      caption: 'Commencer à préparer',
+      alt: 'Un homme en tablier pose la première carotte sur une planche. Le bol est encore vide.',
+      src: '/lib/images/grammaire/theorie/commencer-a-preparer-le-repas.webp',
+    },
+    {
+      caption: 'Arrêter de préparer',
+      alt: 'Le même homme prend son torchon et se tourne vers la porte. Il laisse les légumes et le bol sur la table.',
+      src: '/lib/images/grammaire/theorie/arreter-de-preparer-le-repas.webp',
+    },
+  ],
 }

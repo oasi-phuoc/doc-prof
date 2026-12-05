@@ -1,6 +1,8 @@
 import { hasLockedItems } from '@/components/generator/libre/flat-items'
 import { TabRemoveButton } from '@/components/generator/TabRemoveButton'
+import { isGrammaireTheoryType } from '@/grammaire/types'
 import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
+import { exerciseTypeById } from '@/math/catalog'
 import { removePageBlock } from '@/math/page-model'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import type { Dispatch, SetStateAction } from 'react'
@@ -48,13 +50,16 @@ export function PageStructureTabs({
   const placement = pages[pageIndex]?.domain === 'tpf' && pages.some((page) => tpfPlacementTask(page.exerciseType))
   const fixedStructure = isTpmLike || placement || fixedAssessmentStructure
   const activeConfig = activeSheet?.configIndex ?? safeSheetIndex
+  const renderedBlocks = new Map(worksheets
+    .filter((sheet, index) => (sheet.configIndex ?? index) === activeConfig)
+    .flatMap((sheet) => sheet.blocks.map((block, index) => [block.sourceBlockIndex ?? index, block] as const)))
 
   function removeExercise() {
     const block = pageExerciseBlocks[safeBlockIndex]
     if (block && hasLockedItems(block) &&
       !window.confirm('Retirer cet exercice et ses questions verrouillées ?')) return
     const numbers = pageExerciseBlocks.map((entry, index) =>
-      activeSheet?.blocks?.[index]?.exerciseIndex ?? entry.exerciseNo ?? firstExerciseNo + index)
+      renderedBlocks.get(index)?.exerciseIndex ?? entry.exerciseNo ?? firstExerciseNo + index)
     setPages((current) => current.map((page, index) =>
       index === pageIndex ? removePageBlock(page, safeBlockIndex, numbers) : page))
     setBlockIndex(Math.max(0, safeBlockIndex - 1))
@@ -103,13 +108,15 @@ export function PageStructureTabs({
       </div>
       {pageExerciseBlocks.length > 1 && (
         <div className="mode-toggle is-tabs page-tabs exercise-tabs" role="group" aria-label="Exercices de la page">
-          {pageExerciseBlocks.map((_, index) => {
-            const number = activeSheet?.blocks?.[index]?.exerciseIndex ?? firstExerciseNo + index
+          {pageExerciseBlocks.map((block, index) => {
+            const number = renderedBlocks.get(index)?.exerciseIndex ?? firstExerciseNo + index
             const active = safeBlockIndex === index
+            const theory = isGrammaireTheoryType(block.exerciseType)
+            const label = theory ? `Théorie · ${exerciseTypeById[block.exerciseType]?.label ?? 'Grammaire'}` : `Exercice ${number}`
             return (
               <button key={index} type="button" className={active ? 'active' : ''} onClick={() => setBlockIndex(index)}
-                aria-pressed={active} aria-label={`Exercice ${number}`}>
-                <span className="tab-number">{number}</span>
+                aria-pressed={active} aria-label={label}>
+                <span className="tab-number">{theory ? 'Théorie' : number}</span>
               </button>
             )
           })}

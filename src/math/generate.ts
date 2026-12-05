@@ -71,7 +71,7 @@ import { isTcmCscConsignesType, TCM_CSC_MAX_SCORE } from '@/tcm-csc/test'
 import { tryGenerateVocabulaireBlock } from '@/vocabulaire/generate'
 import { isGrammarTheoryType } from '@/francais/grammar-theory'
 import { sanitizeItemNumberNoise } from './column-arith'
-import { createRng, shuffle } from './rng'
+import { BLOCK_SEED_STEP, createRng, shuffle } from './rng'
 import type {
   AlgebraGiven,
   ExerciseBlock,
@@ -92,7 +92,7 @@ function expandTcfInstructionDocuments(page: PageConfig, seed: number): PageConf
   let changed = false
   blocks.forEach((block, index) => {
     const local = block.contentSeed ?? 0
-    const rng = createRng(seed + index * 10007 + local)
+    const rng = createRng(seed + index * BLOCK_SEED_STEP + local)
     const ex = resolveTcfExercise(pageAsConfig(page, block), rng)
     if (page.domain === 'tcf-csc' && block.tcfCeFormat === 'image' && ex?.competence === 'CE' && ceArtFor(ex)) {
       out.push(block)
@@ -497,7 +497,7 @@ export function buildPage(
       single.logistiqueEvaluation = undefined
     }
     const local = block.contentSeed ?? 0
-    const result = buildSingleBlock(single, seed + index * 10007 + local, worksheetSeed)
+    const result = buildSingleBlock(single, seed + index * BLOCK_SEED_STEP + local, worksheetSeed)
     const logistics = logistiqueTypeForDomain(block.exerciseType, page.domain)
     const logisticsQuestions = Boolean(logistics) && !isLogistiqueReferenceType(block.exerciseType)
     const isMathTheory = Boolean(mathTheoryTopic(block.exerciseType))
@@ -712,7 +712,7 @@ function collectSoutienWords(pages: PageConfig[], seed: number) {
       sources.set(key, source)
       const single = pageAsConfig(page, block)
       const local = block.contentSeed ?? 0
-      const result = buildSingleBlock(single, pageSeed + blockIndex * 10007 + local, seed)
+      const result = buildSingleBlock(single, pageSeed + blockIndex * BLOCK_SEED_STEP + local, seed)
       const items = block.libreItems?.length ? block.libreItems : result.items
       if (kind === 'mots') {
         source.type1 ??= new Set()

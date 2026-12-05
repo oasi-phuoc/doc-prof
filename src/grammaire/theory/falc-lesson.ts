@@ -38,8 +38,9 @@ function readingBlocks(blocks: GrammarTheoryBlock[], revise: (text: string) => s
 
 export function falcLessonBlocks(doc: GrammaireTheoryDoc, paper: 'a4' | 'a5' = 'a4'): GrammarTheoryBlock[] | undefined {
   const contextual = falcContextualLessons[doc.id]
+  const cuts = (paper === 'a5' ? falcA5Cuts : falcA4Cuts)[doc.id]
   if (contextual) {
-    return [
+    const blocks: GrammarTheoryBlock[] = [
       { kind: 'heading', text: doc.title },
       contextual.comparison,
       ...contextual.repere.map(text => ({ kind: 'paragraph', text } as const)),
@@ -47,13 +48,13 @@ export function falcLessonBlocks(doc: GrammaireTheoryDoc, paper: 'a4' | 'a5' = '
       contextual.practice,
       ...(contextual.reference.length ? [{ kind: 'page' } as const, ...contextual.reference] : []),
     ]
+    return cuts ? withPageCuts(blocks.filter(block => block.kind !== 'page'), cuts) : blocks
   }
   const opening = falcOpenings[doc.id]
   const [title, ...source] = doc.blocks
   if (!opening || title?.kind !== 'heading') return undefined
   const revisions = falcRevisions[doc.id]
 
-  const cuts = (paper === 'a5' ? falcA5Cuts : falcA4Cuts)[doc.id]
   const visuals = falcVisualPlans[doc.id]
   const openingExample: GrammarTheoryBlock = doc.id === 'e6' ? placeIllustration : visuals ? {
     kind: 'image-row',
@@ -78,7 +79,11 @@ export function falcLessonBlocks(doc: GrammaireTheoryDoc, paper: 'a4' | 'a5' = '
       : [block]),
     ...(practice ? [practice] : []),
   ]
-  return cuts ? blocks.flatMap<GrammarTheoryBlock>((block, index) => cuts.includes(index)
+  return cuts ? withPageCuts(blocks, cuts) : blocks
+}
+
+function withPageCuts(blocks: GrammarTheoryBlock[], cuts: readonly number[]): GrammarTheoryBlock[] {
+  return blocks.flatMap<GrammarTheoryBlock>((block, index) => cuts.includes(index)
     ? [{ kind: 'page' }, block]
-    : [block]) : blocks
+    : [block])
 }

@@ -12,9 +12,12 @@ const { tryGenerateGrammaireBlock } = load(root + '/src/grammaire/generate.ts')
 const { theorySpacerDivisor } = load(root + '/src/francais/grammar-theory.ts')
 const { buildWorksheets } = load(root + '/src/math/generate.ts')
 const { defaultPage } = load(root + '/src/math/catalog.ts')
+const { blockFromPage, insertPageBlocks, removePageBlock } = load(root + '/src/math/page-model.ts')
 const { pageForA5Half } = load(root + '/src/components/generator/sheet-format.ts')
 const { typeChoicesForBlock } = load(root + '/src/components/generator/generator-derived.ts')
-const { subthemesForTopicAll } = load(root + '/src/grammaire/exercises/catalog-exercises.ts')
+const { linkedGrammarTheoryIds, subthemesForTopicAll } = load(root + '/src/grammaire/exercises/catalog-exercises.ts')
+const { buildTopicWorksheetPages } = load(root + '/src/components/generator/usePageNavigation.ts')
+const { isGrammaireTheoryType } = load(root + '/src/grammaire/types.ts')
 const { grammarScenarios } = load(root + '/src/grammaire/exercises/parcours.ts')
 const { validateTcfExercise } = load(root + '/src/tcf/validate.ts')
 const { collectWorksheetTranscriptions } = load(root + '/src/tcf/transcriptions.ts')
@@ -106,6 +109,19 @@ for (const doc of docs) {
   assert(a4.every(sheet => sheet.items.at(-1).theoryBlock.kind !== 'heading'), doc.typeId)
   assert(a5.every(sheet => sheet.items.at(-1).theoryBlock.kind !== 'heading'), doc.typeId)
   assert(a4.every(sheet => sheet.items.every(item => item.grammarTheoryFalc)), doc.typeId)
+  assert(a4.length <= 2, doc.typeId)
+  assert.deepEqual(a4.flatMap(sheet => sheet.items.map(item => item.grammarTheoryPart).filter(Boolean)),
+    ['title', 'discovery', 'rule', 'practice'], doc.typeId)
+
+  const route = buildTopicWorksheetPages('grammaire', config, () => ({}))
+  assert(route.some(page => page.exerciseType === doc.typeId), doc.typeId)
+  const taught = new Set()
+  for (const { topic, exerciseType } of route) {
+    if (isGrammaireTheoryType(exerciseType)) taught.add(exerciseType)
+    else for (const id of linkedGrammarTheoryIds(topic, exerciseType)) {
+      assert(taught.has(id), `${id} doit précéder ${exerciseType}`)
+    }
+  }
 }
 
 const map = theoryDocByTypeId['gram-e6-theorie']
@@ -140,6 +156,20 @@ const mixedTheory = mixed.filter(sheet => sheet.blocks[0].sourceBlockIndex === 1
 assert.deepEqual(mixedTheory.flatMap(sheet => sheet.items), buildWorksheets([etre], 1).flatMap(sheet => sheet.items))
 assert.equal(mixed[0].blocks[0].sourceBlockIndex, 0)
 assert.equal(mixed.at(-1).blocks[0].sourceBlockIndex, 2)
+
+const mapTheory = configFor(map)
+const mapExercise = buildTopicWorksheetPages('grammaire', mapTheory, () => ({}))
+  .find(page => linkedGrammarTheoryIds(page.topic, page.exerciseType).includes(map.typeId))
+assert(mapExercise)
+const mapWorksheet = { ...mapExercise, extraBlocks: [blockFromPage({ ...mapExercise, contentSeed: 23 })] }
+const printedExercises = (page) => buildWorksheets([page, mapExercise], 42)
+  .flatMap(sheet => sheet.blocks.filter(block => block.exerciseIndex !== 0)
+    .map(({ exerciseIndex, items }) => ({ exerciseIndex, items })))
+const inserted = insertPageBlocks(mapWorksheet, 0, [{ ...blockFromPage(mapTheory), exerciseNo: 0 }])
+assert(printedExercises(mapWorksheet).every(block => block.items.length > 0))
+assert.equal(buildWorksheets([inserted], 42)[0].blocks[0].exerciseIndex, 0)
+assert.deepEqual(printedExercises(inserted), printedExercises(mapWorksheet))
+assert.deepEqual(printedExercises(removePageBlock(inserted, 0, [0, 1, 2])), printedExercises(mapWorksheet))
 
 for (const { type, subthemeId, stages } of grammarScenarios) {
   const subtheme = subthemesForTopicAll(type.topic).find(subtheme => subtheme.id === subthemeId)

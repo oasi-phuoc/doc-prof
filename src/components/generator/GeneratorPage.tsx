@@ -5,6 +5,8 @@ import { completeLogistiquePrompt } from '@/logistique/libre'
 import { AudioProgressDialog } from '@/components/AudioProgressDialog'
 import { openInteractive } from '@/interactive/navigation'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
+import { linkedGrammarTheoryIds } from '@/grammaire/exercises/catalog-exercises'
+import { isGrammaireTheoryType } from '@/grammaire/types'
 import { WorksheetImageProvider } from '@/components/WorksheetImage'
 import {
   useEffect,
@@ -316,6 +318,10 @@ export function GeneratorPage({
   const pageExerciseBlocks = pageBlocks(activePage)
   const safeBlockIndex = Math.min(blockIndex, Math.max(0, pageExerciseBlocks.length - 1))
   const activeBlock = pageExerciseBlocks[safeBlockIndex] ?? blockFromPage(activePage)
+  const relatedTheories = activePage.domain === 'grammaire' && !isGrammaireTheoryType(activeBlock.exerciseType)
+    ? linkedGrammarTheoryIds(activeBlock.topic, activeBlock.exerciseType) : []
+  const canInsertTheory = relatedTheories.length > 0 &&
+    !relatedTheories.includes(pageExerciseBlocks[safeBlockIndex - 1]?.exerciseType ?? '')
   const activeProfile = liveEditorProfile(activePage.domain, activeBlock.exerciseType, sheetFormat, activeBlock.grammarPresentation)
   const canEditContent = !doubleA5 || activeProfile != null
   const editCoordinates = activeProfile === 'points-de-reperage' || activeProfile === 'symetrie'
@@ -532,6 +538,7 @@ export function GeneratorPage({
     addPage,
     removePage,
     addExerciseOnPage,
+    addTheoryBeforeExercise,
     changeDomain,
     changeTopic,
     changeSoutienLetter,
@@ -1113,6 +1120,11 @@ export function GeneratorPage({
               <div className="worksheet-draw-actions" role="group" aria-label="Génération">
                 <button type="button" className="button small" title="Générer une fiche complète" onClick={generateSheet}>Générer</button>
                 <button type="button" className="button small secondary" title="Relancer le tirage des exercices de la fiche" onClick={refreshSheet}>Actualiser</button>
+                {canInsertTheory && (
+                  <button type="button" className="button small secondary" onClick={() => addTheoryBeforeExercise(safeBlockIndex)}>
+                    Ajouter la théorie avant l’exercice
+                  </button>
+                )}
                 {ctx.isTcf && liveTcf && !frenchAssessment && (
                   <button type="button" className="button small secondary"
                     disabled={!canRerollTcfExercise(activeBlock.tcfExercise, true)}

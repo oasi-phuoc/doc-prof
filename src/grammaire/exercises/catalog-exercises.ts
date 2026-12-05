@@ -177,3 +177,8 @@ export function resolveGramSubthemeAll(topic: string, exerciseType: string) {
   }
   return list[0]
 }
+
+export function linkedGrammarTheoryIds(topic: string, exerciseType: string): readonly string[] {
+  const subtheme = resolveGramSubthemeAll(topic, exerciseType)
+  return subtheme?.topic === topic ? subtheme.theoryTypeIds : []
+}

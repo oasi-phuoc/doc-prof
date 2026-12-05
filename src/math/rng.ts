@@ -1,4 +1,5 @@
 export type Rng = () => number
+export const BLOCK_SEED_STEP = 10007
 
 export function randomSeed(): number {
   return Date.now() + Math.floor(Math.random() * 1_000_000)

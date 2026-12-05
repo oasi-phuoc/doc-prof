@@ -4,6 +4,8 @@ import { isTransformationExercise } from '@/math/coord-transformations'
 import { hasLockedItems } from '@/components/generator/libre/flat-items'
 import type { SpacingPreferences } from '@/components/generator/libre/preferences'
 import { grammarCoTypeId } from '@/grammaire/exercises/co-themes'
+import { linkedGrammarTheoryIds } from '@/grammaire/exercises/catalog-exercises'
+import { isGrammaireTheoryType } from '@/grammaire/types'
 import { grammarSkillGroupForType, grammarTypeForMenu } from '@/grammaire/exercises/skill-banks'
 import type { Dispatch, SetStateAction } from 'react'
 import { useEffect } from 'react'
@@ -63,11 +65,12 @@ import { GRAM_EXERCISE_KINDS } from '@/grammaire/exercises/kinds'
 import { isLogistiqueDomain, logistiqueEvaluationType, logistiqueSubthemes, logistiqueType, logistiqueTypeForDomain, logistiqueTypeForSubtheme, type LogistiqueDiploma } from '@/logistique/catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { logistiqueEligibleCount } from '@/logistique/generate'
-import { addPageBlock, pageBlocks, stampExerciseNumbers } from '@/math/page-model'
+import { addPageBlock, insertPageBlocks, pageBlocks, stampExerciseNumbers } from '@/math/page-model'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import type {
   Domain,
   ExerciseBlock,
+  ExerciseType,
   PageConfig,
   PreviewMode,
   WorksheetPage,
@@ -114,7 +117,20 @@ export function buildTopicWorksheetPages(
     const type = domain === 'grammaire' ? grammarTypeForMenu(block.topic, choice.id, subtheme) ?? choice : choice
     return [type.id, type] as const
   }))
-  return [...types.values()].map((type) => ({
+  // Le type retenu dans une banque de compétence peut relever d’un autre sous-thème.
+  // On place sa théorie avant sa première activité dans la fiche générée.
+  const ordered = domain === 'grammaire' ? new Map<string, ExerciseType>() : types
+  if (domain === 'grammaire') {
+    for (const type of types.values()) {
+      if (isGrammaireTheoryType(type.id)) continue
+      for (const id of linkedGrammarTheoryIds(type.topic, type.id)) {
+        if (exerciseTypeById[id]) ordered.set(id, exerciseTypeById[id])
+      }
+      ordered.set(type.id, type)
+    }
+    for (const [id, type] of types) if (!ordered.has(id)) ordered.set(id, type)
+  }
+  return [...ordered.values()].map((type) => ({
     ...defaults,
     ...applyType(type, block),
     ...spacingForType(type.id, domain),
@@ -368,18 +384,38 @@ export function usePageNavigation({
       current.map((page, index) => {
         if (index !== pageIndex) return page
         const blocks = pageBlocks(page)
-        const sheet = worksheets.find(
-          (item) => (item.configIndex ?? 0) === pageIndex && item.blocks.length === blocks.length,
-        )
+        const rendered = new Map(worksheets.filter((sheet, index) => (sheet.configIndex ?? index) === pageIndex)
+          .flatMap((sheet) => sheet.blocks.map((block, index) => [block.sourceBlockIndex ?? index, block.exerciseIndex] as const)))
         const numbers = blocks.map(
           (block, blockIdx) =>
-            sheet?.blocks[blockIdx]?.exerciseIndex ?? block.exerciseNo ?? blockIdx + 1,
+            rendered.get(blockIdx) ?? block.exerciseNo ?? blockIdx + 1,
         )
         const nextNo = Math.max(0, ...numbers) + 1
         return addPageBlock(stampExerciseNumbers(page, numbers), { ...newBlock, exerciseNo: nextNo, ...(newId ? { libreId: newId } : {}) })
       }),
     )
     setBlockIndex(pageExerciseBlocks.length)
+  }
+
+  const addTheoryBeforeExercise = (blockIndex: number) => {
+    if (activePage.domain !== 'grammaire' || isGrammaireTheoryType(activeBlock.exerciseType)) return
+    const ids = linkedGrammarTheoryIds(activeBlock.topic, activeBlock.exerciseType)
+    const theories = ids.flatMap<ExerciseBlock>((id) => {
+      const type = exerciseTypeById[id]
+      return type ? [{ topic: type.topic, exerciseType: id, count: 1, columns: 1, difficulty: activeBlock.difficulty, exerciseNo: 0 }] : []
+    })
+    if (!theories.length) return
+    setPages((current) => current.map((page, index) => {
+      if (index !== pageIndex) return page
+      const blocks = pageBlocks(page)
+      const activity = blocks[blockIndex]
+      if (!activity || activity.exerciseType !== activeBlock.exerciseType ||
+          ids.includes(blocks[blockIndex - 1]?.exerciseType ?? '')) return page
+      return insertPageBlocks(page, blockIndex, theories)
+    }))
+    const first = worksheets.findIndex((sheet, index) => (sheet.configIndex ?? index) === pageIndex)
+    if (first >= 0) setSheetIndex(first)
+    setBlockIndex(blockIndex)
   }
 
   function changeDomain(next: Domain, diploma?: LogistiqueDiploma) {
@@ -604,6 +640,7 @@ export function usePageNavigation({
     addPage,
     removePage,
     addExerciseOnPage,
+    addTheoryBeforeExercise,
     changeDomain,
     changeTopic,
     changeSoutienLetter,

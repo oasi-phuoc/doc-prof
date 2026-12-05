@@ -81,10 +81,6 @@ export const falcDiagrams: Readonly<Record<string, Table | undefined>> = {
     ['Une obligation', 'Il faut que tu {c}viennes{/c} demain.'],
     ['Un sentiment', 'Je suis contente que tu {c}viennes{/c} demain.'],
   ]),
-  k11: table(['Ce que je fais', 'Les mots qui vont ensemble'], [
-    ['Je débute la préparation.', 'Je commence {c}à{/c} préparer le repas.'],
-    ['Je cesse la préparation.', 'J’arrête {c}de{/c} préparer le repas.'],
-  ]),
   k12: table(['Ce qui est déjà fait', 'Ce que je dis à ce sujet'], [
     ['Tu as envoyé le message.', 'Je suis contente que tu {c}aies envoyé{/c} le message.'],
     ['Les collègues sont arrivées.', 'Je suis contente qu’elles {c}soient arrivées{/c}.'],

@@ -11,12 +11,15 @@ import { generateGradedGrammarBlock } from './curriculum/generate'
 import { GrammarCurriculumError } from './curriculum/types'
 
 function blockToItem(docTitle: string, block: GrammarTheoryBlock, index: number, falc: boolean): MathItem {
+  const part = !falc ? undefined : block.kind === 'practice' ? 'practice' :
+    index === 0 ? 'title' : index === 1 ? 'discovery' : index === 2 ? 'rule' : undefined
   return {
     layout: 'theory',
     prompt: `${docTitle}-${index}`,
     answer: '',
     theoryBlock: block,
     grammarTheoryFalc: falc || undefined,
+    grammarTheoryPart: part,
   }
 }
 
