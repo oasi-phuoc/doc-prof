@@ -47,19 +47,16 @@ export function figureConstructionItems(type: string, count: number, rng: Rng, t
     })
   }
   if (type === COMPLETE_GRID_SQUARES) {
-    const sides: { edge: Side; direction?: number }[] = [
-      { edge: [[3, 1], [6, 4]] },
-      { edge: [[10, 2], [14, 3]] },
-      { edge: [[21, 1], [21, 5]] },
-      { edge: [[1, 9], [7, 8]] },
-      { edge: [[16, 9], [18, 13]], direction: -1 },
-      { edge: [[5, 19], [4, 24]], direction: -1 },
-      { edge: [[13, 19], [16, 24]], direction: -1 },
-    ]
+    const origins: Point[] = [[1, 1], [8, 1], [15, 1], [3, 9], [13, 9], [3, 17], [13, 17]]
     return Array.from({ length: count }, () => {
-      const reflect = rng() < .5
-      const squares = sides.map(({ edge, direction }) => square(edge, direction)
-        .map(([x, y]) => [reflect ? 22 - x : x, y] as Point))
+      const squares = origins.map((origin) => {
+        const size = int(rng, 2, 3)
+        const points = rng() < .5
+          ? square([[0, 0], [size + 1, 0]])
+          : square([[0, size], [size, 0]])
+        const start = int(rng, 0, 3)
+        return [...points.slice(start), ...points.slice(0, start)].map((point) => add(origin, point))
+      })
       return { layout: 'text', figureConstruction: { kind: 'grid', squares }, answer: 'Sept carrés complétés dans le corrigé.' }
     })
   }
@@ -74,17 +71,25 @@ export function figureConstructionItems(type: string, count: number, rng: Rng, t
       { prompt: 'Dessine un triangle rectangle autour du nuage. Un côté est déjà dessiné.',
         points: [[14,47],[46,15],[84,53]], visibleSides: 1, cloud: { x: 49, y: 40, width: 10, height: 5 } },
     ]
-    return situations.slice(0,count).map(({ prompt, points, visibleSides, cloud }) => ({
-      layout: 'text', prompt, answer: 'Un tracé possible dans le corrigé.',
-      figureConstruction: { kind: 'figure', points, visibleSides, cloud },
-    }))
+    return shuffle(rng, situations).slice(0, count).map(({ prompt, points, visibleSides, cloud }) => {
+      const shift = int(rng, -4, 4), flip = rng() < .5
+      const xAt = (x: number) => (flip ? 100 - x : x) + shift
+      return {
+        layout: 'text', prompt, answer: 'Un tracé possible dans le corrigé.',
+        figureConstruction: { kind: 'figure', points: points.map(([x, y]) => [xAt(x), y]), visibleSides, cloud: { ...cloud, x: xAt(cloud.x) } },
+      }
+    })
   }
   if (type === COMPLETE_FIGURES) {
-    const angle = int(rng, 7, 16)
-    const rectangle: Point[] = [[14, 15 + angle], [83, 15], [83 + angle / 3, 38], [14 + angle / 3, 38 + angle]]
-    const start: Side = [[38, 9], [26, 38]]
+    const tilt = int(rng, 6, 16), length = int(rng, 53, 69), height = int(rng, 16, 23)
+    const a: Point = [14, 14 + tilt], b: Point = [14 + length, 14]
+    const rise: Point = [tilt * height / length, height]
+    const rectangle: Point[] = [a, b, add(b, rise), add(a, rise)]
+    const start: Side = [[int(rng, 35, 42), 9], [25, int(rng, 31, 39)]]
     const rotation = rng() < .5
-    const mirror = (points: Point[]) => points.map(([x, y]) => [rotation ? 100 - x : x, y] as Point)
+    const offset = int(rng, -4, 4)
+    const xAt = (x: number) => (rotation ? 100 - x : x) + offset
+    const mirror = (points: Point[]) => points.map(([x, y]) => [xAt(x), y] as Point)
     const rightTriangle: Point[] = [[76, 14], [70, 44], [25, 35]]
     return [
       { layout: 'text', prompt: 'Dessine les deux côtés qui manquent pour fermer le rectangle.', answer: 'Les côtés opposés sont parallèles et de même longueur.',
@@ -94,7 +99,7 @@ export function figureConstructionItems(type: string, count: number, rng: Rng, t
       { layout: 'text', prompt: 'Dessine les deux côtés qui manquent pour former un triangle rectangle. Place le troisième sommet dans le rond gris.',
         answer: 'Le troisième sommet se place dans le rond, sur la perpendiculaire au côté donné.',
         figureConstruction: { kind: 'figure', points: mirror(rightTriangle), visibleSides: 1,
-          target: { x: rotation ? 75 : 25, y: 35, radius: 6 } } },
+          target: { x: xAt(25), y: 35, radius: 6 } } },
     ].slice(0, count) as MathItem[]
   }
 }

@@ -17,13 +17,32 @@ export type MeasurementPicture =
   | { kind: 'petanque'; balls: { color: string; name: string; x: number; y: number; distance: number }[] }
   | { kind: 'beach'; children: { label: string; distance: number; shore: number }[]; order: string[] }
   | { kind: 'liquid'; heights: number[]; order: string[] }
-  | { kind: 'paper'; mirror: boolean }
+  | { kind: 'paper'; mirror?: boolean; pair?: [number, number] }
   | { kind: 'dough'; groups: { shape: string; weight: number }[][] }
   | { kind: 'paint'; pictures: number[]; answer: number }
   | { kind: 'seesaw'; names: string[]; pairs: { left: string; right: string; heavier: string }[] }
   | { kind: 'weights'; order: string[]; comparisons: { left: string; right: string; heavier: boolean }[] }
 
 export const volumeLabels = ['A', 'B', 'C', 'D', 'E']
+// Les sommets se trouvent sur un quadrillage de 3 × 3. La même géométrie sert au corrigé.
+export const paperFigures = [
+  [[1,0],[2,0],[3,1],[3,2],[2,3],[1,3],[0,2],[0,1]],
+  [[1,0],[3,0],[3,2],[2,3],[1,3],[1,2],[0,2],[0,1]],
+  [[0,0],[3,0],[3,2],[2,3],[0,3]],
+  [[1,0],[3,0],[3,1],[2,2],[2,3],[0,3],[0,1]],
+  [[0,0],[2,0],[3,1],[3,3],[1,3],[1,2],[0,2]],
+  [[0,0],[3,0],[3,1],[2,1],[2,3],[0,3]],
+  [[1,0],[3,0],[3,3],[0,3],[0,1]],
+] as const
+
+export function paperFigureArea(index: number): number {
+  const figure = paperFigures[index] ?? paperFigures[0]
+  return Math.abs(figure.reduce((area, [x,y], i) => {
+    const [nextX, nextY] = figure[(i + 1) % figure.length]!
+    return area + x * nextY - nextX * y
+  }, 0)) / 2
+}
+
 const colors = [['#bd8405', 'jaune'], ['#087baf', 'bleue'], ['#328922', 'verte'], ['#7847ad', 'violette']] as const
 export const weightShapes = ['disque', 'carré', 'triangle', 'croix', 'cœur']
 
@@ -55,7 +74,16 @@ export function measurementPictures(type: string, count: number, rng: Rng): Math
       const order = heights.map((_, i) => i).sort((a, b) => heights[b]! - heights[a]!).map((i) => volumeLabels[i]!)
       return item({ kind, heights, order }, `${order.at(-1)} contient le moins. ${order.join(' · ')}`)
     }
-    if (kind === 'paper') return item({ kind, mirror: rng() < .5 }, 'Les deux formes utilisent autant de papier. Chacune couvre 7 carreaux.')
+    if (kind === 'paper') {
+      const choices = paperFigures.length - 1
+      const selection = int(rng, 0, paperFigures.length * choices - 1)
+      const left = Math.floor(selection / choices)
+      const other = selection % choices
+      const right = other >= left ? other + 1 : other
+      const a = paperFigureArea(left), b = paperFigureArea(right)
+      const result = a === b ? 'Les deux formes utilisent autant de papier.' : `La forme ${a > b ? 'A' : 'B'} utilise le plus de papier.`
+      return item({ kind, pair: [left, right] }, `${result} A couvre ${String(a).replace('.', ',')} carreaux. B couvre ${String(b).replace('.', ',')} carreaux.`)
+    }
     if (kind === 'dough') {
       const shapes = shuffle(rng, weightShapes)
       const groups = [[{ shape: shapes[0]!, weight: 7 }, { shape: shapes[1]!, weight: 5 }],

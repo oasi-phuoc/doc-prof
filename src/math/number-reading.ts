@@ -1,4 +1,4 @@
-import { shuffle, type Rng } from './rng'
+import { int, shuffle, type Rng } from './rng'
 import type { MathItem } from './types'
 
 export const FRENCH_NUMBER_THEORY = 'math-theorie-nombres-francais'
@@ -40,12 +40,21 @@ export function numberDrawingItems(count: number, rng: Rng): MathItem[] {
   const indexes = drawings.map((_, index) => index)
   return (count < drawings.length ? shuffle(rng, indexes).slice(0, count).sort((a, b) => a - b) : indexes)
     .map(index => {
-      const [name, first, last, points] = drawings[index]!
+      const [name, baseline, end, points] = drawings[index]!
+      const span = end - baseline
+      const first = int(rng, Math.max(1, baseline - 5), Math.min(100 - span, baseline + 6))
+      const last = first + span
+      const mirrored = rng() < .5
+      const outline = points.split(' ').map(point => {
+        const [x, y] = point.split(',').map(Number) as [number, number]
+        return [mirrored ? 100 - x : x, y]
+      })
+      const start = int(rng, 0, outline.length - 1)
       return {
         layout: 'text',
         prompt: `Relie les points de ${first} à ${last}. Puis relie ${last} à ${first}.`,
         answer: name,
-        numberDrawing: { id: String(index), name, first, last, outline: points.split(' ').map(point => point.split(',').map(Number)) },
+        numberDrawing: { id: String(index), name, first, last, outline: [...outline.slice(start), ...outline.slice(0, start)] },
       }
     })
 }

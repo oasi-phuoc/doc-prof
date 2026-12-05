@@ -74,6 +74,15 @@ const green = '#5eae7d'
 const orange = '#f5a756'
 const tones = ['#067f98', '#8c52a8', '#368354', '#bf631e', '#bc4d68']
 
+function varyPointCloud(points: WorkshopPath, rng: Rng): WorkshopPath {
+  const transpose = rng() < .5, flipX = rng() < .5, flipY = rng() < .5
+  const shiftX = int(rng, -3, 3), shiftY = int(rng, -3, 3)
+  return points.map(([x, y]) => {
+    const [a, b] = transpose ? [y, x] : [x, y]
+    return [(flipX ? 100 - a : a) + shiftX, (flipY ? 100 - b : b) + shiftY]
+  })
+}
+
 function rightAngle(path: WorkshopPath, index: number, closed: boolean) {
   if (!closed && (index === 0 || index === path.length - 1)) return false
   const a = path[(index + path.length - 1) % path.length]!
@@ -138,7 +147,7 @@ function workshop(type: string, variant: string | undefined, rng: Rng, index: nu
         [[-29,-25],[-29,15],[0,15],[0,28],[27,28],[22,-22]],
       ]
       return { columns: 2, plotSize: 'medium', panels: templates.map((path, i) => {
-        const points = transform(path, (i + index) % 2 === 0 ? -8 : 12)
+        const points = transform(path, int(rng, -20, 20), 1, [50, 50], rng() < .5)
         return { paths: [points], color: tones[i], points: [points[0]!, points.at(-1)!],
           mark: { kind: 'turn', path: points, indices: points.flatMap((_, j) => j > 0 && j < points.length - 1 && !rightAngle(points, j, false) ? [j] : []) } }
       }) }
@@ -182,11 +191,15 @@ function workshop(type: string, variant: string | undefined, rng: Rng, index: nu
       [[15,72],[67,72],[40,96]], [[67,72],[91,72],[77,93]],
     ]
     const colors = [violet,orange,green,green,green,orange,orange,'#ffffff','#ffffff']
-    return { columns: 2, plotSize: 'medium', panels: [0,1,2].map((i) => ({
-      label: String.fromCharCode(65+i), closed: true,
-      paths: tiles.map(path => transform(path.map(([x,y]) => [x-50,y-54]), (i - 1) * 22, .8, [50,50], i === 2)),
-      solutionFill: colors,
-    })) }
+    return { columns: 2, plotSize: 'medium', panels: [0,1,2].map((i) => {
+      const angle = (i - 1) * 18 + int(rng, -10, 10)
+      const mirrored = rng() < .5
+      return {
+        label: String.fromCharCode(65+i), closed: true,
+        paths: tiles.map(path => transform(path.map(([x,y]) => [x-50,y-54]), angle, .8, [50,50], mirrored)),
+        solutionFill: colors,
+      }
+    }) }
   }
   if (type === DESCRIPTION_WORKSHOP) {
     const records: { shape: WorkshopPath; clue: string }[] = [
@@ -210,7 +223,8 @@ function workshop(type: string, variant: string | undefined, rng: Rng, index: nu
     if (variant === 'rectangles') {
       const base: WorkshopPath = [[12,16],[38,16],[62,16],[86,16],[12,39],[38,39],[86,39],[16,66],
         [39,66],[62,39],[76,58],[12,82],[38,82],[62,82],[86,82],[62,58]]
-      const points = index % 2 ? base.map(([x,y]) => [100-x,y] as WorkshopPoint) : base
+      const extra: WorkshopPoint = [int(rng, 54, 70), int(rng, 46, 54)]
+      const points = varyPointCloud([...base, extra], rng)
       const solution = squaresOrRectangles(points, false)
       return { columns: 1, plotSize: 'large', panels: [{ points, letterPoints: true, solution, closed: true,
         solutionLabel: solution.length + ' rectangles' }] }
@@ -224,8 +238,9 @@ function workshop(type: string, variant: string | undefined, rng: Rng, index: nu
     return { columns: 2, plotSize: 'medium', panels: formations.map((squares,i) => {
       const raw = squares.flatMap(([x,y,dx,dy]): WorkshopPoint[] =>
         [[x,y],[x+dx,y+dy],[x+dx-dy,y+dy+dx],[x-dy,y+dx]])
-      const grid = [...new Map([...raw,[48,46] as WorkshopPoint,[85,71] as WorkshopPoint]
-        .map(([x,y]) => [`${x},${y}`, [index%2 ? 100-x : x,y] as WorkshopPoint])).values()]
+      const extra: WorkshopPoint[] = [[int(rng, 44, 50), int(rng, 40, 46)], [int(rng, 83, 87), int(rng, 65, 74)]]
+      const points = [...new Map([...raw, ...extra].map(([x,y]) => [`${x},${y}`, [x,y] as WorkshopPoint])).values()]
+      const grid = varyPointCloud(points, rng)
       return { label: String.fromCharCode(65+i), points: grid, closed: true, solution: squaresOrRectangles(grid,true).slice(0,3) }
     }) }
   }
@@ -235,9 +250,15 @@ function workshop(type: string, variant: string | undefined, rng: Rng, index: nu
       [[70,10],[90,20],[70,20]], [[10,60],[20,50],[30,60],[20,70]],
       [[40,70],[50,50],[60,70]], [[80,50],[90,50],[90,80],[80,80]],
     ]
+    const positions: WorkshopPoint[] = [[0, 10], [30, 10], [70, 10], [0, 50], [30, 50], [70, 50]]
+    const paths = shuffle(rng, original).map((shape, i) => {
+      const x0 = Math.min(...shape.map(([x]) => x)), y0 = Math.min(...shape.map(([, y]) => y))
+      const [left, top] = positions[i]!
+      return shape.map(([x, y]): WorkshopPoint => [left + 10 + x - x0, top + y - y0])
+    })
     return { columns: 1, plotSize: 'medium', panels: [
-      { label: 'Figures à recopier', paths: original, closed: true },
-      { label: 'Ton quadrillage', grid: 10, solution: original, closed: true },
+      { label: 'Figures à recopier', paths, closed: true },
+      { label: 'Ton quadrillage', grid: 10, solution: paths, closed: true },
     ] }
   }
   if (type === SUPERPOSITION_WORKSHOP) {

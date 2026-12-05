@@ -1,4 +1,4 @@
-import { volumeLabels, type MeasurementPicture } from '@/math/measurement-pictures'
+import { paperFigures, volumeLabels, type MeasurementPicture } from '@/math/measurement-pictures'
 import { PictureAnswer, PictureSprite } from './picture-elements'
 
 type Point = readonly [number, number]
@@ -83,9 +83,9 @@ export function MeasurementPictureView({ activity, show, answer }: { activity: M
   </div>
   if (activity.kind === 'paper') return <div className="picture-measure">
     <div className="picture-green-shapes">
-      {['1,0 2,0 3,1 3,2 2,3 1,3 0,2 0,1', '1,0 3,0 3,2 2,3 1,3 1,2 0,2 0,1'].map((points, i) =>
-        <figure key={points}><svg viewBox="-.05 -.05 3.1 3.1" role="img" aria-label={`Forme ${i === 0 ? 'A' : 'B'}`}>
-          <polygon points={points} transform={i === 1 && activity.mirror ? 'translate(3) scale(-1 1)' : undefined} fill="#4a9f20" />
+      {(activity.pair ?? [0, 1]).map((figure, i) =>
+        <figure key={i}><svg viewBox="-.05 -.05 3.1 3.1" role="img" aria-label={`Forme ${i === 0 ? 'A' : 'B'}`}>
+          <polygon points={paperFigures[figure]?.map(([x, y]) => `${x},${y}`).join(' ')} transform={i === 1 && activity.mirror ? 'translate(3) scale(-1 1)' : undefined} fill="#4a9f20" />
           {show && [1,2].map((x) => <path key={x} d={`M${x} 0v3 M0 ${x}h3`} stroke="#314b24" strokeWidth=".025" strokeDasharray=".05 .04" />)}
         </svg><figcaption>{i === 0 ? 'A' : 'B'}</figcaption></figure>)}
     </div>

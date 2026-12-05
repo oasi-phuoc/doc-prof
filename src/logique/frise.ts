@@ -1,4 +1,4 @@
-import { shuffle, type Rng } from '@/math/rng'
+import { int, shuffle, type Rng } from '@/math/rng'
 import type { MathItem } from '@/math/types'
 
 export const FRISE_TYPE = 'logique-frise'
@@ -43,10 +43,15 @@ export function frisePaletteFor(seed: number): FrisePalette {
 }
 
 export function friseItems(rng: Rng, count: number): MathItem[] {
-  return shuffle(rng, patterns).slice(0, count).map(({ motif, blanks }) => ({
-    layout: 'logique', answer: blanks.map((index) => motif[index % motif.length]!.shape).join(' · '),
-    frise: { cells: Array.from({ length: 8 }, (_, index) => motif[index % motif.length]!), blanks },
-  }))
+  return shuffle(rng, patterns).slice(0, count).map(({ motif, blanks }) => {
+    const palette = shuffle(rng, [0, 1, 2] as const)
+    const offset = int(rng, 0, motif.length - 1)
+    const cells = Array.from({ length: 8 }, (_, index) => {
+      const symbol = motif[(index + offset) % motif.length]!
+      return { ...symbol, color: palette[symbol.color]! }
+    })
+    return { layout: 'logique', answer: blanks.map((index) => cells[index]!.shape).join(' · '), frise: { cells, blanks } }
+  })
 }
 
 export type FriseMode = 'formes' | 'quadrillage'

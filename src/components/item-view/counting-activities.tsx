@@ -1,5 +1,5 @@
 import { numberToFrench } from '@/francais/french-numbers'
-import { dotScenes, type CountingActivity } from '@/math/counting'
+import { countingDotPattern, type CountingActivity } from '@/math/counting'
 import { ChoiceNumber, PictureAnswer, TileGrid } from './picture-elements'
 
 type NumberLineActivity = Extract<CountingActivity, { kind: 'line' }>
@@ -61,12 +61,14 @@ function Decomposition({ tens, units, reverse, hide = false, show = false }: {
 
 export function CountingActivityView({ activity, show }: { activity: CountingActivity; show: boolean }) {
   if (activity.kind === 'dots') {
-    const scene = dotScenes[activity.scene]!
+    const scene = countingDotPattern(activity.scene, activity.variant)
+    const points = scene.points.map(([x, y]) => [scene.mirrored ? 400 - x : x, y] as const)
     return <svg viewBox="0 0 400 202" className="picture-dot-scene" role="img" aria-label={show ? scene.name : 'Points à relier avec un décor'}>
-      <path d={scene.decoration} fill="none" stroke="#6f7577" strokeWidth="1.5" />
-      {show && <polygon points={scene.points.map(([x, y]) => `${x},${y}`).join(' ')} fill="none" stroke="#235f9e" strokeWidth="2" />}
-      {scene.points.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="1.9" />
-        <text x={x + (i % 2 === 0 ? 4 : -5)} y={y + (i % 2 === 0 ? -4 : 7)} textAnchor={i % 2 === 0 ? 'start' : 'end'}>{i + 1}</text></g>)}
+      <path d={scene.decoration} transform={scene.mirrored ? 'translate(400) scale(-1 1)' : undefined}
+        fill="none" stroke="#6f7577" strokeWidth="1.5" />
+      {show && <polygon points={points.map(([x, y]) => `${x},${y}`).join(' ')} fill="none" stroke="#235f9e" strokeWidth="2" />}
+      {points.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="1.9" />
+        <text x={x + (i % 2 === 0 ? 4 : -5)} y={y + (i % 2 === 0 ? -4 : 7)} textAnchor={i % 2 === 0 ? 'start' : 'end'}>{i + scene.start}</text></g>)}
     </svg>
   }
   if (activity.kind === 'line') return <NumberLine activity={activity} show={show} />

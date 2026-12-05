@@ -118,6 +118,7 @@ export function pictureMathItems(type: string, count: number, rng: Rng): MathIte
   const entry = Object.entries(pictureMathTypes).find(([, id]) => id === type)
   if (!entry) return
   const kind = entry[0] as keyof typeof pictureMathTypes
+  const eggCase = kind === 'eggs' ? int(rng, 0, 29) : 0
   return Array.from({ length: count }, (_, i) => {
     if (kind === 'bee') return bee(rng)
     if (kind === 'paths') return subtractionPaths(rng)
@@ -136,7 +137,7 @@ export function pictureMathItems(type: string, count: number, rng: Rng): MathIte
     }
     if (kind === 'thirty' || kind === 'twenty') {
       const target = kind === 'thirty' ? 30 : 20
-      const numbers = kind === 'thirty' ? [int(rng, 18, 30)] : [int(rng, 1, 7), int(rng, 1, 7), int(rng, 1, 6)]
+      const numbers = kind === 'thirty' ? [int(rng, 0, 30)] : [int(rng, 1, 7), int(rng, 1, 7), int(rng, 1, 6)]
       const missing = target - sum(numbers)
       const hidden = kind === 'thirty' ? 1 : int(rng, 0, 3)
       numbers.splice(hidden, 0, missing)
@@ -182,10 +183,14 @@ export function pictureMathItems(type: string, count: number, rng: Rng): MathIte
       })
       return activity({ kind, code, scrolls }, scrolls.filter(({ valid }) => valid).map(({ name }) => name).join(', '))
     }
-    const rows = kind === 'eggs' ? 2 : kind === 'counters' ? 2 : int(rng, 4, 9)
-    const groupSize = kind === 'eggs' ? 4 + i % 3 : kind === 'counters' ? int(rng, 5, 8) : undefined
-    const columns = groupSize ? Math.ceil(groupSize / rows) : int(rng, 4, 10)
-    const groups = kind === 'eggs' || kind === 'counters' ? int(rng, 3, 6) : kind === 'chocolate' ? int(rng, 2, 3) : 1
+    const dimensions = int(rng, 0, 41)
+    const counterCase = kind === 'counters' ? int(rng, 0, 31) : 0
+    const groupSize = kind === 'eggs' ? 4 + (i + Math.floor(eggCase / 10)) % 3 :
+      kind === 'counters' ? 5 + Math.floor(counterCase / 8) : undefined
+    const rows = groupSize ? 2 : 4 + Math.floor(dimensions / 7)
+    const columns = groupSize ? Math.ceil(groupSize / rows) : 4 + dimensions % 7
+    const groups = kind === 'eggs' ? 2 + (i === 0 ? eggCase % 10 : int(rng, 0, 9)) :
+      kind === 'counters' ? 2 + counterCase % 8 : kind === 'chocolate' ? int(rng, 2, 3) : 1
     return activity({ kind: 'multiply', form: kind, rows, columns, groups, groupSize }, String((groupSize ?? rows * columns) * groups))
   })
 }

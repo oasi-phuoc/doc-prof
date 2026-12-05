@@ -1,4 +1,4 @@
-import { shuffle, type Rng } from './rng'
+import { int, shuffle, type Rng } from './rng'
 import type { MathItem } from './types'
 
 export const COUNT_COLLECTIONS = 'nombres-denombrer-collections'
@@ -224,9 +224,119 @@ export const COUNTING_CASES: readonly CountingCase[] = [
   },
 ]
 
+function varyCountingCase(entry: CountingCase, rng: Rng): CountingCase {
+  const a = int(rng, 9, 16), b = int(rng, 5, 11)
+  const unique = (start: number, length: number, count: number) =>
+    shuffle(rng, Array.from({ length }, (_, i) => i + start)).slice(0, count)
+  const countPanels = (values: readonly number[]): CountingCase => ({
+    ...entry, panels: entry.panels.map((part, i) => {
+      const value = values[i] ?? part.count ?? part.contents[0]?.count ?? part.draw?.count ?? 0
+      return { ...part,
+        label: part.draw ? part.label.replace(/^\d+/u, String(value)) : part.label,
+        contents: part.contents.map((group) => ({ ...group, count: value })),
+        ...(part.count != null && { count: value }),
+        ...(part.draw && { draw: { ...part.draw, count: value } }),
+        ...(part.circle && { circle: { ...part.circle, count: Math.min(value, part.circle.count) } }),
+      }
+    }),
+  })
+  const answers = (counts: readonly (number | string)[]) =>
+    entry.questions?.map((question, i) => ({ ...question, answer: counts[i] ?? question.answer }))
+  switch (entry.title) {
+    case 'Dans l’espace': {
+      const planets = a + b, stars = a + 2, moons = b + 7
+      return { ...entry,
+        instructions: [`Entoure ${planets} planètes avec une seule corde.`, `Prends une autre corde. Entoure ${stars} étoiles.`, `Dessine ${moons} lunes.`],
+        panels: [circlePanel('Planètes', 'planet', planets, planets), circlePanel('Étoiles', 'star', stars, stars), drawPanel(`${moons} lunes`, 'moon', moons)] }
+    }
+    case 'Les confettis':
+      return countPanels(unique(10, 15, 4))
+    case 'Les pinceaux de la classe':
+      return { ...entry, panels: [{ label: 'Les pots', contents: [tiles('potBrush', a), tiles('pot', b)] },
+        circlePanel('Les pinceaux à prendre', 'brush', a + b, b)], questions: answers([b]) }
+    case 'Une forme à la fois':
+      return countPanels(unique(9, 16, 4))
+    case 'Les déguisements': {
+      const values = unique(19, 12, 4)
+      const order = shuffle(rng, [0, 1, 2, 3])
+      return { ...countPanels(values), matching: {
+        labels: entry.matching!.labels.map((label, i) => ({ ...label, number: values[order[i]!]! })),
+        links: order.map((at) => 'ABCD'[at]!),
+      } }
+    }
+    case 'Les pommes du verger':
+      return countPanels(unique(8, 12, 6))
+    case 'Les poissons de l’otarie': {
+      const dolphin = a + 12, orca = b + 10, shark = b + 12, left = a - 3
+      return { ...countPanels([dolphin + orca + shark + left]),
+        instructions: [entry.instructions[0]!, `Le dauphin mange ${dolphin} poissons. L’orque mange ${orca} poissons. Le requin mange ${shark} poissons.`, entry.instructions[2]!],
+        animals: entry.animals?.map((animal, i) => i < 3 ? { ...animal, count: [dolphin, orca, shark][i] } : animal),
+        questions: answers([left]) }
+    }
+    case 'Les dessins de la classe':
+      return { ...entry, panels: [{ label: 'Les dessins au mur', contents: [tiles('fish', a), tiles('house', b)] }],
+        questions: answers([a + 2, b]) }
+    case 'Les affaires d’hiver':
+      return { ...entry, panels: [{ label: 'Sur la table', contents: [tiles('hat', a), tiles('mitten', a + b)] }],
+        questions: answers([a, a + b, b]) }
+    case 'Des paires de moufles': {
+      const total = a + b
+      return { ...countPanels([total]), questions: answers([Math.floor(total / 2), total % 2]) }
+    }
+    case 'Les paquets de confettis': {
+      const total = int(rng, 24, 45)
+      return { ...countPanels([total]), questions: answers([Math.floor(total / 10), total % 10]) }
+    }
+    case 'On complète la collection': {
+      const limit = a + b + 4
+      return { ...countPanels([a, limit - a]), instructions: [entry.instructions[0]!, `Il faut ${limit} étoiles en tout. Dessine les étoiles qui manquent.`],
+        questions: answers([limit - a]) }
+    }
+    case 'Les deux paniers':
+      return { ...countPanels([a, b + 8]), questions: answers([a + b + 8]) }
+    case 'Une place par pot':
+      return { ...countPanels([a, a + b]), questions: answers([b]) }
+    case 'Des étoiles et des lunes':
+      return { ...countPanels([a + b, a]), questions: answers([a, b]) }
+    case 'Le pommier le plus chargé':
+    case 'Trois bols de confettis': {
+      const values = unique(11, 14, 3)
+      const order = ['A', 'B', 'C'].sort((x, y) => values['ABC'.indexOf(x)]! - values['ABC'.indexOf(y)]!)
+      return { ...countPanels(values), questions: answers([entry.title === 'Trois bols de confettis' ? order.join(', ') : order[2]!]) }
+    }
+    case 'Une maison à décorer':
+      return { ...countPanels([b, b * 2]), questions: answers([b * 2]) }
+    case 'La réserve de peinture': {
+      const tables = int(rng, 3, 5), pots = int(rng, 3, 4), missing = int(rng, 2, 5)
+      return { ...countPanels([tables * pots - missing]),
+        instructions: [`Il y a ${tables} tables. Il faut ${pots} pots par table.`, entry.instructions[1]!], questions: answers([missing]) }
+    }
+    case 'On prépare la fête':
+      return { ...countPanels([b, a]), questions: answers([Math.min(b, Math.floor(a / 2))]) }
+    case 'Les planètes de deux groupes': {
+      const moved = int(rng, 1, 5)
+      return { ...countPanels([a + 2 * moved, a]), questions: answers([moved]) }
+    }
+    case 'Les maisons de la rue':
+      return { ...countPanels([a + b, a, b]), questions: answers([b]) }
+    case 'Les pommes à partager': {
+      const children = int(rng, 2, 4), each = int(rng, 4, 8)
+      return { ...countPanels([children * each]), instructions: [`Partage les pommes entre ${children} enfants.`, entry.instructions[1]!],
+        questions: answers([each]) }
+    }
+    case 'Le tableau de formes':
+      return { ...entry, panels: [{ label: 'Les formes', contents: [tiles('triangle', a), tiles('square', b)] },
+        drawPanel('Étoiles à dessiner', 'star', b), drawPanel('Lunes à dessiner', 'moon', a)] }
+    case 'Deux groupes de dix':
+      return { ...countPanels([a + 3, b + 8]), questions: answers([a + b - 9]) }
+    default:
+      return entry
+  }
+}
+
 export function countingCollectionItems(count: number, rng: Rng): MathItem[] {
   const cases = count >= COUNTING_CASES.length ? COUNTING_CASES : shuffle(rng, COUNTING_CASES).slice(0, count)
-  return cases.map(countingCase => ({
+  return cases.map(entry => varyCountingCase(entry, rng)).map(countingCase => ({
     layout: 'text', countingCase,
     answer: [
       ...(countingCase.questions ?? []).map(question => String(question.answer)),

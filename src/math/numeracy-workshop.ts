@@ -37,14 +37,25 @@ export function isNumberWorkshop(type:string) {
 const colors = ['#15916a','#dd4153','#1879be','#d79408','#8a57b4']
 const options = (numbers:readonly number[]) => numbers.map(number => ({text:String(number)}))
 const rows = (entries:readonly [string,number|string][]) => entries.map(([text,answer]) => ({text,answer:String(answer)}))
-const presetRiddles = [
-  { clues:['J’ai deux chiffres.','Mon chiffre des unités est 4.','Mes unités sont plus grandes que mes dizaines.'],
-    choices:[68,34,172,914,84,124,54,156,44], answer:34 },
-  { clues:['J’ai trois chiffres.','Deux de mes chiffres sont identiques.','Mon chiffre des dizaines est plus grand que celui des centaines.','Je suis pair.'],
-    choices:[776,124,54,232,648,443,343,544,626], answer:232 },
-  { clues:['Mon chiffre des centaines est plus grand que celui des unités.','Mon chiffre des dizaines est plus petit que celui des centaines.','Mon chiffre des unités est impair.'],
-    choices:[706,320,55,534,187,783,811,325,752], answer:811 },
-] as const
+function numberRiddle(rng: Rng, kind: number): NumberWorkshop {
+  const unit = int(rng, 4, 9)
+  const clues = kind === 0
+    ? ['J’ai deux chiffres.', `Mon chiffre des unités est ${unit}.`, 'Mes unités sont plus grandes que mes dizaines.']
+    : kind === 1
+      ? ['J’ai trois chiffres.', 'Mes centaines et mes unités sont identiques.', 'Mes dizaines sont plus grandes que mes centaines.', 'Je suis pair.']
+      : ['J’ai trois chiffres.', 'Mes centaines sont plus grandes que mes unités.', 'Mes dizaines sont plus petites que mes centaines.', 'Mon chiffre des unités est impair.']
+  const matches = (n: number) => {
+    const hundreds = Math.floor(n / 100), tens = Math.floor(n / 10) % 10, units = n % 10
+    if (kind === 0) return hundreds === 0 && units === unit && units > tens
+    if (kind === 1) return hundreds === units && tens > hundreds && units % 2 === 0
+    return hundreds > units && tens < hundreds && units % 2 === 1
+  }
+  const numbers = shuffle(rng, Array.from({ length: 990 }, (_, i) => i + 10))
+  const answer = numbers.find(matches)!
+  const choices = shuffle(rng, [answer, ...numbers.filter(n => !matches(n)).slice(0, 8)])
+  return { kind: 'group', prompt: 'Lis les indices. Entoure le seul nombre qui convient.', clues,
+    options: choices.map(value => ({ text: String(value), match: value === answer })) }
+}
 
 function comparison(variant:string,rng:Rng):NumberWorkshop {
   const n = int(rng,180,650)
@@ -171,11 +182,7 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
         options:shuffle(rng,[{text:`${a*100} + ${b*10} + ${c}`,match:true},{text:`${a*10+b} dizaines et ${c} unités`,match:true},
           {text:`${a} centaines, ${c} dizaines et ${b+1} unités`,match:false}])}
     }
-    if(type===NUMBER_RIDDLES){
-      const sample=presetRiddles[i%3]!
-      return {kind:'group',prompt:'Lis les indices. Entoure le seul nombre qui convient.',clues:[...sample.clues],
-        options:shuffle(rng,sample.choices).map(value=>({text:String(value),match:value===sample.answer}))}
-    }
+    if (type === NUMBER_RIDDLES) return numberRiddle(rng, i % 3)
     return comparison(selected,rng)
   }
   const instruction=type===NUMBER_SEQUENCE?'Complète les suites.':type===NUMBER_LINE?

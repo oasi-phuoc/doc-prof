@@ -6,11 +6,10 @@ const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-lo
 const { exerciseTypeById, topics } = load(root + '/src/math/catalog.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 const { comparisonTypes, COMPARISON_THEORY, compareSign, comparisonItems } = load(root + '/src/math/comparison.ts')
-const { countingTypes, frenchCountingCase, FRENCH_COUNTING_CASES, countingItems } = load(root + '/src/math/counting.ts')
-const { measurementTypes, measurementPictures } = load(root + '/src/math/measurement-pictures.ts')
+const { countingTypes, frenchCountingCase, FRENCH_COUNTING_CASES, countingItems, countingDotPattern, DOT_COUNTING_CASES } = load(root + '/src/math/counting.ts')
+const { measurementTypes, measurementPictures, paperFigureArea } = load(root + '/src/math/measurement-pictures.ts')
 const { pictureMathTypes, pictureMathItems } = load(root + '/src/math/arithmetic-pictures.ts')
-function read(type, seed, caseIndex) {
-  const count = exerciseTypeById[type].preferredCount
+function read(type, seed, caseIndex, count = exerciseTypeById[type].preferredCount) {
   const rng = createRng(seed)
   return comparisonItems(type, count, rng) ?? countingItems(type, count, rng, caseIndex)
     ?? measurementPictures(type, count, rng) ?? pictureMathItems(type, count, rng)
@@ -95,4 +94,42 @@ test('les solutions restent cohérentes quand le tirage change', () => {
       assert.equal(calculations.every(({ result }) => pirates.code.includes(result)), valid)
     }
   }
+})
+
+
+test('chaque activité illustrée propose au moins 25 tirages différents', () => {
+  const modules = [comparisonTypes, countingTypes, measurementTypes, pictureMathTypes]
+  for (const type of modules.flatMap(Object.values)) {
+    for (const count of new Set([1, exerciseTypeById[type].preferredCount])) {
+      const distinct = new Set()
+      for (let i = 0; i < 220 && distinct.size < 25; i++) {
+        distinct.add(JSON.stringify(read(type, 92813 + 104729 * i, undefined, count)))
+      }
+      assert.equal(distinct.size, 25, `${type} × ${count}`)
+    }
+  }
+})
+
+test('les variantes des points à relier et des formes vertes changent aussi le problème posé', () => {
+  const sequences = new Set()
+  for (let i = 0; i < DOT_COUNTING_CASES; i++) {
+    const { points, start } = countingDotPattern(i % 3, i)
+    assert.equal(new Set(points.map((point) => point.join(','))).size, points.length)
+    assert(start >= 1 && start + points.length - 1 <= 100)
+    sequences.add(JSON.stringify([start, points]))
+  }
+  assert.equal(sequences.size, DOT_COUNTING_CASES)
+  const results = new Set()
+  const pairs = new Set()
+  for (let i = 0; i < 175; i++) {
+    const { answer, measurement } = read(measurementTypes.paper, 92813 + 104729 * i)[0]
+    const [left, right] = measurement.pair
+    assert.notEqual(left, right)
+    const area = Math.sign(paperFigureArea(left) - paperFigureArea(right))
+    assert.match(answer, area === 0 ? /autant/ : area > 0 ? /forme A/ : /forme B/)
+    results.add(area)
+    pairs.add(measurement.pair.join(','))
+  }
+  assert.equal(results.size, 3)
+  assert(pairs.size >= 25)
 })

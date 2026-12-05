@@ -21,7 +21,7 @@ export type CrosswordWord = { number: number; word: string; x: number; y: number
 const key = (x: number, y: number) => `${x},${y}`
 const crosswordText = (number: number) => numberToFrench(number).replace(/[^\p{L}]/gu, '').toUpperCase()
 export type CountingActivity =
-  | { kind: 'dots'; scene: number }
+  | { kind: 'dots'; scene: number; variant?: number }
   | { kind: 'line'; form: 'bubbles' | 'arrow' | 'interval'; start: number; step: number; graduations: number; known: number[]; blanks: number[]; slope: number }
   | { kind: 'french'; caseIndex: number; words: CrosswordWord[]; bank: number[] }
   | { kind: 'matching'; left: NumberReading[]; right: NumberReading[] }
@@ -37,6 +37,20 @@ export const dotScenes: readonly { name: string; points: readonly Point[]; decor
   { name: 'Fusée', points: [[143,177],[157,163],[161,144],[150,130],[163,112],[182,98],[187,78],[194,59],[204,44],[218,29],[236,17],[253,31],[267,47],[277,67],[283,90],[303,104],[318,123],[320,142],[305,153],[287,150],[277,139],[266,151],[260,170],[250,191],[237,178],[224,193],[214,173],[208,154],[196,142],[175,155]],
     decoration: 'M236 69a15 15 0 1 0 .1 0 M68 104h16m-8-8v16 M113 58h15m-7-7v14 M344 65h14m-7-7v14 M336 185h15m-7-7v14 M97 162a13 13 0 1 0 .1 0' },
 ]
+
+export const DOT_COUNTING_CASES = 25
+
+export function countingDotPattern(sceneIndex: number, variant?: number) {
+  const scene = dotScenes[sceneIndex] ?? dotScenes[0]!
+  if (variant == null) return { ...scene, start: 1, mirrored: false }
+  const round = Math.floor(variant / dotScenes.length)
+  const size = [24, 26, 28, 30][round % 4]!
+  const start = 1 + round * 5
+  const offset = (round * 3) % scene.points.length
+  const points = Array.from({ length: size }, (_, i) =>
+    scene.points[(offset + Math.floor(i * scene.points.length / size)) % scene.points.length]!)
+  return { ...scene, points, start, mirrored: round % 2 === 1 }
+}
 
 function crossword(caseIndex: number) {
   const rng = createRng(1069 + (caseIndex + 1) * 109231)
@@ -112,11 +126,13 @@ export function countingItems(type: string, count: number, rng: Rng, caseIndex?:
   const entry = Object.entries(countingTypes).find(([, id]) => id === type)
   if (!entry) return
   const kind = entry[0] as keyof typeof countingTypes
-  const variants = shuffle(rng, [0, 1, 2])
+  const intervalOffset = kind === 'interval' ? int(rng, 0, 3) : 0
+  const variants = kind === 'dots' ? shuffle(rng, Array.from({ length: DOT_COUNTING_CASES }, (_, i) => i)) : []
   return Array.from({ length: count }, (_, index) => {
     if (kind === 'dots') {
-      const scene = variants[index % variants.length]!
-      return activity({ kind, scene }, dotScenes[scene]!.name)
+      const variant = variants[index % variants.length]!
+      const scene = variant % dotScenes.length
+      return activity({ kind, scene, variant }, dotScenes[scene]!.name)
     }
     if (kind === 'french') {
       const selected = caseIndex ?? int(rng, 0, FRENCH_COUNTING_CASES - 1)
@@ -132,8 +148,8 @@ export function countingItems(type: string, count: number, rng: Rng, caseIndex?:
     }
     if (kind === 'bubbles' || kind === 'arrow' || kind === 'interval') {
       const slope = kind === 'arrow' ? 0 : [0, 0, -18, 15][index % 4]!
-      const step = kind === 'interval' ? [10, 2, 5, 10][index % 4]! : 1
-      const start = kind === 'arrow' ? int(rng, 1, 8) * 10 - 3 : kind === 'interval' ? int(rng, 0, 4) * step : int(rng, 0, 41)
+      const step = kind === 'interval' ? [10, 2, 5, 10][(index + intervalOffset) % 4]! : 1
+      const start = kind === 'arrow' ? int(rng, 1, 8) * 10 - 3 : kind === 'interval' ? int(rng, 0, 16) * step : int(rng, 0, 41)
       const graduations = kind === 'arrow' ? 26 : kind === 'interval' ? 9 : index % 2 ? 19 : 15
       const known = kind === 'arrow' ? [3, 13, 23] : kind === 'interval' ? [2, 3, ...(index % 2 ? [4] : [])] :
         index % 4 === 0 ? [0, 2, 4, 5, 6, 7, 9, 10, 12, 13] : [4, 10]

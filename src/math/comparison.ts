@@ -137,9 +137,9 @@ export function comparisonItems(type: string, count: number, rng: Rng): MathItem
   const kind = entry[0] as keyof typeof comparisonTypes
   return Array.from({ length: count }, (_, index) => {
     if (kind === 'symbol') {
-      const left = index === 0 ? 5 : int(rng, 1, index < 5 ? 20 : 99)
-      const right = index === 0 ? 4 : index % 4 === 2 ? left : left < 50 ? left + int(rng, 1, 12) : left - int(rng, 1, 12)
-      const [a, b] = index > 0 && index % 3 === 0 ? [right, left] : [left, right]
+      const left = int(rng, 1, index < 5 ? 30 : 99)
+      const right = index % 4 === 2 ? left : left + (left < 50 ? 1 : -1) * int(rng, 1, 12)
+      const [a, b] = rng() < .5 ? [right, left] : [left, right]
       return { layout: 'compare', left: String(a), right: String(b), answer: compareSign(a, b), cscTask: { kind: 'compare-line' } }
     }
     if (kind === 'girls' || kind === 'boys' || kind === 'parcels') {

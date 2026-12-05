@@ -44,7 +44,7 @@ export const comparisonPractices = [
 ]
 
 export const countingPractices = [
-  practice(n.dots, COUNTING_TOPIC, 'Les nombres à relier', 'Commence au point 1. Relie les points dans l’ordre. Relie le dernier point au point 1.', 1, 3),
+  practice(n.dots, COUNTING_TOPIC, 'Les nombres à relier', 'Commence par le plus petit nombre. Relie les points dans l’ordre. Relie le dernier point au premier.', 1, 3),
   practice(n.bubbles, COUNTING_TOPIC, 'Complète les bulles', 'Chaque graduation vaut 1. Observe les nombres déjà écrits. Complète les bulles vides.', 4, 6),
   practice(n.arrow, COUNTING_TOPIC, 'La bonne place', 'Lis les nombres sur la droite. Compte les graduations une par une. Écris dans la case le nombre indiqué par la flèche.', 6, 7),
   practice(n.interval, COUNTING_TOPIC, 'L’écart entre les graduations', 'Observe les nombres déjà écrits. Écris le pas dans le rond. Puis complète les étiquettes.', 4, 6),
