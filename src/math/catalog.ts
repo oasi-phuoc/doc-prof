@@ -1,6 +1,6 @@
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
-import { MATH_THEORY_PREFIX, mathTheoryLessons } from './theory-lessons'
+import { MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitsByTopic } from './theory-lessons'
 import { SUBTRACTION_IMAGES } from './subtraction-objects'
 import { subtractionTheories } from './subtraction-theory'
 import { DECIMAL_LINE_PRACTICE, LENGTH_PRACTICE, PLACE_VALUE_PRACTICE, SHAPE_PRACTICE } from './fundamental-practice'
@@ -856,6 +856,11 @@ export const exerciseTypes: ExerciseType[] = [
       preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false,
     }),
   ),
+  ...Object.values(mathTheoryUnitsByTopic).flat().map(({ id, topic, label, parts }) =>
+    t(id, topic, label, parts[0]!.goal, '', 'texte', {
+      preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false,
+    }),
+  ),
   t('glossaire-algebre-mots', 'glossaire-algebre', 'Mots du glossaire', 'Définitions et schémas des termes d’algèbre (opérations, nombres…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: ALGEBRA_GLOSSARY.length }),
   t('glossaire-geometrie-mots', 'glossaire-geometrie', 'Mots du glossaire', 'Définitions et schémas des termes de géométrie (droite, segment, angle…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: GEOMETRY_GLOSSARY.length }),
 
@@ -1078,7 +1083,14 @@ export function typesForTopic(topic: string, track?: FrenchTrack): ExerciseType[
       .filter((type): type is ExerciseType => Boolean(type))
       .map((type) => ({ ...type, topic }))
   }
-  return exerciseTypes.filter((type) => type.topic === topic && (track == null || type.track === track))
+  const choices = exerciseTypes.filter((type) => type.topic === topic && (track == null || type.track === track))
+  const units = track == null && Object.hasOwn(mathTheoryUnitsByTopic, topic) ? mathTheoryUnitsByTopic[topic] : undefined
+  if (!units) return choices
+
+  const ordered = units.flatMap(({ id, exercises }) => [id, ...exercises].map((typeId) => exerciseTypeById[typeId]!))
+  const orderedIds = new Set(ordered.map(({ id }) => id))
+  // La théorie intégrale conserve son identifiant pour les fiches enregistrées.
+  return [...ordered, ...choices.filter(({ id }) => id !== `${MATH_THEORY_PREFIX}${topic}` && !orderedIds.has(id))]
 }
 
 export function isQuadExercise(typeId: string): boolean {

@@ -1,5 +1,5 @@
 import { isInlineArithmetic } from '@/components/generator/libre/profiles'
-import { isMathReferenceType } from '@/math/theory-lessons'
+import { isMathReferenceType, MATH_THEORY_PREFIX, mathTheoryUnitForType } from '@/math/theory-lessons'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { hasLockedItems } from '@/components/generator/libre/flat-items'
 import type { SpacingPreferences } from '@/components/generator/libre/preferences'
@@ -102,6 +102,9 @@ export function buildTopicWorksheetPages(
   let choices = typeMenuChoicesForBlock(domain, block)
   if (domain === 'santé') {
     choices = santeTypeMenuChoices(choices, block.exerciseType, santeLevelForMenu(block.exerciseType, santeMenuLevels(block.topic)))
+  }
+  if (choices.some(({ id }) => mathTheoryUnitForType(id))) {
+    choices = choices.filter(({ id }) => id !== `${MATH_THEORY_PREFIX}${block.topic}`)
   }
   if (isLogistiqueDomain(domain)) choices = choices.filter(({ id }) => logistiqueEligibleCount(id) > 0)
   if (!choices.length) return []

@@ -1,8 +1,7 @@
-import type { ReactNode } from 'react'
 import { subtractionObjects, type SubtractionObjectGroup } from '@/math/subtraction-objects'
 import type { SubtractionTheoryDetails } from '@/math/subtraction-theory'
 import type { MathItem } from '@/math/types'
-import './subtraction.css'
+import { MathStudyNumberedList, MathStudyWords, mathStudyWordRole } from './math-study-sheet'
 
 export function SubtractionObjectRow({ object, start, removed }: SubtractionObjectGroup) {
   const { src, singular, plural } = subtractionObjects[object]
@@ -31,24 +30,11 @@ function SubtractionColumn({ numbers }: { numbers: readonly [number, number] }) 
         {exchange && <tr className="subtraction-exchange" aria-label="Après échange">
           <td /><td>{tens - 1}</td><td>{units + 10}</td>
         </tr>}
-        <tr data-subtraction-role="given"><td /><td>{exchange ? <s>{tens}</s> : tens}</td><td>{exchange ? <s>{units}</s> : units}</td></tr>
-        <tr data-subtraction-role="step"><td data-subtraction-role="operator">−</td><td>{Math.floor(removed / 10)}</td><td>{removed % 10}</td></tr>
-        <tr className="subtraction-column-result" data-subtraction-role="result"><td /><td>{Math.floor(difference / 10)}</td><td>{difference % 10}</td></tr>
+        <tr data-math-role="given"><td /><td>{exchange ? <s>{tens}</s> : tens}</td><td>{exchange ? <s>{units}</s> : units}</td></tr>
+        <tr data-math-role="step"><td data-math-role="operator">−</td><td>{Math.floor(removed / 10)}</td><td>{removed % 10}</td></tr>
+        <tr className="subtraction-column-result" data-math-role="result"><td /><td>{Math.floor(difference / 10)}</td><td>{difference % 10}</td></tr>
       </tbody>
     </table>
-  )
-}
-
-function SubtractionNumberedList({ lines }: { lines: readonly ReactNode[] }) {
-  return (
-    <ol role="list" className="subtraction-steps">
-      {lines.map((line, index) => (
-        <li key={index}>
-          <span className="subtraction-step-number" aria-hidden="true">{index + 1}.</span>
-          <span>{line}</span>
-        </li>
-      ))}
-    </ol>
   )
 }
 
@@ -56,64 +42,54 @@ export function SubtractionTheoryView({ lesson, details }: {
   lesson: NonNullable<MathItem['mathTheory']>
   details: SubtractionTheoryDetails
 }) {
-  const wordRoles = new Map(lesson.words.map(([word, , role]) => [word, word === '−' ? 'operator' : role]))
+  const wordRoles = new Map(lesson.words.map(([word, , role]) => [word, mathStudyWordRole(word, role)]))
   const highlight = (text: string) => text.split(/(\d+|−|□)/u).map((part, index) => {
     const role = wordRoles.get(part)
-    return role ? <strong key={index} data-subtraction-role={role}>{part}</strong> : part
+    return role ? <strong key={index} data-math-role={role}>{part}</strong> : part
   })
 
   return (
-    <article className="subtraction-theory">
-      <header className="subtraction-theory-title">
-        <span className="subtraction-theory-index">Théorie {details.numeral}</span>
+    <article className="math-study-sheet">
+      <header className="math-study-sheet-title">
+        <span className="math-study-sheet-index">Théorie {details.numeral}</span>
         <h2>{lesson.title}</h2>
       </header>
-      <div className="subtraction-theory-pair">
-        <section className="subtraction-frame subtraction-objectives">
+      <div className="math-study-sheet-pair">
+        <section className="math-study-frame math-study-objectives">
           <h3>Objectifs</h3>
-          <SubtractionNumberedList lines={details.objectives} />
+          <MathStudyNumberedList lines={details.objectives} />
         </section>
-        <section className="subtraction-frame subtraction-words">
-          <h3>Mots</h3>
-          <dl>{lesson.words.map(([word, definition]) => (
-            <div key={word}>
-              <dt data-subtraction-role={wordRoles.get(word)}>
-                {/^[0-9]+$/.test(word) ? <span className="subtraction-word-number">{word}</span> : word}
-              </dt>
-              <dd>{definition}</dd>
-            </div>
-          ))}</dl>
-        </section>
+        <MathStudyWords words={lesson.words} />
       </div>
-      <section className="subtraction-frame">
+      <section className="math-study-frame">
         <h3>Je me souviens</h3>
         <p>{details.recall}</p>
       </section>
-      <section className="subtraction-frame subtraction-discovery">
+      <section className="math-study-frame math-study-discovery">
         <h3>Je découvre</h3>
         <p>{highlight(details.context)}</p>
         {details.objects && <SubtractionObjectRow {...details.objects} />}
         <p><strong>{lesson.goal}</strong></p>
-        <p className="subtraction-calculation subtraction-main-calculation">{highlight(lesson.example)}</p>
-        <SubtractionNumberedList lines={lesson.steps.map(highlight)} />
+        <p className="math-study-calculation math-study-main-calculation">{highlight(lesson.example)}</p>
+        <MathStudyNumberedList lines={lesson.steps.map(highlight)} />
       </section>
-      <section className="subtraction-frame">
+      <section className="math-study-frame">
         <h3>J’utilise</h3>
-        <div className="subtraction-theory-pair">
+        <div className="math-study-sheet-pair">
           {details.examples.map(example => <div className="subtraction-example" key={example.label}>
             <h4>{example.label}</h4>
             {example.objects && <SubtractionObjectRow {...example.objects} />}
             {example.column && <SubtractionColumn numbers={example.column} />}
             <p>{example.text}</p>
-            <p className="subtraction-calculation">{example.calculation}</p>
+            <p className="math-study-calculation">{example.calculation}</p>
           </div>)}
         </div>
       </section>
-      <section className="subtraction-frame subtraction-attention">
+      <section className="math-study-frame math-study-attention">
         <h3>Attention !</h3>
         <p>{details.warning}</p>
       </section>
-      <section className="subtraction-frame subtraction-takeaway">
+      <section className="math-study-frame math-study-takeaway">
         <h3>Je retiens</h3>
         <p>{details.takeaway}</p>
       </section>

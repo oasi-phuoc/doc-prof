@@ -14,7 +14,8 @@ const server = await createServer({
 
 try {
   const { buildPage, buildWorksheets } = await server.ssrLoadModule('/src/math/generate.ts')
-  const { defaultPage } = await server.ssrLoadModule('/src/math/catalog.ts')
+  const { defaultPage, exerciseTypes, firstTypeFor, topicById, typesForTopic } = await server.ssrLoadModule('/src/math/catalog.ts')
+  const { mathTheoryUnitsByTopic, MATH_THEORY_PREFIX } = await server.ssrLoadModule('/src/math/theory-lessons.ts')
   const practice = await server.ssrLoadModule('/src/math/guided-practice.ts')
   const fundamentals = await server.ssrLoadModule('/src/math/fundamental-practice.ts')
   const shortProblems = await server.ssrLoadModule('/src/math/short-problems.ts')
@@ -24,6 +25,23 @@ try {
   const itemsFor = (exerciseType, topic, domain, difficulty, seed) => buildPage({
     ...defaultPage(domain), exerciseType, topic, difficulty, count: 2,
   }, seed).items
+
+  await test('split math theories precede their exercises and generate one lesson per page', () => {
+    for (const [topic, units] of Object.entries(mathTheoryUnitsByTopic)) {
+      const { domain } = topicById[topic]
+      const menu = typesForTopic(topic).map(type => type.id)
+      const expected = exerciseTypes.filter(type => type.topic === topic && !type.id.startsWith(MATH_THEORY_PREFIX))
+      assert.deepEqual(menu, units.flatMap(unit => [unit.id, ...unit.exercises]), topic)
+      assert.deepEqual(units.flatMap(unit => unit.exercises).sort(), expected.map(type => type.id).sort(), topic)
+      assert.equal(firstTypeFor(domain, topic).id, units[0].id)
+      for (const unit of units) {
+        const config = { ...defaultPage(domain), topic, exerciseType: unit.id, count: 1 }
+        const pages = buildWorksheets([config], 29)
+        assert.deepEqual(pages.map(page => page.items.length), unit.parts.map(() => 1), unit.id)
+        assert.deepEqual(pages.map(page => page.items[0].mathTheory.guide), unit.parts.map(part => part.guide), unit.id)
+      }
+    }
+  })
 
   await test('a subtraction through zero preserves the value of the rewritten minuend', () => {
     assert.deepEqual(practice.subtractionExchangeItem(302, 67, true).subtractionExchange.digits, ['2', '9', '12'])
@@ -177,7 +195,7 @@ try {
     const { typeChoicesForBlock } = await server.ssrLoadModule('/src/components/generator/generator-derived.ts')
     const config = { ...defaultPage('géométrie'), topic: 'figures', exerciseType: spatial.LABEL_SOLID_VIEWS, count: 1, columns: 2 }
     assert(typeChoicesForBlock('géométrie', config).some(type => type.id === config.exerciseType))
-    assert.equal(typeChoicesForBlock('géométrie', { ...config, topic: 'vues-solides' })[0].id, 'math-theorie-vues-solides')
+    assert.equal(typeChoicesForBlock('géométrie', { ...config, topic: 'vues-solides' })[0].id, 'math-theorie-vues-solides-cote')
     const [face, right, top] = solidProjections(models[0])
     const saved = { layout: 'text', answer: 'incorrect',
       solidViews: { image: '1', views: [top, face, right].map((cells, i) => ({ cells, label: spatial.choiceLetter(i) })) } }

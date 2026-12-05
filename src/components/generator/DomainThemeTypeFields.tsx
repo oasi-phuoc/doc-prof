@@ -6,7 +6,7 @@ import { societeSelectedSupport } from '@/societe/communication-bank'
 import { isSocieteCoType, isSocieteVocabType } from '@/societe/types'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
 import { selectedSchoolAudio } from '@/vie-scolaire/listening'
-import { isMathReferenceType, mathTheoryTopic } from '@/math/theory-lessons'
+import { isMathReferenceType, mathTheoryTopic, mathTheoryUnitForType } from '@/math/theory-lessons'
 import { subtractionTheoryForType } from '@/math/subtraction-theory'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isMathProblemHelpType } from '@/math/problem-help'
@@ -710,6 +710,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 />
               ) : null}
               {((mathTheoryTopic(activeBlock.exerciseType) &&
+                !mathTheoryUnitForType(activeBlock.exerciseType) &&
                 !(activePage.domain === 'algèbre' && subtractionTheoryForType(activeBlock.exerciseType))) ||
                 (isSanteTheoryType(activeBlock.exerciseType) && activeBlock.exerciseType !== SANTE_DISEASES_THEORY)) && (
                 <SelectBox label="Numérotation des étapes" value={activeBlock.mathTheoryStepNumbering ?? 'circle'}

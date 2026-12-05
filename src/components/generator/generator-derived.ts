@@ -124,7 +124,8 @@ export function typeChoicesForBlock(
   const savedType = exerciseTypeById[block.exerciseType]
   const practice = block.topic === 'figures' && savedType?.topic === 'vues-solides'
     ? [...choices, savedType] : choices
-  return theory ? [theory, ...practice.filter((type) => type.id !== theoryId)] : practice
+  if (theory) return [theory, ...practice.filter((type) => type.id !== theoryId)]
+  return savedType?.id === theoryId ? [savedType, ...practice] : practice
 }
 
 export function typeMenuChoicesForBlock(domain: Domain, block: Pick<ExerciseBlock, 'exerciseType' | 'topic' | 'track'>) {

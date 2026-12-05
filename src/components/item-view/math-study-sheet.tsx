@@ -1,0 +1,90 @@
+import type { ReactNode } from 'react'
+import type { MathTheoryGuideDetails, MathTheoryLesson, MathTheoryRole } from '@/math/theory-lessons'
+import { WorksheetImage } from '@/components/WorksheetImage'
+import './math-study-sheet.css'
+
+export function mathStudyWordRole(word: string, role: MathTheoryRole | undefined) {
+  return /^[+−×÷=≈<>]$/u.test(word) ? 'operator' : role
+}
+
+export function MathStudyNumberedList({ lines }: { lines: readonly ReactNode[] }) {
+  if (!lines.length) return null
+  return (
+    <ol role="list" className="math-study-steps">
+      {lines.map((line, index) => (
+        <li key={index}>
+          <span className="math-study-step-number" aria-hidden="true">{index + 1}.</span>
+          <span>{line}</span>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+export function MathStudyWords({ words }: { words: MathTheoryLesson['words'] }) {
+  if (!words.length) return null
+  return (
+    <section className="math-study-frame math-study-words">
+      <h3>Mots</h3>
+      <dl>{words.map(([word, definition, role, visual], index) => (
+        <div key={index}>
+          <dt data-math-role={mathStudyWordRole(word, role)}>
+            {/^[−-]?\d+(?:[,.\/]\d+)?$/u.test(word) ? <span className="math-study-word-number">{word}</span> : word}
+          </dt>
+          <dd>{definition}{visual && <WorksheetImage {...visual} />}</dd>
+        </div>
+      ))}</dl>
+    </section>
+  )
+}
+
+function isCalculation(sentence: string) {
+  const math = sentence.replace(/\b(?:CHF|cm|dm|mm|km|kg|mL|min|PGCD|PPCM)\b/gu, '')
+  return /[=≈×÷<>]/u.test(math) && !/\p{L}{3,}/u.test(math)
+}
+
+export function MathStudySheet({ lesson, guide, image }: {
+  lesson: MathTheoryLesson
+  guide: MathTheoryGuideDetails
+  image: string | undefined
+}) {
+  const example = lesson.example.trim().split(/(?<=[.!?])\s+/u).filter(Boolean)
+  return (
+    <article className="math-study-sheet is-guided">
+      <header className="math-study-sheet-title">
+        <span className="math-study-sheet-index">
+          Théorie {guide.numeral}{guide.page && ` · ${guide.page.number}/${guide.page.total}`}
+        </span>
+        <h2>{lesson.title}</h2>
+      </header>
+      <div className="math-study-sheet-pair">
+        {lesson.goal && <section className="math-study-frame math-study-objectives">
+          <h3>Objectifs</h3>
+          <MathStudyNumberedList lines={[lesson.goal]} />
+        </section>}
+        <MathStudyWords words={lesson.words} />
+      </div>
+      <section className="math-study-frame math-study-discovery">
+        <h3>Je découvre</h3>
+        {lesson.heading && lesson.heading !== lesson.title && <p><strong>{lesson.heading}</strong></p>}
+        {example.map((sentence, index) => (
+          <p key={index} className={isCalculation(sentence) ? 'math-study-calculation math-study-main-calculation' : undefined}>
+            {sentence}
+          </p>
+        ))}
+        <div className="math-study-method">
+          {image && <figure className="math-study-visual"><img src={image} alt={lesson.visualAlt} /></figure>}
+          <MathStudyNumberedList lines={lesson.steps} />
+        </div>
+      </section>
+      <section className="math-study-frame math-study-attention">
+        <h3>Attention !</h3>
+        <p>{guide.warning}</p>
+      </section>
+      <section className="math-study-frame math-study-takeaway">
+        <h3>Je retiens</h3>
+        <p>{guide.takeaway}</p>
+      </section>
+    </article>
+  )
+}

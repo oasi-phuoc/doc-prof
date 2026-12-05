@@ -4,8 +4,16 @@ import { simpleArithmeticTheory as simple } from './simple-arithmetic-theory'
 import { equationTheory } from './equation-theory'
 import { curriculumTheory } from './curriculum-theory'
 import { subtractionTheoryForType, type SubtractionTheoryDetails } from './subtraction-theory'
+import { mathTheorySequence } from './theory-sequence'
 
 export type MathTheoryRole = 'given' | 'step' | 'result'
+
+export type MathTheoryGuideDetails = {
+  numeral: string
+  warning: string
+  takeaway: string
+  page?: { number: number; total: number }
+}
 
 export type MathTheoryLesson = {
   title: string
@@ -18,6 +26,7 @@ export type MathTheoryLesson = {
   visualSrc?: string
   hideVisual?: boolean
   illustration?: string
+  guide?: MathTheoryGuideDetails
   subtraction?: SubtractionTheoryDetails
 }
 
@@ -418,9 +427,56 @@ export const mathTheoryLessons: Record<string, MathTheoryCourse> = Object.fromEn
 
 export const MATH_THEORY_PREFIX = 'math-theorie-'
 
+const lessonsByIllustration = new Map<string, MathTheoryLesson>()
+for (const topic of Object.keys(mathTheorySequence)) {
+  const { continuation = [], ...first } = mathTheoryLessons[topic]!
+  for (const lesson of [first, ...continuation]) {
+    if (lesson.illustration) lessonsByIllustration.set(lesson.illustration, lesson)
+  }
+}
+lessonsByIllustration.set('problemes-groupes', {
+  title: 'Problèmes de groupes égaux',
+  heading: 'Combien de cahiers pour quatre élèves ?',
+  goal: 'Je choisis une multiplication ou une division pour un problème de groupes égaux.',
+  words: [['Groupe', 'Une quantité qui se répète.'], ['Total', 'Le nombre d’objets de tous les groupes.']],
+  steps: ['Chaque élève reçoit 3 cahiers. Pour trouver le total, je multiplie 4 par 3.',
+    'Pour partager 12 cahiers entre 4 élèves, je divise 12 par 4.',
+    'Je vérifie que mes groupes ont la même taille.'],
+  example: '4 × 3 = 12. 12 ÷ 4 = 3.',
+  visualAlt: '',
+  hideVisual: true,
+})
+
+const theoryNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
+
+export const mathTheoryUnitsByTopic = Object.fromEntries(Object.entries(mathTheorySequence).map(([topic, plan]) => [
+  topic,
+  plan.map(({ id, lessons, exercises, warning, takeaway }, index) => {
+    const parts = lessons.map((key) => lessonsByIllustration.get(key)!)
+    const numeral = theoryNumerals[index] ?? String(index + 1)
+    return {
+      id: `${MATH_THEORY_PREFIX}${topic}-${id}`,
+      topic,
+      label: `Théorie ${numeral} · ${parts[0]!.title}`,
+      exercises,
+      parts: parts.map((part, i): MathTheoryLesson => ({
+        ...part,
+        guide: { numeral, warning, takeaway, ...(parts.length > 1 && { page: { number: i + 1, total: parts.length } }) },
+      })),
+    }
+  }),
+]))
+const mathTheoryUnitById = new Map(Object.values(mathTheoryUnitsByTopic).flat().map((unit) => [unit.id, unit]))
+
+export function mathTheoryUnitForType(typeId: string) {
+  return mathTheoryUnitById.get(typeId)
+}
+
 export function mathTheoryTopic(typeId: string): string | undefined {
   if (!typeId.startsWith(MATH_THEORY_PREFIX)) return undefined
   if (subtractionTheoryForType(typeId)) return 'soustraction'
+  const unit = mathTheoryUnitForType(typeId)
+  if (unit) return unit.topic
   const topic = typeId.slice(MATH_THEORY_PREFIX.length)
   return Object.hasOwn(mathTheoryLessons, topic) ? topic : undefined
 }

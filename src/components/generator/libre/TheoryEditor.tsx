@@ -183,6 +183,7 @@ function MathTheoryFields({ lesson, update, removable }: {
   update: (patch: Partial<MathLesson>) => void
   removable: boolean
 }) {
+  const { guide } = lesson
   return (
     <>
       <TextField label="Texte d’introduction" value={lesson.heading ?? lesson.title} onChange={(heading) => update({ heading })} />
@@ -224,6 +225,10 @@ function MathTheoryFields({ lesson, update, removable }: {
         ))}
         {removable && <RemovePart label="Retirer les étapes" onClick={() => update({ steps: [] })} />}
       </fieldset>}
+      {guide && <>
+        <TextField label="Attention !" value={guide.warning} onChange={(warning) => update({ guide: { ...guide, warning } })} multiline />
+        <TextField label="Je retiens" value={guide.takeaway} onChange={(takeaway) => update({ guide: { ...guide, takeaway } })} multiline />
+      </>}
     </>
   )
 }

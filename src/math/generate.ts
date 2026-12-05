@@ -1,7 +1,7 @@
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { subtractionTheoryForType } from './subtraction-theory'
 import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logistique-pq/generate'
-import { mathTheoryLessons, mathTheoryTopic } from './theory-lessons'
+import { mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
 import { isShortProblemType } from './short-problems'
 import { REAL_MAP_TYPE } from './guided-practice'
@@ -153,11 +153,12 @@ function buildSingleBlock(
   }
   if (theoryTopic && (config.domain === 'algèbre' || config.domain === 'géométrie' || isTpmDomain(config.domain))) {
     const { continuation = [], ...lesson } = mathTheoryLessons[theoryTopic]!
-    const title = topicById[theoryTopic]?.label ?? lesson.title
+    const unit = mathTheoryUnitForType(config.exerciseType)
+    const title = unit?.label ?? topicById[theoryTopic]?.label ?? lesson.title
     return {
       title,
       instruction: title,
-      items: [lesson, ...continuation].map((part) => ({
+      items: (unit?.parts ?? [lesson, ...continuation]).map((part) => ({
         layout: 'theory',
         mathTheory: { ...part, topic: theoryTopic },
         answer: '',

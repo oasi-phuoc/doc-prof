@@ -1,5 +1,6 @@
 import type { MathItem } from '@/math/types'
 import { WorksheetImage } from '@/components/WorksheetImage'
+import { MathStudySheet } from './math-study-sheet'
 import { SubtractionTheoryView } from './subtraction'
 
 const visuals = import.meta.glob<string>(['../../math/media/theory/*.png', '../../math/media/theory/falc/*.png'], {
@@ -14,6 +15,7 @@ export function MathTheoryView({ lesson }: { lesson: NonNullable<MathItem['mathT
   const defaultImage = lesson.illustration?.startsWith('/') ? lesson.illustration : visuals[`../../math/media/theory/${filename}.png`]
   const image = lesson.visualSrc || defaultImage
   const showVisual = !lesson.hideVisual && Boolean(image)
+  if (lesson.guide) return <MathStudySheet lesson={lesson} guide={lesson.guide} image={showVisual ? image : undefined} />
   const { title, heading } = lesson
   const showTitle = !lesson.topic.startsWith('sante-')
   const plainNumbers = lesson.stepNumbering === 'plain'
