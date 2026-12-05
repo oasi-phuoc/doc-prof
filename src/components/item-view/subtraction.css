@@ -1,6 +1,5 @@
 .subtraction-theory {
   --subtraction-accent: color-mix(in srgb, var(--purple) 75%, var(--ink));
-  --subtraction-tint: color-mix(in srgb, var(--purple) 9%, white);
   --subtraction-summary: var(--theory-retenir, #c45c12);
   --subtraction-alert: hsl(from var(--purple) calc(h + 74) 58% 48%);
   display: grid;
@@ -71,13 +70,34 @@
   font-weight: 700;
 }
 
-.subtraction-theory [data-subtraction-role="given"] { color: #214e90; }
-.subtraction-theory [data-subtraction-role="step"] { color: #96410e; }
-.subtraction-theory [data-subtraction-role="operator"] { color: #754193; }
-.subtraction-theory [data-subtraction-role="result"] { color: #146346; }
+.subtraction-theory [data-subtraction-role="given"] { --subtraction-role-color: #214e90; }
+.subtraction-theory [data-subtraction-role="step"] { --subtraction-role-color: #96410e; }
+.subtraction-theory [data-subtraction-role="operator"] { --subtraction-role-color: #754193; }
+.subtraction-theory [data-subtraction-role="result"] { --subtraction-role-color: #146346; }
 
 .subtraction-theory [data-subtraction-role] {
+  color: var(--subtraction-role-color, var(--subtraction-accent));
   font-weight: 700;
+}
+
+.subtraction-word-number {
+  --subtraction-number-color: var(--subtraction-role-color, var(--subtraction-accent));
+  display: inline-block;
+  min-inline-size: 1.6em;
+  padding-inline: .25em;
+  border: 1px solid var(--subtraction-number-color);
+  border-radius: .25em;
+  background: color-mix(in srgb, var(--subtraction-number-color) 16%, white);
+  color: #000;
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.subtraction-main-calculation {
+  padding: 1.5mm 2mm;
+  font-size: 2em;
+  line-height: 1.05;
 }
 
 .subtraction-theory h3 {
@@ -116,35 +136,8 @@
 }
 
 .subtraction-step-number {
-  display: inline-grid;
-  place-items: center;
-  justify-self: center;
-  width: 1.45em;
-  aspect-ratio: 1;
-  color: var(--subtraction-accent);
-  border: 1px solid var(--purple);
-  border-radius: 50%;
-  font-size: .8em;
+  color: #000;
   font-weight: 700;
-  line-height: 1;
-}
-
-.subtraction-objectives .subtraction-step-number {
-  background: white;
-}
-
-.subtraction-discovery .subtraction-steps:not(.is-plain) .subtraction-step-number {
-  background: var(--subtraction-tint);
-}
-
-.subtraction-steps.is-plain .subtraction-step-number {
-  display: block;
-  text-align: center;
-  border-color: transparent;
-}
-
-.subtraction-steps.is-plain .subtraction-step-number::after {
-  content: '.';
 }
 
 .subtraction-example + .subtraction-example {
@@ -226,15 +219,23 @@
 }
 
 .a5-half .subtraction-theory:has(.subtraction-column) {
-  gap: .6mm;
+  gap: .4mm;
 }
 
 .a5-half .subtraction-frame {
-  padding: .8mm 1.6mm;
+  padding: .6mm 1.6mm;
 }
 
 .a5-half .subtraction-theory:has(.subtraction-column) .subtraction-frame {
-  padding-block: .6mm;
+  padding-block: .45mm;
+}
+
+.a5-half .subtraction-main-calculation {
+  padding-block: .8mm;
+}
+
+.a5-half .subtraction-column {
+  margin-block: 0;
 }
 
 .a5-half .subtraction-object-row img {

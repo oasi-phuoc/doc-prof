@@ -130,7 +130,7 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
         ['25', 'Différence', 'result'],
       ],
       steps: ['J’écris les unités sous les unités et les dizaines sous les dizaines.', 'Si je manque d’unités, je change 1 dizaine en 10 unités.', 'Je calcule les unités, puis les dizaines.'],
-      example: '42 − 17 = 25 • Vérification : 25 + 17 = 42.',
+      example: '42 − 17 = 25',
       subtraction: {
         numeral: 'IV',
         objectives: ['Aligner les chiffres dans les bonnes colonnes.', 'Faire un échange si nécessaire.'],
@@ -141,7 +141,7 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
           { label: 'Avec un échange', text: '42 devient 3 dizaines et 12 unités. Calcule 12 − 7, puis 3 − 1.', calculation: '42 − 17 = 25', column: [42, 17] },
         ],
         warning: 'Après un échange, barre l’ancien chiffre. Avec un 0 aux dizaines, échange d’abord une centaine. Pour 302 − 178, tu obtiens 2 centaines, 9 dizaines et 12 unités avant de soustraire.',
-        takeaway: 'J’aligne les chiffres, je commence par les unités et je vérifie avec une addition.',
+        takeaway: 'J’aligne les chiffres. Je commence par les unités. Je vérifie avec 25 + 17 = 42.',
       },
     },
   },

@@ -7,6 +7,7 @@ import { isSocieteCoType, isSocieteVocabType } from '@/societe/types'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
 import { selectedSchoolAudio } from '@/vie-scolaire/listening'
 import { isMathReferenceType, mathTheoryTopic } from '@/math/theory-lessons'
+import { subtractionTheoryForType } from '@/math/subtraction-theory'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isMathProblemHelpType } from '@/math/problem-help'
 import { TcfCeFormatControl, TcfCeTextFontControl } from './TcfCeFormatControl'
@@ -708,7 +709,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   }}
                 />
               ) : null}
-              {(mathTheoryTopic(activeBlock.exerciseType) || isSanteTheoryType(activeBlock.exerciseType) && activeBlock.exerciseType !== SANTE_DISEASES_THEORY) && (
+              {((mathTheoryTopic(activeBlock.exerciseType) &&
+                !(activePage.domain === 'algèbre' && subtractionTheoryForType(activeBlock.exerciseType))) ||
+                (isSanteTheoryType(activeBlock.exerciseType) && activeBlock.exerciseType !== SANTE_DISEASES_THEORY)) && (
                 <SelectBox label="Numérotation des étapes" value={activeBlock.mathTheoryStepNumbering ?? 'circle'}
                   onChange={(value) => updatePage({ mathTheoryStepNumbering: value === 'plain' ? 'plain' : 'circle' })}>
                   <option value="circle">Numéros dans des cercles</option>

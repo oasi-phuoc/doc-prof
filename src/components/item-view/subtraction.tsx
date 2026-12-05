@@ -39,12 +39,12 @@ function SubtractionColumn({ numbers }: { numbers: readonly [number, number] }) 
   )
 }
 
-function SubtractionNumberedList({ lines, plain = false }: { lines: readonly ReactNode[]; plain?: boolean }) {
+function SubtractionNumberedList({ lines }: { lines: readonly ReactNode[] }) {
   return (
-    <ol role="list" className={plain ? 'subtraction-steps is-plain' : 'subtraction-steps'}>
+    <ol role="list" className="subtraction-steps">
       {lines.map((line, index) => (
         <li key={index}>
-          <span className="subtraction-step-number" aria-hidden="true">{index + 1}</span>
+          <span className="subtraction-step-number" aria-hidden="true">{index + 1}.</span>
           <span>{line}</span>
         </li>
       ))}
@@ -76,7 +76,12 @@ export function SubtractionTheoryView({ lesson, details }: {
         <section className="subtraction-frame subtraction-words">
           <h3>Mots</h3>
           <dl>{lesson.words.map(([word, definition]) => (
-            <div key={word}><dt data-subtraction-role={wordRoles.get(word)}>{word}</dt><dd>{definition}</dd></div>
+            <div key={word}>
+              <dt data-subtraction-role={wordRoles.get(word)}>
+                {/^[0-9]+$/.test(word) ? <span className="subtraction-word-number">{word}</span> : word}
+              </dt>
+              <dd>{definition}</dd>
+            </div>
           ))}</dl>
         </section>
       </div>
@@ -89,8 +94,8 @@ export function SubtractionTheoryView({ lesson, details }: {
         <p>{highlight(details.context)}</p>
         {details.objects && <SubtractionObjectRow {...details.objects} />}
         <p><strong>{lesson.goal}</strong></p>
-        <SubtractionNumberedList lines={lesson.steps.map(highlight)} plain={lesson.stepNumbering === 'plain'} />
-        <p className="subtraction-calculation">{highlight(lesson.example)}</p>
+        <p className="subtraction-calculation subtraction-main-calculation">{highlight(lesson.example)}</p>
+        <SubtractionNumberedList lines={lesson.steps.map(highlight)} />
       </section>
       <section className="subtraction-frame">
         <h3>J’utilise</h3>
