@@ -319,6 +319,8 @@ export function GeneratorPage({
   const activeProfile = liveEditorProfile(activePage.domain, activeBlock.exerciseType, sheetFormat, activeBlock.grammarPresentation)
   const canEditContent = !doubleA5 || activeProfile != null
   const editCoordinates = activeProfile === 'points-de-reperage' || activeProfile === 'symetrie'
+  const placeCoordinates = activeProfile === 'symetrie' ||
+    (activeProfile === 'points-de-reperage' && Boolean(activeBlock.coordLibre) && !activeBlock.libreItems?.length)
   const spacingKey = spacingPreferenceKey(draftOwner, activePage.domain, activeBlock.exerciseType, sheetFormat)
   const spacingForType = (type: string, domain = activePage.domain) =>
     readSpacingPreferences(spacingPreferenceKey(draftOwner, domain, type, sheetFormat))
@@ -966,7 +968,7 @@ export function GeneratorPage({
 
   const resultPanelProps = {
     ...ctx,
-    editCoordinates,
+    editCoordinates: placeCoordinates,
     settingsTarget: worksheetSettingsTarget,
     settingsBlockIndex: safeBlockIndex,
     correctionsToReview,
@@ -1130,7 +1132,7 @@ export function GeneratorPage({
                     <button type="button" className="button small secondary" disabled={assessmentGroup >= assessmentGroups.length - 1} onClick={() => moveAssessmentBlock(1)}>Descendre l’exercice</button>
                   </>}
                 </div>}
-                {ctx.isFormes && editCoordinates && (
+                {ctx.isFormes && placeCoordinates && (
                   <div role="group" aria-label="Formes à placer">
                     <FormesPalette
                       marks={activeBlock.coordMarks ?? []}

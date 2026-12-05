@@ -48,6 +48,7 @@ try {
     assert.equal(await button(panel, 'Valider les changements').count(), 0)
     assert.deepEqual(await marks(printed), original)
     const composition = panel.getByRole('group', { name: shapes ? 'Mode du tableau' : 'Mode du repère', exact: true })
+    assert.equal(await preview.locator('.coord-hit').count(), 0)
     await button(composition, 'Libre').click()
     assert.deepEqual(await marks(printed), original)
 
@@ -82,7 +83,7 @@ try {
       await button(page, 'Annuler').click()
       assert.deepEqual(await marks(printed), original)
     }
-    assert.equal(await preview.locator('.coord-hit').count(), 0)
+    assert.equal(await printed.locator('.coord-hit').count(), 0)
     await page.close()
   }
   await context.close()
