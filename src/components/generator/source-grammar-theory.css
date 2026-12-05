@@ -1,0 +1,72 @@
+.addition-theory.study-theory[data-grammar-study="source"] {
+  --study-size: calc(13pt * var(--app-font-scale, 1));
+  --study-image-height: 34mm;
+  color: #171717;
+  line-height: 1.25;
+}
+
+.study-theory[data-grammar-study="source"] > h2 {
+  font-size: 24pt;
+  color: inherit;
+}
+
+.study-theory[data-grammar-study="source"] .addition-theory-step {
+  --addition-outline: var(--addition-theme);
+  --addition-fill: transparent;
+}
+
+.study-theory[data-grammar-study="source"] :is(.is-goal, .is-words) {
+  --addition-fill: color-mix(in srgb, var(--addition-theme) 7%, white);
+}
+
+.study-theory[data-grammar-study="source"] .addition-theory-step > h3 {
+  font-size: 15pt;
+}
+
+.study-theory[data-grammar-study="source"] :is(.theory-mark-theme, .theory-mark-subject, .theory-mark-verb, .theory-mark-ending) {
+  color: var(--addition-theme);
+  border: 0;
+  background: none;
+  padding: 0;
+  font-weight: 700;
+}
+
+.study-theory[data-grammar-study="source"] :is(.theory-paragraph, .theory-table, .theory-tabs, .theory-examples-label,
+  .theory-ex-bad, .theory-astuce-text, .theory-tab) {
+  color: inherit;
+}
+
+.study-theory[data-grammar-study="source"] .theory-tab[aria-hidden] {
+  width: 1.35em !important;
+  min-width: 1.35em !important;
+}
+
+.study-theory[data-grammar-study="source"] :is(.theory-mark-under, .theory-mark-ending) {
+  text-decoration-color: currentColor;
+}
+
+.study-theory[data-grammar-study="source"] .theory-table.has-col-head thead th {
+  background: transparent;
+}
+
+.study-theory[data-grammar-study="source"] [data-study-role="words"] .theory-table :is(th, td),
+.study-theory[data-grammar-study="source"] .theory-image-table :is(th, td) {
+  border: 0;
+  background: none;
+}
+
+.study-theory[data-grammar-study="source"] [data-study-role="words"] .theory-table { table-layout: auto; }
+.study-theory[data-grammar-study="source"] .theory-image-table figcaption { line-height: 1.25; }
+.study-theory[data-grammar-study="source"] .theory-image-table.has-column-headings figcaption > strong { display: none; }
+
+.a5-half .addition-theory.study-theory[data-grammar-study="source"] {
+  --study-size: calc(10.5pt * var(--app-font-scale, 1));
+  --study-image-height: 24mm;
+}
+
+.a5-half .study-theory[data-grammar-study="source"] > h2 { font-size: 16pt; }
+.a5-half .study-theory[data-grammar-study="source"] .addition-theory-step > h3 { font-size: 12pt; }
+
+.grammar-theory-reading .study-theory[data-grammar-study="source"] .theory-image-table {
+  max-width: 36rem;
+}

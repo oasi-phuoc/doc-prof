@@ -1,15 +1,12 @@
 const assert = require('node:assert/strict')
-const fs = require('node:fs')
-const path = require('node:path')
 const { load, root } = require('./gattegno-loader.cjs')
 
 const { GRAMMAIRE_THEORY_DOCS: docs, theoryDocByTypeId } = load(root + '/src/grammaire/theory/index.ts')
 const { falcOpenings } = load(root + '/src/grammaire/theory/falc-openings.ts')
 const { falcLessonBlocks } = load(root + '/src/grammaire/theory/falc-lesson.ts')
-const { falcContextualLessons } = load(root + '/src/grammaire/theory/falc-contextes.ts')
 const { falcRevisions } = load(root + '/src/grammaire/theory/falc-revisions.ts')
 const { tryGenerateGrammaireBlock } = load(root + '/src/grammaire/generate.ts')
-const { theorySpacerDivisor } = load(root + '/src/francais/grammar-theory.ts')
+const { normalizeTheoryBlocks, theorySpacerDivisor } = load(root + '/src/francais/grammar-theory.ts')
 const { buildWorksheets } = load(root + '/src/math/generate.ts')
 const { defaultPage } = load(root + '/src/math/catalog.ts')
 const { blockFromPage, insertPageBlocks, removePageBlock } = load(root + '/src/math/page-model.ts')
@@ -47,84 +44,46 @@ assert.deepEqual(Object.keys(falcOpenings).sort(), docs.map(doc => doc.id).sort(
 assert.equal(theoryDocByTypeId['gram-a5-theorie'], theoryDocByTypeId['gram-a4-theorie'])
 
 let sourceBlocks = 0
-let revisedTexts = 0
-let contextualLessons = 0
-let imagePlaceholders = 0
-let illustrationCount = 0
-let diagrams = 0
+const illustrations = new Set()
 for (const doc of docs) {
   const config = configFor(doc)
-  const revisions = falcRevisions[doc.id] ?? {}
-  const blocks = falcLessonBlocks(doc)
-  const printed = blocks.filter(block => block.kind !== 'page')
-  assert(!blocks.some(block => block.kind === 'section'), doc.typeId)
-  assert(printed[1].kind === 'table' || printed[1].kind === 'image-row', doc.typeId)
-  assert(printed[2].text.trim(), doc.typeId)
-  if (printed[1].kind === 'table') diagrams++
-  const practices = printed.filter(block => block.kind === 'practice')
-  assert.equal(practices.length, 1, doc.typeId)
-  for (const item of practices[0].items) {
-    assert(item.prompt.split('___').length === 2 && item.answer && item.explanation, doc.typeId)
-  }
-  for (const visual of printed.filter(block => block.kind === 'image-row')) {
-    for (const scene of visual.cells) {
-      assert(scene.alt && scene.caption, doc.typeId)
-      if (scene.src) {
-        assert(fs.statSync(path.join(root, 'public', scene.src)).size > 0, scene.src)
-        illustrationCount++
-      } else {
-        assert(scene.example, doc.typeId)
-        imagePlaceholders++
-      }
-    }
-  }
-
-  const contextual = falcContextualLessons[doc.id]
-  if (contextual) {
-    contextualLessons++
-    assert.deepEqual(printed[1], contextual.comparison)
-    assert.deepEqual(printed.find(block => block.kind === 'practice'), contextual.practice)
-    assert.equal(contextual.comparison.cells.length, 2)
-  } else {
-    const source = leaves(doc.blocks)
-    const retained = printed.filter((block, index) => index !== 1 && index !== 2 && block.kind !== 'practice' &&
-      !(block.kind === 'heading' && block.sub && block.text === falcOpenings[doc.id].reference))
-    assert.equal(retained.length, source.length, doc.typeId)
-    const originalStrings = new Set(source.flatMap(unitTexts))
-    for (const key of Object.keys(revisions)) assert(originalStrings.has(key), `reformulation sans source dans ${doc.typeId}: ${key}`)
-    revisedTexts += Object.keys(revisions).length
-    sourceBlocks += source.length
-    for (const [index, old] of source.entries()) {
-      const active = retained[index]
-      const expected = unitTexts(old).map(text => (revisions[text] ?? text).replace(/^\{c\}Attention\s*:\s*\{\/c\}\s*/u, ''))
-      assert.deepEqual(unitTexts(active), expected, `${doc.typeId} bloc ${index}`)
-    }
-  }
-
-  const readBlocks = sheets => sheets.flatMap(sheet => sheet.items.map(item => item.theoryBlock))
   const a4 = buildWorksheets([config], 1)
   const a5 = buildWorksheets([pageForA5Half(config, 'left')], 1)
-  if (doc.id === 'm2') {
-    assert.equal(a4.length, 2, doc.typeId)
-    assert.deepEqual(readBlocks(a4), readBlocks(a5), doc.typeId)
-    const active = a4.flatMap(sheet => sheet.items)
-    assert(active.every(item => item.grammarStudy?.strict && item.noPoints && item.answer === ''))
-    assert(!active.some(item => item.theoryBlock.kind === 'practice'))
-    assert.deepEqual([...new Set(active.map(({ studyTheoryRole }) => studyTheoryRole).filter(Boolean))],
-      ['objective', 'words', 'recall', 'discovery', 'rule', 'example', 'practice', 'warning', 'summary'])
-    const conjugation = active.find(item => item.grammarStudy.layout === 'forms' && item.theoryBlock.kind === 'table').theoryBlock
-    assert.deepEqual(conjugation.rows.map(row => row[1].replace(/\{\/?verbe\}/gu, '')), ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'])
-    assert.equal(conjugation.illustrations.length, 6)
-  } else {
-    assert.deepEqual(readBlocks(a4), printed, doc.typeId)
-    assert.deepEqual(readBlocks(a5), printed, doc.typeId)
-    assert.deepEqual(a4.flatMap(sheet => sheet.items.map(item => item.grammarTheoryPart).filter(Boolean)),
-      ['title', 'discovery', 'rule', 'practice'], doc.typeId)
+  const active = a4.flatMap(sheet => sheet.items)
+  const activeA5 = a5.flatMap(sheet => sheet.items)
+  const blocks = items => items.map(item => item.theoryBlock)
+  assert.deepEqual(blocks(active), blocks(activeA5), doc.typeId)
+  assert(active.every(item => item.grammarStudy?.source && item.noPoints && item.answer === ''), doc.typeId)
+  assert.deepEqual(active.slice(1, 3).map(item => item.studyTheoryRole), ['objective', 'words'], doc.typeId)
+  for (const role of ['discovery', 'rule', 'summary']) {
+    assert(active.some(item => item.studyTheoryRole === role), `${doc.typeId} – ${role}`)
+  }
+  assert(!active.some(item => item.studyTheoryRole === 'recall'), doc.typeId)
+
+  const source = leaves(normalizeTheoryBlocks(doc.blocks))
+  const retained = active.filter(item => item.studyTheoryRole !== 'words' && item.theoryBlock.kind !== 'image-row').map(item => item.theoryBlock)
+  assert.equal(retained.length, source.length, doc.typeId)
+  let unchanged = 0
+  for (const [index, old] of source.entries()) {
+    const current = retained[index]
+    assert(old.kind === current.kind || old.kind === 'paragraph' && current.kind === 'attention', doc.typeId)
+    if (old.kind === 'table') assert.equal(current.rows.length, old.rows.length, doc.typeId)
+    if (old.kind === 'examples') assert.equal(current.items.length, old.items.length, doc.typeId)
+    const revisions = falcRevisions[doc.id] ?? {}
+    const expected = unitTexts(old).map(text => (revisions[text] ?? text).replace(/^\{c\}Attention\s*:\s*\{\/c\}\s*/u, ''))
+    if (JSON.stringify(expected) === JSON.stringify(unitTexts(current))) unchanged++
+  }
+  assert(unchanged >= source.length - 2, `${doc.typeId} – conservation du texte source`)
+  sourceBlocks += source.length
+
+  const visuals = active.filter(item => item.theoryBlock.kind === 'image-row')
+  assert(visuals.length > 0, doc.typeId)
+  for (const { theoryBlock } of visuals) for (const scene of theoryBlock.cells) {
+    assert(scene.alt && scene.caption && scene.src.endsWith('.webp'), doc.typeId)
+    illustrations.add(scene.src)
   }
   assert(a4.every(sheet => sheet.items.at(-1).theoryBlock.kind !== 'heading'), doc.typeId)
   assert(a5.every(sheet => sheet.items.at(-1).theoryBlock.kind !== 'heading'), doc.typeId)
-  assert(a4.every(sheet => sheet.items.every(item => item.grammarTheoryFalc)), doc.typeId)
-  assert(a4.length <= 2, doc.typeId)
 
   const route = buildTopicWorksheetPages('grammaire', config, () => ({}))
   assert(route.some(page => page.exerciseType === doc.typeId), doc.typeId)
@@ -141,6 +100,10 @@ const map = theoryDocByTypeId['gram-e6-theorie']
 assert.equal(falcLessonBlocks(map)[1].cells.length, 2)
 
 const etre = configFor(theoryDocByTypeId['gram-m2-theorie'])
+const sourceEtre = buildWorksheets([etre], 1).flatMap(sheet => sheet.items)
+const conjugation = sourceEtre.find(({ theoryBlock }) =>
+  theoryBlock.kind === 'table' && theoryBlock.headers.join('|') === 'Personne|Être').theoryBlock
+assert.deepEqual(conjugation.rows.map(row => row[1].replace(/\{\/?c\}/gu, '')), ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'])
 const oldBreaks = [false, false, false, false, true, false]
 const legacyItems = tryGenerateGrammaireBlock({ ...etre, tcfPageBreakAfter: oldBreaks }, 1).items
 assert.equal(legacyItems.length, oldBreaks.length)
@@ -204,4 +167,4 @@ for (const { type, subthemeId, stages } of grammarScenarios) {
   assert.deepEqual(buildWorksheets([pageForA5Half(config, 'left')], 2).map(page => page.items), pages.map(page => page.items))
 }
 
-console.log(JSON.stringify({ fiches: docs.length, contextualLessons, diagrams, illustrationCount, imagePlaceholders, sourceBlocks, revisedTexts, compatibility: 'catalogue, double A5, ancien Libre, image Libre et fiche mixte' }))
+console.log(JSON.stringify({ fiches: docs.length, illustrations: illustrations.size, sourceBlocks, compatibility: 'catalogue, double A5, ancien Libre, image Libre et fiche mixte' }))

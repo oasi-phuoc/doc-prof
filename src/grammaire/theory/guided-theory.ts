@@ -13,6 +13,7 @@ export type GrammarStudyPresentation = {
   objective?: string
   reminder?: string
   strict?: true
+  source?: true
 }
 
 export type GuidedGrammarTheory = {

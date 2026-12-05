@@ -5,6 +5,7 @@ import { theoryStudyRole, theoryStudyTitle, type StudyTheoryRole } from '@/franc
 import type { MathItem } from '@/math/types'
 import './study-theory.css'
 import './guided-grammar-theory.css'
+import './source-grammar-theory.css'
 
 const panels: Record<StudyTheoryRole, { title: string; accent?: 'goal' | 'words' | 'attention' | 'summary' }> = {
   objective: { title: 'Objectif', accent: 'goal' },
@@ -54,9 +55,9 @@ export function StudyTheoryLayout({ items, content, fallbackTitle }: {
 
   return (
     <article className={`addition-theory study-theory${openingPair ? ' has-opening-pair' : ''}${closingPair ? ' has-closing-pair' : ''}`}
-      data-grammar-study={grammar?.strict ? 'guided' : grammar ? 'adapted' : undefined}>
+      data-grammar-study={grammar?.source ? 'source' : grammar?.strict ? 'guided' : grammar ? 'adapted' : undefined}>
       {hasTitle && grammar?.level && <p className="grammar-study-level">Fiche {grammar.level}</p>}
-      {title && (!grammar?.strict || hasTitle) && <h2>{title}</h2>}
+      {title && (!grammar?.strict || hasTitle || grammar.source) && <h2>{title}</h2>}
       {grammar?.objective && <MathTheoryPanel {...panels.objective}><p>{grammar.objective}</p></MathTheoryPanel>}
       {grammar?.reminder && <MathTheoryPanel {...panels.recall}><p>{grammar.reminder}</p></MathTheoryPanel>}
       {groups.map(({ role, indexes, words, grammar: presentation }, index) => {

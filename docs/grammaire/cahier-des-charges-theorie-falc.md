@@ -1,5 +1,11 @@
 # Cahier des charges — théorie de grammaire en FALC
 
+## Mise en page de référence
+
+La version actuelle part des règles, exemples et tableaux du commit [51fee5444](https://github.com/oasi-phuoc/doc-prof/commit/51fee5444). Les fiches partagent la police Andika, le titre centré et les cadres d’Additions. L’en-tête rassemble l’objectif et les mots essentiels. Le texte courant est noir. Les termes à repérer et les contours des cadres reprennent la couleur du thème. Le bloc « Je retiens » a un fond transparent.
+
+Les illustrations sont des scènes individuelles détourées, dans le style TCF. La phrase associée reste du texte sur la fiche. Les tableaux comparent les exemples et présentent les formes grammaticales. [Mots des fiches](../../src/grammaire/theory/source-theory-words.ts) · [Scènes et exemples](../../src/grammaire/theory/source-theory-scenes.ts)
+
 ## 1. Objectif et périmètre
 
 Un élève allophone doit pouvoir lire une fiche, comprendre à quoi sert la notion et l’utiliser dans une phrase nouvelle. La refonte reprend la théorie existante en français facile à lire et à comprendre (FALC), du pré-A1 au B1. Le niveau de français et l’aisance en lecture sont deux repères distincts. Une règle avancée peut demander des phrases très simples.

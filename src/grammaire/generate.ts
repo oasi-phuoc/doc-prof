@@ -7,6 +7,7 @@ import { theoryDocByTypeId } from './theory'
 import { falcLessonBlocks } from './theory/falc-lesson'
 import { guidedGrammarItems } from './theory/guided-theory'
 import { etreGuide } from './theory/etre-guide'
+import { sourceGrammarTheoryItems } from './theory/source-theory'
 import { buildGrammarScenario, grammarScenarioFor } from './exercises/parcours'
 import { isGrammaireTheoryType } from './types'
 import { generateGradedGrammarBlock } from './curriculum/generate'
@@ -59,6 +60,10 @@ export function tryGenerateGrammaireBlock(
         },
       ],
     }
+  }
+  const source = sourceGrammarTheoryItems(doc, config.worksheetPaper)
+  if (!config.tcfPageBreakAfter || config.tcfPageBreakAfter.length === source.length) {
+    return { instruction: doc.title, items: source }
   }
   // Les anciennes recettes enregistrent leurs coupes selon les index du gabarit historique.
   const legacyBlocks = normalizeTheoryBlocks(doc.blocks)
