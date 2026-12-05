@@ -10,11 +10,22 @@ export const additionIntroduction = {
     left: 2,
     right: 1,
     lines: [
-      { speaker: 'Léa', text: 'J’ai 2 pommes.' },
-      { speaker: 'Karim', text: 'J’ai 1 pomme.' },
-      { speaker: 'Léa', text: 'On les met ensemble ?' },
-      { speaker: 'Karim', text: '2 plus 1, ça fait 3.' },
-      { speaker: 'Léa', text: '2 + 1 = 3' },
+      {
+        speaker: 'Léa', text: 'J’ai 2 pommes.',
+        illustration: { file: 'lea-deux-pommes', alt: 'Léa regarde les deux pommes dans ses mains.' },
+      },
+      {
+        speaker: 'Karim', text: 'J’ai 1 pomme.',
+        illustration: { file: 'karim-une-pomme', alt: 'Karim regarde la pomme dans sa main.' },
+      },
+      {
+        speaker: 'Léa', text: 'On les met ensemble ?',
+        illustration: { file: 'lea-reunit-pommes', alt: 'Léa ajoute une pomme aux deux pommes dans l’assiette.' },
+      },
+      {
+        speaker: 'Karim', text: '2 plus 1, ça fait 3.',
+        illustration: { file: 'karim-compte-pommes', alt: 'Karim compte les trois pommes dans l’assiette.' },
+      },
     ],
   },
   words: [
@@ -49,5 +60,5 @@ export const additionIntroduction = {
     right: '2 + 1 = 3',
     explanation: 'L’ordre des groupes ne change pas le total.',
   },
-  summary: ['Mets les 2 groupes ensemble.', 'Compte tous les objets.'],
+  summary: ['L’addition met les 2 groupes ensemble.', 'Puis, on compte tous les objets.'],
 } satisfies AdditionTheoryContent

@@ -9,7 +9,7 @@ export type AdditionTheoryContent = {
     object: AdditionObject
     left: number
     right: number
-    lines: { speaker: 'Léa' | 'Karim'; text: string }[]
+    lines: { speaker: 'Léa' | 'Karim'; text: string; illustration?: { file: string; alt: string } }[]
   }
   words: [{ term: string; meaning: string }, { term: string; meaning: string }]
   rule: string

@@ -2,7 +2,6 @@ import type { AdditionObject } from '@/math/addition-theory-content'
 import './addition-theory-visuals.css'
 
 type CountingObject = AdditionObject | 'dot'
-type ApplePicture = 'lea-karim-pommes-separees' | 'lea-karim-pommes-ensemble' | 'pommes-deux-groupes' | 'pommes-total'
 
 const assets = {
   apple: { file: 'pomme.png', singular: 'pomme', plural: 'pommes' },
@@ -12,7 +11,7 @@ const assets = {
 }
 const directory = `${import.meta.env.BASE_URL}lib/images/maths/addition/`
 
-export function additionAppleImage(picture: ApplePicture) {
+export function additionAppleImage(picture: string) {
   return `${directory}${picture}.webp`
 }
 
@@ -80,18 +79,19 @@ export function AdditionGroups({ object, left, right }: {
   )
 }
 
-export function AdditionAppleEquation({ left, right }: { left: number; right: number }) {
-  const total = left + right
+export function AdditionAppleBox({ count, label }: { count: number; label?: string }) {
   return (
-    <div className="addition-theory-apple-equation" role="img"
-      aria-label={`Groupe 1, ${quantity('apple', left)}, plus groupe 2, ${quantity('apple', right)}, égale total, ${quantity('apple', total)}.`}>
-      <div><ObjectRow object="apple" count={left} /><strong>Groupe 1</strong></div>
-      <strong className="addition-theory-group-plus">+</strong>
-      <div><ObjectRow object="apple" count={right} /><strong>Groupe 2</strong></div>
-      <strong>=</strong>
-      <div><ObjectRow object="apple" count={total} /><strong>Total</strong></div>
+    <div className="addition-theory-apple-box">
+      <span className="addition-theory-group" role="img" aria-label={quantity('apple', count)}>
+        <ObjectRow object="apple" count={count} />
+      </span>
+      {label && <strong>{label}</strong>}
     </div>
   )
+}
+
+export function AdditionSymbol({ symbol }: { symbol: '+' | '=' }) {
+  return <strong className={`addition-theory-circled-sign${symbol === '+' ? ' addition-theory-group-plus' : ''}`}>{symbol}</strong>
 }
 
 export function AdditionCount({ count }: { count: number }) {

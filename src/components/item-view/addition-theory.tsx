@@ -1,14 +1,15 @@
 import type { ReactNode } from 'react'
+import type { AdditionTheoryContent } from '@/math/addition-theory-content'
 import { ADDITION_THEORY } from '@/math/theory-lessons'
 import type { MathItem } from '@/math/types'
 import { WorksheetImage } from '@/components/WorksheetImage'
-import { additionAppleImage, AdditionAppleEquation, AdditionCount, AdditionGroups, AdditionScene } from './addition-theory-visuals'
+import { additionAppleImage, AdditionAppleBox, AdditionCount, AdditionGroups, AdditionScene, AdditionSymbol } from './addition-theory-visuals'
 import './addition-theory.css'
 
 type Lesson = NonNullable<MathItem['mathTheory']>
 type Sheet = NonNullable<Lesson['additionSheet']>
 type Accent = 'goal' | 'words' | 'attention' | 'summary'
-type Dialogue = (typeof ADDITION_THEORY)['introduction']['content']['scene']['lines']
+type Dialogue = AdditionTheoryContent['scene']['lines']
 
 const wordMarkers = {
   introduction: ['2', '+', '3'],
@@ -72,54 +73,87 @@ function AppleDiscovery({ lines, showImages, customVisual }: {
 }) {
   return (
     <div className="addition-theory-apple-discovery">
-      <figure>
-        {showImages && (customVisual || <WorksheetImage src={additionAppleImage('lea-karim-pommes-separees')}
-          alt="Léa regarde les deux pommes dans ses mains. Karim regarde la pomme dans sa main." />)}
-        <figcaption className="addition-theory-dialogue"><DialogueLines lines={lines.slice(0, 2)} /></figcaption>
-      </figure>
-      <figure>
-        {showImages && <WorksheetImage src={additionAppleImage('lea-karim-pommes-ensemble')}
-          alt="Léa et Karim mettent leurs trois pommes ensemble sur une assiette." />}
-        <figcaption className="addition-theory-dialogue"><DialogueLines lines={lines.slice(2)} /></figcaption>
-      </figure>
+      {lines.map(({ speaker, text, illustration }, index) => (
+        <figure key={text}>
+          {showImages && (index === 0 && customVisual || illustration && (
+            <WorksheetImage src={additionAppleImage(illustration.file)} alt={illustration.alt} />
+          ))}
+          <figcaption><strong>{speaker}&nbsp;:</strong> {text}</figcaption>
+        </figure>
+      ))}
     </div>
   )
 }
 
-function AppleDefinition({ term }: { term: string }) {
+function AppleDefinition({ term, left, right }: { term: string; left: number; right: number }) {
   if (term === 'Groupe') return (
-    <figure className="addition-theory-apple-definition">
-      <WorksheetImage src={additionAppleImage('pommes-deux-groupes')}
-        alt="Deux pommes dans le groupe de gauche, une pomme dans le groupe de droite." />
-      <figcaption><strong>Groupe 1</strong><strong>Groupe 2</strong></figcaption>
-    </figure>
+    <div className="addition-theory-apple-operands">
+      <AdditionAppleBox count={left} label="Groupe 1" />
+      <AdditionSymbol symbol="+" />
+      <AdditionAppleBox count={right} label="Groupe 2" />
+    </div>
   )
   if (term === 'Total') return (
-    <figure className="addition-theory-apple-definition">
-      <WorksheetImage src={additionAppleImage('pommes-total')} alt="Trois pommes ensemble sur une assiette." />
-      <figcaption><strong>3 pommes</strong></figcaption>
-    </figure>
+    <div className="addition-theory-apple-result">
+      <AdditionSymbol symbol="=" />
+      <AdditionAppleBox count={left + right} label="Total" />
+    </div>
   )
   return null
 }
 
-function AppleSummary({ showImages }: { showImages: boolean }) {
+function AppleVocabulary({ words, left, right, showImages }: {
+  words: Lesson['words']
+  left: number
+  right: number
+  showImages: boolean
+}) {
+  return (
+    <dl className="addition-theory-definitions is-apple-glossary">
+      {words.map(([term, meaning, , visual], index) => (
+        <div className="addition-theory-apple-vocabulary-row" key={index}>
+          <dt>{term}</dt>
+          <dd>{meaning}</dd>
+          {(visual || showImages && (term === 'Groupe' || term === 'Total')) && (
+            <dd className="addition-theory-apple-vocabulary-visual">
+              {visual ? <WorksheetImage {...visual} /> : <AppleDefinition term={term} left={left} right={right} />}
+            </dd>
+          )}
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+function AppleSummary({ left, right, showImages }: { left: number; right: number; showImages: boolean }) {
   const [groups, sign, total] = memoryMap.introduction
   return (
     <ul className="addition-theory-apple-summary" role="list">
       <li>
-        {showImages && <WorksheetImage src={additionAppleImage('pommes-deux-groupes')} alt="Deux pommes, puis une pomme." />}
+        {showImages && <div className="addition-theory-separated-apples">
+          <AdditionAppleBox count={left} />
+          <AdditionAppleBox count={right} />
+        </div>}
         <strong>{groups}</strong>
       </li>
       <li>
-        {showImages && <strong className="addition-theory-apple-summary-sign addition-theory-group-plus" aria-hidden="true">+</strong>}
+        {showImages && <AdditionSymbol symbol="+" />}
         <strong>{sign}</strong>
       </li>
       <li>
-        {showImages && <WorksheetImage src={additionAppleImage('pommes-total')} alt="Trois pommes ensemble." />}
+        {showImages && <AdditionAppleBox count={left + right} />}
         <strong>{total}</strong>
       </li>
     </ul>
+  )
+}
+
+function SignReading() {
+  return (
+    <div className="addition-theory-sign-reading">
+      <p><AdditionSymbol symbol="+" /> <span>On lit « <strong>plus</strong> ».</span></p>
+      <p><AdditionSymbol symbol="=" /> <span>On lit « <strong>égale</strong> ».</span></p>
+    </div>
   )
 }
 
@@ -225,30 +259,31 @@ export function AdditionTheoryView({ lesson, sheet }: { lesson: Lesson; sheet: S
             )}
           </Panel>
           <Panel title="Je comprends" number={intro ? 2 : 3} plain={plain}>
-            {lesson.words.length > 0 && <dl className="addition-theory-definitions">
-              {lesson.words.map(([term, meaning, , visual], index) => (
-                <div key={index}>
-                  <dt>{term}</dt>
-                  <dd>
-                    {meaning}
-                    {visual && <WorksheetImage {...visual} />}
-                    {intro && !lesson.hideVisual && !visual && <AppleDefinition term={term} />}
-                  </dd>
+            {intro ? (
+              <>
+                {lesson.words.length > 0 && <AppleVocabulary words={lesson.words} left={scene.left} right={scene.right} showImages={!lesson.hideVisual} />}
+                <p className="addition-theory-apple-rule"><strong>{content.rule}</strong></p>
+                {example && <p className="addition-theory-rule-equation"><Formula text={example} /></p>}
+              </>
+            ) : (
+              <>
+                {lesson.words.length > 0 && <dl className="addition-theory-definitions">
+                  {lesson.words.map(([term, meaning, , visual], index) => (
+                    <div key={index}>
+                      <dt>{term}</dt>
+                      <dd>{meaning}{visual && <WorksheetImage {...visual} />}</dd>
+                    </div>
+                  ))}
+                </dl>}
+                <p><strong>{content.rule}</strong></p>
+                <div className="addition-theory-rule-visual">
+                  {sheet.lesson === 'decomposition' && !lesson.hideVisual && <PlaceValue />}
+                  {sheet.lesson === 'colonne' && !lesson.hideVisual && <ColumnAddition left={4} right={3} />}
+                  {sheet.lesson === 'trou' && !lesson.hideVisual && <AdditionGroups object="cup" left={2} right={3} />}
+                  {example && <p><Formula text={example} /></p>}
                 </div>
-              ))}
-            </dl>}
-            <p><strong>{content.rule}</strong></p>
-            {intro && <p className="addition-theory-sign-reading">
-              On lit <strong className="addition-theory-expression-operation">+</strong> « <strong className="addition-theory-sign-name">plus</strong> ».
-              {' '}On lit <strong>=</strong> « <strong className="addition-theory-sign-name">égale</strong> ».
-            </p>}
-            <div className={intro ? 'addition-theory-apple-rule' : 'addition-theory-rule-visual'}>
-              {intro && !lesson.hideVisual && <AdditionAppleEquation left={scene.left} right={scene.right} />}
-              {sheet.lesson === 'decomposition' && !lesson.hideVisual && <PlaceValue />}
-              {sheet.lesson === 'colonne' && !lesson.hideVisual && <ColumnAddition left={4} right={3} />}
-              {sheet.lesson === 'trou' && !lesson.hideVisual && <AdditionGroups object="cup" left={2} right={3} />}
-              {example && <p><Formula text={example} /></p>}
-            </div>
+              </>
+            )}
           </Panel>
         </>
       ) : (
@@ -256,11 +291,13 @@ export function AdditionTheoryView({ lesson, sheet }: { lesson: Lesson; sheet: S
           {lesson.heading && <p><strong>{lesson.heading}</strong></p>}
           <Panel title="Je forme" number={firstPracticeStep} plain={plain}>
             {intro ? (
-              <>
-                <p className="addition-theory-example-reading">On lit « quatre plus cinq égale neuf ».</p>
+              <div className="addition-theory-practice">
+                <SignReading />
                 {customVisual}
                 {lesson.steps.length > 0 && <IllustratedCalculations steps={lesson.steps} showImages={!lesson.hideVisual} />}
-              </>
+                {example && <p><Formula text={example} /></p>}
+                <p className="addition-theory-example-reading">On lit « quatre plus cinq égale neuf ».</p>
+              </div>
             ) : (
               <div className="addition-theory-rule-visual">
                 {lesson.steps.length > 0 && <ul role="list">
@@ -269,7 +306,7 @@ export function AdditionTheoryView({ lesson, sheet }: { lesson: Lesson; sheet: S
                 {customVisual || (sheet.lesson === 'colonne' && !lesson.hideVisual && <ColumnAddition left={27} right={15} />)}
               </div>
             )}
-            {example && <p><Formula text={example} /></p>}
+            {!intro && example && <p><Formula text={example} /></p>}
           </Panel>
           <Panel title="J’utilise" number={firstPracticeStep + 1} plain={plain}>
             <div className="addition-theory-examples">
@@ -293,7 +330,7 @@ export function AdditionTheoryView({ lesson, sheet }: { lesson: Lesson; sheet: S
             {!intro && <p>{content.warning.explanation}</p>}
           </Panel>
           <Panel title="Je retiens" number={firstPracticeStep + 3} accent="summary" plain={plain}>
-            {intro && <AppleSummary showImages={!lesson.hideVisual} />}
+            {intro && <AppleSummary left={scene.left} right={scene.right} showImages={!lesson.hideVisual} />}
             {goals.map((goal, index) => <p key={index}><strong>{goal}</strong></p>)}
             {!intro && <ul role="list" className="addition-theory-memory">
               {memoryMap[sheet.lesson].map((branch) => <li key={branch}>{branch}</li>)}
