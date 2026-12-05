@@ -23,6 +23,7 @@ export type SanteListeningRow = { audio: string; choices: readonly SanteChoice[]
 export type SantePracticeItem =
   | { kind: 'match'; left: readonly MatchValue[]; right: readonly string[]; links: readonly number[]; offset?: number }
   | { kind: 'gender'; entries: readonly { label: string; gender: 'm' | 'f' }[] }
+  | { kind: 'classification'; words: readonly string[]; groups: readonly { label: string; words: readonly string[] }[] }
   | { kind: 'diagram'; image: SanteImage; markers: readonly { x: number; y: number; label: string; choices?: readonly SanteChoice[] }[]; offset?: number }
   | { kind: 'reading-table'; rows: readonly { image: SanteImage; parts: readonly SanteGap[] }[]; wordBank: readonly string[]; offset?: number }
   | { kind: 'gaps'; parts: readonly SanteGap[]; wordBank?: readonly string[]; image?: SanteImage; answerFormat?: SantePainFormat }

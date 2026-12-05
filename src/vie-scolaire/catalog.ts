@@ -1,8 +1,8 @@
 import type { ExerciseType, Topic } from '@/math/types'
 import { SCHOOL_LESSONS } from './lecons'
-import { VIE_SCOLAIRE_DOMAIN, isVieScolaireType } from './types'
+import { VIE_SCOLAIRE_DOMAIN, isVieScolaireType, type SchoolLesson } from './types'
 
-export const SCHOOL_KINDS = [
+const BASE_SCHOOL_KINDS = [
   ['theorie', 'Théorie', 'Lisez la fiche.'],
   ['lexique', 'Vocabulaire illustré', 'Lisez les mots et leur définition.'],
   ['pratique', 'Phrases à compléter', 'Complétez les phrases.'],
@@ -12,7 +12,27 @@ export const SCHOOL_KINDS = [
   ['po', 'Production orale', 'Préparez vos idées. Jouez la situation à deux.'],
 ] as const
 
+const CALENDAR_PRACTICE_KINDS = [
+  ['relier', 'Relier les images aux mots', 'Reliez chaque image au mot qui correspond.'],
+  ['classer', 'Classer les mots', 'Classez les mots dans les bonnes colonnes.'],
+  ['ordre', 'Remettre les mots dans l’ordre', 'Remettez les mots dans l’ordre pour former une phrase.'],
+] as const
+
+export const SCHOOL_KINDS = [...BASE_SCHOOL_KINDS.slice(0, 3), ...CALENDAR_PRACTICE_KINDS, ...BASE_SCHOOL_KINDS.slice(3)] as const
+
 export type SchoolKind = typeof SCHOOL_KINDS[number][0]
+
+function schoolVocabularyCount(lesson: SchoolLesson) {
+  return lesson.orderedVocabulary ? lesson.words.length : Math.min(lesson.words.length, 6)
+}
+
+export function schoolQuestionLimits(lesson: SchoolLesson, kind: SchoolKind): { preferredCount: number; maxCount: number } {
+  const count = kind === 'lexique' ? schoolVocabularyCount(lesson) : kind === 'pratique' ? lesson.completion.length : 1
+  if (kind === 'relier') return { preferredCount: 4, maxCount: 6 }
+  if (kind === 'classer') return { preferredCount: 8, maxCount: 8 }
+  if (kind === 'ordre') return { preferredCount: 5, maxCount: 12 }
+  return { preferredCount: count, maxCount: count }
+}
 
 export const SCHOOL_TOPICS: Topic[] = SCHOOL_LESSONS.map((lesson) => ({
   id: `vie-scolaire-${lesson.id}`,
@@ -21,7 +41,7 @@ export const SCHOOL_TOPICS: Topic[] = SCHOOL_LESSONS.map((lesson) => ({
 }))
 
 export const SCHOOL_EXERCISE_TYPES: ExerciseType[] = SCHOOL_LESSONS.flatMap((lesson) =>
-  SCHOOL_KINDS.map(([kind, label, instruction]) => ({
+  (lesson.id === 'jours-mois' || lesson.id === 'temps-saisons' ? SCHOOL_KINDS : BASE_SCHOOL_KINDS).map(([kind, label, instruction]) => ({
     id: `vie-scolaire-${lesson.id}-${kind}`,
     topic: `vie-scolaire-${lesson.id}`,
     label: kind === 'theorie' ? lesson.title : label,
@@ -29,8 +49,7 @@ export const SCHOOL_EXERCISE_TYPES: ExerciseType[] = SCHOOL_LESSONS.flatMap((les
     instruction,
     visual: 'texte',
     preferredColumns: kind === 'lexique' ? 2 : 1,
-    preferredCount: kind === 'lexique' ? Math.min(lesson.words.length, 6) : kind === 'pratique' ? lesson.completion.length : 1,
-    maxCount: kind === 'lexique' ? Math.min(lesson.words.length, 6) : kind === 'pratique' ? lesson.completion.length : 1,
+    ...schoolQuestionLimits(lesson, kind),
     supportsNumberRange: false,
   })),
 )

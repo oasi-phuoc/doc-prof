@@ -559,6 +559,8 @@
       }
     ]
   },
+  "jours-mois": { "ce": [] },
+  "temps-saisons": { "ce": [] },
   "quotidien": {
     "ce": [
       {

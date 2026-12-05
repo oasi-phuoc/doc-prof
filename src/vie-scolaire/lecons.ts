@@ -1,5 +1,6 @@
 import { SCHOOL_A2_LESSONS } from './lecons-a2'
 import { SCHOOL_B1_LESSONS } from './lecons-b1'
+import { daysAndMonths, weatherAndSeasons } from './lecons-calendrier'
 import { blank, choice, illustratedWord, picture, word } from './lecon-supports'
 import type { SchoolLesson, SchoolWord } from './types'
 
@@ -351,6 +352,8 @@ const a1Lessons: readonly SchoolLesson[] = [
     speak: { prompt: 'Tu cherches la salle 12. Demande ton chemin au secrétariat. Ton camarade répond en donnant l’étage et le côté.', model: 'Bonjour, où est la salle 12, s’il vous plaît ? Montez au premier étage. La salle est à droite de l’escalier.', picture: Lieux[0] },
     write: { prompt: 'Un camarade cherche la salle 12. Écris un message. Donne l’étage et un repère.', model: 'Salut, la salle 12 est au premier étage, en face de la bibliothèque.' },
   },
+  daysAndMonths,
+  weatherAndSeasons,
   {
     id: 'quotidien', level: 'A1', title: 'Une journée à la maison', objective: 'Je décris ce que je fais le matin, après l’école et le soir.',
     situation: 'Le matin, Ilyes s’habille et prend son petit déjeuner. Le soir, il prépare son sac pour le lendemain.',

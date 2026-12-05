@@ -29,22 +29,23 @@ Le domaine reprend la structure des activités de Grammaire et la présentation 
 | 1 | A1 | Le règlement de l’école | Comprendre les règles, lever la main et demander la parole ou de l’aide. |
 | 2 | A1 | Les consignes de classe | Repérer le geste demandé et suivre deux étapes dans le bon ordre. |
 | 3 | A1 | Le matériel scolaire | Nommer les objets, demander un prêt et rendre le matériel. |
-| 4 | A1 | Lire et dire l’heure | Lire un cadran à aiguilles, lire un affichage et dire l’heure. |
-| 5 | A1 | Les horaires de l’école | Lire l’emploi du temps. Trouver le début, la pause et la fin. Prévenir d’un retard ou d’une absence. |
-| 6 | A1 | Se repérer dans l’école | Trouver une salle, la bibliothèque, le secrétariat et la bonne personne. |
-| 7 | A1 | Une journée à la maison | Dire et ordonner les actions du matin, de l’après-midi et du soir. |
-| 8 | A2 | Les devoirs et les révisions | Noter le travail, l’échéance et le matériel. Demander une explication. |
-| 9 | A2 | S’inscrire à l’école ou à l’université | Comprendre une liste de pièces, demander où déposer le dossier et vérifier la suite. |
-| 10 | A2 | À la papeterie | Lire des prix en francs, demander un article et vérifier les quantités. |
-| 11 | A2 | Les tâches domestiques | Lire une répartition de tâches. Proposer une aide ou convenir d’un échange. |
-| 12 | A2 | Le règlement de l’immeuble | Lire un avis, respecter les espaces communs et poser une question à la régie. |
-| 13 | A2 | Après l’école et les activités extrascolaires | Lire deux offres, trouver une activité compatible avec son horaire, demander un essai. |
-| 14 | A2 | Faire du sport | Comprendre l’organisation d’une séance et prévenir son équipe. |
-| 15 | A2 | Raconter son week-end | Raconter des activités passées, les mettre dans l’ordre et réagir à un récit. |
-| 16 | A2 | Les vacances | Lire un programme, préparer une activité et envoyer un message. |
-| 17 | B1 | Examens et résultats | Lire une convocation, organiser ses révisions, comprendre un résultat et demander la suite. |
-| 18 | B1 | Mieux vivre ensemble en classe | Reconnaître plusieurs points de vue et proposer une règle motivée. |
-| 19 | B1 | Organiser une sortie | Comparer deux programmes et justifier une décision en tenant compte du groupe. |
+| 4 | A1 | Lire et dire l’heure | Lire un cadran et un emploi du temps. Donner une heure et prévenir d’un retard ou d’une absence. |
+| 5 | A1 | Se repérer dans l’école | Trouver une salle, la bibliothèque, le secrétariat et la bonne personne. |
+| 6 | A1 | Jours et mois | Situer les jours et les mois, puis lire, dire et confirmer une date. |
+| 7 | A1 | Temps et saisons | Décrire la météo et préparer sa tenue ou une sortie. |
+| 8 | A1 | Une journée à la maison | Dire et ordonner les actions du matin, de l’après-midi et du soir. |
+| 9 | A2 | Les devoirs et les révisions | Noter le travail, l’échéance et le matériel. Demander une explication. |
+| 10 | A2 | S’inscrire à l’école ou à l’université | Comprendre une liste de pièces, demander où déposer le dossier et vérifier la suite. |
+| 11 | A2 | À la papeterie | Lire des prix en francs, demander un article et vérifier les quantités. |
+| 12 | A2 | Les tâches domestiques | Lire une répartition de tâches. Proposer une aide ou convenir d’un échange. |
+| 13 | A2 | Le règlement de l’immeuble | Lire un avis, respecter les espaces communs et poser une question à la régie. |
+| 14 | A2 | Après l’école et les activités extrascolaires | Lire deux offres, trouver une activité compatible avec son horaire, demander un essai. |
+| 15 | A2 | Faire du sport | Comprendre l’organisation d’une séance et prévenir son équipe. |
+| 16 | A2 | Raconter son week-end | Raconter des activités passées, les mettre dans l’ordre et réagir à un récit. |
+| 17 | A2 | Les vacances | Lire un programme, préparer une activité et envoyer un message. |
+| 18 | B1 | Examens et résultats | Lire une convocation, organiser ses révisions, comprendre un résultat et demander la suite. |
+| 19 | B1 | Mieux vivre ensemble en classe | Reconnaître plusieurs points de vue et proposer une règle motivée. |
+| 20 | B1 | Organiser une sortie | Comparer deux programmes et justifier une décision en tenant compte du groupe. |
 
 Les 19 thèmes ont chacun sept présentations. Le socle prévoit **133 combinaisons thème et présentation**. Chaque thème a une piste pilote et deux formats d’écoute. Les autres pistes enrichissent le choix des situations dans le même thème. Chaque thème a des objectifs, des supports et des exemples de corrigé précisés dans le programme. [Programme détaillé](programme.md)
 

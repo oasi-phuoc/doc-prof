@@ -51,6 +51,23 @@ function WordBank({ words, emphasized = false }: { words: readonly string[]; emp
   </table>
 }
 
+function ClassificationTable({ words, groups, show }: {
+  words: readonly string[]
+  groups: readonly { label: string; words: readonly string[] }[]
+  show: boolean
+}) {
+  return <div className="sante-gender">
+    <WordBank words={words} emphasized />
+    <table className="sante-classification-table">
+      <thead><tr>{groups.map(({ label }) => <th key={label} scope="col">{label}</th>)}</tr></thead>
+      <tbody>{Array.from({ length: Math.max(...groups.map((group) => group.words.length)) }, (_, index) =>
+        <tr key={index}>{groups.map((group) => (
+          <td key={group.label}>{show ? group.words[index] : '\u00a0'}</td>
+        ))}</tr>)}</tbody>
+    </table>
+  </div>
+}
+
 export function SantePracticeView({ task, mode, number }: {
   task: SantePracticeItem; mode: PreviewMode; number: string | number
 }) {
@@ -74,18 +91,14 @@ export function SantePracticeView({ task, mode, number }: {
         ))}
       </div>
     case 'gender': {
-      const masculine = task.entries.filter(({ gender }) => gender === 'm')
-      const feminine = task.entries.filter(({ gender }) => gender === 'f')
-      return <div className="sante-gender">
-        <WordBank words={task.entries.map(({ label }) => label)} emphasized />
-        <table className="sante-classification-table">
-          <thead><tr><th scope="col">Masculin</th><th scope="col">Féminin</th></tr></thead>
-          <tbody>{Array.from({ length: Math.max(masculine.length, feminine.length) }, (_, index) =>
-            <tr key={index}><td>{show ? masculine[index]?.label : '\u00a0'}</td>
-              <td>{show ? feminine[index]?.label : '\u00a0'}</td></tr>)}</tbody>
-        </table>
-      </div>
+      const groups = [
+        { label: 'Masculin', words: task.entries.filter(({ gender }) => gender === 'm').map(({ label }) => label) },
+        { label: 'Féminin', words: task.entries.filter(({ gender }) => gender === 'f').map(({ label }) => label) },
+      ]
+      return <ClassificationTable words={task.entries.map(({ label }) => label)} groups={groups} show={show} />
     }
+    case 'classification':
+      return <ClassificationTable words={task.words} groups={task.groups} show={show} />
     case 'number-table':
       return <table className="sante-classification-table sante-number-table">
         <thead><tr>

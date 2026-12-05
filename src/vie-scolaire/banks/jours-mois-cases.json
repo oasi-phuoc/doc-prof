@@ -1,0 +1,914 @@
+[
+  {
+    "id": "le-creneau-de-musique",
+    "title": "Le cours de musique a changé de jour",
+    "genre": "email",
+    "sender": "Mme Marques",
+    "body": "Bonjour, cette semaine, le cours de musique est le mercredi. Mardi, la salle est fermée pour des travaux. Mercredi, venez à 10 h avec votre cahier bleu.",
+    "questions": [
+      {
+        "prompt": "Quel jour a lieu le cours cette semaine ?",
+        "answer": "Mercredi",
+        "options": [
+          "Mercredi",
+          "Mardi",
+          "Jeudi"
+        ]
+      },
+      {
+        "prompt": "Pourquoi ne peut-on pas entrer dans la salle mardi ?",
+        "answer": "Il y a des travaux.",
+        "options": [
+          "Il y a des travaux.",
+          "Il y a un concert.",
+          "Il y a un examen."
+        ]
+      },
+      {
+        "prompt": "Qu’est-ce qu’il faut apporter ?",
+        "answer": "Le cahier bleu",
+        "options": [
+          "Le cahier bleu",
+          "Le classeur rouge",
+          "Un instrument"
+        ]
+      }
+    ],
+    "task": "Tu seras à la bibliothèque mardi. Écris à ta camarade pour expliquer pourquoi vous pouvez vous y retrouver ce jour-là. Confirme le jour du cours de musique.",
+    "model": "Salut, le cours de musique est mercredi cette semaine. Je suis libre mardi. On peut se retrouver à la bibliothèque ?"
+  },
+  {
+    "id": "une-date-sur-la-carte",
+    "title": "Une carte pour le premier jour du mois",
+    "genre": "affiche",
+    "sender": "Groupe accueil",
+    "body": "Sur notre carte de bienvenue, écrivez « 1er avril ». La carte est pour les élèves qui arrivent en avril. Laissez-la sur la table près de la porte.",
+    "questions": [
+      {
+        "prompt": "Quelle date écrire sur la carte ?",
+        "answer": "Le 1er avril",
+        "options": [
+          "Le 1er avril",
+          "Le 11 avril",
+          "Le 1er mai"
+        ]
+      },
+      {
+        "prompt": "À qui est destinée la carte ?",
+        "answer": "Aux élèves qui arrivent en avril",
+        "options": [
+          "Aux élèves qui arrivent en avril",
+          "Aux élèves qui partent en avril",
+          "Aux familles qui visitent en mai"
+        ]
+      },
+      {
+        "prompt": "Où déposer la carte ?",
+        "answer": "Sur la table près de la porte",
+        "options": [
+          "Sur la table près de la porte",
+          "Sur le bureau de la direction",
+          "Sous le tableau"
+        ]
+      }
+    ],
+    "task": "Écris deux lignes sur une carte pour les élèves qui arrivent le 1er avril. Mets la date sur la première ligne et souhaite la bienvenue.",
+    "model": "1er avril. Bienvenue dans notre école !"
+  },
+  {
+    "id": "une-journee-de-plus",
+    "title": "Un jour de plus pour le livre",
+    "genre": "whatsapp",
+    "sender": "Lina",
+    "body": "Je devais rendre mon livre jeudi. La bibliothèque ferme jeudi, alors je peux le rendre vendredi. Demain, jeudi, tu peux me le rapporter en classe ?",
+    "questions": [
+      {
+        "prompt": "Quel jour la bibliothèque ferme-t-elle ?",
+        "answer": "Jeudi",
+        "options": [
+          "Jeudi",
+          "Mardi",
+          "Vendredi"
+        ]
+      },
+      {
+        "prompt": "Quel jour Lina peut-elle rendre le livre ?",
+        "answer": "Vendredi",
+        "options": [
+          "Vendredi",
+          "Samedi",
+          "Jeudi"
+        ]
+      },
+      {
+        "prompt": "Où Lina veut-elle retrouver son livre demain ?",
+        "answer": "En classe",
+        "options": [
+          "En classe",
+          "Dans la cour",
+          "À la bibliothèque"
+        ]
+      }
+    ],
+    "task": "Tu as le livre de Lina. Réponds que tu le rapportes jeudi et dis où tu vas le poser en classe.",
+    "model": "Oui, je te rapporte ton livre jeudi. Je le pose sur ta table en classe."
+  },
+  {
+    "id": "atelier-aout",
+    "title": "Les deux dates de l’atelier d’été",
+    "genre": "publicite",
+    "sender": "Maison de quartier",
+    "body": "Viens fabriquer un carnet les 6 et 13 août. Les deux séances commencent à 14 h. Il faut une paire de ciseaux et du papier. L’atelier est gratuit.",
+    "questions": [
+      {
+        "prompt": "En quel mois ont lieu les séances ?",
+        "answer": "En août",
+        "options": [
+          "En août",
+          "En juin",
+          "En septembre"
+        ]
+      },
+      {
+        "prompt": "Quelle est la deuxième date ?",
+        "answer": "Le 13 août",
+        "options": [
+          "Le 13 août",
+          "Le 6 août",
+          "Le 30 août"
+        ]
+      },
+      {
+        "prompt": "Combien coûte l’atelier ?",
+        "answer": "Il est gratuit.",
+        "options": [
+          "Il est gratuit.",
+          "Il coûte 6 francs.",
+          "Il coûte 13 francs."
+        ]
+      }
+    ],
+    "task": "Tu vas à la deuxième séance avec ton frère. Écris-lui la date, l’heure et un objet à prendre.",
+    "model": "L’atelier est le 13 août à 14 h. Prends des ciseaux. On y va ensemble ?"
+  },
+  {
+    "id": "les-cles-du-casier",
+    "title": "Les clés des casiers",
+    "genre": "panneau",
+    "sender": "Intendance",
+    "body": "Les élèves des classes A prennent leur clé le 5 septembre. Les classes B viennent le 6 septembre. Montrez votre carte d’élève à l’accueil.",
+    "questions": [
+      {
+        "prompt": "Quel jour viennent les classes B ?",
+        "answer": "Le 6 septembre",
+        "options": [
+          "Le 6 septembre",
+          "Le 5 septembre",
+          "Le 16 septembre"
+        ]
+      },
+      {
+        "prompt": "Où faut-il aller ?",
+        "answer": "À l’accueil",
+        "options": [
+          "À l’accueil",
+          "Au réfectoire",
+          "Au gymnase"
+        ]
+      },
+      {
+        "prompt": "Quel document faut-il montrer ?",
+        "answer": "La carte d’élève",
+        "options": [
+          "La carte d’élève",
+          "Le carnet de notes",
+          "Le billet de bus"
+        ]
+      }
+    ],
+    "task": "Tu es en classe B. Demande par écrit à un camarade de venir chercher sa clé avec toi. Donne la date et rappelle quel document prendre.",
+    "model": "On prend nos clés le 6 septembre. Viens avec moi à l’accueil et prends ta carte d’élève."
+  },
+  {
+    "id": "hier-au-terrain",
+    "title": "Le ballon retrouvé hier",
+    "genre": "whatsapp",
+    "sender": "Adem",
+    "body": "Aujourd’hui, c’est mardi. Hier, j’ai trouvé ton ballon derrière le gymnase. Demain, je suis au terrain à la pause. Je peux te le rendre là-bas.",
+    "questions": [
+      {
+        "prompt": "Quel jour Adem a-t-il trouvé le ballon ?",
+        "answer": "Lundi",
+        "options": [
+          "Lundi",
+          "Mardi",
+          "Mercredi"
+        ]
+      },
+      {
+        "prompt": "Quel jour peut-il le rendre ?",
+        "answer": "Mercredi",
+        "options": [
+          "Mercredi",
+          "Lundi",
+          "Jeudi"
+        ]
+      },
+      {
+        "prompt": "Où propose-t-il de le rendre ?",
+        "answer": "Au terrain",
+        "options": [
+          "Au terrain",
+          "À la cantine",
+          "À l’entrée du gymnase"
+        ]
+      }
+    ],
+    "task": "Réponds à Adem. Confirme le jour et le moment de la rencontre et remercie-le.",
+    "model": "Merci pour le ballon ! Je viens au terrain mercredi pendant la pause."
+  },
+  {
+    "id": "le-tableau-des-anniversaires",
+    "title": "Qui fête son anniversaire en mai ?",
+    "genre": "affiche",
+    "sender": "La classe",
+    "body": "Lina fête son anniversaire le 4 mai. Rami fête le sien le 27 mai. Le 30 mai, nous préparons une carte pour les deux à l’atelier de dessin.",
+    "questions": [
+      {
+        "prompt": "Quel jour Lina fête-t-elle son anniversaire ?",
+        "answer": "Le 4 mai",
+        "options": [
+          "Le 4 mai",
+          "Le 27 mai",
+          "Le 30 mai"
+        ]
+      },
+      {
+        "prompt": "Qui fête son anniversaire le 27 mai ?",
+        "answer": "Rami",
+        "options": [
+          "Rami",
+          "Lina",
+          "Le professeur"
+        ]
+      },
+      {
+        "prompt": "Que prépare la classe le 30 mai ?",
+        "answer": "Une carte",
+        "options": [
+          "Une carte",
+          "Un gâteau",
+          "Un jeu"
+        ]
+      }
+    ],
+    "task": "Écris à Lina et à Rami pour annoncer la carte de la classe. Indique le jour de l’atelier et remercie-les pour leur aide.",
+    "model": "Bonjour Lina et Rami ! On prépare votre carte le 30 mai à l’atelier de dessin. Merci pour votre aide !"
+  },
+  {
+    "id": "une-permanence-deplacee",
+    "title": "La permanence de février",
+    "genre": "email",
+    "sender": "Secrétariat",
+    "body": "La permanence du 12 février est déplacée au 19 février. L’heure ne change pas : 16 h. Si vous avez déjà un rendez-vous, gardez votre place.",
+    "questions": [
+      {
+        "prompt": "Quelle est la nouvelle date ?",
+        "answer": "Le 19 février",
+        "options": [
+          "Le 19 février",
+          "Le 12 février",
+          "Le 19 mars"
+        ]
+      },
+      {
+        "prompt": "À quelle heure commence la permanence ?",
+        "answer": "À 16 h",
+        "options": [
+          "À 16 h",
+          "À 12 h",
+          "À 19 h"
+        ]
+      },
+      {
+        "prompt": "Que fait une personne qui a déjà un rendez-vous ?",
+        "answer": "Elle garde sa place.",
+        "options": [
+          "Elle garde sa place.",
+          "Elle doit se réinscrire.",
+          "Elle vient la veille."
+        ]
+      }
+    ],
+    "task": "Préviens par mail une personne qui a déjà un rendez-vous. Donne l’ancienne date, la nouvelle date et l’heure.",
+    "model": "Bonjour, la permanence du 12 février aura lieu le 19 février à 16 h. Votre rendez-vous est confirmé."
+  },
+  {
+    "id": "partager-les-couleurs",
+    "title": "Préparer la peinture pour vendredi",
+    "genre": "whatsapp",
+    "sender": "Noémie",
+    "body": "Le mardi, j’apporte les pinceaux. Pour vendredi, il nous faut trois pots de peinture. Nous exposons le tableau lundi prochain dans le hall.",
+    "questions": [
+      {
+        "prompt": "Quel jour faut-il avoir les pots de peinture ?",
+        "answer": "Vendredi",
+        "options": [
+          "Vendredi",
+          "Mardi",
+          "Lundi"
+        ]
+      },
+      {
+        "prompt": "Combien de pots faut-il ?",
+        "answer": "Trois",
+        "options": [
+          "Trois",
+          "Deux",
+          "Quatre"
+        ]
+      },
+      {
+        "prompt": "Où sera exposé le tableau ?",
+        "answer": "Dans le hall",
+        "options": [
+          "Dans le hall",
+          "Dans la cour",
+          "Au gymnase"
+        ]
+      }
+    ],
+    "task": "Dis à Noémie ce que tu peux apporter pour vendredi. Demande-lui où vous mettrez le tableau lundi.",
+    "model": "J’apporte trois pots de peinture vendredi. Où est-ce qu’on met le tableau lundi ?"
+  },
+  {
+    "id": "pret-de-jeux-hiver",
+    "title": "Prêt des jeux pour les congés",
+    "genre": "annonce",
+    "sender": "La ludothèque",
+    "body": "Vous pouvez prendre un jeu le 18 décembre. Rapportez-le le 8 janvier. Notez votre nom sur la fiche dans la boîte.",
+    "questions": [
+      {
+        "prompt": "Quel mois peut-on prendre un jeu ?",
+        "answer": "En décembre",
+        "options": [
+          "En décembre",
+          "En janvier",
+          "En novembre"
+        ]
+      },
+      {
+        "prompt": "À quelle date rendre le jeu ?",
+        "answer": "Le 8 janvier",
+        "options": [
+          "Le 8 janvier",
+          "Le 18 décembre",
+          "Le 18 janvier"
+        ]
+      },
+      {
+        "prompt": "Où faut-il écrire son nom ?",
+        "answer": "Sur la fiche dans la boîte",
+        "options": [
+          "Sur la fiche dans la boîte",
+          "Sur la porte",
+          "Au tableau"
+        ]
+      }
+    ],
+    "task": "Écris à une amie qui veut emprunter un jeu. Donne les deux dates et propose de le rapporter avec elle.",
+    "model": "On peut prendre un jeu le 18 décembre et le rendre le 8 janvier. Je peux le rapporter avec toi."
+  },
+  {
+    "id": "reunion-des-delegues",
+    "title": "La réunion du jeudi",
+    "genre": "panneau",
+    "sender": "Conseil des élèves",
+    "body": "Les délégués se voient jeudi, après le cours de français. Mercredi, donnez-leur vos idées par écrit. La réunion se passe en salle 6.",
+    "questions": [
+      {
+        "prompt": "Quel jour a lieu la réunion ?",
+        "answer": "Jeudi",
+        "options": [
+          "Jeudi",
+          "Mercredi",
+          "Vendredi"
+        ]
+      },
+      {
+        "prompt": "Quand faut-il donner ses idées ?",
+        "answer": "Mercredi",
+        "options": [
+          "Mercredi",
+          "Jeudi",
+          "Vendredi"
+        ]
+      },
+      {
+        "prompt": "Dans quelle salle les délégués se retrouvent-ils ?",
+        "answer": "En salle 6",
+        "options": [
+          "En salle 6",
+          "En salle 4",
+          "En salle 16"
+        ]
+      }
+    ],
+    "task": "Écris à ta déléguée une idée pour la classe. Rappelle le jour de la réunion et remercie-la.",
+    "model": "Mon idée est de mettre des plantes en classe. Merci de la présenter jeudi à la réunion."
+  },
+  {
+    "id": "une-carte-de-lecteur",
+    "title": "Dossier de carte de lecteur",
+    "genre": "email",
+    "sender": "Bibliothèque municipale",
+    "body": "Les inscriptions ouvrent le 8 octobre. Apportez une photo au bureau d’accueil. Le 15 octobre, vous pourrez venir chercher votre carte.",
+    "questions": [
+      {
+        "prompt": "Quand commencent les inscriptions ?",
+        "answer": "Le 8 octobre",
+        "options": [
+          "Le 8 octobre",
+          "Le 15 octobre",
+          "Le 8 novembre"
+        ]
+      },
+      {
+        "prompt": "Qu’est-ce qu’il faut apporter ?",
+        "answer": "Une photo",
+        "options": [
+          "Une photo",
+          "Un livre",
+          "Un badge"
+        ]
+      },
+      {
+        "prompt": "Quand peut-on chercher sa carte ?",
+        "answer": "Le 15 octobre",
+        "options": [
+          "Le 15 octobre",
+          "Le 8 octobre",
+          "Le 25 octobre"
+        ]
+      }
+    ],
+    "task": "Écris à une personne qui veut s’inscrire avec toi. Dis-lui quand commence l’inscription et ce qu’elle doit apporter.",
+    "model": "Salut ! On peut s’inscrire dès le 8 octobre. N’oublie pas d’apporter une photo."
+  },
+  {
+    "id": "du-lundi-au-vendredi",
+    "title": "Les jours du club lecture",
+    "genre": "affiche",
+    "sender": "Club du collège",
+    "body": "Le club ouvre lundi, mercredi et vendredi, à midi. Mardi et jeudi, la petite salle sert au club de musique. Rejoins le club lecture sans inscription.",
+    "questions": [
+      {
+        "prompt": "Quels sont les jours du club lecture ?",
+        "answer": "Lundi, mercredi et vendredi",
+        "options": [
+          "Lundi, mercredi et vendredi",
+          "Mardi et jeudi",
+          "Samedi et dimanche"
+        ]
+      },
+      {
+        "prompt": "Quel club utilise la salle le mardi ?",
+        "answer": "Le club de musique",
+        "options": [
+          "Le club de musique",
+          "Le club lecture",
+          "Le club de dessin"
+        ]
+      },
+      {
+        "prompt": "Que faut-il faire pour venir lire ?",
+        "answer": "Venir sans s’inscrire",
+        "options": [
+          "Venir sans s’inscrire",
+          "Remplir un dossier",
+          "Téléphoner à un professeur"
+        ]
+      }
+    ],
+    "task": "Propose par écrit à un ami un jour où le club lecture est ouvert. Indique aussi l’heure et demande s’il veut venir.",
+    "model": "Vendredi à midi, je vais au club lecture. Tu veux venir avec moi ?"
+  },
+  {
+    "id": "pique-nique-de-juin",
+    "title": "Le pique-nique de fin d’année",
+    "genre": "annonce",
+    "sender": "Groupe des familles",
+    "body": "Le pique-nique de l’école est le 22 juin dans le parc. Le 15 juin, les familles peuvent déposer les boissons à l’accueil. Apportez votre repas le jour du pique-nique.",
+    "questions": [
+      {
+        "prompt": "Quel jour a lieu le pique-nique ?",
+        "answer": "Le 22 juin",
+        "options": [
+          "Le 22 juin",
+          "Le 15 juin",
+          "Le 22 juillet"
+        ]
+      },
+      {
+        "prompt": "Où déposer les boissons ?",
+        "answer": "À l’accueil",
+        "options": [
+          "À l’accueil",
+          "Dans le parc",
+          "Dans la salle de sport"
+        ]
+      },
+      {
+        "prompt": "Qu’est-ce qu’on apporte le jour du pique-nique ?",
+        "answer": "Son repas",
+        "options": [
+          "Son repas",
+          "Les boissons pour l’accueil",
+          "Un ballon obligatoire"
+        ]
+      }
+    ],
+    "task": "Écris à une famille qui veut assister au pique-nique. Donne la date, le lieu et dis ce qu’elle doit apporter ce jour-là.",
+    "model": "On se retrouve le 22 juin dans le parc. Pensez à apporter votre repas."
+  },
+  {
+    "id": "commande-de-novembre",
+    "title": "Commander le calendrier du collège",
+    "genre": "publicite",
+    "sender": "Atelier photo",
+    "body": "Le calendrier du collège est prêt ! Pour le commander, écrivez avant le 10 novembre. Vous pourrez le prendre le 24 novembre à la cantine. Le prix est de 5 francs.",
+    "questions": [
+      {
+        "prompt": "Avant quelle date faut-il écrire ?",
+        "answer": "Avant le 10 novembre",
+        "options": [
+          "Avant le 10 novembre",
+          "Avant le 24 novembre",
+          "Avant le 10 décembre"
+        ]
+      },
+      {
+        "prompt": "Quand peut-on prendre le calendrier ?",
+        "answer": "Le 24 novembre",
+        "options": [
+          "Le 24 novembre",
+          "Le 10 novembre",
+          "Le 24 octobre"
+        ]
+      },
+      {
+        "prompt": "Quel est son prix ?",
+        "answer": "5 francs",
+        "options": [
+          "5 francs",
+          "10 francs",
+          "24 francs"
+        ]
+      }
+    ],
+    "task": "Commande un calendrier par message. Indique la quantité et confirme le jour où tu viendras le prendre.",
+    "model": "Bonjour, je commande un calendrier. Je viens le chercher le 24 novembre à la cantine."
+  },
+  {
+    "id": "un-match-samedi",
+    "title": "Le match est samedi cette fois",
+    "genre": "whatsapp",
+    "sender": "Tess",
+    "body": "D’habitude, nous jouons le dimanche. Cette semaine, le match est samedi à 11 h. Vous pouvez laisser vos sacs près du banc vert du terrain.",
+    "questions": [
+      {
+        "prompt": "Quel jour joue-t-on d’habitude ?",
+        "answer": "Dimanche",
+        "options": [
+          "Dimanche",
+          "Samedi",
+          "Vendredi"
+        ]
+      },
+      {
+        "prompt": "Quel jour joue-t-on cette semaine ?",
+        "answer": "Samedi",
+        "options": [
+          "Samedi",
+          "Dimanche",
+          "Mardi"
+        ]
+      },
+      {
+        "prompt": "Où peut-on poser les sacs ?",
+        "answer": "Près du banc vert",
+        "options": [
+          "Près du banc vert",
+          "Dans le bureau du club",
+          "À côté du portail"
+        ]
+      }
+    ],
+    "task": "Écris à Tess pour confirmer le jour du match. Demande si tu peux arriver à 10 h 45.",
+    "model": "D’accord, le match est samedi à 11 h. Je peux venir à 10 h 45 ?"
+  },
+  {
+    "id": "aide-aux-devoirs-janvier",
+    "title": "L’aide aux devoirs en janvier",
+    "genre": "email",
+    "sender": "Mme Dutoit",
+    "body": "En janvier, l’aide aux devoirs commence le 9. Ensuite, venez tous les lundis à 16 h en salle 3. Apportez le devoir que vous voulez travailler.",
+    "questions": [
+      {
+        "prompt": "En quel mois l’aide commence-t-elle ?",
+        "answer": "En janvier",
+        "options": [
+          "En janvier",
+          "En février",
+          "En décembre"
+        ]
+      },
+      {
+        "prompt": "Quel jour faut-il venir chaque semaine ?",
+        "answer": "Lundi",
+        "options": [
+          "Lundi",
+          "Mercredi",
+          "Vendredi"
+        ]
+      },
+      {
+        "prompt": "Qu’est-ce qu’il faut apporter ?",
+        "answer": "Le devoir à travailler",
+        "options": [
+          "Le devoir à travailler",
+          "Un ballon",
+          "Un repas"
+        ]
+      }
+    ],
+    "task": "Tu veux venir lundi. Écris à Mme Dutoit pour dire à quelle heure tu arrives et quel devoir tu vas apporter.",
+    "model": "Bonjour, je viens lundi à 16 h. J’apporte mon devoir de français."
+  },
+  {
+    "id": "un-tour-au-musee",
+    "title": "L’affiche de la sortie au musée",
+    "genre": "affiche",
+    "sender": "La classe de français",
+    "body": "La classe visite le musée le 3 juillet. Le 4 juillet, nous faisons un album de la visite à l’école. Prenez un crayon pour écrire le nom de votre objet préféré au musée.",
+    "questions": [
+      {
+        "prompt": "Quand a lieu la visite ?",
+        "answer": "Le 3 juillet",
+        "options": [
+          "Le 3 juillet",
+          "Le 4 juillet",
+          "Le 3 juin"
+        ]
+      },
+      {
+        "prompt": "Quand fait-on l’album ?",
+        "answer": "Le 4 juillet",
+        "options": [
+          "Le 4 juillet",
+          "Le 3 juillet",
+          "Le 14 juillet"
+        ]
+      },
+      {
+        "prompt": "Qu’est-ce qu’il faut prendre au musée ?",
+        "answer": "Un crayon",
+        "options": [
+          "Un crayon",
+          "Un album déjà rempli",
+          "De la colle"
+        ]
+      }
+    ],
+    "task": "Écris à une personne absente. Donne la date de la visite et explique ce que la classe fera le lendemain.",
+    "model": "On va au musée le 3 juillet. Le 4 juillet, on fait un album de la visite à l’école."
+  },
+  {
+    "id": "changer-le-mardi",
+    "title": "Changer le jour du cours d’appui",
+    "genre": "whatsapp",
+    "sender": "Yara",
+    "body": "Je ne peux pas venir mardi. Le mercredi, j’ai déjà sport. Je peux venir jeudi après la dernière leçon. Est-ce que tu es libre jeudi ?",
+    "questions": [
+      {
+        "prompt": "Quel jour Yara a-t-elle déjà sport ?",
+        "answer": "Mercredi",
+        "options": [
+          "Mercredi",
+          "Mardi",
+          "Jeudi"
+        ]
+      },
+      {
+        "prompt": "Quel jour propose-t-elle ?",
+        "answer": "Jeudi",
+        "options": [
+          "Jeudi",
+          "Mardi",
+          "Vendredi"
+        ]
+      },
+      {
+        "prompt": "À quel moment veut-elle venir ?",
+        "answer": "Après la dernière leçon",
+        "options": [
+          "Après la dernière leçon",
+          "Avant le premier cours",
+          "À la pause de midi"
+        ]
+      }
+    ],
+    "task": "Tu es libre le jeudi. Réponds à Yara et propose un lieu pour le cours d’appui.",
+    "model": "Je suis libre jeudi après la dernière leçon. On peut se retrouver à la bibliothèque."
+  },
+  {
+    "id": "porte-ouverte-de-mars",
+    "title": "Les portes ouvertes de mars",
+    "genre": "panneau",
+    "sender": "École des Tilleuls",
+    "body": "Les familles visitent l’école le 7 mars. Le 5 mars, les élèves préparent des panneaux. Le plan de la visite est à l’entrée.",
+    "questions": [
+      {
+        "prompt": "Quel jour visitent les familles ?",
+        "answer": "Le 7 mars",
+        "options": [
+          "Le 7 mars",
+          "Le 5 mars",
+          "Le 7 mai"
+        ]
+      },
+      {
+        "prompt": "Que préparent les élèves le 5 mars ?",
+        "answer": "Des panneaux",
+        "options": [
+          "Des panneaux",
+          "Des repas",
+          "Des badges"
+        ]
+      },
+      {
+        "prompt": "Où est le plan ?",
+        "answer": "À l’entrée",
+        "options": [
+          "À l’entrée",
+          "Dans la cuisine",
+          "Au premier étage"
+        ]
+      }
+    ],
+    "task": "Écris un rappel à une famille. Donne la date de la visite et indique où prendre le plan.",
+    "model": "Les portes ouvertes sont le 7 mars. Vous trouverez le plan de la visite à l’entrée."
+  },
+  {
+    "id": "la-semaine-du-jardin",
+    "title": "Les semis de printemps",
+    "genre": "annonce",
+    "sender": "Club du jardin",
+    "body": "Lundi, le groupe met des graines dans des pots. Mercredi, il écrit les noms sur les pots. Vendredi, il les pose près de la fenêtre de la classe.",
+    "questions": [
+      {
+        "prompt": "Quand le groupe met-il les graines dans les pots ?",
+        "answer": "Lundi",
+        "options": [
+          "Lundi",
+          "Mercredi",
+          "Vendredi"
+        ]
+      },
+      {
+        "prompt": "Que fait le groupe mercredi ?",
+        "answer": "Il écrit les noms sur les pots.",
+        "options": [
+          "Il écrit les noms sur les pots.",
+          "Il pose les pots près de la fenêtre.",
+          "Il coupe des fleurs."
+        ]
+      },
+      {
+        "prompt": "Où vont les pots vendredi ?",
+        "answer": "Près de la fenêtre",
+        "options": [
+          "Près de la fenêtre",
+          "À la cantine",
+          "Près du portail"
+        ]
+      }
+    ],
+    "task": "Écris au groupe du jardin. Dis que tu peux aider lundi et demande ce qu’il faut apporter.",
+    "model": "Je peux aider lundi à mettre les graines dans les pots. Est-ce que je dois apporter quelque chose ?"
+  },
+  {
+    "id": "un-rappel-avant-les-vacances",
+    "title": "Le dernier jour avant les vacances",
+    "genre": "email",
+    "sender": "Direction",
+    "body": "Le dernier jour de cours est le 20 décembre. Les élèves vident leur casier le 19 décembre. Les cours reprennent le 6 janvier.",
+    "questions": [
+      {
+        "prompt": "Quelle est la date du dernier jour de cours ?",
+        "answer": "Le 20 décembre",
+        "options": [
+          "Le 20 décembre",
+          "Le 19 décembre",
+          "Le 6 janvier"
+        ]
+      },
+      {
+        "prompt": "Quand faut-il vider son casier ?",
+        "answer": "Le 19 décembre",
+        "options": [
+          "Le 19 décembre",
+          "Le 20 décembre",
+          "Le 19 janvier"
+        ]
+      },
+      {
+        "prompt": "Quand est la reprise ?",
+        "answer": "Le 6 janvier",
+        "options": [
+          "Le 6 janvier",
+          "Le 6 décembre",
+          "Le 20 janvier"
+        ]
+      }
+    ],
+    "task": "Ton camarade oublie les dates. Écris-lui quand vider son casier et quand revenir en cours.",
+    "model": "Vide ton casier le 19 décembre. Les cours reprennent le 6 janvier."
+  },
+  {
+    "id": "des-photos-au-cdi",
+    "title": "Deux matins pour voir les photos",
+    "genre": "affiche",
+    "sender": "Bibliothèque de l’école",
+    "body": "L’exposition ouvre mercredi matin. Jeudi, la bibliothèque reste fermée. Tu peux revoir les photos vendredi matin avec ta classe.",
+    "questions": [
+      {
+        "prompt": "Quand ouvre l’exposition ?",
+        "answer": "Mercredi matin",
+        "options": [
+          "Mercredi matin",
+          "Jeudi matin",
+          "Vendredi soir"
+        ]
+      },
+      {
+        "prompt": "Quel jour est fermé ?",
+        "answer": "Jeudi",
+        "options": [
+          "Jeudi",
+          "Mercredi",
+          "Vendredi"
+        ]
+      },
+      {
+        "prompt": "Quand peut-on revoir les photos ?",
+        "answer": "Vendredi matin",
+        "options": [
+          "Vendredi matin",
+          "Jeudi après-midi",
+          "Mercredi soir"
+        ]
+      }
+    ],
+    "task": "Propose le deuxième jour de visite à ta classe. Dis quand y aller et ce que vous pourrez voir.",
+    "model": "Allons à la bibliothèque vendredi matin. On pourra revoir les photos de l’exposition."
+  },
+  {
+    "id": "recuperer-le-formulaire",
+    "title": "Le formulaire pour la chorale",
+    "genre": "whatsapp",
+    "sender": "Ismaël",
+    "body": "Je prends les formulaires le 2 septembre au secrétariat. On remet le formulaire rempli au professeur le 9 septembre. Le premier chant en groupe est le 16 septembre.",
+    "questions": [
+      {
+        "prompt": "Qui reçoit le formulaire rempli ?",
+        "answer": "Le professeur",
+        "options": [
+          "Le professeur",
+          "Le secrétariat",
+          "Ismaël"
+        ]
+      },
+      {
+        "prompt": "Quand faut-il le remettre ?",
+        "answer": "Le 9 septembre",
+        "options": [
+          "Le 9 septembre",
+          "Le 2 septembre",
+          "Le 16 septembre"
+        ]
+      },
+      {
+        "prompt": "Quand chante-t-on pour la première fois en groupe ?",
+        "answer": "Le 16 septembre",
+        "options": [
+          "Le 16 septembre",
+          "Le 9 septembre",
+          "Le 2 septembre"
+        ]
+      }
+    ],
+    "task": "Demande à Ismaël de te prendre un formulaire. Indique quand tu le remettras au professeur.",
+    "model": "Tu peux me prendre un formulaire le 2 septembre ? Je le donnerai au professeur le 9 septembre."
+  }
+]

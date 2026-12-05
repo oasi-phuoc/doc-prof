@@ -93,7 +93,7 @@ function vocabulary(entries: NonNullable<MathItem['vocabEntries']>, columns = 3)
   return cards
 }
 
-function match(left: Extract<SantePracticeItem, { kind: 'match' }>['left'], answers: readonly string[], rng: Rng) {
+export function santeMatchingItem(left: Extract<SantePracticeItem, { kind: 'match' }>['left'], answers: readonly string[], rng: Rng) {
   const order = shuffle(rng, answers.map((_, index) => index))
   if (order.length > 1 && order.every((value, index) => value === index)) order.push(order.shift()!)
   const links = answers.map((_, index) => order.indexOf(index))
@@ -174,7 +174,7 @@ function anatomyExercises(activity: SantePracticeActivity, topic: AnatomyTopic, 
       const images = terms.map((term, index) => ({
         id: term.id, image: { src: matchEdits?.[term.id]?.imageSrc || term.image, alt: answers[index]! },
       }))
-      return [match(images, answers, rng)]
+      return [santeMatchingItem(images, answers, rng)]
     }
     case 'genre': {
       const entries = terms.map((term) => ({ label: term.shownPlural ? term.plural : term.singular, gender: term.gender }))
@@ -205,7 +205,7 @@ function anatomyExercises(activity: SantePracticeActivity, topic: AnatomyTopic, 
     case 'definition-relier': {
       const definitions = terms.map((term) => ({ term, prompt: pick(rng, [...term.definitions]) }))
       if (activity.kind === 'definition-relier') {
-        return [match(terms.map((term) => ({ image: glossaryImage(term) })), definitions.map(({ prompt }) => prompt), rng)]
+        return [santeMatchingItem(terms.map((term) => ({ image: glossaryImage(term) })), definitions.map(({ prompt }) => prompt), rng)]
       }
       return definitions.map(({ term, prompt }) => {
         const answer = anatomyLabel(term)
@@ -218,7 +218,7 @@ function anatomyExercises(activity: SantePracticeActivity, topic: AnatomyTopic, 
       return terms.map((term) => item({ kind: 'draw', label: anatomyLabel(term), image: glossaryImage(term) }, anatomyLabel(term)))
     case 'verbes': {
       const selected = select(rng, faceVerbs, count)
-      return [match(selected.map(([key]) => ({ text: anatomyLabel(allTerms.get(key)!) })), selected.map(([, verb]) => verb), rng)]
+      return [santeMatchingItem(selected.map(([key]) => ({ text: anatomyLabel(allTerms.get(key)!) })), selected.map(([, verb]) => verb), rng)]
     }
     default:
       return []
@@ -335,7 +335,7 @@ function diseaseExercises(kind: SantePracticeActivity['kind'], count: number, rn
   switch (kind) {
     case 'relier': {
       const answers = symptoms.map(({ id, label }) => edits?.[id]?.label ?? label)
-      return [match(symptoms.map((term, index) => ({
+      return [santeMatchingItem(symptoms.map((term, index) => ({
         id: term.id, image: { src: edits?.[term.id]?.imageSrc || term.image, alt: answers[index]! },
       })), answers, rng)]
     }
@@ -344,7 +344,7 @@ function diseaseExercises(kind: SantePracticeActivity['kind'], count: number, rn
       return [item({ kind: 'gender', entries }, entries.map(({ label, gender }) => `${label} (${gender})`).join(' · '), true)]
     }
     case 'definition-relier':
-      return [match(symptoms.map((term) => ({ image: illustration(term) })), symptoms.map(({ text }) => text), rng)]
+      return [santeMatchingItem(symptoms.map((term) => ({ image: illustration(term) })), symptoms.map(({ text }) => text), rng)]
     case 'definition-images':
       return symptoms.map((term) => {
         const { label: answer, text: prompt } = term
@@ -447,7 +447,7 @@ export function generateSantePractice(activity: SantePracticeActivity, count: nu
     }))
     if (activity.kind === 'relier' || activity.kind === 'definition-relier') {
       const definitions = activity.kind === 'definition-relier'
-      return [match(images, terms.map(({ id, label, text }) => definitions ? text : matchEdits?.[id]?.label ?? label), rng)]
+      return [santeMatchingItem(images, terms.map(({ id, label, text }) => definitions ? text : matchEdits?.[id]?.label ?? label), rng)]
     }
     return terms.map(term => {
       const candidates = [term, ...select(rng, lexicon.filter(option => option.id !== term.id), 2)]

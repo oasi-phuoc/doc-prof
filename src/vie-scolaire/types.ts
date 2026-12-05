@@ -7,7 +7,7 @@ export const VIE_SCOLAIRE_DOMAIN = 'vie-scolaire' as const
 export const VIE_SCOLAIRE_FIRST_TOPIC = 'vie-scolaire-reglement'
 
 export type SchoolPicture = { src: string; alt: string; caption: string; provisional?: boolean; hideInRecall?: boolean }
-export type SchoolWord = { label: string; clue: string; image?: string; imageAlt?: string; pending?: boolean }
+export type SchoolWord = { label: string; clue: string; image?: string; imageAlt?: string; audioSrc?: string; pending?: boolean }
 export type SchoolLevel = 'A1' | 'A2' | 'B1'
 export type SchoolAudio = {
   id: string
@@ -24,6 +24,7 @@ export type SchoolLesson = {
   level: SchoolLevel
   title: string
   objective: string
+  source?: string
   situation: string
   pictures: readonly SchoolPicture[]
   steps: readonly string[]
@@ -31,6 +32,8 @@ export type SchoolLesson = {
   examplePictures?: readonly SchoolPicture[]
   practice: { prompt: string; answer: string; explanation: string }
   words: readonly SchoolWord[]
+  /** Présente tous les mots dans l’ordre de la leçon, même sur plusieurs pages. */
+  orderedVocabulary?: boolean
   completion: readonly CompletionFiche[]
   read: { title: string; lines: readonly string[]; picture?: SchoolPicture; questions: readonly FicheQuestion[] }
   speak: { prompt: string; model: string; picture?: SchoolPicture }

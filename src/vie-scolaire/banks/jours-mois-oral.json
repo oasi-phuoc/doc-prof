@@ -1,0 +1,46 @@
+[
+  {
+    "id": "choisir-un-jour-au-portail",
+    "title": "Choisir un jour pour se retrouver au portail",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-retrouver-au-portail-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-retrouver-au-portail-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-retrouver-au-portail-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-se-retrouver-au-portail-04.webp"
+    ],
+    "description": "Deux élèves parlent ensemble. Elles regardent l’horloge dans le hall. Ensuite, elles attendent devant le portail. Leurs camarades les rejoignent.",
+    "questions": [
+      "Que regardent les deux élèves dans le hall ?",
+      "Où attendent-elles ?",
+      "Quel jour proposez-vous pour se retrouver au portail la semaine prochaine ?"
+    ],
+    "learner": "une élève qui organise le prochain rendez-vous du groupe",
+    "partner": "un camarade libre le jeudi",
+    "place": "devant le portail de l’école",
+    "task": "Proposez un jour pour le prochain rendez-vous. Votre camarade propose jeudi. Confirmez le jour et le lieu.",
+    "model": "On se retrouve mardi au portail ? Ah, jeudi, c’est bon pour moi aussi. On se retrouve devant le portail.",
+    "reply": "Je ne peux pas mardi. Je suis libre jeudi."
+  },
+  {
+    "id": "confirmer-une-date-par-telephone",
+    "title": "Confirmer une date par téléphone",
+    "images": [
+      "/lib/images/tcf/po/a1/prendre-rendez-vous-1.webp",
+      "/lib/images/tcf/po/a1/prendre-rendez-vous-2.webp",
+      "/lib/images/tcf/po/a1/prendre-rendez-vous-3.webp",
+      "/lib/images/tcf/po/a1/prendre-rendez-vous-4.webp"
+    ],
+    "description": "Une femme prend son téléphone chez elle. Une secrétaire répond au cabinet. Les deux personnes notent le rendez-vous. À la fin, la femme raccroche.",
+    "questions": [
+      "Comment la femme contacte-t-elle le cabinet ?",
+      "Que notent les deux personnes ?",
+      "Si la secrétaire dit « le 12 juin », quel numéro et quel mois notez-vous ?"
+    ],
+    "learner": "une personne qui prend un rendez-vous",
+    "partner": "la secrétaire du cabinet",
+    "place": "par téléphone",
+    "task": "Demandez si le 12 mai est possible. La secrétaire propose le 12 juin. Répétez la date pour montrer que vous avez compris.",
+    "model": "Bonjour, je voudrais un rendez-vous le 12 mai. D’accord, je note le 12 juin. Merci !",
+    "reply": "En mai, le cabinet est complet. Je peux vous donner le 12 juin."
+  }
+]

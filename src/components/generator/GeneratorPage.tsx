@@ -62,6 +62,8 @@ import { deriveBlockContext } from '@/components/generator/generator-block-conte
 import { useQuestionsOverflow } from '@/components/generator/useQuestionsOverflow'
 import { usesWorksheetPageLimit, worksheetExceedsPageLimit } from '@/components/generator/worksheet-overflow'
 import { santeReadingBank } from '@/sante/reading'
+import { isSchoolKind } from '@/vie-scolaire/catalog'
+import { schoolPageBreaks } from '@/vie-scolaire/generate'
 import { useGeneratorAudio } from '@/components/generator/useGeneratorAudio'
 import { useGenerateActions } from '@/components/generator/useGenerateActions'
 import { useCoordEditing } from '@/components/generator/useCoordEditing'
@@ -485,7 +487,9 @@ export function GeneratorPage({
     const stage = previewFrameRef.current?.closest('.sheet-stage')
     const allowsContinuation = activePage.domain === LOGISTIQUE_PQ_DOMAIN || activeBlock.continueOnNextPage || activeBlock.tcfPageBreakAfter?.some(Boolean) ||
       activeBlock.tcfQuestionPageBreakBefore?.length || activeBlock.grammarPageBreakAfterQuestionIds?.length ||
-      Boolean(santeReadingBank(activeBlock.exerciseType))
+      Boolean(santeReadingBank(activeBlock.exerciseType)) ||
+      (isSchoolKind(activeBlock.exerciseType, 'lexique') &&
+        schoolPageBreaks(activeBlock.exerciseType, change.count ?? activeBlock.count, activeBlock.columns, doubleA5)?.some(Boolean))
     const addsPage = stage && before > 0 && stage.querySelectorAll('.a4-frame').length > before
     if (stage && (worksheetExceedsPageLimit(stage) || addsPage && !allowsContinuation)) {
       flushSync(() => setPages(pages))

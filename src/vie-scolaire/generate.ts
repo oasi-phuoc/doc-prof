@@ -6,10 +6,11 @@ import { grammarWordCards } from '@/grammaire/exercises/word-vocab'
 import { shuffle, type Rng } from '@/math/rng'
 import type { MathItem, PageConfig } from '@/math/types'
 import type { TcfCoComplet } from '@/tcf/types'
-import { SCHOOL_KINDS, isSchoolKind } from './catalog'
+import { SCHOOL_KINDS, isSchoolKind, schoolQuestionLimits } from './catalog'
 import { SCHOOL_LESSONS, schoolLessonSources } from './lecons'
 import { selectedSchoolAudio } from './listening'
 import { schoolCommunicationBank } from './communication'
+import { schoolCalendarPractice } from './calendrier-pratique'
 import { isVieScolaireType, type SchoolLesson, type SchoolLevel, type SchoolPicture } from './types'
 import vocabularyAudio from './vocabulaire-audio.json'
 
@@ -80,7 +81,7 @@ function theoryItems(lesson: SchoolLesson, a5: boolean): MathItem[] {
 
 export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
   if (!isVieScolaireType(config.exerciseType)) return null
-  const match = /^vie-scolaire-(.+)-(theorie|lexique|pratique|ce|co|po|pe)$/.exec(config.exerciseType)
+  const match = /^vie-scolaire-(.+)-([a-z]+)$/.exec(config.exerciseType)
   if (!match) return null
   const [, id, kind] = match
   const lesson = lessons.get(id)
@@ -99,21 +100,29 @@ export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
     }
     case 'lexique': {
       const recall = Boolean(config.grammarVocabRecall)
-      const entries = shuffle(rng, lesson.words)
-        .slice(0, Math.min(6, Math.max(1, config.count)))
+      const words = lesson.orderedVocabulary ? lesson.words : shuffle(rng, lesson.words)
+      const entries = words
+        .slice(0, Math.min(schoolQuestionLimits(lesson, 'lexique').maxCount, Math.max(1, config.count)))
         .map((word) => ({
           id: `${id}-${word.label}`, label: word.label, clue: word.clue,
           image: recall && word.pending ? undefined : word.image,
           imageAlt: word.imageAlt,
-          audioSrc: pronunciation[word.label],
+          audioSrc: word.audioSrc ?? pronunciation[word.label],
         }))
       return { instruction: recall ? 'Retrouvez chaque mot à l’aide de l’image ou de sa définition.' : instruction, items: grammarWordCards(entries, recall) }
     }
     case 'pratique':
       return {
         instruction: config.completionPresentation === 'gap' ? instruction : 'Choisissez une réponse par phrase.',
-        items: completionFicheItems(lesson.completion.slice(0, Math.max(1, config.count)), config, `src/vie-scolaire/${lessonSources[lesson.level]}`, rng),
+        items: completionFicheItems(lesson.completion.slice(0, Math.max(1, config.count)), config,
+          `src/vie-scolaire/${lesson.source ?? lessonSources[lesson.level]}`, rng),
       }
+    case 'relier':
+    case 'classer':
+    case 'ordre': {
+      const cap = schoolQuestionLimits(lesson, kind).maxCount
+      return { instruction, items: schoolCalendarPractice(lesson, kind, Math.min(cap, Math.max(1, config.count)), rng, config.santeMatchEdits) }
+    }
     case 'co': {
       const track = selectedSchoolAudio(config.exerciseType, config.grammarCoAudioId)
       if (!track) return null

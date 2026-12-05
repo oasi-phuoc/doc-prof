@@ -1,0 +1,46 @@
+[
+  {
+    "id": "choisir-des-vetements-pour-la-neige",
+    "title": "Choisir des vêtements quand il neige",
+    "images": [
+      "/lib/images/tcf/po/a1/a1v-003-1.webp",
+      "/lib/images/tcf/po/a1/a1v-003-2.webp",
+      "/lib/images/tcf/po/a1/a1v-003-3.webp",
+      "/lib/images/tcf/po/a1/a1v-003-4.webp"
+    ],
+    "description": "Il neige dehors. Une femme entre dans un magasin de vêtements. Elle regarde des gants et un bonnet. Elle les essaie, puis elle paie à la caisse.",
+    "questions": [
+      "Quel temps fait-il dehors ?",
+      "Que porte la femme sur ses mains à la fin ?",
+      "En quelle saison pensez-vous que cette scène se passe ?"
+    ],
+    "learner": "une personne qui prépare une sortie en hiver",
+    "partner": "le vendeur du magasin",
+    "place": "dans un magasin de vêtements",
+    "task": "Dites quel temps il fait. Demandez deux vêtements pour vous protéger du froid pendant la sortie.",
+    "model": "Bonjour, il neige et il fait froid. Je cherche des gants et un bonnet pour ma sortie.",
+    "reply": "Voici des gants et un bonnet chaud. Vous pouvez les essayer."
+  },
+  {
+    "id": "retrouver-son-echarpe-avant-de-sortir",
+    "title": "Retrouver son écharpe avant de sortir",
+    "images": [
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-une-echarpe-01.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-une-echarpe-02.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-une-echarpe-03.webp",
+      "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-une-echarpe-04.webp"
+    ],
+    "description": "Une élève trouve une écharpe verte dans le vestiaire. Elle l’apporte à l’accueil. Une autre élève vient chercher son écharpe avant de sortir.",
+    "questions": [
+      "De quelle couleur est l’écharpe ?",
+      "Où l’élève l’apporte-t-elle ?",
+      "Quel temps peut donner envie de mettre une écharpe avant de sortir ?"
+    ],
+    "learner": "une élève qui cherche son écharpe pour la sortie",
+    "partner": "la personne à l’accueil",
+    "place": "dans le hall de l’école",
+    "task": "Il fait froid dehors. Dites pourquoi vous avez besoin de votre écharpe. Décrivez-la et demandez si elle est à l’accueil.",
+    "model": "Bonjour, il fait froid et je cherche mon écharpe pour la sortie. Elle est verte, avec deux rayures claires. Est-elle ici ?",
+    "reply": "Oui. Une élève l’a trouvée dans le vestiaire et l’a rapportée ici."
+  }
+]

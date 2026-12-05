@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { test } from 'node:test'
 
@@ -119,6 +120,42 @@ test('une ancienne fiche d’horaires conserve son support et rejoint le thème 
   assert.equal(support.ceFormat, 'image')
   assert(ceArtFor(support.exercise)?.src)
   assert.equal(items.find(({ tcf }) => tcf?.kind === 'audio_cadre')?.tcf.audioSrc, original.horaires[0].src)
+})
+
+test('après les lieux, les deux thèmes A1 proposent le lexique complet et les activités reprises de Science et santé', () => {
+  const start = SCHOOL_LESSONS.findIndex(({ id }) => id === 'lieux')
+  assert.deepEqual(SCHOOL_LESSONS.slice(start, start + 4).map(({ id }) => id), ['lieux', 'jours-mois', 'temps-saisons', 'quotidien'])
+  for (const lesson of SCHOOL_LESSONS.slice(start + 1, start + 3)) {
+    const topic = `vie-scolaire-${lesson.id}`
+    const types = typesForTopic(topic)
+    assert.deepEqual(types.map(({ id }) => id.replace(topic + '-', '')),
+      ['theorie', 'lexique', 'pratique', 'relier', 'classer', 'ordre', 'co', 'ce', 'pe', 'po'])
+    assert.equal(lesson.level, 'A1')
+    assert.equal(vieScolaireAudiosForType(`${topic}-co`).length, 6)
+    const kinds = { lexique: undefined, relier: 'match', classer: 'classification' }
+    for (const a5 of [false, true]) {
+      for (const [kind, layout] of Object.entries(kinds)) {
+        const type = types.find(({ id }) => id === `${topic}-${kind}`)
+        const config = { ...defaultPage('vie-scolaire'), topic, exerciseType: type.id, count: type.preferredCount, columns: type.preferredColumns }
+        const items = buildWorksheets([config], 42, 1, { a5 }).flatMap(({ items }) => items)
+        if (layout) {
+          assert.equal(items[0]?.santePractice?.kind, layout, type.id)
+        } else {
+          const cards = items.flatMap(({ grammarWordVocab }) => grammarWordVocab ? [grammarWordVocab] : [])
+          assert.deepEqual(cards.map(({ label }) => label), lesson.words.map(({ label }) => label), type.id)
+          for (const { image, audioSrc } of cards) {
+            assert(image && existsSync(root + '/public' + image), image)
+            assert(audioSrc && existsSync(root + '/public' + audioSrc), audioSrc)
+          }
+        }
+      }
+    }
+    const order = { ...defaultPage('vie-scolaire'), topic, exerciseType: `${topic}-ordre`, count: 5, columns: 1 }
+    const phrases = buildWorksheets([order], 42).flatMap(({ items }) => items)
+    assert.equal(phrases.length, 5)
+    assert(phrases.every(({ layout, answer, responseAnswer }) => layout === 'phrase-order' && answer === responseAnswer))
+    assert.equal(schoolCommunicationBank(topic, 'po').length, 2)
+  }
 })
 
 test('la lecture choisie conserve le document et les questions dans les deux formats', () => {

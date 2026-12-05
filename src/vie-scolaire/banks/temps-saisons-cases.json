@@ -1,0 +1,914 @@
+[
+  {
+    "id": "la-recre-sous-le-preau",
+    "title": "La récréation quand il pleut",
+    "genre": "panneau",
+    "sender": "Équipe de surveillance",
+    "body": "Il pleut ce matin. À la récréation, restez sous le préau. Le terrain est trop mouillé pour jouer au ballon. Vous pouvez jouer aux cartes sous l’abri.",
+    "questions": [
+      {
+        "prompt": "Quel temps fait-il ?",
+        "answer": "Il pleut.",
+        "options": [
+          "Il pleut.",
+          "Il neige.",
+          "Il fait très chaud."
+        ]
+      },
+      {
+        "prompt": "Où faut-il rester à la récréation ?",
+        "answer": "Sous le préau",
+        "options": [
+          "Sous le préau",
+          "Sur le terrain",
+          "Dans la salle de classe"
+        ]
+      },
+      {
+        "prompt": "À quoi peut-on jouer sous l’abri ?",
+        "answer": "Aux cartes",
+        "options": [
+          "Aux cartes",
+          "Au football",
+          "Au tennis"
+        ]
+      }
+    ],
+    "task": "Un nouvel élève veut aller sur le terrain. Écris-lui pourquoi le terrain est fermé et propose un jeu sous le préau.",
+    "model": "Le terrain est mouillé parce qu’il pleut. On peut jouer aux cartes sous le préau."
+  },
+  {
+    "id": "de-la-neige-sur-le-chemin",
+    "title": "De la neige avant le premier cours",
+    "genre": "email",
+    "sender": "Accueil du collège",
+    "body": "Il neige. Le petit chemin est fermé. Entrez par le grand portail. L’accueil ouvre à 8 h pour les élèves qui veulent attendre au chaud.",
+    "questions": [
+      {
+        "prompt": "Quel temps fait-il ?",
+        "answer": "Il neige.",
+        "options": [
+          "Il neige.",
+          "Il fait du soleil.",
+          "Il y a de l’orage."
+        ]
+      },
+      {
+        "prompt": "Par où faut-il entrer ?",
+        "answer": "Par le grand portail",
+        "options": [
+          "Par le grand portail",
+          "Par le petit chemin",
+          "Par la sortie du gymnase"
+        ]
+      },
+      {
+        "prompt": "À quelle heure ouvre l’accueil ?",
+        "answer": "À 8 h",
+        "options": [
+          "À 8 h",
+          "À 7 h",
+          "À 9 h"
+        ]
+      }
+    ],
+    "task": "Ton amie arrive par le petit chemin d’habitude. Écris-lui quel temps il fait et où vous pouvez attendre au chaud.",
+    "model": "Il neige ce matin. Entre par le grand portail. On peut attendre à l’accueil dès 8 h."
+  },
+  {
+    "id": "la-marche-des-feuilles",
+    "title": "Ramasser des feuilles en automne",
+    "genre": "affiche",
+    "sender": "La classe dehors",
+    "body": "En automne, nous ramassons des feuilles dans le parc. Mardi, apportez une enveloppe pour glisser vos feuilles dedans. S’il pleut, la classe reste à l’école.",
+    "questions": [
+      {
+        "prompt": "En quelle saison a lieu l’activité ?",
+        "answer": "En automne",
+        "options": [
+          "En automne",
+          "En été",
+          "Au printemps"
+        ]
+      },
+      {
+        "prompt": "Pourquoi faut-il une enveloppe ?",
+        "answer": "Pour y mettre des feuilles",
+        "options": [
+          "Pour y mettre des feuilles",
+          "Pour donner de l’argent",
+          "Pour y mettre des graines"
+        ]
+      },
+      {
+        "prompt": "Que fait la classe s’il pleut ?",
+        "answer": "Elle reste à l’école.",
+        "options": [
+          "Elle reste à l’école.",
+          "Elle va au parc.",
+          "Elle va à la piscine."
+        ]
+      }
+    ],
+    "task": "Écris deux phrases à un camarade. Explique ce qu’il faut apporter et ce que la classe fera s’il pleut.",
+    "model": "Mardi, apporte une enveloppe pour les feuilles. S’il pleut, on reste à l’école."
+  },
+  {
+    "id": "l-athletisme-a-l-ombre",
+    "title": "Du sport à l’ombre",
+    "genre": "whatsapp",
+    "sender": "Ruben",
+    "body": "Cet après-midi, il fait chaud. Le cours de sport commence à 14 h près des grands arbres. Prends ta gourde. Le groupe reste à l’ombre.",
+    "questions": [
+      {
+        "prompt": "Quel temps fait-il l’après-midi ?",
+        "answer": "Il fait chaud.",
+        "options": [
+          "Il fait chaud.",
+          "Il neige.",
+          "Il y a du brouillard."
+        ]
+      },
+      {
+        "prompt": "Où commence le cours ?",
+        "answer": "Près des grands arbres",
+        "options": [
+          "Près des grands arbres",
+          "Dans la cantine",
+          "Devant le bureau"
+        ]
+      },
+      {
+        "prompt": "Quel objet Ruben conseille-t-il de prendre ?",
+        "answer": "Une gourde",
+        "options": [
+          "Une gourde",
+          "Un parapluie",
+          "Un bonnet"
+        ]
+      }
+    ],
+    "task": "Réponds à Ruben. Confirme que tu apportes de l’eau et propose d’attendre sous un arbre.",
+    "model": "Je prends une gourde d’eau. J’attends sous un grand arbre avant le cours."
+  },
+  {
+    "id": "les-bourgeons-du-jardin",
+    "title": "Observer les bourgeons au printemps",
+    "genre": "annonce",
+    "sender": "Atelier nature",
+    "body": "Au printemps, de petits bourgeons poussent sur les branches. Jeudi, nous irons au jardin de l’école les observer. Prenez un carnet pour dessiner une branche.",
+    "questions": [
+      {
+        "prompt": "En quelle saison pousse la plante observée ?",
+        "answer": "Au printemps",
+        "options": [
+          "Au printemps",
+          "En automne",
+          "En hiver"
+        ]
+      },
+      {
+        "prompt": "Où va le groupe jeudi ?",
+        "answer": "Au jardin de l’école",
+        "options": [
+          "Au jardin de l’école",
+          "Au marché",
+          "À la bibliothèque"
+        ]
+      },
+      {
+        "prompt": "Que dessine-t-on dans le carnet ?",
+        "answer": "Une branche",
+        "options": [
+          "Une branche",
+          "Un fruit dans un panier",
+          "Un arrosoir"
+        ]
+      }
+    ],
+    "task": "Tu as fait ton dessin. Écris une phrase pour dire la saison et une phrase pour décrire ce que tu as vu sur la branche.",
+    "model": "C’est le printemps. Je vois de petits bourgeons sur la branche."
+  },
+  {
+    "id": "un-atelier-loin-des-fenetres",
+    "title": "L’atelier change de salle à cause du vent",
+    "genre": "email",
+    "sender": "Mme Girard",
+    "body": "Il y a beaucoup de vent. Nous ne travaillons pas sous le préau. Rendez-vous en salle 5 à 15 h. Fermez les fenêtres en partant.",
+    "questions": [
+      {
+        "prompt": "Pourquoi l’atelier change-t-il de place ?",
+        "answer": "Il y a beaucoup de vent.",
+        "options": [
+          "Il y a beaucoup de vent.",
+          "Il y a de la neige.",
+          "Il fait trop chaud."
+        ]
+      },
+      {
+        "prompt": "Où faut-il aller ?",
+        "answer": "En salle 5",
+        "options": [
+          "En salle 5",
+          "Sous le préau",
+          "Dans la cour"
+        ]
+      },
+      {
+        "prompt": "Que faut-il fermer en partant ?",
+        "answer": "Les fenêtres",
+        "options": [
+          "Les fenêtres",
+          "Les cahiers",
+          "Les casiers"
+        ]
+      }
+    ],
+    "task": "Écris à un ami qui attend sous le préau. Indique la nouvelle salle et explique le changement.",
+    "model": "Viens en salle 5 à 15 h. Il y a trop de vent sous le préau."
+  },
+  {
+    "id": "le-bulletin-du-matin",
+    "title": "Le bulletin météo du matin",
+    "genre": "affiche",
+    "sender": "Le journal de la classe",
+    "body": "Ce matin : des nuages et du vent. À midi : du soleil. Ce soir : de la pluie. Le club vélo part à midi et revient avant le soir.",
+    "questions": [
+      {
+        "prompt": "Quand voit-on du soleil ?",
+        "answer": "À midi",
+        "options": [
+          "À midi",
+          "Ce matin",
+          "Ce soir"
+        ]
+      },
+      {
+        "prompt": "Quel temps est annoncé ce soir ?",
+        "answer": "De la pluie",
+        "options": [
+          "De la pluie",
+          "De la neige",
+          "Un ciel sans nuages"
+        ]
+      },
+      {
+        "prompt": "Quel groupe part à midi ?",
+        "answer": "Le club vélo",
+        "options": [
+          "Le club vélo",
+          "Le club lecture",
+          "L’atelier de dessin"
+        ]
+      }
+    ],
+    "task": "Écris une phrase pour dire quel temps il fait à midi. Ajoute une phrase pour prévenir le club vélo de la pluie du soir.",
+    "model": "À midi, il y a du soleil. Il va pleuvoir ce soir, alors rentrez avant la pluie."
+  },
+  {
+    "id": "le-casier-des-gants",
+    "title": "Une paire de gants en réserve",
+    "genre": "whatsapp",
+    "sender": "Maë",
+    "body": "Ce matin, la cour est blanche de neige. J’ai une paire de gants en plus si tu as froid aux mains. Je la laisse dans mon casier, le numéro 18.",
+    "questions": [
+      {
+        "prompt": "Pourquoi la cour est-elle blanche ?",
+        "answer": "Il y a de la neige.",
+        "options": [
+          "Il y a de la neige.",
+          "Il y a du soleil.",
+          "Il y a du brouillard."
+        ]
+      },
+      {
+        "prompt": "Quel objet Maë peut-elle prêter ?",
+        "answer": "Des gants",
+        "options": [
+          "Des gants",
+          "Des chaussures",
+          "Une écharpe"
+        ]
+      },
+      {
+        "prompt": "Quel est le numéro du casier ?",
+        "answer": "18",
+        "options": [
+          "18",
+          "8",
+          "28"
+        ]
+      }
+    ],
+    "task": "Tes mains sont froides. Demande à Maë si tu peux prendre ses gants et précise quand tu les rendras.",
+    "model": "Je peux prendre les gants dans ton casier ? J’ai froid aux mains. Je te les rends après la pause."
+  },
+  {
+    "id": "la-piscine-ouvre-en-juin",
+    "title": "La piscine en plein air",
+    "genre": "publicite",
+    "sender": "Piscine du Parc",
+    "body": "La piscine en plein air ouvre pour la saison d’été. Elle accueille les élèves le mercredi après-midi. En cas d’orage, la piscine ferme. Pensez à apporter une serviette.",
+    "questions": [
+      {
+        "prompt": "Pendant quelle saison la piscine est-elle ouverte ?",
+        "answer": "En été",
+        "options": [
+          "En été",
+          "En hiver",
+          "En automne"
+        ]
+      },
+      {
+        "prompt": "Quand peut-on y aller avec les élèves ?",
+        "answer": "Le mercredi après-midi",
+        "options": [
+          "Le mercredi après-midi",
+          "Le samedi matin",
+          "Le lundi soir"
+        ]
+      },
+      {
+        "prompt": "Quand la piscine ferme-t-elle ?",
+        "answer": "En cas d’orage",
+        "options": [
+          "En cas d’orage",
+          "Quand il fait beau",
+          "Quand il fait chaud"
+        ]
+      }
+    ],
+    "task": "Propose une sortie à la piscine à ton ami. Indique quand les élèves peuvent venir et demande-lui de prendre une serviette.",
+    "model": "Tu veux aller à la piscine mercredi après-midi ? Prends une serviette."
+  },
+  {
+    "id": "le-brouillard-dans-la-cour",
+    "title": "Un nouveau point de rencontre",
+    "genre": "panneau",
+    "sender": "Équipe de sport",
+    "body": "Il y a du brouillard. On voit mal dans la grande cour. Pour le départ de la marche, retrouvez le professeur devant le gymnase à 9 h.",
+    "questions": [
+      {
+        "prompt": "Pourquoi voit-on mal dans la grande cour ?",
+        "answer": "Il y a du brouillard.",
+        "options": [
+          "Il y a du brouillard.",
+          "Il fait nuit.",
+          "Il y a de la neige sur les vitres."
+        ]
+      },
+      {
+        "prompt": "Où est le professeur avant le départ ?",
+        "answer": "Devant le gymnase",
+        "options": [
+          "Devant le gymnase",
+          "Dans la grande cour",
+          "À l’arrêt de bus"
+        ]
+      },
+      {
+        "prompt": "À quelle heure faut-il se retrouver ?",
+        "answer": "À 9 h",
+        "options": [
+          "À 9 h",
+          "À 8 h",
+          "À 10 h"
+        ]
+      }
+    ],
+    "task": "Tu guides un camarade vers le bon lieu. Écris-lui où le groupe attend et à quelle heure commence le rendez-vous.",
+    "model": "Le groupe attend devant le gymnase à 9 h. Il y a du brouillard dans la grande cour."
+  },
+  {
+    "id": "une-affiche-pour-quatre-saisons",
+    "title": "Des photos pour quatre saisons",
+    "genre": "email",
+    "sender": "Mme Favre",
+    "body": "Notre affiche montre les quatre saisons. Pour le printemps, choisissez une photo de fleurs. Pour l’hiver, choisissez une photo de neige. Apportez les photos lundi.",
+    "questions": [
+      {
+        "prompt": "Que doit montrer la photo du printemps ?",
+        "answer": "Des fleurs",
+        "options": [
+          "Des fleurs",
+          "De la neige",
+          "Une plage"
+        ]
+      },
+      {
+        "prompt": "Pour quelle saison choisit-on la neige ?",
+        "answer": "L’hiver",
+        "options": [
+          "L’hiver",
+          "L’automne",
+          "Le printemps"
+        ]
+      },
+      {
+        "prompt": "Quel jour doit-on apporter les photos ?",
+        "answer": "Lundi",
+        "options": [
+          "Lundi",
+          "Mardi",
+          "Vendredi"
+        ]
+      }
+    ],
+    "task": "Tu veux ajouter une photo pour l’automne. Décris ce que tu proposes et indique quand tu apporteras la photo.",
+    "model": "Pour l’automne, je propose une photo de feuilles orange. Je l’apporte lundi."
+  },
+  {
+    "id": "les-bottes-dans-le-sac",
+    "title": "Tenue pour le jardin après la pluie",
+    "genre": "whatsapp",
+    "sender": "Soraya",
+    "body": "Il a plu cette nuit. La terre du jardin est mouillée. Prends des bottes pour le cours de cet après-midi. On laissera les chaussures de classe sous le banc.",
+    "questions": [
+      {
+        "prompt": "Quand a-t-il plu ?",
+        "answer": "Cette nuit",
+        "options": [
+          "Cette nuit",
+          "Ce matin",
+          "Cet après-midi"
+        ]
+      },
+      {
+        "prompt": "Que faut-il mettre pour aller au jardin ?",
+        "answer": "Des bottes",
+        "options": [
+          "Des bottes",
+          "Des sandales",
+          "Des chaussons"
+        ]
+      },
+      {
+        "prompt": "Où laisse-t-on les autres chaussures ?",
+        "answer": "Sous le banc",
+        "options": [
+          "Sous le banc",
+          "Sous la table du jardin",
+          "Au bord de la cour"
+        ]
+      }
+    ],
+    "task": "Explique à Soraya que tu as des bottes de rechange. Propose de les prêter et dis où tu les poses.",
+    "model": "J’ai des bottes de rechange si tu veux. Je les pose sous le banc avant le cours."
+  },
+  {
+    "id": "le-soleil-a-midi",
+    "title": "Lire dehors à midi",
+    "genre": "affiche",
+    "sender": "La bibliothèque",
+    "body": "Il fait beau aujourd’hui. À midi, venez lire sur la terrasse. Il y a du soleil près du mur et de l’ombre près des arbres. Prenez un livre à l’accueil.",
+    "questions": [
+      {
+        "prompt": "Quand a lieu la lecture dehors ?",
+        "answer": "À midi",
+        "options": [
+          "À midi",
+          "Avant 8 h",
+          "À 16 h"
+        ]
+      },
+      {
+        "prompt": "Où trouve-t-on de l’ombre ?",
+        "answer": "Près des arbres",
+        "options": [
+          "Près des arbres",
+          "Près du mur",
+          "Dans le hall"
+        ]
+      },
+      {
+        "prompt": "Que faut-il prendre à l’accueil ?",
+        "answer": "Un livre",
+        "options": [
+          "Un livre",
+          "Une chaise",
+          "Un stylo"
+        ]
+      }
+    ],
+    "task": "Propose à une amie de lire dehors à midi. Dis où tu veux t’asseoir et quel livre tu vas prendre.",
+    "model": "Viens lire à midi ! Je prends une BD et je m’assieds à l’ombre, près des arbres."
+  },
+  {
+    "id": "les-flocons-a-la-fenetre",
+    "title": "La classe observe la neige",
+    "genre": "annonce",
+    "sender": "Équipe sciences",
+    "body": "Les flocons tombent près de la fenêtre. Aujourd’hui, on dessine leur forme. Demain, s’il neige encore, on mettra un peu de neige dans un bol pour voir ce qui se passe.",
+    "questions": [
+      {
+        "prompt": "Qu’est-ce qui tombe près de la fenêtre ?",
+        "answer": "Des flocons",
+        "options": [
+          "Des flocons",
+          "Des feuilles",
+          "Des gouttes de pluie"
+        ]
+      },
+      {
+        "prompt": "Que fait la classe aujourd’hui ?",
+        "answer": "Elle dessine les flocons.",
+        "options": [
+          "Elle dessine les flocons.",
+          "Elle remplit le bol de neige.",
+          "Elle mesure le vent."
+        ]
+      },
+      {
+        "prompt": "Quel objet utilise-t-on demain s’il neige ?",
+        "answer": "Un bol",
+        "options": [
+          "Un bol",
+          "Un cahier",
+          "Une enveloppe"
+        ]
+      }
+    ],
+    "task": "Explique l’expérience à un camarade qui était absent. Sépare ce que vous avez fait aujourd’hui et ce que vous ferez demain.",
+    "model": "Aujourd’hui, nous avons dessiné les flocons. Demain, s’il neige, nous mettrons un peu de neige dans un bol."
+  },
+  {
+    "id": "la-repetition-deplacee",
+    "title": "Le concert sous la pluie",
+    "genre": "email",
+    "sender": "La chorale",
+    "body": "Il va pleuvoir pendant le concert de samedi. Nous chanterons dans la salle de musique. L’entrée du public est par la porte bleue.",
+    "questions": [
+      {
+        "prompt": "Quel jour a lieu le concert ?",
+        "answer": "Samedi",
+        "options": [
+          "Samedi",
+          "Vendredi",
+          "Dimanche"
+        ]
+      },
+      {
+        "prompt": "Pourquoi le concert a-t-il lieu à l’intérieur ?",
+        "answer": "Parce qu’il va pleuvoir",
+        "options": [
+          "Parce qu’il va pleuvoir",
+          "Parce qu’il va neiger",
+          "Parce qu’il va faire chaud"
+        ]
+      },
+      {
+        "prompt": "Par quelle porte entre le public ?",
+        "answer": "Par la porte bleue",
+        "options": [
+          "Par la porte bleue",
+          "Par la porte rouge",
+          "Par la porte verte"
+        ]
+      }
+    ],
+    "task": "Préviens une personne qui vient au concert. Donne le nouveau lieu et indique la couleur de la porte.",
+    "model": "Samedi, le concert est dans la salle de musique parce qu’il va pleuvoir. Entre par la porte bleue."
+  },
+  {
+    "id": "le-ciel-apres-la-pluie",
+    "title": "Une photo d’arc-en-ciel",
+    "genre": "whatsapp",
+    "sender": "Hiba",
+    "body": "Il a plu, puis le soleil est revenu. J’ai vu un arc-en-ciel au-dessus de l’école et je l’ai pris en photo. Je te montre la photo en classe.",
+    "questions": [
+      {
+        "prompt": "Qu’est-ce qui est revenu après la pluie ?",
+        "answer": "Le soleil",
+        "options": [
+          "Le soleil",
+          "La neige",
+          "Le brouillard"
+        ]
+      },
+      {
+        "prompt": "Qu’est-ce que Hiba a pris en photo ?",
+        "answer": "Un arc-en-ciel",
+        "options": [
+          "Un arc-en-ciel",
+          "La cour sous la neige",
+          "Un arbre cassé"
+        ]
+      },
+      {
+        "prompt": "Où peut-on voir la photo ?",
+        "answer": "En classe",
+        "options": [
+          "En classe",
+          "Chez Hiba",
+          "À la cantine"
+        ]
+      }
+    ],
+    "task": "Écris à Hiba pour réagir à sa photo. Dis où tu as déjà vu un arc-en-ciel ou dis où tu aimerais en voir un.",
+    "model": "Ta photo est belle ! J’aimerais voir un arc-en-ciel au-dessus de la montagne."
+  },
+  {
+    "id": "le-match-sous-l-orage",
+    "title": "Attendre à l’abri avant le match",
+    "genre": "panneau",
+    "sender": "Club de sport",
+    "body": "Le match de 16 h est retardé. Il y a un orage. Restez dans le gymnase avec votre équipe. Un adulte vous dira quand vous pouvez sortir.",
+    "questions": [
+      {
+        "prompt": "Pourquoi le match est-il retardé ?",
+        "answer": "Il y a un orage.",
+        "options": [
+          "Il y a un orage.",
+          "Le terrain est sec.",
+          "Il fait du soleil."
+        ]
+      },
+      {
+        "prompt": "Où faut-il attendre ?",
+        "answer": "Dans le gymnase",
+        "options": [
+          "Dans le gymnase",
+          "Sur le terrain",
+          "À l’arrêt de bus"
+        ]
+      },
+      {
+        "prompt": "Qui dira quand on peut sortir ?",
+        "answer": "Un adulte",
+        "options": [
+          "Un adulte",
+          "Un joueur",
+          "Un élève qui passe"
+        ]
+      }
+    ],
+    "task": "Écris à l’équipe. Rappelle où attendre et ce qu’elle doit faire avant de ressortir.",
+    "model": "Il y a un orage. Attendez dans le gymnase. Un adulte nous dira quand on peut sortir."
+  },
+  {
+    "id": "le-jardin-sans-eau",
+    "title": "Aider les plantes pendant la chaleur",
+    "genre": "annonce",
+    "sender": "Les élèves jardiniers",
+    "body": "Il fait chaud depuis trois jours. La terre est sèche. Vendredi, les élèves arrosent les plantes à 8 h avec deux arrosoirs. Après, ils les rangent près du robinet.",
+    "questions": [
+      {
+        "prompt": "Pourquoi les élèves arrosent-ils les plantes ?",
+        "answer": "Il fait chaud et la terre est sèche.",
+        "options": [
+          "Il fait chaud et la terre est sèche.",
+          "Il pleut depuis trois jours.",
+          "Il y a de la neige dans le jardin."
+        ]
+      },
+      {
+        "prompt": "Quand faut-il arroser ?",
+        "answer": "Vendredi à 8 h",
+        "options": [
+          "Vendredi à 8 h",
+          "Vendredi à midi",
+          "Samedi à 8 h"
+        ]
+      },
+      {
+        "prompt": "Où place-t-on les arrosoirs à la fin ?",
+        "answer": "Près du robinet",
+        "options": [
+          "Près du robinet",
+          "Sous la fenêtre de la classe",
+          "Au portail"
+        ]
+      }
+    ],
+    "task": "Tu peux aider à arroser. Écris au groupe en donnant le jour et l’heure où tu viens. Demande où sont les arrosoirs.",
+    "model": "Je viens arroser vendredi à 8 h. Où est-ce que je trouve les arrosoirs ?"
+  },
+  {
+    "id": "un-changement-de-veste",
+    "title": "Une veste pour le retour",
+    "genre": "whatsapp",
+    "sender": "Anouk",
+    "body": "Ce matin, il fait doux. À la sortie de l’école, le vent va devenir froid. Glisse une petite veste dans ton sac. On rentre ensemble.",
+    "questions": [
+      {
+        "prompt": "Quand fait-il doux ?",
+        "answer": "Ce matin",
+        "options": [
+          "Ce matin",
+          "À la sortie de l’école",
+          "Cette nuit"
+        ]
+      },
+      {
+        "prompt": "Quel changement est annoncé plus tard ?",
+        "answer": "Un vent froid",
+        "options": [
+          "Un vent froid",
+          "Une forte chaleur",
+          "De la neige"
+        ]
+      },
+      {
+        "prompt": "Que faut-il mettre dans le sac ?",
+        "answer": "Une petite veste",
+        "options": [
+          "Une petite veste",
+          "Des bottes",
+          "Un ballon"
+        ]
+      }
+    ],
+    "task": "Réponds à Anouk. Dis ce que tu prends et propose l’endroit où vous vous retrouvez.",
+    "model": "Je prends une veste pour le retour. On se retrouve devant le portail ?"
+  },
+  {
+    "id": "le-stand-de-l-automne",
+    "title": "Découvrir les couleurs de l’automne",
+    "genre": "publicite",
+    "sender": "Maison de quartier",
+    "body": "Samedi, l’atelier d’automne propose trois couleurs : jaune, rouge et orange. Nous collons des feuilles sur du papier. Apportez une feuille d’arbre sèche.",
+    "questions": [
+      {
+        "prompt": "Quel jour est l’atelier ?",
+        "answer": "Samedi",
+        "options": [
+          "Samedi",
+          "Lundi",
+          "Jeudi"
+        ]
+      },
+      {
+        "prompt": "Que colle-t-on sur le papier ?",
+        "answer": "Des feuilles",
+        "options": [
+          "Des feuilles",
+          "Des cailloux",
+          "Des photos"
+        ]
+      },
+      {
+        "prompt": "Qu’est-ce qu’il faut apporter ?",
+        "answer": "Une feuille d’arbre sèche",
+        "options": [
+          "Une feuille d’arbre sèche",
+          "Une feuille d’arbre mouillée",
+          "Un rouleau de papier"
+        ]
+      }
+    ],
+    "task": "Écris une petite invitation pour l’atelier. Donne le jour et dis quelle couleur tu aimerais utiliser.",
+    "model": "Viens à l’atelier d’automne samedi ! Je veux utiliser des feuilles rouges."
+  },
+  {
+    "id": "la-tenue-d-hiver",
+    "title": "Préparer sa tenue pour la marche d’hiver",
+    "genre": "affiche",
+    "sender": "L’école",
+    "body": "Pour la marche de janvier, portez des chaussures chaudes. Il peut y avoir de la neige. Prenez un bonnet et un manteau. Le départ se fait devant l’école.",
+    "questions": [
+      {
+        "prompt": "En quel mois part la classe ?",
+        "answer": "En janvier",
+        "options": [
+          "En janvier",
+          "En mai",
+          "En août"
+        ]
+      },
+      {
+        "prompt": "Qu’est-ce qui peut tomber pendant la marche ?",
+        "answer": "De la neige",
+        "options": [
+          "De la neige",
+          "Des feuilles rouges",
+          "Des pétales"
+        ]
+      },
+      {
+        "prompt": "Où commence la marche ?",
+        "answer": "Devant l’école",
+        "options": [
+          "Devant l’école",
+          "Devant la piscine",
+          "À la gare"
+        ]
+      }
+    ],
+    "task": "Écris la liste des trois choses que tu vas porter pour la marche. Ajoute le lieu de départ en une phrase.",
+    "model": "Je mets des chaussures chaudes, un bonnet et un manteau. Le départ est devant l’école."
+  },
+  {
+    "id": "deux-parcs-deux-previsions",
+    "title": "Deux endroits pour une sortie",
+    "genre": "email",
+    "sender": "Professeur de sport",
+    "body": "Il va pleuvoir près du lac. Au parc du village, il devrait faire beau. Nous choisissons le parc. Le bus démarre à 13 h.",
+    "questions": [
+      {
+        "prompt": "Où va-t-il pleuvoir ?",
+        "answer": "Près du lac",
+        "options": [
+          "Près du lac",
+          "Au parc du village",
+          "Au gymnase"
+        ]
+      },
+      {
+        "prompt": "Où se fera la sortie ?",
+        "answer": "Au parc du village",
+        "options": [
+          "Au parc du village",
+          "Près du lac",
+          "Dans la salle de sport"
+        ]
+      },
+      {
+        "prompt": "À quelle heure part le bus ?",
+        "answer": "À 13 h",
+        "options": [
+          "À 13 h",
+          "À 12 h",
+          "À 14 h"
+        ]
+      }
+    ],
+    "task": "Explique à une camarade pourquoi le professeur choisit le parc. Donne l’heure du bus.",
+    "model": "Il va pleuvoir près du lac, alors nous allons au parc du village. Le bus part à 13 h."
+  },
+  {
+    "id": "la-glace-sur-le-chemin",
+    "title": "Marcher quand il gèle",
+    "genre": "panneau",
+    "sender": "Intendance",
+    "body": "Il fait très froid. Il y a de la glace devant le petit portail. Passez par la porte près du parking et marchez doucement. L’équipe met du sel sur le chemin.",
+    "questions": [
+      {
+        "prompt": "Où se trouve la glace ?",
+        "answer": "Devant le petit portail",
+        "options": [
+          "Devant le petit portail",
+          "Près du tableau",
+          "Dans le parking"
+        ]
+      },
+      {
+        "prompt": "Par où faut-il passer ?",
+        "answer": "Par la porte près du parking",
+        "options": [
+          "Par la porte près du parking",
+          "Par le petit portail",
+          "Par la grille du terrain"
+        ]
+      },
+      {
+        "prompt": "Que met l’équipe sur le chemin ?",
+        "answer": "Du sel",
+        "options": [
+          "Du sel",
+          "De l’eau",
+          "Du sable coloré"
+        ]
+      }
+    ],
+    "task": "Préviens un ami de la présence de glace. Écris par où il peut entrer et donne un conseil.",
+    "model": "Il y a de la glace au petit portail. Entre près du parking et marche doucement."
+  },
+  {
+    "id": "la-meteo-du-club-radio",
+    "title": "Un bulletin pour la radio de l’école",
+    "genre": "annonce",
+    "sender": "Club radio",
+    "body": "Le bulletin d’aujourd’hui annonce du soleil le matin. Cet après-midi, des nuages arrivent. On poursuit les activités dehors : aucune pluie n’est annoncée.",
+    "questions": [
+      {
+        "prompt": "Qu’annonce le bulletin pour le matin ?",
+        "answer": "Du soleil",
+        "options": [
+          "Du soleil",
+          "De la pluie",
+          "De la neige"
+        ]
+      },
+      {
+        "prompt": "Quand les nuages arrivent-ils ?",
+        "answer": "Cet après-midi",
+        "options": [
+          "Cet après-midi",
+          "Ce matin",
+          "La nuit prochaine"
+        ]
+      },
+      {
+        "prompt": "Où continuent les activités ?",
+        "answer": "Dehors",
+        "options": [
+          "Dehors",
+          "Dans la salle de musique",
+          "Sous le préau"
+        ]
+      }
+    ],
+    "task": "Tu présentes le bulletin à la radio de l’école. Écris deux phrases pour annoncer le temps du matin et de l’après-midi.",
+    "model": "Bonjour, ce matin il y a du soleil. Cet après-midi, il y aura des nuages, mais pas de pluie."
+  }
+]

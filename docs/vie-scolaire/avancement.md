@@ -1,5 +1,13 @@
 # Vie scolaire · suivi
 
+## Mise à jour du 5 décembre 2026
+
+Après le regroupement de la lecture de l’heure et des horaires scolaires, le générateur propose **20 thèmes et 146 types d’activité**. Les deux thèmes A1 **Jours et mois** et **Temps et saisons** suivent **Se repérer dans l’école**.
+
+Chaque thème reprend les sept formats de Vie scolaire et trois exercices de Science et santé adaptés au thème. Les élèves relient les images aux mots, classent les mots en deux groupes et remettent les mots en ordre pour former une phrase. Le vocabulaire illustré et audio se répartit sur plusieurs pages pour présenter les sept jours, les douze mois et le calendrier ou les quatre saisons et les mots de la météo.
+
+Chaque thème offre six pistes de CO du catalogue avec transcription et corrigés, 25 CE en texte et en image, 25 PE avec modèle et deux situations de PO adaptées avec quatre illustrations du catalogue par situation. Les productions orales restent au stade de deux situations par thème dans le suivi de l’objectif de 25. [Contenus](../../src/vie-scolaire/lecons-calendrier.ts) · [Banques des exercices](../../src/vie-scolaire/banks)
+
 ## Réalisation clôturée le 29 novembre 2026
 
 Le programme couvre 19 thèmes. Le registre recense 230 pistes de compréhension orale, chacune associée à une transcription. Les 19 pistes pilotes ont un exemple de QCM et de vrai ou faux. Le générateur propose les 19 thèmes A1–B1, avec 133 activités et 63 pistes réutilisées. Chaque piste a deux présentations, QCM à trois choix et tableau Vrai ou faux.

@@ -109,6 +109,22 @@
     {"bankId": "tcf-delf-actif-a2-006-01", "label": "Trouver l’espace presse de la bibliothèque"},
     {"bankId": "tcf-delf-actif-a2-007-02", "label": "Trouver le rayon DVD à la médiathèque"}
   ],
+  "jours-mois": [
+    {"bankId": "delf-a1-2022-co-ex4-68", "track": 2, "label": "Retrouver le jour d’une réunion à l’école"},
+    {"bankId": "tcf-delf-actif-a1-019-02", "label": "Repérer le début des vacances d’été"},
+    {"bankId": "tcf-reussir-delf-a1-17-01", "label": "Entendre une date d’anniversaire en février"},
+    {"bankId": "tcf-reussir-delf-a1-14-01", "label": "Comprendre une date de naissance"},
+    {"bankId": "tcf-a1-s3-co-1", "label": "Trouver le jour de l’anniversaire de Gérald"},
+    {"bankId": "tcf-edito-csc-038", "label": "Trouver le jour d’un pique-nique d’anniversaire"}
+  ],
+  "temps-saisons": [
+    {"bankId": "tcf-ss-a1-s6-co-4", "track": 1, "label": "Écouter la météo avant de choisir ses chaussures"},
+    {"bankId": "tcf-ss-a1-s7-co-4", "label": "Se préparer au froid de l’hiver"},
+    {"bankId": "tcf-ss-a1-s34-co-4", "label": "Comprendre un bulletin de printemps"},
+    {"bankId": "tcf-ss-a1-s4-co-2", "label": "Choisir le parapluie selon les prévisions"},
+    {"bankId": "tcf-a1-s3-co-2", "label": "Repérer le vent et les températures dans un bulletin"},
+    {"bankId": "tcf-sc-09-meteo-parapluie-co-3", "label": "Comprendre pourquoi prendre un parapluie"}
+  ],
   "quotidien": [
     {"bankId": "delf-a1-2022-co-74", "label": "Associer l’heure du lever et l’heure du départ", "track": 3},
     {"bankId": "gram-co-quotidien-piste092", "label": "Comprendre une habitude pour arriver à l’heure"},
