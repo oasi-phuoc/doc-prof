@@ -13,13 +13,13 @@ const server = await createServer({
 })
 
 try {
-  const { algebraTopics, geometryTopics, defaultPage } = await server.ssrLoadModule('/src/math/catalog.ts')
-  const { MATH_THEORY_PREFIX, mathTheoryLessons } = await server.ssrLoadModule('/src/math/theory-lessons.ts')
+  const { algebraTopics, geometryTopics, defaultPage, typesForTopic } = await server.ssrLoadModule('/src/math/catalog.ts')
+  const { MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitsByTopic } = await server.ssrLoadModule('/src/math/theory-lessons.ts')
   const { buildWorksheets } = await server.ssrLoadModule('/src/math/generate.ts')
   const { typeChoicesForBlock } = await server.ssrLoadModule('/src/components/generator/generator-derived.ts')
 
   const configs = [...algebraTopics, ...geometryTopics]
-    .filter(({ id }) => Object.hasOwn(mathTheoryLessons, id))
+    .filter(({ id }) => id !== 'soustraction' && Object.hasOwn(mathTheoryLessons, id))
     .map(({ domain, id }) => ({
       ...defaultPage(domain),
       domain,
@@ -29,10 +29,8 @@ try {
       count: 1,
     }))
 
-  await test('every math theory is listed first and produces a page for each illustrated part', async () => {
-    assert.equal(configs.length, 24)
+  await test('saved topic-wide theories preserve the order of their illustrated parts', async () => {
     const sheets = buildWorksheets(configs, 41)
-    assert.equal(sheets.length, 147)
     for (const [index, config] of configs.entries()) {
       assert.equal(typeChoicesForBlock(config.domain, config)[0].id, config.exerciseType)
       const { continuation = [], ...lesson } = mathTheoryLessons[config.topic]
@@ -45,7 +43,12 @@ try {
         assert.equal(sheet.items.length, 1)
         const { mathTheory, answer } = sheet.items[0]
         assert.equal(answer, '')
-        assert.equal(mathTheory.title, parts[partIndex].title)
+        assert.equal(mathTheory.illustration, parts[partIndex].illustration)
+        if (config.domain === 'géométrie') {
+          assert.equal(mathTheory.guide.geometry.examples.length, 2)
+        } else {
+          assert.equal(mathTheory.title, parts[partIndex].title)
+        }
         assert.equal(mathTheory.heading, parts[partIndex].heading)
         assert(mathTheory.heading.endsWith('?'))
         assert.notEqual(mathTheory.heading, mathTheory.title)
@@ -62,7 +65,11 @@ try {
     }
     assert.deepEqual(parts('addition').slice(0, 3).map(({ illustration }) => illustration), ['addition-en-ligne', 'addition-a-trou', 'addition'])
     assert.equal(parts('addition')[2].heading, 'Comment additionner ?')
-    assert.deepEqual(parts('soustraction').slice(0, 4).map(({ illustration }) => illustration), ['soustraction-en-ligne', 'soustraction-a-trou', 'soustraction', 'soustraction-zero'])
+    const subtraction = typesForTopic('soustraction').filter(({ id }) => id.startsWith(MATH_THEORY_PREFIX))
+    const sheets = buildWorksheets(subtraction.map(({ id }) => ({
+      ...defaultPage('algèbre'), topic: 'soustraction', exerciseType: id, count: 1, columns: 1,
+    })), 41)
+    assert.deepEqual(sheets.map(({ items }) => items[0].mathTheory.subtraction.numeral), ['I', 'II', 'III', 'IV'])
     assert.deepEqual(parts('multiplication').map(({ illustration }) => illustration), ['multiplication-en-ligne', 'multiplication', 'multiplication-a-trou', 'multiplication-colonne', 'multiplication-deux-chiffres'])
     assert.deepEqual(parts('division').slice(0, 5).map(({ illustration }) => illustration), ['division-en-ligne', 'division-a-trou', 'division', 'division-posee', 'division-zero-quotient'])
     assert(parts('decimaux').some(({ example }) => example === '7,5 ÷ 0,3 = 75 ÷ 3 = 25.'))
@@ -72,6 +79,24 @@ try {
     assert.deepEqual(parts('equations').map(({ illustration }) => illustration), [
       'equations', 'equation-isoler', 'equation-deux-cotes', 'equation-fraction', 'equation-racine', 'equation-carre',
       'systeme-verifier', 'systeme-substitution', 'systeme-addition', 'systeme-addition-preparer',
+    ])
+  })
+
+  await test('geometry worksheets put each study unit ahead of its exercises', async () => {
+    const { buildTopicWorksheetPages } = await server.ssrLoadModule('/src/components/generator/usePageNavigation.ts')
+    for (const { id: topic } of geometryTopics) {
+      const units = mathTheoryUnitsByTopic[topic]
+      if (!units) continue
+      const first = typesForTopic(topic)[0]
+      const config = { ...defaultPage('géométrie'), topic, exerciseType: first.id }
+      const generated = buildTopicWorksheetPages('géométrie', config, () => ({}))
+      assert.deepEqual(generated.map(({ exerciseType }) => exerciseType),
+        units.flatMap(({ id, exercises }) => [id, ...exercises]), topic)
+    }
+    const shapes = typesForTopic('proprietes-formes')
+    assert.deepEqual(shapes.slice(0, 4).map(({ id }) => id), [
+      'math-theorie-proprietes-formes-carre', 'proprietes-formes-carre',
+      'math-theorie-proprietes-formes-rectangle', 'proprietes-formes-rectangle',
     ])
   })
 

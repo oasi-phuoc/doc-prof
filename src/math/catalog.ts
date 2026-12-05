@@ -3,6 +3,7 @@ import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique
 import { MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitsByTopic } from './theory-lessons'
 import { SUBTRACTION_IMAGES } from './subtraction-objects'
 import { subtractionTheories } from './subtraction-theory'
+import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyType, shapeStudies } from './shape-properties'
 import { DECIMAL_LINE_PRACTICE, LENGTH_PRACTICE, PLACE_VALUE_PRACTICE, SHAPE_PRACTICE } from './fundamental-practice'
 import { SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
 import { ALGEBRA_GLOSSARY, GEOMETRY_GLOSSARY } from './glossary-banks'
@@ -72,6 +73,7 @@ export const topics: Topic[] = [
   { id: 'equations', label: 'Équations', domain: 'algèbre' },
   { id: 'glossaire-geometrie', label: 'Glossaire', domain: 'géométrie' },
   { id: 'figures', label: 'Formes', domain: 'géométrie' },
+  { id: SHAPE_PROPERTIES_TOPIC, label: 'Propriétés des formes', domain: 'géométrie' },
   { id: 'vues-solides', label: 'Vues solides', domain: 'géométrie' },
   { id: 'conversions', label: 'Conversions d’unités', domain: 'géométrie' },
   { id: 'perimetres', label: 'Périmètres', domain: 'géométrie' },
@@ -851,6 +853,14 @@ export const exerciseTypes: ExerciseType[] = [
   t('reperage-grille-oblique', 'reperage', 'Se repérer sur un quadrillage en biais', 'Suivre les colonnes en biais pour retrouver les cases.', 'Suivez la colonne qui part de la lettre. Cherchez la ligne qui porte le numéro.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('reperage-grille-circulaire', 'reperage', 'Se repérer sur des cercles', 'Lire et placer des symboles au croisement d’une ligne et d’un cercle.', 'Suivez la ligne de la lettre. Arrêtez-vous au cercle qui porte le numéro.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   ...CFR_GUIDED_TYPES,
+  ...shapeStudies.map((study) => t(
+    shapePropertyType(study), SHAPE_PROPERTIES_TOPIC, study.name, 'Observer une forme et décrire ses propriétés.',
+    'Observez la forme. Complétez ses propriétés.', 'geo',
+    { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false },
+  )),
+  t(SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, 'Deviner la forme', 'Identifier une forme à partir de ses propriétés.',
+    'Lisez les indices. Écrivez le nom le plus précis de la forme.', 'texte',
+    { preferredColumns: 1, preferredCount: 6, maxCount: 12, supportsNumberRange: false }),
   ...Object.entries(mathTheoryLessons).filter(([topic]) => topic !== 'soustraction').map(([topic, lesson]) =>
     t(`${MATH_THEORY_PREFIX}${topic}`, topic, 'Théorie', lesson.title, '', 'texte', {
       preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false,

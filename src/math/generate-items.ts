@@ -30,6 +30,7 @@ import { generatePerimetreCompose } from './perimetre-compose'
 import { generateLengthConversionBatch, tryGenerateConversion } from './conversions'
 import { tryGenerateTpmItems } from '@/tpm/items'
 import { tryGenerateFigure } from './figures-school'
+import { tryGenerateShapeProperties } from './shape-properties'
 import { generateFractionDecimals, generateFractionFigures } from './fraction-shapes'
 import { tryGenerateGeometryPractice } from './geometry-practice'
 import { tryGenerateMesure } from './mesures'
@@ -130,6 +131,8 @@ export function generateItems(
   if (foundations) return foundations
   const geometryPractice = tryGenerateGeometryPractice(typeId, rng, count)
   if (geometryPractice) return geometryPractice
+  const shapeProperties = tryGenerateShapeProperties(typeId, rng, count, difficulty)
+  if (shapeProperties) return shapeProperties
   const numberRepresentations = tryGenerateNumberRepresentations(typeId, rng, count, difficulty, range)
   if (numberRepresentations) return numberRepresentations
   if (typeId === 'conversions-longueur' && count >= 2) {

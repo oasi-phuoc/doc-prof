@@ -1,7 +1,7 @@
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { subtractionTheoryForType } from './subtraction-theory'
 import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logistique-pq/generate'
-import { mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType } from './theory-lessons'
+import { mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedGeometryTheoryPart } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
 import { isShortProblemType } from './short-problems'
 import { REAL_MAP_TYPE } from './guided-practice'
@@ -152,13 +152,15 @@ function buildSingleBlock(
     items: [{ layout: 'theory', mathTheory: { ...subtractionTheory.lesson, topic: 'soustraction' }, answer: '', noPoints: true }],
   }
   if (theoryTopic && (config.domain === 'algèbre' || config.domain === 'géométrie' || isTpmDomain(config.domain))) {
-    const { continuation = [], ...lesson } = mathTheoryLessons[theoryTopic]!
     const unit = mathTheoryUnitForType(config.exerciseType)
+    const { continuation = [], ...lesson } = mathTheoryLessons[theoryTopic] ?? unit!.parts[0]!
+    const legacyParts = [lesson, ...continuation]
+    const parts = unit?.parts ?? (config.domain === 'géométrie' ? legacyParts.map(savedGeometryTheoryPart) : legacyParts)
     const title = unit?.label ?? topicById[theoryTopic]?.label ?? lesson.title
     return {
       title,
       instruction: title,
-      items: (unit?.parts ?? [lesson, ...continuation]).map((part) => ({
+      items: parts.map((part) => ({
         layout: 'theory',
         mathTheory: { ...part, topic: theoryTopic },
         answer: '',

@@ -301,3 +301,43 @@
   width: 8mm;
   height: 6mm;
 }
+
+.math-study-sheet.is-geometry {
+  font-size: calc(12pt * var(--app-font-scale, 1));
+  line-height: 1.22;
+}
+
+.math-study-sheet.is-geometry dl > div {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr);
+  overflow-wrap: anywhere;
+}
+
+.is-geometry .math-study-method.has-geometry-image {
+  display: block;
+}
+
+.is-geometry .math-study-visual img,
+.is-geometry .math-study-visual svg {
+  display: block;
+  width: 100%;
+  max-height: 43mm;
+  object-fit: contain;
+}
+
+.is-geometry .math-study-main-calculation {
+  font-size: 1.15em;
+  padding: .4em 0 0;
+}
+
+.a5-half .math-study-sheet.is-geometry {
+  font-size: calc(9pt * var(--app-font-scale, 1));
+  line-height: 1.12;
+}
+
+.a5-half .is-geometry .math-study-visual img {
+  max-height: 25mm;
+}
+
+.a5-half .is-geometry .math-study-visual svg {
+  max-height: 21mm;
+}

@@ -5,14 +5,25 @@ import { equationTheory } from './equation-theory'
 import { curriculumTheory } from './curriculum-theory'
 import { subtractionTheoryForType, type SubtractionTheoryDetails } from './subtraction-theory'
 import { mathTheorySequence } from './theory-sequence'
+import { geometryTheoryDetails } from './geometry-theory-content'
+import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyLesson, shapePropertyType, shapeStudies } from './shape-properties'
+import type { Figure, FigureDims } from './types'
 
 export type MathTheoryRole = 'given' | 'step' | 'result'
+
+export type MathTheoryGeometryGuide = {
+  objectives: readonly string[]
+  recall: string
+  context: string
+  examples: readonly { label: string; text: string; calculation: string }[]
+}
 
 export type MathTheoryGuideDetails = {
   numeral: string
   warning: string
   takeaway: string
   page?: { number: number; total: number }
+  geometry?: MathTheoryGeometryGuide
 }
 
 export type MathTheoryLesson = {
@@ -26,6 +37,7 @@ export type MathTheoryLesson = {
   visualSrc?: string
   hideVisual?: boolean
   illustration?: string
+  guideFigure?: { type: Figure; dims?: FigureDims }
   guide?: MathTheoryGuideDetails
   subtraction?: SubtractionTheoryDetails
 }
@@ -447,25 +459,102 @@ lessonsByIllustration.set('problemes-groupes', {
   hideVisual: true,
 })
 
-const theoryNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
+const theoryNumerals = [
+  'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X',
+  'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX',
+]
 
-export const mathTheoryUnitsByTopic = Object.fromEntries(Object.entries(mathTheorySequence).map(([topic, plan]) => [
+function geometryTheoryPart(part: MathTheoryLesson, guide: MathTheoryGuideDetails): MathTheoryLesson {
+  const detail = geometryTheoryDetails.get(part.illustration ?? '')
+  if (!detail) return { ...part, guide }
+  const lesson = { ...part, ...detail.changes }
+  return {
+    ...lesson,
+    guide: {
+      ...guide,
+      warning: detail.warning,
+      geometry: { ...detail.geometry, objectives: [lesson.goal] },
+    },
+  }
+}
+
+export function savedGeometryTheoryPart(part: MathTheoryLesson, index: number) {
+  const illustration = part.illustration
+  if (!illustration || !geometryTheoryDetails.has(illustration)) return part
+  const unit = Object.values(mathTheorySequence).flat().find(({ lessons }) => lessons.includes(illustration))
+  return geometryTheoryPart(part, {
+    numeral: theoryNumerals[index] ?? String(index + 1),
+    warning: unit?.warning ?? '',
+    takeaway: unit?.takeaway ?? part.goal,
+  })
+}
+
+const geometryPropertiesReview: MathTheoryLesson = {
+  title: 'Comparer les propriétés des formes',
+  goal: 'Plusieurs propriétés permettent de donner un nom précis.',
+  words: [
+    ['Figure plane', 'Une forme tracée sur une surface plate.', 'given'],
+    ['Solide', 'Une forme qui occupe un volume.', 'step'],
+    ['Propriété', 'Une caractéristique que je peux vérifier.', 'result'],
+  ],
+  steps: ['Je distingue les figures planes et les solides.', 'Je repère les propriétés données.', 'Je choisis le nom le plus précis.'],
+  example: 'Quatre côtés égaux et quatre angles droits : je reconnais un carré.',
+  illustration: 'figures-familles',
+  visualAlt: 'Des figures à trois ou quatre côtés, un cercle et une ellipse.',
+  guide: {
+    numeral: theoryNumerals[shapeStudies.length] ?? String(shapeStudies.length + 1),
+    warning: 'Un rectangle et un carré ont tous les deux quatre angles droits. Compare aussi les longueurs.',
+    takeaway: 'Je compare tous les indices avant de nommer la forme.',
+    geometry: {
+      objectives: ['Choisir le nom d’une forme à partir de ses propriétés.'],
+      recall: 'Je compte les côtés d’une figure plane et les faces d’un solide.',
+      context: 'L’étiquette d’un objet décrit sa forme sans la nommer.',
+      examples: [
+        { label: 'Une figure plane', text: 'Trois côtés égaux.', calculation: 'Un triangle équilatéral.' },
+        { label: 'Un solide', text: 'Deux bases en forme de disque.', calculation: 'Un cylindre.' },
+      ],
+    },
+  },
+}
+
+type MathTheoryUnit = {
+  id: string
+  topic: string
+  label: string
+  exercises: readonly string[]
+  parts: MathTheoryLesson[]
+}
+
+function shapeTheoryUnit(id: string, part: MathTheoryLesson, exercise: string): MathTheoryUnit {
+  return {
+    id: `${MATH_THEORY_PREFIX}${SHAPE_PROPERTIES_TOPIC}-${id}`,
+    topic: SHAPE_PROPERTIES_TOPIC,
+    label: `Théorie ${part.guide!.numeral} · ${part.title}`,
+    exercises: [exercise],
+    parts: [part],
+  }
+}
+
+export const mathTheoryUnitsByTopic: Record<string, MathTheoryUnit[]> = Object.fromEntries(Object.entries(mathTheorySequence).map(([topic, plan]) => [
   topic,
   plan.map(({ id, lessons, exercises, warning, takeaway }, index) => {
-    const parts = lessons.map((key) => lessonsByIllustration.get(key)!)
     const numeral = theoryNumerals[index] ?? String(index + 1)
+    const parts = lessons.map((key, i) => geometryTheoryPart(lessonsByIllustration.get(key)!, {
+      numeral, warning, takeaway, ...(lessons.length > 1 && { page: { number: i + 1, total: lessons.length } }),
+    }))
     return {
       id: `${MATH_THEORY_PREFIX}${topic}-${id}`,
       topic,
       label: `Théorie ${numeral} · ${parts[0]!.title}`,
       exercises,
-      parts: parts.map((part, i): MathTheoryLesson => ({
-        ...part,
-        guide: { numeral, warning, takeaway, ...(parts.length > 1 && { page: { number: i + 1, total: parts.length } }) },
-      })),
+      parts,
     }
   }),
 ]))
+mathTheoryUnitsByTopic[SHAPE_PROPERTIES_TOPIC] = [
+  ...shapeStudies.map((study, i) => shapeTheoryUnit(study.id, shapePropertyLesson(study, theoryNumerals[i] ?? String(i + 1)), shapePropertyType(study))),
+  shapeTheoryUnit('comparer', geometryPropertiesReview, SHAPE_PROPERTIES_REVIEW),
+]
 const mathTheoryUnitById = new Map(Object.values(mathTheoryUnitsByTopic).flat().map((unit) => [unit.id, unit]))
 
 export function mathTheoryUnitForType(typeId: string) {

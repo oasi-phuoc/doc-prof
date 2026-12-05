@@ -184,11 +184,25 @@ function MathTheoryFields({ lesson, update, removable }: {
   removable: boolean
 }) {
   const { guide } = lesson
+  const geometry = guide?.geometry
   return (
     <>
-      <TextField label="Texte d’introduction" value={lesson.heading ?? lesson.title} onChange={(heading) => update({ heading })} />
-      <TextField label="Objectif" value={lesson.goal} onChange={(goal) => update({ goal })} multiline />
-      {removable && lesson.goal && <RemovePart label="Retirer l’objectif" onClick={() => update({ goal: '' })} />}
+      {guide && geometry ? (
+        <>
+          <TextField label="Texte d’introduction" value={geometry.context}
+            onChange={(context) => update({ guide: { ...guide, geometry: { ...geometry, context } } })} />
+          <TextField label="Objectifs" value={geometry.objectives.join('\n')}
+            onChange={(text) => update({ guide: { ...guide, geometry: { ...geometry, objectives: text.split('\n') } } })} multiline />
+          <TextField label="Je me souviens" value={geometry.recall}
+            onChange={(recall) => update({ guide: { ...guide, geometry: { ...geometry, recall } } })} multiline />
+        </>
+      ) : (
+        <>
+          <TextField label="Texte d’introduction" value={lesson.heading ?? lesson.title} onChange={(heading) => update({ heading })} />
+          <TextField label="Objectif" value={lesson.goal} onChange={(goal) => update({ goal })} multiline />
+          {removable && lesson.goal && <RemovePart label="Retirer l’objectif" onClick={() => update({ goal: '' })} />}
+        </>
+      )}
       <TextField label="Exemple" value={lesson.example} onChange={(example) => update({ example })} multiline />
       {removable && lesson.example && <RemovePart label="Retirer l’exemple" onClick={() => update({ example: '' })} />}
       <label>
@@ -226,6 +240,17 @@ function MathTheoryFields({ lesson, update, removable }: {
         {removable && <RemovePart label="Retirer les étapes" onClick={() => update({ steps: [] })} />}
       </fieldset>}
       {guide && <>
+        {geometry?.examples.map((example, index) => {
+          const updateExample = (patch: Partial<typeof example>) => update({
+            guide: { ...guide, geometry: { ...geometry, examples: replaceAt([...geometry.examples], index, { ...example, ...patch }) } },
+          })
+          return <fieldset key={index}>
+            <legend>Application {index + 1}</legend>
+            <TextField label="Titre" value={example.label} onChange={(label) => updateExample({ label })} />
+            <TextField label="Situation" value={example.text} onChange={(text) => updateExample({ text })} multiline />
+            <TextField label="Résultat" value={example.calculation} onChange={(calculation) => updateExample({ calculation })} />
+          </fieldset>
+        })}
         <TextField label="Attention !" value={guide.warning} onChange={(warning) => update({ guide: { ...guide, warning } })} multiline />
         <TextField label="Je retiens" value={guide.takeaway} onChange={(takeaway) => update({ guide: { ...guide, takeaway } })} multiline />
       </>}
