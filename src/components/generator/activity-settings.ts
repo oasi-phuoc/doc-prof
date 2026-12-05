@@ -9,6 +9,7 @@ import { grammarScenarioFor } from '@/grammaire/exercises/parcours'
 const fixedDifficultyTypes = new Set([
   SUBTRACTION_IMAGES,
   'nombres-compter-formes', 'nombres-position', 'nombres-decompose', 'nombres-comparer',
+  'addition-images',
   'estimation-dizaine', 'multiples-reconnaitre', 'multiples-diviseurs',
   'fractions-identifier', 'fractions-colorier', 'fractions-lire-figure', 'fractions-vers-decimal',
   'fractions-equivalentes', 'fractions-simplifier', 'fractions-comparer', 'fractions-add', 'fractions-mul', 'fractions-div',

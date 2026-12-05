@@ -22,6 +22,7 @@ import { ShortProblemDiagram } from './short-problems'
 import { MoneyChangeBoard } from './money-change'
 import { LogistiqueTableView } from './logistique-table'
 import { LogistiqueVisualExerciseView } from './logistique-visual'
+import { AdditionGroups } from './addition-theory-visuals'
 import { formatPointsLabel } from '@/tpm/test'
 import type { LogistiqueResponseLines, MathItem, PreviewMode } from '@/math/types'
 import {
@@ -860,6 +861,21 @@ const OP_NAME_SYMBOLS = new Set(['+', '−', '-', '×', '÷', '*', '/', '='])
 export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode }) {
   const prompt = item.prompt ?? ''
   const show = mode === 'answers'
+
+  if (item.additionObject && item.a != null && item.b != null &&
+      Number.isInteger(item.a) && Number.isInteger(item.b) && item.a > 0 && item.b > 0 && item.a + item.b <= 5) {
+    return (
+      <div className="addition-picture-exercise flex min-w-0 items-center gap-2" data-addition-object={item.additionObject}>
+        <div className="w-56 min-w-0">
+          <AdditionGroups object={item.additionObject} left={item.a} right={item.b} />
+        </div>
+        <span>=</span>
+        <span className={`answer-line-field compact inline-answer-line${show ? ' filled' : ''}`}>
+          {show ? item.answer : '\u00a0'}
+        </span>
+      </div>
+    )
+  }
 
   // Fractions (TPM ex. 30) : ne pas passer par EquationRow (qui n’affiche que a op b).
   const isFracItem =

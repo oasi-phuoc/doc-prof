@@ -1,0 +1,81 @@
+.addition-theory-scene-layout {
+  position: relative;
+  container-type: inline-size;
+}
+
+.addition-theory-scene-background {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  border-radius: 3mm;
+}
+
+.addition-theory-scene-objects {
+  position: absolute;
+  inset: auto 6% 7%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 10%;
+  align-items: end;
+  --addition-object-size: 11cqi;
+}
+
+.addition-theory-object-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .1em;
+  width: 100%;
+}
+
+.addition-theory-object {
+  display: block;
+  min-width: 0;
+  width: var(--addition-object-size, 1.15em);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.addition-theory-groups {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3em;
+}
+
+.addition-theory-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #4f7270;
+  border-radius: .3em;
+  min-width: 0;
+  min-height: 1.4em;
+  width: 100%;
+  padding: .05em .13em;
+}
+
+.addition-theory-group-plus {
+  color: #a82d21;
+  flex: none;
+}
+
+.addition-theory-count {
+  display: block;
+  min-width: 0;
+  --addition-object-size: .65em;
+}
+
+.addition-theory-count-numbers {
+  display: flex;
+  justify-content: space-around;
+  gap: 0.35em;
+}
+
+.addition-theory-count-number {
+  text-align: center;
+  font-weight: 700;
+}

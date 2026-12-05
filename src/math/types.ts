@@ -529,6 +529,7 @@ export type MathItem = {
   b?: number
   c?: number
   result?: number
+  additionObject?: import('./addition-theory-content').AdditionObject
   missing?: MissingPos
   digitsA?: string[]
   digitsB?: string[]

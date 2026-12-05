@@ -1,0 +1,202 @@
+@font-face {
+  font-family: 'ClairFLE Lecture';
+  src: url('/fonts/worksheet/andika-latin-regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ClairFLE Lecture';
+  src: url('/fonts/worksheet/andika-latin-bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+.addition-theory {
+  --addition-theme: var(--purple, #7c3aed);
+  --addition-objective: var(--theory-regarder, #365e9f);
+  --addition-words: var(--theory-expliquer, #277253);
+  --addition-attention: var(--theory-retenir, #975620);
+  --addition-summary: #9b446b;
+  --addition-padding: 2.5mm;
+  --addition-gap: 3.2mm;
+  display: grid;
+  gap: var(--addition-gap);
+  color: #1c1b20;
+  font: 400 14pt/1.45 'ClairFLE Lecture', Arial, sans-serif;
+  text-align: left;
+  hyphens: none;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.addition-theory :is(h2, h3, p, ul, dl, dd, figure) { margin: 0; }
+.addition-theory .addition-theory-kicker {
+  color: color-mix(in srgb, var(--addition-theme) 58%, #20202b);
+  font-weight: 700;
+}
+.addition-theory h2 { font: inherit; font-size: 24pt; font-weight: 700; line-height: 1.16; }
+.addition-theory :is(ul, dl) { padding: 0; }
+.addition-theory ul { list-style: none; }
+.addition-theory-header, .addition-theory-examples {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--addition-gap);
+}
+.addition-theory-step {
+  --addition-outline: var(--addition-theme);
+  --addition-fill: transparent;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  break-inside: avoid;
+}
+.addition-theory-step.is-goal {
+  --addition-outline: var(--addition-objective);
+  --addition-fill: color-mix(in srgb, var(--addition-objective) 12%, #fff);
+}
+.addition-theory-step.is-words {
+  --addition-outline: var(--addition-words);
+  --addition-fill: color-mix(in srgb, var(--addition-words) 12%, #fff);
+}
+.addition-theory-step.is-attention {
+  --addition-outline: var(--addition-attention);
+  --addition-fill: color-mix(in srgb, var(--addition-attention) 13%, #fff);
+}
+.addition-theory-step.is-summary {
+  --addition-outline: var(--addition-summary);
+  --addition-fill: color-mix(in srgb, var(--addition-summary) 12%, #fff);
+}
+.addition-theory-step h3 {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin: 0 0 1mm;
+  font: inherit;
+  font-size: 17pt;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--addition-outline) 55%, #20202b);
+}
+.addition-theory-number {
+  display: inline-grid;
+  justify-items: center;
+  align-content: center;
+  width: 1.35em;
+  height: 1.35em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  line-height: 1;
+  padding-bottom: 0.12em;
+}
+.addition-theory-number.is-plain { border-color: transparent; border-radius: 0; }
+.addition-theory-frame {
+  flex: 1;
+  min-width: 0;
+  padding: var(--addition-padding);
+  border: 1.5px solid var(--addition-outline);
+  border-radius: 2.5mm;
+  background-color: var(--addition-fill);
+}
+.addition-theory-step.is-summary .addition-theory-frame { border-width: 2px; }
+.addition-theory-key > div {
+  display: grid;
+  grid-template-columns: 3ch 1fr;
+  gap: 2mm;
+}
+.addition-theory-key dt { font-weight: 700; text-align: center; }
+.addition-theory-key-0, .addition-theory-expression-given { color: #1f4e9c; }
+.addition-theory-key-1, .addition-theory-expression-operation { color: #ad3024; }
+.addition-theory-key-2, .addition-theory-expression-result { color: #17692f; }
+.addition-theory-equation { font-weight: 700; white-space: nowrap; }
+.addition-theory-expression-operation { font-size: 1.07em; }
+.addition-theory-expression-result { text-decoration: underline dotted; text-underline-offset: 0.18em; }
+
+.addition-theory-reminder, .addition-theory-rule-visual {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--addition-gap);
+}
+.addition-theory-reminder > :last-child:not(p) { flex: 0 1 50%; max-width: 70mm; }
+.addition-theory-rule-visual > :not(p) { min-width: 0; }
+.addition-theory-rule-visual > :not(p, ul, table) { flex: 0 1 64%; }
+.addition-theory-rule-visual > p { flex: 1 0 auto; }
+.addition-theory-rule-visual > ul:not(:only-child) { flex: 1; }
+.addition-theory-discovery {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--addition-gap);
+}
+.addition-theory-discovery.has-no-image { grid-template-columns: 1fr; }
+.addition-theory-scene > img {
+  width: 100%;
+  display: block;
+  max-height: 45mm;
+  object-fit: contain;
+}
+.addition-theory-dialogue { display: grid; gap: 1mm; }
+.addition-theory-dialogue p {
+  padding: 0 2mm;
+  border: 1px solid #59616a;
+  border-radius: 3mm;
+}
+.addition-theory-dialogue .is-karim { margin-inline-start: 3mm; }
+.addition-theory-dialogue .is-lea { margin-inline-end: 3mm; }
+.addition-theory-dialogue strong { margin-right: 1mm; }
+.addition-theory-definitions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--addition-gap);
+  margin-bottom: 1.5mm !important;
+}
+.addition-theory-definitions dt { font-weight: 700; }
+.addition-theory-examples > :nth-child(even) { border-inline-start: 1px solid #cbd0d7; padding-inline-start: var(--addition-gap); }
+.addition-theory-scene > .addition-theory-scene-layout { max-width: 67.5mm; }
+.addition-theory-columns {
+  border-collapse: collapse;
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.addition-theory-columns :is(th, td) { padding: 0 1.5mm; }
+.addition-theory-columns td + td { border-inline-start: 1px solid #a1a5ab; }
+.addition-theory-columns tbody td:first-child { border-inline-end: 1px solid #a1a5ab; }
+.addition-theory-columns th { font-weight: 700; }
+.addition-theory-columns .addition-theory-carry { color: #ad3024; font-weight: 700; }
+.addition-theory-columns .addition-theory-total { border-top: 2px solid #20202b; font-weight: 700; }
+.addition-theory-place-value :is(td, th) { border: 1px solid #a1a5ab; }
+.addition-theory-warning {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 5mm;
+}
+.addition-theory-warning span { display: inline-block; min-width: 1.3em; font-weight: 700; }
+.addition-theory-memory { display: flex; gap: 2mm 6mm; flex-wrap: wrap; }
+.addition-theory-memory li::before { content: '→ '; font-weight: 700; }
+
+.a5-half .addition-theory {
+  --addition-padding: 1.5mm;
+  --addition-gap: 1.9mm;
+  font-size: 10pt;
+  line-height: 1.32;
+}
+.a5-half .addition-theory h2 { font-size: 18pt; }
+.a5-half .addition-theory h3 { font-size: 12pt; }
+.a5-half .addition-theory-scene > img { max-height: 28mm; }
+.a5-half .addition-theory-scene > .addition-theory-scene-layout { max-width: 42mm; }
+
+.addition-theory .addition-theory-observe { margin-bottom: 1.5mm; }
+.addition-theory-illustrated-calculations > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--addition-gap);
+}
+.addition-theory-illustrated-calculations > li > .addition-theory-equation:only-child { grid-column: 1 / -1; }
+.addition-theory-illustrated-calculations > li > :first-child:not(.addition-theory-equation) {
+  max-width: 70mm;
+  max-height: 11mm;
+}

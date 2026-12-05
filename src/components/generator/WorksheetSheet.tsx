@@ -256,9 +256,10 @@ export function WorksheetSheet({
     !hideChrome && !isJeuxSheet && !page.cePosterSheet && realMapPart !== 'questions' &&
     (Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson)
   const showFooter = !hideChrome && !isJeuxSheet
-  const compactMathTheoryHeader = Boolean(asHalf) && hasMathTheory
-  const compactMathHeader = Boolean(asHalf) && (compactMathTheoryHeader || page.items.some(({ subtractionObjects }) => subtractionObjects) || page.blocks.some(({ exerciseType }) =>
-    isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType)))
+  const hasAdditionTheory = page.items.some(({ mathTheory }) => mathTheory?.additionSheet)
+  const compactMathHeader = hasAdditionTheory || Boolean(asHalf) && (
+    hasMathTheory || page.items.some(({ subtractionObjects }) => subtractionObjects) || page.blocks.some(({ exerciseType }) =>
+      isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType)))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'
   const isDraftPadPage = page.items.some(
     (item) =>

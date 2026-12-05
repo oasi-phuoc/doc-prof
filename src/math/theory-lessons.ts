@@ -8,6 +8,8 @@ import { mathTheorySequence } from './theory-sequence'
 import { geometryTheoryDetails } from './geometry-theory-content'
 import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyLesson, shapePropertyType, shapeStudies } from './shape-properties'
 import type { Figure, FigureDims } from './types'
+import { additionTheoryContent } from './addition-theory-content'
+import { additionIntroduction } from './addition-theory-introduction'
 
 export type MathTheoryRole = 'given' | 'step' | 'result'
 
@@ -40,9 +42,50 @@ export type MathTheoryLesson = {
   guideFigure?: { type: Figure; dims?: FigureDims }
   guide?: MathTheoryGuideDetails
   subtraction?: SubtractionTheoryDetails
+  additionSheet?: { lesson: AdditionTheoryKind; page: 1 | 2 }
 }
 
 type MathTheoryCourse = MathTheoryLesson & { continuation?: MathTheoryLesson[] }
+
+export const MATH_THEORY_PREFIX = 'math-theorie-'
+
+export const ADDITION_THEORY = {
+  introduction: { id: `${MATH_THEORY_PREFIX}addition`, label: 'Théorie I', content: additionIntroduction },
+  decomposition: { id: `${MATH_THEORY_PREFIX}addition-decomposition`, label: 'Théorie II', content: additionTheoryContent.decomposition },
+  trou: { id: `${MATH_THEORY_PREFIX}addition-trou`, label: 'Théorie III', content: additionTheoryContent.trou },
+  colonne: { id: `${MATH_THEORY_PREFIX}addition-colonne`, label: 'Théorie IV', content: additionTheoryContent.colonne },
+} as const
+
+type AdditionTheoryKind = keyof typeof ADDITION_THEORY
+
+const additionTheoryByType = new Map<string, AdditionTheoryKind>(
+  (Object.keys(ADDITION_THEORY) as AdditionTheoryKind[]).map((lesson) => [ADDITION_THEORY[lesson].id, lesson]),
+)
+
+export function additionTheoryCourse(typeId: string): MathTheoryCourse | undefined {
+  const lesson = additionTheoryByType.get(typeId)
+  if (!lesson) return undefined
+  const { content } = ADDITION_THEORY[lesson]
+  const { title } = content
+  return {
+    title,
+    example: content.ruleExample,
+    goal: content.objectives.join('\n'),
+    words: content.words.map(({ term, meaning }) => [term, meaning]),
+    steps: [],
+    visualAlt: 'Léa et Karim montrent des objets pour expliquer le calcul.',
+    additionSheet: { lesson, page: 1 },
+    continuation: [{
+      title,
+      example: '',
+      goal: content.summary.join('\n'),
+      words: [],
+      steps: [...content.worked],
+      visualAlt: 'Les étapes du calcul.',
+      additionSheet: { lesson, page: 2 },
+    }],
+  }
+}
 
 const baseTheoryLessons: Record<string, MathTheoryCourse> = {
   nombres: {
@@ -437,8 +480,6 @@ export const mathTheoryLessons: Record<string, MathTheoryCourse> = Object.fromEn
   ]),
 )
 
-export const MATH_THEORY_PREFIX = 'math-theorie-'
-
 const lessonsByIllustration = new Map<string, MathTheoryLesson>()
 for (const topic of Object.keys(mathTheorySequence)) {
   const { continuation = [], ...first } = mathTheoryLessons[topic]!
@@ -562,6 +603,7 @@ export function mathTheoryUnitForType(typeId: string) {
 }
 
 export function mathTheoryTopic(typeId: string): string | undefined {
+  if (additionTheoryByType.has(typeId)) return 'addition'
   if (!typeId.startsWith(MATH_THEORY_PREFIX)) return undefined
   if (subtractionTheoryForType(typeId)) return 'soustraction'
   const unit = mathTheoryUnitForType(typeId)

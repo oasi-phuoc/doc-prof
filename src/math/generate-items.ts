@@ -76,6 +76,18 @@ import {
 
 const PLACE = ['unités', 'dizaines', 'centaines', 'milliers'] as const
 
+const PICTURE_ADDITION_PAIRS = [
+  [1, 1], [1, 2], [2, 1], [1, 3], [2, 2], [3, 1], [1, 4], [2, 3], [3, 2], [4, 1],
+] as const
+
+function generatePictureAdditions(count: number, rng: Rng): MathItem[] {
+  const objects = shuffle(rng, ['apple', 'cup', 'book'] as const)
+  return shuffle(rng, PICTURE_ADDITION_PAIRS).slice(0, count).map(([a, b], index) => ({
+    ...inlineOp('+', a, b, a + b),
+    additionObject: objects[index % objects.length]!,
+  }))
+}
+
 function equivalentFractionItem(rng: Rng, reducing: boolean): MathItem {
   const n = int(rng, 1, 6)
   const d = int(rng, n + 1, 9)
@@ -101,6 +113,7 @@ export function generateItems(
   coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; realMap?: import('./types').RealMapSettings },
 ): MathItem[] {
   if (typeId === SUBTRACTION_IMAGES) return subtractionObjectItems(rng, count)
+  if (typeId === 'addition-images') return generatePictureAdditions(count, rng)
   const tpm = tryGenerateTpmItems(typeId, count, rng)
   if (tpm) return tpm
   const tcmCsc = tryGenerateTcmCscItems(typeId, count, rng, worksheetSeed)

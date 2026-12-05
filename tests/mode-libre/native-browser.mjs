@@ -615,22 +615,24 @@ try {
   await referenceA5.close()
 
   const mathTheory = await open(context, {
-    domain: 'algèbre', topic: 'addition', exerciseType: 'math-theorie-addition',
+    domain: 'algèbre', topic: 'nombres', exerciseType: 'math-theorie-nombres',
   })
   await toggleLive(mathTheory)
   const mathTheoryEditor = mathTheory.locator('#activity-editor').getByLabel('Contenu de la théorie', { exact: true })
+    .locator(':scope > details').first()
   const lesson = preview(mathTheory).locator('.math-theory-lesson')
+  const customCalculation = '324 = 300 + 20 + 4.'
   assert.equal(await mathTheory.locator('.tpm-libre-editor').count(), 0)
-  await mathTheoryEditor.getByRole('textbox', { name: 'Texte d’introduction', exact: true }).fill('Réunir deux quantités')
-  assert.equal(await lesson.locator('h3').innerText(), 'Réunir deux quantités')
-  await mathTheoryEditor.getByRole('textbox', { name: 'Définition 1', exact: true }).fill('On regroupe.')
-  assert.equal(await lesson.locator('dd').first().innerText(), 'On regroupe.')
-  await mathTheoryEditor.getByRole('textbox', { name: 'Exemple', exact: true }).fill('8 + 5 = 13.')
+  await mathTheoryEditor.getByRole('textbox', { name: 'Texte d’introduction', exact: true }).fill('Lire un nombre par groupes')
+  assert.equal(await lesson.locator('h3').innerText(), 'Lire un nombre par groupes')
+  await mathTheoryEditor.getByRole('textbox', { name: 'Définition 1', exact: true }).fill('Un groupe de 100 objets.')
+  assert.equal(await lesson.locator('dd').first().innerText(), 'Un groupe de 100 objets.')
+  await mathTheoryEditor.getByRole('textbox', { name: 'Exemple', exact: true }).fill(customCalculation)
   await mathTheoryEditor.getByRole('checkbox', { name: 'Afficher le schéma' }).uncheck()
   assert.equal(await lesson.locator('img').count(), 0)
-  assert.equal(await lesson.locator('.math-theory-example').innerText(), '8 + 5 = 13.')
+  assert.equal(await lesson.locator('.math-theory-example').innerText(), customCalculation)
   await button(mathTheory, 'Annuler').click()
-  assert.equal(await lesson.locator('figcaption').innerText(), '8 + 5 = 13.')
+  assert.equal(await lesson.locator('figcaption').innerText(), customCalculation)
   const initialVisual = await lesson.locator('img').getAttribute('src')
   await mathTheoryEditor.locator('.tcf-image-field input[type=file]').first().setInputFiles({
     name: 'schema.png', mimeType: 'image/png', buffer: tinyPng,
@@ -638,9 +640,41 @@ try {
   await lesson.locator('img[src^="data:image/"]').waitFor()
   await button(mathTheoryEditor, 'Rétablir le schéma d’origine').click()
   assert.equal(await lesson.locator('img').getAttribute('src'), initialVisual)
-  assert.equal(await lesson.locator('h3').innerText(), 'Réunir deux quantités')
-  assert.match(await mathTheory.locator('.print-only-sheets .math-theory-lesson').first().textContent(), /8 \+ 5 = 13\./)
+  assert.equal(await lesson.locator('h3').innerText(), 'Lire un nombre par groupes')
+  assert.equal(await mathTheory.locator('.print-only-sheets .math-theory-lesson figcaption').first().textContent(), customCalculation)
   await mathTheory.close()
+
+  const additionTheory = await open(context, {
+    domain: 'algèbre', topic: 'addition', exerciseType: 'math-theorie-addition',
+  })
+  await toggleLive(additionTheory)
+  const additionEditor = additionTheory.locator('#activity-editor').getByLabel('Contenu de la théorie', { exact: true })
+    .locator(':scope > details').first()
+  const printedAddition = additionTheory.locator('.print-only-sheets [data-addition-theory="introduction"]')
+  assert.deepEqual(await printedAddition.evaluateAll((sheets) => sheets.map((sheet) => sheet.dataset.theoryPage)), ['1', '2'])
+  const firstAdditionSheet = preview(additionTheory).locator('[data-addition-theory="introduction"][data-theory-page="1"]')
+  const example = firstAdditionSheet.locator('.addition-theory-rule-visual > p')
+  const originalExample = await example.innerText()
+  const editedExample = '4 + 2 = 6'
+  assert.notEqual(originalExample, editedExample)
+  await additionEditor.getByRole('textbox', { name: 'Exemple', exact: true }).fill(editedExample)
+  assert.equal(await example.innerText(), editedExample)
+  assert.equal(await printedAddition.first().locator('.addition-theory-rule-visual > p').textContent(), editedExample)
+
+  const scene = firstAdditionSheet.locator('.addition-theory-scene')
+  const originalScene = scene.locator('.addition-theory-scene-layout')
+  const originalSceneSource = await originalScene.locator('.addition-theory-scene-background').getAttribute('src')
+  const customScene = scene.locator(':scope > img[src^="data:image/"]')
+  await additionEditor.locator('.tcf-image-field input[type=file]').setInputFiles({
+    name: 'schema-addition.png', mimeType: 'image/png', buffer: tinyPng,
+  })
+  await customScene.waitFor()
+  assert.equal(await originalScene.count(), 0)
+  await button(additionEditor, 'Rétablir le schéma d’origine').click()
+  assert.equal(await originalScene.locator('.addition-theory-scene-background').getAttribute('src'), originalSceneSource)
+  assert.equal(await customScene.count(), 0)
+  assert.equal(await example.innerText(), editedExample)
+  await additionTheory.close()
 
   const mathGlossary = await open(context, {
     domain: 'géométrie', topic: 'glossaire-geometrie', exerciseType: 'glossaire-geometrie-mots', evalMode: true,
@@ -677,6 +711,7 @@ try {
     domain: 'tpm', topic: 'addition', exerciseType: 'math-theorie-addition', evalMode: true,
   })
   await preview(tpmLesson).locator('.math-theory-lesson').waitFor()
+  assert.equal(await tpmLesson.locator('[data-addition-theory]').count(), 0)
   await toggleLive(tpmLesson)
   await tpmLesson.locator('#activity-editor').getByLabel('Contenu de la théorie', { exact: true })
     .getByRole('textbox', { name: 'Objectif', exact: true }).fill('Vérifier une addition au TPM.')

@@ -389,25 +389,52 @@ async function removeTheoryParts(context) {
     await page.close()
   }
 
-  for (const config of [
-    { domain: 'algèbre', topic: 'addition', exerciseType: 'math-theorie-addition' },
-    { domain: 'géométrie', topic: 'figures', exerciseType: 'math-theorie-figures' },
+  for (const { config, renderer } of [
+    { config: { domain: 'algèbre', topic: 'nombres', exerciseType: 'math-theorie-nombres' }, renderer: '.math-theory-lesson' },
+    { config: { domain: 'géométrie', topic: 'figures', exerciseType: 'math-theorie-figures' }, renderer: '.math-study-sheet' },
   ]) {
     const page = await context.newPage()
     await openFiche(page, theoryRecipe(config), false)
-    const panel = page.getByLabel('Contenu de la théorie', { exact: true })
-    const lesson = worksheet(page).locator('.math-theory-lesson').first()
+    const panel = page.getByLabel('Contenu de la théorie', { exact: true }).locator(':scope > details').first()
+    const lesson = worksheet(page).locator(renderer).first()
     const vocabulary = await lesson.locator('dt').allTextContents()
+    assert(vocabulary.length > 0)
+    const exampleText = await panel.getByRole('textbox', { name: 'Exemple', exact: true }).inputValue()
+    assert(exampleText)
+    const firstExample = renderer === '.math-study-sheet' ? exampleText.trim().split(/(?<=[.!?])\s+/u)[0] : exampleText
+    const example = lesson.getByText(firstExample, { exact: true })
+    assert.equal(await example.count(), 1)
     await button(panel, 'Retirer le vocabulaire').click()
     assert.equal(await lesson.locator('dl').count(), 0)
     await button(panel, 'Retirer l’exemple').click()
-    assert.equal(await lesson.locator('figcaption, .math-theory-example').count(), 0)
-    assert(await lesson.locator('h3').isVisible())
+    assert.equal(await example.count(), 0)
+    assert(await lesson.locator('h3').first().isVisible())
     await button(page, 'Annuler').click()
+    assert.equal(await example.count(), 1)
     await button(page, 'Annuler').click()
     assert.deepEqual(await lesson.locator('dt').allTextContents(), vocabulary)
     await page.close()
   }
+
+  const addition = await context.newPage()
+  await openFiche(addition, theoryRecipe({
+    domain: 'algèbre', topic: 'addition', exerciseType: 'math-theorie-addition',
+  }), false)
+  const additionEditor = addition.getByLabel('Contenu de la théorie', { exact: true }).locator(':scope > details').first()
+  const additionSheet = worksheet(addition).locator('[data-addition-theory="introduction"][data-theory-page="1"]')
+  const additionWords = additionSheet.locator('.addition-theory-definitions')
+  const additionLegend = additionSheet.locator('.addition-theory-key')
+  const initialWords = await additionWords.locator('dt').allTextContents()
+  const initialLegend = await additionLegend.locator('dd').allTextContents()
+  assert(initialWords.length > 0)
+  assert.equal(initialLegend.length, 3)
+  await button(additionEditor, 'Retirer le vocabulaire').click()
+  assert.equal(await additionWords.count(), 0)
+  assert(await additionSheet.getByRole('heading', { name: 'Mots', exact: true }).isVisible())
+  assert.deepEqual(await additionLegend.locator('dd').allTextContents(), initialLegend)
+  await button(addition, 'Annuler').click()
+  assert.deepEqual(await additionWords.locator('dt').allTextContents(), initialWords)
+  await addition.close()
 
   for (const config of [
     { domain: 'géométrie', topic: 'glossaire-geometrie', exerciseType: 'glossaire-geometrie-mots' },

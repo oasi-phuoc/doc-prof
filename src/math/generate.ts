@@ -1,7 +1,7 @@
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { subtractionTheoryForType } from './subtraction-theory'
 import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logistique-pq/generate'
-import { mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedGeometryTheoryPart } from './theory-lessons'
+import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedGeometryTheoryPart } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
 import { isShortProblemType } from './short-problems'
 import { REAL_MAP_TYPE } from './guided-practice'
@@ -153,10 +153,12 @@ function buildSingleBlock(
   }
   if (theoryTopic && (config.domain === 'algèbre' || config.domain === 'géométrie' || isTpmDomain(config.domain))) {
     const unit = mathTheoryUnitForType(config.exerciseType)
-    const { continuation = [], ...lesson } = mathTheoryLessons[theoryTopic] ?? unit!.parts[0]!
-    const legacyParts = [lesson, ...continuation]
-    const parts = unit?.parts ?? (config.domain === 'géométrie' ? legacyParts.map(savedGeometryTheoryPart) : legacyParts)
-    const title = unit?.label ?? topicById[theoryTopic]?.label ?? lesson.title
+    const legacyTpmAddition = isTpmDomain(config.domain) && config.exerciseType === ADDITION_THEORY.introduction.id
+    const additionCourse = legacyTpmAddition ? undefined : additionTheoryCourse(config.exerciseType)
+    const { continuation = [], ...lesson } = additionCourse ?? mathTheoryLessons[theoryTopic] ?? unit!.parts[0]!
+    const courseParts = [lesson, ...continuation]
+    const parts = unit?.parts ?? (config.domain === 'géométrie' ? courseParts.map(savedGeometryTheoryPart) : courseParts)
+    const title = unit?.label ?? (additionCourse ? type?.label : topicById[theoryTopic]?.label) ?? lesson.title
     return {
       title,
       instruction: title,

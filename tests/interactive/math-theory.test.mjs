@@ -13,13 +13,13 @@ const server = await createServer({
 })
 
 try {
-  const { algebraTopics, geometryTopics, defaultPage, typesForTopic } = await server.ssrLoadModule('/src/math/catalog.ts')
+  const { algebraTopics, geometryTopics, defaultPage, firstTypeFor, typesForTopic } = await server.ssrLoadModule('/src/math/catalog.ts')
   const { MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitsByTopic } = await server.ssrLoadModule('/src/math/theory-lessons.ts')
   const { buildWorksheets } = await server.ssrLoadModule('/src/math/generate.ts')
   const { typeChoicesForBlock } = await server.ssrLoadModule('/src/components/generator/generator-derived.ts')
 
   const configs = [...algebraTopics, ...geometryTopics]
-    .filter(({ id }) => id !== 'soustraction' && Object.hasOwn(mathTheoryLessons, id))
+    .filter(({ id }) => id !== 'addition' && id !== 'soustraction' && Object.hasOwn(mathTheoryLessons, id))
     .map(({ domain, id }) => ({
       ...defaultPage(domain),
       domain,
@@ -58,13 +58,127 @@ try {
     }
   })
 
+  const addition = {
+    ...defaultPage('algèbre'), topic: 'addition', exerciseType: 'math-theorie-addition', count: 1, columns: 1,
+  }
+
+  await test('addition lessons alternate with the matching exercises and begin with theory I', async () => {
+    const ordered = [
+      ['math-theorie-addition', 'Théorie I'],
+      ['addition-images', 'Additions en images'],
+      ['addition-ligne', 'En ligne'],
+      ['math-theorie-addition-decomposition', 'Théorie II'],
+      ['addition-decompose', 'Calcul mental (décomposition)'],
+      ['math-theorie-addition-trou', 'Théorie III'],
+      ['addition-trou', 'En ligne avec des trous'],
+      ['math-theorie-addition-colonne', 'Théorie IV'],
+      ['addition-colonne', 'En colonnes (nombres posés)'],
+      ['addition-colonne-poser', 'En colonnes (à poser)'],
+    ]
+    const types = typesForTopic('addition')
+    assert.deepEqual(types.slice(0, ordered.length).map(({ id, label }) => [id, label]), ordered)
+    assert.equal(new Set(types.map(({ id }) => id)).size, types.length)
+    assert.deepEqual(typeChoicesForBlock('algèbre', addition), types)
+    assert.equal(firstTypeFor('algèbre', 'addition').id, addition.exerciseType)
+    const { buildTopicWorksheetPages } = await server.ssrLoadModule('/src/components/generator/usePageNavigation.ts')
+    const generated = buildTopicWorksheetPages('algèbre', addition, () => ({}))
+    assert.deepEqual(generated.map(({ exerciseType }) => exerciseType), types.map(({ id }) => id))
+    assert.equal(generated[0].count, 1)
+    assert.equal(generated[1].count, 6)
+  })
+
+  await test('each addition theory produces two editable pages without exercise questions', () => {
+    const lessons = [
+      ['math-theorie-addition', 'introduction'],
+      ['math-theorie-addition-decomposition', 'decomposition'],
+      ['math-theorie-addition-trou', 'trou'],
+      ['math-theorie-addition-colonne', 'colonne'],
+    ]
+    for (const [exerciseType, lesson] of lessons) {
+      const sheets = buildWorksheets([{ ...addition, exerciseType }], 41)
+      assert.equal(sheets.length, 2)
+      for (const [index, sheet] of sheets.entries()) {
+        const block = sheet.blocks[0]
+        assert.equal(Boolean(sheet.isContinuation), index > 0)
+        assert.equal(block.exerciseType, exerciseType)
+        assert.equal(block.itemOffset, index)
+        assert.equal(block.items.length, 1)
+        const [{ layout, mathTheory, answer, noPoints }] = block.items
+        assert.equal(layout, 'theory')
+        assert.equal(answer, '')
+        assert.equal(noPoints, true)
+        assert.equal(mathTheory.topic, 'addition')
+        assert.deepEqual(mathTheory.additionSheet, { lesson, page: index + 1 })
+        assert(mathTheory.goal.split('\n').length >= 2)
+        if (index === 0) {
+          assert(mathTheory.example.length > 0)
+          assert(mathTheory.words.length > 0)
+        } else {
+          assert.equal(mathTheory.example, '')
+          assert(mathTheory.steps.length > 0)
+        }
+      }
+    }
+  })
+
+  await test('addition sheets preserve surrounding exercises and already edited lessons', () => {
+    const exerciseType = 'math-theorie-addition-decomposition'
+    const extraBlocks = [{ topic: 'addition', exerciseType: 'addition-images', count: 2, columns: 2 },
+      { topic: 'addition', exerciseType: 'addition-ligne', count: 1, columns: 1 },
+      { topic: 'addition', exerciseType, count: 1, columns: 1 }]
+    const sheets = buildWorksheets([{ ...addition, extraBlocks }], 41)
+    assert.deepEqual(sheets.map((sheet) => sheet.blocks.map((block) => block.exerciseType)), [
+      [addition.exerciseType], [addition.exerciseType], ['addition-images', 'addition-ligne'], [exerciseType], [exerciseType],
+    ])
+    assert.deepEqual(sheets.map((sheet) => sheet.blocks.map((block) => block.sourceBlockIndex)), [[0], [0], [1, 2], [3], [3]])
+    assert.equal(sheets[2].items.length, 3)
+    assert(sheets[2].items.every((item) => item.mathTheory === undefined))
+
+    const { continuation: _continuation, ...legacy } = mathTheoryLessons.addition
+    const lesson = { ...legacy, topic: 'addition', goal: 'Je réunis mes deux groupes.' }
+    const libreItems = [{ layout: 'theory', mathTheory: lesson, answer: '', noPoints: true }]
+    const restored = buildWorksheets([{ ...addition, libreItems }], 41)
+    assert.equal(restored.length, 1)
+    assert.equal(restored[0].items[0].mathTheory.goal, lesson.goal)
+    assert.equal(restored[0].items[0].mathTheory.additionSheet, undefined)
+  })
+
+  await test('addition pictures represent distinct sums to 5 and reopen with the same answers', async () => {
+    const { buildFicheRecipe, parseFicheRecipe } = await server.ssrLoadModule('/src/fiches/recipe.ts')
+    const pages = [{ ...addition, exerciseType: 'addition-images', count: 10, columns: 2 }]
+    const seed = 41
+    const [sheet] = buildWorksheets(pages, seed)
+    assert.equal(sheet.blocks[0].instruction, 'Compte les objets. Écris le total.')
+    assert.equal(sheet.items.length, 10)
+    assert.equal(new Set(sheet.items.map(({ a, b }) => `${a}+${b}`)).size, 10)
+    assert.deepEqual(new Set(sheet.items.map(({ additionObject }) => additionObject)), new Set(['apple', 'cup', 'book']))
+    for (const { a, b, op, result, answer } of sheet.items) {
+      assert.equal(op, '+')
+      assert(a > 0 && b > 0 && a + b <= 5)
+      assert.equal(result, a + b)
+      assert.equal(answer, String(result))
+    }
+    const saved = buildFicheRecipe({
+      pages, seed, institutional: {}, evalMode: false, pointsPerQuestion: 1, libreMode: false, libreSnapshot: null,
+    })
+    const reopened = parseFicheRecipe(JSON.parse(JSON.stringify(saved)))
+    assert(reopened)
+    assert.deepEqual(buildWorksheets(reopened.pages, reopened.seed)[0].items, sheet.items)
+  })
+
+  await test('TPM continues to generate the original addition theory', () => {
+    const parts = buildWorksheets([{ ...addition, domain: 'tpm' }], 41).map((sheet) => sheet.items[0].mathTheory)
+    assert.equal(parts.length, 6)
+    assert.deepEqual(parts.slice(0, 3).map(({ illustration }) => illustration), ['addition-en-ligne', 'addition-a-trou', 'addition'])
+    assert.equal(parts[2].heading, 'Comment additionner ?')
+    assert(parts.every(({ additionSheet }) => additionSheet === undefined))
+  })
+
   await test('written arithmetic follows the introductory lesson and has its own explanations', () => {
     const parts = (id) => {
       const config = configs.find(({ topic }) => topic === id)
       return buildWorksheets([config], 41).map((sheet) => sheet.items[0].mathTheory)
     }
-    assert.deepEqual(parts('addition').slice(0, 3).map(({ illustration }) => illustration), ['addition-en-ligne', 'addition-a-trou', 'addition'])
-    assert.equal(parts('addition')[2].heading, 'Comment additionner ?')
     const subtraction = typesForTopic('soustraction').filter(({ id }) => id.startsWith(MATH_THEORY_PREFIX))
     const sheets = buildWorksheets(subtraction.map(({ id }) => ({
       ...defaultPage('algèbre'), topic: 'soustraction', exerciseType: id, count: 1, columns: 1,

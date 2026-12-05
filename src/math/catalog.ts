@@ -1,6 +1,6 @@
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
-import { MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitsByTopic } from './theory-lessons'
+import { ADDITION_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitsByTopic } from './theory-lessons'
 import { SUBTRACTION_IMAGES } from './subtraction-objects'
 import { subtractionTheories } from './subtraction-theory'
 import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyType, shapeStudies } from './shape-properties'
@@ -157,10 +157,16 @@ const t = (
   extra: Partial<ExerciseType> = {},
 ): ExerciseType => ({ id, topic, label, description, instruction, visual, ...extra })
 
-const subtractionTheoryTypes = subtractionTheories.map(({ id, label, lesson }) =>
-  t(id, 'soustraction', label, lesson.goal, '', 'texte', {
+const theoryType = (id: string, topic: string, label: string, description: string) =>
+  t(id, topic, label, description, '', 'texte', {
     preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false,
-  }))
+  })
+
+const additionTheoryType = ({ id, label, content }: (typeof ADDITION_THEORY)[keyof typeof ADDITION_THEORY]) =>
+  theoryType(id, 'addition', label, content.title)
+
+const subtractionTheoryTypes = subtractionTheories.map(({ id, label, lesson }) =>
+  theoryType(id, 'soustraction', label, lesson.goal))
 
 export const exerciseTypes: ExerciseType[] = [
   t(
@@ -493,8 +499,22 @@ export const exerciseTypes: ExerciseType[] = [
   t('nombres-suite', 'nombres', 'Suites à trous', 'Compléter une suite numérique.', 'Complétez les termes manquants.', 'suite'),
 
   t('nombres-droite-graduee', 'nombres', 'Lire une droite graduée', 'Déterminer la valeur d’une graduation à partir de deux repères.', 'Donnez la valeur indiquée par chaque flèche.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
+  additionTheoryType(ADDITION_THEORY.introduction),
+  t('addition-images', 'addition', 'Additions en images', 'Additionner deux groupes d’objets, avec un total de 5 au maximum.', 'Compte les objets. Écris le total.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 10, supportsNumberRange: false }),
   t('addition-ligne', 'addition', 'En ligne', 'Calculer 46 + 37 = ?', 'Calculez chaque addition.', 'ligne'),
+  additionTheoryType(ADDITION_THEORY.decomposition),
+  t(
+    'addition-decompose',
+    'addition',
+    'Calcul mental (décomposition)',
+    'Séparer dizaines et unités, les regrouper, puis écrire le résultat.',
+    'Effectuez les calculs comme dans l’exemple.',
+    'ligne',
+    { preferredColumns: 1 },
+  ),
+  additionTheoryType(ADDITION_THEORY.trou),
   t('addition-trou', 'addition', 'En ligne avec des trous', 'Compléter 46 + ? = 83 ou ? + 37 = 83.', 'Complétez le nombre manquant.', 'trou'),
+  additionTheoryType(ADDITION_THEORY.colonne),
   t('addition-colonne', 'addition', 'En colonnes (nombres posés)', 'Les nombres sont déjà alignés dans le tableau.', 'Effectuez les additions en colonnes. Écrivez le résultat et les retenues.', 'colonne', { preferredColumns: 2 }),
   t('addition-colonne-poser', 'addition', 'En colonnes (à poser)', 'Poser soi-même les nombres dans le tableau.', 'Posez les nombres dans le tableau, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
   t(ADDITION_CARRY_TYPE, 'addition', 'Addition avec retenue, pas à pas', 'Compléter des additions posées après un exemple illustré.', 'Calculez chaque addition.', 'colonne', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
@@ -516,15 +536,6 @@ export const exerciseTypes: ExerciseType[] = [
     'Retrouvez les en-têtes, puis complétez le tableau. Chaque case est la somme du nombre de la ligne et de celui de la colonne.',
     'ligne',
     { preferredColumns: 2 },
-  ),
-  t(
-    'addition-decompose',
-    'addition',
-    'Calcul mental (décomposition)',
-    'Séparer dizaines et unités, les regrouper, puis écrire le résultat.',
-    'Effectuez les calculs comme dans l’exemple.',
-    'ligne',
-    { preferredColumns: 1 },
   ),
   t(
     'addition-tableau-melange',
@@ -861,15 +872,11 @@ export const exerciseTypes: ExerciseType[] = [
   t(SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, 'Deviner la forme', 'Identifier une forme à partir de ses propriétés.',
     'Lisez les indices. Écrivez le nom le plus précis de la forme.', 'texte',
     { preferredColumns: 1, preferredCount: 6, maxCount: 12, supportsNumberRange: false }),
-  ...Object.entries(mathTheoryLessons).filter(([topic]) => topic !== 'soustraction').map(([topic, lesson]) =>
-    t(`${MATH_THEORY_PREFIX}${topic}`, topic, 'Théorie', lesson.title, '', 'texte', {
-      preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false,
-    }),
-  ),
+  ...Object.entries(mathTheoryLessons)
+    .filter(([topic]) => topic !== 'addition' && topic !== 'soustraction')
+    .map(([topic, lesson]) => theoryType(`${MATH_THEORY_PREFIX}${topic}`, topic, 'Théorie', lesson.title)),
   ...Object.values(mathTheoryUnitsByTopic).flat().map(({ id, topic, label, parts }) =>
-    t(id, topic, label, parts[0]!.goal, '', 'texte', {
-      preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false,
-    }),
+    theoryType(id, topic, label, parts[0]!.goal),
   ),
   t('glossaire-algebre-mots', 'glossaire-algebre', 'Mots du glossaire', 'Définitions et schémas des termes d’algèbre (opérations, nombres…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: ALGEBRA_GLOSSARY.length }),
   t('glossaire-geometrie-mots', 'glossaire-geometrie', 'Mots du glossaire', 'Définitions et schémas des termes de géométrie (droite, segment, angle…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: GEOMETRY_GLOSSARY.length }),

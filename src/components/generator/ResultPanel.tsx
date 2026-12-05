@@ -187,7 +187,13 @@ export function ResultPanel({
   )
   const physicalPageCount = printA5Pairs?.length ?? printWorksheets.length
   const acmOnly = previewWorksheets.length > 0 && previewWorksheets.every((sheet) => sheet.domain === 'acm')
-  const answersBaseCount = isCalliDomain || isJeuxDomain || logisticsReferenceOnly || acmOnly ? 0 : physicalPageCount
+  const additionTheoryOnly = printWorksheets.length > 0 && printWorksheets.every(({ blocks }) =>
+    blocks.length > 0 && blocks.every(({ items }) =>
+      items.length > 0 && items.every(({ mathTheory }) => Boolean(mathTheory?.additionSheet)),
+    ),
+  )
+  const hasCorrections = !isCalliDomain && !isJeuxDomain && !logisticsReferenceOnly && !acmOnly && !additionTheoryOnly
+  const answersBaseCount = hasCorrections ? physicalPageCount : 0
   /** Corrigé PO : une page pour l’interaction, après la dernière feuille. */
   const correctionFollow = useMemo(() => {
     const seen = new Set<string>()
@@ -222,7 +228,7 @@ export function ResultPanel({
     for (const file of pdfDownloads) URL.revokeObjectURL(file.url)
   }, [pdfDownloads])
   const imageSources = useWorksheetImageSources()
-  const includeCorrections = printCorrections && !isCalliDomain && !isJeuxDomain && !logisticsReferenceOnly && !acmOnly
+  const includeCorrections = printCorrections && hasCorrections
   const printLabel = includeCorrections ? 'Imprimer la fiche et le corrigé' : 'Imprimer la fiche'
   const activePreviewIndex = Math.min(safeSheetIndex, Math.max(0, previewWorksheets.length - 1))
   const activePreview = previewWorksheets[activePreviewIndex]
@@ -379,7 +385,8 @@ export function ResultPanel({
     if (withCorrections === null) return
     const task = new AbortController()
     printTask.current = task
-    const computed = getComputedStyle(document.documentElement)
+    const additionTheory = printWorksheets.some(({ items }) => items.some(({ mathTheory }) => mathTheory?.additionSheet))
+    const computed = getComputedStyle((additionTheory ? printRoot.current : null) ?? document.documentElement)
     const style = Object.fromEntries(Array.from(computed).filter((name) => name.startsWith('--')).map((name) =>
       [name, computed.getPropertyValue(name)]))
     flushSync(() => {

@@ -2,6 +2,7 @@ import type { MathItem } from '@/math/types'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { MathStudySheet } from './math-study-sheet'
 import { SubtractionTheoryView } from './subtraction'
+import { AdditionTheoryView } from './addition-theory'
 
 const visuals = import.meta.glob<string>(['../../math/media/theory/*.png', '../../math/media/theory/falc/*.png'], {
   eager: true,
@@ -11,6 +12,8 @@ const visuals = import.meta.glob<string>(['../../math/media/theory/*.png', '../.
 
 export function MathTheoryView({ lesson }: { lesson: NonNullable<MathItem['mathTheory']> }) {
   if (lesson.subtraction) return <SubtractionTheoryView lesson={lesson} details={lesson.subtraction} />
+  if (lesson.additionSheet) return <AdditionTheoryView lesson={lesson} sheet={lesson.additionSheet} />
+
   const filename = lesson.illustration ? `falc/${lesson.illustration}` : lesson.topic
   const defaultImage = lesson.illustration?.startsWith('/') ? lesson.illustration : visuals[`../../math/media/theory/${filename}.png`]
   const image = lesson.visualSrc || defaultImage
