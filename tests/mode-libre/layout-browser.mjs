@@ -223,6 +223,11 @@ async function checkMobileActions(page) {
   await button(menu, 'Ajouter un exercice').click()
   assert.equal(await editor.getByLabel('Exercice de la page').locator('option').count(), 2)
   assert(await editor.getByLabel('Exercice de la page').isVisible())
+  menu = await openMobileActions(page)
+  await button(menu, 'Retirer cet exercice').press('Enter')
+  await menu.waitFor({ state: 'hidden' })
+  assert(await button(page, 'Actions').and(page.locator(':focus')).isVisible())
+  assert.equal(await editor.getByLabel('Exercice de la page').count(), 0)
 }
 
 async function checkDoubleA5(page, width) {

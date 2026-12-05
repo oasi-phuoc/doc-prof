@@ -38,11 +38,11 @@ export function GeneratorMobileToolbar({
     if (!dialog) return
     function closeAfterAction(event: MouseEvent) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-      const target = event.target
-      if (target === dialog || target instanceof Element &&
-          target.closest('.generator-mobile-menu-body :is(button:not(:disabled), a[href])')) {
-        queueMicrotask(() => dialog?.close())
-      }
+      // Un retrait peut avoir déjà démonté son bouton au moment où le clic atteint le dialogue.
+      const path = event.composedPath()
+      const action = path.some((node) => node instanceof Element && node.matches('button:not(:disabled), a[href]'))
+      const inBody = path.some((node) => node instanceof Element && node.classList.contains('generator-mobile-menu-body'))
+      if (event.target === dialog || action && inBody) queueMicrotask(() => dialog?.close())
     }
     // Les boutons de fichier et de structure peuvent être rendus par un portail React.
     dialog.addEventListener('click', closeAfterAction)
