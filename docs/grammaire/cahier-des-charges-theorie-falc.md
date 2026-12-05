@@ -35,6 +35,17 @@ Le catalogue compte **98 fiches actives dans 19 thèmes**. L’archive contient 
 | Exprimer quelque chose | 11 |
 | **Total** | **98** |
 
+### Fiche pilote « Être au présent »
+
+La fiche A1 suit le cadre des additions. Elle montre d’abord une rencontre en classe, puis trois façons d’employer « être ». La deuxième page donne les formes, les modèles à l’oral, les deux pièges et le résumé. Les illustrations WebP montrent des adultes variés. Elles reprennent le style TCF avec un fond transparent. Le sous-thème « Être » garde son lien vers la fiche et ses exercices.
+
+| Source | Reprise dans le générateur |
+|---|---|
+| Page 1 de la fiche A1 | Objectif, Mots, rappel des pronoms, dialogue, schéma de phrase et exemples Qui, Où, Comment |
+| Page 2 de la fiche A1 | Six lignes de conjugaison illustrées, prononciation, modèles de réponses, âge et équivalence orale de « on est » et « nous sommes » |
+
+[PDF de la fiche A1](implementation/integration-pdf-a1-a2/sources/Fiche%20A1%20-%20etre%20au%20present.pdf) · [Contenu du générateur](../../src/grammaire/theory/etre-guide.ts)
+
 ### Conservation du contenu
 
 - Pour chaque fiche, relever l’identifiant, le niveau, l’objectif et les renvois. Inventorier les règles, les formes des tableaux, les exemples distincts, les distinctions de sens ou de registre, les exceptions, les erreurs expliquées et les médias utiles.

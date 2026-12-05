@@ -1,11 +1,14 @@
 import type { ReactNode } from 'react'
 import { MathTheoryPanel } from '@/components/item-view/math-theory-panel'
+import { TheoryRichText } from '@/components/item-view/theory-marks'
 import { theoryStudyRole, theoryStudyTitle, type StudyTheoryRole } from '@/francais/theory-study'
 import type { MathItem } from '@/math/types'
 import './study-theory.css'
+import './guided-grammar-theory.css'
 
 const panels: Record<StudyTheoryRole, { title: string; accent?: 'goal' | 'words' | 'attention' | 'summary' }> = {
   objective: { title: 'Objectif', accent: 'goal' },
+  recall: { title: 'Je me souviens' },
   discovery: { title: 'Je découvre', accent: 'goal' },
   rule: { title: 'Je comprends' },
   words: { title: 'Mots', accent: 'words' },
@@ -15,15 +18,23 @@ const panels: Record<StudyTheoryRole, { title: string; accent?: 'goal' | 'words'
   summary: { title: 'Je retiens', accent: 'summary' },
 }
 
+type Group = {
+  role: StudyTheoryRole
+  indexes: number[]
+  words?: MathItem['studyTheoryWords']
+  grammar?: MathItem['grammarStudy']
+}
+
 export function StudyTheoryLayout({ items, content, fallbackTitle }: {
   items: readonly MathItem[]
   content: readonly ReactNode[]
   fallbackTitle?: string
 }) {
   const first = items[0]?.theoryBlock
+  const grammar = items.find(item => item.grammarStudy)?.grammarStudy
   const hasTitle = first?.kind === 'heading' && (!first.sub || theoryStudyTitle(first.text) === fallbackTitle)
-  const title = theoryStudyTitle(hasTitle ? first.text : fallbackTitle ?? '')
-  const groups: { role: StudyTheoryRole; indexes: number[]; words?: MathItem['studyTheoryWords'] }[] = []
+  const title = theoryStudyTitle(hasTitle ? first.text : grammar?.title ?? fallbackTitle ?? '')
+  const groups: Group[] = []
 
   items.forEach((item, index) => {
     if (index === 0 && hasTitle) return
@@ -34,26 +45,44 @@ export function StudyTheoryLayout({ items, content, fallbackTitle }: {
     if (previous?.role === role) {
       previous.indexes.push(index)
       previous.words ??= item.studyTheoryWords
-    } else groups.push({ role, indexes: [index], words: item.studyTheoryWords })
+      previous.grammar ??= item.grammarStudy
+    } else groups.push({ role, indexes: [index], words: item.studyTheoryWords, grammar: item.grammarStudy })
   })
 
+  const openingPair = grammar?.strict && groups[0]?.role === 'objective' && groups[1]?.role === 'words'
+  const closingPair = grammar?.strict && groups.at(-2)?.role === 'warning' && groups.at(-1)?.role === 'summary'
+
   return (
-    <article className="addition-theory study-theory">
-      {title && <h2>{title}</h2>}
-      {groups.map(({ role, indexes, words }, index) => (
-        <div className={words?.length ? 'study-theory-stage study-theory-pair' : 'study-theory-stage'} data-study-role={role} key={index}>
-          <MathTheoryPanel {...panels[role]}>
-            <div className="study-theory-blocks">
-              {indexes.map(itemIndex => <div data-study-block={items[itemIndex]?.theoryBlock?.kind} key={itemIndex}>{content[itemIndex]}</div>)}
-            </div>
-          </MathTheoryPanel>
-          {words?.length ? <MathTheoryPanel {...panels.words}>
-            <dl className="study-theory-words">
-              {words.map(([word, definition]) => <div key={word}><dt>{word}</dt><dd>{definition}</dd></div>)}
-            </dl>
-          </MathTheoryPanel> : null}
-        </div>
-      ))}
+    <article className={`addition-theory study-theory${openingPair ? ' has-opening-pair' : ''}${closingPair ? ' has-closing-pair' : ''}`}
+      data-grammar-study={grammar?.strict ? 'guided' : grammar ? 'adapted' : undefined}>
+      {hasTitle && grammar?.level && <p className="grammar-study-level">Fiche {grammar.level}</p>}
+      {title && (!grammar?.strict || hasTitle) && <h2>{title}</h2>}
+      {grammar?.objective && <MathTheoryPanel {...panels.objective}><p>{grammar.objective}</p></MathTheoryPanel>}
+      {grammar?.reminder && <MathTheoryPanel {...panels.recall}><p>{grammar.reminder}</p></MathTheoryPanel>}
+      {groups.map(({ role, indexes, words, grammar: presentation }, index) => {
+        const panel = panels[role]
+        return (
+          <div className={words?.length ? 'study-theory-stage study-theory-pair' : 'study-theory-stage'}
+            data-study-role={role} data-study-layout={presentation?.layout} key={index}>
+            <MathTheoryPanel title={grammar?.strict && role === 'warning' ? 'Attention !' : panel.title}
+              accent={grammar && role === 'discovery' ? undefined : panel.accent}
+              number={presentation?.number}>
+              <div className="study-theory-blocks">
+                {indexes.map(itemIndex => (
+                  <div data-study-block={items[itemIndex]?.theoryBlock?.kind} key={itemIndex}>{content[itemIndex]}</div>
+                ))}
+              </div>
+            </MathTheoryPanel>
+            {words?.length ? <MathTheoryPanel {...panels.words}>
+              <dl className="study-theory-words">
+                {words.map(([word, definition]) => <div key={word}>
+                  <dt><TheoryRichText text={word} /></dt><dd><TheoryRichText text={definition} /></dd>
+                </div>)}
+              </dl>
+            </MathTheoryPanel> : null}
+          </div>
+        )
+      })}
     </article>
   )
 }

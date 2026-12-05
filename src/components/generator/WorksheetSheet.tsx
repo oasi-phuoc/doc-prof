@@ -278,7 +278,8 @@ export function WorksheetSheet({
     !hideChrome && !isJeuxSheet && !page.cePosterSheet && realMapPart !== 'questions' &&
     (Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson || mathStudyOpening || studyOpening)
   const showFooter = !hideChrome && !isJeuxSheet
-  const compactMathHeader = Boolean(asHalf) && (
+  const hasGuidedGrammar = page.items.some(({ grammarStudy }) => grammarStudy?.strict)
+  const compactMathHeader = hasGuidedGrammar || Boolean(asHalf) && (
     hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects }) => subtractionObjects) || page.blocks.some(({ exerciseType }) =>
       Boolean(picturePracticeCapacity(exerciseType, true)) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType)))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'

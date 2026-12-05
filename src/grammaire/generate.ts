@@ -5,6 +5,8 @@ import { tryGenerateGrammaireExerciseBlock } from './exercises/generate'
 import { isGrammaireExerciseType } from './exercises/types'
 import { theoryDocByTypeId } from './theory'
 import { falcLessonBlocks } from './theory/falc-lesson'
+import { guidedGrammarItems } from './theory/guided-theory'
+import { etreGuide } from './theory/etre-guide'
 import { buildGrammarScenario, grammarScenarioFor } from './exercises/parcours'
 import { isGrammaireTheoryType } from './types'
 import { generateGradedGrammarBlock } from './curriculum/generate'
@@ -62,6 +64,12 @@ export function tryGenerateGrammaireBlock(
   const legacyBlocks = normalizeTheoryBlocks(doc.blocks)
   const usesLegacyBreaks = config.tcfPageBreakAfter?.length === legacyBlocks.filter(block => block.kind !== 'page').length
   const falcBlocks = usesLegacyBreaks ? undefined : falcLessonBlocks(doc, config.worksheetPaper)
+  if (doc.id === 'm2' && !usesLegacyBreaks) {
+    const guided = guidedGrammarItems(etreGuide, config.worksheetPaper ?? 'a4')
+    if (!config.tcfPageBreakAfter || config.tcfPageBreakAfter.length === guided.length) {
+      return { instruction: etreGuide.title, items: guided }
+    }
+  }
   const items = (falcBlocks ?? legacyBlocks).reduce<MathItem[]>((result, block) => {
     if (block.kind === 'page') {
       const previous = result[result.length - 1]

@@ -1,8 +1,9 @@
 import type { MathItem } from '@/math/types'
 
-export type StudyTheoryRole = 'objective' | 'discovery' | 'rule' | 'words' | 'example' | 'practice' | 'warning' | 'summary'
+export type StudyTheoryRole = 'objective' | 'recall' | 'discovery' | 'rule' | 'words' | 'example' | 'practice' | 'warning' | 'summary'
 
 const roleByLabel = new Map<string, StudyTheoryRole>([
+  ['Je me souviens', 'recall'],
   ['Je regarde', 'discovery'],
   ['Je découvre', 'discovery'],
   ['Je comprends', 'rule'],

@@ -42,6 +42,7 @@ export type GrammarTheoryBlock =
       colHeader?: boolean
       rowHeader?: boolean
       illustrations?: ReadonlyArray<Pick<TheoryImageCell, 'src' | 'alt'> | null>
+      illustrationLabel?: string
       /**
        * Largeurs de colonnes. Nombre = pourcentage (50, 33…). Chaîne CSS (`8em`, `30%`).
        * Défaut : parts égales (50/50, 33/33/33…). `table-layout: auto` laisse

@@ -579,7 +579,7 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
                   <TheoryInlineContent text={header} />
                 </th>
               ))}
-              {illustrated && <th scope="col" className="theory-table-illustration">Illustration</th>}
+              {illustrated && <th scope="col" className="theory-table-illustration">{block.illustrationLabel ?? 'Illustration'}</th>}
             </tr>
           </thead>
         ) : null}

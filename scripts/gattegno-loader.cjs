@@ -10,8 +10,13 @@ function load(file) {
   if (cache.has(file)) return cache.get(file).exports
   const module = { exports: {} }; cache.set(file, module)
   if (file.endsWith('.json')) { const raw=JSON.parse(fs.readFileSync(file,'utf8')); module.exports=/\/src\/(?:tcf\/content\/[^/]+\/(?:ce|co)\.json|grammaire\/exercises\/co-bank\.json)$/.test(file)?load(path.join(root,'src/tcf/editorial-json.mjs')).normalizeEditorialBank(raw):raw; return module.exports }
+  if (file.endsWith('.css')) return module.exports
   if (/\.(?:webp|svg|png|jpg)$/.test(file)) { module.exports=file; return file }
-  const source = fs.readFileSync(file, 'utf8').replace(/import\.meta\.glob(?:<[^>]+>)?\('([^']+)',\s*\{[^}]*\}\)/g, (_match,pattern) => `require(${JSON.stringify('__eager_glob__:'+pattern)})`)
+  const globImport = /import\.meta\.glob(?:<[^>]+>)?\(\s*('[^']+'|\[[^\]]+\])\s*,\s*\{[^}]*\}\)/g
+  const source = fs.readFileSync(file, 'utf8').replace(globImport, (_match, input) => {
+    const globs = [...input.matchAll(/'([^']+)'/g)].map(([, pattern]) => `require(${JSON.stringify('__eager_glob__:' + pattern)})`)
+    return globs.length === 1 ? globs[0] : `Object.assign({}, ${globs.join(', ')})`
+  })
     .replace(/\bimport\.meta\.env\b/g, '__testViteEnv')
   const code = ts.transpileModule(source, {
     fileName: /\.tsx?$/.test(file) ? file : undefined,

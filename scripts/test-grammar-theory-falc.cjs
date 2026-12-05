@@ -104,14 +104,27 @@ for (const doc of docs) {
   const readBlocks = sheets => sheets.flatMap(sheet => sheet.items.map(item => item.theoryBlock))
   const a4 = buildWorksheets([config], 1)
   const a5 = buildWorksheets([pageForA5Half(config, 'left')], 1)
-  assert.deepEqual(readBlocks(a4), printed, doc.typeId)
-  assert.deepEqual(readBlocks(a5), printed, doc.typeId)
+  if (doc.id === 'm2') {
+    assert.equal(a4.length, 2, doc.typeId)
+    assert.deepEqual(readBlocks(a4), readBlocks(a5), doc.typeId)
+    const active = a4.flatMap(sheet => sheet.items)
+    assert(active.every(item => item.grammarStudy?.strict && item.noPoints && item.answer === ''))
+    assert(!active.some(item => item.theoryBlock.kind === 'practice'))
+    assert.deepEqual([...new Set(active.map(({ studyTheoryRole }) => studyTheoryRole).filter(Boolean))],
+      ['objective', 'words', 'recall', 'discovery', 'rule', 'example', 'practice', 'warning', 'summary'])
+    const conjugation = active.find(item => item.grammarStudy.layout === 'forms' && item.theoryBlock.kind === 'table').theoryBlock
+    assert.deepEqual(conjugation.rows.map(row => row[1].replace(/\{\/?verbe\}/gu, '')), ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'])
+    assert.equal(conjugation.illustrations.length, 6)
+  } else {
+    assert.deepEqual(readBlocks(a4), printed, doc.typeId)
+    assert.deepEqual(readBlocks(a5), printed, doc.typeId)
+    assert.deepEqual(a4.flatMap(sheet => sheet.items.map(item => item.grammarTheoryPart).filter(Boolean)),
+      ['title', 'discovery', 'rule', 'practice'], doc.typeId)
+  }
   assert(a4.every(sheet => sheet.items.at(-1).theoryBlock.kind !== 'heading'), doc.typeId)
   assert(a5.every(sheet => sheet.items.at(-1).theoryBlock.kind !== 'heading'), doc.typeId)
   assert(a4.every(sheet => sheet.items.every(item => item.grammarTheoryFalc)), doc.typeId)
   assert(a4.length <= 2, doc.typeId)
-  assert.deepEqual(a4.flatMap(sheet => sheet.items.map(item => item.grammarTheoryPart).filter(Boolean)),
-    ['title', 'discovery', 'rule', 'practice'], doc.typeId)
 
   const route = buildTopicWorksheetPages('grammaire', config, () => ({}))
   assert(route.some(page => page.exerciseType === doc.typeId), doc.typeId)
@@ -132,6 +145,11 @@ const oldBreaks = [false, false, false, false, true, false]
 const legacyItems = tryGenerateGrammaireBlock({ ...etre, tcfPageBreakAfter: oldBreaks }, 1).items
 assert.equal(legacyItems.length, oldBreaks.length)
 assert(legacyItems.some(item => item.theoryBlock?.kind === 'section'))
+const previousFalc = falcLessonBlocks(theoryDocByTypeId[etre.exerciseType]).filter(block => block.kind !== 'page')
+const previousBreaks = previousFalc.map((_, index) => index === 5)
+const previousItems = tryGenerateGrammaireBlock({ ...etre, tcfPageBreakAfter: previousBreaks }, 1).items
+assert.deepEqual(previousItems.map(item => item.theoryBlock), previousFalc)
+assert(previousItems.every(item => !item.grammarStudy))
 const libreItems = structuredClone(legacyItems)
 libreItems[1].theoryBlock.text = 'J’habite près de la gare.'
 const reopened = buildWorksheets([{

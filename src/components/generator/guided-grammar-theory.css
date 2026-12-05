@@ -1,0 +1,101 @@
+.addition-theory.study-theory[data-grammar-study="guided"] {
+  --study-size: 14pt;
+  --study-image-height: 23mm;
+  --addition-gap: 1.5mm;
+  --addition-padding: 1.15mm;
+  line-height: 1.31;
+}
+
+.study-theory[data-grammar-study] .exercise-item.layout-theory { min-height: 0; }
+.study-theory[data-grammar-study="guided"] > h2 { font-size: 23pt; }
+.study-theory[data-grammar-study="guided"] .addition-theory-step > h3 { font-size: 16pt; }
+.grammar-study-level {
+  color: color-mix(in srgb, var(--addition-theme) 55%, #20202b);
+  font-weight: 700;
+}
+
+.study-theory.has-opening-pair { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+.study-theory.has-opening-pair > * { grid-column: 1 / -1; }
+.study-theory.has-opening-pair > [data-study-role="objective"] { grid-column: 1; }
+.study-theory.has-opening-pair > [data-study-role="words"] { grid-column: 2; }
+.study-theory.has-opening-pair > :is([data-study-role="objective"], [data-study-role="words"]) > section { height: 100%; }
+
+.worksheet-sheet .study-theory.has-closing-pair { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+.worksheet-sheet .study-theory.has-closing-pair > * { grid-column: 1 / -1; }
+.worksheet-sheet .study-theory.has-closing-pair > [data-study-role="warning"] { grid-column: 1; }
+.worksheet-sheet .study-theory.has-closing-pair > [data-study-role="summary"] { grid-column: 2; }
+.worksheet-sheet .study-theory.has-closing-pair > :is([data-study-role="warning"], [data-study-role="summary"]) > section { height: 100%; }
+.worksheet-sheet .a5-half .study-theory.has-closing-pair { grid-template-columns: 1fr; }
+.worksheet-sheet .a5-half .study-theory.has-closing-pair > [data-study-role] { grid-column: 1; }
+
+.study-theory[data-grammar-study="guided"] .theory-mark-subject {
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  padding-inline: 0.16em;
+}
+.study-theory[data-grammar-study="guided"] .theory-mark-ending { text-decoration-style: dotted; }
+.study-theory[data-grammar-study="guided"] [data-study-role="words"] :is(.theory-mark-subject, .theory-mark-verb, .theory-mark-ending) {
+  border: 0;
+  padding: 0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.study-theory [data-study-layout="dialogue"] .study-theory-blocks {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 1.6mm 2.5mm;
+}
+.study-theory [data-study-layout="dialogue"] .study-theory-blocks > [data-study-block="image"] { grid-column: 1; }
+.study-theory [data-study-layout="dialogue"] .study-theory-blocks > [data-study-block="section"] { grid-column: 2; }
+.study-theory [data-study-layout="dialogue"] .grammar-support-image img {
+  width: 100%;
+  max-height: 32mm;
+}
+.study-theory [data-study-layout="dialogue"] .theory-section-content { gap: 0.8mm; }
+.study-theory [data-study-layout="dialogue"] .theory-section-content > .theory-text { width: auto; min-width: 0; }
+.study-theory [data-study-layout="dialogue"] .theory-section-content .theory-paragraph {
+  border: 1px solid #76818c;
+  border-radius: 3mm;
+  padding: .2mm 1.6mm;
+  width: auto;
+}
+.study-theory [data-study-layout="dialogue"] .theory-section-content > :nth-child(even) { margin-inline-start: 3mm; }
+.study-theory [data-study-layout="dialogue"] .theory-section-content > :nth-child(odd) { margin-inline-end: 3mm; }
+
+.study-theory [data-study-layout="forms"] .theory-table-illustration { padding-block: .2mm; }
+.study-theory [data-study-layout="forms"] .theory-table-illustration img { height: 9mm; }
+.study-theory [data-study-layout="forms"] .theory-table tbody tr:nth-child(4) > * { border-top: 2px solid currentColor; }
+.study-theory [data-study-layout="forms"] .theory-table tbody td:nth-child(2) .theory-mark-verb {
+  font-size: 18pt;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.study-theory [data-study-layout="map"] .theory-tabs tbody td { padding-inline: 1mm; }
+
+.grammar-theory-reading .study-theory.has-opening-pair { grid-template-columns: 1fr; }
+.grammar-theory-reading .study-theory.has-opening-pair > [data-study-role] { grid-column: 1; }
+.grammar-theory-reading .study-theory [data-study-layout="dialogue"] .study-theory-blocks {
+  grid-template-columns: 1fr;
+}
+.grammar-theory-reading .study-theory [data-study-layout="dialogue"] .study-theory-blocks > * { grid-column: 1; }
+
+.a5-half .addition-theory.study-theory[data-grammar-study="guided"] {
+  --study-size: 10.5pt;
+  --study-image-height: 18mm;
+  --addition-padding: 1.2mm;
+}
+.a5-half .study-theory[data-grammar-study="guided"] > h2 { font-size: 16pt; }
+.a5-half .study-theory[data-grammar-study="guided"] .addition-theory-step > h3 { font-size: 12pt; }
+.a5-half .study-theory [data-study-layout="forms"] .theory-table tbody td:nth-child(2) .theory-mark-verb { font-size: 13pt; }
+
+.study-theory[data-grammar-study="guided"] [data-study-role="recall"] .theory-image-table img { height: 13mm; }
+.study-theory[data-grammar-study="guided"] .theory-image-table figcaption { margin-top: .6mm; line-height: 1.2; }
+.study-theory[data-grammar-study="guided"] [data-study-role="rule"] .theory-image-table img { height: 14mm; }
+
+.study-theory [data-study-layout="forms"] col:nth-child(1) { width: 22% !important; }
+.study-theory [data-study-layout="forms"] col:nth-child(2) { width: 15% !important; }
+.study-theory [data-study-layout="forms"] col:nth-child(3) { width: 51% !important; }
+.study-theory [data-study-layout="forms"] col:nth-child(4) { width: 12% !important; }
+.study-theory[data-grammar-study="guided"] .item-content { line-height: inherit; }
+.study-theory[data-grammar-study="guided"] .study-theory-blocks { row-gap: .65mm; }

@@ -598,6 +598,7 @@ export type MathItem = {
   grammarTheoryPart?: 'title' | 'discovery' | 'rule' | 'practice'
   studyTheoryRole?: import('@/francais/theory-study').StudyTheoryRole
   studyTheoryWords?: readonly (readonly [string, string])[]
+  grammarStudy?: import('@/grammaire/theory/guided-theory').GrammarStudyPresentation
   /** Étape du parcours, conservée avec l’activité dans la fiche enregistrée. */
   grammarScenarioStage?: number
   /** Entrée de glossaire maths (mot + définition + schéma). */

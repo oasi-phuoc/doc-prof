@@ -197,7 +197,10 @@ export function ResultPanel({
     (domain === 'algèbre' || domain === 'géométrie') && items.length > 0 &&
     items.every(({ mathTheory, layout }) => Boolean(mathTheory) || layout === 'glossary'),
   )
-  const hasCorrections = !isCalliDomain && !isJeuxDomain && !logisticsReferenceOnly && !acmOnly && !mathStudyOnly
+  const grammarReadingOnly = printWorksheets.length > 0 && printWorksheets.every(({ items }) =>
+    items.length > 0 && items.every(({ grammarStudy, theoryBlock }) => grammarStudy?.strict && theoryBlock?.kind !== 'practice'),
+  )
+  const hasCorrections = !isCalliDomain && !isJeuxDomain && !logisticsReferenceOnly && !acmOnly && !mathStudyOnly && !grammarReadingOnly
   const answersBaseCount = hasCorrections ? physicalPageCount : 0
   /** Corrigé PO : une page pour l’interaction, après la dernière feuille. */
   const correctionFollow = useMemo(() => {
@@ -390,9 +393,10 @@ export function ResultPanel({
     if (withCorrections === null) return
     const task = new AbortController()
     printTask.current = task
-    const hasMathStudy = printWorksheets.some(({ domain, items }) =>
-      (domain === 'algèbre' || domain === 'géométrie') && items.some(({ mathTheory }) => mathTheory))
-    const computed = getComputedStyle((hasMathStudy ? printRoot.current : null) ?? document.documentElement)
+    const hasThematicStudy = printWorksheets.some(({ domain, items }) =>
+      (domain === 'algèbre' || domain === 'géométrie') && items.some(({ mathTheory }) => mathTheory) ||
+      domain === 'grammaire' && items.some(({ grammarStudy }) => grammarStudy))
+    const computed = getComputedStyle((hasThematicStudy ? printRoot.current : null) ?? document.documentElement)
     const style = Object.fromEntries(Array.from(computed).filter((name) => name.startsWith('--')).map((name) =>
       [name, computed.getPropertyValue(name)]))
     flushSync(() => {
