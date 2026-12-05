@@ -400,4 +400,22 @@ const a1Lessons: readonly SchoolLesson[] = [
   },
 ]
 
-export const SCHOOL_LESSONS = [...a1Lessons, ...SCHOOL_A2_LESSONS, ...SCHOOL_B1_LESSONS]
+const clockLesson = a1Lessons.find(({ id }) => id === 'heure')!
+const scheduleLesson = a1Lessons.find(({ id }) => id === 'horaires')!
+const timeLesson: SchoolLesson = {
+  ...clockLesson,
+  objective: 'Je lis une horloge et un emploi du temps. Je dis l’heure d’un cours ou d’un rendez-vous. Je préviens en cas de retard.',
+  words: [...clockLesson.words, ...scheduleLesson.words],
+  completion: [...clockLesson.completion, ...scheduleLesson.completion],
+}
+
+export const SCHOOL_LESSONS = [
+  ...a1Lessons.filter(lesson => lesson !== scheduleLesson).map(lesson => lesson === clockLesson ? timeLesson : lesson),
+  ...SCHOOL_A2_LESSONS,
+  ...SCHOOL_B1_LESSONS,
+]
+
+/** Les deux sources gardent leurs identifiants de documents et d’illustrations. */
+export function schoolLessonSources(lesson: SchoolLesson): readonly SchoolLesson[] {
+  return lesson === timeLesson ? [clockLesson, scheduleLesson] : [lesson]
+}

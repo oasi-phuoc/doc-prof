@@ -4,7 +4,7 @@ import { resolveQuestionForm } from '@/tcf/formes'
 import type { TcfCoComplet, TcfNiveau, TcfQuestion } from '@/tcf/types'
 import { isSchoolKind } from './catalog'
 import audioBank from './audios.json'
-import { SCHOOL_LESSONS } from './lecons'
+import { SCHOOL_LESSONS, schoolLessonSources } from './lecons'
 import reusedAudios from './reused-audios.json'
 import type { SchoolAudio, SchoolLesson, SchoolLevel } from './types'
 import { schoolQuestion } from './questions'
@@ -45,17 +45,24 @@ function reusedTrack(lesson: SchoolLesson, reference: ListeningReference): Schoo
   return [{ id, label, level: levelByNiveau[niveau], bankId, exercise, statements }]
 }
 
-const listeningBanks = new Map(SCHOOL_LESSONS.map((lesson) => [
-  `vie-scolaire-${lesson.id}-co`,
-  [
-    ...(localTracks[lesson.id] ?? []).map(({ id, label, src, transcript, questions, statements, bankId }): SchoolListeningTrack => ({
-      id, label, level: lesson.level, bankId, statements,
-      exercise: listeningExercise(lesson, id, lesson.title, schoolTcfLevels[lesson.level],
-        { audio: src, transcription: transcript }, questions.map(schoolQuestion)),
-    })),
-    ...(references[lesson.id] ?? []).flatMap((reference) => reusedTrack(lesson, reference)),
-  ],
-]))
+function localTracksForLesson(lesson: SchoolLesson): SchoolListeningTrack[] {
+  return (localTracks[lesson.id] ?? []).map(({ id, label, src, transcript, questions, statements, bankId }) => ({
+    id, label, level: lesson.level, bankId, statements,
+    exercise: listeningExercise(lesson, id, lesson.title, schoolTcfLevels[lesson.level],
+      { audio: src, transcription: transcript }, questions.map(schoolQuestion)),
+  }))
+}
+
+const listeningBanks = new Map(SCHOOL_LESSONS.map((lesson) => {
+  const sources = schoolLessonSources(lesson)
+  return [
+    `vie-scolaire-${lesson.id}-co`,
+    [
+      ...sources.flatMap(localTracksForLesson),
+      ...sources.flatMap(source => (references[source.id] ?? []).flatMap(reference => reusedTrack(source, reference))),
+    ],
+  ]
+}))
 
 export function vieScolaireAudiosForType(typeId: string): readonly SchoolListeningTrack[] {
   return isSchoolKind(typeId, 'co') ? listeningBanks.get(typeId) ?? [] : []

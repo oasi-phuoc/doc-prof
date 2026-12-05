@@ -64,6 +64,7 @@ import { normalizeLegacySanteBlock, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_COMPREHENSI
 import { tryGenerateSocieteBlock } from '@/societe/generate'
 import { isSocieteTheoryType } from '@/societe/types'
 import { schoolPageBreaks, tryGenerateVieScolaireBlock } from '@/vie-scolaire/generate'
+import { normalizeSchoolPage } from '@/vie-scolaire/legacy'
 import { isVieScolaireTheoryType } from '@/vie-scolaire/types'
 import { isTcmCfrConsignesType, TCM_CFR_MAX_SCORE } from '@/tcm-cfr/test'
 import { tryGenerateTcmCscBlock } from '@/tcm-csc/generate'
@@ -477,13 +478,14 @@ function isUnnumberedExercise(typeId: string): boolean {
 }
 
 export function buildPage(
-  config: PageConfig,
+  input: PageConfig,
   seed: number,
   startExercise = 1,
   worksheetSeed = seed,
   logistiqueEvaluation = true,
-  soutienSources = collectSoutienWords([config], seed),
+  soutienSources = collectSoutienWords([input], seed),
 ): WorksheetPage {
+  const config = input.domain === 'vie-scolaire' ? normalizeSchoolPage(input) : input
   // CE « Lire des instructions » : 1 document = 1 exercice (pas 2 docs dans le même).
   const page = expandTcfInstructionDocuments(config, seed)
   const blocksIn = page.domain === 'santé' ? pageBlocks(page).map(normalizeLegacySanteBlock) : pageBlocks(page)

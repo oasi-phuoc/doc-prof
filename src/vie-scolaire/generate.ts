@@ -6,7 +6,7 @@ import { shuffle, type Rng } from '@/math/rng'
 import type { MathItem, PageConfig } from '@/math/types'
 import type { TcfCoComplet } from '@/tcf/types'
 import { SCHOOL_KINDS, isSchoolKind } from './catalog'
-import { SCHOOL_LESSONS } from './lecons'
+import { SCHOOL_LESSONS, schoolLessonSources } from './lecons'
 import { selectedSchoolAudio } from './listening'
 import { schoolCommunicationBank } from './communication'
 import { isVieScolaireType, type SchoolLesson, type SchoolLevel, type SchoolPicture } from './types'
@@ -35,8 +35,12 @@ export function schoolPageBreaks(typeId: string, count: number, columns: number,
     const questionsPerPage = a5 ? 2 : 5
     return Array.from({ length: count }, (_, index) => index % questionsPerPage === 0)
   }
-  if (!a5) return
-  if (isSchoolKind(typeId, 'pratique') && count > 3) return [false, true]
+  if (isSchoolKind(typeId, 'pratique')) {
+    const questionsPerPage = a5 ? 2 : 6
+    if (count > (a5 ? 3 : questionsPerPage)) {
+      return Array.from({ length: count }, (_, index) => (index + 1) % questionsPerPage === 0)
+    }
+  }
 }
 
 function theory(block: GrammarTheoryBlock): MathItem {
@@ -82,8 +86,15 @@ export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
   if (!lesson || !type) return null
   const instruction = type[2]
   switch (kind) {
-    case 'theorie':
-      return { instruction: lesson.title, items: theoryItems(lesson, config.worksheetPaper === 'a5') }
+    case 'theorie': {
+      const sources = schoolLessonSources(lesson)
+      const items = sources.flatMap((source, index) => {
+        const section = theoryItems(source, config.worksheetPaper === 'a5')
+        if (index < sources.length - 1) section[section.length - 1]!.theoryPageBreakAfter = true
+        return section
+      })
+      return { instruction: lesson.title, items }
+    }
     case 'lexique': {
       const recall = Boolean(config.grammarVocabRecall)
       const entries = shuffle(rng, lesson.words)

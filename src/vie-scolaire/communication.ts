@@ -3,7 +3,7 @@ import { grammarBankFor } from '@/grammaire/curriculum/registry'
 import { createRng } from '@/math/rng'
 import { tcfExerciseById } from '@/tcf/loader'
 import type { TcfCeExercise, TcfExercise, TcfPeExercise, TcfPoImageInteraction } from '@/tcf/types'
-import { SCHOOL_LESSONS } from './lecons'
+import { SCHOOL_LESSONS, schoolLessonSources } from './lecons'
 import { schoolTcfLevels } from './listening'
 import { schoolQuestion } from './questions'
 import type { SchoolLesson, SchoolLevel } from './types'
@@ -169,18 +169,22 @@ function referenceSupport(lesson: SchoolLesson, kind: SchoolCommunicationKind, r
 export function schoolCommunicationBank(topic: string, kind: SchoolCommunicationKind): SchoolCommunicationSupport[] {
   const lesson = lessons.get(topic.replace(/^vie-scolaire-/, ''))
   if (!lesson) return []
-  const legacy = legacySupport(lesson, kind)
-  const reused = (references[lesson.id]?.[kind] ?? []).flatMap(reference => referenceSupport(lesson, kind, reference))
+  const sources = schoolLessonSources(lesson)
+  const reused = sources.flatMap(source =>
+    (references[source.id]?.[kind] ?? []).flatMap(reference => referenceSupport(source, kind, reference)))
   if (kind === 'po') {
-    const written = (oralFiles[`./banks/${lesson.id}-oral.json`] ?? [])
-      .filter(entry => entry.images.length === (lesson.level === 'A1' ? 4 : 1))
-      .map(entry => authoredSpeaking(lesson, entry))
+    const written = sources.flatMap(source => (oralFiles[`./banks/${source.id}-oral.json`] ?? [])
+      .filter(entry => entry.images.length === (source.level === 'A1' ? 4 : 1))
+      .map(entry => authoredSpeaking(source, entry)))
     const bank = [...written, ...reused]
-    return bank.length ? bank : [legacy]
+    return bank.length ? bank : sources.map(source => legacySupport(source, kind))
   }
-  const written = (caseFiles[`./banks/${lesson.id}-cases.json`] ?? []).map(entry =>
-    kind === 'ce' ? authoredReading(lesson, entry) : authoredWriting(lesson, entry))
-  return [legacy, ...written, ...reused]
+  const written = sources.flatMap(source => [
+    legacySupport(source, kind),
+    ...(caseFiles[`./banks/${source.id}-cases.json`] ?? []).map(entry =>
+      kind === 'ce' ? authoredReading(source, entry) : authoredWriting(source, entry)),
+  ])
+  return [...written, ...reused]
 }
 
 export function schoolReadingArtworkJobs() {

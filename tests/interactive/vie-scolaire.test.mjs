@@ -4,27 +4,31 @@ import { test } from 'node:test'
 
 const require = createRequire(import.meta.url)
 const { load, root } = require('../../scripts/gattegno-loader.cjs')
-const { typesForTopic, defaultPage } = load(root + '/src/math/catalog.ts')
+const { topics, typesForTopic, defaultPage } = load(root + '/src/math/catalog.ts')
 const { SCHOOL_LESSONS } = load(root + '/src/vie-scolaire/lecons.ts')
 const { vieScolaireAudiosForType } = load(root + '/src/vie-scolaire/listening.ts')
 const { schoolCommunicationBank } = load(root + '/src/vie-scolaire/communication.ts')
 const { buildWorksheets } = load(root + '/src/math/generate.ts')
+const { parseFicheRecipe } = load(root + '/src/fiches/recipe.ts')
 const { ceArtFor } = load(root + '/src/tcf/ce-art.ts')
 const { tcfExerciseById } = load(root + '/src/tcf/loader.ts')
 const { validateTcfExercise } = load(root + '/src/tcf/validate.ts')
 const original = require('../../src/vie-scolaire/audios.json')
 const imported = require('../../src/vie-scolaire/reused-audios.json')
 const references = require('../../src/vie-scolaire/banks/references.json')
+const sourceIdsFor = id => id === 'heure' ? ['heure', 'horaires'] : [id]
 
 test('la liste des types se termine par CO, CE, PE et PO et chaque piste référencée est utilisable', () => {
   for (const { id } of SCHOOL_LESSONS) {
     const topic = `vie-scolaire-${id}`
+    const sources = sourceIdsFor(id)
+    const local = sources.flatMap(source => original[source])
     assert.deepEqual(typesForTopic(topic).slice(-4).map((type) => type.id), ['co', 'ce', 'pe', 'po'].map((kind) => `${topic}-${kind}`))
     const tracks = vieScolaireAudiosForType(`${topic}-co`)
-    assert.equal(tracks.length, original[id].length + imported[id].length, topic)
+    assert.equal(tracks.length, local.length + sources.flatMap(source => imported[source]).length, topic)
     assert.equal(new Set(tracks.map(({ id }) => id)).size, tracks.length, topic)
-    assert.deepEqual(tracks.slice(0, original[id].length).map(({ id, exercise }) => [id, exercise.support.audio]),
-      original[id].map(({ id, src }) => [id, src]), topic)
+    assert.deepEqual(tracks.slice(0, local.length).map(({ id, exercise }) => [id, exercise.support.audio]),
+      local.map(({ id, src }) => [id, src]), topic)
     for (const { exercise } of tracks) assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
   }
 })
@@ -49,19 +53,72 @@ test('un extrait sélectionné conserve ses propres questions, sa transcription 
   assert(quiz.grammarCoTrueFalse.every(({ evidence }) => evidence.length))
 })
 
-test('les 19 thèmes proposent 25 CE et 25 PE originaux, avec les lectures reprises en complément', () => {
+test('les thèmes proposent les CE et PE originaux et les lectures reprises, avec leurs visuels', () => {
   for (const { id } of SCHOOL_LESSONS) {
+    const sources = sourceIdsFor(id)
+    const originalCount = 25 * sources.length
     const readings = schoolCommunicationBank(id, 'ce')
     const writings = schoolCommunicationBank(id, 'pe')
-    assert.equal(readings.length, 25 + references[id].ce.length, id)
-    assert.equal(writings.length, 25, id)
-    assert.equal(new Set(readings.slice(0, 25).map(({ exercise }) => exercise.support.texte)).size, 25, id)
-    assert.equal(new Set(writings.map(({ exercise }) => exercise.support.consigne)).size, 25, id)
+    assert.equal(readings.length, originalCount + sources.flatMap(source => references[source].ce).length, id)
+    assert.equal(writings.length, originalCount, id)
+    assert.equal(new Set(readings.slice(0, originalCount).map(({ exercise }) => exercise.support.texte)).size, originalCount, id)
+    assert.equal(new Set(writings.map(({ exercise }) => exercise.support.consigne)).size, originalCount, id)
     for (const { exercise } of [...readings, ...writings]) {
       assert.deepEqual(validateTcfExercise(exercise).errors, [], exercise.id)
       if (exercise.competence === 'CE') assert(ceArtFor(exercise)?.src, exercise.id)
     }
   }
+})
+
+test('Lire et dire l’heure regroupe les phrases, le vocabulaire et les supports scolaires', () => {
+  const topic = 'vie-scolaire-heure'
+  const exerciseType = `${topic}-pratique`
+  assert(topics.some(({ id, label }) => id === topic && label === 'A1 · Lire et dire l’heure'))
+  assert(!topics.some(({ id }) => id === 'vie-scolaire-horaires'))
+  const lesson = SCHOOL_LESSONS.find(({ id }) => id === 'heure')
+  assert.equal(lesson.words.length, 12)
+  const { preferredCount, maxCount } = typesForTopic(topic).find(({ id }) => id === exerciseType)
+  assert.equal(preferredCount, 8)
+  assert.equal(maxCount, 8)
+  for (const [worksheetPaper, sizes] of [['a4', [6, 2]], ['a5', [2, 2, 2, 2]]]) {
+    const sheets = buildWorksheets([{ ...defaultPage('vie-scolaire'), topic, exerciseType, count: preferredCount, worksheetPaper }], 42)
+    assert.deepEqual(sheets.map(({ items }) => items.length), sizes)
+    assert.deepEqual(sheets.flatMap(({ items }) => items.map(({ prompt }) => prompt)), lesson.completion.map(({ prompt }) => prompt))
+  }
+  const oral = schoolCommunicationBank(topic, 'po').map(({ exercise }) => exercise.id)
+  assert(oral.includes('vie-scolaire-heure-po-se-retrouver-au-portail'))
+  assert(oral.includes('vie-scolaire-horaires-po-demander-quand-se-termine-la-pause'))
+  const theory = buildWorksheets([{ ...defaultPage('vie-scolaire'), topic, exerciseType: `${topic}-theorie` }], 42)
+  assert(theory.some(({ items }) => items.some(({ theoryBlock }) => theoryBlock?.kind === 'table' &&
+    theoryBlock.headers.includes('Début') && theoryBlock.headers.includes('Fin'))))
+})
+
+test('une ancienne fiche d’horaires conserve son support et rejoint le thème fusionné', () => {
+  const page = {
+    ...defaultPage('vie-scolaire'),
+    topic: 'vie-scolaire-horaires',
+    exerciseType: 'vie-scolaire-horaires-ce',
+    schoolSupportId: 'vie-scolaire-horaires-ce-un-retard-a-cause-du-bus',
+    tcfCeFormat: 'image',
+    extraBlocks: [{ ...defaultPage('vie-scolaire'), topic: 'vie-scolaire-horaires', exerciseType: 'vie-scolaire-horaires-co' }],
+  }
+  const recipe = parseFicheRecipe({
+    version: 1, pages: [page], seed: 42, institutional: {}, evalMode: false,
+    pointsPerQuestion: 1, libreMode: true, libreSnapshot: [page],
+  })
+  const [migrated] = recipe.pages
+  assert.equal(migrated.topic, 'vie-scolaire-heure')
+  assert.equal(migrated.exerciseType, 'vie-scolaire-heure-ce')
+  assert.equal(migrated.schoolSupportId, page.schoolSupportId)
+  assert.equal(migrated.extraBlocks[0].exerciseType, 'vie-scolaire-heure-co')
+  assert.equal(migrated.extraBlocks[0].grammarCoAudioId, 'horaires-1')
+  assert.deepEqual(recipe.libreSnapshot, recipe.pages)
+  const items = buildWorksheets([migrated], 42).flatMap(({ items }) => items)
+  const support = items.find(({ tcf }) => tcf?.kind === 'support' && tcf.exercise.competence === 'CE').tcf
+  assert.equal(support.exercise.id, page.schoolSupportId)
+  assert.equal(support.ceFormat, 'image')
+  assert(ceArtFor(support.exercise)?.src)
+  assert.equal(items.find(({ tcf }) => tcf?.kind === 'audio_cadre')?.tcf.audioSrc, original.horaires[0].src)
 })
 
 test('la lecture choisie conserve le document et les questions dans les deux formats', () => {

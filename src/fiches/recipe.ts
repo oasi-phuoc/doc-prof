@@ -12,6 +12,7 @@ import type { Domain, PageConfig } from '@/math/types'
 import { normalizeLegacyPhraseBlock } from '@/francais/phrase-themes'
 import { normalizeGrammarCoBlock } from '@/grammaire/exercises/co-themes'
 import { normalizeSocieteBlock } from '@/societe/legacy'
+import { normalizeSchoolPage } from '@/vie-scolaire/legacy'
 import { freezeGrammarPages, validGrammarRecipePages } from '@/grammaire/curriculum/recipe'
 import { readSessionUser } from '@/fiches/session'
 import { validLibreMetadata, validLibreRaster } from '@/fiches/libre-metadata'
@@ -130,6 +131,7 @@ function migratePage(page: PageConfig): PageConfig {
     exerciseType: migrateDomainToken(page.exerciseType),
     extraBlocks: extra,
   }
+  if (migrated.domain === 'vie-scolaire') return normalizeSchoolPage(migrated)
   if (migrated.domain === 'santé') return normalizeLegacySanteBlock(migrated)
   return migrated.domain === 'gattegno' ? normalizeLegacyPhraseBlock(migrated)
     : migrated.domain === 'grammaire' ? normalizeGrammarCoBlock(migrated)
