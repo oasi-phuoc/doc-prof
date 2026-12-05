@@ -1,3 +1,4 @@
+import { ActivityQuestions, UnlockedQuestionsRefresh, editableItemQuestion } from '../ActivityQuestions'
 import { useEffect, useRef } from 'react'
 import { isAlphaEditableQuestionKind, parseAlphaType, type AlphaEditableQuestionKind } from '@/alphabetisation/kinds'
 import { toolWordsForCategory } from '@/alphabetisation/data/tool-words'
@@ -157,8 +158,9 @@ function QuestionFields({ kind, bankId, item, fields, writeField, onChange }: {
   )
 }
 
-export function AlphaQuestionsEditor({ type, items, instruction, fields, writeField, onChange, onRegenerate }: {
+export function AlphaQuestionsEditor({ type, items, instruction, fields, writeField, onChange, onRegenerate, maxQuestions }: {
   type: string
+  maxQuestions?: number
   items: MathItem[]
   instruction: string
   fields: Record<string, string>
@@ -182,18 +184,18 @@ export function AlphaQuestionsEditor({ type, items, instruction, fields, writeFi
   const { bankId, kind } = parsed
   return (
     <div className="quad-libre-block">
+      <div className="activity-content-heading">
+        <b>Contenu de la fiche</b>
+        {items.some(({ libreLocked }) => !libreLocked) && <UnlockedQuestionsRefresh onClick={() => onRegenerate()} />}
+      </div>
       <label className="libre-field is-line">
         <span>Consigne</span>
         <textarea className="libre-line-input is-textarea" rows={2} value={instruction}
           onChange={(event) => onChange(items, event.target.value)} />
       </label>
-      {items.some((item) => !item.libreLocked) && <div className="libre-unit-actions">
-        <button type="button" className="button small secondary" onClick={() => onRegenerate()}>
-          Régénérer les questions déverrouillées
-        </button>
-      </div>}
-      <ul className="libre-item-list" aria-label="Questions d’alphabétisation">
-        {items.map((item, index) => {
+      <ActivityQuestions items={items} className="libre-item-list"
+        question={(_, index) => editableItemQuestion(items, index, (next) => onChange(next, instruction), maxQuestions)}>
+        {(item, index) => {
           const update = (next: MathItem) => onChange(items.map((current, position) => position === index ? next : current), instruction)
           return (
             <li key={item.libreId} className="libre-item-card is-libre-row">
@@ -203,17 +205,13 @@ export function AlphaQuestionsEditor({ type, items, instruction, fields, writeFi
                 {kind !== 'alphabet-initiale' && !(kind === 'classer' && bankId === 'mots-outils') &&
                   <p className="muted">Corrigé <strong>{item.answer}</strong></p>}
                 <div className="libre-unit-actions">
-                  <button type="button" className="button small secondary" aria-pressed={Boolean(item.libreLocked)}
-                    aria-label={`Verrou de la question ${index + 1}`} onClick={() => update({ ...item, libreLocked: !item.libreLocked })}>
-                    Verrou{item.libreLocked && <span aria-hidden> ✓</span>}
-                  </button>
                   {!item.libreLocked && <button type="button" className="button small secondary" onClick={() => onRegenerate(item.libreId)}>Autre question</button>}
                 </div>
               </div>
             </li>
           )
-        })}
-      </ul>
+        }}
+      </ActivityQuestions>
     </div>
   )
 }

@@ -1,4 +1,3 @@
-import { PhraseSettings } from './PhraseSettings'
 import { isWordVocabType, wordVocabInstruction } from '@/grammaire/exercises/word-vocab'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import { hasSocieteAtlasQuestions } from '@/societe/atlas'
@@ -35,7 +34,6 @@ import { exerciseTypeById } from '@/math/catalog'
 import { santeDefinitionFormatFor } from '@/sante/pratique-catalogue'
 import { isSanteTheoryType, SANTE_BODY_LISTEN_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_SITUATION_LISTENING_TYPE, santeActivityByType, santeActivityCompetence, santeActivityLevel, santeLevelsForTopic, santePainChoiceFormat, santePracticeForType, santeThemeDisplayLevels } from '@/sante/catalog'
 import { SANTE_DISEASES_THEORY, santeDiseases, selectedSanteDiseases } from '@/sante/maladies'
-import { isSanteOrderType } from '@/sante/phrases'
 import { anatomyLabel, anatomyVocabulary } from '@/sante/anatomie'
 import { BODY_GAME_TYPE } from '@/sante/jeu-corps'
 import { AcmActivityPicker } from '@/acm/AcmActivityPicker'
@@ -61,13 +59,10 @@ import type {
   ExerciseBlock,
   Figure,
   PageConfig,
-  PhraseVerbGroup,
   WorksheetPage,
 } from '@/math/types'
 import { resolveAlphaSelection } from '@/alphabetisation/themes'
 import { resolveSoutienSelection } from '@/francais/soutien/themes'
-import { parseSoutienType } from '@/francais/soutien/kinds'
-import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import { supportsActivityDifficulty } from './activity-settings'
 import { ceArtFor } from '@/tcf/ce-art'
 import { blockItemsForConfig, tcfExerciseOnConfig } from './sheet-items'
@@ -80,16 +75,13 @@ export type DomainThemeTypeFieldsProps = {
   isJeuxDomain: boolean
   isCalliDomain: boolean
   evalMode: boolean
-  setEvalMode: Dispatch<SetStateAction<boolean>>
-  institutional: InstitutionalHeader
-  setInstitutional: Dispatch<SetStateAction<InstitutionalHeader>>
+  showModeSwitch: boolean
   pointsPerQuestion: number
   setPointsPerQuestion: Dispatch<SetStateAction<number>>
   sheetTotalPoints: number
   worksheets: WorksheetPage[]
   pageIndex: number
   isTpmLike: boolean
-  mathAssessment?: 'standard' | 'custom' | null
   frenchAssessment?: 'standard' | 'custom' | null
   onChooseAssessmentActivity?: (patch: Partial<ExerciseBlock>) => void
   activePage: PageConfig
@@ -114,9 +106,7 @@ export type DomainThemeTypeFieldsProps = {
   gramSubtheme: { id: string; label: string } | undefined
   changeGramSubtheme: (subId: string) => void
   isPhraseDomain: boolean
-  isPhraseChart: boolean
   libreMode: boolean
-  setVerbGroup: (next: PhraseVerbGroup) => void
   safeBlockIndex: number
   updatePage: (patch: Partial<ExerciseBlock>) => void
   applyQuestionIncrease: (patch: Partial<ExerciseBlock>) => boolean
@@ -135,16 +125,13 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     isJeuxDomain,
     isCalliDomain,
     evalMode,
-    setEvalMode,
-    institutional,
-    setInstitutional,
+    showModeSwitch,
     pointsPerQuestion,
     setPointsPerQuestion,
     sheetTotalPoints,
     worksheets,
     pageIndex,
     isTpmLike,
-    mathAssessment,
     frenchAssessment,
     onChooseAssessmentActivity,
     activePage,
@@ -166,9 +153,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     gramSubtheme,
     changeGramSubtheme,
     isPhraseDomain,
-    isPhraseChart,
     libreMode,
-    setVerbGroup,
     safeBlockIndex,
     updatePage,
     applyQuestionIncrease,
@@ -275,12 +260,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const societyListening = isSocieteCoType(activeBlock.exerciseType)
     ? societeSelectedSupport(activeBlock.exerciseType, activeBlock.societeSupportId) : undefined
   const fixedListening = Boolean(societyListening?.statements?.length || schoolAudio?.statements.length)
-  const isSoutienOrder = isSoutienFr && parseSoutienType(activeBlock.exerciseType)?.kind === 'ordre'
-  const isSanteOrder = isSanteOrderType(activeBlock.exerciseType)
-  const showVerbAndFormControls = (isPhraseDomain && !isPhraseChart) || isSoutienOrder || isSanteOrder
-  const selectedVerbGroup = activeBlock.verbGroup && activeBlock.verbGroup !== 'libre'
-    ? activeBlock.verbGroup : isSoutienOrder || isSanteOrder ? 'mixte' : 'er'
-  const keepSyntax = isPhraseDomain && activeBlock.exerciseType.endsWith('-svc') && Boolean(activeBlock.libreItems?.length)
   const showGrammarCoLevel = grammarCoTheme && (activeBlock.exerciseType.endsWith('-co-theme') || hasGrammarCoTheme(grammarCoTheme.id))
   const grammarCoLevel = activeBlock.grammarCoLevel ?? (grammarCoTheme ? defaultGrammarCoLevel(grammarCoTheme.id) : 'A1')
   const grammarCoAudios = grammarCoTheme ? grammarCoEntries(grammarCoTheme.id,grammarCoLevel) : []
@@ -292,45 +271,17 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const canToggleCeFormat = (activePage.domain === 'tcf-csc' || curriculumReading) && ceCanUseImage
   const ceFormat = activeBlock.tcfCeFormat ?? (activePage.domain === 'société' ? 'image' : 'texte')
   const ceShowsImage = canToggleCeFormat && ceFormat === 'image'
-  const showDocumentPoints = evalMode && !isTpmLike && !isTcf && worksheets.some(({ blocks }) =>
+  const showDocumentPoints = (showModeSwitch || logisticsDomain) && evalMode && !isTpmLike && !isTcf && worksheets.some(({ blocks }) =>
     blocks.some(({ items, pointsPerQuestion }) => pointsPerQuestion == null && items.some((item) =>
       item.layout !== 'theory' && !item.noPoints && item.points == null)))
   const selectedGrammarCoAudio = grammarCoAudios.find(({ exercise }) =>
     exercise.id === (activeBlock.grammarCoAudioId ?? activeBlock.tcfExercise?.id)) ?? grammarCoAudios[0]
   const availableTrueFalse = selectedGrammarCoAudio ? grammarCoStatements(selectedGrammarCoAudio.exercise).length : 0
   const placementTask = activePage.domain === 'tpf' ? tpfPlacementTask(activeBlock.exerciseType) : undefined
-  const showModeSwitch = !mathAssessment && !frenchAssessment && !logisticsDomain && activePage.domain !== 'acm' && activePage.domain !== 'société' && !isJeuxDomain && !isCalliDomain
   return (
     <>
-              {(showModeSwitch || (logisticsDomain && showDocumentPoints)) && (
-              <div className="mode-toggle-block activity-document-mode">
-                {showModeSwitch && <>
-                <b>Mode de la fiche</b>
-                <div className="mode-toggle" role="group" aria-label="Mode de la fiche">
-                  <button
-                    type="button"
-                    className={!evalMode ? 'active' : ''}
-                    aria-pressed={!evalMode}
-                    onClick={() => setEvalMode(false)}
-                  >
-                    Exercice
-                  </button>
-                  <button
-                    type="button"
-                    className={evalMode ? 'active' : ''}
-                    aria-pressed={evalMode}
-                    onClick={() => {
-                      setEvalMode(true)
-                      if (!institutional.documentTitle.trim()) {
-                        setInstitutional((current) => ({ ...current, documentTitle: 'Évaluation' }))
-                      }
-                    }}
-                  >
-                    Évaluation
-                  </button>
-                </div>
-                </>}
-                {showDocumentPoints && (
+              {showDocumentPoints && (
+                <div className="mode-toggle-block activity-document-mode">
                   <label>
                     Points par question
                     <input
@@ -345,8 +296,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     />
                     <small className="muted">Total document {sheetTotalPoints} pts</small>
                   </label>
-                )}
-              </div>
+                </div>
               )}
 
               <div className="activity-route-fields">
@@ -459,23 +409,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   </div>
                 </div>
               ) : null}
-              {showVerbAndFormControls ? (
-                <div className="mode-toggle-block">
-                  <b>{keepSyntax ? 'Verbes du prochain tirage' : 'Verbes'}</b>
-                  <div className="mode-toggle is-4" role="group" aria-label="Groupe de verbes">
-                    {([['er', '1er'], ['ir', '2e'], ['autres', '3e'], ['mixte', 'Mixte']] as const).map(([group, label]) =>
-                      <button key={group} type="button" aria-pressed={selectedVerbGroup === group}
-                        className={selectedVerbGroup === group ? 'active' : ''}
-                        onClick={() => isSoutienOrder || isSanteOrder
-                          ? updatePage({ ...clearLibreContentFreeze(), verbGroup: group })
-                          : setVerbGroup(group)}
-                      >{label}</button>,
-                    )}
-                  </div>
-                </div>
-              ) : null}
-              {libreMode && <PhraseSettings activeBlock={activeBlock} updatePage={updatePage} isPhraseDomain={isPhraseDomain}
-                isPhraseChart={isPhraseChart} isSoutienFr={isSoutienFr} isGrammaireDomain={isGrammaireDomain} libreMode />}
               {isPhraseDomain&&activeBlock.exerciseType.endsWith('-images')&&<PhraseImageLabelControls labels={activeBlock.phraseImageLabels} shown={activeBlock.phraseImageShownCategories} onLabels={phraseImageLabels=>updatePage({phraseImageLabels})} onShown={phraseImageShownCategories=>updatePage({phraseImageShownCategories})}/>}
               {santeLevels.length > 1 ? (
                 <div className="mode-toggle-block">

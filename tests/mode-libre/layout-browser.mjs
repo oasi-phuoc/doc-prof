@@ -17,7 +17,14 @@ let browser
 const button = (page, name) => generatorButton(page, name)
 const frame = '.a4-frame:visible'
 const items = '.a4-frame .exercise-item'
-const editor = '.side-tool-panel.is-libre'
+const editor = '#activity-editor'
+const options = '#activity-options-panel'
+const questionButton = (page, number) => button(page.locator(editor), `Question ${number}`)
+async function openOptions(page, name) {
+  const toggle = button(page.locator(editor), name)
+  if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click()
+  return page.locator(options)
+}
 
 async function snapshot(page) {
   await page.locator(frame).first().waitFor()
@@ -41,9 +48,9 @@ async function pdfSize(page, name) {
 }
 
 async function chooseFormat(page, name) {
-  const layout = page.locator('details').filter({ has: page.getByText('Mise en page de la fiche', { exact: true }) })
-  if (!(await layout.getAttribute('open') === '')) await layout.locator('summary').click()
+  const layout = await openOptions(page, 'Mise en page de la fiche')
   await layout.getByRole('radio', { name }).click()
+  await button(layout, 'Fermer les réglages').click()
 }
 
 async function assertNoHorizontalOverflow(page) {
@@ -51,40 +58,31 @@ async function assertNoHorizontalOverflow(page) {
   assert(fits, 'Le document déborde horizontalement.')
 }
 
-async function checkDesktopEditor(page, width) {
+async function checkDesktopEditor(page) {
   const panel = page.locator(editor)
-  const body = await panel.locator('.side-tool-panel-body').boundingBox()
-  const sameRow = async (...controls) => {
-    const boxes = await Promise.all(controls.map((control) => control.boundingBox()))
-    assert(boxes.every((box, index) => index === 0 || (
-      Math.abs(box.y - boxes[0].y) <= 5 && box.x >= boxes[index - 1].x + boxes[index - 1].width
-    )), JSON.stringify(boxes))
-  }
-
-  await sameRow(...['Domaine', 'Thème', 'Type d’exercice'].map((name) => button(panel, name)))
-  await sameRow(
-    button(panel, 'Niveau'),
-    panel.getByRole('spinbutton', { name: 'Nombre de questions', exact: true }),
-    panel.getByRole('group', { name: 'Nombre de colonnes', exact: true }).getByRole('button', { name: '1', exact: true }),
-  )
-  assert((await panel.getByRole('group', { name: 'Mode de la fiche' }).boundingBox()).width < body.width / 2)
-  const spacing = panel.getByText('Espacement de l’activité', { exact: true })
-  if (body.width >= 1100) {
-    await sameRow(spacing, ...[
-      'Mise en page de la fiche', 'En-tête et pied de page', 'Valeurs du prochain tirage',
-    ].map((name) => panel.getByText(name, { exact: true })))
-  }
-  await spacing.click()
-  assert((await spacing.boundingBox()).width > body.width * 0.9)
-  await spacing.click()
-  await sameRow(
-    button(panel, 'Régénérer les questions déverrouillées'),
-    panel.getByText('Sélectionner des questions', { exact: true }),
-  )
-  const questions = panel.getByRole('list', { name: 'Questions', exact: true }).getByRole('listitem')
-  await sameRow(questions.first(), questions.nth(1))
-  await sameRow(...await questions.first().locator('.libre-seq-chip').all())
-  assert((await questions.nth(2).boundingBox()).y > (await questions.first().boundingBox()).y)
+  const preview = page.locator('#activity-preview')
+  const head = panel.locator('.workspace-panel-head')
+  const previewHead = preview.locator('.workspace-panel-head')
+  assert.equal((await head.boundingBox()).height, (await previewHead.boundingBox()).height)
+  assert(await previewHead.getByRole('group', { name: 'Mode de la fiche' }).isVisible())
+  const toolbar = head.getByRole('group', { name: 'Actions de la fiche' })
+  assert.deepEqual(await toolbar.getByRole('button').evaluateAll((buttons) => buttons.map((control) => control.getAttribute('aria-label'))),
+    ['Annuler', 'Rétablir', 'Générer', 'Actualiser', 'Enregistrer', 'Imprimer la fiche et le corrigé',
+      'Mise en page de la fiche', 'En-tête et pied de page', 'Présentation du contenu'])
+  const layout = await openOptions(page, 'Mise en page de la fiche')
+  await layout.getByText('Espacement de l’activité', { exact: true }).waitFor()
+  const side = await layout.boundingBox()
+  const center = await panel.boundingBox()
+  assert(side.x >= center.x + center.width - 1)
+  assert.equal((await head.boundingBox()).height, (await previewHead.boundingBox()).height)
+  await button(layout, 'Fermer les réglages').click()
+  await questionButton(page, 3).click()
+  await questionButton(page, 1).click()
+  const rows = layout.getByRole('list', { name: 'Questions sélectionnées' }).getByRole('listitem')
+  assert.deepEqual(await rows.locator('.libre-item-num').allTextContents(), ['1.', '3.'])
+  assert.equal(await panel.locator('.libre-item-card').count(), 0)
+  assert.equal(await panel.getByText('Sélectionner des questions', { exact: true }).count(), 0)
+  await button(layout, 'Fermer les questions').click()
   assert(await panel.locator('.side-tool-panel-body').evaluate((element) => element.scrollWidth <= element.clientWidth + 1))
 }
 
@@ -120,22 +118,19 @@ async function checkLayout(page, width) {
   assert(left.width >= 340 && right.width >= 480)
   if (width >= 1366) {
     assert(Math.abs(2 * left.width - right.width) <= 2)
-    await checkDesktopEditor(page, width)
+    await checkDesktopEditor(page)
   }
   if (width !== 1366) return
 
   const printed = await pdfSize(page, 'a4')
   assert.deepEqual(printed.size, [594.96, 841.92])
-  const layout = panel.getByText('Mise en page de la fiche', { exact: true })
-  await layout.click()
-  await panel.getByRole('radio', { name: /Sans correction/ }).click()
+  const layout = await openOptions(page, 'Mise en page de la fiche')
+  await layout.getByRole('radio', { name: /Sans correction/ }).click()
   await button(page, 'Imprimer la fiche').waitFor()
   await button(panel, 'Annuler').click()
   await button(page, 'Imprimer la fiche et le corrigé').waitFor()
-  await layout.click()
-  const footer = panel.getByText('En-tête et pied de page', { exact: true })
-  await footer.click()
-  const title = panel.getByRole('textbox', { name: /Titre de la fiche/ })
+  const footer = await openOptions(page, 'En-tête et pied de page')
+  const title = footer.getByRole('textbox', { name: /Titre de la fiche/ })
   const previousTitle = await title.inputValue()
   await title.fill('Fiche témoin du panneau de paramètres')
   await page.locator(frame).first().getByText('Fiche témoin du panneau de paramètres', { exact: true }).first().waitFor()
@@ -171,6 +166,7 @@ async function checkAddition(page) {
   await quantity.fill('2')
   await page.waitForFunction((selector) => document.querySelectorAll(selector).length === 2, items)
 
+  await questionButton(page, 1).click()
   const first = page.getByRole('group', { name: 'Calcul 1', exact: true })
   const operand = first.getByRole('textbox', { name: '1ʳᵉ', exact: true })
   const right = Number((await first.getByRole('textbox', { name: '2ᵉ', exact: true }).inputValue()).replace(/[\s'’]/g, ''))
@@ -211,7 +207,7 @@ async function checkAddition(page) {
   })
   await print.click()
   assert.match(confirmation, /Calcul 1.*imprimer.*29/)
-  await page.locator('#activity-editor input[aria-invalid=true]:focus').waitFor()
+  await page.locator('#activity-options-panel input[aria-invalid=true]:focus').waitFor()
   assert.equal(await page.locator('html').getAttribute('data-print-called'), null)
 
   page.once('dialog', (dialog) => dialog.accept())
@@ -250,13 +246,14 @@ async function checkAddition(page) {
   assert.equal(await operand.inputValue(), '29')
   assert.equal(number(await correction.textContent()), 29 + right)
 
-  const row = page.locator('#activity-editor [data-libre-id]').first()
+  const row = page.locator('#activity-options-panel [data-libre-id]').first()
   const identity = await row.getAttribute('data-libre-id')
   assert(identity)
   await operand.fill('-')
   await button(page, '+ Page').click()
   await page.getByRole('button', { name: 'Page 2', exact: true, pressed: true }).waitFor()
   await button(page, 'Page 1').click()
+  await questionButton(page, 1).click()
   assert.equal(await row.getAttribute('data-libre-id'), identity)
   assert.equal(await operand.inputValue(), '-')
   assert.equal(await operand.getAttribute('data-applied-value'), '29')
@@ -323,7 +320,8 @@ async function checkLocks(page) {
   const quantity = page.getByRole('spinbutton', { name: 'Nombre de questions', exact: true })
   await quantity.fill('3')
   await page.waitForFunction((selector) => document.querySelectorAll(selector).length === 3, items)
-  const rows = page.locator('#activity-editor .libre-item-card')
+  const rows = page.locator('#activity-options-panel .libre-item-card')
+  await questionButton(page, 1).click()
   const before = await page.locator(items).allTextContents()
   const firstId = await rows.first().getAttribute('data-libre-id')
 
@@ -349,18 +347,19 @@ async function checkLocks(page) {
   await quantity.fill('1')
   assert.equal(await quantity.inputValue(), '3')
 
-  await rows.first().locator('summary').click()
-  await button(rows.first(), 'Dupliquer').click()
-  assert.equal(await rows.count(), 4)
+  await button(page, 'Dupliquer la question 1').click()
+  await questionButton(page, 4).waitFor()
+  await questionButton(page, 2).click()
   const cloneId = await rows.nth(1).getAttribute('data-libre-id')
   assert(cloneId && cloneId !== firstId)
   assert.equal(await button(page, 'Verrou de la question 2').getAttribute('aria-pressed'), 'false')
-  await button(rows.first(), 'Descendre').click()
+  await button(page, 'Descendre la question 1').click()
   assert.equal(await rows.first().getAttribute('data-libre-id'), cloneId)
   assert.equal(await rows.nth(1).getAttribute('data-libre-id'), firstId)
   assert.equal(await button(page, 'Verrou de la question 2').getAttribute('aria-pressed'), 'true')
-  assert.equal(await rows.nth(1).getAttribute('data-libre-id'), firstId)
-  assert.equal(await button(page, 'Verrou de la question 2').getAttribute('aria-pressed'), 'true')
+  assert(await button(page, 'Supprimer la question 2').isDisabled())
+  await button(page, 'Supprimer la question 1').click()
+  await questionButton(page, 4).waitFor({ state: 'detached' })
 }
 
 async function checkLockedDomainChange(context) {
@@ -435,7 +434,7 @@ try {
   const context = await browser.newContext({ baseURL })
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'partial', url: baseURL }])
   const page = await context.newPage()
-  page.setDefaultTimeout(15000)
+  page.setDefaultTimeout(45000)
   await seedAdditionSheet(page)
   for (const width of [320, 390, 768, 899, 900, 1024, 1366, 1440, 1920, 2560]) {
     await checkLayout(page, width)

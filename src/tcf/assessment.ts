@@ -32,7 +32,7 @@ export function standardTcfStructure(exercise: TcfExercise) {
   ])
 }
 
-export function moveTcfQuestion(questions: TcfQuestion[], index: number, direction: -1 | 1) {
+export function moveTcfQuestion<T extends TcfQuestion>(questions: T[], index: number, direction: -1 | 1) {
   const question = questions[index]
   if (!question) return questions
   let target = index + direction

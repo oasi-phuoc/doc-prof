@@ -1,6 +1,6 @@
 import { isLogistiqueDomain, isLogistiqueReferenceType } from '@/logistique/catalog'
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
-import { flushSync } from 'react-dom'
+import { createPortal, flushSync } from 'react-dom'
 import { useWorksheetImageSources, WorksheetPrintImages } from '@/components/WorksheetImage'
 import { PeEvaluationSheet } from '@/components/tcf/PeEvaluationSheet'
 import { peEvaluationsOf, type PeEvaluation } from '@/tcf/pe-evaluation'
@@ -58,6 +58,9 @@ export type ResultPanelProps = {
   printName?: string
   pageOverflow?: boolean
   printCorrections: boolean
+  documentActionsTarget: HTMLDivElement | null
+  pdfFeedbackTarget: HTMLDivElement | null
+  documentMode: ReactNode
   onSaveFiche: () => void
   onOpenBook: () => void
   isCalliDomain: boolean
@@ -133,6 +136,9 @@ export function ResultPanel({
   printName,
   pageOverflow,
   printCorrections,
+  documentActionsTarget,
+  pdfFeedbackTarget,
+  documentMode,
   onSaveFiche,
   onOpenBook,
   isCalliDomain,
@@ -431,34 +437,8 @@ export function ResultPanel({
 
   return (
           <section className="result-panel" id="activity-preview" aria-labelledby="activity-preview-title" tabIndex={-1}>
-            {isTcmCsc && cscAudioBusy && <p role="status" className="no-print">Préparation des audios CSC…</p>}
-            {isTcmCsc && cscAudioError && <p role="alert" className="no-print">{cscAudioError}</p>}
-            <div className="result-head">
-              <div>
-                <h2 id="activity-preview-title">
-                  {unavailableLogistique ? 'Contenu à compléter.'
-                    : unavailableActivity ? 'Aucun contenu disponible pour cette activité.'
-                    : printIssue ? 'La fiche est incomplète.'
-                    : 'Aperçu de la fiche'}
-                </h2>
-                {printIssue ? <p role="status" className="no-print">{printIssue}</p>
-                  : correctionsToReview && <p role="status" className="no-print">Corrigé à vérifier</p>}
-                {pageOverflow && <p role="status" className="no-print">
-                  Le contenu dépasse de la feuille. Réduisez le nombre de questions ou ajoutez une page.
-                </p>}
-                {pdfProgress && <p role="status" className="no-print">{pdfProgress}</p>}
-                {pdfDownloads.length > 0 && (
-                  <p className="no-print">
-                    {pdfDownloads.map((file, index) => (
-                      <Fragment key={file.name}>
-                        {index > 0 && ' · '}
-                        <a className="text-link" href={file.url} download={file.name}>{file.name}</a>
-                      </Fragment>
-                    ))}
-                  </p>
-                )}
-              </div>
-              <div className="result-head-actions no-print">
+            {documentActionsTarget && createPortal(
+              <>
                 <button
                   className="print-chip is-icon"
                   type="button"
@@ -474,6 +454,59 @@ export function ResultPanel({
                     />
                   </svg>
                 </button>
+                <button
+                  className="print-chip is-icon is-generate"
+                  type="button"
+                  onClick={printCurrentRevision}
+                  disabled={unavailableDocument || printCapture !== null}
+                  aria-busy={printCapture !== null}
+                  aria-label={printLabel}
+                  title={printLabel}
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+                    <path
+                      fill="currentColor"
+                    d="M18 3H6v4h12V3zm1 6H5a3 3 0 0 0-3 3v5h4v4h12v-4h4v-5a3 3 0 0 0-3-3zm-3 11H8v-5h8v5zm3-7.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"
+                  />
+                </svg>
+                </button>
+              </>,
+              documentActionsTarget,
+            )}
+            {pdfFeedbackTarget && (pdfProgress || pdfDownloads.length > 0) && createPortal(
+              <>
+                {pdfProgress && <p role="status" className="no-print">{pdfProgress}</p>}
+                {pdfDownloads.length > 0 && (
+                  <p className="no-print">
+                    {pdfDownloads.map((file, index) => (
+                      <Fragment key={file.name}>
+                        {index > 0 && ' · '}
+                        <a className="text-link" href={file.url} download={file.name}>{file.name}</a>
+                      </Fragment>
+                    ))}
+                  </p>
+                )}
+              </>,
+              pdfFeedbackTarget,
+            )}
+            <div className="result-head workspace-panel-head">
+              <h2 id="activity-preview-title">Aperçu de la fiche</h2>
+              {documentMode}
+            </div>
+            <div className="result-panel-meta no-print">
+              <div className="result-panel-status">
+                {unavailableLogistique ? <h3>Contenu à compléter.</h3>
+                  : unavailableActivity ? <h3>Aucun contenu disponible pour cette activité.</h3>
+                  : printIssue ? <h3>La fiche est incomplète.</h3> : null}
+                {printIssue ? <p role="status">{printIssue}</p>
+                  : correctionsToReview && <p role="status">Corrigé à vérifier</p>}
+                {pageOverflow && <p role="status">
+                  Le contenu dépasse de la feuille. Réduisez le nombre de questions ou ajoutez une page.
+                </p>}
+                {isTcmCsc && cscAudioBusy && <p role="status">Préparation des audios CSC…</p>}
+                {isTcmCsc && cscAudioError && <p role="alert">{cscAudioError}</p>}
+              </div>
+              <div className="result-head-actions">
                 {showTcfAudioDownload ||
                 isTcmCfr ||
                 isTcmCsc ||
@@ -553,21 +586,6 @@ export function ResultPanel({
                     </svg>
                   </button>
                 ) : null}
-                <button
-                  className="print-chip is-icon is-generate"
-                  type="button"
-                  onClick={printCurrentRevision}
-                  disabled={unavailableDocument || printCapture !== null}
-                  aria-label={printLabel}
-                  title={printLabel}
-                >
-                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-                    <path
-                      fill="currentColor"
-                    d="M18 3H6v4h12V3zm1 6H5a3 3 0 0 0-3 3v5h4v4h12v-4h4v-5a3 3 0 0 0-3-3zm-3 11H8v-5h8v5zm3-7.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"
-                  />
-                </svg>
-                </button>
                 {isAlphabetisation || isSoutienFr ? (
                   <button
                     className="print-chip is-icon is-generate"

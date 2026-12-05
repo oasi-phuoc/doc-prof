@@ -1,5 +1,7 @@
+import { PhraseSettings } from './PhraseSettings'
 import type { LogistiqueDiploma } from '@/logistique/catalog'
-import { useEffect, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react'
+import { useCallback, useEffect, useRef, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react'
+import { ActivityQuestionsContext } from './ActivityQuestions'
 import { PageStructureTabs } from '@/components/generator/PageStructureTabs'
 import {
   DomainThemeTypeFields,
@@ -13,9 +15,9 @@ import { DraftGridControls } from '@/components/generator/DraftGridControls'
 import { worksheetBlockColumns } from '@/components/generator/sheet-items'
 import { rememberSpacingPreferences, rememberSpacingSection, spacingSectionOpen } from '@/components/generator/libre/preferences'
 import { RangeSetting } from './RangeSetting'
+import { RefreshIcon } from './WorksheetSheet'
 import { ANSWER_LINE_HEIGHT_PX_MAX, ANSWER_LINE_HEIGHT_PX_MIN, COLUMN_GAP_PX_MAX, QUESTION_GAP_PX_DEFAULT, QUESTION_GAP_PX_MAX, QUESTION_GAP_PX_MIN } from '@/math/activity-spacing'
 import { INLINE_BLANK_PX_DEFAULT, INLINE_BLANK_PX_MAX, INLINE_BLANK_PX_MIN } from '@/tcf/inline-blank'
-import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import type { CoordTool } from '@/components/generator/useCoordEditing'
 import type { VocabWordEntry } from '@/francais/vocab-learn'
 import type { SoutienComplete } from '@/francais/soutien/banks'
@@ -32,6 +34,20 @@ import type {
   PreviewMode,
   WorksheetPage,
 } from '@/math/types'
+
+const ACTIVITY_OPTIONS = {
+  layout: 'Mise en page de la fiche',
+  chrome: 'En-tête et pied de page',
+  content: 'Présentation du contenu',
+  questions: 'Questions sélectionnées',
+} as const
+export type ActivityOptionsMenu = keyof typeof ACTIVITY_OPTIONS
+
+const activityOptionsIcons: readonly { menu: Exclude<ActivityOptionsMenu, 'questions'>; path: string }[] = [
+  { menu: 'layout', path: 'M3 5h18v14H3zM7 5v14M17 5v14M10 9h4m-4 3h4m-4 3h4' },
+  { menu: 'chrome', path: 'M5 3h14v18H5zM5 8h14M5 16h14m-11-5h8m-8 2h5' },
+  { menu: 'content', path: 'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1' },
+]
 
 export type SettingsPanelProps = {
   recovery?: ReactNode
@@ -65,9 +81,7 @@ export type SettingsPanelProps = {
   isJeuxDomain: boolean
   isCalliDomain: boolean
   evalMode: boolean
-  setEvalMode: Dispatch<SetStateAction<boolean>>
-  institutional: InstitutionalHeader
-  setInstitutional: Dispatch<SetStateAction<InstitutionalHeader>>
+  showModeSwitch: boolean
   pointsPerQuestion: number
   setPointsPerQuestion: Dispatch<SetStateAction<number>>
   sheetTotalPoints: number
@@ -164,64 +178,71 @@ export type SettingsPanelProps = {
   setAllDraftGrids: (value: boolean) => void
 }
 
-export function SettingsPanel({ settings, header, documentActions, presentation, children }: {
+export function SettingsPanel({
+  settings, header, pdfFeedbackRef, optionsMenu, onOptionsMenu, questionScope, sheetLayout, sheetChrome, activityActions, presentation, children,
+}: {
   settings: SettingsPanelProps
   header?: ReactNode
-  documentActions: ReactNode
+  pdfFeedbackRef: (target: HTMLDivElement | null) => void
+  optionsMenu: ActivityOptionsMenu | null
+  onOptionsMenu: (menu: ActivityOptionsMenu | null) => void
+  questionScope: string
+  sheetLayout: ReactNode
+  sheetChrome: ReactNode
+  activityActions?: ReactNode
   presentation?: ReactNode
   children?: ReactNode
 }) {
+  const [target, setTarget] = useState<HTMLDivElement | null>(null)
+  const [selection, setSelection] = useState<{ scope: string; keys: Set<string> }>()
+  const selected = optionsMenu === 'questions' && selection?.scope === questionScope ? selection.keys : new Set<string>()
+  const menu = optionsMenu === 'questions' && !selected.size ? null : optionsMenu
+  useEffect(() => {
+    if (menu !== optionsMenu) onOptionsMenu(menu)
+  }, [menu, optionsMenu, onOptionsMenu])
+
+  const keepQuestions = useCallback((group: string, keys: readonly string[]) => {
+    setSelection((current) => {
+      if (!current || ![...current.keys].some((key) => key.startsWith(group) && !keys.includes(key))) return current
+      return { ...current, keys: new Set([...current.keys].filter((key) => !key.startsWith(group) || keys.includes(key))) }
+    })
+  }, [])
+
+  function toggleQuestion(key: string) {
+    const keys = new Set(selected)
+    if (keys.has(key)) keys.delete(key)
+    else keys.add(key)
+    setSelection({ scope: questionScope, keys })
+    onOptionsMenu(keys.size ? 'questions' : null)
+  }
+
   return (
-    <aside
-      className="side-tool-panel is-libre no-print"
-      id="activity-editor"
-      aria-label="Paramètres de l’activité"
-      tabIndex={-1}
-    >
-      {header}
-      <div className="side-tool-panel-body">
-        <div className="activity-settings">
-          <ActivitySettings {...settings} documentActions={documentActions} presentation={presentation} />
+    <>
+      <aside
+        className="side-tool-panel is-libre no-print"
+        id="activity-editor"
+        aria-label="Paramètres de l’activité"
+        tabIndex={-1}
+      >
+        {header}
+        <div className="worksheet-pdf-feedback" ref={pdfFeedbackRef} />
+        <div className="side-tool-panel-body">
+          <div className="activity-settings">
+            <ActivitySettings {...settings} activityActions={activityActions} presentation={presentation} />
+          </div>
+          <ActivityQuestionsContext.Provider value={{ target, selected, toggle: toggleQuestion, keepQuestions }}>
+            {children}
+          </ActivityQuestionsContext.Provider>
         </div>
-        {children}
-      </div>
-    </aside>
+      </aside>
+      <ActivityOptionsPanel settings={settings} menu={menu} onClose={() => onOptionsMenu(null)}
+        sheetLayout={sheetLayout} sheetChrome={sheetChrome} questionTarget={setTarget} />
+    </>
   )
 }
 
-function ActivitySettings(p: SettingsPanelProps & { documentActions: ReactNode; presentation?: ReactNode }) {
+function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode; presentation?: ReactNode }) {
   const libre = p.libreMode
-  const isActiveBlock = (block: WorksheetPage['blocks'][number], index: number) =>
-    (block.sourceBlockIndex ?? index) === p.safeBlockIndex
-  const rendered = p.activeSheet?.blocks.find(isActiveBlock) ?? p.previewWorksheets
-    .filter((sheet, index) => (sheet.configIndex ?? index) === p.pageIndex)
-    .flatMap((sheet) => sheet.blocks.filter(isActiveBlock))[0]
-  const items = rendered?.items ?? []
-  const columns = rendered ? worksheetBlockColumns(rendered) : 1
-  const hasRowSpacing = items.length > columns || items.some(({ layout }) => layout !== 'inline')
-  const hasColumnSpacing = columns > 1 && items.length > 1
-  const standard = p.mathAssessment === 'standard' || p.frenchAssessment === 'standard'
-  const heading = libre && !standard && !p.isJeuxDomain
-    ? p.worksheets.filter((sheet, index) => (sheet.configIndex ?? index) === p.pageIndex)
-      .flatMap((sheet) => sheet.blocks.filter(isActiveBlock))
-      .find((block) => block.exerciseIndex > 0 && block.title && block.items.length > 0 &&
-        !block.items.some(({ layout, acm, logistiqueGlossaryEntry }) => layout === 'theory' || acm || logistiqueGlossaryEntry))
-    : undefined
-  const [inlineBlankWidth, setInlineBlankWidth] = useState<number>()
-  const [answerLineHeight, setAnswerLineHeight] = useState<number>()
-  useEffect(() => {
-    const stage = p.previewFrameRef.current?.closest('.sheet-stage')
-    const active = `[data-source-block-index="${p.safeBlockIndex}"]`
-    const blank = libre ? stage?.querySelector<HTMLElement>(
-      `${active} .inline-answer-line`,
-    ) : undefined
-    const line = libre && !standard ? stage?.querySelector<HTMLElement>(
-      `${active} :is(.tcf-lignes > .tcf-ligne, .tcf-lignes > li > .tcf-ligne, .grammar-production-lines > .answer-line-field)`,
-    ) : undefined
-    setInlineBlankWidth(blank ? blank.offsetWidth || INLINE_BLANK_PX_DEFAULT : undefined)
-    // Sur téléphone, la feuille est masquée pendant l’édition.
-    setAnswerLineHeight(line ? line.offsetHeight || Number.parseFloat(getComputedStyle(line).height) || undefined : undefined)
-  }, [libre, standard, p.previewFrameRef, p.previewWorksheets, p.previewMode, p.safeSheetIndex, p.safeBlockIndex])
   return (
     <>
       {p.recovery}
@@ -254,21 +275,18 @@ function ActivitySettings(p: SettingsPanelProps & { documentActions: ReactNode; 
         removePage={p.removePage}
       />
       <div className="field-group">
-        {p.documentActions}
+        {p.activityActions}
         <DomainThemeTypeFields
           isJeuxDomain={p.isJeuxDomain}
           isCalliDomain={p.isCalliDomain}
           evalMode={p.evalMode}
-          setEvalMode={p.setEvalMode}
-          institutional={p.institutional}
-          setInstitutional={p.setInstitutional}
+          showModeSwitch={p.showModeSwitch}
           pointsPerQuestion={p.pointsPerQuestion}
           setPointsPerQuestion={p.setPointsPerQuestion}
           sheetTotalPoints={p.sheetTotalPoints}
           worksheets={p.worksheets}
           pageIndex={p.pageIndex}
           isTpmLike={p.isTpmLike}
-          mathAssessment={p.mathAssessment}
           frenchAssessment={p.frenchAssessment}
           onChooseAssessmentActivity={p.onChooseAssessmentActivity}
           activePage={p.activePage}
@@ -291,9 +309,7 @@ function ActivitySettings(p: SettingsPanelProps & { documentActions: ReactNode; 
           gramSubtheme={p.gramSubtheme}
           changeGramSubtheme={p.changeGramSubtheme}
           isPhraseDomain={p.isPhraseDomain}
-          isPhraseChart={p.isPhraseChart}
           libreMode={p.libreMode}
-          setVerbGroup={p.setVerbGroup}
           safeBlockIndex={p.safeBlockIndex}
           updatePage={p.updatePage}
           applyQuestionIncrease={p.applyQuestionIncrease}
@@ -379,6 +395,9 @@ function ActivitySettings(p: SettingsPanelProps & { documentActions: ReactNode; 
           firstExerciseNo={p.firstExerciseNo}
           sheetTotalPoints={p.sheetTotalPoints}
         />
+        <PhraseSettings activeBlock={p.activeBlock} updatePage={p.updatePage} isPhraseDomain={p.isPhraseDomain}
+          isPhraseChart={p.isPhraseChart} isSoutienFr={p.isSoutienFr} isGrammaireDomain={p.isGrammaireDomain}
+          setVerbGroup={p.setVerbGroup} />
         <CoordLibreSettings
           liveCoordQuestions={p.liveCoordQuestions}
           activeBlock={p.activeBlock}
@@ -409,6 +428,85 @@ function ActivitySettings(p: SettingsPanelProps & { documentActions: ReactNode; 
       </div>
       {libre && (
         <div className="libre-sheet-settings">
+          {p.presentation}
+        </div>
+      )}
+    </>
+  )
+}
+
+function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetChrome, questionTarget }: {
+  settings: SettingsPanelProps
+  menu: ActivityOptionsMenu | null
+  onClose: () => void
+  sheetLayout: ReactNode
+  sheetChrome: ReactNode
+  questionTarget: (target: HTMLDivElement | null) => void
+}) {
+  const libre = p.libreMode
+  const panel = useRef<HTMLElement>(null)
+  const body = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!menu) return
+    body.current?.scrollTo({ top: 0 })
+    if (menu !== 'questions') panel.current?.focus({ preventScroll: true })
+  }, [menu])
+
+  const isActiveBlock = (block: WorksheetPage['blocks'][number], index: number) =>
+    (block.sourceBlockIndex ?? index) === p.safeBlockIndex
+  const rendered = p.activeSheet?.blocks.find(isActiveBlock) ?? p.previewWorksheets
+    .filter((sheet, index) => (sheet.configIndex ?? index) === p.pageIndex)
+    .flatMap((sheet) => sheet.blocks.filter(isActiveBlock))[0]
+  const items = rendered?.items ?? []
+  const columns = rendered ? worksheetBlockColumns(rendered) : 1
+  const hasRowSpacing = items.length > columns || items.some(({ layout }) => layout !== 'inline')
+  const hasColumnSpacing = columns > 1 && items.length > 1
+  const standard = p.mathAssessment === 'standard' || p.frenchAssessment === 'standard'
+  const heading = libre && !standard && !p.isJeuxDomain
+    ? p.worksheets.filter((sheet, index) => (sheet.configIndex ?? index) === p.pageIndex)
+      .flatMap((sheet) => sheet.blocks.filter(isActiveBlock))
+      .find((block) => block.exerciseIndex > 0 && block.title && block.items.length > 0 &&
+        !block.items.some(({ layout, acm, logistiqueGlossaryEntry }) => layout === 'theory' || acm || logistiqueGlossaryEntry))
+    : undefined
+  const [inlineBlankWidth, setInlineBlankWidth] = useState<number>()
+  const [answerLineHeight, setAnswerLineHeight] = useState<number>()
+  useEffect(() => {
+    const stage = p.previewFrameRef.current?.closest('.sheet-stage')
+    const active = `[data-source-block-index="${p.safeBlockIndex}"]`
+    const blank = libre ? stage?.querySelector<HTMLElement>(
+      `${active} .inline-answer-line`,
+    ) : undefined
+    const line = libre && !standard ? stage?.querySelector<HTMLElement>(
+      `${active} :is(.tcf-lignes > .tcf-ligne, .tcf-lignes > li > .tcf-ligne, .grammar-production-lines > .answer-line-field)`,
+    ) : undefined
+    setInlineBlankWidth(blank ? blank.offsetWidth || INLINE_BLANK_PX_DEFAULT : undefined)
+    // Sur téléphone, la feuille est masquée pendant l’édition.
+    setAnswerLineHeight(line ? line.offsetHeight || Number.parseFloat(getComputedStyle(line).height) || undefined : undefined)
+  }, [libre, standard, p.previewFrameRef, p.previewWorksheets, p.previewMode, p.safeSheetIndex, p.safeBlockIndex])
+
+  function closeMenu() {
+    onClose()
+    document.querySelector<HTMLButtonElement>('#activity-editor [aria-controls="activity-options-panel"][aria-expanded="true"]')
+      ?.focus({ preventScroll: true })
+  }
+
+  return (
+    <aside className="side-tool-panel activity-options-panel no-print" id="activity-options-panel"
+      ref={panel} hidden={!menu} tabIndex={-1} aria-labelledby="activity-options-title"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && !event.defaultPrevented) {
+          event.stopPropagation()
+          closeMenu()
+        }
+      }}
+    >
+      <div className="side-tool-panel-head workspace-panel-head">
+        <h3 id="activity-options-title">{menu && ACTIVITY_OPTIONS[menu]}</h3>
+        <button type="button" className="side-tool-close" onClick={closeMenu}
+          aria-label={menu === 'questions' ? 'Fermer les questions' : 'Fermer les réglages'}>×</button>
+      </div>
+      <div className="side-tool-panel-body" ref={body}>
+        <div hidden={menu !== 'layout'} className="activity-layout-settings">
           {(hasRowSpacing || hasColumnSpacing || inlineBlankWidth != null || answerLineHeight != null) && (
             <details className="libre-theory-block" key={p.spacingPreferenceKey}
               open={spacingSectionOpen(p.spacingPreferenceKey)}
@@ -439,24 +537,26 @@ function ActivitySettings(p: SettingsPanelProps & { documentActions: ReactNode; 
                 }} />}
             </details>
           )}
-          <details className="libre-theory-block worksheet-settings">
-            <summary>Présentation du contenu</summary>
-            {heading && <div className="settings-section activity-title-setting">
-              <label className="libre-field">
-                <span>Titre de l’activité</span>
-                <input className="pill-input" type="text" maxLength={120} value={p.activeBlock.sheetTitle ?? ''}
-                  placeholder={heading.title}
-                  onChange={(event) => p.updatePage({ sheetTitle: event.currentTarget.value || undefined })} />
-              </label>
-              {p.activeBlock.sheetTitle && <button type="button" className="button small secondary"
-                onClick={() => p.updatePage({ sheetTitle: undefined })}>Rétablir le titre d’origine</button>}
-            </div>}
-            <div className="worksheet-settings-list" ref={p.onWorksheetSettingsTarget} />
-          </details>
-          {p.presentation}
+          <div className="libre-page-controls">{sheetLayout}</div>
         </div>
-      )}
-    </>
+        <div hidden={menu !== 'chrome'} className="activity-chrome-settings">{sheetChrome}</div>
+        <div hidden={menu !== 'content'} className="activity-content-settings">
+          {heading && <div className="settings-section activity-title-setting">
+            <label className="libre-field">
+              <span>Titre de l’activité</span>
+              <input className="pill-input" type="text" maxLength={120} value={p.activeBlock.sheetTitle ?? ''}
+                placeholder={heading.title}
+                onChange={(event) => p.updatePage({ sheetTitle: event.currentTarget.value || undefined })} />
+            </label>
+            {p.activeBlock.sheetTitle && <button type="button" className="button small secondary"
+              onClick={() => p.updatePage({ sheetTitle: undefined })}>Rétablir le titre d’origine</button>}
+          </div>}
+          <div className="worksheet-settings-list" ref={p.onWorksheetSettingsTarget} />
+          <p className="muted activity-content-empty">Aucun réglage de présentation pour cette activité.</p>
+        </div>
+        <div hidden={menu !== 'questions'} className="activity-question-editors" ref={questionTarget} />
+      </div>
+    </aside>
   )
 
   function updateQuestionGap(questionGapPx: number | undefined) {
@@ -482,5 +582,51 @@ function SpacingField({ name, value, onChange }: {
         {values.map((distance) => <option key={distance} value={distance}>{distance} px</option>)}
       </select>
     </label>
+  )
+}
+
+export function LibrePanelHeader({ history, onGenerate, onRefresh, documentActionsRef, optionsMenu, onOptionsMenu }: {
+  history: { canUndo: boolean; canRedo: boolean; undo: () => void; redo: () => void }
+  onGenerate: () => void
+  onRefresh: () => void
+  documentActionsRef: (target: HTMLDivElement | null) => void
+  optionsMenu: ActivityOptionsMenu | null
+  onOptionsMenu: (menu: ActivityOptionsMenu) => void
+}) {
+  return (
+    <div className="side-tool-panel-head workspace-panel-head">
+      <h3>Paramètres de l’activité</h3>
+      <div className="activity-panel-actions" role="group" aria-label="Actions de la fiche">
+        <button type="button" className="print-chip is-icon" title="Annuler" aria-label="Annuler" disabled={!history.canUndo} onClick={history.undo}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M8 5 3 10l5 5M3 10h12a5 5 0 0 1 0 10" />
+          </svg>
+        </button>
+        <button type="button" className="print-chip is-icon" title="Rétablir" aria-label="Rétablir" disabled={!history.canRedo} onClick={history.redo}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m16 5 5 5-5 5m5-5H9a5 5 0 0 0 0 10" />
+          </svg>
+        </button>
+        <button type="button" className="print-chip is-icon is-generate" title="Générer une fiche complète" aria-label="Générer" onClick={onGenerate}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zm0 0v7h7M12 12v6m-3-3h6" />
+          </svg>
+        </button>
+        <button type="button" className="print-chip is-icon" title="Actualiser le tirage des exercices de la fiche" aria-label="Actualiser" onClick={onRefresh}>
+          <RefreshIcon />
+        </button>
+        <div className="activity-document-actions" ref={documentActionsRef} />
+        {activityOptionsIcons.map(({ menu, path }) => (
+          <button key={menu} type="button" className="print-chip is-icon activity-options-button"
+            title={ACTIVITY_OPTIONS[menu]} aria-label={ACTIVITY_OPTIONS[menu]}
+            aria-expanded={menu === optionsMenu} aria-controls="activity-options-panel"
+            onClick={() => onOptionsMenu(menu)}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d={path} />
+            </svg>
+          </button>
+        ))}
+      </div>
+    </div>
   )
 }

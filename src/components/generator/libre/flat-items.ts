@@ -40,6 +40,7 @@ export function identifyItems(items: MathItem[], activityId: string): MathItem[]
 
 export function hasLockedItems(block: ExerciseBlock): boolean {
   return Boolean(block.libreItems?.some(({ libreLocked }) => libreLocked) ||
+    block.phraseItems?.some(({ libreLocked }) => libreLocked) ||
     block.a5RightLibre?.items.some(({ libreLocked }) => libreLocked) ||
     block.grammarSnapshot?.libreLockedQuestionIds?.length) || hasTcfLockedQuestions(block.tcfExercise) ||
     Object.values(block.grammarScenarioExercises ?? {}).some(hasTcfLockedQuestions)

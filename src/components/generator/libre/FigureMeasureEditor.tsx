@@ -1,3 +1,4 @@
+import { ActivityQuestions, UnlockedQuestionsRefresh, editableItemQuestion } from '../ActivityQuestions'
 import {
   areaChoices, areaInputs, editArea, editPerimeter, editVolume,
   perimeterChoices, perimeterInputs, volumeChoices, volumeInputs,
@@ -12,9 +13,10 @@ const editors = {
   volumes: { title: 'Volumes', choices: volumeChoices, inputs: volumeInputs, edit: editVolume, choose: withVolumeFigure },
 }
 
-export function FigureMeasureEditor({ type, difficulty, items, instruction, fields, writeField, onInstruction, onChange, onRegenerate }: {
+export function FigureMeasureEditor({ type, difficulty, items, instruction, fields, writeField, onInstruction, onChange, onRegenerate, maxQuestions }: {
   type: string
   difficulty: Difficulty
+  maxQuestions?: number
   items: MathItem[]
   instruction: string
   fields: Record<string, string>
@@ -40,17 +42,18 @@ export function FigureMeasureEditor({ type, difficulty, items, instruction, fiel
 
   return (
     <section className="quad-libre-block" aria-label={title}>
+      <div className="activity-content-heading">
+        <b>Contenu de la fiche</b>
+        {items.some(({ libreLocked }) => !libreLocked) && <UnlockedQuestionsRefresh onClick={() => regenerate()} />}
+      </div>
       <label className="libre-field is-line">
         <span>Consigne</span>
         <textarea className="libre-line-input is-textarea" rows={2} value={instruction}
           onChange={(event) => onInstruction(event.target.value)} />
       </label>
-      {items.some(({ libreLocked }) => !libreLocked) && (
-        <button type="button" className="button small secondary" onClick={() => regenerate()}>
-          Régénérer les questions déverrouillées
-        </button>
-      )}
-      {items.map((item, index) => {
+      <ActivityQuestions as="div" items={items}
+        question={(_, index) => editableItemQuestion(items, index, onChange, maxQuestions)}>
+        {(item, index) => {
         const inputs = readInputs(item)
         if (!inputs.length) return null
         const id = item.libreId ?? `perimetre-${index}`
@@ -119,17 +122,14 @@ export function FigureMeasureEditor({ type, difficulty, items, instruction, fiel
               </select>
             </label>
             <div className="libre-unit-actions">
-              <button type="button" className="button small secondary" aria-pressed={Boolean(item.libreLocked)}
-                aria-label={`Verrou de la question ${index + 1}`} onClick={() => update(index, { ...item, libreLocked: !item.libreLocked })}>
-                Verrou{item.libreLocked && <span aria-hidden> ✓</span>}
-              </button>
               {item.libreId && !item.libreLocked && (
                 <button type="button" className="button small secondary" onClick={() => regenerate(item.libreId)}>Autre question</button>
               )}
             </div>
           </fieldset>
         )
-      })}
+        }}
+      </ActivityQuestions>
     </section>
   )
 }

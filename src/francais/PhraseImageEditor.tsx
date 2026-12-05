@@ -1,3 +1,4 @@
+import { ActivityQuestions, editableItemQuestion } from '@/components/generator/ActivityQuestions'
 import {useRef,useState} from 'react'
 import type {MathItem,PhraseCategory,PhraseImageClue} from '@/math/types'
 import {PHRASE_CATEGORY_LABELS,PHRASE_COLORS} from './phrase-banks'
@@ -7,7 +8,7 @@ import {VocabImagePicker} from '@/tcf/VocabImagePicker'
 import {MAX_PHRASE_IMAGE_CLUES,nounPicture,newPictureSentence} from './phrase-images'
 const choices=[...GATTEGNO_PICTOGRAMS.map(image=>({...image,theme:'Gattegno — pronoms et verbes'})),...INTERROGATIVE_PICTOGRAMS.map(image=>({...image,theme:'Gattegno — mots interrogatifs'})),...NEGATION_PICTOGRAMS.map(image=>({...image,theme:'Gattegno — négation'})),...tcfPictures.map(image=>({...image,theme:'TCF — objets, personnages et lieux'}))]
 
-export function PhraseImageEditor({items,instruction,onChangeItems,onChangeInstruction}:{items:MathItem[];instruction:string;onChangeItems:(items:MathItem[])=>void;onChangeInstruction:(instruction:string)=>void}) {
+export function PhraseImageEditor({items,instruction,maxQuestions,onChangeItems,onChangeInstruction}:{items:MathItem[];instruction:string;maxQuestions?:number;onChangeItems:(items:MathItem[])=>void;onChangeInstruction:(instruction:string)=>void}) {
   const [selected,setSelected]=useState<{item:number;clue:number}|null>(null)
   const trigger=useRef<HTMLButtonElement|null>(null)
   const close=()=>{setSelected(null);requestAnimationFrame(()=>trigger.current?.focus())}
@@ -18,9 +19,10 @@ export function PhraseImageEditor({items,instruction,onChangeItems,onChangeInstr
   return <div className="phrase-libre-editor">
     <label className="phrase-libre-field"><span>Consigne</span><textarea value={instruction} onChange={event=>onChangeInstruction(event.target.value)}/></label>
     <small>Choisissez les images, leur ordre et la nature des mots. Adaptez l’exemple après avoir changé les images.</small>
-    <div className="phrase-image-editor-list">{items.map((item,itemIndex)=><div className="phrase-libre-card" key={itemIndex}>
+    <ActivityQuestions as="div" items={items} className="phrase-image-editor-list"
+      question={(_, index) => editableItemQuestion(items, index, onChangeItems, maxQuestions)}>
+      {(item, itemIndex) => <div className="phrase-libre-card">
       <b>Phrase {itemIndex+1}</b>
-      {items.length>1&&<button type="button" onClick={()=>onChangeItems(items.filter((_,index)=>index!==itemIndex))}>Supprimer cette phrase</button>}
       {(item.phraseImages??[]).map((clue,index)=><div className="phrase-image-editor-clue" key={index} style={{borderColor:PHRASE_COLORS[clue.category]}}>
         <span>{index+1}.</span>
         <label>Nature du mot<select aria-label={`Nature de l’indice ${index+1}, phrase ${itemIndex+1}`} value={clue.category} onChange={event=>patchClue(itemIndex,index,{category:event.target.value as PhraseCategory})}>{Object.entries(PHRASE_CATEGORY_LABELS).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
@@ -35,7 +37,8 @@ export function PhraseImageEditor({items,instruction,onChangeItems,onChangeInstr
         <button type="button" disabled={(item.phraseImages?.length??0)>=MAX_PHRASE_IMAGE_CLUES} onClick={()=>cluesFor(itemIndex,[...item.phraseImages??[],{category:'preposition',label:'avec'}])}>Ajouter un mot indice</button>
       </div>
       <label className="phrase-libre-field"><span>Phrase exemple</span><textarea aria-label={`Phrase exemple ${itemIndex+1}`} value={item.responseAnswer??item.answer} onChange={event=>update(itemIndex,{answer:event.target.value,responseAnswer:event.target.value})}/></label>
-    </div>)}</div>
+      </div>}
+    </ActivityQuestions>
     <button type="button" onClick={()=>onChangeItems([...items,newPictureSentence()])}>Ajouter une phrase en images</button>
     <VocabImagePicker choices={choices} open={!!selected} onClose={close}
       initialQuery={selected?items[selected.item]?.phraseImages?.[selected.clue]?.label??'':''}

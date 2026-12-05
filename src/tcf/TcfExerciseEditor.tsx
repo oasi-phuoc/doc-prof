@@ -1,3 +1,4 @@
+import { ActivityQuestions, type QuestionActions } from '@/components/generator/ActivityQuestions'
 import { createRng, randomSeed } from '@/math/rng'
 import { drawTpfPlacementExercise, tpfPlacementExercises } from './tpf-content'
 import { tpfPlacementTask } from './tpf-placement'
@@ -47,6 +48,7 @@ import type {
   TcfChampFormulaire,
   TcfChampType,
   TcfExercise,
+  TcfQuestion,
   TcfMotImage,
   TcfNbMots,
   TcfNiveau,
@@ -54,6 +56,22 @@ import type {
   TcfReplique,
   TcfTypeExercice,
 } from './types'
+
+function tcfQuestionActions<T extends TcfQuestion>(questions: T[], index: number, save: (questions: T[]) => void, canRemove: boolean): QuestionActions {
+  const question = questions[index]!
+  const move = (direction: -1 | 1) => {
+    const reordered = moveTcfQuestion(questions, index, direction)
+    return reordered !== questions ? () => save(reordered) : undefined
+  }
+  return {
+    previous: move(-1),
+    next: move(1),
+    duplicate: () => save(questions.toSpliced(index + 1, 0, {
+      ...question, libreId: crypto.randomUUID(), libreLocked: undefined, libreSourceKey: undefined, sourceKey: undefined,
+    })),
+    remove: canRemove && !question.libreLocked && questions.length > 1 ? () => save(questions.toSpliced(index, 1)) : undefined,
+  }
+}
 
 type EditorPatch = Pick<ExerciseBlock, 'tcfExercise' | 'tcfBankId' | 'tcfScenario' | 'tcfAudioPickMode' | 'tcfFormModes' |
   'tcfPageBreakAfter' | 'tcfQuestionPageBreakBefore' | 'tcfQuestionPoints'>
@@ -420,11 +438,26 @@ function SupportEditor({
 
       return (
         <div className="tcf-six-courts-audios">
+          <ActivityQuestions as="div" items={questions}
+            question={(question, index) => ({
+              id: question.libreId,
+              locked: question.libreLocked,
+              toggleLock: live ? () => setQuestions(questions.with(index, { ...question, libreLocked: !question.libreLocked })) : undefined,
+              actions: fixedStructure ? {} : tcfQuestionActions(questions, index, setQuestions,
+                questions.some((other, position) => position !== index && other.audio === question.audio)),
+            })}>
+            {(question, index) => (
+              <QuestionEditor
+                live={live} scored={scored} fixedStructure={fixedStructure} exactPoints={assessment === 'custom'}
+                index={index} question={question} reponses={reponses}
+                hideQuestionImage={!live} hideFormsHint hideQuestionRemove
+                onChange={(next) => setQuestions(questions.with(index, { ...next, audio: question.audio }))}
+                onRemove={() => setQuestions(questions.filter((_, position) => position !== index))}
+              />
+            )}
+          </ActivityQuestions>
           {ex.support.audios.map((audio, audioIndex) => {
             const audioNumber = audioIndex + 1
-            const group = questions.flatMap((question, questionIndex) =>
-              question.audio === audioNumber ? [{ question, questionIndex }] : [],
-            )
             return (
               <fieldset className="tcf-six-courts-audio" key={audioIndex}>
                 <legend>Audio {audioNumber}</legend>
@@ -455,27 +488,6 @@ function SupportEditor({
                     Supprimer cet audio
                   </button>
                 ) : null}
-                {group.map(({ question, questionIndex }) => (
-                  <QuestionEditor
-                    key={question.libreId ?? questionIndex}
-                    live={live}
-                    scored={scored}
-                    fixedStructure={fixedStructure}
-                    exactPoints={assessment === 'custom'}
-                    index={questionIndex}
-                    question={question}
-                    reponses={reponses}
-                    hideQuestionImage={!live}
-                    hideFormsHint
-                    hideQuestionRemove
-                    onChange={(next) => setQuestions(
-                      questions.map((current, index) =>
-                        index === questionIndex ? { ...next, audio: audioNumber } : current,
-                      ),
-                    )}
-                    onRemove={() => setQuestions(questions.filter((_, index) => index !== questionIndex))}
-                  />
-                ))}
               </fieldset>
             )
           })}
@@ -1537,14 +1549,18 @@ export function TcfExerciseEditor({
           ) : null}
           {!hideQuestions && usesQuestions && (live || !isCeBankPicker) && !isSixCourts ? (
             <>
-              <b>Questions ({exercise.questions.length})</b>
-              {exercise.questions.map((q, i) => {
-                const move = (direction: -1 | 1) => {
-                  const reordered = moveTcfQuestion(exercise.questions, i, direction)
-                  return reordered === exercise.questions ? undefined : () => set({ ...exercise, questions: reordered })
-                }
-                const lastInGroup = assessment === 'custom' && !exercise.questions.some((question, index) => index !== i && question.audio === q.audio)
-                return (
+              <ActivityQuestions as="div" items={exercise.questions}
+                question={(q, index) => ({
+                  id: q.libreId,
+                  locked: q.libreLocked,
+                  toggleLock: live ? () => set({
+                    ...exercise, questions: exercise.questions.with(index, { ...q, libreLocked: !q.libreLocked }),
+                  }) : undefined,
+                  actions: fixedStructure || scoresAssociation ? {} : tcfQuestionActions(exercise.questions, index,
+                    (questions) => set({ ...exercise, questions }), assessment !== 'custom' ||
+                    exercise.questions.some((other, position) => position !== index && other.audio === q.audio)),
+                })}>
+                {(q, i) => (
                   <QuestionEditor
                     key={q.libreId ?? i}
                     live={live}
@@ -1555,13 +1571,12 @@ export function TcfExerciseEditor({
                     audioCount={assessment ? undefined : audioCount}
                     fixedStructure={fixedStructure}
                     exactPoints={assessment === 'custom'}
-                    hideQuestionRemove={fixedStructure || lastInGroup || scoresAssociation}
-                    moveQuestion={assessment === 'custom' && !scoresAssociation ? { up: move(-1), down: move(1) } : undefined}
+                    hideQuestionRemove
                     onChange={(next) => set({ ...exercise, questions: exercise.questions.map((x, k) => (k === i ? next : x)) })}
                     onRemove={() => set({ ...exercise, questions: exercise.questions.filter((_, k) => k !== i) })}
                   />
-                )
-              })}
+                )}
+              </ActivityQuestions>
               {!fixedStructure && !scoresAssociation && <button
                 type="button"
                 className="tcf-btn"

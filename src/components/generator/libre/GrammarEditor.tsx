@@ -1,6 +1,7 @@
+import { ActivityQuestions, UnlockedQuestionsRefresh } from '../ActivityQuestions'
 import { isGrammarSnapshot } from '@/grammaire/curriculum/validation'
 import type { GrammarChoice, GrammarQuestion, GrammarSnapshot, GrammarUnit } from '@/grammaire/curriculum/types'
-import { useLayoutEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
+import type { ChangeEvent, ReactNode } from 'react'
 import { GrammarStructuralFields, type GrammarField } from './GrammarStructuralFields'
 import { grammarBankFor } from '@/grammaire/curriculum/registry'
 import { withGrammarQuestions } from '@/grammaire/curriculum/generate'
@@ -29,19 +30,10 @@ export type GrammarEditorProps = {
   fields: Record<string, string>
   writeField: (id: string, value: string | null) => void
   onRegenerate?: (id?: string) => void
+  maxQuestions?: number
 }
 
-export function GrammarEditor({ selection, onChange, activityId, fields, writeField, onRegenerate }: GrammarEditorProps) {
-  const [open, setOpen] = useState<string | number | null>()
-  const regenerateButton = useRef<HTMLButtonElement>(null)
-  const restoreRegenerateFocus = useRef(false)
-  // Après le tirage ciblé, retrouver le nouvel identifiant à la même position.
-  if (typeof open === 'number') setOpen(selection.questions[open]?.id)
-  useLayoutEffect(() => {
-    if (!restoreRegenerateFocus.current) return
-    restoreRegenerateFocus.current = false
-    regenerateButton.current?.focus()
-  })
+export function GrammarEditor({ selection, onChange, activityId, fields, writeField, onRegenerate, maxQuestions }: GrammarEditorProps) {
   const pending = selection.libreCorrectionsPending ?? []
   const locked = selection.libreLockedQuestionIds ?? []
   const sourceUnits = grammarBankFor(selection.activityId, selection.level, selection.bankRevision)?.units ?? []
@@ -53,7 +45,11 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
   const selectableSupports = readingDocuments.length > 0 ? readingDocuments : productionSubjects
   const supportLabel = readingDocuments.length > 0 ? 'Textes de la banque' : 'Sujets de la banque'
   const chosenDocuments = new Map(selection.questions.map((question) => [question.id, question]))
-  const openAvailable = open == null || selection.questions.some(({ id }) => id === open)
+  const questions = selection.questions
+  function changeQuestions(next: GrammarQuestion[]) {
+    const updated = withGrammarQuestions(selection, next)
+    if (isGrammarSnapshot(updated)) onChange(updated)
+  }
   function field(question: GrammarQuestion, name: string, value: string, candidate: (value: string, change: ChangeQuestion) => GrammarSnapshot,
     options?: { multiline?: boolean; error?: string }): ReactNode {
     const id = `${activityId}:${question.id}:${name}`
@@ -91,11 +87,10 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
 
   return (
     <div className="quad-libre-block">
-      <b>Exercice de grammaire</b>
-      {onRegenerate && locked.length < selection.questions.length &&
-        <button type="button" className="button secondary small" onClick={() => onRegenerate()}>
-          Régénérer les unités déverrouillées
-        </button>}
+      <div className="activity-content-heading">
+        <b>Contenu de la fiche</b>
+        {onRegenerate && locked.length < selection.questions.length && <UnlockedQuestionsRefresh onClick={() => onRegenerate()} label="Régénérer les unités déverrouillées" />}
+      </div>
       <label className="libre-field is-line">
         <span>Consigne de l’activité</span>
         <input className="libre-line-input" value={fields[`${activityId}:instruction`] ?? selection.instruction}
@@ -129,10 +124,25 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
           })}
         </ul>
       </details>}
-      <ul className="libre-item-list" aria-label="Questions de grammaire">
-        {selection.questions.map((question, index) => {
+      <ActivityQuestions items={selection.questions} className="libre-item-list"
+        question={({ id, unit, ...question }, index) => ({
+          id,
+          locked: locked.includes(id),
+          toggleLock: () => onChange({ ...selection, editedInLibre: true,
+            libreLockedQuestionIds: locked.includes(id) ? locked.filter((key) => key !== id) : [...locked, id],
+          }),
+          actions: {
+            previous: index > 0 ? () => changeQuestions(questions.with(index, questions[index - 1]!).with(index - 1, questions[index]!)) : undefined,
+            next: index < questions.length - 1 ? () => changeQuestions(questions.with(index, questions[index + 1]!).with(index + 1, questions[index]!)) : undefined,
+            duplicate: unit.kind !== 'reading' && unit.kind !== 'scenario' && questions.length < Math.min(maxQuestions ?? 50, 50) ? () => {
+              const copyId = crypto.randomUUID()
+              changeQuestions(questions.toSpliced(index + 1, 0, { ...question, id: copyId, unit: { ...unit, id: copyId } }))
+            } : undefined,
+            remove: !locked.includes(id) && questions.length > 1 ? () => changeQuestions(questions.toSpliced(index, 1)) : undefined,
+          },
+        })}>
+        {(question, index) => {
           const unit = question.unit
-          const isOpen = open === undefined || !openAvailable ? index === 0 : open === question.id
           const protectedUnit = locked.includes(question.id)
           const originalDocument = readingDocuments.find(({ id }) => id === unit.id)
           const edit: GrammarField = (name, value, update, options) => field(question, name, value,
@@ -142,15 +152,11 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
             : undefined
           return (
             <li key={question.id} className="libre-item-card">
-              <details open={isOpen}>
-                <summary onClick={(event) => {
-                  event.preventDefault()
-                  setOpen(event.currentTarget.parentElement?.hasAttribute('open') ? null : question.id)
-                }}>
-                  {index + 1}. {unit.prompt.replace(/\s+/g, ' ').slice(0, 70)}
-                  {pending.includes(question.id) && ' · À vérifier'}
-                  {protectedUnit && ' · Verrouillée'}
-                </summary>
+              <b>
+                {index + 1}. {unit.prompt.replace(/\s+/g, ' ').slice(0, 70)}
+                {pending.includes(question.id) && ' · À vérifier'}
+                {protectedUnit && ' · Verrouillée'}
+              </b>
               <div className="libre-item-body" role="group" aria-label={`Question ${index + 1}`}>
                 {(unit.kind === 'completion' || unit.kind === 'personal-gap') && edit('Phrase avec une lacune (___)', unit.prompt,
                   (prompt) => ({ ...question, unit: { ...unit, prompt } }), { review: true, error: 'La phrase doit contenir exactement une lacune (___).' })}
@@ -224,27 +230,14 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
                   </div>
                 )}
                 <div className="libre-unit-actions">
-                  <button type="button" className="button secondary small" aria-pressed={protectedUnit}
-                    aria-label={`Verrou ${unit.kind === 'reading' ? 'du document' : unit.kind === 'scenario' ? 'du dialogue' : 'de la question'} ${index + 1}`}
-                    onClick={() => onChange({ ...selection, editedInLibre: true,
-                      libreLockedQuestionIds: protectedUnit ? locked.filter((id) => id !== question.id) : [...locked, question.id],
-                    })}>
-                    {protectedUnit ? 'Verrouillée' : 'Verrouiller'}
-                  </button>
                   {onRegenerate && <button type="button" className="button secondary small" disabled={protectedUnit}
-                    ref={isOpen ? regenerateButton : undefined}
-                    onClick={() => {
-                      restoreRegenerateFocus.current = true
-                      setOpen(index)
-                      onRegenerate(question.id)
-                    }}>Régénérer cette unité</button>}
+                    onClick={() => onRegenerate(question.id)}>Régénérer cette unité</button>}
                 </div>
               </div>
-              </details>
             </li>
           )
-        })}
-      </ul>
+        }}
+      </ActivityQuestions>
     </div>
   )
 }

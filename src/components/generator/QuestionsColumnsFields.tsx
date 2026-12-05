@@ -1,4 +1,3 @@
-import { PhraseSettings } from './PhraseSettings'
 import { mathTheoryTopic } from '@/math/theory-lessons'
 import { mathGlossaryBank } from '@/math/glossary-banks'
 import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/math/guided-practice'
@@ -483,8 +482,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 ) : null}
               </div>
               )}
-              {!libreMode && <PhraseSettings activeBlock={activeBlock} updatePage={updatePage} isPhraseDomain={props.isPhraseDomain}
-                isPhraseChart={isPhraseChart} isSoutienFr={isSoutienFr} isGrammaireDomain={isGrammaireDomain} />}
               {mathAssessment !== 'standard' && isTpmLike && evalMode && blockPointsTotal(sheetItems, 1) > 0 &&
               (mathAssessment !== 'custom' || sheetItems.some((item) => !item.noPoints && item.layout !== 'theory' && item.points == null)) &&
               !(

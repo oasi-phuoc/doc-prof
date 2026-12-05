@@ -1,3 +1,4 @@
+import { isSanteOrderType } from '@/sante/phrases'
 import { isCalligraphieType } from '@/calligraphie/generate'
 import { getAcmActivity } from '@/acm/catalog'
 import { isJeuxType } from '@/jeux/templates'
@@ -100,6 +101,7 @@ export function isInlineArithmetic(domain: Domain, exerciseType: string): boolea
 export function liveEditorProfile(domain: Domain, exerciseType: string, format: SheetFormat, grammarPresentation?: GrammarPresentation) {
   if (domain === 'acm' && format === 'a4-portrait' && getAcmActivity(exerciseType)) return 'activite-manuelle'
   if (domain === 'santé' && santePracticeForType(exerciseType)?.kind === 'relier') return 'association-sante'
+  if (domain === 'santé' && isSanteOrderType(exerciseType)) return 'mots-dans-l-ordre'
   if (domain === 'santé' && isSanteExerciseType(exerciseType)) return 'activite-sante'
   if (domain === 'société') {
     if (/^societe-.+-(ce|co|po|pe)$/.test(exerciseType)) return 'activite-societe'

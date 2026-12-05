@@ -1,3 +1,4 @@
+import { ActivityQuestions, UnlockedQuestionsRefresh } from './ActivityQuestions'
 import { updateInlineCalculation, type InlineCalculation } from '@/components/generator/libre/arithmetic'
 import { updateColumnCalculation } from '@/components/generator/libre/column-calculation'
 /**
@@ -634,37 +635,7 @@ export function TpmLibreEditor({
   onChangeInstruction: (value: string) => void
   onChangeItems: (items: MathItem[]) => void
 }) {
-  const [selecting, setSelecting] = useState(false)
-  const [selection, setSelection] = useState<string[]>([])
-  const [search, setSearch] = useState('')
-  const [lockedOnly, setLockedOnly] = useState(false)
-  const selectedIds = new Set(selection)
-  const selected = items.filter((item) => item.libreId && selectedIds.has(item.libreId))
-  const unlocked = selected.filter(({ libreLocked }) => !libreLocked)
   const canSetPoints = assessmentPoints !== undefined && assessmentPoints > 0
-  const scoredSelection = canSetPoints ? selected.filter(isScoredItem) : []
-  const selectionPoints = scoredSelection[0]?.points ?? assessmentPoints
-  const mixedPoints = scoredSelection.some(({ points }) => (points ?? assessmentPoints) !== selectionPoints)
-  const query = search.trim().toLocaleLowerCase('fr')
-  const visible = items.map((item, index) => ({ item, index })).filter(({ item, index }) =>
-    !selecting || ((!lockedOnly || item.libreLocked) &&
-      (!query || `${index + 1} ${item.prompt ?? `${item.a ?? ''} ${item.op ?? ''} ${item.b ?? ''}`}`.toLocaleLowerCase('fr').includes(query))),
-  )
-  function selectItems(group: readonly MathItem[]) {
-    setSelection(group.flatMap(({ libreId }) => libreId ? [libreId] : []))
-  }
-  function lockSelection(locked: boolean) {
-    onChangeItems(items.map((item) => item.libreId && selectedIds.has(item.libreId) && Boolean(item.libreLocked) !== locked
-      ? { ...item, libreLocked: locked }
-      : item))
-  }
-  function setSelectionPoints(value: number) {
-    const points = normalizeQuestionPoints(value)
-    if (points === undefined || (!mixedPoints && points === selectionPoints)) return
-    onChangeItems(items.map((item) => item.libreId && selectedIds.has(item.libreId) && isScoredItem(item)
-      ? { ...item, points }
-      : item))
-  }
   const patch = (index: number, next: MathItem) => {
     if (liveArithmetic && next.geoDualPads && next.dims !== items[index]?.dims) {
       const recalculated = recalcTpmLibreItem(next, exerciseType)
@@ -731,12 +702,54 @@ export function TpmLibreEditor({
   const groupedProblem = liveArithmetic && isCfrProblemExercise(exerciseType)
   const canRegenerate = onRegenerate && items.some(({ libreLocked }) => !libreLocked) &&
     (!groupedProblem || items.every(({ libreLocked }) => !libreLocked))
-  const canSelect = liveArithmetic && items.length > 1
   const inlineCalculations = items.every((item) => isInlineOperation(item, exerciseType))
+
+  function selectionActions(selected: readonly MathItem[]) {
+    const unlocked = selected.filter(({ libreLocked }) => !libreLocked)
+    const scored = canSetPoints ? selected.filter(isScoredItem) : []
+    const pointsValue = scored[0]?.points ?? assessmentPoints
+    const mixedPoints = scored.some(({ points }) => (points ?? assessmentPoints) !== pointsValue)
+    return (
+      <div className="activity-question-batch">
+        {scored.length > 0 && <label className="libre-field is-line">
+          <span>Points par question notée de la sélection</span>
+          <input className="libre-line-input" type="number" min={0} max={100} step={0.5}
+            value={mixedPoints ? '' : pointsValue} placeholder={mixedPoints ? 'Plusieurs valeurs' : undefined}
+            onChange={(event) => {
+              const points = normalizeQuestionPoints(event.currentTarget.valueAsNumber)
+              if (points !== undefined) onChangeItems(items.map((item) => scored.includes(item) ? { ...item, points } : item))
+            }} />
+        </label>}
+        <div className="libre-unit-actions" role="group" aria-label="Actions sur la sélection">
+          <button type="button" className="button secondary small" disabled={!unlocked.length}
+            onClick={() => onChangeItems(items.map((item) => selected.includes(item) ? { ...item, libreLocked: true } : item))}>
+            Verrouiller la sélection
+          </button>
+          <button type="button" className="button secondary small" disabled={selected.length === unlocked.length}
+            onClick={() => onChangeItems(items.map((item) => selected.includes(item) ? { ...item, libreLocked: false } : item))}>
+            Déverrouiller la sélection
+          </button>
+          {onRegenerate && !groupedProblem && <button type="button" className="button secondary small" disabled={!unlocked.length}
+            onClick={() => onRegenerate(unlocked.flatMap(({ libreId }) => libreId ? [libreId] : []))}>
+            Régénérer la sélection déverrouillée
+          </button>}
+          {!fixedTest && <button type="button" className="button secondary small" disabled={!unlocked.length || unlocked.length === items.length}
+            onClick={() => {
+              if (window.confirm(`Supprimer les questions déverrouillées de la sélection (${unlocked.length}) ?`)) {
+                onChangeItems(items.filter((item) => !unlocked.includes(item)))
+              }
+            }}>Supprimer la sélection déverrouillée</button>}
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="quad-libre-block tpm-libre-editor">
-      <b>Contenu de la fiche</b>
+      <div className="activity-content-heading">
+        <b>Contenu de la fiche</b>
+        {canRegenerate && <UnlockedQuestionsRefresh onClick={() => onRegenerate?.()} />}
+      </div>
       {!liveArithmetic && (
         <p className="type-hint muted">
           Modifiez les nombres puis validez (✓). Les corrigés se recalculent.
@@ -783,72 +796,25 @@ export function TpmLibreEditor({
           </div>
         </fieldset>
       ) : null}
-      {(canRegenerate || canSelect) && (
-        <div className="libre-question-tools">
-          {canRegenerate && (
-            <button type="button" className="button secondary small" onClick={() => onRegenerate?.()}>
-              Régénérer les questions déverrouillées
-            </button>
-          )}
-          {canSelect && (
-            <details className="libre-theory-block" onToggle={(event) => setSelecting(event.currentTarget.open)}>
-              <summary>Sélectionner des questions</summary>
-              <div className="libre-selection-filters">
-                <label className="libre-field is-line">
-                  <span>Rechercher par numéro ou énoncé</span>
-                  <input className="libre-line-input" type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
-                </label>
-                <label>
-                  <input type="checkbox" checked={lockedOnly} onChange={(event) => setLockedOnly(event.target.checked)} />
-                  Questions verrouillées
-                </label>
-                <span role="status">{selected.length} sélectionnée{selected.length === 1 ? '' : 's'} sur {items.length}</span>
-              </div>
-              {scoredSelection.length > 0 && (
-                <label className="libre-field is-line">
-                  <span>Points par question notée de la sélection</span>
-                  <input className="libre-line-input" type="number" min={0} max={100} step={0.5}
-                    value={mixedPoints ? '' : selectionPoints}
-                    placeholder={mixedPoints ? 'Plusieurs valeurs' : undefined}
-                    onChange={(event) => setSelectionPoints(event.currentTarget.valueAsNumber)} />
-                </label>
-              )}
-              <div className="libre-unit-actions" role="group" aria-label="Sélection de questions">
-                <button type="button" className="button secondary small" onClick={() => selectItems(items)}>Toutes les questions de l’activité</button>
-                <button type="button" className="button secondary small" disabled={!visible.length} onClick={() => selectItems(visible.map(({ item }) => item))}>Questions visibles</button>
-                <button type="button" className="button secondary small" disabled={!selected.length} onClick={() => setSelection([])}>Vider la sélection</button>
-                <button type="button" className="button secondary small" disabled={!unlocked.length} onClick={() => lockSelection(true)}>Verrouiller la sélection</button>
-                <button type="button" className="button secondary small" disabled={selected.length === unlocked.length} onClick={() => lockSelection(false)}>Déverrouiller la sélection</button>
-                {onRegenerate && !groupedProblem && (
-                  <button type="button" className="button secondary small" disabled={!unlocked.length}
-                    onClick={() => onRegenerate(unlocked.map(({ libreId }) => libreId!))}>
-                    Régénérer la sélection déverrouillée
-                  </button>
-                )}
-                {!fixedTest && <button type="button" className="button secondary small" disabled={!unlocked.length || items.length === unlocked.length}
-                  onClick={() => {
-                    if (!window.confirm(`Supprimer ${unlocked.length} question${unlocked.length === 1 ? '' : 's'} déverrouillée${unlocked.length === 1 ? '' : 's'} ?`)) return
-                    const removed = new Set(unlocked)
-                    onChangeItems(items.filter((item) => !removed.has(item)))
-                  }}>
-                  Supprimer la sélection déverrouillée
-                </button>}
-              </div>
-            </details>
-          )}
-        </div>
-      )}
-      <ul className={`libre-item-list is-tpm${inlineCalculations ? ' is-inline-calculations' : ''}`} aria-label="Questions">
-        {visible.map(({ item, index }) => (
+      <ActivityQuestions items={items} className={`libre-item-list is-tpm${inlineCalculations ? ' is-inline-calculations' : ''}`}
+        selectionActions={liveArithmetic ? selectionActions : undefined}
+        question={(item, index) => ({
+          id: item.libreId,
+          locked: item.libreLocked,
+          toggleLock: () => patch(index, { ...item, libreLocked: !item.libreLocked }),
+          actions: {
+            previous: liveArithmetic && !fixedTest && index > 0 ? () => moveItem(index, -1) : undefined,
+            next: liveArithmetic && !fixedTest && index < items.length - 1 ? () => moveItem(index, 1) : undefined,
+            duplicate: liveArithmetic && !fixedTest && (maxQuestions == null || items.length < maxQuestions)
+              ? () => duplicateItem(index) : undefined,
+            remove: liveArithmetic && !fixedTest && !item.libreLocked && items.length > 1
+              ? () => onChangeItems(items.toSpliced(index, 1)) : undefined,
+          },
+        })}>
+        {(item, index) => (
           <li key={item.libreId ?? `tpm-libre-${index}`} data-libre-id={item.libreId} className="libre-item-card is-tpm-row">
             <div className="libre-item-num-col">
               <span className="libre-item-num is-accent">{index + 1}.</span>
-              {selecting && item.libreId && (
-                <input type="checkbox" aria-label={`Sélectionner la question ${index + 1}`} checked={selectedIds.has(item.libreId)}
-                  onChange={(event) => setSelection(event.target.checked
-                    ? [...selection, item.libreId!]
-                    : selection.filter((id) => id !== item.libreId))} />
-              )}
               {!groupedProblem && <button
                 type="button"
                 className="libre-item-reroll no-print"
@@ -872,38 +838,10 @@ export function TpmLibreEditor({
                     }} />
                 </label>
               )}
-              {liveArithmetic && (
-                <div className="libre-unit-actions">
-                  <button
-                    type="button"
-                    className="button secondary small"
-                    aria-label={`Verrou de la question ${index + 1}`}
-                    aria-pressed={Boolean(item.libreLocked)}
-                    onClick={() => patch(index, { ...item, libreLocked: !item.libreLocked })}
-                  >
-                    Verrou{item.libreLocked && <span aria-hidden> ✓</span>}
-                  </button>
-                  {!fixedTest && <details>
-                    <summary aria-label={`Actions de la question ${index + 1}`}>⋯</summary>
-                    <div>
-                      <button type="button" disabled={index === 0} onClick={() => moveItem(index, -1)}>Monter</button>
-                      <button type="button" disabled={index === items.length - 1} onClick={() => moveItem(index, 1)}>Descendre</button>
-                      <button type="button" disabled={maxQuestions != null && items.length >= maxQuestions} onClick={() => duplicateItem(index)}>Dupliquer</button>
-                      <button
-                        type="button"
-                        disabled={Boolean(item.libreLocked) || items.length < 2}
-                        onClick={() => onChangeItems(items.filter((_, i) => i !== index))}
-                      >
-                        Supprimer
-                      </button>
-                    </div>
-                  </details>}
-                </div>
-              )}
             </div>
           </li>
-        ))}
-      </ul>
+        )}
+      </ActivityQuestions>
       {items.length === 0 ? (
         <p className="type-hint muted">Aucun item — générez d’abord un contenu.</p>
       ) : null}

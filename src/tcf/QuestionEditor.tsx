@@ -24,7 +24,6 @@ export function QuestionEditor({
   hideQuestionRemove = false,
   fixedStructure = false,
   exactPoints = false,
-  moveQuestion,
   live = false,
   scored = true,
   onChange: updateQuestion,
@@ -43,7 +42,6 @@ export function QuestionEditor({
   hideQuestionRemove?: boolean
   fixedStructure?: boolean
   exactPoints?: boolean
-  moveQuestion?: { up?: () => void; down?: () => void }
   live?: boolean
   scored?: boolean
   onChange: (next: TcfQuestion) => void
@@ -72,20 +70,6 @@ export function QuestionEditor({
             </button>
           ) : null}
         </span>
-        {moveQuestion && <span className="libre-unit-actions">
-          <button type="button" className="tcf-btn" disabled={!moveQuestion.up} onClick={moveQuestion.up} aria-label={`Monter la question ${index + 1}`}>↑</button>
-          <button type="button" className="tcf-btn" disabled={!moveQuestion.down} onClick={moveQuestion.down} aria-label={`Descendre la question ${index + 1}`}>↓</button>
-        </span>}
-        {live && (
-          <button
-            type="button"
-            className="tcf-btn"
-            aria-pressed={Boolean(q.libreLocked)}
-            onClick={() => updateQuestion({ ...q, libreLocked: !q.libreLocked })}
-          >
-            {q.libreLocked ? 'Question verrouillée' : 'Verrouiller la question'}
-          </button>
-        )}
         {!fixedStructure && <div className="mode-toggle is-3" role="group" aria-label="Type de réponse">
           {TCF_REPONSES.filter((r) => reponses.includes(r.id)).map((r) => (
             <button

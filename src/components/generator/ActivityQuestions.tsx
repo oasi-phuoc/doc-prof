@@ -1,0 +1,124 @@
+import { createContext, Fragment, useContext, useEffect, useId, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { RefreshIcon } from './WorksheetSheet'
+import type { MathItem } from '@/math/types'
+
+const ACTIONS = [
+  { key: 'previous', label: 'Monter', path: 'M14 6l-6 6 6 6M8 12h11' },
+  { key: 'next', label: 'Descendre', path: 'M10 6l6 6-6 6m6-6H5' },
+  { key: 'duplicate', label: 'Dupliquer', path: 'M8 8h12v12H8zM4 16V4h12' },
+  { key: 'remove', label: 'Supprimer', path: 'M4 6h16M9 6V3h6v3M6 6l1 14h10l1-14M10 10v6m4-6v6' },
+] as const
+
+export type QuestionActions = Partial<Record<typeof ACTIONS[number]['key'], () => void>>
+
+export function editableItemQuestion(items: MathItem[], index: number, onChange: (items: MathItem[]) => void, maxQuestions?: number) {
+  const item = items[index]!
+  const move = (target: number) => onChange(items.with(index, items[target]!).with(target, item))
+  return {
+    id: item.libreId,
+    locked: item.libreLocked,
+    toggleLock: () => onChange(items.with(index, { ...item, libreLocked: !item.libreLocked })),
+    actions: {
+      previous: index > 0 ? () => move(index - 1) : undefined,
+      next: index < items.length - 1 ? () => move(index + 1) : undefined,
+      duplicate: maxQuestions === undefined || items.length < maxQuestions ? () => onChange(items.toSpliced(index + 1, 0, {
+        ...item, libreId: crypto.randomUUID(), libreLocked: undefined,
+      })) : undefined,
+      remove: !item.libreLocked && items.length > 1 ? () => onChange(items.toSpliced(index, 1)) : undefined,
+    },
+  }
+}
+
+export function UnlockedQuestionsRefresh({ onClick, label = 'Régénérer les questions déverrouillées' }: {
+  onClick: () => void
+  label?: string
+}) {
+  return <button type="button" className="libre-item-reroll" aria-label={label} title={label} onClick={onClick}>
+    <RefreshIcon />
+  </button>
+}
+
+export const ActivityQuestionsContext = createContext<{
+  target: HTMLElement | null
+  selected: ReadonlySet<string>
+  toggle: (key: string) => void
+  keepQuestions: (group: string, keys: readonly string[]) => void
+} | null>(null)
+
+export function ActivityQuestions<T>({ items, question, children, as: List = 'ul', className, numbered = true, selectionActions }: {
+  items: readonly T[]
+  question: (item: T, index: number) => {
+    id?: string | number
+    number?: number
+    locked?: boolean
+    toggleLock?: () => void
+    actions?: QuestionActions
+  }
+  children: (item: T, index: number) => ReactNode
+  as?: 'ul' | 'div'
+  className?: string
+  numbered?: boolean
+  selectionActions?: (selected: readonly T[]) => ReactNode
+}) {
+  const context = useContext(ActivityQuestionsContext)
+  const group = `${useId()}/`
+  const rows = items.map((item, index) => {
+    const { id, number, ...settings } = question(item, index)
+    return { item, index, number: number ?? index + 1, key: `${group}${id ?? index}`, ...settings }
+  })
+  const keepQuestions = numbered ? context?.keepQuestions : undefined
+  useEffect(() => {
+    keepQuestions?.(group, rows.map(({ key }) => key))
+  })
+  useEffect(() => () => keepQuestions?.(group, []), [group, keepQuestions])
+
+  const render = ({ key, item, index }: typeof rows[number]) => <Fragment key={key}>{children(item, index)}</Fragment>
+  if (!numbered || !context) {
+    return <List className={className} aria-label="Questions">{rows.map(render)}</List>
+  }
+  if (!rows.length) return null
+
+  const selected = rows.filter(({ key }) => context.selected.has(key))
+  return (
+    <>
+      <div className="activity-question-buttons" role="group" aria-label="Questions">
+        {rows.map(({ key, number, locked, toggleLock, actions }) => (
+          <div key={key} className="activity-question-control">
+            <div className="activity-question-button" data-selected={context.selected.has(key)}>
+              <button type="button" className="activity-question-number" aria-label={`Question ${number}`}
+                aria-expanded={context.selected.has(key)} aria-controls="activity-options-panel"
+                onClick={() => context.toggle(key)}>{number}</button>
+              {toggleLock && (
+                <button type="button" className="activity-question-lock" aria-label={`Verrou de la question ${number}`}
+                  aria-pressed={Boolean(locked)} title={locked ? `Déverrouiller la question ${number}` : `Verrouiller la question ${number}`}
+                  onClick={toggleLock}>
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                    <rect x="3.5" y="7" width="9" height="7" rx="1.5" />
+                    <path d={locked ? 'M5.5 7V4.5a2.5 2.5 0 0 1 5 0V7' : 'M5.5 7V4.5a2.5 2.5 0 0 1 5 0'} />
+                  </svg>
+                </button>
+              )}
+            </div>
+            {actions && <div className="activity-question-actions">
+              {ACTIONS.map(({ key: action, label, path }) => {
+                const name = `${label} la question ${number}`
+                return <button key={action} type="button" aria-label={name} title={name} disabled={!actions[action]} onClick={actions[action]}>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.75"
+                    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path} /></svg>
+                </button>
+              })}
+            </div>}
+          </div>
+        ))}
+      </div>
+      {context.target && selected.length > 0 && createPortal(
+        <>
+          {selected.length > 1 && selectionActions?.(selected.map(({ item }) => item))}
+          <List className={className} aria-label="Questions sélectionnées">{selected.map(render)}</List>
+        </>,
+        context.target,
+      )}
+    </>
+  )
+}

@@ -1,3 +1,4 @@
+import { ActivityQuestions, editableItemQuestion, UnlockedQuestionsRefresh } from '@/components/generator/ActivityQuestions'
 import { PHRASE_CATEGORY_LABELS, PHRASE_COLORS } from '@/francais/phrase-banks'
 import { joinPhrase } from '@/francais/phrase-sentences'
 import type { MathItem, PhraseCategory, PhraseToken } from '@/math/types'
@@ -121,6 +122,8 @@ export function PhraseLibreEditor({
   onChangeItems,
   onChangeInstruction,
   reviewOrder = false,
+  maxQuestions,
+  onRegenerate,
 }: {
   exerciseType: string
   items: MathItem[]
@@ -128,10 +131,13 @@ export function PhraseLibreEditor({
   onChangeItems: (items: MathItem[]) => void
   onChangeInstruction: (instruction: string) => void
   reviewOrder?: boolean
+  maxQuestions?: number
+  onRegenerate?: () => void
 }) {
   const kind = reviewOrder ? 'ordre' : parsePhraseKind(exerciseType)
   if (!kind) return null
-  if(kind==='images')return <PhraseImageEditor items={items} instruction={instruction} onChangeItems={onChangeItems} onChangeInstruction={onChangeInstruction}/>
+  if (kind === 'images') return <PhraseImageEditor items={items} instruction={instruction} maxQuestions={maxQuestions}
+    onChangeItems={onChangeItems} onChangeInstruction={onChangeInstruction} />
 
   function updateItem(index: number, next: MathItem) {
     const copy = [...items]
@@ -155,8 +161,9 @@ export function PhraseLibreEditor({
         <small className="muted">
           Une phrase exemple par ligne d’écriture : elle apparaît au corrigé.
         </small>
-        <div className="phrase-libre-list">
-          {items.map((item, itemIndex) => {
+        <ActivityQuestions as="div" items={items} className="phrase-libre-list"
+          question={(_, index) => editableItemQuestion(items, index, onChangeItems, maxQuestions)}>
+          {(item, itemIndex) => {
             const lineCount = Math.max(1, item.writeLines ?? 1)
             const answers = (item.responseAnswer ?? item.answer ?? '')
               .split(/\n/)
@@ -190,8 +197,8 @@ export function PhraseLibreEditor({
                 ))}
               </div>
             )
-          })}
-        </div>
+          }}
+        </ActivityQuestions>
       </div>
     )
   }
@@ -248,18 +255,17 @@ export function PhraseLibreEditor({
 
   return (
     <div className="phrase-libre-editor">
-      <b>
-        {kind === 'construire'
-          ? 'Verbe, pastilles et phrase (mode libre)'
-          : kind === 'ordre'
-            ? 'Phrases et couleurs (mode libre)'
-            : 'Mots et couleurs (mode libre)'}
-      </b>
-      <small className="muted">
-        Contenu tiré de la banque : corrigez les mots, les couleurs ou les pastilles si besoin.
-      </small>
-      <div className="phrase-libre-list">
-        {items.map((item, itemIndex) => (
+      <div className="activity-content-heading">
+        <b>Contenu de la fiche</b>
+        {onRegenerate && items.some(({ libreLocked }) => !libreLocked) && <UnlockedQuestionsRefresh onClick={onRegenerate} />}
+      </div>
+      <label className="phrase-libre-field">
+        <span>Consigne</span>
+        <textarea rows={2} value={instruction} onChange={(event) => onChangeInstruction(event.target.value)} />
+      </label>
+      <ActivityQuestions as="div" items={items} className="phrase-libre-list"
+        question={(_, index) => editableItemQuestion(items, index, onChangeItems, maxQuestions)}>
+        {(item, itemIndex) => (
           <div className="phrase-libre-card" key={`phrase-libre-${itemIndex}`}>
             <span className="phrase-libre-index">{itemIndex + 1}.</span>
 
@@ -470,8 +476,8 @@ export function PhraseLibreEditor({
               </>
             )}
           </div>
-        ))}
-      </div>
+        )}
+      </ActivityQuestions>
     </div>
   )
 }

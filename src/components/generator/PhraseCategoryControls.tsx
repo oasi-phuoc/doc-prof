@@ -5,8 +5,9 @@ export function PhraseCategoryControls({ value, onChange }: {
   onChange: (value: PhraseCategories) => void
 }) {
   return (
-    <div className="mode-toggle-block" role="group" aria-label="Catégories autorisées">
+    <div className="mode-toggle-block phrase-category-settings" role="group" aria-label="Catégories autorisées">
       <b>Catégories autorisées</b>
+      <div className="phrase-category-grid">
       {PHRASE_OPTIONAL_CATEGORIES.map(({ category, label }) => (
         <div className="mode-toggle-block" key={category}>
           <b>{label}</b>
@@ -25,6 +26,7 @@ export function PhraseCategoryControls({ value, onChange }: {
           </div>
         </div>
       ))}
+      </div>
     </div>
   )
 }

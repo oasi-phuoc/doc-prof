@@ -1,3 +1,4 @@
+import { ActivityQuestions, UnlockedQuestionsRefresh } from './ActivityQuestions'
 import { Fragment, useState } from 'react'
 import type { MathItem } from '@/math/types'
 import { assignLogistiqueReplacement, logistiqueQuestionModule, newLogistiqueQuestion, reviewableLogistiqueAnswer, type LogistiqueQuestionFormat } from '@/logistique/libre'
@@ -32,6 +33,7 @@ export function GenericLibreEditor({
   writeField,
   onRegenerate,
   logistiqueEditView,
+  maxQuestions,
 }: {
   instruction: string
   items: MathItem[]
@@ -53,8 +55,9 @@ export function GenericLibreEditor({
   direct?: boolean
   fields?: Record<string, string>
   writeField?: (id: string, value: string | null) => void
-  onRegenerate?: (itemId: string) => void
+  onRegenerate?: (itemId?: string) => void
   logistiqueEditView?: { questionId?: string }
+  maxQuestions?: number
 }) {
   const [localModule, setLocalModule] = useState(logistique?.defaultModule)
   const [localFormat, setLocalFormat] = useState<LogistiqueQuestionFormat>('open')
@@ -81,6 +84,26 @@ export function GenericLibreEditor({
     onChangeItems(next)
   }
 
+  function duplicateItem(item: MathItem, index: number) {
+    const assessment = item.logistiqueAssessment
+    const copy = {
+      ...item,
+      libreId: `${logistique ? 'log-question-' : ''}${crypto.randomUUID()}`,
+      libreLocked: undefined,
+      ...(logistique && {
+        logistiqueRetained: true,
+        logistiqueAssessment: assessment?.pointsLocked ? { ...assessment, pointsLocked: undefined } : assessment,
+      }),
+    }
+    onChangeItems(items.toSpliced(index + 1, 0, copy))
+  }
+
+  function removeItem(item: MathItem, index: number) {
+    if (logistique && !window.confirm('Supprimer cette question de la fiche ?')) return
+    item.options?.forEach((_, position) => writeField?.(`${item.libreId}:choix:${position}`, null))
+    onChangeItems(items.toSpliced(index, 1))
+  }
+
   function changeChoices(index: number, options: string[], edited?: { previous: string; next: string }) {
     const item = items[index]!
     const replace = (answer: string) => edited?.previous && edited.previous === answer ? edited.next : answer
@@ -101,7 +124,11 @@ export function GenericLibreEditor({
   return (
     <div className={logistiqueEditView ? 'generic-libre-editor logistique-composition-detail' : 'quad-libre-block generic-libre-editor'}>
       {!logistiqueEditView && <>
-      <b>Contenu de la fiche</b>
+      <div className="activity-content-heading">
+        <b>Contenu de la fiche</b>
+        {onRegenerate && items.some(({ libreLocked }) => !libreLocked) &&
+          <UnlockedQuestionsRefresh onClick={() => onRegenerate()} />}
+      </div>
       {!direct && <p className="type-hint muted">
         La consigne est en haut. Chaque question a son énoncé, puis la réponse du corrigé.
       </p>}
@@ -116,8 +143,21 @@ export function GenericLibreEditor({
         />
       </label>
       </>}
-      {(!logistiqueEditView || logistiqueEditView.questionId) && <ul className="libre-item-list" aria-label={logistiqueEditView ? 'Détail de la question' : 'Questions'}>
-        {items.map((item, index) => {
+      {(!logistiqueEditView || logistiqueEditView.questionId) && <ActivityQuestions items={items} className="libre-item-list" numbered={!logistiqueEditView}
+        question={(item, index) => ({
+          id: item.libreId,
+          locked: item.libreLocked,
+          toggleLock: () => patchItem(index, { libreLocked: !item.libreLocked }),
+          actions: {
+            previous: index > 0 ? () => moveItem(index, -1) : undefined,
+            next: index < items.length - 1 ? () => moveItem(index, 1) : undefined,
+            duplicate: (maxQuestions === undefined || items.length < maxQuestions) &&
+              (!logistique || addableModules?.some(({ code }) => code === logistiqueQuestionModule(item, logistique.defaultModule)))
+              ? () => duplicateItem(item, index) : undefined,
+            remove: !item.libreLocked && (logistique || items.length > 1) ? () => removeItem(item, index) : undefined,
+          },
+        })}>
+        {(item, index) => {
           if (logistiqueEditView && item.libreId !== logistiqueEditView.questionId) return null
           const choice = item.logistiqueChoice
           const response = item.logistiqueResponseLines
@@ -287,22 +327,8 @@ export function GenericLibreEditor({
                     onClick={() => patchItem(index, { libreCorrectionPending: false })}>Corrigé vérifié</button>
                 </div>
               ) : null}
-              {logistique && !logistiqueEditView && <div className="libre-unit-actions">
-                <button type="button" className="button small secondary" disabled={index === 0}
-                  aria-label={`Monter la question ${index + 1}`} onClick={() => moveItem(index, -1)}>Monter</button>
-                <button type="button" className="button small secondary" disabled={index === items.length - 1}
-                  aria-label={`Descendre la question ${index + 1}`} onClick={() => moveItem(index, 1)}>Descendre</button>
-                <button type="button" className="button small secondary" aria-label={`Dupliquer la question ${index + 1}`}
-                  disabled={!addableModules?.some(({ code }) => code === logistiqueQuestionModule(item, logistique.defaultModule))}
-                  onClick={() => {
-                    const assessment = item.logistiqueAssessment
-                    const copy = {
-                      ...item, libreId: `log-question-${crypto.randomUUID()}`, libreLocked: undefined, logistiqueRetained: true,
-                      logistiqueAssessment: assessment?.pointsLocked ? { ...assessment, pointsLocked: undefined } : assessment,
-                    }
-                    onChangeItems(items.toSpliced(index + 1, 0, copy))
-                  }}>Dupliquer</button>
-                {item.logistiqueSource && <button type="button" className="button small secondary"
+              {logistique && !logistiqueEditView && item.logistiqueSource && <div className="libre-unit-actions">
+                <button type="button" className="button small secondary"
                   aria-label={`Restaurer la question ${index + 1}`}
                   onClick={() => {
                     const original = logistique.original(item)
@@ -316,13 +342,7 @@ export function GenericLibreEditor({
                         logistiqueAssessment: { ...original.logistiqueAssessment, pointsLocked: true },
                       } : {}),
                     }))
-                  }}>Restaurer</button>}
-                <button type="button" className="button small secondary" aria-label={`Supprimer la question ${index + 1}`}
-                  onClick={() => {
-                    if (!window.confirm('Supprimer cette question de la fiche ?')) return
-                    item.options?.forEach((_, position) => writeField?.(`${item.libreId}:choix:${position}`, null))
-                    onChangeItems(items.toSpliced(index, 1))
-                  }}>Supprimer</button>
+                  }}>Restaurer</button>
               </div>}
               {logistiquePhotos && <LogistiqueImageFields
                 photos={modulePhotos}
@@ -386,11 +406,6 @@ export function GenericLibreEditor({
               </details>}
               {!logistiqueEditView && direct && item.libreId && (onRegenerate || logistique) ? (
                 <div className="libre-unit-actions">
-                  <button type="button" className="button" aria-pressed={Boolean(item.libreLocked)}
-                    aria-label={`Verrou de la question ${index + 1}`}
-                    onClick={() => patchItem(index, { libreLocked: !item.libreLocked })}>
-                    Verrou{item.libreLocked && <span aria-hidden> ✓</span>}
-                  </button>
                   {onRegenerate && <button type="button" className="button" disabled={item.libreLocked}
                     onClick={() => {
                       item.options?.forEach((_, position) => writeField?.(`${item.libreId}:choix:${position}`, null))
@@ -424,8 +439,8 @@ export function GenericLibreEditor({
             </div>
           </li>
           )
-        })}
-      </ul>}
+        }}
+      </ActivityQuestions>}
       {logistique ? (!logistiqueEditView?.questionId && <details>
         <summary>Ajouter une question libre</summary>
         {module ? <SelectBox label="Module de la nouvelle question" value={module} onChange={setLocalModule}>

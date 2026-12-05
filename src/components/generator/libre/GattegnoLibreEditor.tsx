@@ -1,3 +1,4 @@
+import { ActivityQuestions, UnlockedQuestionsRefresh, editableItemQuestion } from '../ActivityQuestions'
 import { useEffect, useRef, useState } from 'react'
 import {
   GATTEGNO_CELLS, gattegnoCellColor, gattegnoCellLabel, gattegnoCellText,
@@ -155,7 +156,8 @@ function SyntaxFields({ item, position, fields, writeField, onChange }: DraftFie
   )
 }
 
-export function GattegnoLibreEditor({ items, instruction, fields, writeField, onChange, onRegenerate }: DraftFields & {
+export function GattegnoLibreEditor({ items, instruction, fields, writeField, onChange, onRegenerate, maxQuestions }: DraftFields & {
+  maxQuestions?: number
   items: MathItem[]
   instruction: string
   onChange: (items: MathItem[], instruction: string) => void
@@ -177,17 +179,18 @@ export function GattegnoLibreEditor({ items, instruction, fields, writeField, on
   }
   return (
     <div className="quad-libre-block">
+      <div className="activity-content-heading">
+        <b>Contenu de la fiche</b>
+        {onRegenerate && items.some(({ libreLocked }) => !libreLocked) && <UnlockedQuestionsRefresh onClick={() => onRegenerate()} label="Régénérer les phrases déverrouillées" />}
+      </div>
       <label className="libre-field is-line">
         <span>Consigne</span>
         <textarea className="libre-line-input is-textarea" rows={2} value={instruction}
           onChange={(event) => onChange(items, event.target.value)} />
       </label>
-      {onRegenerate && items.some(({ libreLocked }) => !libreLocked) && <div className="libre-unit-actions">
-        <button type="button" className="button small secondary" onClick={() => onRegenerate()}>
-          Régénérer les phrases déverrouillées
-        </button>
-      </div>}
-      {items.map((item, index) => item.layout === 'gattegno-chart' ? (
+      <ActivityQuestions as="div" items={items} numbered={items.every(({ layout }) => layout !== 'gattegno-chart')}
+        question={(_, index) => editableItemQuestion(items, index, (next) => onChange(next, instruction), maxQuestions)}>
+        {(item, index) => item.layout === 'gattegno-chart' ? (
         <ChartFields key={item.libreId} item={item} onChange={(next) => update(index, next)} />
       ) : item.layout === 'phrase-svc' && (
         <fieldset className="libre-grid-fields" key={item.libreId}>
@@ -195,16 +198,13 @@ export function GattegnoLibreEditor({ items, instruction, fields, writeField, on
           <SyntaxFields item={item} position={index} fields={fields} writeField={writeField}
             onChange={(next) => update(index, next)} />
           <div className="libre-unit-actions">
-            <button type="button" className="button small secondary" aria-label={`Verrou de la phrase ${index + 1}`}
-              aria-pressed={Boolean(item.libreLocked)} onClick={() => update(index, { ...item, libreLocked: !item.libreLocked })}>
-              {item.libreLocked ? 'Verrouillée' : 'Verrouiller'}
-            </button>
             {onRegenerate && !item.libreLocked && (
               <button type="button" className="button small secondary" onClick={() => onRegenerate(item.libreId)}>Autre phrase</button>
             )}
           </div>
         </fieldset>
-      ))}
+        )}
+      </ActivityQuestions>
     </div>
   )
 }

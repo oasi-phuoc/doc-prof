@@ -141,6 +141,7 @@ type LibreActivityEditorProps = {
   logistiqueActiveItems?: MathItem[]
   logistiqueDefaultPoints?: number
   updatePage: (patch: Partial<ExerciseBlock>) => void
+  increaseQuestions: (patch: Partial<ExerciseBlock>) => void
   /** Régénère l’exercice actif (autres nombres / autre tirage banque). */
   onRegenerateBlock?: (blockIndex: number, half?: 'left' | 'right', target?: string | readonly string[]) => void
 }
@@ -217,6 +218,7 @@ export function LibreActivityEditor({
   logistiqueActiveItems,
   logistiqueDefaultPoints = 1,
   updatePage,
+  increaseQuestions,
   onRegenerateBlock,
 }: LibreActivityEditorProps) {
   const [questionNotice, setQuestionNotice] = useState<{ activity: string; message: string }>()
@@ -330,7 +332,7 @@ export function LibreActivityEditor({
       : undefined
     const count = logistiqueEditor ? Math.max(1, items.length) : items.length
     const twin = composeLogistique && !activeBlock.a5RightLibre ? halfEditor?.twin : undefined
-    updatePage({
+    const patch: Partial<ExerciseBlock> = {
       libreId: editedActivityId, libreItems: items, libreInstruction: instruction,
       ...(twin?.content ? { a5RightLibre: {
         id: twin.id, instruction: twin.content.instruction, count: activeBlock.count,
@@ -339,7 +341,9 @@ export function LibreActivityEditor({
       ...(breaks ? { tcfPageBreakAfter: items.map(({ libreId }) => breaks.has(libreId)) } : {}),
       ...(newCount !== undefined ? { count: newCount } : !halfEditor && (!isTpmLike || mathAssessment === 'custom' && arithmeticItems.length === activeBlock.count) &&
         !keepCount && count !== activeBlock.count ? { count } : {}),
-    })
+    }
+    if (patch.count !== undefined && patch.count > activeBlock.count) increaseQuestions(patch)
+    else updatePage(patch)
   }
   function redrawQuestions(target?: string) {
     if (!(independentEvaluation || storyEvaluation) || !logistiqueQuestionType || !questions) {
@@ -418,7 +422,7 @@ export function LibreActivityEditor({
         }} />
       ) : null}
       {measuredFigures?.items.length ? (
-        <FigureMeasureEditor type={activeBlock.exerciseType} difficulty={activeBlock.difficulty}
+        <FigureMeasureEditor maxQuestions={maxQuestions} type={activeBlock.exerciseType} difficulty={activeBlock.difficulty}
           items={identifyItems(measuredFigures.items, editedActivityId)} instruction={measuredFigures.instruction}
           fields={transientFields} writeField={onTransientField}
           onInstruction={(instruction) => editActivityItems(identifyItems(measuredFigures.items, editedActivityId), instruction)}
@@ -434,7 +438,7 @@ export function LibreActivityEditor({
             : updatePage({ libreInstruction: instruction, libreItems: wordListContent.items })} />
       ) : null}
       {logicContent?.items.length ? (
-        <LogicEditor type={activeBlock.exerciseType} items={identifyItems(logicContent.items, editedActivityId)} instruction={logicContent.instruction}
+        <LogicEditor maxQuestions={maxQuestions} type={activeBlock.exerciseType} items={identifyItems(logicContent.items, editedActivityId)} instruction={logicContent.instruction}
           onChange={(items) => editActivityItems(items, logicContent.instruction)}
           onInstruction={(instruction) => editActivityItems(identifyItems(logicContent.items, editedActivityId), instruction)}
           onRegenerate={(id) => onRegenerateBlock?.(safeBlockIndex, halfEditor?.value, id)} />
@@ -442,16 +446,17 @@ export function LibreActivityEditor({
       {orderedPhrases?.items.length ? (
         <PhraseLibreEditor key={editedActivityId} reviewOrder exerciseType={activeBlock.exerciseType} instruction={orderedPhrases.instruction}
           items={identifyItems(orderedPhrases.items, editedActivityId)}
+          maxQuestions={maxQuestions} onRegenerate={() => onRegenerateBlock?.(safeBlockIndex, halfEditor?.value)}
           onChangeItems={(items) => editActivityItems(items, orderedPhrases.instruction)}
           onChangeInstruction={(instruction) => editActivityItems(identifyItems(orderedPhrases.items, editedActivityId), instruction)} />
       ) : null}
       {alphaQuestions?.items.length ? (
-        <AlphaQuestionsEditor key={`${editedActivityId}:${activeBlock.exerciseType}`} type={activeBlock.exerciseType} instruction={alphaQuestions.instruction}
+        <AlphaQuestionsEditor maxQuestions={maxQuestions} key={`${editedActivityId}:${activeBlock.exerciseType}`} type={activeBlock.exerciseType} instruction={alphaQuestions.instruction}
           items={identifyItems(alphaQuestions.items, editedActivityId)} fields={transientFields} writeField={onTransientField}
           onChange={editActivityItems} onRegenerate={(id) => onRegenerateBlock?.(safeBlockIndex, undefined, id)} />
       ) : null}
       {gattegnoContent?.items.length ? (
-        <GattegnoLibreEditor key={`${editedActivityId}:${activeBlock.exerciseType}`} instruction={gattegnoContent.instruction}
+        <GattegnoLibreEditor maxQuestions={maxQuestions} key={`${editedActivityId}:${activeBlock.exerciseType}`} instruction={gattegnoContent.instruction}
           items={identifyItems(gattegnoContent.items, editedActivityId)} fields={transientFields} writeField={onTransientField}
           onChange={editActivityItems} onRegenerate={gattegnoContent.items.some(({ layout }) => layout === 'phrase-svc')
             ? (id) => onRegenerateBlock?.(safeBlockIndex, undefined, id) : undefined} />
@@ -538,6 +543,7 @@ export function LibreActivityEditor({
         <GenericLibreEditor
           key={editedActivityId}
           direct
+          maxQuestions={maxQuestions}
           instruction={questionInstruction}
           items={identifyItems(questions.items, editedActivityId)}
           editableCalculation={logistics?.kind === 'maths'}
@@ -558,7 +564,8 @@ export function LibreActivityEditor({
       isPhraseLibreEditable(activeBlock.exerciseType) ? (
         <PhraseLibreEditor
           exerciseType={activeBlock.exerciseType}
-          items={phraseItems}
+          items={identifyItems(phraseItems, editedActivityId)}
+          maxQuestions={maxQuestions}
           instruction={
             activeBlock.phraseInstruction ??
             activeSheet?.blocks[safeBlockIndex]?.instruction ??
@@ -788,7 +795,7 @@ export function LibreActivityEditor({
         </section>
       )}
       {grammarWordVocab && (
-        <GrammarWordVocabEditor
+        <GrammarWordVocabEditor maxQuestions={maxQuestions}
           key={editedActivityId}
           items={identifyItems(grammarWordVocab.items, editedActivityId)}
           instruction={grammarWordVocab.instruction}
@@ -799,7 +806,7 @@ export function LibreActivityEditor({
           onReset={activeBlock.libreItems ? () => updatePage({ libreItems: undefined, libreInstruction: undefined }) : undefined} />
       )}
       {grammarSelection ? (
-        <GrammarEditor key={arithmeticId} selection={grammarSelection} activityId={arithmeticId}
+        <GrammarEditor key={arithmeticId} selection={grammarSelection} activityId={arithmeticId} maxQuestions={maxQuestions}
           fields={transientFields} writeField={onTransientField}
           onRegenerate={grammarCanRegenerate ? (id) => onRegenerateBlock?.(safeBlockIndex, undefined, id) : undefined}
           onChange={(grammarSnapshot) => {
@@ -897,31 +904,15 @@ export function LibreActivityEditor({
               activeSheet?.blocks[safeBlockIndex]?.instruction ??
               ''
             }
-            items={genericItems}
+            items={identifyItems(genericItems, editedActivityId)}
+            maxQuestions={maxQuestions}
             editableCalculation={logistics?.kind === 'maths'}
             logistiquePhotos={logistiquePhotos}
             onChangeInstruction={(libreInstruction) => updatePage({ libreInstruction, libreItems: genericItems })}
-            onChangeItems={(libreItems) => updatePage({ libreItems })}
+            onChangeItems={(libreItems) => editActivityItems(libreItems,
+              activeBlock.libreInstruction ?? genericContent?.instruction ?? activeSheet?.blocks[safeBlockIndex]?.instruction ?? '')}
           />
       ) : null}
     </>
-  )
-}
-
-export function LibrePanelHeader({ history }: {
-  history: { canUndo: boolean; canRedo: boolean; undo: () => void; redo: () => void }
-}) {
-  return (
-    <div className="side-tool-panel-head">
-      <h3>Paramètres de l’activité</h3>
-      <div className="libre-history" role="group" aria-label="Historique des modifications">
-        <button type="button" className="side-tool-close" title="Annuler" aria-label="Annuler" disabled={!history.canUndo} onClick={history.undo}>
-          <span aria-hidden="true">↶</span>
-        </button>
-        <button type="button" className="side-tool-close" title="Rétablir" aria-label="Rétablir" disabled={!history.canRedo} onClick={history.redo}>
-          <span aria-hidden="true">↷</span>
-        </button>
-      </div>
-    </div>
   )
 }

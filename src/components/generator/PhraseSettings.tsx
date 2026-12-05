@@ -1,4 +1,4 @@
-import type { ExerciseBlock } from '@/math/types'
+import type { ExerciseBlock, PhraseVerbGroup } from '@/math/types'
 import { isNegativePhraseTheme, isPhraseThemeId } from '@/francais/phrase-themes'
 import { phraseSelection } from '@/francais/phrase-options'
 import { parseSoutienType } from '@/francais/soutien/kinds'
@@ -11,14 +11,14 @@ import { PhrasePolarityControl } from './PhrasePolarityControl'
 import { PhraseFormControls } from './PhraseFormControls'
 import { PhraseCategoryControls } from './PhraseCategoryControls'
 
-export function PhraseSettings({ activeBlock, updatePage, isPhraseDomain, isPhraseChart, isSoutienFr, isGrammaireDomain, libreMode = false }: {
+export function PhraseSettings({ activeBlock, updatePage, isPhraseDomain, isPhraseChart, isSoutienFr, isGrammaireDomain, setVerbGroup }: {
   activeBlock: ExerciseBlock
   updatePage: (patch: Partial<ExerciseBlock>) => void
   isPhraseDomain: boolean
   isPhraseChart: boolean
   isSoutienFr: boolean
   isGrammaireDomain: boolean
-  libreMode?: boolean
+  setVerbGroup: (next: PhraseVerbGroup) => void
 }) {
   const isSanteOrder = isSanteOrderType(activeBlock.exerciseType)
   const isSoutienOrder = isSoutienFr && parseSoutienType(activeBlock.exerciseType)?.kind === 'ordre'
@@ -30,6 +30,8 @@ export function PhraseSettings({ activeBlock, updatePage, isPhraseDomain, isPhra
   if (!showVerbAndFormControls && !isGrammarOrder) return null
 
   const keepSyntax = isPhraseDomain && activeBlock.exerciseType.endsWith('-svc') && Boolean(activeBlock.libreItems?.length)
+  const verbGroup = activeBlock.verbGroup && activeBlock.verbGroup !== 'libre'
+    ? activeBlock.verbGroup : isSoutienOrder || isSanteOrder ? 'mixte' : 'er'
   const confirmReplacement = () => !activeBlock.grammarLevel || !activeBlock.libreItems?.length ||
     window.confirm('Ces filtres remplaceront les modifications manuelles de cet exercice. Continuer ?')
   const grammarChange = activeBlock.grammarLevel ? { grammarSnapshot: undefined } : {}
@@ -41,6 +43,16 @@ export function PhraseSettings({ activeBlock, updatePage, isPhraseDomain, isPhra
     ...phraseChange,
   }
   const controls = <>
+    {showVerbAndFormControls && <div className="mode-toggle-block">
+      <b>{keepSyntax ? 'Verbes du prochain tirage' : 'Verbes'}</b>
+      <div className="mode-toggle is-4" role="group" aria-label="Groupe de verbes">
+        {([['er', '1er'], ['ir', '2e'], ['autres', '3e'], ['mixte', 'Mixte']] as const).map(([group, label]) =>
+          <button key={group} type="button" aria-pressed={verbGroup === group} className={verbGroup === group ? 'active' : ''}
+            onClick={() => isSoutienOrder || isSanteOrder
+              ? updatePage({ ...clearLibreContentFreeze(), verbGroup: group }) : setVerbGroup(group)}>{label}</button>,
+        )}
+      </div>
+    </div>}
     <PhrasePolarityControl
       value={activeBlock.phrasePolarity ?? (isPhraseDomain && isNegativePhraseTheme(activeBlock.topic) ? 'negative' : 'positive')}
       canSelect={isGrammarOrder ? phrasePolarity => grammarEligibleCount({ ...activeBlock, phrasePolarity }) > 0 : undefined}
@@ -73,7 +85,6 @@ export function PhraseSettings({ activeBlock, updatePage, isPhraseDomain, isPhra
     />
   </>
 
-  if (libreMode) return controls
   return (
     <details className="phrase-settings" key={activeBlock.exerciseType}>
       <summary>Réglages des phrases</summary>

@@ -2357,7 +2357,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 }
 .result-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 /* Actions de l’aperçu : pastilles icône de même taille. */
-.result-head-actions .print-chip.is-icon{
+:is(.result-head-actions,.activity-panel-actions) .print-chip.is-icon{
   box-sizing:border-box;
   width:40px;min-width:40px;max-width:40px;
   min-height:40px;height:40px;padding:0;
@@ -5454,20 +5454,88 @@ textarea.pill-input,
     display:flex;flex-direction:column;min-width:0;overflow:hidden;
     border-radius:0 18px 18px 0;background:#fff
   }
-  .generator-workspace .side-tool-panel-head{
-    flex:0 0 auto;display:flex;align-items:center;gap:12px;
-    padding:14px 16px;border-bottom:1px solid var(--line)
-  }
-  .generator-workspace .side-tool-panel-head h3{
-    margin:0;font-size:calc(15px * var(--app-font-scale, 1));letter-spacing:-.02em
-  }
   .generator-workspace .side-tool-panel-body{
     flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;
     padding:14px 16px 22px;display:flex;flex-direction:column;gap:14px
   }
-  .generator-workspace .result-head{flex:0 0 auto}
   .generator-workspace .sheet-preview-wrap{padding:clamp(12px,1.4vw,22px)}
+  .generator-workspace[data-activity-options]{
+    grid-template-columns:minmax(240px,1.4fr) minmax(320px,1.3fr) minmax(252px,1fr)
+  }
+  .generator-workspace[data-activity-options] > #activity-editor{
+    border-radius:0;border-right:1px solid var(--line)
+  }
+  .generator-workspace[data-activity-options] .workspace-panel-head{
+    block-size:max(108px,calc(3.4em + 16px))
+  }
 }
+.generator-workspace .workspace-panel-head{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  block-size:max(64px,calc(3.4em + 16px));padding:8px 16px;
+  border-bottom:1px solid var(--line);background:#fff;font-size:calc(15px * var(--app-font-scale, 1))
+}
+.workspace-panel-head > :is(h2,h3){
+  flex:1 1 auto;min-width:7ch;margin:0;font-size:1em;line-height:1.12;letter-spacing:-.02em;
+  overflow-wrap:anywhere
+}
+.activity-panel-actions{
+  display:flex;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end;gap:4px;min-width:0;
+  max-width:calc(100% - 7ch - 8px)
+}
+.activity-document-actions{display:contents}
+.activity-panel-actions .print-chip svg{width:18px;height:18px}
+.generator-workspace[data-activity-options] .activity-panel-actions .print-chip.is-icon{
+  width:36px;min-width:36px;height:36px;min-height:36px
+}
+.activity-panel-actions .activity-options-button[aria-expanded="true"]{
+  background:var(--lavender);border-color:var(--purple)
+}
+.worksheet-mode-toggle{flex:0 0 auto;margin-inline-start:auto}
+.worksheet-mode-toggle button{white-space:nowrap;padding:8px 10px}
+.result-panel-meta,.worksheet-pdf-feedback{
+  flex:0 0 auto;min-width:0;padding:8px 16px;
+  border-bottom:1px solid var(--line);background:#fff;font-size:calc(13px * var(--app-font-scale, 1))
+}
+.result-panel-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.result-panel-meta:not(:has(p,h3,button)),.worksheet-pdf-feedback:empty{display:none}
+.result-panel-status{min-width:0}
+.result-panel-status :is(p,h3),.worksheet-pdf-feedback p{margin:0;overflow-wrap:anywhere}
+.result-panel-status h3{font-size:1em}
+.result-panel-status :is(h3,p) + p{margin-top:4px}
+.result-panel-meta .result-head-actions{margin-inline-start:auto}
+.generator-workspace .activity-options-panel[hidden]{display:none}
+.activity-question-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-block:6px}
+.activity-question-control{display:grid;align-content:start;gap:4px}
+.activity-question-actions{display:flex;gap:2px}
+.activity-question-actions button{
+  display:grid;place-items:center;width:24px;height:24px;padding:0;border:1px solid var(--line);
+  border-radius:5px;background:#fff;color:var(--muted);cursor:pointer
+}
+.activity-question-actions button:hover:not(:disabled){color:var(--purple);border-color:var(--purple)}
+.activity-question-actions button:disabled{opacity:.35;cursor:default}
+.activity-question-batch{display:grid;gap:8px;margin-bottom:10px}
+.activity-content-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.activity-question-button{
+  display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:9px;
+  background:#fff;color:var(--ink);overflow:hidden
+}
+.activity-question-button[data-selected="true"]{border-color:var(--purple);background:var(--lavender);color:var(--purple)}
+.activity-question-button button{
+  display:inline-grid;place-items:center;min-height:40px;padding:0;border:0;
+  background:transparent;color:inherit;cursor:pointer
+}
+.activity-question-button > .activity-question-lock{min-width:27px;border-inline-start:1px solid var(--line);color:var(--muted)}
+.activity-question-button button:hover{background:var(--lavender);color:var(--purple)}
+.activity-question-button button:focus-visible{outline:2px solid var(--purple);outline-offset:-2px}
+.activity-question-number{flex:1;min-width:36px;font:inherit;font-weight:700}
+.activity-question-button > .activity-question-lock[aria-pressed="true"]{background:var(--lavender);color:var(--purple)}
+.activity-question-editors > :is(div,ul){display:grid;gap:12px;min-width:0}
+.activity-question-editors :is(.libre-item-card,.tcf-question-editor,.libre-grid-fields){min-width:0}
+.activity-question-editors > .libre-item-list{margin-block:0}
+.activity-options-panel .libre-page-controls{gap:16px}
+.activity-layout-settings > .libre-theory-block{margin-block-end:12px}
+.activity-chrome-settings > * + *,.activity-content-settings > * + *{margin-block-start:12px}
+.activity-content-settings:has(.activity-title-setting,.worksheet-settings-row) .activity-content-empty{display:none}
 .worksheet-draw-actions{
   display:flex;flex-wrap:wrap;gap:8px;justify-self:start
 }
@@ -5482,11 +5550,18 @@ textarea.pill-input,
 .libre-unit-actions summary{min-height:40px;padding:8px;cursor:pointer}
 .libre-unit-actions details>div{display:flex;flex-wrap:wrap;gap:4px}
 .libre-unit-actions details button{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px}
-.libre-history{display:flex;gap:6px;margin-left:auto}
-.libre-history button:disabled{opacity:.45;cursor:default}
-.phrase-settings{min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.phrase-settings{grid-column:1 / -1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 .phrase-settings summary{cursor:pointer;font-weight:700;padding-block:4px}
-.phrase-settings-fields{display:grid;gap:12px;margin-top:12px}
+.phrase-settings-fields,.phrase-category-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px
+}
+.phrase-settings-fields{margin-top:8px}
+.phrase-settings-fields .mode-toggle-block{min-width:0;padding-top:0;gap:6px}
+.side-tool-panel.is-libre .phrase-settings-fields .mode-toggle-block>.mode-toggle{align-self:stretch;width:100%}
+.side-tool-panel.is-libre .phrase-settings-fields .mode-toggle-block>.mode-toggle>button{min-height:36px;padding-inline:4px}
+.phrase-settings-fields .phrase-category-settings{grid-column:1 / -1;border-top:1px solid var(--line);padding-top:10px}
+.phrase-category-grid>.mode-toggle-block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.phrase-category-grid .mode-toggle{grid-template-columns:repeat(2,minmax(0,1fr))}
 .libre-theory-block{min-width:0;padding:8px;border:1px solid var(--line);border-radius:6px}
 .libre-theory-block summary{min-height:32px;cursor:pointer}
 .libre-theory-block :is(fieldset,.libre-theory-block){min-width:0;margin:4px 0}
@@ -5526,13 +5601,13 @@ textarea.pill-input,
 .side-tool-panel.is-libre .activity-columns-field>b{
   color:var(--muted);font-size:calc(12px * var(--app-font-scale, 1));text-transform:uppercase;letter-spacing:.08em
 }
-.libre-sheet-settings,.libre-question-tools{
+.libre-sheet-settings{
   display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;min-width:0
 }
 .libre-sheet-settings{order:4;padding:0 0 12px}
-:is(.libre-sheet-settings,.libre-question-tools)>details{max-width:100%;padding:0 10px;background:#fff}
-:is(.libre-sheet-settings,.libre-question-tools)>details[open]{flex:1 0 100%;padding-bottom:10px}
-:is(.libre-sheet-settings,.libre-question-tools)>details>summary{
+.libre-sheet-settings>details{max-width:100%;padding:0 10px;background:#fff}
+.libre-sheet-settings>details[open]{flex:1 0 100%;padding-bottom:10px}
+.libre-sheet-settings>details>summary{
   min-height:42px;padding-block:11px;font-size:calc(13px * var(--app-font-scale, 1));font-weight:600
 }
 .libre-sheet-settings>:not(details){flex:1 0 100%}
@@ -5542,11 +5617,6 @@ textarea.pill-input,
 .libre-sheet-settings .settings-section{padding:8px 4px;min-width:0}
 .libre-sheet-settings .custom-header-form{padding:8px 4px;border-top:0}
 .libre-sheet-settings .custom-header-form>*{min-width:0}
-.libre-selection-filters{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin-bottom:10px}
-.libre-selection-filters>.libre-field{flex:1 1 240px;max-width:360px;min-width:0}
-.libre-selection-filters>label:not(.libre-field),.libre-selection-filters>[role="status"]{
-  min-height:40px;display:flex;align-items:center;gap:6px
-}
 .worksheet-settings:not(:has(.worksheet-settings-row,.activity-title-setting)){display:none}
 .worksheet-settings-list{display:grid;gap:6px}
 .worksheet-settings-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
@@ -5572,12 +5642,13 @@ textarea.pill-input,
     max-height:72dvh;min-width:0;overflow:hidden;
     border-top:1px solid var(--line);border-radius:0 0 18px 18px;background:#fff
   }
-  .generator-workspace .side-tool-panel-head{
-    flex:0 0 auto;display:flex;align-items:center;gap:10px;
-    padding:12px 16px;border-bottom:1px solid var(--line)
+  .generator-workspace{position:relative}
+  .generator-workspace > .activity-options-panel:not([hidden]){
+    position:absolute;inset:68px 0 0 auto;z-index:5;width:min(420px,100%);
+    max-height:none;box-shadow:-12px 4px 28px #322b1e24
   }
-  .generator-workspace .side-tool-panel-head h3{
-    margin:0;font-size:calc(15px * var(--app-font-scale, 1));letter-spacing:-.02em
+  .generator-workspace[data-activity-options="questions"] > .activity-options-panel:not([hidden]){
+    position:static;width:100%;max-height:72dvh;box-shadow:none
   }
   .generator-workspace .side-tool-panel-body{
     flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;
@@ -5589,6 +5660,26 @@ textarea.pill-input,
   .libre-mobile-switch.mode-toggle > button{flex:1 1 0;min-width:0}
   .generator-workspace[data-libre-view="editor"] > .result-panel,
   .generator-workspace[data-libre-view="preview"] > .side-tool-panel{display:none}
+}
+@media screen and (min-width:441px) and (max-width:620px){
+  .generator-workspace .workspace-panel-head{
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(1.12em,auto) 40px;
+    block-size:calc(1.2em + 62px);gap:4px
+  }
+  .workspace-panel-head > :is(.activity-panel-actions,.worksheet-mode-toggle,.side-tool-close){justify-self:end}
+  .activity-panel-actions{max-width:100%}
+  .activity-panel-actions .print-chip.is-icon{width:36px;min-width:36px;height:36px;min-height:36px}
+}
+@media screen and (max-width:440px){
+  .generator-workspace .workspace-panel-head{
+    block-size:max(98px,calc(3.4em + 16px));padding-inline:10px
+  }
+  .activity-panel-actions{max-width:min(196px,calc(100% - 7ch - 8px))}
+  .activity-panel-actions .print-chip.is-icon{width:36px;min-width:36px;height:36px;min-height:36px}
+}
+@media screen and (max-width:320px){
+  .activity-panel-actions{gap:2px;max-width:min(168px,calc(100% - 7ch - 8px))}
+  .generator-workspace .activity-panel-actions .print-chip.is-icon{width:32px;min-width:32px;height:32px;min-height:32px}
 }
 
 @media (max-width:850px){
@@ -5749,8 +5840,6 @@ textarea.pill-input,
 
 @media (max-width:550px){
   .generator-workspace .side-tool-panel{max-height:78dvh}
-  .generator-workspace .side-tool-panel-head{padding:10px 12px}
-  .generator-workspace .side-tool-panel-head h3{font-size:calc(14px * var(--app-font-scale, 1))}
   .side-tool-panel.is-libre .libre-item-card.is-tpm-row{
     grid-template-columns:1fr;gap:8px
   }
@@ -5971,7 +6060,7 @@ textarea.pill-input,
   border-color:var(--purple);color:var(--purple);font-size:calc(16px * var(--app-font-scale, 1))
 }
 /* Mode libre (sauf TPM / TCF) : une question sous l’autre, n° à gauche, champs liés côte à côte. */
-.side-tool-panel.is-libre .side-tool-panel-body{container-type:inline-size;container-name:libre}
+:is(.side-tool-panel.is-libre,.activity-options-panel) .side-tool-panel-body{container-type:inline-size;container-name:libre}
 .side-tool-panel.is-libre :is(.phrase-libre-editor,.quad-libre-block){
   margin:0;padding:0;border:0;background:transparent;border-radius:0
 }
@@ -6055,22 +6144,19 @@ textarea.pill-input,
 }
 /* Panneau libre étroit (tablette / split) : mêmes assouplissements que mobile. */
 @container libre (max-width:420px){
-  .side-tool-panel.is-libre .libre-inline-triple.is-op,
-  .side-tool-panel.is-libre .libre-inline-triple.is-compare,
-  .side-tool-panel.is-libre .libre-inline-triple.is-frac,
-  .side-tool-panel.is-libre .libre-frac-op-row{
+  :is(.side-tool-panel.is-libre,.activity-options-panel) :is(.libre-inline-triple.is-op,.libre-inline-triple.is-compare,.libre-inline-triple.is-frac,.libre-frac-op-row){
     flex-wrap:wrap
   }
-  .side-tool-panel.is-libre .libre-item-card.is-tpm-row{
+  :is(.side-tool-panel.is-libre,.activity-options-panel) .libre-item-card.is-tpm-row{
     grid-template-columns:1fr
   }
-  .side-tool-panel.is-libre .libre-item-card.is-tpm-row>.libre-item-num-col{
+  :is(.side-tool-panel.is-libre,.activity-options-panel) .libre-item-card.is-tpm-row>.libre-item-num-col{
     flex-direction:row;justify-content:space-between;align-items:center;width:100%
   }
   .side-tool-panel.is-libre .tcf-editor{
     display:flex!important;flex-direction:column
   }
-  .side-tool-panel.is-libre .tcf-row{flex-direction:column;align-items:stretch}
+  :is(.side-tool-panel.is-libre,.activity-options-panel) .tcf-row{flex-direction:column;align-items:stretch}
   .side-tool-panel.is-libre :is(
     .libre-item-list:not(.is-tpm),.phrase-libre-list,.calli-fields,.game-entry-list
   ){

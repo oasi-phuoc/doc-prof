@@ -26,8 +26,8 @@ import { SaveFicheDialog } from '@/components/generator/SaveFicheDialog'
 import { SheetChromeSettings, SheetSettings, TopbarTools, type SheetSettingsProps } from '@/components/generator/TopbarTools'
 import { FooterFields } from '@/components/generator/FooterSidePanel'
 import { Header } from '@/components/generator/Header'
-import { LibreActivityEditor, LibrePanelHeader } from '@/components/generator/LibreActivityEditor'
-import { SettingsPanel } from '@/components/generator/SettingsPanel'
+import { LibreActivityEditor } from '@/components/generator/LibreActivityEditor'
+import { LibrePanelHeader, SettingsPanel, type ActivityOptionsMenu } from '@/components/generator/SettingsPanel'
 import { FreeNumberControls } from '@/components/generator/FreeNumberControls'
 import { supportsActivityNumberRange } from '@/components/generator/activity-settings'
 import { ResultPanel } from '@/components/generator/ResultPanel'
@@ -185,6 +185,9 @@ export function GeneratorPage({
   const theoryColors = theorySectionColors(themeColor)
   const [libreView, setLibreView] = useState<'editor' | 'preview'>('editor')
   const [worksheetSettingsTarget, setWorksheetSettingsTarget] = useState<HTMLDivElement | null>(null)
+  const [documentActionsTarget, setDocumentActionsTarget] = useState<HTMLDivElement | null>(null)
+  const [pdfFeedbackTarget, setPdfFeedbackTarget] = useState<HTMLDivElement | null>(null)
+  const [activityOptionsMenu, setActivityOptionsMenu] = useState<ActivityOptionsMenu | null>(null)
   const editorFocusRef = useRef<HTMLElement | null>(null)
   const changeLibreView = (view: 'editor' | 'preview') => {
     if (view === libreView) return
@@ -657,7 +660,7 @@ export function GeneratorPage({
 
   function confirmAppliedOutput(action: 'imprimer' | 'enregistrer' | 'copier', includesCorrections = true) {
     const fields = Array.from(document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
-      '#activity-editor :is(input, textarea)[data-applied-value][aria-invalid="true"]',
+      ':is(#activity-editor, #activity-options-panel:not([hidden])) :is(input, textarea)[data-applied-value][aria-invalid="true"]',
     ))
     const field = fields.find((candidate) => candidate === editorFocusRef.current) ??
       fields.find((candidate) => candidate.getClientRects().length) ?? fields[0]
@@ -857,6 +860,9 @@ export function GeneratorPage({
     showExerciseRefresh: !canEditContent && !frenchAssessment,
   } as const
 
+  const showModeSwitch = !mathAssessment && !frenchAssessmentStatus && !isLogistiqueDomain(activePage.domain) &&
+    activePage.domain !== 'acm' && activePage.domain !== 'société' && !ctx.isJeuxDomain && !ctx.isCalliDomain
+
   const settingsPanelProps = {
     previewFrameRef,
     previewWorksheets,
@@ -894,9 +900,7 @@ export function GeneratorPage({
     addExerciseOnPage,
     removePage,
     evalMode,
-    setEvalMode,
-    institutional,
-    setInstitutional,
+    showModeSwitch,
     pointsPerQuestion,
     setPointsPerQuestion,
     sheetTotalPoints,
@@ -993,6 +997,23 @@ export function GeneratorPage({
     printName: ficheRef?.name ?? openedFiche?.name,
     pageOverflow: usesWorksheetPageLimit(activePage.domain) && questionsOverflow,
     printCorrections,
+    documentActionsTarget,
+    pdfFeedbackTarget,
+    documentMode: showModeSwitch && (
+      <div className="mode-toggle worksheet-mode-toggle no-print" role="group" aria-label="Mode de la fiche">
+        <button type="button" className={!evalMode ? 'active' : undefined} aria-pressed={!evalMode} onClick={() => setEvalMode(false)}>
+          Exercice
+        </button>
+        <button type="button" className={evalMode ? 'active' : undefined} aria-pressed={evalMode} onClick={() => {
+          setEvalMode(true)
+          if (!institutional.documentTitle.trim()) {
+            setInstitutional((current) => ({ ...current, documentTitle: 'Évaluation' }))
+          }
+        }}>
+          Évaluation
+        </button>
+      </div>
+    ),
     onSaveFiche: () => {
       if (confirmAppliedOutput('enregistrer')) setSaveOpen(true)
     },
@@ -1084,6 +1105,7 @@ export function GeneratorPage({
         <div
           className="workspace generator-workspace"
           data-libre-view={libreView}
+          data-activity-options={activityOptionsMenu ?? undefined}
           onInputCapture={libreHistory.onInputCapture}
           onBlurCapture={libreHistory.stopInputGroup}
           onPointerDownCapture={libreHistory.stopInputGroup}
@@ -1115,11 +1137,21 @@ export function GeneratorPage({
           <ResultPanel {...resultPanelProps} />
           <SettingsPanel
             settings={settingsPanelProps}
-            header={<LibrePanelHeader history={libreHistory} />}
-            documentActions={
-              <div className="worksheet-draw-actions" role="group" aria-label="Génération">
-                <button type="button" className="button small" title="Générer une fiche complète" onClick={generateSheet}>Générer</button>
-                <button type="button" className="button small secondary" title="Relancer le tirage des exercices de la fiche" onClick={refreshSheet}>Actualiser</button>
+            header={<LibrePanelHeader history={libreHistory} onGenerate={generateSheet} onRefresh={refreshSheet}
+              documentActionsRef={setDocumentActionsTarget} optionsMenu={activityOptionsMenu}
+              onOptionsMenu={(menu) => setActivityOptionsMenu((current) => current === menu ? null : menu)} />}
+            pdfFeedbackRef={setPdfFeedbackTarget}
+            optionsMenu={activityOptionsMenu}
+            onOptionsMenu={setActivityOptionsMenu}
+            questionScope={`${activePage.domain}:${pageIndex}:${safeBlockIndex}:${activeBlock.exerciseType}:${editableHalf}`}
+            sheetLayout={<SheetSettings {...sheetSettings} showChromeControls={false} />}
+            sheetChrome={<>
+              <SheetChromeSettings hideChrome={hideChrome} onChange={setHideChrome} heading={false} />
+              <FooterFields {...footerFields} />
+            </>}
+            activityActions={
+              (canInsertTheory || (ctx.isTcf && liveTcf && !frenchAssessment)) && (
+              <div className="worksheet-draw-actions" role="group" aria-label="Actions de l’activité">
                 {canInsertTheory && (
                   <button type="button" className="button small secondary" onClick={() => addTheoryBeforeExercise(safeBlockIndex)}>
                     Ajouter la théorie avant l’exercice
@@ -1132,7 +1164,7 @@ export function GeneratorPage({
                     Régénérer cet exercice
                   </button>
                 )}
-              </div>
+              </div>)
             }
             presentation={
               <>
@@ -1153,17 +1185,6 @@ export function GeneratorPage({
                     />
                   </div>
                 )}
-                <details className="libre-theory-block">
-                  <summary>Mise en page de la fiche</summary>
-                  <div className="libre-page-controls">
-                    <SheetSettings {...sheetSettings} showChromeControls={false} />
-                  </div>
-                </details>
-                <details className="libre-theory-block libre-sheet-chrome">
-                  <summary>En-tête et pied de page</summary>
-                  <SheetChromeSettings hideChrome={hideChrome} onChange={setHideChrome} heading={false} />
-                  <FooterFields {...footerFields} />
-                </details>
                 {ctx.isNumberLibreDomain && supportsActivityNumberRange(activeBlock.exerciseType) && (
                   <details className="libre-theory-block libre-number-generation">
                     <summary>Valeurs du prochain tirage</summary>
@@ -1197,6 +1218,10 @@ export function GeneratorPage({
             )}
             {canEditContent && !editCoordinates && (
               <LibreActivityEditor
+                increaseQuestions={(patch) => {
+                  setCountLimit('')
+                  if (!applyQuestionIncrease(patch)) setCountLimit(countLimitKey)
+                }}
                 activeBlock={activeBlock}
                 activeSheet={activeSheet}
                 genericContent={!activeProfile ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : undefined}

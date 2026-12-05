@@ -1,8 +1,10 @@
+import { ActivityQuestions, editableItemQuestion } from '../ActivityQuestions'
 import type { MathItem } from '@/math/types'
 import { wordVocabImage } from '@/grammaire/exercises/word-vocab'
 import { ImageField, TextField } from '@/tcf/fields'
 
 type Props = {
+  maxQuestions?: number
   items: MathItem[]
   instruction: string
   onChange: (items: MathItem[], instruction: string) => void
@@ -10,7 +12,7 @@ type Props = {
   onReset?: () => void
 }
 
-export function GrammarWordVocabEditor({ items, instruction, onChange, onRegenerate, onReset }: Props) {
+export function GrammarWordVocabEditor({ items, instruction, onChange, onRegenerate, onReset, maxQuestions }: Props) {
   const hasUnlocked = items.some((item) => !item.libreLocked)
   const hasLocked = items.some((item) => item.libreLocked)
   const changeItem = (index: number, item: MathItem) =>
@@ -27,12 +29,14 @@ export function GrammarWordVocabEditor({ items, instruction, onChange, onRegener
           Revenir à la banque
         </button>}
       </div>
-      {items.map((item, index) => {
+      <ActivityQuestions as="div" items={items}
+        question={(_, index) => editableItemQuestion(items, index, (next) => onChange(next, instruction), maxQuestions)}>
+        {(item, index) => {
         const card = item.grammarWordVocab
         if (!card) return null
         return (
-          <details key={item.libreId} className="libre-theory-block">
-            <summary>{index + 1}. {card.label || 'Mot à renseigner'}{item.libreLocked ? ' · Verrouillée' : ''}</summary>
+          <fieldset key={item.libreId} className="libre-grid-fields">
+            <legend>{index + 1}. {card.label || 'Mot à renseigner'}{item.libreLocked ? ' · Verrouillée' : ''}</legend>
             <TextField label="Mot ou expression" value={card.label} onChange={(label) =>
               changeItem(index, { ...item, answer: label, grammarWordVocab: { ...card, label, audioSrc: undefined } })} />
             <ImageField durable label="Illustration" value={card.image ?? wordVocabImage(card.id) ?? ''}
@@ -42,16 +46,13 @@ export function GrammarWordVocabEditor({ items, instruction, onChange, onRegener
             <TextField label="Indice" value={card.clue ?? ''} onChange={(clue) =>
               changeItem(index, { ...item, grammarWordVocab: { ...card, clue: clue || undefined } })} />
             <div className="libre-unit-actions">
-              <button type="button" className="tcf-btn" aria-pressed={Boolean(item.libreLocked)}
-                onClick={() => changeItem(index, { ...item, libreLocked: !item.libreLocked })}>
-                {item.libreLocked ? 'Déverrouiller' : 'Verrouiller'}
-              </button>
               {onRegenerate && item.libreId && <button type="button" className="tcf-btn" disabled={item.libreLocked}
                 onClick={() => onRegenerate(item.libreId)}>Remplacer la carte</button>}
             </div>
-          </details>
+          </fieldset>
         )
-      })}
+        }}
+      </ActivityQuestions>
     </div>
   )
 }

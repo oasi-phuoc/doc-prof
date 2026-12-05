@@ -1,8 +1,10 @@
+import { ActivityQuestions, UnlockedQuestionsRefresh, editableItemQuestion } from '../ActivityQuestions'
 import { logiqueBankOptions, logiqueItemById } from '@/logique/generate'
 import { createRng, randomSeed } from '@/math/rng'
 import type { MathItem } from '@/math/types'
 
-export function LogicEditor({ items, type, instruction, onInstruction, onChange, onRegenerate }: {
+export function LogicEditor({ items, type, instruction, onInstruction, onChange, onRegenerate, maxQuestions }: {
+  maxQuestions?: number
   items: MathItem[]
   type: string
   instruction: string
@@ -14,18 +16,18 @@ export function LogicEditor({ items, type, instruction, onInstruction, onChange,
   const update = (position: number, item: MathItem) => onChange(items.map((current, i) => i === position ? item : current))
   return (
     <div className="quad-libre-block">
+      <div className="activity-content-heading">
+        <b>Contenu de la fiche</b>
+        {items.some(({ libreLocked }) => !libreLocked) && <UnlockedQuestionsRefresh onClick={() => onRegenerate()} />}
+      </div>
       <label className="libre-field is-line">
         <span>Consigne</span>
         <textarea className="libre-line-input is-textarea" rows={2} value={instruction}
           onChange={(event) => onInstruction(event.target.value)} />
       </label>
-      {items.some((item) => !item.libreLocked) && (
-        <button type="button" className="button secondary small" onClick={() => onRegenerate()}>
-          Régénérer les questions déverrouillées
-        </button>
-      )}
-      <ul className="libre-item-list" aria-label="Questions de logique">
-        {items.map((item, position) => {
+      <ActivityQuestions items={items} className="libre-item-list"
+        question={(_, index) => editableItemQuestion(items, index, onChange, maxQuestions)}>
+        {(item, position) => {
           const puzzle = item.logique
           if (!puzzle) return null
           return (
@@ -57,10 +59,6 @@ export function LogicEditor({ items, type, instruction, onInstruction, onChange,
                   </label>
                 )}
                 <div className="libre-unit-actions">
-                  <button type="button" className="button secondary small" aria-pressed={Boolean(item.libreLocked)}
-                    aria-label={`Verrou de la question ${position + 1}`} onClick={() => update(position, { ...item, libreLocked: !item.libreLocked })}>
-                    Verrou{item.libreLocked && <span aria-hidden> ✓</span>}
-                  </button>
                   {item.libreId && !item.libreLocked && (
                     <button type="button" className="button secondary small" onClick={() => onRegenerate(item.libreId)}>Autre question</button>
                   )}
@@ -68,8 +66,8 @@ export function LogicEditor({ items, type, instruction, onInstruction, onChange,
               </div>
             </li>
           )
-        })}
-      </ul>
+        }}
+      </ActivityQuestions>
     </div>
   )
 }
