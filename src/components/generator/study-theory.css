@@ -1,9 +1,9 @@
 .addition-theory.study-theory {
-  --addition-padding: 2mm;
-  --addition-gap: 2.3mm;
+  --addition-padding: 1.65mm;
+  --addition-gap: 2mm;
   --study-size: calc(12pt * var(--app-font-scale, 1));
   --theory-size: var(--study-size);
-  --study-image-height: 31mm;
+  --study-image-height: 30mm;
   font-size: var(--study-size);
   line-height: 1.35;
   min-width: 0;
@@ -12,7 +12,7 @@
 .study-theory > h2 { font-size: 20pt; }
 .study-theory .addition-theory-step > h3 { font-size: 1.16em; margin-bottom: .5mm; }
 .study-theory .addition-theory-frame { display: grid; align-content: start; }
-.study-theory-blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2mm; }
+.study-theory-blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1mm; }
 .study-theory-blocks > :not([data-study-block="image"]) { grid-column: 1 / -1; }
 .study-theory-blocks > [data-study-block="image"]:not(:has(+ [data-study-block="image"])):not([data-study-block="image"] + *) {
   grid-column: 1 / -1;
