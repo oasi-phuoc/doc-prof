@@ -306,6 +306,7 @@ async function checkRelevantSettings(page) {
   await page.locator(editor).getByRole('checkbox', { name: 'Utiliser des valeurs personnalisées' }).check()
   await page.locator(editor).getByRole('spinbutton', { name: 'De', exact: true }).waitFor()
   await select('Thème', /^Fractions$/)
+  await select('Type d’exercice', /^Colorier une fraction$/)
   assert.equal(await button(settings, 'Niveau').count(), 0)
   await settings.getByRole('spinbutton', { name: 'Nombre de questions' }).waitFor()
   await select('Domaine', /Géométrie/)
