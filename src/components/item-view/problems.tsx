@@ -881,6 +881,15 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
   const prompt = item.prompt ?? ''
   const show = mode === 'answers'
 
+  if (item.lineOperands) {
+    const expression = prompt.replace(/\s*=\s*□\s*$/u, '')
+    return <div className="inline-prompt equation aligned-eq">
+      <span className="eq-text">{renderMathText(expression)}</span>
+      <span className="eq-sign">=</span>
+      <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? item.answer : ' '}</span>
+    </div>
+  }
+
   if (item.additionObject && item.a != null && item.b != null &&
       Number.isInteger(item.a) && Number.isInteger(item.b) && item.a > 0 && item.b > 0 && item.a + item.b <= 5) {
     return (

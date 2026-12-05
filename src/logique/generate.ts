@@ -2,6 +2,7 @@ import { createRng, shuffle, type Rng } from '@/math/rng'
 import type { MathItem, PageConfig } from '@/math/types'
 import bankJson from './bank.json' with { type: 'json' }
 import { isLogiqueType, LOGIQUE_LAYOUT, type LogiqueMode, type LogiquePuzzle } from './types'
+import { FRISE_INSTRUCTION, FRISE_TYPE, friseItems, gridFriezeItems } from './frise'
 
 type BankEntry = {
   id: string
@@ -100,6 +101,13 @@ export function tryGenerateLogiqueBlock(
   seed: number,
 ): { instruction: string; items: MathItem[] } | null {
   if (!isLogiqueType(config.exerciseType)) return null
+  if (config.exerciseType === FRISE_TYPE) {
+    if (config.friseMode === 'quadrillage') return {
+      instruction: 'Regarde les motifs en bas des bandes. Continue chaque motif vers le haut.',
+      items: gridFriezeItems(createRng(seed), config.count),
+    }
+    return { instruction: FRISE_INSTRUCTION, items: friseItems(createRng(seed), config.count) }
+  }
   const pool = BANK[config.exerciseType] ?? []
   if (!pool.length) {
     return {

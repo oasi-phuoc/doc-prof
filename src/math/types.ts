@@ -537,6 +537,14 @@ export type MathItem = {
   b?: number
   c?: number
   result?: number
+  numberWorkshop?: import('./numeracy-workshop').NumberWorkshop
+  trail?: import('./reperage-games').Trail
+  snackTable?: import('./reperage-games').SnackTable
+  gridFrieze?: import('@/logique/frise').GridFrieze[]
+  geometryWorkshop?: import('./geometry-workshop').Workshop
+  figureConstruction?: import('./figure-construction').FigureConstruction
+  figureAppearance?: import('./figures-school').FigureAppearance
+  lineOperands?: number[]
   additionObject?: import('./addition-theory-content').AdditionObject
   missing?: MissingPos
   digitsA?: string[]
@@ -640,6 +648,11 @@ export type MathItem = {
   orderCompact?: boolean
   calcAnswer?: string
   shortProblem?: import('./short-problems').ShortProblem
+  numberDrawing?: import('./number-reading').NumberDrawing
+  countingCase?: import('./counting-collections').CountingCase
+  illustratedArithmetic?: import('./illustrated-arithmetic').IllustratedArithmetic
+  bagObject?: import('./illustrated-arithmetic').BagObject
+  problemStudy?: import('./problem-study').ProblemStudy
   /** Second calcul (layout geo dual : aire à droite). */
   calcAnswerSecondary?: string
   responseAnswer?: string
@@ -988,6 +1001,7 @@ export type MathItem = {
   tcfPeEvaluation?: import('@/tcf/pe-evaluation').PeEvaluation
   /** Domaine Logique : puzzle SVG (suite, intrus, matrice, cubes…). */
   logique?: import('@/logique/types').LogiquePuzzle
+  frise?: import('@/logique/frise').Frise
   /** Item non compté dans le total de points (support, message). */
   noPoints?: boolean
   /** Barème propre à l’item (remplace les points par question du bloc). */
@@ -1112,6 +1126,19 @@ export type ExerciseBlock = {
    */
   problemDraftGrids?: boolean[]
   problemHelp?: boolean
+  bagObject?: import('./illustrated-arithmetic').BagObject
+  numeracyVariant?: string
+  sequenceIncrement?: number
+  reperageVariant?: string
+  geometryWorkshopVariant?: string
+  figureCompletionVariant?: import('./figure-construction').FigureCompletionVariant
+  friseMode?: import('@/logique/frise').FriseMode
+  targetShape?: import('./figure-construction').TargetShape
+  diceOutcome?: import('./illustrated-arithmetic').DiceOutcome
+  lineTermCount?: import('./line-arithmetic').LineTermCount
+  lineRoundPair?: boolean
+  problemChoiceFormat?: import('./problem-study').ProblemChoiceFormat
+  frisePalette?: import('@/logique/frise').FrisePalette
   sionMapBackground?: SionMapBackground
   realMapId?: string
   realMapColumns?: number
@@ -1394,7 +1421,7 @@ export type WorksheetDocument = {
 }
 
 export type WorksheetBlock = {
-  realMapPart?: 'map' | 'questions'
+  realMapPart?: 'map' | 'questions' | 'combined'
   /** Original block index when manual page breaks distribute exercises across sheets. */
   sourceBlockIndex?: number
   exerciseIndex: number
@@ -1432,6 +1459,9 @@ export type WorksheetBlock = {
   document?: WorksheetDocument
   problemDraftGrids?: boolean[]
   problemHelp?: boolean
+  bagObject?: import('./illustrated-arithmetic').BagObject
+  problemChoiceFormat?: import('./problem-study').ProblemChoiceFormat
+  frisePalette?: import('@/logique/frise').FrisePalette
   formulaireLetterGrid?: boolean
   /** TCM CFR exercices 26 et 27 : forme affichée comme aide. */
   geoFigureHelp?: boolean

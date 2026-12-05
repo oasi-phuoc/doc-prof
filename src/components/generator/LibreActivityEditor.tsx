@@ -442,6 +442,7 @@ export function LibreActivityEditor({
       ) : null}
       {logicContent?.items.length ? (
         <LogicEditor maxQuestions={maxQuestions} type={activeBlock.exerciseType} items={identifyItems(logicContent.items, editedActivityId)} instruction={logicContent.instruction}
+          frisePalette={renderedBlock?.frisePalette}
           onChange={(items) => editActivityItems(items, logicContent.instruction)}
           onInstruction={(instruction) => editActivityItems(identifyItems(logicContent.items, editedActivityId), instruction)}
           onRegenerate={(id) => onRegenerateBlock?.(safeBlockIndex, halfEditor?.value, id)} />

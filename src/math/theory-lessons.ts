@@ -1,5 +1,7 @@
 import { COMPARISON_TOPIC } from './comparison'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
+import { CONNECT_NUMBERS, FRENCH_NUMBER_THEORY } from './number-reading'
+import { COUNT_COLLECTIONS } from './counting-collections'
 import { mathGlossaryBank } from './glossary-banks'
 import { mathTheorySupplements as extra } from './theory-supplements'
 import { simpleArithmeticTheory as simple } from './simple-arithmetic-theory'
@@ -44,6 +46,7 @@ export type MathTheoryLesson = {
   guideFigure?: { type: Figure; dims?: FigureDims }
   guide?: MathTheoryGuideDetails
   subtraction?: SubtractionTheoryDetails
+  numberWords?: boolean
   additionSheet?: { lesson: AdditionTheoryKind; page: 1 | 2 }
 }
 
@@ -189,7 +192,7 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
     }, extra.longDivision, extra.zeroInQuotient],
   },
   problemes: {
-    title: 'Lire un problème',
+    title: 'Théorie',
     heading: 'Que faut-il trouver ?',
     goal: 'La question me dit ce que je dois trouver.',
     words: [['Données', 'Les informations utiles au calcul.', 'given'], ['Question', 'Ce que je cherche.', 'step'], ['Réponse', 'La phrase qui répond à la question.', 'result']],
@@ -619,6 +622,13 @@ export const mathTheoryUnitsByTopic: Record<string, MathTheoryUnit[]> = Object.f
     }
   }),
 ]))
+mathTheoryUnitsByTopic.nombres?.unshift({
+  id: FRENCH_NUMBER_THEORY,
+  topic: 'nombres',
+  label: 'Nombre en français',
+  exercises: [CONNECT_NUMBERS, COUNT_COLLECTIONS],
+  parts: [{ title: 'Nombre en français', goal: '', words: [], steps: [], example: '', visualAlt: '', numberWords: true }],
+})
 mathTheoryUnitsByTopic[SHAPE_PROPERTIES_TOPIC] = [
   ...shapeStudies.map((study, i) => shapeTheoryUnit(study.id, shapePropertyLesson(study, theoryNumerals[i] ?? String(i + 1)), shapePropertyType(study))),
   shapeTheoryUnit('comparer', geometryPropertiesReview, SHAPE_PROPERTIES_REVIEW),

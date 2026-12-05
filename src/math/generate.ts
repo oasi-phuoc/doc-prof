@@ -5,6 +5,17 @@ import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logist
 import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedMathTheoryPart } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
 import { isShortProblemType } from './short-problems'
+import { isConfigurableArithmeticLine } from './line-arithmetic'
+import { GRID_TRAILS, SNACK_TABLE, snackItems, trailItems } from './reperage-games'
+import { BASE_TEN_EXCHANGES, COMPARISON_WORKSHOP, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_SEQUENCE, numeracyItems, THROWING_GAME } from './numeracy-workshop'
+import { geometryWorkshopItems, isGeometryWorkshop } from './geometry-workshop'
+import { SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
+import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
+import { CONNECT_NUMBERS } from './number-reading'
+import { COUNT_COLLECTIONS } from './counting-collections'
+import { BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, SUM_BUBBLES } from './illustrated-arithmetic'
+import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
+import { GENEVA_MAP_ID } from './real-map-catalog'
 import { REAL_MAP_TYPE } from './guided-practice'
 import { mapPracticeItem } from './real-map-practice'
 import { upgradeLegacySolid } from './spatial-reasoning'
@@ -58,6 +69,7 @@ import { splitGradedGrammarPages } from '@/grammaire/curriculum/pagination'
 import { tryGenerateAcmBlock } from '@/acm/generate'
 import { paginateAcmWorksheet } from '@/acm/pagination'
 import { tryGenerateLogiqueBlock } from '@/logique/generate'
+import { FRISE_TYPE, frisePaletteFor } from '@/logique/frise'
 import { tryGenerateSanteBlock } from '@/sante/generate'
 import { paginateSanteWorksheet } from '@/sante/pagination'
 import { describePainChoice } from '@/sante/pratique'
@@ -424,6 +436,15 @@ function buildSingleBlock(
   const cfrOrder = config.exerciseType === 'tcm-cfr-ex03' && config.orderAscending != null
     ? `Écrivez les nombres ${config.orderAscending ? 'du plus petit au plus grand' : 'du plus grand au plus petit'}.`
     : null
+  if (config.exerciseType === GRID_TRAILS || config.exerciseType === SNACK_TABLE) return {
+    title: fallbackTitle, instruction: '',
+    items: config.exerciseType === GRID_TRAILS ? trailItems(config.count, rng, config.reperageVariant)
+      : snackItems(config.count, rng, config.reperageVariant),
+  }
+  const numbers = numeracyItems(config.exerciseType, config.count, rng, config.numeracyVariant, config.sequenceIncrement)
+  if (numbers) return { title: fallbackTitle, ...numbers }
+  const workshop = geometryWorkshopItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant)
+  if (workshop) return { title: fallbackTitle, ...workshop }
   const generated = generateItems(
     config.exerciseType,
     Math.min(config.count, type?.maxCount ?? config.count),
@@ -434,6 +455,7 @@ function buildSingleBlock(
     worksheetSeed,
     config.orderAscending,
     { coordRange: config.coordRange, coordUnitSquares: config.coordUnitSquares, countingFrenchCase: config.countingFrenchCase,
+      targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
       realMap: { planId: config.realMapId, columns: config.realMapColumns, rows: config.realMapRows,
         notation: config.realMapNotation, questionCount: config.realMapQuestionCount } },
   )
@@ -442,7 +464,11 @@ function buildSingleBlock(
     title: fallbackTitle,
     instruction: tpmCompareLine
       ? 'Comparez les nombres. Écrivez <, = ou >.'
-      : cfrOrder ?? type?.instruction ?? 'Calculez, complète ou simplifiez chaque expression.',
+      : config.exerciseType === DICE_TOTALS && config.diceOutcome === 'loses'
+        ? 'Tina joue avec Ali. Elle perd toujours. Complète les dés.'
+        : config.exerciseType === SHAPE_REASONS
+          ? `Cherche les propriétés d’un ${TARGET_SHAPES[config.targetShape ?? 'square']}. Pour chaque figure, écris une propriété qui manque.`
+          : cfrOrder ?? type?.instruction ?? 'Calculez, complète ou simplifiez chaque expression.',
     items: tpmCompareLine
       ? generated.map((item) => ({ ...item, cscTask: { kind: 'compare-line' as const } }))
       : generated,
@@ -642,6 +668,11 @@ export function buildPage(
         ? 'Informations'
         : isMathTheory || block.exerciseType === REAL_MAP_TYPE
           ? result.title
+          : isProblemStudyType(block.exerciseType) || block.exerciseType === FRISE_TYPE ||
+            block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS || isIllustratedArithmetic(block.exerciseType) ||
+            isFigureConstructionType(block.exerciseType) || isGeometryWorkshop(block.exerciseType) || isNumberWorkshop(block.exerciseType) ||
+            block.exerciseType === GRID_TRAILS || block.exerciseType === SNACK_TABLE || block.exerciseType === 'figures-nommer'
+            ? block.sheetTitle?.trim() || result.title
           : isTheory
             ? ((libre?.instruction ?? result.instruction)?.replace(/^Théorie — /, '') || `Théorie`)
             : isJeux
@@ -662,6 +693,9 @@ export function buildPage(
       document: result.document,
       problemDraftGrids: block.problemDraftGrids,
       problemHelp: isMathProblemHelpType(block.exerciseType) ? block.problemHelp : undefined,
+      bagObject: isBagArithmetic(block.exerciseType) ? block.bagObject : undefined,
+      problemChoiceFormat: block.exerciseType === UNDERSTAND_PROBLEM ? block.problemChoiceFormat : undefined,
+      frisePalette: block.exerciseType === FRISE_TYPE ? block.frisePalette ?? frisePaletteFor(seed + index * BLOCK_SEED_STEP + local) : undefined,
       formulaireLetterGrid: block.formulaireLetterGrid,
       geoFigureHelp: block.geoFigureHelp,
       deniseRate: block.deniseRate,
@@ -782,7 +816,10 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
     const hasFullPageContent = (block: WorksheetBlock) =>
       Boolean(picturePracticeCapacity(block.exerciseType, page.worksheetPaper === 'a5')) || soutienOrders.has(block) ||
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) ||
-      block.problemHelp || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
+      block.problemHelp || isProblemStudyType(block.exerciseType) || block.exerciseType === FRISE_TYPE || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
+      isIllustratedArithmetic(block.exerciseType) || isConfigurableArithmeticLine(block.exerciseType) ||
+      block.exerciseType === 'figures-nommer' || isGeometryWorkshop(block.exerciseType) || isNumberWorkshop(block.exerciseType) ||
+      block.exerciseType === GRID_TRAILS || block.exerciseType === SNACK_TABLE || isFigureConstructionType(block.exerciseType) || block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS ||
       block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning) ||
       (worksheet.blocks.length > 1 && isGrammaireTheoryType(block.exerciseType))
     if (worksheet.blocks.some(hasFullPageContent)) {
@@ -811,8 +848,14 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
         append(preceding)
         preceding = []
         if (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) {
-          append([{ ...block, sourceBlockIndex, realMapPart: 'map' }])
-          append([{ ...block, sourceBlockIndex, realMapPart: 'questions' }])
+          const map = block.items[0].sionMap
+          const combined = map.planId === GENEVA_MAP_ID && map.notation !== 'coordinates' &&
+            !(logisticsLayout?.a5 ?? page.worksheetPaper === 'a5')
+          if (combined) append([{ ...block, sourceBlockIndex, realMapPart: 'combined' }])
+          else {
+            append([{ ...block, sourceBlockIndex, realMapPart: 'map' }])
+            append([{ ...block, sourceBlockIndex, realMapPart: 'questions' }])
+          }
           return
         }
         const scenario = grammarScenarioFor(block.exerciseType)
@@ -838,6 +881,46 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
         const largeText = (logisticsLayout?.fontScale ?? 1) > 1.25
         const capacity = picturePracticeCapacity(block.exerciseType, a5) ?? (soutienOrders.has(block)
           ? (a5 ? (largeText ? 1 : 2) : (largeText ? 2 : 3))
+          : block.exerciseType === READ_PROBLEM
+            ? (a5 ? 4 : (largeText ? 6 : 8))
+          : block.exerciseType === UNDERSTAND_PROBLEM
+            ? (a5 ? 3 : (largeText ? 5 : 6))
+          : block.exerciseType === FRISE_TYPE
+            ? (block.items[0]?.gridFrieze ? 1 : a5 ? 4 : 7)
+          : block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS ||
+              block.exerciseType === FISHING_ADDITION || block.exerciseType === SUM_BUBBLES
+            ? 1
+          : isBagArithmetic(block.exerciseType)
+            ? (a5 ? block.exerciseType === BAG_SUBTRACT ? 2 : 4 : 6)
+          : block.exerciseType === CALCULATION_CHAIN
+            ? (a5 ? 2 : 4)
+          : block.exerciseType === SIDE_VIEW || block.exerciseType === TOP_VIEW
+            ? (!largeText && (logisticsLayout?.hideChrome || !a5 && (index > 0 || continuation)) ? 2 : 1)
+          : block.exerciseType === NUMBER_SEQUENCE
+            ? (a5 ? 5 : 12)
+          : block.exerciseType === NUMBER_LINE || block.exerciseType === BASE_TEN_EXCHANGES
+            ? (a5 ? 2 : 4)
+          : block.exerciseType === COMPARISON_WORKSHOP
+            ? (a5 ? 2 : 4)
+          : block.exerciseType === LARGE_COLLECTIONS || block.exerciseType === THROWING_GAME ||
+              block.exerciseType === GRID_TRAILS || block.exerciseType === SNACK_TABLE
+            ? 1
+          : isNumberWorkshop(block.exerciseType)
+            ? (a5 ? 3 : 6)
+          : isGeometryWorkshop(block.exerciseType) || block.exerciseType === COMPLETE_GRID_SQUARES
+            ? 1
+          : block.exerciseType === COMPLETE_FIGURES
+            ? (a5 ? 2 : 3)
+          : block.exerciseType === SHAPE_REASONS
+            ? (a5 ? 2 : 6)
+          : block.exerciseType === 'figures-nommer'
+            ? (a5 ? 4 : 10)
+          : block.exerciseType === DICE_TOTALS
+            ? (a5 ? 4 : 10)
+          : isConfigurableArithmeticLine(block.exerciseType)
+            ? (a5 ? (block.items.some(item => item.lineOperands) ? 4 : 8) : 10)
+          : isIllustratedArithmetic(block.exerciseType)
+            ? (a5 ? block.exerciseType === MISSING_SIGNS ? 5 : 6 : 12)
           : isShortProblemType(block.exerciseType)
             ? (logisticsLayout?.a5 ? 1 : 2)
             : (block.problemHelp && block.exerciseType === 'problemes-donnees-utiles' ? 2 : 1))

@@ -1,5 +1,6 @@
 import type { ExerciseType, Topic } from '@/math/types'
 import { LOGIQUE_DOMAIN } from './types'
+import { FRISE_INSTRUCTION, FRISE_TYPE, MAX_FRISES } from './frise'
 
 export { LOGIQUE_DOMAIN }
 
@@ -9,9 +10,19 @@ type LogiqueKind = {
   description: string
   instruction: string
   preferredColumns?: number
+  preferredCount?: number
+  maxCount?: number
 }
 
 const KINDS: LogiqueKind[] = [
+  {
+    id: FRISE_TYPE,
+    label: 'Frise',
+    description: 'Compléter une frise selon les formes, les tailles et les couleurs du motif.',
+    instruction: FRISE_INSTRUCTION,
+    preferredCount: 7,
+    maxCount: MAX_FRISES,
+  },
   {
     id: 'logique-suite-graphique',
     label: 'Suite graphique',
@@ -83,4 +94,6 @@ export const LOGIQUE_EXERCISE_TYPES: ExerciseType[] = KINDS.map((k) => ({
   instruction: k.instruction,
   visual: 'geo' as const,
   preferredColumns: k.preferredColumns ?? 1,
+  preferredCount: k.preferredCount,
+  maxCount: k.maxCount,
 }))

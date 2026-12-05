@@ -5,6 +5,14 @@ import { SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
 import { isCfrGuidedType } from '@/math/cfr-guided-practice'
 import { grammarScenarioFor } from '@/grammaire/exercises/parcours'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
+import { isNumberWorkshop } from '@/math/numeracy-workshop'
+import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
+import { isGeometryWorkshop } from '@/math/geometry-workshop'
+import { isFigureConstructionType } from '@/math/figure-construction'
+import { CONNECT_NUMBERS } from '@/math/number-reading'
+import { COUNT_COLLECTIONS } from '@/math/counting-collections'
+import { isIllustratedArithmetic } from '@/math/illustrated-arithmetic'
+import { isProblemStudyType } from '@/math/problem-study'
 
 // Les générateurs de ces séries utilisent leurs propres bornes et règles de tirage.
 const fixedDifficultyTypes = new Set([
@@ -31,7 +39,7 @@ const fixedDifficultyTypes = new Set([
 
 export function supportsActivityDifficulty(type: string, count: number) {
   if (type === TRANSLATION_PRACTICE_TYPE || isCfrGuidedType(type)) return true
-  return !fixedDifficultyTypes.has(type) && !/^(transformations-|societe-|logistique-pq-)/.test(type) &&
+  return !isProblemStudyType(type) && !isIllustratedArithmetic(type) && !isFigureConstructionType(type) && !isGeometryWorkshop(type) && !isNumberWorkshop(type) && type !== GRID_TRAILS && type !== SNACK_TABLE && type !== CONNECT_NUMBERS && type !== COUNT_COLLECTIONS && !fixedDifficultyTypes.has(type) && !/^(transformations-|societe-|logistique-pq-)/.test(type) &&
     (type !== 'conversions-longueur' || count < 2)
 }
 

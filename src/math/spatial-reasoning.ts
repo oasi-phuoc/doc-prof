@@ -313,7 +313,7 @@ export function tryGenerateSpatialReasoning(type: string, rng: Rng, count: numbe
   if (type === LABEL_SOLID_VIEWS || type === CHOOSE_SOLID) return existingSolidPractice(type, rng, count, difficulty)
   if (type === DRAW_SOLID_VIEWS) return drawSolidViews(rng, count, difficulty)
   if (type === ASSEMBLE_SOLID) return assembleSolid(rng, count, difficulty)
-  if (type === SIDE_VIEW || type === TOP_VIEW) return [matchView(type === SIDE_VIEW ? 'side' : 'top', rng, difficulty)]
+  if (type === SIDE_VIEW || type === TOP_VIEW) return Array.from({ length: count }, () => matchView(type === SIDE_VIEW ? 'side' : 'top', rng, difficulty))
   if (type === CAMERA_VIEWS) return [matchCameras(rng, difficulty)]
   if (Object.hasOwn(spatialGrids, type)) return [readGrid(spatialGrids[type as keyof typeof spatialGrids], rng, difficulty)]
   return undefined

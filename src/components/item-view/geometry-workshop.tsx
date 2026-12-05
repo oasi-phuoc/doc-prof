@@ -1,0 +1,116 @@
+import { useMemo, type CSSProperties } from 'react'
+import type { Workshop, WorkshopPanel, WorkshopPath, WorkshopPoint } from '@/math/geometry-workshop'
+import type { PreviewMode } from '@/math/types'
+import './geometry-workshop.css'
+
+const solutions = ['#188052','#7651a4','#b65c1c','#12758f','#b83f68']
+
+function plot(panel: WorkshopPanel, solved: boolean) {
+  if (typeof document === 'undefined') return undefined
+  const canvas = document.createElement('canvas')
+  canvas.width = 600
+  canvas.height = 600
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return undefined
+  ctx.scale(6,6)
+  ctx.lineJoin = 'round'
+  const path = (points: WorkshopPath, closed = false) => {
+    ctx.beginPath()
+    points.forEach(([x,y], i) => i === 0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y))
+    if (closed) ctx.closePath()
+  }
+  const line = (points: WorkshopPath, color: string, closed = false, width = .65) => {
+    path(points,closed)
+    ctx.strokeStyle = color
+    ctx.lineWidth = width
+    ctx.stroke()
+  }
+  const fillCircle = ([x,y]: WorkshopPoint, radius: number, color: string) => {
+    ctx.beginPath()
+    ctx.arc(x,y,radius,0,Math.PI*2)
+    ctx.fillStyle = color
+    ctx.fill()
+  }
+  const polygons = panel.paths ?? []
+  polygons.forEach((points,i) => {
+    const fill = solved && panel.solutionFill?.[i] || panel.fill
+    if (!fill) return
+    path(points,panel.closed)
+    ctx.fillStyle = fill
+    ctx.fill()
+  })
+  if (panel.grid) {
+    ctx.save()
+    if (panel.fill && polygons[0]) {
+      path(polygons[0],true)
+      ctx.clip()
+    }
+    for (let i = 1; i < panel.grid; i++) {
+      const v = i * 100 / panel.grid
+      line([[v,4],[v,96]],'#8799a7',false,.26)
+      line([[4,v],[96,v]],'#8799a7',false,.26)
+    }
+    ctx.restore()
+  }
+  polygons.forEach(points => line(points,panel.color ?? '#252f39',panel.closed))
+  if (panel.target) fillCircle(panel.target,4.8,(panel.color ?? '#828c93')+'68')
+  if (solved) {
+    panel.solution?.forEach((points,i) => line(points,solutions[i % solutions.length]!,points.length > 2 && panel.closed,.9))
+    panel.mark?.indices.forEach(i => {
+      const { path: points, kind } = panel.mark!
+      const p = points[i]!
+      if (kind === 'turn') {
+        ctx.beginPath()
+        ctx.arc(p[0],p[1],4.6,0,Math.PI*2)
+        ctx.strokeStyle = '#a62133'
+        ctx.lineWidth = 1.1
+        ctx.stroke()
+        return
+      }
+      const a = points[(i + points.length - 1) % points.length]!
+      const b = points[(i + 1) % points.length]!
+      const leg = ([x,y]: WorkshopPoint) => {
+        const distance = Math.hypot(x-p[0],y-p[1])
+        return [(x-p[0]) * 5 / distance,(y-p[1]) * 5 / distance] as const
+      }
+      const [ux,uy] = leg(a)
+      const [vx,vy] = leg(b)
+      line([[p[0]+ux,p[1]+uy],[p[0]+ux+vx,p[1]+uy+vy],[p[0]+vx,p[1]+vy]],'#148058',false,.95)
+    })
+  }
+  panel.points?.forEach((point,i) => {
+    fillCircle(point,panel.letterPoints ? .95 : 1.35,panel.color ?? '#243044')
+    if (panel.letterPoints) {
+      ctx.font = 'bold 4.1px sans-serif'
+      ctx.fillStyle = '#21364e'
+      ctx.fillText(String.fromCharCode(65+i),point[0]+1.8,point[1]-1.6)
+    }
+  })
+  return canvas.toDataURL()
+}
+
+function GeometryPanel({ panel, solved }: { panel: WorkshopPanel; solved: boolean }) {
+  const src = useMemo(() => plot(panel,solved), [panel,solved])
+  return <figure data-selected={solved && panel.selected || undefined}>
+    {panel.label && <figcaption>{panel.label}</figcaption>}
+    {src && <img src={src} alt={panel.points ? 'Points à relier ou à suivre' : 'Figure à observer'} />}
+    {panel.choice !== undefined && <div className="workshop-choices">
+      {[true,false].map(choice => <span key={String(choice)}><i>{solved && choice === panel.choice ? '✓' : ''}</i>{choice ? 'oui' : 'non'}</span>)}
+    </div>}
+    {solved && panel.solutionLabel && <strong>{panel.solutionLabel}</strong>}
+  </figure>
+}
+
+export function GeometryWorkshopView({ workshop, mode }: { workshop: Workshop; mode: PreviewMode }) {
+  const solved = mode === 'answers'
+  return <div className="geometry-workshop" data-size={workshop.plotSize}
+    style={{ '--workshop-columns': workshop.columns } as CSSProperties}>
+    <div className="geometry-workshop-panels">
+      {workshop.panels.map((panel,i) => <GeometryPanel key={i} panel={panel} solved={solved} />)}
+    </div>
+    {workshop.clues && <table>
+      <thead><tr><th scope="col">Description</th><th scope="col">Lettre</th></tr></thead>
+      <tbody>{workshop.clues.map(({ text, answer }) => <tr key={text}><td>{text}</td><td>{solved ? answer : ''}</td></tr>)}</tbody>
+    </table>}
+  </div>
+}

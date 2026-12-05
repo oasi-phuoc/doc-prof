@@ -1,0 +1,17 @@
+.logic-frieze {
+  list-style: none; margin: 0; padding: 0; display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr)); border: 1px solid #7c8589;
+  print-color-adjust: exact;
+}
+.logic-frieze > li { aspect-ratio: 1; display: grid; place-items: center; min-width: 0; background: #fff; }
+.logic-frieze > li + li { border-inline-start: 1px solid #7c8589; }
+.logic-frieze > li[data-solution] { background: #e8f4ea; }
+.logic-frieze-shape { display: block; width: 61%; aspect-ratio: 1; }
+.logic-frieze-shape[data-size="petit"] { width: 30%; }
+.logic-frieze-shape[data-shape="cercle"] { border-radius: 50%; }
+.logic-frieze-shape[data-shape="triangle"] { clip-path: polygon(50% 3%, 97% 94%, 3% 94%); }
+.logic-frieze { width: min(100%, 104mm); }
+.a5-half .logic-frieze { width: min(100%, 84mm); }
+.grid-frieze { width: 100%; display: flex; justify-content: space-evenly; gap: 4mm; }
+.grid-frieze img { width: auto; height: 124mm; max-width: 28%; object-fit: contain; }
+.a5-half .grid-frieze img { height: 80mm; }

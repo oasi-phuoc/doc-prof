@@ -1,4 +1,4 @@
-import { REAL_MAP_COLUMNS, realMapGrid, realMapPlan, type MapPoint, type RealMapPlan } from './real-map-catalog'
+import { GENEVA_MAP_ID, REAL_MAP_COLUMNS, realMapGrid, realMapPlan, type MapPoint, type RealMapPlan } from './real-map-catalog'
 import { createRng, shuffle } from './rng'
 import type { MathItem, RealMapSettings } from './types'
 
@@ -15,7 +15,7 @@ const routeColors = [
 type Route = { from: MapPoint; to: MapPoint; color: typeof routeColors[number] }
 export type MapQuestion = { prompt: string } & (
   | { kind: 'text'; answer: string; hint?: string }
-  | { kind: 'draw'; answer: string; color: Route['color'] }
+  | { kind: 'draw'; answer: string; color: Route['color']; codes?: boolean }
   | { kind: 'check'; choices: Choice[] }
   | { kind: 'place' | 'read'; posts: Post[] }
 )
@@ -32,6 +32,40 @@ function withArticle(name: string) {
 function locate(name: string, variant: number) {
   const place = withArticle(name)
   return [`Où se trouve **${place}** ?`, `Où est **${place}** ?`, `Dans quelle case voyez-vous **${place}** ?`][variant % 3]!
+}
+
+function routeCells({ from, to }: Route, { columns, rows }: RealMapPlan['grid']): string {
+  const cuts = [0,1]
+  const cross = (start: number, end: number, size: number) => {
+    if (start === end) return
+    for (let i=1;i<size;i++) {
+      const t = (i/size-start)/(end-start)
+      if (t > 0 && t < 1) cuts.push(t)
+    }
+  }
+  cross(from.x,to.x,columns)
+  cross(from.y,to.y,rows)
+  cuts.sort((a,b) => a-b)
+  return [...new Set(cuts.slice(1).flatMap((right,i) => {
+    if (right - cuts[i]! < 1e-8) return []
+    const t = (right + cuts[i]!)/2
+    const col = Math.min(columns-1, Math.floor((from.x+(to.x-from.x)*t)*columns))
+    const row = Math.min(rows-1, Math.floor((from.y+(to.y-from.y)*t)*rows))
+    return `${REAL_MAP_COLUMNS[col]}${row+1}`
+  }))].join(' → ')
+}
+
+function genevaPractice(plan: RealMapPlan): MapPractice {
+  const point = (name: string) => plan.places.find(place => place.name === name)!
+  const route = { from: point('Genève-Plage'), to: point('Perle du Lac'), color: routeColors[0]! }
+  const cell = point('Servette').code
+  return { plan, route, posts: [], questions: [
+    { kind: 'check', prompt: `Quels lieux sont dans la case **${cell}** ? Coche les bonnes réponses.`,
+      choices: ['Bois de la Bâtie','Charmilles','Gare Cornavin','Servette'].map(label => ({ label, correct: point(label).code === cell })) },
+    { kind: 'text', prompt: 'Dans quelle case est la **gare des Eaux-Vives** ?', answer: point('Gare des Eaux-Vives').code },
+    { kind: 'draw', prompt: 'Un bateau va tout droit de **Genève-Plage** à la **Perle du Lac**. Trace le trajet **en rouge**. Écris les cases traversées.',
+      color: route.color, answer: routeCells(route,plan.grid), codes: true },
+  ] }
 }
 
 function linkQuestion({ from, to, color }: Route, variant: number): MapQuestion {
@@ -74,7 +108,9 @@ function caseQuestions(plan: RealMapPlan, target: number, variant: number): MapP
       choices: choices([...atFirst, ...nextPlaces.filter(place => place.code !== first.code).slice(0, 2).map(place => place.name)], atFirst) },
     second.country ? { kind: 'text', prompt: `**${second.name}** est la capitale de quel pays ?`, answer: second.country }
       : { kind: 'text', prompt: locate(second.name, variant + 1), answer: `Dans la case ${second.code}.` },
-    linkQuestion(route, variant),
+    { kind: 'draw', color: route.color, codes: true,
+      prompt: `Trace un trait **en ${route.color.name}** de **${first.name}** à **${second.name}**. Écris les cases traversées.`,
+      answer: routeCells(route,plan.grid) },
     { kind: 'text', prompt: `Est-ce que **${withArticle(second.name)}** se trouve en **${confirm ? second.code : empty[0]}** ?`,
       answer: `${confirm ? 'Oui' : 'Non'}. Ce repère est en ${second.code}.` },
     { kind: 'text', prompt: `Partez du point **${first.name}** et allez au point **${second.name}**. Combien de cases au minimum ?`,
@@ -131,7 +167,9 @@ export function mapQuestionCount(notation: RealMapSettings['notation'], count?: 
 }
 
 export function realMapPractice({ planId, columns, rows, notation, target, questionCount }: RealMapItem): MapPractice {
-  const plan = realMapPlan(planId, realMapGrid(columns, rows))
+  const original = realMapPlan(planId)
+  const plan = realMapPlan(planId, realMapGrid(columns, rows, original.grid))
+  if (plan.id === GENEVA_MAP_ID && notation !== 'coordinates') return genevaPractice(plan)
   const index = plan.places[target] ? target : 0
   const variant = [...plan.id].reduce((sum, letter) => sum + letter.charCodeAt(0), index * 7)
   const useCoordinates = notation === 'coordinates'
@@ -150,6 +188,6 @@ export function mapPracticeItem(sionMap: RealMapItem): MathItem {
   const { questions } = realMapPractice(sionMap)
   const first = questions[0]!
   const answer = first.kind === 'place' ? first.posts.map(post => `${post.name} ${coordinates(post)}`).join(', ')
-    : first.kind === 'text' ? first.answer : ''
+    : first.kind === 'text' ? first.answer : first.kind === 'check' ? first.choices.filter(choice => choice.correct).map(choice => choice.label).join(' · ') : ''
   return { layout: 'text', sionMap, prompt: first.prompt.replaceAll('**', ''), answer, noPoints: true }
 }

@@ -43,6 +43,7 @@ function CubeScene({ board, arrow, corner = false, oriented = false, compact = f
   const heightBox = 96 + height * 22 + rows * 10
   const box = corner ? '57 20 179 119'
     : compact && oriented ? `36 46 ${width - 47} ${heightBox - 50}`
+    : compact && arrow ? `18 42 ${width - 27} ${heightBox - 49}`
     : compact ? `51 43 ${width - 101} ${heightBox - 77}` : `0 0 ${width} ${heightBox}`
   const boardAlt = board.flatMap((row, y) => row.flatMap((pile, x) => pile.length
     ? [`${gridCode({ x, y })}, ${pile.length} ${pile.length === 1 ? 'cube' : 'cubes'} ${colors[pile[0]!][3]}`] : [])).join('. ')
@@ -320,8 +321,8 @@ export function SpatialReasoningView({ practice, mode, showDrawingExample = fals
       {answers && <p className="spatial-answer-note"><strong>Solide {choiceLetter(practice.correct)}</strong>. Comparez la place et la couleur des cubes dans chaque vue.</p>}
     </div>
   }
-  return <div className="spatial-reasoning">
-    <CubeScene board={practice.board} arrow={practice.kind === 'side' ? practice.side : undefined} />
+  return <div className="spatial-reasoning spatial-match-view">
+    <CubeScene compact board={practice.board} arrow={practice.kind === 'side' ? practice.side : undefined} />
     <div className="spatial-view-options">{practice.choices.map((cells, index) => <figure key={index} data-correct-view={answers && index === practice.correct || undefined}>
       <FlatDiagram cells={cells} top={practice.kind === 'top'} />
       <figcaption><span className="spatial-choice-box" aria-hidden="true">{answers && index === practice.correct ? '✓' : ''}</span> {choiceLetter(index)}</figcaption>

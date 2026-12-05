@@ -1,0 +1,131 @@
+import { Fragment, type CSSProperties } from 'react'
+import type { NumberWorkshop } from '@/math/numeracy-workshop'
+import type { PreviewMode } from '@/math/types'
+import './numeracy-workshop.css'
+
+const colors = ['#e9ad20','#d7635b','#329cba','#7aa843','#8877ac']
+const objects = {
+  moutons: '/lib/images/vocabulaire/animaux-ferme-compagnie/mouton.webp',
+  feuilles: '/lib/images/vocabulaire/plantes/feuille.webp',
+  billes: '/lib/images/vocabulaire/loisirs/bille.webp',
+  carres: '',
+}
+const labels = { moutons:'Les moutons', feuilles:'Les feuilles', billes:'Les billes', carres:'Les petits carrés' }
+const total = ([a,b,c]:readonly number[]) => a!*100+b!*10+c!
+const blank = (value:string|number, solved:boolean) => <span className="numeracy-blank">{solved?value:' '}</span>
+
+function Pieces({ counts, money }: { counts: readonly number[]; money?:boolean }) {
+  return <div className={`numeracy-pieces${money?' is-money':''}`}>{counts.map((count,index)=><div key={index}>
+    <strong>{money ? ['100 CHF','10 CHF','1 CHF'][index] : ['100 · Plaques','10 · Barres','1 · Cubes'][index]}</strong>
+    <div className="numeracy-pieces-group">
+      {Array.from({length:count},(_,i)=><i key={i} data-piece={index}>
+        {money ? [100,10,1][index] : ''}
+      </i>)}
+    </div>
+  </div>)}</div>
+}
+
+function Axis({ data, solved }: { data:Extract<NumberWorkshop,{kind:'axis'}>; solved:boolean }) {
+  const {start,step,divisions,major,marks,variant}=data
+  const percent=(value:number)=>2+(value-start)/(step*divisions)*96
+  return <div className="numeracy-axis" data-axis={variant}>
+    {variant!=='fleches'&&<div className="numeracy-chips">{marks.map((value,i)=><b key={value} style={{background:colors[i]}}>{value}</b>)}</div>}
+    <div className="numeracy-axis-line">
+      <div className="numeracy-axis-rail" />
+      {Array.from({length:divisions+1},(_,i)=>{
+        const number=start+i*step
+        const mark=marks.indexOf(number)
+        return <div className="numeracy-axis-tick" data-major={i%major===0||undefined} key={i} style={{left:percent(number)+'%',
+          ...(solved&&variant==='traits'&&mark>=0?{borderColor:colors[mark],borderWidth:3}:{})}}>
+          {i%major===0&&<span>{number}</span>}
+        </div>
+      })}
+      {variant==='fleches'&&marks.map(value=><b className="numeracy-axis-arrow" key={value} style={{left:percent(value)+'%'}}>
+        <span>{solved?value:' '}</span>↓
+      </b>)}
+      {variant==='intervalles'&&solved&&marks.map((value,i)=>{
+        const low=start+Math.floor((value-start)/step)*step
+        return <span className="numeracy-axis-band" key={value} style={{left:percent(low)+'%',width:(96/divisions)+'%',background:colors[i]}} />
+      })}
+    </div>
+  </div>
+}
+
+function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>; solved:boolean }) {
+  const positions=data.options.map((_,i)=>{
+    const angle=i*2*Math.PI/data.options.length
+    return [50+39*Math.cos(angle),50+39*Math.sin(angle)] as const
+  })
+  return <div className="numeracy-group">
+    {data.title&&<h3>{data.title}</h3>}
+    {data.prompt&&<p>{data.prompt}</p>}
+    {data.clues&&<ul>{data.clues.map(clue=><li key={clue}>{clue}</li>)}</ul>}
+    {data.circle ? <div className="number-beams">
+      {solved&&[0,1,2].map(pair=>{
+        const ids=data.options.flatMap((option,i)=>option.pair===pair?[i]:[])
+        const start=positions[ids[0]!]!,end=positions[ids[1]!]!
+        return <i key={pair} style={{left:start[0]+'%',top:start[1]+'%',width:Math.hypot(end[0]-start[0],end[1]-start[1])+'%',
+          transform:`rotate(${Math.atan2(end[1]-start[1],end[0]-start[0])}rad)`,background:data.options[ids[0]!]!.color}} />
+      })}
+      {data.options.map(({text},i)=><b key={i} style={{left:positions[i]![0]+'%',top:positions[i]![1]+'%'}}>{text}</b>)}
+    </div> : <div className="numeracy-chips">{data.options.map(({text,color,match},i)=><b key={i} data-match={solved&&match||undefined}
+      style={solved&&color?{background:color}:undefined}>{data.frogs && <img src="/lib/images/vocabulaire/insectes-petites-betes/mouche.webp" alt="" />}{text}</b>)}</div>}
+    {data.frogs && <div className="numeracy-frogs">
+      {['verte','bleue','jaune'].map(name=><img key={name} data-frog={name} src="/lib/images/vocabulaire/animaux-sauvages/grenouille.webp" alt={`Grenouille ${name}`} />)}
+    </div>}
+    {data.rows?.map(({text,answer},i)=><div className="numeracy-prompt-row" key={i}><span>{text}</span>{blank(answer,solved)}</div>)}
+  </div>
+}
+
+export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:PreviewMode }) {
+  const solved=mode==='answers'
+  switch(data.kind){
+    case 'sequence':return <div className="numeracy-sequence"><strong>De {data.step} en {data.step}</strong><div className="numeracy-sequence-cells">
+      {data.values.map((value,i)=><span data-solution={solved&&!data.clues.includes(i)||undefined} key={i}>{solved||data.clues.includes(i)?value:' '}</span>)}
+    </div></div>
+    case 'axis':return <Axis data={data} solved={solved}/>
+    case 'base-ten': {
+      const value=total(data.amount)
+      return <div className="numeracy-base-ten">
+        <p>{data.exchange?'Fais des échanges. Utilise le moins de pièces possible.':data.money?'Quelle somme est représentée ?':'Quel nombre est représenté ?'}</p>
+        <Pieces counts={data.amount} money={data.money}/>
+        {data.exchange&&<div className="numeracy-chips">
+          {[Math.floor(value/100),Math.floor(value/10)%10,value%10].map((part,i)=><Fragment key={i}>{blank(part,solved)} {data.money?['billets de 100','billets de 10','pièces de 1'][i]:['plaques','barres','cubes'][i]}</Fragment>)}
+        </div>}
+        <p>{data.money?'Somme totale':'Nombre total'} {blank(value,solved)} {data.money?'CHF':''}</p>
+      </div>
+    }
+    case 'collection': {
+      const source=objects[data.subject]
+      const subject=data.subject
+      const count=data.number+(solved&&data.goal?data.goal-data.number:0)
+      return <div className="large-number-collection" data-subject={subject}>
+        <h3>{labels[subject]}</h3>
+        <p>{subject==='billes'?'Dessine les billes qui manquent pour en avoir 203. Organise-les pour les compter vite.':
+          subject==='carres'?'Compte les petits carrés. Fais des groupes de 100 et de 10. Utilise le moins de pièces possible.':
+          subject==='moutons'?'Combien de moutons vois-tu dans le pré ?':'Combien de feuilles vois-tu sur l’arbre ?'}</p>
+        <div className="large-number-objects">
+          {Array.from({length:count},(_,i)=><i key={i} data-added={i>=data.number||undefined}
+            style={{'--jitter':(((i*37)%9)-4)+'deg'} as CSSProperties}>{source&&<img src={source} alt="" />}</i>)}
+        </div>
+        <p>{subject==='carres'?<>{blank(Math.floor(data.number/100),solved)} centaines · {blank(Math.floor(data.number/10)%10,solved)} dizaines · {blank(data.number%10,solved)} unités</>:
+          <>Nombre {subject==='billes'?'de billes ajoutées':subject==='moutons'?'de moutons':'de feuilles'} {blank(data.goal?data.goal-data.number:data.number,solved)}</>}</p>
+      </div>
+    }
+    case 'throws': {
+      const winner=data.players.reduce((best,player)=>total(player.tokens)>total(best.tokens)?player:best)
+      return <div className="numeracy-throws">
+        <p>Chaque jeton rapporte les points écrits dans sa case. Calcule le total de chaque enfant.</p>
+        <div className="numeracy-throw-boards">{data.players.map(({name,tokens})=><section key={name}>
+          <strong>{name}</strong>
+          {tokens.map((count,i)=><div className="numeracy-throw-zone" key={i}>
+            <b>{[100,10,1][i]}</b><span>{Array.from({length:count},(_,i)=><i key={i}/>)}</span>
+          </div>)}
+          {blank(total(tokens),solved)}
+        </section>)}</div>
+        <p>Qui a gagné ? {blank(winner.name,solved)}</p>
+      </div>
+    }
+    case 'group':return <Group data={data} solved={solved}/>
+  }
+}

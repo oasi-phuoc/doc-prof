@@ -3,12 +3,11 @@ import type { AdditionTheoryContent } from '@/math/addition-theory-content'
 import { ADDITION_THEORY } from '@/math/theory-lessons'
 import type { MathItem } from '@/math/types'
 import { WorksheetImage } from '@/components/WorksheetImage'
-import { additionAppleImage, AdditionAppleBox, AdditionCount, AdditionGroups, AdditionScene, AdditionSymbol } from './addition-theory-visuals'
+import { additionAppleImage, AdditionAppleBox, AdditionCount, AdditionGroups, AdditionObjectGroup, AdditionSymbol } from './addition-theory-visuals'
 import { MathTheoryPanel as Panel } from './math-theory-panel'
 
 type Lesson = NonNullable<MathItem['mathTheory']>
 type Sheet = NonNullable<Lesson['additionSheet']>
-type Dialogue = AdditionTheoryContent['scene']['lines']
 
 const wordMarkers = {
   introduction: ['2', '+', '3'],
@@ -39,26 +38,25 @@ function Formula({ text }: { text: string }) {
   )
 }
 
-function DialogueLines({ lines }: { lines: Dialogue }) {
-  return lines.map(({ speaker, text }, index) => (
-    <p key={index} className={speaker === lines[0]?.speaker ? 'is-first' : 'is-second'}>
-      <strong>{speaker}&nbsp;:</strong> <Formula text={text} />
-    </p>
-  ))
-}
-
-function AppleDiscovery({ lines, showImages, customVisual }: {
-  lines: Dialogue
+function AdditionDiscovery({ scene, showImages, customVisual, apple }: {
+  scene: AdditionTheoryContent['scene']
   showImages: boolean
   customVisual?: ReactNode
+  apple: boolean
 }) {
   return (
-    <div className="addition-theory-apple-discovery">
-      {lines.map(({ speaker, text, illustration }, index) => (
+    <div className={`addition-theory-apple-discovery${apple ? '' : ' is-compact'}`}>
+      {scene.lines.map(({ speaker, text, illustration, counts, column }, index) => (
         <figure key={text}>
-          {showImages && (index === 0 && customVisual || illustration && (
-            <WorksheetImage src={additionAppleImage(illustration.file)} alt={illustration.alt} />
-          ))}
+          {showImages && (
+            (index === 0 && customVisual) || (illustration
+              ? <WorksheetImage src={additionAppleImage(illustration.file)} alt={illustration.alt} />
+              : <div className="addition-discovery-figure">
+                {column ? <table className="addition-discovery-column" aria-label="3 sous 4">
+                  <tbody><tr><td></td><td>4</td></tr><tr><td>+</td><td>3</td></tr></tbody>
+                </table> : counts?.map((count, group) => <AdditionObjectGroup key={group} object={scene.object} count={count} />)}
+              </div>)
+          )}
           <figcaption><strong>{speaker}&nbsp;:</strong> {text}</figcaption>
         </figure>
       ))}
@@ -227,18 +225,7 @@ export function AdditionTheoryView({ lesson, sheet }: { lesson: Lesson; sheet: S
             </div>
           </Panel>}
           <Panel title="Je découvre" number={intro ? 1 : 2} plain={plain}>
-            {intro ? (
-              <AppleDiscovery lines={scene.lines} showImages={!lesson.hideVisual} customVisual={customVisual} />
-            ) : (
-              <div className={`addition-theory-discovery${lesson.hideVisual ? ' has-no-image' : ''}`}>
-                {!lesson.hideVisual && <figure className="addition-theory-scene">
-                  {customVisual || (scene.illustration
-                    ? <WorksheetImage src={additionAppleImage(scene.illustration.file)} alt={scene.illustration.alt} />
-                    : <AdditionScene object={scene.object} left={scene.left} right={scene.right} />)}
-                </figure>}
-                <div className="addition-theory-dialogue"><DialogueLines lines={scene.lines} /></div>
-              </div>
-            )}
+            <AdditionDiscovery scene={scene} showImages={!lesson.hideVisual} customVisual={customVisual} apple={intro} />
           </Panel>
           <Panel title="Je comprends" number={intro ? 2 : 3} plain={plain}>
             {intro ? (

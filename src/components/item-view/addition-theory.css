@@ -129,28 +129,6 @@
 .addition-theory-rule-visual > :not(p, ul, table) { flex: 0 1 64%; }
 .addition-theory-rule-visual > p { flex: 1 0 auto; }
 .addition-theory-rule-visual > ul:not(:only-child) { flex: 1; }
-.addition-theory-discovery {
-  display: grid;
-  align-items: center;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: var(--addition-gap);
-}
-.addition-theory-discovery.has-no-image { grid-template-columns: 1fr; }
-.addition-theory-scene > img {
-  width: 100%;
-  display: block;
-  max-height: 36mm;
-  object-fit: contain;
-}
-.addition-theory-dialogue { display: grid; gap: 1mm; }
-.addition-theory-dialogue p {
-  padding: 0 2mm;
-  border: 1px solid #59616a;
-  border-radius: 3mm;
-}
-.addition-theory-dialogue .is-second { margin-inline-start: 3mm; }
-.addition-theory-dialogue .is-first { margin-inline-end: 3mm; }
-.addition-theory-dialogue strong { margin-right: 1mm; }
 .addition-theory-apple-discovery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -308,8 +286,6 @@
   font-size: 12pt;
 }
 .a5-half .addition-theory[data-addition-theory="introduction"][data-theory-page="2"] { --addition-gap: 1.5mm; }
-.a5-half .addition-theory-scene > img { max-height: 28mm; }
-.a5-half .addition-theory-scene > .addition-theory-scene-layout { max-width: 42mm; }
 
 .addition-theory-illustrated-calculations > li {
   display: grid;
@@ -322,3 +298,8 @@
   max-width: 70mm;
   max-height: 11mm;
 }
+
+.addition-theory-apple-discovery.is-compact { --addition-scene-height: 21mm; }
+.a5-half .addition-theory-apple-discovery.is-compact { --addition-scene-height: 15mm; }
+.addition-discovery-figure { min-height: var(--addition-scene-height); display: flex; justify-content: center; align-items: center; gap: .35em; }
+.addition-discovery-column { font-size: 1.12em; font-weight: 700; text-align: center; min-width: 10mm; border-bottom: 1px solid; }

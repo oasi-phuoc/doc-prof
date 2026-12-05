@@ -5,6 +5,7 @@ import type { MathItem } from '@/math/types'
 import { SHAPE_PROPERTIES_TOPIC, shapeStudies } from '@/math/shape-properties'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { MathStudySheet } from './math-study-sheet'
+import { FrenchNumberChart } from './number-reading'
 import { AdditionTheoryView } from './addition-theory'
 
 const visuals = import.meta.glob<string>(['../../math/media/theory/*.png', '../../math/media/theory/falc/*.png'], {
@@ -20,6 +21,7 @@ export function MathTheoryView({ lesson, studyLayout, studyPage }: {
 }) {
   if (lesson.topic === COMPARISON_TOPIC) return <ComparisonTheoryView lesson={lesson} />
   if (lesson.topic === MEASUREMENT_TOPIC) return <RulerTheoryView lesson={lesson} />
+  if (lesson.numberWords) return <FrenchNumberChart title={lesson.title} />
   if (lesson.additionSheet) return <AdditionTheoryView lesson={lesson} sheet={lesson.additionSheet} />
 
   const filename = lesson.illustration ? `falc/${lesson.illustration}` : lesson.topic

@@ -1,0 +1,22 @@
+.geometry-workshop { width: 100%; }
+.geometry-workshop-panels { display: grid; grid-template-columns: repeat(var(--workshop-columns),minmax(0,1fr)); gap: .32em; }
+.geometry-workshop figure { display: grid; align-content: start; justify-items: center; margin: 0; border: 1px solid #afbfc9; border-radius: .4em; padding: .15em; }
+.geometry-workshop figure[data-selected] { border: 2px solid #208259; background: #e5f4e9; }
+.geometry-workshop figcaption { align-self: start; justify-self: start; padding: 0 .3em; font-size: .81em; font-weight: 700; }
+.geometry-workshop img { width: 100%; height: 32mm; display: block; object-fit: contain; }
+.geometry-workshop[data-size="small"] img { height: 19mm; }
+.geometry-workshop[data-size="medium"] img { height: 44mm; }
+.geometry-workshop[data-size="large"] img { height: 131mm; }
+.workshop-choices { display: flex; gap: .65em; font-size: .85em; }
+.workshop-choices > span { display: inline-flex; align-items: center; gap: .2em; }
+.workshop-choices i { border: 1px solid #526475; background: white; color: #176649; display: grid; place-items: center; height: 1em; width: 1em; line-height: 1; }
+.geometry-workshop table { border-collapse: collapse; width: 100%; margin-top: .4em; font-size: .92em; }
+.geometry-workshop th, .geometry-workshop td { border: 1px solid #839aab; padding: .17em .4em; }
+.geometry-workshop th { text-align: left; background: #dceef4; }
+.geometry-workshop td:last-child { width: 2.7em; text-align: center; color: #1d6c50; font-weight: 700; }
+.a5-half .geometry-workshop { font-size: .85em; line-height: 1.23; }
+.a5-half .geometry-workshop img { height: 18mm; }
+.a5-half .geometry-workshop[data-size="small"] img { height: 9.5mm; }
+.a5-half .geometry-workshop[data-size="medium"] img { height: 25mm; }
+.a5-half .geometry-workshop[data-size="large"] img { height: 76mm; }
+.a5-half .geometry-workshop th, .a5-half .geometry-workshop td { padding: .1em .24em; }

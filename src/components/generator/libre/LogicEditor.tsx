@@ -2,9 +2,13 @@ import { ActivityQuestions, UnlockedQuestionsRefresh, editableItemQuestion } fro
 import { logiqueBankOptions, logiqueItemById } from '@/logique/generate'
 import { createRng, randomSeed } from '@/math/rng'
 import type { MathItem } from '@/math/types'
+import { LogicFrieze } from '@/components/item-view/logic-frieze'
+import { GridFriezeView } from '@/components/item-view/grid-frieze'
+import type { FrisePalette } from '@/logique/frise'
 
-export function LogicEditor({ items, type, instruction, onInstruction, onChange, onRegenerate, maxQuestions }: {
+export function LogicEditor({ items, type, instruction, onInstruction, onChange, onRegenerate, maxQuestions, frisePalette }: {
   maxQuestions?: number
+  frisePalette?: FrisePalette
   items: MathItem[]
   type: string
   instruction: string
@@ -29,6 +33,12 @@ export function LogicEditor({ items, type, instruction, onInstruction, onChange,
         question={(_, index) => editableItemQuestion(items, index, onChange, maxQuestions)}>
         {(item, position) => {
           const puzzle = item.logique
+          if (item.frise || item.gridFrieze) return (
+            <li key={item.libreId ?? position} className="libre-item-card is-libre-row">
+              <span className="libre-item-num is-accent">{position + 1}.</span>
+              <div className="libre-item-body">{item.gridFrieze ? <GridFriezeView patterns={item.gridFrieze} mode="answers" /> : <LogicFrieze frise={item.frise!} mode="answers" palette={frisePalette} />}</div>
+            </li>
+          )
           if (!puzzle) return null
           return (
             <li key={item.libreId ?? position} className="libre-item-card is-libre-row">

@@ -1,0 +1,20 @@
+.reperage-game { width: 100%; }
+.reperage-game p { margin: 0 0 .35em; }
+.trail-example { display: grid; grid-template-columns: 24mm 1fr 29mm; gap: .5em; align-items: center; }
+.trail-example img { width: 100%; height: 25mm; object-fit: contain; }
+.trail-arrows { display: flex; align-items: center; justify-content: center; gap: .55em; border: 1px solid #8498a8; padding: .3em; flex-wrap: wrap; }
+.trail-arrows b { font-size: .8em; }
+.trail-arrows img { width: 8mm; height: 6mm; object-fit: contain; }
+.trail-board { display: block; width: min(100%, 132mm); max-height: 120mm; margin: 0 auto .35em; object-fit: contain; }
+.reperage-game[data-game="damier"] .trail-board { width: min(100%, 90mm); }
+.snack-clues { list-style: disc; margin: .15em 0 .35em 1.15em; padding: 0; }
+.snack-seats { position: relative; margin: 0 auto; width: min(100%, 105mm); }
+.snack-seats > img { width: 100%; display: block; }
+.snack-seats > span { position: absolute; left: var(--seat-x); top: var(--seat-y); transform: translate(-50%,-50%); min-width: 13mm; padding: .1em .3em; border: 1px solid #627284; border-radius: .3em; text-align: center; background: #fff; font-size: .82em; }
+.snack-seats [data-seat-answer] { background: #e0f3e5; color: #235743; font-weight: 800; }
+.a5-half .reperage-game { font-size: .84em; line-height: 1.2; }
+.a5-half .trail-example { grid-template-columns: 13mm 1fr 18mm; }
+.a5-half .trail-example img { height: 15mm; }
+.a5-half .trail-board { max-height: 56mm; }
+.a5-half .snack-seats { width: min(100%, 61mm); }
+.snack-seats > img { width: 86%; margin-inline: auto; }

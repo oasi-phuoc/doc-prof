@@ -1,0 +1,147 @@
+import { inlineOp } from './column-arith'
+import { int, shuffle, type Rng } from './rng'
+import type { ArithOp, MathItem } from './types'
+
+export const BAG_ADD = 'addition-images-ii'
+export const BAG_SUBTRACT = 'soustraction-images-ii'
+export const SUM_BUBBLES = 'addition-images-iii'
+export const FISHING_ADDITION = 'addition-peche-aux-resultats'
+export const CALCULATION_CHAIN = 'soustraction-chaines-de-calcul'
+export const DICE_TOTALS = 'addition-completer-des'
+export type DiceOutcome = 'wins' | 'loses'
+export const MISSING_SIGNS = 'soustraction-signes-manquants'
+
+export const MISSING_NUMBER_TYPES = {
+  addition: 'addition-choisir-nombre',
+  soustraction: 'soustraction-choisir-nombre',
+  multiplication: 'multiplication-choisir-nombre',
+  division: 'division-choisir-nombre',
+} as const
+
+export const BAG_OBJECTS = {
+  bonbon: { label: 'Bonbons', src: '/lib/images/vocabulaire/desserts/bonbon.webp' },
+  bille: { label: 'Billes', src: '/lib/images/vocabulaire/loisirs/bille.webp' },
+  pomme: { label: 'Pommes', src: '/lib/images/vocabulaire/fruits/pomme.webp' },
+  bouton: { label: 'Boutons', src: '/lib/images/vocabulaire/vetements/bouton.webp' },
+} as const
+
+export type BagObject = keyof typeof BAG_OBJECTS
+export const isBagArithmetic = (type: string) => type === BAG_ADD || type === BAG_SUBTRACT
+const choiceOperators: Readonly<Record<string, ArithOp>> = {
+  [MISSING_NUMBER_TYPES.addition]: '+',
+  [MISSING_NUMBER_TYPES.soustraction]: '−',
+  [MISSING_NUMBER_TYPES.multiplication]: '×',
+  [MISSING_NUMBER_TYPES.division]: '÷',
+}
+
+export type IllustratedArithmetic =
+  | { kind: 'dice'; players: [number[], number[]]; blanks: number[] }
+  | { kind: 'bubbles'; sums: [number, number][] }
+  | { kind: 'fishing'; sums: [number, number][]; totals: number[] }
+  | { kind: 'chain'; start: number; changes: number[] }
+  | { kind: 'signs'; numbers: number[]; signs: string[] }
+  | { kind: 'choice'; choices: number[] }
+
+export function isIllustratedArithmetic(type: string) {
+  return isBagArithmetic(type) || Object.hasOwn(choiceOperators, type) ||
+    [SUM_BUBBLES, DICE_TOTALS, FISHING_ADDITION, CALCULATION_CHAIN, MISSING_SIGNS].includes(type)
+}
+
+export function bagArithmeticItems(type: string, count: number, rng: Rng): MathItem[] {
+  const add = type === BAG_ADD
+  const objects = shuffle(rng, Object.keys(BAG_OBJECTS) as BagObject[])
+  const pairs = Array.from({ length: 13 }, (_, index) => index + (add ? 4 : 3))
+    .flatMap(a => Array.from({ length: Math.min(a - 1, add ? 8 : 6) }, (_, index) => [a, index + 1] as const))
+  return shuffle(rng, pairs).slice(0, count).map(([a, b], index) => ({
+    ...inlineOp(add ? '+' : '−', a, b, add ? a + b : a - b),
+    bagObject: objects[index % objects.length]!,
+  }))
+}
+
+const SIGN_ROWS = [
+  [[3, 4, 7], ['+', '=']], [[6, 1, 5], ['−', '=']],
+  [[4, 0, 4], ['+', '=']], [[4, 1, 3], ['−', '=']],
+  [[3, 2, 4, 9], ['+', '+', '=']], [[6, 1, 1, 8], ['+', '+', '=']],
+  [[8, 2, 10], ['+', '=']], [[9, 2, 7], ['−', '=']],
+  [[2, 8, 6], ['=', '−']], [[7, 4, 3], ['=', '+']],
+  [[14, 5, 4, 5], ['−', '−', '=']], [[7, 3, 2, 6], ['−', '+', '=']],
+  [[10, 6, 4], ['=', '+']], [[5, 2, 7], ['+', '=']],
+  [[7, 3, 4], ['−', '=']], [[12, 7, 5], ['=', '+']],
+  [[8, 5, 2, 11], ['+', '−', '=']], [[6, 2, 3, 5], ['+', '−', '=']],
+  [[11, 2, 13], ['+', '=']], [[6, 3, 9], ['+', '=']],
+  [[15, 5, 10], ['−', '=']], [[16, 7, 9], ['=', '+']],
+  [[12, 4, 2, 6], ['−', '−', '=']], [[7, 6, 3, 10], ['+', '−', '=']],
+  [[5, 8, 3], ['=', '−']],
+] satisfies [number[], string[]][]
+
+export function illustratedArithmeticItems(type: string, count: number, rng: Rng, diceOutcome: DiceOutcome = 'wins'): MathItem[] | undefined {
+  if (isBagArithmetic(type)) return bagArithmeticItems(type, count, rng)
+  const op = choiceOperators[type]
+  if (op) {
+    const pairs = op === '+' ? Array.from({ length: 11 }, (_, a) => [a, 10 - a] as const)
+      : Array.from({ length: 10 }, (_, a) => Array.from({ length: 10 }, (_, b) => [a + 1, b + 1] as const)).flat()
+    return shuffle(rng, pairs).slice(0, count).map(([a, b]) => {
+      const [left, missing, result] = op === '+' ? [a, b, 10] : op === '−'
+        ? [a + b, b, a] : op === '×' ? [a, b, a * b] : [a * b, b, a]
+      const first = Math.max(op === '+' ? 0 : 1, missing - int(rng, 0, 3))
+      return {
+        ...inlineOp(op, left, missing, result, 'b'),
+        illustratedArithmetic: { kind: 'choice', choices: Array.from({ length: 4 }, (_, i) => first + i) },
+      }
+    })
+  }
+  if (type === DICE_TOTALS) {
+    const masks = [[3], [0, 4], [1, 5], [0, 1, 3, 5], [1, 4, 5], [0, 3, 4, 5]]
+    const pool = Array.from({ length: 216 }, (_, i) => [1 + i % 6, 1 + Math.floor(i / 6) % 6, 1 + Math.floor(i / 36)])
+    const total = (roll: number[]) => roll.reduce((sum, die) => sum + die, 0)
+    return Array.from({ length: count }, (_, index) => {
+      const tina = pool[int(rng, 0, pool.length - 1)]!
+      const possible = pool.filter(ali => diceOutcome === 'wins' ? total(tina) > total(ali) : total(tina) < total(ali))
+      const first = possible.length ? tina : [3, 3, 3]
+      const partners = possible.length ? possible : pool.filter(ali => diceOutcome === 'wins' ? total(ali) < 9 : total(ali) > 9)
+      const ali = partners[int(rng, 0, partners.length - 1)]!
+      const blanks = masks[index % masks.length]!
+      return {
+        layout: 'text', illustratedArithmetic: { kind: 'dice', players: [first, ali], blanks },
+        answer: blanks.map(i => [...first, ...ali][i]).join(' · '),
+      }
+    })
+  }
+  if (type === MISSING_SIGNS) return shuffle(rng, SIGN_ROWS).slice(0, count).map(([numbers, signs]) => ({
+    layout: 'text', answer: signs.join(' '), illustratedArithmetic: { kind: 'signs', numbers, signs },
+  }))
+  if (type === SUM_BUBBLES) {
+    const good = Array.from({ length: 11 }, (_, a) => [a, 10 - a] as [number, number])
+    const other = Array.from({ length: 11 }, (_, a) =>
+      Array.from({ length: 11 }, (_, b) => [a, b] as [number, number])).flat()
+      .filter(([a, b]) => a + b !== 10 && a + b >= 6 && a + b <= 14)
+    return Array.from({ length: count }, () => {
+      const sums = shuffle(rng, [...good, ...shuffle(rng, other).slice(0, 9)])
+      return { layout: 'text', illustratedArithmetic: { kind: 'bubbles', sums },
+        answer: good.map(([a, b]) => `${a} + ${b}`).join(', ') }
+    })
+  }
+  if (type === FISHING_ADDITION) {
+    return Array.from({ length: count }, () => {
+      const totals = shuffle(rng, [1, 2, 3, 4, 5, 6, 7, 8, 9])
+      const sums = shuffle(rng, totals.flatMap(total => total === 2
+        ? [[1, 1] as [number, number]]
+        : [[1, total - 1] as [number, number], [total - 1, 1] as [number, number]]))
+      return { layout: 'text', illustratedArithmetic: { kind: 'fishing', sums, totals },
+        answer: sums.map(([a, b]) => `${a} + ${b} = ${a + b}`).join(', ') }
+    })
+  }
+  if (type === CALCULATION_CHAIN) {
+    return Array.from({ length: count }, (_, index) => {
+      const start = int(rng, 3, 12)
+      let current = start
+      const changes = Array.from({ length: 8 }, (_, step) => {
+        const subtract = current > 0 && (current >= 14 || (step + index) % 3 !== 0)
+        const change = subtract ? -int(rng, 1, Math.min(7, current)) : int(rng, 1, Math.min(7, 20 - current))
+        current += change
+        return change
+      })
+      return { layout: 'text', illustratedArithmetic: { kind: 'chain', start, changes }, answer: String(current) }
+    })
+  }
+}

@@ -37,27 +37,10 @@ function ObjectRow({ object, count }: { object: CountingObject; count: number })
   )
 }
 
-export function AdditionScene({ object, left, right }: {
-  object: AdditionObject
-  left: number
-  right: number
-}) {
-  const description = `Léa a ${quantity(object, left)}. Karim a ${quantity(object, right)}.`
-  return (
-    <div className="addition-theory-scene-layout" role="img" aria-label={description}>
-      <img
-        className="addition-theory-scene-background"
-        src={directory + 'lea-karim.webp'}
-        alt=""
-        width={840}
-        height={560}
-      />
-      <div className="addition-theory-scene-objects" aria-hidden="true">
-        <ObjectRow object={object} count={left} />
-        <ObjectRow object={object} count={right} />
-      </div>
-    </div>
-  )
+export function AdditionObjectGroup({ object, count }: { object: AdditionObject; count: number }) {
+  return <span className="addition-theory-group" role="img" aria-label={quantity(object, count)}>
+    <ObjectRow object={object} count={count} />
+  </span>
 }
 
 export function AdditionGroups({ object, left, right }: {

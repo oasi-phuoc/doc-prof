@@ -940,7 +940,7 @@ export function GeneratorPage({
     setInstitutional,
     evalMode,
     automaticLogistiqueTitle,
-    activeExerciseLabel: exerciseTypeById[activeBlock.exerciseType]?.label ?? '',
+    activeExerciseLabel: typeChoices.find(type => type.id === activeBlock.exerciseType)?.label ?? exerciseTypeById[activeBlock.exerciseType]?.label ?? '',
     referenceLocked,
   }
   const sheetSettings: SheetSettingsProps = {

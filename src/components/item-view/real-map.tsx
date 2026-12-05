@@ -1,5 +1,5 @@
 import { RasterDiagram } from '@/components/math/RasterDiagram'
-import { DEFAULT_REAL_MAP_ID, mapBackgroundLabels, REAL_MAP_COLUMNS, type MapPoint } from '@/math/real-map-catalog'
+import { DEFAULT_REAL_MAP_ID, GENEVA_MAP_ID, mapBackgroundLabels, REAL_MAP_COLUMNS, type MapPoint } from '@/math/real-map-catalog'
 import { realMapPractice, type RealMapItem } from '@/math/real-map-practice'
 import type { PreviewMode, SionMapBackground } from '@/math/types'
 import sionPhoto from '@/math/media/spatial/sion-swissimage.webp'
@@ -13,10 +13,10 @@ const mapImages = import.meta.glob<string>('../../math/media/spatial/{swiss,worl
   eager: true, import: 'default', query: '?url',
 })
 
-function labelPositions(points: MapPoint[], width: number, height: number) {
+function labelPositions(points: MapPoint[], width: number, height: number, compact = false) {
   const labels = [16, 30, 45].map(y => ({ x: width - 14, y, half: 8 }))
   return points.map(({ name, x, y }) => {
-    const half = name.length * 3.55
+    const half = name.length * (compact ? 2.65 : 3.55)
     const candidates = [-10, 20, -26, 36, -42, 52, -58, 68, -74, 84].flatMap(offset =>
       [0, -24, 24, -48, 48].map(shift => ({
         x: Math.max(half + 4, Math.min(width - half - 4, x * width + shift)),
@@ -36,29 +36,35 @@ export function RealMapFigure({ data, mode }: { data: RealMapItem; mode: Preview
   const { columns, rows } = plan.grid
   const axes = data.notation === 'coordinates'
   const show = mode === 'answers'
+  const geneva = plan.id === GENEVA_MAP_ID
   const historic = plan.id === DEFAULT_REAL_MAP_ID
   const capitalMap = plan.family === 'europe' || plan.family === 'world'
   const illustrated = plan.family === 'imaginary'
   const imageFolder = capitalMap ? 'world' : plan.family
   const backgrounds = mapBackgroundLabels(plan.family)
-  const variant = data.background === 'annotated' || data.background === 'simplified' ? data.background : 'photo'
+  const variant = geneva ? 'simplified' : data.background ?? 'simplified'
   const image = historic ? historicImages[variant]
     : mapImages[`../../math/media/spatial/${imageFolder}/${plan.id}-${variant}.${variant === 'simplified' ? 'png' : 'webp'}`]
-  const w = 432, h = 288, left = 23, top = axes ? 8 : 22, bottom = axes ? 23 : 0, right = axes ? 12 : 0
+  const w = 432, h = geneva ? 432 : 288, left = 23, top = axes ? 8 : 22, bottom = axes ? 23 : 0, right = axes ? 12 : 0
   const width = w + left + right, height = h + top + bottom
   const xAt = (index: number) => index * w / columns
   const yAt = (index: number) => index * h / rows
   const landmarks = [...plan.places, ...posts.filter(post => post.given || show)]
-  const labels = labelPositions(landmarks, w, h)
+  const labels = labelPositions(landmarks, w, h, geneva)
   const path = `M${route.from.x * w} ${route.from.y * h}L${route.to.x * w} ${route.to.y * h}`
   return (
-    <div className={`math-sion-map is-${variant}`}>
+    <div className={`math-sion-map is-${variant}${geneva ? ' is-geneva' : ''}`}>
       <h3 className="real-map-title">{plan.label}</h3>
       <figure>
         <div className="math-sion-plot">
-          <img className="math-sion-background" src={image} alt="" style={{ left: `${100 * left / width}%`, top: `${100 * top / height}%`, width: `${100 * w / width}%`, height: `${100 * h / height}%` }} />
+          {image && !geneva && <img className="math-sion-background" src={image} alt="" style={{ left: `${100 * left / width}%`, top: `${100 * top / height}%`, width: `${100 * w / width}%`, height: `${100 * h / height}%` }} />}
           <RasterDiagram className="math-sion-overlay" viewBox={`${-left} ${-top} ${width} ${height}`} role="img"
             aria-label={`${backgrounds[variant]}. ${plan.label}. ${axes ? `Axe horizontal de 0 à ${columns}. Axe vertical de 0 à ${rows}.` : `Colonnes A à ${REAL_MAP_COLUMNS[columns - 1]} et lignes 1 à ${rows}.`} Repères visibles. ${landmarks.map(({ name }) => name).join(', ')}.`}>
+            {geneva && <g aria-hidden="true">
+              <path fill="#a6ddec" d="M229 0H432V54C408 100 395 115 376 153S329 190 309 207 272 250 246 236 204 238 215 208 246 188 240 157 213 107 221 78 233 31 229 0Z" />
+              <path fill="none" stroke="#a6ddec" strokeWidth="6" d="M0 286C30 262 22 225 54 250S103 244 124 249 167 222 189 232 221 230 246 229M323 429C343 381 331 349 305 349S280 399 251 422 220 381 240 362 206 349 185 346 164 317 153 302 99 268 62 259" />
+              <text x="330" y="40" textAnchor="middle">Lac Léman</text>
+            </g>}
             <g className="math-sion-grid">
               {Array.from({ length: columns - 1 }, (_, i) => <path key={`col-${i}`} d={`M${xAt(i + 1)} 0V${h}`} />)}
               {Array.from({ length: rows - 1 }, (_, i) => <path key={`row-${i}`} d={`M0 ${yAt(i + 1)}H${w}`} />)}
@@ -72,9 +78,9 @@ export function RealMapFigure({ data, mode }: { data: RealMapItem; mode: Preview
               {Array.from({ length: columns }, (_, i) => <text key={i} x={xAt(i + 0.5)} y="-6" textAnchor="middle">{REAL_MAP_COLUMNS[i]}</text>)}
               {Array.from({ length: rows }, (_, i) => <text key={i} x="-11" y={yAt(i + 0.5) + 4} textAnchor="middle">{i + 1}</text>)}
             </>}
-            <g className="math-sion-north" aria-hidden="true" transform={`translate(${w - 14} 10)`}>
+            {!geneva && <g className="math-sion-north" aria-hidden="true" transform={`translate(${w - 14} 10)`}>
               <path d="M0 23V0M-4 6L0 0L4 6" /><text y="35" textAnchor="middle">N</text>
-            </g>
+            </g>}
             {show && <g className="math-map-route">
               <path d={path} stroke="#fff" strokeWidth="4.6" />
               <path d={path} stroke={route.color.ink} strokeWidth="2.8" />
@@ -90,6 +96,7 @@ export function RealMapFigure({ data, mode }: { data: RealMapItem; mode: Preview
           </RasterDiagram>
         </div>
         <figcaption>
+          {geneva ? <span>Plan simplifié de Genève</span> : <>
           {variant !== 'photo' && <span className="math-sion-legend">
             {capitalMap ? <span className="math-sion-border-key">Frontière</span> : <><span className="math-sion-road-key">Route</span><span className="math-sion-path-key">Chemin à pied</span></>}
           </span>}
@@ -99,6 +106,7 @@ export function RealMapFigure({ data, mode }: { data: RealMapItem; mode: Preview
                 {(historic || variant !== 'simplified') && <span>{variant === 'simplified' ? 'Dessin d’après © swisstopo' : 'Photo © swisstopo'}</span>}
                 <span>© OpenStreetMap (ODbL) · openstreetmap.org/copyright</span>
               </>}
+          </>}
         </figcaption>
       </figure>
       {capitalMap && <ul className="real-map-capitals" aria-label="Capitales et pays">
@@ -108,15 +116,16 @@ export function RealMapFigure({ data, mode }: { data: RealMapItem; mode: Preview
   )
 }
 
-export function RealMapQuestions({ data, mode }: { data: RealMapItem; mode: PreviewMode }) {
+export function RealMapQuestions({ data, mode, combined }: { data: RealMapItem; mode: PreviewMode; combined?: boolean }) {
   const { plan, questions } = realMapPractice(data)
   const show = mode === 'answers'
   return (
     <div className="real-map-questions">
-      <h3 className="real-map-title">Questions sur le plan <span>{plan.label}</span></h3>
+      {!combined && <h3 className="real-map-title">Questions sur le plan <span>{plan.label}</span></h3>}
       <p className="real-map-instruction">{data.notation === 'coordinates'
         ? 'Regardez le plan. Partez de 0. Lisez d’abord l’axe horizontal, puis l’axe vertical.'
-        : 'Regardez le plan. Pour lire une case, lisez la lettre, puis le chiffre.'}</p>
+        : plan.id === GENEVA_MAP_ID ? `Le jet d’eau se trouve dans la case ${plan.places[0]?.code}. Coche ou complète.`
+          : 'Regarde le plan. Pour lire une case, lis la lettre, puis le chiffre.'}</p>
       <ol>
         {questions.map((question, index) => (
           <li key={index}>
@@ -127,7 +136,9 @@ export function RealMapQuestions({ data, mode }: { data: RealMapItem; mode: Prev
             {question.kind === 'text' && <div className={`real-map-answer${show ? ' is-corrected' : ''}`}>
               {show ? question.answer : <><span>Phrase</span><span aria-hidden="true" /></>}
             </div>}
-            {question.kind === 'draw' && show && <div className="real-map-answer is-corrected">{question.answer}</div>}
+            {question.kind === 'draw' && (show || question.codes) && <div className={`real-map-answer${show ? ' is-corrected' : ''}`}>
+              {show ? question.answer : <><span>Cases</span><span aria-hidden="true" /></>}
+            </div>}
             {question.kind === 'check' && <ul className="real-map-options">
               {question.choices.map(({ label, correct }) => <li key={label}>
                 <span className="real-map-checkbox" role="img" aria-label={show && correct ? 'Case cochée' : 'Case à cocher'}>{show && correct ? '✓' : ''}</span>

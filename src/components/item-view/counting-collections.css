@@ -1,0 +1,51 @@
+.count-collections { width: 100%; }
+.count-collections h3 { margin: 0 0 .25em; font-size: 1em; }
+.count-instructions { margin: 0 0 .55em; }
+.count-instructions p { margin: 0 0 .15em; }
+.count-panels { display: grid; grid-template-columns: repeat(var(--count-panels), minmax(0,1fr)); gap: .3em; }
+.count-panel { padding: .25em; border: 1px solid #8a9bad; border-radius: .38em; background: #f5f9fc; text-align: center; }
+.count-panel:nth-child(3n+2) { background: #fff8e9; }
+.count-panel:nth-child(3n) { background: #f2f8eb; }
+.count-panel > strong { display: block; font-size: .83em; }
+.count-panel-visual { position: relative; min-height: 10mm; display: grid; align-content: center; gap: 2px; margin-top: .2em; }
+.count-panel-visual[data-draw] { min-height: 21mm; border: 1px dashed #9bafc0; background: white; border-radius: .25em; }
+.count-grid { display: grid; justify-content: center; justify-items: center; align-items: center; grid-template-columns: repeat(var(--count-columns), minmax(0, 8mm)); gap: 2px; }
+.count-picture, .count-pot-brush { width: 100%; height: 6mm; object-fit: contain; }
+.count-pot-brush { position: relative; display: inline-block; }
+.count-pot-brush img { position: absolute; object-fit: contain; }
+.count-pot-brush img:first-child { inset: 30% 0 0; width: 100%; height: 70%; }
+.count-pot-brush img:last-child { inset: 0 0 auto auto; width: 50%; height: 76%; transform: rotate(16deg); }
+.count-symbol { background: var(--count-color); display: block; width: 3.4mm; height: 3.4mm; border-radius: 50%; }
+.count-symbol[data-shape="triangle"] { clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }
+.count-symbol[data-shape="square"] { border-radius: 0; }
+.count-symbol[data-shape="heart"] { clip-path: polygon(50% 18%, 64% 5%, 83% 5%, 97% 20%, 100% 45%, 50% 100%, 0 45%, 3% 20%, 17% 5%, 36% 5%); border-radius: 0; }
+.count-symbol[data-shape="dot"] { background: #3c5366; }
+.count-panel[data-large] .count-picture { height: 4.3mm; }
+.count-rope { border: 1.5px solid #2e6452; border-radius: 2em; padding: .15em .25em; }
+.count-base-picture { display: block; width: 100%; height: 23mm; object-fit: fill; position: relative; }
+.count-panel-visual[data-base="tree"] { width: min(100%, 31mm); margin-inline: auto; }
+.count-panel-visual[data-base="costume"] { width: min(100%, 34mm); margin-inline: auto; }
+.count-panel-visual[data-base] .count-grid { position: absolute; inset: 14% 15% auto; grid-template-columns: repeat(var(--count-columns), minmax(0, 3.5mm)); gap: 1px; }
+.count-panel-visual[data-base="costume"] .count-grid { inset: 29% 29% auto; }
+.count-panel-visual[data-base] .count-picture { width: 2.9mm; height: 2.9mm; }
+.count-panel-visual[data-base] .count-symbol { width: min(100%, 1.55mm); height: 1.55mm; }
+.count-matching { display: grid; grid-template-columns: minmax(25mm, 1fr) minmax(0, 3fr); gap: 1.2em; }
+.count-participants, .count-animals { display: grid; gap: 2px; }
+.count-participants > div, .count-animals > div { display: flex; justify-content: center; align-items: center; gap: .24em; font-size: .81em; }
+.count-participants .count-picture { width: 7mm; height: 10mm; }
+.count-animals { grid-template-columns: repeat(4, minmax(0,1fr)); margin-top: .4em; }
+.count-animals > div { flex-direction: column; }
+.count-animals .count-picture { height: 8mm; }
+.count-question { display: flex; align-items: baseline; flex-wrap: wrap; margin: .3em 0 0; gap: .45em; }
+.count-answer { display: inline-block; border: 1px solid #687e92; border-radius: 2px; background: white; min-width: 8mm; min-height: 1.15em; padding: 0 .22em; text-align: center; color: #245c48; }
+.count-panel .count-answer { margin-top: .13em; }
+.a5-half .count-collections { font-size: .9em; line-height: 1.2; }
+.a5-half .count-base-picture { height: 17mm; }
+.a5-half .count-panel-visual[data-base="tree"] { width: min(100%, 23mm); }
+.a5-half .count-panel-visual[data-base] .count-picture { width: 2.2mm; height: 2.2mm; }
+.a5-half .count-picture, .a5-half .count-pot-brush { height: 4.4mm; }
+.a5-half .count-panel[data-large] .count-picture { height: 3.3mm; }
+.a5-half .count-panel-visual[data-draw] { min-height: 15mm; }
+.a5-half .count-animals .count-picture { height: 6mm; }
+.a5-half .count-instructions { margin-block-end: .3em; }
+.a5-half .count-panels { gap: .2em; }

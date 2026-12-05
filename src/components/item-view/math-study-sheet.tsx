@@ -36,6 +36,13 @@ export function MathStudySheet({ lesson, image, page }: { lesson: Lesson; image?
     return role ? <strong key={index} data-math-role={role}>{part}</strong> : part
   }) : text
 
+  const objects = subtraction?.objects
+  const objectStages = objects && !lesson.visualSrc ? [
+    { group: { ...objects, removed: 0 }, text: `Au départ, il y en a ${objects.start}.` },
+    { group: objects, text: lesson.topic === 'soustraction' && objects.start === 8
+      ? 'Combien en a-t-on enlevés ?' : `On en enlève ${objects.removed}.` },
+    { group: { ...objects, start: objects.start - objects.removed, removed: 0 }, text: `Il en reste ${objects.start - objects.removed}.` },
+  ] : undefined
   const discovery = showImages && (
     image ? <WorksheetImage src={image} alt={lesson.visualAlt} />
       : subtraction?.objects ? <SubtractionObjectRow {...subtraction.objects} transparent />
@@ -46,7 +53,12 @@ export function MathStudySheet({ lesson, image, page }: { lesson: Lesson; image?
     title: 'Je découvre',
     content: (
       <div className="math-study-discovery">
-        {discovery && <figure>{discovery}</figure>}
+        {showImages && objectStages ? <div className="math-study-object-stages">
+          {objectStages.map(({ group, text }) => <figure key={text}>
+            <SubtractionObjectRow {...group} transparent />
+            <figcaption>{text}</figcaption>
+          </figure>)}
+        </div> : discovery && <figure>{discovery}</figure>}
         {(context || recall) && <div className="math-study-context">
           {context && <p>{highlight(context)}</p>}
           {recall && <p>{recall}</p>}

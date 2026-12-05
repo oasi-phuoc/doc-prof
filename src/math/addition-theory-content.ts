@@ -9,8 +9,7 @@ export type AdditionTheoryContent = {
     object: AdditionObject
     left: number
     right: number
-    illustration?: { file: string; alt: string }
-    lines: { speaker: string; text: string; illustration?: { file: string; alt: string } }[]
+    lines: { speaker: string; text: string; illustration?: { file: string; alt: string }; counts?: number[]; column?: boolean }[]
   }
   words: [{ term: string; meaning: string }, { term: string; meaning: string }]
   rule: string
@@ -39,13 +38,11 @@ export const additionTheoryContent = {
       object: 'book',
       left: 2,
       right: 3,
-      illustration: { file: 'addition-decomposer-scene', alt: 'Amira a deux cahiers et Tiago en a trois.' },
       lines: [
-        { speaker: 'Amira', text: 'J’ai 2 cahiers.' },
-        { speaker: 'Tiago', text: 'J’ai 3 cahiers.' },
-        { speaker: 'Amira', text: 'Sépare tes 3 cahiers.' },
-        { speaker: 'Tiago', text: 'Je fais 1 et 2.' },
-        { speaker: 'Amira', text: 'Tu as toujours 3 cahiers.' },
+        { speaker: 'Amira', text: 'J’ai 2 cahiers.', counts: [2] },
+        { speaker: 'Tiago', text: 'J’ai 3 cahiers.', counts: [3] },
+        { speaker: 'Amira', text: 'Sépare tes 3 cahiers.', counts: [1, 2] },
+        { speaker: 'Tiago', text: 'Je fais 1 et 2.', counts: [1, 2] },
       ],
     },
     words: [
@@ -96,13 +93,11 @@ export const additionTheoryContent = {
       object: 'cup',
       left: 2,
       right: 3,
-      illustration: { file: 'addition-trou-scene', alt: 'Beatriz et Bao voient deux tasses sur la table.' },
       lines: [
-        { speaker: 'Beatriz', text: 'Il faut 5 tasses.' },
-        { speaker: 'Bao', text: 'On a 2 tasses.' },
-        { speaker: 'Beatriz', text: 'Il en manque combien ?' },
-        { speaker: 'Bao', text: 'Il manque 3 tasses.' },
-        { speaker: 'Beatriz', text: '2 et 3 font 5.' },
+        { speaker: 'Beatriz', text: 'Il faut 5 tasses.', illustration: { file: 'addition-trou-besoin', alt: 'Beatriz montre cinq doigts.' } },
+        { speaker: 'Bao', text: 'On a 2 tasses.', illustration: { file: 'addition-trou-disponibles', alt: 'Bao regarde les deux tasses disponibles.' } },
+        { speaker: 'Beatriz', text: 'Il en manque combien ?', illustration: { file: 'addition-trou-manque', alt: 'Beatriz se demande combien de tasses manquent.' } },
+        { speaker: 'Bao', text: 'Il manque 3 tasses.', illustration: { file: 'addition-trou-solution', alt: 'Bao montre les trois tasses à ajouter.' } },
       ],
     },
     words: [
@@ -153,13 +148,11 @@ export const additionTheoryContent = {
       object: 'cup',
       left: 4,
       right: 3,
-      illustration: { file: 'addition-colonne-scene', alt: 'Nadia a quatre tasses et Abdi en a trois.' },
       lines: [
-        { speaker: 'Nadia', text: 'J’ai 4 tasses.' },
-        { speaker: 'Abdi', text: 'J’ai 3 tasses.' },
-        { speaker: 'Nadia', text: 'Écris 3 sous 4.' },
-        { speaker: 'Abdi', text: '4 et 3 font 7.' },
-        { speaker: 'Nadia', text: 'Ça fait 7 tasses.' },
+        { speaker: 'Nadia', text: 'J’ai 4 tasses.', counts: [4] },
+        { speaker: 'Abdi', text: 'J’ai 3 tasses.', counts: [3] },
+        { speaker: 'Nadia', text: 'Écris 3 sous 4.', column: true },
+        { speaker: 'Abdi', text: '4 et 3 font 7.', counts: [7] },
       ],
     },
     words: [

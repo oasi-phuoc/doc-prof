@@ -70,7 +70,7 @@ function HeightBracket({
  * Figures cotées — géométrie calquée sur soutien-scolaire
  * (placement Ex. 25–27 / 37–38 + G2/G3), lisibles en N&B.
  */
-export function GeometryFigure({ type, dims }: { type?: Figure; dims?: FigureDims }) {
+export function GeometryFigure({ type, dims, fill }: { type?: Figure; dims?: FigureDims; fill?: string }) {
   if (!type || !ALL.includes(type)) return null
   const d = dims ?? {}
   const bare = Boolean(d.bare)
@@ -115,7 +115,7 @@ export function GeometryFigure({ type, dims }: { type?: Figure; dims?: FigureDim
       viewBox={viewBox}
       label="Figure géométrique"
     >
-      <g fill="#a7c9da" fillOpacity="0.28" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round">
+      <g fill={fill ?? "#a7c9da"} fillOpacity={fill ? ".9" : ".28"} stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round">
         {type === 'square' && (
           <>
             <rect x="75" y="42" width="110" height="110" />

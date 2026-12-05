@@ -7532,3 +7532,21 @@ svg[data-diagram-source='ready'] { display: none !important; }
   width: var(--inline-blank-px);
   max-width: 100%;
 }
+
+.math-sion-map.is-simplified .math-sion-background { opacity: .29; }
+.math-sion-map.is-simplified .math-sion-overlay text { fill: #252c35; font-weight: 600; }
+.math-sion-map.is-simplified .math-sion-place circle { fill: #252c35; stroke: white; stroke-width: 1; }
+.math-sion-map.is-simplified .math-sion-place text { font-size: 10.5px; }
+.math-sion-map.is-geneva .math-sion-place text { font-size: 10px; }
+.math-sion-map.is-geneva figure { max-width: 136mm; margin-inline: auto; }
+[data-real-map-part='combined'] .math-sion-map.is-geneva figure { max-width: 110mm; margin-block: 1.5mm; }
+[data-real-map-part='combined'] .real-map-questions { font-size: 10.2pt; }
+[data-real-map-part='combined'] .real-map-questions > ol { margin-top: 1mm; }
+[data-real-map-part='combined'] .real-map-questions > ol > li + li { margin-top: 1.5mm; }
+
+[data-exercise-type='nombres-groupements'] .math-base-ten { grid-template-columns: 1.3fr 1fr .9fr; }
+[data-exercise-type='nombres-groupements'] .math-base-ten-tiles { gap: 1mm; }
+[data-exercise-type='nombres-groupements'] .math-base-ten-plate img { width: 16mm; height: 16mm; filter: sepia(1) saturate(4) hue-rotate(155deg); }
+[data-exercise-type='nombres-groupements'] .math-base-ten-rod img { width: 15mm; height: 2.2mm; filter: sepia(1) saturate(5) hue-rotate(335deg); }
+[data-exercise-type='nombres-groupements'] .math-base-ten-cube img { width: 3.8mm; height: 3.8mm; filter: sepia(1) saturate(5) hue-rotate(55deg); }
+.a5-half [data-exercise-type='nombres-groupements'] .math-base-ten-plate img { width: 12mm; height: 12mm; }

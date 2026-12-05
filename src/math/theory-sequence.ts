@@ -1,3 +1,10 @@
+import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
+import { BASE_TEN_EXCHANGES, NUMBER_RIDDLES, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
+import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
+import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
+import { READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
+import { MISSING_NUMBER_TYPES } from './illustrated-arithmetic'
+
 type TheoryUnitPlan = {
   id: string
   lessons: readonly string[]
@@ -13,7 +20,7 @@ function unit(id: string, lessons: readonly string[], exercises: readonly string
 // Les références sont les identifiants des illustrations des fiches source.
 export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan[]>> = {
   nombres: [
-    unit('numeration', ['nombres', 'numeration-zero'], ['nombres-position', 'nombres-groupements', 'nombres-decompose'],
+    unit('numeration', ['nombres', 'numeration-zero'], ['nombres-position', 'nombres-groupements', BASE_TEN_EXCHANGES, NUMBER_TAGS, THROWING_GAME, NUMBER_RIDDLES, 'nombres-decompose'],
       'Un zéro peut tenir la place d’un groupe vide. Dans 406, il indique zéro dizaine.', 'Je repère la place de chaque chiffre avant de lire ou de décomposer le nombre.'),
     unit('compter', ['nombres-compter-formes'], ['nombres-compter-formes'],
       'Une forme que tu as déjà comptée garde sa place dans le total.', 'Je compte chaque objet une fois. Je peux faire des groupes pour m’aider.'),
@@ -41,7 +48,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
   multiplication: [
     unit('groupes', ['multiplication-en-ligne', 'multiplication'], ['multiplication-ligne', 'multiplication-addition-iteree'],
       'Vérifie que tous les groupes contiennent la même quantité.', 'Je multiplie le nombre de groupes par le nombre d’objets par groupe.'),
-    unit('trous', ['multiplication-a-trou'], ['multiplication-trou'],
+    unit('trous', ['multiplication-a-trou'], [MISSING_NUMBER_TYPES.multiplication, 'multiplication-trou'],
       'Le trou représente un facteur dans 3 × □ = 12.', 'Pour trouver un facteur manquant, je divise le produit par le facteur connu.'),
     unit('colonnes', ['multiplication-colonne'], ['multiplication-colonne', 'multiplication-colonne-poser'],
       'Reporte les retenues dans la bonne colonne.', 'J’aligne les unités et je multiplie en commençant à droite.'),
@@ -51,13 +58,13 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
   division: [
     unit('partager', ['division-en-ligne', 'division'], ['division-ligne'],
       'Le reste est plus petit que le nombre par lequel tu divises.', 'Je vérifie le partage avec quotient × diviseur + reste.'),
-    unit('trous', ['division-a-trou', 'division-depart-manquant'], ['division-trou'],
+    unit('trous', ['division-a-trou', 'division-depart-manquant'], [MISSING_NUMBER_TYPES.division, 'division-trou'],
       'Repère quel nombre manque. Le nombre à partager et le diviseur ont des rôles différents.', 'Je remplace le trou par le nombre trouvé et je refais la division.'),
     unit('colonnes', ['division-posee', 'division-zero-quotient'], ['division-colonne', 'division-colonne-poser'],
       'Une place vide au milieu du quotient peut demander un zéro.', 'Je divise, je multiplie, je soustrais, puis je descends le chiffre suivant.'),
   ],
   problemes: [
-    unit('lire', ['problemes', 'problemes-choisir-operation'], ['problemes-donnees-utiles', 'problemes-melange'],
+    unit('lire', ['problemes', 'problemes-choisir-operation'], [READ_PROBLEM, UNDERSTAND_PROBLEM, 'problemes-donnees-utiles', 'problemes-melange'],
       'Un nombre peut figurer dans le texte sans servir au calcul.', 'Je lis la question, je choisis les données utiles, puis j’écris une réponse avec son unité.'),
     unit('plus', ['problemes-de-plus'], ['problemes-addition'],
       'Vérifie à quelle quantité tu ajoutes les objets.', 'Quand je cherche le total de deux quantités, je les additionne.'),
@@ -173,7 +180,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Si le problème demande une longueur, elle doit être positive. Une équation au carré peut avoir deux solutions.', 'Je distingue la valeur d’une racine carrée et les solutions d’une équation au carré.'),
   ],
   figures: [
-    unit('formes', ['figures-familles'], ['figures-nommer'],
+    unit('formes', ['figures-familles'], ['figures-nommer', SHAPE_REASONS, COMPLETE_GRID_SQUARES, COMPLETE_FIGURES, RIGHT_ANGLE_WORKSHOP, CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, DESCRIPTION_WORKSHOP, POINT_CLOUD_WORKSHOP, COPY_FIGURES_WORKSHOP],
       'Une figure peut être tournée tout en gardant ses propriétés.', 'Je reconnais une famille de figures en regardant son contour et ses côtés.'),
     unit('formes-tournees', ['figures-classer'], ['figures-nommer-guide'],
       'Les longueurs et les angles restent les mêmes quand je tourne une figure.', 'Je compte les côtés et je vérifie leurs longueurs et les angles.'),
@@ -269,7 +276,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
     ], 'Une longueur, une aire et un volume utilisent des unités différentes.', 'Je pars de la formule du volume pour retrouver la mesure cherchée.'),
   ],
   reperage: [
-    unit('grilles', ['reperage-grilles-obliques'], ['reperage-lire', 'reperage-placer', 'reperage-grille-carree', 'reperage-grille-rectangulaire', 'reperage-grille-oblique'],
+    unit('grilles', ['reperage-grilles-obliques'], ['reperage-lire', 'reperage-placer', GRID_TRAILS, SNACK_TABLE, 'reperage-grille-oblique'],
       'Suis la colonne et la ligne depuis leurs repères, même sur une grille inclinée.', 'Une adresse de case associe une colonne et une ligne.'),
     unit('cercles', ['reperage-cercles'], ['reperage-grille-circulaire'],
       'Commence par les repères donnés sur le dessin.', 'Je croise la direction et le cercle pour retrouver la case.'),
@@ -295,7 +302,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Vérifie l’axe demandé avant de changer un signe.', 'Le miroir horizontal change le signe de y. Le miroir vertical change le signe de x.'),
     unit('centrale', ['symetrie-centrale'], ['transformations-centrale-figure', 'transformations-centrale-placer'],
       'Vérifie que le centre est le milieu de chaque segment reliant un point à son image.', 'La symétrie centrale correspond à un demi-tour autour du centre.'),
-    unit('axes', ['transformations-axes-theorie'], ['transformations-tracer-axes'],
+    unit('axes', ['transformations-axes-theorie'], [SYMMETRY_WORKSHOP, 'transformations-tracer-axes'],
       'Vérifie que chaque point de la figure a un point qui lui correspond de l’autre côté.', 'Une figure se superpose à elle-même quand on la replie sur un axe de symétrie.'),
   ],
 }

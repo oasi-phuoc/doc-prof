@@ -145,7 +145,7 @@ export function tryGenerateGuidedPractice(
   }
   if (typeId === TRANSLATION_PRACTICE_TYPE) return [translationPractice(rng, difficulty)]
   if (typeId === REAL_MAP_TYPE) {
-    const grid = realMapGrid(realMap?.columns, realMap?.rows)
+    const grid = realMapGrid(realMap?.columns, realMap?.rows, realMapPlan(realMap?.planId).grid)
     const plan = realMapPlan(realMap?.planId, grid)
     return [mapPracticeItem({ ...realMap, ...grid, planId: plan.id, target: int(rng, 0, plan.places.length - 1) })]
   }

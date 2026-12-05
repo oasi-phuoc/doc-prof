@@ -5,6 +5,14 @@ import { additionPicturePractices, comparisonPractices, countingPractices, decom
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
 import { ADDITION_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitsByTopic } from './theory-lessons'
+import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './number-reading'
+import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
+import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
+import { BASE_TEN_EXCHANGES, COMPARISON_WORKSHOP, LARGE_COLLECTIONS, NUMBER_RIDDLES, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
+import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
+import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
+import { BAG_ADD, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, MISSING_NUMBER_TYPES, MISSING_SIGNS, SUM_BUBBLES } from './illustrated-arithmetic'
+import { isProblemStudyType, PROBLEM_CHOICE_COUNT, PROBLEM_READING_COUNT, READ_PROBLEM, READ_PROBLEM_INSTRUCTION, UNDERSTAND_PROBLEM, UNDERSTAND_PROBLEM_INSTRUCTION } from './problem-study'
 import { SUBTRACTION_IMAGES } from './subtraction-objects'
 import { subtractionTheories } from './subtraction-theory'
 import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyType, shapeStudies } from './shape-properties'
@@ -173,11 +181,21 @@ const theoryType = (id: string, topic: string, title: string) =>
 const additionTheoryType = ({ id, content }: (typeof ADDITION_THEORY)[keyof typeof ADDITION_THEORY]) =>
   theoryType(id, 'addition', content.title)
 
+const geometryWorkshopType = (id: string, topic: string, label: string, description: string, count = 1, maximum = count) =>
+  t(id, topic, label, description, '', 'geo', { preferredColumns: 1, preferredCount: count, maxCount: maximum, supportsNumberRange: false })
+
+const choiceNumberType = (topic: keyof typeof MISSING_NUMBER_TYPES) =>
+  t(MISSING_NUMBER_TYPES[topic], topic, 'Choisir le nombre', 'Compléter un calcul en choisissant parmi quatre nombres.',
+    'Calcule. Entoure le nombre qui complète le calcul.', 'trou',
+    { preferredColumns: 2, preferredCount: 10, maxCount: topic === 'addition' ? 11 : 25, supportsNumberRange: false })
+
 const subtractionTheoryTypes = subtractionTheories.map(({ id, lesson }) =>
   theoryType(id, 'soustraction', lesson.title))
 
 // Ces types restent résolus par leur identifiant pour les fiches déjà enregistrées.
 const archivedMathPractices = [
+  t('reperage-grille-carree', 'reperage', 'Se repérer sur un quadrillage carré', 'Lire des cases et dessiner des symboles sur une grille carrée.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  t('reperage-grille-rectangulaire', 'reperage', 'Se repérer sur un quadrillage rectangulaire', 'Lire des cases sur une grille plus large que haute.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(PLACE_VALUE_PRACTICE, 'nombres', 'Lire les groupements', 'Lire des centaines, dizaines et unités, avec un zéro si une colonne est vide.', 'Écrivez chaque nombre.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t(ADDITION_CARRY_TYPE, 'addition', 'Addition avec retenue', 'Compléter des additions posées après un exemple illustré.', 'Calculez chaque addition.', 'colonne', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t(SUBTRACTION_EXCHANGE_TYPE, 'soustraction', 'Soustraction avec échange', 'Calculer une différence en échangeant une dizaine ou une centaine.', 'Calculez chaque soustraction.', 'colonne', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
@@ -496,6 +514,16 @@ export const exerciseTypes: ExerciseType[] = [
     'texte',
     { preferredColumns: 1 },
   ),
+  t(CONNECT_NUMBERS, 'nombres', 'Compter jusqu’à 100', 'Relier les nombres dans l’ordre pour faire apparaître un dessin.',
+    CONNECT_INSTRUCTION, 'geo', { preferredColumns: 1, preferredCount: NUMBER_DRAWING_COUNT, maxCount: NUMBER_DRAWING_COUNT, supportsNumberRange: false }),
+  t(COUNT_COLLECTIONS, 'nombres', 'Dénombrer des collections', 'Compter, dessiner, entourer et comparer des collections illustrées.',
+    '', 'geo', { preferredColumns: 1, preferredCount: COUNTING_CASES.length, maxCount: COUNTING_CASES.length, supportsNumberRange: false }),
+  geometryWorkshopType(LARGE_COLLECTIONS, COUNTING_TOPIC, 'Compter en images', 'Dénombrer des moutons, des petits carrés, des billes et des feuilles.', 4, 24),
+  geometryWorkshopType(BASE_TEN_EXCHANGES, 'nombres', 'Échanges et groupements', 'Compter des blocs et de l’argent ou faire des échanges.', 4, 24),
+  geometryWorkshopType(NUMBER_TAGS, 'nombres', 'Relier les étiquettes', 'Associer des écritures différentes du même nombre.', 8, 24),
+  geometryWorkshopType(THROWING_GAME, 'nombres', 'Jeu de lancers', 'Calculer les points obtenus dans des cases de 1, 10 et 100 points.', 1, 12),
+  geometryWorkshopType(NUMBER_RIDDLES, 'nombres', 'Qui suis-je ?', 'Identifier un nombre avec des indices sur ses chiffres.', 3, 3),
+  geometryWorkshopType(COMPARISON_WORKSHOP, COMPARISON_TOPIC, 'Comparer et classer', 'Comparer par écarts, place, intervalles ou ordre.', 6, 24),
   t('nombres-chiffres', 'nombres', 'Écrire en chiffres', 'Le nombre est écrit en lettres, on l’écrit en chiffres.', 'Écrivez chaque nombre en chiffres.', 'texte', { preferredColumns: 1 }),
   t('nombres-lettres', 'nombres', 'Écrire en lettres', 'Le nombre est écrit en chiffres, on l’écrit en lettres (Suisse romande).', 'Écrivez chaque nombre en lettres.', 'texte', { preferredColumns: 1 }),
   t(
@@ -516,13 +544,25 @@ export const exerciseTypes: ExerciseType[] = [
   t('nombres-encadrer-100', 'nombres', 'Encadrer (pas de 100)', 'Encadrer un nombre entre deux centaines consécutives.', 'Complétez l’encadrement par pas de 100.', 'ligne', { preferredColumns: 2 }),
   t('nombres-pair', 'nombres', 'Pairs et impairs', 'Reconnaître un nombre pair ou impair.', 'Coloriez la pastille correcte.', 'ligne', { preferredColumns: 2 }),
   t('nombres-ranger', 'nombres', 'Ranger', 'Ranger cinq nombres dans l’ordre croissant ou décroissant.', 'Rangez les nombres dans l’ordre demandé.', 'suite', { preferredColumns: 1 }),
-  t('nombres-suite', 'nombres', 'Suites à trous', 'Compléter une suite numérique.', 'Complétez les termes manquants.', 'suite'),
+  t('nombres-suite', 'nombres', 'Suites de nombres', 'Compléter une suite numérique de pas fixe.', 'Complète les suites.', 'suite', { preferredColumns: 1, preferredCount: 4, maxCount: 24, supportsNumberRange: false }),
 
-  t('nombres-droite-graduee', 'nombres', 'Lire une droite graduée', 'Déterminer la valeur d’une graduation à partir de deux repères.', 'Donnez la valeur indiquée par chaque flèche.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
+  t('nombres-droite-graduee', 'nombres', 'Lire une droite graduée', 'Déterminer la valeur d’une graduation à partir de deux repères.', 'Écris les nombres indiqués par les flèches.', 'ligne', { preferredColumns: 1, preferredCount: 4, maxCount: 12, supportsNumberRange: false }),
   additionTheoryType(ADDITION_THEORY.introduction),
   t('addition-images', 'addition', 'Additions en images', 'Additionner deux groupes d’objets, avec un total de 5 au maximum.', 'Compte les objets. Écris le total.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 10, supportsNumberRange: false }),
+  t(BAG_ADD, 'addition', 'Addition en images II', 'Ajouter les objets visibles à ceux du sac.',
+    'Lis le nombre écrit sur le sac. Compte les objets à côté. Écris l’addition.', 'ligne',
+    { preferredColumns: 2, preferredCount: 6, maxCount: 24, supportsNumberRange: false }),
+  t(SUM_BUBBLES, 'addition', 'Addition en images III', 'Reconnaître les additions qui font 10.',
+    'Colorie toutes les bulles qui font 10.', 'ligne',
+    { preferredColumns: 1, preferredCount: 1, maxCount: 5, supportsNumberRange: false }),
+  t(FISHING_ADDITION, 'addition', 'La pêche aux résultats', 'Relier une addition à son résultat.',
+    'Calcule l’addition de chaque poisson. Relie le poisson à la canne qui porte le résultat.', 'ligne',
+    { preferredColumns: 1, preferredCount: 1, maxCount: 5, supportsNumberRange: false }),
   ...additionPicturePractices,
   t('addition-ligne', 'addition', 'En ligne', 'Calculer 46 + 37 = ?', 'Calculez chaque addition.', 'ligne'),
+  t(DICE_TOTALS, 'addition', 'Compléter les dés', 'Compléter deux lancers pour que Tina gagne ou perde.',
+    'Tina joue avec Ali. Elle gagne toujours. Complète les dés.', 'ligne',
+    { preferredColumns: 2, preferredCount: 10, maxCount: 24, supportsNumberRange: false }),
   additionTheoryType(ADDITION_THEORY.decomposition),
   t(
     'addition-decompose',
@@ -535,6 +575,7 @@ export const exerciseTypes: ExerciseType[] = [
   ),
   ...decompositionPractices.addition,
   additionTheoryType(ADDITION_THEORY.trou),
+  choiceNumberType('addition'),
   t('addition-trou', 'addition', 'En ligne avec des trous', 'Compléter 46 + ? = 83 ou ? + 37 = 83.', 'Complétez le nombre manquant.', 'trou'),
   additionTheoryType(ADDITION_THEORY.colonne),
   t('addition-colonne', 'addition', 'En colonnes (nombres posés)', 'Les nombres sont déjà alignés dans le tableau.', 'Effectuez les additions en colonnes. Écrivez le résultat et les retenues.', 'colonne', { preferredColumns: 2 }),
@@ -572,6 +613,15 @@ export const exerciseTypes: ExerciseType[] = [
   t(SUBTRACTION_IMAGES, 'soustraction', 'Soustractions en images', 'Compter ce qui reste après avoir enlevé des objets.', 'Regardez les objets barrés. Comptez les objets qui restent. Complétez chaque soustraction.', 'ligne', {
     preferredColumns: 2, preferredCount: 6, maxCount: 8, supportsNumberRange: false,
   }),
+  t(BAG_SUBTRACT, 'soustraction', 'Soustraction en images II', 'Soustraire les objets entourés dans le sac.',
+    'Compte les objets au départ. Enlève les objets entourés. Compte les objets qui restent. Écris la soustraction.', 'ligne',
+    { preferredColumns: 2, preferredCount: 6, maxCount: 24, supportsNumberRange: false }),
+  t(CALCULATION_CHAIN, 'soustraction', 'Chaînes de calcul', 'Enchaîner des additions et des soustractions.',
+    'Suis les flèches. Fais le calcul. Écris chaque résultat dans la case suivante.', 'ligne',
+    { preferredColumns: 1, preferredCount: 3, maxCount: 15, supportsNumberRange: false }),
+  t(MISSING_SIGNS, 'soustraction', '=, + ou − ?', 'Retrouver les signes qui rendent une égalité vraie.',
+    'Écris les signes =, + ou − entre les nombres. L’égalité doit être correcte.', 'ligne',
+    { preferredColumns: 2, preferredCount: 12, maxCount: 25, supportsNumberRange: false }),
   ...subtractionPicturePractices,
   t('soustraction-ligne', 'soustraction', 'En ligne', 'Calculer 83 − 46 = ?', 'Calculez chaque soustraction.', 'ligne'),
   subtractionTheoryTypes[1]!,
@@ -586,6 +636,7 @@ export const exerciseTypes: ExerciseType[] = [
   ),
   decompositionPractices.subtraction,
   subtractionTheoryTypes[2]!,
+  choiceNumberType('soustraction'),
   t('soustraction-trou', 'soustraction', 'En ligne avec des trous', 'Compléter 83 − ? = 46 ou ? − 37 = 46.', 'Complétez le nombre manquant.', 'trou'),
   subtractionTheoryTypes[3]!,
   t('soustraction-colonne', 'soustraction', 'En colonnes (nombres posés)', 'Les nombres sont déjà alignés dans le tableau.', 'Effectuez les soustractions en colonnes. Écrivez le résultat et les emprunts.', 'colonne', { preferredColumns: 2 }),
@@ -631,6 +682,7 @@ export const exerciseTypes: ExerciseType[] = [
   ...multiplicationPicturePractices,
   t('multiplication-ligne', 'multiplication', 'En ligne (tables)', 'Calculer 7 × 8 = ?', 'Calculez chaque produit.', 'ligne'),
   t('multiplication-addition-iteree', 'multiplication', 'Transformer une addition répétée', 'Reconnaître des termes identiques puis écrire et calculer la multiplication correspondante.', 'Écrivez le nombre de termes × la valeur d’un terme, puis calculez.', 'ligne', { preferredColumns: 2, preferredCount: 8 }),
+  choiceNumberType('multiplication'),
   t('multiplication-trou', 'multiplication', 'En ligne avec des trous', 'Compléter 7 × ? = 56.', 'Complétez le nombre manquant.', 'trou'),
   t('multiplication-colonne', 'multiplication', 'En colonnes × 1 chiffre', 'Nombres déjà posés, multiplicateur à 1 chiffre.', 'Effectuez les multiplications en colonnes.', 'colonne', { preferredColumns: 2 }),
   t('multiplication-colonne-poser', 'multiplication', 'En colonnes à poser × 1 chiffre', 'Poser le calcul dans le tableau.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
@@ -638,10 +690,16 @@ export const exerciseTypes: ExerciseType[] = [
   t('multiplication-2chiffres-poser', 'multiplication', 'En colonnes à poser × 2 chiffres', 'Poser le calcul dans le tableau vide, puis les deux produits partiels.', 'Posez les nombres, écrivez les deux produits partiels, puis additionnez.', 'colonne-vide', { preferredColumns: 2 }),
 
   t('division-ligne', 'division', 'En ligne', 'Calculer 56 ÷ 7 = ?', 'Calculez chaque quotient.', 'ligne'),
+  choiceNumberType('division'),
   t('division-trou', 'division', 'En ligne avec des trous', 'Compléter 56 ÷ ? = 8.', 'Complétez le nombre manquant.', 'trou'),
   t('division-colonne', 'division', 'En colonnes (nombres posés)', 'Division posée en grille (dividende, étapes, quotient, reste).', 'Effectuez les divisions en colonnes. Écrivez les étapes, le quotient et le reste.', 'colonne', { preferredColumns: 1 }),
   t('division-colonne-poser', 'division', 'En colonnes (à poser)', 'Poser dividende et diviseur dans la grille, puis diviser.', 'Posez la division, puis calculez le quotient et le reste.', 'colonne-vide', { preferredColumns: 1 }),
 
+  theoryType(`${MATH_THEORY_PREFIX}problemes`, 'problemes', 'Théorie'),
+  t(READ_PROBLEM, 'problemes', 'Lire un problème', 'Reconnaître les textes qui demandent un calcul.', READ_PROBLEM_INSTRUCTION, 'texte',
+    { preferredColumns: 2, preferredCount: PROBLEM_READING_COUNT, maxCount: PROBLEM_READING_COUNT, supportsNumberRange: false }),
+  t(UNDERSTAND_PROBLEM, 'problemes', 'Comprendre le problème', 'Choisir la réponse en texte ou en images.', UNDERSTAND_PROBLEM_INSTRUCTION, 'texte',
+    { preferredColumns: 1, preferredCount: PROBLEM_CHOICE_COUNT, maxCount: PROBLEM_CHOICE_COUNT, supportsNumberRange: false }),
   t('problemes-addition', 'problemes', 'Addition', 'Petits problèmes d’addition.', 'Lisez le problème. Écrivez le calcul et la réponse.', 'texte', { preferredColumns: 1 }),
   t('problemes-soustraction', 'problemes', 'Soustraction', 'Petits problèmes de soustraction.', 'Lisez le problème. Écrivez le calcul et la réponse.', 'texte', { preferredColumns: 1 }),
   t('problemes-add-sub', 'problemes', 'Addition et soustraction', 'Problèmes mêlant additions et soustractions.', 'Lisez le problème. Écrivez le calcul et la réponse.', 'texte', { preferredColumns: 1 }),
@@ -713,8 +771,21 @@ export const exerciseTypes: ExerciseType[] = [
   t('equations-systeme', 'equations', 'Systèmes (substitution)', 'Deux équations, deux inconnues.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
   t('equations-systeme-add', 'equations', 'Systèmes (addition)', 'Combinaison linéaire.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
 
-  t('figures-nommer', 'figures', 'Nommer la figure', 'Reconnaître carré, rectangle, triangles, trapèzes, cercle, ovale…', 'Nommez chaque figure.', 'geo', { preferredColumns: 2 }),
+  t('figures-nommer', 'figures', 'Nommer des figures', 'Reconnaître des figures de plusieurs tailles et couleurs.', 'Écris le nom de chaque figure.', 'geo', { preferredColumns: 2, preferredCount: 10 }),
   t(SHAPE_PRACTICE, 'figures', 'Reconnaître une forme tournée', 'Reconnaître un triangle, un rectangle ou un carré, même tourné.', 'Nommez chaque forme.', 'texte', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
+  t(SHAPE_REASONS, 'figures', 'Justifier la forme', 'Expliquer pourquoi une figure ne correspond pas à une forme choisie.',
+    '', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 16, supportsNumberRange: false }),
+  t(COMPLETE_GRID_SQUARES, 'figures', 'Compléter des carrés sur le quadrillage', 'Tracer les trois côtés manquants de sept carrés.',
+    'On a dessiné un côté de chaque carré. Dessine les trois autres côtés. Place tous les sommets sur les points du quadrillage.',
+    'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  t(COMPLETE_FIGURES, 'figures', 'Figures à compléter', 'Finir de tracer un rectangle, un carré et un triangle rectangle.',
+    '', 'geo', { preferredColumns: 1, preferredCount: 3, maxCount: 4, supportsNumberRange: false }),
+  geometryWorkshopType(RIGHT_ANGLE_WORKSHOP, 'figures', 'Angles droits', 'Estimer, repérer et tracer des angles droits.'),
+  geometryWorkshopType(CIRCLE_SHAPE_WORKSHOP, 'figures', 'Entourer les figures', 'Reconnaître des carrés, rectangles ou triangles rectangles.'),
+  geometryWorkshopType(MOSAIC_WORKSHOP, 'figures', 'Colorier les figures', 'Distinguer carrés, rectangles et triangles rectangles dans une mosaïque.'),
+  geometryWorkshopType(DESCRIPTION_WORKSHOP, 'figures', 'Associer une figure à sa description', 'Retrouver dix figures à partir de leurs propriétés.'),
+  geometryWorkshopType(POINT_CLOUD_WORKSHOP, 'figures', 'Figures dans les nuages de points', 'Relier des points pour dessiner des carrés et des rectangles.'),
+  geometryWorkshopType(COPY_FIGURES_WORKSHOP, 'figures', 'Six figures sur un quadrillage', 'Recopier six figures avec des sommets sur les intersections.'),
   t('figures-proprietes', 'figures', 'Propriétés', 'Côtés, angles droits et symétries, y compris les triangles et les trapèzes.', 'Complétez les propriétés.', 'geo', { preferredColumns: 1 }),
 
   t('fonctions-regle', 'fonctions', 'Retrouver la règle de calcul', 'Déduire une règle à partir de valeurs d’entrée et de sortie.', 'Écrivez la règle qui donne y à partir de x. Elle est de la forme y = ax + b.', 'texte', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
@@ -726,14 +797,15 @@ export const exerciseTypes: ExerciseType[] = [
   t('figures-plan-piles', 'vues-solides', 'Lire le plan d’un empilement', 'Compter les piles et les cubes, puis dessiner la vue de dessus.', 'Lisez le plan. Le chiffre indique le nombre de cubes dans une pile.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
   t('figures-solide-depuis-vues', 'vues-solides', 'Retrouver le solide à partir des vues', 'Identifier un solide parmi trois modèles grâce à ses vues.', 'Comparez la place et la couleur des cubes. Cochez le solide qui correspond aux vues.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
   t('figures-points-de-vue', 'figures', 'Associer une image à un point de vue', 'Reconnaître ce qu’on voit en regardant un lieu depuis différents côtés.', 'Sur le plan, les flèches indiquent dans quel sens on regarde.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
-  t(SIDE_VIEW, 'vues-solides', 'Choisir la vue de côté', 'Comparer quatre vues d’un plateau de cubes colorés.', 'Placez-vous au départ de la flèche. Regardez dans son sens. Cochez la bonne vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
-  t(TOP_VIEW, 'vues-solides', 'Choisir la vue de dessus', 'Retrouver les places et les couleurs des piles.', 'Imaginez que vous regardez le plateau d’en haut. Gardez le fond du plateau en haut du dessin. Cochez la bonne vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  t(SIDE_VIEW, 'vues-solides', 'Choisir la vue de côté', 'Comparer quatre vues d’un plateau de cubes colorés.', 'Placez-vous au départ de la flèche. Regardez dans son sens. Cochez la bonne vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
+  t(TOP_VIEW, 'vues-solides', 'Choisir la vue de dessus', 'Retrouver les places et les couleurs des piles.', 'Imaginez que vous regardez le plateau d’en haut. Gardez le fond du plateau en haut du dessin. Cochez la bonne vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
   t(CAMERA_VIEWS, 'vues-solides', 'Associer les vues aux flèches', 'Reconnaître les vues de face et depuis un coin d’un assemblage.', 'Regardez les flèches autour de l’assemblage. Sous chaque image, écrivez le numéro de la flèche qui donne cette vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(DRAW_SOLID_VIEWS, 'vues-solides', 'Dessiner les trois vues d’un solide', 'Dessiner les vues de face, du côté droit et du dessus sur trois quadrillages.', 'Suivez les flèches. Dessinez les trois vues. Pour chaque cube visible, coloriez un carreau de la même couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
   t(ASSEMBLE_SOLID, 'vues-solides', 'Dessiner un solide à partir des trois vues', 'Construire un assemblage de cubes sur un quadrillage isométrique.', 'Lisez les trois vues. Dessinez les piles sur le quadrillage. Chaque pile a une seule couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
   t('figures-angles', 'figures', 'Classer les angles', 'Reconnaître des angles aigus, droits et obtus dans différentes orientations.', 'Indiquez si chaque angle est aigu, droit ou obtus.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   t('figures-reproduire', 'figures', 'Reproduire sur quadrillage', 'Recopier une silhouette en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('figures-agrandir', 'figures', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
+  geometryWorkshopType(SUPERPOSITION_WORKSHOP, MEASUREMENT_TOPIC, 'Superposer les figures', 'Reconnaître des figures de mêmes dimensions par déplacement ou retournement.', 4, 4),
   t('mesures-segments', 'conversions', 'Mesurer des segments à la règle', 'Mesurer des segments à taille réelle puis comparer leurs longueurs.', 'Imprimez à 100 %, puis mesurez chaque segment et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),
   t(RULER_SEGMENT_TYPE, 'conversions', 'Lire un segment sur une règle', 'Calculer une longueur avec les deux graduations d’une règle dessinée.', 'Trouvez la longueur de chaque segment.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t(LENGTH_PRACTICE, 'conversions', 'Additionner des cm et des mm', 'Convertir en millimètres puis additionner deux longueurs.', 'Calculez chaque longueur totale en mm.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
@@ -880,13 +952,14 @@ export const exerciseTypes: ExerciseType[] = [
     'geo',
     { preferredColumns: 1 },
   ),
+  geometryWorkshopType(SYMMETRY_WORKSHOP, 'transformations', 'Axes de symétrie', 'Repérer les figures symétriques ou tracer leurs axes sur un quadrillage.'),
   t('transformations-tracer-axes', 'transformations', 'Trouver les axes de symétrie', 'Tracer tous les axes d’une figure, si elle en a.', 'Tracez les axes et écrivez leur nombre.', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 4, supportsNumberRange: false }),
   t('transformations-symetrie-quadrillage', 'transformations', 'Compléter une silhouette par symétrie', 'Tracer le reflet d’une silhouette sur un quadrillage.', 'Dessinez le reflet de la silhouette de l’autre côté de l’axe.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('transformations-translation', 'transformations', 'Construire l’image par translation', 'Déplacer chaque sommet d’une figure selon le même déplacement.', 'Construisez l’image de la figure en suivant le déplacement indiqué.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('transformations-quart-tour', 'transformations', 'Faire pivoter une figure d’un quart de tour', 'Tourner une silhouette de 90° sur un quadrillage.', 'Suivez le sens indiqué pour reproduire la figure après un quart de tour.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
-  t(REAL_MAP_TYPE, 'reperage', 'Lire un plan ou une carte', 'Repérer des lieux sur une photo aérienne, une carte de capitales ou un plan imaginaire.', 'Regardez le plan, puis répondez aux questions.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
-  t('reperage-grille-carree', 'reperage', 'Se repérer sur un quadrillage carré', 'Lire des cases et dessiner des symboles sur une grille carrée.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
-  t('reperage-grille-rectangulaire', 'reperage', 'Se repérer sur un quadrillage rectangulaire', 'Lire des cases sur une grille plus large que haute.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  t(REAL_MAP_TYPE, 'reperage', 'Lire un plan ou une carte', 'Repérer des lieux et tracer un trajet sur un plan quadrillé.', 'Regardez le plan, puis répondez aux questions.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  geometryWorkshopType(GRID_TRAILS, 'reperage', 'Parcours avec des flèches', 'Suivre un trajet sur un quadrillage ou retrouver le départ sur un damier.', 1, 12),
+  geometryWorkshopType(SNACK_TABLE, 'reperage', 'Le goûter', 'Retrouver sept prénoms en observant les positions autour de la table.', 20, 20),
   t('reperage-grille-oblique', 'reperage', 'Se repérer sur un quadrillage en biais', 'Suivre les colonnes en biais pour retrouver les cases.', 'Suivez la colonne qui part de la lettre. Cherchez la ligne qui porte le numéro.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('reperage-grille-circulaire', 'reperage', 'Se repérer sur des cercles', 'Lire et placer des symboles au croisement d’une ligne et d’un cercle.', 'Suivez la ligne de la lettre. Arrêtez-vous au cercle qui porte le numéro.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   ...shapeStudies.map((study) => t(
@@ -898,7 +971,7 @@ export const exerciseTypes: ExerciseType[] = [
     'Lisez les indices. Écrivez le nom le plus précis de la forme.', 'texte',
     { preferredColumns: 1, preferredCount: 6, maxCount: 12, supportsNumberRange: false }),
   ...Object.entries(mathTheoryLessons)
-    .filter(([topic]) => topic !== 'addition' && topic !== 'soustraction')
+    .filter(([topic]) => topic !== 'addition' && topic !== 'soustraction' && topic !== 'problemes')
     .map(([topic, lesson]) => theoryType(`${MATH_THEORY_PREFIX}${topic}`, topic, lesson.title)),
   ...Object.values(mathTheoryUnitsByTopic).flat().map(({ id, topic, label }) =>
     theoryType(id, topic, label),
@@ -1143,7 +1216,7 @@ export function isQuadExercise(typeId: string): boolean {
 
 export function isDraftPadExercise(typeId: string): boolean {
   return (
-    typeId.includes('problemes') ||
+    (typeId.includes('problemes') && !isProblemStudyType(typeId)) ||
     logistiqueType(typeId)?.kind === 'maths' ||
     typeId.startsWith('equations-') ||
     typeId.startsWith('perimetres-') ||

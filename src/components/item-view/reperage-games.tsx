@@ -1,0 +1,99 @@
+import { useMemo, type CSSProperties } from 'react'
+import type { PreviewMode } from '@/math/types'
+import type { SnackTable, Trail } from '@/math/reperage-games'
+import './reperage-games.css'
+
+const art = '/lib/images/maths/collections/'
+
+function gridImage(exercise: Trail, solved: boolean) {
+  if (typeof document === 'undefined') return undefined
+  const canvas = document.createElement('canvas')
+  const board = exercise.variant === 'damier'
+  const { width,height,start,cells } = exercise
+  const square = 46
+  const inset = 22
+  canvas.width = width * square + inset * 2
+  canvas.height = height * square + inset * 2
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return undefined
+  const position = ([x,y]:readonly [number,number]) => [inset+square*(x+(board ? .5 : 0)),inset+square*(y+(board ? .5 : 0))] as const
+  for(let y=0;y<height;y++) for(let x=0;x<width;x++) {
+    ctx.fillStyle = board && (x+y)%2 ? '#25333e' : '#fff'
+    if (board) ctx.fillRect(inset+x*square,inset+y*square,square,square)
+    ctx.lineWidth = 1.5
+    ctx.strokeStyle = '#4f5962'
+    ctx.strokeRect(inset+x*square,inset+y*square,square,square)
+  }
+  const line = (points: readonly (readonly [number,number])[],color:string) => {
+    ctx.beginPath()
+    points.forEach((p,i) => i ? ctx.lineTo(...position(p)) : ctx.moveTo(...position(p)))
+    ctx.strokeStyle = color
+    ctx.lineWidth = 6
+    ctx.stroke()
+  }
+  const dot = (point: readonly [number,number],color:string) => {
+    ctx.beginPath()
+    ctx.arc(...position(point),board ? 14 : 9,0,Math.PI*2)
+    ctx.fillStyle=color
+    ctx.fill()
+  }
+  const end = cells.at(-1)!
+  if (solved) {
+    line(cells,'#1b6caf')
+    if (!board && exercise.back.length) line([end,[start[0],end[1]],start],'#bd2838')
+  }
+  if (board) {
+    dot(end,'#d82b42')
+    if (solved) dot(start,'#4cb981')
+  } else {
+    dot(start,'#606f7b')
+    if (solved) dot(end,'#c89012')
+  }
+  return canvas.toDataURL()
+}
+
+const example: Trail = {
+  variant: 'pirate', width:4,height:4,start:[0,1],steps:['↓','→','↑','→','→','↓','↓','←'],back:[],
+  cells:[[0,1],[0,2],[1,2],[1,1],[2,1],[3,1],[3,2],[3,3],[2,3]],
+}
+
+export function GridTrailView({ exercise, mode }: { exercise: Trail; mode: PreviewMode }) {
+  const solved = mode==='answers'
+  const src = useMemo(() => gridImage(exercise,solved),[exercise,solved])
+  const demo = useMemo(() => exercise.variant === 'pirate' ? gridImage(example,true) : undefined,[exercise.variant])
+  const pirate = exercise.variant === 'pirate'
+  return <div className="reperage-game" data-game={exercise.variant}>
+    {pirate && <div className="trail-example">
+      <img src={art+'pirate-du-quadrillage.webp'} alt="Le pirate" />
+      <div><p>Suis les flèches sur les lignes du quadrillage.</p>
+        <strong>{example.steps.join(' ')}</strong></div>
+      {demo && <img src={demo} alt="Exemple de trajet sur les lignes" />}
+    </div>}
+    <p>{pirate ? 'Pars du point gris. Trace en bleu le chemin vers le trésor.' : 'Mathias a suivi les flèches. Le jeton rouge est arrivé. Coche sa case de départ.'}</p>
+    <p className="trail-arrows"><b>Départ</b> {exercise.steps.join(' ')} {pirate
+      ? <img src={art+'coffre-du-quadrillage.webp'} alt="Trésor" /> : <b>Arrivée</b>}</p>
+    {src && <img className="trail-board" src={src} alt={pirate ? 'Quadrillage avec le point de départ' : 'Damier avec le jeton rouge à l’arrivée'} />}
+    {pirate && <p>Trace en rouge un chemin de retour le plus court possible. Écris ses flèches.</p>}
+    {pirate && <div className="answer-line-field">{solved ? exercise.back.join(' ') : ' '}</div>}
+  </div>
+}
+
+const seats: readonly (readonly [number,number])[] = [[50,2],[82,15],[94,49],[76,91],[29,94],[7,59],[10,24]]
+
+export function SnackTableView({ snack, mode }: { snack: SnackTable; mode: PreviewMode }) {
+  const solved = mode === 'answers'
+  const names = snack.seats.toSorted((a,b) => a.localeCompare(b,'fr'))
+  return <div className="reperage-game">
+    <p>{names.slice(0,-1).join(', ')} et {names.at(-1)} prennent le goûter autour d’une table.</p>
+    <p>Lis les indices. Écris un prénom à chaque place.</p>
+    <ul className="snack-clues">
+      {snack.clues.map(clue => <li key={clue}>{clue}</li>)}
+    </ul>
+    <p>Qui prend un gâteau dans le plat ? <strong className="illustrated-blank">{solved ? snack.seats[snack.goal] : ' '}</strong></p>
+    <figure className="snack-seats">
+      <img src={art+`gouter-${snack.group}.webp`} alt={`Sept ${snack.group === 'filles' ? 'filles' : 'garçons'} autour de la table. La personne en haut à gauche prend un gâteau.`} />
+      {seats.map(([x,y],i) => <span key={i} style={{ '--seat-x': x+'%','--seat-y': y+'%' } as CSSProperties}
+        data-seat-answer={solved && i===snack.goal || undefined}>{solved || snack.visible===i ? snack.seats[i] : ' '}</span>)}
+    </figure>
+  </div>
+}

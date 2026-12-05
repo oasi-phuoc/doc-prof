@@ -1,3 +1,4 @@
+import { int, shuffle, type Rng } from './rng'
 import type { Figure, FigureDims, MathItem } from './types'
 
 type Line = { label: string; answer: string }
@@ -182,4 +183,26 @@ export function schoolFigureChoices(typeId: string): { label: string; item: Math
     const item = tryGenerateFigure(typeId, index)!
     return { label: item.propertyLines?.[0]?.answer ?? item.answer, item }
   })
+}
+
+const shapeColors = ['#efbf58', '#e897bb', '#8abe81', '#da836e', '#80bdcf', '#a4b958', '#9280bd', '#e9a359']
+
+export type FigureAppearance = { color: string; scale: number; angle: number; proportion: number; outline?: boolean }
+
+export function schoolNamingFigures(count: number, rng: Rng): MathItem[] {
+  const colors = shuffle(rng, shapeColors)
+  const scale = shuffle(rng, [.38, .53, .67, .76, .86, .98])
+  const indices = [
+    ...shuffle(rng, NAMES.slice(0, 11).map((_, index) => index)),
+    ...shuffle(rng, NAMES.slice(11).map((_, index) => index + 11)),
+  ]
+  return Array.from({ length: count }, (_, index) => ({
+    ...tryGenerateFigure('figures-nommer', indices[index % indices.length]!)!,
+    figureAppearance: {
+      color: colors[index % colors.length]!,
+      scale: scale[index % scale.length]!,
+      angle: int(rng, -70, 70),
+      proportion: int(rng, 34, 78) / 100,
+    },
+  }))
 }

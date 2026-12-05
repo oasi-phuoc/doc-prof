@@ -1,0 +1,15 @@
+.french-number-chart table {
+  width: 100%; table-layout: fixed; border-collapse: collapse;
+  font-size: calc(16pt * var(--app-font-scale, 1)); font-weight: 700;
+}
+.french-number-chart td { width: 33.33%; border: 1px dashed #87919a; padding: 2.2mm 2.8mm; }
+.french-number-digit { color: #006f92; display: inline-block; min-width: 3ch; margin-inline-end: .45em; }
+.french-number-sound { color: #ad2b26; }
+.french-number-silent { color: #68747d; }
+.a5-half .french-number-chart table { font-size: calc(11pt * var(--app-font-scale, 1)); }
+.a5-half .french-number-chart td { padding: 1.3mm 1.2mm; }
+.connect-number-drawing { margin: 0 auto; width: min(100%, 122mm); }
+.connect-number-drawing figcaption { font-weight: 700; text-align: center; margin-bottom: 1mm; }
+.connect-number-image { display: block; width: 100%; height: auto; border: 1px solid #aebcc4; border-radius: 2mm; background: #fcfdfd; }
+.a5-half .connect-number-drawing { width: min(100%, 109mm); }
+.a5-half .connect-number-drawing { width: min(100%, 88mm); }

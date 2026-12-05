@@ -46,6 +46,19 @@ import {
   TheoryBlockView,
   EquationBlock,
 } from './item-view/problems'
+import { GridTrailView, SnackTableView } from './item-view/reperage-games'
+import { NumberWorkshopView } from './item-view/numeracy-workshop'
+import { GeometryWorkshopView } from './item-view/geometry-workshop'
+import { GridFriezeView } from './item-view/grid-frieze'
+import { FigureConstructionView } from './item-view/figure-construction'
+import { ConnectNumberDrawing } from './item-view/number-reading'
+import { CountingCollectionsView } from './item-view/counting-collections'
+import { BagArithmeticView, IllustratedArithmeticView } from './item-view/illustrated-arithmetic'
+import type { BagObject } from '@/math/illustrated-arithmetic'
+import { ProblemStudyView } from './item-view/problem-study'
+import { LogicFrieze } from './item-view/logic-frieze'
+import type { FrisePalette } from '@/logique/frise'
+import type { ProblemChoiceFormat } from '@/math/problem-study'
 import {
   PhraseBuildBlock,
   PhraseColorBlock,
@@ -144,6 +157,9 @@ export function ItemView({
   showSolidDrawingExample = false,
   onToggleFormulaireLetterGrid,
   hideMotsBanque = false,
+  problemChoiceFormat,
+  bagObject,
+  frisePalette,
   coordEdit,
 }: {
   item: MathItem
@@ -167,6 +183,9 @@ export function ItemView({
   /** Zone de brouillon avec grille 4×4 mm (problèmes). */
   draftGrid?: boolean
   problemHelp?: boolean
+  bagObject?: BagObject
+  problemChoiceFormat?: ProblemChoiceFormat
+  frisePalette?: FrisePalette
   showSolidDrawingExample?: boolean
   onToggleDraftGrid?: () => void
   oralAnswerMode?: 'qcm' | 'text' | 'images'
@@ -212,7 +231,7 @@ export function ItemView({
   /** Inline (ex. substitution) : brouillon seulement si le chip grille est branché. */
   const isInlineDraft = item.layout === 'inline' && Boolean(onToggleDraftGrid)
   const isDraftPad = isProblem || isEquation || isGeoCalc || isAlgebraDraft || isInlineDraft
-  const isStackedText = item.layout === 'text' && !isProblem && !item.rectangleMeasures && !item.translationPractice && !item.sionMap && !item.cfrGuided
+  const isStackedText = item.layout === 'text' && !item.problemStudy && !item.numberDrawing && !item.countingCase && !item.figureConstruction && !item.geometryWorkshop && !item.numberWorkshop && !item.trail && !item.snackTable && !item.illustratedArithmetic && !isProblem && !item.rectangleMeasures && !item.translationPractice && !item.sionMap && !item.cfrGuided
   const isOralSelect = item.layout === 'select' && item.selectVariant === 'oral'
   const resolvedOralMode = oralAnswerMode ?? item.answerMode ?? 'qcm'
   const oralItem = isOralSelect ? { ...item, answerMode: resolvedOralMode } : item
@@ -305,6 +324,7 @@ export function ItemView({
         isOralSelect ? ' is-oral' : ''
       }${tcfFullWidth ? ' is-tcf-full' : ''}${grammarTheory || item.grammarTheoryFalc ? ' grammar-theory-item' : ''}${item.grammarTheoryFalc ? ' is-falc' : ''}`}
       data-logistique-falc={hasFalcWording ? '' : undefined}
+      data-problem-study={item.problemStudy?.kind}
     >
       <WorksheetSettings label={settingsLabel}>
       {isDraftPad && onToggleDraftGrid ? (
@@ -413,7 +433,19 @@ export function ItemView({
         {item.measurement && <MeasurementPictureView activity={item.measurement} answer={item.answer} show={mode === 'answers'} />}
         {item.layout === 'compare' && <CompareRow item={item} mode={mode} />}
         {item.layout === 'encadrement' && <EncadrementRow item={item} mode={mode} />}
-        {item.layout === 'select' && <SelectPillsRow item={oralItem} mode={mode} />}
+        {item.trail && <GridTrailView exercise={item.trail} mode={mode} />}
+        {item.snackTable && <SnackTableView snack={item.snackTable} mode={mode} />}
+        {item.numberWorkshop && <NumberWorkshopView data={item.numberWorkshop} mode={mode} />}
+        {item.geometryWorkshop && <GeometryWorkshopView workshop={item.geometryWorkshop} mode={mode} />}
+        {item.gridFrieze && <GridFriezeView patterns={item.gridFrieze} mode={mode} />}
+        {item.figureConstruction && <FigureConstructionView item={item} exercise={item.figureConstruction} mode={mode} />}
+        {item.numberDrawing && <ConnectNumberDrawing drawing={item.numberDrawing} mode={mode} />}
+        {item.countingCase && <CountingCollectionsView exercise={item.countingCase} mode={mode} />}
+        {item.bagObject && <BagArithmeticView item={item} mode={mode} object={bagObject} />}
+        {item.illustratedArithmetic && <IllustratedArithmeticView item={item} exercise={item.illustratedArithmetic} mode={mode} />}
+        {item.problemStudy && <ProblemStudyView item={item} study={item.problemStudy} mode={mode} format={problemChoiceFormat} />}
+        {item.frise && <LogicFrieze frise={item.frise} mode={mode} palette={frisePalette} />}
+        {item.layout === 'select' && !item.problemStudy && <SelectPillsRow item={oralItem} mode={mode} />}
         {item.layout === 'theory' && (
           item.mathTheory ? <MathTheoryView lesson={item.mathTheory} studyLayout={mathStudyLayout} studyPage={mathStudyPage} /> : <TheoryBlockView item={item} mode={mode} study={studyTheory} />
         )}
@@ -557,7 +589,7 @@ export function ItemView({
         {isStackedText && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab && <StackedPrompt item={item} mode={mode} showHelp={problemHelp} />}
         {!isProblem &&
           !isStackedText &&
-          item.layout === 'inline' &&
+          !item.bagObject && !item.illustratedArithmetic && item.layout === 'inline' &&
           (item.convert ? <ConvertRow item={item} mode={mode} /> : item.subtractionObjects ? (
             <div className="subtraction-image-exercise">
               <SubtractionObjectRow {...item.subtractionObjects} />

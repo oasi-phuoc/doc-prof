@@ -1,0 +1,69 @@
+import { int, pick, shuffle, type Rng } from './rng'
+import type { MathItem } from './types'
+
+export const GRID_TRAILS = 'reperage-parcours-fleches'
+export const SNACK_TABLE = 'reperage-gouter'
+export const arrows = ['↑','→','↓','←'] as const
+type Arrow = typeof arrows[number]
+type Point = [number,number]
+const vectors: Record<Arrow, Point> = { '↑':[0,-1], '→':[1,0], '↓':[0,1], '←':[-1,0] }
+export type Trail = { variant: 'pirate' | 'damier'; start: Point; steps: Arrow[]; cells: Point[]; back: Arrow[]; width: number; height: number }
+export type SnackTable = { group: 'filles' | 'garcons'; seats: string[]; visible: number; clues: string[]; goal: number }
+
+function trail(variant: Trail['variant'], rng: Rng): Trail {
+  const board = variant === 'damier'
+  const width = board ? 10 : 16
+  const height = board ? 10 : 8
+  const start: Point = board ? [int(rng,1,8),int(rng,1,8)] : [int(rng,3,10),height]
+  const cells = [start]
+  const steps: Arrow[] = []
+  let cell = start
+  const limitX = width - (board ? 1 : 0)
+  const limitY = height - (board ? 1 : 0)
+  for (let i=0;i<(board ? 18 : 15);i++) {
+    const directions = arrows.map(arrow => ({ arrow, point: [cell[0]+vectors[arrow][0],cell[1]+vectors[arrow][1]] as Point }))
+      .filter(({ point:[x,y] }) => x >= 0 && x <= limitX && y >= 0 && y <= limitY)
+    const unseen = directions.filter(({point}) => !cells.some(([x,y]) => point[0] === x && point[1] === y))
+    const possible = unseen.length ? unseen : directions.filter(({point}) => point[0] !== start[0] || point[1] !== start[1])
+    const {arrow,point} = pick(rng,possible)
+    steps.push(arrow)
+    cells.push(point)
+    cell = point
+  }
+  const [dx,dy] = [start[0]-cell[0],start[1]-cell[1]]
+  const back: Arrow[] = [...Array<Arrow>(Math.abs(dx)).fill(dx < 0 ? '←' : '→'), ...Array<Arrow>(Math.abs(dy)).fill(dy < 0 ? '↑' : '↓')]
+  return { variant, start, steps, cells, back, width, height }
+}
+
+const girls = ['Alina','Aya','Clara','Inès','Laura','Mina','Nora','Sara','Yasmin','Zoé','Éva','Lina','Sofia','Dina']
+const boys = ['Ali','Arthur','Denis','Elias','Gabriel','Ilyas','Karim','Léo','Noé','Omar','Sami','Théo','Yanis','Adam']
+const clueTypes = ['left','right','between'] as const
+export function trailItems(count: number, rng: Rng, variant?: string): MathItem[] {
+  return Array.from({ length: count }, () => {
+    const exercise = trail(variant === 'damier' ? 'damier' : 'pirate', rng)
+    return { layout: 'text', trail: exercise,
+      answer: exercise.variant === 'pirate' ? exercise.back.join(' ') : `Colonne ${exercise.start[0]+1}, ligne ${exercise.start[1]+1}.` }
+  })
+}
+
+export function snackItems(count: number, rng: Rng, group?: string): MathItem[] {
+  const only = group === 'filles' || group === 'garcons' ? group : undefined
+  return Array.from({ length: Math.min(count, only ? 10 : 20) }, (_, index) => {
+    const selected = only ?? (index < 10 ? 'filles' : 'garcons')
+    const seats = shuffle(rng,selected === 'filles' ? girls : boys).slice(0,7)
+    const visible = int(rng,0,6)
+    const order = Array.from({ length:7 }, (_,i) => (visible+i)%7)
+    const clues: string[] = []
+    for (let i=1;i<order.length;i++) {
+      const current = seats[order[i]!]!
+      const before = seats[order[i-1]!]!
+      const previous = i > 1 ? seats[order[i-2]!] : undefined
+      const variant = clueTypes[(i+index+int(rng,0,2))%clueTypes.length]
+      if (variant === 'between' && previous) clues.push(`${before} est entre ${previous} et ${current}.`)
+      else if (variant === 'right') clues.push(`${current} dit « ${before} est à ma droite. »`)
+      else clues.push(`${before} dit « ${current} est à ma gauche. »`)
+    }
+    const snack: SnackTable = {group:selected,seats,visible,clues:shuffle(rng,clues),goal:6}
+    return { layout:'text', snackTable:snack, answer:seats[6]! }
+  })
+}

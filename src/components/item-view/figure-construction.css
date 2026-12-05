@@ -1,0 +1,6 @@
+.figure-construction { margin: 0 auto; width: 100%; }
+.figure-construction figcaption { margin-bottom: .2em; }
+.figure-construction img { margin: 0 auto; display: block; width: auto; height: 34mm; max-width: 100%; object-fit: contain; }
+.figure-construction[data-construction="grid"] img { height: 125mm; }
+.a5-half .figure-construction img { height: 21mm; }
+.a5-half .figure-construction[data-construction="grid"] img { height: 70mm; }

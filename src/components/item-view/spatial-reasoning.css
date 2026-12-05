@@ -85,3 +85,9 @@
 .a5-half .spatial-assembly-example ol { font-size: 9pt; }
 .a5-half .spatial-assembly-example .spatial-isometric-grid { max-height: 28mm; }
 .a5-half [data-exercise-type="math-theorie-vues-solides"] .math-theory-lesson figure img { max-height: 29mm; }
+.spatial-match-view { gap: 1.2mm; }
+.spatial-match-view > .spatial-cube-scene { width: min(100%, 84mm); max-height: 40mm; object-fit: contain; }
+.exercise-block:has(.spatial-match-view) .exercise-heading { margin-block-end: 2mm; }
+.exercise-block:has(.spatial-match-view) .exercise-item { padding-block-start: 0; }
+.a5-half .spatial-match-view > .spatial-cube-scene { max-height: 33mm; }
+.a5-half .spatial-match-view .spatial-view-options img { max-height: 21mm; object-fit: contain; }

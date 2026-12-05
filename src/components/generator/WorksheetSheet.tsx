@@ -376,7 +376,8 @@ export function WorksheetSheet({
               <section key={`plan-${blockIndex}-${block.realMapPart}`} className={`exercise-block real-map-sheet${inlineBlankClass}`}
                 data-exercise-type={block.exerciseType} data-real-map-part={block.realMapPart}
                 data-source-block-index={blockIndex} style={activityStyle}>
-                {block.realMapPart === 'map' ? <RealMapFigure data={map} mode={mode} /> : <RealMapQuestions data={map} mode={mode} />}
+                {block.realMapPart !== 'questions' && <RealMapFigure data={map} mode={mode} />}
+                {block.realMapPart !== 'map' && <RealMapQuestions data={map} mode={mode} combined={block.realMapPart === 'combined'} />}
               </section>
             )
           }
@@ -701,11 +702,14 @@ export function WorksheetSheet({
                       itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
                       seriesNumber={/^tcm-csc-ex16$/.test(block.exerciseType)||/^tcm-cfr-ex16$/.test(block.exerciseType)?index+itemOffset+1:undefined}
                       hideNumber={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)||/^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
-                      index={block.problemHelp || shortProblem || isLogistiqueDomain(page.domain) || interview || page.domain === 'grammaire' ||
+                      index={block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(page.domain) || interview || page.domain === 'grammaire' ||
                         page.domain === 'santé' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
                       algebraPadLeft={padLeft}
                       draftGrid={draftGrid}
                       problemHelp={block.problemHelp ?? false}
+                      problemChoiceFormat={block.problemChoiceFormat}
+                      bagObject={block.bagObject}
+                      frisePalette={block.frisePalette}
                       stackGeo={/^tcm-cfr-ex2[2-6]$/.test(block.exerciseType) || block.exerciseType.includes('peri-aire')}
                       readableGeo={/^tcm-cfr-ex2[2-6]$/.test(block.exerciseType)}
                       showGeoFigure={block.geoFigureHelp !== false}

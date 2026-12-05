@@ -1,5 +1,6 @@
 import type { CoordShape, MathItem, PreviewMode } from '@/math/types'
 import { resolvePromptPlaceholders } from '@/tpm/libre-recalc'
+import { NamingFigure } from './naming-figure'
 import { CompositeFigure } from '../math/CompositeFigure'
 import { CoordGrid, CoordShapeButton } from '../math/CoordGrid'
 import { GeometryFigure } from '../math/GeometryFigure'
@@ -97,6 +98,7 @@ export function GeoBlock({
       </div>
     )
   }
+  if (item.figure && item.figureAppearance) return <NamingFigure item={item} mode={mode} />
   if (item.geoNameCard) {
     const lines = item.propertyLines ?? []
     return (

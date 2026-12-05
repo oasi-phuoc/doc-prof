@@ -1,5 +1,7 @@
-import { fmt, frac, gcd, lcm, roundTo, simplify } from './column-arith'
+import { inlineOp, fmt, frac, gcd, lcm, roundTo, simplify } from './column-arith'
 import { roundToPlaces } from './difficulty'
+import { isBagArithmetic } from './illustrated-arithmetic'
+import { lineArithmeticItem } from './line-arithmetic'
 import type { MathItem } from './types'
 import { parseFrNumber } from '@/tpm/libre-parse'
 
@@ -15,7 +17,7 @@ const TYPES = new Set([
 ])
 
 export function hasNumericExerciseFields(type: string): boolean {
-  return TYPES.has(type)
+  return TYPES.has(type) || isBagArithmetic(type)
 }
 
 type Field = {
@@ -46,7 +48,7 @@ const exact = (n: number, d: number) => {
 const rendered = (n: number) => fmt(roundToPlaces(n, 6))
 
 export function numericExerciseFields(item: MathItem, type: string): ExerciseFields | undefined {
-  function editor(fields: Field[], render: (values: number[]) => Output | string): ExerciseFields | undefined {
+  function editor(fields: Field[], render: (values: number[]) => Partial<MathItem> | string): ExerciseFields | undefined {
     if (fields.some(({ value }) => !Number.isFinite(value))) return undefined
     return {
       fields,
@@ -61,6 +63,20 @@ export function numericExerciseFields(item: MathItem, type: string): ExerciseFie
         return typeof output === 'string' ? { error: output } : { item: { ...item, ...output } }
       },
     }
+  }
+
+  if (isBagArithmetic(type) && item.a != null && item.b != null) {
+    const add = item.op === '+'
+    return editor([field('Objets dans le sac', item.a, 1, add ? 99 : 15),
+      field(add ? 'Objets ajoutés' : 'Objets enlevés', item.b, 0, add ? 12 : 8)],
+    ([a, b]) => !add && b! > a! ? 'Le sac doit contenir assez d’objets à enlever.'
+      : inlineOp(add ? '+' : '−', a!, b!, add ? a! + b! : a! - b!))
+  }
+  if (item.lineOperands && (item.op === '+' || item.op === '−')) {
+    const op = item.op
+    return editor(item.lineOperands.map((value, i) => field(`Terme ${i + 1}`, value, 0, 999_999, false)),
+      values => op === '−' && values[0]! < values.slice(1).reduce((sum, value) => sum + value, 0)
+        ? 'Le résultat doit être positif ou égal à zéro.' : lineArithmeticItem(op, values))
   }
 
   const prompt = item.prompt ?? ''

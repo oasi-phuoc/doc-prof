@@ -32,9 +32,12 @@ import { GRAMMAR_NEW_PILOT_TYPES, GRAMMAR_ACTIVE_BANKS, grammarBanksForType } fr
 import { grammarSkillMenuChoices } from '@/grammaire/exercises/skill-banks'
 import { COORD_LETTER_MAX, COORD_SHAPES } from '@/math/coord-reperage'
 import { TRANSFORM_MAX_POINTS } from '@/math/coord-transformations'
-import { MATH_THEORY_PREFIX } from '@/math/theory-lessons'
-import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueTypeChoices } from '@/logistique/catalog'
-import { santeActivityCompetence, santeActivityLevel, santeLevelsForTopic } from '@/sante/catalog'
+import { isGrammarTheoryType } from '@/francais/grammar-theory'
+import { isSocieteTheoryType } from '@/societe/types'
+import { isVieScolaireTheoryType } from '@/vie-scolaire/types'
+import { mathTheoryTopic, MATH_THEORY_PREFIX } from '@/math/theory-lessons'
+import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueType, logistiqueTypeChoices } from '@/logistique/catalog'
+import { isSanteTheoryType, santeActivityCompetence, santeActivityLevel, santeLevelsForTopic } from '@/sante/catalog'
 import { fixedSanteThemeLevels } from '@/sante/soins-topics'
 import type { SanteLevel } from '@/sante/types'
 import type { Domain, ExerciseBlock, WorksheetPage } from '@/math/types'
@@ -92,7 +95,6 @@ export function typeChoicesForBlock(
     const theory = sub.theoryTypeIds
       .map((id) => exerciseTypeById[id])
       .filter((t): t is NonNullable<typeof t> => Boolean(t))
-      .map((t) => ({ ...t, label: `Théorie · ${t.label}` }))
     const practice = GRAM_EXERCISE_KINDS.map((kind) => {
       const id = gramExerciseTypeId(sub.id, kind.id)
       return exerciseTypeById[id]
@@ -130,7 +132,25 @@ export function typeChoicesForBlock(
 
 export function typeMenuChoicesForBlock(domain: Domain, block: Pick<ExerciseBlock, 'exerciseType' | 'topic' | 'track'>) {
   const types = typeChoicesForBlock(domain, block)
-  return domain === 'grammaire' ? grammarSkillMenuChoices(block.topic, types) : types
+  const menu = domain === 'grammaire' ? grammarSkillMenuChoices(block.topic, types) : types
+  let theoryIndex = 0
+  return menu.map(type => isTheoryMenuType(type.id) ? { ...type, label: `Théorie ${romanNumber(++theoryIndex)}` } : type)
+}
+
+export function isTheoryMenuType(id: string): boolean {
+  return Boolean(mathTheoryTopic(id)) || isGrammarTheoryType(id) || isSanteTheoryType(id) ||
+    isSocieteTheoryType(id) || isVieScolaireTheoryType(id) || logistiqueType(id)?.kind === 'theorie'
+}
+
+function romanNumber(number: number): string {
+  const pairs = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'],
+    [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']] as const
+  let result = ''
+  for (const [value, symbol] of pairs) {
+    result += symbol.repeat(Math.floor(number / value))
+    number %= value
+  }
+  return result
 }
 
 export function santeMenuLevels(topic: string) {
