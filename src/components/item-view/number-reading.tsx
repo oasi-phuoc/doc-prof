@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
 import { numberToFrench } from '@/francais/french-numbers'
-import { SOUTIEN_AUDIO_ORIGIN } from '@/francais/soutien/audio'
 import type { NumberDrawing } from '@/math/number-reading'
 import type { PreviewMode } from '@/math/types'
 import { AudioQr } from './AudioQr'
@@ -11,7 +10,7 @@ const chart = [
   [6, 16, 60], [7, 17, 70], [8, 18, 80], [9, 19, 90], [10, 20, 100],
 ]
 
-const chartAudio = new URL('/lib/audio/nombre/nombre-en-francais-denise-25.mp3', SOUTIEN_AUDIO_ORIGIN).href
+const chartAudio = 'https://raw.githubusercontent.com/oasi-phuoc/doc-prof/main/public/lib/audio/nombre/nombre-en-francais-denise-25.mp3'
 
 const markedWords: Record<number, string> = {
   1: '[un]', 2: 'd[eu](x)', 3: 'tr[oi](s)', 4: 'q(u)atr(e)', 8: '(h)uit',

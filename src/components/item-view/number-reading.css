@@ -22,8 +22,7 @@
   font-weight: 700;
   text-decoration: none;
 }
-.french-number-listening .print-audio-qr { width: 25mm; height: 25mm; }
-.a5-half .french-number-listening .print-audio-qr { width: 22mm; height: 22mm; }
+.french-number-listening .print-audio-qr { width: 26mm; height: 26mm; }
 .connect-number-drawing { margin: 0 auto; width: min(100%, var(--connect-number-width, 122mm)); }
 .connect-number-drawing figcaption {
   font-size: 11pt;
