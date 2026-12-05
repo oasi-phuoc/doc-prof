@@ -47,7 +47,7 @@ import { paginateSoutienAudioA5 } from '@/francais/soutien/audio-pagination'
 import { parseSoutienType } from '@/francais/soutien/kinds'
 import { hasSoutienOrderFilters } from '@/francais/soutien/order-options'
 import { parseAlphaType } from '@/alphabetisation/kinds'
-import { mathGlossaryBank } from './glossary-banks'
+import { isMathTopicGlossary, mathGlossaryBank } from './glossary-banks'
 import { alphaPhraseOrderItem, tryGenerateAlphabetisationBatch } from '@/alphabetisation/generate'
 import { tryGenerateLectureBatch } from '@/francais/lecture'
 import { tryGeneratePhraseBatch } from '@/francais/phrase'
@@ -276,11 +276,12 @@ function buildSingleBlock(
   }
   const glossaryBank = mathGlossaryBank(config.exerciseType)
   if (glossaryBank) {
-    const count = Math.max(1, Math.min(config.count || 8, glossaryBank.length))
-    const picked = shuffle(rng, [...glossaryBank]).slice(0, count)
+    const byTopic = isMathTopicGlossary(config.exerciseType)
+    const count = Math.max(1, Math.min(config.count || (byTopic ? glossaryBank.length : 8), glossaryBank.length))
+    const picked = (byTopic ? glossaryBank : shuffle(rng, [...glossaryBank])).slice(0, count)
     return {
       title: fallbackTitle,
-      instruction: type?.instruction ?? 'Lisez chaque mot, sa définition et le schéma.',
+      instruction: type?.instruction ?? '',
       items: picked.map((entry) => ({
         layout: 'glossary' as const,
         prompt: entry.term,
@@ -534,6 +535,7 @@ export function buildPage(
     const logistics = logistiqueTypeForDomain(block.exerciseType, page.domain)
     const logisticsQuestions = Boolean(logistics) && !isLogistiqueReferenceType(block.exerciseType)
     const isMathTheory = Boolean(mathTheoryTopic(block.exerciseType))
+    const isTopicGlossary = isMathTopicGlossary(block.exerciseType)
     const isTheory = isMathTheory || isLogistiqueReferenceType(block.exerciseType) || isGrammarTheoryType(block.exerciseType) || isGrammaireTheoryType(block.exerciseType) || isSocieteTheoryType(block.exerciseType) || isVieScolaireTheoryType(block.exerciseType)
     const isJeux = block.exerciseType.startsWith('jeux-')
     const isTpmConsignes = isInfoPageType(block.exerciseType)
@@ -668,7 +670,7 @@ export function buildPage(
         ? 'Informations'
         : isMathTheory || block.exerciseType === REAL_MAP_TYPE
           ? result.title
-          : isProblemStudyType(block.exerciseType) || block.exerciseType === FRISE_TYPE ||
+          : isTopicGlossary || isProblemStudyType(block.exerciseType) || block.exerciseType === FRISE_TYPE ||
             block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS || isIllustratedArithmetic(block.exerciseType) ||
             isFigureConstructionType(block.exerciseType) || isGeometryWorkshop(block.exerciseType) || isNumberWorkshop(block.exerciseType) ||
             block.exerciseType === GRID_TRAILS || block.exerciseType === SNACK_TABLE || block.exerciseType === 'figures-nommer'
@@ -683,7 +685,7 @@ export function buildPage(
       answerLineHeightPx: block.answerLineHeightPx,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
-      columns: config.domain === 'gattegno' || items.some(item => item.spatialReasoning) ? 1 : block.columns,
+      columns: isTopicGlossary || config.domain === 'gattegno' || items.some(item => item.spatialReasoning) ? 1 : block.columns,
       questionGapPx: block.questionGapPx,
       columnGapPx: block.columnGapPx,
       exerciseType: block.exerciseType,
@@ -788,7 +790,7 @@ function theoryPageSlices(items: MathItem[], breaks?: boolean[], continueOnNextP
 
 export function worksheetActivityCanContinue(type: string): boolean {
   return Boolean(picturePracticeCapacity(type, false)) ||
-    isProblemStudyType(type) || isNumberWorkshop(type) || isIllustratedArithmetic(type) || isConfigurableArithmeticLine(type) ||
+    isMathTopicGlossary(type) || isProblemStudyType(type) || isNumberWorkshop(type) || isIllustratedArithmetic(type) || isConfigurableArithmeticLine(type) ||
     isGeometryWorkshop(type) || isFigureConstructionType(type) ||
     [FRISE_TYPE, CONNECT_NUMBERS, COUNT_COLLECTIONS, GRID_TRAILS, SNACK_TABLE, SIDE_VIEW, TOP_VIEW,
       'nombres-groupements', 'figures-nommer'].includes(type)
@@ -797,6 +799,7 @@ export function worksheetActivityCanContinue(type: string): boolean {
 function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText: boolean,
   noHeader: boolean, soutienOrder: boolean): number {
   const type = block.exerciseType
+  if (isMathTopicGlossary(type)) return a5 ? (largeText ? 3 : 4) : (largeText ? 6 : 8)
   const pictureCapacity = picturePracticeCapacity(type, a5)
   if (pictureCapacity != null) return pictureCapacity
   if (soutienOrder) return a5 ? (largeText ? 1 : 2) : (largeText ? 2 : 3)

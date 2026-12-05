@@ -18,7 +18,7 @@ import { subtractionTheories } from './subtraction-theory'
 import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyType, shapeStudies } from './shape-properties'
 import { DECIMAL_LINE_PRACTICE, LENGTH_PRACTICE, PLACE_VALUE_PRACTICE, SHAPE_PRACTICE } from './fundamental-practice'
 import { SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
-import { ALGEBRA_GLOSSARY, GEOMETRY_GLOSSARY } from './glossary-banks'
+import { ALGEBRA_GLOSSARY, GEOMETRY_GLOSSARY, LEGACY_ALGEBRA_GLOSSARY, MATH_TOPIC_GLOSSARY_PREFIX, mathGlossaryBank } from './glossary-banks'
 import { CFR_GUIDED_TYPES } from './cfr-guided-practice'
 import { ASSEMBLE_SOLID, CAMERA_VIEWS, DRAW_SOLID_VIEWS, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
 import {
@@ -63,10 +63,12 @@ import { TCM_CFR_EXERCISE_TYPES, TCM_CFR_TOPICS } from '@/tcm-cfr/catalog'
 import { TCM_CSC_EXERCISE_TYPES, TCM_CSC_TOPICS } from '@/tcm-csc/catalog'
 import { VOCABULAIRE_EXERCISE_TYPES, VOCABULAIRE_TOPICS } from '@/vocabulaire/catalog'
 
+// Conserve le libellé des anciennes fiches sans proposer ce thème en création.
+const legacyAlgebraGlossaryTopic: Topic = { id: 'glossaire-algebre', label: 'Glossaire', domain: 'algèbre' }
+
 export const topics: Topic[] = [
   { id: 'tpm-info', label: 'Informations', domain: 'tpm' },
   ...TCF_TOPICS,
-  { id: 'glossaire-algebre', label: 'Glossaire', domain: 'algèbre' },
   { id: 'nombres', label: 'Nombres naturels', domain: 'algèbre' },
   { id: 'addition', label: 'Additions', domain: 'algèbre' },
   { id: 'soustraction', label: 'Soustractions', domain: 'algèbre' },
@@ -125,7 +127,7 @@ export const topics: Topic[] = [
   ...calliTopicList,
 ]
 
-export const topicById = Object.fromEntries(topics.map((topic) => [topic.id, topic])) as Record<string, Topic>
+export const topicById = Object.fromEntries([...topics, legacyAlgebraGlossaryTopic].map((topic) => [topic.id, topic])) as Record<string, Topic>
 export const algebraTopics = topics.filter((topic) => topic.domain === 'algèbre')
 export const geometryTopics = topics.filter((topic) => topic.domain === 'géométrie')
 export const alphabetisationTopics = topics.filter((topic) => topic.domain === 'alphabetisation')
@@ -157,6 +159,7 @@ export function topicsForDomain(domain: Domain, currentType?: string): Topic[] {
   if (isTpfFamilyDomain(domain)) return tcfTopics
   if (domain === 'tpm') return tpmTopics
   if (domain === 'français') return algebraTopics
+  if (domain === 'algèbre' && currentType === LEGACY_ALGEBRA_GLOSSARY) return [...algebraTopics, legacyAlgebraGlossaryTopic]
   const topicDomain = domain === LOGISTIQUE_EVALUATION_DOMAIN
     ? logistiqueTypeForDomain(currentType ?? '', domain)?.domain ?? 'logistique-afp'
     : domain
@@ -976,7 +979,7 @@ export const exerciseTypes: ExerciseType[] = [
   ...Object.values(mathTheoryUnitsByTopic).flat().map(({ id, topic, label }) =>
     theoryType(id, topic, label),
   ),
-  t('glossaire-algebre-mots', 'glossaire-algebre', 'Mots du glossaire', 'Définitions et schémas des termes d’algèbre (opérations, nombres…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: ALGEBRA_GLOSSARY.length }),
+  t(LEGACY_ALGEBRA_GLOSSARY, legacyAlgebraGlossaryTopic.id, 'Mots du glossaire', 'Définitions et schémas des termes d’algèbre (opérations, nombres…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: ALGEBRA_GLOSSARY.length }),
   t('glossaire-geometrie-mots', 'glossaire-geometrie', 'Mots du glossaire', 'Définitions et schémas des termes de géométrie (droite, segment, angle…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: GEOMETRY_GLOSSARY.length }),
 
   // —— Alphabétisation (ex-Lecture) ——
@@ -1095,6 +1098,14 @@ export const exerciseTypes: ExerciseType[] = [
   ...TCM_CSC_EXERCISE_TYPES,
   ...TCM_CFR_EXERCISE_TYPES,
 ]
+
+for (const { id: topic } of [...algebraTopics, ...geometryTopics]) {
+  const id = MATH_TOPIC_GLOSSARY_PREFIX + topic
+  const bank = mathGlossaryBank(id)
+  if (!bank) continue
+  exerciseTypes.push(t(id, topic, 'Glossaire', 'Notions du thème avec des définitions et des illustrations.',
+    '', 'texte', { preferredColumns: 1, preferredCount: bank.length, maxCount: bank.length, supportsNumberRange: false }))
+}
 
 /** Soutien FR : 17 types × chaque lettre / son (thèmes Voyelles → Sons complexes). */
 for (const def of allSoutienBankDefs()) {

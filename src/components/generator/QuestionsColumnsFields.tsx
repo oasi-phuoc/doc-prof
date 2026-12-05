@@ -1,5 +1,5 @@
 import { mathTheoryTopic } from '@/math/theory-lessons'
-import { mathGlossaryBank } from '@/math/glossary-banks'
+import { isMathTopicGlossary, mathGlossaryBank } from '@/math/glossary-banks'
 import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/math/guided-practice'
 import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
 import { GENEVA_MAP_ID, mapBackgroundLabels, REAL_MAP_GRID_LIMITS, realMapFamilies, realMapGrid, realMapPlan, realMapPlans } from '@/math/real-map-catalog'
@@ -409,6 +409,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               isVocabLearn ||
               isGramTheory ||
               mathTheoryTopic(activeBlock.exerciseType) ||
+              isMathTopicGlossary(activeBlock.exerciseType) ||
               isSocieteType(activeBlock.exerciseType) ||
               isLogistiqueReferenceType(activeBlock.exerciseType) ||
               (evalMode && activeBlock.logistiqueSelection &&

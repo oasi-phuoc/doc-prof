@@ -35,7 +35,8 @@ import { CfrGuidedExample } from '@/components/item-view/cfr-guided'
 import { MathGeometryExample } from '@/components/item-view/guided-geometry'
 import { FundamentalExample } from '@/components/item-view/fundamental-practice'
 import { ShortProblemExample } from '@/components/item-view/short-problems'
-import { LogistiqueGlossaryTable } from '@/components/item-view/logistique-glossary'
+import { LogistiqueGlossaryTable, MathGlossaryTable } from '@/components/item-view/glossary-table'
+import { isMathTopicGlossary } from '@/math/glossary-banks'
 import { exerciseTypeById, isDraftPadExercise } from '@/math/catalog'
 import { isGuidedColumnType, isSingleColumnPractice } from '@/math/guided-practice'
 import { isFundamentalPractice } from '@/math/fundamental-practice'
@@ -392,6 +393,17 @@ export function WorksheetSheet({
                   <LogistiqueGlossaryTable block={block}
                     onBreakAfter={interactiveTcfPageBreaks && onToggleTcfPageBreak
                       ? (index) => onToggleTcfPageBreak(index + 1, blockIndex, undefined, page) : undefined} />
+                </section>
+              </WorksheetSettingsScope>
+            )
+          }
+          if (isMathTopicGlossary(block.exerciseType)) {
+            const titleInHeader = showHeader && (institutional.documentTitle.trim() || page.title) === block.title
+            return (
+              <WorksheetSettingsScope target={activitySettingsTarget} key={`glossaire-${blockIndex}`}>
+                <section className="exercise-block" data-exercise-type={block.exerciseType}
+                  data-source-block-index={blockIndex} style={activityStyle}>
+                  <MathGlossaryTable block={block} caption={titleInHeader ? undefined : block.title} />
                 </section>
               </WorksheetSettingsScope>
             )

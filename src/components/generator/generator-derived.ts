@@ -1,6 +1,7 @@
 import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { grammarScenarios } from '@/grammaire/exercises/parcours'
 import { exerciseTypeById, isArchivedMathPractice, typesForTopic } from '@/math/catalog'
+import { isMathTopicGlossary } from '@/math/glossary-banks'
 import { isTpfFamilyDomain } from '@/tcf/catalog'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import { blockPointsTotal } from '@/tpm/test'
@@ -125,7 +126,8 @@ export function typeChoicesForBlock(
   const theory = choices.find((type) => type.id === theoryId)
   const savedType = exerciseTypeById[block.exerciseType]
   const practice = savedType && (isArchivedMathPractice(savedType.id) || block.topic === 'figures' && savedType.topic === 'vues-solides')
-    ? [...choices, savedType] : choices
+    ? [...choices.filter(({ id }) => !isMathTopicGlossary(id)), savedType, ...choices.filter(({ id }) => isMathTopicGlossary(id))]
+    : choices
   if (theory) return [theory, ...practice.filter((type) => type.id !== theoryId)]
   return savedType?.id === theoryId ? [savedType, ...practice] : practice
 }

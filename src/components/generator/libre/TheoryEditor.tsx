@@ -1,6 +1,6 @@
 import { isGrammarTheoryType, type GrammarTheoryBlock, type TheoryImageCell } from '@/francais/grammar-theory'
 import { logistiqueType } from '@/logistique/catalog'
-import { mathGlossaryBank, type GlossaryFigureId } from '@/math/glossary-banks'
+import { mathGlossaryBank } from '@/math/glossary-banks'
 import { mathTheoryTopic } from '@/math/theory-lessons'
 import type { MathItem } from '@/math/types'
 import { isSanteTheoryType } from '@/sante/catalog'
@@ -267,8 +267,9 @@ export function TheoryEditor({ exerciseType, items, onChange, fixedAssessmentSum
   const removable = Boolean(mathTheoryTopic(exerciseType)) || isGrammarTheoryType(exerciseType) ||
     isSocieteTheoryType(exerciseType) || isVieScolaireTheoryType(exerciseType) || isSanteTheoryType(exerciseType) || logistiqueType(exerciseType)?.kind === 'theorie'
   const glossaryBank = mathGlossaryBank(exerciseType)
-  const figures = new Map<GlossaryFigureId, string>()
+  const figures = new Map<string, string>()
   const heading = isTpmFamilyConsignesType(exerciseType) ? 'Consignes du test'
+    : glossaryBank ? 'Contenu du glossaire'
     : exerciseType === 'sante-soins-vocabulaire-a1' ? 'Contenu du vocabulaire' : 'Contenu de la théorie'
   for (const { id, figure, term } of glossaryBank ?? []) {
     if (id === figure || !figures.has(figure)) figures.set(figure, term)
@@ -306,8 +307,8 @@ export function TheoryEditor({ exerciseType, items, onChange, fixedAssessmentSum
               <TextField label="Notion" value={entry.term} onChange={(term) => update({ term })} />
               <TextField label="Définition" value={entry.definition} onChange={(definition) => update({ definition })} multiline />
               <TextField label="Exemple" value={entry.example ?? ''} onChange={(example) => update({ example })} multiline />
-              <SelectBox label="Schéma" value={entry.figure} onChange={(figure) => update({ figure })}>
-                <option value="">Sans schéma</option>
+              <SelectBox label="Illustration" value={entry.figure} onChange={(figure) => update({ figure })}>
+                <option value="">Sans illustration</option>
                 {[...figures].map(([figure, label]) => <option key={figure} value={figure}>{label}</option>)}
               </SelectBox>
               {items.length > 1 && (

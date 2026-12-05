@@ -1,42 +1,34 @@
-/** Entrées de glossaire maths (algèbre / géométrie) avec schéma PNG. */
+import { MATH_GLOSSARY_TOPICS } from './glossary-topics'
 
-export type GlossaryFigureId =
-  | 'nombre'
-  | 'chiffre'
-  | 'addition'
-  | 'soustraction'
-  | 'multiplication'
-  | 'division'
-  | 'somme'
-  | 'difference'
-  | 'produit'
-  | 'quotient'
-  | 'terme'
-  | 'egal'
-  | 'compare'
-  | 'pair-impair'
-  | 'point'
-  | 'droite'
-  | 'segment'
-  | 'demi-droite'
-  | 'angle'
-  | 'angle-droit'
-  | 'angle-aigu'
-  | 'angle-obtus'
-  | 'perpendiculaire'
-  | 'parallele'
-  | 'triangle'
-  | 'carre'
-  | 'rectangle'
-  | 'cercle'
-  | 'milieu'
-  | 'axe-symetrie'
+export const LEGACY_ALGEBRA_GLOSSARY = 'glossaire-algebre-mots'
+export const MATH_TOPIC_GLOSSARY_PREFIX = 'math-glossaire-'
 
 export type GlossaryEntry = {
   id: string
   term: string
   definition: string
-  figure: GlossaryFigureId
+  figure: string
+}
+
+const topicBanks = new Map<string, readonly GlossaryEntry[]>(
+  Object.entries(MATH_GLOSSARY_TOPICS).map(([topic, entries]) => [
+    MATH_TOPIC_GLOSSARY_PREFIX + topic,
+    entries.map(([id, term, definition]) => ({ id, term, definition, figure: `${topic}/${id}` })),
+  ]),
+)
+
+const figureDescriptions = new Map<string, string>(
+  Object.entries(MATH_GLOSSARY_TOPICS).flatMap(([topic, entries]) =>
+    entries.map(([id, , , alt]) => [`${topic}/${id}`, alt] as const),
+  ),
+)
+
+export function mathGlossaryFigureDescription(figure: string): string {
+  return figureDescriptions.get(figure) ?? ''
+}
+
+export function isMathTopicGlossary(typeId: string): boolean {
+  return topicBanks.has(typeId)
 }
 
 export const ALGEBRA_GLOSSARY: GlossaryEntry[] = [
@@ -96,7 +88,7 @@ export const GEOMETRY_GLOSSARY: GlossaryEntry[] = [
 ]
 
 export function mathGlossaryBank(typeId: string): readonly GlossaryEntry[] | undefined {
-  if (typeId === 'glossaire-algebre-mots') return ALGEBRA_GLOSSARY
+  if (typeId === LEGACY_ALGEBRA_GLOSSARY) return ALGEBRA_GLOSSARY
   if (typeId === 'glossaire-geometrie-mots') return GEOMETRY_GLOSSARY
-  return undefined
+  return topicBanks.get(typeId)
 }

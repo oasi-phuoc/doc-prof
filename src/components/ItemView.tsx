@@ -8,7 +8,6 @@ import { SantePracticeView } from './item-view/sante-pratique'
 import {PhraseSvcBlock} from './item-view/phrase-svc'
 import type { CoordShape, MathItem, PreviewMode } from '@/math/types'
 import { isWrittenProblem } from '@/math/problem-help'
-import type { GlossaryFigureId } from '@/math/glossary-banks'
 import type { TcfTypeReponse } from '@/tcf/types'
 import { TcfFormMarginIcons } from '@/components/tcf/TcfFormIcons'
 import { CardGrid } from '@/jeux/CardGrid'
@@ -457,7 +456,7 @@ export function ItemView({
           <div className={item.glossary.figure ? 'glossary-card' : 'glossary-card without-figure'}>
             {item.glossary.figure && (
               <div className="glossary-figure-wrap">
-                <GlossaryFigure id={item.glossary.figure as GlossaryFigureId} />
+                <GlossaryFigure id={item.glossary.figure} />
               </div>
             )}
             <div className="glossary-text">
