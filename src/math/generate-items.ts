@@ -1,4 +1,5 @@
 /** Tirage des items maths purs (nombres, opérations, fractions…) — extrait de generate.ts. */
+import { SUBTRACTION_IMAGES, subtractionObjectItems } from './subtraction-objects'
 import {
   generateSystemAddition,
   generateSystemSubstitution,
@@ -98,6 +99,7 @@ export function generateItems(
   orderAscending?: boolean,
   coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; realMap?: import('./types').RealMapSettings },
 ): MathItem[] {
+  if (typeId === SUBTRACTION_IMAGES) return subtractionObjectItems(rng, count)
   const tpm = tryGenerateTpmItems(typeId, count, rng)
   if (tpm) return tpm
   const tcmCsc = tryGenerateTcmCscItems(typeId, count, rng, worksheetSeed)

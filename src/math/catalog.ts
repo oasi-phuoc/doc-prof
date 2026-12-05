@@ -1,6 +1,8 @@
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
 import { MATH_THEORY_PREFIX, mathTheoryLessons } from './theory-lessons'
+import { SUBTRACTION_IMAGES } from './subtraction-objects'
+import { subtractionTheories } from './subtraction-theory'
 import { DECIMAL_LINE_PRACTICE, LENGTH_PRACTICE, PLACE_VALUE_PRACTICE, SHAPE_PRACTICE } from './fundamental-practice'
 import { SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
 import { ALGEBRA_GLOSSARY, GEOMETRY_GLOSSARY } from './glossary-banks'
@@ -152,6 +154,11 @@ const t = (
   visual: ExerciseType['visual'],
   extra: Partial<ExerciseType> = {},
 ): ExerciseType => ({ id, topic, label, description, instruction, visual, ...extra })
+
+const subtractionTheoryTypes = subtractionTheories.map(({ id, label, lesson }) =>
+  t(id, 'soustraction', label, lesson.goal, '', 'texte', {
+    preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false,
+  }))
 
 export const exerciseTypes: ExerciseType[] = [
   t(
@@ -527,8 +534,24 @@ export const exerciseTypes: ExerciseType[] = [
     { preferredColumns: 2 },
   ),
 
+  subtractionTheoryTypes[0]!,
+  t(SUBTRACTION_IMAGES, 'soustraction', 'Soustractions en images', 'Compter ce qui reste après avoir enlevé des objets.', 'Regardez les objets barrés. Comptez les objets qui restent. Complétez chaque soustraction.', 'ligne', {
+    preferredColumns: 2, preferredCount: 6, maxCount: 8, supportsNumberRange: false,
+  }),
   t('soustraction-ligne', 'soustraction', 'En ligne', 'Calculer 83 − 46 = ?', 'Calculez chaque soustraction.', 'ligne'),
+  subtractionTheoryTypes[1]!,
+  t(
+    'soustraction-decompose',
+    'soustraction',
+    'Calcul mental (décomposition)',
+    'Séparer dizaines et unités, les regrouper, puis écrire le résultat.',
+    'Effectuez les calculs comme dans l’exemple.',
+    'ligne',
+    { preferredColumns: 1 },
+  ),
+  subtractionTheoryTypes[2]!,
   t('soustraction-trou', 'soustraction', 'En ligne avec des trous', 'Compléter 83 − ? = 46 ou ? − 37 = 46.', 'Complétez le nombre manquant.', 'trou'),
+  subtractionTheoryTypes[3]!,
   t('soustraction-colonne', 'soustraction', 'En colonnes (nombres posés)', 'Les nombres sont déjà alignés dans le tableau.', 'Effectuez les soustractions en colonnes. Écrivez le résultat et les emprunts.', 'colonne', { preferredColumns: 2 }),
   t('soustraction-colonne-poser', 'soustraction', 'En colonnes (à poser)', 'Poser soi-même les nombres dans le tableau.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
   t(SUBTRACTION_EXCHANGE_TYPE, 'soustraction', 'Soustraction avec échange, pas à pas', 'Calculer une différence en échangeant une dizaine ou une centaine.', 'Calculez chaque soustraction.', 'colonne', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
@@ -550,15 +573,6 @@ export const exerciseTypes: ExerciseType[] = [
     'Retrouvez les en-têtes, puis complétez le tableau. Chaque case est le nombre de la ligne moins celui de la colonne.',
     'ligne',
     { preferredColumns: 2 },
-  ),
-  t(
-    'soustraction-decompose',
-    'soustraction',
-    'Calcul mental (décomposition)',
-    'Séparer dizaines et unités, les regrouper, puis écrire le résultat.',
-    'Effectuez les calculs comme dans l’exemple.',
-    'ligne',
-    { preferredColumns: 1 },
   ),
   t(
     'soustraction-tableau-melange',
@@ -837,7 +851,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('reperage-grille-oblique', 'reperage', 'Se repérer sur un quadrillage en biais', 'Suivre les colonnes en biais pour retrouver les cases.', 'Suivez la colonne qui part de la lettre. Cherchez la ligne qui porte le numéro.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('reperage-grille-circulaire', 'reperage', 'Se repérer sur des cercles', 'Lire et placer des symboles au croisement d’une ligne et d’un cercle.', 'Suivez la ligne de la lettre. Arrêtez-vous au cercle qui porte le numéro.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   ...CFR_GUIDED_TYPES,
-  ...Object.entries(mathTheoryLessons).map(([topic, lesson]) =>
+  ...Object.entries(mathTheoryLessons).filter(([topic]) => topic !== 'soustraction').map(([topic, lesson]) =>
     t(`${MATH_THEORY_PREFIX}${topic}`, topic, 'Théorie', lesson.title, '', 'texte', {
       preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false,
     }),

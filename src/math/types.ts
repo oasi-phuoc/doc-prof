@@ -573,6 +573,7 @@ export type MathItem = {
   /** Bloc de théorie grammaticale (fiche lecture seule). */
   theoryBlock?: GrammarTheoryBlock
   mathTheory?: import('./theory-lessons').MathTheoryLesson & { topic: string; stepNumbering?: MathTheoryStepNumbering }
+  subtractionObjects?: import('./subtraction-objects').SubtractionObjectGroup
   /** Coupure de page initiale après cette section de théorie, modifiable dans l’aperçu. */
   theoryPageBreakAfter?: boolean
   /** Style des fiches FALC révisées du catalogue Grammaire, y compris en mode Libre. */

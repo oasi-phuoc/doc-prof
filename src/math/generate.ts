@@ -1,4 +1,5 @@
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
+import { subtractionTheoryForType } from './subtraction-theory'
 import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logistique-pq/generate'
 import { mathTheoryLessons, mathTheoryTopic } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
@@ -144,6 +145,12 @@ function buildSingleBlock(
   const difficulty = config.difficulty ?? 'moyen'
   const fallbackTitle = type?.label ?? topic?.label ?? 'Exercices'
   const theoryTopic = mathTheoryTopic(config.exerciseType)
+  const subtractionTheory = config.domain === 'algèbre' ? subtractionTheoryForType(config.exerciseType) : undefined
+  if (subtractionTheory) return {
+    title: subtractionTheory.label,
+    instruction: '',
+    items: [{ layout: 'theory', mathTheory: { ...subtractionTheory.lesson, topic: 'soustraction' }, answer: '', noPoints: true }],
+  }
   if (theoryTopic && (config.domain === 'algèbre' || config.domain === 'géométrie' || isTpmDomain(config.domain))) {
     const { continuation = [], ...lesson } = mathTheoryLessons[theoryTopic]!
     const title = topicById[theoryTopic]?.label ?? lesson.title

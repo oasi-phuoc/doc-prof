@@ -1,11 +1,13 @@
 import { exerciseTypeById } from '@/math/catalog'
 import { parseAlphaType } from '@/alphabetisation/kinds'
 import { TRANSLATION_PRACTICE_TYPE } from '@/math/guided-practice'
+import { SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
 import { isCfrGuidedType } from '@/math/cfr-guided-practice'
 import { grammarScenarioFor } from '@/grammaire/exercises/parcours'
 
 // Les générateurs de ces séries utilisent leurs propres bornes et règles de tirage.
 const fixedDifficultyTypes = new Set([
+  SUBTRACTION_IMAGES,
   'nombres-compter-formes', 'nombres-position', 'nombres-decompose', 'nombres-comparer',
   'estimation-dizaine', 'multiples-reconnaitre', 'multiples-diviseurs',
   'fractions-identifier', 'fractions-colorier', 'fractions-lire-figure', 'fractions-vers-decimal',

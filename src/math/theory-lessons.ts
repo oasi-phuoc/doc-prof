@@ -3,6 +3,7 @@ import { mathTheorySupplements as extra } from './theory-supplements'
 import { simpleArithmeticTheory as simple } from './simple-arithmetic-theory'
 import { equationTheory } from './equation-theory'
 import { curriculumTheory } from './curriculum-theory'
+import { subtractionTheoryForType, type SubtractionTheoryDetails } from './subtraction-theory'
 
 export type MathTheoryRole = 'given' | 'step' | 'result'
 
@@ -17,6 +18,7 @@ export type MathTheoryLesson = {
   visualSrc?: string
   hideVisual?: boolean
   illustration?: string
+  subtraction?: SubtractionTheoryDetails
 }
 
 type MathTheoryCourse = MathTheoryLesson & { continuation?: MathTheoryLesson[] }
@@ -418,6 +420,7 @@ export const MATH_THEORY_PREFIX = 'math-theorie-'
 
 export function mathTheoryTopic(typeId: string): string | undefined {
   if (!typeId.startsWith(MATH_THEORY_PREFIX)) return undefined
+  if (subtractionTheoryForType(typeId)) return 'soustraction'
   const topic = typeId.slice(MATH_THEORY_PREFIX.length)
   return Object.hasOwn(mathTheoryLessons, topic) ? topic : undefined
 }

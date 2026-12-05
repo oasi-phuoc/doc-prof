@@ -257,7 +257,7 @@ export function WorksheetSheet({
     (Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson)
   const showFooter = !hideChrome && !isJeuxSheet
   const compactMathTheoryHeader = Boolean(asHalf) && hasMathTheory
-  const compactMathHeader = Boolean(asHalf) && (compactMathTheoryHeader || page.blocks.some(({ exerciseType }) =>
+  const compactMathHeader = Boolean(asHalf) && (compactMathTheoryHeader || page.items.some(({ subtractionObjects }) => subtractionObjects) || page.blocks.some(({ exerciseType }) =>
     isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType)))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'
   const isDraftPadPage = page.items.some(

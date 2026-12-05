@@ -1,0 +1,149 @@
+import type { SubtractionObjectGroup } from './subtraction-objects'
+import type { MathTheoryLesson } from './theory-lessons'
+
+type Example = {
+  label: string
+  text: string
+  calculation: string
+  objects?: SubtractionObjectGroup
+  column?: readonly [number, number]
+}
+
+export type SubtractionTheoryDetails = {
+  numeral: string
+  objectives: readonly [string, string]
+  recall: string
+  context: string
+  objects?: SubtractionObjectGroup
+  examples: readonly [Example, Example]
+  warning: string
+  takeaway: string
+}
+
+type SubtractionTheory = {
+  id: string
+  label: string
+  lesson: MathTheoryLesson & { subtraction: SubtractionTheoryDetails }
+}
+
+export const subtractionTheories: readonly SubtractionTheory[] = [
+  {
+    id: 'math-theorie-soustraction',
+    label: 'Théorie I · La soustraction jusqu’à 5',
+    lesson: {
+      title: 'La soustraction jusqu’à 5',
+      goal: 'Soustraire, c’est enlever une quantité.',
+      visualAlt: 'Cinq pommes au départ. Deux pommes sont barrées.',
+      words: [
+        ['5', 'Nombre au départ', 'given'],
+        ['−', 'Moins', 'step'],
+        ['3', 'Nombre qui reste', 'result'],
+      ],
+      steps: ['Je compte 5 pommes au départ.', 'Je barre les 2 pommes données.', 'Je compte les 3 pommes qui restent.'],
+      example: '5 − 2 = 3',
+      subtraction: {
+        numeral: 'I',
+        objectives: ['Enlever des objets.', 'Compter les objets qui restent.'],
+        recall: 'Je sais compter de 0 à 5. Zéro veut dire qu’il ne reste aucun objet.',
+        context: 'Inès a 5 pommes. Elle donne 2 pommes à Samir. Combien de pommes lui reste-t-il ?',
+        objects: { object: 'pomme', start: 5, removed: 2 },
+        examples: [
+          { label: 'Enlever une partie', text: 'Il y a 4 cahiers. On en range 1.', calculation: '4 − 1 = 3', objects: { object: 'cahier', start: 4, removed: 1 } },
+          { label: 'Tout enlever', text: 'Il y a 3 tasses. On les range toutes.', calculation: '3 − 3 = 0', objects: { object: 'tasse', start: 3, removed: 3 } },
+        ],
+        warning: 'On lit − « moins ». Pour trouver le résultat, compte seulement les objets qui restent.',
+        takeaway: 'Je pars d’une quantité. J’en enlève une partie. Je compte ce qui reste.',
+      },
+    },
+  },
+  {
+    id: 'math-theorie-soustraction-decomposition',
+    label: 'Théorie II · Décomposer',
+    lesson: {
+      title: 'Décomposer pour soustraire',
+      goal: 'Je sépare les dizaines et les unités pour calculer de tête.',
+      visualAlt: '',
+      words: [
+        ['54', '5 dizaines et 4 unités', 'given'],
+        ['23', '2 dizaines et 3 unités à enlever', 'step'],
+        ['31', 'Différence', 'result'],
+      ],
+      steps: ['Je décompose 54 en 50 et 4, puis 23 en 20 et 3.', 'J’enlève les dizaines. 50 − 20 = 30.', 'J’enlève les unités. 4 − 3 = 1.', 'Je réunis les dizaines et les unités qui restent. 30 + 1 = 31.'],
+      example: '54 − 23 = 50 − 20 + 4 − 3 = 31',
+      subtraction: {
+        numeral: 'II',
+        objectives: ['Séparer un nombre en dizaines et unités.', 'Soustraire les dizaines et les unités.'],
+        recall: 'Une dizaine vaut 10 unités. Par exemple, 54 = 50 + 4.',
+        context: 'Un atelier a 54 vis. On utilise 23 vis. Combien de vis reste-t-il ?',
+        examples: [
+          { label: 'Les unités suffisent', text: 'Enlève 20 à 60, puis 2 à 8. Réunis 40 et 6.', calculation: '68 − 22 = 40 + 6 = 46' },
+          { label: 'Les unités ne suffisent pas', text: 'Il reste 50 après les dizaines. Avec 3 unités, il en manque 5 pour en enlever 8. Retire ces 5 à 50.', calculation: '73 − 28 = 50 − 5 = 45' },
+        ],
+        warning: 'Dans 73 − 28, garde l’ordre 3 − 8 pour les unités. Le manque de 5 unités réduit le résultat des dizaines.',
+        takeaway: 'Je sépare les dizaines et les unités. Je garde l’ordre de la soustraction.',
+      },
+    },
+  },
+  {
+    id: 'math-theorie-soustraction-trous',
+    label: 'Théorie III · Les soustractions à trous',
+    lesson: {
+      title: 'Trouver le nombre manquant',
+      goal: 'La place du trou aide à choisir le calcul.',
+      visualAlt: '',
+      words: [
+        ['□', 'Nombre à trouver', 'given'],
+        ['−', 'Enlever', 'step'],
+        ['=', 'Les deux côtés ont la même valeur'],
+      ],
+      steps: ['Je lis le calcul et je repère où se trouve le trou.', 'Je trouve la quantité enlevée avec une soustraction. Je retrouve le nombre au départ avec une addition.', 'Je remplace le trou et je vérifie le calcul.'],
+      example: '8 − □ = 5 → 8 − 5 = 3 → 8 − 3 = 5',
+      subtraction: {
+        numeral: 'III',
+        objectives: ['Trouver la quantité enlevée.', 'Retrouver la quantité de départ.'],
+        recall: 'Si 5 + 3 = 8, alors 8 − 3 = 5 et 8 − 5 = 3.',
+        context: 'Il y a 8 cahiers sur la table. À la fin, il en reste 5. Combien de cahiers a-t-on rangés ?',
+        objects: { object: 'cahier', start: 8, removed: 3 },
+        examples: [
+          { label: 'Trou à la deuxième place', text: 'J’enlève ce qui reste à la quantité de départ.', calculation: '9 − □ = 4 → 9 − 4 = 5' },
+          { label: 'Trou au début', text: 'Je réunis la quantité enlevée et ce qui reste.', calculation: '□ − 3 = 6 → 6 + 3 = 9' },
+        ],
+        warning: 'Repère le trou avant de calculer. Dans □ − 3 = 6, le nombre cherché est le nombre au départ.',
+        takeaway: 'Je trouve le nombre, je le mets dans le trou, puis je vérifie l’égalité.',
+      },
+    },
+  },
+  {
+    id: 'math-theorie-soustraction-colonnes',
+    label: 'Théorie IV · Les soustractions en colonnes',
+    lesson: {
+      title: 'Poser une soustraction',
+      goal: 'J’aligne les chiffres et je commence par les unités.',
+      visualAlt: 'Soustraction de 17 à 42 avec échange d’une dizaine.',
+      words: [
+        ['D', 'Colonne des dizaines', 'given'],
+        ['U', 'Colonne des unités', 'given'],
+        ['Échange', '1 dizaine devient 10 unités', 'step'],
+        ['Différence', 'Résultat de la soustraction', 'result'],
+      ],
+      steps: ['J’écris les unités sous les unités et les dizaines sous les dizaines.', 'Si je manque d’unités, je change 1 dizaine en 10 unités.', 'Je calcule les unités, puis les dizaines.'],
+      example: '42 − 17 = 25 • Vérification : 25 + 17 = 42.',
+      subtraction: {
+        numeral: 'IV',
+        objectives: ['Aligner les chiffres dans les bonnes colonnes.', 'Faire un échange si nécessaire.'],
+        recall: 'Dans 42, il y a 4 dizaines et 2 unités. Cela vaut aussi 3 dizaines et 12 unités.',
+        context: 'Il y a 42 cartons au dépôt. On en expédie 17. Combien de cartons restent au dépôt ?',
+        examples: [
+          { label: 'Sans échange', text: '6 − 3 = 3 unités. 5 − 2 = 3 dizaines.', calculation: '56 − 23 = 33', column: [56, 23] },
+          { label: 'Avec un échange', text: '42 devient 3 dizaines et 12 unités. Calcule 12 − 7, puis 3 − 1.', calculation: '42 − 17 = 25', column: [42, 17] },
+        ],
+        warning: 'Après un échange, barre l’ancien chiffre. Avec un 0 aux dizaines, échange d’abord une centaine. Pour 302 − 178, tu obtiens 2 centaines, 9 dizaines et 12 unités avant de soustraire.',
+        takeaway: 'J’aligne les chiffres, je commence par les unités et je vérifie avec une addition.',
+      },
+    },
+  },
+]
+
+export function subtractionTheoryForType(type: string) {
+  return subtractionTheories.find(({ id }) => id === type)
+}
