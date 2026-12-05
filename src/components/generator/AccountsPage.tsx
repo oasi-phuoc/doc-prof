@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { ACTIVE_DOMAIN_OPTIONS, readAccessAccount } from '@/access'
+import { isLogistiquePqDomain } from '@/logistique/domains'
 import { FichesApiError, request, storeSyncPassword } from '@/fiches/api'
 import { readAccessPassword } from '@/fiches/password'
 import { Header } from './Header'
@@ -47,7 +48,7 @@ export function AccountsPage({ onOpenGenerator, onLogout }: { onOpenGenerator: (
   setError('')
   setMessage('')
   try {
-   const data = await request(`/users/${user.id}`, { method: 'PUT', body: JSON.stringify({ domains: user.domains }) }) as { domains: string[] }
+   const data = await request(`/users/${user.id}`, { method: 'PUT', body: JSON.stringify({ domains: user.domains.filter(domain => !isLogistiquePqDomain(domain)) }) }) as { domains: string[] }
    setUsers(current => current.map(entry => entry.id === user.id ? { ...entry, domains: data.domains } : entry))
    setMessage(`Accès enregistrés pour ${user.givenName} ${user.familyName}. Les domaines affichés seront actualisés à sa prochaine connexion.`)
   } catch (e) { handleRequestError(e, 'La modification a échoué.') }
@@ -65,6 +66,7 @@ export function AccountsPage({ onOpenGenerator, onLogout }: { onOpenGenerator: (
   finally { setBusy(null) }
  }
  const options = (selected: string[], change: (next: string[]) => void) => ACTIVE_DOMAIN_OPTIONS
+  .filter(d => !isLogistiquePqDomain(d.id))
   .map(d => <label key={d.id}><input type="checkbox" checked={selected.includes(d.id)} onChange={e => change(e.target.checked ? [...selected, d.id] : selected.filter(x => x !== d.id))}/>{d.label}</label>)
  return <div><Header onCreate={onOpenGenerator} rightSlot={<CatalogPageTools onLogout={onLogout}/>}/><main className="fiches-main">
   <h1>Comptes enseignants</h1><p>Choisissez les domaines autorisés pour chaque compte. La création peut se faire sans domaine.</p>

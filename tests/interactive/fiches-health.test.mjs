@@ -172,7 +172,7 @@ try {
       assert(!JSON.stringify(body).includes(code))
       assert.match(body.token, /^cfl_[a-f0-9]{64}$/)
       assert.equal(body.account, 'log')
-      assert.deepEqual(body.domains, ['logistique-afp'])
+      assert.deepEqual(body.domains, ['logistique-afp', 'logistique-pq'])
       assert(body.expiresAt > Date.now())
       const stored = h.db.prepare('SELECT token_hash, expires_at FROM logistique_sessions').get()
       assert.match(stored.token_hash, /^[a-f0-9]{64}$/)
@@ -189,9 +189,10 @@ try {
         } })
       }
       assert.equal((await save('logistique-afp')).response.status, 201)
+      assert.equal((await save('logistique-pq')).response.status, 201)
       assert.equal((await save('logistique-cfc')).response.status, 403)
       assert.equal((await save('algèbre')).response.status, 403)
-      assert.equal((await h.request('/fiches', body.token)).body.fiches.length, 1)
+      assert.equal((await h.request('/fiches', body.token)).body.fiches.length, 2)
       assert.equal((await h.request('/users', body.token)).response.status, 403)
 
       const expired = await login(code)
@@ -203,6 +204,31 @@ try {
       h.env.ACCESS_LOG = code
       assert.equal((await h.request('/auth/logout', fresh.body.token, { method: 'POST' })).response.status, 200)
       assert.equal((await h.request('/fiches', fresh.body.token)).response.status, 401)
+    } finally { h.close() }
+  })
+
+  await test('Logistique PQ est réservé à Log et Admin même avec une attribution explicite', async () => {
+    const h = harness()
+    try {
+      Object.assign(h.env, {
+        ACCESS_FULL: 'fixture-full', ACCESS_PARTIAL: 'fixture-partial',
+        ACCESS_DOMAINS_FULL: 'algèbre,logistique-pq', ACCESS_DOMAINS_PARTIAL: 'algèbre,logistique-pq',
+      })
+      const page = { domain: 'logistique-pq', exerciseType: 'logistique-pq-entretien-methode' }
+      const recipe = { version: 1, seed: 1, pages: [page], institutional: {}, evalMode: false,
+        pointsPerQuestion: 1, libreMode: false, libreSnapshot: null }
+      const options = { method: 'POST', body: { name: 'Entretien PQ', recipe } }
+      const saved = await h.request('/fiches', 'fixture-admin', options)
+      assert.equal(saved.response.status, 201)
+      assert.equal((await h.request('/fiches', 'fixture-admin')).body.fiches.length, 1)
+      for (const token of ['fixture-full', 'fixture-partial']) {
+        assert.equal((await h.request('/fiches', token, options)).response.status, 403)
+        assert.equal((await h.request('/fiches', token)).body.fiches.length, 0)
+        const mixed = { ...recipe, pages: [{ domain: 'algèbre', exerciseType: 'addition-ligne' }],
+          libreMode: true, libreSnapshot: [page] }
+        assert.equal((await h.request('/fiches', token, { ...options, body: { name: 'Mixte', recipe: mixed } })).response.status, 403)
+        assert.equal((await h.request(`/fiches/${saved.body.fiche.id}`, token, { method: 'DELETE' })).response.status, 403)
+      }
     } finally { h.close() }
   })
 } finally {

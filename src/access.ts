@@ -1,6 +1,6 @@
 import { readLogistiqueDomains, readSessionUser } from '@/fiches/session'
 import { clearAccessPassword, readAccessPassword } from '@/fiches/password'
-import { canonicalLogistiqueDomain, LOGISTIQUE_DOMAIN_OPTIONS } from '@/logistique/domains'
+import { canAccessLogistiquePq, canonicalLogistiqueDomain, isLogistiquePqDomain, LOGISTIQUE_DOMAIN_OPTIONS, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import type { Domain } from '@/math/types'
 
 /**
@@ -223,10 +223,14 @@ export function hasAccessCookie(): boolean {
 export function domainsForAccount(account: AccessAccount | null): Domain[] {
   if (!account) return []
   const user = readSessionUser()
-  if (user?.account === account) return orderDomains(Array.isArray(user.domains) ? user.domains as Domain[] : [])
-  if (account === 'admin') return orderDomains(adminDomainsFromEnv())
-  if (account === 'log') return orderDomains(readLogistiqueDomains())
-  return orderDomains(domainsFromEnv(account))
+  const domains = user?.account === account ? (Array.isArray(user.domains) ? user.domains as Domain[] : [])
+    : account === 'admin' ? adminDomainsFromEnv()
+    : account === 'log' ? readLogistiqueDomains()
+    : domainsFromEnv(account)
+  if (account === 'log' && domains.length === 0) return []
+  return orderDomains(canAccessLogistiquePq(account)
+    ? [...domains, LOGISTIQUE_PQ_DOMAIN]
+    : domains.filter((domain) => !isLogistiquePqDomain(domain)))
 }
 
 export function accountCanAccessDomain(account: AccessAccount | null, domain: Domain): boolean {

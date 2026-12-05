@@ -2,6 +2,9 @@ import { FICHE_BODY_MAX_CHARS } from '@/fiches/libre-metadata'
 import { clearAccessPassword, readAccessPassword, rememberAccessPassword } from '@/fiches/password'
 import { migrateDomainToken, parseFicheRecipe, type FicheRecipe, type SavedFiche } from '@/fiches/recipe'
 import type { Domain } from '@/math/types'
+import { readAccessAccount } from '@/access'
+import { canAccessLogistiquePq, isLogistiquePqDomain } from '@/logistique/domains'
+import { ficheUsesLogistiquePq } from '@/logistique-pq/access'
 
 export class FichesApiError extends Error {
   readonly code: 'config' | 'password' | 'unauthorized' | 'logistique-session' | 'forbidden' | 'network' | 'validation' | 'missing'
@@ -35,6 +38,7 @@ function parseSaved(value: unknown): SavedFiche | null {
   if (!Array.isArray(value.domains)) return null
   const recipe = parseFicheRecipe(value.recipe)
   if (!recipe) return null
+  if (!canAccessLogistiquePq(readAccessAccount()) && (value.domains.some(isLogistiquePqDomain) || ficheUsesLogistiquePq(value.recipe))) return null
   return {
     id: value.id,
     name: value.name,

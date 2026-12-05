@@ -1,6 +1,7 @@
 import { FICHE_BODY_MAX_CHARS, validLibreMetadata, validLibreRaster } from '../../../src/fiches/libre-metadata'
 import { validLogistiqueCataloguePages } from '../../../src/logistique/catalog'
-import { canonicalLogistiqueDomain, logistiqueAccessDomains, LOGISTIQUE_DOMAIN_OPTIONS, LOGISTIQUE_EVALUATION_DOMAIN } from '../../../src/logistique/domains'
+import { canAccessLogistiquePq, canonicalLogistiqueDomain, isLogistiquePqDomain, logistiqueAccessDomains, LOGISTIQUE_DOMAIN_OPTIONS, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '../../../src/logistique/domains'
+import { ficheUsesLogistiquePq } from '../../../src/logistique-pq/access'
 import { createPersonalAccount, handleAccounts, logistiqueSession, parsePersonalDomains, personalUser, safeEqual, type AccountsEnv } from './accounts'
 import { handleCompetitionRequest, type CompetitionEnv } from './competition'
 export { ClassroomCompetitionRoom } from './competition'
@@ -94,6 +95,7 @@ const ALL_DOMAINS = [
 ] as const
 
 const MAX_BODY = FICHE_BODY_MAX_CHARS
+const PERSONAL_DOMAIN_GRANTS = ALL_DOMAINS.filter((domain) => domain !== LOGISTIQUE_PQ_DOMAIN)
 
 function corsHeaders(request: Request): Headers {
   const headers = new Headers()
@@ -206,12 +208,10 @@ function allowedDomains(account: Account, env: Env): Set<string> {
 
 function canAccess(account: Account, domains: string[], env: Env, personalDomains?: ReadonlySet<string>): boolean {
   if (domains.length === 0) return false
-  if (personalDomains) return domains.every((domain) => personalDomains.has(domain))
-  if (account === 'admin') {
-    return domains.every((domain) => domain.length > 0 && domain.length < 40)
-  }
-  const allowed = allowedDomains(account, env)
-  return domains.every((domain) => allowed.has(domain))
+  const allowed = personalDomains ?? allowedDomains(account, env)
+  return domains.every((domain) => isLogistiquePqDomain(domain)
+    ? canAccessLogistiquePq(account)
+    : account === 'admin' && !personalDomains ? domain.length > 0 && domain.length < 40 : allowed.has(domain))
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -250,6 +250,7 @@ function domainsOf(recipe: Record<string, unknown>): string[] {
     const domain = String(page.domain)
     if (!domains.includes(domain)) domains.push(domain)
   }
+  if (!domains.some(isLogistiquePqDomain) && ficheUsesLogistiquePq(recipe)) domains.push(LOGISTIQUE_PQ_DOMAIN)
   return domains
 }
 
@@ -485,7 +486,7 @@ export default {
       }
       if (parts[0] === 'users') {
         if (account !== 'admin') return json(request, 403, { error: 'Cet accès est réservé à l’administrateur.' })
-        if (request.method === 'POST' && parts.length === 1) return await createPersonalAccount(request, env, ALL_DOMAINS, (status, body) => json(request, status, body))
+        if (request.method === 'POST' && parts.length === 1) return await createPersonalAccount(request, env, PERSONAL_DOMAIN_GRANTS, (status, body) => json(request, status, body))
         if (request.method === 'GET' && parts.length === 1) {
           const { results } = await env.DB.prepare('SELECT id, given_name, family_name, email, account, domains, verified_at FROM users ORDER BY family_name, given_name').all<{id:string;given_name:string;family_name:string;email:string;account:string;domains:string;verified_at:string|null}>()
           return json(request, 200, { users: (results ?? []).map(r => ({id:r.id,givenName:r.given_name,familyName:r.family_name,email:r.email,account:r.account,active:Boolean(r.verified_at),domains:JSON.parse(r.domains)})) })
@@ -494,7 +495,7 @@ export default {
           const raw = await request.text()
           if (raw.length > 4096) return json(request, 413, { error: 'La demande est trop volumineuse.' })
           let body: unknown; try { body=JSON.parse(raw) } catch { return json(request,400,{error:'La demande est illisible.'}) }
-          const domains = isRecord(body) ? parsePersonalDomains(body.domains, ALL_DOMAINS) : null
+          const domains = isRecord(body) ? parsePersonalDomains(body.domains, PERSONAL_DOMAIN_GRANTS) : null
           if (!domains) return json(request,400,{error:'Choisissez des domaines du catalogue.'})
           const target = await env.DB.prepare('SELECT id FROM users WHERE id = ?').bind(parts[1]).first<{id:string}>()
           if (!target) return json(request,404,{error:'Ce compte n’existe plus.'})
@@ -514,7 +515,9 @@ export default {
             const scope = readOnly ? sharedFicheDomains(row, domains) : domains
             if (!scope || !canAccess(account, scope, env, personalDomains)) return []
             if (readOnly && personalDomains && !canAccess('full', scope, env)) return []
-            return [toClient(row, domains, readOnly)]
+            const fiche = toClient(row, domains, readOnly)
+            if (!canAccessLogistiquePq(account) && ficheUsesLogistiquePq(fiche.recipe)) return []
+            return [fiche]
           })
         return privateJson(request, 200, { fiches })
       }
@@ -560,7 +563,8 @@ export default {
       if (existing && (user ? existing.owner_id !== user.id : account !== 'admin' && existing.owner_id !== null)) return json(request, 404, { error: 'Cette fiche n’existe plus.' })
       if (!existing) return json(request, 404, { error: 'Cette fiche n’existe plus.' })
       const existingDomains = JSON.parse(existing.domains) as string[]
-      if (!canAccess(account, existingDomains, env, personalDomains)) {
+      if (!canAccess(account, existingDomains, env, personalDomains) ||
+          (!canAccessLogistiquePq(account) && ficheUsesLogistiquePq(JSON.parse(existing.recipe)))) {
         return json(request, 403, { error: 'Ce compte ne peut pas modifier cette fiche.' })
       }
 

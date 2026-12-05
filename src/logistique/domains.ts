@@ -17,10 +17,19 @@ export function canonicalLogistiqueDomain(value: string) {
   return LOGISTIQUE_DOMAIN_OPTIONS.find(({ id }) => id === key)?.id
 }
 
+export function canAccessLogistiquePq(account: string | null) {
+  return account === 'admin' || account === 'log'
+}
+
+export function isLogistiquePqDomain(value: unknown) {
+  return typeof value === 'string' && canonicalLogistiqueDomain(value) === LOGISTIQUE_PQ_DOMAIN
+}
+
 export function logistiqueAccessDomains(value: string | undefined) {
   if (!value?.trim()) return LOGISTIQUE_DOMAIN_OPTIONS.map(({ id }) => id)
-  return [...new Set(value.split(/[,;|]/).flatMap((token) => {
+  const configured = value.split(/[,;|]/).flatMap((token) => {
     const domain = canonicalLogistiqueDomain(token)
     return domain ? [domain] : []
-  }))]
+  })
+  return configured.length > 0 ? [...new Set([...configured, LOGISTIQUE_PQ_DOMAIN])] : []
 }
