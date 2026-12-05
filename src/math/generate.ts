@@ -1,3 +1,4 @@
+import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { picturePracticeCapacity } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { subtractionTheoryForType } from './subtraction-theory'
@@ -951,7 +952,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           }
           const lesson = slice.items[0]?.mathTheory
           if ((page.domain === 'algèbre' || page.domain === 'géométrie') &&
-              lesson && (lesson.subtraction?.examples.length || lesson.guide?.geometry?.examples.length)) {
+              lesson && (lesson.subtraction?.examples.length || lesson.guide?.geometry?.examples.length || lesson.topic === MEASUREMENT_TOPIC)) {
             append([{ ...slice, mathStudyPage: 1 }])
             append([{ ...slice, title: '', instruction: '', mathStudyPage: 2 }])
           } else {

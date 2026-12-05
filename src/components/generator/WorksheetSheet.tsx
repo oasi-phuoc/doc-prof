@@ -275,13 +275,14 @@ export function WorksheetSheet({
   const mathStudyOpening = mathStudyLayout && hasMathTheory && (page.blocks[0]?.itemOffset ?? 0) === 0 && page.blocks[0]?.mathStudyPage !== 2 &&
     page.items.some(({ mathTheory }) => mathTheory && mathTheory.additionSheet?.page !== 2)
   const realMapPart = page.blocks[0]?.realMapPart
-  /** Les mini-fiches A5 ont leur en-tête. La page de questions d’un plan reprend son titre. */
+  const geometryContinuation = page.domain === 'géométrie' && page.blocks[0]?.mathStudyPage === 2
+  /** Les mini-fiches A5 ont leur en-tête. La suite d’une leçon de géométrie reprend son titre. */
   const showHeader =
-    !hideChrome && !isJeuxSheet && !page.cePosterSheet && realMapPart !== 'questions' &&
+    !hideChrome && !isJeuxSheet && !geometryContinuation && !page.cePosterSheet && realMapPart !== 'questions' &&
     (Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson || mathStudyOpening || studyOpening)
   const showFooter = !hideChrome && !isJeuxSheet
   const hasGuidedGrammar = page.items.some(({ grammarStudy }) => grammarStudy?.strict)
-  const compactMathHeader = hasGuidedGrammar || Boolean(asHalf) && (
+  const compactMathHeader = hasGuidedGrammar || (page.domain === 'géométrie' && hasMathTheory) || Boolean(asHalf) && (
     hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects }) => subtractionObjects) || page.blocks.some(({ exerciseType }) =>
       Boolean(picturePracticeCapacity(exerciseType, true)) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType)))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'
@@ -692,6 +693,7 @@ export function WorksheetSheet({
                       mathStudyLayout={mathStudyLayout}
                       studyTheory={studyTheory}
                       mathStudyPage={block.mathStudyPage}
+                      compactMathStudy={Boolean(asHalf)}
                       key={`${block.exerciseType}-${block.exerciseIndex}-${index}-${item.answer}-${tcfFormMode ?? ''}`}
                       item={printableItem}
                       assessmentPoints={isLogistiqueDomain(page.domain) && evalMode && !isTheoryBlock && !subquestionRange?.start && !subquestionRange?.hideSupport && !item.noPoints && perQ > 0

@@ -1,6 +1,7 @@
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { COMPARISON_ASSETS } from '@/math/comparison'
 import type { MathItem } from '@/math/types'
+import { MathIllustratedSteps } from './math-illustrated-steps'
 import { MathTheoryPanel as Panel } from './math-theory-panel'
 import './picture-worksheets.css'
 
@@ -75,26 +76,36 @@ function Ruler({ measure }: { measure: number }) {
   </svg>
 }
 
-export function RulerTheoryView({ lesson }: { lesson: Lesson }) {
+export function RulerTheoryView({ lesson, page }: { lesson: Lesson; page?: 1 | 2 }) {
   const plain = lesson.stepNumbering === 'plain'
-  return <article className="addition-theory picture-theory" data-theory-page="1" data-ruler-theory>
+  return <article className="addition-theory picture-theory is-geometry-theory" data-theory-page={page ?? 1} data-ruler-theory>
     <h2>{lesson.title}</h2>
-    <Panel title="Objectif" accent="goal"><p>{lesson.goal}</p></Panel>
-    <Panel title="Mots" accent="words"><dl className="ruler-glossary">
-      {lesson.words.map(([word, text, , image]) => <div key={word}><dt>{word}</dt><dd>{text}{image && <WorksheetImage {...image} />}</dd></div>)}
-    </dl></Panel>
-    <Panel title="Je découvre" number={1} plain={plain}>
-      {!lesson.hideVisual && (lesson.visualSrc ? <WorksheetImage src={lesson.visualSrc} alt={lesson.visualAlt} /> : <Ruler measure={5} />)}
-      <p>{lesson.example}</p>
-    </Panel>
-    <Panel title="Je mesure" number={2} plain={plain}>
-      <ol className="picture-steps">{lesson.steps.map((step, i) => <li key={i}>{step}</li>)}</ol>
-    </Panel>
-    <Panel title="Attention !" number={3} plain={plain} accent="attention">
-      <p>Le bord de la règle peut être avant le zéro. Place le premier point sur le trait du zéro.</p>
-    </Panel>
-    <Panel title="Je retiens" number={4} plain={plain} accent="summary">
-      <p>Je pars de zéro. Je lis la longueur au deuxième point. J’écris cm après le nombre.</p>
-    </Panel>
+    {page !== 2 && <>
+      <div className="addition-theory-header math-study-pair">
+        <Panel title="Objectif" accent="goal"><p>{lesson.goal}</p></Panel>
+        <Panel title="Mots" accent="words"><dl className="math-study-words">
+          {lesson.words.map(([word, text, , image]) => <div key={word}>
+            <dt>{word}</dt><dd>{text}{!lesson.hideVisual && image && <WorksheetImage {...image} />}</dd>
+          </div>)}
+        </dl></Panel>
+      </div>
+      <Panel title="Je découvre" number={1} plain={plain}>
+        {!lesson.hideVisual && (lesson.visualSrc ? <WorksheetImage src={lesson.visualSrc} alt={lesson.visualAlt} /> : <Ruler measure={5} />)}
+        <p>{lesson.example}</p>
+      </Panel>
+    </>}
+    {page !== 1 && <>
+      <Panel title="Je mesure" number={2} plain={plain}>
+        <MathIllustratedSteps steps={lesson.steps} lessonKey={lesson.hideVisual ? undefined : 'regle-zero'} plain={plain} />
+      </Panel>
+      <div className="addition-theory-header">
+        <Panel title="Attention !" accent="attention">
+          <p>Le bord de la règle peut être avant le zéro. Place le premier point sur le trait du zéro.</p>
+        </Panel>
+        <Panel title="Je retiens" accent="summary">
+          <p>Je pars de zéro. Je lis la longueur au deuxième point. J’écris cm après le nombre.</p>
+        </Panel>
+      </div>
+    </>}
   </article>
 }

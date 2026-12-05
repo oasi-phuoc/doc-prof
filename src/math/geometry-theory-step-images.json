@@ -1,0 +1,1413 @@
+{
+  "figures-familles": [
+    {
+      "step": "Avec 3 côtés, je reconnais un triangle.",
+      "alt": "La figure fermée avec trois côtés est un triangle.",
+      "file": "figures-familles-1.png"
+    },
+    {
+      "step": "Avec 4 côtés, je compare les longueurs et les angles.",
+      "alt": "Le rectangle et le parallélogramme ont quatre côtés. Les coins du rectangle sont droits.",
+      "file": "figures-familles-2.png"
+    },
+    {
+      "step": "Pour un cercle, le bord reste à la même distance du centre.",
+      "alt": "Trois rayons de même longueur relient le centre à des points du cercle.",
+      "file": "figures-familles-3.png"
+    }
+  ],
+  "figures-classer": [
+    {
+      "step": "Je compte les côtés.",
+      "alt": "La figure a quatre côtés.",
+      "file": "figures-classer-1.png"
+    },
+    {
+      "step": "Avec 4 côtés, je cherche les angles droits.",
+      "alt": "Les petits carrés signalent quatre angles droits.",
+      "file": "figures-classer-2.png"
+    },
+    {
+      "step": "Si les 4 côtés sont égaux, le rectangle est un carré.",
+      "alt": "Les quatre côtés de même longueur portent la même marque. C’est un carré.",
+      "file": "figures-classer-3.png"
+    }
+  ],
+  "figures": [
+    {
+      "step": "Je suis le bord pour compter les côtés.",
+      "alt": "Quatre côtés sont suivis et comptés.",
+      "file": "figures-1.png"
+    },
+    {
+      "step": "Je marque chaque sommet avec un point.",
+      "alt": "Les quatre sommets sont marqués par des points.",
+      "file": "figures-2.png"
+    },
+    {
+      "step": "Je cherche un coin qui se ferme comme le coin d’une feuille.",
+      "alt": "Les petits carrés signalent les angles droits.",
+      "file": "figures-3.png"
+    }
+  ],
+  "figures-angles": [
+    {
+      "step": "Je pose le coin de l’équerre sur le sommet.",
+      "alt": "Le coin droit de l’équerre est posé sur le sommet.",
+      "file": "figures-angles-1.png"
+    },
+    {
+      "step": "J’aligne un bord de l’équerre sur un côté.",
+      "alt": "Le bord du bas de l’équerre suit un côté de l’angle.",
+      "file": "figures-angles-2.png"
+    },
+    {
+      "step": "Je compare l’autre côté au deuxième bord de l’équerre.",
+      "alt": "Le second côté forme 45°. Il reste à l’intérieur du coin droit.",
+      "file": "figures-angles-3.png"
+    }
+  ],
+  "droites": [
+    {
+      "step": "Je regarde si les droites se coupent.",
+      "alt": "Les deux droites bleues se coupent.",
+      "file": "droites-1.png"
+    },
+    {
+      "step": "Si elles se coupent, je pose le coin droit de l’équerre dans l’angle.",
+      "alt": "Le coin de l’équerre est placé à l’intersection.",
+      "file": "droites-2.png"
+    },
+    {
+      "step": "Si les deux bords suivent les droites, elles sont perpendiculaires.",
+      "alt": "Les deux côtés du coin droit suivent les droites perpendiculaires.",
+      "file": "droites-3.png"
+    }
+  ],
+  "figures-tracer-parallele": [
+    {
+      "step": "Je pose un bord de l’équerre sur la droite.",
+      "alt": "Le bord horizontal de l’équerre suit la droite bleue.",
+      "file": "figures-tracer-parallele-1.png"
+    },
+    {
+      "step": "Je bloque une règle contre l’autre bord.",
+      "alt": "La règle verticale maintient le côté droit de l’équerre.",
+      "file": "figures-tracer-parallele-2.png"
+    },
+    {
+      "step": "Je fais glisser l’équerre et je trace le nouveau trait.",
+      "alt": "L’équerre monte contre la règle. Le trait vert est parallèle au trait bleu.",
+      "file": "figures-tracer-parallele-3.png"
+    }
+  ],
+  "figures-patron-theorie": [
+    {
+      "step": "Je compte 6 carrés de même taille.",
+      "alt": "Le patron possède six carrés de même taille, numérotés de 1 à 6.",
+      "file": "figures-patron-theorie-1.png"
+    },
+    {
+      "step": "Je choisis un carré comme base.",
+      "alt": "Le carré vert au milieu de la croix sert de base.",
+      "file": "figures-patron-theorie-2.png"
+    },
+    {
+      "step": "Je replie les côtés et je vérifie chaque face.",
+      "alt": "Les six carrés du patron recouvrent les six faces après pliage.",
+      "file": "figures-patron-theorie-3.png"
+    }
+  ],
+  "figures-points-vue-theorie": [
+    {
+      "step": "Je repère la flèche sur le plan.",
+      "alt": "Le point situe l’observateur au bord du plan.",
+      "file": "figures-points-vue-theorie-1.png"
+    },
+    {
+      "step": "Je regarde dans le sens de la pointe.",
+      "alt": "La pointe dirige le regard vers les trois objets.",
+      "file": "figures-points-vue-theorie-2.png"
+    },
+    {
+      "step": "Je cherche quel objet est devant, à gauche et à droite.",
+      "alt": "Dans le sens de la flèche, l’objet vert est devant. Le jaune est à gauche et le bleu à droite.",
+      "file": "figures-points-vue-theorie-3.png"
+    }
+  ],
+  "figures-copier-theorie": [
+    {
+      "step": "Je choisis un sommet de départ.",
+      "alt": "Le sommet de départ est marqué dans chaque quadrillage.",
+      "file": "figures-copier-theorie-1.png"
+    },
+    {
+      "step": "Je compte les carreaux à droite, à gauche, en haut ou en bas.",
+      "alt": "Pour atteindre le second sommet, je compte 3 cases à droite et 1 en haut.",
+      "file": "figures-copier-theorie-2.png"
+    },
+    {
+      "step": "Je place le sommet correspondant et je relie les points.",
+      "alt": "Les sommets correspondants sont placés et reliés.",
+      "file": "figures-copier-theorie-3.png"
+    }
+  ],
+  "agrandissement": [
+    {
+      "step": "Je choisis le point de départ.",
+      "alt": "Le point A marque le départ dans le modèle. A′ marque le départ dans le quadrillage du dessin.",
+      "file": "agrandissement-1.png"
+    },
+    {
+      "step": "Dans le modèle, je compte 2 cases sur la base.",
+      "alt": "Le segment orange couvre 2 cases sur la base du modèle.",
+      "file": "agrandissement-2.png"
+    },
+    {
+      "step": "Pour agrandir, je trace 4 cases sur la base.",
+      "alt": "À partir de A′, la flèche suit une base de 4 cases.",
+      "file": "agrandissement-3.png"
+    },
+    {
+      "step": "Je double aussi la hauteur et je relie les sommets.",
+      "alt": "Le grand triangle est fermé. La base passe de 2 à 4 cases. La hauteur passe de 1 à 2 cases.",
+      "file": "agrandissement-4.png"
+    }
+  ],
+  "regle-zero": [
+    {
+      "step": "Pose la règle le long du segment.",
+      "alt": "La règle est parallèle au segment.",
+      "file": "regle-zero-1.png"
+    },
+    {
+      "step": "Place le zéro sous le premier point.",
+      "alt": "La flèche aligne le premier point sur la graduation 0.",
+      "file": "regle-zero-2.png"
+    },
+    {
+      "step": "Lis la graduation sous le deuxième point.",
+      "alt": "Le deuxième point tombe sur 5 cm.",
+      "file": "regle-zero-3.png"
+    }
+  ],
+  "propriete-carre": [
+    {
+      "step": "Côtés : 4 de même longueur.",
+      "alt": "Côtés : 4 de même longueur.",
+      "file": "propriete-carre-1.png"
+    },
+    {
+      "step": "Sommets : 4.",
+      "alt": "Sommets : 4.",
+      "file": "propriete-carre-2.png"
+    },
+    {
+      "step": "Angles droits : 4.",
+      "alt": "Angles droits : 4.",
+      "file": "propriete-carre-3.png"
+    },
+    {
+      "step": "Paires de côtés parallèles : 2.",
+      "alt": "Paires de côtés parallèles : 2.",
+      "file": "propriete-carre-4.png"
+    },
+    {
+      "step": "Axes de symétrie : 4.",
+      "alt": "Axes de symétrie : 4.",
+      "file": "propriete-carre-5.png"
+    }
+  ],
+  "propriete-rectangle": [
+    {
+      "step": "Côtés : 4.",
+      "alt": "Côtés : 4.",
+      "file": "propriete-rectangle-1.png"
+    },
+    {
+      "step": "Côtés de même longueur : les côtés opposés.",
+      "alt": "Côtés de même longueur : les côtés opposés.",
+      "file": "propriete-rectangle-2.png"
+    },
+    {
+      "step": "Angles droits : 4.",
+      "alt": "Angles droits : 4.",
+      "file": "propriete-rectangle-3.png"
+    },
+    {
+      "step": "Paires de côtés parallèles : 2.",
+      "alt": "Paires de côtés parallèles : 2.",
+      "file": "propriete-rectangle-4.png"
+    },
+    {
+      "step": "Axes de symétrie de ce rectangle : 2.",
+      "alt": "Axes de symétrie de ce rectangle : 2.",
+      "file": "propriete-rectangle-5.png"
+    }
+  ],
+  "propriete-losange": [
+    {
+      "step": "Côtés : 4 de même longueur.",
+      "alt": "Côtés : 4 de même longueur.",
+      "file": "propriete-losange-1.png"
+    },
+    {
+      "step": "Sommets : 4.",
+      "alt": "Sommets : 4.",
+      "file": "propriete-losange-2.png"
+    },
+    {
+      "step": "Angles droits de ce losange : 0.",
+      "alt": "Angles droits de ce losange : 0.",
+      "file": "propriete-losange-3.png"
+    },
+    {
+      "step": "Paires de côtés parallèles : 2.",
+      "alt": "Paires de côtés parallèles : 2.",
+      "file": "propriete-losange-4.png"
+    },
+    {
+      "step": "Axes de symétrie de ce losange : 2.",
+      "alt": "Axes de symétrie de ce losange : 2.",
+      "file": "propriete-losange-5.png"
+    }
+  ],
+  "propriete-parallelogramme": [
+    {
+      "step": "Côtés : 4.",
+      "alt": "Côtés : 4.",
+      "file": "propriete-parallelogramme-1.png"
+    },
+    {
+      "step": "Paires de côtés parallèles : 2.",
+      "alt": "Paires de côtés parallèles : 2.",
+      "file": "propriete-parallelogramme-2.png"
+    },
+    {
+      "step": "Côtés de même longueur : les côtés opposés.",
+      "alt": "Côtés de même longueur : les côtés opposés.",
+      "file": "propriete-parallelogramme-3.png"
+    },
+    {
+      "step": "Angles opposés : égaux.",
+      "alt": "Angles opposés : égaux.",
+      "file": "propriete-parallelogramme-4.png"
+    },
+    {
+      "step": "Axes de symétrie de cette figure : 0.",
+      "alt": "Axes de symétrie de cette figure : 0.",
+      "file": "propriete-parallelogramme-5.png"
+    }
+  ],
+  "propriete-trapeze": [
+    {
+      "step": "Côtés : 4.",
+      "alt": "Côtés : 4.",
+      "file": "propriete-trapeze-1.png"
+    },
+    {
+      "step": "Paires de côtés parallèles : 1.",
+      "alt": "Paires de côtés parallèles : 1.",
+      "file": "propriete-trapeze-2.png"
+    },
+    {
+      "step": "Nom des côtés parallèles : les bases.",
+      "alt": "Nom des côtés parallèles : les bases.",
+      "file": "propriete-trapeze-3.png"
+    },
+    {
+      "step": "Angles droits de ce trapèze : 0.",
+      "alt": "Angles droits de ce trapèze : 0.",
+      "file": "propriete-trapeze-4.png"
+    },
+    {
+      "step": "Axes de symétrie de ce trapèze : 0.",
+      "alt": "Axes de symétrie de ce trapèze : 0.",
+      "file": "propriete-trapeze-5.png"
+    }
+  ],
+  "propriete-trapeze-isocele": [
+    {
+      "step": "Côtés : 4.",
+      "alt": "Côtés : 4.",
+      "file": "propriete-trapeze-isocele-1.png"
+    },
+    {
+      "step": "Paires de côtés parallèles : 1.",
+      "alt": "Paires de côtés parallèles : 1.",
+      "file": "propriete-trapeze-isocele-2.png"
+    },
+    {
+      "step": "Côtés non parallèles : égaux.",
+      "alt": "Côtés non parallèles : égaux.",
+      "file": "propriete-trapeze-isocele-3.png"
+    },
+    {
+      "step": "Angles droits : 0.",
+      "alt": "Angles droits : 0.",
+      "file": "propriete-trapeze-isocele-4.png"
+    },
+    {
+      "step": "Axes de symétrie : 1.",
+      "alt": "Axes de symétrie : 1.",
+      "file": "propriete-trapeze-isocele-5.png"
+    }
+  ],
+  "propriete-trapeze-rectangle": [
+    {
+      "step": "Côtés : 4.",
+      "alt": "Côtés : 4.",
+      "file": "propriete-trapeze-rectangle-1.png"
+    },
+    {
+      "step": "Paires de côtés parallèles : 1.",
+      "alt": "Paires de côtés parallèles : 1.",
+      "file": "propriete-trapeze-rectangle-2.png"
+    },
+    {
+      "step": "Angles droits : 2.",
+      "alt": "Angles droits : 2.",
+      "file": "propriete-trapeze-rectangle-3.png"
+    },
+    {
+      "step": "Axes de symétrie : 0.",
+      "alt": "Axes de symétrie : 0.",
+      "file": "propriete-trapeze-rectangle-4.png"
+    }
+  ],
+  "propriete-triangle": [
+    {
+      "step": "Côtés : 3 de longueurs différentes.",
+      "alt": "Côtés : 3 de longueurs différentes.",
+      "file": "propriete-triangle-1.png"
+    },
+    {
+      "step": "Sommets : 3.",
+      "alt": "Sommets : 3.",
+      "file": "propriete-triangle-2.png"
+    },
+    {
+      "step": "Angles droits de ce triangle : 0.",
+      "alt": "Angles droits de ce triangle : 0.",
+      "file": "propriete-triangle-3.png"
+    },
+    {
+      "step": "Axes de symétrie : 0.",
+      "alt": "Axes de symétrie : 0.",
+      "file": "propriete-triangle-4.png"
+    }
+  ],
+  "propriete-triangle-equilateral": [
+    {
+      "step": "Côtés : 3 de même longueur.",
+      "alt": "Côtés : 3 de même longueur.",
+      "file": "propriete-triangle-equilateral-1.png"
+    },
+    {
+      "step": "Sommets : 3.",
+      "alt": "Sommets : 3.",
+      "file": "propriete-triangle-equilateral-2.png"
+    },
+    {
+      "step": "Mesure de chaque angle : 60°.",
+      "alt": "Mesure de chaque angle : 60°.",
+      "file": "propriete-triangle-equilateral-3.png"
+    },
+    {
+      "step": "Angles droits : 0.",
+      "alt": "Angles droits : 0.",
+      "file": "propriete-triangle-equilateral-4.png"
+    },
+    {
+      "step": "Axes de symétrie : 3.",
+      "alt": "Axes de symétrie : 3.",
+      "file": "propriete-triangle-equilateral-5.png"
+    }
+  ],
+  "propriete-triangle-isocele": [
+    {
+      "step": "Côtés de même longueur sur ce dessin : 2.",
+      "alt": "Côtés de même longueur sur ce dessin : 2.",
+      "file": "propriete-triangle-isocele-1.png"
+    },
+    {
+      "step": "Sommets : 3.",
+      "alt": "Sommets : 3.",
+      "file": "propriete-triangle-isocele-2.png"
+    },
+    {
+      "step": "Angles à la base : égaux.",
+      "alt": "Angles à la base : égaux.",
+      "file": "propriete-triangle-isocele-3.png"
+    },
+    {
+      "step": "Angles droits de ce triangle : 0.",
+      "alt": "Angles droits de ce triangle : 0.",
+      "file": "propriete-triangle-isocele-4.png"
+    },
+    {
+      "step": "Axes de symétrie de ce triangle : 1.",
+      "alt": "Axes de symétrie de ce triangle : 1.",
+      "file": "propriete-triangle-isocele-5.png"
+    }
+  ],
+  "propriete-triangle-rectangle": [
+    {
+      "step": "Côtés : 3.",
+      "alt": "Côtés : 3.",
+      "file": "propriete-triangle-rectangle-1.png"
+    },
+    {
+      "step": "Sommets : 3.",
+      "alt": "Sommets : 3.",
+      "file": "propriete-triangle-rectangle-2.png"
+    },
+    {
+      "step": "Angles droits : 1.",
+      "alt": "Angles droits : 1.",
+      "file": "propriete-triangle-rectangle-3.png"
+    },
+    {
+      "step": "Côté en face de l’angle droit : l’hypoténuse.",
+      "alt": "Côté en face de l’angle droit : l’hypoténuse.",
+      "file": "propriete-triangle-rectangle-4.png"
+    },
+    {
+      "step": "Axes de symétrie de ce triangle : 0.",
+      "alt": "Axes de symétrie de ce triangle : 0.",
+      "file": "propriete-triangle-rectangle-5.png"
+    }
+  ],
+  "propriete-pentagone": [
+    {
+      "step": "Côtés : 5.",
+      "alt": "Côtés : 5.",
+      "file": "propriete-pentagone-1.png"
+    },
+    {
+      "step": "Sommets : 5.",
+      "alt": "Sommets : 5.",
+      "file": "propriete-pentagone-2.png"
+    },
+    {
+      "step": "Angles : 5.",
+      "alt": "Angles : 5.",
+      "file": "propriete-pentagone-3.png"
+    },
+    {
+      "step": "Nom de la famille : polygones.",
+      "alt": "Nom de la famille : polygones.",
+      "file": "propriete-pentagone-4.png"
+    }
+  ],
+  "propriete-cercle": [
+    {
+      "step": "Côtés droits : 0.",
+      "alt": "Côtés droits : 0.",
+      "file": "propriete-cercle-1.png"
+    },
+    {
+      "step": "Sommets : 0.",
+      "alt": "Sommets : 0.",
+      "file": "propriete-cercle-2.png"
+    },
+    {
+      "step": "Rayon : du centre au bord.",
+      "alt": "Rayon : du centre au bord.",
+      "file": "propriete-cercle-3.png"
+    },
+    {
+      "step": "Diamètre : deux fois le rayon.",
+      "alt": "Diamètre : deux fois le rayon.",
+      "file": "propriete-cercle-4.png"
+    },
+    {
+      "step": "Axes de symétrie : une infinité.",
+      "alt": "Axes de symétrie : une infinité.",
+      "file": "propriete-cercle-5.png"
+    }
+  ],
+  "propriete-ovale": [
+    {
+      "step": "Côtés droits : 0.",
+      "alt": "Côtés droits : 0.",
+      "file": "propriete-ovale-1.png"
+    },
+    {
+      "step": "Sommets : 0.",
+      "alt": "Sommets : 0.",
+      "file": "propriete-ovale-2.png"
+    },
+    {
+      "step": "Axes de symétrie de cette ellipse : 2.",
+      "alt": "Axes de symétrie de cette ellipse : 2.",
+      "file": "propriete-ovale-3.png"
+    },
+    {
+      "step": "Longueur des deux axes de cette ellipse : différente.",
+      "alt": "Longueur des deux axes de cette ellipse : différente.",
+      "file": "propriete-ovale-4.png"
+    }
+  ],
+  "propriete-cube": [
+    {
+      "step": "Faces planes : 6.",
+      "alt": "Faces planes : 6.",
+      "file": "propriete-cube-1.png"
+    },
+    {
+      "step": "Forme des faces : carrés.",
+      "alt": "Forme des faces : carrés.",
+      "file": "propriete-cube-2.png"
+    },
+    {
+      "step": "Arêtes : 12.",
+      "alt": "Arêtes : 12.",
+      "file": "propriete-cube-3.png"
+    },
+    {
+      "step": "Sommets : 8.",
+      "alt": "Sommets : 8.",
+      "file": "propriete-cube-4.png"
+    }
+  ],
+  "propriete-pave": [
+    {
+      "step": "Faces planes : 6.",
+      "alt": "Faces planes : 6.",
+      "file": "propriete-pave-1.png"
+    },
+    {
+      "step": "Forme des faces : rectangles.",
+      "alt": "Forme des faces : rectangles.",
+      "file": "propriete-pave-2.png"
+    },
+    {
+      "step": "Arêtes : 12.",
+      "alt": "Arêtes : 12.",
+      "file": "propriete-pave-3.png"
+    },
+    {
+      "step": "Sommets : 8.",
+      "alt": "Sommets : 8.",
+      "file": "propriete-pave-4.png"
+    }
+  ],
+  "propriete-cylindre": [
+    {
+      "step": "Bases planes : 2.",
+      "alt": "Bases planes : 2.",
+      "file": "propriete-cylindre-1.png"
+    },
+    {
+      "step": "Forme d’une base : disque.",
+      "alt": "Forme d’une base : disque.",
+      "file": "propriete-cylindre-2.png"
+    },
+    {
+      "step": "Surfaces courbes : 1.",
+      "alt": "Surfaces courbes : 1.",
+      "file": "propriete-cylindre-3.png"
+    },
+    {
+      "step": "Sommets : 0.",
+      "alt": "Sommets : 0.",
+      "file": "propriete-cylindre-4.png"
+    }
+  ],
+  "propriete-cone": [
+    {
+      "step": "Bases planes : 1.",
+      "alt": "Bases planes : 1.",
+      "file": "propriete-cone-1.png"
+    },
+    {
+      "step": "Forme de la base : disque.",
+      "alt": "Forme de la base : disque.",
+      "file": "propriete-cone-2.png"
+    },
+    {
+      "step": "Surfaces courbes : 1.",
+      "alt": "Surfaces courbes : 1.",
+      "file": "propriete-cone-3.png"
+    },
+    {
+      "step": "Sommets : 1.",
+      "alt": "Sommets : 1.",
+      "file": "propriete-cone-4.png"
+    }
+  ],
+  "propriete-sphere": [
+    {
+      "step": "Faces planes : 0.",
+      "alt": "Faces planes : 0.",
+      "file": "propriete-sphere-1.png"
+    },
+    {
+      "step": "Surfaces courbes : 1.",
+      "alt": "Surfaces courbes : 1.",
+      "file": "propriete-sphere-2.png"
+    },
+    {
+      "step": "Arêtes : 0.",
+      "alt": "Arêtes : 0.",
+      "file": "propriete-sphere-3.png"
+    },
+    {
+      "step": "Sommets : 0.",
+      "alt": "Sommets : 0.",
+      "file": "propriete-sphere-4.png"
+    }
+  ],
+  "proprietes-comparer": [
+    {
+      "step": "Je distingue les figures planes et les solides.",
+      "alt": "Un carré représenté à plat et un cube avec du relief.",
+      "file": "proprietes-comparer-1.png"
+    },
+    {
+      "step": "Je repère les propriétés données.",
+      "alt": "Les marques montrent quatre côtés égaux et quatre angles droits.",
+      "file": "proprietes-comparer-2.png"
+    },
+    {
+      "step": "Je choisis le nom le plus précis.",
+      "alt": "Cette combinaison de propriétés permet de nommer le carré.",
+      "file": "proprietes-comparer-3.png"
+    }
+  ],
+  "vues-solides-cote": [
+    {
+      "step": "Je me place au départ de la flèche.",
+      "alt": "L’observateur se place à l’origine de la flèche.",
+      "file": "vues-solides-cote-1.png"
+    },
+    {
+      "step": "Je regarde dans le sens de la pointe.",
+      "alt": "Le sens de la pointe dirige le regard vers les piles.",
+      "file": "vues-solides-cote-2.png"
+    },
+    {
+      "step": "Je cherche la pile la plus proche. Je regarde ce qui dépasse derrière elle.",
+      "alt": "Une pile basse masque le premier niveau. Les deux cubes bleus du haut restent visibles.",
+      "file": "vues-solides-cote-3.png"
+    }
+  ],
+  "vues-solides-dessus": [
+    {
+      "step": "Je regarde le plateau d’en haut.",
+      "alt": "La vue du dessus représente les piles par des cases.",
+      "file": "vues-solides-dessus-1.png"
+    },
+    {
+      "step": "Je garde le fond du plateau en haut du dessin.",
+      "alt": "Le bord du fond reste en haut sur le dessin.",
+      "file": "vues-solides-dessus-2.png"
+    },
+    {
+      "step": "Pour chaque pile, je repère sa case et la couleur du cube du haut.",
+      "alt": "La pile de 3 cubes bleus occupe une seule case, celle de son cube du haut.",
+      "file": "vues-solides-dessus-3.png"
+    }
+  ],
+  "vues-solides-fleches": [
+    {
+      "step": "Je pars d’une flèche sur le plan.",
+      "alt": "La flèche 6 est devant le bord vert du plan.",
+      "file": "vues-solides-fleches-1.png"
+    },
+    {
+      "step": "En biais, je vois deux côtés et le dessus.",
+      "alt": "Depuis ce coin, la vue montre le dessus et deux côtés.",
+      "file": "vues-solides-fleches-2.png"
+    },
+    {
+      "step": "Je compare les couleurs. J’écris le numéro de la flèche.",
+      "alt": "Le côté vert et sa bande orange correspondent à la vue 6.",
+      "file": "vues-solides-fleches-3.png"
+    }
+  ],
+  "figures-vues-cubes": [
+    {
+      "step": "De face, je regarde la hauteur dans chaque colonne.",
+      "alt": "La vue de face repère les hauteurs maximales 3, 1 et 2 dans les colonnes.",
+      "file": "figures-vues-cubes-1.png"
+    },
+    {
+      "step": "De côté, je regarde les hauteurs dans l’autre sens.",
+      "alt": "La vue de côté donne les hauteurs maximales 3 et 1 dans les rangées.",
+      "file": "figures-vues-cubes-2.png"
+    },
+    {
+      "step": "Sur le plan, j’écris le nombre de cubes dans chaque pile.",
+      "alt": "Le plan indique 3, 1 et 2 cubes sur les trois cases occupées.",
+      "file": "figures-vues-cubes-3.png"
+    }
+  ],
+  "figures-reconstruire-vues": [
+    {
+      "step": "Je lis les cases occupées sur la vue du dessus.",
+      "alt": "Trois cases sont occupées sur le plan du dessus.",
+      "file": "figures-reconstruire-vues-1.png"
+    },
+    {
+      "step": "Je regarde la hauteur dans chaque colonne de face.",
+      "alt": "La vue de face repère les hauteurs maximales 3, 1 et 2 dans les colonnes.",
+      "file": "figures-reconstruire-vues-2.png"
+    },
+    {
+      "step": "Je contrôle aussi la hauteur vue de côté.",
+      "alt": "La vue de côté donne les hauteurs maximales 3 et 1 dans les rangées.",
+      "file": "figures-reconstruire-vues-3.png"
+    }
+  ],
+  "regle": [
+    {
+      "step": "Je lis 2 cm au départ.",
+      "alt": "Le premier point tombe sur 2 cm.",
+      "file": "regle-1.png"
+    },
+    {
+      "step": "Je lis 7 cm à l’arrivée.",
+      "alt": "Le deuxième point tombe sur 7 cm.",
+      "file": "regle-2.png"
+    },
+    {
+      "step": "Je calcule 7 − 2 = 5 cm.",
+      "alt": "La longueur est la différence : 7 − 2 = 5 cm.",
+      "file": "regle-3.png"
+    }
+  ],
+  "conversions": [
+    {
+      "step": "Je sais que 1 m = 100 cm.",
+      "alt": "1 m = 100 cm",
+      "file": "conversions-1.png"
+    },
+    {
+      "step": "Pour passer de mètres à centimètres, je multiplie par 100.",
+      "alt": "2 × 100. 200 cm",
+      "file": "conversions-2.png"
+    },
+    {
+      "step": "Pour revenir aux mètres, je divise par 100.",
+      "alt": "200 ÷ 100. 2 m",
+      "file": "conversions-3.png"
+    }
+  ],
+  "mesures-melangees": [
+    {
+      "step": "Je lis 3 cm et 4 mm.",
+      "alt": "3 cm et 4 mm",
+      "file": "mesures-melangees-1.png"
+    },
+    {
+      "step": "Je change 3 cm en 30 mm.",
+      "alt": "3 cm = 30 mm",
+      "file": "mesures-melangees-2.png"
+    },
+    {
+      "step": "J’ajoute 30 mm et 4 mm.",
+      "alt": "30 mm + 4 mm = 34 mm",
+      "file": "mesures-melangees-3.png"
+    }
+  ],
+  "mesures-lire-echelle": [
+    {
+      "step": "Je lis 100 mL et 200 mL.",
+      "alt": "Les deux graduations indiquées sont 100 mL et 200 mL.",
+      "file": "mesures-lire-echelle-1.png"
+    },
+    {
+      "step": "Je compte 5 intervalles. Chaque pas vaut 20 mL.",
+      "alt": "Cinq intervalles identiques séparent 100 mL de 200 mL. Un intervalle vaut 20 mL.",
+      "file": "mesures-lire-echelle-2.png"
+    },
+    {
+      "step": "Je compte 2 pas après 100 mL.",
+      "alt": "Le niveau est deux intervalles après 100 mL, à 140 mL.",
+      "file": "mesures-lire-echelle-3.png"
+    }
+  ],
+  "mesures-etalon-theorie": [
+    {
+      "step": "Je reporte l’étalon sur la bande A.",
+      "alt": "Le même étalon est reporté quatre fois sur A.",
+      "file": "mesures-etalon-theorie-1.png"
+    },
+    {
+      "step": "Je fais pareil sur la bande B.",
+      "alt": "Le même étalon est reporté six fois sur B.",
+      "file": "mesures-etalon-theorie-2.png"
+    },
+    {
+      "step": "Je compare 4 étalons et 6 étalons.",
+      "alt": "La bande B est plus longue : 6 étalons contre 4.",
+      "file": "mesures-etalon-theorie-3.png"
+    }
+  ],
+  "conversions-surfaces-volumes": [
+    {
+      "step": "Sur un carré de 1 m, chaque côté vaut 10 dm.",
+      "alt": "1 m = 10 dm",
+      "file": "conversions-surfaces-volumes-1.png"
+    },
+    {
+      "step": "Je compte 10 × 10. Cela donne 100 dm².",
+      "alt": "10 × 10. 100 dm²",
+      "file": "conversions-surfaces-volumes-2.png"
+    },
+    {
+      "step": "Dans un cube, je compte aussi 10 couches.",
+      "alt": "Le cube a dix couches de cent décimètres cubes, soit mille décimètres cubes.",
+      "file": "conversions-surfaces-volumes-3.png"
+    }
+  ],
+  "conversions-masses-capacites": [
+    {
+      "step": "1 kg vaut 1 000 g. Je multiplie par 1 000.",
+      "alt": "1 kg = 1 000 g. × 1 000",
+      "file": "conversions-masses-capacites-1.png"
+    },
+    {
+      "step": "1 L vaut 1 000 mL. Je multiplie par 1 000.",
+      "alt": "1 L = 1 000 mL. × 1 000",
+      "file": "conversions-masses-capacites-2.png"
+    },
+    {
+      "step": "Pour revenir à l’unité de départ, je divise par 1 000.",
+      "alt": "mL → L. ÷ 1 000",
+      "file": "conversions-masses-capacites-3.png"
+    }
+  ],
+  "mesures-temps": [
+    {
+      "step": "Je lis 1 h et 15 min.",
+      "alt": "1 h 15 min",
+      "file": "mesures-temps-1.png"
+    },
+    {
+      "step": "Je change 1 h en 60 min.",
+      "alt": "1 h = 60 min",
+      "file": "mesures-temps-2.png"
+    },
+    {
+      "step": "J’ajoute 60 et 15.",
+      "alt": "60 + 15. 75 min",
+      "file": "mesures-temps-3.png"
+    }
+  ],
+  "perimetres": [
+    {
+      "step": "Je suis le bord du doigt.",
+      "alt": "Les longueurs du contour sont en centimètres. Tout le bord",
+      "file": "perimetres-1.png"
+    },
+    {
+      "step": "Je lis les longueurs des quatre côtés.",
+      "alt": "Les longueurs du contour sont en centimètres. 5 cm et 3 cm",
+      "file": "perimetres-2.png"
+    },
+    {
+      "step": "J’additionne ces longueurs en centimètres.",
+      "alt": "Les longueurs du contour sont en centimètres. 5 + 3 + 5 + 3 = 16 cm",
+      "file": "perimetres-3.png"
+    }
+  ],
+  "perimetres-cotes-egaux": [
+    {
+      "step": "Un losange a quatre côtés égaux.",
+      "alt": "Les longueurs du contour sont en centimètres. 4 côtés égaux",
+      "file": "perimetres-cotes-egaux-1.png"
+    },
+    {
+      "step": "Avec un côté de 4 cm, je calcule 4 × 4.",
+      "alt": "Les longueurs du contour sont en centimètres. 4 × 4 = 16 cm",
+      "file": "perimetres-cotes-egaux-2.png"
+    },
+    {
+      "step": "Dans un rectangle, les deux côtés opposés sont égaux.",
+      "alt": "Les longueurs du contour sont en centimètres. 2 × (5 + 3) = 16 cm",
+      "file": "perimetres-cotes-egaux-3.png"
+    }
+  ],
+  "perimetres-cercle-theorie": [
+    {
+      "step": "Un rayon de 3 cm donne un diamètre de 6 cm.",
+      "alt": "Rayon de 3 cm. Diamètre de 6 cm. 2 × 3 = 6 cm",
+      "file": "perimetres-cercle-theorie-1.png"
+    },
+    {
+      "step": "Je multiplie le diamètre par 3,14.",
+      "alt": "Cercle de diamètre 6 cm. 6 × 3,14 ≈ 18,84 cm",
+      "file": "perimetres-cercle-theorie-2.png"
+    },
+    {
+      "step": "Si je connais le tour, je divise par 2 × 3,14 pour trouver le rayon.",
+      "alt": "Cercle de diamètre 6 cm. 18,84 ÷ (2 × 3,14) = 3 cm",
+      "file": "perimetres-cercle-theorie-3.png"
+    }
+  ],
+  "perimetres-cotes-manquants": [
+    {
+      "step": "Le tour du triangle mesure 15 cm.",
+      "alt": "Les longueurs du contour sont en centimètres. P = 15 cm",
+      "file": "perimetres-cotes-manquants-1.png"
+    },
+    {
+      "step": "Je lis deux côtés de 4 cm et 5 cm.",
+      "alt": "Les longueurs du contour sont en centimètres. 4 cm et 5 cm",
+      "file": "perimetres-cotes-manquants-2.png"
+    },
+    {
+      "step": "Je retire ces deux longueurs à 15 cm.",
+      "alt": "Les longueurs du contour sont en centimètres. 15 − 4 − 5 = 6 cm",
+      "file": "perimetres-cotes-manquants-3.png"
+    }
+  ],
+  "perimetres-figure-composee": [
+    {
+      "step": "Je pars d’un coin. Je suis tout le bord.",
+      "alt": "Les longueurs du contour sont en centimètres. Tour du bord",
+      "file": "perimetres-figure-composee-1.png"
+    },
+    {
+      "step": "Je complète une longueur en comparant les côtés alignés.",
+      "alt": "Les longueurs du contour sont en centimètres. 5 − 2 = 3 cm",
+      "file": "perimetres-figure-composee-2.png"
+    },
+    {
+      "step": "J’ajoute seulement les longueurs du bord.",
+      "alt": "Les longueurs du contour sont en centimètres. 5 + 2 + 2 + 2 + 3 + 4 = 18 cm",
+      "file": "perimetres-figure-composee-3.png"
+    }
+  ],
+  "aires": [
+    {
+      "step": "Je compte 5 carreaux dans une rangée.",
+      "alt": "5 carreaux",
+      "file": "aires-1.png"
+    },
+    {
+      "step": "Je compte 3 rangées.",
+      "alt": "3 rangées",
+      "file": "aires-2.png"
+    },
+    {
+      "step": "Je multiplie 5 par 3 et j’écris cm².",
+      "alt": "5 × 3 = 15 cm²",
+      "file": "aires-3.png"
+    }
+  ],
+  "aires-bases-hauteurs": [
+    {
+      "step": "Je lis une base de 6 cm et une hauteur de 4 cm.",
+      "alt": "Base × hauteur",
+      "file": "aires-bases-hauteurs-1.png"
+    },
+    {
+      "step": "Pour un parallélogramme, je multiplie 6 par 4.",
+      "alt": "6 × 4 = 24 cm²",
+      "file": "aires-bases-hauteurs-2.png"
+    },
+    {
+      "step": "Pour le triangle, je prends la moitié.",
+      "alt": "24 ÷ 2 = 12 cm²",
+      "file": "aires-bases-hauteurs-3.png"
+    }
+  ],
+  "aires-trapeze-theorie": [
+    {
+      "step": "Je lis les bases de 8 cm et 4 cm.",
+      "alt": "Deux bases",
+      "file": "aires-trapeze-theorie-1.png"
+    },
+    {
+      "step": "J’additionne les bases. Je trouve 12 cm.",
+      "alt": "8 + 4 = 12 cm",
+      "file": "aires-trapeze-theorie-2.png"
+    },
+    {
+      "step": "Je multiplie par la hauteur 3 cm, puis je divise par 2.",
+      "alt": "12 × 3 ÷ 2 = 18 cm²",
+      "file": "aires-trapeze-theorie-3.png"
+    }
+  ],
+  "aires-disque-theorie": [
+    {
+      "step": "Avec un rayon de 3 cm, je fais 3 × 3.",
+      "alt": "3 × 3 = 9",
+      "file": "aires-disque-theorie-1.png"
+    },
+    {
+      "step": "Je multiplie le résultat par 3,14.",
+      "alt": "9 × 3,14 ≈ 28,26 cm²",
+      "file": "aires-disque-theorie-2.png"
+    },
+    {
+      "step": "Pour retrouver le rayon, je divise l’aire par 3,14 et je cherche la racine carrée.",
+      "alt": "√(28,26 ÷ 3,14) = 3 cm",
+      "file": "aires-disque-theorie-3.png"
+    }
+  ],
+  "aires-mesure-manquante": [
+    {
+      "step": "Pour un rectangle, je divise l’aire par la longueur.",
+      "alt": "24 ÷ 6 = 4 cm",
+      "file": "aires-mesure-manquante-1.png"
+    },
+    {
+      "step": "Pour un triangle, je double l’aire avant de diviser par la base.",
+      "alt": "(12 × 2) ÷ 6 = 4 cm",
+      "file": "aires-mesure-manquante-2.png"
+    },
+    {
+      "step": "Pour un trapèze, je double l’aire puis je divise par la somme des bases.",
+      "alt": "(18 × 2) ÷ (8 + 4) = 3 cm",
+      "file": "aires-mesure-manquante-3.png"
+    }
+  ],
+  "aires-decouper": [
+    {
+      "step": "Je trace une ligne pour obtenir deux rectangles.",
+      "alt": "Deux rectangles",
+      "file": "aires-decouper-1.png"
+    },
+    {
+      "step": "Je calcule 3 × 2 puis 2 × 2.",
+      "alt": "6 cm² et 4 cm²",
+      "file": "aires-decouper-2.png"
+    },
+    {
+      "step": "J’additionne 6 et 4.",
+      "alt": "6 + 4 = 10 cm²",
+      "file": "aires-decouper-3.png"
+    }
+  ],
+  "volumes": [
+    {
+      "step": "Je compte 3 × 2 = 6 cubes dans une couche.",
+      "alt": "3 × 2 = 6",
+      "file": "volumes-1.png"
+    },
+    {
+      "step": "Je compte 2 couches identiques.",
+      "alt": "2 couches de 6",
+      "file": "volumes-2.png"
+    },
+    {
+      "step": "Je multiplie 6 par 2.",
+      "alt": "6 × 2 = 12 cm³",
+      "file": "volumes-3.png"
+    }
+  ],
+  "volumes-base-hauteur": [
+    {
+      "step": "Pour un pavé, la base est un rectangle.",
+      "alt": "Base rectangle",
+      "file": "volumes-base-hauteur-1.png"
+    },
+    {
+      "step": "Pour un cylindre, la base est un disque.",
+      "alt": "Base disque",
+      "file": "volumes-base-hauteur-2.png"
+    },
+    {
+      "step": "Je calcule cette aire puis je multiplie par la hauteur.",
+      "alt": "6 cm² × 4 cm = 24 cm³",
+      "file": "volumes-base-hauteur-3.png"
+    }
+  ],
+  "volumes-cone-theorie": [
+    {
+      "step": "Je calcule l’aire du disque de base.",
+      "alt": "Base : 12,56 cm²",
+      "file": "volumes-cone-theorie-1.png"
+    },
+    {
+      "step": "Je multiplie par la hauteur du cône.",
+      "alt": "12,56 × 6 = 75,36",
+      "file": "volumes-cone-theorie-2.png"
+    },
+    {
+      "step": "Je divise le résultat par 3.",
+      "alt": "75,36 ÷ 3 = 25,12 cm³",
+      "file": "volumes-cone-theorie-3.png"
+    }
+  ],
+  "volumes-sphere-theorie": [
+    {
+      "step": "Je lis un rayon de 3 cm.",
+      "alt": "Rayon : 3 cm",
+      "file": "volumes-sphere-theorie-1.png"
+    },
+    {
+      "step": "Je calcule 3 × 3 × 3. Je trouve 27.",
+      "alt": "3 × 3 × 3 = 27",
+      "file": "volumes-sphere-theorie-2.png"
+    },
+    {
+      "step": "Je multiplie 27 par 4 et par 3,14, puis je divise par 3.",
+      "alt": "27 × 4 × 3,14 ÷ 3 ≈ 113,04 cm³",
+      "file": "volumes-sphere-theorie-3.png"
+    }
+  ],
+  "volumes-mesure-manquante": [
+    {
+      "step": "Pour un pavé ou un cylindre, je divise par l’aire de la base.",
+      "alt": "24 ÷ 6 = 4 cm",
+      "file": "volumes-mesure-manquante-1.png"
+    },
+    {
+      "step": "Pour un cône, je multiplie d’abord le volume par 3.",
+      "alt": "(25,12 × 3) ÷ 12,56 = 6 cm",
+      "file": "volumes-mesure-manquante-2.png"
+    },
+    {
+      "step": "Dans un cube, je cherche une même longueur utilisée trois fois.",
+      "alt": "27 cm³ 3 × 3 × 3 = 27",
+      "file": "volumes-mesure-manquante-3.png"
+    }
+  ],
+  "reperage-grilles-obliques": [
+    {
+      "step": "Je trouve la colonne B.",
+      "alt": "La colonne B est colorée.",
+      "file": "reperage-grilles-obliques-1.png"
+    },
+    {
+      "step": "Je suis cette colonne jusqu’à la ligne 2.",
+      "alt": "La flèche suit B jusqu’à la ligne 2.",
+      "file": "reperage-grilles-obliques-2.png"
+    },
+    {
+      "step": "Je place le symbole au milieu de la case B2.",
+      "alt": "L’étoile est dans la case B2.",
+      "file": "reperage-grilles-obliques-3.png"
+    }
+  ],
+  "reperage-cercles": [
+    {
+      "step": "Je repère la ligne B.",
+      "alt": "La ligne B part du centre.",
+      "file": "reperage-cercles-1.png"
+    },
+    {
+      "step": "Je trouve le cercle numéro 2. Je compte depuis le centre.",
+      "alt": "Je compte les cercles depuis le centre. Le deuxième est souligné.",
+      "file": "reperage-cercles-2.png"
+    },
+    {
+      "step": "Je place le symbole où les deux traits se croisent.",
+      "alt": "L’étoile est au croisement de la ligne B et du cercle 2.",
+      "file": "reperage-cercles-3.png"
+    }
+  ],
+  "reperage-cases-theorie": [
+    {
+      "step": "Je cherche B en haut du plan.",
+      "alt": "La colonne B est colorée.",
+      "file": "reperage-cases-theorie-1.png"
+    },
+    {
+      "step": "Je descends jusqu’à la ligne 3.",
+      "alt": "La flèche suit B jusqu’à la ligne 3.",
+      "file": "reperage-cases-theorie-2.png"
+    },
+    {
+      "step": "Je lis le nom près du point dans cette case.",
+      "alt": "La gare est dans la case B3.",
+      "file": "reperage-cases-theorie-3.png"
+    }
+  ],
+  "reperage-trajet-theorie": [
+    {
+      "step": "Je repère le départ et l’arrivée.",
+      "alt": "D marque le départ et A l’arrivée.",
+      "file": "reperage-trajet-theorie-1.png"
+    },
+    {
+      "step": "Je suis les directions autorisées.",
+      "alt": "Le premier trajet avance de 7 cases vers l’est et de 4 vers le nord.",
+      "file": "reperage-trajet-theorie-2.png"
+    },
+    {
+      "step": "Je compare les nombres de pas de deux trajets.",
+      "alt": "Les deux trajets horizontaux et verticaux font chacun 11 pas.",
+      "file": "reperage-trajet-theorie-3.png"
+    }
+  ],
+  "reperage": [
+    {
+      "step": "Je pars de l’origine O.",
+      "alt": "O est l’origine du repère.",
+      "file": "reperage-1.png"
+    },
+    {
+      "step": "Je vais de 3 carreaux vers la droite.",
+      "alt": "La flèche avance de 3 carreaux vers la droite.",
+      "file": "reperage-2.png"
+    },
+    {
+      "step": "Je monte de 2 carreaux et je place le point A.",
+      "alt": "Depuis le troisième carreau, la flèche monte de 2. A est en (3 ; 2).",
+      "file": "reperage-3.png"
+    }
+  ],
+  "reperage-quatre-cadrans": [
+    {
+      "step": "Pour (−2 ; 3), je vais deux cases à gauche.",
+      "alt": "La flèche part de O et va de 2 cases vers la gauche.",
+      "file": "reperage-quatre-cadrans-1.png"
+    },
+    {
+      "step": "Je monte de trois cases. Je place le point.",
+      "alt": "La deuxième flèche monte de 3 cases jusqu’au point (−2 ; 3).",
+      "file": "reperage-quatre-cadrans-2.png"
+    },
+    {
+      "step": "Si le point est donné, je défais les pas pour trouver l’origine.",
+      "alt": "Pour retrouver O, je descends de 3 cases puis je vais de 2 cases à droite.",
+      "file": "reperage-quatre-cadrans-3.png"
+    }
+  ],
+  "reperage-droites-theorie": [
+    {
+      "step": "Je repère le croisement et je descends pour lire x.",
+      "alt": "La projection sur l’axe horizontal permet de lire x = 2.",
+      "file": "reperage-droites-theorie-1.png"
+    },
+    {
+      "step": "Je vais vers l’axe vertical pour lire y.",
+      "alt": "La projection sur l’axe vertical permet de lire y = 2.",
+      "file": "reperage-droites-theorie-2.png"
+    },
+    {
+      "step": "Pour tracer une droite, je place deux points et je les relie à la règle.",
+      "alt": "Deux points de même hauteur permettent de tracer la droite y = 2.",
+      "file": "reperage-droites-theorie-3.png"
+    }
+  ],
+  "translation": [
+    {
+      "step": "Je pars du point A.",
+      "alt": "Le point A est le sommet de départ.",
+      "file": "translation-1.png"
+    },
+    {
+      "step": "Je vais 3 cases à droite et 1 vers le haut.",
+      "alt": "Le trajet part de A, avance de 3 cases à droite et monte de 1 case.",
+      "file": "translation-2.png"
+    },
+    {
+      "step": "Je refais ces pas pour chaque sommet.",
+      "alt": "Chaque autre sommet suit le même déplacement.",
+      "file": "translation-3.png"
+    },
+    {
+      "step": "Je relie les nouveaux points.",
+      "alt": "Les nouveaux points sont reliés et forment le même triangle décalé.",
+      "file": "translation-4.png"
+    }
+  ],
+  "rotation": [
+    {
+      "step": "Je repère le centre O.",
+      "alt": "O est au centre de la rotation.",
+      "file": "rotation-1.png"
+    },
+    {
+      "step": "Je suis la flèche pour tourner A d’un quart de tour.",
+      "alt": "La flèche fait un quart de tour autour de O en partant de A.",
+      "file": "rotation-2.png"
+    },
+    {
+      "step": "Je garde la même distance entre le centre et le point.",
+      "alt": "Les marques sur les rayons indiquent que OA et OA′ ont la même longueur.",
+      "file": "rotation-3.png"
+    },
+    {
+      "step": "Je tourne les autres sommets et je les relie.",
+      "alt": "Les autres sommets tournent du même angle autour de O. Le triangle obtenu est relié.",
+      "file": "rotation-4.png"
+    }
+  ],
+  "symetrie-axiale": [
+    {
+      "step": "Je repère l’axe.",
+      "alt": "L’axe vertical est en pointillés.",
+      "file": "symetrie-axiale-1.png"
+    },
+    {
+      "step": "Depuis A, je compte les carreaux jusqu’à l’axe à angle droit.",
+      "alt": "Trois cases séparent A de l’axe, à angle droit.",
+      "file": "symetrie-axiale-2.png"
+    },
+    {
+      "step": "Je place A′ à la même distance, de l’autre côté.",
+      "alt": "A′ se situe à 3 cases de l’axe, de l’autre côté.",
+      "file": "symetrie-axiale-3.png"
+    },
+    {
+      "step": "Je fais pareil pour les autres sommets. Je relie les points.",
+      "alt": "Chaque sommet est reporté à la même distance de l’axe. Les nouveaux sommets sont reliés.",
+      "file": "symetrie-axiale-4.png"
+    }
+  ],
+  "transformations-coordonnees-theorie": [
+    {
+      "step": "Pour le miroir horizontal, je garde x et j’inverse y.",
+      "alt": "P(2 ; 3) et P′(2 ; −3) sont à la même distance de l’axe horizontal.",
+      "file": "transformations-coordonnees-theorie-1.png"
+    },
+    {
+      "step": "Pour le miroir vertical, j’inverse x et je garde y.",
+      "alt": "P(2 ; 3) et P′(−2 ; 3) sont à la même distance de l’axe vertical.",
+      "file": "transformations-coordonnees-theorie-2.png"
+    },
+    {
+      "step": "Pour le demi-tour autour de l’origine, j’inverse les deux signes.",
+      "alt": "Le demi-tour autour de O donne P′(−2 ; −3). O est au milieu du segment.",
+      "file": "transformations-coordonnees-theorie-3.png"
+    }
+  ],
+  "symetrie-centrale": [
+    {
+      "step": "Je trace la ligne de A à O.",
+      "alt": "Le segment orange relie A au centre O.",
+      "file": "symetrie-centrale-1.png"
+    },
+    {
+      "step": "Je continue sur la même ligne après O.",
+      "alt": "La ligne continue après O, dans la même direction.",
+      "file": "symetrie-centrale-2.png"
+    },
+    {
+      "step": "Je place A′ à la même distance de O que A.",
+      "alt": "Les marques signalent que AO et OA′ ont la même longueur.",
+      "file": "symetrie-centrale-3.png"
+    },
+    {
+      "step": "Je fais pareil pour chaque sommet. Je relie les points.",
+      "alt": "Les trois nouveaux sommets sont reliés. O est le milieu entre chaque sommet et son image.",
+      "file": "symetrie-centrale-4.png"
+    }
+  ],
+  "transformations-axes-theorie": [
+    {
+      "step": "J’essaie un premier axe.",
+      "alt": "Le trait en pointillés propose un pli vertical.",
+      "file": "transformations-axes-theorie-1.png"
+    },
+    {
+      "step": "Je vérifie que les deux moitiés se recouvrent.",
+      "alt": "Les flèches montrent comment les deux moitiés du carré se recouvrent au pli.",
+      "file": "transformations-axes-theorie-2.png"
+    },
+    {
+      "step": "Je cherche d’autres plis qui fonctionnent.",
+      "alt": "Quatre plis sont tracés : vertical, horizontal et deux diagonales.",
+      "file": "transformations-axes-theorie-3.png"
+    }
+  ]
+}

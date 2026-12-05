@@ -102,3 +102,13 @@ Les quadrillages se lisent par colonne et ligne. Sur le repère circulaire, la l
 Dans **Dessiner les trois vues d’un solide**, un exemple FALC montre un premier modèle, puis les trois vues à dessiner. Chaque exercice réserve une page au solide et aux quadrillages vides de face, du côté droit et du dessus. Les deux flèches fixent les points de vue et le bord avant se place en bas de la vue de dessus. Le corrigé colore les carreaux visibles sur les mêmes quadrillages. Le niveau facile part de petits modèles et le niveau avancé introduit des piles plus hautes qui se cachent en partie.
 
 Dans **Dessiner un solide à partir des trois vues**, l’élève repère la place et la couleur d’une pile sur la vue de dessus. Il compte sa hauteur de face ou du côté droit, puis dessine les cubes sur un quadrillage isométrique. Le plateau au sol indique l’avant et le côté droit. Chaque pile a une seule couleur et son sommet est visible dans au moins une des deux vues de côté. Le corrigé dessine le solide en couleur sur le même plateau. Un exemple FALC accompagne le premier modèle du lot.
+
+## Audit des théories de géométrie illustrées
+
+Les 73 leçons des dix thèmes ont été relues. Les 253 schémas suivent les étapes déjà présentes et les propriétés à observer. Le glossaire de géométrie contient également 22 définitions illustrées.
+
+- Sur un quadrillage, l’agrandissement montre le départ, la base de 2 cases, la nouvelle base de 4 cases et la hauteur qui passe de 1 à 2 cases.
+- La règle montre le placement sur le zéro et la lecture au second point. La leçon de conversion montre aussi comment soustraire les deux graduations quand le segment commence après zéro.
+- Les schémas distinguent les propriétés des figures, les points de vue sur les solides, les mesures, le repérage et les constructions. Ils utilisent des flèches, des marques et des textes alternatifs. [Source des illustrations](../../scripts/build-geometry-theory-steps.py)
+
+Le contrôle Chromium a vérifié les 80 entrées du générateur, y compris les anciennes fiches thématiques, en A4 et en double A5. Il a contrôlé le chargement des images, la correspondance avec les étapes et les débordements sur 750 pages ou demi-pages. En mode Libre, un schéma suit le texte exact de son étape si celle-ci est déplacée.

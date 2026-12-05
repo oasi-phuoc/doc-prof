@@ -2,6 +2,7 @@ import { COMPARISON_TOPIC } from '@/math/comparison'
 import { MEASUREMENT_TOPIC } from '@/math/measurement-pictures'
 import { ComparisonTheoryView, RulerTheoryView } from './picture-theories'
 import type { MathItem } from '@/math/types'
+import { geometryTopics } from '@/math/catalog'
 import { SHAPE_PROPERTIES_TOPIC, shapeStudies } from '@/math/shape-properties'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { MathStudySheet } from './math-study-sheet'
@@ -14,13 +15,14 @@ const visuals = import.meta.glob<string>(['../../math/media/theory/*.png', '../.
   query: '?url',
 })
 
-export function MathTheoryView({ lesson, studyLayout, studyPage }: {
+export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
   lesson: NonNullable<MathItem['mathTheory']>
   studyLayout?: boolean
   studyPage?: 1 | 2
+  compact?: boolean
 }) {
   if (lesson.topic === COMPARISON_TOPIC) return <ComparisonTheoryView lesson={lesson} />
-  if (lesson.topic === MEASUREMENT_TOPIC) return <RulerTheoryView lesson={lesson} />
+  if (lesson.topic === MEASUREMENT_TOPIC) return <RulerTheoryView lesson={lesson} page={studyPage} />
   if (lesson.numberWords) return <FrenchNumberChart title={lesson.title} />
   if (lesson.additionSheet) return <AdditionTheoryView lesson={lesson} sheet={lesson.additionSheet} />
 
@@ -32,8 +34,11 @@ export function MathTheoryView({ lesson, studyLayout, studyPage }: {
     : undefined
   const shapeImage = archivedShape && visuals[`../../math/media/theory/falc/propriete-${archivedShape.id}.png`]
   const image = lesson.visualSrc || shapeImage || (lesson.illustration || !lesson.subtraction ? defaultImage : undefined)
+  const stepsKey = archivedShape ? `propriete-${archivedShape.id}`
+    : lesson.topic === SHAPE_PROPERTIES_TOPIC && lesson.illustration === 'figures-familles' ? 'proprietes-comparer'
+      : geometryTopics.some(({ id }) => id === lesson.topic) ? lesson.illustration : undefined
   const showVisual = !lesson.hideVisual && Boolean(image)
-  if (studyLayout || lesson.guide || lesson.subtraction) return <MathStudySheet lesson={lesson} image={showVisual ? image : undefined} page={studyPage} />
+  if (studyLayout || lesson.guide || lesson.subtraction) return <MathStudySheet lesson={lesson} image={showVisual ? image : undefined} page={studyPage} stepsKey={stepsKey} stepsOnSecondPage={Boolean(stepsKey && (compact || lesson.topic === SHAPE_PROPERTIES_TOPIC))} />
   const { title, heading } = lesson
   const showTitle = !lesson.topic.startsWith('sante-')
   const plainNumbers = lesson.stepNumbering === 'plain'
