@@ -1,3 +1,4 @@
+import { picturePracticeCapacity } from '@/math/picture-exercise-catalog'
 import { isLogistiqueDomain, logistiqueType } from '@/logistique/catalog'
 import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { sliceLogistiqueMatch } from '@/logistique/matching'
@@ -279,7 +280,7 @@ export function WorksheetSheet({
   const showFooter = !hideChrome && !isJeuxSheet
   const compactMathHeader = Boolean(asHalf) && (
     hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects }) => subtractionObjects) || page.blocks.some(({ exerciseType }) =>
-      isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType)))
+      Boolean(picturePracticeCapacity(exerciseType, true)) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType)))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'
   const isDraftPadPage = page.items.some(
     (item) =>

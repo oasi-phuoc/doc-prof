@@ -1,0 +1,126 @@
+import { comparisonTypes as c, COMPARISON_TOPIC } from './comparison'
+import { countingTypes as n, COUNTING_TOPIC, ENUMERATION_TOPIC } from './counting'
+import { measurementTypes as g, MEASUREMENT_TOPIC } from './measurement-pictures'
+import { pictureMathTypes as p } from './arithmetic-pictures'
+import type { ExerciseType } from './types'
+
+function practice(id: string, topic: string, label: string, instruction: string, count: number, cap = count, columns = 1): ExerciseType {
+  return { id, topic, label, description: instruction, instruction, visual: 'texte',
+    preferredCount: count, maxCount: cap, preferredColumns: columns, supportsNumberRange: false }
+}
+
+export const comparisonPractices = [
+  practice(c.symbol, COMPARISON_TOPIC, 'Quel symbole ?', 'Compare les deux nombres. Écris <, = ou > sur le trait.', 12, 18, 3),
+  practice(c.girls, COMPARISON_TOPIC, 'Comparaison en images · Le plus grand',
+    'Regarde les deux ballons de chaque fille. Colorie le ballon qui porte le plus grand nombre.', 6, 9, 3),
+  practice(c.boys, COMPARISON_TOPIC, 'Comparaison en images · Le plus petit',
+    'Regarde les deux ballons de chaque garçon. Colorie le ballon qui porte le plus petit nombre.', 6, 9, 3),
+  practice(c.parcels, COMPARISON_TOPIC, 'Comparer des paquets',
+    'Lis le nombre sur chaque paquet. Dans chaque case, entoure le paquet qui contient le plus d’objets.', 9, 9, 3),
+  practice(c.ascending, COMPARISON_TOPIC, 'Ordonner les nombres · Du plus petit au plus grand',
+    'Lis les nombres. Recopie-les dans les cases, du plus petit au plus grand.', 3, 5),
+  practice(c.descending, COMPARISON_TOPIC, 'Ordonner les nombres · Du plus grand au plus petit',
+    'Lis les nombres. Recopie-les dans les cases, du plus grand au plus petit.', 3, 5),
+  practice(c.digits, COMPARISON_TOPIC, 'Replacer les chiffres',
+    'Écris un chiffre dans chaque case vide. Utilise une fois chaque chiffre proposé. Les nombres vont du plus petit au plus grand.', 4, 6),
+  practice(c.tickets, COMPARISON_TOPIC, 'Les billets de tombola',
+    'Les billets portent les nombres de 1 à 100. Écris un nombre sur chaque billet vide. Les nombres doivent aller du plus petit au plus grand.', 3, 5),
+  practice(c.bricks, COMPARISON_TOPIC, 'Entourer les briques',
+    'Lis la phrase au-dessus de chaque mur. Entoure toutes les briques qui conviennent.', 3, 4),
+  practice(c.bags, COMPARISON_TOPIC, 'Les sacs de noix',
+    'Le nombre indique combien de noix contient chaque sac. Lis la phrase. Entoure tous les sacs qui conviennent.', 3, 4),
+  practice(c.lotto, COMPARISON_TOPIC, 'Loto particulier',
+    'Lis les nombres proposés. Pour chaque carte, écris les nombres dans les cases qui conviennent. Écris les autres dans la dernière case. Quel joueur place le plus de nombres ?', 1),
+  practice(g.paper, COMPARISON_TOPIC, 'L’air de rien',
+    'Regarde les deux formes vertes. Quelle forme utilise le plus de papier ? Si elles utilisent autant de papier, écris-le. Explique ta réponse.', 1),
+  practice(g.dough, COMPARISON_TOPIC, 'Bonne pâte',
+    'La boule verte a toujours la même masse. Observe le côté qui descend. Pour chaque groupe de balances, dessine la forme la plus lourde.', 1),
+  practice(g.paint, COMPARISON_TOPIC, 'Les peintures',
+    'Regarde les six tableaux. Cherche le tableau où il y a moins de rouge que de blanc. Écris son numéro.', 1),
+  practice(g.seesaw, COMPARISON_TOPIC, 'Les balançoires',
+    'Regarde les balançoires. La personne la plus lourde est en bas. Qui fait monter les deux autres ?', 1),
+  practice(g.weights, COMPARISON_TOPIC, 'Les balances',
+    'Lis les indices. Dessine les cinq formes dans l’ordre, de la plus lourde à la plus légère.', 1),
+]
+
+export const countingPractices = [
+  practice(n.dots, COUNTING_TOPIC, 'Les nombres à relier', 'Commence au point 1. Relie les points dans l’ordre. Relie le dernier point au point 1.', 1, 3),
+  practice(n.bubbles, COUNTING_TOPIC, 'Complète les bulles', 'Chaque graduation vaut 1. Observe les nombres déjà écrits. Complète les bulles vides.', 4, 6),
+  practice(n.arrow, COUNTING_TOPIC, 'La bonne place', 'Lis les nombres sur la droite. Compte les graduations une par une. Écris dans la case le nombre indiqué par la flèche.', 6, 7),
+  practice(n.interval, COUNTING_TOPIC, 'L’écart entre les graduations', 'Observe les nombres déjà écrits. Écris le pas dans le rond. Puis complète les étiquettes.', 4, 6),
+  practice(n.french, COUNTING_TOPIC, 'Compter en français', 'Écris chaque nombre en lettres dans la grille. Suis les flèches. Mets une lettre par case. Tu peux t’aider de la liste de mots. Certains mots ne servent pas.', 1),
+  practice(n.matching, ENUMERATION_TOPIC, 'Relier le même nombre', 'Lis les cases. Relie les deux cases qui montrent le même nombre.', 1),
+  practice(n.write, ENUMERATION_TOPIC, 'Écrire les nombres', 'Lis les dizaines et les unités. Écris le nombre en chiffres.', 8, 12),
+  practice(n.choice, ENUMERATION_TOPIC, 'Entourer le bon nombre et compléter',
+    'Quand les dizaines et les unités sont données, entoure le bon nombre. Quand un nombre est déjà entouré, écris ses dizaines et ses unités.', 8, 12),
+  practice(n.tiles, ENUMERATION_TOPIC, 'Les carrelages',
+    'Un groupe de 10 catelles fait une dizaine. Lis chaque phrase. Écris les dizaines et les unités, ou écris le nombre total de catelles.', 6, 8),
+]
+
+export const additionPicturePractices = [
+  practice(p.bee, 'addition', 'L’abeille et la ruche',
+    'Calcule les additions. Entoure en vert les résultats 8, en jaune les résultats 9 et en bleu les résultats 10. Trace le chemin de l’abeille à sa ruche en passant par les cases entourées.', 1),
+  practice(p.pyramid, 'addition', 'Les pyramides',
+    'Regarde la pyramide complétée. Additionne les deux nombres d’en bas pour remplir la case juste au-dessus.', 9, 12, 3),
+  practice(p.bricks, 'addition', 'Les pyramides à trous',
+    'Chaque brique est posée sur deux autres briques. Additionne les nombres des deux briques du dessous pour trouver celui du dessus. Complète les cases vides.', 6, 9, 3),
+  practice(p.thirty, 'addition', 'Les étiquettes qui font 30',
+    'Lis le premier nombre. Écris dans le rond vide le nombre qui manque pour faire 30.', 9, 12, 3),
+  practice(p.twenty, 'addition', 'Les cartes qui font 20',
+    'Additionne les nombres des trois cartes. Complète la carte vide pour que les quatre cartes donnent 20.', 8, 12, 4),
+  practice(p.maze, 'addition', 'Les labyrinthes d’addition',
+    'Pars de la flèche. Additionne les nombres des cases de ton chemin. Avance en haut, en bas, à gauche ou à droite. Ne passe jamais deux fois par la même case. Arrive à la sortie avec le total indiqué.', 3, 3),
+  practice(p.birds, 'addition', 'Les mangeoires',
+    'Lis le total sous chaque mangeoire. Deux oiseaux ont déjà des sacs. Relie chaque oiseau aux sacs qui lui manquent pour atteindre son total. Utilise chaque sac une seule fois.', 1),
+]
+export const subtractionPicturePractices = [
+  practice(p.paths, 'soustraction', 'La biche et la renarde',
+    'Calcule les soustractions. Lis le nombre sous chaque animal. Colorie son chemin jusqu’à son petit. Utilise une couleur différente pour chaque animal.', 1),
+  practice(p.keys, 'soustraction', 'Les clés et les portes',
+    'Calcule le résultat sur chaque clé. Relie la clé à la porte qui porte ce nombre. Certaines clés n’ouvrent aucune porte.', 1),
+  practice(p.pirates, 'soustraction', 'Le coffre des pirates',
+    'Regarde les quatre nombres du coffre. Calcule les opérations sur les parchemins. Entoure les noms des pirates qui trouvent les quatre bons nombres, dans n’importe quel ordre.', 1),
+]
+export const decompositionPractices = {
+  addition: [
+    practice(p.addBridge, 'addition', 'Décomposer · Passer par la dizaine',
+      'Regarde l’exemple. Coupe le nombre ajouté en deux. Ajoute d’abord ce qui manque pour atteindre la dizaine. Ajoute ensuite le reste. Complète les traits.', 6, 8),
+    practice(p.addRound, 'addition', 'Décomposer · Ajouter 10 puis enlever',
+      'Regarde l’exemple. Ajoute 10. Enlève ce que tu as ajouté en trop. Complète les traits.', 6, 8),
+  ],
+  subtraction: practice(p.subBridge, 'soustraction', 'Décomposer · Échanger une dizaine',
+    'Regarde l’exemple. Sépare une dizaine du nombre de départ. Enlève les unités à cette dizaine. Complète les traits.', 6, 8),
+}
+export const multiplicationPicturePractices = [
+  practice(p.eggs, 'multiplication', 'Œufs par 4, 5 ou 6', 'Compte les boîtes. Compte les œufs dans une boîte. Écris la multiplication et le nombre total d’œufs. Tu peux utiliser la calculatrice.', 3, 4),
+  practice(p.counters, 'multiplication', 'Les groupes de jetons', 'Compte les groupes. Compte les jetons dans un groupe. Écris la multiplication et le nombre total de jetons. Tu peux utiliser la calculatrice.', 3, 4),
+  practice(p.grids, 'multiplication', 'Quadrillages', 'Compte les lignes. Compte les carreaux dans une ligne. Écris ton calcul et le total. Tu peux utiliser la calculatrice.', 3, 4, 2),
+  practice(p.patio, 'multiplication', 'Pavés de bonnes intentions', 'Regarde les pavés autour du parasol. Trouve combien il y a de lignes et de colonnes. Calcule le nombre total de pavés. Tu peux utiliser la calculatrice.', 2, 3, 2),
+  practice(p.chocolate, 'multiplication', 'Les plaques de chocolat', 'Les plaques sont identiques. Calcule les carrés d’une plaque. Cherche ensuite le nombre total de carrés. Tu peux utiliser la calculatrice.', 2, 3, 2),
+]
+export const measurementPractices = [
+  practice(g.petanque, MEASUREMENT_TOPIC, 'La pétanque', 'Le petit point rouge est le cochonnet. Compare les longueurs des ficelles avec ta règle. La boule la plus proche gagne. Quelle boule a gagné ?', 1),
+  practice(g.beach, MEASUREMENT_TOPIC, 'La plage', 'Mesure chaque distance entre les deux points noirs. Écris les lettres dans l’ordre, de l’enfant le plus proche du rivage au plus éloigné.', 1),
+  practice(g.liquid, MEASUREMENT_TOPIC, 'Tous ces récipients', 'Les quatre récipients sont identiques. Entoure celui qui contient le moins d’eau. Classe ensuite les récipients du plus rempli au moins rempli.', 1),
+]
+
+
+const picturePractices = [
+  ...comparisonPractices, ...countingPractices, ...measurementPractices,
+  ...additionPicturePractices, ...subtractionPicturePractices, ...multiplicationPicturePractices,
+  ...decompositionPractices.addition, decompositionPractices.subtraction,
+]
+const picturePracticeById = new Map(picturePractices.map((type) => [type.id, type]))
+const a5Capacity: Readonly<Record<string, number>> = {
+  [c.symbol]: 15, [c.girls]: 6, [c.boys]: 6, [c.parcels]: 9, [c.ascending]: 4, [c.descending]: 4,
+  [c.digits]: 5, [c.tickets]: 4, [c.bricks]: 3, [c.bags]: 3,
+  [n.dots]: 1, [n.bubbles]: 5, [n.arrow]: 5, [n.interval]: 5, [n.write]: 10, [n.choice]: 8, [n.tiles]: 6,
+  [p.pyramid]: 9, [p.bricks]: 9, [p.thirty]: 12, [p.twenty]: 12, [p.maze]: 3,
+  [p.addBridge]: 8, [p.addRound]: 8, [p.subBridge]: 8, [p.eggs]: 4, [p.counters]: 4,
+  [p.grids]: 4, [p.patio]: 3, [p.chocolate]: 3,
+}
+
+export function picturePracticeCapacity(exerciseType: string, a5: boolean): number | undefined {
+  const type = picturePracticeById.get(exerciseType)
+  return type && (a5 ? a5Capacity[exerciseType] ?? 1 : exerciseType === n.dots ? 2 : exerciseType === n.arrow ? 6 : type.maxCount)
+}

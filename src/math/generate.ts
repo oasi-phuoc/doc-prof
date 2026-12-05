@@ -1,3 +1,4 @@
+import { picturePracticeCapacity } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { subtractionTheoryForType } from './subtraction-theory'
 import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logistique-pq/generate'
@@ -432,7 +433,7 @@ function buildSingleBlock(
     config.quadLibre ? config.quadShapes : undefined,
     worksheetSeed,
     config.orderAscending,
-    { coordRange: config.coordRange, coordUnitSquares: config.coordUnitSquares,
+    { coordRange: config.coordRange, coordUnitSquares: config.coordUnitSquares, countingFrenchCase: config.countingFrenchCase,
       realMap: { planId: config.realMapId, columns: config.realMapColumns, rows: config.realMapRows,
         notation: config.realMapNotation, questionCount: config.realMapQuestionCount } },
   )
@@ -779,7 +780,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       })
     }
     const hasFullPageContent = (block: WorksheetBlock) =>
-      soutienOrders.has(block) ||
+      Boolean(picturePracticeCapacity(block.exerciseType, page.worksheetPaper === 'a5')) || soutienOrders.has(block) ||
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) ||
       block.problemHelp || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
       block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning) ||
@@ -835,11 +836,11 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
         }
         const a5 = logisticsLayout?.a5 ?? page.worksheetPaper === 'a5'
         const largeText = (logisticsLayout?.fontScale ?? 1) > 1.25
-        const capacity = soutienOrders.has(block)
+        const capacity = picturePracticeCapacity(block.exerciseType, a5) ?? (soutienOrders.has(block)
           ? (a5 ? (largeText ? 1 : 2) : (largeText ? 2 : 3))
           : isShortProblemType(block.exerciseType)
             ? (logisticsLayout?.a5 ? 1 : 2)
-            : (block.problemHelp && block.exerciseType === 'problemes-donnees-utiles' ? 2 : 1)
+            : (block.problemHelp && block.exerciseType === 'problemes-donnees-utiles' ? 2 : 1))
         for (let offset = 0; offset < block.items.length; offset += capacity) {
           const end = offset + capacity
           const slice = {

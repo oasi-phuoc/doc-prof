@@ -1,3 +1,7 @@
+import { COMPARISON_TOPIC } from './comparison'
+import { COUNTING_TOPIC, ENUMERATION_TOPIC } from './counting'
+import { MEASUREMENT_TOPIC } from './measurement-pictures'
+import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, measurementPractices, multiplicationPicturePractices, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
 import { ADDITION_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitsByTopic } from './theory-lessons'
@@ -58,6 +62,9 @@ export const topics: Topic[] = [
   { id: 'nombres', label: 'Nombres naturels', domain: 'algèbre' },
   { id: 'addition', label: 'Additions', domain: 'algèbre' },
   { id: 'soustraction', label: 'Soustractions', domain: 'algèbre' },
+  { id: COMPARISON_TOPIC, label: 'Comparaison', domain: 'algèbre' },
+  { id: COUNTING_TOPIC, label: 'Compter', domain: 'algèbre' },
+  { id: ENUMERATION_TOPIC, label: 'Dénombrement', domain: 'algèbre' },
   { id: 'estimation', label: 'Estimation et arrondi', domain: 'algèbre' },
   { id: 'multiplication', label: 'Multiplications', domain: 'algèbre' },
   { id: 'division', label: 'Divisions', domain: 'algèbre' },
@@ -73,6 +80,7 @@ export const topics: Topic[] = [
   { id: 'equations', label: 'Équations', domain: 'algèbre' },
   { id: 'glossaire-geometrie', label: 'Glossaire', domain: 'géométrie' },
   { id: 'figures', label: 'Formes', domain: 'géométrie' },
+  { id: MEASUREMENT_TOPIC, label: 'Grandeurs et mesures', domain: 'géométrie' },
   { id: SHAPE_PROPERTIES_TOPIC, label: 'Propriétés des formes', domain: 'géométrie' },
   { id: 'vues-solides', label: 'Vues solides', domain: 'géométrie' },
   { id: 'conversions', label: 'Conversions d’unités', domain: 'géométrie' },
@@ -513,6 +521,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('nombres-droite-graduee', 'nombres', 'Lire une droite graduée', 'Déterminer la valeur d’une graduation à partir de deux repères.', 'Donnez la valeur indiquée par chaque flèche.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   additionTheoryType(ADDITION_THEORY.introduction),
   t('addition-images', 'addition', 'Additions en images', 'Additionner deux groupes d’objets, avec un total de 5 au maximum.', 'Compte les objets. Écris le total.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 10, supportsNumberRange: false }),
+  ...additionPicturePractices,
   t('addition-ligne', 'addition', 'En ligne', 'Calculer 46 + 37 = ?', 'Calculez chaque addition.', 'ligne'),
   additionTheoryType(ADDITION_THEORY.decomposition),
   t(
@@ -524,6 +533,7 @@ export const exerciseTypes: ExerciseType[] = [
     'ligne',
     { preferredColumns: 1 },
   ),
+  ...decompositionPractices.addition,
   additionTheoryType(ADDITION_THEORY.trou),
   t('addition-trou', 'addition', 'En ligne avec des trous', 'Compléter 46 + ? = 83 ou ? + 37 = 83.', 'Complétez le nombre manquant.', 'trou'),
   additionTheoryType(ADDITION_THEORY.colonne),
@@ -562,6 +572,7 @@ export const exerciseTypes: ExerciseType[] = [
   t(SUBTRACTION_IMAGES, 'soustraction', 'Soustractions en images', 'Compter ce qui reste après avoir enlevé des objets.', 'Regardez les objets barrés. Comptez les objets qui restent. Complétez chaque soustraction.', 'ligne', {
     preferredColumns: 2, preferredCount: 6, maxCount: 8, supportsNumberRange: false,
   }),
+  ...subtractionPicturePractices,
   t('soustraction-ligne', 'soustraction', 'En ligne', 'Calculer 83 − 46 = ?', 'Calculez chaque soustraction.', 'ligne'),
   subtractionTheoryTypes[1]!,
   t(
@@ -573,6 +584,7 @@ export const exerciseTypes: ExerciseType[] = [
     'ligne',
     { preferredColumns: 1 },
   ),
+  decompositionPractices.subtraction,
   subtractionTheoryTypes[2]!,
   t('soustraction-trou', 'soustraction', 'En ligne avec des trous', 'Compléter 83 − ? = 46 ou ? − 37 = 46.', 'Complétez le nombre manquant.', 'trou'),
   subtractionTheoryTypes[3]!,
@@ -607,11 +619,16 @@ export const exerciseTypes: ExerciseType[] = [
     { preferredColumns: 2 },
   ),
 
+  ...comparisonPractices,
+  ...countingPractices,
+  ...measurementPractices,
+
   t('estimation-dizaine', 'estimation', 'Arrondir à la dizaine', 'Arrondir 47 à la dizaine la plus proche.', 'Arrondissez à la dizaine la plus proche.', 'ligne'),
   t('estimation-centaine', 'estimation', 'Arrondir à la centaine', 'Arrondir 382 à la centaine la plus proche.', 'Arrondissez à la centaine la plus proche.', 'ligne'),
   t('estimation-somme', 'estimation', 'Estimer une somme', 'Estimer 48 + 33 à la dizaine.', 'Estimez le résultat à la dizaine la plus proche.', 'ligne'),
   t('estimation-difference', 'estimation', 'Estimer une différence', 'Estimer 91 − 28 à la dizaine.', 'Estimez le résultat à la dizaine la plus proche.', 'ligne'),
 
+  ...multiplicationPicturePractices,
   t('multiplication-ligne', 'multiplication', 'En ligne (tables)', 'Calculer 7 × 8 = ?', 'Calculez chaque produit.', 'ligne'),
   t('multiplication-addition-iteree', 'multiplication', 'Transformer une addition répétée', 'Reconnaître des termes identiques puis écrire et calculer la multiplication correspondante.', 'Écrivez le nombre de termes × la valeur d’un terme, puis calculez.', 'ligne', { preferredColumns: 2, preferredCount: 8 }),
   t('multiplication-trou', 'multiplication', 'En ligne avec des trous', 'Compléter 7 × ? = 56.', 'Complétez le nombre manquant.', 'trou'),

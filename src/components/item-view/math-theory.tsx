@@ -1,3 +1,6 @@
+import { COMPARISON_TOPIC } from '@/math/comparison'
+import { MEASUREMENT_TOPIC } from '@/math/measurement-pictures'
+import { ComparisonTheoryView, RulerTheoryView } from './picture-theories'
 import type { MathItem } from '@/math/types'
 import { SHAPE_PROPERTIES_TOPIC, shapeStudies } from '@/math/shape-properties'
 import { WorksheetImage } from '@/components/WorksheetImage'
@@ -15,6 +18,8 @@ export function MathTheoryView({ lesson, studyLayout, studyPage }: {
   studyLayout?: boolean
   studyPage?: 1 | 2
 }) {
+  if (lesson.topic === COMPARISON_TOPIC) return <ComparisonTheoryView lesson={lesson} />
+  if (lesson.topic === MEASUREMENT_TOPIC) return <RulerTheoryView lesson={lesson} />
   if (lesson.additionSheet) return <AdditionTheoryView lesson={lesson} sheet={lesson.additionSheet} />
 
   const filename = lesson.illustration ? `falc/${lesson.illustration}` : lesson.topic

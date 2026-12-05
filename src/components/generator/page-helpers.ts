@@ -228,6 +228,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
       : seriesDefaults[type.id]
   const coordSize = coordSizeFor('moyen')
   return {
+    countingFrenchCase: prev?.exerciseType === type.id ? prev?.countingFrenchCase : undefined,
     exerciseType: type.id,
     mathTheoryStepNumbering: prev?.exerciseType === type.id ? prev.mathTheoryStepNumbering : undefined,
     sheetTitle: prev?.exerciseType === type.id ? prev.sheetTitle : undefined,

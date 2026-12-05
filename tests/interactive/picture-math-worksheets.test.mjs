@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import test from 'node:test'
+
+const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-loader.cjs')
+const { exerciseTypeById, topics } = load(root + '/src/math/catalog.ts')
+const { createRng } = load(root + '/src/math/rng.ts')
+const { comparisonTypes, COMPARISON_THEORY, compareSign, comparisonItems } = load(root + '/src/math/comparison.ts')
+const { countingTypes, frenchCountingCase, FRENCH_COUNTING_CASES, countingItems } = load(root + '/src/math/counting.ts')
+const { measurementTypes, measurementPictures } = load(root + '/src/math/measurement-pictures.ts')
+const { pictureMathTypes, pictureMathItems } = load(root + '/src/math/arithmetic-pictures.ts')
+function read(type, seed, caseIndex) {
+  const count = exerciseTypeById[type].preferredCount
+  const rng = createRng(seed)
+  return comparisonItems(type, count, rng) ?? countingItems(type, count, rng, caseIndex)
+    ?? measurementPictures(type, count, rng) ?? pictureMathItems(type, count, rng)
+}
+
+test('les nouvelles activités ont une consigne et un corrigé pour chaque question', () => {
+  const types = [comparisonTypes, countingTypes, measurementTypes, pictureMathTypes].flatMap(Object.values)
+  for (const type of types) {
+    const { instruction, preferredCount } = exerciseTypeById[type]
+    assert(instruction.endsWith('.') || instruction.endsWith('?'), type)
+    const items = read(type, 63)
+    assert.equal(items.length, preferredCount, type)
+    assert(items.every((item) => item.answer), type)
+  }
+})
+
+test('les thèmes et les activités sont placés dans les rubriques demandées', () => {
+  assert(exerciseTypeById[COMPARISON_THEORY])
+  assert(exerciseTypeById['math-theorie-grandeurs-mesures'])
+  const algebra = topics.filter(({ domain }) => domain === 'algèbre')
+  const geometry = topics.filter(({ domain }) => domain === 'géométrie')
+  assert.equal(algebra[algebra.findIndex(({ id }) => id === 'soustraction') + 1].id, 'comparaison')
+  assert.equal(geometry[geometry.findIndex(({ id }) => id === 'figures') + 1].id, 'grandeurs-mesures')
+  assert.equal(exerciseTypeById[measurementTypes.paper].topic, 'comparaison')
+})
+
+test('les 25 grilles ont des listes de mots distinctes et des croisements de lettres cohérents', () => {
+  const inventories = new Set()
+  for (let i = 0; i < FRENCH_COUNTING_CASES; i++) {
+    const { words, bank } = frenchCountingCase(i)
+    assert.equal(words.length, 8, String(i + 1))
+    assert.equal(bank.length, 12)
+    assert.equal(new Set(bank).size, bank.length)
+    assert(words.every(({ number }) => bank.includes(number)))
+    inventories.add(words.map(({ number }) => number).sort((a, b) => a - b).join(','))
+    const cells = new Map()
+    for (const { word, x, y, dx, dy } of words) {
+      let crossings = 0
+      for (const [index, letter] of Array.from(word).entries()) {
+        const id = `${x + index * dx},${y + index * dy}`
+        if (cells.has(id)) {
+          assert.equal(cells.get(id), letter)
+          crossings++
+        }
+        cells.set(id, letter)
+      }
+      assert(crossings || cells.size === word.length)
+    }
+  }
+  assert.equal(inventories.size, 25)
+  assert.equal(read(countingTypes.french, 13, 24)[0].counting.caseIndex, 24)
+})
+
+test('les solutions restent cohérentes quand le tirage change', () => {
+  for (const seed of [34, 1214, 7429, 248125, 934556]) {
+    const sample = (type) => read(type, seed)
+    for (const { left, right, answer, cscTask } of sample(comparisonTypes.symbol)) {
+      assert.equal(answer, compareSign(Number(left), Number(right)))
+      assert.equal(cscTask.kind, 'compare-line')
+    }
+    for (const [type, compare] of [[comparisonTypes.girls, Math.max], [comparisonTypes.boys, Math.min], [comparisonTypes.parcels, Math.max]]) {
+      for (const { comparison, answer } of sample(type)) {
+        assert.equal(Number(answer), compare(comparison.left, comparison.right))
+        assert.equal(Number(answer), comparison[comparison.selected])
+      }
+    }
+    for (const { comparison: { slots, digits, solution } } of sample(comparisonTypes.digits)) {
+      assert.deepEqual(solution.flatMap((number, i) => number.filter((_, j) => !slots[i][j])).sort(), [...digits].sort())
+      const values = solution.map((number) => Number(number.join('')))
+      assert(values.every((value, i) => i === 0 || value > values[i - 1]))
+    }
+    for (const { pictureMath: { route, cells, target } } of sample(pictureMathTypes.maze)) {
+      assert.equal(new Set(route).size, route.length)
+      assert.equal(route.reduce((sum, i) => sum + Number(cells[i].text), 0), target)
+    }
+    const [birds] = sample(pictureMathTypes.birds).map((item) => item.pictureMath)
+    assert.deepEqual(birds.birds.flatMap(({ bags }) => bags).sort(), [...birds.bags].sort())
+    assert(birds.birds.every(({ bags, given, total }) => [...bags, ...given].reduce((sum, n) => sum + n, 0) === total))
+    const [pirates] = sample(pictureMathTypes.pirates).map((item) => item.pictureMath)
+    assert.equal(pirates.scrolls.filter(({ valid }) => valid).length, 2)
+    for (const { calculations, valid } of pirates.scrolls) {
+      assert.equal(calculations.every(({ result }) => pirates.code.includes(result)), valid)
+    }
+  }
+})

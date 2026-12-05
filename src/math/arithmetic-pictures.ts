@@ -1,0 +1,191 @@
+import { int, shuffle, type Rng } from './rng'
+import type { MathItem } from './types'
+
+export const pictureMathTypes = {
+  bee: 'addition-images-abeille',
+  pyramid: 'addition-images-pyramides',
+  bricks: 'addition-images-briques',
+  thirty: 'addition-images-somme-30',
+  twenty: 'addition-images-cartes-20',
+  maze: 'addition-images-labyrinthe',
+  birds: 'addition-images-mangeoires',
+  paths: 'soustraction-images-chemins',
+  keys: 'soustraction-images-cles',
+  pirates: 'soustraction-images-pirates',
+  addBridge: 'addition-decompose-dizaine',
+  addRound: 'addition-decompose-compenser',
+  subBridge: 'soustraction-decompose-dizaine',
+  eggs: 'multiplication-images-oeufs',
+  counters: 'multiplication-images-jetons',
+  grids: 'multiplication-images-quadrillages',
+  patio: 'multiplication-images-terrasses',
+  chocolate: 'multiplication-images-chocolat',
+} as const
+
+type Calculation = { text: string; result: number }
+type MazeCell = { text: string; route?: number; color?: number }
+export type PictureMathActivity =
+  | { kind: 'bee' | 'paths' | 'maze'; width: number; height: number; cells: MazeCell[]; route: number[]; target?: number }
+  | { kind: 'pyramid'; rows: number[][]; given: number[]; example: boolean }
+  | { kind: 'thirty' | 'twenty'; values: number[]; hidden: number }
+  | { kind: 'decompose'; formula: (number | string)[]; missing: number[]; example?: string }
+  | { kind: 'keys'; doors: number[]; keys: Calculation[] }
+  | { kind: 'birds'; bags: number[]; birds: { name: string; given: number[]; bags: number[]; total: number }[] }
+  | { kind: 'pirates'; code: number[]; scrolls: { name: string; calculations: Calculation[]; valid: boolean }[] }
+  | { kind: 'multiply'; form: 'eggs' | 'counters' | 'grids' | 'patio' | 'chocolate'; rows: number; columns: number; groups: number; groupSize?: number }
+
+const names = ['Iris', 'Yanis', 'Mina', 'Noham', 'Lina', 'Sam', 'Awa', 'Nina']
+const sum = (numbers: readonly number[]) => numbers.reduce((total, n) => total + n, 0)
+
+function activity(pictureMath: PictureMathActivity, answer: string): MathItem {
+  return { layout: 'picture-math', pictureMath, answer }
+}
+
+function calculation(rng: Rng, result: number, minus: boolean, small = false): Calculation {
+  const extra = int(rng, small ? 0 : 1, small ? 10 - result : 9)
+  const first = minus ? result + extra : int(rng, Math.max(0, result - (small ? 10 : 99)), result)
+  return { text: minus ? `${first} − ${extra}` : `${first} + ${result - first}`, result }
+}
+
+function bee(rng: Rng) {
+  const width = 5, height = 9
+  let column = 2
+  const route = Array.from({ length: height }, (_, row) => {
+    if (row > 0) column = Math.max(1, Math.min(3, column + (row % 2 ? -int(rng, 0, 1) : int(rng, 0, 1))))
+    return row * width + column
+  })
+  const colors = shuffle(rng, [8, 9, 10, 8, 9, 10, 8, 9, 10])
+  const cells = Array.from({ length: width * height }, (_, index) => {
+    const onPath = route.indexOf(index)
+    const color = onPath >= 0 ? colors[onPath] : undefined
+    return { text: calculation(rng, color ?? int(rng, 3, 7), false, true).text, color }
+  })
+  return activity({ kind: 'bee', width, height, cells, route }, colors.join(' → '))
+}
+
+function subtractionPaths(rng: Rng) {
+  const width = 8, height = 6
+  const paths = [[1, 2, 2, 1, 1, 2], [6, 5, 5, 6, 6, 5]].map((columns) => {
+    const startShift = int(rng, -1, 1)
+    const cells = columns.map((column, row) => row * width + column + startShift)
+    return cells.flatMap((cell, row) => row && Math.abs(cell - cells[row - 1]! - width) === 1
+      ? [cells[row - 1]! + width, cell] : [cell])
+  })
+  const other = [1, 2, 4, 6, 7, 8, 9]
+  const targets = shuffle(rng, [3, 5])
+  const cells = Array.from({ length: width * height }, (_, index) => {
+    const route = paths.findIndex((path) => path.includes(index))
+    const target = targets[route] ?? other[int(rng, 0, other.length - 1)]!
+    return { text: calculation(rng, target, true, true).text, route: route >= 0 ? route : undefined }
+  })
+  return activity({ kind: 'paths', width, height, cells, route: paths.flat(), target: targets[0] }, targets.join(' et '))
+}
+
+function sumMaze(rng: Rng) {
+  const width = 4, height = 3, finish = 7
+  const paths: number[][] = []
+  function walk(position: number, path: number[]) {
+    if (position === finish) {
+      paths.push(path)
+      return
+    }
+    const x = position % width, y = Math.floor(position / width)
+    for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0]] as const) {
+      const xx = x + dx, yy = y + dy, next = yy * width + xx
+      if (xx >= 0 && xx < width && yy >= 0 && yy < height && !path.includes(next)) walk(next, [...path, next])
+    }
+  }
+  walk(0, [0])
+  for (let attempt = 0; attempt < 80; attempt++) {
+    const numbers = Array.from({ length: width * height }, () => int(rng, 1, 18))
+    const totals = new Map<number, number[][]>()
+    for (const path of paths) {
+      const value = sum(path.map((position) => numbers[position]!))
+      const current = totals.get(value) ?? []
+      current.push(path)
+      totals.set(value, current)
+    }
+    const choices = [...totals].filter(([, candidates]) => candidates.length === 1 && candidates[0]!.length >= 6)
+    if (!choices.length) continue
+    const [target, [route]] = choices[int(rng, 0, choices.length - 1)]!
+    return activity({ kind: 'maze', width, height, cells: numbers.map(String).map((text) => ({ text })), route: route!, target }, String(target))
+  }
+  const numbers = [9, 80, 18, 75, 7, 11, 8, 14, 95, 71, 90, 90]
+  return activity({ kind: 'maze', width, height, cells: numbers.map(String).map((text) => ({ text })), route: [0, 4, 5, 6, 7], target: 49 }, '49')
+}
+
+export function pictureMathItems(type: string, count: number, rng: Rng): MathItem[] | undefined {
+  const entry = Object.entries(pictureMathTypes).find(([, id]) => id === type)
+  if (!entry) return
+  const kind = entry[0] as keyof typeof pictureMathTypes
+  return Array.from({ length: count }, (_, i) => {
+    if (kind === 'bee') return bee(rng)
+    if (kind === 'paths') return subtractionPaths(rng)
+    if (kind === 'maze') return sumMaze(rng)
+    if (kind === 'pyramid' || kind === 'bricks') {
+      const size = kind === 'bricks' && i % 2 === 0 ? 4 : 3
+      const rows = [Array.from({ length: size }, () => int(rng, 0, 9))]
+      while (rows.at(-1)!.length > 1) rows.push(rows.at(-1)!.slice(1).map((n, at) => n + rows.at(-1)![at]!))
+      const given = rows[0]!.map((_, at) => at)
+      if (kind === 'bricks' && i % 3 !== 0) {
+        const missing = int(rng, 0, size - 1)
+        given.splice(missing, 1)
+        given.push(size + Math.max(0, missing - 1))
+      }
+      return activity({ kind: 'pyramid', rows, given, example: kind === 'pyramid' && i === 0 }, rows.flat().join(', '))
+    }
+    if (kind === 'thirty' || kind === 'twenty') {
+      const target = kind === 'thirty' ? 30 : 20
+      const numbers = kind === 'thirty' ? [int(rng, 18, 30)] : [int(rng, 1, 7), int(rng, 1, 7), int(rng, 1, 6)]
+      const missing = target - sum(numbers)
+      const hidden = kind === 'thirty' ? 1 : int(rng, 0, 3)
+      numbers.splice(hidden, 0, missing)
+      return activity({ kind, values: numbers, hidden }, String(missing))
+    }
+    if (kind === 'addBridge' || kind === 'addRound' || kind === 'subBridge') {
+      const tens = int(rng, 2, 9) * 10
+      const a = kind === 'subBridge' ? tens : tens + int(rng, 4, 9)
+      const b = kind === 'subBridge' ? int(rng, 2, 9) : int(rng, Math.max(7, 11 - a % 10), 9)
+      const bridge = 10 - a % 10
+      if (kind === 'subBridge') return activity({ kind: 'decompose',
+        formula: [a, ' − ', b, ' = ', a - 10, ' + ', 10, ' − ', b, ' = ', a - 10, ' + ', 10 - b, ' = ', a - b],
+        missing: [4, 6, 8, 10, 12, 14], example: i === 0 ? '50 − 7 = 40 + 10 − 7 = 40 + 3 = 43' : undefined }, String(a - b))
+      const compensating = kind === 'addRound'
+      return activity({ kind: 'decompose', formula: [a, ' + ', b, ' = ', a, ' + ', compensating ? 10 : bridge,
+        compensating ? ' − ' : ' + ', compensating ? 10 - b : b - bridge, ' = ', a + b], missing: [6, 8, 10],
+        example: i === 0 ? compensating ? '24 + 9 = 24 + 10 − 1 = 33' : '24 + 9 = 24 + 6 + 3 = 33' : undefined }, String(a + b))
+    }
+    if (kind === 'keys') {
+      const available = shuffle(rng, Array.from({ length: 60 }, (_, n) => n + 18))
+      const doors = available.slice(0, 5)
+      const keys = shuffle(rng, [...doors, ...doors.slice(0, 3), ...available.slice(5, 8)]
+        .map((n, index) => calculation(rng, n, index >= 5)))
+      return activity({ kind, doors, keys }, keys.map(({ result }) => doors.includes(result) ? result : '—').join(', '))
+    }
+    if (kind === 'birds') {
+      const bags = shuffle(rng, Array.from({ length: 13 }, (_, n) => n + 2)).slice(0, 9)
+      const birds = ['Paco', 'Lali', 'Nino'].map((name, at) => {
+        const given = at === 0 ? [int(rng, 2, 8), int(rng, 2, 8)] : at === 2 ? [int(rng, 3, 9)] : []
+        const needed = bags.slice(3 * at, 3 * at + 3)
+        return { name, given, bags: needed, total: sum([...given, ...needed]) }
+      })
+      return activity({ kind, bags: shuffle(rng, bags), birds }, birds.map(({ name, bags }) => `${name} : ${bags.join(' + ')}`).join(' ; '))
+    }
+    if (kind === 'pirates') {
+      const numbers = shuffle(rng, Array.from({ length: 75 }, (_, n) => n + 15))
+      const code = numbers.slice(0, 4)
+      const winners = new Set(shuffle(rng, [0, 1, 2, 3, 4]).slice(0, 2))
+      const scrolls = shuffle(rng, names).slice(0, 5).map((name, at) => {
+        const valid = winners.has(at)
+        const values = valid ? code : [...code.slice(0, 3), numbers[4 + at]!]
+        return { name, valid, calculations: shuffle(rng, values.map((n, j) => calculation(rng, n, (j + at) % 2 === 0))) }
+      })
+      return activity({ kind, code, scrolls }, scrolls.filter(({ valid }) => valid).map(({ name }) => name).join(', '))
+    }
+    const rows = kind === 'eggs' ? 2 : kind === 'counters' ? 2 : int(rng, 4, 9)
+    const groupSize = kind === 'eggs' ? 4 + i % 3 : kind === 'counters' ? int(rng, 5, 8) : undefined
+    const columns = groupSize ? Math.ceil(groupSize / rows) : int(rng, 4, 10)
+    const groups = kind === 'eggs' || kind === 'counters' ? int(rng, 3, 6) : kind === 'chocolate' ? int(rng, 2, 3) : 1
+    return activity({ kind: 'multiply', form: kind, rows, columns, groups, groupSize }, String((groupSize ?? rows * columns) * groups))
+  })
+}

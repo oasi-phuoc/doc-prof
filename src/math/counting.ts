@@ -1,0 +1,154 @@
+import { numberToFrench } from '@/francais/french-numbers'
+import { createRng, int, shuffle, type Rng } from './rng'
+import type { MathItem } from './types'
+
+export const COUNTING_TOPIC = 'compter'
+export const ENUMERATION_TOPIC = 'denombrement'
+export const countingTypes = {
+  dots: 'compter-points-a-relier',
+  bubbles: 'compter-bulles',
+  arrow: 'compter-bonne-place',
+  interval: 'compter-pas-graduation',
+  french: 'compter-en-francais',
+  matching: 'denombrement-relier',
+  write: 'denombrement-ecrire',
+  choice: 'denombrement-entourer',
+  tiles: 'denombrement-carrelages',
+} as const
+export const FRENCH_COUNTING_CASES = 25
+
+export type CrosswordWord = { number: number; word: string; x: number; y: number; dx: 0 | 1; dy: 0 | 1 }
+const key = (x: number, y: number) => `${x},${y}`
+const crosswordText = (number: number) => numberToFrench(number).replace(/[^\p{L}]/gu, '').toUpperCase()
+export type CountingActivity =
+  | { kind: 'dots'; scene: number }
+  | { kind: 'line'; form: 'bubbles' | 'arrow' | 'interval'; start: number; step: number; graduations: number; known: number[]; blanks: number[]; slope: number }
+  | { kind: 'french'; caseIndex: number; words: CrosswordWord[]; bank: number[] }
+  | { kind: 'matching'; left: NumberReading[]; right: NumberReading[] }
+  | { kind: 'place'; form: 'write' | 'choice' | 'tiles'; value: number; reversed: boolean; hideParts: boolean; candidates: number[]; showExample: boolean }
+
+type NumberReading = { value: number; display: 'number' | 'words' | 'parts' | 'blocks' }
+type Point = readonly [number, number]
+export const dotScenes: readonly { name: string; points: readonly Point[]; decoration: string }[] = [
+  { name: 'Dinosaure', points: [[34,155],[52,151],[72,143],[94,137],[115,130],[133,108],[156,93],[174,91],[195,100],[209,86],[217,60],[215,42],[225,24],[248,22],[268,28],[284,42],[271,54],[247,52],[247,73],[245,97],[235,120],[226,137],[238,155],[234,173],[207,173],[198,155],[177,148],[159,157],[150,175],[120,176],[111,152],[80,158],[59,160]],
+    decoration: 'M12 190Q30 175 51 190 M272 186l39-46 16 12 22-33 35 68 M287 185l11-11m-7 13 25-9 M39 95l6-15 6 15m-6-11v15 M310 50q5-8 10 0q5-8 10 0 M75 46q9-8 18 0q9-8 18 0' },
+  { name: 'Baleine', points: [[28,66],[48,59],[75,58],[99,63],[125,75],[148,81],[171,78],[193,71],[215,62],[239,59],[263,61],[286,68],[310,80],[325,95],[329,116],[315,132],[293,145],[267,152],[242,156],[214,158],[189,157],[168,149],[144,137],[125,119],[108,100],[80,106],[56,113],[34,112],[53,95],[54,81]],
+    decoration: 'M13 147q10-8 20 0t20 0 M47 179q12-8 24 0t24 0m228-4q12-8 24 0t24 0 M270 45q-3-16-20-23m21 21q6-22 21-28m-7 30q12-14 22-11 M303 98h.3' },
+  { name: 'Fusée', points: [[143,177],[157,163],[161,144],[150,130],[163,112],[182,98],[187,78],[194,59],[204,44],[218,29],[236,17],[253,31],[267,47],[277,67],[283,90],[303,104],[318,123],[320,142],[305,153],[287,150],[277,139],[266,151],[260,170],[250,191],[237,178],[224,193],[214,173],[208,154],[196,142],[175,155]],
+    decoration: 'M236 69a15 15 0 1 0 .1 0 M68 104h16m-8-8v16 M113 58h15m-7-7v14 M344 65h14m-7-7v14 M336 185h15m-7-7v14 M97 162a13 13 0 1 0 .1 0' },
+]
+
+function crossword(caseIndex: number) {
+  const rng = createRng(1069 + (caseIndex + 1) * 109231)
+  const pool = shuffle(rng, Array.from({ length: 101 }, (_, number) => number))
+  const board = new Map<string, { letter: string; across?: boolean; down?: boolean }>()
+  const words: CrosswordWord[] = []
+  function add(word: CrosswordWord) {
+    words.push(word)
+    for (const [i, letter] of Array.from(word.word).entries()) {
+      const id = key(word.x + i * word.dx, word.y + i * word.dy)
+      board.set(id, { ...board.get(id), letter, [word.dx ? 'across' : 'down']: true })
+    }
+  }
+  const initial = pool.find((number) => crosswordText(number).length === 6 + caseIndex % 4)!
+  add({ number: initial, word: crosswordText(initial), x: 4, y: 7, dx: 1, dy: 0 })
+  while (words.length < 8) {
+    const candidates: { word: CrosswordWord; score: number }[] = []
+    for (const number of pool) {
+      const word = crosswordText(number)
+      if (words.some((entry) => entry.number === number) || word.length > 11) continue
+      for (const entry of words) {
+        const dx = entry.dy, dy = entry.dx
+        const axis = dx ? 'across' : 'down'
+        for (const [i, letter] of Array.from(word).entries()) {
+          for (const [j, other] of Array.from(entry.word).entries()) {
+            if (letter !== other) continue
+            const x = entry.x + j * entry.dx - i * dx
+            const y = entry.y + j * entry.dy - i * dy
+            if (x < 0 || y < 0 || x + dx * (word.length - 1) > 14 || y + dy * (word.length - 1) > 14 ||
+                board.has(key(x - dx, y - dy)) || board.has(key(x + dx * word.length, y + dy * word.length))) continue
+            let crosses = 0
+            const allowed = Array.from(word).every((char, k) => {
+              const xx = x + dx * k, yy = y + dy * k
+              const cell = board.get(key(xx, yy))
+              if (cell) {
+                if (cell.letter !== char || cell[axis]) return false
+                crosses++
+                return true
+              }
+              return !board.has(key(xx + dy, yy + dx)) && !board.has(key(xx - dy, yy - dx))
+            })
+            if (allowed) candidates.push({ word: { number, word, x, y, dx, dy }, score: 3 * crosses + rng() * 2 })
+          }
+        }
+      }
+    }
+    candidates.sort((a, b) => b.score - a.score)
+    if (!candidates[0]) break
+    add(candidates[0].word)
+  }
+  const minX = Math.min(...words.map(({ x }) => x)), minY = Math.min(...words.map(({ y }) => y))
+  const used = new Set(words.map(({ number }) => number))
+  return {
+    words: words.map((word) => ({ ...word, x: word.x - minX, y: word.y - minY })),
+    bank: shuffle(rng, [...used, ...pool.filter((n) => !used.has(n)).slice(0, 4)]),
+  }
+}
+const frenchCases = new Map<number, ReturnType<typeof crossword>>()
+export function frenchCountingCase(caseIndex: number) {
+  const index = Math.max(0, Math.min(FRENCH_COUNTING_CASES - 1, Math.trunc(caseIndex) || 0))
+  const current = frenchCases.get(index)
+  if (current) return current
+  const result = crossword(index)
+  frenchCases.set(index, result)
+  return result
+}
+
+function activity(counting: CountingActivity, answer: string): MathItem {
+  return { layout: 'counting-activity', counting, answer }
+}
+
+export function countingItems(type: string, count: number, rng: Rng, caseIndex?: number): MathItem[] | undefined {
+  const entry = Object.entries(countingTypes).find(([, id]) => id === type)
+  if (!entry) return
+  const kind = entry[0] as keyof typeof countingTypes
+  const variants = shuffle(rng, [0, 1, 2])
+  return Array.from({ length: count }, (_, index) => {
+    if (kind === 'dots') {
+      const scene = variants[index % variants.length]!
+      return activity({ kind, scene }, dotScenes[scene]!.name)
+    }
+    if (kind === 'french') {
+      const selected = caseIndex ?? int(rng, 0, FRENCH_COUNTING_CASES - 1)
+      const { words, bank } = frenchCountingCase(selected)
+      return activity({ kind, caseIndex: selected, words, bank }, words.map(({ number }) => numberToFrench(number)).join(', '))
+    }
+    if (kind === 'matching') {
+      const numbers = shuffle(rng, Array.from({ length: 90 }, (_, i) => i + 10)).slice(0, 6)
+      const forms = [['words', 'parts'], ['number', 'blocks'], ['parts', 'number'], ['number', 'parts'], ['words', 'number'], ['blocks', 'number']] as const
+      const left = numbers.map((value, i) => ({ value, display: forms[i]![0] }))
+      const right = shuffle(rng, numbers.map((value, i) => ({ value, display: forms[i]![1] })))
+      return activity({ kind, left, right }, numbers.join(' ; '))
+    }
+    if (kind === 'bubbles' || kind === 'arrow' || kind === 'interval') {
+      const slope = kind === 'arrow' ? 0 : [0, 0, -18, 15][index % 4]!
+      const step = kind === 'interval' ? [10, 2, 5, 10][index % 4]! : 1
+      const start = kind === 'arrow' ? int(rng, 1, 8) * 10 - 3 : kind === 'interval' ? int(rng, 0, 4) * step : int(rng, 0, 41)
+      const graduations = kind === 'arrow' ? 26 : kind === 'interval' ? 9 : index % 2 ? 19 : 15
+      const known = kind === 'arrow' ? [3, 13, 23] : kind === 'interval' ? [2, 3, ...(index % 2 ? [4] : [])] :
+        index % 4 === 0 ? [0, 2, 4, 5, 6, 7, 9, 10, 12, 13] : [4, 10]
+      const blankOptions = Array.from({ length: graduations - 2 }, (_, i) => i + 1).filter((i) => !known.includes(i))
+      const blanks = kind === 'arrow' ? [shuffle(rng, blankOptions)[0]!] :
+        kind === 'interval' ? [0, 1, 5, 6, 8] :
+        index % 4 === 0 ? [1, 3, 8, 11, 14] : [0, 7, 14, graduations - 1].filter((i, n, all) => all.indexOf(i) === n)
+      return activity({ kind: 'line', form: kind, start, step, graduations, known, blanks, slope },
+        blanks.map((at) => start + at * step).join(' ; '))
+    }
+    const value = int(rng, 1, 99)
+    const swapped = value % 10 * 10 + Math.floor(value / 10)
+    const fillers = shuffle(rng, Array.from({ length: 99 }, (_, i) => i + 1)).filter((n) => n !== value && n !== swapped)
+    const candidates = shuffle(rng, swapped === value ? [value, ...fillers.slice(0, 3)] : [value, swapped, ...fillers.slice(0, 2)])
+    return activity({ kind: 'place', form: kind, value, reversed: index % 2 === 1,
+      hideParts: kind === 'choice' ? index % 3 === 2 : kind === 'tiles' && index % 2 === 0, candidates, showExample: index === 0 }, String(value))
+  })
+}

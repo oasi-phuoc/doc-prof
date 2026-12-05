@@ -75,6 +75,10 @@ export type Figure =
   | 'pentagon'
 
 export type Layout =
+  | 'comparison-activity'
+  | 'counting-activity'
+  | 'picture-math'
+  | 'measurement-picture'
   | 'acm'
   | 'grammar'
   | 'inline'
@@ -485,6 +489,10 @@ export type SpatialPractice =
   }
 
 export type MathItem = {
+  comparison?: import('./comparison').ComparisonActivity
+  counting?: import('./counting').CountingActivity
+  pictureMath?: import('./arithmetic-pictures').PictureMathActivity
+  measurement?: import('./measurement-pictures').MeasurementPicture
   santePractice?: import('@/sante/pratique-types').SantePracticeItem
   societeSupport?: import('@/societe/types').SocieteSupport
   logistiqueSource?: { id: string; module: string; revision: string }
@@ -1027,6 +1035,7 @@ export type RealMapSettings = {
 }
 
 export type ExerciseBlock = {
+  countingFrenchCase?: number
   /** Identité locale de l’activité éditée. */
   libreId?: string
   /** Contenu édité sur la moitié droite d’une feuille double A5. */

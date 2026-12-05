@@ -1,0 +1,227 @@
+.picture-theory { max-width: 100%; }
+.picture-theory .addition-theory-step h3 { margin-bottom: .7mm; }
+.comparison-discovery, .comparison-memory { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2mm; }
+.comparison-discovery figure { min-width: 0; border: 1px solid #d9d4dc; border-radius: 1.6mm; padding: 1mm; text-align: center; }
+.comparison-discovery figcaption { font-size: .91em; }
+.comparison-objects { display: flex; align-items: center; justify-content: center; gap: 1mm; margin-block: 1mm; }
+.comparison-objects strong { color: #7037a7; font-size: 1.3em; }
+.comparison-object-group { display: grid; grid-template-columns: repeat(3, minmax(0, 6mm)); place-content: center; min-height: 12mm; flex-wrap: wrap; }
+.comparison-object-group img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.comparison-in-use { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; gap: 3mm; text-align: center; }
+.comparison-in-use > div:only-child { grid-column: 1 / -1; }
+.comparison-in-use img:not(.comparison-object-group img) { display: block; margin-inline: auto; width: 100%; height: 22mm; object-fit: contain; }
+.comparison-memory { grid-template-columns: repeat(auto-fit, minmax(22mm, 1fr)); text-align: center; gap: 1.4mm; }
+.comparison-mark { display: inline-grid; place-items: center; margin-inline-end: .35em; border-radius: 50%; border: 1px solid #8e446a; min-width: 1.2em; color: #73304f; line-height: 1.1; }
+.picture-theory .picture-steps { margin: 0 0 1mm; padding-inline-start: 5mm; }
+.ruler-glossary > div { display: grid; grid-template-columns: minmax(22mm, 1fr) minmax(0, 3fr); gap: 2mm; }
+.ruler-glossary dt { font-weight: 700; }
+.picture-ruler { display: block; width: min(100%, 112mm); margin-inline: auto; }
+.worksheet-sheet .exercise-block:is([data-exercise-type^="comparaison-"], [data-exercise-type^="compter-"], [data-exercise-type^="denombrement-"], [data-exercise-type^="grandeurs-"], [data-exercise-type^="addition-images-"], [data-exercise-type^="soustraction-images-"], [data-exercise-type^="multiplication-images-"], [data-exercise-type$="-decompose-dizaine"], [data-exercise-type="addition-decompose-compenser"]) {
+  font-family: 'ClairFLE Lecture', Arial, sans-serif;
+  --picture-answer: #23629a;
+  color: #25232b;
+}
+.exercise-item:is(.layout-comparison-activity, .layout-picture-math, .layout-counting-activity, .layout-measurement-picture) { align-items: flex-start; }
+.exercise-item:is(.layout-comparison-activity, .layout-picture-math, .layout-counting-activity, .layout-measurement-picture) .item-content { min-width: 0; width: 100%; }
+[data-exercise-type="comparaison-symbole"] .compare-row.is-line { margin-block: 1mm; }
+.picture-answer { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; vertical-align: baseline; min-width: 7mm; min-height: 4.1mm; padding: 0 .7mm; border-bottom: 1px solid currentColor; color: var(--picture-answer, #23629a); font-weight: 700; }
+.picture-sprite { position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden; pointer-events: none; }
+.picture-sprite img { position: absolute; display: block; max-width: none; width: calc(100% * var(--sprite-columns)); height: calc(100% * var(--sprite-rows)); left: calc(-100% * var(--sprite-x)); top: calc(-100% * var(--sprite-y)); object-fit: fill; }
+.picture-choice { display: inline-grid; place-items: center; font-weight: 700; }
+.picture-choice.is-solution, .picture-parcel.is-solution, .picture-paint-grid .is-solution, .picture-vessels .is-solution, .picture-pirate-scrolls .is-solution { outline: 2px solid #216199; outline-offset: 2px; border-radius: 3px; color: #15456d; }
+.picture-pair { display: grid; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; position: relative; gap: 2mm; border: 1px solid #8d838e; border-radius: 2mm; padding: 1.2mm; min-height: 20mm; box-sizing: border-box; }
+.picture-pair.is-balloons { grid-template-columns: 1fr minmax(9mm, 1.25fr) 1fr; }
+.picture-portrait { grid-row: 1; grid-column: 2; height: 25mm; width: auto; aspect-ratio: .69; }
+.picture-balloon { border: 1.3px solid #453b50; border-radius: 50%; aspect-ratio: 1; min-width: 8.5mm; width: 100%; max-width: 12mm; position: relative; background: white; z-index: 1; }
+.picture-balloon::after { content: ''; position: absolute; width: 1px; height: 4mm; background: #807987; left: 50%; top: 100%; transform: rotate(12deg); transform-origin: top; }
+.picture-balloon.is-solution { background: #b2dcfa; border-color: #216199; }
+.picture-parcel { width: 100%; max-width: 25mm; position: relative; }
+.picture-parcel > img { display: block; width: 100%; }
+.picture-parcel > span { position: absolute; top: 54%; left: 23%; width: 43%; text-align: center; font-size: 1em; line-height: 1.2; background: white; border: 1px solid #794c26; color: #262025; }
+.picture-pair.is-parcels > :first-child { transform: translateY(-1mm); }
+.picture-pair.is-parcels > :last-child { transform: translateY(1mm); }
+.picture-order { margin-block: .5mm; display: grid; gap: 1.1mm; }
+.picture-order p, .picture-short-instruction, .picture-worksheet-text { margin: 0; }
+.picture-order-given { font-weight: 700; word-spacing: .14em; }
+.picture-order-cue { display: flex; align-items: end; gap: .4mm; min-height: 12mm; }
+.picture-order-cue .picture-sprite { width: 10mm; }
+.picture-order-cue .animal-size-1 { width: 13mm; }
+.picture-order-cue .animal-size-2 { width: 16mm; }
+.picture-slots { display: flex; align-items: center; gap: 1mm; }
+.picture-slots > .picture-answer { flex: 0 1 12mm; }
+.picture-slots .picture-answer, .picture-complement .picture-answer { border: 1px solid #65576c; min-width: 4mm; height: 6.5mm; }
+.picture-ticket { border-style: dashed !important; border-radius: 2px; }
+.picture-ticket.is-given { background: #fdb7ad; color: #251b24; }
+.picture-digit-number { display: flex; }
+.picture-digit-number > .picture-answer { min-width: 6mm; }
+.picture-digit-number .picture-answer + .picture-answer { border-inline-start: 0; }
+.picture-answer.is-given { color: #292631; }
+.picture-marked-object { position: relative; }
+.picture-selection { display: grid; gap: 1mm; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 1mm; }
+.picture-selection .picture-choice { display: grid; text-align: center; min-height: 5mm; }
+.picture-selection.is-bricks { background: repeating-linear-gradient(0deg, #fff2e8 0 2px, #ce896b 2px 3px, #f5bca3 3px 10px); padding: 1.8mm; border-radius: 2mm; }
+.picture-selection.is-bricks .picture-choice { border: 1px solid #765950; background: white; border-radius: 2px; }
+.picture-selection.is-bags .picture-sprite { width: 9mm; margin-inline: auto; }
+.picture-selection.is-bags .picture-choice { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -10%); min-width: 5.5mm; min-height: 3mm; font-size: .88em; }
+.picture-lotto p, .picture-lotto h4 { margin-block: 1mm; }
+.picture-lotto-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; }
+.picture-lotto-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid #6f6871; }
+.picture-lotto-groups > div { min-height: 13mm; padding: .8mm; border: .5px solid #6f6871; font-size: .85em; }
+.picture-lotto-groups strong { color: var(--picture-answer); }
+.picture-number-line, .picture-dot-scene { display: block; width: 100%; }
+.picture-number-line { max-height: 27mm; }
+.picture-number-line :is(line, path, rect, circle), .picture-crossword rect { stroke: #343039; stroke-width: 1; fill: white; }
+.picture-number-line :is(text), .picture-crossword text, .picture-honeycomb text { text-anchor: middle; dominant-baseline: central; font-family: 'ClairFLE Lecture', Arial, sans-serif; }
+.picture-number-line text { font-size: 10px; }
+.picture-dot-scene text { font-size: 7.5px; font-weight: 700; }
+.picture-svg-solution { color: #154e84; fill: #154e84; font-weight: 700; }
+.picture-crossword { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); align-items: start; gap: 2mm; }
+.picture-crossword svg { width: 100%; max-height: 126mm; }
+.picture-crossword text { font-size: 11px; }
+.picture-crossword text.picture-crossword-clue { font-size: 8.4px; font-weight: 700; }
+.picture-word-bank { margin: 0; padding: 1.5mm; list-style: none; border: 1px solid #837389; border-radius: 2mm; font-size: .89em; }
+.picture-match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(21mm, .95fr) minmax(0, 1fr); }
+.picture-match-column { display: grid; grid-template-rows: repeat(6, 17mm); gap: 1mm; }
+.picture-match-card { display: grid; align-content: center; border: 1px solid #85778a; border-radius: 1mm; padding: .8mm; text-align: center; font-size: .87em; }
+.picture-match svg { width: 100%; height: 107mm; }
+.picture-base-ten { display: flex; gap: .8mm; justify-content: center; }
+.picture-base-ten > span { display: grid; grid-template-columns: repeat(3, auto); gap: .3mm; }
+.picture-ten, .picture-unit { border: 1px solid #866d99; border-radius: 1px; font-size: 6pt; padding-inline: .35mm; line-height: 1; }
+.picture-unit { width: 2.1mm; height: 2mm; background: #eedaf4; }
+.picture-place-entry, .picture-tile-activity p { margin: 0; }
+.picture-place-choices { display: inline-flex; gap: 1mm; margin-inline-start: 1mm; }
+.picture-place-choices .picture-choice { padding: .3mm 1.2mm; min-width: 4mm; }
+.picture-tile-grid { --tile-side: 3mm; display: inline-block; position: relative; width: calc(var(--tile-columns) * var(--tile-side)); height: calc(var(--tile-rows) * var(--tile-side)); flex-shrink: 0; max-width: 100%; box-sizing: content-box; border: 1px solid #32678b; background: repeating-linear-gradient(to right, transparent 0 calc(var(--tile-side) - 1px), #32678b calc(var(--tile-side) - 1px) var(--tile-side)), repeating-linear-gradient(to bottom, transparent 0 calc(var(--tile-side) - 1px), #32678b calc(var(--tile-side) - 1px) var(--tile-side)); print-color-adjust: exact; }
+.picture-tile-example { display: flex; align-items: center; gap: 2mm; margin-bottom: 1mm; }
+.picture-tile-example .picture-tile-grid { --tile-side: 2.2mm; }
+.picture-pyramid { display: grid; justify-items: center; gap: .65mm; }
+.picture-pyramid p { margin: 0; }
+.picture-pyramid .picture-answer { width: clamp(4mm, 2em, 7mm); height: 5.8mm; border-color: #af7336; }
+.picture-pyramid .picture-answer.is-given { background: #f9e2a6; }
+.picture-complement { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm; max-width: 20mm; margin: auto; }
+.picture-complement .picture-answer { min-width: 6mm; }
+.picture-complement.is-thirty .picture-answer { border-radius: 50%; width: 8mm; height: 8mm; border-color: #a85146; }
+.picture-complement.is-twenty .picture-answer { border-radius: .8mm; height: 8mm; background: #fff0c5; border-color: #8e7237; }
+.picture-example { display: inline-block; border: 1px solid #8a7477; padding: .5mm 1mm; }
+.picture-decompose p { margin: .5mm 0; }
+.picture-decompose .picture-answer { min-width: 4.7mm; }
+.picture-bee { width: min(100%, 77mm); margin-inline: auto; }
+.picture-honeycomb { width: 100%; max-height: 110mm; display: block; }
+.picture-honeycomb text { font-size: 7.6px; }
+.picture-maze-icon { display: flex; align-items: center; justify-content: center; gap: 1mm; font-weight: 700; }
+.picture-maze-icon .picture-sprite { width: 14mm; }
+.picture-square-maze { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1mm; margin: 1mm auto; max-width: 112mm; }
+.picture-square-maze.is-animal-maze { grid-template-columns: 1fr; }
+.picture-maze-grid, .picture-maze-animals { display: grid; grid-template-columns: repeat(var(--maze-columns, 8), minmax(0, 1fr)); }
+.picture-maze-grid { border: .5px solid #7e5e76; }
+.picture-maze-grid > span { text-align: center; min-height: 6mm; padding: .4mm .1mm; border: .5px solid #7e5e76; font-size: .94em; }
+.picture-maze-start { align-self: start; color: #723c15; }
+.picture-maze-end { color: #723c15; white-space: nowrap; }
+.picture-maze-end span { display: inline-block; border: 1px solid; border-radius: 50%; padding: .7mm; }
+.picture-route-one { background: #ddedbc; font-weight: 700; }
+.picture-route-two { background: #c3e6f7; font-weight: 700; }
+.picture-maze-animals > div { display: grid; justify-items: center; white-space: nowrap; font-size: .8em; }
+.picture-maze-animals .picture-sprite { width: 10mm; }
+.picture-key-match, .picture-feeder-cards { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 5mm; }
+.picture-key-match { grid-template-columns: minmax(0, 1fr) minmax(8mm, .65fr) minmax(0, 1fr); gap: 0; }
+.picture-key-match > div { display: grid; grid-auto-rows: 1fr; }
+.picture-key-match > svg { width: 100%; height: 100%; min-height: 0; }
+.picture-key .picture-link-dot { margin-inline-start: auto; }
+.picture-door .picture-link-dot { margin-inline-end: auto; }
+.picture-key, .picture-door { display: flex; align-items: center; justify-content: center; gap: 1mm; border-bottom: 1px solid #dbd2de; min-height: 7mm; }
+.picture-key .picture-sprite { width: 8mm; }
+.picture-key strong { color: var(--picture-answer); }
+.picture-door .picture-sprite { width: 14mm; }
+.picture-link-dot { width: 1.5mm; height: 1.5mm; display: inline-block; background: #44404a; border-radius: 50%; flex-shrink: 0; }
+.picture-bird-bags { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-items: center; }
+.picture-bird-bags > span { position: relative; display: grid; justify-items: center; }
+.picture-bird-bags .picture-sprite { width: 12mm; }
+.picture-bird-bags strong { position: absolute; top: 48%; }
+.picture-feeder-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1mm; margin-top: 14mm; }
+.picture-feeder-cards > section { display: grid; justify-items: center; text-align: center; }
+.picture-feeder-cards p { margin: 0; }
+.picture-feeder-cards .picture-sprite { width: 16mm; }
+.picture-bird-1 { filter: hue-rotate(22deg); }
+.picture-bird-2 { filter: hue-rotate(-60deg); }
+.picture-pirate-chest { display: flex; align-items: center; gap: 3mm; }
+.picture-pirate-chest .picture-sprite { width: 16mm; }
+.picture-pirate-scrolls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2mm; }
+.picture-pirate-scrolls > section { display: grid; justify-items: center; position: relative; isolation: isolate; min-height: 27mm; padding: 1mm .4mm; text-align: center; }
+.picture-pirate-scrolls .picture-sprite { position: absolute; inset: 3.5mm 0 0; height: 80%; z-index: -1; opacity: .64; }
+.picture-pirate-scrolls ul { margin: 1mm 0 0; list-style: none; padding: 0; font-size: .88em; }
+.picture-multiply { display: grid; gap: 1mm; }
+.picture-multiply-groups, .picture-multiply-grids { display: flex; flex-wrap: wrap; gap: 1.1mm; align-items: center; }
+.picture-multiply-collection { display: grid; grid-template-columns: repeat(var(--group-columns), 2.4mm); place-items: center; gap: .48mm; border: 1px solid #69869f; border-radius: 1mm; padding: .45mm; }
+.picture-multiply-collection i { width: 2.2mm; height: 2.2mm; border-radius: 50%; background: #1387ab; }
+.picture-multiply.is-eggs .picture-multiply-collection { background: #dce9f3; }
+.picture-multiply.is-eggs .picture-multiply-collection i { height: 2.6mm; border-radius: 55% 55% 49% 49% / 70% 70% 38% 38%; background: #f4d1a2; border: 1px solid #ac764c; }
+.picture-multiply-answers { display: flex; flex-wrap: wrap; gap: 2mm; }
+.picture-multiply-answers .picture-answer { min-width: 13mm; white-space: nowrap; }
+.picture-tile-grid.is-chocolate { --tile-side: 1.9mm; border-color: #533317; background-color: #b7743f; background-image: repeating-linear-gradient(to right, transparent 0 calc(var(--tile-side) - 1px), #59391a calc(var(--tile-side) - 1px) var(--tile-side)), repeating-linear-gradient(to bottom, transparent 0 calc(var(--tile-side) - 1px), #59391a calc(var(--tile-side) - 1px) var(--tile-side)); }
+.picture-parasol { width: 54%; aspect-ratio: 1; position: absolute; top: 18%; left: 23%; background: conic-gradient(#fcd42e 0 45deg, #4da881 45deg 90deg, #fcd42e 90deg 135deg, #4da881 135deg 180deg, #fcd42e 180deg 225deg, #4da881 225deg 270deg, #fcd42e 270deg 315deg, #4da881 315deg); border: 1px solid #654d44; clip-path: polygon(50% 0,85% 15%,100% 50%,85% 85%,50% 100%,15% 85%,0 50%,15% 15%); }
+.picture-measure { display: grid; justify-items: start; gap: 2mm; }
+.picture-measure p, .picture-dough p { margin: 0; }
+.picture-petanque { width: min(100%, 96mm); }
+.picture-beach { width: min(100%, 105mm); }
+.picture-vessels, .picture-green-shapes, .picture-scale-row, .picture-paint-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; width: 100%; }
+.picture-vessels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.picture-measure figure, .picture-paint-grid figure { margin: 0; text-align: center; }
+.picture-vessels svg { width: min(100%, 21mm); }
+.picture-green-shapes svg { width: min(100%, 48mm); display: block; margin-inline: auto; }
+.picture-writing-lines { width: 100%; display: grid; gap: 1mm; }
+.picture-dough { display: grid; gap: 2mm; }
+.picture-scale-row { grid-template-columns: repeat(auto-fit, minmax(21mm, 1fr)); justify-items: center; }
+.picture-scale { width: min(100%, 39mm); }
+.picture-paint-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.picture-paint-grid svg { display: block; width: min(100%, 35mm); margin: 0 auto .9mm; }
+.picture-seesaws { display: grid; gap: 1mm; }
+.picture-seesaws figure { display: grid; grid-template-columns: 12mm minmax(28mm, 45mm) 12mm; place-items: end center; font-size: .9em; }
+.picture-seesaws svg { width: 100%; }
+.picture-seesaws figure > span { min-width: 0; width: 100%; }
+.picture-seesaws .is-high-left > :first-child, .picture-seesaws .is-high-right > :last-child { transform: translateY(-3.4mm); }
+.picture-weight-clues { display: grid; gap: 2mm; padding: 0; margin: 0 0 2mm; list-style: none; }
+.picture-weight-clues li { display: flex; align-items: center; gap: 2mm; }
+.picture-weight-clues svg { width: 10mm; }
+:is(.a5-half, .a5-preview-half) .picture-theory { --addition-gap: 1.2mm; --addition-padding: 1.15mm; font-size: 10pt; }
+:is(.a5-half, .a5-preview-half) .picture-theory h2 { font-size: 17pt; }
+:is(.a5-half, .a5-preview-half) .picture-theory h3 { font-size: 11pt; }
+:is(.a5-half, .a5-preview-half) .comparison-in-use img:not(.comparison-object-group img) { height: 12mm; }
+:is(.a5-half, .a5-preview-half) .comparison-object-group { grid-template-columns: repeat(3, minmax(0, 4mm)); min-height: 8mm; }
+:is(.a5-half, .a5-preview-half) .picture-ruler { max-height: 21mm; }
+:is(.a5-half, .a5-preview-half) .picture-honeycomb { max-height: 87mm; }
+:is(.a5-half, .a5-preview-half) .picture-parcel { max-width: 14.5mm; }
+:is(.a5-half, .a5-preview-half) .picture-pair { min-height: 15mm; }
+:is(.a5-half, .a5-preview-half) .picture-portrait { height: 15mm; }
+:is(.a5-half, .a5-preview-half) .picture-number-line { max-height: 16mm; }
+:is(.a5-half, .a5-preview-half) .picture-multiply .picture-tile-grid { --tile-side: 2mm; }
+@media print {
+  :is(.picture-balloon, .picture-ticket, .picture-selection, .picture-pyramid, .picture-complement, .picture-maze-grid, .picture-multiply-collection, .picture-parasol) { print-color-adjust: exact; }
+}
+
+.a5-half .exercise-block:has(:is(.layout-comparison-activity, .layout-counting-activity, .layout-picture-math, .layout-measurement-picture)) {
+  padding-top: 2mm;
+}
+.a5-half .exercise-block:has(:is(.layout-comparison-activity, .layout-counting-activity, .layout-picture-math, .layout-measurement-picture)) .exercise-instruction {
+  font-size: 11.5pt;
+  line-height: 1.21;
+  margin-bottom: 2mm;
+}
+.a5-half .exercise-grid:has(:is(.layout-comparison-activity, .layout-counting-activity, .layout-picture-math, .layout-measurement-picture)) {
+  row-gap: 1.3mm;
+}
+.a5-half .exercise-item:is(.layout-comparison-activity, .layout-counting-activity, .layout-picture-math, .layout-measurement-picture) {
+  padding-block: 1mm;
+}
+.a5-half .exercise-item:is(.layout-comparison-activity, .layout-counting-activity, .layout-picture-math, .layout-measurement-picture) .item-content {
+  font-size: 11.5pt;
+  line-height: 1.27;
+}
+.a5-half .picture-order-cue .picture-sprite { max-width: 11mm; }
+.a5-half .picture-lotto-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.a5-half .picture-lotto-groups { grid-template-columns: 1fr; }
+.a5-half .picture-lotto-groups > div { min-height: 9mm; }
+.a5-half .picture-honeycomb { max-height: 74mm; }
+.a5-half .picture-maze-icon .picture-sprite { width: 11mm; }
+
+.a5-half .picture-crossword svg { max-height: 89mm; }
+.a5-half .picture-word-bank { line-height: 1.2; }

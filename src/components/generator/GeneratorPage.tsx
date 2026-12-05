@@ -1,3 +1,4 @@
+import { countingTypes, FRENCH_COUNTING_CASES } from '@/math/counting'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { isLogistiqueDomain } from '@/logistique/catalog'
 import { logistiqueDocumentTitle } from '@/logistique/generate'
@@ -1133,8 +1134,18 @@ export function GeneratorPage({
               <FooterFields {...footerFields} />
             </>}
             activityActions={
-              (canInsertTheory || (ctx.isTcf && liveTcf && !frenchAssessment)) && (
+              (canInsertTheory || (ctx.isTcf && liveTcf && !frenchAssessment) || activeBlock.exerciseType === countingTypes.french) && (
               <div className="worksheet-draw-actions" role="group" aria-label="Actions de l’activité">
+                {activeBlock.exerciseType === countingTypes.french && (
+                  <label className="libre-field picture-case-picker">
+                    <span>Grille de mots croisés</span>
+                    <select value={activeBlock.countingFrenchCase ?? ''} onChange={(event) =>
+                      updatePage({ countingFrenchCase: event.target.value === '' ? undefined : Number(event.target.value), libreItems: undefined })}>
+                      <option value="">Tirage aléatoire</option>
+                      {Array.from({ length: FRENCH_COUNTING_CASES }, (_, i) => <option key={i} value={i}>Grille {i + 1}</option>)}
+                    </select>
+                  </label>
+                )}
                 {canInsertTheory && (
                   <button type="button" className="button small secondary" onClick={() => addTheoryBeforeExercise(safeBlockIndex)}>
                     Ajouter la théorie avant l’exercice

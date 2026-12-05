@@ -1,3 +1,7 @@
+import { ComparisonActivityView } from './item-view/comparison-activities'
+import { CountingActivityView } from './item-view/counting-activities'
+import { ArithmeticPictureView } from './item-view/picture-arithmetic'
+import { MeasurementPictureView } from './item-view/measurement-pictures'
 import { AcmActivityView } from '@/acm/AcmActivityView'
 import { SubtractionObjectRow } from './item-view/subtraction'
 import { SantePracticeView } from './item-view/sante-pratique'
@@ -403,6 +407,10 @@ export function ItemView({
         {item.layout === 'op-table' && <OpTableBlock item={item} mode={mode} />}
         {item.layout === 'decompose' && <DecomposeBlock item={item} mode={mode} />}
         {item.layout === 'csc-task' && <CscTaskBlock item={item} mode={mode} />}
+        {item.comparison && <ComparisonActivityView activity={item.comparison} prompt={item.prompt} answer={item.answer} show={mode === 'answers'} />}
+        {item.counting && <CountingActivityView activity={item.counting} show={mode === 'answers'} />}
+        {item.pictureMath && <ArithmeticPictureView activity={item.pictureMath} answer={item.answer} show={mode === 'answers'} />}
+        {item.measurement && <MeasurementPictureView activity={item.measurement} answer={item.answer} show={mode === 'answers'} />}
         {item.layout === 'compare' && <CompareRow item={item} mode={mode} />}
         {item.layout === 'encadrement' && <EncadrementRow item={item} mode={mode} />}
         {item.layout === 'select' && <SelectPillsRow item={oralItem} mode={mode} />}

@@ -1,3 +1,5 @@
+import { COMPARISON_TOPIC } from './comparison'
+import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { mathGlossaryBank } from './glossary-banks'
 import { mathTheorySupplements as extra } from './theory-supplements'
 import { simpleArithmeticTheory as simple } from './simple-arithmetic-theory'
@@ -88,6 +90,30 @@ export function additionTheoryCourse(typeId: string): MathTheoryCourse | undefin
 }
 
 const baseTheoryLessons: Record<string, MathTheoryCourse> = {
+  [COMPARISON_TOPIC]: {
+    title: 'Comparer des nombres',
+    goal: 'Je compare deux nombres.\nJe choisis le signe <, = ou >.',
+    words: [
+      ['<', 'Est plus petit que.'],
+      ['=', 'Est égal à.'],
+      ['>', 'Est plus grand que.'],
+    ],
+    steps: ['Compte les objets de chaque groupe.', 'Compare les deux nombres.', 'Lis la comparaison de gauche à droite.'],
+    example: '5 > 4',
+    visualAlt: 'Deux personnes regardent leurs cahiers.',
+  },
+  [MEASUREMENT_TOPIC]: {
+    title: 'Mesurer avec une règle',
+    goal: 'Je mesure la longueur d’un segment en centimètres.',
+    words: [
+      ['Longueur', 'La distance entre deux points.'],
+      ['Centimètre', 'Une unité de longueur. On écrit cm.'],
+      ['Graduation', 'Un trait sur la règle.'],
+    ],
+    steps: ['Pose la règle le long du segment.', 'Place le zéro sous le premier point.', 'Lis la graduation sous le deuxième point.'],
+    example: 'Le segment mesure 5 cm.',
+    visualAlt: 'Une règle graduée. Le segment commence à zéro et se termine à cinq centimètres.',
+  },
   nombres: {
     title: 'Lire un nombre',
     heading: 'Combien de centaines, de dizaines et d’unités ?',

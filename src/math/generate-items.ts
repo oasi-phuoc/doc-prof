@@ -1,3 +1,7 @@
+import { measurementPictures } from './measurement-pictures'
+import { pictureMathItems } from './arithmetic-pictures'
+import { countingItems } from './counting'
+import { comparisonItems } from './comparison'
 /** Tirage des items maths purs (nombres, opérations, fractions…) — extrait de generate.ts. */
 import { SUBTRACTION_IMAGES, subtractionObjectItems } from './subtraction-objects'
 import {
@@ -110,8 +114,16 @@ export function generateItems(
   shapes?: Figure[],
   worksheetSeed?: number,
   orderAscending?: boolean,
-  coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; realMap?: import('./types').RealMapSettings },
+  coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; realMap?: import('./types').RealMapSettings; countingFrenchCase?: number },
 ): MathItem[] {
+  const measurement = measurementPictures(typeId, count, rng)
+  if (measurement) return measurement
+  const pictureMath = pictureMathItems(typeId, count, rng)
+  if (pictureMath) return pictureMath
+  const counting = countingItems(typeId, count, rng, coordOptions?.countingFrenchCase)
+  if (counting) return counting
+  const comparison = comparisonItems(typeId, count, rng)
+  if (comparison) return comparison
   if (typeId === SUBTRACTION_IMAGES) return subtractionObjectItems(rng, count)
   if (typeId === 'addition-images') return generatePictureAdditions(count, rng)
   const tpm = tryGenerateTpmItems(typeId, count, rng)

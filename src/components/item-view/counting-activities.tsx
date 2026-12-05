@@ -1,0 +1,111 @@
+import { numberToFrench } from '@/francais/french-numbers'
+import { dotScenes, type CountingActivity } from '@/math/counting'
+import { ChoiceNumber, PictureAnswer, TileGrid } from './picture-elements'
+
+type NumberLineActivity = Extract<CountingActivity, { kind: 'line' }>
+type FrenchActivity = Extract<CountingActivity, { kind: 'french' }>
+
+function NumberLine({ activity, show }: { activity: NumberLineActivity; show: boolean }) {
+  const { form, start, step, graduations, known, blanks, slope } = activity
+  const first = form === 'interval' ? 42 : 20, last = 412
+  const x = (i: number) => first + (last - first) * i / (graduations - 1)
+  const y = (i: number) => 47 + slope * i / (graduations - 1)
+  return <svg className="picture-number-line" viewBox="0 0 432 73" role="img"
+    aria-label={`Droite graduée : repères ${known.map((i) => start + i * step).join(', ')}`}>
+    {form === 'interval' && <g><circle cx="18" cy="47" r="12" fill="white" stroke="#ad3433" />
+      {show && <text x="18" y="47" className="picture-svg-solution">{step}</text>}</g>}
+    <line x1={first - 7} y1="47" x2={last + 7} y2={47 + slope} />
+    {Array.from({ length: graduations }, (_, i) => <g key={i}>
+      <line x1={x(i)} x2={x(i)} y1={y(i) - (known.includes(i) ? 8 : 4)} y2={y(i) + 4} />
+      {form === 'arrow' && blanks.includes(i) ? <>
+        <rect x={x(i) - 13} y={y(i) - 38} width="26" height="18" rx="3" />
+        <path d={`M${x(i)} ${y(i) - 20}v13m-2 -3 2 3 2-3`} />
+      </> : null}
+      {form !== 'arrow' && blanks.includes(i) && (form === 'bubbles'
+        ? <circle cx={x(i)} cy={y(i) - 20} r="10" /> : <rect x={x(i) - 11} y={y(i) - 30} width="22" height="17" rx={slope === 0 ? 1 : 7} />)}
+      {(known.includes(i) || show && blanks.includes(i)) && <text x={x(i)}
+        y={y(i) - (form === 'arrow' ? blanks.includes(i) ? 29 : 15 : 21)}
+        className={known.includes(i) ? '' : 'picture-svg-solution'}>{start + i * step}</text>}
+    </g>)}
+  </svg>
+}
+
+function FrenchCrossword({ activity, show }: { activity: FrenchActivity; show: boolean }) {
+  const cells = new Map<string, { x: number; y: number; letter: string }>()
+  for (const word of activity.words) Array.from(word.word).forEach((letter, i) => {
+    const x = word.x + word.dx * i, y = word.y + word.dy * i
+    cells.set(`${x},${y}`, { x, y, letter })
+  })
+  const maxX = Math.max(...[...cells.values()].map(({ x }) => x))
+  const maxY = Math.max(...[...cells.values()].map(({ y }) => y))
+  return <div className="picture-crossword" data-crossword-case={activity.caseIndex + 1}>
+    <svg viewBox={`0 0 ${(maxX + 2) * 18 + 9} ${(maxY + 2) * 18 + 6}`} aria-label={`Grille ${activity.caseIndex + 1}`} role="img">
+      {[...cells].map(([key, { x, y, letter }]) => <g key={key}><rect x={25 + x * 18} y={23 + y * 18} width="18" height="18" />
+        {show && <text className="picture-svg-solution" x={34 + x * 18} y={32 + y * 18}>{letter}</text>}</g>)}
+      {activity.words.map(({ number, x, y, dx }) =>
+        <text key={number} className="picture-crossword-clue" x={dx ? 14 + x * 18 : 34 + x * 18}
+          y={dx ? 32 + y * 18 : 17 + y * 18}>{number}{dx ? '→' : '↓'}</text>)}
+    </svg>
+    <ul className="picture-word-bank" aria-label="Mots proposés">{activity.bank.map((number) => <li key={number}>{numberToFrench(number)}</li>)}</ul>
+  </div>
+}
+
+function Decomposition({ tens, units, reverse, hide = false, show = false }: {
+  tens: number; units: number; reverse?: boolean; hide?: boolean; show?: boolean
+}) {
+  const parts = [{ value: tens, label: 'dizaine' }, { value: units, label: 'unité' }]
+  if (reverse) parts.reverse()
+  return <>{parts.map(({ value, label }, i) => <span key={label}>{i > 0 && ' et '}
+    {hide ? <PictureAnswer value={show ? value : undefined} label={label} /> : <strong>{value}</strong>} {label}{hide || value > 1 ? 's' : ''}</span>)}</>
+}
+
+export function CountingActivityView({ activity, show }: { activity: CountingActivity; show: boolean }) {
+  if (activity.kind === 'dots') {
+    const scene = dotScenes[activity.scene]!
+    return <svg viewBox="0 0 400 202" className="picture-dot-scene" role="img" aria-label={show ? scene.name : 'Points à relier avec un décor'}>
+      <path d={scene.decoration} fill="none" stroke="#6f7577" strokeWidth="1.5" />
+      {show && <polygon points={scene.points.map(([x, y]) => `${x},${y}`).join(' ')} fill="none" stroke="#235f9e" strokeWidth="2" />}
+      {scene.points.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="1.9" />
+        <text x={x + (i % 2 === 0 ? 4 : -5)} y={y + (i % 2 === 0 ? -4 : 7)} textAnchor={i % 2 === 0 ? 'start' : 'end'}>{i + 1}</text></g>)}
+    </svg>
+  }
+  if (activity.kind === 'line') return <NumberLine activity={activity} show={show} />
+  if (activity.kind === 'french') return <FrenchCrossword activity={activity} show={show} />
+  if (activity.kind === 'matching') {
+    const { left, right } = activity
+    function side(entries: typeof left) {
+      return <div className="picture-match-column">{entries.map(({ value, display }) => {
+        const tens = Math.floor(value / 10), units = value % 10
+        return <div key={value} className="picture-match-card">
+          {display === 'number' ? value : display === 'words' ? numberToFrench(value) : display === 'parts'
+            ? <Decomposition tens={tens} units={units} /> : <span className="picture-base-ten" aria-label={`${tens} dizaines et ${units} unités`}>
+              <span>{Array.from({ length: tens }, (_, i) => <span className="picture-ten" key={i}>10</span>)}</span>
+              <span>{Array.from({ length: units }, (_, i) => <span className="picture-unit" key={i} />)}</span>
+            </span>}
+        </div>
+      })}</div>
+    }
+    return <div className="picture-match">{side(left)}
+      <svg viewBox="0 0 160 300" preserveAspectRatio="none" aria-hidden="true">
+        {left.map(({ value }, i) => {
+          const y = 25 + i * 50, target = 25 + right.findIndex((n) => n.value === value) * 50
+          return <g key={value}>{show && <line x1="8" y1={y} x2="152" y2={target} stroke="#2663a0" strokeWidth="2" />}
+            <circle cx="8" cy={y} r="3" /><circle cx="152" cy={target} r="3" /></g>
+        })}
+      </svg>{side(right)}</div>
+  }
+  const { value, form, reversed, hideParts, candidates, showExample } = activity
+  const tens = Math.floor(value / 10), units = value % 10
+  const parts = <Decomposition tens={tens} units={units} reverse={reversed} hide={hideParts} show={show} />
+  if (form === 'tiles') return <div className="picture-tile-activity">
+    {showExample && <div className="picture-tile-example"><TileGrid rows={4} columns={9} />
+      <p>Il y a 36 catelles.<br />36, c’est 3 dizaines et 6 unités.</p></div>}
+    <p>{hideParts ? <>Pour un carrelage de <strong>{value}</strong> catelles, il faut {parts}.</> :
+      <>Le carrelage a {parts}. Il y a <PictureAnswer value={show ? value : undefined} /> catelles.</>}</p>
+  </div>
+  return <p className="picture-place-entry">{parts}&nbsp;:
+    {form === 'write' ? <PictureAnswer value={show ? value : undefined} /> :
+      <span className="picture-place-choices">{candidates.map((number) =>
+        <ChoiceNumber key={number} value={number} selected={(show || hideParts) && number === value} />)}</span>}
+  </p>
+}
