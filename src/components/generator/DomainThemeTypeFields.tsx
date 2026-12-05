@@ -4,6 +4,7 @@ import { hasSocieteAtlasQuestions } from '@/societe/atlas'
 import { societeSelectedSupport } from '@/societe/communication-bank'
 import { isSocieteCoType, isSocieteVocabType } from '@/societe/types'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
+import { schoolVocabInstruction } from '@/vie-scolaire/generate'
 import { selectedSchoolAudio } from '@/vie-scolaire/listening'
 import { isMathReferenceType, mathTheoryTopic, mathTheoryUnitForType } from '@/math/theory-lessons'
 import { subtractionTheoryForType } from '@/math/subtraction-theory'
@@ -658,10 +659,16 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 <SelectBox label="Présentation" value={activeBlock.grammarVocabRecall ? 'recall' : 'learn'}
                   onChange={(value) => {
                     const recall = value === 'recall'
-                    if (isGrammaireDomain && isWordVocabType(activeBlock.exerciseType)) {
+                    const schoolVocabulary = isSchoolKind(activeBlock.exerciseType, 'lexique')
+                    if (schoolVocabulary || isGrammaireDomain && isWordVocabType(activeBlock.exerciseType)) {
                       const current = activeBlock.libreInstruction
-                      const usesDefault = current === wordVocabInstruction(Boolean(activeBlock.grammarVocabRecall))
-                      updatePage({ grammarVocabRecall: recall, ...(usesDefault ? { libreInstruction: undefined } : {}) })
+                      const defaultInstruction = (schoolVocabulary ? schoolVocabInstruction : wordVocabInstruction)(Boolean(activeBlock.grammarVocabRecall))
+                      const right = activeBlock.a5RightLibre
+                      updatePage({ grammarVocabRecall: recall,
+                        ...(current === defaultInstruction ? { libreInstruction: undefined } : {}),
+                        ...(schoolVocabulary && right?.instruction === defaultInstruction
+                          ? { a5RightLibre: { ...right, instruction: undefined } } : {}),
+                      })
                     } else updatePage({ ...clearLibreContentFreeze(), grammarVocabRecall: recall })
                   }}>
                   <option value="learn">Lire les mots</option>

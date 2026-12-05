@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { CatalogMenu, SettingsIcon } from './CatalogNavigation'
 import { RangeSetting } from './RangeSetting'
 import { SheetFontSelect } from './SheetFontSelect'
@@ -17,31 +17,6 @@ import {
   SHEET_FORMAT_LABELS,
   type SheetFormat,
 } from '@/components/generator/sheet-format'
-
-function IconBtn({
-  label,
-  active,
-  onClick,
-  children,
-}: {
-  label: string
-  active?: boolean
-  onClick: () => void
-  children: ReactNode
-}) {
-  return (
-    <button
-      type="button"
-      className={`topbar-icon-btn${active ? ' active' : ''}`}
-      aria-label={label}
-      title={label}
-      aria-pressed={active}
-      onClick={onClick}
-    >
-      {children}
-    </button>
-  )
-}
 
 function ColorSection({
   themeColor,
@@ -546,45 +521,37 @@ function AccountMenu({ onLogout }: { onLogout: () => void }) {
   )
 }
 
-export function TopbarTools({
-  previewMode,
-  onTogglePreviewMode,
-  showPreviewToggle = true,
-  onLogout,
-}: {
-  /** Mode d’aperçu : fiche élève (student) ou corrigé (answers). */
-  previewMode: 'student' | 'answers'
-  onTogglePreviewMode: () => void
-  /** Masqué pour calligraphie / jeux (pas de corrigé). */
-  showPreviewToggle?: boolean
-  onLogout: () => void
+export function WorksheetCorrectionButton({ mode, onToggle }: {
+  mode: 'student' | 'answers'
+  onToggle: () => void
 }) {
-  const isCorrige = previewMode === 'answers'
+  const isCorrige = mode === 'answers'
+  const label = isCorrige ? 'Corrigé (cliquer pour fiche élève)' : 'Fiche élève (cliquer pour corrigé)'
+  return (
+    <button type="button" className="print-chip is-icon" aria-label={label} title={label}
+      aria-pressed={isCorrige} onClick={onToggle}>
+      {isCorrige ? (
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+          <path
+            fill="currentColor"
+            d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+          />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+          <path
+            fill="currentColor"
+            d="M6 2h9l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM8 12h8v2H8v-2zm0 4h8v2H8v-2zm0-8h4v2H8V8z"
+          />
+        </svg>
+      )}
+    </button>
+  )
+}
+
+export function TopbarTools({ onLogout }: { onLogout: () => void }) {
   return (
     <div className="topbar-tools">
-      {showPreviewToggle ? (
-        <IconBtn
-          label={isCorrige ? 'Corrigé (cliquer pour fiche élève)' : 'Fiche élève (cliquer pour corrigé)'}
-          active={isCorrige}
-          onClick={onTogglePreviewMode}
-        >
-          {isCorrige ? (
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-              <path
-                fill="currentColor"
-                d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
-              />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-              <path
-                fill="currentColor"
-                d="M6 2h9l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM8 12h8v2H8v-2zm0 4h8v2H8v-2zm0-8h4v2H8V8z"
-              />
-            </svg>
-          )}
-        </IconBtn>
-      ) : null}
       <CatalogMenu />
       <AccountMenu onLogout={onLogout} />
     </div>

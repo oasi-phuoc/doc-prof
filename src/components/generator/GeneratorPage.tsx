@@ -23,7 +23,7 @@ import {
   readAccessAccount,
 } from '@/access'
 import { SaveFicheDialog } from '@/components/generator/SaveFicheDialog'
-import { SheetChromeSettings, SheetSettings, TopbarTools, type SheetSettingsProps } from '@/components/generator/TopbarTools'
+import { SheetChromeSettings, SheetSettings, TopbarTools, WorksheetCorrectionButton, type SheetSettingsProps } from '@/components/generator/TopbarTools'
 import { FooterFields } from '@/components/generator/FooterSidePanel'
 import { Header } from '@/components/generator/Header'
 import { LibreActivityEditor } from '@/components/generator/LibreActivityEditor'
@@ -981,6 +981,24 @@ export function GeneratorPage({
     },
   }
 
+  const canPlay = activePage.domain !== 'acm' && !isLogistiqueDomain(activePage.domain)
+  const showCorrectionToggle = !(ctx.isCalliDomain || ctx.isJeuxDomain || activePage.domain === 'acm')
+  const documentMode = showModeSwitch && (
+    <div className="mode-toggle worksheet-mode-toggle no-print" role="group" aria-label="Mode de la fiche">
+      <button type="button" className={!evalMode ? 'active' : undefined} aria-pressed={!evalMode} onClick={() => setEvalMode(false)}>
+        Exercice
+      </button>
+      <button type="button" className={evalMode ? 'active' : undefined} aria-pressed={evalMode} onClick={() => {
+        setEvalMode(true)
+        if (!institutional.documentTitle.trim()) {
+          setInstitutional((current) => ({ ...current, documentTitle: 'Évaluation' }))
+        }
+      }}>
+        Évaluation
+      </button>
+    </div>
+  )
+
   const resultPanelProps = {
     ...ctx,
     editCoordinates: placeCoordinates,
@@ -1003,21 +1021,6 @@ export function GeneratorPage({
     printCorrections,
     documentActionsTarget,
     pdfFeedbackTarget,
-    documentMode: showModeSwitch && (
-      <div className="mode-toggle worksheet-mode-toggle no-print" role="group" aria-label="Mode de la fiche">
-        <button type="button" className={!evalMode ? 'active' : undefined} aria-pressed={!evalMode} onClick={() => setEvalMode(false)}>
-          Exercice
-        </button>
-        <button type="button" className={evalMode ? 'active' : undefined} aria-pressed={evalMode} onClick={() => {
-          setEvalMode(true)
-          if (!institutional.documentTitle.trim()) {
-            setInstitutional((current) => ({ ...current, documentTitle: 'Évaluation' }))
-          }
-        }}>
-          Évaluation
-        </button>
-      </div>
-    ),
     onSaveFiche: () => {
       if (confirmAppliedOutput('enregistrer')) setSaveOpen(true)
     },
@@ -1073,21 +1076,7 @@ export function GeneratorPage({
       <Header
         onCreate={() => undefined}
         generator
-        rightSlot={
-          <>
-            {activePage.domain !== 'acm' && !isLogistiqueDomain(activePage.domain) && (
-              <button type="button" className="button small" onClick={playWithClass}>Jouer cette fiche</button>
-            )}
-            <TopbarTools
-              previewMode={mode}
-              onTogglePreviewMode={() =>
-                setMode((m) => (m === 'student' ? 'answers' : 'student'))
-              }
-              showPreviewToggle={!(ctx.isCalliDomain || ctx.isJeuxDomain || activePage.domain === 'acm')}
-              onLogout={() => { void libreDraft.flush().finally(onLogout) }}
-            />
-          </>
-        }
+        rightSlot={<TopbarTools onLogout={() => { void libreDraft.flush().finally(onLogout) }} />}
       />
       <main className="generator-page" id="top">
         <div className="generator-intro">
@@ -1143,6 +1132,16 @@ export function GeneratorPage({
             settings={settingsPanelProps}
             header={<LibrePanelHeader history={libreHistory} onGenerate={generateSheet} onRefresh={refreshSheet}
               documentActionsRef={setDocumentActionsTarget} optionsMenu={activityOptionsMenu}
+              previewActions={(canPlay || showCorrectionToggle || showModeSwitch) ? <>
+                {showCorrectionToggle && <WorksheetCorrectionButton mode={mode}
+                  onToggle={() => setMode(current => current === 'student' ? 'answers' : 'student')} />}
+                {canPlay && <button type="button" className="print-chip is-icon" title="Jouer cette fiche"
+                  aria-label="Jouer cette fiche" onClick={playWithClass}>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"
+                    stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="m8 5 12 7-12 7z" /></svg>
+                </button>}
+                {documentMode}
+              </> : undefined}
               onOptionsMenu={(menu) => setActivityOptionsMenu((current) => current === menu ? null : menu)} />}
             pdfFeedbackRef={setPdfFeedbackTarget}
             optionsMenu={activityOptionsMenu}

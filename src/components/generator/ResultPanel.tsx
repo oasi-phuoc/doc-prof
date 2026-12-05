@@ -60,7 +60,6 @@ export type ResultPanelProps = {
   printCorrections: boolean
   documentActionsTarget: HTMLDivElement | null
   pdfFeedbackTarget: HTMLDivElement | null
-  documentMode: ReactNode
   onSaveFiche: () => void
   onOpenBook: () => void
   isCalliDomain: boolean
@@ -138,7 +137,6 @@ export function ResultPanel({
   printCorrections,
   documentActionsTarget,
   pdfFeedbackTarget,
-  documentMode,
   onSaveFiche,
   onOpenBook,
   isCalliDomain,
@@ -470,43 +468,6 @@ export function ResultPanel({
                   />
                 </svg>
                 </button>
-              </>,
-              documentActionsTarget,
-            )}
-            {pdfFeedbackTarget && (pdfProgress || pdfDownloads.length > 0) && createPortal(
-              <>
-                {pdfProgress && <p role="status" className="no-print">{pdfProgress}</p>}
-                {pdfDownloads.length > 0 && (
-                  <p className="no-print">
-                    {pdfDownloads.map((file, index) => (
-                      <Fragment key={file.name}>
-                        {index > 0 && ' · '}
-                        <a className="text-link" href={file.url} download={file.name}>{file.name}</a>
-                      </Fragment>
-                    ))}
-                  </p>
-                )}
-              </>,
-              pdfFeedbackTarget,
-            )}
-            <div className="result-head workspace-panel-head">
-              <h2 id="activity-preview-title">Aperçu de la fiche</h2>
-              {documentMode}
-            </div>
-            <div className="result-panel-meta no-print">
-              <div className="result-panel-status">
-                {unavailableLogistique ? <h3>Contenu à compléter.</h3>
-                  : unavailableActivity ? <h3>Aucun contenu disponible pour cette activité.</h3>
-                  : printIssue ? <h3>La fiche est incomplète.</h3> : null}
-                {printIssue ? <p role="status">{printIssue}</p>
-                  : correctionsToReview && <p role="status">Corrigé à vérifier</p>}
-                {pageOverflow && <p role="status">
-                  Le contenu dépasse de la feuille. Réduisez le nombre de questions ou ajoutez une page.
-                </p>}
-                {isTcmCsc && cscAudioBusy && <p role="status">Préparation des audios CSC…</p>}
-                {isTcmCsc && cscAudioError && <p role="alert">{cscAudioError}</p>}
-              </div>
-              <div className="result-head-actions">
                 {showTcfAudioDownload ||
                 isTcmCfr ||
                 isTcmCsc ||
@@ -602,6 +563,40 @@ export function ResultPanel({
                     </svg>
                   </button>
                 ) : null}
+              </>,
+              documentActionsTarget,
+            )}
+            {pdfFeedbackTarget && (pdfProgress || pdfDownloads.length > 0) && createPortal(
+              <>
+                {pdfProgress && <p role="status" className="no-print">{pdfProgress}</p>}
+                {pdfDownloads.length > 0 && (
+                  <p className="no-print">
+                    {pdfDownloads.map((file, index) => (
+                      <Fragment key={file.name}>
+                        {index > 0 && ' · '}
+                        <a className="text-link" href={file.url} download={file.name}>{file.name}</a>
+                      </Fragment>
+                    ))}
+                  </p>
+                )}
+              </>,
+              pdfFeedbackTarget,
+            )}
+            <div className="result-head workspace-panel-head">
+              <h2 id="activity-preview-title">Aperçu de la fiche</h2>
+            </div>
+            <div className="result-panel-meta no-print">
+              <div className="result-panel-status">
+                {unavailableLogistique ? <h3>Contenu à compléter.</h3>
+                  : unavailableActivity ? <h3>Aucun contenu disponible pour cette activité.</h3>
+                  : printIssue ? <h3>La fiche est incomplète.</h3> : null}
+                {printIssue ? <p role="status">{printIssue}</p>
+                  : correctionsToReview && <p role="status">Corrigé à vérifier</p>}
+                {pageOverflow && <p role="status">
+                  Le contenu dépasse de la feuille. Réduisez le nombre de questions ou ajoutez une page.
+                </p>}
+                {isTcmCsc && cscAudioBusy && <p role="status">Préparation des audios CSC…</p>}
+                {isTcmCsc && cscAudioError && <p role="alert">{cscAudioError}</p>}
               </div>
             </div>
             {grammarTheoryItems.length > 0 && <GrammarTheoryReading key={activeConfig} items={grammarTheoryItems} mode={sheetProps.mode} />}

@@ -1,5 +1,6 @@
 import { hasFlatRegeneration, isTestColumnType, liveEditorProfile } from './profiles'
-import { wordVocabCandidates } from '@/grammaire/exercises/word-vocab'
+import { illustratedVocabCandidates } from './illustrated-vocab'
+import { isSchoolKind } from '@/vie-scolaire/catalog'
 import { isGuidedColumnType } from '@/math/guided-practice'
 import { isSharedExpression, updateSchoolAlgebra } from '@/math/libre-algebra'
 import { isCfrProblemExercise } from '@/tcm-cfr/problems'
@@ -76,7 +77,7 @@ export function rerollFlatActivity(
   const instruction = right ? rightLibre?.instruction : block.libreInstruction
   const pageSeed = seed + pageIndex * 7919 + blockIndex * 10007
   const localSeed = right ? block.contentSeedTwin ?? block.contentSeed ?? 0 : block.contentSeed ?? 0
-  const old = buildPage(pageAsConfig(page, { ...block, libreItems: currentItems, libreInstruction: instruction }), pageSeed + localSeed, 1, seed)
+  const old = buildPage(pageAsConfig(page, { ...block, count: rightLibre?.count ?? block.count, libreItems: currentItems, libreInstruction: instruction }), pageSeed + localSeed, 1, seed)
   const items = identifyItems(currentItems ?? old.items, activityId)
   const targeted = typeof target === 'string' ? new Set([target]) : target ? new Set(target) : null
   const eligible = (item: MathItem) => !item.libreLocked && (targeted
@@ -90,7 +91,8 @@ export function rerollFlatActivity(
   })
   const vocab = profile === 'vocabulaire-illustre'
   const raw = vocab ? undefined : buildPage(template, pageSeed + newSeed, 1, seed)
-  let generated = vocab ? wordVocabCandidates(block.exerciseType, pageSeed + newSeed, Boolean(block.grammarVocabRecall)) : raw?.items ?? []
+  const schoolVocab = isSchoolKind(block.exerciseType, 'lexique')
+  let generated = vocab ? illustratedVocabCandidates(block.exerciseType, pageSeed + newSeed, Boolean(block.grammarVocabRecall)) : raw?.items ?? []
   if (isSharedExpression(block.exerciseType)) {
     const givens = old.blocks[0]?.givens ?? []
     const nextGivens = raw?.blocks[0]?.givens ?? []
@@ -155,12 +157,12 @@ export function rerollFlatActivity(
       ...replacement,
       points: item.points,
       noPoints: item.noPoints,
-      libreId: `tirage-${(pageSeed >>> 0).toString(36)}-${(newSeed >>> 0).toString(36)}-${index}`,
+      libreId: schoolVocab ? item.libreId : `tirage-${(pageSeed >>> 0).toString(36)}-${(newSeed >>> 0).toString(36)}-${index}`,
     }
   })
   if (next.every((item, index) => item === items[index])) return page
   if (right) return setPageBlock(page, blockIndex, {
-    a5RightLibre: { id: activityId, items: next, instruction: instruction ?? old.instruction },
+    a5RightLibre: { id: activityId, items: next, instruction: instruction ?? old.instruction, count: rightLibre?.count },
   })
   return setPageBlock(page, blockIndex, {
     libreId: activityId,

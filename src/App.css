@@ -213,7 +213,6 @@ html,body,#root{
 .header-editor .custom-header-form{padding:4px 14px 14px;border-top:1px solid var(--line)}
 .field-group select,.field-group input,.custom-header-form input{border-radius:999px!important;background:#fff!important}
 .preview-tabs{display:flex;gap:8px;padding:0}
-.result-head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .sheet-stage{display:flex;flex-direction:column;gap:24px}
 .worksheet-sheet{break-after:page}
 .worksheet-sheet:last-child{break-after:auto}
@@ -2355,9 +2354,8 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   flex:0 0 auto;margin-left:auto;align-self:flex-start;
   font-size:calc(13pt * var(--app-font-scale, 1));font-weight:700;color:var(--ink);white-space:nowrap;line-height:1.7
 }
-.result-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-/* Actions de l’aperçu : pastilles icône de même taille. */
-:is(.result-head-actions,.activity-panel-actions) .print-chip.is-icon{
+/* Pastilles de même taille dans le bandeau des paramètres. */
+.activity-panel-actions .print-chip.is-icon{
   box-sizing:border-box;
   width:40px;min-width:40px;max-width:40px;
   min-height:40px;height:40px;padding:0;
@@ -5479,17 +5477,50 @@ textarea.pill-input,
   overflow-wrap:anywhere
 }
 .activity-panel-actions{
-  display:flex;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end;gap:4px;min-width:0;
-  max-width:calc(100% - 7ch - 8px)
+  display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start;
+  gap:8px 0;min-width:0
 }
-.activity-document-actions{display:contents}
-.activity-panel-actions .print-chip svg{width:18px;height:18px}
-.generator-workspace[data-activity-options] .activity-panel-actions .print-chip.is-icon{
-  width:36px;min-width:36px;height:36px;min-height:36px
+#activity-editor .workspace-panel-head{
+  display:flex;align-items:flex-start;block-size:auto;min-block-size:64px;
 }
-.activity-panel-actions .activity-options-button[aria-expanded="true"]{
+#activity-editor .workspace-panel-head > h3{align-self:center}
+.activity-toolbar-group{
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding-inline:7px
+}
+.activity-toolbar-group + .activity-toolbar-group{border-inline-start:1px solid var(--line)}
+.activity-toolbar-group:last-child{padding-inline-end:0}
+.activity-toolbar-group small{color:var(--muted);font-size:.72em;line-height:1.18;text-align:center;white-space:nowrap}
+.activity-toolbar-buttons{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;min-width:0
+}
+#activity-editor .activity-toolbar-buttons .print-chip.is-icon{
+  width:34px;min-width:34px;height:34px;min-height:34px;
+  background:#fff;color:var(--purple);border-color:color-mix(in srgb,var(--purple) 40%,#fff);
+  transition:background-color .15s,color .15s,border-color .15s
+}
+#activity-editor .activity-toolbar-group:first-child .print-chip.is-icon{
+  color:var(--muted);background:#f4f3f5;border-color:var(--line)
+}
+#activity-editor .activity-toolbar-buttons .print-chip.is-icon:disabled{
+  color:var(--muted);background:#f4f3f5;border-color:var(--line);opacity:.52
+}
+#activity-editor .activity-toolbar-buttons .print-chip:is([aria-pressed="true"],[aria-expanded="true"]){
   background:var(--lavender);border-color:var(--purple)
 }
+#activity-editor .activity-toolbar-buttons .print-chip:hover:not(:disabled){
+  background:var(--purple);color:var(--theme-on);border-color:var(--purple)
+}
+.activity-toolbar-buttons .worksheet-mode-toggle{
+  margin:0;flex-wrap:wrap
+}
+.activity-toolbar-buttons .worksheet-mode-toggle button{
+  padding:5px 7px;font-size:.78em;background:#fff;color:var(--purple)
+}
+.activity-toolbar-buttons .worksheet-mode-toggle button[aria-pressed="true"]{background:var(--lavender)}
+.activity-toolbar-buttons .worksheet-mode-toggle button:hover{
+  background:var(--purple);color:var(--theme-on)
+}
+.activity-panel-actions .print-chip svg{width:18px;height:18px}
 .worksheet-mode-toggle{flex:0 0 auto;margin-inline-start:auto}
 .worksheet-mode-toggle button{white-space:nowrap;padding:8px 10px}
 .result-panel-meta,.worksheet-pdf-feedback{
@@ -5502,7 +5533,6 @@ textarea.pill-input,
 .result-panel-status :is(p,h3),.worksheet-pdf-feedback p{margin:0;overflow-wrap:anywhere}
 .result-panel-status h3{font-size:1em}
 .result-panel-status :is(h3,p) + p{margin-top:4px}
-.result-panel-meta .result-head-actions{margin-inline-start:auto}
 .generator-workspace .activity-options-panel[hidden]{display:none}
 .activity-question-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-block:6px}
 .activity-question-control{display:grid;align-content:start;gap:4px}
@@ -5667,19 +5697,18 @@ textarea.pill-input,
     block-size:calc(1.2em + 62px);gap:4px
   }
   .workspace-panel-head > :is(.activity-panel-actions,.worksheet-mode-toggle,.side-tool-close){justify-self:end}
-  .activity-panel-actions{max-width:100%}
-  .activity-panel-actions .print-chip.is-icon{width:36px;min-width:36px;height:36px;min-height:36px}
 }
 @media screen and (max-width:440px){
   .generator-workspace .workspace-panel-head{
     block-size:max(98px,calc(3.4em + 16px));padding-inline:10px
   }
-  .activity-panel-actions{max-width:min(196px,calc(100% - 7ch - 8px))}
-  .activity-panel-actions .print-chip.is-icon{width:36px;min-width:36px;height:36px;min-height:36px}
+  .activity-toolbar-group{padding-inline:4px}
+  #activity-editor .activity-toolbar-buttons .print-chip.is-icon{
+    width:32px;min-width:32px;height:32px;min-height:32px
+  }
 }
 @media screen and (max-width:320px){
-  .activity-panel-actions{gap:2px;max-width:min(168px,calc(100% - 7ch - 8px))}
-  .generator-workspace .activity-panel-actions .print-chip.is-icon{width:32px;min-width:32px;height:32px;min-height:32px}
+  .activity-toolbar-buttons{gap:2px}
 }
 
 @media (max-width:850px){

@@ -106,6 +106,7 @@ export function liveEditorProfile(domain: Domain, exerciseType: string, format: 
   if (domain === 'vie-scolaire' && isSchoolKind(exerciseType, 'ordre')) return 'mots-dans-l-ordre'
   if (domain === 'vie-scolaire' && isSchoolKind(exerciseType, 'relier')) return 'association-sante'
   if (domain === 'santé' && isSanteExerciseType(exerciseType)) return 'activite-sante'
+  if (domain === 'vie-scolaire' && isSchoolKind(exerciseType, 'lexique')) return 'vocabulaire-illustre'
   if (domain === 'société') {
     if (/^societe-.+-(ce|co|po|pe)$/.test(exerciseType)) return 'activite-societe'
     if (isSocieteVocabType(exerciseType)) return 'vocabulaire-illustre'

@@ -19,6 +19,27 @@ const writingLines: Record<SchoolLevel, number> = { A1: 4, A2: 6, B1: 9 }
 const lessons = new Map(SCHOOL_LESSONS.map((lesson) => [lesson.id, lesson]))
 const pronunciation: Readonly<Record<string, string>> = vocabularyAudio
 
+function schoolWordCards(lesson: SchoolLesson, rng: Rng, recall: boolean): MathItem[] {
+  const words = lesson.orderedVocabulary ? lesson.words : shuffle(rng, lesson.words)
+  return grammarWordCards(words.map((word) => ({
+    id: `${lesson.id}-${word.label}`, label: word.label, clue: word.clue,
+    image: word.image,
+    hideImageInRecall: word.pending,
+    imageAlt: word.imageAlt,
+    audioSrc: word.audioSrc ?? pronunciation[word.label],
+  })), recall)
+}
+
+export function schoolVocabCandidates(typeId: string, rng: Rng, recall: boolean): MathItem[] {
+  if (!isSchoolKind(typeId, 'lexique')) return []
+  const lesson = lessons.get(typeId.slice('vie-scolaire-'.length, -'-lexique'.length))
+  return lesson ? schoolWordCards(lesson, rng, recall) : []
+}
+
+export function schoolVocabInstruction(recall: boolean): string {
+  return recall ? 'Retrouvez chaque mot à l’aide de l’image ou de sa définition.' : 'Lisez les mots et leur définition.'
+}
+
 function questionPageBreaks(exercise: TcfCoComplet, config: PageConfig): number[] | undefined {
   const a5 = config.worksheetPaper === 'a5'
   const visual = exercise.questions.some((question, index) => question.image || question.images?.length ||
@@ -100,16 +121,9 @@ export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
     }
     case 'lexique': {
       const recall = Boolean(config.grammarVocabRecall)
-      const words = lesson.orderedVocabulary ? lesson.words : shuffle(rng, lesson.words)
-      const entries = words
-        .slice(0, Math.min(schoolQuestionLimits(lesson, 'lexique').maxCount, Math.max(1, config.count)))
-        .map((word) => ({
-          id: `${id}-${word.label}`, label: word.label, clue: word.clue,
-          image: recall && word.pending ? undefined : word.image,
-          imageAlt: word.imageAlt,
-          audioSrc: word.audioSrc ?? pronunciation[word.label],
-        }))
-      return { instruction: recall ? 'Retrouvez chaque mot à l’aide de l’image ou de sa définition.' : instruction, items: grammarWordCards(entries, recall) }
+      const count = Math.min(schoolQuestionLimits(lesson, 'lexique').maxCount, Math.max(1, config.count))
+      const items = schoolWordCards(lesson, rng, recall).slice(0, count)
+      return { instruction: schoolVocabInstruction(recall), items }
     }
     case 'pratique':
       return {

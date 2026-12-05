@@ -683,6 +683,7 @@ export function WorksheetSheet({
                       grammarTheory={item.layout === 'theory' && isGrammaireTheoryType(block.exerciseType)}
                       letterOrder={block.exerciseType === 'alpha-alphabet-alphabet-ordre'}
                       santeVocabulary={page.domain === 'santé'}
+                      schoolVocabulary={page.domain === 'vie-scolaire'}
                       mathStudyLayout={mathStudyLayout}
                       studyTheory={studyTheory}
                       mathStudyPage={block.mathStudyPage}
@@ -690,7 +691,8 @@ export function WorksheetSheet({
                       item={printableItem}
                       assessmentPoints={isLogistiqueDomain(page.domain) && evalMode && !isTheoryBlock && !subquestionRange?.start && !subquestionRange?.hideSupport && !item.noPoints && perQ > 0
                         ? formatPointsLabel(item.points ?? perQ) : undefined}
-                      settingsLabel={item.layout === 'theory' ? `Section ${sourceIndex + 1}`
+                      settingsLabel={page.domain === 'vie-scolaire' && item.grammarWordVocab ? `Mot ${sourceIndex + 1}`
+                        : item.layout === 'theory' ? `Section ${sourceIndex + 1}`
                         : item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes' ? `Question ${item.tcf.numeroLabel ?? item.tcf.numero}`
                         : item.tcf?.kind === 'audio_cadre' ? item.tcf.audioLabel : `Question ${sourceIndex + 1}`}
                       mode={mode}

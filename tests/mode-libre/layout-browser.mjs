@@ -63,18 +63,27 @@ async function checkDesktopEditor(page) {
   const preview = page.locator('#activity-preview')
   const head = panel.locator('.workspace-panel-head')
   const previewHead = preview.locator('.workspace-panel-head')
-  assert.equal((await head.boundingBox()).height, (await previewHead.boundingBox()).height)
-  assert(await previewHead.getByRole('group', { name: 'Mode de la fiche' }).isVisible())
+  assert.equal((await head.boundingBox()).y, (await previewHead.boundingBox()).y)
   const toolbar = head.getByRole('group', { name: 'Actions de la fiche' })
-  assert.deepEqual(await toolbar.getByRole('button').evaluateAll((buttons) => buttons.map((control) => control.getAttribute('aria-label'))),
-    ['Annuler', 'Rétablir', 'Générer', 'Actualiser', 'Enregistrer', 'Imprimer la fiche et le corrigé',
-      'Mise en page de la fiche', 'En-tête et pied de page', 'Présentation du contenu'])
+  assert(await toolbar.getByRole('group', { name: 'Mode de la fiche' }).isVisible())
+  const groups = [
+    ['Historique', ['Annuler', 'Rétablir']],
+    ['Tirage', ['Générer', 'Actualiser']],
+    ['Fichiers', ['Enregistrer', 'Imprimer la fiche et le corrigé']],
+    ['Affichage', ['Fiche élève (cliquer pour corrigé)', 'Jouer cette fiche', 'Exercice', 'Évaluation']],
+    ['Réglages', ['Mise en page de la fiche', 'En-tête et pied de page', 'Présentation du contenu']],
+  ]
+  for (const [label, names] of groups) {
+    const group = toolbar.getByRole('group', { name: label, exact: true })
+    assert.deepEqual(await group.getByRole('button').evaluateAll((buttons) => buttons.map((control) => control.getAttribute('aria-label') ?? control.textContent.trim())), names)
+    assert(await group.locator('small').isVisible())
+  }
   const layout = await openOptions(page, 'Mise en page de la fiche')
   await layout.getByText('Espacement de l’activité', { exact: true }).waitFor()
   const side = await layout.boundingBox()
   const center = await panel.boundingBox()
   assert(side.x >= center.x + center.width - 1)
-  assert.equal((await head.boundingBox()).height, (await previewHead.boundingBox()).height)
+  assert.equal((await head.boundingBox()).y, (await previewHead.boundingBox()).y)
   await button(layout, 'Fermer les réglages').click()
   await questionButton(page, 3).click()
   await questionButton(page, 1).click()

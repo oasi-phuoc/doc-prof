@@ -111,6 +111,7 @@ export function ItemView({
   grammarTheory = false,
   letterOrder = false,
   santeVocabulary = false,
+  schoolVocabulary = false,
   mathStudyLayout = false,
   studyTheory = false,
   mathStudyPage,
@@ -153,6 +154,7 @@ export function ItemView({
   grammarTheory?: boolean
   letterOrder?: boolean
   santeVocabulary?: boolean
+  schoolVocabulary?: boolean
   mathStudyLayout?: boolean
   studyTheory?: boolean
   mathStudyPage?: 1 | 2
@@ -532,7 +534,7 @@ export function ItemView({
         {item.lengthUnits && <LengthUnitComparison lengths={item.lengthUnits} mode={mode} />}
         {item.areaFigures && <AreaFigures figures={item.areaFigures} />}
         {item.solidViews && <SolidViewChoices solid={item.solidViews} />}
-        {item.grammarWordVocab && <GrammarWordVocab card={item.grammarWordVocab} mode={mode} />}
+        {item.grammarWordVocab && <GrammarWordVocab card={item.grammarWordVocab} mode={mode} schoolStyle={schoolVocabulary} />}
         {item.grammarCoTrueFalse && item.tcf?.kind !== 'audio_cadre' && <GrammarCoTrueFalse statements={item.grammarCoTrueFalse} mode={mode} />}
         {item.spatial && <SpatialPracticeView practice={item.spatial} mode={mode} />}
         {item.spatialReasoning && <SpatialReasoningView practice={item.spatialReasoning} mode={mode} showDrawingExample={showSolidDrawingExample} />}

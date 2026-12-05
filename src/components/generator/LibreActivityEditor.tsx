@@ -49,7 +49,8 @@ import { defaultGrammarCoLevel, grammarCoEntries } from '@/grammaire/exercises/c
 import { grammarCoThemeForType } from '@/grammaire/exercises/co-themes'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import { grammarCutIds, grammarRequestKey } from '@/grammaire/curriculum/generate'
-import { wordVocabCandidates } from '@/grammaire/exercises/word-vocab'
+import { illustratedVocabCandidates } from './libre/illustrated-vocab'
+import { isSchoolKind } from '@/vie-scolaire/catalog'
 import { GrammarWordVocabEditor } from './libre/GrammarWordVocabEditor'
 import { SelectBox } from './SelectBox'
 import { tcfInformationParts } from '@/components/tcf/TcfInformations'
@@ -269,6 +270,8 @@ export function LibreActivityEditor({
   const activeItems = activeBlock.libreItems ?? genericContent?.items ?? renderedBlock?.items ?? []
   const phraseItems = activeBlock.phraseItems ?? activeSheet?.blocks[safeBlockIndex]?.items ?? []
   const rightHalf = halfEditor?.value === 'right'
+  const schoolVocabulary = isSchoolKind(activeBlock.exerciseType, 'lexique')
+  const vocabContent = grammarWordVocab && (schoolVocabulary ? halfEditor?.content ?? grammarWordVocab : grammarWordVocab)
   const editedActivityId = halfEditor?.id ?? arithmeticId
   const arithmeticItems = liveArithmetic ? identifyItems(halfEditor?.content?.items ??
     activeBlock.libreItems ?? arithmeticContent?.items ?? activeItems, editedActivityId) : activeItems
@@ -794,16 +797,20 @@ export function LibreActivityEditor({
             }} />
         </section>
       )}
-      {grammarWordVocab && (
-        <GrammarWordVocabEditor maxQuestions={maxQuestions}
+      {vocabContent && (
+        <GrammarWordVocabEditor maxQuestions={schoolVocabulary ? 100 : maxQuestions}
           key={editedActivityId}
-          items={identifyItems(grammarWordVocab.items, editedActivityId)}
-          instruction={grammarWordVocab.instruction}
-          onChange={(items, instruction) => editActivityItems(items, instruction, isSocieteVocabType(activeBlock.exerciseType))}
-          onRegenerate={onRegenerateBlock && wordVocabCandidates(activeBlock.exerciseType, 0, false).some(({ grammarWordVocab: card }) =>
-            grammarWordVocab.items.every((item) => item.grammarWordVocab?.id !== card?.id))
-            ? (id) => onRegenerateBlock(safeBlockIndex, undefined, id) : undefined}
-          onReset={activeBlock.libreItems ? () => updatePage({ libreItems: undefined, libreInstruction: undefined }) : undefined} />
+          schoolVocabulary={schoolVocabulary}
+          items={identifyItems(vocabContent.items, editedActivityId)}
+          instruction={vocabContent.instruction}
+          onChange={(items, instruction) => editActivityItems(items, instruction,
+            isSocieteVocabType(activeBlock.exerciseType), schoolVocabulary && rightHalf ? items.length : undefined)}
+          onRegenerate={onRegenerateBlock && illustratedVocabCandidates(activeBlock.exerciseType, 0, false).some(({ grammarWordVocab: card }) =>
+            vocabContent.items.every((item) => item.grammarWordVocab?.id !== card?.id))
+            ? (id) => onRegenerateBlock(safeBlockIndex, schoolVocabulary ? halfEditor?.value : undefined, id) : undefined}
+          onReset={rightHalf && schoolVocabulary
+            ? activeBlock.a5RightLibre ? () => updatePage({ a5RightLibre: undefined }) : undefined
+            : activeBlock.libreItems ? () => updatePage({ libreItems: undefined, libreInstruction: undefined }) : undefined} />
       )}
       {grammarSelection ? (
         <GrammarEditor key={arithmeticId} selection={grammarSelection} activityId={arithmeticId} maxQuestions={maxQuestions}

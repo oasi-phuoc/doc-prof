@@ -11,7 +11,7 @@ import {
   resizeOralAnswerModes,
 } from '@/components/generator/page-helpers'
 import { isAlphaWordGridProfile, isFigureMeasureProfile, isIndependentListProfile, liveEditorProfile, writesNativePayload } from '@/components/generator/libre/profiles'
-import { wordVocabCandidates } from '@/grammaire/exercises/word-vocab'
+import { illustratedVocabCandidates } from './libre/illustrated-vocab'
 import { hasLockedItems, identifyItems, trimUnlockedItems } from '@/components/generator/libre/flat-items'
 import { gridCells, withGridCells } from '@/components/generator/libre/word-list'
 import { listenRows, replaceListenRows, resizeListenRows } from '@/components/generator/libre/listen-rows'
@@ -456,7 +456,7 @@ export function usePageConfig({
                 kept.push(...generated.filter(({ glossary }) => !sourceIds.has(glossary?.sourceId)).slice(0, fixed.count - kept.length))
               } else if (editorProfile === 'vocabulaire-illustre') {
                 const sourceIds = new Set(kept.map(({ grammarWordVocab }) => grammarWordVocab?.id))
-                const cards = wordVocabCandidates(fixed.exerciseType, baseSeed + localSeed, Boolean(fixed.grammarVocabRecall))
+                const cards = illustratedVocabCandidates(fixed.exerciseType, baseSeed + localSeed, Boolean(fixed.grammarVocabRecall))
                 kept.push(...cards.filter(({ grammarWordVocab }) => !sourceIds.has(grammarWordVocab?.id)).slice(0, fixed.count - kept.length))
               } else {
                 const generated = buildPage(config, baseSeed + localSeed, 1, seed).items

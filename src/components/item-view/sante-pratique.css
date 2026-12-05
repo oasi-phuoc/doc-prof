@@ -1,6 +1,6 @@
-[data-worksheet-domain="santé"] .vocab-card { padding: 1mm; }
-[data-worksheet-domain="santé"] .vocab-card-image { padding: .5mm; }
-[data-worksheet-domain="santé"] .vocab-card-word {
+:is([data-worksheet-domain="santé"], [data-worksheet-domain="vie-scolaire"]) .vocab-card { padding: 1mm; }
+:is([data-worksheet-domain="santé"], [data-worksheet-domain="vie-scolaire"]) .vocab-card-image { padding: .5mm; }
+:is([data-worksheet-domain="santé"], [data-worksheet-domain="vie-scolaire"]) .vocab-card-word {
   font-family: inherit;
   font-size: calc(16px * var(--sheet-font-scale, 1));
   font-weight: 700;
