@@ -27,7 +27,8 @@ async function open(context, exerciseType, automatic = false, domain = 'géomét
         libreMode: false, libreSnapshot: null, printCorrections: true,
         pages: [{
           domain, topic: 'transformations', exerciseType, difficulty: 'moyen',
-          count: 4, columns: 1, coordCols: 24, coordRows: 24, coordCellMm: 4, ...edit,
+          count: 4, columns: 1, coordCols: 24, coordRows: 24,
+          coordCellMm: exerciseType.endsWith('-placer') ? 3 : 4, ...edit,
         }],
       },
     },
@@ -115,14 +116,14 @@ try {
     const grid = subject.locator('svg.coord-grid').first()
     const widthBefore = parseFloat(await grid.getAttribute('width'))
     await button(editor.getByRole('group', { name: 'Côté du carré', exact: true }), '5 mm').click()
-    assert.equal(parseFloat(await grid.getAttribute('width')) - widthBefore, 24)
+    assert.equal(parseFloat(await grid.getAttribute('width')) - widthBefore, placer ? 48 : 24)
     assert.match(await subject.textContent(), axial ? /ordonnées \(Oy\)/ : /centre Ω\(2\s*;\s*0\)/)
     assert.equal(await subject.locator('.coord-hit').count(), 0)
     await page.emulateMedia({ media: 'print' })
     const diagram = subject.locator('img.worksheet-diagram-png.coord-grid').first()
     await diagram.waitFor()
     const renderedMm = await diagram.evaluate((image) => image.getBoundingClientRect().width * 25.4 / 96)
-    assert(Math.abs(renderedMm - (widthBefore + 24)) < 0.6)
+    assert(Math.abs(renderedMm - (widthBefore + (placer ? 48 : 24))) < 0.6)
     await page.close()
   }
   const automatic = await open(context, 'transformations-axiale-figure', true, 'tpm')
