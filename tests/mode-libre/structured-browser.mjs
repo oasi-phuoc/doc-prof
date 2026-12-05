@@ -389,20 +389,22 @@ async function removeTheoryParts(context) {
     await page.close()
   }
 
-  for (const { config, renderer } of [
-    { config: { domain: 'algèbre', topic: 'nombres', exerciseType: 'math-theorie-nombres' }, renderer: '.math-theory-lesson' },
-    { config: { domain: 'géométrie', topic: 'figures', exerciseType: 'math-theorie-figures' }, renderer: '.math-study-sheet' },
+  for (const config of [
+    { domain: 'algèbre', topic: 'nombres', exerciseType: 'math-theorie-nombres' },
+    { domain: 'géométrie', topic: 'figures', exerciseType: 'math-theorie-figures' },
   ]) {
     const page = await context.newPage()
     await openFiche(page, theoryRecipe(config), false)
     const panel = page.getByLabel('Contenu de la théorie', { exact: true }).locator(':scope > details').first()
-    const lesson = worksheet(page).locator(renderer).first()
+    const lesson = worksheet(page).locator('.math-study-sheet').first()
     const vocabulary = await lesson.locator('dt').allTextContents()
     assert(vocabulary.length > 0)
     const exampleText = await panel.getByRole('textbox', { name: 'Exemple', exact: true }).inputValue()
     assert(exampleText)
-    const firstExample = renderer === '.math-study-sheet' ? exampleText.trim().split(/(?<=[.!?])\s+/u)[0] : exampleText
-    const example = lesson.getByText(firstExample, { exact: true })
+    const firstExample = exampleText.trim().split(/(?<=[.!?])\s+/u)[0]
+    const title = await lesson.locator('h2').textContent()
+    const example = page.locator('.print-only-sheets .math-study-sheet').filter({ has: page.getByRole('heading', { name: title, exact: true, level: 2 }) })
+      .getByText(firstExample, { exact: true })
     assert.equal(await example.count(), 1)
     await button(panel, 'Retirer le vocabulaire').click()
     assert.equal(await lesson.locator('dl').count(), 0)

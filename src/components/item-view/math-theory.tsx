@@ -1,7 +1,7 @@
 import type { MathItem } from '@/math/types'
+import { SHAPE_PROPERTIES_TOPIC, shapeStudies } from '@/math/shape-properties'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { MathStudySheet } from './math-study-sheet'
-import { SubtractionTheoryView } from './subtraction'
 import { AdditionTheoryView } from './addition-theory'
 
 const visuals = import.meta.glob<string>(['../../math/media/theory/*.png', '../../math/media/theory/falc/*.png'], {
@@ -10,15 +10,23 @@ const visuals = import.meta.glob<string>(['../../math/media/theory/*.png', '../.
   query: '?url',
 })
 
-export function MathTheoryView({ lesson }: { lesson: NonNullable<MathItem['mathTheory']> }) {
-  if (lesson.subtraction) return <SubtractionTheoryView lesson={lesson} details={lesson.subtraction} />
+export function MathTheoryView({ lesson, studyLayout, studyPage }: {
+  lesson: NonNullable<MathItem['mathTheory']>
+  studyLayout?: boolean
+  studyPage?: 1 | 2
+}) {
   if (lesson.additionSheet) return <AdditionTheoryView lesson={lesson} sheet={lesson.additionSheet} />
 
   const filename = lesson.illustration ? `falc/${lesson.illustration}` : lesson.topic
   const defaultImage = lesson.illustration?.startsWith('/') ? lesson.illustration : visuals[`../../math/media/theory/${filename}.png`]
-  const image = lesson.visualSrc || defaultImage
+  // Les recettes enregistrées avant l’ajout des PNG désignent encore la forme et ses dimensions.
+  const archivedShape = lesson.guideFigure && lesson.topic === SHAPE_PROPERTIES_TOPIC
+    ? shapeStudies.find((study) => study.figure === lesson.guideFigure?.type && study.name === lesson.title)
+    : undefined
+  const shapeImage = archivedShape && visuals[`../../math/media/theory/falc/propriete-${archivedShape.id}.png`]
+  const image = lesson.visualSrc || shapeImage || (lesson.illustration || !lesson.subtraction ? defaultImage : undefined)
   const showVisual = !lesson.hideVisual && Boolean(image)
-  if (lesson.guide) return <MathStudySheet lesson={lesson} guide={lesson.guide} image={showVisual ? image : undefined} />
+  if (studyLayout || lesson.guide || lesson.subtraction) return <MathStudySheet lesson={lesson} image={showVisual ? image : undefined} page={studyPage} />
   const { title, heading } = lesson
   const showTitle = !lesson.topic.startsWith('sante-')
   const plainNumbers = lesson.stepNumbering === 'plain'

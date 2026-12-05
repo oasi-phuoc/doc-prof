@@ -17,6 +17,7 @@ try {
   const { MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitsByTopic } = await server.ssrLoadModule('/src/math/theory-lessons.ts')
   const { buildWorksheets } = await server.ssrLoadModule('/src/math/generate.ts')
   const { typeChoicesForBlock } = await server.ssrLoadModule('/src/components/generator/generator-derived.ts')
+  const openings = (sheets) => sheets.filter(({ blocks }) => blocks[0]?.mathStudyPage !== 2)
 
   const configs = [...algebraTopics, ...geometryTopics]
     .filter(({ id }) => id !== 'addition' && id !== 'soustraction' && Object.hasOwn(mathTheoryLessons, id))
@@ -30,7 +31,7 @@ try {
     }))
 
   await test('saved topic-wide theories preserve the order of their illustrated parts', async () => {
-    const sheets = buildWorksheets(configs, 41)
+    const sheets = openings(buildWorksheets(configs, 41))
     for (const [index, config] of configs.entries()) {
       assert.equal(typeChoicesForBlock(config.domain, config)[0].id, config.exerciseType)
       const { continuation = [], ...lesson } = mathTheoryLessons[config.topic]
@@ -183,7 +184,8 @@ try {
     const sheets = buildWorksheets(subtraction.map(({ id }) => ({
       ...defaultPage('algèbre'), topic: 'soustraction', exerciseType: id, count: 1, columns: 1,
     })), 41)
-    assert.deepEqual(sheets.map(({ items }) => items[0].mathTheory.subtraction.numeral), ['I', 'II', 'III', 'IV'])
+    assert.deepEqual(openings(sheets).map(({ items }) => items[0].mathTheory.subtraction.numeral), ['I', 'II', 'III', 'IV'])
+    assert.deepEqual(sheets.map(({ blocks }) => blocks[0].mathStudyPage), [1, 2, 1, 2, 1, 2, 1, 2])
     assert.deepEqual(parts('multiplication').map(({ illustration }) => illustration), ['multiplication-en-ligne', 'multiplication', 'multiplication-a-trou', 'multiplication-colonne', 'multiplication-deux-chiffres'])
     assert.deepEqual(parts('division').slice(0, 5).map(({ illustration }) => illustration), ['division-en-ligne', 'division-a-trou', 'division', 'division-posee', 'division-zero-quotient'])
     assert(parts('decimaux').some(({ example }) => example === '7,5 ÷ 0,3 = 75 ÷ 3 = 25.'))
@@ -223,9 +225,11 @@ try {
       extraBlocks: [transformations, { topic: 'aires', exerciseType: 'aires-rectangle', count: 1, columns: 1 }],
     }
     const sheets = buildWorksheets([mixed], 41)
-    assert.equal(sheets.length, 9)
-    assert.deepEqual(sheets.map((sheet) => sheet.blocks[0].sourceBlockIndex), [0, 1, 1, 1, 1, 1, 1, 1, 2])
-    assert.deepEqual(sheets.slice(1, -1).map((sheet) => sheet.items[0].mathTheory.illustration),
+    const firstPages = openings(sheets)
+    assert.equal(firstPages.length, 9)
+    assert.deepEqual(firstPages.map((sheet) => sheet.blocks[0].sourceBlockIndex), [0, 1, 1, 1, 1, 1, 1, 1, 2])
+    assert(sheets.slice(1, -1).every(({ blocks }, index) => blocks[0].mathStudyPage === 1 + index % 2))
+    assert.deepEqual(firstPages.slice(1, -1).map((sheet) => sheet.items[0].mathTheory.illustration),
       ['translation', 'rotation', 'symetrie-axiale', 'symetrie-centrale', 'agrandissement', 'transformations-axes-theorie', 'transformations-coordonnees-theorie'])
     assert.equal(sheets.at(-1).blocks[0].exerciseType, 'aires-rectangle')
   })

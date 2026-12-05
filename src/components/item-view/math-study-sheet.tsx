@@ -1,42 +1,16 @@
 import type { ReactNode } from 'react'
-import type { MathTheoryGuideDetails, MathTheoryLesson, MathTheoryRole } from '@/math/theory-lessons'
+import type { MathTheoryRole } from '@/math/theory-lessons'
+import type { SubtractionTheoryExample } from '@/math/subtraction-theory'
+import type { MathItem } from '@/math/types'
 import { WorksheetImage } from '@/components/WorksheetImage'
-import { GeometryFigure } from '@/components/math/GeometryFigure'
+import { MathTheoryPanel } from './math-theory-panel'
+import { SubtractionColumn, SubtractionObjectRow } from './subtraction'
 import './math-study-sheet.css'
 
-export function mathStudyWordRole(word: string, role: MathTheoryRole | undefined) {
+type Lesson = NonNullable<MathItem['mathTheory']>
+
+function wordRole(word: string, role: MathTheoryRole | undefined) {
   return /^[+−×÷=≈<>]$/u.test(word) ? 'operator' : role
-}
-
-export function MathStudyNumberedList({ lines }: { lines: readonly ReactNode[] }) {
-  if (!lines.length) return null
-  return (
-    <ol role="list" className="math-study-steps">
-      {lines.map((line, index) => (
-        <li key={index}>
-          <span className="math-study-step-number" aria-hidden="true">{index + 1}.</span>
-          <span>{line}</span>
-        </li>
-      ))}
-    </ol>
-  )
-}
-
-export function MathStudyWords({ words }: { words: MathTheoryLesson['words'] }) {
-  if (!words.length) return null
-  return (
-    <section className="math-study-frame math-study-words">
-      <h3>Mots</h3>
-      <dl>{words.map(([word, definition, role, visual], index) => (
-        <div key={index}>
-          <dt data-math-role={mathStudyWordRole(word, role)}>
-            {/^[−-]?\d+(?:[,.\/]\d+)?$/u.test(word) ? <span className="math-study-word-number">{word}</span> : word}
-          </dt>
-          <dd>{definition}{visual && <WorksheetImage {...visual} />}</dd>
-        </div>
-      ))}</dl>
-    </section>
-  )
 }
 
 function isCalculation(sentence: string) {
@@ -44,69 +18,101 @@ function isCalculation(sentence: string) {
   return /[=≈×÷<>]/u.test(math) && !/\p{L}{3,}/u.test(math)
 }
 
-export function MathStudySheet({ lesson, guide, image }: {
-  lesson: MathTheoryLesson
-  guide: MathTheoryGuideDetails
-  image: string | undefined
-}) {
-  const example = lesson.example.trim().split(/(?<=[.!?])\s+/u).filter(Boolean)
-  const geometry = guide.geometry
-  const objectives = geometry?.objectives ?? (lesson.goal ? [lesson.goal] : [])
-  const figure = image
-    ? <img src={image} alt={lesson.visualAlt} />
-    : !lesson.hideVisual && lesson.guideFigure
-      ? <GeometryFigure {...lesson.guideFigure} />
-      : null
-  return (
-    <article className={geometry ? 'math-study-sheet is-guided is-geometry' : 'math-study-sheet is-guided'}>
-      <header className="math-study-sheet-title">
-        <h2>{lesson.title}</h2>
-      </header>
-      <div className="math-study-sheet-pair">
-        {objectives.some((line) => line.trim()) && <section className="math-study-frame math-study-objectives">
-          <h3>Objectifs</h3>
-          <MathStudyNumberedList lines={objectives.filter((line) => line.trim())} />
-        </section>}
-        <MathStudyWords words={lesson.words} />
+export function MathStudySheet({ lesson, image, page }: { lesson: Lesson; image?: string; page?: 1 | 2 }) {
+  const { guide, subtraction } = lesson
+  const geometry = guide?.geometry
+  const objectives = (geometry?.objectives ?? subtraction?.objectives ?? lesson.goal.split('\n')).filter(Boolean)
+  const context = geometry?.context ?? subtraction?.context ?? (lesson.heading === lesson.title ? undefined : lesson.heading)
+  const recall = geometry?.recall ?? subtraction?.recall
+  const warning = subtraction?.warning ?? guide?.warning
+  const takeaway = subtraction?.takeaway ?? guide?.takeaway
+  const examples: readonly SubtractionTheoryExample[] = subtraction?.examples ?? geometry?.examples ?? []
+  const reading = lesson.example.trim().split(/(?<=[.!?])\s+/u).filter(Boolean)
+  const plain = lesson.stepNumbering === 'plain'
+  const showImages = !lesson.hideVisual
+  const wordRoles = new Map(lesson.words.map(([word, , role]) => [word, wordRole(word, role)]))
+  const highlight = (text: string): ReactNode => subtraction ? text.split(/(\d+|−|□)/u).map((part, index) => {
+    const role = wordRoles.get(part)
+    return role ? <strong key={index} data-math-role={role}>{part}</strong> : part
+  }) : text
+
+  const discovery = showImages && (
+    image ? <WorksheetImage src={image} alt={lesson.visualAlt} />
+      : subtraction?.objects ? <SubtractionObjectRow {...subtraction.objects} transparent />
+        : subtraction?.column ? <SubtractionColumn numbers={subtraction.column} /> : null
+  )
+  const sections: { title: string; content: ReactNode }[] = []
+  if (context || recall || discovery) sections.push({
+    title: 'Je découvre',
+    content: (
+      <div className="math-study-discovery">
+        {discovery && <figure>{discovery}</figure>}
+        {(context || recall) && <div className="math-study-context">
+          {context && <p>{highlight(context)}</p>}
+          {recall && <p>{recall}</p>}
+        </div>}
       </div>
-      {geometry?.recall && <section className="math-study-frame">
-        <h3>Je me souviens</h3>
-        <p>{geometry.recall}</p>
-      </section>}
-      <section className="math-study-frame math-study-discovery">
-        <h3>Je découvre</h3>
-        {geometry ? <p>{geometry.context}</p>
-          : lesson.heading && lesson.heading !== lesson.title && <p><strong>{lesson.heading}</strong></p>}
-        {example.map((sentence, index) => (
-          <p key={index} className={isCalculation(sentence) ? 'math-study-calculation math-study-main-calculation' : undefined}>
-            {sentence}
-          </p>
+    ),
+  })
+  if (lesson.steps.length) sections.push({
+    title: 'Je comprends',
+    content: (
+      <ol className="math-study-steps" role="list">
+        {lesson.steps.map((step, index) => <li key={index}>
+          <span className={`addition-theory-number${plain ? ' is-plain' : ''}`} aria-hidden="true">{index + 1}{plain ? '.' : ''}</span>
+          <span>{highlight(step)}</span>
+        </li>)}
+      </ol>
+    ),
+  })
+  const discoveryCount = sections.length
+  if (reading.length) sections.push({
+    title: 'Je forme',
+    content: reading.map((text, index) => (
+      <p className={isCalculation(text) ? 'math-study-calculation' : undefined} key={index}>{highlight(text)}</p>
+    )),
+  })
+  if (examples.length) sections.push({
+    title: 'J’utilise',
+    content: (
+      <div className="addition-theory-examples math-study-examples">
+        {examples.map((example) => (
+          <div key={example.label}>
+            <h4>{example.label}</h4>
+            {showImages && example.objects && <SubtractionObjectRow {...example.objects} transparent />}
+            {showImages && example.column && <SubtractionColumn numbers={example.column} />}
+            <p>{example.text}</p>
+            <p className="math-study-calculation">{example.calculation}</p>
+          </div>
         ))}
-        <div className={geometry && image ? 'math-study-method has-geometry-image' : 'math-study-method'}>
-          {figure && <figure className="math-study-visual" aria-label={image ? undefined : lesson.visualAlt}>{figure}</figure>}
-          <MathStudyNumberedList lines={lesson.steps} />
-        </div>
-      </section>
-      {geometry && <section className="math-study-frame">
-        <h3>J’utilise</h3>
-        <div className="math-study-sheet-pair">
-          {geometry.examples.map(({ label, text, calculation }, index) => (
-            <div className="math-study-example" key={index}>
-              <h4>{label}</h4>
-              <p>{text}</p>
-              <p className="math-study-calculation">{calculation}</p>
+      </div>
+    ),
+  })
+  const shownSections = page === 1 ? sections.slice(0, discoveryCount) : page === 2 ? sections.slice(discoveryCount) : sections
+
+  return (
+    <article className="addition-theory math-study-sheet" data-math-study-page={page}>
+      <h2>{lesson.title}</h2>
+      {page !== 2 && (objectives.length > 0 || lesson.words.length > 0) && <div className="addition-theory-header math-study-pair">
+        {objectives.length > 0 && <MathTheoryPanel title="Objectif" accent="goal">
+          <ul role="list">{objectives.map((text, index) => <li key={index}>{text}</li>)}</ul>
+        </MathTheoryPanel>}
+        {lesson.words.length > 0 && <MathTheoryPanel title="Mots" accent="words">
+          <dl className="math-study-words">{lesson.words.map(([word, meaning, role, visual], index) => (
+            <div key={index}>
+              <dt data-math-role={wordRole(word, role)}>{word}</dt>
+              <dd>{meaning}{showImages && visual && <WorksheetImage {...visual} />}</dd>
             </div>
-          ))}
-        </div>
-      </section>}
-      <section className="math-study-frame math-study-attention">
-        <h3>Attention !</h3>
-        <p>{guide.warning}</p>
-      </section>
-      <section className="math-study-frame math-study-takeaway">
-        <h3>Je retiens</h3>
-        <p>{guide.takeaway}</p>
-      </section>
+          ))}</dl>
+        </MathTheoryPanel>}
+      </div>}
+      {shownSections.map(({ title, content }, index) => (
+        <MathTheoryPanel key={title} title={title} number={(page === 2 ? discoveryCount : 0) + index + 1} plain={plain}>{content}</MathTheoryPanel>
+      ))}
+      {page !== 1 && (warning || takeaway) && <div className="addition-theory-header math-study-pair">
+        {warning && <MathTheoryPanel title="Attention !" accent="attention"><p>{warning}</p></MathTheoryPanel>}
+        {takeaway && <MathTheoryPanel title="Je retiens" accent="summary"><p>{takeaway}</p></MathTheoryPanel>}
+      </div>}
     </article>
   )
 }

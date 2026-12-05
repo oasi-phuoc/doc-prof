@@ -1,4 +1,4 @@
-/** Entrées de glossaire maths (algèbre / géométrie) avec schéma SVG. */
+/** Entrées de glossaire maths (algèbre / géométrie) avec schéma PNG. */
 
 export type GlossaryFigureId =
   | 'nombre'

@@ -193,12 +193,11 @@ export function ResultPanel({
   )
   const physicalPageCount = printA5Pairs?.length ?? printWorksheets.length
   const acmOnly = previewWorksheets.length > 0 && previewWorksheets.every((sheet) => sheet.domain === 'acm')
-  const additionTheoryOnly = printWorksheets.length > 0 && printWorksheets.every(({ blocks }) =>
-    blocks.length > 0 && blocks.every(({ items }) =>
-      items.length > 0 && items.every(({ mathTheory }) => Boolean(mathTheory?.additionSheet)),
-    ),
+  const mathStudyOnly = printWorksheets.length > 0 && printWorksheets.every(({ domain, items }) =>
+    (domain === 'algèbre' || domain === 'géométrie') && items.length > 0 &&
+    items.every(({ mathTheory, layout }) => Boolean(mathTheory) || layout === 'glossary'),
   )
-  const hasCorrections = !isCalliDomain && !isJeuxDomain && !logisticsReferenceOnly && !acmOnly && !additionTheoryOnly
+  const hasCorrections = !isCalliDomain && !isJeuxDomain && !logisticsReferenceOnly && !acmOnly && !mathStudyOnly
   const answersBaseCount = hasCorrections ? physicalPageCount : 0
   /** Corrigé PO : une page pour l’interaction, après la dernière feuille. */
   const correctionFollow = useMemo(() => {
@@ -391,8 +390,9 @@ export function ResultPanel({
     if (withCorrections === null) return
     const task = new AbortController()
     printTask.current = task
-    const additionTheory = printWorksheets.some(({ items }) => items.some(({ mathTheory }) => mathTheory?.additionSheet))
-    const computed = getComputedStyle((additionTheory ? printRoot.current : null) ?? document.documentElement)
+    const hasMathStudy = printWorksheets.some(({ domain, items }) =>
+      (domain === 'algèbre' || domain === 'géométrie') && items.some(({ mathTheory }) => mathTheory))
+    const computed = getComputedStyle((hasMathStudy ? printRoot.current : null) ?? document.documentElement)
     const style = Object.fromEntries(Array.from(computed).filter((name) => name.startsWith('--')).map((name) =>
       [name, computed.getPropertyValue(name)]))
     flushSync(() => {

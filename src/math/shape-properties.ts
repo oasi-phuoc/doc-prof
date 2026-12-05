@@ -200,7 +200,7 @@ export function shapePropertyLesson(study: ShapeStudy, numeral: string): MathThe
     steps: study.facts.map(([label, value]) => `${label} : ${value}.`),
     example: '',
     visualAlt: study.name,
-    guideFigure: { type: study.figure, dims: study.dims },
+    illustration: `propriete-${study.id}`,
     guide: {
       numeral,
       warning: study.warning,

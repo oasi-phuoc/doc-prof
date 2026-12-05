@@ -4,11 +4,10 @@ import { ADDITION_THEORY } from '@/math/theory-lessons'
 import type { MathItem } from '@/math/types'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { additionAppleImage, AdditionAppleBox, AdditionCount, AdditionGroups, AdditionScene, AdditionSymbol } from './addition-theory-visuals'
-import './addition-theory.css'
+import { MathTheoryPanel as Panel } from './math-theory-panel'
 
 type Lesson = NonNullable<MathItem['mathTheory']>
 type Sheet = NonNullable<Lesson['additionSheet']>
-type Accent = 'goal' | 'words' | 'attention' | 'summary'
 type Dialogue = AdditionTheoryContent['scene']['lines']
 
 const wordMarkers = {
@@ -24,24 +23,6 @@ const memoryMap = {
   trou: ['Le total', 'Le nombre connu', 'La case vide'],
   colonne: ['Les unités', 'Les dizaines', 'La retenue'],
 } as const
-
-function Panel({ title, number, accent, plain, children }: {
-  title: string
-  number?: number
-  accent?: Accent
-  plain?: boolean
-  children: ReactNode
-}) {
-  return (
-    <section className={`addition-theory-step${accent ? ` is-${accent}` : ''}`}>
-      <h3>
-        {number && <span className={`addition-theory-number${plain ? ' is-plain' : ''}`}>{number}{plain ? '.' : ''}</span>}
-        {title}
-      </h3>
-      <div className="addition-theory-frame">{children}</div>
-    </section>
-  )
-}
 
 function Formula({ text }: { text: string }) {
   const isFormula = /^[0-9+=□−→\s]+$/u.test(text)
@@ -60,8 +41,8 @@ function Formula({ text }: { text: string }) {
 
 function DialogueLines({ lines }: { lines: Dialogue }) {
   return lines.map(({ speaker, text }, index) => (
-    <p key={index} className={`is-${speaker === 'Léa' ? 'lea' : 'karim'}`}>
-      <strong>{speaker}</strong> <Formula text={text} />
+    <p key={index} className={speaker === lines[0]?.speaker ? 'is-first' : 'is-second'}>
+      <strong>{speaker}&nbsp;:</strong> <Formula text={text} />
     </p>
   ))
 }
@@ -204,7 +185,7 @@ function IllustratedCalculations({ steps, showImages }: { steps: string[]; showI
 }
 
 export function AdditionTheoryView({ lesson, sheet }: { lesson: Lesson; sheet: Sheet }) {
-  const { content } = ADDITION_THEORY[sheet.lesson]
+  const content: AdditionTheoryContent = ADDITION_THEORY[sheet.lesson].content
   const { scene } = content
   const intro = sheet.lesson === 'introduction'
   const firstPracticeStep = intro ? 3 : 4
@@ -251,7 +232,9 @@ export function AdditionTheoryView({ lesson, sheet }: { lesson: Lesson; sheet: S
             ) : (
               <div className={`addition-theory-discovery${lesson.hideVisual ? ' has-no-image' : ''}`}>
                 {!lesson.hideVisual && <figure className="addition-theory-scene">
-                  {customVisual || <AdditionScene object={scene.object} left={scene.left} right={scene.right} />}
+                  {customVisual || (scene.illustration
+                    ? <WorksheetImage src={additionAppleImage(scene.illustration.file)} alt={scene.illustration.alt} />
+                    : <AdditionScene object={scene.object} left={scene.left} right={scene.right} />)}
                 </figure>}
                 <div className="addition-theory-dialogue"><DialogueLines lines={scene.lines} /></div>
               </div>

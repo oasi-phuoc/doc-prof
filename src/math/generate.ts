@@ -1,7 +1,7 @@
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { subtractionTheoryForType } from './subtraction-theory'
 import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logistique-pq/generate'
-import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedGeometryTheoryPart } from './theory-lessons'
+import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedMathTheoryPart } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
 import { isShortProblemType } from './short-problems'
 import { REAL_MAP_TYPE } from './guided-practice'
@@ -157,7 +157,7 @@ function buildSingleBlock(
     const additionCourse = legacyTpmAddition ? undefined : additionTheoryCourse(config.exerciseType)
     const { continuation = [], ...lesson } = additionCourse ?? mathTheoryLessons[theoryTopic] ?? unit!.parts[0]!
     const courseParts = [lesson, ...continuation]
-    const parts = unit?.parts ?? (config.domain === 'géométrie' ? courseParts.map(savedGeometryTheoryPart) : courseParts)
+    const parts = unit?.parts ?? (isTpmDomain(config.domain) ? courseParts : courseParts.map(savedMathTheoryPart))
     const title = unit?.label ?? lesson.title
     return {
       title,
@@ -840,7 +840,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
             : (block.problemHelp && block.exerciseType === 'problemes-donnees-utiles' ? 2 : 1)
         for (let offset = 0; offset < block.items.length; offset += capacity) {
           const end = offset + capacity
-          append([{
+          const slice = {
             ...block,
             ...headingForSlice(block, offset, block.items),
             sourceBlockIndex,
@@ -848,7 +848,15 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
             document: offset === 0 ? block.document : undefined,
             items: block.items.slice(offset, end),
             problemDraftGrids: block.problemDraftGrids?.slice(offset, end),
-          }])
+          }
+          const lesson = slice.items[0]?.mathTheory
+          if ((page.domain === 'algèbre' || page.domain === 'géométrie') &&
+              lesson && (lesson.subtraction?.examples.length || lesson.guide?.geometry?.examples.length)) {
+            append([{ ...slice, mathStudyPage: 1 }])
+            append([{ ...slice, title: '', instruction: '', mathStudyPage: 2 }])
+          } else {
+            append([slice])
+          }
         }
       })
       append(preceding)

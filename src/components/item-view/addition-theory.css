@@ -33,20 +33,15 @@
 }
 
 .addition-theory :is(h2, h3, p, ul, dl, dd, figure) { margin: 0; }
-.addition-theory .addition-theory-kicker {
-  color: color-mix(in srgb, var(--addition-theme) 58%, #20202b);
-  font-weight: 700;
-}
-.addition-theory h2 { font: inherit; font-size: 24pt; font-weight: 700; line-height: 1.16; }
-.addition-theory[data-addition-theory="introduction"][data-theory-page="1"] {
+.addition-theory h2 { font: inherit; font-size: 24pt; font-weight: 700; line-height: 1.16; text-align: center; }
+.addition-theory[data-theory-page="1"] {
   --addition-padding: 1.6mm;
   --addition-gap: 2.2mm;
   --addition-scene-height: 34mm;
   font-size: 13pt;
   line-height: 1.22;
 }
-.addition-theory[data-addition-theory="introduction"][data-theory-page="1"] h3 { font-size: 15pt; }
-.addition-theory[data-addition-theory="introduction"] > h2 { text-align: center; }
+.addition-theory[data-theory-page="1"] h3 { font-size: 15pt; }
 .addition-theory[data-addition-theory="introduction"] .addition-theory-group-plus { color: #ad3024; }
 .addition-theory :is(ul, dl) { padding: 0; }
 .addition-theory ul { list-style: none; }
@@ -144,7 +139,7 @@
 .addition-theory-scene > img {
   width: 100%;
   display: block;
-  max-height: 45mm;
+  max-height: 36mm;
   object-fit: contain;
 }
 .addition-theory-dialogue { display: grid; gap: 1mm; }
@@ -153,8 +148,8 @@
   border: 1px solid #59616a;
   border-radius: 3mm;
 }
-.addition-theory-dialogue .is-karim { margin-inline-start: 3mm; }
-.addition-theory-dialogue .is-lea { margin-inline-end: 3mm; }
+.addition-theory-dialogue .is-second { margin-inline-start: 3mm; }
+.addition-theory-dialogue .is-first { margin-inline-end: 3mm; }
 .addition-theory-dialogue strong { margin-right: 1mm; }
 .addition-theory-apple-discovery {
   display: grid;
@@ -302,13 +297,13 @@
 }
 .a5-half .addition-theory h2 { font-size: 18pt; }
 .a5-half .addition-theory h3 { font-size: 12pt; }
-.a5-half .addition-theory[data-addition-theory="introduction"][data-theory-page="1"] {
+.a5-half .addition-theory[data-theory-page="1"] {
   --addition-padding: 1mm;
   --addition-gap: 1mm;
   --addition-scene-height: 21mm;
   font-size: 10pt;
 }
-.a5-half .addition-theory[data-addition-theory="introduction"][data-theory-page="1"] h3 {
+.a5-half .addition-theory[data-theory-page="1"] h3 {
   margin-bottom: .5mm;
   font-size: 12pt;
 }

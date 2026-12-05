@@ -1,7 +1,7 @@
 import type { SubtractionObjectGroup } from './subtraction-objects'
 import type { MathTheoryLesson } from './theory-lessons'
 
-type Example = {
+export type SubtractionTheoryExample = {
   label: string
   text: string
   calculation: string
@@ -15,7 +15,8 @@ export type SubtractionTheoryDetails = {
   recall: string
   context: string
   objects?: SubtractionObjectGroup
-  examples: readonly [Example, Example]
+  column?: readonly [number, number]
+  examples: readonly [SubtractionTheoryExample, SubtractionTheoryExample]
   warning: string
   takeaway: string
 }
@@ -60,7 +61,8 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
     lesson: {
       title: 'Décomposer pour soustraire',
       goal: 'Je sépare les dizaines et les unités pour calculer de tête.',
-      visualAlt: '',
+      illustration: 'soustraire-dizaines-et-unites',
+      visualAlt: '54 se décompose en 50 et 4. 23 se décompose en 20 et 3. Il reste 30 et 1, soit 31.',
       words: [
         ['54', 'Nombre au départ', 'given'],
         ['−', 'Moins'],
@@ -131,6 +133,7 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
         objectives: ['Aligner les chiffres dans les bonnes colonnes.', 'Faire un échange si nécessaire.'],
         recall: 'D veut dire dizaines et U veut dire unités. 42 vaut 4 dizaines et 2 unités, ou 3 dizaines et 12 unités.',
         context: 'Il y a 42 cartons au dépôt. On en expédie 17. Combien de cartons restent au dépôt ?',
+        column: [42, 17],
         examples: [
           { label: 'Sans échange', text: '6 − 3 = 3 unités. 5 − 2 = 3 dizaines.', calculation: '56 − 23 = 33', column: [56, 23] },
           { label: 'Avec un échange', text: '42 devient 3 dizaines et 12 unités. Calcule 12 − 7, puis 3 − 1.', calculation: '42 − 17 = 25', column: [42, 17] },

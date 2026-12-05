@@ -9,7 +9,8 @@ export type AdditionTheoryContent = {
     object: AdditionObject
     left: number
     right: number
-    lines: { speaker: 'Léa' | 'Karim'; text: string; illustration?: { file: string; alt: string } }[]
+    illustration?: { file: string; alt: string }
+    lines: { speaker: string; text: string; illustration?: { file: string; alt: string } }[]
   }
   words: [{ term: string; meaning: string }, { term: string; meaning: string }]
   rule: string
@@ -38,12 +39,13 @@ export const additionTheoryContent = {
       object: 'book',
       left: 2,
       right: 3,
+      illustration: { file: 'addition-decomposer-scene', alt: 'Amira a deux cahiers et Tiago en a trois.' },
       lines: [
-        { speaker: 'Léa', text: 'J’ai 2 cahiers.' },
-        { speaker: 'Karim', text: 'J’ai 3 cahiers.' },
-        { speaker: 'Léa', text: 'Sépare tes 3 cahiers.' },
-        { speaker: 'Karim', text: 'Je fais 1 et 2.' },
-        { speaker: 'Léa', text: 'Tu as toujours 3 cahiers.' },
+        { speaker: 'Amira', text: 'J’ai 2 cahiers.' },
+        { speaker: 'Tiago', text: 'J’ai 3 cahiers.' },
+        { speaker: 'Amira', text: 'Sépare tes 3 cahiers.' },
+        { speaker: 'Tiago', text: 'Je fais 1 et 2.' },
+        { speaker: 'Amira', text: 'Tu as toujours 3 cahiers.' },
       ],
     },
     words: [
@@ -60,21 +62,21 @@ export const additionTheoryContent = {
     ],
     examples: [
       {
-        context: 'Cahiers à ranger · unités',
+        context: '24 cahiers et 13 cahiers',
         object: 'book',
         left: 4,
         right: 3,
-        question: 'Combien de cahiers en tout ?',
-        answer: 'Il y a 37 cahiers.',
+        question: 'Combien d’unités vois-tu ?',
+        answer: 'Je vois 7 unités. Le total est 37.',
         calculation: '24 + 13 = 30 + 7 = 37',
       },
       {
-        context: 'Tasses à laver · unités',
+        context: '35 tasses et 25 tasses',
         object: 'cup',
         left: 5,
         right: 5,
-        question: 'Combien de tasses en tout ?',
-        answer: 'Il y a 60 tasses.',
+        question: 'Combien d’unités vois-tu ?',
+        answer: 'Je vois 10 unités. Le total est 60.',
         calculation: '35 + 25 = 50 + 10 = 60',
       },
     ],
@@ -94,12 +96,13 @@ export const additionTheoryContent = {
       object: 'cup',
       left: 2,
       right: 3,
+      illustration: { file: 'addition-trou-scene', alt: 'Beatriz et Bao voient deux tasses sur la table.' },
       lines: [
-        { speaker: 'Léa', text: 'Il faut 5 tasses.' },
-        { speaker: 'Karim', text: 'On a 2 tasses.' },
-        { speaker: 'Léa', text: 'Il en manque combien ?' },
-        { speaker: 'Karim', text: 'Il manque 3 tasses.' },
-        { speaker: 'Léa', text: '2 et 3 font 5.' },
+        { speaker: 'Beatriz', text: 'Il faut 5 tasses.' },
+        { speaker: 'Bao', text: 'On a 2 tasses.' },
+        { speaker: 'Beatriz', text: 'Il en manque combien ?' },
+        { speaker: 'Bao', text: 'Il manque 3 tasses.' },
+        { speaker: 'Beatriz', text: '2 et 3 font 5.' },
       ],
     },
     words: [
@@ -150,12 +153,13 @@ export const additionTheoryContent = {
       object: 'cup',
       left: 4,
       right: 3,
+      illustration: { file: 'addition-colonne-scene', alt: 'Nadia a quatre tasses et Abdi en a trois.' },
       lines: [
-        { speaker: 'Léa', text: 'J’ai 4 tasses.' },
-        { speaker: 'Karim', text: 'J’ai 3 tasses.' },
-        { speaker: 'Léa', text: 'Écris 3 sous 4.' },
-        { speaker: 'Karim', text: '4 et 3 font 7.' },
-        { speaker: 'Léa', text: 'Ça fait 7 tasses.' },
+        { speaker: 'Nadia', text: 'J’ai 4 tasses.' },
+        { speaker: 'Abdi', text: 'J’ai 3 tasses.' },
+        { speaker: 'Nadia', text: 'Écris 3 sous 4.' },
+        { speaker: 'Abdi', text: '4 et 3 font 7.' },
+        { speaker: 'Nadia', text: 'Ça fait 7 tasses.' },
       ],
     },
     words: [
@@ -172,7 +176,7 @@ export const additionTheoryContent = {
     ],
     examples: [
       {
-        context: 'Sans retenue · unités',
+        context: 'Sans retenue',
         object: 'book',
         left: 4,
         right: 3,
@@ -181,7 +185,7 @@ export const additionTheoryContent = {
         calculation: '24 + 13 = 37',
       },
       {
-        context: 'Avec retenue · unités',
+        context: 'Avec retenue',
         object: 'cup',
         left: 5,
         right: 5,

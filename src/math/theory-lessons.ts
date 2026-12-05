@@ -496,8 +496,8 @@ lessonsByIllustration.set('problemes-groupes', {
     'Pour partager 12 cahiers entre 4 élèves, je divise 12 par 4.',
     'Je vérifie que mes groupes ont la même taille.'],
   example: '4 × 3 = 12. 12 ÷ 4 = 3.',
-  visualAlt: '',
-  hideVisual: true,
+  visualAlt: 'Quatre élèves. Chaque élève a trois cahiers.',
+  illustration: 'problemes-groupes',
 })
 
 const theoryNumerals = [
@@ -519,14 +519,15 @@ function geometryTheoryPart(part: MathTheoryLesson, guide: MathTheoryGuideDetail
   }
 }
 
-export function savedGeometryTheoryPart(part: MathTheoryLesson, index: number) {
+export function savedMathTheoryPart(part: MathTheoryLesson, index: number) {
   const illustration = part.illustration
-  if (!illustration || !geometryTheoryDetails.has(illustration)) return part
+  if (!illustration) return part
   const unit = Object.values(mathTheorySequence).flat().find(({ lessons }) => lessons.includes(illustration))
+  if (!unit) return part
   return geometryTheoryPart(part, {
     numeral: theoryNumerals[index] ?? String(index + 1),
-    warning: unit?.warning ?? '',
-    takeaway: unit?.takeaway ?? part.goal,
+    warning: unit.warning,
+    takeaway: unit.takeaway,
   })
 }
 
