@@ -3,7 +3,6 @@ import { isLogistiqueDomain } from '@/logistique/catalog'
 import { logistiqueDocumentTitle } from '@/logistique/generate'
 import { completeLogistiquePrompt } from '@/logistique/libre'
 import { AudioProgressDialog } from '@/components/AudioProgressDialog'
-import { openInteractive } from '@/interactive/navigation'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
 import { linkedGrammarTheoryIds } from '@/grammaire/exercises/catalog-exercises'
 import { isGrammaireTheoryType } from '@/grammaire/types'
@@ -753,16 +752,6 @@ export function GeneratorPage({
     return includesCorrections && !correctionsToReview
   }
 
-  function playWithClass() {
-    try {
-      const recipe = buildFicheRecipe({ ...revision, libreMode: true })
-      openInteractive(recipe, ficheRef?.name ?? 'Ma fiche')
-    } catch (error) {
-      if (!(error instanceof GrammarCurriculumError)) throw error
-      window.alert(error.message)
-    }
-  }
-
   async function persistFiche(input: { name: string; savedBy: string; asNew: boolean; password: string }) {
     if (input.password) storeSyncPassword(input.password)
     const recipe = buildFicheRecipe({
@@ -981,7 +970,6 @@ export function GeneratorPage({
     },
   }
 
-  const canPlay = activePage.domain !== 'acm' && !isLogistiqueDomain(activePage.domain)
   const showCorrectionToggle = !(ctx.isCalliDomain || ctx.isJeuxDomain || activePage.domain === 'acm')
   const documentMode = showModeSwitch && (
     <div className="mode-toggle worksheet-mode-toggle no-print" role="group" aria-label="Mode de la fiche">
@@ -1127,21 +1115,13 @@ export function GeneratorPage({
               Édition
             </button>
           </div>
-          <ResultPanel {...resultPanelProps} />
+          <ResultPanel {...resultPanelProps} documentMode={documentMode} />
           <SettingsPanel
             settings={settingsPanelProps}
             header={<LibrePanelHeader history={libreHistory} onGenerate={generateSheet} onRefresh={refreshSheet}
               documentActionsRef={setDocumentActionsTarget} optionsMenu={activityOptionsMenu}
-              previewActions={(canPlay || showCorrectionToggle || showModeSwitch) ? <>
-                {showCorrectionToggle && <WorksheetCorrectionButton mode={mode}
-                  onToggle={() => setMode(current => current === 'student' ? 'answers' : 'student')} />}
-                {canPlay && <button type="button" className="print-chip is-icon" title="Jouer cette fiche"
-                  aria-label="Jouer cette fiche" onClick={playWithClass}>
-                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"
-                    stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="m8 5 12 7-12 7z" /></svg>
-                </button>}
-                {documentMode}
-              </> : undefined}
+              previewActions={showCorrectionToggle && <WorksheetCorrectionButton mode={mode}
+                onToggle={() => setMode(current => current === 'student' ? 'answers' : 'student')} />}
               onOptionsMenu={(menu) => setActivityOptionsMenu((current) => current === menu ? null : menu)} />}
             pdfFeedbackRef={setPdfFeedbackTarget}
             optionsMenu={activityOptionsMenu}

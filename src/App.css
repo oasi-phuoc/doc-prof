@@ -5510,19 +5510,11 @@ textarea.pill-input,
 #activity-editor .activity-toolbar-buttons .print-chip:hover:not(:disabled){
   background:var(--purple);color:var(--theme-on);border-color:var(--purple)
 }
-.activity-toolbar-buttons .worksheet-mode-toggle{
-  margin:0;flex-wrap:wrap
-}
-.activity-toolbar-buttons .worksheet-mode-toggle button{
-  padding:5px 7px;font-size:.78em;background:#fff;color:var(--purple)
-}
-.activity-toolbar-buttons .worksheet-mode-toggle button[aria-pressed="true"]{background:var(--lavender)}
-.activity-toolbar-buttons .worksheet-mode-toggle button:hover{
-  background:var(--purple);color:var(--theme-on)
-}
 .activity-panel-actions .print-chip svg{width:18px;height:18px}
 .worksheet-mode-toggle{flex:0 0 auto;margin-inline-start:auto}
-.worksheet-mode-toggle button{white-space:nowrap;padding:8px 10px}
+.worksheet-mode-toggle button{white-space:nowrap;padding:7px 10px;font-size:.8em;background:#fff;color:var(--purple)}
+.worksheet-mode-toggle button[aria-pressed="true"]{background:var(--lavender);color:var(--purple)}
+.worksheet-mode-toggle button:hover{background:var(--purple);color:var(--theme-on)}
 .result-panel-meta,.worksheet-pdf-feedback{
   flex:0 0 auto;min-width:0;padding:8px 16px;
   border-bottom:1px solid var(--line);background:#fff;font-size:calc(13px * var(--app-font-scale, 1))

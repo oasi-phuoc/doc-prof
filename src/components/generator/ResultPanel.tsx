@@ -59,6 +59,7 @@ export type ResultPanelProps = {
   pageOverflow?: boolean
   printCorrections: boolean
   documentActionsTarget: HTMLDivElement | null
+  documentMode?: ReactNode
   pdfFeedbackTarget: HTMLDivElement | null
   onSaveFiche: () => void
   onOpenBook: () => void
@@ -136,6 +137,7 @@ export function ResultPanel({
   pageOverflow,
   printCorrections,
   documentActionsTarget,
+  documentMode,
   pdfFeedbackTarget,
   onSaveFiche,
   onOpenBook,
@@ -584,6 +586,7 @@ export function ResultPanel({
             )}
             <div className="result-head workspace-panel-head">
               <h2 id="activity-preview-title">Aperçu de la fiche</h2>
+              {documentMode}
             </div>
             <div className="result-panel-meta no-print">
               <div className="result-panel-status">

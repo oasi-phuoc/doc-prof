@@ -65,12 +65,13 @@ async function checkDesktopEditor(page) {
   const previewHead = preview.locator('.workspace-panel-head')
   assert.equal((await head.boundingBox()).y, (await previewHead.boundingBox()).y)
   const toolbar = head.getByRole('group', { name: 'Actions de la fiche' })
-  assert(await toolbar.getByRole('group', { name: 'Mode de la fiche' }).isVisible())
+  assert(await previewHead.getByRole('group', { name: 'Mode de la fiche' }).isVisible())
+  assert.equal(await toolbar.getByRole('group', { name: 'Mode de la fiche' }).count(), 0)
   const groups = [
     ['Historique', ['Annuler', 'Rétablir']],
     ['Tirage', ['Générer', 'Actualiser']],
     ['Fichiers', ['Enregistrer', 'Imprimer la fiche et le corrigé']],
-    ['Affichage', ['Fiche élève (cliquer pour corrigé)', 'Jouer cette fiche', 'Exercice', 'Évaluation']],
+    ['Affichage', ['Fiche élève (cliquer pour corrigé)']],
     ['Réglages', ['Mise en page de la fiche', 'En-tête et pied de page', 'Présentation du contenu']],
   ]
   for (const [label, names] of groups) {
@@ -105,6 +106,7 @@ async function checkLayout(page, width) {
   assert.equal(await page.locator('.settings-panel').count(), 0)
   assert.equal(await button(page, 'Mode libre').count(), 0)
   assert.equal(await button(page, 'Fermer le mode libre').count(), 0)
+  assert.equal(await button(page, 'Jouer cette fiche').count(), 0)
   await assertNoHorizontalOverflow(page)
 
   if (width < 900) {
@@ -114,6 +116,8 @@ async function checkLayout(page, width) {
     await button(page, 'Aperçu').click()
     await preview.and(page.locator(':focus')).waitFor()
     assert(!(await panel.isVisible()))
+    assert(await preview.locator('.workspace-panel-head').getByRole('group', { name: 'Mode de la fiche' }).isVisible())
+    await assertNoHorizontalOverflow(page)
     const printed = await snapshot(page)
     assert(printed.width > 0 && printed.width <= width)
     await button(page, 'Édition').click()
@@ -146,6 +150,14 @@ async function checkLayout(page, width) {
   await button(panel, 'Annuler').click()
   assert.equal(await title.inputValue(), previousTitle)
   assert(await button(panel, 'Domaine').isVisible())
+
+  const mode = preview.locator('.workspace-panel-head').getByRole('group', { name: 'Mode de la fiche' })
+  await button(mode, 'Évaluation').click()
+  assert.equal(await button(mode, 'Évaluation').getAttribute('aria-pressed'), 'true')
+  await preview.locator('.a4-frame .worksheet-sheet.is-eval').waitFor()
+  await button(mode, 'Exercice').click()
+  assert.equal(await button(mode, 'Exercice').getAttribute('aria-pressed'), 'true')
+  await preview.locator('.a4-frame .worksheet-sheet.is-eval').waitFor({ state: 'detached' })
 }
 
 async function checkDoubleA5(page, width) {

@@ -28,6 +28,13 @@ export async function chooseSixCards(page) {
   await page.locator('.ci-launch:enabled').waitFor()
 }
 
+export async function openGameFromRecipe(page, recipe, name) {
+  await page.evaluate(async ({ recipe, name }) => {
+    const { openInteractive } = await import('/src/interactive/navigation.ts')
+    await openInteractive({ ...recipe, libreMode: true }, name)
+  }, { recipe, name })
+}
+
 /** Playwright's synchronous predicate poll treats a Promise as truthy, even
  * when it later resolves false. Await each storage read on the test side.
  * The deadline uses Node's real clock, independent of a frozen page clock. */

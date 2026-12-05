@@ -642,7 +642,7 @@ export function LibrePanelHeader({ history, onGenerate, onRefresh, documentActio
           </button>
         </ActivityToolbarGroup>
         <ActivityToolbarGroup label="Fichiers" caption="Enregistrer · Exporter" buttonsRef={documentActionsRef} />
-        {previewActions && <ActivityToolbarGroup label="Affichage" caption="Aperçu · Corrigé">
+        {previewActions && <ActivityToolbarGroup label="Affichage" caption="Corrigé">
           {previewActions}
         </ActivityToolbarGroup>}
         <ActivityToolbarGroup label="Réglages" caption="Présentation de la fiche">

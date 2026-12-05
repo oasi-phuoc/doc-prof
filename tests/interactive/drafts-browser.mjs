@@ -1,4 +1,4 @@
-import {gameControl} from './browser-actions.mjs'
+import { gameControl, openGameFromRecipe } from './browser-actions.mjs'
 import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
@@ -14,13 +14,6 @@ async function openPage() {
   await page.context().addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: base }])
   await page.goto(base)
   return page
-}
-async function stageGenerator(page) {
-  await page.evaluate((recipe) => {
-    history.pushState({ clairfleFiche: { id: 'durable-draft-fixture', name: 'Mon brouillon durable', recipe } }, '', '/generateur')
-    dispatchEvent(new PopStateEvent('popstate'))
-  }, recipe)
-  await page.locator('.a4-frame').first().waitFor({ timeout: 120000 })
 }
 async function rows(page, store) {
   return page.evaluate(async (name) => {
@@ -48,8 +41,7 @@ try {
     })
     db.close()
   })
-  await stageGenerator(page)
-  await page.getByRole('button', { name: 'Jouer cette fiche', exact: true }).click()
+  await openGameFromRecipe(page, recipe, 'Mon brouillon durable')
   await page.waitForURL('**/interactif?d=*')
   await page.locator('.ci-launch:enabled').waitFor({ timeout: 120000 })
   const url = page.url()
@@ -89,7 +81,7 @@ try {
   assert.equal(await page.locator('.ci-answer-key, .ci-answer-muted').count(), 0)
   await gameControl(page,'Quitter la séance').click()
   await page.getByRole('button', { name: /Reprendre la séance/ }).waitFor()
-  results.push({ launch: 'real generator action creates a random draft URL and an exact snapshot', migration: 'database 1 → 4 retains sessions and adds drafts/settings/presets-local and session indexes', reload: 'direct address with no history restores identical questions and renews lastOpenedAt', session: 'collective voting phase resumes without revealing answers' })
+  results.push({ launch: 'interactive navigation creates a random draft URL and an exact snapshot', migration: 'database 1 → 4 retains sessions and adds drafts/settings/presets-local and session indexes', reload: 'direct address with no history restores identical questions and renews lastOpenedAt', session: 'collective voting phase resumes without revealing answers' })
 
   const fixture = await page.evaluate(async (saved) => {
     const { requestLocal } = await import('/src/interactive/storage.ts')
@@ -124,8 +116,7 @@ try {
   const fallback = await openPage()
   await fallback.addInitScript(() => Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: { open() { throw new DOMException('Storage unavailable', 'SecurityError') } } }))
   await fallback.reload()
-  await stageGenerator(fallback)
-  await fallback.getByRole('button', { name: 'Jouer cette fiche', exact: true }).click()
+  await openGameFromRecipe(fallback, recipe, 'Mon brouillon durable')
   await fallback.waitForURL(`${base}/interactif`)
   await fallback.locator('.ci-launch:enabled').waitFor({ timeout: 120000 })
   assert.match(await fallback.getByRole('status').filter({ hasText: /Ce brouillon reste dans cet onglet/ }).innerText(), /enregistrement local est indisponible/)

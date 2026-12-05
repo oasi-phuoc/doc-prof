@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
+import { openGameFromRecipe } from './browser-actions.mjs'
 const recipe = JSON.parse(
   await readFile('docs/interactive/demo-source-recipe.json', 'utf8'),
 )
@@ -76,9 +77,9 @@ try {
         animations: 'disabled',
       }),
     )
-    // Draft launch is an actual generator action, preserving the working recipe.
+    // Draft launch preserves the recipe used to generate the worksheet.
     if (label === 'prototype') {
-      await page.getByRole('button', { name: 'Jouer cette fiche' }).click()
+      await openGameFromRecipe(page, recipe, 'A4 regression fixture')
       await page.waitForURL('**/interactif?d=*')
       await page.getByRole('button', { name: /Commencer la séance/ }).waitFor()
       assert.equal(
