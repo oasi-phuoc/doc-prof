@@ -13,8 +13,9 @@ try {
   await seedAdditionSheet(page)
   await page.goto('/generateur')
 
-  const toolbar = button(page, 'Mode libre')
-  await toolbar.waitFor()
+  const panel = page.locator('#activity-editor')
+  await panel.waitFor()
+  assert.equal(await button(page, 'Mode libre').count(), 0)
   await button(page, '+ Page').click()
   await button(page, '+ Exercice').click()
 
@@ -25,10 +26,7 @@ try {
     assert.deepEqual(violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)]), [], state)
   }
 
-  await audit('Paramètres simples, deux pages et deux exercices')
-  await toolbar.press('Enter')
-  const panel = page.locator('#activity-editor')
-  await panel.and(page.locator(':focus')).waitFor()
+  await audit('Paramètres de deux pages et deux exercices')
   await panel.getByText('Espacement de l’activité', { exact: true }).click()
   await audit('Éditeur Libre sur ordinateur')
 
@@ -84,8 +82,6 @@ try {
   await button(panel, 'Retirer cette page').press('Enter')
   await button(panel, 'Retirer cette page').waitFor({ state: 'detached' })
   await activePage.and(page.locator(':focus')).waitFor()
-  await button(panel, 'Fermer le mode libre').press('Enter')
-  await toolbar.and(page.locator(':focus')).waitFor()
   const calligraphy = await context.newPage()
   await calligraphy.addInitScript(() => {
     const pages = [{ domain: 'calligraphie', topic: 'calli-libre', exerciseType: 'calli-mots',
@@ -96,7 +92,6 @@ try {
     } } }, '')
   })
   await calligraphy.goto('/generateur')
-  await button(calligraphy, 'Mode libre').click()
   const help = button(calligraphy, 'Aide pour la taille d’écriture')
   const note = calligraphy.getByRole('tooltip')
   const size = calligraphy.getByRole('group', { name: 'Taille d’écriture', exact: true })

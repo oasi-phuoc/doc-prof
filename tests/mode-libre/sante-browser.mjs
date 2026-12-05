@@ -46,7 +46,6 @@ try {
     await print.locator('.worksheet-sheet').first().waitFor({ state: 'attached' })
     const before = await print.textContent()
     const pages = await print.locator('.worksheet-sheet').count()
-    await button(page, 'Mode libre').click()
     const panel = page.locator('#activity-editor')
     await panel.getByText('Contenu de l’activité', { exact: true }).waitFor()
     assert.equal(await print.textContent(), before, type)

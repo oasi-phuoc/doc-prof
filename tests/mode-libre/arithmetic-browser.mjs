@@ -33,7 +33,6 @@ async function checkCalculation(context, operation, hole) {
   const button = (name) => page.getByRole('button', { name, exact: true })
   try {
     await page.goto('/generateur')
-    await button('Mode libre').click()
     assert.equal(await page.locator('#activity-editor').getByRole('button', { name: 'Valider les changements', exact: true }).count(), 0)
     await button('Fiche élève (cliquer pour corrigé)').click()
     const calculation = page.getByRole('group', { name: 'Calcul 1', exact: true })
@@ -78,14 +77,17 @@ async function checkDoubleA5(context) {
   const visible = (half) => page.locator(`.a4-frame .a5-half.is-${half} .eq-row`).allTextContents()
   try {
     await page.goto('/generateur')
-    assert(await button('Mode libre').isDisabled())
-    assert.equal(await page.locator('#activity-editor').count(), 0)
+    await page.locator('#activity-editor').waitFor()
+    assert.equal(await button('Mode libre').count(), 0)
+    assert(await page.locator('#activity-editor').isVisible())
     const beforeLeft = await visible('left')
     const beforeRight = await visible('right')
     assert.equal(beforeLeft.length, 2)
     assert.equal(beforeRight.length, 2)
     assert.match(beforeRight[0], /321/)
-    await button('Régénérer la mini-fiche de droite').click()
+    const half = page.getByRole('group', { name: 'Demi-feuille à modifier' })
+    await half.getByRole('button', { name: 'Droite', exact: true }).click()
+    await button('Régénérer les questions déverrouillées').click()
     assert.deepEqual(await visible('left'), beforeLeft)
     const updatedRight = await visible('right')
     assert.equal(updatedRight[0], beforeRight[0])
@@ -140,7 +142,6 @@ async function checkStructuredCalculations(context) {
     }, ''), recipe)
     try {
       await page.goto('/generateur')
-      await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
       assert.equal(await page.locator('#activity-editor').getByRole('button', { name: 'Valider les changements', exact: true }).count(), 0)
       await check(page, page.locator('.a4-frame'))
     } finally {
@@ -164,8 +165,8 @@ async function checkBatch(context) {
   const button = (name) => page.getByRole('button', { name, exact: true })
   try {
     await page.goto('/generateur')
-    await button('Mode libre').click()
     const pdfItems = page.locator('.print-only-sheets .eq-row')
+    await pdfItems.first().waitFor({ state: 'attached' })
     const initial = await pdfItems.allTextContents()
     const grids = page.locator('.a4-frame .exercise-grid')
     assert.equal(await grids.count(), 2)
@@ -215,7 +216,6 @@ async function checkNumericTests(context) {
     const printItems = page.locator('.print-only-sheets .exercise-item')
     await printItems.first().waitFor({ state: 'attached' })
     const baseline = await printItems.allTextContents()
-    await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
     assert.equal(await page.locator('#activity-editor').getByRole('button', { name: 'Valider les changements', exact: true }).count(), 0)
     assert.deepEqual(await printItems.allTextContents(), baseline)
     return { page, printItems }

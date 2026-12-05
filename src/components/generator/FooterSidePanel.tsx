@@ -8,36 +8,13 @@ import {
 } from '@/components/math/PrintDocumentChrome'
 import { SelectBox } from '@/components/generator/SelectBox'
 
-export type FooterSidePanelProps = {
+type FooterFieldsProps = {
   institutional: InstitutionalHeader
   setInstitutional: (next: InstitutionalHeader) => void
   evalMode: boolean
   automaticLogistiqueTitle?: string
   activeExerciseLabel: string
   referenceLocked: boolean
-  onClose: () => void
-}
-
-export function FooterSidePanel({ onClose, ...fields }: FooterSidePanelProps) {
-  return (
-    <aside className="side-tool-panel is-footer no-print" aria-label="En-tête et pied de page">
-      <div className="side-tool-panel-head">
-        <h3>En-tête et pied de page</h3>
-        <button
-          type="button"
-          className="side-tool-close"
-          aria-label="Fermer le panneau pied de page"
-          title="Fermer"
-          onClick={onClose}
-        >
-          ×
-        </button>
-      </div>
-      <div className="side-tool-panel-body">
-        <FooterFields {...fields} />
-      </div>
-    </aside>
-  )
 }
 
 export function FooterFields({
@@ -47,7 +24,7 @@ export function FooterFields({
   automaticLogistiqueTitle,
   activeExerciseLabel,
   referenceLocked,
-}: Omit<FooterSidePanelProps, 'onClose'>) {
+}: FooterFieldsProps) {
   return (
     <div className="custom-header-form">
       <label>

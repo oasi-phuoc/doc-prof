@@ -31,13 +31,12 @@ async function selectDoubleA5(page) {
   const editor = page.locator('#activity-editor')
   await editor.getByText('Mise en page de la fiche', { exact: true }).click()
   await editor.getByRole('radio', { name: /Paysage — double A5/ }).click()
-  assert(await button(page, 'Mode libre').isDisabled())
-  assert.equal(await editor.count(), 0)
+  assert.equal(await button(page, 'Mode libre').count(), 0)
+  assert(await editor.isVisible())
 }
 
 async function toggleLive(page, readContent = () => preview(page).innerText()) {
   const text = await readContent()
-  await button(page, 'Mode libre').click()
   assert.equal(await button(page, 'Valider les changements').count(), 0)
   assert.equal(await readContent(), text)
 }
@@ -57,7 +56,6 @@ try {
   assert.match(await preview(calligraphy).innerText(), /atelier/)
   await button(calligraphy.getByRole('group', { name: 'Taille d’écriture' }), 'Grand').click()
   assert.match(await preview(calligraphy).innerText(), /atelier/)
-  await button(calligraphy, 'Fermer le mode libre').click()
   assert.match(await preview(calligraphy).innerText(), /atelier/)
   await calligraphy.close()
 
@@ -128,7 +126,6 @@ try {
     assert.equal(await cards.first().locator('img').count(), 0)
     await button(words, 'Annuler').click()
     assert.equal(await cards.first().locator('img[src^="data:image/"]').count(), 1)
-    await button(words, 'Fermer le mode libre').click()
     assert.deepEqual((await labels()).filter(Boolean), ['atelier', ...before.slice(1)])
     await words.close()
   }
@@ -306,7 +303,6 @@ try {
   assert.deepEqual(await displayedSyllables.allTextContents(), ['do', 'mi', 'no'])
   await syllableField.fill('dom-i-no')
   assert.deepEqual(await displayedSyllables.allTextContents(), ['dom', 'i', 'no'])
-  await button(pronounce, 'Fermer le mode libre').click()
   assert.deepEqual(await displayedSyllables.allTextContents(), ['dom', 'i', 'no'])
   await pronounce.close()
 
@@ -398,7 +394,6 @@ try {
   await button(grammar, 'Annuler').click()
   assert.deepEqual(await grammarItems.allTextContents(), initialGraded)
   assert.equal(await button(grammarQuestion, 'Verrou de la question 1').getAttribute('aria-pressed'), 'true')
-  await button(grammar, 'Fermer le mode libre').click()
   assert.match(await preview(grammar).innerText(), /Dans cet atelier, je/)
   await grammar.close()
 
@@ -643,7 +638,6 @@ try {
   await lesson.locator('img[src^="data:image/"]').waitFor()
   await button(mathTheoryEditor, 'Rétablir le schéma d’origine').click()
   assert.equal(await lesson.locator('img').getAttribute('src'), initialVisual)
-  await button(mathTheory, 'Fermer le mode libre').click()
   assert.equal(await lesson.locator('h3').innerText(), 'Réunir deux quantités')
   assert.match(await mathTheory.locator('.print-only-sheets .math-theory-lesson').first().textContent(), /8 \+ 5 = 13\./)
   await mathTheory.close()

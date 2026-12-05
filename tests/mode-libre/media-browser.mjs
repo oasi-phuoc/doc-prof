@@ -110,7 +110,7 @@ async function verifyIncompleteSubject(page) {
 
   await page.locator('html').evaluate((root) => delete root.dataset.printedSheets)
   await page.setViewportSize({ width: 390, height: 740 })
-  await button(page.getByRole('group', { name: 'Afficher en mode libre' }), 'Aperçu').click()
+  await button(page.getByRole('group', { name: 'Vue du générateur' }), 'Aperçu').click()
   const alertReady = page.waitForEvent('dialog')
   const click = button(page, 'Imprimer la fiche et le corrigé').click()
   const alert = await alertReady
@@ -236,7 +236,6 @@ try {
   const shown = page.locator('.a4-frame .tcf-qcm-images img[alt="Choix A"]')
   await shown.nth(1).waitFor()
   assert.deepEqual(await shown.evaluateAll((list) => list.map((image) => image.getAttribute('src'))), [images[1], images[1]])
-  await button(page, 'Mode libre').click()
   const panel = page.locator('#activity-editor')
   const secondQuestion = panel.locator('.tcf-question-editor').nth(1)
   await secondQuestion.waitFor()
@@ -390,8 +389,6 @@ try {
     const path = `/fiches/${ficheId}`
     await workerRequest('PUT', path, 404, { token, data: { name, recipe: saved } })
     await workerRequest('PUT', path, 413, { token: ownerToken, data: { name, recipe: saved, padding: 'x'.repeat(800_000) } })
-
-    if (!(await panel.isVisible())) await button(page, 'Mode libre').click()
     await file.setInputFiles({ name: 'nouvelle-illustration.png', mimeType: 'image/png', buffer: Buffer.from(images[0].split(',')[1], 'base64') })
     await page.waitForFunction((previous) => {
       const image = document.querySelectorAll('.a4-frame .tcf-qcm-images img[alt="Choix C"]')[1]

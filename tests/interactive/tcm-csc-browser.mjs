@@ -72,7 +72,7 @@ async function setFont(page,value) {
   assert.equal(await slider.inputValue(),String(value))
 }
 async function checkTypography(page,expected) {
-  await button(page,'Paramètres').click()
+  await page.getByText('Mise en page de la fiche',{exact:true}).click()
   const slider=page.getByRole('slider',{name:'Taille du corps du texte',exact:true})
   assert.equal(await slider.inputValue(),String(expected))
   const chrome=preview(page).locator('.doc-header,.doc-header *,.doc-footer,.doc-footer *')
@@ -85,7 +85,7 @@ async function checkTypography(page,expected) {
     const size=await body.evaluate(node=>parseFloat(getComputedStyle(node).fontSize))
     assert.ok(Math.abs(size-original*value/expected)<.01)
   }
-  await setFont(page,expected);await button(page,'Paramètres').click()
+  await setFont(page,expected);await page.getByText('Mise en page de la fiche',{exact:true}).click()
 }
 try {
   await mkdir('docs/tcm-csc/screenshots', { recursive: true })
@@ -101,13 +101,13 @@ try {
   assert.equal(await page.getByRole('spinbutton', { name: 'Points par question de l’exercice sélectionné', exact: true }).count(), 0)
   console.log('CSC : test complet chargé depuis le menu Domaine.')
   await checkTypography(page,20)
-  await button(page,'Paramètres').click();await setFont(page,22);await button(page,'Paramètres').click()
+  await page.getByText('Mise en page de la fiche',{exact:true}).click();await setFont(page,22);await page.getByText('Mise en page de la fiche',{exact:true}).click()
   await page.reload()
   await generatorButton(page, 'Domaine').click({timeout:120000});await page.getByRole('option',{name:'TCM CSC',exact:true}).click()
-  await button(page,'Paramètres').click();assert.equal(await page.getByRole('slider',{name:'Taille du corps du texte',exact:true}).inputValue(),'22');await setFont(page,20)
-  await page.getByRole('radio',{name:/Paysage — double A5/}).click();await button(page,'Paramètres').click()
+  await page.getByText('Mise en page de la fiche',{exact:true}).click();assert.equal(await page.getByRole('slider',{name:'Taille du corps du texte',exact:true}).inputValue(),'22');await setFont(page,20)
+  await page.getByRole('radio',{name:/Paysage — double A5/}).click();await page.getByText('Mise en page de la fiche',{exact:true}).click()
   await checkTypography(page,20)
-  await button(page,'Paramètres').click();await page.getByRole('radio',{name:/Portrait A4/}).click();await button(page,'Paramètres').click()
+  await page.getByText('Mise en page de la fiche',{exact:true}).click();await page.getByRole('radio',{name:/Portrait A4/}).click();await page.getByText('Mise en page de la fiche',{exact:true}).click()
   results.push({typography:'CSC base size defaults to 20px; only body text changes at 10–24px; A4/A5 headers and footers stay fixed; custom CSC setting survives reload'})
 
   await page.getByLabel('Page 2', { exact: true }).click()
@@ -276,8 +276,8 @@ try {
   await page.getByRole('option', { name: 'TCM CSC', exact: true }).click()
 
   for(const pageNumber of [16,17]){
-    await page.getByLabel(`Page ${pageNumber}`,{exact:true}).click();await button(page,'Mode libre').click()
-    const axisEditor=page.getByRole('complementary',{name:'Mode libre',exact:true})
+    await page.getByLabel(`Page ${pageNumber}`,{exact:true}).click()
+    const axisEditor=page.getByRole('complementary',{name:'Paramètres de l’activité',exact:true})
     for(const xDirection of ['left-to-right','right-to-left'])for(const yDirection of ['bottom-to-top','top-to-bottom']){
       await axisEditor.getByLabel('Sens de l’axe horizontal',{exact:true}).selectOption(xDirection)
       await axisEditor.getByLabel('Sens de l’axe vertical',{exact:true}).selectOption(yDirection)
@@ -288,16 +288,13 @@ try {
       const rowNumbers=await grid.locator('[data-axis="y"]').evaluateAll(labels=>labels.map(node=>({x:Number(node.getAttribute('x')),anchor:node.getAttribute('text-anchor')})))
       assert.ok(rowNumbers.every(label=>label.x===133&&label.anchor==='start'))
     }
-    await button(page,'Fermer le mode libre').click();await button(page,'Mode libre').click()
     assert.equal(await axisEditor.getByLabel('Sens de l’axe horizontal',{exact:true}).inputValue(),'right-to-left')
     assert.equal(await axisEditor.getByLabel('Sens de l’axe vertical',{exact:true}).inputValue(),'top-to-bottom')
-    await button(page,'Fermer le mode libre').click()
   }
   results.push({axes:'Both coordinate exercises expose independent horizontal and vertical directions in free mode; all four choices render and survive validation/reopening; row numbers stay on the right'})
 
   await page.getByLabel('Page 11', { exact: true }).click()
-  await button(page, 'Mode libre').click()
-  const editor = page.getByRole('complementary', { name: 'Mode libre', exact: true })
+  const editor = page.getByRole('complementary', { name: 'Paramètres de l’activité', exact: true })
   const logic = editor.getByLabel('Choisir la suite graphique', { exact: true }).first()
   await logic.waitFor()
   const choices = await logic.locator('option').evaluateAll((options) => options.map((option) => option.value))
@@ -305,7 +302,6 @@ try {
   await logic.selectOption(selected)
   await button(page, 'Valider les changements').click()
   const current = await logic.inputValue(); assert.equal(current, selected)
-  await button(page, 'Fermer le mode libre').click()
   await page.getByLabel('Page 16', { exact: true }).click()
   const pads=preview(page).locator('.csc-problem-text .draft-pad')
   assert.equal(await pads.count(),2);assert.match(await pads.first().getAttribute('class'),/with-grid/)
@@ -313,7 +309,6 @@ try {
   assert.match(await pads.first().getAttribute('class'),/plain/)
   await preview(page).getByRole('button',{name:'Sans',exact:true}).first().click()
   assert.match(await pads.first().getAttribute('class'),/with-grid/)
-  await button(page, 'Mode libre').click()
   const problem = editor.getByLabel('Choisir le problème', { exact: true })
   await problem.waitFor(); assert.equal(await problem.locator('option').count(), 103)
   assert.equal(await problem.inputValue(), 'crayons-nadia-julie')
@@ -321,7 +316,6 @@ try {
   await editor.getByLabel('Premier nombre', { exact: true }).fill('98'); await editor.getByLabel('Premier nombre', { exact: true }).blur()
   await editor.getByLabel('Deuxième nombre', { exact: true }).fill('54'); await editor.getByLabel('Deuxième nombre', { exact: true }).blur()
   await button(page, 'Valider les changements').click()
-  await button(page, 'Fermer le mode libre').click()
   assert.match(await preview(page).locator('.csc-problem-text').first().innerText(), /98 livres/)
   await button(page, 'Fiche élève (cliquer pour corrigé)').click()
   assert.match(await preview(page).locator('.csc-problem-text').first().innerText(), /44 livres/)

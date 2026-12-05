@@ -41,6 +41,7 @@ export type SettingsPanelProps = {
   onWorksheetSettingsTarget: (target: HTMLDivElement | null) => void
   spacingPreferenceKey?: string
   liveCoordQuestions?: boolean
+  editCoordinates: boolean
   worksheets: WorksheetPage[]
   pages: PageConfig[]
   safeSheetIndex: number
@@ -163,33 +164,32 @@ export type SettingsPanelProps = {
   setAllDraftGrids: (value: boolean) => void
 }
 
-export function SettingsPanel({ settings, header, presentation, children }: {
+export function SettingsPanel({ settings, header, documentActions, presentation, children }: {
   settings: SettingsPanelProps
   header?: ReactNode
+  documentActions: ReactNode
   presentation?: ReactNode
   children?: ReactNode
 }) {
-  const libre = settings.libreMode
   return (
     <aside
-      className={libre ? 'side-tool-panel is-libre no-print' : 'settings-panel no-print'}
-      id={libre ? 'activity-editor' : 'activity-settings'}
-      aria-label={libre ? 'Mode libre' : 'Paramètres de l’activité'}
-      tabIndex={libre ? -1 : undefined}
+      className="side-tool-panel is-libre no-print"
+      id="activity-editor"
+      aria-label="Paramètres de l’activité"
+      tabIndex={-1}
     >
       {header}
-      <div className={libre ? 'side-tool-panel-body' : undefined}>
+      <div className="side-tool-panel-body">
         <div className="activity-settings">
-          <ActivitySettings {...settings} presentation={presentation} />
+          <ActivitySettings {...settings} documentActions={documentActions} presentation={presentation} />
         </div>
-        {!libre && presentation}
         {children}
       </div>
     </aside>
   )
 }
 
-function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) {
+function ActivitySettings(p: SettingsPanelProps & { documentActions: ReactNode; presentation?: ReactNode }) {
   const libre = p.libreMode
   const isActiveBlock = (block: WorksheetPage['blocks'][number], index: number) =>
     (block.sourceBlockIndex ?? index) === p.safeBlockIndex
@@ -254,6 +254,7 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
         removePage={p.removePage}
       />
       <div className="field-group">
+        {p.documentActions}
         <DomainThemeTypeFields
           isJeuxDomain={p.isJeuxDomain}
           isCalliDomain={p.isCalliDomain}
@@ -383,11 +384,11 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
           activeBlock={p.activeBlock}
           activeAsPage={p.activeAsPage}
           updatePage={p.updatePage}
-          isFormes={libre && p.isFormes}
-          isCadrans={libre && p.isCadrans}
+          isFormes={p.editCoordinates && p.isFormes}
+          isCadrans={p.editCoordinates && p.isCadrans}
           isComposer={p.isComposer}
-          isDroites={libre && p.isDroites}
-          isConstruire={libre && p.isConstruire}
+          isDroites={Boolean(p.liveCoordQuestions) && p.isDroites}
+          isConstruire={Boolean(p.liveCoordQuestions) && p.isConstruire}
           axesGrid={p.axesGrid}
           updateAxesGrid={p.updateAxesGrid}
           coordTool={p.coordTool}

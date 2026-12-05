@@ -30,7 +30,7 @@ import type {
 import type { TcfTypeReponse } from '@/tcf/types'
 
 export type ResultPanelProps = {
-  libreMode: boolean
+  editCoordinates: boolean
   settingsTarget?: HTMLElement | null
   settingsBlockIndex: number
   correctionsToReview?: boolean
@@ -54,8 +54,6 @@ export type ResultPanelProps = {
   downloadActiveSoutienEcouterAudio: () => void | Promise<void>
   downloadActiveSoutienMotsAudio: () => void | Promise<void>
   downloadActiveSoutienPhrases: () => void
-  generateSheet: () => void
-  refreshSheet: () => void
   preparePrint: (includesCorrections: boolean) => boolean | null
   printName?: string
   pageOverflow?: boolean
@@ -98,9 +96,6 @@ export type ResultPanelProps = {
   selectTcfFormForExercise?: (form: TcfTypeReponse, targetBlock?: number, renderedSheet?: WorksheetPage) => void
   toggleFormulaireLetterGrid: (targetBlock?: number) => void
   toggleTcfPageBreak: (itemIndex: number, targetBlock?: number, sheetIndex?: number, questionModeIndex?: number, renderedSheet?: WorksheetPage) => void
-  isFormes: boolean
-  isCadrans: boolean
-  isTransform: boolean
   isComposer: boolean
   coordTool: string
   selectedCoordShape: CoordShape | null
@@ -110,7 +105,7 @@ export type ResultPanelProps = {
 }
 
 export function ResultPanel({
-  libreMode,
+  editCoordinates,
   settingsTarget,
   settingsBlockIndex,
   correctionsToReview,
@@ -134,8 +129,6 @@ export function ResultPanel({
   downloadActiveSoutienEcouterAudio,
   downloadActiveSoutienMotsAudio,
   downloadActiveSoutienPhrases,
-  generateSheet,
-  refreshSheet,
   preparePrint,
   printName,
   pageOverflow,
@@ -162,9 +155,6 @@ export function ResultPanel({
   selectTcfFormForExercise,
   toggleFormulaireLetterGrid,
   toggleTcfPageBreak,
-  isFormes,
-  isCadrans,
-  isTransform,
   isComposer,
   coordTool,
   selectedCoordShape,
@@ -261,7 +251,7 @@ export function ResultPanel({
   const showCorrectionFollow = sheetProps.mode === 'answers' && onLastPage && correctionFollow.length > 0
   const showTranscriptionPreview =
     sheetProps.mode === 'answers' && transcriptionPacks.length > 0 && onLastPage
-  const coordEdit = libreMode && (isTransform || ((isFormes || isCadrans) && activeBlock.coordLibre && !activeBlock.libreItems?.length))
+  const coordEdit = editCoordinates
       ? {
           selectedKind: selectedCoordShape,
           placingOrigin: isComposer && coordTool === 'origin',
@@ -433,17 +423,16 @@ export function ResultPanel({
   }
 
   return (
-          <section className="result-panel" id="activity-preview" tabIndex={-1}>
+          <section className="result-panel" id="activity-preview" aria-labelledby="activity-preview-title" tabIndex={-1}>
             {isTcmCsc && cscAudioBusy && <p role="status" className="no-print">Préparation des audios CSC…</p>}
             {isTcmCsc && cscAudioError && <p role="alert" className="no-print">{cscAudioError}</p>}
             <div className="result-head">
               <div>
-                <p className="eyebrow">Aperçu</p>
-                <h2>
+                <h2 id="activity-preview-title">
                   {unavailableLogistique ? 'Contenu à compléter.'
                     : unavailableActivity ? 'Aucun contenu disponible pour cette activité.'
                     : printIssue ? 'La fiche est incomplète.'
-                    : 'Votre activité est prête.'}
+                    : 'Aperçu de la fiche'}
                 </h2>
                 {printIssue ? <p role="status" className="no-print">{printIssue}</p>
                   : correctionsToReview && <p role="status" className="no-print">Corrigé à vérifier</p>}
@@ -557,19 +546,6 @@ export function ResultPanel({
                     </svg>
                   </button>
                 ) : null}
-                {!libreMode && <>
-                  <button className="print-chip is-generate" type="button" onClick={generateSheet}
-                    title="Générer la fiche complète">Générer</button>
-                  <button className="print-chip is-icon" type="button" onClick={refreshSheet}
-                    aria-label="Actualiser" title="Relancer le tirage des exercices de la fiche">
-                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-                      <path
-                        fill="currentColor"
-                        d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"
-                      />
-                    </svg>
-                  </button>
-                </>}
                 <button
                   className="print-chip is-icon is-generate"
                   type="button"

@@ -30,7 +30,6 @@ async function open(context, exerciseType, overrides = {}) {
   await preview.waitFor()
   const before = await print.first().textContent()
   assert.equal(await page.getByRole('region', { name: title, exact: true }).count(), 0)
-  await button(page, 'Mode libre').click()
   const panel = page.locator('#activity-editor')
   const editor = panel.getByRole('region', { name: title, exact: true })
   await editor.waitFor()
@@ -74,7 +73,7 @@ try {
   assert.equal(await question(square.editor, 3).count(), 0)
   await square.panel.getByText('Mise en page de la fiche', { exact: true }).click()
   await square.panel.getByRole('radio', { name: /Paysage — double A5/ }).click()
-  assert(await button(square.page, 'Mode libre').isDisabled())
+  assert.equal(await button(square.page, 'Mode libre').count(), 0)
   assert.match(await square.page.locator('.print-only-sheets .a5-half').first().textContent(), /12,5 m/)
   await square.page.close()
 

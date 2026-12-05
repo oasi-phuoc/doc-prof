@@ -70,6 +70,7 @@ import type { VocabWordEntry } from '@/francais/vocab-learn'
 type LibreActivityEditorProps = {
   activeBlock: ExerciseBlock
   activeSheet: WorksheetPage | undefined
+  genericContent?: Pick<WorksheetPage['blocks'][number], 'items' | 'instruction'> | null
   safeBlockIndex: number
   isPhraseDomain: boolean
   isNumberLibreDomain: boolean
@@ -147,6 +148,7 @@ type LibreActivityEditorProps = {
 export function LibreActivityEditor({
   activeBlock,
   activeSheet,
+  genericContent,
   safeBlockIndex,
   isPhraseDomain,
   isNumberLibreDomain,
@@ -224,7 +226,7 @@ export function LibreActivityEditor({
   const storyModules = activeBlock.logistiqueSelection?.modules ?? (logistics ? [logistics.module] : [])
   const logistiqueQuestionType = logistics && !isLogistiqueReferenceType(logistics.id) ? logistics : undefined
   const wording = logistiqueQuestionType ? logistiqueWordingMode(activeBlock, logistiqueQuestionType.diploma) : undefined
-  const genericItems = activeBlock.libreItems ?? logistiqueActiveItems ?? activeSheet?.blocks[safeBlockIndex]?.items ?? []
+  const genericItems = activeBlock.libreItems ?? logistiqueActiveItems ?? genericContent?.items ?? activeSheet?.blocks[safeBlockIndex]?.items ?? []
   const logistiquePhotos = logistiqueQuestionType ? {
     defaultModule: logistiqueQuestionType.module,
     byModule: logistiqueQuestionPhotos(logistiqueQuestionType,
@@ -262,7 +264,7 @@ export function LibreActivityEditor({
   const santeMatch = renderedBlock?.items.find(({ santePractice }) =>
     santePractice?.kind === 'match' && santePractice.left.some(({ id }) => id),
   )?.santePractice
-  const activeItems = activeBlock.libreItems ?? renderedBlock?.items ?? []
+  const activeItems = activeBlock.libreItems ?? genericContent?.items ?? renderedBlock?.items ?? []
   const phraseItems = activeBlock.phraseItems ?? activeSheet?.blocks[safeBlockIndex]?.items ?? []
   const rightHalf = halfEditor?.value === 'right'
   const editedActivityId = halfEditor?.id ?? arithmeticId
@@ -287,7 +289,7 @@ export function LibreActivityEditor({
   const wordSearches = wordSearchContent && (halfEditor?.content ?? wordSearchContent)
   const soutienPhraseContent = soutienPhrases && (halfEditor?.content ?? soutienPhrases)
   const audioSeries = audioOrderContent && (halfEditor?.content ?? audioOrderContent)
-  const arithmeticInstruction = halfEditor?.content?.instruction ?? activeBlock.libreInstruction ??
+  const arithmeticInstruction = halfEditor?.content?.instruction ?? activeBlock.libreInstruction ?? genericContent?.instruction ??
     activeSheet?.blocks[safeBlockIndex]?.instruction ?? ''
   const savedAcm = activeBlock.libreItems?.find((item) => item.acm && item.acmStepOffset === undefined)
   const acm = liveAcm ? savedAcm?.acm ?? getAcmActivity(activeBlock.exerciseType) : undefined
@@ -585,7 +587,7 @@ export function LibreActivityEditor({
           onRegenerate={liveArithmetic ? (id) => onRegenerateBlock?.(safeBlockIndex, halfEditor?.value, id) : undefined}
           onChangeInstruction={(libreInstruction) => {
             if (liveArithmetic) editActivityItems(arithmeticItems, libreInstruction)
-            else updatePage({ libreInstruction })
+            else updatePage({ libreInstruction, libreItems: arithmeticItems })
           }}
           onChangeItems={(libreItems) => liveArithmetic
             ? editActivityItems(libreItems, arithmeticInstruction)
@@ -891,14 +893,14 @@ export function LibreActivityEditor({
       !(isDroites || isConstruire) ? (
           <GenericLibreEditor
             instruction={
-              activeBlock.libreInstruction ??
+              activeBlock.libreInstruction ?? genericContent?.instruction ??
               activeSheet?.blocks[safeBlockIndex]?.instruction ??
               ''
             }
             items={genericItems}
             editableCalculation={logistics?.kind === 'maths'}
             logistiquePhotos={logistiquePhotos}
-            onChangeInstruction={(libreInstruction) => updatePage({ libreInstruction })}
+            onChangeInstruction={(libreInstruction) => updatePage({ libreInstruction, libreItems: genericItems })}
             onChangeItems={(libreItems) => updatePage({ libreItems })}
           />
       ) : null}
@@ -906,22 +908,12 @@ export function LibreActivityEditor({
   )
 }
 
-export function LibrePanelHeader({ history, onClose }: {
+export function LibrePanelHeader({ history }: {
   history: { canUndo: boolean; canRedo: boolean; undo: () => void; redo: () => void }
-  onClose: () => void
 }) {
   return (
-    <div className="side-tool-panel-head is-libre-head">
-      <button
-        type="button"
-        className="side-tool-close is-theme"
-        aria-label="Fermer le mode libre"
-        title="Fermer le mode libre"
-        onClick={onClose}
-      >
-        ×
-      </button>
-      <h3>Paramètres de l’activité <span>Mode libre</span></h3>
+    <div className="side-tool-panel-head">
+      <h3>Paramètres de l’activité</h3>
       <div className="libre-history" role="group" aria-label="Historique des modifications">
         <button type="button" className="side-tool-close" title="Annuler" aria-label="Annuler" disabled={!history.canUndo} onClick={history.undo}>
           <span aria-hidden="true">↶</span>

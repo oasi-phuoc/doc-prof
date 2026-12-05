@@ -64,7 +64,6 @@ try {
     assert.equal((await screen.first().evaluate(measureGrid)).columns, value)
   }
 
-  await button(page, 'Mode libre').click()
   const panel = page.locator('#activity-editor')
   const title = panel.getByRole('textbox', { name: 'Titre de l’activité', exact: true })
   const presentation = panel.locator('details.worksheet-settings')
@@ -191,7 +190,7 @@ try {
   await openSpacing()
   assert.equal(await answerHeight.inputValue(), '38')
   await answerHeight.fill('20')
-  await button(page.getByRole('group', { name: 'Afficher en mode libre' }), 'Aperçu').click()
+  await button(page.getByRole('group', { name: 'Vue du générateur' }), 'Aperçu').click()
   assert.deepEqual(await measured(screenLines), originalHeights.map(() => 20))
   console.log('Titres, colonnes, espacements et hauteur des lignes vérifiés dans l’aperçu, le rendu imprimable et la recette.')
 } finally {

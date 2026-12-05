@@ -243,6 +243,7 @@ export function useGenerateActions({
         return redrawBlock(updated, current, index, targetBlock, nextSeed, { wholeSheet: true, template, reserved })
       }, page))
     })
+    setLibreSnapshot(null)
   }
 
   function evaluationRefreshViews(current: PageConfig[]) {

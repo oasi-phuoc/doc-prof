@@ -60,7 +60,7 @@ function expectedContent(generate, settings, skill) {
 }
 
 async function checkHealthReadingQuantity(page, expected) {
-  const normalQuantity = page.locator('#activity-settings').getByRole('spinbutton', { name: 'Nombre de questions', exact: true })
+  const quantity = page.locator('#activity-editor').getByRole('spinbutton', { name: 'Nombre de questions', exact: true })
   const rendered = printed(page).locator('.tcf-enonce-text')
   await page.emulateMedia({ media: 'print' })
   const pages = await printed(page).locator('.sheet-body').evaluateAll((bodies) => bodies.map((body) =>
@@ -69,12 +69,10 @@ async function checkHealthReadingQuantity(page, expected) {
   assert(pages.every(({ height, scrollHeight }) => height > 0 && scrollHeight <= height + 2), JSON.stringify(pages))
   await page.emulateMedia({ media: 'screen' })
   for (const count of [2, 4]) {
-    await normalQuantity.fill(String(count))
+    await quantity.fill(String(count))
     assert.deepEqual(await rendered.allTextContents(), expected.slice(0, count))
   }
-  await button(page, 'Mode libre').click()
   const panel = page.locator('#activity-editor')
-  const quantity = panel.getByRole('spinbutton', { name: 'Nombre de questions', exact: true })
   const edit = 'Question adaptée à cette classe.'
   const statements = panel.getByRole('textbox', { name: 'Énoncé', exact: true })
   await statements.first().fill(edit)
@@ -123,18 +121,18 @@ try {
           } } }, '')
         }, config(domain, origin, supportSelection(domain, firstSupport?.id)))
         await page.goto('/generateur')
-        const normal = page.locator('#activity-settings').getByLabel(label, { exact: true })
-        const prior = await normal.inputValue()
+        const picker = page.locator('#activity-editor').getByLabel(label, { exact: true })
+        const prior = await picker.inputValue()
         assert.notEqual(prior, targetValue, target)
-        await normal.selectOption(targetValue)
-        assert.equal(await normal.inputValue(), targetValue)
+        await picker.selectOption(targetValue)
+        assert.equal(await picker.inputValue(), targetValue)
         const after = normalize(await printed(page).textContent())
         for (const content of expected) assert(after.includes(normalize(content)), `${target} · ${content}`)
         if (domain === 'société' && skill === 'ce') {
           const image = printed(page).locator('.tcf-ce-art img')
           assert.equal(await image.count(), 1)
           assert.match(await image.getAttribute('src'), /societe\/ce-documents\//)
-          const format = page.locator('#activity-settings').getByRole('group', { name: 'Format du document de compréhension écrite' })
+          const format = page.locator('#activity-editor').getByRole('group', { name: 'Format du document de compréhension écrite' })
           await button(format, 'Texte').click()
           assert.equal(await image.count(), 0)
           await button(format, 'Image').click()
@@ -146,11 +144,9 @@ try {
           assert.equal(new Set(frames).size, 4)
         }
         if (skill === 'ce' && domain === 'santé') await checkHealthReadingQuantity(page, expected)
-        else await button(page, 'Mode libre').click()
-        const libre = page.locator('#activity-editor').getByLabel(label, { exact: true })
         if (skill === 'po' && domain === 'santé') assert.equal(await page.locator('#activity-editor')
           .getByRole('spinbutton', { name: 'Nombre de questions', exact: true }).count(), 0)
-        assert.equal(await libre.inputValue(), targetValue)
+        assert.equal(await picker.inputValue(), targetValue)
         if (societySupport?.type_exercice === 'complet') {
           assert.equal(await page.locator('#activity-editor').getByRole('textbox', { name: 'Audio : Audio', exact: true }).count(), 1)
           assert.equal(await page.locator('#activity-editor').getByRole('textbox', { name: 'Audio : Audio', exact: true })
@@ -160,16 +156,14 @@ try {
           await page.locator('#activity-editor').getByRole('textbox', { name: 'Énoncé', exact: true }).first().fill('Question sur la nouvelle écoute')
           assert(normalize(await printed(page).textContent()).includes('Question sur la nouvelle écoute'))
         }
-        await libre.selectOption(prior)
-        assert.equal(await libre.inputValue(), prior)
+        await picker.selectOption(prior)
+        assert.equal(await picker.inputValue(), prior)
         assert.notEqual(normalize(await printed(page).textContent()), after)
-        await button(page, 'Fermer le mode libre').click()
-        assert.equal(await normal.inputValue(), prior)
       } finally {
         await page.close()
       }
     }
-    console.log(`Banques CE, CO, PE et PO vérifiées dans les deux modes pour ${domain}.`)
+    console.log(`Banques CE, CO, PE et PO vérifiées dans le panneau de paramètres pour ${domain}.`)
   }
 } finally {
   await browser.close()

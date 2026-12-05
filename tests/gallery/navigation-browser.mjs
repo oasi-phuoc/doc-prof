@@ -22,7 +22,7 @@ try {
       }
       await visit()
       const catalogue = page.getByRole('button', { name: 'Catalogue', exact: true })
-      const settings = page.getByRole('button', { name: 'Paramètres', exact: true })
+      const settings = page.getByRole('button', { name: route === 'generateur' ? 'Compte' : 'Paramètres', exact: true })
       assert.equal((await catalogue.textContent()).trim(), '', 'The catalogue trigger is an icon')
       assert.equal((await settings.textContent()).trim(), '', 'The settings trigger is an icon')
       const cb = await catalogue.boundingBox(), sb = await settings.boundingBox()
@@ -49,7 +49,7 @@ try {
       await page.mouse.click(width - 3, 350)
       assert.equal(await menu.count(), 0)
       await settings.click()
-      const panel = route === 'generateur' ? page.getByRole('menu', { name: 'Paramètres', exact: true }) : page.getByRole('dialog', { name: 'Paramètres', exact: true })
+      const panel = route === 'generateur' ? page.getByRole('menu', { name: 'Compte', exact: true }) : page.getByRole('dialog', { name: 'Paramètres', exact: true })
       await panel.waitFor()
       if (route === 'images' || route === 'audios') assert.equal(await page.getByRole('button', { name: 'Se déconnecter', exact: true }).count(), 0)
       if (route !== 'generateur') {

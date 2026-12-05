@@ -69,7 +69,6 @@ try {
   const sheet = page.locator('.a4-frame .worksheet-sheet').first()
   await sheet.locator('.logistique-choices.is-multiple').first().waitFor()
   await sheet.locator('.logistique-response-lines').first().waitFor()
-  await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
   await page.getByRole('button', { name: 'Modifier la question 1', exact: true }).click()
   const card = page.locator('.generic-libre-editor .libre-item-card').first()
   const imageFields = card.locator('.logistique-image-fields').first()

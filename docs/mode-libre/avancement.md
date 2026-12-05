@@ -1,12 +1,12 @@
 # Suivi de la refonte du mode Libre
 
-**Mise à jour le 3 décembre 2026**
+**Mise à jour le 5 décembre 2026**
 
-Le mode Libre est réservé au format A4. Les chiffres de raccordement en double A5 figurant dans l’historique décrivent les versions antérieures. Les contrôles actuels de ce format portent sur l’aperçu, l’impression, l’ouverture des recettes existantes et la conservation du contenu lors du passage d’A4 à double A5.
+Le générateur ouvre directement l’éditeur complet, y compris pour les anciennes fiches enregistrées. L’aperçu occupe le tiers gauche et les paramètres les deux tiers droits, avec des minimums de 340 px et 480 px. Sous 900 px, les commandes Aperçu et Édition donnent accès aux deux vues. Le panneau droit réunit les paramètres de l’activité, les commandes de génération, la mise en page et l’en-tête.
 
-Les commandes de composition du repérage et leurs zones interactives s’activent avec le panneau Libre. Trois recettes historiques de double A5 vérifient la fermeture du panneau, l’absence de commande d’édition et la conservation des formes, des points et des questions dans le document imprimable.
+Le double A5 utilise le même espace de travail. Les éditeurs qui prennent en charge les deux moitiés permettent de choisir la mini-fiche à modifier. Les commandes interactives de placement dans un repère restent disponibles en A4. Les recettes historiques de repérage gardent leurs formes, leurs points et leurs questions dans le PDF double A5.
 
-Sur grand écran, le panneau Libre regroupe Domaine, Thème et Type d’exercice sur une ligne, puis Niveau, Questions et Colonnes sur la suivante lorsqu’ils sont disponibles. Les réglages avancés et les actions sur les questions sont regroupés sous ces champs. Les calculs en ligne s’affichent par deux lorsque le panneau est assez large. La recette de présentation vérifie les dispositions de 320 à 2 560 px, avec la fiche à droite sur ordinateur et un accès séparé à l’aperçu sur téléphone.
+Sur grand écran, le panneau regroupe Domaine, Thème et Type d’exercice sur une ligne, puis Niveau, Questions et Colonnes sur la suivante selon l’activité. Les calculs en ligne s’affichent par deux lorsque le panneau est assez large. La recette de présentation couvre les largeurs de 320 à 2 560 px et le passage entre les deux formats d’impression. [Recette navigateur](../../tests/mode-libre/layout-browser.mjs)
 
 - [Cahier des charges validé — V1.2](cahier-des-charges.md)
 - [Référence du code consulté pour la publication](https://github.com/oasi-phuoc/doc-prof/commit/c24a995b76c68c284b2614e113120cdb2873ba81)

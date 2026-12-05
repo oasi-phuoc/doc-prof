@@ -100,10 +100,9 @@ try {
     const errors = []
     page.on('pageerror', (error) => errors.push(error.message))
     await page.goto('/generateur')
-    const libre = page.getByRole('button', { name: 'Mode libre', exact: true })
-    await libre.click({ timeout: 90000 })
     const editor = page.getByRole('region', { name: 'Composition de l’évaluation' })
     const bank = page.getByRole('dialog', { name: 'Choisir mes questions' })
+    await editor.waitFor({ timeout: 90000 })
     const rows = editor.getByRole('list', { name: 'Questions', exact: true }).locator('.logistique-composition-row')
     const trigger = editor.getByRole('button', { name: 'Choisir mes questions' })
     const prompts = () => rows.locator('.logistique-composition-prompt').allTextContents()
@@ -212,7 +211,6 @@ try {
       await otherSession.close()
 
       await page.goto('/generateur?multi=1')
-      await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
       await trigger.click()
       assert.equal(await bank.getByLabel('Module de la banque').inputValue(), '')
       for (const code of ['306', '308']) {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { CatalogMenu, SettingsIcon } from './CatalogNavigation'
 import { RangeSetting } from './RangeSetting'
 import { SheetFontSelect } from './SheetFontSelect'
@@ -14,7 +14,6 @@ import {
 import { MAX_BASE_FONT_SIZE, MIN_BASE_FONT_SIZE } from '@/components/generator/typography'
 import type { SheetMargin } from '@/components/generator/page-border'
 import {
-  isA5DoubleFormat,
   SHEET_FORMAT_LABELS,
   type SheetFormat,
 } from '@/components/generator/sheet-format'
@@ -22,30 +21,21 @@ import {
 function IconBtn({
   label,
   active,
-  disabledReason,
   onClick,
   children,
-  className = '',
-  buttonRef,
 }: {
   label: string
   active?: boolean
-  disabledReason?: string
   onClick: () => void
   children: ReactNode
-  className?: string
-  buttonRef?: Ref<HTMLButtonElement>
 }) {
   return (
     <button
-      ref={buttonRef}
       type="button"
-      className={`topbar-icon-btn${active ? ' active' : ''}${className ? ` ${className}` : ''}`}
+      className={`topbar-icon-btn${active ? ' active' : ''}`}
       aria-label={label}
-      title={disabledReason ?? label}
-      aria-description={disabledReason}
+      title={label}
       aria-pressed={active}
-      disabled={Boolean(disabledReason)}
       onClick={onClick}
     >
       {children}
@@ -496,8 +486,8 @@ export function SheetSettings({
   )
 }
 
-function AccountMenu({ settings, onLogout }: { settings?: ReactNode; onLogout: () => void }) {
-  const label = settings ? 'Paramètres' : 'Compte'
+function AccountMenu({ onLogout }: { onLogout: () => void }) {
+  const label = 'Compte'
   const [open, setOpen] = useState(false)
   const boxRef = useRef<HTMLDivElement>(null)
 
@@ -533,8 +523,6 @@ function AccountMenu({ settings, onLogout }: { settings?: ReactNode; onLogout: (
       {open ? (
         <div className="topbar-account-menu" role="menu" aria-label={label}>
           <p className="settings-menu-heading">{label}</p>
-          {settings}
-          {settings && <div className="settings-menu-divider" />}
           <button
             type="button"
             className="settings-logout-btn"
@@ -559,25 +547,11 @@ function AccountMenu({ settings, onLogout }: { settings?: ReactNode; onLogout: (
 }
 
 export function TopbarTools({
-  settings,
-  footerOpen,
-  onToggleFooter,
-  libreOpen,
-  libreAvailable = !isA5DoubleFormat(settings.sheetFormat),
-  libreButtonRef,
-  onToggleLibre,
   previewMode,
   onTogglePreviewMode,
   showPreviewToggle = true,
   onLogout,
 }: {
-  settings: SheetSettingsProps
-  footerOpen: boolean
-  onToggleFooter: () => void
-  libreOpen: boolean
-  libreAvailable?: boolean
-  libreButtonRef?: Ref<HTMLButtonElement>
-  onToggleLibre: () => void
   /** Mode d’aperçu : fiche élève (student) ou corrigé (answers). */
   previewMode: 'student' | 'answers'
   onTogglePreviewMode: () => void
@@ -611,25 +585,8 @@ export function TopbarTools({
           )}
         </IconBtn>
       ) : null}
-      {!libreOpen && <IconBtn label="En-tête et pied de page" active={footerOpen} onClick={onToggleFooter}>
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-          <path
-            fill="currentColor"
-            d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v3h14V5H5zm0 5v9h14v-9H5zm2 6h6v2H7v-2z"
-          />
-        </svg>
-      </IconBtn>}
-      <IconBtn label="Mode libre" active={libreOpen} onClick={onToggleLibre} buttonRef={libreButtonRef}
-        disabledReason={!libreAvailable ? 'Mode libre disponible en A4 uniquement' : undefined}>
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-          <path
-            fill="currentColor"
-            d="M4 19.5V21h1.5L16.1 10.4l-1.5-1.5L4 19.5zM19.7 7.2c.4-.4.4-1 0-1.4l-1.5-1.5a1 1 0 0 0-1.4 0l-1.2 1.2 2.9 2.9 1.2-1.2z"
-          />
-        </svg>
-      </IconBtn>
       <CatalogMenu />
-      <AccountMenu settings={libreOpen ? undefined : <SheetSettings {...settings} />} onLogout={onLogout} />
+      <AccountMenu onLogout={onLogout} />
     </div>
   )
 }

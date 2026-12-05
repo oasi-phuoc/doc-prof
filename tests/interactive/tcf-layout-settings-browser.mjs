@@ -73,7 +73,6 @@ try {
     await ceFont.waitFor()
     assert.equal(await ceFont.locator('option').count(), 5)
     assert.equal(await ceFont.inputValue(), '')
-    await page.getByRole('button', { name: 'Fermer le mode libre', exact: true }).click()
     const count = page.getByRole('spinbutton', { name: 'Nombre de questions CE', exact: true })
     assert.equal(await count.inputValue(), '5')
     assert.equal(await sheets.locator('.tcf-question').count(), 5)

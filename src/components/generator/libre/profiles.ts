@@ -100,12 +100,12 @@ export function isInlineArithmetic(domain: Domain, exerciseType: string): boolea
 export function liveEditorProfile(domain: Domain, exerciseType: string, format: SheetFormat, grammarPresentation?: GrammarPresentation) {
   if (domain === 'acm' && format === 'a4-portrait' && getAcmActivity(exerciseType)) return 'activite-manuelle'
   if (domain === 'santé' && santePracticeForType(exerciseType)?.kind === 'relier') return 'association-sante'
-  if (domain === 'santé' && format === 'a4-portrait' && isSanteExerciseType(exerciseType)) return 'activite-sante'
-  if (domain === 'société' && format === 'a4-portrait') {
+  if (domain === 'santé' && isSanteExerciseType(exerciseType)) return 'activite-sante'
+  if (domain === 'société') {
     if (/^societe-.+-(ce|co|po|pe)$/.test(exerciseType)) return 'activite-societe'
     if (isSocieteVocabType(exerciseType)) return 'vocabulaire-illustre'
   }
-  if (format === 'a4-portrait' && domain === 'grammaire') {
+  if (domain === 'grammaire') {
     if (grammarScenarioFor(exerciseType)) return 'parcours-grammaire'
     if (isGrammarOralVisualType(exerciseType)) return 'oral-grammaire'
     if (isWordVocabType(exerciseType)) return 'vocabulaire-illustre'

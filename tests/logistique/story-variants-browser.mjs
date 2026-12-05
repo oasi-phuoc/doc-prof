@@ -26,7 +26,6 @@ try {
     } }, '')
   })
   await page.goto('/generateur')
-  await page.getByRole('button', { name: 'Mode libre', exact: true }).click({ timeout: 90000 })
   const cards = page.locator('.logistique-composition-row')
   const first = cards.nth(0)
   const last = cards.nth(2)

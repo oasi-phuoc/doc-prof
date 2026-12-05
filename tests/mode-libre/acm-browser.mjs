@@ -60,7 +60,6 @@ try {
     assert.match(info, /^Pages:\s+1$/m)
     assert.match(info, /^Page size:.*\(A4\)/m)
   }
-  await button(page, 'Mode libre').click()
   const panel = page.locator('#activity-editor')
   const editorSteps = panel.getByRole('group', { name: 'Étapes de l’activité' }).locator('details')
   assert.equal(await editorSteps.count(), original.length)

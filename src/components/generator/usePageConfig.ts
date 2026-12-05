@@ -10,7 +10,7 @@ import {
   resizeDraftGrids,
   resizeOralAnswerModes,
 } from '@/components/generator/page-helpers'
-import { isAlphaWordGridProfile, isFigureMeasureProfile, isInlineArithmetic, isIndependentListProfile, liveEditorProfile, opensWithoutOverlay, writesNativePayload } from '@/components/generator/libre/profiles'
+import { isAlphaWordGridProfile, isFigureMeasureProfile, isIndependentListProfile, liveEditorProfile, writesNativePayload } from '@/components/generator/libre/profiles'
 import { wordVocabCandidates } from '@/grammaire/exercises/word-vocab'
 import { hasLockedItems, identifyItems, trimUnlockedItems } from '@/components/generator/libre/flat-items'
 import { gridCells, withGridCells } from '@/components/generator/libre/word-list'
@@ -76,7 +76,6 @@ import type {
   Domain,
   MathItem,
   PageConfig,
-  WorksheetBlock,
   WorksheetPage,
 } from '@/math/types'
 
@@ -89,20 +88,14 @@ export type UsePageConfigParams = {
   activeSheet: WorksheetPage | undefined
   worksheets: WorksheetPage[]
   seed: number
-  libreMode: boolean
   inlineArithmetic: boolean
   doubleA5: boolean
   editorProfile: ReturnType<typeof liveEditorProfile>
-  santeSourceBlock?: WorksheetBlock
   fixedMathAssessment?: boolean
   fixedFrenchAssessment?: boolean
   preserveTcfFormModes?: boolean
   resizeMathAssessment?: boolean
   spacingForType: (type: string, domain?: Domain) => SpacingPreferences
-  isPhraseDomain: boolean
-  isCalliDomain: boolean
-  isJeuxDomain: boolean
-  isTcf: boolean
 }
 
 export function usePageConfig({
@@ -114,20 +107,14 @@ export function usePageConfig({
   activeSheet,
   worksheets,
   seed,
-  libreMode,
   inlineArithmetic,
   doubleA5,
   editorProfile,
-  santeSourceBlock,
   fixedMathAssessment = false,
   fixedFrenchAssessment = false,
   preserveTcfFormModes = false,
   resizeMathAssessment = false,
   spacingForType,
-  isPhraseDomain,
-  isCalliDomain,
-  isJeuxDomain,
-  isTcf,
 }: UsePageConfigParams) {
   const updatePage = (change: Partial<PageConfig>) => {
     if (fixedFrenchAssessment && ['pointsPerQuestion', 'tcfQuestionPoints', 'tcfQuestionCount', 'tcfBankId',
@@ -704,47 +691,6 @@ export function usePageConfig({
       }),
     )
   }
-
-  // Mode libre générique : reprend le tirage dans libreItems après Générer / Valider.
-  useEffect(() => {
-    if (!libreMode || (activeSheet && isInlineArithmetic(activeSheet.domain, activeBlock.exerciseType))) return
-    if (opensWithoutOverlay(editorProfile)) return
-    if (isPhraseDomain && isPhraseLibreEditable(activeBlock.exerciseType)) return
-    if (isCalliDomain || isJeuxDomain || isTcf) return
-    if (activeBlock.libreItems && activeBlock.libreItems.length > 0) return
-    const full = santeSourceBlock ?? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)
-    const block = activeSheet?.blocks[safeBlockIndex]
-    const items = full?.items?.length ? full.items : block?.items
-    if (!items?.length) return
-    const instruction = full?.instruction || block?.instruction || ''
-    setPages((current) =>
-      current.map((page, index) =>
-        index === pageIndex
-          ? setPageBlock(page, safeBlockIndex, {
-              libreItems: items,
-              libreInstruction: instruction,
-            })
-          : page,
-      ),
-    )
-  }, [
-    libreMode,
-    editorProfile,
-    isPhraseDomain,
-    isCalliDomain,
-    isJeuxDomain,
-    isTcf,
-    activeBlock.exerciseType,
-    activeBlock.libreItems,
-    activeBlock.contentSeed,
-    seed,
-    santeSourceBlock,
-    activeSheet,
-    worksheets,
-    safeBlockIndex,
-    pageIndex,
-    setPages,
-  ])
 
   return {
     updatePage,

@@ -40,17 +40,10 @@ async function pdfSize(page, name) {
   }
 }
 
-async function chooseDoubleA5(page) {
-  await button(page, 'Paramètres').click()
-  await page.getByRole('radio', { name: /Paysage — double A5/ }).click()
-  await button(page, 'Paramètres').click()
-}
-
-async function selectDomainOptions(page) {
-  await button(page, 'Domaine').click()
-  const options = await page.getByRole('listbox', { name: 'Domaine' }).getByRole('option').allTextContents()
-  await page.keyboard.press('Escape')
-  return options
+async function chooseFormat(page, name) {
+  const layout = page.locator('details').filter({ has: page.getByText('Mise en page de la fiche', { exact: true }) })
+  if (!(await layout.getAttribute('open') === '')) await layout.locator('summary').click()
+  await layout.getByRole('radio', { name }).click()
 }
 
 async function assertNoHorizontalOverflow(page) {
@@ -68,7 +61,6 @@ async function checkDesktopEditor(page, width) {
     )), JSON.stringify(boxes))
   }
 
-  assert((await panel.boundingBox()).width <= 1060)
   await sameRow(...['Domaine', 'Thème', 'Type d’exercice'].map((name) => button(panel, name)))
   await sameRow(
     button(panel, 'Niveau'),
@@ -77,7 +69,7 @@ async function checkDesktopEditor(page, width) {
   )
   assert((await panel.getByRole('group', { name: 'Mode de la fiche' }).boundingBox()).width < body.width / 2)
   const spacing = panel.getByText('Espacement de l’activité', { exact: true })
-  if (width >= 1920) {
+  if (body.width >= 1100) {
     await sameRow(spacing, ...[
       'Mise en page de la fiche', 'En-tête et pied de page', 'Valeurs du prochain tirage',
     ].map((name) => panel.getByText(name, { exact: true })))
@@ -99,122 +91,81 @@ async function checkDesktopEditor(page, width) {
 async function checkLayout(page, width) {
   await page.setViewportSize({ width, height: 900 })
   await page.goto('/generateur')
-  const normal = await snapshot(page)
-  const print = width === 1366 ? await pdfSize(page, 'normal') : null
-  const domains = await selectDomainOptions(page)
-  await page.locator('.workspace > .settings-panel').evaluate((panel) => { panel.dataset.samePanel = 'true' })
-  assert.equal(await page.getByText('Espacement de l’activité', { exact: true }).count(), 0)
-
-  await button(page, 'Mode libre').click()
+  const panel = page.locator(editor)
+  const preview = page.locator('#activity-preview')
+  await panel.waitFor()
+  assert.equal(await panel.count(), 1)
   assert.equal(await page.locator('.settings-panel').count(), 0)
-  assert.equal(await page.locator(editor).count(), 1)
-  assert.equal(await page.locator(`${editor}[data-same-panel=true]`).count(), 1)
-  assert.equal(await page.locator('.result-panel').count(), 1)
-  assert.equal(await button(page, 'Paramètres').count(), 0)
-  assert.equal(await page.getByRole('radio', { name: /Paysage — double A5/ }).count(), 0)
-  assert.deepEqual(await selectDomainOptions(page), domains)
+  assert.equal(await button(page, 'Mode libre').count(), 0)
+  assert.equal(await button(page, 'Fermer le mode libre').count(), 0)
   await assertNoHorizontalOverflow(page)
 
-  if (width <= 550) {
-    assert(!(await page.locator('.result-panel').isVisible()))
-    const questions = page.locator(editor).getByRole('list', { name: 'Questions', exact: true }).getByRole('listitem')
-    assert.equal((await questions.first().boundingBox()).x, (await questions.nth(1).boundingBox()).x)
-    const instruction = page.locator(editor).getByRole('textbox', { name: 'Consigne' })
+  if (width < 900) {
+    assert(!(await preview.isVisible()))
+    const instruction = panel.getByRole('textbox', { name: 'Consigne' })
     await instruction.focus()
     await button(page, 'Aperçu').click()
-    assert(!(await page.locator(editor).isVisible()))
-    await page.locator('#activity-preview:focus').waitFor()
-    await assertNoHorizontalOverflow(page)
-  } else {
-    const left = await page.locator(editor).boundingBox()
-    const right = await page.locator('.result-panel').boundingBox()
-    if (width >= 851) assert(left.x + left.width <= right.x + 1)
-    if (width >= 1366) await checkDesktopEditor(page, width)
-    if (width === 1366) {
-      const panel = page.locator(editor)
-      const layout = panel.getByText('Mise en page de la fiche', { exact: true })
-      await layout.click()
-      const format = panel.getByRole('radio', { name: /Paysage — double A5/ })
-      assert.equal(await format.getAttribute('aria-checked'), 'false')
-      await panel.getByRole('radio', { name: /Sans correction/ }).click()
-      await button(page, 'Imprimer la fiche').waitFor()
-      await button(page, 'Annuler').click()
-      await button(page, 'Imprimer la fiche et le corrigé').waitFor()
-      await layout.click()
-      const footer = panel.getByText('En-tête et pied de page', { exact: true })
-      await footer.click()
-      const title = panel.getByRole('textbox', { name: /Titre de la fiche/ })
-      const previousTitle = await title.inputValue()
-      await title.fill('Fiche témoin du panneau Libre')
-      await page.locator(frame).first().getByText('Fiche témoin du panneau Libre', { exact: true }).first().waitFor()
-      await button(page, 'Annuler').click()
-      assert.equal(await title.inputValue(), previousTitle)
-      assert(await panel.getByRole('button', { name: 'Domaine' }).isVisible())
-      assert.equal(await page.locator('.workspace > .is-footer').count(), 0)
-      await footer.click()
-    }
-  }
-
-  const libre = await snapshot(page)
-  assert(Math.abs(libre.width - normal.width) <= 1)
-  assert(Math.abs(libre.height - normal.height) <= 1)
-  assert(Math.abs(Number(libre.scale) - Number(normal.scale)) <= 0.001)
-  assert.deepEqual(libre.contents, normal.contents)
-  if (print) {
-    const librePrint = await pdfSize(page, 'libre')
-    assert.deepEqual(librePrint, print)
-    assert.deepEqual(print.size, [594.96, 841.92])
-  }
-
-  if (width <= 550) {
+    await preview.and(page.locator(':focus')).waitFor()
+    assert(!(await panel.isVisible()))
+    const printed = await snapshot(page)
+    assert(printed.width > 0 && printed.width <= width)
     await button(page, 'Édition').click()
-    await page.locator(editor + ' textarea:focus').waitFor()
+    await instruction.and(page.locator(':focus')).waitFor()
+    return
   }
-  await button(page, 'Fermer le mode libre').click()
-  assert.equal(await page.locator(editor).count(), 0)
-  assert.equal(await page.locator('.settings-panel').count(), 1)
-  assert.equal(await page.locator('.settings-panel[data-same-panel=true]').count(), 1)
-  assert.deepEqual((await snapshot(page)).contents, normal.contents)
-}
 
-async function checkDoubleA5Lock(page, width) {
-  await page.setViewportSize({ width, height: 900 })
-  await page.goto('/generateur')
-  await chooseDoubleA5(page)
-  const toggle = button(page, 'Mode libre')
-  assert(await toggle.isDisabled())
-  assert.equal(await toggle.getAttribute('aria-pressed'), 'false')
-  assert.equal(await page.locator(editor).count(), 0)
-  assert(await page.locator('.result-panel').isVisible())
-  await assertNoHorizontalOverflow(page)
+  const left = await preview.boundingBox()
+  const right = await panel.boundingBox()
+  assert(left.x + left.width <= right.x + 1)
+  assert(left.width >= 340 && right.width >= 480)
+  if (width >= 1366) {
+    assert(Math.abs(2 * left.width - right.width) <= 2)
+    await checkDesktopEditor(page, width)
+  }
   if (width !== 1366) return
 
-  assert.deepEqual((await pdfSize(page, 'double-a5')).size, [841.92, 594.96])
-  const settings = button(page, 'Paramètres')
-  await settings.click()
-  await page.getByRole('radio', { name: /Portrait A4/ }).click()
-  await settings.click()
-  await toggle.click()
+  const printed = await pdfSize(page, 'a4')
+  assert.deepEqual(printed.size, [594.96, 841.92])
+  const layout = panel.getByText('Mise en page de la fiche', { exact: true })
+  await layout.click()
+  await panel.getByRole('radio', { name: /Sans correction/ }).click()
+  await button(page, 'Imprimer la fiche').waitFor()
+  await button(panel, 'Annuler').click()
+  await button(page, 'Imprimer la fiche et le corrigé').waitFor()
+  await layout.click()
+  const footer = panel.getByText('En-tête et pied de page', { exact: true })
+  await footer.click()
+  const title = panel.getByRole('textbox', { name: /Titre de la fiche/ })
+  const previousTitle = await title.inputValue()
+  await title.fill('Fiche témoin du panneau de paramètres')
+  await page.locator(frame).first().getByText('Fiche témoin du panneau de paramètres', { exact: true }).first().waitFor()
+  await button(panel, 'Annuler').click()
+  assert.equal(await title.inputValue(), previousTitle)
+  assert(await button(panel, 'Domaine').isVisible())
+}
+
+async function checkDoubleA5(page, width) {
+  await page.setViewportSize({ width, height: 900 })
+  await page.goto('/generateur')
   const panel = page.locator(editor)
-  await panel.getByRole('textbox', { name: 'Consigne', exact: true }).fill('Consigne conservée entre les formats.')
-  await panel.getByText('Mise en page de la fiche', { exact: true }).click()
-  await panel.getByRole('radio', { name: /Paysage — double A5/ }).click()
-  assert(await toggle.isDisabled())
-  assert.equal(await panel.count(), 0)
+  const instruction = panel.getByRole('textbox', { name: 'Consigne', exact: true })
+  await instruction.fill('Consigne conservée entre les formats.')
+  await chooseFormat(page, /Paysage — double A5/)
+  assert(await panel.isVisible())
+  assert.equal(await button(page, 'Mode libre').count(), 0)
+  await assertNoHorizontalOverflow(page)
+  if (width < 900) await button(page, 'Aperçu').click()
+  await page.locator('.a4-frame.is-landscape:visible').first().waitFor()
   assert.match(await page.locator(frame).first().innerText(), /Consigne conservée entre les formats/)
-  await settings.click()
-  await page.getByRole('radio', { name: /Portrait A4/ }).click()
-  await settings.click()
-  assert(await toggle.isEnabled())
-  assert.equal(await panel.count(), 0)
-  await toggle.click()
-  assert.equal(await panel.getByRole('textbox', { name: 'Consigne', exact: true }).inputValue(), 'Consigne conservée entre les formats.')
+  if (width >= 900) assert.deepEqual((await pdfSize(page, 'double-a5')).size, [841.92, 594.96])
+  if (width < 900) await button(page, 'Édition').click()
+  await chooseFormat(page, /Portrait A4/)
+  assert.equal(await instruction.inputValue(), 'Consigne conservée entre les formats.')
 }
 
 async function checkAddition(page) {
   await page.setViewportSize({ width: 1366, height: 900 })
   await page.goto('/generateur')
-  await button(page, 'Mode libre').click()
   assert.equal(await button(page.locator(editor), 'Valider les changements').count(), 0)
   const quantity = page.getByRole('spinbutton', { name: 'Nombre de questions', exact: true })
   await quantity.fill('2')
@@ -295,9 +246,7 @@ async function checkAddition(page) {
   await page.waitForFunction((selector) => document.querySelectorAll(selector).length === 2, items)
   assert.equal(await operand.inputValue(), '29')
   assert.equal(number(await correction.textContent()), 29 + right)
-  await button(page, 'Fermer le mode libre').click()
   assert.equal(number(await correction.textContent()), 29 + right)
-  await button(page, 'Mode libre').click()
   assert.equal(await operand.inputValue(), '29')
   assert.equal(number(await correction.textContent()), 29 + right)
 
@@ -307,8 +256,6 @@ async function checkAddition(page) {
   await operand.fill('-')
   await button(page, '+ Page').click()
   await page.getByRole('button', { name: 'Page 2', exact: true, pressed: true }).waitFor()
-  await button(page, 'Fermer le mode libre').click()
-  await button(page, 'Mode libre').click()
   await button(page, 'Page 1').click()
   assert.equal(await row.getAttribute('data-libre-id'), identity)
   assert.equal(await operand.inputValue(), '-')
@@ -334,8 +281,9 @@ async function checkLegacyCoordinateLock(context) {
     } }, ''), data)
     await page.goto('/generateur')
     await page.locator('.a4-frame .coord-grid:visible').first().waitFor()
-    assert(await button(page, 'Mode libre').isDisabled())
-    assert.equal(await page.locator(editor).count(), 0)
+    assert.equal(await button(page, 'Mode libre').count(), 0)
+    assert(await page.locator(editor).isVisible())
+    await page.getByText(/choisissez le format Portrait A4/).waitFor()
     assert.equal(await page.locator('.a4-frame .coord-hit').count(), 0)
     assert.equal(await button(page, 'Libre').count(), 0)
     assert.equal(await page.getByRole('listbox', { name: 'Formes à placer', exact: true }).count(), 0)
@@ -346,7 +294,7 @@ async function checkLegacyCoordinateLock(context) {
 
 async function checkRelevantSettings(page) {
   await page.goto('/generateur')
-  const settings = page.locator('.settings-panel')
+  const settings = page.locator(editor)
   const select = async (field, option) => {
     await button(settings, field).click()
     await settings.getByRole('listbox', { name: field, exact: true }).getByRole('option', { name: option }).click()
@@ -355,13 +303,11 @@ async function checkRelevantSettings(page) {
   const original = await page.locator(items).allTextContents()
   await select('Niveau', 'Avancé')
   assert.notDeepEqual(await page.locator(items).allTextContents(), original)
-  assert.equal(await settings.getByText('Valeurs du prochain tirage', { exact: true }).count(), 0)
-  await button(page, 'Mode libre').click()
+  assert.equal(await settings.getByText('Valeurs du prochain tirage', { exact: true }).count(), 1)
   const range = page.locator(editor).getByText('Valeurs du prochain tirage', { exact: true })
   await range.click()
   await page.locator(editor).getByRole('checkbox', { name: 'Utiliser des valeurs personnalisées' }).check()
   await page.locator(editor).getByRole('spinbutton', { name: 'De', exact: true }).waitFor()
-  await button(page, 'Fermer le mode libre').click()
   await select('Thème', /^Fractions$/)
   assert.equal(await button(settings, 'Niveau').count(), 0)
   await settings.getByRole('spinbutton', { name: 'Nombre de questions' }).waitFor()
@@ -374,7 +320,6 @@ async function checkRelevantSettings(page) {
 
 async function checkLocks(page) {
   await page.goto('/generateur')
-  await button(page, 'Mode libre').click()
   const quantity = page.getByRole('spinbutton', { name: 'Nombre de questions', exact: true })
   await quantity.fill('3')
   await page.waitForFunction((selector) => document.querySelectorAll(selector).length === 3, items)
@@ -414,8 +359,6 @@ async function checkLocks(page) {
   assert.equal(await rows.first().getAttribute('data-libre-id'), cloneId)
   assert.equal(await rows.nth(1).getAttribute('data-libre-id'), firstId)
   assert.equal(await button(page, 'Verrou de la question 2').getAttribute('aria-pressed'), 'true')
-  await button(page, 'Fermer le mode libre').click()
-  await button(page, 'Mode libre').click()
   assert.equal(await rows.nth(1).getAttribute('data-libre-id'), firstId)
   assert.equal(await button(page, 'Verrou de la question 2').getAttribute('aria-pressed'), 'true')
 }
@@ -444,7 +387,6 @@ async function checkLockedDomainChange(context) {
       } }, '')
     })
     await page.goto('/generateur')
-    await button(page, 'Mode libre').click()
     const quantity = page.getByRole('spinbutton', { name: 'Nombre de questions', exact: true })
     const alert = page.waitForEvent('dialog')
     const reduce = quantity.fill('1')
@@ -495,12 +437,12 @@ try {
   const page = await context.newPage()
   page.setDefaultTimeout(15000)
   await seedAdditionSheet(page)
-  for (const width of [320, 390, 768, 851, 1024, 1366, 1440, 1920, 2560]) {
+  for (const width of [320, 390, 768, 899, 900, 1024, 1366, 1440, 1920, 2560]) {
     await checkLayout(page, width)
     console.log(`A4 à ${width} px`)
   }
   for (const width of [390, 1366]) {
-    await checkDoubleA5Lock(page, width)
+    await checkDoubleA5(page, width)
     console.log(`Double A5 à ${width} px`)
   }
   await checkAddition(page)
@@ -513,7 +455,7 @@ try {
   await checkLegacyCoordinateLock(coordinateContext)
   await coordinateContext.close()
   console.log('3 recettes historiques de repérage vérifiées en double A5.')
-  console.log('11 configurations de présentation, édition, historique et verrous testés.')
+  console.log('12 configurations de présentation, édition, historique et verrous testés.')
 } finally {
   await browser?.close()
   await server?.close()

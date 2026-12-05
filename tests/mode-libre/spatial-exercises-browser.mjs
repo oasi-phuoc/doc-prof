@@ -32,7 +32,6 @@ try {
     await page.goto('/generateur')
     const print = page.locator('.print-only-sheets')
     await print.locator('.worksheet-sheet').first().waitFor({ state: 'attached' })
-    await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
     const panel = page.locator('#activity-editor')
     const correction = panel.getByRole('status', { name: 'Corrigé 1', exact: true })
     const before = await correction.textContent()

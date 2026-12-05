@@ -59,7 +59,6 @@ try {
   })
 
   await page.goto('/generateur')
-  await button(page, 'Mode libre').click()
   const editor = page.locator('#activity-editor')
   const rows = editor.getByRole('list', { name: 'Questions', exact: true }).locator(':scope > li')
   const lock = (index) => button(rows.nth(index), `Verrou de la question ${index + 1}`)

@@ -22,7 +22,7 @@ import {
 } from '@/access'
 import { SaveFicheDialog } from '@/components/generator/SaveFicheDialog'
 import { SheetChromeSettings, SheetSettings, TopbarTools, type SheetSettingsProps } from '@/components/generator/TopbarTools'
-import { FooterFields, FooterSidePanel } from '@/components/generator/FooterSidePanel'
+import { FooterFields } from '@/components/generator/FooterSidePanel'
 import { Header } from '@/components/generator/Header'
 import { LibreActivityEditor, LibrePanelHeader } from '@/components/generator/LibreActivityEditor'
 import { SettingsPanel } from '@/components/generator/SettingsPanel'
@@ -65,7 +65,7 @@ import { useGenerateActions } from '@/components/generator/useGenerateActions'
 import { useCoordEditing } from '@/components/generator/useCoordEditing'
 import { TransformationEditor } from '@/components/generator/libre/TransformationEditor'
 import { arithmeticActivityId, worksheetActivityIds } from '@/components/generator/libre/flat-items'
-import { isCalculationProfile, isFigureMeasureProfile, isInlineArithmetic, isTcfLiveProfile, isWordListProfile, liveEditorProfile, opensWithoutOverlay, usesIndependentHalves } from '@/components/generator/libre/profiles'
+import { isCalculationProfile, isFigureMeasureProfile, isTcfLiveProfile, isWordListProfile, liveEditorProfile, usesIndependentHalves } from '@/components/generator/libre/profiles'
 import { readSpacingPreferences, spacingPreferenceKey } from '@/components/generator/libre/preferences'
 import { hasTcfCorrectionsToReview, isTcfSubjectIncomplete } from '@/tcf/libre-questions'
 import { canRerollTcfExercise } from '@/tcf/co-regeneration'
@@ -84,7 +84,6 @@ import {
 import { defaultPage, exerciseTypeById, topicsForDomain } from '@/math/catalog'
 import { joinCalliLines } from '@/calligraphie/defaults'
 import { isSocieteCoType } from '@/societe/types'
-import { isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'
 import { phraseSelection } from '@/francais/phrase-options'
 import { isPhraseThemeId } from '@/francais/phrase-themes'
 import type { VocabWordEntry } from '@/francais/vocab-learn'
@@ -95,7 +94,7 @@ import { markMathAssessmentCopy, mathAssessmentBlockGroups, mathAssessmentFormat
 import { frenchAssessmentFormat, markFrenchAssessmentCopy } from '@/tcf/assessment'
 import { resolveTcfExercise, withEditableTcfPoints } from '@/tcf/generate'
 import { BookStudio, type BookRequest } from '@/livres/BookStudio'
-import { buildPage, buildWorksheets } from '@/math/generate'
+import { buildWorksheets } from '@/math/generate'
 import {
   blockFromPage,
   exerciseStartIndex,
@@ -165,7 +164,7 @@ export function GeneratorPage({
   const portraitOnly = pages.some(({ domain }) => domain === LOGISTIQUE_PQ_DOMAIN)
   const sheetFormat = portraitOnly ? 'a4-portrait' : preferredSheetFormat
   const independentLogistique = pages[0]?.domain === LOGISTIQUE_EVALUATION_DOMAIN
-  const libreAvailable = !isA5DoubleFormat(sheetFormat) || independentLogistique
+  const doubleA5 = isA5DoubleFormat(sheetFormat)
   const [hideChrome, setHideChrome] = useState(
     () => openedFiche?.recipe.hideChrome ?? false,
   )
@@ -182,13 +181,9 @@ export function GeneratorPage({
   }, [pageBorder, sheetMargin])
   const [imageOverrides, setImageOverrides] = useState<Record<string, string>>(() => openedFiche?.recipe.imageOverrides ?? {})
   const theoryColors = theorySectionColors(themeColor)
-  const [footerPanelOpen, setFooterPanelOpen] = useState(false)
-  const [libreEnabled, setLibreMode] = useState(() => libreAvailable && (openedFiche?.recipe.libreMode ?? false))
-  const libreMode = libreAvailable && libreEnabled
   const [libreView, setLibreView] = useState<'editor' | 'preview'>('editor')
   const [worksheetSettingsTarget, setWorksheetSettingsTarget] = useState<HTMLDivElement | null>(null)
   const editorFocusRef = useRef<HTMLElement | null>(null)
-  const libreButtonRef = useRef<HTMLButtonElement>(null)
   const changeLibreView = (view: 'editor' | 'preview') => {
     if (view === libreView) return
     setLibreView(view)
@@ -249,16 +244,8 @@ export function GeneratorPage({
   }), [sheetFormat, hideChrome, fontSizes.default, evalMode])
   const worksheets = useMemo(() => buildWorksheets(pages, seed, pointsPerQuestion, logisticsLayout), [pages, seed, pointsPerQuestion, logisticsLayout])
   const [libreSnapshot, setLibreSnapshot] = useState<PageConfig[] | null>(
-    () => libreAvailable ? openedFiche?.recipe.libreSnapshot ?? null : null,
+    () => openedFiche?.recipe.libreMode ? openedFiche.recipe.libreSnapshot : null,
   )
-  function closeLibre() {
-    setLibreMode(false)
-    setLibreSnapshot(null)
-  }
-  function changeSheetFormat(format: SheetFormat) {
-    setSheetFormat(format)
-    if (isA5DoubleFormat(format) && !independentLogistique) closeLibre()
-  }
   const revision = useMemo<LibreRevision>(() => ({
     pages, seed, institutional, evalMode, pointsPerQuestion, libreSnapshot,
     sheetFormat, sheetFont, hideChrome, printCorrections, imageOverrides,
@@ -273,16 +260,16 @@ export function GeneratorPage({
     setEvalMode(previous.evalMode)
     setPointsPerQuestion(previous.pointsPerQuestion)
     setLibreSnapshot(previous.libreSnapshot)
-    if (previous.sheetFormat) changeSheetFormat(previous.sheetFormat)
+    if (previous.sheetFormat) setSheetFormat(previous.sheetFormat)
     if (previous.sheetFont) setSheetFont(previous.sheetFont)
     setHideChrome(previous.hideChrome ?? false)
     setPrintCorrections(previous.printCorrections ?? true)
     setImageOverrides(previous.imageOverrides ?? {})
   }
-  const libreHistory = useLibreHistory(revision, libreMode, restoreRevision)
+  const libreHistory = useLibreHistory(revision, true, restoreRevision)
   const draftSnapshot = useMemo(() => ({
-    revision, libreMode, previewMode: mode, sheetIndex, blockIndex, fields: transientFields, fiche: ficheRef,
-  }), [revision, libreMode, mode, sheetIndex, blockIndex, transientFields, ficheRef])
+    revision, libreMode: true, previewMode: mode, sheetIndex, blockIndex, fields: transientFields, fiche: ficheRef,
+  }), [revision, mode, sheetIndex, blockIndex, transientFields, ficheRef])
   const libreDraft = useLibreDraft({
     owner: draftOwner,
     savedId: ficheRef?.id,
@@ -291,15 +278,12 @@ export function GeneratorPage({
     restore: (next) => {
       libreHistory.clearHistory()
       restoreRevision(next.revision)
-      setLibreMode(next.libreMode && (!isA5DoubleFormat(next.revision.sheetFormat ?? sheetFormat) ||
-        next.revision.pages[0]?.domain === LOGISTIQUE_EVALUATION_DOMAIN))
       setLibreView('editor')
       if (next.previewMode !== undefined) setMode(next.previewMode)
       setSheetIndex(next.sheetIndex)
       setBlockIndex(next.blockIndex)
       setTransientFields(next.fields)
       setFicheRef(next.fiche ?? null)
-      setFooterPanelOpen(false)
     },
   })
   useLayoutEffect(() => {
@@ -332,18 +316,18 @@ export function GeneratorPage({
   const pageExerciseBlocks = pageBlocks(activePage)
   const safeBlockIndex = Math.min(blockIndex, Math.max(0, pageExerciseBlocks.length - 1))
   const activeBlock = pageExerciseBlocks[safeBlockIndex] ?? blockFromPage(activePage)
-  const inlineArithmetic = isInlineArithmetic(activePage.domain, activeBlock.exerciseType)
   const activeProfile = liveEditorProfile(activePage.domain, activeBlock.exerciseType, sheetFormat, activeBlock.grammarPresentation)
+  const canEditContent = !doubleA5 || activeProfile != null
+  const editCoordinates = activeProfile === 'points-de-reperage' || activeProfile === 'symetrie'
   const spacingKey = spacingPreferenceKey(draftOwner, activePage.domain, activeBlock.exerciseType, sheetFormat)
   const spacingForType = (type: string, domain = activePage.domain) =>
     readSpacingPreferences(spacingPreferenceKey(draftOwner, domain, type, sheetFormat))
   const arithmetic = isCalculationProfile(activeProfile)
-  const liveArithmetic = libreMode && arithmetic
-  const liveTcf = libreMode && isTcfLiveProfile(activeProfile)
+  const liveTcf = isTcfLiveProfile(activeProfile)
 
   /** Les exercices encore ouverts avec validation conservent leur dernière version appliquée. */
   const previewSource = useMemo(() => {
-    if (!libreMode || (activeBlock.coordLibre && !activeProfile) ||
+    if (!canEditContent || (activeBlock.coordLibre && !activeProfile) ||
       !libreSnapshot || libreSnapshot.length !== pages.length) return null
     return libreSnapshot.map((page, index) => {
       const live = pages[index] ?? page
@@ -372,7 +356,7 @@ export function GeneratorPage({
         ? { ...presentation, exerciseGapPx: live.exerciseGapPx }
         : presentation
     })
-  }, [libreMode, activeBlock.coordLibre, activeProfile, libreSnapshot, pages, sheetFormat])
+  }, [canEditContent, activeBlock.coordLibre, activeProfile, libreSnapshot, pages, sheetFormat])
   const previewWorksheets = useMemo(
     () => (previewSource ? buildWorksheets(previewSource, seed, pointsPerQuestion, logisticsLayout) : worksheets),
     [previewSource, seed, worksheets, pointsPerQuestion, logisticsLayout],
@@ -401,7 +385,7 @@ export function GeneratorPage({
     ? pairA5Worksheets(a5LeftWorksheets, a5RightWorksheets) : null, [a5LeftWorksheets, a5RightWorksheets])
   const halfSheets = editableHalf === 'left' ? a5LeftWorksheets : a5RightWorksheets
   const reservedActivityIds = useMemo(() => worksheetActivityIds(pages), [pages])
-  const halfEditor = libreMode && usesIndependentHalves(activeProfile) && halfSheets ? {
+  const halfEditor = usesIndependentHalves(activeProfile) && halfSheets ? {
     value: editableHalf,
     setValue: setEditableHalf,
     content: blockItemsForConfig(halfSheets, pageIndex, safeBlockIndex),
@@ -451,11 +435,6 @@ export function GeneratorPage({
   )
 
 
-  // L’éditeur fige la source Santé entière, même si la fiche affiche plusieurs folios.
-  const santeSourceBlock = useMemo(() => activePage.domain === 'santé' && libreMode && !opensWithoutOverlay(activeProfile)
-    ? buildPage(activePage, seed + pageIndex * 7919, firstExerciseNo, seed, evalMode).blocks[safeBlockIndex]
-    : undefined, [activePage, libreMode, activeProfile, seed, pageIndex, firstExerciseNo, evalMode, safeBlockIndex])
-
   const {
     updatePage,
     toggleDraftGrid,
@@ -475,20 +454,14 @@ export function GeneratorPage({
     activeSheet,
     worksheets,
     seed,
-    libreMode,
     inlineArithmetic: arithmetic,
-    doubleA5: isA5DoubleFormat(sheetFormat),
+    doubleA5,
     editorProfile: activeProfile,
-    santeSourceBlock,
     fixedMathAssessment,
     fixedFrenchAssessment: frenchAssessmentStatus === 'standard',
     preserveTcfFormModes: Boolean(frenchAssessment),
     resizeMathAssessment: mathAssessment?.custom === true,
     spacingForType,
-    isPhraseDomain: ctx.isPhraseDomain,
-    isCalliDomain: ctx.isCalliDomain,
-    isJeuxDomain: ctx.isJeuxDomain,
-    isTcf: ctx.isTcf,
   })
 
   function applyQuestionIncrease(change: Partial<ExerciseBlock>): boolean {
@@ -517,13 +490,13 @@ export function GeneratorPage({
   }
 
   const activeAsPage = pageAsConfig(activePage, activeBlock)
-  const assessmentExercise = libreMode && frenchAssessment ? resolveTcfExercise(activeAsPage,
+  const assessmentExercise = frenchAssessment ? resolveTcfExercise(activeAsPage,
     createRng(seed + pageIndex * 7919 + safeBlockIndex * 10007 + (activeBlock.contentSeed ?? 0))) : undefined
   const editableAssessmentExercise = assessmentExercise && frenchAssessment?.custom
     ? withEditableTcfPoints(assessmentExercise, activeBlock.pointsPerQuestion, pointsPerQuestion)
     : assessmentExercise
   const grammarSelection = (() => {
-    if (!libreMode || activeProfile !== 'grammaire-graduee') return null
+    if (activeProfile !== 'grammaire-graduee') return null
     try {
       return generateGrammarSelection(activeAsPage, seed + pageIndex * 7919 + safeBlockIndex * 10007 + (activeBlock.contentSeed ?? 0))
     } catch (error) {
@@ -532,7 +505,7 @@ export function GeneratorPage({
     }
   })()
 
-  const transformItem = libreMode && activeProfile === 'symetrie'
+  const transformItem = activeProfile === 'symetrie'
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items[0] : undefined
   const {
     coordTool,
@@ -615,7 +588,7 @@ export function GeneratorPage({
     safeBlockIndex,
     seed,
     evalMode,
-    libreMode,
+    libreMode: true,
     activeBlock,
     isPhraseDomain: ctx.isPhraseDomain,
     isCalliDomain: ctx.isCalliDomain,
@@ -696,7 +669,6 @@ export function GeneratorPage({
       : hasInvalidInput ? ' avec les dernières valeurs valides' : ''
     if (window.confirm(`${details}${correction}Voulez-vous ${action} ${output}${value} ?`)) return true
     setLibreView('editor')
-    setFooterPanelOpen(false)
     for (let disclosure = field?.closest('details:not([open])'); disclosure;
       disclosure = disclosure.parentElement?.closest('details:not([open])') ?? null) {
       disclosure.querySelector<HTMLElement>(':scope > summary')?.click()
@@ -757,11 +729,8 @@ export function GeneratorPage({
         setSheetIndex(firstSheet)
         setBlockIndex(incompletePrint.exerciseIndex)
       }
-      if (libreMode) {
-        setLibreView('editor')
-        setFooterPanelOpen(false)
-        requestAnimationFrame(() => document.getElementById('activity-editor')?.focus())
-      }
+      setLibreView('editor')
+      requestAnimationFrame(() => document.getElementById('activity-editor')?.focus())
       return null
     }
     if (!confirmAppliedOutput('imprimer', includesCorrections)) return null
@@ -770,7 +739,7 @@ export function GeneratorPage({
 
   function playWithClass() {
     try {
-      const recipe = buildFicheRecipe({ pages, seed, institutional, evalMode, pointsPerQuestion, libreMode, libreSnapshot, sheetFormat, sheetFont, hideChrome, printCorrections, imageOverrides })
+      const recipe = buildFicheRecipe({ ...revision, libreMode: true })
       openInteractive(recipe, ficheRef?.name ?? 'Ma fiche')
     } catch (error) {
       if (!(error instanceof GrammarCurriculumError)) throw error
@@ -787,7 +756,7 @@ export function GeneratorPage({
       institutional,
       evalMode,
       pointsPerQuestion,
-      libreMode,
+      libreMode: true,
       libreSnapshot,
       sheetFormat,
       sheetFont,
@@ -806,10 +775,10 @@ export function GeneratorPage({
   }
 
   async function copyAssessment(activityPatch?: Partial<ExerciseBlock>) {
-    if (!assessment || assessment.custom || (!libreMode && !activityPatch) || copyingAssessment.current || !confirmAppliedOutput('copier')) return
+    if (!assessment || assessment.custom || copyingAssessment.current || !confirmAppliedOutput('copier')) return
     copyingAssessment.current = true
     try {
-      const original = buildFicheRecipe({ ...revision, libreMode })
+      const original = buildFicheRecipe({ ...revision, libreMode: true })
       const name = ficheRef?.name ?? openedFiche?.name ?? assessment.title
       await libreDraft.flush()
       if (!readStagedFiche()) rememberFicheOnHistory({ id: null, name, recipe: original })
@@ -876,8 +845,7 @@ export function GeneratorPage({
     hideChrome,
     onRegenerateBlock: regenerateBlock,
     canRegenerateBlock: (index: number) => canRerollTcfExercise(pageExerciseBlocks[index]?.tcfExercise, ctx.isTcf),
-    // En mode libre : refresh sous la numérotation du panneau (pas sur le titre Exercice).
-    showExerciseRefresh: !libreMode && !frenchAssessment,
+    showExerciseRefresh: !canEditContent && !frenchAssessment,
   } as const
 
   const settingsPanelProps = {
@@ -887,9 +855,10 @@ export function GeneratorPage({
     onWorksheetSettingsTarget: setWorksheetSettingsTarget,
     mathAssessment: mathAssessment ? (mathAssessment.custom ? 'custom' : 'standard') as 'custom' | 'standard' : null,
     frenchAssessment: frenchAssessmentStatus,
-    onCopyAssessment: assessment && !assessment.custom && libreMode ? () => copyAssessment() : undefined,
+    onCopyAssessment: assessment && !assessment.custom ? () => copyAssessment() : undefined,
     onChooseAssessmentActivity: frenchAssessmentStatus === 'standard' ? copyAssessment : undefined,
-    liveCoordQuestions: libreMode && activeProfile === 'questions-de-reperage',
+    liveCoordQuestions: activeProfile === 'questions-de-reperage',
+    editCoordinates,
     spacingPreferenceKey: spacingKey,
     recovery: draftOwner ? (
       <DraftRecovery
@@ -933,7 +902,7 @@ export function GeneratorPage({
     changeSoutienSound,
     changeGramSubtheme,
     isAlphabetisation: ctx.isAlphabetisation,
-    libreMode,
+    libreMode: true,
     setVerbGroup,
     updatePage,
     typeChoices,
@@ -956,7 +925,7 @@ export function GeneratorPage({
     setAllDraftGrids,
   }
 
-  const assessmentGroups = mathAssessment?.custom && libreMode ? mathAssessmentBlockGroups(activePage) : []
+  const assessmentGroups = mathAssessment?.custom ? mathAssessmentBlockGroups(activePage) : []
   const assessmentGroup = assessmentGroups.findIndex((group) => group.includes(safeBlockIndex))
 
   const footerFields = {
@@ -975,7 +944,7 @@ export function GeneratorPage({
     sheetFont,
     onSheetFontChange: (font) => setSheetFont(applySheetFont(font)),
     sheetFormat,
-    onSheetFormatChange: changeSheetFormat,
+    onSheetFormatChange: setSheetFormat,
     portraitOnly,
     printCorrections,
     onPrintCorrectionsChange: setPrintCorrections,
@@ -997,8 +966,8 @@ export function GeneratorPage({
 
   const resultPanelProps = {
     ...ctx,
-    libreMode,
-    settingsTarget: libreMode ? worksheetSettingsTarget : undefined,
+    editCoordinates,
+    settingsTarget: worksheetSettingsTarget,
     settingsBlockIndex: safeBlockIndex,
     correctionsToReview,
     printIssue: incompletePrint?.message,
@@ -1011,8 +980,6 @@ export function GeneratorPage({
     downloadActiveSoutienEcouterAudio: audio.downloadActiveSoutienEcouterAudio,
     downloadActiveSoutienMotsAudio: audio.downloadActiveSoutienMotsAudio,
     downloadActiveSoutienPhrases: audio.downloadActiveSoutienPhrases,
-    generateSheet,
-    refreshSheet,
     preparePrint,
     printName: ficheRef?.name ?? openedFiche?.name,
     pageOverflow: usesWorksheetPageLimit(activePage.domain) && questionsOverflow,
@@ -1078,62 +1045,13 @@ export function GeneratorPage({
               <button type="button" className="button small" onClick={playWithClass}>Jouer cette fiche</button>
             )}
             <TopbarTools
-            settings={sheetSettings}
-            footerOpen={footerPanelOpen}
-            onToggleFooter={() => setFooterPanelOpen((open) => !open)}
-            libreOpen={libreMode}
-            libreAvailable={libreAvailable}
-            libreButtonRef={libreButtonRef}
-            onToggleLibre={() => {
-              if (!libreAvailable) return
-              if (!libreMode) requestAnimationFrame(() => document.getElementById('activity-editor')?.focus({ preventScroll: true }))
-              setLibreView('editor')
-              setFooterPanelOpen(false)
-              setLibreMode((prev) => {
-                const next = !prev
-                setLibreSnapshot(next ? pages : null)
-                if (next && !opensWithoutOverlay(activeProfile)) {
-                  const sheetBlock = activeSheet?.blocks[safeBlockIndex]
-                  const full = activePage.domain === 'santé'
-                    ? buildPage(activePage, seed + pageIndex * 7919, firstExerciseNo, seed, evalMode).blocks[safeBlockIndex]
-                    : blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)
-                  const seedItems = activeBlock.libreItems?.length
-                    ? activeBlock.libreItems
-                    : (full?.items ?? sheetBlock?.items ?? [])
-                  const seedInstruction =
-                    activeBlock.libreInstruction ?? full?.instruction ?? sheetBlock?.instruction ?? ''
-                  // TCF / grammaire : l’éditeur porte l’exercice entier. Figer la feuille
-                  // visible (souvent la suite) effaçait la page des premières questions.
-                  const patch: Partial<typeof activeBlock> =
-                    ctx.isTcf || ctx.isGrammaireExercise
-                      ? { libreItems: undefined, libreInstruction: undefined }
-                      : inlineArithmetic
-                        ? {}
-                        : { libreItems: seedItems, libreInstruction: seedInstruction }
-                  if (ctx.isFormes || ctx.isCadrans || ctx.isDroites || ctx.isConstruire || ctx.isTransform) {
-                    patch.coordLibre = true
-                  }
-                  if (ctx.isPhraseDomain && isPhraseLibreEditable(activeBlock.exerciseType)) {
-                    patch.verbGroup = 'libre'
-                    patch.phraseItems = activeBlock.phraseItems ?? sheetBlock?.items
-                    patch.phraseInstruction =
-                      activeBlock.phraseInstruction ?? sheetBlock?.instruction
-                  }
-                  if (ctx.soutienKind === 'mots') patch.soutienMotsLibre = true
-                  if (ctx.soutienKind === 'completer') patch.soutienCompleterLibre = true
-                  if (Object.keys(patch).length) updatePage(patch)
-                }
-                // Fermeture : on garde le contenu libre (pas de régénération de la fiche).
-                return next
-              })
-            }}
-            previewMode={mode}
-            onTogglePreviewMode={() =>
-              setMode((m) => (m === 'student' ? 'answers' : 'student'))
-            }
-            showPreviewToggle={!(ctx.isCalliDomain || ctx.isJeuxDomain || activePage.domain === 'acm')}
-            onLogout={() => { void libreDraft.flush().finally(onLogout) }}
-          />
+              previewMode={mode}
+              onTogglePreviewMode={() =>
+                setMode((m) => (m === 'student' ? 'answers' : 'student'))
+              }
+              showPreviewToggle={!(ctx.isCalliDomain || ctx.isJeuxDomain || activePage.domain === 'acm')}
+              onLogout={() => { void libreDraft.flush().finally(onLogout) }}
+            />
           </>
         }
       />
@@ -1153,47 +1071,56 @@ export function GeneratorPage({
         {openedFiche?.notice && <p role="status" className="no-print">{openedFiche.notice}</p>}
         {isLogistiqueDomain(activePage.domain) && logistiqueDrawUnavailable &&
           <p role="status" className="no-print">Le tirage ne peut pas être renouvelé avec les places et les questions disponibles.</p>}
-        <WorksheetImageProvider enabled={libreMode} overrides={imageOverrides} onChange={setImageOverrides}>
+        <WorksheetImageProvider enabled overrides={imageOverrides} onChange={setImageOverrides}>
         <div
-          className={`workspace${libreMode ? ' has-libre-panel' : ''}${!libreMode && footerPanelOpen ? ' has-footer-panel' : ''}`}
-          data-libre-view={libreMode ? libreView : undefined}
+          className="workspace generator-workspace"
+          data-libre-view={libreView}
           onInputCapture={libreHistory.onInputCapture}
           onBlurCapture={libreHistory.stopInputGroup}
           onPointerDownCapture={libreHistory.stopInputGroup}
-          onKeyDown={libreMode ? libreHistory.onKeyDown : undefined}
+          onKeyDown={libreHistory.onKeyDown}
           onFocusCapture={(event) => {
-            if (libreMode && event.target.closest('#activity-editor')) editorFocusRef.current = event.target
+            if (event.target.closest('#activity-editor')) editorFocusRef.current = event.target
           }}
         >
-          {libreMode && (
-            <div className="libre-mobile-switch mode-toggle is-2 no-print" role="group" aria-label="Afficher en mode libre">
-              <button
-                type="button"
-                className={libreView === 'editor' ? 'active' : undefined}
-                aria-pressed={libreView === 'editor'}
-                aria-controls="activity-editor"
-                onClick={() => changeLibreView('editor')}
-              >
-                Édition
-              </button>
-              <button
-                type="button"
-                className={libreView === 'preview' ? 'active' : undefined}
-                aria-pressed={libreView === 'preview'}
-                aria-controls="activity-preview"
-                onClick={() => changeLibreView('preview')}
-              >
-                Aperçu
-              </button>
-            </div>
-          )}
+          <div className="libre-mobile-switch mode-toggle is-2 no-print" role="group" aria-label="Vue du générateur">
+            <button
+              type="button"
+              className={libreView === 'preview' ? 'active' : undefined}
+              aria-pressed={libreView === 'preview'}
+              aria-controls="activity-preview"
+              onClick={() => changeLibreView('preview')}
+            >
+              Aperçu
+            </button>
+            <button
+              type="button"
+              className={libreView === 'editor' ? 'active' : undefined}
+              aria-pressed={libreView === 'editor'}
+              aria-controls="activity-editor"
+              onClick={() => changeLibreView('editor')}
+            >
+              Édition
+            </button>
+          </div>
+          <ResultPanel {...resultPanelProps} />
           <SettingsPanel
             settings={settingsPanelProps}
-            header={libreMode && <LibrePanelHeader history={libreHistory} onClose={() => {
-              closeLibre()
-              requestAnimationFrame(() => libreButtonRef.current?.focus({ preventScroll: true }))
-            }} />}
-            presentation={libreMode ? (
+            header={<LibrePanelHeader history={libreHistory} />}
+            documentActions={
+              <div className="worksheet-draw-actions" role="group" aria-label="Génération">
+                <button type="button" className="button small" title="Générer une fiche complète" onClick={generateSheet}>Générer</button>
+                <button type="button" className="button small secondary" title="Relancer le tirage des exercices de la fiche" onClick={refreshSheet}>Actualiser</button>
+                {ctx.isTcf && liveTcf && !frenchAssessment && (
+                  <button type="button" className="button small secondary"
+                    disabled={!canRerollTcfExercise(activeBlock.tcfExercise, true)}
+                    onClick={() => regenerateBlock(safeBlockIndex)}>
+                    Régénérer cet exercice
+                  </button>
+                )}
+              </div>
+            }
+            presentation={
               <>
                 {assessment?.custom && pageIndex > 0 && <div className="page-structure-actions" role="group" aria-label="Ordre de l’évaluation">
                   <button type="button" className="button small secondary" disabled={pageIndex <= 1} onClick={() => moveAssessmentPage(-1)}>Monter la page</button>
@@ -1203,7 +1130,7 @@ export function GeneratorPage({
                     <button type="button" className="button small secondary" disabled={assessmentGroup >= assessmentGroups.length - 1} onClick={() => moveAssessmentBlock(1)}>Descendre l’exercice</button>
                   </>}
                 </div>}
-                {ctx.isFormes && activeBlock.coordLibre && !activeBlock.libreItems?.length && (
+                {ctx.isFormes && editCoordinates && (
                   <div role="group" aria-label="Formes à placer">
                     <FormesPalette
                       marks={activeBlock.coordMarks ?? []}
@@ -1239,21 +1166,26 @@ export function GeneratorPage({
                     )}
                   </details>
                 )}
+                {doubleA5 && questionsOverflow && (
+                  <p role="alert" className="libre-field-error">Le contenu dépasse une demi-feuille A5. Répartissez-le sur plusieurs pages ou réduisez le contenu.</p>
+                )}
               </>
-            ) : a5Pairs && questionsOverflow ? (
-              <p role="alert" className="libre-field-error">Le contenu dépasse une demi-feuille A5. Répartissez-le sur plusieurs pages ou réduisez le contenu.</p>
-            ) : null}
+            }
           >
+            {!canEditContent && (
+              <p className="muted">Pour modifier le contenu de cette activité, choisissez le format Portrait A4.</p>
+            )}
             {transformItem && (
               <TransformationEditor key={`${pageIndex}:${safeBlockIndex}:${activeBlock.exerciseType}`}
                 config={activeAsPage} item={transformItem} tool={coordTool} onTool={setCoordTool} update={updatePage}
                 id={`${arithmeticActivityId(activeBlock, seed, pageIndex, safeBlockIndex, reservedActivityIds)}:${activeBlock.exerciseType}`}
                 fields={transientFields} writeField={writeTransientField} />
             )}
-            {libreMode && activeProfile !== 'symetrie' && activeProfile !== 'points-de-reperage' && (
+            {canEditContent && !editCoordinates && (
               <LibreActivityEditor
                 activeBlock={activeBlock}
                 activeSheet={activeSheet}
+                genericContent={!activeProfile ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : undefined}
                 logistiqueItemsOnSheet={logistiqueItemsOnSheet}
                 logistiqueDefaultPoints={pointsPerQuestion}
                 logistiqueActiveItems={logistiqueItemsOnSheet
@@ -1261,8 +1193,8 @@ export function GeneratorPage({
                 safeBlockIndex={safeBlockIndex}
                 isPhraseDomain={ctx.isPhraseDomain}
                 isNumberLibreDomain={ctx.isNumberLibreDomain}
-                liveArithmetic={liveArithmetic}
-                arithmeticContent={liveArithmetic ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
+                liveArithmetic={arithmetic}
+                arithmeticContent={arithmetic ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 liveTcf={liveTcf}
                 evalMode={evalMode}
                 livePhrase={activeProfile === 'phrase'}
@@ -1333,16 +1265,12 @@ export function GeneratorPage({
                 onRegenerateBlock={regenerateBlock}
               />
             )}
-            {libreMode && !activeProfile && (
+            {canEditContent && !activeProfile && (
               <button type="button" className="button small secondary" onClick={validateManual}>
                 Valider les changements
               </button>
             )}
           </SettingsPanel>
-          <ResultPanel {...resultPanelProps} />
-          {!libreMode && footerPanelOpen && (
-            <FooterSidePanel {...footerFields} onClose={() => setFooterPanelOpen(false)} />
-          )}
         </div>
         </WorksheetImageProvider>
       </main>

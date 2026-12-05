@@ -56,7 +56,6 @@ try {
   await sheets.nth(2).waitFor({ state: 'attached' })
   const standardText = await printed.textContent()
   await button(page, 'Page 2').click()
-  await button(page, 'Mode libre').click()
   const panel = page.locator('#activity-editor')
   const points = panel.getByRole('spinbutton', { name: 'Points de la question', exact: true })
   assert.equal(await panel.getByRole('spinbutton', { name: /Points/ }).count(), 0)

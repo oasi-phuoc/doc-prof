@@ -23,7 +23,6 @@ try {
     await page.goto('/generateur')
     const print = page.locator('.print-only-sheets')
     await print.locator('.worksheet-sheet').first().waitFor({ state: 'attached' })
-    await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
     const panel = page.locator('#activity-editor')
     if (config.exerciseType === 'equations-simple') {
       const equation = panel.getByLabel('Équation 1', { exact: true })

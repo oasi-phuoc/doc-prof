@@ -44,7 +44,6 @@ try {
         [node.textContent, node.getAttribute('x'), node.getAttribute('y')]))
     const original = await marks(printed)
     assert(original.length >= 2)
-    await button(page, 'Mode libre').click()
     const panel = page.locator('#activity-editor')
     assert.equal(await button(panel, 'Valider les changements').count(), 0)
     assert.deepEqual(await marks(printed), original)
@@ -83,7 +82,6 @@ try {
       await button(page, 'Annuler').click()
       assert.deepEqual(await marks(printed), original)
     }
-    await button(page, 'Fermer le mode libre').click()
     assert.equal(await preview.locator('.coord-hit').count(), 0)
     await page.close()
   }

@@ -75,7 +75,6 @@ async function openSpacingFixture(context, owner, id) {
     },
   } }, ''), { owner, id })
   await page.goto('/generateur')
-  await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
   return page
 }
 
@@ -192,7 +191,6 @@ try {
   const page = await context.newPage()
   await page.addInitScript(storeAccount, 'alice')
   await page.goto('/generateur')
-  await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
   await generatorButton(page, 'Fiche élève (cliquer pour corrigé)').click()
   const correction = page.locator('.a4-frame .eq-ans').first()
   await firstNumber(page).fill('29')
@@ -247,7 +245,6 @@ try {
 
   const independent = await context.newPage()
   await independent.goto('/generateur')
-  await independent.getByRole('button', { name: 'Mode libre', exact: true }).click()
   await firstNumber(independent).fill('62')
   await independent.getByText('Brouillon conservé sur cet appareil.', { exact: true }).waitFor()
   const secondWorksheet = await independent.evaluate(() => history.state.clairfleLibreDraft.worksheet)
@@ -268,7 +265,6 @@ try {
   }, identity)
   await blocked.goto('/generateur')
   await blocked.getByRole('alert').filter({ hasText: 'Le stockage local des brouillons est indisponible.' }).waitFor()
-  await blocked.getByRole('button', { name: 'Mode libre', exact: true }).click()
   await firstNumber(blocked).fill('73')
   await blocked.getByRole('alert').filter({ hasText: 'Le brouillon n’a pas pu être conservé.' }).waitFor()
   assert.equal(await firstNumber(blocked).inputValue(), '73')
@@ -323,7 +319,6 @@ try {
   await generatorButton(other, 'Domaine').waitFor()
   assert.equal(await other.getByText('Brouillons sur cet appareil', { exact: true }).count(), 0)
   assert.equal(await other.locator('#activity-editor').count(), 0)
-  await other.getByRole('button', { name: 'Mode libre', exact: true }).click()
   await firstNumber(other).fill('17')
   await other.getByText('Brouillon conservé sur cet appareil.', { exact: true }).waitFor()
   const bobWorksheet = await other.evaluate(() => history.state.clairfleLibreDraft.worksheet)

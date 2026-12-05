@@ -42,7 +42,6 @@ try {
     const print = page.locator('.print-only-sheets')
     await print.locator('.worksheet-sheet').first().waitFor({ state: 'attached' })
     const before = await print.textContent()
-    await button(page, 'Mode libre').click()
     const panel = page.locator('#activity-editor')
     assert.equal(await print.textContent(), before, exerciseType)
     assert.equal(await button(panel, 'Valider les changements').count(), 0, exerciseType)

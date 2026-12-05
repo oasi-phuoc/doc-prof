@@ -53,7 +53,6 @@ async function openFiche(page, data, expectQuestions = true) {
   }, data)
   await page.goto('/generateur')
   await worksheet(page).waitFor()
-  await button(page, 'Mode libre').click()
   if (expectQuestions) await liveQuestion(page).waitFor()
   assert.equal(await button(page.locator('#activity-editor'), 'Valider les changements').count(), 0)
 }
@@ -91,15 +90,12 @@ async function documentPilot(page) {
   const locked = await worksheet(page).locator('.exercise-item').allTextContents()
   assert(locked.some((text) => text.includes('À quelle heure ?')))
   assert(locked.some((text) => text.includes('Qui reçoit le message ?')))
-  await button(page, 'Fermer le mode libre').click()
   assert.match(await worksheet(page).innerText(), /neuf heures/)
-  const refresh = button(worksheet(page), 'Régénérer cet exercice')
+  const refresh = button(page.locator('#activity-editor'), 'Régénérer cet exercice')
   assert(await refresh.isDisabled())
   assert.deepEqual(await worksheet(page).locator('.exercise-item').allTextContents(), locked)
-  await button(page, 'Mode libre').click()
   assert.equal(await button(liveQuestion(page), 'Question verrouillée').getAttribute('aria-pressed'), 'true')
   await button(liveQuestion(page), 'Question verrouillée').click()
-  await button(page, 'Fermer le mode libre').click()
   assert(await refresh.isEnabled())
 }
 
@@ -171,8 +167,8 @@ async function doubleA5Document(page) {
   const editor = page.locator('#activity-editor')
   await editor.getByText('Mise en page de la fiche', { exact: true }).click()
   await editor.getByRole('radio', { name: /Paysage — double A5/ }).click()
-  assert(await button(page, 'Mode libre').isDisabled())
-  assert.equal(await editor.count(), 0)
+  assert.equal(await button(page, 'Mode libre').count(), 0)
+  assert(await editor.isVisible())
   assert.equal(await halves.getByText('Le rendez-vous est à dix heures.', { exact: true }).count(), 2)
   await page.emulateMedia({ media: 'print' })
   const printed = page.locator('.print-only-sheets .a5-half')
@@ -229,7 +225,6 @@ async function writing(page) {
   await page.getByRole('textbox', { name: 'Réponse modèle (corrigé)', exact: true }).fill('Bonjour, je serai en retard de dix minutes.')
   await review.click()
   assert.equal(await review.count(), 0)
-  await button(page, 'Fermer le mode libre').click()
   assert.match(await worksheet(page).innerText(), /Prévenez votre responsable/)
 }
 
@@ -312,7 +307,6 @@ async function formAndOral(context) {
   assert.match(await worksheet(oral).innerText(), /L’atelier de français/)
   assert.doesNotMatch(await worksheet(oral).innerText(), /Qu’avez-vous acheté/)
   await button(oral, 'Confirmer le corrigé du support').click()
-  await button(oral, 'Fermer le mode libre').click()
   assert.match(await worksheet(oral).innerText(), /L’atelier de français/)
   await oral.close()
 }
@@ -465,7 +459,6 @@ async function alphaStoryReading(context) {
     await button(page, 'Annuler').click()
     assert.equal(await first.inputValue(), original)
     await button(page, 'Rétablir').click()
-    await button(page, 'Fermer le mode libre').click()
     assert.match(await page.locator('.print-only-sheets .worksheet-sheet').first().textContent(), /Le chat regarde tomber la pluie/)
     assert.equal(await page.getByRole('spinbutton', { name: 'Nombre de questions', exact: true }).count(), 0)
     await page.close()
@@ -643,7 +636,6 @@ async function alphaEditableQuestions(context) {
   await order.page.locator('html[data-print-called=true]').waitFor({ state: 'attached' })
   await button(order.page, 'Annuler').click()
   assert.equal(await other.inputValue(), before)
-  await button(order.page, 'Fermer le mode libre').click()
   assert.deepEqual(await sorted.allTextContents(), ['a', 'b', 'z'])
   await order.page.close()
 
