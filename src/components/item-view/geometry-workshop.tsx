@@ -101,14 +101,14 @@ function GeometryPanel({ panel, solved }: { panel: WorkshopPanel; solved: boolea
   </figure>
 }
 
-export function GeometryWorkshopView({ workshop, mode }: { workshop: Workshop; mode: PreviewMode }) {
+export function GeometryWorkshopView({ workshop, mode, part }: { workshop: Workshop; mode: PreviewMode; part?: 'figures' | 'clues' }) {
   const solved = mode === 'answers'
   return <div className="geometry-workshop" data-size={workshop.plotSize}
     style={{ '--workshop-columns': workshop.columns } as CSSProperties}>
-    <div className="geometry-workshop-panels">
+    {part !== 'clues' && <div className="geometry-workshop-panels">
       {workshop.panels.map((panel,i) => <GeometryPanel key={i} panel={panel} solved={solved} />)}
-    </div>
-    {workshop.clues && <table>
+    </div>}
+    {part !== 'figures' && workshop.clues && <table>
       <thead><tr><th scope="col">Description</th><th scope="col">Lettre</th></tr></thead>
       <tbody>{workshop.clues.map(({ text, answer }) => <tr key={text}><td>{text}</td><td>{solved ? answer : ''}</td></tr>)}</tbody>
     </table>}

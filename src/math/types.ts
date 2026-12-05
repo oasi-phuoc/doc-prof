@@ -1421,6 +1421,7 @@ export type WorksheetDocument = {
 }
 
 export type WorksheetBlock = {
+  geometryWorkshopPart?: 'figures' | 'clues'
   realMapPart?: 'map' | 'questions' | 'combined'
   /** Original block index when manual page breaks distribute exercises across sheets. */
   sourceBlockIndex?: number

@@ -31,7 +31,14 @@
 .large-number-collection p,.numeracy-base-ten p,.numeracy-group p,.numeracy-throws p{margin:0 0 .2em}
 .large-number-objects{display:grid;grid-template-columns:repeat(15,1fr);align-items:center;gap:1px;padding:.25em;border-radius:.7em}
 [data-subject="moutons"] .large-number-objects{background:#ddecba}
-[data-subject="feuilles"] .large-number-objects{background:linear-gradient(90deg,#eff7e6,#eaf2de,#eff7e6)}
+[data-subject="feuilles"] .large-number-objects{position:relative;padding:1% 14% 9%;border-radius:40% 40% 32% 32%;background:#f1f8e8}
+.number-tree{position:absolute;inset:9% 13% 2%;pointer-events:none}
+.number-tree::before{content:'';position:absolute;top:3%;bottom:0;left:49%;width:2.2%;border-radius:75% 3% 8% 9%;background:#967c67}
+.number-tree b{position:absolute;left:49%;width:47%;height:2%;background:#967c67;transform-origin:left;transform:rotate(-30deg);border-radius:100%;top:42%}
+.number-tree b:nth-child(2n){transform:rotate(207deg)}
+.number-tree b:nth-child(1),.number-tree b:nth-child(2){top:23%;width:32%}
+.number-tree b:nth-child(n+5){top:66%}
+.number-tree b:nth-child(7){top:83%;width:24%}
 .large-number-objects i{display:grid;place-items:center;height:4mm;transform:rotate(var(--jitter))}
 .large-number-objects img{width:100%;height:100%;object-fit:contain}
 [data-subject="carres"] .large-number-objects i{width:2.6mm;height:2.6mm;margin:auto;background:#d96470;border:1px solid #a34551}
@@ -58,3 +65,14 @@
 .numeracy-frogs img { width: 12mm; height: 8mm; object-fit: contain; }
 .numeracy-frogs [data-frog="bleue"] { filter: hue-rotate(90deg); }
 .numeracy-frogs [data-frog="jaune"] { filter: hue-rotate(-35deg) saturate(1.4); }
+.a5-half :is(.numeracy-group,.numeracy-base-ten,.numeracy-throws){font-size:9pt;line-height:1.19}
+.a5-half .numeracy-throw-boards{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.a5-half .numeracy-throw-boards section{padding:.12em}
+.a5-half .numeracy-throw-zone{grid-template-columns:1.6em 1fr;min-height:1.15em}
+.a5-half .numeracy-throw-zone i{width:2mm;height:2mm}
+.numeracy-axis-tick[data-edge="first"] span { transform:translateX(0); }
+.numeracy-axis-tick[data-edge="last"] span { transform:translateX(-100%); }
+.a5-half .numeracy-pieces [data-piece="0"]{width:8mm;height:8mm}
+.a5-half .numeracy-pieces [data-piece="1"]{width:8mm;height:1.3mm}
+.a5-half .numeracy-pieces.is-money [data-piece="0"],.a5-half .numeracy-pieces.is-money [data-piece="1"]{width:7mm;height:3.4mm}
+.a5-half .numeracy-pieces.is-money [data-piece="2"]{width:3mm;height:3mm}

@@ -7550,3 +7550,4 @@ svg[data-diagram-source='ready'] { display: none !important; }
 [data-exercise-type='nombres-groupements'] .math-base-ten-rod img { width: 15mm; height: 2.2mm; filter: sepia(1) saturate(5) hue-rotate(335deg); }
 [data-exercise-type='nombres-groupements'] .math-base-ten-cube img { width: 3.8mm; height: 3.8mm; filter: sepia(1) saturate(5) hue-rotate(55deg); }
 .a5-half [data-exercise-type='nombres-groupements'] .math-base-ten-plate img { width: 12mm; height: 12mm; }
+.a5-half .math-sion-map.is-geneva figure { max-width: 101mm; }

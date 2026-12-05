@@ -20,3 +20,9 @@
 .a5-half .geometry-workshop[data-size="medium"] img { height: 25mm; }
 .a5-half .geometry-workshop[data-size="large"] img { height: 76mm; }
 .a5-half .geometry-workshop th, .a5-half .geometry-workshop td { padding: .1em .24em; }
+.a5-half .geometry-workshop img { height: 14mm; }
+.a5-half .geometry-workshop[data-size="small"] img { height: 12mm; }
+.a5-half .geometry-workshop[data-size="medium"] img { height: 23mm; }
+.a5-half .geometry-workshop[data-size="large"] img { height: 65mm; }
+.a5-half .geometry-workshop figure { padding: 0; }
+.a5-half .geometry-workshop table { font-size: 9pt; }

@@ -35,7 +35,7 @@ function Axis({ data, solved }: { data:Extract<NumberWorkshop,{kind:'axis'}>; so
       {Array.from({length:divisions+1},(_,i)=>{
         const number=start+i*step
         const mark=marks.indexOf(number)
-        return <div className="numeracy-axis-tick" data-major={i%major===0||undefined} key={i} style={{left:percent(number)+'%',
+        return <div className="numeracy-axis-tick" data-major={i%major===0||undefined} data-edge={i===0?'first':i===divisions?'last':undefined} key={i} style={{left:percent(number)+'%',
           ...(solved&&variant==='traits'&&mark>=0?{borderColor:colors[mark],borderWidth:3}:{})}}>
           {i%major===0&&<span>{number}</span>}
         </div>
@@ -105,6 +105,9 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
           subject==='carres'?'Compte les petits carrés. Fais des groupes de 100 et de 10. Utilise le moins de pièces possible.':
           subject==='moutons'?'Combien de moutons vois-tu dans le pré ?':'Combien de feuilles vois-tu sur l’arbre ?'}</p>
         <div className="large-number-objects">
+          {subject === 'feuilles' && <span className="number-tree" aria-hidden="true">
+            <b/><b/><b/><b/><b/><b/><b/>
+          </span>}
           {Array.from({length:count},(_,i)=><i key={i} data-added={i>=data.number||undefined}
             style={{'--jitter':(((i*37)%9)-4)+'deg'} as CSSProperties}>{source&&<img src={source} alt="" />}</i>)}
         </div>

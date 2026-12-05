@@ -7,9 +7,9 @@ import { isMathProblemHelpType } from './problem-help'
 import { isShortProblemType } from './short-problems'
 import { isConfigurableArithmeticLine } from './line-arithmetic'
 import { GRID_TRAILS, SNACK_TABLE, snackItems, trailItems } from './reperage-games'
-import { BASE_TEN_EXCHANGES, COMPARISON_WORKSHOP, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_SEQUENCE, numeracyItems, THROWING_GAME } from './numeracy-workshop'
-import { geometryWorkshopItems, isGeometryWorkshop } from './geometry-workshop'
-import { SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
+import { BASE_TEN_EXCHANGES, COMPARISON_WORKSHOP, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, THROWING_GAME } from './numeracy-workshop'
+import { DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop } from './geometry-workshop'
+import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
 import { COUNT_COLLECTIONS } from './counting-collections'
@@ -18,7 +18,6 @@ import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-
 import { GENEVA_MAP_ID } from './real-map-catalog'
 import { REAL_MAP_TYPE } from './guided-practice'
 import { mapPracticeItem } from './real-map-practice'
-import { upgradeLegacySolid } from './spatial-reasoning'
 import { splitLogistiquePages, type LogistiquePageLayout } from '@/logistique/pagination'
 import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueTypeForDomain } from '@/logistique/catalog'
 import { generateLogistique, logistiqueDocumentTitle } from '@/logistique/generate'
@@ -786,6 +785,57 @@ function theoryPageSlices(items: MathItem[], breaks?: boolean[], continueOnNextP
   return segments.filter(slice => slice.length > 0)
 }
 
+export function worksheetActivityCanContinue(type: string): boolean {
+  return Boolean(picturePracticeCapacity(type, false)) ||
+    isProblemStudyType(type) || isNumberWorkshop(type) || isIllustratedArithmetic(type) || isConfigurableArithmeticLine(type) ||
+    isGeometryWorkshop(type) || isFigureConstructionType(type) ||
+    [FRISE_TYPE, CONNECT_NUMBERS, COUNT_COLLECTIONS, GRID_TRAILS, SNACK_TABLE, SIDE_VIEW, TOP_VIEW,
+      'nombres-groupements', 'figures-nommer'].includes(type)
+}
+
+function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText: boolean,
+  noHeader: boolean, soutienOrder: boolean): number {
+  const type = block.exerciseType
+  const pictureCapacity = picturePracticeCapacity(type, a5)
+  if (pictureCapacity != null) return pictureCapacity
+  if (soutienOrder) return a5 ? (largeText ? 1 : 2) : (largeText ? 2 : 3)
+  switch (type) {
+    case READ_PROBLEM: return a5 ? 4 : largeText ? 6 : 8
+    case UNDERSTAND_PROBLEM: return a5 ? 3 : largeText ? 5 : 6
+    case FRISE_TYPE: return block.items[0]?.gridFrieze ? 1 : a5 ? 4 : 7
+    case SIDE_VIEW:
+    case TOP_VIEW: return noHeader && !largeText ? 2 : 1
+    case NUMBER_SEQUENCE: return a5 ? 5 : 12
+    case NUMBER_LINE:
+    case CALCULATION_CHAIN: return a5 ? 2 : 4
+    case BASE_TEN_EXCHANGES:
+    case COMPARISON_WORKSHOP: return a5 ? 1 : 2
+    case NUMBER_RIDDLES:
+    case NUMBER_TAGS: return a5 ? 1 : 3
+    case 'nombres-groupements': return a5 ? 1 : 4
+    case COMPLETE_FIGURES: return a5 ? 2 : 3
+    case SHAPE_REASONS: return a5 ? 2 : 6
+    case DICE_TOTALS:
+    case 'figures-nommer': return a5 ? 4 : 10
+    case MISSING_SIGNS: return a5 ? 5 : 12
+    case CONNECT_NUMBERS:
+    case COUNT_COLLECTIONS:
+    case COMPLETE_GRID_SQUARES:
+    case FISHING_ADDITION:
+    case SUM_BUBBLES:
+    case LARGE_COLLECTIONS:
+    case THROWING_GAME:
+    case GRID_TRAILS:
+    case SNACK_TABLE: return 1
+  }
+  if (isBagArithmetic(type)) return a5 ? (type === BAG_SUBTRACT ? 2 : 4) : 6
+  if (isConfigurableArithmeticLine(type)) return a5 ? (block.items.some(item => item.lineOperands) ? 4 : 8) : 10
+  if (isNumberWorkshop(type)) return a5 ? 3 : 6
+  if (isIllustratedArithmetic(type)) return a5 ? 6 : 12
+  if (isShortProblemType(type)) return a5 ? 1 : 2
+  return block.problemHelp && type === 'problemes-donnees-utiles' ? 2 : 1
+}
+
 export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints = 1,
   logisticsLayout?: LogistiquePageLayout,
 ): WorksheetPage[] {
@@ -814,12 +864,9 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       })
     }
     const hasFullPageContent = (block: WorksheetBlock) =>
-      Boolean(picturePracticeCapacity(block.exerciseType, page.worksheetPaper === 'a5')) || soutienOrders.has(block) ||
+      worksheetActivityCanContinue(block.exerciseType) || soutienOrders.has(block) ||
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) ||
-      block.problemHelp || isProblemStudyType(block.exerciseType) || block.exerciseType === FRISE_TYPE || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
-      isIllustratedArithmetic(block.exerciseType) || isConfigurableArithmeticLine(block.exerciseType) ||
-      block.exerciseType === 'figures-nommer' || isGeometryWorkshop(block.exerciseType) || isNumberWorkshop(block.exerciseType) ||
-      block.exerciseType === GRID_TRAILS || block.exerciseType === SNACK_TABLE || isFigureConstructionType(block.exerciseType) || block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS ||
+      block.problemHelp || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
       block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning) ||
       (worksheet.blocks.length > 1 && isGrammaireTheoryType(block.exerciseType))
     if (worksheet.blocks.some(hasFullPageContent)) {
@@ -879,51 +926,17 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
         }
         const a5 = logisticsLayout?.a5 ?? page.worksheetPaper === 'a5'
         const largeText = (logisticsLayout?.fontScale ?? 1) > 1.25
-        const capacity = picturePracticeCapacity(block.exerciseType, a5) ?? (soutienOrders.has(block)
-          ? (a5 ? (largeText ? 1 : 2) : (largeText ? 2 : 3))
-          : block.exerciseType === READ_PROBLEM
-            ? (a5 ? 4 : (largeText ? 6 : 8))
-          : block.exerciseType === UNDERSTAND_PROBLEM
-            ? (a5 ? 3 : (largeText ? 5 : 6))
-          : block.exerciseType === FRISE_TYPE
-            ? (block.items[0]?.gridFrieze ? 1 : a5 ? 4 : 7)
-          : block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS ||
-              block.exerciseType === FISHING_ADDITION || block.exerciseType === SUM_BUBBLES
-            ? 1
-          : isBagArithmetic(block.exerciseType)
-            ? (a5 ? block.exerciseType === BAG_SUBTRACT ? 2 : 4 : 6)
-          : block.exerciseType === CALCULATION_CHAIN
-            ? (a5 ? 2 : 4)
-          : block.exerciseType === SIDE_VIEW || block.exerciseType === TOP_VIEW
-            ? (!largeText && (logisticsLayout?.hideChrome || !a5 && (index > 0 || continuation)) ? 2 : 1)
-          : block.exerciseType === NUMBER_SEQUENCE
-            ? (a5 ? 5 : 12)
-          : block.exerciseType === NUMBER_LINE || block.exerciseType === BASE_TEN_EXCHANGES
-            ? (a5 ? 2 : 4)
-          : block.exerciseType === COMPARISON_WORKSHOP
-            ? (a5 ? 2 : 4)
-          : block.exerciseType === LARGE_COLLECTIONS || block.exerciseType === THROWING_GAME ||
-              block.exerciseType === GRID_TRAILS || block.exerciseType === SNACK_TABLE
-            ? 1
-          : isNumberWorkshop(block.exerciseType)
-            ? (a5 ? 3 : 6)
-          : isGeometryWorkshop(block.exerciseType) || block.exerciseType === COMPLETE_GRID_SQUARES
-            ? 1
-          : block.exerciseType === COMPLETE_FIGURES
-            ? (a5 ? 2 : 3)
-          : block.exerciseType === SHAPE_REASONS
-            ? (a5 ? 2 : 6)
-          : block.exerciseType === 'figures-nommer'
-            ? (a5 ? 4 : 10)
-          : block.exerciseType === DICE_TOTALS
-            ? (a5 ? 4 : 10)
-          : isConfigurableArithmeticLine(block.exerciseType)
-            ? (a5 ? (block.items.some(item => item.lineOperands) ? 4 : 8) : 10)
-          : isIllustratedArithmetic(block.exerciseType)
-            ? (a5 ? block.exerciseType === MISSING_SIGNS ? 5 : 6 : 12)
-          : isShortProblemType(block.exerciseType)
-            ? (logisticsLayout?.a5 ? 1 : 2)
-            : (block.problemHelp && block.exerciseType === 'problemes-donnees-utiles' ? 2 : 1))
+        if (block.exerciseType === DESCRIPTION_WORKSHOP && a5) {
+          const item = block.items[0]
+          const workshop = item?.geometryWorkshop
+          if (item && workshop) {
+            append([{ ...block, sourceBlockIndex, instruction: 'Observe les dix figures et leurs lettres.', geometryWorkshopPart: 'figures' }])
+            append([{ ...block, sourceBlockIndex, title: '', geometryWorkshopPart: 'clues' }])
+            return
+          }
+        }
+        const noHeader = Boolean(logisticsLayout?.hideChrome) || !a5 && (index > 0 || continuation)
+        const capacity = worksheetActivityCapacity(block, a5, largeText, noHeader, soutienOrders.has(block))
         for (let offset = 0; offset < block.items.length; offset += capacity) {
           const end = offset + capacity
           const slice = {

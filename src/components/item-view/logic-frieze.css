@@ -15,3 +15,4 @@
 .grid-frieze { width: 100%; display: flex; justify-content: space-evenly; gap: 4mm; }
 .grid-frieze img { width: auto; height: 124mm; max-width: 28%; object-fit: contain; }
 .a5-half .grid-frieze img { height: 80mm; }
+.a5-half .grid-frieze img { height: 68mm; }

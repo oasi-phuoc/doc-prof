@@ -351,11 +351,13 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     <option value="cases">Cases (B3)</option>
                     <option value="coordinates">Coordonnées (2 ; 3)</option>
                   </SelectBox>
+                  {(mapPlan.id !== GENEVA_MAP_ID || activeBlock.realMapNotation === 'coordinates') && (
                   <SelectBox label="Questions du plan" value={String(mapQuestionCount(activeBlock.realMapNotation, activeBlock.realMapQuestionCount))}
                     onChange={(value) => updatePage({ realMapQuestionCount: Number(value) })}>
                     {Array.from({ length: mapQuestionLimit(activeBlock.realMapNotation) - 3 }, (_, index) => index + 4)
                       .map(count => <option key={count} value={count}>{count}</option>)}
                   </SelectBox>
+                  )}
                 </>
               )}
               {supportsPresentation && (availableFormats.length > 0 || presentation) ? <>

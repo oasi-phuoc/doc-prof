@@ -158,6 +158,7 @@ export function ItemView({
   onToggleFormulaireLetterGrid,
   hideMotsBanque = false,
   problemChoiceFormat,
+  geometryWorkshopPart,
   bagObject,
   frisePalette,
   coordEdit,
@@ -184,6 +185,7 @@ export function ItemView({
   draftGrid?: boolean
   problemHelp?: boolean
   bagObject?: BagObject
+  geometryWorkshopPart?: 'figures' | 'clues'
   problemChoiceFormat?: ProblemChoiceFormat
   frisePalette?: FrisePalette
   showSolidDrawingExample?: boolean
@@ -436,7 +438,7 @@ export function ItemView({
         {item.trail && <GridTrailView exercise={item.trail} mode={mode} />}
         {item.snackTable && <SnackTableView snack={item.snackTable} mode={mode} />}
         {item.numberWorkshop && <NumberWorkshopView data={item.numberWorkshop} mode={mode} />}
-        {item.geometryWorkshop && <GeometryWorkshopView workshop={item.geometryWorkshop} mode={mode} />}
+        {item.geometryWorkshop && <GeometryWorkshopView workshop={item.geometryWorkshop} mode={mode} part={geometryWorkshopPart} />}
         {item.gridFrieze && <GridFriezeView patterns={item.gridFrieze} mode={mode} />}
         {item.figureConstruction && <FigureConstructionView item={item} exercise={item.figureConstruction} mode={mode} />}
         {item.numberDrawing && <ConnectNumberDrawing drawing={item.numberDrawing} mode={mode} />}

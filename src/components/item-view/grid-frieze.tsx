@@ -5,7 +5,7 @@ import type { PreviewMode } from '@/math/types'
 function stripImage(pattern: GridFrieze, solved: boolean) {
   if (typeof document === 'undefined') return undefined
   const canvas = document.createElement('canvas')
-  canvas.width = 192
+  canvas.width = 234
   canvas.height = 1056
   const ctx = canvas.getContext('2d')
   if (!ctx) return undefined
@@ -34,7 +34,7 @@ function stripImage(pattern: GridFrieze, solved: boolean) {
 
 function Strip({ pattern, solved }: { pattern: GridFrieze; solved: boolean }) {
   const src = useMemo(() => stripImage(pattern,solved),[pattern,solved])
-  return src && <img src={src} width={192} height={1056} alt="Motif tracé sur une bande quadrillée" />
+  return src && <img src={src} width={234} height={1056} alt="Motif tracé sur une bande quadrillée" />
 }
 
 export function GridFriezeView({ patterns, mode }: { patterns: GridFrieze[]; mode: PreviewMode }) {

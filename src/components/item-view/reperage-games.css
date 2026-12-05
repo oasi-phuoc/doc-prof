@@ -18,3 +18,8 @@
 .a5-half .trail-board { max-height: 56mm; }
 .a5-half .snack-seats { width: min(100%, 61mm); }
 .snack-seats > img { width: 86%; margin-inline: auto; }
+.a5-half .reperage-game { font-size: 9pt; }
+.a5-half .trail-example img { height: 11mm; }
+.a5-half .reperage-game[data-game="pirate"] .trail-board { max-height: 44mm; }
+.a5-half .snack-seats { width: min(100%, 50mm); }
+.a5-half .snack-seats > span { font-size: 7.6pt; min-width: 10mm; }

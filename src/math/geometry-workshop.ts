@@ -215,11 +215,17 @@ function workshop(type: string, variant: string | undefined, rng: Rng, index: nu
       return { columns: 1, plotSize: 'large', panels: [{ points, letterPoints: true, solution, closed: true,
         solutionLabel: solution.length + ' rectangles' }] }
     }
-    const points: WorkshopPath = [[23,23],[49,23],[23,49],[49,49],[75,49],[49,75],[75,75],
-      [49,10],[10,49],[88,49],[49,88],[23,75],[75,23]]
-    return { columns: 2, plotSize: 'medium', panels: [0,1,2,3].map(i => {
-      const grid = transform(points.map(([x,y]) => [x-50,y-50]), [0,90,180,270][(i+index)%4], 1)
-        .map(([x,y]) => [Math.round(x),Math.round(y)] as WorkshopPoint)
+    const formations: readonly (readonly (readonly [number,number,number,number])[])[] = [
+      [[17,18,22,0],[60,18,18,10],[32,55,19,11]],
+      [[20,17,17,13],[66,15,19,0],[42,53,23,4]],
+      [[13,29,23,-5],[53,22,19,11],[37,55,18,10]],
+      [[12,23,24,8],[65,17,15,11],[37,57,26,0]],
+    ]
+    return { columns: 2, plotSize: 'medium', panels: formations.map((squares,i) => {
+      const raw = squares.flatMap(([x,y,dx,dy]): WorkshopPoint[] =>
+        [[x,y],[x+dx,y+dy],[x+dx-dy,y+dy+dx],[x-dy,y+dx]])
+      const grid = [...new Map([...raw,[48,46] as WorkshopPoint,[85,71] as WorkshopPoint]
+        .map(([x,y]) => [`${x},${y}`, [index%2 ? 100-x : x,y] as WorkshopPoint])).values()]
       return { label: String.fromCharCode(65+i), points: grid, closed: true, solution: squaresOrRectangles(grid,true).slice(0,3) }
     }) }
   }

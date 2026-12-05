@@ -98,7 +98,7 @@ import { markMathAssessmentCopy, mathAssessmentBlockGroups, mathAssessmentFormat
 import { frenchAssessmentFormat, markFrenchAssessmentCopy } from '@/tcf/assessment'
 import { resolveTcfExercise, withEditableTcfPoints } from '@/tcf/generate'
 import { BookStudio, type BookRequest } from '@/livres/BookStudio'
-import { buildWorksheets } from '@/math/generate'
+import { worksheetActivityCanContinue, buildWorksheets } from '@/math/generate'
 import {
   blockFromPage,
   exerciseStartIndex,
@@ -485,7 +485,7 @@ export function GeneratorPage({
     const before = previewFrameRef.current?.closest('.sheet-stage')?.querySelectorAll('.a4-frame').length ?? 0
     flushSync(() => updatePage(change))
     const stage = previewFrameRef.current?.closest('.sheet-stage')
-    const allowsContinuation = activePage.domain === LOGISTIQUE_PQ_DOMAIN || activeBlock.continueOnNextPage || activeBlock.tcfPageBreakAfter?.some(Boolean) ||
+    const allowsContinuation = worksheetActivityCanContinue(activeBlock.exerciseType) || activePage.domain === LOGISTIQUE_PQ_DOMAIN || activeBlock.continueOnNextPage || activeBlock.tcfPageBreakAfter?.some(Boolean) ||
       activeBlock.tcfQuestionPageBreakBefore?.length || activeBlock.grammarPageBreakAfterQuestionIds?.length ||
       Boolean(santeReadingBank(activeBlock.exerciseType)) ||
       (isSchoolKind(activeBlock.exerciseType, 'lexique') &&

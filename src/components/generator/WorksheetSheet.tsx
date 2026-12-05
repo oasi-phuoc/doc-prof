@@ -709,6 +709,7 @@ export function WorksheetSheet({
                       problemHelp={block.problemHelp ?? false}
                       problemChoiceFormat={block.problemChoiceFormat}
                       bagObject={block.bagObject}
+                      geometryWorkshopPart={block.geometryWorkshopPart}
                       frisePalette={block.frisePalette}
                       stackGeo={/^tcm-cfr-ex2[2-6]$/.test(block.exerciseType) || block.exerciseType.includes('peri-aire')}
                       readableGeo={/^tcm-cfr-ex2[2-6]$/.test(block.exerciseType)}
