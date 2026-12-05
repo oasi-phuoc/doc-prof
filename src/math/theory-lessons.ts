@@ -50,10 +50,10 @@ type MathTheoryCourse = MathTheoryLesson & { continuation?: MathTheoryLesson[] }
 export const MATH_THEORY_PREFIX = 'math-theorie-'
 
 export const ADDITION_THEORY = {
-  introduction: { id: `${MATH_THEORY_PREFIX}addition`, label: 'Théorie I', content: additionIntroduction },
-  decomposition: { id: `${MATH_THEORY_PREFIX}addition-decomposition`, label: 'Théorie II', content: additionTheoryContent.decomposition },
-  trou: { id: `${MATH_THEORY_PREFIX}addition-trou`, label: 'Théorie III', content: additionTheoryContent.trou },
-  colonne: { id: `${MATH_THEORY_PREFIX}addition-colonne`, label: 'Théorie IV', content: additionTheoryContent.colonne },
+  introduction: { id: `${MATH_THEORY_PREFIX}addition`, content: additionIntroduction },
+  decomposition: { id: `${MATH_THEORY_PREFIX}addition-decomposition`, content: additionTheoryContent.decomposition },
+  trou: { id: `${MATH_THEORY_PREFIX}addition-trou`, content: additionTheoryContent.trou },
+  colonne: { id: `${MATH_THEORY_PREFIX}addition-colonne`, content: additionTheoryContent.colonne },
 } as const
 
 type AdditionTheoryKind = keyof typeof ADDITION_THEORY
@@ -570,7 +570,7 @@ function shapeTheoryUnit(id: string, part: MathTheoryLesson, exercise: string): 
   return {
     id: `${MATH_THEORY_PREFIX}${SHAPE_PROPERTIES_TOPIC}-${id}`,
     topic: SHAPE_PROPERTIES_TOPIC,
-    label: `Théorie ${part.guide!.numeral} · ${part.title}`,
+    label: part.title,
     exercises: [exercise],
     parts: [part],
   }
@@ -586,7 +586,7 @@ export const mathTheoryUnitsByTopic: Record<string, MathTheoryUnit[]> = Object.f
     return {
       id: `${MATH_THEORY_PREFIX}${topic}-${id}`,
       topic,
-      label: `Théorie ${numeral} · ${parts[0]!.title}`,
+      label: parts[0]!.title,
       exercises,
       parts,
     }

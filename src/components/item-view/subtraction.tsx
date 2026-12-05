@@ -51,7 +51,6 @@ export function SubtractionTheoryView({ lesson, details }: {
   return (
     <article className="math-study-sheet">
       <header className="math-study-sheet-title">
-        <span className="math-study-sheet-index">Théorie {details.numeral}</span>
         <h2>{lesson.title}</h2>
       </header>
       <div className="math-study-sheet-pair">

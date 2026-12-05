@@ -19,6 +19,7 @@ import {
   defaultPage,
   exerciseTypeById,
   firstTypeFor,
+  isArchivedMathPractice,
   isQuadExercise,
   typesForTopic,
 } from '@/math/catalog'
@@ -102,7 +103,7 @@ export type UsePageNavigationParams = {
 export function buildTopicWorksheetPages(
   domain: Domain, block: ExerciseBlock, spacingForType: UsePageNavigationParams['spacingForType'],
 ): PageConfig[] {
-  let choices = typeMenuChoicesForBlock(domain, block)
+  let choices = typeMenuChoicesForBlock(domain, block).filter(({ id }) => !isArchivedMathPractice(id))
   if (domain === 'santé') {
     choices = santeTypeMenuChoices(choices, block.exerciseType, santeLevelForMenu(block.exerciseType, santeMenuLevels(block.topic)))
   }

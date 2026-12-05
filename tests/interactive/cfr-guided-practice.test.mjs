@@ -13,13 +13,14 @@ const server = await createServer({
 try {
   const cfr = await server.ssrLoadModule('/src/math/cfr-guided-practice.ts')
   const { buildWorksheets } = await server.ssrLoadModule('/src/math/generate.ts')
-  const { defaultPage, typesForTopic } = await server.ssrLoadModule('/src/math/catalog.ts')
+  const { defaultPage, exerciseTypeById, typesForTopic } = await server.ssrLoadModule('/src/math/catalog.ts')
   const { supportsActivityDifficulty } = await server.ssrLoadModule('/src/components/generator/activity-settings.ts')
 
-  await test('les six exercices guidés sont accessibles et leur calcul tient aux trois niveaux', () => {
+  await test('les fiches enregistrées avec les six exercices guidés restent lisibles aux trois niveaux', () => {
     assert.equal(cfr.CFR_GUIDED_TYPES.length, 6)
     for (const { id, topic } of cfr.CFR_GUIDED_TYPES) {
-      assert.ok(typesForTopic(topic).some(type => type.id === id))
+      assert(!typesForTopic(topic).some(type => type.id === id))
+      assert.equal(exerciseTypeById[id].topic, topic)
       assert.ok(supportsActivityDifficulty(id, 2), id)
       const domain = topic === 'transformations' ? 'géométrie' : 'algèbre'
       for (const difficulty of ['facile', 'moyen', 'avance']) {

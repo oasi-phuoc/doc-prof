@@ -86,7 +86,7 @@ export const additionTheoryContent = {
     summary: ['Additionne les dizaines.', 'Additionne les unités, puis réunis les 2 résultats.'],
   },
   trou: {
-    title: 'Retrouver le nombre manquant',
+    title: 'Compléter une addition à trou',
     objectives: ['Repérer la case vide.', 'Trouver le nombre qui manque.'],
     legend: ['Nombre connu', 'Case vide', 'Total'],
     reminder: '2 tasses et 3 tasses font 5.',

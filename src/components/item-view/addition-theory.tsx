@@ -204,7 +204,7 @@ function IllustratedCalculations({ steps, showImages }: { steps: string[]; showI
 }
 
 export function AdditionTheoryView({ lesson, sheet }: { lesson: Lesson; sheet: Sheet }) {
-  const { label, content } = ADDITION_THEORY[sheet.lesson]
+  const { content } = ADDITION_THEORY[sheet.lesson]
   const { scene } = content
   const intro = sheet.lesson === 'introduction'
   const firstPracticeStep = intro ? 3 : 4
@@ -217,8 +217,7 @@ export function AdditionTheoryView({ lesson, sheet }: { lesson: Lesson; sheet: S
 
   return (
     <article className="addition-theory" data-addition-theory={sheet.lesson} data-theory-page={sheet.page}>
-      {!intro && <p className="addition-theory-kicker">{label} · Page {sheet.page}/2</p>}
-      {(intro || sheet.page === 1) && <h2>{lesson.title}</h2>}
+      <h2>{lesson.title}</h2>
       {sheet.page === 1 ? (
         <>
           {lesson.heading && lesson.heading !== lesson.title && <p><strong>{lesson.heading}</strong></p>}

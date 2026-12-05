@@ -4,6 +4,7 @@ import { isGrammaireTheoryType } from '@/grammaire/types'
 import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { exerciseTypeById } from '@/math/catalog'
 import { removePageBlock } from '@/math/page-model'
+import { mathTheoryTopic } from '@/math/theory-lessons'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import type { Dispatch, SetStateAction } from 'react'
 import type { ExerciseBlock, PageConfig, WorksheetPage } from '@/math/types'
@@ -111,12 +112,14 @@ export function PageStructureTabs({
           {pageExerciseBlocks.map((block, index) => {
             const number = renderedBlocks.get(index)?.exerciseIndex ?? firstExerciseNo + index
             const active = safeBlockIndex === index
-            const theory = isGrammaireTheoryType(block.exerciseType)
-            const label = theory ? `Théorie · ${exerciseTypeById[block.exerciseType]?.label ?? 'Grammaire'}` : `Exercice ${number}`
+            const grammarTheory = isGrammaireTheoryType(block.exerciseType)
+            const title = exerciseTypeById[block.exerciseType]?.label
+            const mathTitle = mathTheoryTopic(block.exerciseType) ? title : undefined
+            const label = mathTitle ?? (grammarTheory ? `Théorie · ${title ?? 'Grammaire'}` : `Exercice ${number}`)
             return (
               <button key={index} type="button" className={active ? 'active' : ''} onClick={() => setBlockIndex(index)}
                 aria-pressed={active} aria-label={label}>
-                <span className="tab-number">{theory ? 'Théorie' : number}</span>
+                <span className="tab-number">{mathTitle ?? (grammarTheory ? 'Théorie' : number)}</span>
               </button>
             )
           })}

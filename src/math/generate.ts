@@ -147,7 +147,7 @@ function buildSingleBlock(
   const theoryTopic = mathTheoryTopic(config.exerciseType)
   const subtractionTheory = config.domain === 'algèbre' ? subtractionTheoryForType(config.exerciseType) : undefined
   if (subtractionTheory) return {
-    title: subtractionTheory.label,
+    title: subtractionTheory.lesson.title,
     instruction: '',
     items: [{ layout: 'theory', mathTheory: { ...subtractionTheory.lesson, topic: 'soustraction' }, answer: '', noPoints: true }],
   }
@@ -158,10 +158,10 @@ function buildSingleBlock(
     const { continuation = [], ...lesson } = additionCourse ?? mathTheoryLessons[theoryTopic] ?? unit!.parts[0]!
     const courseParts = [lesson, ...continuation]
     const parts = unit?.parts ?? (config.domain === 'géométrie' ? courseParts.map(savedGeometryTheoryPart) : courseParts)
-    const title = unit?.label ?? (additionCourse ? type?.label : topicById[theoryTopic]?.label) ?? lesson.title
+    const title = unit?.label ?? lesson.title
     return {
       title,
-      instruction: title,
+      instruction: '',
       items: parts.map((part) => ({
         layout: 'theory',
         mathTheory: { ...part, topic: theoryTopic },

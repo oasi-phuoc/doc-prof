@@ -157,16 +157,29 @@ const t = (
   extra: Partial<ExerciseType> = {},
 ): ExerciseType => ({ id, topic, label, description, instruction, visual, ...extra })
 
-const theoryType = (id: string, topic: string, label: string, description: string) =>
-  t(id, topic, label, description, '', 'texte', {
+const theoryType = (id: string, topic: string, title: string) =>
+  t(id, topic, title, '', '', 'texte', {
     preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false,
   })
 
-const additionTheoryType = ({ id, label, content }: (typeof ADDITION_THEORY)[keyof typeof ADDITION_THEORY]) =>
-  theoryType(id, 'addition', label, content.title)
+const additionTheoryType = ({ id, content }: (typeof ADDITION_THEORY)[keyof typeof ADDITION_THEORY]) =>
+  theoryType(id, 'addition', content.title)
 
-const subtractionTheoryTypes = subtractionTheories.map(({ id, label, lesson }) =>
-  theoryType(id, 'soustraction', label, lesson.goal))
+const subtractionTheoryTypes = subtractionTheories.map(({ id, lesson }) =>
+  theoryType(id, 'soustraction', lesson.title))
+
+// Ces types restent résolus par leur identifiant pour les fiches déjà enregistrées.
+const archivedMathPractices = [
+  t(PLACE_VALUE_PRACTICE, 'nombres', 'Lire les groupements', 'Lire des centaines, dizaines et unités, avec un zéro si une colonne est vide.', 'Écrivez chaque nombre.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
+  t(ADDITION_CARRY_TYPE, 'addition', 'Addition avec retenue', 'Compléter des additions posées après un exemple illustré.', 'Calculez chaque addition.', 'colonne', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
+  t(SUBTRACTION_EXCHANGE_TYPE, 'soustraction', 'Soustraction avec échange', 'Calculer une différence en échangeant une dizaine ou une centaine.', 'Calculez chaque soustraction.', 'colonne', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
+  t(TRANSLATION_PRACTICE_TYPE, 'transformations', 'Translation', 'Déplacer les sommets d’un triangle sur un quadrillage.', 'Faites glisser le triangle.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  ...CFR_GUIDED_TYPES.map((type) => ({ ...type, label: type.label.replace(/, pas à pas$/u, '') })),
+]
+
+export function isArchivedMathPractice(typeId: string) {
+  return archivedMathPractices.some(({ id }) => id === typeId)
+}
 
 export const exerciseTypes: ExerciseType[] = [
   t(
@@ -489,7 +502,6 @@ export const exerciseTypes: ExerciseType[] = [
   t('nombres-groupements', 'nombres', 'Compter par groupements', 'Lire une collection organisée en plaques, barres et cubes.', 'Écrivez le total d’unités et le nombre de dizaines complètes.', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 4 }),
   t('nombres-intercaler', 'nombres', 'Intercaler un nombre', 'Trouver un nombre strictement compris entre deux bornes.', 'Écrivez un nombre strictement compris entre les deux bornes.', 'texte', { preferredColumns: 2, preferredCount: 6, maxCount: 10 }),
   t('nombres-position', 'nombres', 'Valeur positionnelle', 'Retrouver le chiffre des unités, dizaines, centaines…', 'Indiquez le chiffre demandé.', 'texte', { preferredColumns: 1 }),
-  t(PLACE_VALUE_PRACTICE, 'nombres', 'Lire les groupements, pas à pas', 'Lire des centaines, dizaines et unités, avec un zéro si une colonne est vide.', 'Écrivez chaque nombre.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('nombres-decompose', 'nombres', 'Décomposer', 'Écrire un nombre en sommes de puissances de 10 (milliers… unités).', 'Décomposez chaque nombre.', 'ligne', { preferredColumns: 1 }),
   t('nombres-comparer', 'nombres', 'Comparer', 'Choisir le symbole correct : <, = ou >.', 'Coloriez la pastille correcte.', 'ligne', { preferredColumns: 2 }),
   t('nombres-encadrer-10', 'nombres', 'Encadrer (pas de 10)', 'Encadrer un nombre entre deux dizaines consécutives.', 'Complétez l’encadrement par pas de 10.', 'ligne', { preferredColumns: 2 }),
@@ -517,7 +529,6 @@ export const exerciseTypes: ExerciseType[] = [
   additionTheoryType(ADDITION_THEORY.colonne),
   t('addition-colonne', 'addition', 'En colonnes (nombres posés)', 'Les nombres sont déjà alignés dans le tableau.', 'Effectuez les additions en colonnes. Écrivez le résultat et les retenues.', 'colonne', { preferredColumns: 2 }),
   t('addition-colonne-poser', 'addition', 'En colonnes (à poser)', 'Poser soi-même les nombres dans le tableau.', 'Posez les nombres dans le tableau, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
-  t(ADDITION_CARRY_TYPE, 'addition', 'Addition avec retenue, pas à pas', 'Compléter des additions posées après un exemple illustré.', 'Calculez chaque addition.', 'colonne', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('addition-comparer', 'addition', 'Comparer des sommes', 'Comparer 12 + 8 et 15 + 4.', 'Coloriez la pastille correcte.', 'ligne', { preferredColumns: 2 }),
   t(
     'addition-tableau',
@@ -567,7 +578,6 @@ export const exerciseTypes: ExerciseType[] = [
   subtractionTheoryTypes[3]!,
   t('soustraction-colonne', 'soustraction', 'En colonnes (nombres posés)', 'Les nombres sont déjà alignés dans le tableau.', 'Effectuez les soustractions en colonnes. Écrivez le résultat et les emprunts.', 'colonne', { preferredColumns: 2 }),
   t('soustraction-colonne-poser', 'soustraction', 'En colonnes (à poser)', 'Poser soi-même les nombres dans le tableau.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
-  t(SUBTRACTION_EXCHANGE_TYPE, 'soustraction', 'Soustraction avec échange, pas à pas', 'Calculer une différence en échangeant une dizaine ou une centaine.', 'Calculez chaque soustraction.', 'colonne', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('soustraction-comparer', 'soustraction', 'Comparer des différences', 'Comparer 90 − 12 et 88 − 8.', 'Coloriez la pastille correcte.', 'ligne', { preferredColumns: 2 }),
   t(
     'soustraction-tableau',
@@ -857,13 +867,11 @@ export const exerciseTypes: ExerciseType[] = [
   t('transformations-symetrie-quadrillage', 'transformations', 'Compléter une silhouette par symétrie', 'Tracer le reflet d’une silhouette sur un quadrillage.', 'Dessinez le reflet de la silhouette de l’autre côté de l’axe.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('transformations-translation', 'transformations', 'Construire l’image par translation', 'Déplacer chaque sommet d’une figure selon le même déplacement.', 'Construisez l’image de la figure en suivant le déplacement indiqué.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('transformations-quart-tour', 'transformations', 'Faire pivoter une figure d’un quart de tour', 'Tourner une silhouette de 90° sur un quadrillage.', 'Suivez le sens indiqué pour reproduire la figure après un quart de tour.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
-  t(TRANSLATION_PRACTICE_TYPE, 'transformations', 'Translation, pas à pas', 'Déplacer les sommets d’un triangle sur un quadrillage.', 'Faites glisser le triangle.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(REAL_MAP_TYPE, 'reperage', 'Lire un plan ou une carte', 'Repérer des lieux sur une photo aérienne, une carte de capitales ou un plan imaginaire.', 'Regardez le plan, puis répondez aux questions.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('reperage-grille-carree', 'reperage', 'Se repérer sur un quadrillage carré', 'Lire des cases et dessiner des symboles sur une grille carrée.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('reperage-grille-rectangulaire', 'reperage', 'Se repérer sur un quadrillage rectangulaire', 'Lire des cases sur une grille plus large que haute.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('reperage-grille-oblique', 'reperage', 'Se repérer sur un quadrillage en biais', 'Suivre les colonnes en biais pour retrouver les cases.', 'Suivez la colonne qui part de la lettre. Cherchez la ligne qui porte le numéro.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('reperage-grille-circulaire', 'reperage', 'Se repérer sur des cercles', 'Lire et placer des symboles au croisement d’une ligne et d’un cercle.', 'Suivez la ligne de la lettre. Arrêtez-vous au cercle qui porte le numéro.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
-  ...CFR_GUIDED_TYPES,
   ...shapeStudies.map((study) => t(
     shapePropertyType(study), SHAPE_PROPERTIES_TOPIC, study.name, 'Observer une forme et décrire ses propriétés.',
     'Observez la forme. Complétez ses propriétés.', 'geo',
@@ -874,9 +882,9 @@ export const exerciseTypes: ExerciseType[] = [
     { preferredColumns: 1, preferredCount: 6, maxCount: 12, supportsNumberRange: false }),
   ...Object.entries(mathTheoryLessons)
     .filter(([topic]) => topic !== 'addition' && topic !== 'soustraction')
-    .map(([topic, lesson]) => theoryType(`${MATH_THEORY_PREFIX}${topic}`, topic, 'Théorie', lesson.title)),
-  ...Object.values(mathTheoryUnitsByTopic).flat().map(({ id, topic, label, parts }) =>
-    theoryType(id, topic, label, parts[0]!.goal),
+    .map(([topic, lesson]) => theoryType(`${MATH_THEORY_PREFIX}${topic}`, topic, lesson.title)),
+  ...Object.values(mathTheoryUnitsByTopic).flat().map(({ id, topic, label }) =>
+    theoryType(id, topic, label),
   ),
   t('glossaire-algebre-mots', 'glossaire-algebre', 'Mots du glossaire', 'Définitions et schémas des termes d’algèbre (opérations, nombres…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: ALGEBRA_GLOSSARY.length }),
   t('glossaire-geometrie-mots', 'glossaire-geometrie', 'Mots du glossaire', 'Définitions et schémas des termes de géométrie (droite, segment, angle…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: GEOMETRY_GLOSSARY.length }),
@@ -1073,7 +1081,9 @@ for (const theme of PHRASE_THEME_DEFS) {
   )
 }
 
-export const exerciseTypeById = Object.fromEntries(exerciseTypes.map((type) => [type.id, type])) as Record<string, ExerciseType>
+export const exerciseTypeById = Object.fromEntries(
+  [...exerciseTypes, ...archivedMathPractices].map((type) => [type.id, type]),
+) as Record<string, ExerciseType>
 
 const JEUX_CARD_TYPE_IDS = [
   'jeux-vocabulaire',

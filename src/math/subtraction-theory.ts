@@ -22,14 +22,12 @@ export type SubtractionTheoryDetails = {
 
 type SubtractionTheory = {
   id: string
-  label: string
   lesson: MathTheoryLesson & { subtraction: SubtractionTheoryDetails }
 }
 
 export const subtractionTheories: readonly SubtractionTheory[] = [
   {
     id: 'math-theorie-soustraction',
-    label: 'Théorie I · La soustraction jusqu’à 5',
     lesson: {
       title: 'La soustraction jusqu’à 5',
       goal: 'Soustraire, c’est enlever une quantité.',
@@ -59,7 +57,6 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
   },
   {
     id: 'math-theorie-soustraction-decomposition',
-    label: 'Théorie II · Décomposer',
     lesson: {
       title: 'Décomposer pour soustraire',
       goal: 'Je sépare les dizaines et les unités pour calculer de tête.',
@@ -88,9 +85,8 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
   },
   {
     id: 'math-theorie-soustraction-trous',
-    label: 'Théorie III · Les soustractions à trous',
     lesson: {
-      title: 'Trouver le nombre manquant',
+      title: 'Compléter une soustraction à trou',
       goal: 'La place du trou aide à choisir le calcul.',
       visualAlt: '',
       words: [
@@ -118,7 +114,6 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
   },
   {
     id: 'math-theorie-soustraction-colonnes',
-    label: 'Théorie IV · Les soustractions en colonnes',
     lesson: {
       title: 'Poser une soustraction',
       goal: 'J’aligne les chiffres et je commence par les unités.',

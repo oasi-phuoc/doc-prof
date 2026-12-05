@@ -13,7 +13,7 @@ function unit(id: string, lessons: readonly string[], exercises: readonly string
 // Les références sont les identifiants des illustrations des fiches source.
 export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan[]>> = {
   nombres: [
-    unit('numeration', ['nombres', 'numeration-zero'], ['nombres-position', 'nombres-groupements', 'nombres-groupements-guide', 'nombres-decompose'],
+    unit('numeration', ['nombres', 'numeration-zero'], ['nombres-position', 'nombres-groupements', 'nombres-decompose'],
       'Un zéro peut tenir la place d’un groupe vide. Dans 406, il indique zéro dizaine.', 'Je repère la place de chaque chiffre avant de lire ou de décomposer le nombre.'),
     unit('compter', ['nombres-compter-formes'], ['nombres-compter-formes'],
       'Une forme que tu as déjà comptée garde sa place dans le total.', 'Je compte chaque objet une fois. Je peux faire des groupes pour m’aider.'),
@@ -79,7 +79,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'PGCD parle de diviseurs. PPCM parle de multiples.', 'Je cherche le plus grand diviseur commun ou le plus petit multiple commun positif.'),
   ],
   fractions: [
-    unit('lecture', ['fractions'], ['fractions-identifier', 'fractions-colorier', 'fractions-lire-figure', 'fractions-quantite-guidee'],
+    unit('lecture', ['fractions'], ['fractions-identifier', 'fractions-colorier', 'fractions-lire-figure'],
       'Les parts qui forment l’unité doivent avoir la même taille.', 'Le dénominateur compte les parts égales de l’unité. Le numérateur compte les parts prises.'),
     unit('equivalence', ['fractions-equivalentes-theorie'], ['fractions-equivalentes', 'fractions-simplifier'],
       'Applique la même opération au numérateur et au dénominateur.', 'Je multiplie ou je divise les deux nombres par un même nombre non nul pour garder la valeur.'),
@@ -151,7 +151,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
   fonctions: [
     unit('regle', ['fonctions'], ['fonctions-regle'],
       'Le même nombre d’entrée doit donner le même résultat pour une règle donnée.', 'J’applique la règle à un nombre d’entrée pour trouver le nombre de sortie.'),
-    unit('graphique', ['fonction-graphique'], ['fonctions-lire-graphique-guide'],
+    unit('graphique', ['fonction-graphique'], [],
       'Lis l’axe horizontal avant l’axe vertical.', 'Un point associe une entrée et le résultat correspondant.'),
     unit('tableau', ['fonction-retrouver-regle'], ['fonctions-graphe-tableau'],
       'Vérifie la règle sur plusieurs lignes du tableau.', 'Je relie un tableau, une règle et un graphique en utilisant les mêmes couples de valeurs.'),
@@ -159,7 +159,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Les frais fixes restent dus même quand la quantité est de zéro.', 'Je distingue le prix par unité des frais fixes.'),
   ],
   equations: [
-    unit('isoler', ['equations', 'equation-isoler'], ['equations-simple', 'equations-isoler-guide'],
+    unit('isoler', ['equations', 'equation-isoler'], ['equations-simple'],
       'Chaque transformation est appliquée aux deux membres.', 'J’isole l’inconnue, puis je vérifie sa valeur dans l’équation de départ.'),
     unit('deux-cotes', ['equation-deux-cotes'], ['equations-deux-cotes'],
       'Regroupe les termes avec l’inconnue d’un côté en conservant l’égalité.', 'La valeur trouvée doit donner le même résultat dans les deux membres.'),
@@ -285,15 +285,15 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Vérifie que plusieurs points respectent la même règle.', 'Je peux tracer une droite à partir de deux points distincts.'),
   ],
   transformations: [
-    unit('translation', ['translation'], ['transformations-translation-guidee', 'transformations-translation'],
+    unit('translation', ['translation'], ['transformations-translation'],
       'Chaque sommet suit le même déplacement.', 'Une translation fait glisser toute la figure dans la même direction et sur la même distance.'),
-    unit('rotation', ['rotation'], ['transformations-rotation-guidee', 'transformations-quart-tour'],
+    unit('rotation', ['rotation'], ['transformations-quart-tour'],
       'Vérifie le centre, le sens et la taille de l’angle de rotation.', 'Je tourne la figure autour d’un centre, en gardant les distances à ce centre.'),
-    unit('axiale', ['symetrie-axiale'], ['transformations-symetrie-quadrillage', 'transformations-axiale-guidee'],
+    unit('axiale', ['symetrie-axiale'], ['transformations-symetrie-quadrillage'],
       'La distance à l’axe se mesure perpendiculairement.', 'Un point et son image sont à égale distance de l’axe, chacun de son côté.'),
     unit('axiale-coordonnees', ['transformations-coordonnees-theorie'], ['transformations-axiale-figure', 'transformations-axiale-placer'],
       'Vérifie l’axe demandé avant de changer un signe.', 'Le miroir horizontal change le signe de y. Le miroir vertical change le signe de x.'),
-    unit('centrale', ['symetrie-centrale'], ['transformations-centrale-guidee', 'transformations-centrale-figure', 'transformations-centrale-placer'],
+    unit('centrale', ['symetrie-centrale'], ['transformations-centrale-figure', 'transformations-centrale-placer'],
       'Vérifie que le centre est le milieu de chaque segment reliant un point à son image.', 'La symétrie centrale correspond à un demi-tour autour du centre.'),
     unit('axes', ['transformations-axes-theorie'], ['transformations-tracer-axes'],
       'Vérifie que chaque point de la figure a un point qui lui correspond de l’autre côté.', 'Une figure se superpose à elle-même quand on la replie sur un axe de symétrie.'),

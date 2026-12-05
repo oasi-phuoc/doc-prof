@@ -60,9 +60,6 @@ export function MathStudySheet({ lesson, guide, image }: {
   return (
     <article className={geometry ? 'math-study-sheet is-guided is-geometry' : 'math-study-sheet is-guided'}>
       <header className="math-study-sheet-title">
-        <span className="math-study-sheet-index">
-          Théorie {guide.numeral}{guide.page && ` · ${guide.page.number}/${guide.page.total}`}
-        </span>
         <h2>{lesson.title}</h2>
       </header>
       <div className="math-study-sheet-pair">

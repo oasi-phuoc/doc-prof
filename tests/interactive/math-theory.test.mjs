@@ -62,16 +62,16 @@ try {
     ...defaultPage('algèbre'), topic: 'addition', exerciseType: 'math-theorie-addition', count: 1, columns: 1,
   }
 
-  await test('addition lessons alternate with the matching exercises and begin with theory I', async () => {
+  await test('addition lessons are titled by notion and alternate with the matching exercises', async () => {
     const ordered = [
-      ['math-theorie-addition', 'Théorie I'],
+      ['math-theorie-addition', 'L’addition jusqu’à 5'],
       ['addition-images', 'Additions en images'],
       ['addition-ligne', 'En ligne'],
-      ['math-theorie-addition-decomposition', 'Théorie II'],
+      ['math-theorie-addition-decomposition', 'Décomposer pour additionner'],
       ['addition-decompose', 'Calcul mental (décomposition)'],
-      ['math-theorie-addition-trou', 'Théorie III'],
+      ['math-theorie-addition-trou', 'Compléter une addition à trou'],
       ['addition-trou', 'En ligne avec des trous'],
-      ['math-theorie-addition-colonne', 'Théorie IV'],
+      ['math-theorie-addition-colonne', 'Poser une addition'],
       ['addition-colonne', 'En colonnes (nombres posés)'],
       ['addition-colonne-poser', 'En colonnes (à poser)'],
     ]
