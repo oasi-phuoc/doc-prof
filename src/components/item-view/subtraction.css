@@ -38,28 +38,28 @@
 
 .subtraction-frame {
   padding: 1.6mm 2.5mm;
-  border: 1px solid var(--purple);
+  border: 1px solid var(--subtraction-frame-color, var(--purple));
   border-radius: 2mm;
 }
 
-.subtraction-discovery {
-  background: var(--subtraction-tint);
-}
-
 .subtraction-objectives {
-  background: color-mix(in srgb, var(--theory-regarder, #2563eb) 12%, white);
+  --subtraction-frame-color: var(--theory-regarder, #2563eb);
+  background: color-mix(in srgb, var(--subtraction-frame-color) 12%, white);
 }
 
 .subtraction-words {
-  background: color-mix(in srgb, var(--theory-expliquer, #18a66a) 14%, white);
+  --subtraction-frame-color: var(--theory-expliquer, #18a66a);
+  background: color-mix(in srgb, var(--subtraction-frame-color) 14%, white);
 }
 
 .subtraction-attention {
-  background: color-mix(in srgb, var(--subtraction-alert) 13%, white);
+  --subtraction-frame-color: var(--subtraction-alert);
+  background: color-mix(in srgb, var(--subtraction-frame-color) 13%, white);
 }
 
 .subtraction-takeaway {
-  background: color-mix(in srgb, var(--subtraction-summary) 15%, white);
+  --subtraction-frame-color: var(--subtraction-summary);
+  background: color-mix(in srgb, var(--subtraction-frame-color) 15%, white);
 }
 
 .subtraction-theory :is(h3, h4, p, dl, dd, ol) {
@@ -131,6 +131,10 @@
 
 .subtraction-objectives .subtraction-step-number {
   background: white;
+}
+
+.subtraction-discovery .subtraction-steps:not(.is-plain) .subtraction-step-number {
+  background: var(--subtraction-tint);
 }
 
 .subtraction-steps.is-plain .subtraction-step-number {
