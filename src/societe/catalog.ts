@@ -25,7 +25,7 @@ const parcours: ExerciseType[] = SOCIETE_UNITS.flatMap((unite) => {
   return SOCIETE_KINDS.map(([kind, label, instruction]) => ({
     id: `${topic}-${kind}`,
     topic,
-    label,
+    label: kind === 'theorie' ? unite.titre : label,
     description: unite.objectif,
     instruction,
     visual: 'texte',

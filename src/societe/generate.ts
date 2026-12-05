@@ -1,4 +1,5 @@
 import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
+import type { StudyTheoryRole } from '@/francais/theory-study'
 import type { Rng } from '@/math/rng'
 import type { MathItem, PageConfig } from '@/math/types'
 import { completionFicheItems } from '@/grammaire/exercises/completion-fiche'
@@ -14,12 +15,12 @@ import { societeVocabItems } from './vocabulaire'
 
 const units = new Map(SOCIETE_UNITS.map((unit) => [unit.id, unit]))
 
-function theory(block: GrammarTheoryBlock): MathItem {
-  return { layout: 'theory', answer: '', noPoints: true, theoryBlock: block, grammarTheoryFalc: true }
+function theory(block: GrammarTheoryBlock, studyTheoryRole?: StudyTheoryRole): MathItem {
+  return { layout: 'theory', answer: '', noPoints: true, theoryBlock: block, grammarTheoryFalc: true, studyTheoryRole }
 }
 
-function theoryImage(image: SocieteImage): MathItem {
-  return theory({ kind: 'image', ...image })
+function theoryImage(image: SocieteImage, role: 'discovery' | 'example'): MathItem {
+  return theory({ kind: 'image', ...image }, role)
 }
 
 function theoryItems(unit: SocieteUnite): MathItem[] {
@@ -29,16 +30,17 @@ function theoryItems(unit: SocieteUnite): MathItem[] {
   const notionsVisibles = contexte.length > 1 ? Math.ceil(unit.explication.length / 2) : unit.explication.length
   const debut = [
     theory({ kind: 'heading', text: unit.titre }),
-    ...contexte.map(theoryImage),
+    ...contexte.map((image) => theoryImage(image, 'discovery')),
     theory({ kind: 'examples', label: 'Je regarde', items: [unit.situation], marker: 'border' }),
-    theory({ kind: 'paragraph', text: unit.objectif }),
-    { ...theory({ kind: 'examples', label: 'J’explique', items: [...unit.explication.slice(0, notionsVisibles)], marker: 'puces' }), theoryPageBreakAfter: true },
+    theory({ kind: 'paragraph', text: unit.objectif }, 'objective'),
+    { ...theory({ kind: 'examples', label: 'J’explique', items: [...unit.explication.slice(0, notionsVisibles)], marker: 'puces' }),
+      studyTheoryWords: unit.lexique.slice(0, 2), theoryPageBreakAfter: true },
   ]
   const complement = unit.explication.slice(notionsVisibles)
   return [
     ...debut,
-    theory({ kind: 'heading', text: `${unit.titre} · Un exemple pas à pas`, sub: true }),
-    ...lecon.exemple.map(theoryImage),
+    theory({ kind: 'heading', text: unit.titre }),
+    ...lecon.exemple.map((image) => theoryImage(image, 'example')),
     ...(complement.length ? [theory({ kind: 'examples', label: 'Je retiens', items: [...complement], marker: 'puces' })] : []),
     theory({ kind: 'practice', instruction: 'J’essaie', items: [{ prompt: lecon.essai, answer: lecon.reponse, explanation: '' }] }),
   ]
@@ -71,9 +73,8 @@ function atlasBlock(exerciseType: string, config: PageConfig, rng: Rng): { instr
   if (exerciseType === LISTE_CANTONS_ID) {
     const items = [0, 7, 14, 20].flatMap((start, pageIndex) => {
       const cantons = CANTONS.slice(start, pageIndex < 2 ? start + 7 : start + 6)
-      const folio = `${start + 1} à ${start + cantons.length}`
       return [
-        theory({ kind: 'heading', text: `Cantons et chefs-lieux · ${folio}` }),
+        theory({ kind: 'heading', text: 'Cantons et chefs-lieux' }),
         ...(pageIndex === 0 ? [
           theory({ kind: 'paragraph', text: 'Les six anciens demi-cantons font partie des 26 cantons.' }),
         ] : []),

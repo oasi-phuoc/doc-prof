@@ -1,4 +1,5 @@
 import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
+import type { StudyTheoryRole } from '@/francais/theory-study'
 import { ficheCommunicationItems } from '@/francais/fiches-communication'
 import { completionFicheItems } from '@/grammaire/exercises/completion-fiche'
 import { grammarWordCards } from '@/grammaire/exercises/word-vocab'
@@ -43,14 +44,14 @@ export function schoolPageBreaks(typeId: string, count: number, columns: number,
   }
 }
 
-function theory(block: GrammarTheoryBlock): MathItem {
-  return { layout: 'theory', answer: '', noPoints: true, theoryBlock: block, grammarTheoryFalc: true }
+function theory(block: GrammarTheoryBlock, studyTheoryRole?: StudyTheoryRole): MathItem {
+  return { layout: 'theory', answer: '', noPoints: true, theoryBlock: block, grammarTheoryFalc: true, studyTheoryRole }
 }
 
-function pictureRows(pictures: readonly SchoolPicture[], breakAfter: boolean): MathItem[] {
+function pictureRows(pictures: readonly SchoolPicture[], breakAfter: boolean, role: 'discovery' | 'example'): MathItem[] {
   const rows: MathItem[] = []
   for (let index = 0; index < pictures.length; index += 2) {
-    const row = theory({ kind: 'image-row', label: 'Illustrations', cells: pictures.slice(index, index + 2) })
+    const row = theory({ kind: 'image-row', label: 'Illustrations', cells: pictures.slice(index, index + 2) }, role)
     rows.push(breakAfter && index + 2 >= pictures.length ? { ...row, theoryPageBreakAfter: true } : row)
   }
   return rows
@@ -61,17 +62,18 @@ function theoryItems(lesson: SchoolLesson, a5: boolean): MathItem[] {
   const pictures = Math.ceil(lesson.pictures.length / 4) * 2
   return [
     theory({ kind: 'heading', text: lesson.title }),
-    theory({ kind: 'paragraph', text: lesson.objective }),
-    ...pictureRows(lesson.pictures.slice(0, pictures), a5),
+    theory({ kind: 'paragraph', text: lesson.objective }, 'objective'),
+    ...pictureRows(lesson.pictures.slice(0, pictures), a5, 'discovery'),
     theory({ kind: 'examples', label: 'Je regarde', marker: 'border', items: [lesson.situation] }),
-    { ...theory({ kind: 'examples', label: 'Je comprends', marker: 'puces', items: [...lesson.steps.slice(0, descriptions)] }), theoryPageBreakAfter: true },
-    theory({ kind: 'heading', text: `${lesson.title} · Un exemple`, sub: true }),
-    ...pictureRows(lesson.pictures.slice(pictures), a5),
+    { ...theory({ kind: 'examples', label: 'Je comprends', marker: 'numeros', items: [...lesson.steps.slice(0, descriptions)] }),
+      studyTheoryWords: lesson.words.slice(0, 2).map(({ label, clue }) => [label, clue]), theoryPageBreakAfter: true },
+    theory({ kind: 'heading', text: lesson.title }),
+    ...pictureRows(lesson.pictures.slice(pictures), a5, 'discovery'),
     theory({ kind: 'examples', label: 'Je retiens', marker: 'puces', items: [...lesson.steps.slice(descriptions)] }),
-    ...pictureRows(lesson.examplePictures ?? [], a5),
+    ...pictureRows(lesson.examplePictures ?? [], a5, 'example'),
     theory(typeof lesson.example === 'string'
       ? { kind: 'examples', label: 'Je regarde l’exemple', marker: 'border', items: [lesson.example] }
-      : lesson.example),
+      : lesson.example, 'example'),
     theory({ kind: 'practice', instruction: 'J’essaie', items: [lesson.practice] }),
   ]
 }

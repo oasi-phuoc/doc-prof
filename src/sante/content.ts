@@ -2,6 +2,15 @@ import type { TcfQuestion } from '@/tcf/types'
 import { p, sheet, table } from '@/grammaire/theory/falc-sheet'
 import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
 
+const placesAndPeople: GrammarTheoryBlock = {
+  kind: 'image-row',
+  label: 'Un lieu ou une personne',
+  cells: [
+    { src: '/lib/images/sante/theorie/detourees/lieu-pharmacie.webp', alt: 'L’entrée d’une pharmacie porte une croix verte.', caption: 'Un lieu', example: 'Je vais {c}à la{/c} pharmacie.' },
+    { src: '/lib/images/sante/theorie/detourees/personne-pediatre.webp', alt: 'Une pédiatre porte une blouse blanche et un stéthoscope.', caption: 'Une personne', example: 'Je vais {c}chez{/c} la pédiatre.' },
+  ],
+}
+
 export const santeTheory: Record<string, GrammarTheoryBlock[]> = {
   'corps-theorie-a1': sheet({
     title: 'Les parties du corps',
@@ -47,13 +56,7 @@ export const santeTheory: Record<string, GrammarTheoryBlock[]> = {
   }),
   'specialistes-deplacements-theorie-a1': [
     { kind: 'heading', text: 'Aller à un endroit ou voir une personne' },
-    {
-      kind: 'image-row', label: 'Deux destinations',
-      cells: [
-        { src: '/lib/images/tcf/po/a2/pharmacie-ordonnance.webp', alt: 'Une cliente à la pharmacie.', caption: 'À la pharmacie' },
-        { src: '/lib/images/tcf/po/a2/pediatre.webp', alt: 'Une consultation chez le pédiatre.', caption: 'Chez le pédiatre' },
-      ],
-    },
+    placesAndPeople,
     p('Quand on va {g}dans un lieu{/g}.'),
     table(['Nom du lieu', 'Forme', 'Exemple'], [
       ['Féminin', 'la → {c}à la{/c}', 'Tu vas {c}à la{/c} {g}pharmacie{/g}.'],
@@ -61,6 +64,7 @@ export const santeTheory: Record<string, GrammarTheoryBlock[]> = {
       ['Pluriel', 'les → {c}aux{/c}', 'Je vais {c}aux{/c} {g}urgences{/g}.'],
     ]),
     p('On dit aussi {c}à l’{/c}{g}hôpital{/g}.'),
+    { kind: 'page' },
     p('Quand on va voir {g}une personne{/g}.'),
     table(['Nom de personne', 'Forme', 'Exemple'], [
       ['Féminin', '{c}chez{/c} + la', 'Nous allons {c}chez{/c} {g}la pédiatre{/g}.'],
@@ -117,14 +121,16 @@ export const santeTheory: Record<string, GrammarTheoryBlock[]> = {
   ],
   'soins-deplacements-theorie-a1': [
     { kind: 'heading', text: 'Aller dans un lieu ou chez une personne' },
-    { kind: 'heading', text: 'Quand on va dans un lieu' },
+    placesAndPeople,
+    { kind: 'heading', text: 'Quand on va dans un lieu', sub: true },
     table(['Nom du lieu', 'Forme', 'Exemple'], [
       ['Féminin singulier', 'la → à la', 'Tu vas à la pharmacie.'],
       ['Masculin singulier', 'le → au', 'Elle va au cabinet.'],
       ['Devant une voyelle ou un h muet', 'l’ → à l’', 'Nous allons à l’hôpital.'],
       ['Pluriel', 'les → aux', 'Je vais aux urgences.'],
     ]),
-    { kind: 'heading', text: 'Quand on va voir une personne' },
+    { kind: 'page' },
+    { kind: 'heading', text: 'Quand on va voir une personne', sub: true },
     table(['Nom de personne', 'Forme', 'Exemple'], [
       ['Féminin', 'chez + la', 'Nous allons chez la pédiatre.'],
       ['Masculin', 'chez + le', 'Ils vont chez le dentiste.'],

@@ -5,6 +5,7 @@ import { logistiqueVisualPath } from '@/logistique/catalog'
 import { validLibreRaster } from '@/fiches/libre-metadata'
 import { logistiqueQuestionImages, logistiqueQuestionImageUrl } from '@/logistique/question-images'
 import { theoryImageRows, theorySpacerDivisor, type GrammarTheoryBlock } from '@/francais/grammar-theory'
+import { genericStudyLabel } from '@/francais/theory-study'
 import {
   TheoryFlow,
   TheoryInlineContent,
@@ -285,9 +286,10 @@ function TheoryExamplesView({
   )
 }
 
-export function TheoryBlockView({ item, mode = 'student' }: { item: MathItem; mode?: PreviewMode }) {
+export function TheoryBlockView({ item, mode = 'student', study = false }: { item: MathItem; mode?: PreviewMode; study?: boolean }) {
   const block = item.theoryBlock
   if (!block) return null
+  if (study) return <TheoryBlockContent block={block} mode={mode} study />
   const figure = item.logistiqueGlossaryFigure
   if (item.grammarTheoryPart) return (
     <div className="grammar-falc-step" data-falc-part={item.grammarTheoryPart}>
@@ -335,8 +337,11 @@ function AttentionNoticeIcon() {
   )
 }
 
-function TheoryBlockContent({ block, mode }: { block: GrammarTheoryBlock; mode: PreviewMode }) {
+function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheoryBlock; mode: PreviewMode; study?: boolean }) {
   if (block.kind === 'section') {
+    if (study) return <div className="theory-section-content">
+      {block.blocks.map((child, index) => <TheoryBlockContent key={index} block={child} mode={mode} study />)}
+    </div>
     const sectionLabels = {
       regarder: 'Je regarde',
       expliquer: 'J’explique',
@@ -407,10 +412,17 @@ function TheoryBlockContent({ block, mode }: { block: GrammarTheoryBlock; mode: 
   if (block.kind === 'practice') {
     return (
       <div className="theory-practice">
-        <p className="theory-practice-instruction">{block.instruction}</p>
+        {(!study || !genericStudyLabel(block.instruction)) && <p className="theory-practice-instruction">{block.instruction}</p>}
         <ol>
           {block.items.map(({ prompt, answer, explanation }, index) => {
             const [before, after] = prompt.split('___', 2)
+            if (study && after === undefined) return <li key={index}>
+              {prompt}
+              {mode === 'answers'
+                ? <strong className="theory-practice-answer">{answer}</strong>
+                : <span className="theory-practice-answer theory-practice-blank" aria-label="réponse à écrire" role="img" />}
+              {mode === 'answers' && explanation && <p className="theory-practice-explanation">{explanation}</p>}
+            </li>
             return <li key={index}>
               <span>{before}{mode === 'answers' ? <strong>{answer}</strong> : <span className="theory-practice-blank inline-answer-line" aria-label="mot à compléter" role="img" />}{after}</span>
               {mode === 'answers' && <p className="theory-practice-explanation">{explanation}</p>}
@@ -470,7 +482,7 @@ function TheoryBlockContent({ block, mode }: { block: GrammarTheoryBlock; mode: 
     const attention = block.tone === 'attention'
     return (
       <p className={`theory-notice is-${block.tone}`} aria-label={attention ? 'Attention' : 'Information'}>
-        {attention ? <AttentionNoticeIcon /> : <InfoNoticeIcon />}
+        {!study && (attention ? <AttentionNoticeIcon /> : <InfoNoticeIcon />)}
         <span className="theory-notice-text">{block.text}</span>
       </p>
     )
@@ -509,7 +521,7 @@ function TheoryBlockContent({ block, mode }: { block: GrammarTheoryBlock; mode: 
   if (block.kind === 'examples') {
     return (
       <TheoryExamplesView
-        label={block.label?.trim() || 'Exemples'}
+        label={study && genericStudyLabel(block.label ?? '') ? 'Exemples' : block.label?.trim() || 'Exemples'}
         marker={block.marker ?? 'puces'}
         columns={block.columns}
         border={block.border}

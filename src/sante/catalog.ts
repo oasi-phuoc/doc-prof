@@ -1,4 +1,5 @@
 import type { ExerciseBlock, ExerciseType, Topic } from '@/math/types'
+import { theoryStudyTitle } from '@/francais/theory-study'
 import { santeSequenceActivities } from './sequences'
 import { santeAnatomyLevels, santeDefinitionFormatFor, santePracticeActivities } from './pratique-catalogue'
 import type { AnatomyTopic } from './anatomie'
@@ -58,8 +59,8 @@ export const santeThemeDisplayLevels: Readonly<Partial<Record<string, SanteLevel
 }
 
 const activities: SanteActivity[] = [
-  { id: 'douleurs-theorie-a1', topic: 'douleurs', label: 'Théorie', level: 'A1' },
-  { id: 'douleurs-theorie-a2', topic: 'douleurs', label: 'Théorie — Je raconte une chute', level: 'A2' },
+  { id: 'douleurs-theorie-a1', topic: 'douleurs', label: 'Dire où j’ai mal', level: 'A1' },
+  { id: 'douleurs-theorie-a2', topic: 'douleurs', label: 'Je raconte une chute', level: 'A2' },
   { id: SANTE_DISEASES_THEORY.slice('sante-'.length), topic: 'maladies', label: 'Maladies et symptômes illustrés', level: 'A1' },
   ...santePracticeActivities,
   ...Object.keys(santeOrderModels).map((topic): SanteActivity => ({
@@ -73,16 +74,16 @@ const activities: SanteActivity[] = [
     id: 'douleurs-co-ventre-a1', topic: 'douleurs', label: 'Compréhension orale', level: 'A1',
     sourceId: 'tcf-delf-actif-a1-030-02', instruction: 'Écoutez la conversation. Répondez aux questions.',
   },
-  { id: 'specialistes-deplacements-theorie-a1', topic: 'specialistes', label: 'Théorie — Aller à un endroit ou voir une personne', level: 'A1' },
-  { id: 'specialistes-theorie-a1', topic: 'specialistes', label: 'Théorie — Les professionnels de la santé', level: 'A1' },
+  { id: 'specialistes-deplacements-theorie-a1', topic: 'specialistes', label: 'Aller à un endroit ou voir une personne', level: 'A1' },
+  { id: 'specialistes-theorie-a1', topic: 'specialistes', label: 'Les professionnels de la santé', level: 'A1' },
   {
     id: 'specialistes-co-cabinet-a1', topic: 'specialistes', label: 'CO — Les professionnels du cabinet', level: 'A1',
     sourceId: 'gram-co-medecin-piste147', grammarCoSource: 'medecin',
     instruction: 'Écoutez le message du cabinet. Répondez aux questions.',
   },
-  { id: 'dentiste-theorie-a1', topic: 'dentiste', label: 'Théorie — Chez le dentiste', level: 'A1' },
-  { id: 'soins-theorie-a1', topic: 'soins', label: 'Théorie — Prendre rendez-vous', level: 'A1' },
-  { id: 'soins-deplacements-theorie-a1', topic: 'soins', label: 'Théorie — Aller dans un lieu ou chez une personne', level: 'A1' },
+  { id: 'dentiste-theorie-a1', topic: 'dentiste', label: 'Chez le dentiste', level: 'A1' },
+  { id: 'soins-theorie-a1', topic: 'soins', label: 'Prendre rendez-vous', level: 'A1' },
+  { id: 'soins-deplacements-theorie-a1', topic: 'soins', label: 'Aller dans un lieu ou chez une personne', level: 'A1' },
   { id: 'soins-vocabulaire-a1', topic: 'soins', label: 'Vocabulaire — Le cabinet médical', level: 'A1' },
   { id: 'pharmacie-vocabulaire-a1', topic: 'pharmacie', label: 'Vocabulaire — À la pharmacie', level: 'A1' },
   {
@@ -198,7 +199,7 @@ export const SANTE_EXERCISE_TYPES: ExerciseType[] = menuActivities.map(([id, act
   return ({
   id,
   topic: `sante-${activity.topic}`,
-  label: skill ? skillLabels[skill] : isSanteOrderType(id) || activity.practice?.kind === 'phrases' || activity.practice?.kind === 'mal-image' ||
+  label: isSanteTheoryType(id) ? theoryStudyTitle(activity.label) : skill ? skillLabels[skill] : isSanteOrderType(id) || activity.practice?.kind === 'phrases' || activity.practice?.kind === 'mal-image' ||
     id === SANTE_PAIN_COMPREHENSION_TYPE || id === SANTE_PAIN_LISTENING_TYPE || id === SANTE_PAIN_SITUATION_LISTENING_TYPE ||
     activity.practice?.kind === 'mal-nombre' || id === SANTE_BODY_LISTEN_TYPE || id === santeOralType(activity.topic) ||
     id === 'sante-corps-ce-a1' || id === 'sante-corps-pe-a1'

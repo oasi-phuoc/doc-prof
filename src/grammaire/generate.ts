@@ -72,7 +72,7 @@ export function tryGenerateGrammaireBlock(
     return result
   }, [])
   return {
-    instruction: `Théorie — ${doc.title}`,
+    instruction: doc.title,
     items,
   }
 }

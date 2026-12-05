@@ -75,7 +75,10 @@ const a1Lessons: readonly SchoolLesson[] = [
   {
     id: 'reglement', level: 'A1', title: 'Règlement de l’école', objective: 'Je comprends et j’applique les règles de ma classe.',
     situation: 'En classe, Malik veut poser une question. Il lève la main. Il attend que sa camarade termine.',
-    pictures: Regles,
+    pictures: [
+      picture('theorie/detourees/lever-la-main-en-classe', 'Je lève la main. J’attends mon tour.', 'Malik est assis à son pupitre. Il lève la main et regarde devant lui.'),
+      ...Regles.slice(1),
+    ],
     steps: [
       'Je lève la main pour parler. J’attends mon tour.',
       'J’écoute quand une autre personne parle.',

@@ -24,7 +24,7 @@ export const SCHOOL_EXERCISE_TYPES: ExerciseType[] = SCHOOL_LESSONS.flatMap((les
   SCHOOL_KINDS.map(([kind, label, instruction]) => ({
     id: `vie-scolaire-${lesson.id}-${kind}`,
     topic: `vie-scolaire-${lesson.id}`,
-    label,
+    label: kind === 'theorie' ? lesson.title : label,
     description: lesson.objective,
     instruction,
     visual: 'texte',

@@ -44,6 +44,17 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, a5 = false): Wo
     const title = isSanteTheoryType(block.exerciseType) ? topic?.label ?? worksheet.title
       : (vocabulary || bodyGame) && topic && level ? `${topic.label} (${level})` : worksheet.title
     const page = { ...worksheet, blocks: [block], items: block.items, title }
+    if (a5 && isSanteTheoryType(block.exerciseType) && block.items.some(item => item.theoryPageBreakAfter)) {
+      const slices: WorksheetPage[] = []
+      let start = 0
+      block.items.forEach((item, index) => {
+        if (!item.theoryPageBreakAfter && index < block.items.length - 1) return
+        const items = block.items.slice(start, index + 1)
+        slices.push({ ...page, items, blocks: [{ ...block, itemOffset: start, items }] })
+        start = index + 1
+      })
+      return slices
+    }
     if (vocabulary && block.items.length > 1) {
       return block.items.map((item) => ({ ...page, items: [item], blocks: [{ ...block, items: [item] }] }))
     }

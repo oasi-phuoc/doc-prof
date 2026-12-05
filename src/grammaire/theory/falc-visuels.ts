@@ -7,6 +7,16 @@ type Scene = {
 }
 
 export const falcVisualPlans: Readonly<Record<string, Scene[] | undefined>> = {
+  m4: [{
+    caption: 'Parler français',
+    alt: 'Deux femmes discutent face à face. Celle au pull vert parle et montre ses mains ouvertes.',
+    src: '/lib/images/grammaire/theorie/detourees/parler-en-francais.webp',
+  }],
+  h2: [{
+    caption: 'Ranger la salle',
+    alt: 'Nadia remet les livres en pile sur une table de la salle de cours.',
+    src: '/lib/images/grammaire/theorie/detourees/ranger-la-salle.webp',
+  }],
   modaux: [
     { caption: 'Je peux partir', alt: 'Asami range ses cahiers. L’enseignant tient la porte ouverte et lui indique qu’elle peut partir.', src: '/lib/images/grammaire/theorie/ranger-ses-cahiers-en-fin-de-cours.webp' },
     { caption: 'Je dois partir', alt: 'Asami a rangé ses cahiers. Elle consulte son agenda avant de partir à son rendez-vous.', src: '/lib/images/grammaire/theorie/consulter-son-agenda-avant-de-partir.webp' },

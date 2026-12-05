@@ -1,4 +1,5 @@
 import { normalizeTheoryBlocks } from '@/francais/grammar-theory'
+import { theoryStudyTitle } from '@/francais/theory-study'
 import { grammarCoEntries } from '@/grammaire/exercises/co-bank'
 import type { Rng } from '@/math/rng'
 import type { MathItem, PageConfig } from '@/math/types'
@@ -7,7 +8,7 @@ import { tcfExerciseItems } from '@/tcf/generate'
 import { tcfExerciseById } from '@/tcf/loader'
 import { peEvaluation } from '@/tcf/pe-evaluation'
 import type { TcfCoComplet, TcfExercise } from '@/tcf/types'
-import { normalizeLegacySanteBlock, SANTE_BODY_LISTEN_TYPE, santeActivityByType } from './catalog'
+import { isSanteTheoryType, normalizeLegacySanteBlock, SANTE_BODY_LISTEN_TYPE, santeActivityByType } from './catalog'
 import { santeLinkedPrompts, santeSpecialistQuestions, santeTheory } from './content'
 import { santeIllustratedTheory } from './illustrated-theory'
 import { santeListeningExercise, generateSantePractice } from './pratique'
@@ -131,7 +132,7 @@ export function tryGenerateSanteBlock(
     : santeIllustratedTheory(activity)
   if (illustratedLessons) {
     return {
-      instruction: activity.label,
+      instruction: theoryStudyTitle(activity.label),
       items: illustratedLessons.map((lesson) => ({
         layout: 'theory',
         mathTheory: { ...lesson, topic: selected.topic },
@@ -143,17 +144,20 @@ export function tryGenerateSanteBlock(
 
   const blocks = activity.theory ?? santeTheory[activity.id]
   if (blocks) {
+    const items: MathItem[] = []
+    for (const block of normalizeTheoryBlocks(blocks)) {
+      if (block.kind === 'page') {
+        const previous = items.at(-1)
+        if (previous) previous.theoryPageBreakAfter = true
+      } else {
+        items.push({
+          layout: 'theory', prompt: `${activity.id}-${items.length}`, answer: '', theoryBlock: block, noPoints: true,
+        })
+      }
+    }
     return {
-      instruction: `${activity.label} (${activity.level})`,
-      items: normalizeTheoryBlocks(blocks)
-        .filter((block) => block.kind !== 'page')
-        .map((block, index) => ({
-          layout: 'theory',
-          prompt: `${activity.id}-${index}`,
-          answer: '',
-          theoryBlock: block,
-          noPoints: true,
-        })),
+      instruction: isSanteTheoryType(selected.exerciseType) ? theoryStudyTitle(activity.label) : `${activity.label} (${activity.level})`,
+      items,
     }
   }
 

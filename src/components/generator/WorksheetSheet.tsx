@@ -8,8 +8,12 @@ import epcaLogo from '@/assets/logos/epca.svg'
 import { grammarPageBreakQuestionId } from '@/grammaire/curriculum/pagination'
 import { grammarScenarioFor } from '@/grammaire/exercises/parcours'
 import { isGrammaireTheoryType } from '@/grammaire/types'
+import { isSocieteTheoryType } from '@/societe/types'
+import { isVieScolaireTheoryType } from '@/vie-scolaire/types'
+import { isSanteTheoryType } from '@/sante/catalog'
 import { Children, type CSSProperties, type HTMLAttributes, type ReactElement } from 'react'
 import './worksheet-typography.css'
+import { StudyTheoryLayout } from './StudyTheoryLayout'
 import '@/logistique-pq/worksheet.css'
 import { ExerciseFrame } from '@/components/math/ExerciseFrame'
 import { renderSheetCopy } from '@/components/sheet-copy'
@@ -31,7 +35,7 @@ import { MathGeometryExample } from '@/components/item-view/guided-geometry'
 import { FundamentalExample } from '@/components/item-view/fundamental-practice'
 import { ShortProblemExample } from '@/components/item-view/short-problems'
 import { LogistiqueGlossaryTable } from '@/components/item-view/logistique-glossary'
-import { isDraftPadExercise } from '@/math/catalog'
+import { exerciseTypeById, isDraftPadExercise } from '@/math/catalog'
 import { isGuidedColumnType, isSingleColumnPractice } from '@/math/guided-practice'
 import { isFundamentalPractice } from '@/math/fundamental-practice'
 import { worksheetBlockColumns } from './sheet-items'
@@ -118,7 +122,11 @@ function wrapLogistiqueFigures(figures: WorksheetBlock['logistiqueWrappedFigures
   return [...result, ...items.slice(offset)]
 }
 
-function WorksheetItems({groupedOperations=false,children,...props}:HTMLAttributes<HTMLDivElement>&{groupedOperations?:boolean}) {
+function WorksheetItems({groupedOperations=false,study,children,...props}:HTMLAttributes<HTMLDivElement>&{
+  groupedOperations?: boolean
+  study?: { items: MathItem[]; title: string }
+}) {
+  if (study) return <StudyTheoryLayout items={study.items} content={Children.toArray(children)} fallbackTitle={study.title} />
   if(!groupedOperations)return <div {...props}>{children}</div>
   const items=Children.toArray(children) as ReactElement<{item:MathItem}>[]
   // Preserve any legacy freely edited operation outside the CSC addition/subtraction groups.
@@ -127,6 +135,13 @@ function WorksheetItems({groupedOperations=false,children,...props}:HTMLAttribut
     const group=items.filter(child=>child.props.item.op===operation)
     return group.length?<ExerciseFrame key={operation} title={operation==='+'?'Addition':'Soustraction'} className="csc-operation-group"><div {...props}>{group}</div></ExerciseFrame>:null
   })}</div>
+}
+
+function isStudyTheoryBlock(block: WorksheetBlock) {
+  const { exerciseType, items } = block
+  return items.length > 0 && items.every((item) => Boolean(item.theoryBlock || item.societeSupport && item.grammarTheoryFalc)) &&
+    (isGrammaireTheoryType(exerciseType) || isSocieteTheoryType(exerciseType) ||
+      isVieScolaireTheoryType(exerciseType) || isSanteTheoryType(exerciseType))
 }
 
 export function defaultCoordQuestionReply(exerciseType: string): CoordReply {
@@ -250,17 +265,20 @@ export function WorksheetSheet({
   const isJeuxSheet = page.domain === 'jeux'
   const hasMathTheory = page.items.some((item) => item.mathTheory)
   const healthLesson = page.domain === 'santé' && (hasMathTheory || page.items.some(({ layout }) => layout === 'vocab-table'))
-  const mathStudyLayout = page.domain === 'algèbre' || page.domain === 'géométrie'
+  const mathStudyLayout = page.domain === 'algèbre' || page.domain === 'géométrie' || page.domain === 'santé'
+  const blocks = page.blocks.length > 0 ? page.blocks : fallbackBlocks(page)
+  const hasStudyTheory = blocks.some(isStudyTheoryBlock)
+  const studyOpening = blocks.some((block) => (block.itemOffset ?? 0) === 0 && isStudyTheoryBlock(block))
   const mathStudyOpening = mathStudyLayout && hasMathTheory && (page.blocks[0]?.itemOffset ?? 0) === 0 && page.blocks[0]?.mathStudyPage !== 2 &&
     page.items.some(({ mathTheory }) => mathTheory && mathTheory.additionSheet?.page !== 2)
   const realMapPart = page.blocks[0]?.realMapPart
   /** Les mini-fiches A5 ont leur en-tête. La page de questions d’un plan reprend son titre. */
   const showHeader =
     !hideChrome && !isJeuxSheet && !page.cePosterSheet && realMapPart !== 'questions' &&
-    (Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson || mathStudyOpening)
+    (Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson || mathStudyOpening || studyOpening)
   const showFooter = !hideChrome && !isJeuxSheet
   const compactMathHeader = Boolean(asHalf) && (
-    hasMathTheory || page.items.some(({ subtractionObjects }) => subtractionObjects) || page.blocks.some(({ exerciseType }) =>
+    hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects }) => subtractionObjects) || page.blocks.some(({ exerciseType }) =>
       isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType)))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'
   const isDraftPadPage = page.items.some(
@@ -333,11 +351,11 @@ export function WorksheetSheet({
           } : institutional}
           evalMode={evalMode}
           totalPoints={evalMode ? documentTotalPoints : undefined}
-          fallbackTitle={(hasMathTheory && page.domain !== 'santé') || realMapPart ? undefined : page.title}
+          fallbackTitle={hasMathTheory || hasStudyTheory || realMapPart ? undefined : page.title}
         />
       ) : null}
       <SheetBody>
-        {(page.blocks.length > 0 ? page.blocks : fallbackBlocks(page)).map((block, renderedBlockIndex) => {
+        {blocks.map((block, renderedBlockIndex) => {
           const blockIndex = block.sourceBlockIndex ?? renderedBlockIndex
           const activitySettingsTarget = settingsTarget === undefined ? undefined
             : blockIndex === settingsBlockIndex ? settingsTarget : null
@@ -393,7 +411,8 @@ export function WorksheetSheet({
           const instructionText = interview && mode === 'answers' ? 'Repères de réponse'
             : sideProblemInstruction ?? (cscCopy ? cscCopy.text : block.instruction)
           const shortProblem = block.items[0]?.shortProblem
-          const isTheoryBlock = block.items.some((item) => item.layout === 'theory')
+          const studyTheory = isStudyTheoryBlock(block)
+          const isTheoryBlock = studyTheory || block.items.some((item) => item.layout === 'theory')
           const blockColumns = worksheetBlockColumns(block)
           const perQ = block.pointsPerQuestion ?? pointsPerQuestion
           const blockPts = block.pointsWeights
@@ -570,6 +589,7 @@ export function WorksheetSheet({
               {!evalMode && !block.itemOffset && shortProblem && <ShortProblemExample problem={shortProblem} />}
               <WorksheetItems
                 groupedOperations={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)}
+                study={studyTheory ? { items: block.items, title: exerciseTypeById[block.exerciseType]?.label ?? page.title } : undefined}
                 className={`exercise-grid${block.questionGapPx == null ? '' : ' has-question-gap'}${block.exerciseType === 'transformations-tracer-axes' ? ' coord-grid-columns' : ''}${
                   block.items.every((item) => item.layout === 'algebra')
                     ? ' algebra-grid'
@@ -664,6 +684,7 @@ export function WorksheetSheet({
                       letterOrder={block.exerciseType === 'alpha-alphabet-alphabet-ordre'}
                       santeVocabulary={page.domain === 'santé'}
                       mathStudyLayout={mathStudyLayout}
+                      studyTheory={studyTheory}
                       mathStudyPage={block.mathStudyPage}
                       key={`${block.exerciseType}-${block.exerciseIndex}-${index}-${item.answer}-${tcfFormMode ?? ''}`}
                       item={printableItem}

@@ -35,7 +35,7 @@ const GRAMMAIRE_THEORY_TYPES: ExerciseType[] = GRAMMAIRE_THEORY_DOCS.map((doc) =
   id: doc.typeId,
   topic: doc.topic,
   label: doc.title,
-  description: `Théorie FALC — ${doc.objectif}`,
+  description: doc.objectif,
   instruction: 'Lisez la théorie.',
   visual: 'texte',
   preferredColumns: 1,

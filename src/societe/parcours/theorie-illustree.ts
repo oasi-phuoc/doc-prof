@@ -77,7 +77,7 @@ export const theoriesIllustrees: Record<string, TheorieIllustree> = {
   },
   commune: {
     contexte: [
-      scene('formulaire-admin', 'Au guichet de la commune, une employée montre une ligne du formulaire à une personne.', 'Au guichet, tu peux demander où écrire et quels documents montrer.'),
+      visuel('detourees/guichet-communal', 'Au guichet, une employée montre une ligne du formulaire à un visiteur.', 'Au guichet, tu peux demander où écrire et quels documents montrer.'),
     ],
     exemple: [
       visuel('rendez-vous-commune', 'Rendez-vous fictif au service des habitants jeudi à 14 h au guichet 2. Il faut apporter une pièce d’identité.', 'Entoure le jour et l’heure. Repère aussi le guichet et le document à apporter.'),

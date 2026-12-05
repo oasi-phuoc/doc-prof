@@ -116,8 +116,10 @@ test('Sciences et santé propose les quatre compétences à la fin de chaque th�
   assert.equal(new Set(SANTE_EXERCISE_TYPES.map(({ id }) => id)).size, SANTE_EXERCISE_TYPES.length)
   for (const { id: topic } of SANTE_TOPICS) {
     const types = SANTE_EXERCISE_TYPES.filter((type) => type.topic === topic)
-    assert.ok(types.some(({ label }) => label.startsWith(
-      ['sante-corps', 'sante-visage', 'sante-maladies', 'sante-organes'].includes(topic) ? 'Vocabulaire' : 'Théorie')), topic)
+    const startsWithVocabulary = ['sante-corps', 'sante-visage', 'sante-maladies', 'sante-organes'].includes(topic)
+    assert.ok(types.some(({ id, label }) => startsWithVocabulary
+      ? label.startsWith('Vocabulaire')
+      : catalog.isSanteTheoryType(id) && !label.startsWith('Théorie')), topic)
     const skills = types.map(({ id }) => santeActivityCompetence(id)).filter(Boolean)
     assert.deepEqual([...new Set(skills)], ['CO', 'CE', 'PE', 'PO'], topic)
     if (topic === 'sante-dentiste') assert.equal(skills.filter(skill => skill === 'CO').length, 3)
