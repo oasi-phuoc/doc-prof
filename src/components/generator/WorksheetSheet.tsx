@@ -42,6 +42,7 @@ import { isFundamentalPractice } from '@/math/fundamental-practice'
 import { worksheetBlockColumns } from './sheet-items'
 import { blockPointsTotal, formatPointsLabel, sumPointWeights } from '@/tpm/test'
 import { isReperageConstruire } from '@/math/coord-reperage'
+import { CONNECT_NUMBERS } from '@/math/number-reading'
 import type {
   CoordReply,
   CoordShape,
@@ -268,6 +269,7 @@ export function WorksheetSheet({
   const healthLesson = page.domain === 'santé' && (hasMathTheory || page.items.some(({ layout }) => layout === 'vocab-table'))
   const mathStudyLayout = page.domain === 'algèbre' || page.domain === 'géométrie' || page.domain === 'santé'
   const blocks = page.blocks.length > 0 ? page.blocks : fallbackBlocks(page)
+  const connectNumbersPage = blocks[0]?.exerciseType === CONNECT_NUMBERS
   const hasStudyTheory = blocks.some(isStudyTheoryBlock)
   const studyOpening = blocks.some((block) => (block.itemOffset ?? 0) === 0 && isStudyTheoryBlock(block))
   const mathStudyOpening = mathStudyLayout && hasMathTheory && (page.blocks[0]?.itemOffset ?? 0) === 0 && page.blocks[0]?.mathStudyPage !== 2 &&
@@ -353,7 +355,7 @@ export function WorksheetSheet({
           } : institutional}
           evalMode={evalMode}
           totalPoints={evalMode ? documentTotalPoints : undefined}
-          fallbackTitle={hasMathTheory || hasStudyTheory || realMapPart ? undefined : page.title}
+          fallbackTitle={hasMathTheory || hasStudyTheory || realMapPart || connectNumbersPage ? undefined : page.title}
         />
       ) : null}
       <SheetBody>
@@ -702,7 +704,7 @@ export function WorksheetSheet({
                       showSolidDrawingExample={!evalMode && sourceIndex === 0}
                       itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
                       seriesNumber={/^tcm-csc-ex16$/.test(block.exerciseType)||/^tcm-cfr-ex16$/.test(block.exerciseType)?index+itemOffset+1:undefined}
-                      hideNumber={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)||/^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
+                      hideNumber={block.exerciseType === CONNECT_NUMBERS || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) || /^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
                       index={block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(page.domain) || interview || page.domain === 'grammaire' ||
                         page.domain === 'santé' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
                       algebraPadLeft={padLeft}

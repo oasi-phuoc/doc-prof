@@ -8,8 +8,53 @@
 .french-number-silent { color: #68747d; }
 .a5-half .french-number-chart table { font-size: calc(11pt * var(--app-font-scale, 1)); }
 .a5-half .french-number-chart td { padding: 1.3mm 1.2mm; }
-.connect-number-drawing { margin: 0 auto; width: min(100%, 122mm); }
-.connect-number-drawing figcaption { font-weight: 700; text-align: center; margin-bottom: 1mm; }
-.connect-number-image { display: block; width: 100%; height: auto; border: 1px solid #aebcc4; border-radius: 2mm; background: #fcfdfd; }
-.a5-half .connect-number-drawing { width: min(100%, 109mm); }
+.french-number-listening {
+  display: grid;
+  justify-items: center;
+  gap: 1.5mm;
+  text-align: center;
+  font-size: .85em;
+}
+.french-number-listening a {
+  display: grid;
+  justify-items: center;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.french-number-listening .print-audio-qr { width: 25mm; height: 25mm; }
+.a5-half .french-number-listening .print-audio-qr { width: 22mm; height: 22mm; }
+.connect-number-drawing { margin: 0 auto; width: min(100%, var(--connect-number-width, 122mm)); }
+.connect-number-drawing figcaption {
+  font-size: 11pt;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  margin-bottom: 1mm;
+}
+.connect-number-frame {
+  position: relative;
+  border: 1px solid var(--purple);
+  border-radius: 2mm;
+}
+.connect-number-image { display: block; width: 100%; height: auto; }
+.connect-number-start {
+  position: absolute;
+  width: 2.1%;
+  aspect-ratio: 1;
+  border: 1px solid var(--purple);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  print-color-adjust: exact;
+}
+.connect-number-start::after {
+  content: '';
+  width: 48%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--purple);
+}
+.exercise-grid:has(.exercise-item + .exercise-item .connect-number-drawing) { --connect-number-width: 103mm; }
 .a5-half .connect-number-drawing { width: min(100%, 88mm); }

@@ -515,7 +515,7 @@ export const exerciseTypes: ExerciseType[] = [
     { preferredColumns: 1 },
   ),
   t(CONNECT_NUMBERS, 'nombres', 'Compter jusqu’à 100', 'Relier les nombres dans l’ordre pour faire apparaître un dessin.',
-    CONNECT_INSTRUCTION, 'geo', { preferredColumns: 1, preferredCount: NUMBER_DRAWING_COUNT, maxCount: NUMBER_DRAWING_COUNT, supportsNumberRange: false }),
+    CONNECT_INSTRUCTION, 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: NUMBER_DRAWING_COUNT, supportsNumberRange: false }),
   t(COUNT_COLLECTIONS, 'nombres', 'Dénombrer des collections', 'Compter, dessiner, entourer et comparer des collections illustrées.',
     '', 'geo', { preferredColumns: 1, preferredCount: COUNTING_CASES.length, maxCount: COUNTING_CASES.length, supportsNumberRange: false }),
   geometryWorkshopType(LARGE_COLLECTIONS, COUNTING_TOPIC, 'Compter en images', 'Dénombrer des moutons, des petits carrés, des billes et des feuilles.', 4, 24),

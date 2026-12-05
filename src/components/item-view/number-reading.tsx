@@ -1,13 +1,17 @@
 import { useMemo } from 'react'
 import { numberToFrench } from '@/francais/french-numbers'
+import { SOUTIEN_AUDIO_ORIGIN } from '@/francais/soutien/audio'
 import type { NumberDrawing } from '@/math/number-reading'
 import type { PreviewMode } from '@/math/types'
+import { AudioQr } from './AudioQr'
 import './number-reading.css'
 
 const chart = [
   [1, 11, 21], [2, 12, 22], [3, 13, 30], [4, 14, 40], [5, 15, 50],
   [6, 16, 60], [7, 17, 70], [8, 18, 80], [9, 19, 90], [10, 20, 100],
 ]
+
+const chartAudio = new URL('/lib/audio/nombre/nombre-en-francais-denise-25.mp3', SOUTIEN_AUDIO_ORIGIN).href
 
 const markedWords: Record<number, string> = {
   1: '[un]', 2: 'd[eu](x)', 3: 'tr[oi](s)', 4: 'q(u)atr(e)', 8: '(h)uit',
@@ -34,6 +38,13 @@ export function FrenchNumberChart({ title }: { title: string }) {
           </td>
         ))}</tr>)}
       </tbody></table>
+      <div className="french-number-listening">
+        <p>Écoute les nombres de haut en bas, une colonne à la fois.</p>
+        <a href={chartAudio} target="_blank" rel="noreferrer">
+          <span>Denise −25 %</span>
+          <AudioQr src={chartAudio} label="Écouter les nombres de la fiche" placeholder="french-number-qr-placeholder" />
+        </a>
+      </div>
     </article>
   )
 }
@@ -74,8 +85,6 @@ function numberDrawingImage(drawing: NumberDrawing, solved: boolean) {
     context.beginPath()
     points.forEach(({ x, y }, index) => index === 0 ? context.moveTo(x, y) : context.lineTo(x, y))
     context.closePath()
-    context.fillStyle = '#e1f2e7'
-    context.fill()
     context.lineWidth = 3
     context.strokeStyle = '#246447'
     context.stroke()
@@ -100,28 +109,29 @@ function numberDrawingImage(drawing: NumberDrawing, solved: boolean) {
     ) ?? candidates[0]!
     labels.push({ point: label, halfWidth })
     context.fillText(number, label.x, label.y)
-    context.beginPath()
-    context.arc(x, y, 3.6, 0, Math.PI * 2)
-    context.fill()
-    if (index === 0) {
+    if (index > 0) {
       context.beginPath()
-      context.arc(x, y, 7.8, 0, Math.PI * 2)
-      context.lineWidth = 1.6
-      context.strokeStyle = '#22242a'
-      context.stroke()
+      context.arc(x, y, 3.6, 0, Math.PI * 2)
+      context.fill()
     }
   })
-  return canvas.toDataURL()
+  return { src: canvas.toDataURL(), start: points[0]! }
 }
 
 export function ConnectNumberDrawing({ drawing, mode }: { drawing: NumberDrawing; mode: PreviewMode }) {
   const solved = mode === 'answers'
-  const src = useMemo(() => numberDrawingImage(drawing, solved), [drawing, solved])
+  const image = useMemo(() => numberDrawingImage(drawing, solved), [drawing, solved])
   return (
     <figure className="connect-number-drawing">
-      <figcaption>{solved ? drawing.name : `De ${drawing.first} à ${drawing.last}`}</figcaption>
-      {src && <img className="connect-number-image" src={src} width={WIDTH} height={HEIGHT}
-        alt={solved ? `Dessin terminé : ${drawing.name.toLowerCase()}.` : `Points numérotés de ${drawing.first} à ${drawing.last}.`} />}
+      {solved && <figcaption>{drawing.name}</figcaption>}
+      {image && (
+        <div className="connect-number-frame">
+          <img className="connect-number-image" src={image.src} width={WIDTH} height={HEIGHT}
+            alt={solved ? `Dessin terminé : ${drawing.name.toLowerCase()}.` : 'Points numérotés à relier.'} />
+          <span className="connect-number-start" aria-hidden="true"
+            style={{ left: `${image.start.x / WIDTH * 100}%`, top: `${image.start.y / HEIGHT * 100}%` }} />
+        </div>
+      )}
     </figure>
   )
 }

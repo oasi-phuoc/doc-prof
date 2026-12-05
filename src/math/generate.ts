@@ -818,7 +818,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
     case DICE_TOTALS:
     case 'figures-nommer': return a5 ? 4 : 10
     case MISSING_SIGNS: return a5 ? 5 : 12
-    case CONNECT_NUMBERS:
+    case CONNECT_NUMBERS: return a5 ? 1 : 2
     case COUNT_COLLECTIONS:
     case COMPLETE_GRID_SQUARES:
     case FISHING_ADDITION:
