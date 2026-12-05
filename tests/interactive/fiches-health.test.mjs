@@ -229,6 +229,17 @@ try {
         assert.equal((await h.request('/fiches', token, { ...options, body: { name: 'Mixte', recipe: mixed } })).response.status, 403)
         assert.equal((await h.request(`/fiches/${saved.body.fiche.id}`, token, { method: 'DELETE' })).response.status, 403)
       }
+
+      const identity = { email: 'role.admin@admin.vs.ch', password: 'Temoin!2026' }
+      const created = await h.request('/users', 'fixture-admin', { method: 'POST', body: {
+        ...identity, givenName: 'Camille', familyName: 'Exemple', domains: [],
+      } })
+      assert.equal(created.response.status, 201)
+      h.db.prepare("UPDATE users SET account = 'admin' WHERE id = ?").run(created.body.user.id)
+      const loggedIn = await h.request('/auth/login', null, { method: 'POST', body: identity })
+      assert.equal(loggedIn.response.status, 200)
+      assert.equal((await h.request('/fiches', loggedIn.body.token, options)).response.status, 201)
+      assert.equal((await h.request('/fiches', loggedIn.body.token)).body.fiches.length, 1)
     } finally { h.close() }
   })
 } finally {

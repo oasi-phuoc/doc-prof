@@ -506,7 +506,7 @@ export default {
       }
       const personalDomains = user ? new Set(user.domains) : undefined
       if (request.method === 'GET' && parts.length === 1) {
-        if (personalDomains?.size === 0) return privateJson(request, 200, { fiches: [] })
+        if (personalDomains?.size === 0 && !canAccessLogistiquePq(account)) return privateJson(request, 200, { fiches: [] })
         const rows = await listFicheRows(env, account, user?.id)
         const fiches = rows
           .flatMap((row) => {
