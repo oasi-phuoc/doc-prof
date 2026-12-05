@@ -560,13 +560,16 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
     const colHeader = block.colHeader !== false && headers.some(Boolean)
     const rowHeader = block.rowHeader !== false
     const colCount = Math.max(headers.length, ...rows.map((row) => row.length), 1)
-    const colWidths = theoryTableColWidths(colCount, block.widths)
+    const illustrated = Boolean(block.illustrations?.some(Boolean))
+    const widths = illustrated ? Array.from({ length: colCount }, () => 76 / colCount) : block.widths
+    const colWidths = theoryTableColWidths(colCount, widths)
     return (
       <table className={`theory-table${colHeader ? ' has-col-head' : ''}${rowHeader ? ' has-row-head' : ''}`}>
         <colgroup>
           {colWidths.map((width, index) => (
             <col key={index} className="theory-col" style={{ width }} />
           ))}
+          {illustrated && <col style={{ width: '24%' }} />}
         </colgroup>
         {colHeader ? (
           <thead>
@@ -576,6 +579,7 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
                   <TheoryInlineContent text={header} />
                 </th>
               ))}
+              {illustrated && <th scope="col" className="theory-table-illustration">Illustration</th>}
             </tr>
           </thead>
         ) : null}
@@ -593,6 +597,9 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
                   </td>
                 ),
               )}
+              {illustrated && <td className="theory-table-illustration">
+                {block.illustrations?.[rowIndex] && <WorksheetImage {...block.illustrations[rowIndex]} />}
+              </td>}
             </tr>
           ))}
         </tbody>

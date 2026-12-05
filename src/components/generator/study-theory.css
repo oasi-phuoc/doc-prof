@@ -30,6 +30,8 @@
 .study-theory :is(.theory-paragraph, .theory-examples, .theory-examples-label) { line-height: inherit; text-align: left; }
 .study-theory :is(.theory-table, .theory-image-table, .theory-tabs) { font-size: 1em; line-height: 1.28; }
 .study-theory .theory-table :is(th, td) { padding: .85mm 1.5mm; overflow-wrap: anywhere; }
+.study-theory .theory-table-illustration { text-align: center; vertical-align: middle; }
+.study-theory .theory-table-illustration img { display: block; width: 100%; height: 26mm; object-fit: contain; }
 .study-theory .theory-image-table td { border: 0; padding: .5mm 1mm; }
 .study-theory .theory-image-table td + td { border-inline-start: 1px solid #d8d4d0; }
 .study-theory .theory-image-table img { height: var(--study-image-height); background: transparent; }
@@ -72,6 +74,7 @@
 .a5-half .study-theory .addition-theory-frame { border-radius: 1.65mm; }
 .a5-half .study-theory-blocks { gap: .85mm; }
 .a5-half .study-theory .theory-table :is(th, td) { padding: .6mm 1.1mm; }
+.a5-half .study-theory .theory-table-illustration img { height: 20mm; }
 .a5-half .study-theory .theory-image-table :is(td, th) { padding: .35mm .65mm; }
 .a5-half .study-theory .theory-image-table img { height: var(--study-image-height); }
 .a5-half .study-theory .societe-cantons-table { font-size: 10pt; }

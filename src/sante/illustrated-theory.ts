@@ -150,12 +150,16 @@ const topicVisuals: Record<string, Visual> = {
 
 const lessonVisuals: Record<string, Visual> = {
   'dentiste-theorie-a1': {
-    src: `${health}/po/a1/ss-po-consultation-05-01.webp`, alt: 'Une patiente arrive près du fauteuil au cabinet dentaire.',
+    src: '/lib/images/sante/theorie/detourees/expliquer-sa-douleur-au-dentiste.webp',
+    alt: 'Une patiente montre où elle a mal à la mâchoire. La dentiste l’écoute.',
   },
-  'soins-theorie-a1': { src: '/lib/images/tcf/po/a1/prendre-rendez-vous-1.webp', alt: 'Une femme décroche le téléphone du salon.' },
+  'soins-theorie-a1': {
+    src: '/lib/images/sante/theorie/detourees/appeler-le-cabinet.webp',
+    alt: 'Une femme appelle le cabinet médical. Elle regarde les jours libres dans son agenda.',
+  },
   'pharmacie-theorie-a1': {
-    src: `${health}/po/a1/ss-po-pharmacie-ordonnance-01-03.webp`,
-    alt: 'Une personne parle avec la pharmacienne au sujet de son ordonnance.',
+    src: '/lib/images/sante/theorie/detourees/montrer-son-ordonnance.webp',
+    alt: 'Au comptoir de la pharmacie, une cliente tend son ordonnance au pharmacien.',
   },
   'maladies-theorie-b1': {
     src: `${health}/po/a1/ss-po-maladies-04-01.webp`,

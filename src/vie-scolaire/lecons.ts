@@ -163,7 +163,11 @@ const a1Lessons: readonly SchoolLesson[] = [
   {
     id: 'materiel', level: 'A1', title: 'Matériel scolaire', objective: 'Je nomme les objets de la classe. Je demande à emprunter un objet.',
     situation: 'Nora a oublié sa règle. Elle demande une règle à un camarade.',
-    pictures: Materiel,
+    pictures: [
+      Materiel[0],
+      picture('theorie/detourees/preter-une-regle', 'Un camarade me prête une règle.', 'Un camarade tend une règle jaune à Nora.'),
+      Materiel[2],
+    ],
     steps: [
       'Le matériel scolaire, ce sont les objets que j’utilise en classe.',
       'J’écris avec un crayon ou un stylo. J’efface le crayon avec une gomme.',

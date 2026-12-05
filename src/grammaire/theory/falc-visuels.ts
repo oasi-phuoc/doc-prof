@@ -1,9 +1,34 @@
+import type { TheoryImageCell } from '@/francais/grammar-theory'
+
 type Scene = {
   src: string
   caption: string
   alt: string
   description?: string
   exampleIndex?: number
+}
+
+export const falcDiagramVisuals: Readonly<Record<string, ReadonlyArray<Pick<TheoryImageCell, 'src' | 'alt'>> | undefined>> = {
+  i1: [
+    { src: '/lib/images/grammaire/theorie/detourees/travailler-a-la-poste.webp', alt: 'Une employée de la poste prépare un colis près d’une balance.' },
+  ],
+  i6: [
+    { src: '/lib/images/grammaire/theorie/detourees/sonner-a-la-porte.webp', alt: 'Une femme entend la sonnette. La porte est fermée.' },
+    { src: '/lib/images/grammaire/theorie/detourees/chercher-dans-un-sac.webp', alt: 'Un homme cherche quelque chose dans son sac ouvert.' },
+  ],
+  i8: [
+    { src: '/lib/images/grammaire/theorie/detourees/montrer-le-livre.webp', alt: 'Une femme montre un livre bleu à un homme.' },
+  ],
+  j8: [
+    { src: '/lib/images/grammaire/theorie/detourees/demander-un-verre-deau.webp', alt: 'Une cliente demande de l’eau. Un verre vide et une carafe sont sur la table.' },
+    { src: '/lib/images/grammaire/theorie/detourees/remplir-une-gourde.webp', alt: 'Une femme montre le robinet à une personne qui tient une gourde.' },
+  ],
+  j9: [
+    { src: '/lib/images/grammaire/theorie/detourees/venir-a-velo.webp', alt: 'Dans la situation imaginée, une femme vient à vélo.' },
+  ],
+  k9: [
+    { src: '/lib/images/grammaire/theorie/detourees/donner-un-livre-a-lina.webp', alt: 'Un homme donne un livre vert à Lina.' },
+  ],
 }
 
 export const falcVisualPlans: Readonly<Record<string, Scene[] | undefined>> = {

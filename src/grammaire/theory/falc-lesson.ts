@@ -3,7 +3,7 @@ import type { GrammaireTheoryDoc } from '../types'
 import { falcOpenings } from './falc-openings'
 import { falcContextualLessons } from './falc-contextes'
 import { falcPractices } from './falc-exercices'
-import { falcVisualPlans } from './falc-visuels'
+import { falcDiagramVisuals, falcVisualPlans } from './falc-visuels'
 import { falcDiagrams } from './falc-schemas'
 import { falcA4Cuts, falcA5Cuts } from './falc-pagination'
 import { falcRevisions } from './falc-revisions'
@@ -56,6 +56,8 @@ export function falcLessonBlocks(doc: GrammaireTheoryDoc, paper: 'a4' | 'a5' = '
   const revisions = falcRevisions[doc.id]
 
   const visuals = falcVisualPlans[doc.id]
+  const diagram = falcDiagrams[doc.id]
+  const illustrations = falcDiagramVisuals[doc.id]
   const openingExample: GrammarTheoryBlock = doc.id === 'e6' ? placeIllustration : visuals ? {
     kind: 'image-row',
     label: doc.title,
@@ -68,7 +70,8 @@ export function falcLessonBlocks(doc: GrammaireTheoryDoc, paper: 'a4' | 'a5' = '
         ? opening.examples.join('/n')
         : opening.examples[exampleIndex ?? index],
     })),
-  } : falcDiagrams[doc.id] ?? { kind: 'examples', items: opening.examples, marker: 'border' }
+  } : (diagram && illustrations ? { ...diagram, illustrations } : diagram) ??
+    { kind: 'examples', items: opening.examples, marker: 'border' }
   const practice = falcPractices[doc.id]
   const blocks: GrammarTheoryBlock[] = [
     title,
