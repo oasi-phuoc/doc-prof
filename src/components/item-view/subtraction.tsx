@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { subtractionObjects, type SubtractionObjectGroup } from '@/math/subtraction-objects'
 import type { SubtractionTheoryDetails } from '@/math/subtraction-theory'
 import type { MathItem } from '@/math/types'
@@ -30,11 +31,24 @@ function SubtractionColumn({ numbers }: { numbers: readonly [number, number] }) 
         {exchange && <tr className="subtraction-exchange" aria-label="Après échange">
           <td /><td>{tens - 1}</td><td>{units + 10}</td>
         </tr>}
-        <tr><td /><td>{exchange ? <s>{tens}</s> : tens}</td><td>{exchange ? <s>{units}</s> : units}</td></tr>
-        <tr><td>−</td><td>{Math.floor(removed / 10)}</td><td>{removed % 10}</td></tr>
-        <tr className="subtraction-column-result"><td /><td>{Math.floor(difference / 10)}</td><td>{difference % 10}</td></tr>
+        <tr data-subtraction-role="given"><td /><td>{exchange ? <s>{tens}</s> : tens}</td><td>{exchange ? <s>{units}</s> : units}</td></tr>
+        <tr data-subtraction-role="step"><td data-subtraction-role="operator">−</td><td>{Math.floor(removed / 10)}</td><td>{removed % 10}</td></tr>
+        <tr className="subtraction-column-result" data-subtraction-role="result"><td /><td>{Math.floor(difference / 10)}</td><td>{difference % 10}</td></tr>
       </tbody>
     </table>
+  )
+}
+
+function SubtractionNumberedList({ lines, plain = false }: { lines: readonly ReactNode[]; plain?: boolean }) {
+  return (
+    <ol role="list" className={plain ? 'subtraction-steps is-plain' : 'subtraction-steps'}>
+      {lines.map((line, index) => (
+        <li key={index}>
+          <span className="subtraction-step-number" aria-hidden="true">{index + 1}</span>
+          <span>{line}</span>
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -42,7 +56,12 @@ export function SubtractionTheoryView({ lesson, details }: {
   lesson: NonNullable<MathItem['mathTheory']>
   details: SubtractionTheoryDetails
 }) {
-  const plain = lesson.stepNumbering === 'plain'
+  const wordRoles = new Map(lesson.words.map(([word, , role]) => [word, word === '−' ? 'operator' : role]))
+  const highlight = (text: string) => text.split(/(\d+|−|□)/u).map((part, index) => {
+    const role = wordRoles.get(part)
+    return role ? <strong key={index} data-subtraction-role={role}>{part}</strong> : part
+  })
+
   return (
     <article className="subtraction-theory">
       <header className="subtraction-theory-title">
@@ -50,14 +69,14 @@ export function SubtractionTheoryView({ lesson, details }: {
         <h2>{lesson.title}</h2>
       </header>
       <div className="subtraction-theory-pair">
-        <section className="subtraction-frame subtraction-tint">
+        <section className="subtraction-frame subtraction-objectives">
           <h3>Objectifs</h3>
-          <ul>{details.objectives.map(objective => <li key={objective}>{objective}</li>)}</ul>
+          <SubtractionNumberedList lines={details.objectives} />
         </section>
-        <section className="subtraction-frame subtraction-tint">
+        <section className="subtraction-frame subtraction-words">
           <h3>Mots</h3>
           <dl>{lesson.words.map(([word, definition]) => (
-            <div key={word}><dt>{word}</dt><dd>{definition}</dd></div>
+            <div key={word}><dt data-subtraction-role={wordRoles.get(word)}>{word}</dt><dd>{definition}</dd></div>
           ))}</dl>
         </section>
       </div>
@@ -65,17 +84,13 @@ export function SubtractionTheoryView({ lesson, details }: {
         <h3>Je me souviens</h3>
         <p>{details.recall}</p>
       </section>
-      <section className="subtraction-frame">
+      <section className="subtraction-frame subtraction-discovery">
         <h3>Je découvre</h3>
-        <p>{details.context}</p>
+        <p>{highlight(details.context)}</p>
         {details.objects && <SubtractionObjectRow {...details.objects} />}
         <p><strong>{lesson.goal}</strong></p>
-        <ol role="list" className={plain ? 'subtraction-steps is-plain' : 'subtraction-steps'}>
-          {lesson.steps.map((step, index) => (
-            <li key={step}><span aria-hidden="true">{index + 1}</span>{step}</li>
-          ))}
-        </ol>
-        <p className="subtraction-calculation">{lesson.example}</p>
+        <SubtractionNumberedList lines={lesson.steps.map(highlight)} plain={lesson.stepNumbering === 'plain'} />
+        <p className="subtraction-calculation">{highlight(lesson.example)}</p>
       </section>
       <section className="subtraction-frame">
         <h3>J’utilise</h3>
@@ -89,7 +104,7 @@ export function SubtractionTheoryView({ lesson, details }: {
           </div>)}
         </div>
       </section>
-      <section className="subtraction-frame subtraction-tint">
+      <section className="subtraction-frame subtraction-attention">
         <h3>Attention !</h3>
         <p>{details.warning}</p>
       </section>
