@@ -4,7 +4,7 @@ export const additionIntroduction = {
   title: 'L’addition jusqu’à 5',
   objectives: ['Mettre des objets ensemble.', 'Compter tous les objets.'],
   legend: ['Nombre au départ', 'Plus', 'Nombre en tout'],
-  reminder: 'Compter de 1 à 5.',
+  reminder: '',
   scene: {
     object: 'apple',
     left: 2,
@@ -23,7 +23,7 @@ export const additionIntroduction = {
   ],
   rule: 'Une addition donne le total de 2 groupes.',
   ruleExample: '2 + 1 = 3',
-  worked: ['1 + 1 = 2', '2 + 1 = 3', '3 + 2 = 5'],
+  worked: ['4 + 5 = 9'],
   examples: [
     {
       context: 'Cahiers à distribuer',
@@ -47,7 +47,7 @@ export const additionIntroduction = {
   warning: {
     wrong: '2 + 1 = 2',
     right: '2 + 1 = 3',
-    explanation: 'Compte tous les objets.',
+    explanation: 'L’ordre des groupes ne change pas le total.',
   },
   summary: ['Mets les 2 groupes ensemble.', 'Compte tous les objets.'],
 } satisfies AdditionTheoryContent

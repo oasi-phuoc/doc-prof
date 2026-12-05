@@ -2,6 +2,7 @@ import type { AdditionObject } from '@/math/addition-theory-content'
 import './addition-theory-visuals.css'
 
 type CountingObject = AdditionObject | 'dot'
+type ApplePicture = 'lea-karim-pommes-separees' | 'lea-karim-pommes-ensemble' | 'pommes-deux-groupes' | 'pommes-total'
 
 const assets = {
   apple: { file: 'pomme.png', singular: 'pomme', plural: 'pommes' },
@@ -10,6 +11,10 @@ const assets = {
   dot: { file: 'point.png', singular: 'point', plural: 'points' },
 }
 const directory = `${import.meta.env.BASE_URL}lib/images/maths/addition/`
+
+export function additionAppleImage(picture: ApplePicture) {
+  return `${directory}${picture}.webp`
+}
 
 function quantity(object: CountingObject, count: number) {
   const { singular, plural } = assets[object]
@@ -56,50 +61,43 @@ export function AdditionScene({ object, left, right }: {
   )
 }
 
-export function AdditionGroups({ object, left, right, joined = false }: {
+export function AdditionGroups({ object, left, right }: {
   object: AdditionObject
   left: number
   right: number
-  joined?: boolean
 }) {
-  const total = left + right
-  const description = joined
-    ? `${quantity(object, total)} ensemble.`
-    : `Un groupe de ${quantity(object, left)} et un groupe de ${quantity(object, right)}.`
+  const description = `Un groupe de ${quantity(object, left)} et un groupe de ${quantity(object, right)}.`
   return (
     <div className="addition-theory-groups" role="img" aria-label={description}>
-      {joined ? (
-        <span className="addition-theory-group">
-          <ObjectRow object={object} count={total} />
-        </span>
-      ) : (
-        <>
-          <span className="addition-theory-group">
-            <ObjectRow object={object} count={left} />
-          </span>
-          <strong className="addition-theory-group-plus" aria-hidden="true">+</strong>
-          <span className="addition-theory-group">
-            <ObjectRow object={object} count={right} />
-          </span>
-        </>
-      )}
+      <span className="addition-theory-group">
+        <ObjectRow object={object} count={left} />
+      </span>
+      <strong className="addition-theory-group-plus" aria-hidden="true">+</strong>
+      <span className="addition-theory-group">
+        <ObjectRow object={object} count={right} />
+      </span>
     </div>
   )
 }
 
-export function AdditionCount({ count, numbered }: { count: number; numbered?: boolean }) {
+export function AdditionAppleEquation({ left, right }: { left: number; right: number }) {
+  const total = left + right
   return (
-    <span className="addition-theory-count" role="img" aria-label={numbered ? `Les nombres de 1 à ${count}` : quantity('dot', count)}>
-      {numbered ? (
-        <span className="addition-theory-count-numbers" aria-hidden="true">
-          {Array.from({ length: count }, (_, index) => (
-            <span className="addition-theory-count-number" key={index}>
-              {index + 1}
-              <ObjectRow object="dot" count={1} />
-            </span>
-          ))}
-        </span>
-      ) : <ObjectRow object="dot" count={count} />}
+    <div className="addition-theory-apple-equation" role="img"
+      aria-label={`Groupe 1, ${quantity('apple', left)}, plus groupe 2, ${quantity('apple', right)}, égale total, ${quantity('apple', total)}.`}>
+      <div><ObjectRow object="apple" count={left} /><strong>Groupe 1</strong></div>
+      <strong className="addition-theory-group-plus">+</strong>
+      <div><ObjectRow object="apple" count={right} /><strong>Groupe 2</strong></div>
+      <strong>=</strong>
+      <div><ObjectRow object="apple" count={total} /><strong>Total</strong></div>
+    </div>
+  )
+}
+
+export function AdditionCount({ count }: { count: number }) {
+  return (
+    <span className="addition-theory-count" role="img" aria-label={quantity('dot', count)}>
+      <ObjectRow object="dot" count={count} />
     </span>
   )
 }

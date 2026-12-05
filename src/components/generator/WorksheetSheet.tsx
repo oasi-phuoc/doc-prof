@@ -250,14 +250,17 @@ export function WorksheetSheet({
   const isJeuxSheet = page.domain === 'jeux'
   const hasMathTheory = page.items.some((item) => item.mathTheory)
   const healthLesson = page.domain === 'santé' && (hasMathTheory || page.items.some(({ layout }) => layout === 'vocab-table'))
+  const additionIntroduction = page.items.some(({ mathTheory }) =>
+    mathTheory?.additionSheet?.lesson === 'introduction' && mathTheory.additionSheet.page === 1)
   const realMapPart = page.blocks[0]?.realMapPart
   /** Les mini-fiches A5 ont leur en-tête. La page de questions d’un plan reprend son titre. */
   const showHeader =
     !hideChrome && !isJeuxSheet && !page.cePosterSheet && realMapPart !== 'questions' &&
-    (Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson)
+    (Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson || additionIntroduction)
   const showFooter = !hideChrome && !isJeuxSheet
-  const hasAdditionTheory = page.items.some(({ mathTheory }) => mathTheory?.additionSheet)
-  const compactMathHeader = hasAdditionTheory || Boolean(asHalf) && (
+  const hasCompactAdditionTheory = page.items.some(({ mathTheory }) =>
+    mathTheory?.additionSheet && mathTheory.additionSheet.lesson !== 'introduction')
+  const compactMathHeader = hasCompactAdditionTheory || Boolean(asHalf) && (
     hasMathTheory || page.items.some(({ subtractionObjects }) => subtractionObjects) || page.blocks.some(({ exerciseType }) =>
       isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType)))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'

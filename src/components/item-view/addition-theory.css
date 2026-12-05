@@ -38,6 +38,21 @@
   font-weight: 700;
 }
 .addition-theory h2 { font: inherit; font-size: 24pt; font-weight: 700; line-height: 1.16; }
+.addition-theory[data-addition-theory="introduction"] {
+  --addition-scene-height: 40mm;
+  --addition-definition-height: 24mm;
+}
+.addition-theory[data-addition-theory="introduction"][data-theory-page="1"] {
+  --addition-padding: 1.6mm;
+  --addition-gap: 2.2mm;
+  --addition-scene-height: 36mm;
+  --addition-definition-height: 22mm;
+  font-size: 13pt;
+  line-height: 1.22;
+}
+.addition-theory[data-addition-theory="introduction"][data-theory-page="1"] h3 { font-size: 15pt; }
+.addition-theory[data-addition-theory="introduction"] > h2 { text-align: center; }
+.addition-theory[data-addition-theory="introduction"] .addition-theory-group-plus { color: #ad3024; }
 .addition-theory :is(ul, dl) { padding: 0; }
 .addition-theory ul { list-style: none; }
 .addition-theory-header, .addition-theory-examples {
@@ -146,6 +161,33 @@
 .addition-theory-dialogue .is-karim { margin-inline-start: 3mm; }
 .addition-theory-dialogue .is-lea { margin-inline-end: 3mm; }
 .addition-theory-dialogue strong { margin-right: 1mm; }
+.addition-theory-apple-discovery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--addition-gap);
+}
+.addition-theory-apple-discovery figure {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 1.2mm;
+}
+.addition-theory-apple-discovery figure > img,
+.addition-theory-apple-definition > img,
+.addition-theory-apple-summary li > img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  object-fit: contain;
+}
+.addition-theory-apple-discovery figure > img {
+  height: var(--addition-scene-height);
+}
+.addition-theory-apple-discovery .addition-theory-dialogue p {
+  margin-inline: 0;
+  border: 0;
+  padding: 0;
+}
 .addition-theory-definitions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -153,6 +195,64 @@
   margin-bottom: 1.5mm !important;
 }
 .addition-theory-definitions dt { font-weight: 700; }
+.addition-theory .addition-theory-apple-definition {
+  width: min(100%, calc(var(--addition-definition-height) * 4 / 3));
+  margin-block: .6mm;
+}
+.addition-theory-apple-definition > img,
+.addition-theory-apple-summary li > img {
+  height: var(--addition-definition-height);
+}
+.addition-theory-apple-definition figcaption {
+  display: flex;
+  justify-content: space-around;
+  gap: 1mm;
+  font-size: .82em;
+  white-space: nowrap;
+}
+.addition-theory-sign-name {
+  color: color-mix(in srgb, var(--addition-theme) 70%, #20202b);
+}
+.addition-theory-apple-rule {
+  display: grid;
+  justify-items: center;
+  gap: 1mm;
+  margin-block-start: 1mm;
+}
+.addition-theory-apple-equation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1mm 2mm;
+  width: min(100%, 102mm);
+  text-align: center;
+  --addition-object-size: 1.2em;
+}
+.addition-theory-apple-equation > div {
+  padding: .4mm 1mm;
+  border: 1px solid var(--addition-outline);
+  border-radius: 1.5mm;
+  font-size: .85em;
+}
+.addition-theory-apple-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--addition-gap);
+  padding-block-end: 1mm !important;
+}
+.addition-theory-apple-summary li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .5mm;
+  text-align: center;
+}
+.addition-theory-apple-summary-sign {
+  display: grid;
+  place-items: center;
+  height: var(--addition-definition-height);
+  font-size: 2.6em;
+}
 .addition-theory-examples > :nth-child(even) { border-inline-start: 1px solid #cbd0d7; padding-inline-start: var(--addition-gap); }
 .addition-theory-scene > .addition-theory-scene-layout { max-width: 67.5mm; }
 .addition-theory-columns {
@@ -185,10 +285,27 @@
 }
 .a5-half .addition-theory h2 { font-size: 18pt; }
 .a5-half .addition-theory h3 { font-size: 12pt; }
+.a5-half .addition-theory[data-addition-theory="introduction"] {
+  --addition-scene-height: 25mm;
+  --addition-definition-height: 15mm;
+}
+.a5-half .addition-theory[data-addition-theory="introduction"][data-theory-page="1"] {
+  --addition-padding: 1mm;
+  --addition-gap: 1mm;
+  --addition-scene-height: 21mm;
+  --addition-definition-height: 13mm;
+  font-size: 10pt;
+}
+.a5-half .addition-theory[data-addition-theory="introduction"][data-theory-page="1"] h3 {
+  margin-bottom: .5mm;
+  font-size: 12pt;
+}
+.a5-half .addition-theory-apple-discovery .addition-theory-dialogue { gap: .4mm; }
+.a5-half .addition-theory .addition-theory-apple-definition { margin-block: 0; }
 .a5-half .addition-theory-scene > img { max-height: 28mm; }
 .a5-half .addition-theory-scene > .addition-theory-scene-layout { max-width: 42mm; }
 
-.addition-theory .addition-theory-observe { margin-bottom: 1.5mm; }
+.addition-theory .addition-theory-example-reading { margin-bottom: 1mm; }
 .addition-theory-illustrated-calculations > li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

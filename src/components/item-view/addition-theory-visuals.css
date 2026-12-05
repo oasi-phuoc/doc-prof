@@ -68,14 +68,3 @@
   min-width: 0;
   --addition-object-size: .65em;
 }
-
-.addition-theory-count-numbers {
-  display: flex;
-  justify-content: space-around;
-  gap: 0.35em;
-}
-
-.addition-theory-count-number {
-  text-align: center;
-  font-weight: 700;
-}
