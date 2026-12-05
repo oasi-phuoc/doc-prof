@@ -77,3 +77,4 @@
 .a5-half .study-theory .societe-cantons-table { font-size: 10pt; }
 .a5-half .study-theory .societe-cantons-table :is(td, th) { padding: .8mm 1.15mm; }
 .a5-half .study-theory .societe-cantons-table img { height: 10.6mm; }
+.a5-half[data-worksheet-domain="santé"] .math-study-discovery figure > img { max-height: 22mm; }

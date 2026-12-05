@@ -23,7 +23,7 @@ function theoryImage(image: SocieteImage, role: 'discovery' | 'example'): MathIt
   return theory({ kind: 'image', ...image }, role)
 }
 
-function theoryItems(unit: SocieteUnite): MathItem[] {
+function theoryItems(unit: SocieteUnite, a5: boolean): MathItem[] {
   const lecon = theoriesIllustrees[unit.id]
   const contexte = unit.image ? [unit.image, ...lecon.contexte] : lecon.contexte
   // Les notions restent en texte sélectionnable, en regard des images.
@@ -31,7 +31,8 @@ function theoryItems(unit: SocieteUnite): MathItem[] {
   const debut = [
     theory({ kind: 'heading', text: unit.titre }),
     ...contexte.map((image) => theoryImage(image, 'discovery')),
-    theory({ kind: 'examples', label: 'Je regarde', items: [unit.situation], marker: 'border' }),
+    { ...theory({ kind: 'examples', label: 'Je regarde', items: [unit.situation], marker: 'border' }),
+      theoryPageBreakAfter: a5 && unit.id === 'trois-piliers' },
     theory({ kind: 'paragraph', text: unit.objectif }, 'objective'),
     { ...theory({ kind: 'examples', label: 'J’explique', items: [...unit.explication.slice(0, notionsVisibles)], marker: 'puces' }),
       studyTheoryWords: unit.lexique.slice(0, 2), theoryPageBreakAfter: true },
@@ -123,7 +124,7 @@ export function tryGenerateSocieteBlock(config: PageConfig, rng: Rng): { instruc
   let items: MathItem[]
   switch (kind) {
     case 'theorie':
-      items = theoryItems(unit)
+      items = theoryItems(unit, config.worksheetPaper === 'a5')
       break
     case 'lexique': {
       const recall = config.grammarVocabRecall === true

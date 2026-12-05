@@ -12,10 +12,30 @@ export const falcVisualPlans: Readonly<Record<string, Scene[] | undefined>> = {
     alt: 'Deux femmes discutent face à face. Celle au pull vert parle et montre ses mains ouvertes.',
     src: '/lib/images/grammaire/theorie/detourees/parler-en-francais.webp',
   }],
+  m5: [{
+    caption: 'Manger à midi',
+    alt: 'Une femme mange. La petite horloge indique midi.',
+    src: '/lib/images/grammaire/theorie/detourees/manger-a-midi.webp',
+  }],
+  m7: [{
+    caption: 'Prendre le bus',
+    alt: 'Un voyageur monte dans un bus rouge.',
+    src: '/lib/images/grammaire/theorie/detourees/prendre-le-bus.webp',
+  }],
   h2: [{
     caption: 'Ranger la salle',
     alt: 'Nadia remet les livres en pile sur une table de la salle de cours.',
     src: '/lib/images/grammaire/theorie/detourees/ranger-la-salle.webp',
+  }],
+  h9: [{
+    caption: 'Une pomme',
+    alt: 'Une femme tient une pomme qu’elle vient de croquer.',
+    src: '/lib/images/grammaire/theorie/detourees/manger-une-pomme.webp',
+  }],
+  o1: [{
+    caption: 'Un appel à venir',
+    alt: 'Une personne regarde son téléphone avant de passer un appel.',
+    src: '/lib/images/grammaire/theorie/detourees/appeler-paul.webp',
   }],
   modaux: [
     { caption: 'Je peux partir', alt: 'Asami range ses cahiers. L’enseignant tient la porte ouverte et lui indique qu’elle peut partir.', src: '/lib/images/grammaire/theorie/ranger-ses-cahiers-en-fin-de-cours.webp' },

@@ -11,14 +11,10 @@ function visuel(file: string, alt: string, caption: string): SocieteImage {
   return { src: `/lib/images/societe/theorie/${file}.webp`, alt, caption }
 }
 
-function scene(file: string, alt: string, caption: string): SocieteImage {
-  return { src: `/lib/images/tcf/po/a2/${file}.webp`, alt, caption }
-}
-
 export const theoriesIllustrees: Record<string, TheorieIllustree> = {
   voisins: {
     contexte: [
-      scene('a2j-017', 'À l’office du tourisme, une employée montre un plan à des visiteurs.', 'Tu regardes une carte avant de partir.'),
+      visuel('detourees/lire-une-carte', 'Une employée et un voyageur regardent un trait sur une carte à l’office du tourisme.', 'Tu regardes une carte avant de partir.'),
     ],
     exemple: [
       visuel('franchir-frontiere', 'Le trajet part de Genève, en Suisse, puis traverse une frontière. Il arrive à Annemasse, en France.', 'La frontière sépare les pays. Le trajet passe d’un pays à l’autre.'),
@@ -88,7 +84,7 @@ export const theoriesIllustrees: Record<string, TheorieIllustree> = {
   },
   transports: {
     contexte: [
-      scene('a2r-014', 'À la gare, une personne tient un billet et un agent lui indique une direction.', 'À la gare, tu peux vérifier le quai avant la correspondance.'),
+      visuel('detourees/reperer-son-quai', 'Une voyageuse tient un billet. L’agent de la gare lui montre le quai 2.', 'À la gare, tu peux vérifier le quai avant la correspondance.'),
     ],
     exemple: [
       visuel('lire-horaire', 'Horaire fictif. Le train arrive à 9 h 20. Le bus 4 quitte la gare à 9 h 38, quai B, et arrive au centre à 9 h 50.', 'Lis dans l’ordre. D’abord l’arrivée du train. Ensuite le départ du bus.'),
@@ -99,7 +95,7 @@ export const theoriesIllustrees: Record<string, TheorieIllustree> = {
   },
   logement: {
     contexte: [
-      scene('laverie', 'Deux personnes utilisent des machines à laver et plient du linge.', 'On lave le linge dans une buanderie. Des habitants peuvent partager les machines.'),
+      visuel('detourees/partager-une-buanderie', 'Deux voisins partagent une machine à laver. L’un charge la machine et l’autre range le linge.', 'On lave le linge dans une buanderie. Des habitants peuvent partager les machines.'),
     ],
     exemple: [
       visuel('lire-avis-immeuble', 'Avis fictif. La buanderie est fermée mardi de 8 h à 11 h. La réparation concerne le tuyau près de la machine 2.', 'Cherche le lieu, l’heure de réouverture et la raison.'),
@@ -110,7 +106,7 @@ export const theoriesIllustrees: Record<string, TheorieIllustree> = {
   },
   formation: {
     contexte: [
-      scene('a2r-019', 'Dans une école de langue, une personne se renseigne auprès d’un employé en consultant un document.', 'À l’accueil, tu peux demander les horaires et parler de ton niveau.'),
+      visuel('detourees/se-renseigner-sur-un-cours', 'Une personne demande des renseignements et consulte les horaires avec l’accueil de l’école.', 'À l’accueil, tu peux demander les horaires et parler de ton niveau.'),
     ],
     exemple: [
       visuel('lire-invitation-cours', 'Invitation fictive à une séance jeudi à 18 h 30, salle 3. Il faut confirmer avant mercredi soir.', 'Le jour de la séance et le jour limite pour répondre sont différents.'),
@@ -166,7 +162,7 @@ export const theoriesIllustrees: Record<string, TheorieIllustree> = {
   },
   salaire: {
     contexte: [
-      scene('a2r-022', 'Un employé rencontre un collègue dans les bureaux de son nouvel emploi.', 'Quand tu travailles, ton employeur te remet une fiche de salaire.'),
+      visuel('detourees/recevoir-sa-fiche-de-salaire', 'Une employée reçoit sa fiche de salaire au bureau.', 'Quand tu travailles, ton employeur te remet une fiche de salaire.'),
     ],
     exemple: [
       visuel('lire-fiche-salaire', 'Sur la fiche fictive de juin, le brut est de 4 000 francs, le total des déductions est de 350 francs, et le net est de 3 650 francs.', 'Repère les trois lignes. Le net est le montant après les déductions indiquées.'),
