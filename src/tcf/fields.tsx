@@ -163,6 +163,7 @@ export function ImageField({
         <input
           ref={fileRef}
           className="visually-hidden"
+          aria-label="Importer une image"
           type="file"
           tabIndex={durable ? -1 : undefined}
           accept={durable ? LIBRE_IMAGE_ACCEPT : GAME_IMAGE_ACCEPT}

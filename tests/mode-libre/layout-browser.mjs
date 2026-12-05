@@ -20,8 +20,16 @@ const items = '.a4-frame .exercise-item'
 const editor = '#activity-editor'
 const options = '#activity-options-panel'
 const questionButton = (page, number) => button(page.locator(editor), `Question ${number}`)
+async function openMobileActions(page) {
+  await button(page, 'Actions').click()
+  const dialog = page.getByRole('dialog', { name: 'Actions de la fiche', exact: true })
+  await dialog.waitFor()
+  return dialog
+}
+
 async function openOptions(page, name) {
-  const toggle = button(page.locator(editor), name)
+  const scope = page.viewportSize().width < 900 ? await openMobileActions(page) : page.locator(editor)
+  const toggle = button(scope, name)
   if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click()
   return page.locator(options)
 }
@@ -116,7 +124,17 @@ async function checkLayout(page, width) {
     await button(page, 'Aperçu').click()
     await preview.and(page.locator(':focus')).waitFor()
     assert(!(await panel.isVisible()))
-    assert(await preview.locator('.workspace-panel-head').getByRole('group', { name: 'Mode de la fiche' }).isVisible())
+    assert(await button(page, 'Actions').isVisible())
+    const menu = await openMobileActions(page)
+    assert(await menu.getByRole('group', { name: 'Mode de la fiche' }).isVisible())
+    const saveControl = button(menu, 'Enregistrer')
+    assert(await saveControl.isVisible())
+    const menuBounds = await menu.boundingBox(), saveBounds = await saveControl.boundingBox()
+    assert(saveBounds.width >= 115 && saveBounds.x >= menuBounds.x &&
+      saveBounds.x + saveBounds.width <= menuBounds.x + menuBounds.width)
+    await page.keyboard.press('Escape')
+    await menu.waitFor({ state: 'hidden' })
+    assert.equal(await button(page, 'Actions').and(page.locator(':focus')).count(), 1)
     await assertNoHorizontalOverflow(page)
     const printed = await snapshot(page)
     assert(printed.width > 0 && printed.width <= width)
@@ -158,6 +176,53 @@ async function checkLayout(page, width) {
   await button(mode, 'Exercice').click()
   assert.equal(await button(mode, 'Exercice').getAttribute('aria-pressed'), 'true')
   await preview.locator('.a4-frame .worksheet-sheet.is-eval').waitFor({ state: 'detached' })
+}
+
+async function checkMobileActions(page) {
+  await page.setViewportSize({ width: 390, height: 668 })
+  await page.goto('/generateur')
+  const workspace = page.locator('.generator-workspace')
+  const preview = page.locator('#activity-preview')
+  await button(page, 'Aperçu').click()
+  const bounds = await workspace.boundingBox()
+  const toolbar = await button(page, 'Actions').boundingBox()
+  assert(bounds.y + bounds.height <= 669)
+  assert(toolbar.y + toolbar.height < 120)
+  const editor = page.locator('#activity-editor')
+  assert(!(await editor.isVisible()))
+
+  let menu = await openMobileActions(page)
+  await button(menu, 'Ajouter une page').click()
+  await menu.waitFor({ state: 'hidden' })
+  const pages = page.getByLabel('Page de la fiche', { exact: true })
+  assert(await pages.isVisible())
+  assert.equal(await pages.locator('option').count(), 2)
+  await pages.selectOption({ label: 'Page 1' })
+  assert(await preview.locator(frame).first().isVisible())
+
+  menu = await openMobileActions(page)
+  await button(menu, 'Enregistrer').click()
+  await menu.waitFor({ state: 'hidden' })
+  const save = page.getByRole('dialog', { name: /Enregistrer/ })
+  await save.waitFor()
+  await button(save, 'Fermer').click()
+
+  const layout = await openOptions(page, 'Mise en page de la fiche')
+  await layout.waitFor()
+  assert(!(await editor.isVisible()))
+  assert(!(await preview.isVisible()))
+  const body = layout.locator('.side-tool-panel-body')
+  await body.evaluate((node) => { node.scrollTop = node.scrollHeight })
+  assert((await button(page, 'Actions').boundingBox()).y < 120)
+  assert.equal(await page.evaluate(() => window.scrollY), 0)
+  await button(layout, 'Fermer les réglages').click()
+  assert(await editor.isVisible())
+  assert(!await layout.isVisible())
+
+  menu = await openMobileActions(page)
+  await button(menu, 'Ajouter un exercice').click()
+  assert.equal(await editor.getByLabel('Exercice de la page').locator('option').count(), 2)
+  assert(await editor.getByLabel('Exercice de la page').isVisible())
 }
 
 async function checkDoubleA5(page, width) {
@@ -466,6 +531,7 @@ try {
     await checkDoubleA5(page, width)
     console.log(`Double A5 à ${width} px`)
   }
+  await checkMobileActions(page)
   await checkAddition(page)
   await checkLocks(page)
   await checkLockedDomainChange(context)

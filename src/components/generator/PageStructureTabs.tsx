@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import { isTheoryMenuType, typeMenuChoicesForBlock } from './generator-derived'
 import { hasLockedItems } from '@/components/generator/libre/flat-items'
 import { TabRemoveButton } from '@/components/generator/TabRemoveButton'
@@ -25,6 +26,27 @@ export type PageStructureTabsProps = {
   addPage: () => void
   addExerciseOnPage: () => void
   removePage: (configIdx: number) => void
+  mobileStructureTarget?: HTMLDivElement | null
+}
+
+export function worksheetPageEntries(worksheets: WorksheetPage[], activeIndex: number) {
+  const activeConfig = worksheets[activeIndex]?.configIndex ?? activeIndex
+  return worksheets.flatMap((sheet, index) => {
+    if (sheet.isContinuation) return []
+    const config = sheet.configIndex ?? index
+    const isJeux = sheet.domain === 'jeux'
+    const sideLabel = sheet.title?.includes('—') ? sheet.title.split('—').pop()?.trim() : undefined
+    const lotoGrid = sheet.items[0]?.gameBoard?.panels?.[0]?.title
+    const lotoPage = lotoGrid ? Math.ceil(Number(lotoGrid.match(/\d+$/)?.[0]) / 3) : 0
+    const cue = lotoPage > 0 && sideLabel ? `${sideLabel} ${lotoPage}` : sideLabel
+    return [{
+      index,
+      label: isJeux && cue ? cue : `Page ${config + 1}`,
+      short: isJeux ? cue ?? String(index + 1) : String(config + 1),
+      title: sheet.domain === LOGISTIQUE_PQ_DOMAIN ? sheet.blocks[0]?.title : undefined,
+      active: isJeux ? activeIndex === index : config === activeConfig,
+    }]
+  })
 }
 
 export function PageStructureTabs({
@@ -45,6 +67,7 @@ export function PageStructureTabs({
   addPage,
   addExerciseOnPage,
   removePage,
+  mobileStructureTarget,
 }: PageStructureTabsProps) {
   const placement = pages[pageIndex]?.domain === 'tpf' && pages.some((page) => tpfPlacementTask(page.exerciseType))
   const fixedStructure = isTpmLike || placement || fixedAssessmentStructure
@@ -64,67 +87,74 @@ export function PageStructureTabs({
     setBlockIndex(Math.max(0, safeBlockIndex - 1))
   }
 
+  const entries = worksheetPageEntries(worksheets, safeSheetIndex)
+  const exercises = pageExerciseBlocks.map((block, index) => {
+    const number = renderedBlocks.get(index)?.exerciseIndex ?? firstExerciseNo + index
+    const domain = pages[pageIndex]?.domain
+    const theory = domain && isTheoryMenuType(block.exerciseType)
+      ? typeMenuChoicesForBlock(domain, block).find(type => type.id === block.exerciseType)?.label ?? 'Théorie I' : undefined
+    return { index, label: theory ?? `Exercice ${number}`, short: theory ?? number }
+  })
+  const canRemoveExercise = exercises.length > 1 && !fixedStructure
+  const canAddExercise = pages[pageIndex]?.domain !== 'acm' && pages[pageIndex]?.domain !== 'société' &&
+    pages[pageIndex]?.domain !== LOGISTIQUE_PQ_DOMAIN
+
   return (
     <>
       {!libreMode && <div className="panel-title"><h3>Paramètres de l’activité</h3></div>}
-      <div className="page-navigation-controls">
-        <div className={`mode-toggle is-tabs page-tabs${activeSheet?.domain === 'jeux' ? ' is-card-tabs' : ''}`}
-          role="group" aria-label="Feuilles">
-          {worksheets.map((sheet, index) => {
-            if (sheet.isContinuation) return null
-            const config = sheet.configIndex ?? index
-            const isJeux = sheet.domain === 'jeux'
-            const sideLabel = sheet.title?.includes('—') ? sheet.title.split('—').pop()?.trim() : undefined
-            const lotoGrid = sheet.items[0]?.gameBoard?.panels?.[0]?.title
-            const lotoPage = lotoGrid ? Math.ceil(Number(lotoGrid.match(/\d+$/)?.[0]) / 3) : 0
-            const cue = lotoPage > 0 && sideLabel ? `${sideLabel} ${lotoPage}` : sideLabel
-            const tabLabel = isJeux ? cue ?? String(index + 1) : String(config + 1)
-            const active = isJeux ? safeSheetIndex === index : config === activeConfig
-            return (
-              <button key={`${config}-main-${index}`} type="button" className={active ? 'active' : ''}
-                aria-pressed={active} aria-label={isJeux && cue ? cue : `Page ${config + 1}`}
-                title={sheet.domain === LOGISTIQUE_PQ_DOMAIN ? sheet.blocks[0]?.title : undefined}
-                onClick={() => {
-                  setSheetIndex(index)
-                  setBlockIndex(0)
-                }}>
-                <span className="tab-number">{tabLabel}</span>
-              </button>
-            )
-          })}
-          {!fixedStructure && pages.length > 1 && (
-            <TabRemoveButton label="Retirer cette page" onRemove={() => removePage(pageIndex)} />
+      {mobileStructureTarget ? (
+        <>
+          {exercises.length > 1 && <label className="generator-mobile-exercise">
+            <span>Exercice de la page</span>
+            <select value={safeBlockIndex} onChange={(event) => setBlockIndex(Number(event.target.value))}>
+              {exercises.map(({ index, label }) => <option value={index} key={index}>{label}</option>)}
+            </select>
+          </label>}
+          {!fixedStructure && createPortal(
+            <div className="generator-mobile-structure" role="group" aria-label="Structure de la fiche">
+              <button type="button" onClick={addPage}>Ajouter une page</button>
+              {canAddExercise && <button type="button" onClick={addExerciseOnPage}>Ajouter un exercice</button>}
+              {canRemoveExercise && <button type="button" onClick={removeExercise}>Retirer cet exercice</button>}
+              {pages.length > 1 && <button type="button" onClick={() => removePage(pageIndex)}>Retirer cette page</button>}
+            </div>,
+            mobileStructureTarget,
           )}
-        </div>
-        {!fixedStructure && (
-          <div className="page-structure-actions">
-            <button className="button secondary" type="button" onClick={addPage}>+ Page</button>
-            {pages[pageIndex]?.domain !== 'acm' && pages[pageIndex]?.domain !== 'société' && pages[pageIndex]?.domain !== LOGISTIQUE_PQ_DOMAIN && (
-              <button className="button secondary" type="button" onClick={addExerciseOnPage}>+ Exercice</button>
+        </>
+      ) : (
+        <>
+          <div className="page-navigation-controls">
+            <div className={`mode-toggle is-tabs page-tabs${activeSheet?.domain === 'jeux' ? ' is-card-tabs' : ''}`}
+              role="group" aria-label="Feuilles">
+              {entries.map(({ index, label, short, title, active }) => (
+                <button key={index} type="button" className={active ? 'active' : ''}
+                  aria-pressed={active} aria-label={label} title={title}
+                  onClick={() => { setSheetIndex(index); setBlockIndex(0) }}>
+                  <span className="tab-number">{short}</span>
+                </button>
+              ))}
+              {!fixedStructure && pages.length > 1 && (
+                <TabRemoveButton label="Retirer cette page" onRemove={() => removePage(pageIndex)} />
+              )}
+            </div>
+            {!fixedStructure && (
+              <div className="page-structure-actions">
+                <button className="button secondary" type="button" onClick={addPage}>+ Page</button>
+                {canAddExercise && <button className="button secondary" type="button" onClick={addExerciseOnPage}>+ Exercice</button>}
+              </div>
             )}
           </div>
-        )}
-      </div>
-      {pageExerciseBlocks.length > 1 && (
-        <div className="mode-toggle is-tabs page-tabs exercise-tabs" role="group" aria-label="Exercices de la page">
-          {pageExerciseBlocks.map((block, index) => {
-            const number = renderedBlocks.get(index)?.exerciseIndex ?? firstExerciseNo + index
-            const active = safeBlockIndex === index
-            const domain = pages[pageIndex]?.domain
-            const theory = domain && isTheoryMenuType(block.exerciseType)
-              ? typeMenuChoicesForBlock(domain, block).find(type => type.id === block.exerciseType)?.label ?? 'Théorie I' : undefined
-            const label = theory ?? `Exercice ${number}`
-            return (
-              <button key={index} type="button" className={active ? 'active' : ''} onClick={() => setBlockIndex(index)}
-                aria-pressed={active} aria-label={label}>
-                <span className="tab-number">{theory ?? number}</span>
-              </button>
-            )
-          })}
-          {!isTpmLike && !fixedAssessmentStructure && (
-            <TabRemoveButton label="Retirer cet exercice" onRemove={removeExercise} />
+          {exercises.length > 1 && (
+            <div className="mode-toggle is-tabs page-tabs exercise-tabs" role="group" aria-label="Exercices de la page">
+              {exercises.map(({ index, label, short }) => (
+                <button key={index} type="button" className={safeBlockIndex === index ? 'active' : ''} onClick={() => setBlockIndex(index)}
+                  aria-pressed={safeBlockIndex === index} aria-label={label}>
+                  <span className="tab-number">{short}</span>
+                </button>
+              ))}
+              {canRemoveExercise && <TabRemoveButton label="Retirer cet exercice" onRemove={removeExercise} />}
+            </div>
           )}
-        </div>
+        </>
       )}
     </>
   )

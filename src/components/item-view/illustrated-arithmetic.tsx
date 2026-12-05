@@ -68,7 +68,7 @@ export function IllustratedArithmeticView({ item, exercise, mode }: {
           <div className="dice-roll">
             {dice.map((number, index) => {
               const blank = exercise.blanks.includes(player * 3 + index)
-              return <span className="number-die" aria-label={blank && !solved ? 'Dé à compléter' : undefined}
+              return <span className="number-die" role={blank && !solved ? 'img' : undefined} aria-label={blank && !solved ? 'Dé à compléter' : undefined}
                 data-correct={solved && blank || undefined} key={index}>
                 {blank && !solved ? '' : number}
               </span>

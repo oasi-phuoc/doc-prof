@@ -180,11 +180,12 @@ export type SettingsPanelProps = {
 }
 
 export function SettingsPanel({
-  settings, header, pdfFeedbackRef, optionsMenu, onOptionsMenu, questionScope, sheetLayout, sheetChrome, activityActions, presentation, children,
+  settings, header, pdfFeedbackRef, optionsMenu, onOptionsMenu, questionScope, sheetLayout, sheetChrome, activityActions, presentation, mobileStructureTarget, children,
 }: {
   settings: SettingsPanelProps
   header?: ReactNode
-  pdfFeedbackRef: (target: HTMLDivElement | null) => void
+  pdfFeedbackRef?: (target: HTMLDivElement | null) => void
+  mobileStructureTarget?: HTMLDivElement | null
   optionsMenu: ActivityOptionsMenu | null
   onOptionsMenu: (menu: ActivityOptionsMenu | null) => void
   questionScope: string
@@ -231,10 +232,10 @@ export function SettingsPanel({
         tabIndex={-1}
       >
         {header}
-        <div className="worksheet-pdf-feedback" ref={pdfFeedbackRef} />
+        {pdfFeedbackRef && <div className="worksheet-pdf-feedback" ref={pdfFeedbackRef} />}
         <div className="side-tool-panel-body">
           <div className="activity-settings">
-            <ActivitySettings {...settings} activityActions={activityActions} presentation={presentation} />
+            <ActivitySettings {...settings} activityActions={activityActions} presentation={presentation} mobileStructureTarget={mobileStructureTarget} />
           </div>
           <ActivityQuestionsContext.Provider value={{ target, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions }}>
             {children}
@@ -242,12 +243,12 @@ export function SettingsPanel({
         </div>
       </aside>
       <ActivityOptionsPanel settings={settings} menu={menu} onClose={() => onOptionsMenu(null)}
-        sheetLayout={sheetLayout} sheetChrome={sheetChrome} questionTarget={setTarget} />
+        sheetLayout={sheetLayout} sheetChrome={sheetChrome} questionTarget={setTarget} focusQuestions={Boolean(mobileStructureTarget)} />
     </>
   )
 }
 
-function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode; presentation?: ReactNode }) {
+function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode; presentation?: ReactNode; mobileStructureTarget?: HTMLDivElement | null }) {
   const libre = p.libreMode
   return (
     <>
@@ -279,6 +280,7 @@ function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode;
         addPage={p.addPage}
         addExerciseOnPage={p.addExerciseOnPage}
         removePage={p.removePage}
+        mobileStructureTarget={p.mobileStructureTarget}
       />
       <div className="field-group">
         {p.activityActions}
@@ -441,13 +443,14 @@ function ActivitySettings(p: SettingsPanelProps & { activityActions?: ReactNode;
   )
 }
 
-function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetChrome, questionTarget }: {
+function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetChrome, questionTarget, focusQuestions }: {
   settings: SettingsPanelProps
   menu: ActivityOptionsMenu | null
   onClose: () => void
   sheetLayout: ReactNode
   sheetChrome: ReactNode
   questionTarget: (target: HTMLDivElement | null) => void
+  focusQuestions: boolean
 }) {
   const libre = p.libreMode
   const panel = useRef<HTMLElement>(null)
@@ -455,8 +458,8 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
   useEffect(() => {
     if (!menu) return
     body.current?.scrollTo({ top: 0 })
-    if (menu !== 'questions') panel.current?.focus({ preventScroll: true })
-  }, [menu])
+    if (menu !== 'questions' || focusQuestions) panel.current?.focus({ preventScroll: true })
+  }, [menu, focusQuestions])
 
   const isActiveBlock = (block: WorksheetPage['blocks'][number], index: number) =>
     (block.sourceBlockIndex ?? index) === p.safeBlockIndex
@@ -606,7 +609,11 @@ function ActivityToolbarGroup({ label, caption, children, buttonsRef }: {
   )
 }
 
-export function LibrePanelHeader({ history, onGenerate, onRefresh, documentActionsRef, previewActions, optionsMenu, onOptionsMenu }: {
+export function LibrePanelHeader({ children }: { children?: ReactNode }) {
+  return <div className="side-tool-panel-head workspace-panel-head"><h3>Paramètres de l’activité</h3>{children}</div>
+}
+
+export function WorksheetActions({ history, onGenerate, onRefresh, documentActionsRef, previewActions, optionsMenu, onOptionsMenu }: {
   history: { canUndo: boolean; canRedo: boolean; undo: () => void; redo: () => void }
   onGenerate: () => void
   onRefresh: () => void
@@ -616,48 +623,46 @@ export function LibrePanelHeader({ history, onGenerate, onRefresh, documentActio
   onOptionsMenu: (menu: ActivityOptionsMenu) => void
 }) {
   return (
-    <div className="side-tool-panel-head workspace-panel-head">
-      <h3>Paramètres de l’activité</h3>
-      <div className="activity-panel-actions" role="group" aria-label="Actions de la fiche">
-        <ActivityToolbarGroup label="Historique" caption="Annuler · Rétablir">
-          <button type="button" className="print-chip is-icon" title="Annuler" aria-label="Annuler" disabled={!history.canUndo} onClick={history.undo}>
+    <div className="activity-panel-actions" role="group" aria-label="Actions de la fiche">
+      <ActivityToolbarGroup label="Historique" caption="Annuler · Rétablir">
+        <button type="button" className="print-chip is-icon" title="Annuler" aria-label="Annuler" disabled={!history.canUndo} onClick={history.undo}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M8 5 3 10l5 5M3 10h12a5 5 0 0 1 0 10" />
+          </svg>
+        </button>
+        <button type="button" className="print-chip is-icon" title="Rétablir" aria-label="Rétablir" disabled={!history.canRedo} onClick={history.redo}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m16 5 5 5-5 5m5-5H9a5 5 0 0 0 0 10" />
+          </svg>
+        </button>
+      </ActivityToolbarGroup>
+      <ActivityToolbarGroup label="Tirage" caption="Générer · Actualiser">
+        <button type="button" className="print-chip is-icon" title="Générer une fiche complète" aria-label="Générer" onClick={onGenerate}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zm0 0v7h7M12 12v6m-3-3h6" />
+          </svg>
+        </button>
+        <button type="button" className="print-chip is-icon" title="Actualiser le tirage des exercices de la fiche" aria-label="Actualiser" onClick={onRefresh}>
+          <RefreshIcon />
+        </button>
+      </ActivityToolbarGroup>
+      <ActivityToolbarGroup label="Fichiers" caption="Enregistrer · Exporter" buttonsRef={documentActionsRef} />
+      {previewActions && <ActivityToolbarGroup label="Affichage" caption="Corrigé">
+        {previewActions}
+      </ActivityToolbarGroup>}
+      <ActivityToolbarGroup label="Réglages" caption="Présentation de la fiche">
+        {activityOptionsIcons.map(({ menu, path }) => (
+          <button key={menu} type="button" className="print-chip is-icon activity-options-button"
+            title={ACTIVITY_OPTIONS[menu]} aria-label={ACTIVITY_OPTIONS[menu]}
+            data-mobile-label={menu === 'layout' ? 'Mise en page' : ACTIVITY_OPTIONS[menu]}
+            aria-expanded={menu === optionsMenu} aria-controls="activity-options-panel"
+            onClick={() => onOptionsMenu(menu)}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M8 5 3 10l5 5M3 10h12a5 5 0 0 1 0 10" />
+              <path d={path} />
             </svg>
           </button>
-          <button type="button" className="print-chip is-icon" title="Rétablir" aria-label="Rétablir" disabled={!history.canRedo} onClick={history.redo}>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m16 5 5 5-5 5m5-5H9a5 5 0 0 0 0 10" />
-            </svg>
-          </button>
-        </ActivityToolbarGroup>
-        <ActivityToolbarGroup label="Tirage" caption="Générer · Actualiser">
-          <button type="button" className="print-chip is-icon" title="Générer une fiche complète" aria-label="Générer" onClick={onGenerate}>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zm0 0v7h7M12 12v6m-3-3h6" />
-            </svg>
-          </button>
-          <button type="button" className="print-chip is-icon" title="Actualiser le tirage des exercices de la fiche" aria-label="Actualiser" onClick={onRefresh}>
-            <RefreshIcon />
-          </button>
-        </ActivityToolbarGroup>
-        <ActivityToolbarGroup label="Fichiers" caption="Enregistrer · Exporter" buttonsRef={documentActionsRef} />
-        {previewActions && <ActivityToolbarGroup label="Affichage" caption="Corrigé">
-          {previewActions}
-        </ActivityToolbarGroup>}
-        <ActivityToolbarGroup label="Réglages" caption="Présentation de la fiche">
-          {activityOptionsIcons.map(({ menu, path }) => (
-            <button key={menu} type="button" className="print-chip is-icon activity-options-button"
-              title={ACTIVITY_OPTIONS[menu]} aria-label={ACTIVITY_OPTIONS[menu]}
-              aria-expanded={menu === optionsMenu} aria-controls="activity-options-panel"
-              onClick={() => onOptionsMenu(menu)}>
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d={path} />
-              </svg>
-            </button>
-          ))}
-        </ActivityToolbarGroup>
-      </div>
+        ))}
+      </ActivityToolbarGroup>
     </div>
   )
 }

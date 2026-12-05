@@ -252,6 +252,9 @@ export function ResultPanel({
   const showPageStack = a5Group ? a5Group.length > 1 : showCardStack || pageGroup.some(({ sheet }) => sheet.isContinuation)
   const previewScrollRef = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
+    previewScrollRef.current?.scrollTo({ top: 0 })
+  }, [activeConfig])
+  useLayoutEffect(() => {
     const container = previewScrollRef.current
     const frame = previewFrameRef.current
     if (!showCardStack || !container || !frame || container.scrollHeight <= container.clientHeight) return
@@ -465,6 +468,7 @@ export function ResultPanel({
                   disabled={unavailableDocument || printCapture !== null}
                   aria-busy={printCapture !== null}
                   aria-label={printLabel}
+                  data-mobile-label={includeCorrections ? 'PDF fiche et corrigé' : 'PDF de la fiche'}
                   title={printLabel}
                 >
                   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>

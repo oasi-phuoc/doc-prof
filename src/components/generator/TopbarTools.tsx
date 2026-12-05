@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { CatalogMenu, SettingsIcon } from './CatalogNavigation'
+import { CatalogMenu, CatalogNavigationLinks, SettingsIcon } from './CatalogNavigation'
 import { RangeSetting } from './RangeSetting'
 import { SheetFontSelect } from './SheetFontSelect'
 import type { SheetFontId } from '@/typography/font-families'
@@ -84,8 +84,7 @@ function ColorSection({
           <button
             key={swatch.id}
             type="button"
-            role="option"
-            aria-selected={themeColor === swatch.color}
+            aria-pressed={themeColor === swatch.color}
             aria-label={swatch.label}
             title={swatch.label}
             className={`theme-color-swatch${themeColor === swatch.color ? ' active' : ''}`}
@@ -98,8 +97,7 @@ function ColorSection({
         ))}
         <button
           type="button"
-          role="option"
-          aria-selected={!isPreset}
+          aria-pressed={!isPreset}
           aria-expanded={customOpen}
           aria-label="Autre couleur"
           title="Autre couleur"
@@ -529,7 +527,7 @@ export function WorksheetCorrectionButton({ mode, onToggle }: {
   const label = isCorrige ? 'Corrigé (cliquer pour fiche élève)' : 'Fiche élève (cliquer pour corrigé)'
   return (
     <button type="button" className="print-chip is-icon" aria-label={label} title={label}
-      aria-pressed={isCorrige} onClick={onToggle}>
+      aria-pressed={isCorrige} data-mobile-label={isCorrige ? 'Voir la fiche élève' : 'Voir le corrigé'} onClick={onToggle}>
       {isCorrige ? (
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
           <path
@@ -549,7 +547,14 @@ export function WorksheetCorrectionButton({ mode, onToggle }: {
   )
 }
 
-export function TopbarTools({ onLogout }: { onLogout: () => void }) {
+export function TopbarTools({ onLogout, compact = false }: { onLogout: () => void; compact?: boolean }) {
+  if (compact) return (
+    <nav className="generator-mobile-site-links" aria-label="Navigation ClairFLE">
+      <a href="/interactif">Jouer en classe</a>
+      <CatalogNavigationLinks />
+      <button type="button" onClick={onLogout}>Se déconnecter</button>
+    </nav>
+  )
   return (
     <div className="topbar-tools">
       <CatalogMenu />

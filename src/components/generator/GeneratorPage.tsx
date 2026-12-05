@@ -1,3 +1,4 @@
+import { GeneratorMobileToolbar, useGeneratorMobile } from './GeneratorMobileToolbar'
 import { countingTypes, FRENCH_COUNTING_CASES } from '@/math/counting'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { isLogistiqueDomain } from '@/logistique/catalog'
@@ -27,7 +28,7 @@ import { SheetChromeSettings, SheetSettings, TopbarTools, WorksheetCorrectionBut
 import { FooterFields } from '@/components/generator/FooterSidePanel'
 import { Header } from '@/components/generator/Header'
 import { LibreActivityEditor } from '@/components/generator/LibreActivityEditor'
-import { LibrePanelHeader, SettingsPanel, type ActivityOptionsMenu } from '@/components/generator/SettingsPanel'
+import { LibrePanelHeader, SettingsPanel, WorksheetActions, type ActivityOptionsMenu } from '@/components/generator/SettingsPanel'
 import { FreeNumberControls } from '@/components/generator/FreeNumberControls'
 import { supportsActivityNumberRange } from '@/components/generator/activity-settings'
 import { ResultPanel } from '@/components/generator/ResultPanel'
@@ -185,6 +186,8 @@ export function GeneratorPage({
   }, [pageBorder, sheetMargin])
   const [imageOverrides, setImageOverrides] = useState<Record<string, string>>(() => openedFiche?.recipe.imageOverrides ?? {})
   const theoryColors = theorySectionColors(themeColor)
+  const isMobile = useGeneratorMobile()
+  const [mobileStructureTarget, setMobileStructureTarget] = useState<HTMLDivElement | null>(null)
   const [libreView, setLibreView] = useState<'editor' | 'preview'>('editor')
   const [worksheetSettingsTarget, setWorksheetSettingsTarget] = useState<HTMLDivElement | null>(null)
   const [documentActionsTarget, setDocumentActionsTarget] = useState<HTMLDivElement | null>(null)
@@ -192,7 +195,8 @@ export function GeneratorPage({
   const [activityOptionsMenu, setActivityOptionsMenu] = useState<ActivityOptionsMenu | null>(null)
   const editorFocusRef = useRef<HTMLElement | null>(null)
   const changeLibreView = (view: 'editor' | 'preview') => {
-    if (view === libreView) return
+    if (view === libreView && !activityOptionsMenu) return
+    setActivityOptionsMenu(null)
     setLibreView(view)
     requestAnimationFrame(() => {
       const panel = document.getElementById(view === 'editor' ? 'activity-editor' : 'activity-preview')
@@ -203,6 +207,17 @@ export function GeneratorPage({
         panel?.focus({ preventScroll: true })
       }
     })
+  }
+  function changeActivityOptions(next: ActivityOptionsMenu | null) {
+    if (isMobile && next) setLibreView('editor')
+    setActivityOptionsMenu(next)
+    if (isMobile && next === null && activityOptionsMenu) {
+      requestAnimationFrame(() => {
+        const field = editorFocusRef.current
+        if (field?.getClientRects().length) field.focus({ preventScroll: true })
+        else document.querySelector<HTMLElement>('.generator-mobile-menu-button')?.focus({ preventScroll: true })
+      })
+    }
   }
   const [ficheRef, setFicheRef] = useState<{ id: string; name: string } | null>(() =>
     openedFiche?.id ? { id: openedFiche.id, name: openedFiche.name } : null,
@@ -1047,9 +1062,19 @@ export function GeneratorPage({
 
   }
 
+  const worksheetActions = <WorksheetActions history={libreHistory} onGenerate={generateSheet} onRefresh={refreshSheet}
+    documentActionsRef={setDocumentActionsTarget} optionsMenu={activityOptionsMenu}
+    previewActions={showCorrectionToggle && <WorksheetCorrectionButton mode={mode}
+      onToggle={() => {
+        setMode(current => current === 'student' ? 'answers' : 'student')
+        if (isMobile) changeLibreView('preview')
+      }} />}
+    onOptionsMenu={(menu) => changeActivityOptions(activityOptionsMenu === menu ? null : menu)} />
+  const logout = () => { void libreDraft.flush().finally(onLogout) }
+
   return (
     <div
-      className={`app-shell${isA5DoubleFormat(sheetFormat) ? ' is-a5-double' : ''}`}
+      className={`app-shell generator-shell${isA5DoubleFormat(sheetFormat) ? ' is-a5-double' : ''}`}
       style={
         {
           '--purple': themeColor,
@@ -1065,7 +1090,8 @@ export function GeneratorPage({
       <Header
         onCreate={() => undefined}
         generator
-        rightSlot={<TopbarTools onLogout={() => { void libreDraft.flush().finally(onLogout) }} />}
+        afterBrand={isMobile ? false : undefined}
+        rightSlot={isMobile ? <></> : <TopbarTools onLogout={logout} />}
       />
       <main className="generator-page" id="top">
         <div className="generator-intro">
@@ -1096,37 +1122,26 @@ export function GeneratorPage({
             if (event.target.closest('#activity-editor')) editorFocusRef.current = event.target
           }}
         >
-          <div className="libre-mobile-switch mode-toggle is-2 no-print" role="group" aria-label="Vue du générateur">
-            <button
-              type="button"
-              className={libreView === 'preview' ? 'active' : undefined}
-              aria-pressed={libreView === 'preview'}
-              aria-controls="activity-preview"
-              onClick={() => changeLibreView('preview')}
-            >
-              Aperçu
-            </button>
-            <button
-              type="button"
-              className={libreView === 'editor' ? 'active' : undefined}
-              aria-pressed={libreView === 'editor'}
-              aria-controls="activity-editor"
-              onClick={() => changeLibreView('editor')}
-            >
-              Édition
-            </button>
-          </div>
-          <ResultPanel {...resultPanelProps} documentMode={documentMode} />
+          {isMobile && <GeneratorMobileToolbar view={libreView} onView={changeLibreView}
+            worksheets={worksheets} sheetIndex={safeSheetIndex} feedbackRef={setPdfFeedbackTarget}
+            onPage={(index) => {
+              setSheetIndex(index)
+              setBlockIndex(0)
+              setActivityOptionsMenu(null)
+            }}>
+            {worksheetActions}
+            {documentMode}
+            <div ref={setMobileStructureTarget} />
+            <TopbarTools onLogout={logout} compact />
+          </GeneratorMobileToolbar>}
+          <ResultPanel {...resultPanelProps} documentMode={isMobile ? undefined : documentMode} />
           <SettingsPanel
             settings={settingsPanelProps}
-            header={<LibrePanelHeader history={libreHistory} onGenerate={generateSheet} onRefresh={refreshSheet}
-              documentActionsRef={setDocumentActionsTarget} optionsMenu={activityOptionsMenu}
-              previewActions={showCorrectionToggle && <WorksheetCorrectionButton mode={mode}
-                onToggle={() => setMode(current => current === 'student' ? 'answers' : 'student')} />}
-              onOptionsMenu={(menu) => setActivityOptionsMenu((current) => current === menu ? null : menu)} />}
-            pdfFeedbackRef={setPdfFeedbackTarget}
+            header={<LibrePanelHeader>{!isMobile && worksheetActions}</LibrePanelHeader>}
+            pdfFeedbackRef={isMobile ? undefined : setPdfFeedbackTarget}
             optionsMenu={activityOptionsMenu}
-            onOptionsMenu={setActivityOptionsMenu}
+            onOptionsMenu={changeActivityOptions}
+            mobileStructureTarget={isMobile ? mobileStructureTarget : undefined}
             questionScope={`${activePage.domain}:${pageIndex}:${safeBlockIndex}:${activeBlock.exerciseType}:${editableHalf}`}
             sheetLayout={<SheetSettings {...sheetSettings} showChromeControls={false} />}
             sheetChrome={<>
