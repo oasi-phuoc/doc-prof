@@ -1,11 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { MathTheoryPanel } from '@/components/item-view/math-theory-panel'
 import { TheoryRichText } from '@/components/item-view/theory-marks'
+import { StudyTheorySheet } from './StudyTheorySheet'
 import { theoryStudyRole, theoryStudyTitle, type StudyTheoryRole } from '@/francais/theory-study'
 import type { MathItem } from '@/math/types'
-import './study-theory.css'
-import './guided-grammar-theory.css'
-import './black-grammar-frames.css'
 
 const panels: Record<StudyTheoryRole, { title: string; accent?: 'goal' | 'words' | 'attention' | 'summary' }> = {
   objective: { title: 'Objectif', accent: 'goal' },
@@ -60,8 +58,8 @@ export function StudyTheoryLayout({ items, content, fallbackTitle, opening = tru
   } as CSSProperties : undefined
 
   return (
-    <article className={`addition-theory study-theory${openingPair ? ' has-opening-pair' : ''}`}
-      data-grammar-study="guided" data-black-frames style={style}>
+    <StudyTheorySheet className={openingPair ? 'has-opening-pair' : undefined}
+      data-grammar-study="guided" style={style}>
       {opening && grammar?.level && <p className="grammar-study-level">Fiche {grammar.level}</p>}
       {title && (opening || hasTitle && first.sub) && <h2>{title}</h2>}
       {grammar?.objective && <MathTheoryPanel {...panels.objective}><p>{grammar.objective}</p></MathTheoryPanel>}
@@ -90,6 +88,6 @@ export function StudyTheoryLayout({ items, content, fallbackTitle, opening = tru
           </div>
         )
       })}
-    </article>
+    </StudyTheorySheet>
   )
 }

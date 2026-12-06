@@ -506,7 +506,8 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
   const showEtreTheorySettings = p.activeBlock.exerciseType === ETRE_THEORY_TYPE && items.some(item => item.grammarStudy?.spacing)
   const studyTables = showEtreTheorySettings ? [] : studyTheoryTables(p.worksheets
     .filter((sheet, index) => (sheet.configIndex ?? index) === p.pageIndex)
-    .flatMap(sheet => sheet.blocks.filter(isActiveBlock).flatMap(block => block.items)), p.activeAsPage.domain === 'santé')
+    .flatMap(sheet => sheet.blocks.filter(isActiveBlock).flatMap(block => block.items)),
+  ['algèbre', 'géométrie', 'santé'].includes(p.activeAsPage.domain))
   return (
     <aside className="side-tool-panel activity-options-panel no-print" id="activity-options-panel"
       ref={panel} hidden={!menu} tabIndex={-1} aria-labelledby="activity-options-title"

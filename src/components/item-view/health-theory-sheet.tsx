@@ -3,7 +3,7 @@ import { studyExamples, studyLessonItems, studyParagraph } from '@/francais/stud
 import type { MathTheoryLesson } from '@/math/theory-lessons'
 import type { PreviewMode } from '@/math/types'
 import { santeTheoryPractice, santeTheorySummary } from '@/sante/theory-summaries'
-import { healthWordsTable } from '@/sante/theory-layout'
+import { mathStudyWords } from '@/math/study-words'
 import { TheoryBlockView } from './problems'
 
 export function HealthTheorySheet({ lesson, image, mode, page }: {
@@ -20,7 +20,7 @@ export function HealthTheorySheet({ lesson, image, mode, page }: {
   const practice = lesson.studyPractice ?? santeTheoryPractice(title)
   const sections: Parameters<typeof studyLessonItems>[1] = [
     { role: 'objective', blocks: goal ? [studyParagraph(goal)] : [] },
-    { role: 'words', blocks: lesson.words.length ? [healthWordsTable(lesson)] : [] },
+    { role: 'words', blocks: lesson.words.length ? [mathStudyWords(lesson)] : [] },
     { role: 'discovery', blocks: [
       ...(heading && heading !== title ? [studyParagraph(heading)] : []),
       ...(image ? [{ kind: 'image' as const, src: image, alt: lesson.visualAlt, caption: '' }] : []),

@@ -3,6 +3,7 @@ import { isWorksheetPractice, worksheetPracticeItems } from './worksheet-practic
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
 import { mentalPracticeItems, mentalTypes } from './mental-practice'
+import { COMPARISON_TOPIC } from './comparison'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { picturePracticeCapacity } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
@@ -90,7 +91,8 @@ import { isTcmCscConsignesType, TCM_CSC_MAX_SCORE } from '@/tcm-csc/test'
 import { tryGenerateVocabulaireBlock } from '@/vocabulaire/generate'
 import { isGrammarTheoryType } from '@/francais/grammar-theory'
 import { studyColumnWidths } from '@/francais/study-lesson'
-import { healthWordsTable } from '@/sante/theory-layout'
+import { mathStudyWords } from './study-words'
+import { mathStudySummaryOnThirdPage } from './study-pagination'
 import { sanitizeItemNumberNoise } from './column-arith'
 import { BLOCK_SEED_STEP, createRng, shuffle } from './rng'
 import type {
@@ -625,8 +627,8 @@ export function buildPage(
         ? { ...sanitized, logistiqueNarrative: undefined } : sanitized
       if (clean.mathTheory) {
         const lesson = clean.mathTheory
-        const studyWordWidths = block.studyTableWidths && page.domain === 'santé'
-          ? studyColumnWidths(block.studyTableWidths[lesson.title], healthWordsTable(lesson)) : undefined
+        const studyWordWidths = block.studyTableWidths
+          ? studyColumnWidths(block.studyTableWidths[lesson.title], mathStudyWords(lesson)) : undefined
         return { ...clean, mathTheory: { ...lesson, stepNumbering: block.mathTheoryStepNumbering,
           studyWordWidths: studyWordWidths ?? lesson.studyWordWidths } }
       }
@@ -968,6 +970,15 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
         }
         const a5 = logisticsLayout?.a5 ?? page.worksheetPaper === 'a5'
         const largeText = (logisticsLayout?.fontScale ?? 1) > 1.25
+        const [additionOpening, additionPractice] = block.items
+        if (page.domain === 'algèbre' && a5 && block.items.length === 2 &&
+          additionOpening?.mathTheory?.additionSheet?.page === 1 && additionPractice?.mathTheory?.additionSheet?.page === 2) {
+          const slice = { ...block, sourceBlockIndex }
+          append([{ ...slice, mathStudyPage: 1, itemOffset: 0, items: [additionOpening] }])
+          append([{ ...slice, mathStudyPage: 2, itemOffset: 0, title: '', instruction: '' }])
+          append([{ ...slice, mathStudyPage: 3, itemOffset: 1, title: '', instruction: '', items: [additionPractice] }])
+          return
+        }
         if (block.exerciseType === DESCRIPTION_WORKSHOP && a5) {
           const item = block.items[0]
           const workshop = item?.geometryWorkshop
@@ -993,9 +1004,13 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           }
           const lesson = slice.items[0]?.mathTheory
           if ((page.domain === 'algèbre' || page.domain === 'géométrie') &&
-              lesson && (lesson.subtraction?.examples.length || lesson.guide?.geometry?.examples.length || lesson.topic === MEASUREMENT_TOPIC)) {
+              lesson && (lesson.subtraction || lesson.guide || lesson.chart || lesson.jumps ||
+                lesson.topic === MEASUREMENT_TOPIC || lesson.topic === COMPARISON_TOPIC)) {
             append([{ ...slice, mathStudyPage: 1 }])
             append([{ ...slice, title: '', instruction: '', mathStudyPage: 2 }])
+            if (page.domain === 'géométrie' && mathStudySummaryOnThirdPage(lesson, a5)) {
+              append([{ ...slice, title: '', instruction: '', mathStudyPage: 3 }])
+            }
           } else {
             append([slice])
           }

@@ -183,7 +183,7 @@ export function ItemView({
   schoolVocabulary?: boolean
   mathStudyLayout?: boolean
   studyTheory?: boolean
-  mathStudyPage?: 1 | 2
+  mathStudyPage?: 1 | 2 | 3
   compactMathStudy?: boolean
   /** Cases vides à gauche pour aligner verticalement les atomes entre questions. */
   algebraPadLeft?: number
@@ -459,7 +459,8 @@ export function ItemView({
         {item.frise && <LogicFrieze frise={item.frise} mode={mode} palette={frisePalette} />}
         {item.layout === 'select' && !item.problemStudy && <SelectPillsRow item={oralItem} mode={mode} />}
         {item.layout === 'theory' && (
-          item.mathTheory ? <MathTheoryView lesson={item.mathTheory} studyLayout={mathStudyLayout} studyPage={mathStudyPage} compact={compactMathStudy} mode={mode} /> : <TheoryBlockView item={item} mode={mode} study={studyTheory} />
+          item.mathTheory ? <MathTheoryView lesson={item.mathTheory} studyLayout={mathStudyLayout} studyPage={mathStudyPage}
+            compact={compactMathStudy} mode={mode} /> : <TheoryBlockView item={item} mode={mode} study={studyTheory} />
         )}
         {item.layout === 'glossary' && item.glossary ? (
           <div className={item.glossary.figure ? 'glossary-card' : 'glossary-card without-figure'}>

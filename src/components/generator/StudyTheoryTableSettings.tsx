@@ -1,12 +1,12 @@
 import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
 import { theoryStudyRole } from '@/francais/theory-study'
 import type { MathItem } from '@/math/types'
-import { healthWordsTable } from '@/sante/theory-layout'
+import { mathStudyWords } from '@/math/study-words'
 import { TheoryTableWidthFields } from './TheoryTableWidthFields'
 
 type StudyTable = { id: string; label: string; block: Extract<GrammarTheoryBlock, { kind: 'table' }> }
 
-export function studyTheoryTables(items: readonly MathItem[], health: boolean): StudyTable[] {
+export function studyTheoryTables(items: readonly MathItem[], mathStudy: boolean): StudyTable[] {
   const tables = new Map<string, StudyTable>()
   for (const item of items) {
     const block = item.theoryBlock
@@ -14,9 +14,9 @@ export function studyTheoryTables(items: readonly MathItem[], health: boolean): 
       const id = item.prompt
       const label = theoryStudyRole(item) === 'words' ? 'Mots' : block.caption || block.headers.join(' / ').replace(/\{\/?[a-z]+\}/giu, '')
       tables.set(id, { id, label, block })
-    } else if (health && item.mathTheory?.words.length) {
+    } else if (mathStudy && item.mathTheory && (item.mathTheory.additionSheet || item.mathTheory.words.length)) {
       const id = item.mathTheory.title
-      tables.set(id, { id, label: `Mots · ${id}`, block: healthWordsTable(item.mathTheory) })
+      tables.set(id, { id, label: `Mots · ${id}`, block: mathStudyWords(item.mathTheory) })
     }
   }
   return [...tables.values()].filter(({ block }) => Math.max(block.headers.length, ...block.rows.map(row => row.length)) > 1)

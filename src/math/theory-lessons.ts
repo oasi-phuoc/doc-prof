@@ -41,6 +41,7 @@ export type MathTheoryLesson = {
   steps: string[]
   example: string
   studyPractice?: Extract<import('@/francais/grammar-theory').GrammarTheoryBlock, { kind: 'practice' }>
+  studyTakeaway?: string
   studyWordWidths?: number[]
   visualAlt: string
   visualSrc?: string
@@ -102,14 +103,19 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
     title: 'Lire un graphique',
     goal: 'Je repère une valeur et son unité.',
     words: [
-      ['Axe horizontal', 'La ligne du bas. Elle indique ici le jour.'],
-      ['Axe vertical', 'La ligne de gauche. Elle indique ici la hauteur d’eau.'],
-      ['Graduation', 'Un repère qui aide à lire la valeur.'],
+      ['Axe horizontal', 'La ligne du bas. Ici, elle indique le jour.'],
+      ['Axe vertical', 'La ligne de gauche. Ici, elle indique la pluie en mm.'],
+      ['Graduation', 'Un repère pour lire une valeur.'],
     ],
     steps: ['Lis le titre. Le graphique montre la pluie tombée chaque jour.',
       'Cherche le mardi sur la ligne du bas. Suis sa barre jusqu’à son sommet.',
       'Lis la hauteur au même niveau sur la ligne de gauche. L’unité est le millimètre.'],
     example: 'Il est tombé 6 mm de pluie mardi.',
+    studyTakeaway: 'Je repère la catégorie sur l’axe du bas. Je lis la valeur à la hauteur de la barre et j’écris son unité.',
+    studyPractice: { kind: 'practice', instruction: '', items: [{
+      prompt: 'Quelle hauteur de pluie le graphique indique-t-il pour mercredi ?', answer: '4 mm',
+      explanation: 'Le sommet de la barre de mercredi est sur la graduation 4.',
+    }] },
     visualAlt: 'Trois barres indiquent 2 mm lundi, 6 mm mardi et 4 mm mercredi.',
     chart: {
       kind: 'bars', title: 'La pluie pendant trois jours', context: '', xTitle: 'Jour', yTitle: 'Pluie (mm)',
@@ -625,9 +631,13 @@ export const mentalStrategyTheories: MathTheoryUnit[] = [
     id: `${MATH_THEORY_PREFIX}addition-dizaine-suivante`, topic: 'addition', label: 'Passer par la dizaine suivante',
     exercises: [], parts: [{
       title: 'Passer par la dizaine suivante', goal: 'Je peux couper un nombre en deux pour additionner de tête.',
-      words: [], visualAlt: 'Deux sauts de 48 à 75, en passant par 50.',
+      words: [['Dizaine suivante', 'La première dizaine entière au-dessus du nombre. Après 48, c’est 50.'], ['Décomposer', 'Écrire un nombre comme la somme de plusieurs nombres.']],
+      visualAlt: 'Deux sauts de 48 à 75, en passant par 50.',
       steps: ['Pars de 48. Pour atteindre 50, ajoute 2.', 'Décompose 27 en 2 et 25.', 'Tu as déjà ajouté 2. Ajoute les 25 qui restent.'],
       example: '48 + 27 = 48 + 2 + 25 = 50 + 25 = 75.',
+      studyTakeaway: 'J’ajoute juste assez pour atteindre la dizaine suivante. J’ajoute ensuite ce qu’il reste du nombre.',
+      studyPractice: { kind: 'practice', instruction: '', items: [{ prompt: 'Calcule 39 + 16 en passant par 40.', answer: '55',
+        explanation: 'Ajoute 1 pour atteindre 40, puis les 15 qui restent.' }] },
       jumps: { start: 48, moves: [2, 25] },
     }],
   },
@@ -635,9 +645,13 @@ export const mentalStrategyTheories: MathTheoryUnit[] = [
     id: `${MATH_THEORY_PREFIX}soustraction-en-deux-sauts`, topic: 'soustraction', label: 'Enlever les dizaines puis les unités',
     exercises: [], parts: [{
       title: 'Enlever les dizaines puis les unités', goal: 'Je sépare le nombre que je retire en dizaines et unités.',
-      words: [], visualAlt: 'De 82, on recule de 40 puis de 6.',
+      words: [['Dizaine', 'Un groupe de dix unités.'], ['Unité', 'Un objet ou un pas de 1.']],
+      visualAlt: 'De 82, on recule de 40 puis de 6.',
       steps: ['Décompose 46 en 40 et 6.', 'Enlève d’abord 40 à 82. Tu arrives à 42.', 'Enlève encore 6. Tu arrives à 36.'],
       example: '82 − 46 = 82 − 40 − 6 = 36.',
+      studyTakeaway: 'Je retire d’abord les dizaines, puis les unités. Les deux retraits ensemble valent le nombre à enlever.',
+      studyPractice: { kind: 'practice', instruction: '', items: [{ prompt: 'Calcule 74 − 32 en retirant 30 puis 2.', answer: '42',
+        explanation: '74 − 30 = 44, puis 44 − 2 = 42.' }] },
       jumps: { start: 82, moves: [-40, -6] },
     }],
   },
@@ -645,9 +659,13 @@ export const mentalStrategyTheories: MathTheoryUnit[] = [
     id: `${MATH_THEORY_PREFIX}soustraction-compter-en-avant`, topic: 'soustraction', label: 'Trouver l’écart en avançant',
     exercises: [], parts: [{
       title: 'Trouver l’écart en avançant', goal: 'J’additionne les sauts pour mesurer l’écart entre deux nombres.',
-      words: [], visualAlt: 'Les sauts de 3, 10 et 4 relient 47 à 64.',
+      words: [['Écart', 'La distance entre deux nombres.'], ['Saut', 'Un déplacement qui fait avancer ou reculer sur la droite des nombres.']],
+      visualAlt: 'Les sauts de 3, 10 et 4 relient 47 à 64.',
       steps: ['Pars du plus petit nombre, 47. Avance de 3 jusqu’à 50.', 'Avance de 10 jusqu’à 60, puis de 4 jusqu’à 64.', 'Additionne les trois sauts pour trouver la différence.'],
       example: '64 − 47 = 3 + 10 + 4 = 17.',
+      studyTakeaway: 'Je pars du plus petit nombre. J’additionne les sauts qui me mènent au plus grand nombre pour trouver l’écart.',
+      studyPractice: { kind: 'practice', instruction: '', items: [{ prompt: 'Trouve l’écart entre 38 et 53 en passant par 40 puis 50.', answer: '15',
+        explanation: 'J’avance de 2, puis de 10, puis de 3. En tout, j’avance de 15.' }] },
       jumps: { start: 47, moves: [3, 10, 4] },
     }],
   },

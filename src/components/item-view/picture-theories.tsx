@@ -1,8 +1,10 @@
 import { WorksheetImage } from '@/components/WorksheetImage'
+import { StudyTheorySheet } from '@/components/generator/StudyTheorySheet'
 import { COMPARISON_ASSETS } from '@/math/comparison'
 import type { MathItem } from '@/math/types'
 import { MathIllustratedSteps } from './math-illustrated-steps'
 import { MathTheoryPanel as Panel } from './math-theory-panel'
+import { MathStudyWords } from './math-study-words'
 import './picture-worksheets.css'
 
 type Lesson = NonNullable<MathItem['mathTheory']>
@@ -19,45 +21,46 @@ function Objects({ count, object }: { count: number; object: 'pomme' | 'cahier' 
   </span>
 }
 
-export function ComparisonTheoryView({ lesson }: { lesson: Lesson }) {
+export function ComparisonTheoryView({ lesson, page }: { lesson: Lesson; page?: 1 | 2 }) {
   const visual = !lesson.hideVisual
-  const numbered = lesson.stepNumbering === 'plain'
   return (
-    <article className="addition-theory picture-theory" data-theory-page="1" data-comparison-theory>
-      <h2>{lesson.title}</h2>
-      <div className="addition-theory-header">
-        <Panel title="Objectif" accent="goal">{lesson.goal.split('\n').filter(Boolean).map((line, i) => <p key={i}>{line}</p>)}</Panel>
-        <Panel title="Mots" accent="words"><dl className="addition-theory-key">
-          {lesson.words.map(([word, definition, , image]) => <div key={word}><dt>{word}</dt><dd>{definition}{image && <WorksheetImage {...image} />}</dd></div>)}
-        </dl></Panel>
-      </div>
-      <Panel title="Je découvre" number={1} plain={numbered}>
-        <div className="comparison-discovery">
-          {examples.map(({ left, right, sign, sentence }) => <figure key={sign}>
-            {visual && <div className="comparison-objects"><Objects count={left} object="pomme" /><strong>{sign}</strong><Objects count={right} object="pomme" /></div>}
-            <figcaption>{sentence}</figcaption>
-          </figure>)}
+    <StudyTheorySheet className="picture-theory" data-math-model data-theory-page={page ?? 1} data-comparison-theory>
+      {page !== 2 && <>
+        <h2>{lesson.title}</h2>
+        <div className="addition-theory-header">
+          <Panel title="Objectif" accent="goal">{lesson.goal.split('\n').filter(Boolean).map((line, i) => <p key={i}>{line}</p>)}</Panel>
+          <Panel title="Mots" accent="words"><MathStudyWords lesson={lesson} /></Panel>
         </div>
-      </Panel>
-      <Panel title="Je comprends" number={2} plain={numbered}>
-        {lesson.steps.length > 0 && <ol className="picture-steps">{lesson.steps.map((step, i) => <li key={i}>{step}</li>)}</ol>}
-        <p>Le côté ouvert du signe est tourné vers le plus grand nombre.</p>
-        {visual && <div className="comparison-memory" aria-label="Le signe vu dans les deux sens"><strong>2 &lt; 4</strong><strong>4 &gt; 2</strong></div>}
-      </Panel>
-      <Panel title="J’utilise" number={3} plain={numbered}>
-        <div className="comparison-in-use">
-          {visual && <WorksheetImage src={lesson.visualSrc || COMPARISON_ASSETS + 'cahiers.webp'} alt={lesson.visualAlt} />}
-          <div><p>Salomé a 5 cahiers. Minh a 4 cahiers.</p>
-            {visual && <div className="comparison-objects"><Objects count={5} object="cahier" /><strong>&gt;</strong><Objects count={4} object="cahier" /></div>}
-            {lesson.example && <p><strong>{lesson.example}</strong></p>}
+        <Panel title="Je découvre">
+          <div className="comparison-discovery">
+            {examples.map(({ left, right, sign, sentence }) => <figure key={sign}>
+              {visual && <div className="comparison-objects"><Objects count={left} object="pomme" /><strong>{sign}</strong><Objects count={right} object="pomme" /></div>}
+              <figcaption>{sentence}</figcaption>
+            </figure>)}
           </div>
-        </div>
-      </Panel>
-      <Panel title="Je retiens" number={4} accent="summary" plain={numbered}>
-        <div className="comparison-memory">{examples.map(({ sign, sentence }) =>
-          <p key={sign}>{visual && <strong className="comparison-mark">{sign}</strong>}{sentence}</p>)}</div>
-      </Panel>
-    </article>
+        </Panel>
+      </>}
+      {page !== 1 && <>
+        <Panel title="Je comprends">
+          {lesson.steps.length > 0 && <ol className="picture-steps">{lesson.steps.map((step, i) => <li key={i}>{step}</li>)}</ol>}
+          <p>Le côté ouvert du signe est tourné vers le plus grand nombre.</p>
+          {visual && <div className="comparison-memory" aria-label="Le signe vu dans les deux sens"><strong>2 &lt; 4</strong><strong>4 &gt; 2</strong></div>}
+        </Panel>
+        <Panel title="J’utilise">
+          <div className="comparison-in-use">
+            {visual && <WorksheetImage src={lesson.visualSrc || COMPARISON_ASSETS + 'cahiers.webp'} alt={lesson.visualAlt} />}
+            <div><p>Salomé a 5 cahiers. Minh a 4 cahiers.</p>
+              {visual && <div className="comparison-objects"><Objects count={5} object="cahier" /><strong>&gt;</strong><Objects count={4} object="cahier" /></div>}
+              {lesson.example && <p><strong>{lesson.example}</strong></p>}
+            </div>
+          </div>
+        </Panel>
+        <Panel title="Je retiens" accent="summary">
+          <div className="comparison-memory">{examples.map(({ sign, sentence }) =>
+            <p key={sign}>{visual && <strong className="comparison-mark">{sign}</strong>}{sentence}</p>)}</div>
+        </Panel>
+      </>}
+    </StudyTheorySheet>
   )
 }
 
@@ -77,35 +80,32 @@ function Ruler({ measure }: { measure: number }) {
 }
 
 export function RulerTheoryView({ lesson, page }: { lesson: Lesson; page?: 1 | 2 }) {
-  const plain = lesson.stepNumbering === 'plain'
-  return <article className="addition-theory picture-theory is-geometry-theory" data-theory-page={page ?? 1} data-ruler-theory>
-    <h2>{lesson.title}</h2>
+  const plain = lesson.stepNumbering !== 'circle'
+  return <StudyTheorySheet className="picture-theory is-geometry-theory" data-math-model data-theory-page={page ?? 1} data-ruler-theory>
     {page !== 2 && <>
+      <h2>{lesson.title}</h2>
       <div className="addition-theory-header math-study-pair">
         <Panel title="Objectif" accent="goal"><p>{lesson.goal}</p></Panel>
-        <Panel title="Mots" accent="words"><dl className="math-study-words">
-          {lesson.words.map(([word, text, , image]) => <div key={word}>
-            <dt>{word}</dt><dd>{text}{!lesson.hideVisual && image && <WorksheetImage {...image} />}</dd>
-          </div>)}
-        </dl></Panel>
+        <Panel title="Mots" accent="words"><MathStudyWords lesson={lesson} /></Panel>
       </div>
-      <Panel title="Je découvre" number={1} plain={plain}>
+      <Panel title="Je découvre">
         {!lesson.hideVisual && (lesson.visualSrc ? <WorksheetImage src={lesson.visualSrc} alt={lesson.visualAlt} /> : <Ruler measure={5} />)}
         <p>{lesson.example}</p>
       </Panel>
     </>}
     {page !== 1 && <>
-      <Panel title="Je mesure" number={2} plain={plain}>
+      <Panel title="Je comprends">
         <MathIllustratedSteps steps={lesson.steps} lessonKey={lesson.hideVisual ? undefined : 'regle-zero'} plain={plain} />
       </Panel>
-      <div className="addition-theory-header">
-        <Panel title="Attention !" accent="attention">
-          <p>Le bord de la règle peut être avant le zéro. Place le premier point sur le trait du zéro.</p>
-        </Panel>
-        <Panel title="Je retiens" accent="summary">
-          <p>Je pars de zéro. Je lis la longueur au deuxième point. J’écris cm après le nombre.</p>
-        </Panel>
-      </div>
+      <Panel title="J’utilise">
+        <p>La bande de papier commence au zéro. Son autre bout arrive au trait 6. Elle mesure <strong>6 cm</strong>.</p>
+      </Panel>
+      <Panel title="Attention !" accent="attention">
+        <p>Le bord de la règle peut être avant le zéro. Place le premier point sur le trait du zéro.</p>
+      </Panel>
+      <Panel title="Je retiens" accent="summary">
+        <p>Je pars de zéro. Je lis la longueur au deuxième point. J’écris cm après le nombre.</p>
+      </Panel>
     </>}
-  </article>
+  </StudyTheorySheet>
 }

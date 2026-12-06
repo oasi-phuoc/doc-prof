@@ -3,18 +3,13 @@ import type { AdditionTheoryContent } from '@/math/addition-theory-content'
 import { ADDITION_THEORY } from '@/math/theory-lessons'
 import type { MathItem } from '@/math/types'
 import { WorksheetImage } from '@/components/WorksheetImage'
+import { StudyTheorySheet } from '@/components/generator/StudyTheorySheet'
 import { additionAppleImage, AdditionAppleBox, AdditionCount, AdditionGroups, AdditionObjectGroup, AdditionSymbol } from './addition-theory-visuals'
 import { MathTheoryPanel as Panel } from './math-theory-panel'
+import { MathStudyWords } from './math-study-words'
 
 type Lesson = NonNullable<MathItem['mathTheory']>
 type Sheet = NonNullable<Lesson['additionSheet']>
-
-const wordMarkers = {
-  introduction: ['2', '+', '3'],
-  decomposition: ['20', '4', '24'],
-  trou: ['2', '□', '5'],
-  colonne: ['2', '7', '42'],
-} as const
 
 const memoryMap = {
   introduction: ['2 groupes', 'Le signe +', 'Le total'],
@@ -57,7 +52,9 @@ function AdditionDiscovery({ scene, showImages, customVisual, apple }: {
                 </table> : counts?.map((count, group) => <AdditionObjectGroup key={group} object={scene.object} count={count} />)}
               </div>)
           )}
-          <figcaption><strong>{speaker}&nbsp;:</strong> {text}</figcaption>
+          <figcaption className="theory-comic-exchange"><p data-speaker-side={index % 2 === 0 ? 'left' : 'right'}>
+            <span className="visually-hidden">{speaker} </span>{text}
+          </p></figcaption>
         </figure>
       ))}
     </div>
@@ -182,52 +179,40 @@ function IllustratedCalculations({ steps, showImages }: { steps: string[]; showI
   )
 }
 
-export function AdditionTheoryView({ lesson, sheet }: { lesson: Lesson; sheet: Sheet }) {
+export function AdditionTheoryView({ lesson, sheet, page }: { lesson: Lesson; sheet: Sheet; page?: 1 | 2 | 3 }) {
   const content: AdditionTheoryContent = ADDITION_THEORY[sheet.lesson].content
   const { scene } = content
   const intro = sheet.lesson === 'introduction'
-  const firstPracticeStep = intro ? 3 : 4
   const goals = lesson.goal.split('\n').filter(Boolean)
-  const plain = lesson.stepNumbering === 'plain'
   const customVisual = !lesson.hideVisual && lesson.visualSrc
     ? <WorksheetImage src={lesson.visualSrc} alt={lesson.visualAlt} />
     : undefined
   const { example } = lesson
 
   return (
-    <article className="addition-theory" data-addition-theory={sheet.lesson} data-theory-page={sheet.page}>
-      <h2>{lesson.title}</h2>
+    <StudyTheorySheet data-math-model data-addition-theory={sheet.lesson} data-theory-page={sheet.page}>
+      {sheet.page === 1 && page !== 2 && <h2>{lesson.title}</h2>}
       {sheet.page === 1 ? (
         <>
-          {lesson.heading && lesson.heading !== lesson.title && <p><strong>{lesson.heading}</strong></p>}
-          <div className="addition-theory-header">
-            {goals.length > 0 && <Panel title="Objectif" accent="goal">
-              <p><strong>Tu apprends à</strong></p>
-              <ul role="list">
-                {goals.map((goal, index) => <li key={index}>{goal}</li>)}
-              </ul>
-            </Panel>}
-            <Panel title="Mots" accent="words">
-              <dl className="addition-theory-key">
-                {content.legend.map((name, index) => (
-                  <div key={name}>
-                    <dt className={`addition-theory-key-${index}`}>{wordMarkers[sheet.lesson][index]}</dt>
-                    <dd>{name}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Panel>
-          </div>
-          {content.reminder && <Panel title="Je me souviens" number={1} plain={plain}>
-            <div className="addition-theory-reminder">
-              <p>{content.reminder}</p>
-              {!lesson.hideVisual && <AdditionCount count={sheet.lesson === 'trou' ? 5 : 10} />}
+          {page !== 2 && <>
+            {lesson.heading && lesson.heading !== lesson.title && <p><strong>{lesson.heading}</strong></p>}
+            <div className="addition-theory-header">
+              {goals.length > 0 && <Panel title="Objectif" accent="goal">
+                {goals.map((goal, index) => <p key={index}>{goal}</p>)}
+              </Panel>}
+              <Panel title="Mots" accent="words">
+                <MathStudyWords lesson={lesson} />
+              </Panel>
             </div>
-          </Panel>}
-          <Panel title="Je découvre" number={intro ? 1 : 2} plain={plain}>
-            <AdditionDiscovery scene={scene} showImages={!lesson.hideVisual} customVisual={customVisual} apple={intro} />
-          </Panel>
-          <Panel title="Je comprends" number={intro ? 2 : 3} plain={plain}>
+            <Panel title="Je découvre">
+              {content.reminder && <div className="addition-theory-reminder">
+                <p>{content.reminder}</p>
+                {!lesson.hideVisual && <AdditionCount count={sheet.lesson === 'trou' ? 5 : 10} />}
+              </div>}
+              <AdditionDiscovery scene={scene} showImages={!lesson.hideVisual} customVisual={customVisual} apple={intro} />
+            </Panel>
+          </>}
+          {page !== 1 && <Panel title="Je comprends">
             {intro ? (
               <>
                 {lesson.words.length > 0 && <AppleVocabulary words={lesson.words} left={scene.left} right={scene.right} showImages={!lesson.hideVisual} />}
@@ -253,60 +238,64 @@ export function AdditionTheoryView({ lesson, sheet }: { lesson: Lesson; sheet: S
                 </div>
               </>
             )}
-          </Panel>
+          </Panel>}
         </>
       ) : (
         <>
-          {lesson.heading && <p><strong>{lesson.heading}</strong></p>}
-          <Panel title="Je forme" number={firstPracticeStep} plain={plain}>
-            {intro ? (
-              <div className="addition-theory-practice">
-                <SignReading />
-                {customVisual}
-                {lesson.steps.length > 0 && <IllustratedCalculations steps={lesson.steps} showImages={!lesson.hideVisual} />}
-                {example && <p><Formula text={example} /></p>}
-                <p className="addition-theory-example-reading">On lit « quatre plus cinq égale neuf ».</p>
-              </div>
-            ) : (
-              <div className="addition-theory-rule-visual">
-                {lesson.steps.length > 0 && <ul role="list">
-                  {lesson.steps.map((step, index) => <li key={index}><Formula text={step} /></li>)}
-                </ul>}
-                {customVisual || (sheet.lesson === 'colonne' && !lesson.hideVisual && <ColumnAddition left={27} right={15} />)}
-              </div>
-            )}
-            {!intro && example && <p><Formula text={example} /></p>}
-          </Panel>
-          <Panel title="J’utilise" number={firstPracticeStep + 1} plain={plain}>
-            <div className="addition-theory-examples">
-              {content.examples.map(({ context, object, left, right, question, answer, calculation }) => (
-                <div className="addition-theory-example" key={context}>
-                  <p><strong>{context}</strong></p>
-                  {!lesson.hideVisual && <AdditionGroups object={object} left={left} right={right} />}
-                  <p>{question}</p>
-                  <p><strong>{answer}</strong></p>
-                  <p><Formula text={calculation} /></p>
+          {page !== 3 && <>
+            {lesson.heading && <p><strong>{lesson.heading}</strong></p>}
+            <Panel title="Je forme">
+              {intro ? (
+                <div className="addition-theory-practice">
+                  <SignReading />
+                  {customVisual}
+                  {lesson.steps.length > 0 && <IllustratedCalculations steps={lesson.steps} showImages={!lesson.hideVisual} />}
+                  {example && <p><Formula text={example} /></p>}
+                  <p className="addition-theory-example-reading">On lit « quatre plus cinq égale neuf ».</p>
                 </div>
-              ))}
-            </div>
-          </Panel>
-          <Panel title="Attention !" number={firstPracticeStep + 2} accent="attention" plain={plain}>
-            {intro && <p>{content.warning.explanation}</p>}
-            <div className="addition-theory-warning">
-              <p>{!intro && <span aria-label="Faux">×</span>} {content.warning.wrong}</p>
-              <p><span aria-label="Juste">✓</span> <strong>{content.warning.right}</strong></p>
-            </div>
-            {!intro && <p>{content.warning.explanation}</p>}
-          </Panel>
-          <Panel title="Je retiens" number={firstPracticeStep + 3} accent="summary" plain={plain}>
-            {intro && <AppleSummary left={scene.left} right={scene.right} showImages={!lesson.hideVisual} />}
-            {goals.map((goal, index) => <p key={index}><strong>{goal}</strong></p>)}
-            {!intro && <ul role="list" className="addition-theory-memory">
-              {memoryMap[sheet.lesson].map((branch) => <li key={branch}>{branch}</li>)}
-            </ul>}
-          </Panel>
+              ) : (
+                <div className="addition-theory-rule-visual">
+                  {lesson.steps.length > 0 && <ul role="list">
+                    {lesson.steps.map((step, index) => <li key={index}><Formula text={step} /></li>)}
+                  </ul>}
+                  {customVisual || (sheet.lesson === 'colonne' && !lesson.hideVisual && <ColumnAddition left={27} right={15} />)}
+                </div>
+              )}
+              {!intro && example && <p><Formula text={example} /></p>}
+            </Panel>
+            <Panel title="J’utilise">
+              <div className="addition-theory-examples">
+                {content.examples.map(({ context, object, left, right, question, answer, calculation }) => (
+                  <div className="addition-theory-example" key={context}>
+                    <p><strong>{context}</strong></p>
+                    {!lesson.hideVisual && <AdditionGroups object={object} left={left} right={right} />}
+                    <p>{question}</p>
+                    <p><strong>{answer}</strong></p>
+                    <p><Formula text={calculation} /></p>
+                  </div>
+                ))}
+              </div>
+            </Panel>
+          </>}
+          {page !== 2 && <>
+            <Panel title="Attention !" accent="attention">
+              {intro && <p>{content.warning.explanation}</p>}
+              <div className="addition-theory-warning">
+                <p>{!intro && <span aria-label="Faux">×</span>} {content.warning.wrong}</p>
+                <p><span aria-label="Juste">✓</span> <strong>{content.warning.right}</strong></p>
+              </div>
+              {!intro && <p>{content.warning.explanation}</p>}
+            </Panel>
+            <Panel title="Je retiens" accent="summary">
+              {intro && <AppleSummary left={scene.left} right={scene.right} showImages={!lesson.hideVisual} />}
+              {goals.map((goal, index) => <p key={index}><strong>{goal}</strong></p>)}
+              {!intro && <ul role="list" className="addition-theory-memory">
+                {memoryMap[sheet.lesson].map((branch) => <li key={branch}>{branch}</li>)}
+              </ul>}
+            </Panel>
+          </>}
         </>
       )}
-    </article>
+    </StudyTheorySheet>
   )
 }

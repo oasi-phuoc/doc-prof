@@ -2,7 +2,9 @@ import { useMemo } from 'react'
 import { numberToFrench } from '@/francais/french-numbers'
 import type { NumberDrawing } from '@/math/number-reading'
 import type { PreviewMode } from '@/math/types'
+import { StudyTheorySheet } from '@/components/generator/StudyTheorySheet'
 import { AudioQr } from './AudioQr'
+import { MathTheoryPanel } from './math-theory-panel'
 import './number-reading.css'
 
 const chart = [
@@ -24,27 +26,38 @@ const markedWords: Record<number, string> = {
 
 export function FrenchNumberChart({ title }: { title: string }) {
   return (
-    <article className="addition-theory french-number-chart">
+    <StudyTheorySheet className="french-number-chart" data-math-model>
       <h2>{title}</h2>
-      <table aria-label="Les nombres en chiffres et en lettres"><tbody>
-        {chart.map((row, index) => <tr key={index}>{row.map(number => (
-          <td key={number}>
-            <span className="french-number-digit">{number}</span>
-            <span>{(markedWords[number] ?? numberToFrench(number)).split(/(\[[^\]]+\]|\([^)]+\))/u).map((part, i) =>
-              part.startsWith('[') ? <span key={i} className="french-number-sound">{part.slice(1, -1)}</span>
-                : part.startsWith('(') ? <span key={i} className="french-number-silent">{part.slice(1, -1)}</span>
-                  : part)}</span>
-          </td>
-        ))}</tr>)}
-      </tbody></table>
-      <div className="french-number-listening">
-        <p>Écoute les nombres de haut en bas, une colonne à la fois.</p>
-        <a href={chartAudio} target="_blank" rel="noreferrer">
-          <span>Denise −25 %</span>
-          <AudioQr src={chartAudio} label="Écouter les nombres de la fiche" placeholder="french-number-qr-placeholder" />
-        </a>
-      </div>
-    </article>
+      <MathTheoryPanel title="Objectif" accent="goal"><p>Je lis un nombre en chiffres et je le dis en français.</p></MathTheoryPanel>
+      <MathTheoryPanel title="Je découvre">
+        <table className="theory-table has-col-head" aria-label="Les nombres en chiffres et en lettres">
+          <thead><tr><th scope="col">1 à 10</th><th scope="col">11 à 20</th><th scope="col">Après 20</th></tr></thead>
+          <tbody>
+            {chart.map((row, index) => <tr key={index}>{row.map(number => (
+              <td key={number}>
+                <span className="french-number-digit">{number}</span>
+                <span>{(markedWords[number] ?? numberToFrench(number)).split(/(\[[^\]]+\]|\([^)]+\))/u).map((part, i) =>
+                  part.startsWith('[') ? <span key={i} className="french-number-sound">{part.slice(1, -1)}</span>
+                    : part.startsWith('(') ? <span key={i} className="french-number-silent">{part.slice(1, -1)}</span>
+                      : part)}</span>
+              </td>
+            ))}</tr>)}
+          </tbody>
+        </table>
+      </MathTheoryPanel>
+      <MathTheoryPanel title="Je retiens" accent="summary">
+        <div className="french-number-listening">
+          <div>
+            <p>On dit « vingt et un », puis « vingt-deux ». La fiche emploie « septante », « huitante » et « nonante ».</p>
+            <p>Écoute les nombres de haut en bas, une colonne à la fois.</p>
+          </div>
+          <a href={chartAudio} target="_blank" rel="noreferrer">
+            <span>Denise −25 %</span>
+            <AudioQr src={chartAudio} label="Écouter les nombres de la fiche" placeholder="french-number-qr-placeholder" />
+          </a>
+        </div>
+      </MathTheoryPanel>
+    </StudyTheorySheet>
   )
 }
 

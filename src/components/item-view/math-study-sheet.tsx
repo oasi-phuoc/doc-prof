@@ -1,11 +1,14 @@
 import type { ReactNode } from 'react'
 import type { MathTheoryRole } from '@/math/theory-lessons'
 import type { SubtractionTheoryExample } from '@/math/subtraction-theory'
-import type { MathItem } from '@/math/types'
+import type { MathItem, PreviewMode } from '@/math/types'
+import { StudyTheorySheet } from '@/components/generator/StudyTheorySheet'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { MathIllustratedSteps } from './math-illustrated-steps'
 import { MathTheoryPanel } from './math-theory-panel'
+import { MathStudyWords } from './math-study-words'
 import { SubtractionColumn, SubtractionObjectRow } from './subtraction'
+import { TheoryBlockView } from './problems'
 import './math-study-sheet.css'
 
 type Lesson = NonNullable<MathItem['mathTheory']>
@@ -19,12 +22,15 @@ function isCalculation(sentence: string) {
   return /[=≈×÷<>]/u.test(math) && !/\p{L}{3,}/u.test(math)
 }
 
-export function MathStudySheet({ lesson, image, page, stepsKey, stepsOnSecondPage }: {
+export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnSecondPage, separateSummary, mode }: {
   lesson: Lesson
   image?: string
-  page?: 1 | 2
+  visual?: ReactNode
+  page?: 1 | 2 | 3
   stepsKey?: string
   stepsOnSecondPage?: boolean
+  separateSummary?: boolean
+  mode?: PreviewMode
 }) {
   const { guide, subtraction } = lesson
   const geometry = guide?.geometry
@@ -32,10 +38,10 @@ export function MathStudySheet({ lesson, image, page, stepsKey, stepsOnSecondPag
   const context = geometry?.context ?? subtraction?.context ?? (lesson.heading === lesson.title ? undefined : lesson.heading)
   const recall = geometry?.recall ?? subtraction?.recall
   const warning = subtraction?.warning ?? guide?.warning
-  const takeaway = subtraction?.takeaway ?? guide?.takeaway
+  const takeaway = subtraction?.takeaway ?? guide?.takeaway ?? lesson.studyTakeaway ?? lesson.steps.at(-1)
   const examples: readonly SubtractionTheoryExample[] = subtraction?.examples ?? geometry?.examples ?? []
   const reading = lesson.example.trim().split(/(?<=[.!?])\s+/u).filter(Boolean)
-  const plain = lesson.stepNumbering === 'plain'
+  const plain = lesson.stepNumbering !== 'circle'
   const showImages = !lesson.hideVisual
   const wordRoles = new Map(lesson.words.map(([word, , role]) => [word, wordRole(word, role)]))
   const highlight = (text: string): ReactNode => subtraction ? text.split(/(\d+|−|□)/u).map((part, index) => {
@@ -50,11 +56,11 @@ export function MathStudySheet({ lesson, image, page, stepsKey, stepsOnSecondPag
       ? 'Combien en a-t-on enlevés ?' : `On en enlève ${objects.removed}.` },
     { group: { ...objects, start: objects.start - objects.removed, removed: 0 }, text: `Il en reste ${objects.start - objects.removed}.` },
   ] : undefined
-  const discovery = showImages && (
+  const discovery = showImages && (visual ?? (
     image ? <WorksheetImage src={image} alt={lesson.visualAlt} />
       : subtraction?.objects ? <SubtractionObjectRow {...subtraction.objects} transparent />
         : subtraction?.column ? <SubtractionColumn numbers={subtraction.column} /> : null
-  )
+  ))
   const sections: { title: string; content: ReactNode }[] = []
   if (context || recall || discovery) sections.push({
     title: 'Je découvre',
@@ -85,7 +91,7 @@ export function MathStudySheet({ lesson, image, page, stepsKey, stepsOnSecondPag
   })
   const openingCount = stepsOnSecondPage ? discoveryCount : sections.length
   if (reading.length) sections.push({
-    title: 'Je forme',
+    title: examples.length || lesson.studyPractice ? 'Je forme' : 'J’utilise',
     content: reading.map((text, index) => (
       <p className={isCalculation(text) ? 'math-study-calculation' : undefined} key={index}>{highlight(text)}</p>
     )),
@@ -106,31 +112,28 @@ export function MathStudySheet({ lesson, image, page, stepsKey, stepsOnSecondPag
       </div>
     ),
   })
-  const shownSections = page === 1 ? sections.slice(0, openingCount) : page === 2 ? sections.slice(openingCount) : sections
+  else if (lesson.studyPractice) sections.push({
+    title: 'J’utilise',
+    content: <TheoryBlockView item={{ layout: 'theory', answer: '', theoryBlock: lesson.studyPractice }} mode={mode} study />,
+  })
+  const opening = page == null || page === 1
+  const shownSections = page === 1 ? sections.slice(0, openingCount) : page === 2 ? sections.slice(openingCount) : page === 3 ? [] : sections
+  const showSummary = page == null || page === 3 || page === 2 && !separateSummary
 
   return (
-    <article className={`addition-theory math-study-sheet${stepsKey ? ' is-geometry-theory' : ''}`} data-math-study-page={page}>
-      <h2>{lesson.title}</h2>
-      {page !== 2 && (objectives.length > 0 || lesson.words.length > 0) && <div className="addition-theory-header math-study-pair">
+    <StudyTheorySheet className={`math-study-sheet${stepsKey ? ' is-geometry-theory' : ''}`} data-math-model data-math-study-page={page}>
+      {opening && <h2>{lesson.title}</h2>}
+      {opening && (objectives.length > 0 || lesson.words.length > 0) && <div className="addition-theory-header math-study-pair">
         {objectives.length > 0 && <MathTheoryPanel title="Objectif" accent="goal">
           <ul role="list">{objectives.map((text, index) => <li key={index}>{text}</li>)}</ul>
         </MathTheoryPanel>}
-        {lesson.words.length > 0 && <MathTheoryPanel title="Mots" accent="words">
-          <dl className="math-study-words">{lesson.words.map(([word, meaning, role, visual], index) => (
-            <div key={index}>
-              <dt data-math-role={wordRole(word, role)}>{word}</dt>
-              <dd>{meaning}{showImages && visual && <WorksheetImage {...visual} />}</dd>
-            </div>
-          ))}</dl>
-        </MathTheoryPanel>}
+        {lesson.words.length > 0 && <MathTheoryPanel title="Mots" accent="words"><MathStudyWords lesson={lesson} /></MathTheoryPanel>}
       </div>}
-      {shownSections.map(({ title, content }, index) => (
-        <MathTheoryPanel key={title} title={title} number={(page === 2 ? openingCount : 0) + index + 1} plain={plain}>{content}</MathTheoryPanel>
+      {shownSections.map(({ title, content }) => (
+        <MathTheoryPanel key={title} title={title}>{content}</MathTheoryPanel>
       ))}
-      {page !== 1 && (warning || takeaway) && <div className="addition-theory-header math-study-pair">
-        {warning && <MathTheoryPanel title="Attention !" accent="attention"><p>{warning}</p></MathTheoryPanel>}
-        {takeaway && <MathTheoryPanel title="Je retiens" accent="summary"><p>{takeaway}</p></MathTheoryPanel>}
-      </div>}
-    </article>
+      {showSummary && warning && <MathTheoryPanel title="Attention !" accent="attention"><p>{warning}</p></MathTheoryPanel>}
+      {showSummary && takeaway && <MathTheoryPanel title="Je retiens" accent="summary"><p>{takeaway}</p></MathTheoryPanel>}
+    </StudyTheorySheet>
   )
 }

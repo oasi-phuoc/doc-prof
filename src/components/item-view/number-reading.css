@@ -10,11 +10,11 @@
 .a5-half .french-number-chart td { padding: 1.3mm 1.2mm; }
 .french-number-listening {
   display: grid;
-  justify-items: center;
-  gap: 1.5mm;
-  text-align: center;
-  font-size: .85em;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--study-card-gap);
 }
+.french-number-listening p + p { margin-top: .5em; }
 .french-number-listening a {
   display: grid;
   justify-items: center;
@@ -23,6 +23,9 @@
   text-decoration: none;
 }
 .french-number-listening .print-audio-qr { width: 26mm; height: 26mm; }
+.a5-half .french-number-chart .theory-table { line-height: 1.13; }
+.a5-half .french-number-chart .theory-table :is(td, th) { padding-block: .35mm; }
+.a5-half .french-number-listening .print-audio-qr { width: 20mm; height: 20mm; }
 .connect-number-drawing { margin: 0 auto; width: min(100%, var(--connect-number-width, 122mm)); }
 .connect-number-drawing figcaption {
   font-size: 11pt;

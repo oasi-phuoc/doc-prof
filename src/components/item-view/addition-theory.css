@@ -105,15 +105,9 @@
   background-color: var(--addition-fill);
 }
 .addition-theory-step.is-summary .addition-theory-frame { border-width: 2px; }
-.addition-theory-key > div {
-  display: grid;
-  grid-template-columns: 3ch 1fr;
-  gap: 2mm;
-}
-.addition-theory-key dt { font-weight: 700; text-align: center; }
-.addition-theory-key-0, .addition-theory-expression-given { color: #1f4e9c; }
-.addition-theory-key-1, .addition-theory-expression-operation { color: #ad3024; }
-.addition-theory-key-2, .addition-theory-expression-result { color: #17692f; }
+.addition-theory-expression-given { color: #1f4e9c; }
+.addition-theory-expression-operation { color: #ad3024; }
+.addition-theory-expression-result { color: #17692f; }
 .addition-theory-equation { font-weight: 700; white-space: nowrap; }
 .addition-theory-expression-operation { font-size: 1.07em; }
 .addition-theory-expression-result { text-decoration: underline dotted; text-underline-offset: 0.18em; }

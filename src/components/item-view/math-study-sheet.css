@@ -8,29 +8,9 @@
 .math-study-sheet .addition-theory-step h3 { font-size: 14pt; }
 .math-study-pair > :only-child { grid-column: 1 / -1; }
 
-.math-study-words {
-  display: grid;
-  gap: .35em;
-}
-
-.math-study-words > div {
-  display: grid;
-  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
-  column-gap: .5em;
-  overflow-wrap: anywhere;
-}
-
-.math-study-words dt,
 .math-study-examples h4,
 .math-study-calculation {
   font-weight: 700;
-}
-
-.math-study-words dd img {
-  display: block;
-  max-width: 100%;
-  max-height: 15mm;
-  object-fit: contain;
 }
 
 .math-study-sheet [data-math-role="given"] { color: #214e90; }
@@ -164,7 +144,6 @@
 
 .a5-half .math-study-sheet .addition-theory-step h3 { font-size: 11pt; }
 .a5-half .math-study-discovery figure > img { max-height: 25mm; }
-.a5-half .math-study-words dd img { max-height: 12mm; }
 
 .a5-half .subtraction-object-row img {
   width: 10mm;

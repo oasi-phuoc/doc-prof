@@ -275,20 +275,19 @@ export function WorksheetSheet({
   const connectNumbersPage = blocks[0]?.exerciseType === CONNECT_NUMBERS
   const hasStudyTheory = blocks.some(isStudyTheoryBlock)
   const studyOpening = blocks.some((block) => (block.itemOffset ?? 0) === 0 && isStudyTheoryBlock(block))
-  const healthStudy = page.domain === 'santé' && hasMathTheory
-  const theoryModelTitle = hasStudyTheory || healthStudy
+  const modeledMath = mathStudyLayout && hasMathTheory
+  const theoryModelTitle = hasStudyTheory || modeledMath
     ? page.items[0]?.grammarStudy?.title ?? page.items[0]?.mathTheory?.title ?? blocks[0]?.title : undefined
-  const theoryModelOpening = studyOpening || healthStudy && (blocks[0]?.itemOffset ?? 0) === 0 && blocks[0]?.mathStudyPage !== 2
-  const mathStudyOpening = mathStudyLayout && hasMathTheory && (page.blocks[0]?.itemOffset ?? 0) === 0 && page.blocks[0]?.mathStudyPage !== 2 &&
+  const theoryModelOpening = studyOpening || modeledMath && (blocks[0]?.itemOffset ?? 0) === 0 && (blocks[0]?.mathStudyPage ?? 1) === 1 &&
     page.items.some(({ mathTheory }) => mathTheory && mathTheory.additionSheet?.page !== 2)
   const realMapPart = page.blocks[0]?.realMapPart
   const geometryContinuation = page.domain === 'géométrie' && page.blocks[0]?.mathStudyPage === 2
   const showHeader =
     !hideChrome && !isJeuxSheet && !geometryContinuation && !page.cePosterSheet && realMapPart !== 'questions' &&
-    (hasStudyTheory || healthStudy ? theoryModelOpening : Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson || mathStudyOpening)
+    (hasStudyTheory || modeledMath ? theoryModelOpening : Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson)
   const showFooter = !hideChrome && !isJeuxSheet
   const hasGuidedGrammar = page.items.some(({ grammarStudy }) => grammarStudy?.strict && !grammarStudy.source)
-  const compactMathHeader = !theoryModelTitle && (hasGuidedGrammar || (page.domain === 'géométrie' && hasMathTheory) || Boolean(asHalf) && (
+  const compactMathHeader = Boolean(asHalf && modeledMath && page.domain !== 'santé') || !theoryModelTitle && (hasGuidedGrammar || Boolean(asHalf) && (
     hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects }) => subtractionObjects) || page.blocks.some(({ exerciseType }) =>
       Boolean(picturePracticeCapacity(exerciseType, true)) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType))))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'

@@ -18,15 +18,15 @@
   --addition-fill: transparent;
 }
 
-.study-theory[data-black-frames] [data-study-role="objective"] > section {
+.study-theory[data-black-frames] .addition-theory-step.is-goal {
   --addition-fill: var(--study-objective-fill);
 }
 
-.study-theory[data-black-frames] [data-study-role="words"] > section {
+.study-theory[data-black-frames] .addition-theory-step.is-words {
   --addition-fill: var(--study-words-fill);
 }
 
-.study-theory[data-black-frames] [data-study-role="warning"] > section {
+.study-theory[data-black-frames] .addition-theory-step.is-attention {
   --addition-fill: var(--study-warning-fill);
 }
 
@@ -34,6 +34,71 @@
 .study-theory[data-black-frames] .study-theory-stage { break-inside: avoid; }
 .study-theory[data-black-frames] .study-theory-stage-intro { padding-bottom: var(--study-card-gap); }
 .study-theory[data-black-frames] .addition-theory-step > h3 { color: inherit; }
+
+.study-theory[data-black-frames][data-math-model] {
+  font-size: var(--study-size);
+  line-height: 1.28;
+}
+.study-theory[data-black-frames][data-math-model] > h2 { font-size: 23pt; }
+.study-theory[data-black-frames][data-math-model] .addition-theory-step > h3 { font-size: 16pt; }
+.study-theory[data-black-frames][data-math-model] .addition-theory-header {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+}
+.study-theory[data-black-frames][data-math-model] .addition-theory-header > :only-child { grid-column: 1 / -1; }
+.study-theory[data-black-frames][data-math-model] .math-study-discovery { gap: var(--study-card-gap); }
+.study-theory[data-black-frames][data-math-model] .math-study-steps.is-illustrated { gap: var(--study-card-gap); }
+.study-theory[data-black-frames][data-math-model] .math-study-steps.is-illustrated li {
+  border: 1px solid;
+  border-radius: var(--study-card-radius);
+  padding: 5px;
+}
+.study-theory[data-black-frames][data-math-model] .math-study-steps .addition-theory-number.is-plain { color: inherit; }
+.study-theory[data-black-frames][data-math-model] .addition-theory-equation { white-space: normal; }
+.study-theory[data-math-model][data-addition-theory="introduction"] { --addition-scene-height: 22mm; }
+.study-theory[data-math-model] .addition-theory-definitions.is-apple-glossary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.study-theory[data-math-model] .addition-theory-apple-vocabulary-row {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding: 6px;
+  border: 1px solid;
+  border-radius: var(--study-card-radius);
+}
+.study-theory[data-math-model] .addition-theory-apple-vocabulary-row .addition-theory-apple-vocabulary-visual {
+  grid-area: 3 / 1;
+  margin-top: 3px;
+}
+.study-theory[data-math-model] .addition-theory-apple-discovery .theory-comic-exchange { font-size: .9em; }
+.study-theory[data-math-model] .addition-theory-apple-summary li {
+  border: 1px solid;
+  border-radius: var(--study-card-radius);
+  padding: 6px;
+  background: var(--study-objective-fill);
+}
+.study-theory[data-math-model] .addition-theory-apple-summary li:nth-child(2) { background: var(--study-words-fill); }
+.study-theory[data-math-model] .addition-theory-apple-summary li:nth-child(3) { background: var(--study-warning-fill); }
+.study-theory[data-math-model] .addition-theory-place-value {
+  border: 1px solid;
+  border-radius: var(--study-card-radius);
+  border-spacing: 0;
+  overflow: hidden;
+}
+.study-theory[data-math-model] .addition-theory-place-value thead th { background: var(--study-table-head); }
+.study-theory[data-black-frames][data-math-model] :is(.addition-theory-example, .math-study-examples > div) {
+  border: 1px solid;
+  border-radius: var(--study-card-radius);
+  padding: 6px;
+}
+.study-theory[data-black-frames][data-math-model] .math-study-examples > :nth-child(even) { border-inline-start: 1px solid; }
+
+.a5-half .study-theory[data-black-frames][data-math-model] > h2 { font-size: 14.5pt; }
+.a5-half .study-theory[data-black-frames][data-math-model] .addition-theory-step > h3 { font-size: 12pt; }
+.a5-half .study-theory[data-math-model][data-addition-theory="introduction"] { --addition-scene-height: 15mm; }
+.a5-half .study-theory[data-math-model] .math-study-steps.is-illustrated {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.a5-half .study-theory[data-math-model] .math-study-step-image { height: 16mm; }
+.a5-half .study-theory[data-math-model] .reading-chart svg { max-height: 48mm; }
+.a5-half [data-exercise-type^="math-theorie-addition"] .theory-grid { row-gap: var(--study-card-gap, 15px); }
 
 .study-theory[data-black-frames] .theory-table.has-col-head thead th { background: var(--study-table-head); }
 .study-theory[data-black-frames] .societe-cantons-table {
@@ -51,6 +116,15 @@
   border-spacing: 0;
   overflow: hidden;
 }
+.study-theory[data-black-frames][data-math-model] .theory-table {
+  border: 1px solid;
+  border-radius: var(--study-card-radius);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+.study-theory[data-black-frames][data-math-model] .theory-table tr > * + * { border-inline-start: 1px solid; }
+.study-theory[data-black-frames][data-math-model] .theory-table tbody tr > * { border-block-start: 1px solid; }
 .study-theory[data-black-frames] .theory-table :is(th, td) { border: 0; }
 .study-theory[data-black-frames] .study-theory-stage:not([data-study-layout="rule-cards"]) .theory-table tr > * + * { border-inline-start: 1px solid; }
 .study-theory[data-black-frames] .study-theory-stage:not([data-study-layout="rule-cards"]) .theory-table tbody tr > * { border-block-start: 1px solid; }

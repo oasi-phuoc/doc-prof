@@ -1487,7 +1487,7 @@ export type WorksheetBlock = {
    */
   itemOffset?: number
   /** Deux feuilles imprimées pour une même notion. Le contenu éditable reste dans le même item. */
-  mathStudyPage?: 1 | 2
+  mathStudyPage?: 1 | 2 | 3
   /** Nombre max de questions distinctes dans la banque du document tiré (CO/CE). */
   bankQuestionCap?: number
   grammarPageBreakAfterQuestionIds?: string[]

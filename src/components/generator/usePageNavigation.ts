@@ -1,5 +1,6 @@
 import { isInlineArithmetic } from '@/components/generator/libre/profiles'
-import { isMathReferenceType, MATH_THEORY_PREFIX, mathTheoryUnitForType } from '@/math/theory-lessons'
+import { ADDITION_THEORY, isMathReferenceType, MATH_THEORY_PREFIX, mathTheoryUnitForType } from '@/math/theory-lessons'
+import { subtractionTheoryForType } from '@/math/subtraction-theory'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { hasLockedItems } from '@/components/generator/libre/flat-items'
 import type { SpacingPreferences } from '@/components/generator/libre/preferences'
@@ -107,8 +108,10 @@ export function buildTopicWorksheetPages(
   if (domain === 'santé') {
     choices = santeTypeMenuChoices(choices, block.exerciseType, santeLevelForMenu(block.exerciseType, santeMenuLevels(block.topic)))
   }
-  if (choices.some(({ id }) => mathTheoryUnitForType(id))) {
-    choices = choices.filter(({ id }) => id !== `${MATH_THEORY_PREFIX}${block.topic}`)
+  const topicTheoryId = `${MATH_THEORY_PREFIX}${block.topic}`
+  if (choices.some(({ id }) => mathTheoryUnitForType(id)) && topicTheoryId !== ADDITION_THEORY.introduction.id &&
+      !subtractionTheoryForType(topicTheoryId)) {
+    choices = choices.filter(({ id }) => id !== topicTheoryId)
   }
   if (isLogistiqueDomain(domain)) choices = choices.filter(({ id }) => logistiqueEligibleCount(id) > 0)
   if (!choices.length) return []

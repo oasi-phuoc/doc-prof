@@ -658,7 +658,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 !mathTheoryUnitForType(activeBlock.exerciseType) &&
                 !(activePage.domain === 'algèbre' && subtractionTheoryForType(activeBlock.exerciseType))) ||
                 (isSanteTheoryType(activeBlock.exerciseType) && activeBlock.exerciseType !== SANTE_DISEASES_THEORY)) && (
-                <SelectBox label="Numérotation des étapes" value={activeBlock.mathTheoryStepNumbering ?? 'circle'}
+                <SelectBox label="Numérotation des étapes" value={activeBlock.mathTheoryStepNumbering ??
+                  (activePage.domain === 'algèbre' || activePage.domain === 'géométrie' ? 'plain' : 'circle')}
                   onChange={(value) => updatePage({ mathTheoryStepNumbering: value === 'plain' ? 'plain' : 'circle' })}>
                   <option value="circle">Numéros dans des cercles</option>
                   <option value="plain">Numéros simples en gras</option>
