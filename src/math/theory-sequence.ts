@@ -1,7 +1,8 @@
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
 import { BASE_TEN_EXCHANGES, NUMBER_RIDDLES, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
-import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
-import { COMPLETE_GRID_SQUARES } from './figure-construction'
+import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
+import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
+import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
 import { READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { MISSING_NUMBER_TYPES } from './illustrated-arithmetic'
 
@@ -11,10 +12,11 @@ type TheoryUnitPlan = {
   exercises: readonly string[]
   warning: string
   takeaway: string
+  targetTopic?: string
 }
 
-function unit(id: string, lessons: readonly string[], exercises: readonly string[], warning: string, takeaway: string): TheoryUnitPlan {
-  return { id, lessons, exercises, warning, takeaway }
+function unit(id: string, lessons: readonly string[], exercises: readonly string[], warning: string, takeaway: string, targetTopic?: string): TheoryUnitPlan {
+  return { id, lessons, exercises, warning, takeaway, targetTopic }
 }
 
 // Les références sont les identifiants des illustrations des fiches source.
@@ -180,24 +182,24 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Si le problème demande une longueur, elle doit être positive. Une équation au carré peut avoir deux solutions.', 'Je distingue la valeur d’une racine carrée et les solutions d’une équation au carré.'),
   ],
   figures: [
-    unit('formes', ['figures-familles'], ['figures-nommer', COMPLETE_GRID_SQUARES, CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, COPY_FIGURES_WORKSHOP],
+    unit('formes', ['figures-familles'], ['figures-nommer', COMPLETE_GRID_SQUARES, CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP],
       'Une figure peut être tournée tout en gardant ses propriétés.', 'Je reconnais une famille de figures en regardant son contour et ses côtés.'),
     unit('formes-tournees', ['figures-classer'], ['figures-nommer-guide'],
       'Les longueurs et les angles restent les mêmes quand je tourne une figure.', 'Je compte les côtés et je vérifie leurs longueurs et les angles.'),
-    unit('proprietes', ['figures'], ['figures-proprietes'],
-      'Deux figures à quatre côtés peuvent avoir des propriétés différentes.', 'Je repère les côtés, les sommets et les angles pour décrire une figure.'),
-    unit('angles', ['figures-angles'], ['figures-angles'],
-      'Compare l’ouverture, même quand les côtés de l’angle sont longs ou courts.', 'Je compare l’angle à 90° pour savoir s’il est aigu, droit ou obtus.'),
-    unit('droites', ['droites', 'figures-tracer-parallele'], ['figures-tracer-droites'],
-      'Vérifie que l’équerre n’a pas glissé avant de tracer.', 'Les parallèles restent à la même distance. Les perpendiculaires forment un angle droit.'),
+    unit('proprietes', ['figures'], ['figures-proprietes', 'figures-familles-quadrilateres', SHAPE_REASONS, COMPLETE_FIGURES, DESCRIPTION_WORKSHOP],
+      'Deux figures à quatre côtés peuvent avoir des propriétés différentes.', 'Je repère les côtés, les sommets et les angles pour décrire une figure.', SHAPE_PROPERTIES_TOPIC),
+    unit('angles', ['figures-angles'], ['figures-angles', RIGHT_ANGLE_WORKSHOP, 'figures-comparer-angles'],
+      'Compare l’ouverture, même quand les côtés de l’angle sont longs ou courts.', 'Je compare l’angle à 90° pour savoir s’il est aigu, droit ou obtus.', SHAPE_PROPERTIES_TOPIC),
+    unit('droites', ['droites', 'figures-tracer-parallele'], ['figures-tracer-droites', 'figures-droites-a-comparer', 'figures-points-et-intersection'],
+      'Vérifie que l’équerre n’a pas glissé avant de tracer.', 'Les parallèles restent à la même distance. Les perpendiculaires forment un angle droit.', SHAPE_PROPERTIES_TOPIC),
     unit('patrons', ['figures-patron-theorie'], ['figures-patrons-cube'],
       'Le cube a six faces. Essaie de repérer si deux cases se superposent au pliage.', 'Un patron doit couvrir chaque face exactement une fois.'),
     unit('point-de-vue', ['figures-points-vue-theorie'], ['figures-points-de-vue'],
       'Commence du côté indiqué par la flèche.', 'La position d’observation détermine les faces ou objets visibles.'),
-    unit('copier-agrandir', ['figures-copier-theorie'], ['figures-reproduire'],
-      'Vérifie la longueur de chaque déplacement.', 'Pour copier, je reporte les mêmes déplacements sur le quadrillage.'),
+    unit('copier-agrandir', ['figures-copier-theorie'], ['figures-reproduire', COPY_FIGURES_WORKSHOP],
+      'Vérifie la longueur de chaque déplacement.', 'Pour copier, je reporte les mêmes déplacements sur le quadrillage.', 'transformations'),
     unit('agrandir', ['agrandissement'], ['figures-agrandir'],
-      'Pour agrandir, multiplie les déplacements horizontaux et verticaux par le même facteur.', 'Le facteur d’agrandissement s’applique à toutes les longueurs.'),
+      'Pour agrandir, multiplie les déplacements horizontaux et verticaux par le même facteur.', 'Le facteur d’agrandissement s’applique à toutes les longueurs.', 'transformations'),
   ],
   'vues-solides': [
     unit('cote', ['vues-solides-cote'], ['vues-solides-cote'],

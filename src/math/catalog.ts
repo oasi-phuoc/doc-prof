@@ -9,7 +9,7 @@ import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, measurementPractices, multiplicationPicturePractices, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
-import { ADDITION_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitsByTopic, mentalStrategyTheories } from './theory-lessons'
+import { ADDITION_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, mentalStrategyTheories } from './theory-lessons'
 import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './number-reading'
 import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
@@ -206,6 +206,8 @@ const subtractionTheoryTypes = subtractionTheories.map(({ id, lesson }) =>
 
 // Ces types restent résolus par leur identifiant pour les fiches déjà enregistrées.
 const archivedMathPractices = [
+  theoryType(ARCHIVED_TURNED_SHAPES_THEORY, 'figures', mathTheoryUnitForType(ARCHIVED_TURNED_SHAPES_THEORY)!.label),
+  t(SHAPE_PRACTICE, 'figures', 'Reconnaître une forme tournée', 'Reconnaître un triangle, un rectangle ou un carré, même tourné.', 'Nommez chaque forme.', 'texte', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t(LEGACY_FIGURES_GLOSSARY, 'figures', 'Glossaire', 'Notions des anciennes fiches du thème Formes.', '', 'texte',
     { preferredColumns: 1, preferredCount: mathGlossaryBank(LEGACY_FIGURES_GLOSSARY)!.length,
       maxCount: mathGlossaryBank(LEGACY_FIGURES_GLOSSARY)!.length, supportsNumberRange: false }),
@@ -823,7 +825,6 @@ export const exerciseTypes: ExerciseType[] = [
   t('equations-systeme-add', 'equations', 'Systèmes (addition)', 'Combinaison linéaire.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
 
   t('figures-nommer', 'figures', 'Nommer des figures', 'Reconnaître des figures planes de plusieurs tailles et couleurs.', 'Écris le nom de chaque figure.', 'geo', { preferredColumns: 2, preferredCount: 10 }),
-  t(SHAPE_PRACTICE, 'figures', 'Reconnaître une forme tournée', 'Reconnaître un triangle, un rectangle ou un carré, même tourné.', 'Nommez chaque forme.', 'texte', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t(SHAPE_REASONS, SHAPE_PROPERTIES_TOPIC, 'Justifier la forme', 'Expliquer pourquoi une figure ne correspond pas à une forme choisie.',
     '', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 16, supportsNumberRange: false }),
   t(COMPLETE_GRID_SQUARES, 'figures', 'Compléter des carrés sur le quadrillage', 'Tracer les trois côtés manquants de sept carrés.',
@@ -836,14 +837,14 @@ export const exerciseTypes: ExerciseType[] = [
   geometryWorkshopType(MOSAIC_WORKSHOP, 'figures', 'Colorier les figures', 'Distinguer carrés, autres rectangles et triangles dans une mosaïque.'),
   geometryWorkshopType(DESCRIPTION_WORKSHOP, SHAPE_PROPERTIES_TOPIC, 'Associer une figure à sa description', 'Retrouver dix figures à partir de leurs propriétés.'),
   geometryWorkshopType(POINT_CLOUD_WORKSHOP, 'figures', 'Figures dans les nuages de points', 'Relier des points pour dessiner des carrés et des rectangles.'),
-  geometryWorkshopType(COPY_FIGURES_WORKSHOP, 'figures', 'Six figures sur un quadrillage', 'Recopier six figures avec des sommets sur les intersections.'),
-  t('figures-proprietes', 'figures', 'Propriétés', 'Côtés, angles droits et symétries, y compris les triangles et les trapèzes.', 'Complétez les propriétés.', 'geo', { preferredColumns: 1 }),
+  geometryWorkshopType(COPY_FIGURES_WORKSHOP, 'transformations', 'Six figures sur un quadrillage', 'Recopier six figures avec des sommets sur les intersections.'),
+  t('figures-proprietes', SHAPE_PROPERTIES_TOPIC, 'Propriétés', 'Côtés, angles droits et symétries, y compris les triangles et les trapèzes.', 'Complétez les propriétés.', 'geo', { preferredColumns: 1 }),
 
   t('fonctions-regle', 'fonctions', 'Retrouver la règle de calcul', 'Déduire une règle à partir de valeurs d’entrée et de sortie.', 'Écrivez la règle qui donne y à partir de x. Elle est de la forme y = ax + b.', 'texte', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   t('fonctions-graphe-tableau', 'fonctions', 'Passer du graphique au tableau', 'Lire les valeurs sur un graphique ou tracer le graphique à partir du tableau.', 'Suivez la consigne pour chaque tableau et graphique.', 'texte', { preferredColumns: 2, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
   t('fonctions-proportion-affine', 'fonctions', 'Reconnaître un prix proportionnel', 'Distinguer prix proportionnel et prix avec des frais fixes.', 'Écrivez le calcul du prix. Expliquez s’il est proportionnel.', 'texte', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('figures-patrons-cube', 'figures', 'Reconnaître un patron de cube', 'Décider si six carrés peuvent être pliés en cube sans recouvrement.', 'Indiquez si chaque figure peut être pliée pour former un cube.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
-  t('figures-tracer-droites', 'figures', 'Tracer des droites à l’équerre', 'Construire une parallèle ou une perpendiculaire passant par un point donné.', 'Tracez chaque droite avec une règle et une équerre.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
+  t('figures-tracer-droites', SHAPE_PROPERTIES_TOPIC, 'Tracer des droites à l’équerre', 'Construire une parallèle ou une perpendiculaire passant par un point donné.', 'Tracez chaque droite avec une règle et une équerre.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('figures-vues-solide', 'vues-solides', 'Vues d’un solide en cubes', 'Associer trois dessins aux vues de face, du côté droit et du dessus.', 'Regardez le solide. Suivez les deux flèches. Écrivez une lettre pour chaque vue.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
   t('figures-plan-piles', 'vues-solides', 'Lire le plan d’un empilement', 'Compter les piles et les cubes, puis dessiner la vue de dessus.', 'Lisez le plan. Le chiffre indique le nombre de cubes dans une pile.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
   t('figures-solide-depuis-vues', 'vues-solides', 'Retrouver le solide à partir des vues', 'Identifier un solide parmi trois modèles grâce à ses vues.', 'Comparez la place et la couleur des cubes. Cochez le solide qui correspond aux vues.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
@@ -853,9 +854,9 @@ export const exerciseTypes: ExerciseType[] = [
   t(CAMERA_VIEWS, 'vues-solides', 'Associer les vues aux flèches', 'Reconnaître les vues de face et depuis un coin d’un assemblage.', 'Regardez les flèches autour de l’assemblage. Sous chaque image, écrivez le numéro de la flèche qui donne cette vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(DRAW_SOLID_VIEWS, 'vues-solides', 'Dessiner les trois vues d’un solide', 'Dessiner les vues de face, du côté droit et du dessus sur trois quadrillages.', 'Suivez les flèches. Dessinez les trois vues. Pour chaque cube visible, coloriez un carreau de la même couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
   t(ASSEMBLE_SOLID, 'vues-solides', 'Dessiner un solide à partir des trois vues', 'Construire un assemblage de cubes sur un quadrillage isométrique.', 'Lisez les trois vues. Dessinez les piles sur le quadrillage. Chaque pile a une seule couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
-  t('figures-angles', 'figures', 'Classer les angles', 'Reconnaître des angles aigus, droits et obtus dans différentes orientations.', 'Indiquez si chaque angle est aigu, droit ou obtus.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
-  t('figures-reproduire', 'figures', 'Reproduire sur quadrillage', 'Recopier une silhouette en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
-  t('figures-agrandir', 'figures', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
+  t('figures-angles', SHAPE_PROPERTIES_TOPIC, 'Classer les angles', 'Reconnaître des angles aigus, droits et obtus dans différentes orientations.', 'Indiquez si chaque angle est aigu, droit ou obtus.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
+  t('figures-reproduire', 'transformations', 'Reproduire sur quadrillage', 'Recopier une silhouette en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
+  t('figures-agrandir', 'transformations', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   geometryWorkshopType(SUPERPOSITION_WORKSHOP, MEASUREMENT_TOPIC, 'Superposer les figures', 'Reconnaître des figures de mêmes dimensions par déplacement ou retournement.', 4, 4),
   t('mesures-segments', 'conversions', 'Mesurer des segments à la règle', 'Mesurer des segments à taille réelle puis comparer leurs longueurs.', 'Imprimez à 100 %, puis mesurez chaque segment et répondez aux questions.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1 }),
   t(RULER_SEGMENT_TYPE, 'conversions', 'Lire un segment sur une règle', 'Calculer une longueur avec les deux graduations d’une règle dessinée.', 'Trouvez la longueur de chaque segment.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),

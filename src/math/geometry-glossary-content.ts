@@ -150,6 +150,8 @@ export const geometryGlossaryAdditions = {
     ['rayon', 'Rayon sur un repère circulaire', 'Segment tracé du centre vers le bord. Le croisement d’un rayon et d’un cercle indique une position.', 'Des rayons coupent des cercles concentriques.', 'theory/reperage-cercles'],
   ],
   transformations: [
+    ['modele', 'Modèle', 'Figure de référence que l’on observe pour tracer une copie. Sur un quadrillage, on peut repérer ses sommets en comptant les carreaux.', 'Une figure est placée sur un quadrillage pour être recopiée.', 'theory/figures-copier-theorie'],
+    ['reproduction', 'Reproduction sur quadrillage', 'Copie d’une figure où chaque sommet est placé en reportant les mêmes déplacements que sur le modèle.', 'Une silhouette sert de modèle pour une reproduction.', 'theory/figures-copier-theorie'],
     ['figure-depart', 'Figure de départ', 'Figure avant le déplacement ou la transformation.', 'Le triangle de départ est à côté de son image.', 'transformations/translation'],
     ['image', 'Image', 'Figure ou point obtenu après la transformation. L’image du point A se note souvent A′.', 'Un triangle et son image après une symétrie.', 'transformations/symetrie-axiale'],
     ['deplacement', 'Déplacement (vecteur)', 'Pour une translation, la flèche indique la direction, le sens et la longueur du déplacement.', 'Une flèche indique comment déplacer les points.', 'theory/translation'],

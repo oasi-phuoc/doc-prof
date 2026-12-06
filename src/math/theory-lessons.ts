@@ -59,6 +59,7 @@ export type MathTheoryLesson = {
 type MathTheoryCourse = MathTheoryLesson & { continuation?: MathTheoryLesson[] }
 
 export const MATH_THEORY_PREFIX = 'math-theorie-'
+export const ARCHIVED_TURNED_SHAPES_THEORY = `${MATH_THEORY_PREFIX}figures-formes-tournees`
 
 export const ADDITION_THEORY = {
   introduction: { id: `${MATH_THEORY_PREFIX}addition`, content: additionIntroduction },
@@ -681,22 +682,33 @@ function shapeTheoryUnit(id: string, part: MathTheoryLesson, exercise: string): 
   }
 }
 
-export const mathTheoryUnitsByTopic: Record<string, MathTheoryUnit[]> = Object.fromEntries(Object.entries(mathTheorySequence).map(([topic, plan]) => [
+const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEntries(Object.entries(mathTheorySequence).map(([topic, plan]) => [
   topic,
-  plan.map(({ id, lessons, exercises, warning, takeaway }, index) => {
+  plan.map(({ id, lessons, exercises, warning, takeaway, targetTopic }, index) => {
     const numeral = theoryNumerals[index] ?? String(index + 1)
     const parts = lessons.map((key, i) => geometryTheoryPart(lessonsByIllustration.get(key)!, {
       numeral, warning, takeaway, ...(lessons.length > 1 && { page: { number: i + 1, total: lessons.length } }),
     }))
     return {
       id: `${MATH_THEORY_PREFIX}${topic}-${id}`,
-      topic,
+      topic: targetTopic ?? topic,
       label: parts[0]!.title,
       exercises,
       parts,
     }
   }),
 ]))
+
+const archivedTurnedShapesTheory = theoryUnitsBySourceTopic.figures!.find(({ id }) => id === ARCHIVED_TURNED_SHAPES_THEORY)!
+export const mathTheoryUnitsByTopic: Record<string, MathTheoryUnit[]> = Object.fromEntries(
+  Object.entries(theoryUnitsBySourceTopic).map(([sourceTopic, units]) =>
+    [sourceTopic, units.filter(unit => unit.topic === sourceTopic && unit !== archivedTurnedShapesTheory)]),
+)
+for (const [sourceTopic, units] of Object.entries(theoryUnitsBySourceTopic)) {
+  for (const unit of units) {
+    if (unit.topic !== sourceTopic) (mathTheoryUnitsByTopic[unit.topic] ??= []).push(unit)
+  }
+}
 mathTheoryUnitsByTopic.nombres?.unshift({
   id: FRENCH_NUMBER_THEORY,
   topic: 'nombres',
@@ -705,10 +717,13 @@ mathTheoryUnitsByTopic.nombres?.unshift({
   parts: [{ title: 'Nombre en français', goal: '', words: [], steps: [], example: '', visualAlt: '', numberWords: true }],
 })
 mathTheoryUnitsByTopic[SHAPE_PROPERTIES_TOPIC] = [
+  ...(mathTheoryUnitsByTopic[SHAPE_PROPERTIES_TOPIC] ?? []),
   ...shapeStudies.map((study, i) => shapeTheoryUnit(study.id, shapePropertyLesson(study, theoryNumerals[i] ?? String(i + 1)), shapePropertyType(study))),
   shapeTheoryUnit('comparer', geometryPropertiesReview, SHAPE_PROPERTIES_REVIEW),
 ]
-const mathTheoryUnitById = new Map([...Object.values(mathTheoryUnitsByTopic).flat(), ...mentalStrategyTheories].map((unit) => [unit.id, unit]))
+const mathTheoryUnitById = new Map(
+  [...Object.values(mathTheoryUnitsByTopic).flat(), ...mentalStrategyTheories, archivedTurnedShapesTheory].map(unit => [unit.id, unit]),
+)
 
 export function mathTheoryUnitForType(typeId: string) {
   return mathTheoryUnitById.get(typeId)

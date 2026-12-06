@@ -127,7 +127,7 @@ export function typeChoicesForBlock(
   const theory = choices.find((type) => type.id === theoryId)
   const savedType = exerciseTypeById[block.exerciseType]
   const movedFromFigures = block.topic === 'figures' && savedType &&
-    (savedType.topic === 'vues-solides' || savedType.topic === SHAPE_PROPERTIES_TOPIC || mathTheoryTopic(savedType.id) === 'figures')
+    (['vues-solides', SHAPE_PROPERTIES_TOPIC, 'transformations'].includes(savedType.topic) || mathTheoryTopic(savedType.id) === 'figures')
   const practice = savedType && (isArchivedMathPractice(savedType.id) || movedFromFigures) &&
     !choices.some(({ id }) => id === savedType.id)
     ? [...choices.filter(({ id }) => !isMathTopicGlossary(id)), savedType, ...choices.filter(({ id }) => isMathTopicGlossary(id))]
