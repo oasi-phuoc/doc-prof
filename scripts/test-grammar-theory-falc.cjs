@@ -58,7 +58,7 @@ for (const doc of docs) {
   assert.deepEqual(blocks(active), blocks(activeA5), doc.typeId)
   assert(active.every(item => item.grammarStudy?.strict && item.noPoints && item.answer === ''), doc.typeId)
   assert.deepEqual(active.slice(1, 3).map(item => item.studyTheoryRole), ['objective', 'words'], doc.typeId)
-  for (const role of ['discovery', 'rule', 'summary']) {
+  for (const role of ['discovery', 'rule', 'example', 'practice', 'warning', 'summary']) {
     assert(active.some(item => item.studyTheoryRole === role), `${doc.typeId} – ${role}`)
   }
   if (doc.id !== 'm2') {
@@ -67,16 +67,20 @@ for (const doc of docs) {
 
     const source = leaves(normalizeTheoryBlocks(doc.blocks))
     const retained = active.filter(item => item.studyTheoryRole !== 'words' && item.theoryBlock.kind !== 'image-row').map(item => item.theoryBlock)
-    assert.equal(retained.length, source.length, doc.typeId)
+    assert(retained.length >= source.length, doc.typeId)
+    const revisedSource = sourceGrammarTheoryItems(doc).filter(item => item.studyTheoryRole !== 'words' && item.theoryBlock.kind !== 'image-row')
+    const modelSignatures = retained.map(block => JSON.stringify([block.kind, unitTexts(block)]))
+    for (const { theoryBlock } of revisedSource) {
+      const signature = JSON.stringify([theoryBlock.kind, unitTexts(theoryBlock)])
+      const index = modelSignatures.indexOf(signature)
+      assert(index >= 0, `${doc.typeId} – conservation du bloc ${signature}`)
+      modelSignatures.splice(index, 1)
+    }
     let unchanged = 0
-    for (const [index, old] of source.entries()) {
-      const current = retained[index]
-      assert(old.kind === current.kind || old.kind === 'paragraph' && current.kind === 'attention', doc.typeId)
-      if (old.kind === 'table') assert.equal(current.rows.length, old.rows.length, doc.typeId)
-      if (old.kind === 'examples') assert.equal(current.items.length, old.items.length, doc.typeId)
+    for (const old of source) {
       const revisions = falcRevisions[doc.id] ?? {}
       const expected = unitTexts(old).map(text => (revisions[text] ?? text).replace(/^\{c\}Attention\s*:\s*\{\/c\}\s*/u, ''))
-      if (JSON.stringify(expected) === JSON.stringify(unitTexts(current))) unchanged++
+      if (retained.some(current => JSON.stringify(expected) === JSON.stringify(unitTexts(current)))) unchanged++
     }
     assert(unchanged >= source.length - 2, `${doc.typeId} – conservation du texte source`)
     sourceBlocks += source.length

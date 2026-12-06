@@ -54,6 +54,7 @@ export function etreModel(settings?: EtreTheoryLayout): GuidedGrammarTheory {
       },
       {
         role: 'rule',
+        layout: 'rule-cards',
         blocks: [
           p('Le verbe {c}être{/c} est très important.'),
           p('{c}Être{/c} sert à répondre à 3 questions.'),

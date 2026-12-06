@@ -16,6 +16,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     topic: page.topic,
     exerciseType: page.exerciseType,
     etreTheoryLayout: page.etreTheoryLayout,
+    studyTableWidths: page.studyTableWidths,
     mathTheoryStepNumbering: page.mathTheoryStepNumbering,
     difficulty: page.difficulty,
     count: page.count,
@@ -179,6 +180,7 @@ export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig
     grammarDocumentCount:block.grammarDocumentCount,grammarPageBreakAfterQuestionIds:block.grammarPageBreakAfterQuestionIds,
     grammarScenarioExercises: block.grammarScenarioExercises,
     etreTheoryLayout: block.etreTheoryLayout,
+    studyTableWidths: block.studyTableWidths,
     ...(page.domain === 'grammaire' ? {
       tcfExercise: block.tcfExercise,
       tcfFormModes: block.tcfFormModes,

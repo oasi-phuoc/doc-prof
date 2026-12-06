@@ -32,6 +32,10 @@ function scene(file: string, caption: string, alt: string, example: string): The
   return { src: `${illustrationDir}/${file}.webp`, caption, alt, example }
 }
 
+function exchange(cell: TheoryImageCell, reply: string): TheoryImageCell {
+  return { ...cell, turns: [cell.example ?? '', reply] }
+}
+
 function illustration(file: string, caption: string, alt: string, example: string): TheoryImageRow {
   return figures(caption, [scene(file, caption, alt, example)])
 }
@@ -47,12 +51,12 @@ export const sourceTheoryScenes: Readonly<Record<string, TheoryImageRow | undefi
     { src: `${etre}/nous.webp`, alt: 'Deux élèves côte à côte, dont l’un parle au nom du groupe.', caption: 'Plusieurs personnes', example: '{c}Nous{/c} parlons de nous.' },
   ]),
   b1: figures('Tutoyer et vouvoyer', [
-    scene('tu-amis', 'Avec un ami', 'Deux amis se saluent dans la rue.', 'Salut ! Comment {c}tu{/c} vas ?'),
-    scene('vous-rue', 'Avec une personne inconnue', 'Un passant demande poliment son chemin à une personne qu’il ne connaît pas.', 'Bonjour ! {c}Vous{/c} savez où est la gare ?'),
+    exchange(scene('tu-amis', 'Avec un ami', 'Deux amis se saluent dans la rue.', 'Salut ! Comment {c}tu{/c} vas ?'), 'Salut ! Je vais bien.'),
+    exchange(scene('vous-rue', 'Avec une personne inconnue', 'Un passant demande poliment son chemin à une personne qu’il ne connaît pas.', 'Bonjour ! {c}Vous{/c} savez où est la gare ?'), 'Oui. Allez tout droit.'),
   ]),
   b2: figures('Saluer en arrivant', [
-    scene('bonjour-jour', 'Pendant la journée', 'Deux personnes se saluent à l’entrée d’un bâtiment éclairé par le jour.', '{c}Bonjour{/c} !'),
-    scene('bonsoir-soir', 'Le soir', 'Deux voisins se saluent près d’une lanterne allumée.', '{c}Bonsoir{/c} !'),
+    exchange(scene('bonjour-jour', 'Pendant la journée', 'Deux personnes se saluent à l’entrée d’un bâtiment éclairé par le jour.', '{c}Bonjour{/c} !'), '{c}Bonjour{/c} ! Vous allez bien ?'),
+    exchange(scene('bonsoir-soir', 'Le soir', 'Deux voisins se saluent près d’une lanterne allumée.', '{c}Bonsoir{/c} !'), '{c}Bonsoir{/c} ! Vous rentrez ?'),
   ]),
   m2: figures('Trois emplois du verbe être', [
     scene('etre-fatiguee', 'Un état', 'Une femme fatiguée est assise sur une chaise, le sac posé au sol.', 'Je {c}suis{/c} fatiguée.'),

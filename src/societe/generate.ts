@@ -1,4 +1,5 @@
 import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
+import { studyExamples, studyLessonItems, studyParagraph, studyPictures, studyWords } from '@/francais/study-lesson'
 import type { StudyTheoryRole } from '@/francais/theory-study'
 import type { Rng } from '@/math/rng'
 import type { MathItem, PageConfig } from '@/math/types'
@@ -10,7 +11,8 @@ import { societeSelectedSupport, societeSupportWithEdits } from './communication
 import { normalizeSocieteBlock } from './legacy'
 import { SOCIETE_UNITS } from './parcours'
 import { theoriesIllustrees } from './parcours/theorie-illustree'
-import { isSocieteType, type SocieteImage, type SocieteSupport, type SocieteUnite } from './types'
+import { atlasTheorySummaries, societyTheorySummaries } from './parcours/theory-summaries'
+import { isSocieteType, type SocieteSupport, type SocieteUnite } from './types'
 import { societeVocabItems } from './vocabulaire'
 
 const units = new Map(SOCIETE_UNITS.map((unit) => [unit.id, unit]))
@@ -19,32 +21,19 @@ function theory(block: GrammarTheoryBlock, studyTheoryRole?: StudyTheoryRole): M
   return { layout: 'theory', answer: '', noPoints: true, theoryBlock: block, grammarTheoryFalc: true, studyTheoryRole }
 }
 
-function theoryImage(image: SocieteImage, role: 'discovery' | 'example'): MathItem {
-  return theory({ kind: 'image', ...image }, role)
-}
-
-function theoryItems(unit: SocieteUnite, a5: boolean): MathItem[] {
+function theoryItems(unit: SocieteUnite): MathItem[] {
   const lecon = theoriesIllustrees[unit.id]
   const contexte = unit.image ? [unit.image, ...lecon.contexte] : lecon.contexte
-  // Les notions restent en texte sélectionnable, en regard des images.
-  const notionsVisibles = contexte.length > 1 ? Math.ceil(unit.explication.length / 2) : unit.explication.length
-  const debut = [
-    theory({ kind: 'heading', text: unit.titre }),
-    ...contexte.map((image) => theoryImage(image, 'discovery')),
-    { ...theory({ kind: 'examples', label: 'Je regarde', items: [unit.situation], marker: 'border' }),
-      theoryPageBreakAfter: a5 && unit.id === 'trois-piliers' },
-    theory({ kind: 'paragraph', text: unit.objectif }, 'objective'),
-    { ...theory({ kind: 'examples', label: 'J’explique', items: [...unit.explication.slice(0, notionsVisibles)], marker: 'puces' }),
-      studyTheoryWords: unit.lexique.slice(0, 2), theoryPageBreakAfter: true },
-  ]
-  const complement = unit.explication.slice(notionsVisibles)
-  return [
-    ...debut,
-    theory({ kind: 'heading', text: unit.titre }),
-    ...lecon.exemple.map((image) => theoryImage(image, 'example')),
-    ...(complement.length ? [theory({ kind: 'examples', label: 'Je retiens', items: [...complement], marker: 'puces' })] : []),
-    theory({ kind: 'practice', instruction: 'J’essaie', items: [{ prompt: lecon.essai, answer: lecon.reponse, explanation: '' }] }),
-  ]
+  const summary = societyTheorySummaries[unit.id] ?? unit.explication.at(-1) ?? unit.objectif
+  return studyLessonItems(unit.titre, [
+    { role: 'objective', blocks: [studyParagraph(unit.objectif)] },
+    { role: 'words', blocks: [studyWords(unit.lexique.slice(0, 2))] },
+    { role: 'discovery', blocks: [studyParagraph(unit.situation), ...studyPictures(unit.titre, contexte)] },
+    { role: 'rule', blocks: [studyExamples(unit.explication)], newPage: true },
+    { role: 'example', blocks: studyPictures('Exemple', lecon.exemple) },
+    { role: 'practice', blocks: [{ kind: 'practice', instruction: '', items: [{ prompt: lecon.essai, answer: lecon.reponse, explanation: '' }] }] },
+    { role: 'summary', blocks: [studyParagraph(summary)] },
+  ])
 }
 
 function support(item: SocieteSupport): MathItem {
@@ -71,6 +60,7 @@ function atlasBlock(exerciseType: string, config: PageConfig, rng: Rng): { instr
     }
   }
 
+  const summary = atlasTheorySummaries[exerciseType]
   if (exerciseType === LISTE_CANTONS_ID) {
     const items = [0, 7, 14, 20].flatMap((start, pageIndex) => {
       const cantons = CANTONS.slice(start, pageIndex < 2 ? start + 7 : start + 6)
@@ -82,6 +72,7 @@ function atlasBlock(exerciseType: string, config: PageConfig, rng: Rng): { instr
         { ...support({ kind: 'cantons', cantons }), grammarTheoryFalc: true, theoryPageBreakAfter: pageIndex < 3 },
       ]
     })
+    if (summary) items.push(theory(studyParagraph(summary), 'summary'))
     return { instruction: 'Cantons et chefs-lieux', items }
   }
 
@@ -102,6 +93,7 @@ function atlasBlock(exerciseType: string, config: PageConfig, rng: Rng): { instr
       theoryPageBreakAfter: index % 6 === 4 && index + 2 < galerie.vues.length,
     })
   }
+  if (summary) items.push(theory(studyParagraph(summary), 'summary'))
   return { instruction: galerie.label, items }
 }
 
@@ -124,7 +116,7 @@ export function tryGenerateSocieteBlock(config: PageConfig, rng: Rng): { instruc
   let items: MathItem[]
   switch (kind) {
     case 'theorie':
-      items = theoryItems(unit, config.worksheetPaper === 'a5')
+      items = theoryItems(unit)
       break
     case 'lexique': {
       const recall = config.grammarVocabRecall === true

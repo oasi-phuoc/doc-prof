@@ -2,7 +2,7 @@ import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
 import type { StudyTheoryRole } from '@/francais/theory-study'
 import type { MathItem } from '@/math/types'
 
-type GrammarStudyLayout = 'dialogue' | 'marks' | 'forms' | 'map' | 'illustrated-questions' | 'mind-map' | 'summary-cards'
+type GrammarStudyLayout = 'dialogue' | 'marks' | 'forms' | 'map' | 'illustrated-questions' | 'mind-map' | 'summary-cards' | 'rule-cards'
 type GrammarStudyLevel = 'A1' | 'A2' | 'B1'
 
 type GrammarStudySpacing = {

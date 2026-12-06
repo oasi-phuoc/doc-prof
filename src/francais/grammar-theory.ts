@@ -5,7 +5,10 @@ export type TheoryExamplesMarker = 'border' | 'puces' | 'trait' | 'numeros'
 
 export type TheoryExampleItem = string | { text: string; wrong?: string }
 
-export type TheoryImageCell = { src: string; alt: string; caption: string; description?: string; example?: string }
+export type TheoryImageCell = {
+  src: string; alt: string; caption: string; description?: string; example?: string
+  turns?: readonly [left: string, right: string]
+}
 
 export type TheoryImageRow = {
   kind: 'image-row'

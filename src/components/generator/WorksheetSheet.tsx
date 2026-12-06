@@ -129,9 +129,9 @@ function wrapLogistiqueFigures(figures: WorksheetBlock['logistiqueWrappedFigures
 
 function WorksheetItems({groupedOperations=false,study,children,...props}:HTMLAttributes<HTMLDivElement>&{
   groupedOperations?: boolean
-  study?: { items: MathItem[]; title: string }
+  study?: { items: MathItem[]; title: string; opening: boolean }
 }) {
-  if (study) return <StudyTheoryLayout items={study.items} content={Children.toArray(children)} fallbackTitle={study.title} />
+  if (study) return <StudyTheoryLayout items={study.items} content={Children.toArray(children)} fallbackTitle={study.title} opening={study.opening} />
   if(!groupedOperations)return <div {...props}>{children}</div>
   const items=Children.toArray(children) as ReactElement<{item:MathItem}>[]
   // Preserve any legacy freely edited operation outside the CSC addition/subtraction groups.
@@ -274,17 +274,18 @@ export function WorksheetSheet({
   const blocks = page.blocks.length > 0 ? page.blocks : fallbackBlocks(page)
   const connectNumbersPage = blocks[0]?.exerciseType === CONNECT_NUMBERS
   const hasStudyTheory = blocks.some(isStudyTheoryBlock)
-  const theoryModelTitle = page.items.find(({ grammarStudy }) => grammarStudy?.blackFrames)?.grammarStudy?.title
-  const theoryModelOpening = page.items.some(({ grammarStudy, theoryBlock }) =>
-    grammarStudy?.blackFrames && theoryBlock?.kind === 'heading' && !theoryBlock.sub)
   const studyOpening = blocks.some((block) => (block.itemOffset ?? 0) === 0 && isStudyTheoryBlock(block))
+  const healthStudy = page.domain === 'santé' && hasMathTheory
+  const theoryModelTitle = hasStudyTheory || healthStudy
+    ? page.items[0]?.grammarStudy?.title ?? page.items[0]?.mathTheory?.title ?? blocks[0]?.title : undefined
+  const theoryModelOpening = studyOpening || healthStudy && (blocks[0]?.itemOffset ?? 0) === 0 && blocks[0]?.mathStudyPage !== 2
   const mathStudyOpening = mathStudyLayout && hasMathTheory && (page.blocks[0]?.itemOffset ?? 0) === 0 && page.blocks[0]?.mathStudyPage !== 2 &&
     page.items.some(({ mathTheory }) => mathTheory && mathTheory.additionSheet?.page !== 2)
   const realMapPart = page.blocks[0]?.realMapPart
   const geometryContinuation = page.domain === 'géométrie' && page.blocks[0]?.mathStudyPage === 2
   const showHeader =
     !hideChrome && !isJeuxSheet && !geometryContinuation && !page.cePosterSheet && realMapPart !== 'questions' &&
-    (theoryModelTitle ? theoryModelOpening : Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson || mathStudyOpening || studyOpening)
+    (hasStudyTheory || healthStudy ? theoryModelOpening : Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson || mathStudyOpening)
   const showFooter = !hideChrome && !isJeuxSheet
   const hasGuidedGrammar = page.items.some(({ grammarStudy }) => grammarStudy?.strict && !grammarStudy.source)
   const compactMathHeader = !theoryModelTitle && (hasGuidedGrammar || (page.domain === 'géométrie' && hasMathTheory) || Boolean(asHalf) && (
@@ -613,7 +614,8 @@ export function WorksheetSheet({
               {!evalMode && !block.itemOffset && shortProblem && <ShortProblemExample problem={shortProblem} />}
               {isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0} show={mode === 'answers'} evaluation={evalMode} /> : <WorksheetItems
                 groupedOperations={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)}
-                study={studyTheory ? { items: block.items, title: exerciseTypeById[block.exerciseType]?.label ?? page.title } : undefined}
+                study={studyTheory ? { items: block.items, title: exerciseTypeById[block.exerciseType]?.label ?? page.title,
+                  opening: (block.itemOffset ?? 0) === 0 } : undefined}
                 className={`exercise-grid${block.questionGapPx == null ? '' : ' has-question-gap'}${block.exerciseType === 'transformations-tracer-axes' ? ' coord-grid-columns' : ''}${
                   block.items.every((item) => item.layout === 'algebra')
                     ? ' algebra-grid'

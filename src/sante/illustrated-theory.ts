@@ -212,6 +212,7 @@ function lessonFromBlocks(blocks: GrammarTheoryBlock[], visual: Visual): MathThe
   const main = {
     title, goal, steps, words, example: images[0]?.caption ?? examples[0] ?? '',
     illustration: mainVisual.src, visualAlt: mainVisual.alt,
+    studyPractice: sections.find(block => block.kind === 'practice'),
   }
   return [main, ...images.slice(1).flatMap(image => {
     const lesson = vocabularyLessons[image.caption]

@@ -2,7 +2,7 @@
 
 ## Mise en page de référence
 
-La version actuelle part des règles, exemples et tableaux du commit [51fee5444](https://github.com/oasi-phuoc/doc-prof/commit/51fee5444). Les fiches partagent la police Andika, le titre centré et les cadres d’Additions. L’en-tête rassemble l’objectif et les mots essentiels. Le texte courant est noir. Les termes à repérer et les contours des cadres reprennent la couleur du thème. Le bloc « Je retiens » a un fond transparent.
+La version actuelle part des règles, exemples et tableaux du commit [51fee5444](https://github.com/oasi-phuoc/doc-prof/commit/51fee5444). Les fiches partagent la police Andika, le titre centré et les cadres d’Additions. L’en-tête rassemble l’objectif et les mots essentiels. Le texte courant est noir. Les cadres sont noirs et les termes à repérer reprennent la couleur du thème. « Je retiens » synthétise la leçon dans un cadre transparent.
 
 Les illustrations sont des scènes individuelles détourées, dans le style TCF. La phrase associée reste du texte sur la fiche. Les tableaux comparent les exemples et présentent les formes grammaticales. [Mots des fiches](../../src/grammaire/theory/source-theory-words.ts) · [Scènes et exemples](../../src/grammaire/theory/source-theory-scenes.ts)
 
@@ -41,13 +41,11 @@ Le catalogue compte **98 fiches actives dans 19 thèmes**. L’archive contient 
 | Exprimer quelque chose | 11 |
 | **Total** | **98** |
 
-### Fiche pilote « Le verbe être »
+### Modèle « Le verbe être »
 
-La fiche reprend le modèle du commit `cf1cd2d`. Les titres et les cadres sont noirs. « Objectif » et « Mots » restent ensemble sur la même rangée, avec un fond jaune clair et un fond bleu clair. « Attention ! » a un fond pêche clair. Les autres cadres ont le fond de la feuille. Les sections sont espacées de 25 px. Le bouton de saut de page dans l’aperçu agit après chaque section complète.
+Le titre est centré et l’en-tête apparaît sur la première page. Chaque cadre a 10 px de marge intérieure et les éléments encadrés sont espacés de 15 px. « Objectif » et « Mots » s’affichent côte à côte, sur fond jaune et bleu clair. « Attention ! » utilise un fond pêche. Les tableaux ont des coins arrondis et un en-tête gris clair. Dans « Présentation du contenu », les colonnes des tableaux de théorie peuvent être ajustées.
 
-« Je découvre » présente deux scènes sur fond transparent. Les quatre répliques de Léa et Karim sont en texte de 16 px sous l’image. « Je comprends » relie « Qui ? », « Où ? » et « Comment ? » à une réponse, puis présente les trois parties de la phrase dans des cadres colorés séparés par des signes « + ». « Je forme » rassemble la conjugaison au présent. « J’utilise » propose des réponses illustrées dans trois colonnes, avec un cadre par exemple. « Attention ! » présente l’erreur fréquente sur l’âge avec deux pastilles. « Je retiens » présente les trois questions sur des cartes numérotées, puis les six formes dans un tableau avec une colonne pour le singulier et une pour le pluriel. La carte mentale accompagne le tableau. Chaque usage a une puce et un exemple aligné dans une deuxième colonne. [Données du modèle](../../src/grammaire/theory/etre-model.ts)
-
-L’option `blackFrames` permet d’appliquer cette présentation et les sauts entre sections à une autre théorie guidée. [PDF de la fiche A1](implementation/integration-pdf-a1-a2/sources/Fiche%20A1%20-%20etre%20au%20present.pdf)
+« Je découvre » montre la situation. Dans un échange illustré, les interlocuteurs ont chacun leurs bulles. « Je comprends » explique la notion, « Je forme » montre un exemple et « J’utilise » propose une application. « Je retiens » résume les formes ou les choix essentiels, avec un tableau lorsqu’il aide à retrouver l’information. Les sections liées gardent la même page dès que leur contenu tient. Le générateur utilise cette présentation pour la grammaire et les leçons de Société, de Sciences et santé et de Vie scolaire. [Modèle du verbe être](../../src/grammaire/theory/etre-model.ts)
 
 ### Conservation du contenu
 

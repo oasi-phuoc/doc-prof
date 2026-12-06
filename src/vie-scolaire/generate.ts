@@ -1,5 +1,4 @@
-import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
-import type { StudyTheoryRole } from '@/francais/theory-study'
+import { studyExamples, studyLessonItems, studyParagraph, studyPictures, studyWords } from '@/francais/study-lesson'
 import { ficheCommunicationItems } from '@/francais/fiches-communication'
 import { completionFicheItems } from '@/grammaire/exercises/completion-fiche'
 import { grammarWordCards } from '@/grammaire/exercises/word-vocab'
@@ -12,7 +11,8 @@ import { SCHOOL_LESSONS, schoolLessonSources } from './lecons'
 import { selectedSchoolAudio } from './listening'
 import { schoolCommunicationBank } from './communication'
 import { schoolCalendarPractice } from './calendrier-pratique'
-import { isVieScolaireType, type SchoolLesson, type SchoolLevel, type SchoolPicture } from './types'
+import { isVieScolaireType, type SchoolLesson, type SchoolLevel } from './types'
+import { schoolTheorySummaries } from './theory-summaries'
 import vocabularyAudio from './vocabulaire-audio.json'
 
 const lessonSources = { A1: 'lecons.ts', A2: 'lecons-a2.ts', B1: 'lecons-b1.ts' }
@@ -70,38 +70,23 @@ export function schoolPageBreaks(typeId: string, count: number, columns: number,
   }
 }
 
-function theory(block: GrammarTheoryBlock, studyTheoryRole?: StudyTheoryRole): MathItem {
-  return { layout: 'theory', answer: '', noPoints: true, theoryBlock: block, grammarTheoryFalc: true, studyTheoryRole }
-}
-
-function pictureRows(pictures: readonly SchoolPicture[], breakAfter: boolean, role: 'discovery' | 'example'): MathItem[] {
-  const rows: MathItem[] = []
-  for (let index = 0; index < pictures.length; index += 2) {
-    const row = theory({ kind: 'image-row', label: 'Illustrations', cells: pictures.slice(index, index + 2) }, role)
-    rows.push(breakAfter && index + 2 >= pictures.length ? { ...row, theoryPageBreakAfter: true } : row)
-  }
-  return rows
-}
+const longerSchoolTheory = new Set(['heure', 'lieux', 'temps-saisons', 'quotidien', 'examens', 'respect', 'sortie'])
 
 function theoryItems(lesson: SchoolLesson, a5: boolean): MathItem[] {
-  const descriptions = Math.ceil(lesson.steps.length / 2)
-  const pictures = Math.ceil(lesson.pictures.length / 4) * 2
-  return [
-    theory({ kind: 'heading', text: lesson.title }),
-    theory({ kind: 'paragraph', text: lesson.objective }, 'objective'),
-    ...pictureRows(lesson.pictures.slice(0, pictures), a5, 'discovery'),
-    theory({ kind: 'examples', label: 'Je regarde', marker: 'border', items: [lesson.situation] }),
-    { ...theory({ kind: 'examples', label: 'Je comprends', marker: 'numeros', items: [...lesson.steps.slice(0, descriptions)] }),
-      studyTheoryWords: lesson.words.slice(0, 2).map(({ label, clue }) => [label, clue]), theoryPageBreakAfter: true },
-    theory({ kind: 'heading', text: lesson.title }),
-    ...pictureRows(lesson.pictures.slice(pictures), a5, 'discovery'),
-    theory({ kind: 'examples', label: 'Je retiens', marker: 'puces', items: [...lesson.steps.slice(descriptions)] }),
-    ...pictureRows(lesson.examplePictures ?? [], a5, 'example'),
-    theory(typeof lesson.example === 'string'
-      ? { kind: 'examples', label: 'Je regarde l’exemple', marker: 'border', items: [lesson.example] }
-      : lesson.example, 'example'),
-    theory({ kind: 'practice', instruction: 'J’essaie', items: [lesson.practice] }),
-  ]
+  const pictures = lesson.id === 'horaires' ? lesson.pictures.length : Math.ceil(lesson.pictures.length / 4) * 2
+  const summary = schoolTheorySummaries[lesson.id] ?? lesson.steps.at(-1) ?? lesson.objective
+  return studyLessonItems(lesson.title, [
+    { role: 'objective', blocks: [studyParagraph(lesson.objective)] },
+    { role: 'words', blocks: [studyWords(lesson.words.slice(0, 2).map(({ label, clue }) => [label, clue]))] },
+    { role: 'discovery', blocks: [studyParagraph(lesson.situation), ...studyPictures(lesson.title, lesson.pictures.slice(0, pictures))] },
+    { role: 'rule', blocks: [studyExamples(lesson.steps, 'numeros')], newPage: true },
+    { role: 'example', blocks: [...studyPictures('Exemple', lesson.pictures.slice(pictures)),
+      ...studyPictures('Exemple', lesson.examplePictures ?? []),
+      typeof lesson.example === 'string' ? studyParagraph(lesson.example) : lesson.example] },
+    { role: 'practice', blocks: [{ kind: 'practice', instruction: '', items: [lesson.practice] }],
+      newPage: a5 && longerSchoolTheory.has(lesson.id) },
+    { role: 'summary', blocks: [studyParagraph(summary)] },
+  ])
 }
 
 export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
@@ -118,6 +103,7 @@ export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
       const sources = schoolLessonSources(lesson)
       const items = sources.flatMap((source, index) => {
         const section = theoryItems(source, config.worksheetPaper === 'a5')
+        if (index > 0 && section[0]?.theoryBlock?.kind === 'heading') section[0].theoryBlock.sub = true
         if (index < sources.length - 1) section[section.length - 1]!.theoryPageBreakAfter = true
         return section
       })

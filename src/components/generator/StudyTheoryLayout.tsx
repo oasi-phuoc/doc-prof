@@ -5,7 +5,6 @@ import { theoryStudyRole, theoryStudyTitle, type StudyTheoryRole } from '@/franc
 import type { MathItem } from '@/math/types'
 import './study-theory.css'
 import './guided-grammar-theory.css'
-import './source-grammar-theory.css'
 import './black-grammar-frames.css'
 
 const panels: Record<StudyTheoryRole, { title: string; accent?: 'goal' | 'words' | 'attention' | 'summary' }> = {
@@ -27,14 +26,15 @@ type Group = {
   grammar?: MathItem['grammarStudy']
 }
 
-export function StudyTheoryLayout({ items, content, fallbackTitle }: {
+export function StudyTheoryLayout({ items, content, fallbackTitle, opening = true }: {
   items: readonly MathItem[]
   content: readonly ReactNode[]
   fallbackTitle?: string
+  opening?: boolean
 }) {
   const first = items[0]?.theoryBlock
   const grammar = items.find(item => item.grammarStudy)?.grammarStudy
-  const hasTitle = first?.kind === 'heading' && (!first.sub || theoryStudyTitle(first.text) === fallbackTitle)
+  const hasTitle = first?.kind === 'heading' && (!first.sub || theoryStudyTitle(first.text) === (grammar?.title ?? fallbackTitle))
   const title = theoryStudyTitle(hasTitle ? first.text : grammar?.title ?? fallbackTitle ?? '')
   const groups: Group[] = []
 
@@ -51,7 +51,7 @@ export function StudyTheoryLayout({ items, content, fallbackTitle }: {
     } else groups.push({ role, indexes: [index], words: item.studyTheoryWords, grammar: item.grammarStudy })
   })
 
-  const openingPair = grammar?.strict && groups[0]?.role === 'objective' && groups[1]?.role === 'words'
+  const openingPair = groups[0]?.role === 'objective' && groups[1]?.role === 'words'
   const spacing = grammar?.spacing
   const style = spacing ? {
     '--study-card-width': `${spacing.cardWidthPercent}%`,
@@ -61,10 +61,9 @@ export function StudyTheoryLayout({ items, content, fallbackTitle }: {
 
   return (
     <article className={`addition-theory study-theory${openingPair ? ' has-opening-pair' : ''}`}
-      data-grammar-study={grammar?.source ? 'source' : grammar?.strict ? 'guided' : grammar ? 'adapted' : undefined}
-      data-black-frames={grammar?.blackFrames || undefined} style={style}>
-      {hasTitle && grammar?.level && <p className="grammar-study-level">Fiche {grammar.level}</p>}
-      {title && (!grammar?.strict || hasTitle || grammar.source) && <h2>{title}</h2>}
+      data-grammar-study="guided" data-black-frames style={style}>
+      {opening && grammar?.level && <p className="grammar-study-level">Fiche {grammar.level}</p>}
+      {title && (opening || hasTitle && first.sub) && <h2>{title}</h2>}
       {grammar?.objective && <MathTheoryPanel {...panels.objective}><p>{grammar.objective}</p></MathTheoryPanel>}
       {grammar?.reminder && <MathTheoryPanel {...panels.recall}><p>{grammar.reminder}</p></MathTheoryPanel>}
       {groups.map(({ role, indexes, words, grammar: presentation }, index) => {
@@ -72,9 +71,8 @@ export function StudyTheoryLayout({ items, content, fallbackTitle }: {
         return (
           <div className={words?.length ? 'study-theory-stage study-theory-pair' : 'study-theory-stage'}
             data-study-role={role} data-study-layout={presentation?.layout} key={index}>
-            <MathTheoryPanel title={grammar?.strict && role === 'warning' ? 'Attention !' : panel.title}
-              accent={grammar && role === 'discovery' ? undefined : panel.accent}
-              number={presentation?.number}>
+            <MathTheoryPanel title={role === 'warning' ? 'Attention !' : panel.title}
+              accent={role === 'discovery' ? undefined : panel.accent}>
               {presentation?.intro && <p className="study-theory-stage-intro"><TheoryRichText text={presentation.intro} /></p>}
               <div className="study-theory-blocks">
                 {indexes.map(itemIndex => (

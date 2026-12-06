@@ -11,6 +11,7 @@ import type { TcfCoComplet, TcfExercise } from '@/tcf/types'
 import { isSanteTheoryType, normalizeLegacySanteBlock, SANTE_BODY_LISTEN_TYPE, santeActivityByType } from './catalog'
 import { santeLinkedPrompts, santeSpecialistQuestions, santeTheory } from './content'
 import { santeIllustratedTheory } from './illustrated-theory'
+import { studyLessonItems, studyParagraph, studyWords } from '@/francais/study-lesson'
 import { santeListeningExercise, generateSantePractice } from './pratique'
 import { santeDefinitionFormatFor, santeDefinitionInstructions } from './pratique-catalogue'
 import { BODY_GAME_TYPE, drawBodyGame } from './jeu-corps'
@@ -144,6 +145,24 @@ export function tryGenerateSanteBlock(
 
   const blocks = activity.theory ?? santeTheory[activity.id]
   if (blocks) {
+    if (activity.id === 'soins-deplacements-theorie-a1' || activity.id === 'specialistes-deplacements-theorie-a1') {
+      const title = blocks[0]?.kind === 'heading' ? blocks[0].text : theoryStudyTitle(activity.label)
+      const detail = blocks.slice(1).filter(block => block.kind !== 'page')
+      const split = detail.findIndex(block =>
+        (block.kind === 'heading' || block.kind === 'paragraph') && block.text.startsWith('Quand on va voir'))
+      const items = studyLessonItems(title, [
+        { role: 'objective', blocks: [studyParagraph('Je choisis les mots pour dire où je vais et qui je vais voir.')] },
+        { role: 'words', blocks: [studyWords([['À', 'Sert ici à indiquer un lieu.'], ['Chez', 'Sert ici à dire quelle personne je vais voir.']])] },
+        { role: 'discovery', blocks: detail.slice(0, 1) },
+        { role: 'rule', blocks: detail.slice(1, split), newPage: true },
+        { role: 'example', blocks: detail.slice(split) },
+        { role: 'practice', blocks: [{ kind: 'practice', instruction: 'Complète avec « à la » ou « chez le ».', items: [
+          { prompt: 'J’ai rendez-vous ___ dentiste.', answer: 'chez le', explanation: 'Je dis quelle personne je vais voir.' },
+        ] }] },
+        { role: 'summary', blocks: [studyParagraph('Pour un lieu, je dis « à la pharmacie » ou « à l’hôpital ». Pour une personne, je dis « chez le dentiste » ou « chez la pédiatre ».')] },
+      ])
+      return { instruction: title, items }
+    }
     const items: MathItem[] = []
     for (const block of normalizeTheoryBlocks(blocks)) {
       if (block.kind === 'page') {

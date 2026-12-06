@@ -8,6 +8,7 @@
   --study-objective-fill: #fff1cc;
   --study-words-fill: #e4f2fa;
   --study-warning-fill: #f9e1d8;
+  --theory-falc-tab-width: 1.35em;
   color: #000;
   line-height: 1.28;
 }
@@ -35,7 +36,15 @@
 .study-theory[data-black-frames] .addition-theory-step > h3 { color: inherit; }
 
 .study-theory[data-black-frames] .theory-table.has-col-head thead th { background: var(--study-table-head); }
-.study-theory[data-black-frames] :not([data-study-role="rule"]) > .addition-theory-step .theory-table {
+.study-theory[data-black-frames] .societe-cantons-table {
+  border: 1px solid;
+  border-radius: var(--study-card-radius);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+.study-theory[data-black-frames] .societe-cantons-table thead th { background: var(--study-table-head); }
+.study-theory[data-black-frames] .study-theory-stage:not([data-study-layout="rule-cards"]) > .addition-theory-step .theory-table {
   border: 1px solid;
   border-radius: var(--study-card-radius);
   border-collapse: separate;
@@ -43,18 +52,63 @@
   overflow: hidden;
 }
 .study-theory[data-black-frames] .theory-table :is(th, td) { border: 0; }
-.study-theory[data-black-frames] .study-theory-stage:not([data-study-role="rule"]) .theory-table tr > * + * { border-inline-start: 1px solid; }
-.study-theory[data-black-frames] .study-theory-stage:not([data-study-role="rule"]) .theory-table tbody tr > * { border-block-start: 1px solid; }
+.study-theory[data-black-frames] .study-theory-stage:not([data-study-layout="rule-cards"]) .theory-table tr > * + * { border-inline-start: 1px solid; }
+.study-theory[data-black-frames] .study-theory-stage:not([data-study-layout="rule-cards"]) .theory-table tbody tr > * { border-block-start: 1px solid; }
+.study-theory[data-black-frames] .theory-table { table-layout: fixed; }
 .study-theory[data-black-frames] [data-study-role="words"] .theory-table :is(th, td) { padding-block: .5mm; }
+.study-theory[data-black-frames] .theory-image-table.has-column-headings figcaption > strong { display: none; }
+.study-theory[data-black-frames] .theory-image-table.has-column-headings thead th { background: var(--study-table-head); }
+.study-theory[data-black-frames] .theory-image-table figcaption { line-height: 1.25; }
+.study-theory[data-black-frames] .study-theory-stage:not([data-study-layout="illustrated-questions"]) .theory-image-table {
+  display: grid;
+  border-spacing: 0;
+  text-align: center;
+}
+.study-theory[data-black-frames] .study-theory-stage:not([data-study-layout="illustrated-questions"]) .theory-image-table tbody {
+  display: grid;
+  row-gap: var(--study-card-gap);
+}
+.study-theory[data-black-frames] .study-theory-stage:not([data-study-layout="illustrated-questions"]) .theory-image-table tr {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: var(--study-card-gap);
+}
+.study-theory[data-black-frames] .study-theory-stage:not([data-study-layout="illustrated-questions"]) .theory-image-table :is(td, th) {
+  border: 1px solid;
+  border-radius: var(--study-card-radius);
+}
+.study-theory[data-black-frames] .study-theory-stage:not([data-study-layout="illustrated-questions"]) .theory-image-table.has-column-headings th {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.study-theory[data-black-frames] .study-theory-stage:not([data-study-layout="illustrated-questions"]) .theory-image-table.has-column-headings td {
+  border-block-start: 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+.study-theory[data-black-frames] [data-study-block="image-row"] + [data-study-block="image-row"] {
+  margin-block-start: calc(var(--study-card-gap) - .85mm);
+}
+.study-theory[data-black-frames] .theory-practice li::before { background: none; }
+.study-theory[data-black-frames] .theory-examples-label { color: inherit; }
+.study-theory[data-black-frames] [data-study-role="summary"] .theory-tab.is-bullet::after {
+  content: '→';
+  width: auto;
+  height: auto;
+  background: none;
+}
 .study-theory[data-black-frames] [data-study-role="discovery"] .grammar-support-image {
   margin: 0;
 }
 
-.study-theory[data-black-frames] :is(.theory-mark-subject, .theory-mark-verb,
-  .theory-mark-ending, .theory-ex-bad-icon) {
-  color: inherit;
+.study-theory[data-black-frames] :is(.theory-mark-subject, .theory-mark-verb, .theory-mark-ending) {
+  color: var(--addition-theme);
+  border: 0;
+  padding: 0;
   background: none;
 }
+.study-theory[data-black-frames] .theory-ex-bad-icon { color: inherit; }
 .study-theory[data-black-frames] .grammar-theory-item .theory-mark-theme {
   color: var(--addition-theme);
   font-weight: 700;
@@ -62,9 +116,13 @@
 
 .study-theory[data-black-frames] [data-study-role="discovery"] .grammar-support-image img {
   display: block;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.study-theory[data-black-frames] [data-study-role="discovery"] .grammar-support-image:has(.theory-comic-dialogue) img {
   width: 100%;
   max-height: none;
-  margin-inline: auto;
 }
 
 .study-theory[data-black-frames] [data-study-role="discovery"] img[src$="/etre-bande-dessinee.webp"] {
@@ -130,35 +188,35 @@
   border-width: 1px 1px 0 0;
 }
 
-.study-theory[data-black-frames] :is([data-study-role="rule"] .theory-table, [data-study-layout="summary-cards"] .is-border .theory-examples) {
+.study-theory[data-black-frames] :is([data-study-layout="rule-cards"] .theory-table, [data-study-layout="summary-cards"] .is-border .theory-examples) {
   width: var(--study-card-width, 100%);
   margin-inline: auto;
 }
-.study-theory[data-black-frames] :is([data-study-role="rule"] .theory-table tr, [data-study-layout="summary-cards"] .is-border .theory-examples) {
+.study-theory[data-black-frames] :is([data-study-layout="rule-cards"] .theory-table tr, [data-study-layout="summary-cards"] .is-border .theory-examples) {
   display: grid;
   grid-template-columns: var(--study-card-columns, repeat(3, minmax(0, 1fr)));
   column-gap: var(--study-card-gap);
 }
-.study-theory[data-black-frames] [data-study-role="rule"] .theory-table { display: grid; }
-.study-theory[data-black-frames] [data-study-role="rule"] .theory-table colgroup { display: none; }
-.study-theory[data-black-frames] [data-study-role="rule"] .theory-table :is(th, td) {
+.study-theory[data-black-frames] [data-study-layout="rule-cards"] .theory-table { display: grid; }
+.study-theory[data-black-frames] [data-study-layout="rule-cards"] .theory-table colgroup { display: none; }
+.study-theory[data-black-frames] [data-study-layout="rule-cards"] .theory-table :is(th, td) {
   border: 1px solid;
   text-align: center;
 }
-.study-theory[data-black-frames] [data-study-role="rule"] .theory-table th {
+.study-theory[data-black-frames] [data-study-layout="rule-cards"] .theory-table th {
   border-radius: var(--study-card-radius) var(--study-card-radius) 0 0;
 }
-.study-theory[data-black-frames] [data-study-role="rule"] .theory-table td {
+.study-theory[data-black-frames] [data-study-layout="rule-cards"] .theory-table td {
   border-block-start: 0;
   border-radius: 0 0 var(--study-card-radius) var(--study-card-radius);
 }
-.study-theory[data-black-frames] [data-study-role="rule"] [data-study-block="table"] + [data-study-block="paragraph"] {
+.study-theory[data-black-frames] [data-study-layout="rule-cards"] [data-study-block="table"] + [data-study-block="paragraph"] {
   margin-block-start: calc(var(--study-card-gap) - 1mm);
 }
-.study-theory[data-black-frames] [data-study-role="rule"] [data-study-block="table"]:last-child td:not(:last-child) {
+.study-theory[data-black-frames] [data-study-layout="rule-cards"] [data-study-block="table"]:last-child td:not(:last-child) {
   position: relative;
 }
-.study-theory[data-black-frames] [data-study-role="rule"] [data-study-block="table"]:last-child td:not(:last-child)::after {
+.study-theory[data-black-frames] [data-study-layout="rule-cards"] [data-study-block="table"]:last-child td:not(:last-child)::after {
   content: '+';
   position: absolute;
   inset: 0 auto auto calc(100% + 1px);
@@ -242,13 +300,13 @@
 }
 .study-theory[data-black-frames] [data-study-layout="summary-cards"] .theory-ex-ok { font-weight: inherit; }
 
-.study-theory[data-black-frames] :is([data-study-layout="summary-cards"] .is-border li, [data-study-role="rule"] [data-study-block="table"]:last-child td):nth-child(1) {
+.study-theory[data-black-frames] :is([data-study-layout="summary-cards"] .is-border li, [data-study-layout="rule-cards"] [data-study-block="table"]:last-child td):nth-child(1) {
   background-color: var(--study-objective-fill);
 }
-.study-theory[data-black-frames] :is([data-study-layout="summary-cards"] .is-border li, [data-study-role="rule"] [data-study-block="table"]:last-child td):nth-child(2) {
+.study-theory[data-black-frames] :is([data-study-layout="summary-cards"] .is-border li, [data-study-layout="rule-cards"] [data-study-block="table"]:last-child td):nth-child(2) {
   background-color: var(--study-words-fill);
 }
-.study-theory[data-black-frames] :is([data-study-layout="summary-cards"] .is-border li, [data-study-role="rule"] [data-study-block="table"]:last-child td):nth-child(3) {
+.study-theory[data-black-frames] :is([data-study-layout="summary-cards"] .is-border li, [data-study-layout="rule-cards"] [data-study-block="table"]:last-child td):nth-child(3) {
   background-color: var(--study-warning-fill);
 }
 
@@ -261,10 +319,15 @@
   --addition-padding: 10px;
 }
 
-.a5-half .study-theory[data-black-frames] [data-study-role="discovery"] .grammar-support-image img { max-height: 31mm; }
+.a5-half .study-theory[data-black-frames] [data-study-role="discovery"] .grammar-support-image:has(.theory-comic-dialogue) img { max-height: 31mm; }
 .a5-half .study-theory[data-black-frames] [data-study-role="discovery"] img[src$="/etre-bande-dessinee.webp"] { width: min(100%, 112mm); }
 
-.a5-half .study-theory[data-black-frames] :is([data-study-role="rule"], [data-study-role="example"]) .theory-table :is(th, td) {
+.a5-half[data-worksheet-domain="vie-scolaire"] .study-theory[data-black-frames] .theory-image-table img { height: 16mm; }
+.worksheet-sheet:not(.is-a5-double) [data-exercise-type="vie-scolaire-heure-theorie"] .study-theory[data-black-frames] { --study-image-height: 20mm; }
+.a5-half[data-worksheet-domain="santé"] .study-theory[data-black-frames] .theory-table-illustration img { height: 12mm; }
+.a5-half [data-exercise-type$="-atlas"] .study-theory[data-black-frames] .theory-image-table img { height: 27mm; }
+
+.a5-half .study-theory[data-black-frames] :is([data-study-layout="rule-cards"], [data-study-role="example"], [data-study-role="summary"]) .theory-table :is(th, td) {
   padding-block: .4mm;
 }
 

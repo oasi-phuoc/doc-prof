@@ -34,21 +34,26 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, a5 = false): Wo
       ...(drawing ? { columns: 2 } : ordering ? { columns: 1 } : {}),
     }
     if (block.items.length && block.items.every(item => item.mathTheory)) {
-      return block.items.map((item, index) => ({
-        ...worksheet,
-        title: topic?.label ?? worksheet.title,
-        items: [item],
-        blocks: [{ ...block, ...headingForSlice(block, index, block.items), columns: 1, itemOffset: index, items: [item] }],
-      }))
+      return block.items.flatMap((item, index) => {
+        const lesson = item.mathTheory!
+        const pages: (1 | 2 | undefined)[] = lesson.steps.length >= 3 ? [1, 2] : [undefined]
+        return pages.map(mathStudyPage => ({
+          ...worksheet,
+          title: topic?.label ?? worksheet.title,
+          items: [item],
+          blocks: [{ ...block, ...headingForSlice(block, index, block.items), mathStudyPage, columns: 1, itemOffset: index, items: [item] }],
+        }))
+      })
     }
     const title = isSanteTheoryType(block.exerciseType) ? topic?.label ?? worksheet.title
       : (vocabulary || bodyGame) && topic && level ? `${topic.label} (${level})` : worksheet.title
     const page = { ...worksheet, blocks: [block], items: block.items, title }
-    if (a5 && isSanteTheoryType(block.exerciseType) && block.items.some(item => item.theoryPageBreakAfter)) {
+    if (isSanteTheoryType(block.exerciseType) && (a5 || block.items.some(item => item.grammarStudy?.strict)) &&
+      block.items.some((item, index) => block.tcfPageBreakAfter?.[index] ?? item.theoryPageBreakAfter)) {
       const slices: WorksheetPage[] = []
       let start = 0
       block.items.forEach((item, index) => {
-        if (!item.theoryPageBreakAfter && index < block.items.length - 1) return
+        if (!(block.tcfPageBreakAfter?.[index] ?? item.theoryPageBreakAfter) && index < block.items.length - 1) return
         const items = block.items.slice(start, index + 1)
         slices.push({ ...page, items, blocks: [{ ...block, itemOffset: start, items }] })
         start = index + 1

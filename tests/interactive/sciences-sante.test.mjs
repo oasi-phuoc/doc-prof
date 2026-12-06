@@ -174,7 +174,7 @@ test('la fiche complète de santé place les types visibles sur des pages sépar
     blocks.every(({ exerciseType }) => exerciseType === pages[configIndex].exerciseType)))
 })
 
-test('les théories de Santé suivent le gabarit FALC illustré des maths', async () => {
+test('les théories de Santé conservent les notions et les illustrations de chaque leçon', async () => {
   for (const { id: topic } of catalog.SANTE_TOPICS) {
     const theories = catalog.SANTE_EXERCISE_TYPES.filter(type => type.topic === topic && catalog.isSanteTheoryType(type.id))
     if (['sante-corps', 'sante-visage', 'sante-organes'].includes(topic)) {
@@ -311,8 +311,9 @@ test('Blessures et douleurs ouvre la théorie illustrée avant les exercices', a
     const page = { ...defaultPage('santé'), topic, exerciseType, count: 1, columns: 1 }
     for (const a5 of [false, true]) {
       const sheets = buildWorksheets([page], 42, 1, { a5 })
-      assert.equal(sheets.length, level === 'A1' ? 1 : 2)
-      assert.deepEqual(sheets.map(({ isContinuation }) => isContinuation), level === 'A1' ? [false] : [false, true])
+      assert.equal(sheets.length, level === 'A1' ? 2 : 4)
+      assert(sheets.every(({ isContinuation }, index) => isContinuation === (index > 0)))
+      assert.deepEqual(sheets.map(({ blocks }) => blocks[0].mathStudyPage), level === 'A1' ? [1, 2] : [1, 2, 1, 2])
       for (const sheet of sheets) {
         const [item] = sheet.items
         assert.equal(sheet.items.length, 1)

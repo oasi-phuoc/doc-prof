@@ -431,7 +431,7 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
           <th key={index} scope="col"><TheoryInlineContent text={heading} /></th>)}</tr></thead>}
         <tbody>
           {theoryImageRows(block).map((row, index) => <tr key={index}>
-            {row.map(({ src, alt, caption, description, example }) => (
+            {row.map(({ src, alt, caption, description, example, turns }) => (
               <td key={caption}>
                 {block.captionBeforeImage && <p className="theory-scene-question"><TheoryInlineContent text={caption} /></p>}
                 <figure>
@@ -443,7 +443,10 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
                   <figcaption>
                     {!block.captionBeforeImage && <strong>{caption}</strong>}
                     {description && <span>{description}</span>}
-                    {example && <span className="theory-scene-example"><TheoryRichText text={example} /></span>}
+                    {study && turns ? <div className="theory-comic-exchange">
+                      <p data-speaker-side="left"><TheoryRichText text={turns[0]} /></p>
+                      <p data-speaker-side="right"><TheoryRichText text={turns[1]} /></p>
+                    </div> : example && <span className="theory-scene-example"><TheoryRichText text={example} /></span>}
                   </figcaption>
                 </figure>
               </td>
@@ -456,7 +459,7 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
   if (block.kind === 'practice') {
     return (
       <div className="theory-practice">
-        {(!study || !genericStudyLabel(block.instruction)) && <p className="theory-practice-instruction">{block.instruction}</p>}
+        {block.instruction && (!study || !genericStudyLabel(block.instruction)) && <p className="theory-practice-instruction">{block.instruction}</p>}
         <ol>
           {block.items.map(({ prompt, answer, explanation }, index) => {
             const [before, after] = prompt.split('___', 2)

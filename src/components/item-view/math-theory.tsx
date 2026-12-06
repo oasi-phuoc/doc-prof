@@ -1,11 +1,12 @@
 import { COMPARISON_TOPIC } from '@/math/comparison'
 import { MEASUREMENT_TOPIC } from '@/math/measurement-pictures'
 import { ComparisonTheoryView, RulerTheoryView } from './picture-theories'
-import type { MathItem } from '@/math/types'
+import type { MathItem, PreviewMode } from '@/math/types'
 import { geometryTopics } from '@/math/catalog'
 import { SHAPE_PROPERTIES_TOPIC, shapeStudies } from '@/math/shape-properties'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { MathStudySheet } from './math-study-sheet'
+import { HealthTheorySheet } from './health-theory-sheet'
 import { FrenchNumberChart } from './number-reading'
 import { AdditionTheoryView } from './addition-theory'
 import { ReadingChartView } from './reading-chart'
@@ -17,11 +18,12 @@ const visuals = import.meta.glob<string>(['../../math/media/theory/*.png', '../.
   query: '?url',
 })
 
-export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
+export function MathTheoryView({ lesson, studyLayout, studyPage, compact, mode }: {
   lesson: NonNullable<MathItem['mathTheory']>
   studyLayout?: boolean
   studyPage?: 1 | 2
   compact?: boolean
+  mode?: PreviewMode
 }) {
   if (lesson.topic === COMPARISON_TOPIC) return <ComparisonTheoryView lesson={lesson} />
   if (lesson.topic === MEASUREMENT_TOPIC) return <RulerTheoryView lesson={lesson} page={studyPage} />
@@ -48,6 +50,7 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
     : lesson.topic === SHAPE_PROPERTIES_TOPIC && lesson.illustration === 'figures-familles' ? 'proprietes-comparer'
       : geometryTopics.some(({ id }) => id === lesson.topic) ? lesson.illustration : undefined
   const showVisual = !lesson.hideVisual && Boolean(image)
+  if (lesson.topic.startsWith('sante-')) return <HealthTheorySheet lesson={lesson} image={showVisual ? image : undefined} mode={mode} page={studyPage} />
   if (studyLayout || lesson.guide || lesson.subtraction) return <MathStudySheet lesson={lesson} image={showVisual ? image : undefined} page={studyPage} stepsKey={stepsKey} stepsOnSecondPage={Boolean(stepsKey && (compact || lesson.topic === SHAPE_PROPERTIES_TOPIC))} />
   const { title, heading } = lesson
   const showTitle = !lesson.topic.startsWith('sante-')

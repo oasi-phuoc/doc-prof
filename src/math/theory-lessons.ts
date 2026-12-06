@@ -40,6 +40,8 @@ export type MathTheoryLesson = {
   words: Array<[word: string, definition: string, role?: MathTheoryRole, image?: { src: string; alt: string }]>
   steps: string[]
   example: string
+  studyPractice?: Extract<import('@/francais/grammar-theory').GrammarTheoryBlock, { kind: 'practice' }>
+  studyWordWidths?: number[]
   visualAlt: string
   visualSrc?: string
   hideVisual?: boolean

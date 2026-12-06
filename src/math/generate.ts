@@ -89,6 +89,8 @@ import { tryGenerateTcmCscBlock } from '@/tcm-csc/generate'
 import { isTcmCscConsignesType, TCM_CSC_MAX_SCORE } from '@/tcm-csc/test'
 import { tryGenerateVocabulaireBlock } from '@/vocabulaire/generate'
 import { isGrammarTheoryType } from '@/francais/grammar-theory'
+import { studyColumnWidths } from '@/francais/study-lesson'
+import { healthWordsTable } from '@/sante/theory-layout'
 import { sanitizeItemNumberNoise } from './column-arith'
 import { BLOCK_SEED_STEP, createRng, shuffle } from './rng'
 import type {
@@ -622,7 +624,15 @@ export function buildPage(
       const clean = sanitized.logistiqueNarrative && single.logistiqueEvaluation?.mode !== 'histoire'
         ? { ...sanitized, logistiqueNarrative: undefined } : sanitized
       if (clean.mathTheory) {
-        return { ...clean, mathTheory: { ...clean.mathTheory, stepNumbering: block.mathTheoryStepNumbering } }
+        const lesson = clean.mathTheory
+        const studyWordWidths = block.studyTableWidths && page.domain === 'santé'
+          ? studyColumnWidths(block.studyTableWidths[lesson.title], healthWordsTable(lesson)) : undefined
+        return { ...clean, mathTheory: { ...lesson, stepNumbering: block.mathTheoryStepNumbering,
+          studyWordWidths: studyWordWidths ?? lesson.studyWordWidths } }
+      }
+      if (clean.theoryBlock?.kind === 'table' && clean.prompt && clean.grammarStudy?.strict && block.studyTableWidths) {
+        const columnWidths = studyColumnWidths(block.studyTableWidths[clean.prompt], clean.theoryBlock)
+        if (columnWidths) return { ...clean, theoryBlock: { ...clean.theoryBlock, columnWidths } }
       }
       if (clean.layout === 'letter-grid') {
         if (alphaKind === 'lire-grille' || alphaKind === 'lire-cursive') {

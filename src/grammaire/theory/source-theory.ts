@@ -1,4 +1,5 @@
 import { normalizeTheoryBlocks, theorySpacerDivisor, type GrammarTheoryBlock } from '@/francais/grammar-theory'
+import { studyLessonItems } from '@/francais/study-lesson'
 import type { StudyTheoryRole } from '@/francais/theory-study'
 import type { MathItem } from '@/math/types'
 import type { GrammaireTheoryDoc } from '../types'
@@ -6,6 +7,9 @@ import { falcRevisions } from './falc-revisions'
 import { sourceTheoryScenes } from './source-theory-scenes'
 import { sourceTheoryWords } from './source-theory-words'
 import { sourceTheoryCuts } from './source-theory-cuts'
+import { falcContextualLessons } from './falc-contextes'
+import { falcPractices } from './falc-exercices'
+import { grammarStudyWarnings } from './study-warnings'
 
 const studyRoles = {
   regarder: 'discovery',
@@ -18,6 +22,24 @@ const corrections: Record<string, string | undefined> = {
     'Je peux dire {c}au revoir{/c} de différentes manières selon la situation.',
   'Je parle d’une action {g}déjà faite{/g} après que.':
     'Je parle d’une action {c}déjà faite{/c} au moment dont on parle.',
+  'Je retiens les six formes du verbe {c}avoir{/c} au présent.':
+    'J’utilise {c}avoir{/c} pour dire ce que je possède, mon âge ou une sensation. Je choisis sa forme selon la personne.',
+  'Je retiens les six formes du verbe {c}aller{/c} au présent.':
+    'Je conjugue {c}aller{/c} et j’ajoute un lieu, par exemple « à la gare ».',
+  'Je ne confonds pas les formes du verbe {c}aller{/c}.':
+    'Je dis « je {c}vais{/c} » et « nous {c}allons{/c} ». Avec « je », je n’écris pas « va ».',
+  'Je retiens les six {c}terminaisons{/c} des verbes réguliers en -er.':
+    'Pour un verbe régulier en {c}-er{/c}, je retire {c}-er{/c} et j’ajoute la terminaison qui correspond à la personne.',
+  'Je retiens les principaux {c}changements{/c} des verbes en -er.':
+    'La forme change parfois à l’écrit pour garder le son du verbe. J’écris par exemple {c}nous mangeons{/c} et {c}nous commençons{/c}.',
+  'Je retiens les six formes du verbe {c}finir{/c} au présent.':
+    'Dans le modèle {c}finir{/c}, j’entends et j’écris {c}-iss-{/c} avec nous, vous, ils et elles.',
+  'Je retiens quelques {c}formes importantes{/c} au présent.':
+    'Certains verbes en {c}-re{/c} et en {c}-oir{/c} changent de forme selon la personne. Je mémorise par exemple « je prends » et « nous prenons ».',
+  'Je retiens la place de {c}ne … pas{/c}.':
+    'Dans une phrase simple au présent, {c}ne{/c} ou {c}n’{/c} se place avant le verbe et {c}pas{/c} après le verbe.',
+  'Je retiens les principales {c}négations{/c} et leur sens.':
+    'Je choisis {c}jamais{/c} pour dire « à aucun moment » et {c}plus{/c} pour dire qu’une action s’est arrêtée.',
 }
 
 function reviseSource(block: GrammarTheoryBlock, revise: (text: string) => string): GrammarTheoryBlock {
@@ -87,4 +109,38 @@ export function sourceGrammarTheoryItems(doc: GrammaireTheoryDoc, paper: 'a4' | 
     if (previous) previous.theoryPageBreakAfter = true
   }
   return result
+}
+
+export function modelGrammarTheoryItems(doc: GrammaireTheoryDoc, paper: 'a4' | 'a5' = 'a4'): MathItem[] {
+  const source = sourceGrammarTheoryItems(doc)
+  const blocks = (role: StudyTheoryRole) => source
+    .filter(item => item.studyTheoryRole === role)
+    .flatMap(({ theoryBlock: block }): GrammarTheoryBlock[] => {
+      if (!block) return []
+      if (role === 'words' && block.kind === 'table') return [{ ...block, colHeader: true, widths: undefined }]
+      if (block.kind === 'examples' && block.marker === 'puces') return [{ ...block, marker: 'trait' }]
+      return [block]
+    })
+  const rules = blocks('rule')
+  const lastRule = rules.at(-1)
+  const discovery = blocks('discovery')
+  const forms = lastRule?.kind === 'examples' || lastRule?.kind === 'table' || lastRule?.kind === 'tab'
+    ? rules.splice(-1) : discovery.at(-1)?.kind === 'examples' ? discovery.splice(-1) : []
+  const practice = falcContextualLessons[doc.id]?.practice ?? falcPractices[doc.id]
+  const warning = blocks('warning')
+  const extraWarning = grammarStudyWarnings[doc.id]
+  if (!warning.length && extraWarning) warning.push({ kind: 'attention', text: extraWarning })
+  const warningInDiscovery = doc.id === 'a4'
+  const practiceStartsPage = paper === 'a5' && warningInDiscovery
+  return studyLessonItems(source[0]?.grammarStudy?.title ?? doc.title, [
+    { role: 'objective', blocks: blocks('objective') },
+    { role: 'words', blocks: blocks('words') },
+    { role: 'discovery', blocks: discovery },
+    { role: 'warning', blocks: warningInDiscovery ? warning : [] },
+    { role: 'rule', blocks: rules, newPage: true },
+    { role: 'example', blocks: forms },
+    { role: 'practice', blocks: practice ? [practice] : [], newPage: practiceStartsPage },
+    { role: 'warning', blocks: warningInDiscovery ? [] : warning, newPage: true },
+    { role: 'summary', blocks: blocks('summary'), newPage: !practiceStartsPage && (warningInDiscovery || !warning.length) },
+  ]).map(item => ({ ...item, grammarStudy: { ...item.grammarStudy, source: true } }))
 }

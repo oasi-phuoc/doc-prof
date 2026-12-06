@@ -1071,6 +1071,7 @@ export type ExerciseBlock = {
   topic: string
   exerciseType: string
   etreTheoryLayout?: import('@/grammaire/theory/etre-layout').EtreTheoryLayout
+  studyTableWidths?: Record<string, number[]>
   mathTheoryStepNumbering?: MathTheoryStepNumbering
   difficulty: Difficulty
   count: number

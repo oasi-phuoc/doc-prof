@@ -16,6 +16,7 @@ import { worksheetBlockColumns } from '@/components/generator/sheet-items'
 import { rememberSpacingPreferences, rememberSpacingSection, spacingSectionOpen } from '@/components/generator/libre/preferences'
 import { RangeSetting } from './RangeSetting'
 import { EtreTheorySettings } from './EtreTheorySettings'
+import { StudyTheoryTableSettings, studyTheoryTables } from './StudyTheoryTableSettings'
 import { ETRE_THEORY_TYPE } from '@/grammaire/theory/etre-layout'
 import { RefreshIcon } from './WorksheetSheet'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
@@ -503,6 +504,9 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
 
   const vocabulary = isSchoolKind(p.activeBlock.exerciseType, 'lexique')
   const showEtreTheorySettings = p.activeBlock.exerciseType === ETRE_THEORY_TYPE && items.some(item => item.grammarStudy?.spacing)
+  const studyTables = showEtreTheorySettings ? [] : studyTheoryTables(p.worksheets
+    .filter((sheet, index) => (sheet.configIndex ?? index) === p.pageIndex)
+    .flatMap(sheet => sheet.blocks.filter(isActiveBlock).flatMap(block => block.items)), p.activeAsPage.domain === 'santé')
   return (
     <aside className="side-tool-panel activity-options-panel no-print" id="activity-options-panel"
       ref={panel} hidden={!menu} tabIndex={-1} aria-labelledby="activity-options-title"
@@ -566,8 +570,10 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
           </div>}
           {showEtreTheorySettings && <EtreTheorySettings layout={p.activeBlock.etreTheoryLayout}
             onChange={etreTheoryLayout => p.updatePage({ etreTheoryLayout })} />}
+          {studyTables.length > 0 && <StudyTheoryTableSettings tables={studyTables} widths={p.activeBlock.studyTableWidths}
+            onChange={studyTableWidths => p.updatePage({ studyTableWidths })} />}
           <div className="worksheet-settings-list" ref={p.onWorksheetSettingsTarget} />
-          {!showEtreTheorySettings && <p className="muted activity-content-empty">Aucun réglage de présentation pour cette activité.</p>}
+          {!showEtreTheorySettings && !studyTables.length && <p className="muted activity-content-empty">Aucun réglage de présentation pour cette activité.</p>}
         </div>
         <div hidden={menu !== 'questions'} className="activity-question-editors" ref={questionTarget} />
       </div>
