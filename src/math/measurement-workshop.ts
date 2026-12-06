@@ -133,6 +133,28 @@ function floorboards(rng: Rng): MeasurementWorkshop {
   }
 }
 
+function splitProducts(rng: Rng, difficulty: Difficulty): MeasurementWorkshop {
+  const rows = int(rng, 3, 8)
+  const tens = difficulty === 'facile' ? 10 : 20
+  const rest = int(rng, 2, 8)
+  const cols = tens + rest
+  const step = 4
+  const x = 4, y = 8
+  return {
+    width: 119, height: Math.max(45, rows * step + y + 3), marks: [
+      polygon(rectangle(x, y, tens * step, rows * step), colors[0]),
+      polygon(rectangle(x + tens * step, y, rest * step, rows * step), colors[1]),
+      ...Array.from({ length: cols - 1 }, (_, index) => line([[x + (index + 1) * step, y], [x + (index + 1) * step, y + rows * step]])),
+      ...Array.from({ length: rows - 1 }, (_, index) => line([[x, y + (index + 1) * step], [x + cols * step, y + (index + 1) * step]])),
+      text(x + tens * step / 2, 5, String(tens)), text(x + (tens + rest / 2) * step, 5, String(rest)),
+    ],
+    questions: [
+      question('Compte les rangées. Écris le produit qui donne le nombre de cases de tout le rectangle.', `${rows} × ${cols} = ${rows * cols}`),
+      question('Écris un calcul par couleur et additionne les deux résultats.', `(${rows} × ${tens}) + (${rows} × ${rest}) = ${rows * tens} + ${rows * rest} = ${rows * cols}`),
+    ],
+  }
+}
+
 function angles(rng: Rng): MeasurementWorkshop {
   const angles = shuffle(rng, [25, 45, 70, 105])
   const marks = angles.flatMap((angle, i) => {
@@ -153,6 +175,56 @@ function angles(rng: Rng): MeasurementWorkshop {
   return { width: 119, height: 72, marks, questions: [
     question('Quel angle est le plus petit entre A et B ? Entre C et D ?', `${angles[0]! < angles[1]! ? 'A' : 'B'} et ${angles[2]! < angles[3]! ? 'C' : 'D'}`),
     question('Range les quatre angles du plus petit au plus grand. Vérifie avec un gabarit.', labels.slice().sort((a, b) => angles[labels.indexOf(a)]! - angles[labels.indexOf(b)]!).join(' < ')),
+  ] }
+}
+
+function lineRelationships(rng: Rng): MeasurementWorkshop {
+  const relationships = shuffle(rng, ['parallèles', 'perpendiculaires', 'sécantes sans angle droit', 'parallèles'])
+  const labels = ['A', 'B', 'C', 'D']
+  const marks = relationships.flatMap((kind, i) => {
+    const x = 30 + (i % 2) * 60, y = 24 + Math.floor(i / 2) * 42
+    const angle = pick(rng, [-35, -20, 15, 32])
+    const parallel = kind === 'parallèles'
+    const alpha = parallel ? angle : angle + (kind === 'perpendiculaires' ? 90 : 51)
+    const reference = rotated([[-19, 0], [19, 0]], x, y, angle)
+    const compared = parallel ? rotated([[-16, 7], [21, 7]], x, y, alpha)
+      : rotated([[-16, 0], [16, 0]], x, y, alpha)
+    const square = rotated([[0, 4], [4, 4], [4, 0]], x, y, angle)
+    return [text(x - 21, y - 13, labels[i]!), line(reference), line(compared),
+      ...(kind === 'perpendiculaires' ? [line(square, { solution: true })] : [])]
+  })
+  return { width: 119, height: 87, marks, questions: [
+    question('Pour chaque paire, indique si les droites sont parallèles, perpendiculaires ou sécantes sans angle droit.',
+      relationships.map((kind, i) => `${labels[i]} · ${kind}`).join('   ')),
+    question('Vérifie avec l’équerre et marque les angles droits.', `La paire ${labels[relationships.indexOf('perpendiculaires')]} forme quatre angles droits.`),
+  ] }
+}
+
+function alignedPoints(rng: Rng): MeasurementWorkshop {
+  const step = 8
+  const x = 58, y = 34
+  const slope = pick(rng, [-1, 1])
+  const families = [
+    { start: 'A', end: 'B', guide: [[x - 3 * step, y + 3 * step * slope], [x + 3 * step, y - 3 * step * slope]] as Point[],
+      axis: [[x - 4 * step, y + 4 * step * slope], [x + 4 * step, y - 4 * step * slope]] as Point[] },
+    { start: 'C', end: 'D', guide: [[x - 4 * step, y - 2 * step * slope], [x + 4 * step, y + 2 * step * slope]] as Point[],
+      axis: [[x - 6 * step, y - 3 * step * slope], [x + 6 * step, y + 3 * step * slope]] as Point[] },
+  ]
+  const other = [
+    ['E', x + step, y - step * slope],
+    ['F', x + 2 * step, y + step * slope],
+    ['G', x - 2 * step, y],
+  ] as const
+  return { width: 119, height: 69, grid: { step, x: x % step, y: y % step }, marks: [
+    ...families.flatMap(({ start, end, guide, axis }) => [
+      line(axis, { solution: true }),
+      ...guide.flatMap(([px, py], i) => [circle(px, py, .7, '#233950'), text(px + 3, py - 2, i === 0 ? start : end)]),
+    ]),
+    ...other.flatMap(([label, px, py]) => [circle(px, py, .7, '#233950'), text(px + 3, py - 2, label)]),
+    circle(x, y, .75, '#135b44', true), text(x + 3, y - 2, 'I', true),
+  ], questions: [
+    question('Trace les droites AB et CD. Écris I à leur intersection.', 'I est le point commun aux deux droites.'),
+    question('Quels points E, F et G sont sur AB ou sur CD ?', 'E est sur AB. F est sur CD. G est en dehors des deux droites.'),
   ] }
 }
 
@@ -210,6 +282,28 @@ function cutout(rng: Rng): MeasurementWorkshop {
 function rotated(points: Point[], cx: number, cy: number, angle: number): Point[] {
   const phi = angle * Math.PI / 180
   return points.map(([x, y]) => [cx + x * Math.cos(phi) - y * Math.sin(phi), cy + x * Math.sin(phi) + y * Math.cos(phi)])
+}
+
+function classifyFigures(rng: Rng): MeasurementWorkshop {
+  const examples: { name: string; points: Point[] }[] = [
+    { name: 'carré', points: rectangle(-8, -8, 16, 16) },
+    { name: 'rectangle', points: rectangle(-12, -7, 24, 14) },
+    { name: 'losange', points: [[-6, 0], [0, -11], [6, 0], [0, 11]] },
+    { name: 'parallélogramme', points: [[-13, 7], [-8, -7], [13, -7], [8, 7]] },
+    { name: 'trapèze', points: [[-13, 8], [-8, -8], [8, -8], [13, 8]] },
+    { name: 'cerf-volant', points: [[-7, 0], [0, -6], [7, 0], [0, 13]] },
+    { name: 'flèche (cerf-volant concave)', points: [[-9, 8], [0, -12], [9, 8], [0, 3]] },
+    { name: 'quadrilatère quelconque', points: [[-11, -8], [7, -9], [11, 8], [-6, 5]] },
+  ]
+  const figures = shuffle(rng, examples)
+  const labels = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']
+  return { width: 119, height: 68, marks: figures.flatMap(({ points }, i) => {
+    const x = 15 + 29.5 * (i % 4), y = 18 + 34 * Math.floor(i / 4)
+    return [polygon(rotated(points, x, y, int(rng, -27, 27)), colors[i % colors.length]), text(x, y + 15, labels[i]!)]
+  }), questions: [
+    question('Écris le nom le plus précis de chaque quadrilatère.', figures.map(({ name }, i) => `${labels[i]} · ${name}`).join('   ')),
+    question('Quelle figure a quatre côtés égaux et quatre angles droits ?', `Le carré ${labels[figures.findIndex(figure => figure.name === 'carré')]}.`),
+  ] }
 }
 
 function areasToSort(rng: Rng): MeasurementWorkshop {
@@ -270,11 +364,15 @@ const definitions = {
   'grandeurs-comparer-trajets': ['grandeurs-mesures', 'Deux lignes brisées', 'Imprime à 100 %. Compare les longueurs des trajets.', brokenRoutes],
   'grandeurs-mesurer-plancher': ['grandeurs-mesures', 'Planches pour le plancher', 'Imprime à 100 %. Mesure les longueurs avec une règle.', floorboards],
   'figures-comparer-angles': ['figures', 'Comparer des angles', 'Compare l’ouverture des angles. Vérifie avec un gabarit ou du papier calque.', angles],
+  'figures-droites-a-comparer': ['figures', 'Parallèles, perpendiculaires ou sécantes', 'Observe les paires de droites. Aide-toi de l’équerre.', lineRelationships],
+  'figures-points-et-intersection': ['figures', 'Points alignés et intersection', 'Trace les droites à la règle.', alignedPoints],
+  'figures-familles-quadrilateres': ['figures', 'Classer les quadrilatères', 'Observe les longueurs des côtés, les angles et les côtés parallèles.', classifyFigures],
   'mesures-perimetres-caches': ['perimetres', 'Périmètres sous le nuage', 'Utilise les longueurs données pour répondre.', hiddenSides],
   'mesures-perimetres-segments': ['perimetres', 'Mesurer le périmètre à la règle', 'Imprime à 100 %. Mesure le contour de chaque figure.', polygonMeasures],
   'mesures-aires-decompositions': ['aires', 'Décompositions', 'Imprime à 100 %. Tous les angles de la figure sont droits.', cutout],
   'mesures-aires-papiers-a-trier': ['aires', 'Papiers à trier', 'Imprime à 100 %. Les figures sont des rectangles.', areasToSort],
   'mesures-aires-metamorphoses': ['aires', 'Métamorphoses', 'Découpe ou déplace des parties de la figure pour former un rectangle.', metamorphosis],
+  'multiplication-rectangle-decoupe': ['multiplication', 'Calculs organisés sur un quadrillage', 'Utilise les deux rectangles pour décomposer le produit.', splitProducts],
 } satisfies Record<string, Definition>
 
 export const measurementWorkshopTypes: ExerciseType[] = Object.entries(definitions).map(([id, [topic, label, instruction]]) => ({

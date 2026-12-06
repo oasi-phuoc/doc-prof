@@ -189,8 +189,12 @@ function pond(difficulty: Difficulty, rng: Rng): MathItem {
   for (let row = height - 1; row >= 0; row--) {
     path.push(row * width + column)
     if (row === height - 1 || row === 0 || rng() < .42) continue
-    column = pick(rng, [column - 1, column + 1].filter(position => position >= 0 && position < width))
-    path.push(row * width + column)
+    const next = [column - 1, column + 1].filter(position => position >= 0 && position < width &&
+      adjacent(row * width + position, width, height).filter(cell => path.includes(cell)).length === 1)
+    if (next.length) {
+      column = pick(rng, next)
+      path.push(row * width + column)
+    }
   }
   const approved = new Set(path)
   for (const cell of shuffle(rng, Array.from({ length: width * height }, (_, index) => index))) {

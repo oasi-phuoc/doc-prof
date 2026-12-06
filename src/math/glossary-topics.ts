@@ -91,6 +91,13 @@ export const MATH_GLOSSARY_TOPICS = {
     ["sixieme", "Un sixième", "Une des six parts égales d’une unité. On l’écrit 1/6.", "Un morceau blanc sur six morceaux égaux de chocolat."],
     ["simplifier", "Simplifier une fraction", "Diviser le numérateur et le dénominateur par le même nombre non nul pour garder la même valeur.", "Quatre sixièmes occupent la même longueur que deux tiers."],
   ],
+  'lecture-graphiques': [
+    ['barres', 'Graphique en barres', 'Graphique où la hauteur ou la longueur d’une barre indique une valeur.', 'Trois barres montrent 2 mm, 6 mm et 4 mm de pluie.'],
+    ['courbe', 'Graphique en lignes', 'Graphique où des points reliés montrent comment une valeur évolue.', 'La ligne monte puis descend entre le matin et la fin de journée.'],
+    ['axe-horizontal', 'Axe horizontal', 'Ligne qui se lit de gauche à droite. Elle indique ici les jours.', 'L’axe du bas est mis en évidence sous lundi, mardi et mercredi.'],
+    ['axe-vertical', 'Axe vertical', 'Ligne qui se lit de bas en haut. Elle indique ici la hauteur de pluie en millimètres.', 'L’axe de gauche est mis en évidence de 0 à 6 millimètres.'],
+    ['graduation', 'Graduation', 'Petit trait sur un axe qui aide à repérer une valeur.', 'Un cercle entoure le trait qui correspond à 4 millimètres.'],
+  ],
   decimaux: [
     ["decimal", "Nombre décimal", "Nombre qui peut s’écrire avec un nombre fini de chiffres après la virgule.", "Un nombre est composé de 3 unités et 25 centièmes."],
     ["virgule", "Virgule", "En français, signe qui sépare la partie entière et la partie décimale.", "La virgule de 12,5 est repérée en couleur."],
