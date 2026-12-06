@@ -1,10 +1,11 @@
 import { useId } from 'react'
 
-export function RangeSetting({ label, min, max, value, onChange, onReset }: {
+export function RangeSetting({ label, min, max, value, unit = 'px', onChange, onReset }: {
   label: string
   min: number
   max: number
   value: number
+  unit?: 'px' | '%'
   onChange: (value: number) => void
   onReset?: () => void
 }) {
@@ -14,15 +15,15 @@ export function RangeSetting({ label, min, max, value, onChange, onReset }: {
     <>
       <label className="settings-font-label" htmlFor={id}>
         <span>{label}</span>
-        <output htmlFor={id} aria-hidden="true">{Math.round(value)} px</output>
+        <output htmlFor={id} aria-hidden="true">{Math.round(value)} {unit}</output>
       </label>
       <input id={id} type="range" min={min} max={max} step={1} value={position}
-        aria-valuetext={`${position} px`} onChange={(event) => onChange(event.currentTarget.valueAsNumber)} />
+        aria-valuetext={`${position} ${unit}`} onChange={(event) => onChange(event.currentTarget.valueAsNumber)} />
       <div className="font-size-range-labels">
-        <span aria-hidden="true">{min} px</span>
+        <span aria-hidden="true">{min} {unit}</span>
         {onReset && <button type="button" className="button small secondary"
           aria-label={`Rétablir la valeur par défaut · ${label}`} onClick={onReset}>Par défaut</button>}
-        <span aria-hidden="true">{max} px</span>
+        <span aria-hidden="true">{max} {unit}</span>
       </div>
     </>
   )

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { MathTheoryPanel } from '@/components/item-view/math-theory-panel'
 import { TheoryRichText } from '@/components/item-view/theory-marks'
 import { theoryStudyRole, theoryStudyTitle, type StudyTheoryRole } from '@/francais/theory-study'
@@ -52,11 +52,17 @@ export function StudyTheoryLayout({ items, content, fallbackTitle }: {
   })
 
   const openingPair = grammar?.strict && groups[0]?.role === 'objective' && groups[1]?.role === 'words'
+  const spacing = grammar?.spacing
+  const style = spacing ? {
+    '--study-card-width': `${spacing.cardWidthPercent}%`,
+    '--study-card-columns': spacing.cardColumns.map(weight => `minmax(0, ${weight}fr)`).join(' '),
+    '--theory-falc-tab-width': `${spacing.exampleGapPx}px`,
+  } as CSSProperties : undefined
 
   return (
     <article className={`addition-theory study-theory${openingPair ? ' has-opening-pair' : ''}`}
       data-grammar-study={grammar?.source ? 'source' : grammar?.strict ? 'guided' : grammar ? 'adapted' : undefined}
-      data-black-frames={grammar?.blackFrames || undefined}>
+      data-black-frames={grammar?.blackFrames || undefined} style={style}>
       {hasTitle && grammar?.level && <p className="grammar-study-level">Fiche {grammar.level}</p>}
       {title && (!grammar?.strict || hasTitle || grammar.source) && <h2>{title}</h2>}
       {grammar?.objective && <MathTheoryPanel {...panels.objective}><p>{grammar.objective}</p></MathTheoryPanel>}

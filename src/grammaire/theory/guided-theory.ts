@@ -5,10 +5,17 @@ import type { MathItem } from '@/math/types'
 type GrammarStudyLayout = 'dialogue' | 'marks' | 'forms' | 'map' | 'illustrated-questions' | 'mind-map' | 'summary-cards'
 type GrammarStudyLevel = 'A1' | 'A2' | 'B1'
 
+type GrammarStudySpacing = {
+  cardWidthPercent: number
+  cardColumns: number[]
+  exampleGapPx: number
+}
+
 export type GrammarStudyPresentation = {
   title?: string
   level?: GrammarStudyLevel
   blackFrames?: true
+  spacing?: GrammarStudySpacing
   sectionEnd?: true
   layout?: GrammarStudyLayout
   number?: number
@@ -23,6 +30,7 @@ export type GuidedGrammarTheory = {
   title: string
   level?: GrammarStudyLevel
   blackFrames?: true
+  spacing?: GrammarStudySpacing
   stages: readonly {
     role: StudyTheoryRole
     layout?: GrammarStudyLayout
@@ -43,7 +51,7 @@ const numberByRole: Partial<Record<StudyTheoryRole, number>> = {
 }
 
 export function guidedGrammarItems(guide: GuidedGrammarTheory, paper: 'a4' | 'a5'): MathItem[] {
-  const presentation = { title: guide.title, level: guide.level, blackFrames: guide.blackFrames, strict: true } as const
+  const presentation = { title: guide.title, level: guide.level, blackFrames: guide.blackFrames, spacing: guide.spacing, strict: true } as const
   const base = { layout: 'theory', answer: '', noPoints: true, grammarTheoryFalc: true } as const
   const items: MathItem[] = [{
     ...base,

@@ -410,8 +410,11 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
           <figcaption className="theory-comic-dialogue">
             {block.dialogue.map((exchange, index) => (
               <div className="theory-comic-exchange" key={index}>
-                {exchange.map(({ speaker, text }, line) => (
-                  <p key={line}><strong>{speaker}</strong> <TheoryInlineContent text={text} /></p>
+                {exchange.map(({ speaker, text, side }, line) => (
+                  <p key={line} data-speaker-side={side}>
+                    {side ? <span className="visually-hidden">{speaker} </span> : <><strong>{speaker}</strong>{' '}</>}
+                    <TheoryInlineContent text={text} />
+                  </p>
                 ))}
               </div>
             ))}

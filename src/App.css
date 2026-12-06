@@ -7099,7 +7099,10 @@ textarea.pill-input,
   border-color: var(--theory-example-ink);
 }
 .grammar-theory-item.is-falc .theory-tab-cell { white-space: normal; }
-.grammar-theory-item.is-falc .theory-tab[aria-hidden] { min-width: .7em !important; width: .7em !important; }
+.grammar-theory-item.is-falc .theory-tab[aria-hidden] {
+  min-width: var(--theory-falc-tab-width, .7em) !important;
+  width: var(--theory-falc-tab-width, .7em) !important;
+}
 .grammar-theory-item.is-falc :is(.theory-table, .theory-image-table) { font-size: var(--theory-size); }
 .grammar-theory-item.is-falc .theory-image-table figcaption { line-height: 1.5; }
 .theory-image-placeholder {

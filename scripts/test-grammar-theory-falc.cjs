@@ -125,36 +125,52 @@ assert.equal(comic.speech, undefined)
 assert.deepEqual(comic.dialogue.flat().map(({ text }) => text.replace(/\{\/?c\}/gu, '')), [
   'Bonjour ! Je suis Léa.', 'Bonjour, Léa ! Je suis Karim.', 'Tu es étudiant ?', 'Oui, je suis étudiant.',
 ])
+assert.deepEqual(comic.dialogue.map(exchange => exchange.map(line => line.side)), [['left', 'right'], ['left', 'right']])
 const rules = stage('rule')
 assert.deepEqual(rules.filter(block => block.kind === 'table').map(block => block.headers), [
   ['{c}Qui ?{/c}', '{c}Où ?{/c}', '{c}Comment ?{/c}'],
   ['Sujet', 'Verbe', 'Information'],
 ])
-assert.equal(rules.at(-1).text, '{g}Verbe{/g} = le mot qui change avec la personne.')
+assert.equal(rules.at(-2).text, 'Voici comment former une phrase.')
 const conjugation = stage('example').find(block => block.kind === 'table')
+assert.deepEqual(conjugation.columnWidths, [25, 25, 50])
 assert.deepEqual(conjugation.rows.map(row => row[1]), ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'].map(form => `{c}${form}{/c}`))
 assert.deepEqual(conjugation.rows.map(row => row[0]), ['je', 'tu', 'il, elle, on', 'nous', 'vous', 'ils, elles'])
 assert.deepEqual(stage('practice').map(block => block.label), ['Qui es-tu ?', 'Où es-tu ?', 'Comment es-tu ?'])
-assert.deepEqual(stage('practice')[0].cells.map(cell => cell.example), ['Je {c}suis{/c} cuisinier.', 'Je {c}suis{/c} Sacha.'])
+assert.deepEqual(stage('practice')[0].cells.map(cell => [cell.caption, cell.example]), [
+  ['Un nom', 'Je {c}suis{/c} Sacha.'], ['Un métier', 'Je {c}suis{/c} cuisinier.'],
+])
 assert.equal(stage('practice')[1].cells[0].example, 'Je {c}suis{/c} à la maison.')
 assert.deepEqual(stage('practice')[2].cells.map(cell => cell.example), ['Je {c}suis{/c} content.', 'Je {c}suis{/c} blonde.'])
 assert.deepEqual(stage('warning').find(block => block.feedback === 'badges').items, [
   { wrong: 'Je {c}suis{/c} 20 ans.', text: '{g}J’ai 20 ans.{/g}' },
 ])
 const summary = stage('summary')
-assert.deepEqual(summary.map(block => block.kind), ['examples', 'table', 'image', 'list'])
+assert.deepEqual(summary.map(block => block.kind), ['examples', 'paragraph', 'examples', 'table'])
 assert.deepEqual(summary[0].items, ['Qui ?', 'Où ?', 'Comment ?'])
-assert.deepEqual(summary[1].headers, ['Singulier', 'Pluriel'])
-assert.deepEqual(summary[1].rows, [
+assert.equal(summary[0].marker, 'border')
+assert.equal(summary[2].marker, 'trait')
+assert.deepEqual(summary[3].headers, ['Singulier', 'Pluriel'])
+assert.deepEqual(summary[3].rows, [
   ['je {c}suis{/c}', 'nous {c}sommes{/c}'],
   ['tu {c}es{/c}', 'vous {c}êtes{/c}'],
   ['il, elle, on {c}est{/c}', 'ils, elles {c}sont{/c}'],
 ])
-assert(summary.some(block => block.kind === 'image' && block.src.endsWith('/carte-mentale-etre.webp')))
-assert.deepEqual(summary[3].items.map(text => text.split(' | ')[1]), [
-  'Je {c}suis{/c} Melina.', 'Je {c}suis{/c} suisse.', 'Je {c}suis{/c} professeur.',
-  'Je {c}suis{/c} à l’école.', 'Je {c}suis{/c} fatiguée.', 'Je {c}suis{/c} très gentille.',
+assert(summary[2].items.every(text => text.startsWith('{tab:1>}')))
+assert.deepEqual(summary[2].items.map(text => text.split(' | ')[1]), [
+  'Je {c}suis{/c} {c}Melina{/c}.', 'Je {c}suis{/c} {c}suisse{/c}.', 'Je {c}suis{/c} {c}professeur{/c}.',
+  'Je {c}suis{/c} {c}à l’école{/c}.', 'Je {c}suis{/c} {c}fatiguée{/c}.', 'Je {c}suis{/c} {c}très gentille{/c}.',
 ])
+assert.equal(modelEtre.length, 20, 'Les positions des sauts de page enregistrés restent valides.')
+const customisedEtre = buildWorksheets([pageForA5Half({ ...etre, etreTheoryLayout: {
+  cardWidthPercent: 85, exampleGapPx: 52, exampleArrow: false,
+  columnWidths: { rule: [27, 31, 42], words: [45, 55], forms: [20, 25, 55], summary: [60, 40] },
+} }, 'right')], 1).flatMap(sheet => sheet.items)
+assert.deepEqual(customisedEtre[0].grammarStudy.spacing, { cardWidthPercent: 85, cardColumns: [27, 31, 42], exampleGapPx: 52 })
+assert.deepEqual(customisedEtre.flatMap(item => item.theoryBlock.kind === 'table' ? [item.theoryBlock.columnWidths] : []), [
+  [45, 55], [27, 31, 42], [27, 31, 42], [20, 25, 55], [60, 40],
+])
+assert(customisedEtre.find(item => item.theoryBlock.marker === 'trait').theoryBlock.items.every(text => text.startsWith('{tab:1}')))
 const guidedEtre = guidedGrammarItems(etreGuide, 'a4')
 assert.deepEqual(tryGenerateGrammaireBlock({ ...etre, tcfPageBreakAfter: guidedEtre.map(() => false) }, 1).items, guidedEtre)
 const sourceEtre = sourceGrammarTheoryItems(theoryDocByTypeId[etre.exerciseType])

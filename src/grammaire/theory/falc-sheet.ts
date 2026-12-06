@@ -18,7 +18,7 @@ export function table(
   headers: string[],
   rows: string[][],
   rowHeader = false,
-): GrammarTheoryBlock {
+): Extract<GrammarTheoryBlock, { kind: 'table' }> {
   return { kind: 'table', colHeader: true, rowHeader, headers, rows }
 }
 

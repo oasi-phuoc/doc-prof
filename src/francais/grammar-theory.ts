@@ -31,7 +31,7 @@ export type GrammarTheoryBlock =
       alt: string
       caption: string
       speech?: [string, string]
-      dialogue?: { speaker: string; text: string }[][]
+      dialogue?: { speaker: string; text: string; side?: 'left' | 'right' }[][]
       logistiquePlacement?: 'gauche' | 'droite'
     }
   | TheoryImageRow

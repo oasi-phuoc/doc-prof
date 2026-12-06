@@ -275,6 +275,8 @@ export function WorksheetSheet({
   const connectNumbersPage = blocks[0]?.exerciseType === CONNECT_NUMBERS
   const hasStudyTheory = blocks.some(isStudyTheoryBlock)
   const theoryModelTitle = page.items.find(({ grammarStudy }) => grammarStudy?.blackFrames)?.grammarStudy?.title
+  const theoryModelOpening = page.items.some(({ grammarStudy, theoryBlock }) =>
+    grammarStudy?.blackFrames && theoryBlock?.kind === 'heading' && !theoryBlock.sub)
   const studyOpening = blocks.some((block) => (block.itemOffset ?? 0) === 0 && isStudyTheoryBlock(block))
   const mathStudyOpening = mathStudyLayout && hasMathTheory && (page.blocks[0]?.itemOffset ?? 0) === 0 && page.blocks[0]?.mathStudyPage !== 2 &&
     page.items.some(({ mathTheory }) => mathTheory && mathTheory.additionSheet?.page !== 2)
@@ -282,7 +284,7 @@ export function WorksheetSheet({
   const geometryContinuation = page.domain === 'géométrie' && page.blocks[0]?.mathStudyPage === 2
   const showHeader =
     !hideChrome && !isJeuxSheet && !geometryContinuation && !page.cePosterSheet && realMapPart !== 'questions' &&
-    (Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson || mathStudyOpening || studyOpening || Boolean(theoryModelTitle))
+    (theoryModelTitle ? theoryModelOpening : Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson || mathStudyOpening || studyOpening)
   const showFooter = !hideChrome && !isJeuxSheet
   const hasGuidedGrammar = page.items.some(({ grammarStudy }) => grammarStudy?.strict && !grammarStudy.source)
   const compactMathHeader = !theoryModelTitle && (hasGuidedGrammar || (page.domain === 'géométrie' && hasMathTheory) || Boolean(asHalf) && (

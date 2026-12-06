@@ -15,6 +15,8 @@ import { DraftGridControls } from '@/components/generator/DraftGridControls'
 import { worksheetBlockColumns } from '@/components/generator/sheet-items'
 import { rememberSpacingPreferences, rememberSpacingSection, spacingSectionOpen } from '@/components/generator/libre/preferences'
 import { RangeSetting } from './RangeSetting'
+import { EtreTheorySettings } from './EtreTheorySettings'
+import { ETRE_THEORY_TYPE } from '@/grammaire/theory/etre-layout'
 import { RefreshIcon } from './WorksheetSheet'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
 import { ANSWER_LINE_HEIGHT_PX_MAX, ANSWER_LINE_HEIGHT_PX_MIN, COLUMN_GAP_PX_MAX, QUESTION_GAP_PX_DEFAULT, QUESTION_GAP_PX_MAX, QUESTION_GAP_PX_MIN } from '@/math/activity-spacing'
@@ -500,6 +502,7 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
   }
 
   const vocabulary = isSchoolKind(p.activeBlock.exerciseType, 'lexique')
+  const showEtreTheorySettings = p.activeBlock.exerciseType === ETRE_THEORY_TYPE && items.some(item => item.grammarStudy?.spacing)
   return (
     <aside className="side-tool-panel activity-options-panel no-print" id="activity-options-panel"
       ref={panel} hidden={!menu} tabIndex={-1} aria-labelledby="activity-options-title"
@@ -561,8 +564,10 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
             {p.activeBlock.sheetTitle && <button type="button" className="button small secondary"
               onClick={() => p.updatePage({ sheetTitle: undefined })}>Rétablir le titre d’origine</button>}
           </div>}
+          {showEtreTheorySettings && <EtreTheorySettings layout={p.activeBlock.etreTheoryLayout}
+            onChange={etreTheoryLayout => p.updatePage({ etreTheoryLayout })} />}
           <div className="worksheet-settings-list" ref={p.onWorksheetSettingsTarget} />
-          <p className="muted activity-content-empty">Aucun réglage de présentation pour cette activité.</p>
+          {!showEtreTheorySettings && <p className="muted activity-content-empty">Aucun réglage de présentation pour cette activité.</p>}
         </div>
         <div hidden={menu !== 'questions'} className="activity-question-editors" ref={questionTarget} />
       </div>

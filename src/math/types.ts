@@ -1070,6 +1070,7 @@ export type ExerciseBlock = {
   logistiqueWordingMode?: import('@/logistique/wording').LogistiqueWordingMode
   topic: string
   exerciseType: string
+  etreTheoryLayout?: import('@/grammaire/theory/etre-layout').EtreTheoryLayout
   mathTheoryStepNumbering?: MathTheoryStepNumbering
   difficulty: Difficulty
   count: number

@@ -63,9 +63,10 @@ export function tryGenerateGrammaireBlock(
     }
   }
   if (doc.id === 'm2') {
-    const model = guidedGrammarItems(etreModel, config.worksheetPaper ?? 'a4')
+    const guide = etreModel(config.etreTheoryLayout)
+    const model = guidedGrammarItems(guide, config.worksheetPaper ?? 'a4')
     if (!config.tcfPageBreakAfter || config.tcfPageBreakAfter.length === model.length) {
-      return { instruction: etreModel.title, items: model }
+      return { instruction: guide.title, items: model }
     }
     const guided = guidedGrammarItems(etreGuide, config.worksheetPaper ?? 'a4')
     if (config.tcfPageBreakAfter.length === guided.length) {
