@@ -1,6 +1,7 @@
 import { MATH_GLOSSARY_TOPICS } from './glossary-topics'
 
 export const LEGACY_ALGEBRA_GLOSSARY = 'glossaire-algebre-mots'
+export const LEGACY_GEOMETRY_GLOSSARY = 'glossaire-geometrie-mots'
 export const MATH_TOPIC_GLOSSARY_PREFIX = 'math-glossaire-'
 
 export type GlossaryEntry = {
@@ -89,6 +90,6 @@ export const GEOMETRY_GLOSSARY: GlossaryEntry[] = [
 
 export function mathGlossaryBank(typeId: string): readonly GlossaryEntry[] | undefined {
   if (typeId === LEGACY_ALGEBRA_GLOSSARY) return ALGEBRA_GLOSSARY
-  if (typeId === 'glossaire-geometrie-mots') return GEOMETRY_GLOSSARY
+  if (typeId === LEGACY_GEOMETRY_GLOSSARY) return GEOMETRY_GLOSSARY
   return topicBanks.get(typeId)
 }

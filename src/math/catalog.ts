@@ -23,7 +23,7 @@ import { subtractionTheories } from './subtraction-theory'
 import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyType, shapeStudies } from './shape-properties'
 import { DECIMAL_LINE_PRACTICE, LENGTH_PRACTICE, PLACE_VALUE_PRACTICE, SHAPE_PRACTICE } from './fundamental-practice'
 import { SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
-import { ALGEBRA_GLOSSARY, GEOMETRY_GLOSSARY, LEGACY_ALGEBRA_GLOSSARY, MATH_TOPIC_GLOSSARY_PREFIX, mathGlossaryBank } from './glossary-banks'
+import { ALGEBRA_GLOSSARY, GEOMETRY_GLOSSARY, LEGACY_ALGEBRA_GLOSSARY, LEGACY_GEOMETRY_GLOSSARY, MATH_TOPIC_GLOSSARY_PREFIX, mathGlossaryBank } from './glossary-banks'
 import { CFR_GUIDED_TYPES } from './cfr-guided-practice'
 import { ASSEMBLE_SOLID, CAMERA_VIEWS, DRAW_SOLID_VIEWS, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
 import {
@@ -68,8 +68,9 @@ import { TCM_CFR_EXERCISE_TYPES, TCM_CFR_TOPICS } from '@/tcm-cfr/catalog'
 import { TCM_CSC_EXERCISE_TYPES, TCM_CSC_TOPICS } from '@/tcm-csc/catalog'
 import { VOCABULAIRE_EXERCISE_TYPES, VOCABULAIRE_TOPICS } from '@/vocabulaire/catalog'
 
-// Conserve le libellé des anciennes fiches sans proposer ce thème en création.
+// Thèmes des anciennes fiches, disponibles uniquement quand le glossaire correspondant est actif.
 const legacyAlgebraGlossaryTopic: Topic = { id: 'glossaire-algebre', label: 'Glossaire', domain: 'algèbre' }
+const legacyGeometryGlossaryTopic: Topic = { id: 'glossaire-geometrie', label: 'Glossaire', domain: 'géométrie' }
 
 export const topics: Topic[] = [
   { id: 'tpm-info', label: 'Informations', domain: 'tpm' },
@@ -94,7 +95,6 @@ export const topics: Topic[] = [
   { id: CHART_TOPIC, label: 'Lecture de graphiques', domain: 'algèbre' },
   { id: 'fonctions', label: 'Fonctions', domain: 'algèbre' },
   { id: 'equations', label: 'Équations', domain: 'algèbre' },
-  { id: 'glossaire-geometrie', label: 'Glossaire', domain: 'géométrie' },
   { id: 'figures', label: 'Formes', domain: 'géométrie' },
   { id: MEASUREMENT_TOPIC, label: 'Grandeurs et mesures', domain: 'géométrie' },
   { id: SHAPE_PROPERTIES_TOPIC, label: 'Propriétés des formes', domain: 'géométrie' },
@@ -133,7 +133,9 @@ export const topics: Topic[] = [
   ...calliTopicList,
 ]
 
-export const topicById = Object.fromEntries([...topics, legacyAlgebraGlossaryTopic].map((topic) => [topic.id, topic])) as Record<string, Topic>
+export const topicById = Object.fromEntries(
+  [...topics, legacyAlgebraGlossaryTopic, legacyGeometryGlossaryTopic].map((topic) => [topic.id, topic]),
+) as Record<string, Topic>
 export const algebraTopics = topics.filter((topic) => topic.domain === 'algèbre')
 export const geometryTopics = topics.filter((topic) => topic.domain === 'géométrie')
 export const alphabetisationTopics = topics.filter((topic) => topic.domain === 'alphabetisation')
@@ -166,6 +168,7 @@ export function topicsForDomain(domain: Domain, currentType?: string): Topic[] {
   if (domain === 'tpm') return tpmTopics
   if (domain === 'français') return algebraTopics
   if (domain === 'algèbre' && currentType === LEGACY_ALGEBRA_GLOSSARY) return [...algebraTopics, legacyAlgebraGlossaryTopic]
+  if (domain === 'géométrie' && currentType === LEGACY_GEOMETRY_GLOSSARY) return [...geometryTopics, legacyGeometryGlossaryTopic]
   const topicDomain = domain === LOGISTIQUE_EVALUATION_DOMAIN
     ? logistiqueTypeForDomain(currentType ?? '', domain)?.domain ?? 'logistique-afp'
     : domain
@@ -1023,7 +1026,7 @@ export const exerciseTypes: ExerciseType[] = [
   ),
   ...mentalStrategyTheories.map(({ id, topic, label }) => theoryType(id, topic, label)),
   t(LEGACY_ALGEBRA_GLOSSARY, legacyAlgebraGlossaryTopic.id, 'Mots du glossaire', 'Définitions et schémas des termes d’algèbre (opérations, nombres…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: ALGEBRA_GLOSSARY.length }),
-  t('glossaire-geometrie-mots', 'glossaire-geometrie', 'Mots du glossaire', 'Définitions et schémas des termes de géométrie (droite, segment, angle…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: GEOMETRY_GLOSSARY.length }),
+  t(LEGACY_GEOMETRY_GLOSSARY, legacyGeometryGlossaryTopic.id, 'Mots du glossaire', 'Définitions et schémas des termes de géométrie (droite, segment, angle…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: GEOMETRY_GLOSSARY.length }),
 
   // —— Alphabétisation (ex-Lecture) ——
   ...ALPHABETISATION_EXERCISE_TYPES,
