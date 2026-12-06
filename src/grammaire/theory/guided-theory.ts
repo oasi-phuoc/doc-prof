@@ -14,11 +14,13 @@ export type GrammarStudyPresentation = {
   reminder?: string
   strict?: true
   source?: true
+  frames?: 'black'
 }
 
 export type GuidedGrammarTheory = {
   title: string
   level: GrammarStudyLevel
+  frames?: GrammarStudyPresentation['frames']
   stages: readonly {
     role: StudyTheoryRole
     layout?: GrammarStudyLayout
@@ -38,7 +40,7 @@ const numberByRole: Partial<Record<StudyTheoryRole, number>> = {
 }
 
 export function guidedGrammarItems(guide: GuidedGrammarTheory, paper: 'a4' | 'a5'): MathItem[] {
-  const presentation = { title: guide.title, level: guide.level, strict: true } as const
+  const presentation = { title: guide.title, level: guide.level, frames: guide.frames, strict: true } as const
   const base = { layout: 'theory', answer: '', noPoints: true, grammarTheoryFalc: true } as const
   const items: MathItem[] = [{
     ...base,

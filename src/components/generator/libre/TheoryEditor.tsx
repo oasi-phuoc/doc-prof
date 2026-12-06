@@ -56,7 +56,10 @@ function ImageFields({ image, onChange, description }: {
 }) {
   return (
     <>
-      <ImageField durable label="Illustration" value={image.src} onChange={(src) => onChange({ src })} />
+      <ImageField durable label="Illustration" value={image.src} onChange={(src) =>
+        onChange({ src, ...(image.imageLabel && src !== image.src ? { imageLabel: undefined } : {}) })} />
+      {image.imageLabel && <TextField label="Texte sur l’image" value={image.imageLabel.text} onChange={(text) =>
+        onChange({ imageLabel: { ...image.imageLabel!, text } })} />}
       <TextField label="Texte alternatif" value={image.alt} onChange={(alt) => onChange({ alt })} />
       <TextField label="Légende" value={image.caption} onChange={(caption) => onChange({ caption })} />
       {description && <TextField label="Description" value={image.description ?? ''} onChange={(text) => onChange({ description: text })} />}

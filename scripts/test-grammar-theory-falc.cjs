@@ -8,7 +8,9 @@ const { falcRevisions } = load(root + '/src/grammaire/theory/falc-revisions.ts')
 const { tryGenerateGrammaireBlock } = load(root + '/src/grammaire/generate.ts')
 const { normalizeTheoryBlocks, theorySpacerDivisor } = load(root + '/src/francais/grammar-theory.ts')
 const { buildWorksheets } = load(root + '/src/math/generate.ts')
-const { defaultPage } = load(root + '/src/math/catalog.ts')
+const { defaultPage, exerciseTypeById } = load(root + '/src/math/catalog.ts')
+const { applyType } = load(root + '/src/components/generator/page-helpers.ts')
+const { sourceGrammarTheoryItems } = load(root + '/src/grammaire/theory/source-theory.ts')
 const { blockFromPage, insertPageBlocks, removePageBlock } = load(root + '/src/math/page-model.ts')
 const { pageForA5Half } = load(root + '/src/components/generator/sheet-format.ts')
 const { typeChoicesForBlock } = load(root + '/src/components/generator/generator-derived.ts')
@@ -47,6 +49,10 @@ let sourceBlocks = 0
 const illustrations = new Set()
 for (const doc of docs) {
   const config = configFor(doc)
+  // La fiche Être a son guide. Le gabarit source reste accessible pour les recettes existantes.
+  if (doc.id === 'm2') {
+    config.tcfPageBreakAfter = sourceGrammarTheoryItems(doc).map(item => Boolean(item.theoryPageBreakAfter))
+  }
   const a4 = buildWorksheets([config], 1)
   const a5 = buildWorksheets([pageForA5Half(config, 'left')], 1)
   const active = a4.flatMap(sheet => sheet.items)
@@ -100,10 +106,49 @@ const map = theoryDocByTypeId['gram-e6-theorie']
 assert.equal(falcLessonBlocks(map)[1].cells.length, 2)
 
 const etre = configFor(theoryDocByTypeId['gram-m2-theorie'])
-const sourceEtre = buildWorksheets([etre], 1).flatMap(sheet => sheet.items)
-const conjugation = sourceEtre.find(({ theoryBlock }) =>
-  theoryBlock.kind === 'table' && theoryBlock.headers.join('|') === 'Personne|Être').theoryBlock
-assert.deepEqual(conjugation.rows.map(row => row[1].replace(/\{\/?c\}/gu, '')), ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'])
+const guidedEtrePages = buildWorksheets([etre], 1)
+assert.equal(guidedEtrePages.length, 2)
+assert.equal(guidedEtrePages[1].items[0].studyTheoryRole, 'example')
+const guidedEtre = guidedEtrePages.flatMap(sheet => sheet.items)
+assert.equal(guidedEtre.length, 23, 'Les index de coupe du guide déjà publié restent valides')
+assert(guidedEtre.every(item => item.grammarStudy.strict && item.grammarStudy.frames === 'black' && !item.grammarStudy.source))
+assert.deepEqual([...new Set(guidedEtre.map(item => item.grammarStudy.number).filter(Boolean))], [1, 2, 3, 4, 5, 6, 7])
+assert(guidedEtre.every(item => item.noPoints && item.answer === ''))
+assert.equal(guidedEtre.filter(item => item.theoryBlock.kind === 'heading').length, 1)
+const etreBlocksFor = (role) => leaves(guidedEtre.filter(item => item.studyTheoryRole === role).map(item => item.theoryBlock))
+const unmarked = (text) => text.replace(/\{\/?(?:g|c|sujet|verbe|fin)\}/gu, '')
+const discovery = etreBlocksFor('discovery')
+assert.deepEqual(discovery.filter(block => block.kind === 'image').map(block => block.src.split('/').at(-1)),
+  ['dialogue-lea.webp', 'dialogue-karim.webp'])
+assert.deepEqual(discovery.filter(block => block.kind === 'paragraph').slice(1, 5).map(block => unmarked(block.text)), [
+  'Léa : « Bonjour ! Je suis Léa. »',
+  'Karim : « Bonjour, Léa ! Je suis Karim. »',
+  'Léa : « Tu es étudiant ? »',
+  'Karim : « Oui, je suis étudiant. »',
+])
+const conjugation = etreBlocksFor('example').find(block => block.kind === 'table')
+assert.deepEqual(conjugation.headers, ['Sujet', 'Verbe', 'Exemple'])
+assert.deepEqual(conjugation.rows.map(row => unmarked(row[1])), ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'])
+const situations = etreBlocksFor('practice').flatMap(block => block.kind === 'image-row' ? block.cells : [])
+assert.equal(situations.length, 5)
+assert(situations.every(({ src, caption, example }) => src.endsWith('.webp') && caption.endsWith('?') && example))
+assert.equal(situations[0].imageLabel.text, 'Léa')
+assert.match(unmarked(situations[2].example), /Je suis contente\..*Elle est fatiguée\./u)
+const warning = etreBlocksFor('warning').map(block => unmarked(block.text)).join(' ')
+assert.match(warning, /FAUX +Je suis 20 ans\..*JUSTE +J’ai 20 ans\./u)
+assert.match(warning, /On est amis\. = Nous sommes amis\./u)
+for (const length of [22, 23]) {
+  const savedBreaks = Array.from({ length }, (_, index) => index === 10)
+  const savedSheets = buildWorksheets([{ ...etre, tcfPageBreakAfter: savedBreaks }], 1)
+  assert.deepEqual(savedSheets.map(sheet => sheet.items.length), [11, 12])
+  assert(savedSheets.every(sheet => sheet.items.every(item => item.grammarStudy.frames === 'black')))
+}
+const changedType = applyType(exerciseTypeById[etre.exerciseType], {
+  ...etre, exerciseType: 'gram-m3-theorie', tcfPageBreakAfter: Array(15).fill(false), continueOnNextPage: false,
+})
+assert.equal(changedType.tcfPageBreakAfter, undefined)
+assert.equal(changedType.continueOnNextPage, true)
+
 const oldBreaks = [false, false, false, false, true, false]
 const legacyItems = tryGenerateGrammaireBlock({ ...etre, tcfPageBreakAfter: oldBreaks }, 1).items
 assert.equal(legacyItems.length, oldBreaks.length)

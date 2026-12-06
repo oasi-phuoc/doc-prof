@@ -55,7 +55,8 @@ export function StudyTheoryLayout({ items, content, fallbackTitle }: {
 
   return (
     <article className={`addition-theory study-theory${openingPair ? ' has-opening-pair' : ''}${closingPair ? ' has-closing-pair' : ''}`}
-      data-grammar-study={grammar?.source ? 'source' : grammar?.strict ? 'guided' : grammar ? 'adapted' : undefined}>
+      data-grammar-study={grammar?.source ? 'source' : grammar?.strict ? 'guided' : grammar ? 'adapted' : undefined}
+      data-study-frames={grammar?.frames}>
       {hasTitle && grammar?.level && <p className="grammar-study-level">Fiche {grammar.level}</p>}
       {title && (!grammar?.strict || hasTitle || grammar.source) && <h2>{title}</h2>}
       {grammar?.objective && <MathTheoryPanel {...panels.objective}><p>{grammar.objective}</p></MathTheoryPanel>}

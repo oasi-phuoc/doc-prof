@@ -388,10 +388,16 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
           <th key={index} scope="col">{heading}</th>)}</tr></thead>}
         <tbody>
           {theoryImageRows(block).map((row, index) => <tr key={index}>
-            {row.map(({ src, alt, caption, description, example }) => (
+            {row.map(({ src, alt, caption, description, example, imageLabel }) => (
               <td key={caption}>
                 <figure>
-                  {src ? <WorksheetImage src={src} alt={alt} /> : (
+                  {src && imageLabel ? (
+                    <span className="theory-labeled-image">
+                      <WorksheetImage src={src} alt={alt} />
+                      <span className="theory-image-label" aria-hidden="true"
+                        style={{ left: `${imageLabel.x}%`, top: `${imageLabel.y}%` }}>{imageLabel.text}</span>
+                    </span>
+                  ) : src ? <WorksheetImage src={src} alt={alt} /> : (
                     <div className="theory-image-placeholder" aria-label={`Image à ajouter. ${alt}`} role="img">
                       <span>Image à ajouter</span>
                     </div>

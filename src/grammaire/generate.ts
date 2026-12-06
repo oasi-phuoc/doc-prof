@@ -61,20 +61,22 @@ export function tryGenerateGrammaireBlock(
       ],
     }
   }
+  const breaks = config.tcfPageBreakAfter
+  // Le dernier élément ne peut pas ouvrir une nouvelle page. Les deux longueurs sont acceptées.
+  if (doc.id === 'm2') {
+    const guided = guidedGrammarItems(etreGuide, config.worksheetPaper ?? 'a4')
+    if (!breaks?.length || breaks.length === guided.length || breaks.length === guided.length - 1) {
+      return { instruction: etreGuide.title, items: guided }
+    }
+  }
   const source = sourceGrammarTheoryItems(doc, config.worksheetPaper)
-  if (!config.tcfPageBreakAfter || config.tcfPageBreakAfter.length === source.length) {
+  if (!breaks || breaks.length === source.length) {
     return { instruction: doc.title, items: source }
   }
   // Les anciennes recettes enregistrent leurs coupes selon les index du gabarit historique.
   const legacyBlocks = normalizeTheoryBlocks(doc.blocks)
-  const usesLegacyBreaks = config.tcfPageBreakAfter?.length === legacyBlocks.filter(block => block.kind !== 'page').length
+  const usesLegacyBreaks = breaks.length === legacyBlocks.filter(block => block.kind !== 'page').length
   const falcBlocks = usesLegacyBreaks ? undefined : falcLessonBlocks(doc, config.worksheetPaper)
-  if (doc.id === 'm2' && !usesLegacyBreaks) {
-    const guided = guidedGrammarItems(etreGuide, config.worksheetPaper ?? 'a4')
-    if (!config.tcfPageBreakAfter || config.tcfPageBreakAfter.length === guided.length) {
-      return { instruction: etreGuide.title, items: guided }
-    }
-  }
   const items = (falcBlocks ?? legacyBlocks).reduce<MathItem[]>((result, block) => {
     if (block.kind === 'page') {
       const previous = result[result.length - 1]
