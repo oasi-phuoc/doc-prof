@@ -74,16 +74,14 @@ export function PageStructureTabs({
   const activeConfig = activeSheet?.configIndex ?? safeSheetIndex
   const renderedBlocks = new Map(worksheets
     .filter((sheet, index) => (sheet.configIndex ?? index) === activeConfig)
-    .flatMap((sheet) => sheet.blocks.map((block, index) => [block.sourceBlockIndex ?? index, block] as const)))
+    .flatMap((sheet) => sheet.blocks.map((block, index) => [block.sourceBlockIndex ?? index, block] as const)).reverse())
 
   function removeExercise() {
     const block = pageExerciseBlocks[safeBlockIndex]
     if (block && hasLockedItems(block) &&
       !window.confirm('Retirer cet exercice et ses questions verrouillées ?')) return
-    const numbers = pageExerciseBlocks.map((entry, index) =>
-      renderedBlocks.get(index)?.exerciseIndex ?? entry.exerciseNo ?? firstExerciseNo + index)
     setPages((current) => current.map((page, index) =>
-      index === pageIndex ? removePageBlock(page, safeBlockIndex, numbers) : page))
+      index === pageIndex ? removePageBlock(page, safeBlockIndex) : page))
     setBlockIndex(Math.max(0, safeBlockIndex - 1))
   }
 

@@ -83,9 +83,37 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
       {data.values.map((value,i)=><span data-solution={solved&&!data.clues.includes(i)||undefined} key={i}>{solved||data.clues.includes(i)?value:' '}</span>)}
     </div></div>
     case 'axis':return <Axis data={data} solved={solved}/>
+    case 'tags': return <div className="numeracy-tags">
+      <p>Relie le nombre à toutes les étiquettes qui lui correspondent.</p>
+      <table className="numeracy-tag-table" aria-label="Nombre et étiquettes à relier">
+        <colgroup><col /><col className="numeracy-tag-link-col" /><col className="numeracy-tag-link-col" /><col /></colgroup>
+        <tbody>{data.options.map(({ text, match }, index) => <tr key={text}>
+          {index === 0 && <>
+            <th scope="rowgroup" rowSpan={data.options.length}>{data.number}</th>
+            <td rowSpan={data.options.length} className="numeracy-tag-link"><span /></td>
+          </>}
+          <td className="numeracy-tag-link" data-solution={solved && match || undefined}><span /></td>
+          <td data-solution={solved && match || undefined}>{text}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
     case 'base-ten': {
       const value=total(data.amount)
       const [hundreds, tens, ones] = data.amount
+      if (!data.money && !data.exchange) return <div className="numeracy-base-ten">
+        <p>Compter les pièces.</p>
+        <BaseTenCollection collection={{ hundreds, tens, ones }} />
+        <div className="numeracy-block-answers">
+          <dl className="numeracy-block-counts">
+            {['Plaques', 'Barres', 'Cubes'].map((label, index) => <Fragment key={label}>
+              <dt>{label}</dt><dd>{blank(data.amount[index]!, solved)}</dd>
+            </Fragment>)}
+          </dl>
+          <dl className="numeracy-block-total">
+            <dt>Nombre total</dt><dd>{blank(value, solved)}</dd>
+          </dl>
+        </div>
+      </div>
       return <div className="numeracy-base-ten">
         <p>{data.exchange?'Fais des échanges. Utilise le moins de pièces possible.':data.money?'Quelle somme est représentée ?':'Quel nombre est représenté ?'}</p>
         {data.money ? <MoneyPieces counts={data.amount} />

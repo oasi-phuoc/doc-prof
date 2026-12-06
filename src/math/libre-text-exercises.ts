@@ -42,10 +42,11 @@ export function textExerciseEditor(item: MathItem, type: string): MathEditorMode
   }
   if (item.baseTen) {
     const { hundreds, tens, ones } = item.baseTen
-    return model([control('Centaines', hundreds, 0, 9), control('Dizaines', tens, 0, 9), control('Unités', ones, 0, 9)], ([h, t, u]) => {
+    const max = type === 'nombres-groupements' ? 29 : 9
+    return model([control('Centaines', hundreds, 0, max), control('Dizaines', tens, 0, max), control('Unités', ones, 0, max)], ([h, t, u]) => {
       const n = h! * 100 + t! * 10 + u!
       return {
-        baseTen: { hundreds: h!, tens: t!, ones: u! },
+        baseTen: { ...item.baseTen, hundreds: h!, tens: t!, ones: u! },
         answer: type === 'nombres-groupements-guide'
           ? `${n} = ${h! * 100} + ${t! * 10} + ${u}` : `${n} unités · ${Math.floor(n / 10)} dizaines complètes`,
       }

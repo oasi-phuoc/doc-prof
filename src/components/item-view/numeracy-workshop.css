@@ -25,6 +25,19 @@
 .numeracy-pieces [data-piece="1"]{background:#f6c389}
 .numeracy-pieces [data-piece="2"]{width:4mm;height:4mm;border-radius:50%;background:#d0d7df;font-size:.7em}
 .numeracy-base-ten .math-base-ten{margin:.25em 0}
+.numeracy-block-answers{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:1.4em;align-items:center;margin-top:.4em}
+.numeracy-block-counts,.numeracy-block-total{display:grid;grid-template-columns:max-content max-content;align-items:center;gap:.25em .75em;margin:0}
+.numeracy-block-answers dd{margin:0}
+.numeracy-block-answers .numeracy-blank{display:block}
+.numeracy-tags p{margin:0 0 .5em}
+.numeracy-tag-table{width:100%;border-collapse:collapse}
+.numeracy-tag-table th,.numeracy-tag-table td{border:1px solid #7e90a0;padding:.25em .5em}
+.numeracy-tag-table th{width:14%;background:#f3e6f3}
+.numeracy-tag-table .numeracy-tag-link-col{width:10%}
+.numeracy-tag-link{text-align:center}
+.numeracy-tag-link span{display:inline-block;width:.8em;height:.8em;border:1.4px solid currentColor;border-radius:50%;vertical-align:middle}
+.numeracy-tag-table [data-solution]{color:#226b4a;background:#e8f5ed}
+.numeracy-tag-link[data-solution] span{background:currentColor}
 .large-number-collection h3,.numeracy-group h3{margin:0 0 .2em;font-size:1em}
 .large-number-collection p,.numeracy-base-ten p,.numeracy-group p,.numeracy-throws p{margin:0 0 .2em}
 .large-number-objects{display:grid;grid-template-columns:repeat(15,1fr);align-items:center;gap:1px;padding:.25em;border-radius:.7em}

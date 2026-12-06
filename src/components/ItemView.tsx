@@ -108,7 +108,7 @@ import { FundamentalLength, FundamentalShape } from './item-view/fundamental-pra
 import { MathTheoryView } from './item-view/math-theory'
 import { SocieteSupportView } from '@/societe/SupportView'
 import { LengthUnitComparison, MenuPriceTable } from './item-view/foundations-practice'
-import { BaseTenCollection } from './item-view/base-ten'
+import { BaseTenCollection, MixedBaseTenCollection } from './item-view/base-ten'
 import { FunctionValueTable, NumberLinePractice } from './item-view/number-representations'
 
 const exerciseImages = import.meta.glob<string>(['../math/media/angles/*.png', '../math/media/cube-nets/*.png'], {
@@ -164,6 +164,8 @@ export function ItemView({
   hideMotsBanque = false,
   problemChoiceFormat,
   geometryWorkshopPart,
+  independentExerciseNumber,
+  mixedBaseTen = false,
   bagObject,
   frisePalette,
   coordEdit,
@@ -192,6 +194,8 @@ export function ItemView({
   problemHelp?: boolean
   bagObject?: BagObject
   geometryWorkshopPart?: 'figures' | 'clues'
+  independentExerciseNumber?: number
+  mixedBaseTen?: boolean
   problemChoiceFormat?: ProblemChoiceFormat
   frisePalette?: FrisePalette
   showSolidDrawingExample?: boolean
@@ -452,7 +456,7 @@ export function ItemView({
         {item.gridFrieze && <GridFriezeView patterns={item.gridFrieze} mode={mode} />}
         {item.figureConstruction && <FigureConstructionView item={item} exercise={item.figureConstruction} mode={mode} />}
         {item.numberDrawing && <ConnectNumberDrawing drawing={item.numberDrawing} mode={mode} />}
-        {item.countingCase && <CountingCollectionsView exercise={item.countingCase} mode={mode} />}
+        {item.countingCase && <CountingCollectionsView exercise={item.countingCase} mode={mode} exerciseNumber={independentExerciseNumber} />}
         {item.bagObject && <BagArithmeticView item={item} mode={mode} object={bagObject} />}
         {item.illustratedArithmetic && <IllustratedArithmeticView item={item} exercise={item.illustratedArithmetic} mode={mode} />}
         {item.problemStudy && <ProblemStudyView item={item} study={item.problemStudy} mode={mode} format={problemChoiceFormat} />}
@@ -580,7 +584,8 @@ export function ItemView({
             alt={item.exerciseImage.kind === 'angles' ? 'Angle à classer' : 'Assemblage de six carrés'}
           />
         )}
-        {item.baseTen && <BaseTenCollection collection={item.baseTen} />}
+        {item.baseTen && (mixedBaseTen ? <MixedBaseTenCollection collection={item.baseTen} mode={mode} exerciseNumber={independentExerciseNumber} />
+          : <BaseTenCollection collection={item.baseTen} />)}
         {item.shapePractice && <FundamentalShape shape={item.shapePractice} />}
         {item.lengthPractice && <FundamentalLength length={item.lengthPractice} />}
         {item.cfrGuided && <CfrGuidedView practice={item.cfrGuided} mode={mode} />}
@@ -599,7 +604,7 @@ export function ItemView({
         {item.numberLine && <NumberLinePractice line={item.numberLine} />}
         {item.graphPractice && <TableAndGraph graph={item.graphPractice} prompt={item.prompt ?? ''} mode={mode} />}
         {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} />}
-        {isStackedText && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab && <StackedPrompt item={item} mode={mode} showHelp={problemHelp} />}
+        {isStackedText && !(mixedBaseTen && item.baseTen) && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab && <StackedPrompt item={item} mode={mode} showHelp={problemHelp} />}
         {!isProblem &&
           !isStackedText &&
           !item.bagObject && !item.illustratedArithmetic && item.layout === 'inline' &&

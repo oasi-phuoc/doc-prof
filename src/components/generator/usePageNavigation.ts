@@ -67,7 +67,7 @@ import { GRAM_EXERCISE_KINDS } from '@/grammaire/exercises/kinds'
 import { isLogistiqueDomain, logistiqueEvaluationType, logistiqueSubthemes, logistiqueType, logistiqueTypeForDomain, logistiqueTypeForSubtheme, type LogistiqueDiploma } from '@/logistique/catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { logistiqueEligibleCount } from '@/logistique/generate'
-import { addPageBlock, insertPageBlocks, pageBlocks, stampExerciseNumbers } from '@/math/page-model'
+import { addPageBlock, insertPageBlocks, pageBlocks } from '@/math/page-model'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import type {
   Domain,
@@ -385,18 +385,9 @@ export function usePageNavigation({
     if (!newBlock) return
     const newId = isInlineArithmetic(activePage.domain, newBlock.exerciseType) ? crypto.randomUUID() : undefined
     setPages((current) =>
-      current.map((page, index) => {
-        if (index !== pageIndex) return page
-        const blocks = pageBlocks(page)
-        const rendered = new Map(worksheets.filter((sheet, index) => (sheet.configIndex ?? index) === pageIndex)
-          .flatMap((sheet) => sheet.blocks.map((block, index) => [block.sourceBlockIndex ?? index, block.exerciseIndex] as const)))
-        const numbers = blocks.map(
-          (block, blockIdx) =>
-            rendered.get(blockIdx) ?? block.exerciseNo ?? blockIdx + 1,
-        )
-        const nextNo = Math.max(0, ...numbers) + 1
-        return addPageBlock(stampExerciseNumbers(page, numbers), { ...newBlock, exerciseNo: nextNo, ...(newId ? { libreId: newId } : {}) })
-      }),
+      current.map((page, index) => index === pageIndex
+        ? addPageBlock(page, { ...newBlock, ...(newId ? { libreId: newId } : {}) })
+        : page),
     )
     setBlockIndex(pageExerciseBlocks.length)
   }

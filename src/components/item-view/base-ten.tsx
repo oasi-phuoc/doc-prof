@@ -1,4 +1,6 @@
-import type { MathItem } from '@/math/types'
+import type { CSSProperties } from 'react'
+import { createRng, shuffle } from '@/math/rng'
+import type { MathItem, PreviewMode } from '@/math/types'
 import plate from '@/math/media/base-ten/plaque.png'
 import rod from '@/math/media/base-ten/barre.png'
 import cube from '@/math/media/base-ten/cube.png'
@@ -47,4 +49,31 @@ export function BaseTenCollection({ collection, showValues }: {
       })}
     </div>
   )
+}
+
+export function MixedBaseTenCollection({ collection, mode, exerciseNumber }: {
+  collection: NonNullable<MathItem['baseTen']>; mode: PreviewMode; exerciseNumber?: number
+}) {
+  const { hundreds, tens, ones } = collection
+  const rng = createRng(collection.scatterSeed ?? (hundreds * 10_000 + tens * 100 + ones + 1))
+  const pieces = shuffle(rng, [
+    ...Array.from({ length: hundreds }, () => 'plate' as const),
+    ...Array.from({ length: tens }, () => 'rod' as const),
+    ...Array.from({ length: ones }, () => 'cube' as const),
+  ])
+  const columns = Math.max(4, Math.min(11, Math.ceil(Math.sqrt(pieces.length * 2.7))))
+  const value = hundreds * 100 + tens * 10 + ones
+  return <div className="mixed-base-ten">
+    {exerciseNumber != null && <h3>Exercice {exerciseNumber}</h3>}
+    <p>Écris le total d’unités et le nombre de dizaines complètes.</p>
+    <div className="mixed-base-ten-field" style={{ '--mixed-columns': columns } as CSSProperties}>
+      {pieces.map((kind, index) => <div className="mixed-base-ten-piece" key={index} style={{
+        transform: `translate(${((rng() - .5) * 16).toFixed(1)}%, ${((rng() - .5) * 16).toFixed(1)}%)`,
+      }}><BaseTenPieces kind={kind} count={1} /></div>)}
+    </div>
+    <div className="mixed-base-ten-answers">
+      <span>Unités en tout <b>{mode === 'answers' ? value : ' '}</b></span>
+      <span>Dizaines complètes <b>{mode === 'answers' ? Math.floor(value / 10) : ' '}</b></span>
+    </div>
+  </div>
 }

@@ -104,19 +104,26 @@ function openFrame() {
 
 export function createWorksheetRasterizer() {
   let frame: ReturnType<typeof openFrame> | undefined
+  async function prepare(sheets: readonly HTMLElement[]) {
+    frame ??= openFrame()
+    const { doc, ready } = frame
+    await ready
+    const stage = doc.createElement('div')
+    stage.className = 'sheet-stage print-only-sheets'
+    stage.style.cssText = sheets[0]?.closest<HTMLElement>('.print-only-sheets')?.style.cssText ?? ''
+    stage.append(...sheets.map(sheet => doc.importNode(sheet, true)))
+    doc.body.replaceChildren(stage)
+    await waitAssets(doc, stage)
+    return stage
+  }
   return {
+    async measure<T>(sheets: readonly HTMLElement[], read: (stage: HTMLElement) => T) {
+      return read(await prepare(sheets))
+    },
     async capture(sheet: HTMLElement, validate?: (stage: HTMLElement) => void) {
       await waitForWorksheetDiagrams(sheet)
-      frame ??= openFrame()
-      const { doc, ready } = frame
-      await ready
-      const stage = doc.createElement('div')
-      stage.className = 'sheet-stage print-only-sheets'
-      stage.style.cssText = sheet.closest<HTMLElement>('.print-only-sheets')?.style.cssText ?? ''
-      const node = doc.importNode(sheet, true)
-      stage.appendChild(node)
-      doc.body.replaceChildren(stage)
-      await waitAssets(doc, node)
+      const stage = await prepare([sheet])
+      const node = stage.firstElementChild as HTMLElement
       validate?.(stage)
       const { domToCanvas } = await import('modern-screenshot')
       return domToCanvas(node, { scale: 2, backgroundColor: '#ffffff' })

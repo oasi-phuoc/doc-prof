@@ -31,7 +31,7 @@ export function paginateAcmWorksheet(worksheet: WorksheetPage, singleRow = false
         acmStepOffset: offset,
         acm: { ...activity, title, steps: activity.steps.slice(offset, end), stepImages: illustrations.slice(offset, end) },
       }]
-      const section = { ...source, title, items, instruction: index ? '' : source.instruction }
+      const section = { ...source, items, instruction: index ? '' : source.instruction }
       return { ...worksheet, blocks: [section], items }
     })
   })

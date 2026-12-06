@@ -10,6 +10,7 @@ import { linkedGrammarTheoryIds } from '@/grammaire/exercises/catalog-exercises'
 import { isGrammaireTheoryType } from '@/grammaire/types'
 import { WorksheetImageProvider } from '@/components/WorksheetImage'
 import {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -100,6 +101,7 @@ import { frenchAssessmentFormat, markFrenchAssessmentCopy } from '@/tcf/assessme
 import { resolveTcfExercise, withEditableTcfPoints } from '@/tcf/generate'
 import { BookStudio, type BookRequest } from '@/livres/BookStudio'
 import { worksheetActivityCanContinue, buildWorksheets } from '@/math/generate'
+import { usesMathAutoPagination } from '@/math/worksheet-math-pagination'
 import {
   blockFromPage,
   exerciseStartIndex,
@@ -258,12 +260,22 @@ export function GeneratorPage({
     }))
   }
 
+  const mathLayoutKey = useMemo(() => ({}), [pages, seed, sheetFormat, hideChrome, fontSizes.default, institutional, mode, evalMode])
+  const [mathPageLimits, setMathPageLimits] = useState<{ key: object; limits: Record<number, number> }>()
+  const mathMaxItemsByConfig = mathPageLimits?.key === mathLayoutKey ? mathPageLimits.limits : undefined
+  const recordMathOverflow = useCallback((index: number, limit: number) => {
+    setMathPageLimits(current => {
+      const limits = current?.key === mathLayoutKey ? current.limits : {}
+      return (limits[index] ?? Infinity) <= limit ? current : { key: mathLayoutKey, limits: { ...limits, [index]: limit } }
+    })
+  }, [mathLayoutKey])
   const logisticsLayout = useMemo(() => ({
     a5: isA5DoubleFormat(sheetFormat),
     hideChrome,
     fontScale: fontSizes.default / DEFAULT_BASE_FONT_SIZE,
     evaluation: evalMode,
-  }), [sheetFormat, hideChrome, fontSizes.default, evalMode])
+    mathMaxItemsByConfig,
+  }), [sheetFormat, hideChrome, fontSizes.default, evalMode, mathMaxItemsByConfig])
   const worksheets = useMemo(() => buildWorksheets(pages, seed, pointsPerQuestion, logisticsLayout), [pages, seed, pointsPerQuestion, logisticsLayout])
   const [libreSnapshot, setLibreSnapshot] = useState<PageConfig[] | null>(
     () => openedFiche?.recipe.libreMode ? openedFiche.recipe.libreSnapshot : null,
@@ -446,6 +458,7 @@ export function GeneratorPage({
     extraBlocks: activePage.extraBlocks,
     evalMode,
     institutional,
+    onMathOverflow: recordMathOverflow,
   })
   const [countLimit, setCountLimit] = useState('')
   const countLimitKey = JSON.stringify([
@@ -493,7 +506,7 @@ export function GeneratorPage({
   })
 
   function applyQuestionIncrease(change: Partial<ExerciseBlock>): boolean {
-    if (!usesWorksheetPageLimit(activePage.domain)) {
+    if (!usesWorksheetPageLimit(activePage.domain) || usesMathAutoPagination(activePage.domain)) {
       updatePage(change)
       return true
     }
@@ -1042,6 +1055,22 @@ export function GeneratorPage({
     a5Pairs,
     printWorksheets: previewWorksheets,
     printA5Pairs: a5Pairs,
+    repaginateMathForPrint(limits: Readonly<Record<number, number>>) {
+      const mathMaxItemsByConfig = { ...logisticsLayout.mathMaxItemsByConfig }
+      for (const [key, limit] of Object.entries(limits)) {
+        const index = Number(key)
+        mathMaxItemsByConfig[index] = Math.min(mathMaxItemsByConfig[index] ?? Infinity, limit)
+      }
+      const layout = { ...logisticsLayout, mathMaxItemsByConfig }
+      const build = (source: PageConfig[]) => buildWorksheets(source, seed, pointsPerQuestion, layout)
+      return {
+        worksheets: build(a5SourcePages),
+        pairs: isA5DoubleFormat(sheetFormat) ? pairA5Worksheets(
+          build(a5SourcePages.map(page => pageForA5Half(page, 'left'))),
+          build(a5SourcePages.map(page => pageForA5Half(page, 'right'))),
+        ) : null,
+      }
+    },
     sheetProps,
     chromeProps,
     previewSheet,

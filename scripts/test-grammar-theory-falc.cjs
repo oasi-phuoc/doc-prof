@@ -240,7 +240,7 @@ for (const { type, subthemeId, stages } of grammarScenarios) {
   for (const { exercise } of stages) assert.deepEqual(validateTcfExercise(exercise).errors, [])
   const config = { ...defaultPage('grammaire'), topic: type.topic, exerciseType: type.id, count: 1 }
   const pages = buildWorksheets([config], 2)
-  assert.deepEqual(pages.map(page => page.blocks[0].title), stages.map(stage => stage.title))
+  assert.deepEqual(pages.map(page => page.blocks[0].title), stages.map((_, index) => `Exercice ${index + 1}`))
   assert.equal(pages[1].items.filter(item => item.audioSrc).length, 1)
   assert.equal(collectWorksheetTranscriptions(pages).length, 1)
   assert.deepEqual(buildWorksheets([pageForA5Half(config, 'left')], 2).map(page => page.items), pages.map(page => page.items))

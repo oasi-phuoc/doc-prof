@@ -744,7 +744,7 @@ export type MathItem = {
   gridRotation?: 'clockwise' | 'counterclockwise'
   exerciseImage?: { kind: 'angles' | 'cube-nets'; id: string }
   numberLine?: { start: number; step: number; intervals: number; target: number; labelAt: number }
-  baseTen?: { hundreds: number; tens: number; ones: number }
+  baseTen?: { hundreds: number; tens: number; ones: number; scatterSeed?: number }
   shapePractice?: { kind: 'triangle' | 'carre' | 'rectangle'; angle: number }
   lengthPractice?: { cm: number; mm: number }
   cfrGuided?: import('./cfr-guided-practice').CfrGuidedPractice
@@ -1055,6 +1055,7 @@ export type RealMapSettings = {
 
 export type ExerciseBlock = {
   countingFrenchCase?: number
+  countingCollectionTemplate?: import('./counting-collections').CountingCollectionTemplate
   /** Identité locale de l’activité éditée. */
   libreId?: string
   /** Contenu édité sur la moitié droite d’une feuille double A5. */

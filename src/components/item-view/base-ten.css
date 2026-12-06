@@ -36,3 +36,29 @@
   --base-ten-plate-width: 10.5mm;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, .9fr);
 }
+
+.mixed-base-ten h3, .mixed-base-ten p { margin: 0 0 .35em; }
+.mixed-base-ten h3 { font-size: 1em; }
+.mixed-base-ten-field {
+  display: grid;
+  grid-template-columns: repeat(var(--mixed-columns), minmax(0, 1fr));
+  grid-auto-rows: minmax(13mm, auto);
+  place-items: center;
+  gap: 2mm;
+  padding: 3mm;
+  min-height: 29mm;
+  border: 1px solid #596d82;
+  border-radius: 2mm;
+}
+.mixed-base-ten-piece { min-width: 0; width: 100%; }
+.mixed-base-ten-piece .base-ten-pieces { justify-content: center; }
+.mixed-base-ten-piece img { max-width: 100%; }
+.mixed-base-ten-answers { display: flex; gap: .6em 1.25em; flex-wrap: wrap; margin-top: .4em; }
+.mixed-base-ten-answers b {
+  display: inline-block;
+  min-width: 13mm;
+  margin-inline-start: .35em;
+  border: 1px solid #596d82;
+  text-align: center;
+  color: #226b4a;
+}

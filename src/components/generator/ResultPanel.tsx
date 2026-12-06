@@ -89,6 +89,10 @@ export type ResultPanelProps = {
   }
   a5Pairs: A5WorksheetPair[] | null
   printA5Pairs: A5WorksheetPair[] | null
+  repaginateMathForPrint: (limits: Readonly<Record<number, number>>) => {
+    worksheets: WorksheetPage[]
+    pairs: A5WorksheetPair[] | null
+  }
   previewSheet: WorksheetPage | undefined
   safeSheetIndex: number
   pageExerciseBlocks: ExerciseBlock[]
@@ -149,6 +153,7 @@ export function ResultPanel({
   printWorksheets,
   a5Pairs,
   printA5Pairs,
+  repaginateMathForPrint,
   sheetProps,
   chromeProps,
   previewSheet,
@@ -312,55 +317,57 @@ export function ResultPanel({
     />
   )
 
-  function renderPrintSheets(withCorrections: boolean, style?: CSSProperties) {
+  function renderPrintSheets(withCorrections: boolean, style?: CSSProperties,
+    worksheets = printWorksheets, pairs = printA5Pairs) {
+    const total = pairs?.length ?? worksheets.length
     return (
       <div ref={printRoot} className="sheet-stage print-only-sheets" style={style} aria-hidden>
-        {printA5Pairs
-          ? printA5Pairs.map(({ left, right }, index) => (
+        {pairs
+          ? pairs.map(({ left, right }, index) => (
               <DualA5Sheet
                 key={`print-student-a5-${seed}-${index}`}
                 leftPage={left}
                 rightPage={right}
                 pageNumber={index + 1}
                 sheetIndex={index + 1}
-                total={physicalPageCount}
+                total={total}
                 {...chromeProps}
                 mode="student"
               />
             ))
-          : printWorksheets.map((page, index) => (
+          : worksheets.map((page, index) => (
               <WorksheetSheet
                 key={`print-student-${page.exerciseType}-${seed}-${index}`}
                 page={page}
                 pageNumber={index + 1}
                 sheetIndex={index + 1}
-                total={printWorksheets.length}
+                total={total}
                 {...chromeProps}
                 mode="student"
               />
             ))}
         {withCorrections ? (
           <>
-            {printA5Pairs
-              ? printA5Pairs.map(({ left, right }, index) => (
+            {pairs
+              ? pairs.map(({ left, right }, index) => (
                   <DualA5Sheet
                     key={`print-answers-a5-${seed}-${index}`}
                     leftPage={left}
                     rightPage={right}
                     pageNumber={index + 1}
-                    sheetIndex={style ? index + 1 : physicalPageCount + index + 1}
-                    total={physicalPageCount}
+                    sheetIndex={style ? index + 1 : total + index + 1}
+                    total={total}
                     {...chromeProps}
                     mode="answers"
                   />
                 ))
-              : printWorksheets.map((page, index) => (
+              : worksheets.map((page, index) => (
                 <Fragment key={`print-answers-${page.exerciseType}-${seed}-${index}`}>
                   <WorksheetSheet
                     page={page}
                     pageNumber={index + 1}
-                    sheetIndex={style ? index + 1 : physicalPageCount + index + 1}
-                    total={printWorksheets.length}
+                    sheetIndex={style ? index + 1 : total + index + 1}
+                    total={total}
                     {...chromeProps}
                     mode="answers"
                   />
@@ -377,8 +384,8 @@ export function ResultPanel({
               <TranscriptionAppendixSheet
                 key={`print-transcription-${i}`}
                 entries={entries}
-                pageNumber={answersBaseCount + correctionFollow.length + i + 1}
-                totalPages={corrigeTotalPages}
+                pageNumber={(hasCorrections ? total : 0) + correctionFollow.length + i + 1}
+                totalPages={(hasCorrections ? total : 0) + correctionFollow.length + transcriptionPacks.length}
                 institutional={chromeProps.institutional}
                 appendixIndex={i + 1}
                 appendixTotal={transcriptionPacks.length}
@@ -405,19 +412,37 @@ export function ResultPanel({
     flushSync(() => {
       setPdfDownloads([])
       setPdfProgress('Préparation des PDF…')
-      setPrintCapture(
-        <WorksheetPrintImages sources={imageSources}>
-          {renderPrintSheets(withCorrections, style)}
-        </WorksheetPrintImages>,
-      )
     })
-    const root = printRoot.current
     try {
-      if (!root) throw new Error('Les pages de la fiche sont indisponibles.')
-      const { createWorksheetPdfs, worksheetPdfBaseName } = await import('./worksheet-pdf')
+      const { createWorksheetPdfs, MathPdfPagination, worksheetPdfBaseName } = await import('./worksheet-pdf')
       const name = worksheetPdfBaseName(printName, chromeProps.institutional.documentTitle, printWorksheets[0]?.title)
-      const files = await createWorksheetPdfs(root, physicalPageCount, name, task.signal, (page, total) =>
-        setPdfProgress(`Préparation des PDF… ${page} sur ${total} pages`))
+      const limits: Record<number, number> = {}
+      let worksheets = printWorksheets
+      let pairs = printA5Pairs
+      let files: Awaited<ReturnType<typeof createWorksheetPdfs>>
+      while (true) {
+        task.signal.throwIfAborted()
+        flushSync(() => setPrintCapture(
+          <WorksheetPrintImages sources={imageSources}>
+            {renderPrintSheets(withCorrections, style, worksheets, pairs)}
+          </WorksheetPrintImages>,
+        ))
+        const root = printRoot.current
+        if (!root) throw new Error('Les pages de la fiche sont indisponibles.')
+        try {
+          files = await createWorksheetPdfs(root, pairs?.length ?? worksheets.length, name, task.signal, (page, total) =>
+            setPdfProgress(`Préparation des PDF… ${page} sur ${total} pages`))
+          break
+        } catch (error) {
+          if (!(error instanceof MathPdfPagination)) throw error
+          const smaller = Object.entries(error.limits).filter(([index, limit]) => limit < (limits[Number(index)] ?? Infinity))
+          if (!smaller.length) throw error
+          Object.assign(limits, Object.fromEntries(smaller))
+          const next = repaginateMathForPrint(limits)
+          worksheets = next.worksheets
+          pairs = next.pairs
+        }
+      }
       task.signal.throwIfAborted()
       const downloads = files.map(file => ({ name: file.name, url: URL.createObjectURL(file.blob) }))
       setPdfDownloads(downloads)

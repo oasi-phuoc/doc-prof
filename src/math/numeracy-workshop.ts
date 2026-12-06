@@ -10,7 +10,7 @@ export const COMPARISON_WORKSHOP = 'nombres-atelier-comparaison'
 export const NUMBER_LINE = 'nombres-droite-graduee'
 export const NUMBER_SEQUENCE = 'nombres-suite'
 export const NUMERACY_VARIANTS = {
-  [BASE_TEN_EXCHANGES]: { blocs: 'Échanger des blocs', argent: 'Échanger des billets et des pièces', compter: 'Nombre représenté par les blocs', somme: 'Somme des billets et des pièces' },
+  [BASE_TEN_EXCHANGES]: { blocs: 'Compter les pièces', argent: 'Échanger des billets et des pièces', somme: 'Somme des billets et des pièces' },
   [NUMBER_LINE]: { fleches: 'Lire les flèches', intervalles: 'Colorier les intervalles', traits: 'Colorier les graduations' },
   [COMPARISON_WORKSHOP]: {
     faisceaux: 'Faisceaux de couleurs', place: 'Chaque nombre à sa place', combine: 'Combiner des chiffres', encadrer: 'Encadrer par 10 ou 100',
@@ -28,6 +28,7 @@ export type NumberWorkshop =
   | { kind:'base-ten'; amount:[number,number,number]; money:boolean; exchange:boolean }
   | { kind:'collection'; subject:'moutons'|'carres'|'billes'|'feuilles'; number:number; goal?:number }
   | { kind:'throws'; players:{ name:string; tokens:[number,number,number] }[] }
+  | { kind:'tags'; number:number; options:Chip[] }
   | { kind:'group'; title?:string; prompt?:string; clues?:string[]; options:Chip[]; rows?:PromptRow[]; circle?:boolean; frogs?:boolean }
 
 export function isNumberWorkshop(type:string) {
@@ -138,6 +139,7 @@ function answer(data:NumberWorkshop):string {
     case 'base-ten':return String(data.amount[0]*100+data.amount[1]*10+data.amount[2])
     case 'collection':return String(data.goal!=null?data.goal-data.number:data.number)
     case 'throws': return data.players.map(({tokens:[a,b,c]})=>a*100+b*10+c).join(' · ')
+    case 'tags': return data.options.filter(option => option.match).map(option => option.text).join(' · ')
     case 'group':return data.rows?.map(({answer})=>answer).join(' · ') || data.options.filter(option=>option.match||option.color).map(option=>option.text).join(' · ') || 'Voir le corrigé.'
   }
 }
@@ -166,8 +168,12 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
       return {kind:'collection',subject,number:subject==='billes'?int(rng,165,192):int(rng,113,194),...(subject==='billes'?{goal:203}:{})}
     }
     if(type===BASE_TEN_EXCHANGES){
-      const exchange=selected==='blocs'||selected==='argent'
-      return {kind:'base-ten',amount:[int(rng,1,5),int(rng,exchange?10:1,17),int(rng,8,22)],money:selected==='argent'||selected==='somme',exchange}
+      const money = selected === 'argent' || selected === 'somme'
+      const exchange = selected === 'argent'
+      const amount: [number, number, number] = money
+        ? [int(rng, 1, 5), int(rng, exchange ? 10 : 1, 17), int(rng, 8, 22)]
+        : [int(rng, 1, 8), int(rng, 1, 8), int(rng, 1, 8)]
+      return { kind: 'base-ten', amount, money, exchange }
     }
     if(type===THROWING_GAME){
       const values=shuffle(rng,Array.from({length:75},(_,i)=>123+11*i)).slice(0,4)
@@ -178,7 +184,7 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
     }
     if(type===NUMBER_TAGS){
       const a=int(rng,2,8),b=int(rng,1,8),c=int(rng,1,8)
-      return {kind:'group',title:String(100*a+10*b+c),prompt:'Relie le nombre à toutes les étiquettes qui lui correspondent.',
+      return {kind:'tags',number:100*a+10*b+c,
         options:shuffle(rng,[{text:`${a*100} + ${b*10} + ${c}`,match:true},{text:`${a*10+b} dizaines et ${c} unités`,match:true},
           {text:`${a} centaines, ${c} dizaines et ${b+1} unités`,match:false}])}
     }

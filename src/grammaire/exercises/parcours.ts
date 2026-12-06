@@ -140,19 +140,22 @@ export function paginateGrammarScenario(
   block: WorksheetBlock, scenario: GrammarScenario, edits?: Record<string, TcfExercise>,
 ): WorksheetBlock[] {
   let itemOffset = 0
-  return scenario.stages.flatMap(({ title, exercise }, stageIndex) => {
+  let exerciseIndex = block.exerciseIndex
+  return scenario.stages.flatMap(({ exercise }, stageIndex) => {
     const items = block.items.filter(item => item.grammarScenarioStage === stageIndex)
     if (!items.length) return []
     const slice = {
       ...block,
       items,
-      title,
+      title: `Exercice ${exerciseIndex}`,
+      exerciseIndex,
       instruction: grammarScenarioExercise(exercise, edits).consigne ?? '',
       columns: 1,
       itemOffset,
       corrigeAudios: collectCorrigeAudioSrcs(items),
     }
     itemOffset += items.length
+    exerciseIndex++
     return [slice]
   })
 }

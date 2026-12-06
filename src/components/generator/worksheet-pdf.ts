@@ -2,7 +2,28 @@ import { jsPDF } from 'jspdf'
 import { waitForGrammarPrintImages } from '@/components/grammar/print-media'
 import { waitForWorksheetDiagrams } from '@/components/math/diagram-print'
 import { createWorksheetRasterizer } from '@/livres/raster-sheet'
-import { worksheetExceedsPageLimit } from './worksheet-overflow'
+import { usesMathAutoPagination } from '@/math/worksheet-math-pagination'
+import { mathOverflowLimit, worksheetExceedsPageLimit, worksheetPanelOverflows } from './worksheet-overflow'
+
+export class MathPdfPagination extends Error {
+  readonly limits: Record<number, number>
+
+  constructor(limits: Record<number, number>) {
+    super('La fiche de mathématiques nécessite des pages de suite.')
+    this.limits = limits
+  }
+}
+
+function mathLimits(stage: HTMLElement): Record<number, number> {
+  const limits: Record<number, number> = {}
+  for (const panel of stage.querySelectorAll<HTMLElement>('[data-worksheet-config]')) {
+    const limit = mathOverflowLimit(panel)
+    if (limit === undefined || !worksheetPanelOverflows(panel)) continue
+    const index = Number(panel.dataset.worksheetConfig)
+    limits[index] = Math.min(limits[index] ?? Infinity, limit)
+  }
+  return limits
+}
 
 export function worksheetPdfBaseName(...titles: Array<string | undefined>) {
   for (const title of titles) {
@@ -36,6 +57,13 @@ export async function createWorksheetPdfs(
   const files: Array<{ name: string; blob: Blob }> = []
   let rendered = 0
   try {
+    const mathPages = pages.filter(sheet => usesMathAutoPagination(sheet.dataset.worksheetDomain) ||
+      Array.from(sheet.querySelectorAll<HTMLElement>('[data-worksheet-domain]')).some(panel => usesMathAutoPagination(panel.dataset.worksheetDomain)))
+    if (mathPages.length) {
+      const limits = await rasterizer.measure(mathPages, mathLimits)
+      signal.throwIfAborted()
+      if (Object.keys(limits).length) throw new MathPdfPagination(limits)
+    }
     for (const { name, sheets } of documents) {
       let pdf: jsPDF | undefined
       for (const sheet of sheets) {

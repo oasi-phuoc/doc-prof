@@ -12,7 +12,8 @@ import { subtractionTheoryForType } from '@/math/subtraction-theory'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isMathProblemHelpType } from '@/math/problem-help'
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
-import { NUMERACY_VARIANTS, NUMBER_SEQUENCE, type NumeracyVariantType } from '@/math/numeracy-workshop'
+import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionPageSize, countingCollectionTemplateFor } from '@/math/counting-collections'
+import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, NUMBER_SEQUENCE, type NumeracyVariantType } from '@/math/numeracy-workshop'
 import { SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, type GeometryWorkshopType } from '@/math/geometry-workshop'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
 import { BAG_OBJECTS, DICE_TOTALS, isBagArithmetic, type BagObject } from '@/math/illustrated-arithmetic'
@@ -762,9 +763,21 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   }} />
               </label>}
               {numeracyVariants && (
-                <SelectBox label="Variante de l’exercice" value={activeBlock.numeracyVariant ?? Object.keys(numeracyVariants)[0]}
+                <SelectBox label="Variante de l’exercice" value={activeBlock.exerciseType === BASE_TEN_EXCHANGES && activeBlock.numeracyVariant === 'compter'
+                  ? 'blocs' : activeBlock.numeracyVariant ?? Object.keys(numeracyVariants)[0]}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), numeracyVariant: value })}>
                   {Object.entries(numeracyVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === COUNT_COLLECTIONS && (
+                <SelectBox label="Modèle de l’exercice" value={countingCollectionTemplateFor(activeBlock.countingCollectionTemplate)?.id ?? ''}
+                  onChange={value => {
+                    const template = countingCollectionTemplateFor(value)
+                    if (template) updatePage({ ...clearLibreContentFreeze(), countingCollectionTemplate: template.id,
+                      count: countingCollectionPageSize(template.id) })
+                  }}>
+                  {!countingCollectionTemplateFor(activeBlock.countingCollectionTemplate) && <option value="" disabled>Choisir un modèle</option>}
+                  {COUNTING_CASES.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
                 </SelectBox>
               )}
               {activeBlock.exerciseType === NUMBER_SEQUENCE && (

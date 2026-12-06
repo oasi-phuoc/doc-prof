@@ -67,6 +67,7 @@ import {
 } from '@/math/coord-reperage'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isDraftPadExercise } from '@/math/catalog'
+import { COUNT_COLLECTIONS, DEFAULT_COUNTING_COLLECTION_TEMPLATE } from '@/math/counting-collections'
 import type { ExerciseBlock, ExerciseType } from '@/math/types'
 import { tcfPeSlotDefaults } from '@/tcf/pe-defaults'
 import { tcfNiveauFromDifficulty } from '@/tcf/catalog'
@@ -229,6 +230,9 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
   const coordSize = coordSizeFor('moyen')
   return {
     countingFrenchCase: prev?.exerciseType === type.id ? prev?.countingFrenchCase : undefined,
+    countingCollectionTemplate: type.id === COUNT_COLLECTIONS
+      ? prev?.exerciseType === type.id ? prev.countingCollectionTemplate : DEFAULT_COUNTING_COLLECTION_TEMPLATE
+      : undefined,
     exerciseType: type.id,
     mathTheoryStepNumbering: prev?.exerciseType === type.id ? prev.mathTheoryStepNumbering : undefined,
     sheetTitle: prev?.exerciseType === type.id ? prev.sheetTitle : undefined,
@@ -302,7 +306,9 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     santeListeningFormat: undefined,
     santeListeningPhrases: undefined,
     santeDiseaseIds: prev?.exerciseType === type.id ? prev.santeDiseaseIds : undefined,
-    ...(type.preferredCount != null
+    ...(type.id === COUNT_COLLECTIONS && prev?.exerciseType === type.id
+      ? { count: prev.count }
+      : type.preferredCount != null
       ? { count: type.preferredCount }
       : logisticsKind
       ? { count: Math.max(1, Math.min(

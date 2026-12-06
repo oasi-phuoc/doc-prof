@@ -6,21 +6,26 @@ import type { Difficulty, MathItem } from './types'
 
 function baseTenCollections(rng: Rng, count: number, difficulty: Difficulty, range?: NumberRange): MathItem[] {
   const min = range ? Math.max(1, Math.ceil(range.min)) : difficulty === 'facile' ? 10 : 100
-  const max = range ? Math.min(999, Math.floor(range.max)) : difficulty === 'facile' ? 99 : difficulty === 'moyen' ? 499 : 999
+  const max = range ? Math.min(1999, Math.floor(range.max)) : difficulty === 'facile' ? 99 : difficulty === 'moyen' ? 499 : 1599
   if (min > max) return [{
     layout: 'text',
-    prompt: 'Choisissez une plage comprenant un nombre entier de 1 à 999.',
+    prompt: 'Choisissez une plage comprenant un nombre entier de 1 à 1 999.',
     answer: '',
   }]
   return Array.from({ length: count }, () => {
     const value = int(rng, min, max)
     const completeTens = Math.floor(value / 10)
+    const hundreds = Math.floor(value / 100), tens = completeTens % 10, ones = value % 10
+    const exchangeBudget = Math.min(2, Math.floor((38 - hundreds - tens - ones) / 9))
+    const openedPlates = int(rng, 0, Math.min(exchangeBudget, hundreds))
+    const openedBars = int(rng, 0, Math.min(exchangeBudget - openedPlates, tens + 10 * openedPlates))
     return {
-      layout: 'text',
+      layout: 'text', hideItemNumber: true,
       baseTen: {
-        hundreds: Math.floor(value / 100),
-        tens: completeTens % 10,
-        ones: value % 10,
+        hundreds: hundreds - openedPlates,
+        tens: tens + 10 * openedPlates - openedBars,
+        ones: ones + 10 * openedBars,
+        scatterSeed: int(rng, 1, 1_000_000),
       },
       answer: `${value} unité${value === 1 ? '' : 's'} · ${completeTens} dizaine${completeTens <= 1 ? ' complète' : 's complètes'}`,
     }

@@ -19,7 +19,7 @@ import { DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop } from 
 import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
-import { COUNT_COLLECTIONS } from './counting-collections'
+import { COUNT_COLLECTIONS, countingCollectionPageSize } from './counting-collections'
 import { BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { GENEVA_MAP_ID } from './real-map-catalog'
@@ -79,7 +79,7 @@ import { FRISE_TYPE, frisePaletteFor } from '@/logique/frise'
 import { tryGenerateSanteBlock } from '@/sante/generate'
 import { paginateSanteWorksheet } from '@/sante/pagination'
 import { describePainChoice } from '@/sante/pratique'
-import { normalizeLegacySanteBlock, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_SITUATION_LISTENING_TYPE, santePainChoiceFormat } from '@/sante/catalog'
+import { isSanteTheoryType, normalizeLegacySanteBlock, SANTE_PAIN_FORM_TYPE, SANTE_PAIN_COMPREHENSION_TYPE, SANTE_PAIN_LISTENING_TYPE, SANTE_PAIN_SITUATION_LISTENING_TYPE, santePainChoiceFormat } from '@/sante/catalog'
 import { tryGenerateSocieteBlock } from '@/societe/generate'
 import { isSocieteTheoryType } from '@/societe/types'
 import { schoolPageBreaks, tryGenerateVieScolaireBlock } from '@/vie-scolaire/generate'
@@ -105,7 +105,8 @@ import type {
   WorksheetPage,
 } from './types'
 import { generateItems } from './generate-items'
-import { headingForSlice } from './page-break-heading'
+import { hasIndividualExerciseHeadings, headingForSlice } from './page-break-heading'
+import { appendMathExercisePages, usesMathAutoPagination } from './worksheet-math-pagination'
 
 /** CE instructions multi-docs → un bloc Exercice par document. */
 function expandTcfInstructionDocuments(page: PageConfig, seed: number): PageConfig {
@@ -475,6 +476,7 @@ function buildSingleBlock(
     worksheetSeed,
     config.orderAscending,
     { coordRange: config.coordRange, coordUnitSquares: config.coordUnitSquares, countingFrenchCase: config.countingFrenchCase,
+      countingCollectionTemplate: config.countingCollectionTemplate,
       targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
       realMap: { planId: config.realMapId, columns: config.realMapColumns, rows: config.realMapRows,
         notation: config.realMapNotation, questionCount: config.realMapQuestionCount } },
@@ -555,7 +557,7 @@ export function buildPage(
     const logisticsQuestions = Boolean(logistics) && !isLogistiqueReferenceType(block.exerciseType)
     const isMathTheory = Boolean(mathTheoryTopic(block.exerciseType))
     const isTopicGlossary = isMathTopicGlossary(block.exerciseType)
-    const isTheory = isMathTheory || isLogistiqueReferenceType(block.exerciseType) || isGrammarTheoryType(block.exerciseType) || isGrammaireTheoryType(block.exerciseType) || isSocieteTheoryType(block.exerciseType) || isVieScolaireTheoryType(block.exerciseType)
+    const isTheory = isMathTheory || isLogistiqueReferenceType(block.exerciseType) || isGrammarTheoryType(block.exerciseType) || isGrammaireTheoryType(block.exerciseType) || isSocieteTheoryType(block.exerciseType) || isVieScolaireTheoryType(block.exerciseType) || isSanteTheoryType(block.exerciseType)
     const isJeux = block.exerciseType.startsWith('jeux-')
     const isTpmConsignes = isInfoPageType(block.exerciseType)
     // Une feuille « suite » ne doit pas figer seulement sa tranche : sinon le mode
@@ -573,21 +575,15 @@ export function buildPage(
             instruction: block.libreInstruction ?? result.instruction,
           }
         : null
-    let exerciseIndex = 0
-    if (!isUnnumberedExercise(block.exerciseType)) {
-      if (block.exerciseNo != null) {
-        exerciseIndex = block.exerciseNo
-        exerciseCursor = Math.max(exerciseCursor, block.exerciseNo + 1)
-      } else {
-        exerciseIndex = exerciseCursor++
-      }
-    }
     const hasStandaloneQuestions = logisticsQuestions && result.items.length === 0 &&
       libre?.items.some((item) => item.logistiqueLocalModule ||
         single.logistiqueEvaluation?.story && isLogistiqueStoryQuestion(item.logistiqueSource?.revision)) &&
       validLogistiquePages([single])
     const rawItems = isLogistiqueDomain(page.domain) && result.items.length === 0 && !hasStandaloneQuestions
       ? result.items : (libre?.items ?? result.items)
+    const numbered = !isTheory && !isTopicGlossary && !isJeux && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
+    const exerciseIndex = numbered ? exerciseCursor : 0
+    if (numbered) exerciseCursor += activityNumberSpan(block.exerciseType, rawItems)
     const glossaryBank = mathGlossaryBank(block.exerciseType)
     const alphaKind = page.domain === 'alphabetisation' ? parseAlphaType(block.exerciseType)?.kind : undefined
     const items = rawItems.map((item) => {
@@ -695,25 +691,16 @@ export function buildPage(
       exerciseIndex,
       title: isTpmConsignes
         ? 'Informations'
-        : isMathTheory || block.exerciseType === REAL_MAP_TYPE
+        : isMathTheory || isSanteTheoryType(block.exerciseType) || block.exerciseType === REAL_MAP_TYPE
           ? result.title
-          : isTopicGlossary || items.some(item => item.readingChart || item.mentalPractice || item.worksheetPractice || item.measurementWorkshop) ||
-            isFalcProblem(block.exerciseType) || isProblemStudyType(block.exerciseType) || block.exerciseType === FRISE_TYPE ||
-            block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS || isIllustratedArithmetic(block.exerciseType) ||
-            isFigureConstructionType(block.exerciseType) || isGeometryWorkshop(block.exerciseType) || isNumberWorkshop(block.exerciseType) ||
-            block.exerciseType === GRID_TRAILS || block.exerciseType === SNACK_TABLE || block.exerciseType === 'figures-nommer'
-            ? block.sheetTitle?.trim() || result.title
           : isTheory
             ? ((libre?.instruction ?? result.instruction)?.replace(/^Théorie — /, '') || `Théorie`)
-            : isJeux
-              ? (exerciseTypeById[block.exerciseType]?.label ?? `Jeu ${exerciseIndex}`)
-              : (block.sheetTitle?.trim() || (config.domain === LOGISTIQUE_PQ_DOMAIN ? result.title : undefined) ||
-                tpfPlacementTask(block.exerciseType)?.label || `Exercice ${exerciseIndex}`),
+            : block.sheetTitle?.trim() || (numbered ? `Exercice ${exerciseIndex}` : result.title),
       instruction: libre?.instruction ?? result.instruction,
       answerLineHeightPx: block.answerLineHeightPx,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
-      columns: isTopicGlossary || config.domain === 'gattegno' ||
+      columns: isTopicGlossary || config.domain === 'gattegno' || hasIndividualExerciseHeadings(block.exerciseType) ||
         items.some(item => item.spatialReasoning || item.worksheetPractice || item.measurementWorkshop || item.mentalPractice || item.readingChart)
         ? 1 : block.columns,
       questionGapPx: block.questionGapPx,
@@ -827,6 +814,13 @@ export function worksheetActivityCanContinue(type: string): boolean {
       'nombres-groupements', 'figures-nommer'].includes(type)
 }
 
+function activityNumberSpan(type: string, items: readonly MathItem[]) {
+  if (hasIndividualExerciseHeadings(type)) return Math.max(items.length, 1)
+  if (grammarScenarioFor(type)) return Math.max(1, new Set(items.flatMap(item =>
+    item.grammarScenarioStage == null ? [] : [item.grammarScenarioStage])).size)
+  return 1
+}
+
 function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText: boolean,
   noHeader: boolean, soutienOrder: boolean): number {
   const type = block.exerciseType
@@ -856,14 +850,18 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
     case COMPARISON_WORKSHOP: return a5 ? 1 : 2
     case NUMBER_RIDDLES:
     case NUMBER_TAGS: return a5 ? 1 : 3
-    case 'nombres-groupements': return a5 ? 1 : 4
+    case 'nombres-groupements': return a5 || largeText || block.items.some(item => item.baseTen &&
+      item.baseTen.hundreds + item.baseTen.tens + item.baseTen.ones > 39) ? 1 : 2
     case COMPLETE_FIGURES: return a5 ? 2 : 3
     case SHAPE_REASONS: return a5 ? 2 : 6
     case DICE_TOTALS:
     case 'figures-nommer': return a5 ? 4 : 10
     case MISSING_SIGNS: return a5 ? 5 : 12
     case CONNECT_NUMBERS: return a5 ? 1 : 2
-    case COUNT_COLLECTIONS:
+    case COUNT_COLLECTIONS: {
+      const template = block.items[0]?.countingCase?.id
+      return block.items.every(item => item.countingCase?.id === template) ? countingCollectionPageSize(template) : 1
+    }
     case COMPLETE_GRID_SQUARES:
     case FISHING_ADDITION:
     case SUM_BUBBLES:
@@ -881,16 +879,16 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
 }
 
 export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints = 1,
-  logisticsLayout?: LogistiquePageLayout,
+  logisticsLayout?: LogistiquePageLayout & { mathMaxItemsByConfig?: Readonly<Record<number, number>> },
 ): WorksheetPage[] {
   let exerciseNo = 1
   const out: WorksheetPage[] = []
   const soutienSources = collectSoutienWords(pages, seed)
   pages.forEach((page, index) => {
     const worksheet = buildPage(page, seed + index * 7919, exerciseNo, seed, logisticsLayout?.evaluation, soutienSources)
-    const scoredBlocks = worksheet.blocks.filter((block) => !isUnnumberedExercise(block.exerciseType))
+    const scoredBlocks = worksheet.blocks.filter(block => block.exerciseIndex > 0)
     if (scoredBlocks.length) {
-      exerciseNo = Math.max(...scoredBlocks.map((block) => block.exerciseIndex)) + 1
+      exerciseNo = Math.max(...scoredBlocks.map(block => block.exerciseIndex + activityNumberSpan(block.exerciseType, block.items)))
     }
 
     if (page.domain === 'santé') {
@@ -913,7 +911,9 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       block.problemHelp || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
       block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning) ||
       (worksheet.blocks.length > 1 && isGrammaireTheoryType(block.exerciseType))
-    if (worksheet.blocks.some(hasFullPageContent)) {
+    const mathPagination = usesMathAutoPagination(page.domain)
+    const mathMaxItems = mathPagination ? logisticsLayout?.mathMaxItemsByConfig?.[index] : undefined
+    if (mathPagination || worksheet.blocks.some(hasFullPageContent)) {
       let continuation = false
       const append = (blocks: WorksheetBlock[]) => {
         if (blocks.length === 0) return
@@ -930,13 +930,20 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
         out.push(...(schoolActivities?.map((part, index) => ({ ...part, isContinuation: continuation || index > 0 })) ?? [sheet]))
         continuation = true
       }
+      const a5 = logisticsLayout?.a5 ?? page.worksheetPaper === 'a5'
+      const appendOrdinary = (blocks: WorksheetBlock[]) => {
+        if (mathPagination) appendMathExercisePages(blocks, {
+          a5, hideChrome: Boolean(logisticsLayout?.hideChrome), fontScale: logisticsLayout?.fontScale ?? 1, maxItems: mathMaxItems,
+        }, () => index > 0 || continuation, append)
+        else append(blocks)
+      }
       let preceding: WorksheetBlock[] = []
       worksheet.blocks.forEach((block, sourceBlockIndex) => {
         if (!hasFullPageContent(block)) {
           preceding.push({ ...block, sourceBlockIndex })
           return
         }
-        append(preceding)
+        appendOrdinary(preceding)
         preceding = []
         if (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) {
           const map = block.items[0].sionMap
@@ -968,7 +975,6 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           }
           return
         }
-        const a5 = logisticsLayout?.a5 ?? page.worksheetPaper === 'a5'
         const largeText = (logisticsLayout?.fontScale ?? 1) > 1.25
         const [additionOpening, additionPractice] = block.items
         if (page.domain === 'algèbre' && a5 && block.items.length === 2 &&
@@ -990,16 +996,23 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           }
         }
         const noHeader = Boolean(logisticsLayout?.hideChrome) || !a5 && (index > 0 || continuation)
-        const capacity = worksheetActivityCapacity(block, a5, largeText, noHeader, soutienOrders.has(block))
+        const capacity = Math.min(mathMaxItems ?? Infinity,
+          worksheetActivityCapacity(block, a5, largeText, noHeader, soutienOrders.has(block)))
         for (let offset = 0; offset < block.items.length; offset += capacity) {
           const end = offset + capacity
+          const items = block.items.slice(offset, end)
+          const individualHeadings = hasIndividualExerciseHeadings(block.exerciseType)
+          const exerciseIndex = block.exerciseIndex + (individualHeadings ? offset : 0)
           const slice = {
             ...block,
-            ...headingForSlice(block, offset, block.items),
+            ...(individualHeadings
+              ? headingForSlice({ ...block, title: `Exercice ${exerciseIndex}` }, 0, items)
+              : headingForSlice(block, offset, block.items)),
+            exerciseIndex,
             sourceBlockIndex,
             itemOffset: offset,
             document: offset === 0 ? block.document : undefined,
-            items: block.items.slice(offset, end),
+            items,
             problemDraftGrids: block.problemDraftGrids?.slice(offset, end),
           }
           const lesson = slice.items[0]?.mathTheory
@@ -1016,7 +1029,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           }
         }
       })
-      append(preceding)
+      appendOrdinary(preceding)
       return
     }
 

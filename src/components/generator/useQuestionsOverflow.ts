@@ -2,7 +2,7 @@ import { useEffect, useState, type RefObject } from 'react'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import type { ExerciseBlock, PreviewMode, WorksheetPage } from '@/math/types'
 import type { A5WorksheetPair } from './sheet-format'
-import { worksheetPanelOverflows } from './worksheet-overflow'
+import { mathOverflowLimit, worksheetPanelOverflows } from './worksheet-overflow'
 
 type OverflowDeps = {
   previewFrameRef: RefObject<HTMLDivElement | null>
@@ -16,6 +16,7 @@ type OverflowDeps = {
   evalMode: boolean
   institutional: InstitutionalHeader
   physicalSheets?: readonly A5WorksheetPair[] | null
+  onMathOverflow?: (configIndex: number, limit: number) => void
 }
 
 /**
@@ -34,6 +35,7 @@ export function useQuestionsOverflow({
   evalMode,
   institutional,
   physicalSheets,
+  onMathOverflow,
 }: OverflowDeps): boolean {
   const [questionsOverflow, setQuestionsOverflow] = useState(false)
 
@@ -44,7 +46,16 @@ export function useQuestionsOverflow({
 
     const measure = () => {
       const panels = stage.querySelectorAll<HTMLElement>('.a5-half, .worksheet-sheet:not(.is-a5-double)')
-      setQuestionsOverflow(Array.from(panels).some(worksheetPanelOverflows))
+      let overflow = false
+      let mathLimit = Infinity
+      for (const panel of panels) {
+        if (!worksheetPanelOverflows(panel)) continue
+        const limit = onMathOverflow && mathOverflowLimit(panel)
+        if (limit === undefined) overflow = true
+        else mathLimit = Math.min(mathLimit, limit)
+      }
+      if (mathLimit !== Infinity) onMathOverflow?.(pageIndex, mathLimit)
+      setQuestionsOverflow(overflow)
     }
 
     measure()
@@ -79,6 +90,7 @@ export function useQuestionsOverflow({
     evalMode,
     institutional,
     physicalSheets,
+    onMathOverflow,
   ])
 
   return questionsOverflow

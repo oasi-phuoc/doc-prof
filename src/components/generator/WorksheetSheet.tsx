@@ -46,6 +46,8 @@ import { worksheetBlockColumns } from './sheet-items'
 import { blockPointsTotal, formatPointsLabel, sumPointWeights } from '@/tpm/test'
 import { isReperageConstruire } from '@/math/coord-reperage'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
+import { COUNT_COLLECTIONS } from '@/math/counting-collections'
+import { hasIndividualExerciseHeadings } from '@/math/page-break-heading'
 import type {
   CoordReply,
   CoordShape,
@@ -272,7 +274,7 @@ export function WorksheetSheet({
   const healthLesson = page.domain === 'santé' && (hasMathTheory || page.items.some(({ layout }) => layout === 'vocab-table'))
   const mathStudyLayout = page.domain === 'algèbre' || page.domain === 'géométrie' || page.domain === 'santé'
   const blocks = page.blocks.length > 0 ? page.blocks : fallbackBlocks(page)
-  const connectNumbersPage = blocks[0]?.exerciseType === CONNECT_NUMBERS
+  const collectionPage = blocks[0]?.exerciseType === COUNT_COLLECTIONS
   const hasStudyTheory = blocks.some(isStudyTheoryBlock)
   const studyOpening = blocks.some((block) => (block.itemOffset ?? 0) === 0 && isStudyTheoryBlock(block))
   const modeledMath = mathStudyLayout && hasMathTheory
@@ -288,7 +290,7 @@ export function WorksheetSheet({
   const showFooter = !hideChrome && !isJeuxSheet
   const hasGuidedGrammar = page.items.some(({ grammarStudy }) => grammarStudy?.strict && !grammarStudy.source)
   const compactMathHeader = Boolean(asHalf && modeledMath && page.domain !== 'santé') || !theoryModelTitle && (hasGuidedGrammar || Boolean(asHalf) && (
-    hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects }) => subtractionObjects) || page.blocks.some(({ exerciseType }) =>
+    collectionPage || hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects }) => subtractionObjects) || page.blocks.some(({ exerciseType }) =>
       Boolean(picturePracticeCapacity(exerciseType, true)) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType))))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'
   const isDraftPadPage = page.items.some(
@@ -346,6 +348,8 @@ export function WorksheetSheet({
   return (
     <Root
       data-worksheet-domain={page.domain}
+      data-worksheet-config={page.configIndex}
+      data-worksheet-questions={page.items.length}
       className={rootClass + domainClass + posterClass + (compactMathHeader ? ' has-compact-math-header' : compactHeader ? ' has-compact-header' : '') +
         (hasLogistiqueStory ? ' has-logistique-story' : '') + (hasCompactLogistiqueActivity ? ' has-compact-logistique-activity' : '')}
       style={{ '--sheet-columns': sheetColumns, ...(page.domain === 'tcm-csc' ? { '--csc-exercise-gap': `${page.exerciseGapPx ?? 50}px` } : {}) } as CSSProperties}
@@ -363,7 +367,7 @@ export function WorksheetSheet({
             : institutional}
           evalMode={evalMode}
           totalPoints={evalMode ? documentTotalPoints : undefined}
-          fallbackTitle={hasMathTheory || hasStudyTheory || realMapPart || connectNumbersPage ? undefined : page.title}
+          fallbackTitle={hasMathTheory || hasStudyTheory || realMapPart || blocks.some(block => block.exerciseIndex > 0) ? undefined : page.title}
         />
       ) : null}
       <SheetBody>
@@ -427,7 +431,7 @@ export function WorksheetSheet({
               isWrittenProblem(item),
           )
           const acmActivity = block.items.find((item) => item.acm)?.acm
-          const blockHeading = acmActivity?.title ?? block.title
+          const blockHeading = block.title
           const showBlockTitle = !acmActivity || !showHeader ||
             (institutional.documentTitle.trim() || page.title) !== blockHeading
           const sideProblemInstruction = cfrSideProblemInstruction(block)
@@ -445,7 +449,8 @@ export function WorksheetSheet({
           const pointsBadge = formatPointsLabel(blockPts)
           const isGrammarScenario = Boolean(grammarScenarioFor(block.exerciseType))
           const firstTableRange = block.logistiqueTheorySlices?.[0]?.subquestionRange
-          const continuedSlice = !interview && ((block.itemOffset ?? 0) > 0 || Boolean(firstTableRange?.start || firstTableRange?.hideSupport)) && !isGrammarScenario &&
+          const individualHeadings = hasIndividualExerciseHeadings(block.exerciseType)
+          const continuedSlice = !interview && !individualHeadings && ((block.itemOffset ?? 0) > 0 || Boolean(firstTableRange?.start || firstTableRange?.hideSupport)) && !isGrammarScenario &&
             !(block.document && block.logistiqueDetachedNarratives?.length)
           const dualForm = isGramDualFormExercise(block.exerciseType)
           const marginForm = isGramMarginFormExercise(block.exerciseType)
@@ -726,7 +731,9 @@ export function WorksheetSheet({
                       showSolidDrawingExample={!evalMode && sourceIndex === 0}
                       itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
                       seriesNumber={/^tcm-csc-ex16$/.test(block.exerciseType)||/^tcm-cfr-ex16$/.test(block.exerciseType)?index+itemOffset+1:undefined}
-                      hideNumber={block.exerciseType === CONNECT_NUMBERS || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) || /^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
+                      hideNumber={block.exerciseType === CONNECT_NUMBERS || individualHeadings || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) || /^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
+                      independentExerciseNumber={individualHeadings && index > 0 ? block.exerciseIndex + index : undefined}
+                      mixedBaseTen={block.exerciseType === 'nombres-groupements'}
                       index={block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(page.domain) || interview || page.domain === 'grammaire' ||
                         page.domain === 'santé' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
                       algebraPadLeft={padLeft}

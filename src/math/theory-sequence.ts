@@ -20,7 +20,7 @@ function unit(id: string, lessons: readonly string[], exercises: readonly string
 // Les références sont les identifiants des illustrations des fiches source.
 export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan[]>> = {
   nombres: [
-    unit('numeration', ['nombres', 'numeration-zero'], ['nombres-position', 'nombres-groupements', BASE_TEN_EXCHANGES, NUMBER_TAGS, THROWING_GAME, NUMBER_RIDDLES, 'nombres-decompose'],
+    unit('numeration', ['nombres', 'numeration-zero'], [BASE_TEN_EXCHANGES, 'nombres-groupements', 'nombres-position', NUMBER_TAGS, THROWING_GAME, NUMBER_RIDDLES, 'nombres-decompose'],
       'Un zéro peut tenir la place d’un groupe vide. Dans 406, il indique zéro dizaine.', 'Je repère la place de chaque chiffre avant de lire ou de décomposer le nombre.'),
     unit('compter', ['nombres-compter-formes'], ['nombres-compter-formes'],
       'Une forme que tu as déjà comptée garde sa place dans le total.', 'Je compte chaque objet une fois. Je peux faire des groupes pour m’aider.'),
