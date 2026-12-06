@@ -12,12 +12,13 @@ export type TheoryImageRow = {
   label: string
   caption?: string
   headers?: string[]
+  columns?: number
   captionBeforeImage?: boolean
   cells: TheoryImageCell[]
 }
 
-export function theoryImageRows({ headers, cells }: TheoryImageRow): TheoryImageCell[][] {
-  const columns = headers?.length || cells.length || 1
+export function theoryImageRows({ headers, cells, columns: declaredColumns }: TheoryImageRow): TheoryImageCell[][] {
+  const columns = headers?.length || declaredColumns || cells.length || 1
   return Array.from({ length: Math.ceil(cells.length / columns) }, (_, row) =>
     cells.slice(row * columns, (row + 1) * columns))
 }
@@ -30,6 +31,7 @@ export type GrammarTheoryBlock =
       alt: string
       caption: string
       speech?: [string, string]
+      dialogue?: { speaker: string; text: string }[][]
       logistiquePlacement?: 'gauche' | 'droite'
     }
   | TheoryImageRow
@@ -48,12 +50,13 @@ export type GrammarTheoryBlock =
       feedback?: 'badges'
     }
   /** Colonnes alignées. `puce` ajoute une puce dans l’espace de tabulation. */
-  | { kind: 'tab'; rows: string[][]; tab?: number; fleche?: boolean; puce?: boolean }
+  | { kind: 'tab'; rows: string[][]; tab?: number; fleche?: boolean; puce?: boolean; layout?: 'paired-cards'; label?: string }
   | { kind: 'list'; title?: string; items: string[] }
   | {
       kind: 'table'
       headers: string[]
       rows: string[][]
+      caption?: string
       colHeader?: boolean
       rowHeader?: boolean
       illustrations?: ReadonlyArray<Pick<TheoryImageCell, 'src' | 'alt'> | null>
@@ -64,6 +67,7 @@ export type GrammarTheoryBlock =
        * une colonne s’élargir si le texte le demande.
        */
       widths?: Array<number | string>
+      columnWidths?: number[]
     }
   | { kind: 'attention'; text: string }
   | { kind: 'astuce'; text: string }

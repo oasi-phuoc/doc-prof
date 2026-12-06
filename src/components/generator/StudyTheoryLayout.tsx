@@ -58,7 +58,7 @@ export function StudyTheoryLayout({ items, content, fallbackTitle }: {
       data-grammar-study={grammar?.source ? 'source' : grammar?.strict ? 'guided' : grammar ? 'adapted' : undefined}
       data-black-frames={grammar?.blackFrames || undefined}>
       {hasTitle && grammar?.level && <p className="grammar-study-level">Fiche {grammar.level}</p>}
-      {title && (!grammar?.strict || hasTitle || grammar.source || grammar.blackFrames) && <h2>{title}</h2>}
+      {title && (!grammar?.strict || hasTitle || grammar.source) && <h2>{title}</h2>}
       {grammar?.objective && <MathTheoryPanel {...panels.objective}><p>{grammar.objective}</p></MathTheoryPanel>}
       {grammar?.reminder && <MathTheoryPanel {...panels.recall}><p>{grammar.reminder}</p></MathTheoryPanel>}
       {groups.map(({ role, indexes, words, grammar: presentation }, index) => {
@@ -69,6 +69,7 @@ export function StudyTheoryLayout({ items, content, fallbackTitle }: {
             <MathTheoryPanel title={grammar?.strict && role === 'warning' ? 'Attention !' : panel.title}
               accent={grammar && role === 'discovery' ? undefined : panel.accent}
               number={presentation?.number}>
+              {presentation?.intro && <p className="study-theory-stage-intro"><TheoryRichText text={presentation.intro} /></p>}
               <div className="study-theory-blocks">
                 {indexes.map(itemIndex => (
                   <div data-study-block={items[itemIndex]?.theoryBlock?.kind} key={itemIndex}>{content[itemIndex]}</div>

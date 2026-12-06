@@ -3,7 +3,7 @@ import { p, table } from './falc-sheet'
 import type { GuidedGrammarTheory } from './guided-theory'
 
 function illustratedQuestion(word: 'Qui' | 'Où' | 'Comment', cells: TheoryImageCell[]): TheoryImageRow {
-  return { kind: 'image-row', label: `${word} es-tu ?`, headers: [`${word} {c}es{/c}-tu ?`], captionBeforeImage: true, cells }
+  return { kind: 'image-row', label: `${word} es-tu ?`, caption: `${word} {c}es{/c}-tu ?`, columns: 1, captionBeforeImage: true, cells }
 }
 
 export const etreModel = {
@@ -29,19 +29,35 @@ export const etreModel = {
       blocks: [{
         kind: 'image',
         src: '/lib/images/grammaire/falc/etre/etre-bande-dessinee.webp',
-        alt: 'Léa dit « Bonjour ! Je suis Léa. » Karim répond « Bonjour, Léa ! Je suis Karim. » Léa demande « Tu es étudiant ? » Karim répond « Oui, je suis étudiant. »',
+        alt: 'Léa et Karim font connaissance. Dans la seconde scène, Léa tend la main en posant une question.',
         caption: '',
+        dialogue: [
+          [
+            { speaker: 'Léa', text: 'Bonjour ! Je {c}suis{/c} Léa.' },
+            { speaker: 'Karim', text: 'Bonjour, Léa ! Je {c}suis{/c} Karim.' },
+          ],
+          [
+            { speaker: 'Léa', text: 'Tu {c}es{/c} étudiant ?' },
+            { speaker: 'Karim', text: 'Oui, je {c}suis{/c} étudiant.' },
+          ],
+        ],
       }],
     },
     {
       role: 'rule',
       blocks: [
-        p('Le verbe {g}être{/g} {c}est{/c} très important.'),
-        p('{g}Être{/g} sert à répondre à 3 questions.'),
+        p('Le verbe {c}être{/c} est très important.'),
+        p('{c}Être{/c} sert à répondre à 3 questions.'),
         table(['{c}Qui ?{/c}', '{c}Où ?{/c}', '{c}Comment ?{/c}'], [
           ['Je {c}suis{/c} Léa.', 'Je {c}suis{/c} à l’école.', 'Je {c}suis{/c} contente.'],
         ]),
-        table(['Sujet', 'Verbe', 'Information'], [['Léa', '{c}est{/c}', 'française.']]),
+        {
+          kind: 'table',
+          caption: 'Voici comment former une phrase.',
+          headers: ['Sujet', 'Verbe', 'Information'],
+          rows: [['Léa', '{c}est{/c}', 'française.']],
+          rowHeader: false,
+        },
         p('{g}Verbe{/g} = le mot qui change avec la personne.'),
       ],
     },
@@ -50,15 +66,16 @@ export const etreModel = {
       blocks: [table(['Personne', 'Être', 'Exemple'], [
         ['je', '{c}suis{/c}', 'Je {c}suis{/c} à la maison.'],
         ['tu', '{c}es{/c}', 'Tu {c}es{/c} à la maison.'],
-        ['il / elle / on', '{c}est{/c}', 'Elle {c}est{/c} à la maison.'],
+        ['il, elle, on', '{c}est{/c}', 'Elle {c}est{/c} à la maison.'],
         ['nous', '{c}sommes{/c}', 'Nous {c}sommes{/c} à la maison.'],
         ['vous', '{c}êtes{/c}', 'Vous {c}êtes{/c} à la maison.'],
-        ['ils / elles', '{c}sont{/c}', 'Ils {c}sont{/c} à la maison.'],
+        ['ils, elles', '{c}sont{/c}', 'Ils {c}sont{/c} à la maison.'],
       ], true)],
     },
     {
       role: 'practice',
       layout: 'illustrated-questions',
+      intro: 'Quand on me pose ces questions',
       blocks: [
         illustratedQuestion('Qui', [
           {
@@ -99,8 +116,11 @@ export const etreModel = {
     {
       role: 'warning',
       blocks: [
-        p('Ne pas confondre les formes {c}es{/c}-{c}est{/c} et {c}êtes{/c}-{c}est{/c}.'),
-        p('{g}Pour ton âge, dis « j’ai ».{/g}'),
+        {
+          kind: 'tab', layout: 'paired-cards', label: 'Ne pas confondre les formes',
+          rows: [['{c}es{/c}', '{c}est{/c}'], ['{c}êtes{/c}', '{c}est{/c}']],
+        },
+        p('Pour ton âge, dis « j’ai ».'),
         {
           kind: 'examples', feedback: 'badges',
           items: [{ wrong: 'Je {c}suis{/c} 20 ans.', text: '{g}J’ai 20 ans.{/g}' }],
@@ -118,10 +138,10 @@ export const etreModel = {
           alt: 'Carte mentale. Trois branches relient « Être » à « Qui ? », « Où ? » et « Comment ? ».',
           caption: '',
         },
-        p('je {c}suis{/c} · tu {c}es{/c} · il / elle / on {c}est{/c}/nnous {c}sommes{/c} · vous {c}êtes{/c} · ils / elles {c}sont{/c}'),
+        p('je {c}suis{/c} · tu {c}es{/c} · il, elle, on {c}est{/c}/nnous {c}sommes{/c} · vous {c}êtes{/c} · ils, elles {c}sont{/c}'),
         p('{g}J’utilise être pour…{/g}/nDire mon nom, ma nationalité et mon métier./nDire où je {c}suis{/c}, dire mon état et me décrire.'),
       ],
     },
   ],
-  pageStarts: { a4: ['rule', 'practice'], a5: ['rule', 'practice', 'warning'] },
+  pageStarts: { a4: ['rule', 'practice', 'warning'], a5: ['rule', 'practice', 'warning'] },
 } satisfies GuidedGrammarTheory

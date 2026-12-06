@@ -1,4 +1,5 @@
 import { isGrammarTheoryType, type GrammarTheoryBlock, type TheoryImageCell } from '@/francais/grammar-theory'
+import { TheoryInlineContent, theoryTableColumns } from '@/components/item-view/theory-marks'
 import { logistiqueType } from '@/logistique/catalog'
 import { mathGlossaryBank } from '@/math/glossary-banks'
 import { mathTheoryTopic } from '@/math/theory-lessons'
@@ -72,6 +73,48 @@ type BlockEditing = {
   remove?: () => void
 }
 
+function TableWidthFields({ block, update }: {
+  block: Extract<GrammarTheoryBlock, { kind: 'table' }>
+  update: BlockEditing['update']
+}) {
+  const { widths, illustrated } = theoryTableColumns(block)
+  if (widths.length < 2) return null
+
+  const weights = widths.map(width => width.endsWith('%') && Number.parseFloat(width) > 0
+    ? Number.parseFloat(width) : 100 / widths.length)
+  const total = weights.reduce((sum, weight) => sum + weight, 0)
+  const percentages = weights.map(weight => 100 * weight / total)
+  return (
+    <fieldset>
+      <legend>Largeur des colonnes (%)</legend>
+      {percentages.map((percentage, index) => {
+        const label = illustrated && index === widths.length - 1
+          ? block.illustrationLabel || 'Illustration'
+          : block.headers[index] || `Colonne ${index + 1}`
+        const rounded = Number(percentage.toFixed(2))
+        return (
+          <label key={`${index}:${rounded}`} className="libre-field is-line">
+            <span><TheoryInlineContent text={label} /></span>
+            <input className="libre-line-input" type="number" step="any" defaultValue={rounded}
+              onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur() }}
+              onBlur={event => {
+                const value = event.currentTarget.valueAsNumber
+                if (!(value > 0 && value < 100)) {
+                  event.currentTarget.value = String(rounded)
+                  return
+                }
+                if (value === rounded) return
+                const remaining = (100 - value) / (100 - percentage)
+                const columnWidths = percentages.map((current, position) => position === index ? value : current * remaining)
+                update({ ...block, columnWidths })
+              }} />
+          </label>
+        )
+      })}
+    </fieldset>
+  )
+}
+
 function BlockFields({ block, update, removable, remove }: BlockEditing) {
   switch (block.kind) {
     case 'section':
@@ -111,6 +154,7 @@ function BlockFields({ block, update, removable, remove }: BlockEditing) {
     case 'tab':
       return (
         <>
+          {block.kind === 'table' && <TableWidthFields block={block} update={update} />}
           {block.kind === 'table' && block.headers.map((header, index) => (
             <TextField key={index} label={`En-tête ${index + 1}`} value={header} onChange={(text) => update({ ...block, headers: replaceAt(block.headers, index, text) })} />
           ))}

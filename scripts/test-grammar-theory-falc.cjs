@@ -108,7 +108,7 @@ assert.equal(falcLessonBlocks(map)[1].cells.length, 2)
 
 const etre = configFor(theoryDocByTypeId['gram-m2-theorie'])
 const etreSheets = buildWorksheets([etre], 1)
-assert.equal(etreSheets.length, 3)
+assert.equal(etreSheets.length, 4)
 assert.equal(buildWorksheets([pageForA5Half(etre, 'left')], 1).length, 4)
 const modelEtre = etreSheets.flatMap(sheet => sheet.items)
 assert(modelEtre.every(item => item.grammarStudy.blackFrames))
@@ -122,9 +122,9 @@ const [comic] = stage('discovery')
 assert.equal(stage('discovery').length, 1)
 assert.equal(comic.kind, 'image')
 assert.equal(comic.speech, undefined)
-for (const line of ['Bonjour ! Je suis Léa.', 'Bonjour, Léa ! Je suis Karim.', 'Tu es étudiant ?', 'Oui, je suis étudiant.']) {
-  assert(comic.alt.includes(line), line)
-}
+assert.deepEqual(comic.dialogue.flat().map(({ text }) => text.replace(/\{\/?c\}/gu, '')), [
+  'Bonjour ! Je suis Léa.', 'Bonjour, Léa ! Je suis Karim.', 'Tu es étudiant ?', 'Oui, je suis étudiant.',
+])
 const rules = stage('rule')
 assert.deepEqual(rules.filter(block => block.kind === 'table').map(block => block.headers), [
   ['{c}Qui ?{/c}', '{c}Où ?{/c}', '{c}Comment ?{/c}'],
@@ -133,6 +133,7 @@ assert.deepEqual(rules.filter(block => block.kind === 'table').map(block => bloc
 assert.equal(rules.at(-1).text, '{g}Verbe{/g} = le mot qui change avec la personne.')
 const conjugation = stage('example').find(block => block.kind === 'table')
 assert.deepEqual(conjugation.rows.map(row => row[1]), ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'].map(form => `{c}${form}{/c}`))
+assert.deepEqual(conjugation.rows.map(row => row[0]), ['je', 'tu', 'il, elle, on', 'nous', 'vous', 'ils, elles'])
 assert.deepEqual(stage('practice').map(block => block.label), ['Qui es-tu ?', 'Où es-tu ?', 'Comment es-tu ?'])
 assert.deepEqual(stage('practice')[0].cells.map(cell => cell.example), ['Je {c}suis{/c} cuisinier.', 'Je {c}suis{/c} Sacha.'])
 assert.equal(stage('practice')[1].cells[0].example, 'Je {c}suis{/c} à la maison.')

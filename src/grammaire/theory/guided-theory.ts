@@ -14,6 +14,7 @@ export type GrammarStudyPresentation = {
   number?: number
   objective?: string
   reminder?: string
+  intro?: string
   strict?: true
   source?: true
 }
@@ -25,6 +26,7 @@ export type GuidedGrammarTheory = {
   stages: readonly {
     role: StudyTheoryRole
     layout?: GrammarStudyLayout
+    intro?: string
     blocks: readonly GrammarTheoryBlock[]
   }[]
   pageStarts: Record<'a4' | 'a5', readonly StudyTheoryRole[]>
@@ -49,7 +51,7 @@ export function guidedGrammarItems(guide: GuidedGrammarTheory, paper: 'a4' | 'a5
     theoryBlock: { kind: 'heading', text: guide.title },
     grammarStudy: presentation,
   }]
-  for (const [stageIndex, { role, layout, blocks }] of guide.stages.entries()) {
+  for (const [stageIndex, { role, layout, intro, blocks }] of guide.stages.entries()) {
     const previous = items.at(-1)
     if (previous && guide.pageStarts[paper].includes(role) && (!guide.blackFrames || previous.grammarStudy?.sectionEnd)) {
       previous.theoryPageBreakAfter = true
@@ -62,7 +64,7 @@ export function guidedGrammarItems(guide: GuidedGrammarTheory, paper: 'a4' | 'a5
         prompt: `${guide.title}-${items.length}`,
         theoryBlock: block,
         studyTheoryRole: role,
-        grammarStudy: { ...presentation, layout, sectionEnd, number: guide.blackFrames ? undefined : numberByRole[role] },
+        grammarStudy: { ...presentation, layout, intro, sectionEnd, number: guide.blackFrames ? undefined : numberByRole[role] },
       })
     }
   }

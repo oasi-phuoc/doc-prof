@@ -16,7 +16,7 @@ import {
   theoryHasLigne,
   theorySegments,
   theoryTabRows,
-  theoryTableColWidths,
+  theoryTableColumns,
 } from './theory-marks'
 import { problemAid } from '@/math/problem-help'
 import { ShortProblemDiagram } from './short-problems'
@@ -406,14 +406,24 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
     return (
       <figure className="grammar-support-image">
         <WorksheetImage src={block.src} alt={block.alt} />
-        <figcaption>{block.caption}</figcaption>
+        {block.dialogue ? (
+          <figcaption className="theory-comic-dialogue">
+            {block.dialogue.map((exchange, index) => (
+              <div className="theory-comic-exchange" key={index}>
+                {exchange.map(({ speaker, text }, line) => (
+                  <p key={line}><strong>{speaker}</strong> <TheoryInlineContent text={text} /></p>
+                ))}
+              </div>
+            ))}
+          </figcaption>
+        ) : <figcaption>{block.caption}</figcaption>}
       </figure>
     )
   }
   if (block.kind === 'image-row') {
     return (
       <table className={`theory-image-table${block.headers?.length ? ' has-column-headings' : ''}`} aria-label={block.label}>
-        {block.caption && <caption>{block.caption}</caption>}
+        {block.caption && <caption><TheoryInlineContent text={block.caption} /></caption>}
         {!!block.headers?.length && <thead><tr>{block.headers.map((heading, index) =>
           <th key={index} scope="col"><TheoryInlineContent text={heading} /></th>)}</tr></thead>}
         <tbody>
@@ -468,6 +478,20 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
     return <Tag className={`theory-heading${block.sub ? ' is-sub' : ''}`} data-logistique-falc={block.logistiqueFalcTone}>{block.text}</Tag>
   }
   if (block.kind === 'tab') {
+    if (block.layout === 'paired-cards') return (
+      <div className="theory-form-comparison">
+        {block.label && <p>{block.label}</p>}
+        <div className="theory-form-pairs">
+          {block.rows.map(([first, second], index) => (
+            <div className="theory-form-pair" key={index}>
+              <span><TheoryInlineContent text={first ?? ''} /></span>
+              <span>–</span>
+              <span><TheoryInlineContent text={second ?? ''} /></span>
+            </div>
+          ))}
+        </div>
+      </div>
+    )
     return (
       <TheoryTabBlock rows={block.rows ?? []} tab={block.tab} fleche={block.fleche} puce={block.puce} />
     )
@@ -591,17 +615,15 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
     const rows = block.rows ?? []
     const colHeader = block.colHeader !== false && headers.some(Boolean)
     const rowHeader = block.rowHeader !== false
-    const colCount = Math.max(headers.length, ...rows.map((row) => row.length), 1)
-    const illustrated = Boolean(block.illustrations?.some(Boolean))
-    const widths = illustrated ? Array.from({ length: colCount }, () => 76 / colCount) : block.widths
-    const colWidths = theoryTableColWidths(colCount, widths)
+    const { widths, illustrated, custom } = theoryTableColumns(block)
     return (
-      <table className={`theory-table${colHeader ? ' has-col-head' : ''}${rowHeader ? ' has-row-head' : ''}`}>
+      <table className={`theory-table${colHeader ? ' has-col-head' : ''}${rowHeader ? ' has-row-head' : ''}`}
+        data-column-widths={custom || undefined} style={custom ? { tableLayout: 'fixed' } : undefined}>
+        {block.caption && <caption><TheoryInlineContent text={block.caption} /></caption>}
         <colgroup>
-          {colWidths.map((width, index) => (
+          {widths.map((width, index) => (
             <col key={index} className="theory-col" style={{ width }} />
           ))}
-          {illustrated && <col style={{ width: '24%' }} />}
         </colgroup>
         {colHeader ? (
           <thead>

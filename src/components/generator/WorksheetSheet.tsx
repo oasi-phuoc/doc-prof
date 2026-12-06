@@ -272,20 +272,20 @@ export function WorksheetSheet({
   const blocks = page.blocks.length > 0 ? page.blocks : fallbackBlocks(page)
   const connectNumbersPage = blocks[0]?.exerciseType === CONNECT_NUMBERS
   const hasStudyTheory = blocks.some(isStudyTheoryBlock)
+  const theoryModelTitle = page.items.find(({ grammarStudy }) => grammarStudy?.blackFrames)?.grammarStudy?.title
   const studyOpening = blocks.some((block) => (block.itemOffset ?? 0) === 0 && isStudyTheoryBlock(block))
   const mathStudyOpening = mathStudyLayout && hasMathTheory && (page.blocks[0]?.itemOffset ?? 0) === 0 && page.blocks[0]?.mathStudyPage !== 2 &&
     page.items.some(({ mathTheory }) => mathTheory && mathTheory.additionSheet?.page !== 2)
   const realMapPart = page.blocks[0]?.realMapPart
   const geometryContinuation = page.domain === 'géométrie' && page.blocks[0]?.mathStudyPage === 2
-  /** Les mini-fiches A5 ont leur en-tête. La suite d’une leçon de géométrie reprend son titre. */
   const showHeader =
     !hideChrome && !isJeuxSheet && !geometryContinuation && !page.cePosterSheet && realMapPart !== 'questions' &&
-    (Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson || mathStudyOpening || studyOpening)
+    (Boolean(asHalf) || forceHeader || pageNumber === 1 || healthLesson || mathStudyOpening || studyOpening || Boolean(theoryModelTitle))
   const showFooter = !hideChrome && !isJeuxSheet
   const hasGuidedGrammar = page.items.some(({ grammarStudy }) => grammarStudy?.strict && !grammarStudy.source)
-  const compactMathHeader = hasGuidedGrammar || (page.domain === 'géométrie' && hasMathTheory) || Boolean(asHalf) && (
+  const compactMathHeader = !theoryModelTitle && (hasGuidedGrammar || (page.domain === 'géométrie' && hasMathTheory) || Boolean(asHalf) && (
     hasMathTheory || hasStudyTheory || page.items.some(({ subtractionObjects }) => subtractionObjects) || page.blocks.some(({ exerciseType }) =>
-      Boolean(picturePracticeCapacity(exerciseType, true)) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType)))
+      Boolean(picturePracticeCapacity(exerciseType, true)) || isGuidedColumnType(exerciseType) || isSingleColumnPractice(exerciseType) || isFundamentalPractice(exerciseType))))
   const parity = sheetIndex % 2 === 1 ? 'sheet-odd' : 'sheet-even'
   const isDraftPadPage = page.items.some(
     (item) =>
@@ -354,7 +354,9 @@ export function WorksheetSheet({
             schoolName: page.domain === LOGISTIQUE_EVALUATION_DOMAIN
               ? `Logistique ${logistiqueType(page.exerciseType)?.diploma ?? ''}`.trim()
               : LOGISTIQUE_BANKS.find(({ id }) => id === page.domain)!.label,
-          } : institutional}
+          } : theoryModelTitle && institutional.documentTitle.trim().localeCompare(theoryModelTitle, 'fr', { sensitivity: 'base' }) === 0
+            ? { ...institutional, documentTitle: '' }
+            : institutional}
           evalMode={evalMode}
           totalPoints={evalMode ? documentTotalPoints : undefined}
           fallbackTitle={hasMathTheory || hasStudyTheory || realMapPart || connectNumbersPage ? undefined : page.title}

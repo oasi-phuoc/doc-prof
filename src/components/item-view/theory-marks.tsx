@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Fragment } from 'react'
+import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
 
 /** `{g}…{/g}` gras · `{c}…{/c}` couleur · `{s}…{/s}` souligné · `/n` retour · `{ligne}` / `{ligne/2}` / `{ligne/3}` (remplacent l’espace défaut `ligne/4` entre kinds) · après `{tab:N}`, `+` vide, `>` flèche, `<` puce, `-` tiret, dans l’ordre des colonnes. `+` devant `N` (`{tab:+1+}` ou `{tab :+1+}`, espace optionnel autour de `:`) enlève la puce / le numéro de la ligne. */
 const MARK = /\{(g|c|s|sujet|verbe|fin)\}([\s\S]*?)\{\/\1\}|\/n/g
@@ -41,6 +42,18 @@ export function theoryTableColWidths(colCount: number, widths?: Array<number | s
     const trimmed = w.trim()
     return trimmed || equal
   })
+}
+
+export function theoryTableColumns(block: Extract<GrammarTheoryBlock, { kind: 'table' }>) {
+  const textCount = Math.max(block.headers?.length ?? 0, ...(block.rows ?? []).map(row => row.length), 1)
+  const illustrated = Boolean(block.illustrations?.some(Boolean))
+  const count = textCount + Number(illustrated)
+  const custom = block.columnWidths?.length === count && block.columnWidths.every(width => Number.isFinite(width) && width > 0)
+  if (custom) return { illustrated, custom, widths: theoryTableColWidths(count, block.columnWidths) }
+
+  const widths = theoryTableColWidths(textCount, illustrated ? Array.from({ length: textCount }, () => 76 / textCount) : block.widths)
+  if (illustrated) widths.push('24%')
+  return { illustrated, custom, widths }
 }
 
 /** Découpe le texte autour de `{ligne}` et `{ligne/2}`, `/3` ou `/4`. */
