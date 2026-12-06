@@ -1,3 +1,4 @@
+import { mentalTypes, squirrelLimit, SQUIRREL_MIN, SQUIRREL_MAX } from '@/math/mental-practice'
 import { isWordVocabType, wordVocabInstruction } from '@/grammaire/exercises/word-vocab'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import { hasSocieteAtlasQuestions } from '@/societe/atlas'
@@ -746,6 +747,19 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {DIFFICULTY_OPTIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>
               )}
+              {activeBlock.exerciseType === mentalTypes.squirrel && <label className="select-shell">
+                <span>Nombre maximal sur les arbres</span>
+                <input className="pill-input" type="number" min={SQUIRREL_MIN} max={SQUIRREL_MAX}
+                  key={squirrelLimit(activeBlock.difficulty ?? 'moyen', activeBlock.numberMax)}
+                  defaultValue={squirrelLimit(activeBlock.difficulty ?? 'moyen', activeBlock.numberMax)}
+                  onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur() }}
+                  onBlur={(event) => {
+                    const value = event.currentTarget.valueAsNumber
+                    const limit = Number.isFinite(value) ? squirrelLimit(activeBlock.difficulty ?? 'moyen', value) : undefined
+                    event.currentTarget.value = String(limit ?? squirrelLimit(activeBlock.difficulty ?? 'moyen'))
+                    updatePage({ numberMax: limit })
+                  }} />
+              </label>}
               {numeracyVariants && (
                 <SelectBox label="Variante de l’exercice" value={activeBlock.numeracyVariant ?? Object.keys(numeracyVariants)[0]}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), numeracyVariant: value })}>

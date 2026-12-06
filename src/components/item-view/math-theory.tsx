@@ -8,6 +8,8 @@ import { WorksheetImage } from '@/components/WorksheetImage'
 import { MathStudySheet } from './math-study-sheet'
 import { FrenchNumberChart } from './number-reading'
 import { AdditionTheoryView } from './addition-theory'
+import { ReadingChartView } from './reading-chart'
+import './worksheet-practice.css'
 
 const visuals = import.meta.glob<string>(['../../math/media/theory/*.png', '../../math/media/theory/falc/*.png'], {
   eager: true,
@@ -25,6 +27,14 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
   if (lesson.topic === MEASUREMENT_TOPIC) return <RulerTheoryView lesson={lesson} page={studyPage} />
   if (lesson.numberWords) return <FrenchNumberChart title={lesson.title} />
   if (lesson.additionSheet) return <AdditionTheoryView lesson={lesson} sheet={lesson.additionSheet} />
+  if (lesson.chart || lesson.jumps) return <article className="math-theory-lesson">
+    <h2>{lesson.title}</h2>
+    <p className="math-theory-goal">{lesson.goal}</p>
+    {lesson.chart && <ReadingChartView chart={lesson.chart} show={false} />}
+    {lesson.jumps && <JumpDiagram jumps={lesson.jumps} />}
+    <ol>{lesson.steps.map(step => <li key={step}>{step}</li>)}</ol>
+    <p className="math-theory-example">{lesson.example}</p>
+  </article>
 
   const filename = lesson.illustration ? `falc/${lesson.illustration}` : lesson.topic
   const defaultImage = lesson.illustration?.startsWith('/') ? lesson.illustration : visuals[`../../math/media/theory/${filename}.png`]
@@ -83,4 +93,23 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
       </div>}
     </article>
   )
+}
+
+function JumpDiagram({ jumps }: { jumps: { start: number; moves: number[] } }) {
+  const stops = jumps.moves.reduce((stops, change) => [...stops, stops.at(-1)! + change], [jumps.start])
+  const descending = jumps.moves[0]! < 0
+  const width = 460
+  const begin = 28, end = 432
+  const x = (index: number) => (descending ? end : begin) + index * (end - begin) * (descending ? -1 : 1) / jumps.moves.length
+  return <svg className="practice-track" viewBox={`0 0 ${width} 86`} role="img" aria-label="Sauts entre les étapes du calcul">
+    <path d="M20 55H440l-6-4m6 4-6 4" />
+    {stops.map((stop, i) => <g key={stop}>
+      <path d={`M${x(i)} 50v11`} />
+      <text x={x(i)} y="78" textAnchor="middle">{stop}</text>
+    </g>)}
+    {jumps.moves.map((move, i) => <g key={i}>
+      <path className="practice-other-tick" d={`M${x(i)} 48Q${(x(i) + x(i + 1)) / 2} -1 ${x(i + 1)} 48l${descending ? '6 -3m-6 3-1-7' : '-6-3m6 3 1-7'}`} />
+      <text x={(x(i) + x(i + 1)) / 2} y="17" textAnchor="middle">{move < 0 ? '−' : '+'}{Math.abs(move)}</text>
+    </g>)}
+  </svg>
 }

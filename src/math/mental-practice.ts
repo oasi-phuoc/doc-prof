@@ -1,0 +1,326 @@
+import { int, pick, shuffle, type Rng } from './rng'
+import type { Difficulty, MathItem, PageConfig } from './types'
+
+export const mentalTypes = {
+  sums: 'comparaison-sommes-vrai-faux',
+  differences: 'estimation-differences-vrai-faux',
+  closest: 'estimation-differences-proches',
+  squirrel: 'addition-ecureuil',
+  pond: 'comparaison-nenuphars',
+  move: 'problemes-demenagement',
+  marbles: 'multiplication-billes-couleur',
+  tens: 'multiplication-relier-dizaines',
+  butterfly: 'multiplication-papillon',
+  pastries: 'multiplication-petits-gateaux',
+  chocolates: 'multiplication-boite-chocolats',
+} as const
+
+export const TRAIL_MAX_COUNT = 25
+export const SQUIRREL_MIN = 20
+export const SQUIRREL_MAX = 9999
+
+type Statement = { text: string; correct: boolean }
+type Trail = { width: number; cells: string[]; path: number[] }
+type Product = { left: number; right: number; total: number }
+type ProductMatch = { left: Product[]; right: Product[]; targets: number[] }
+type ProductColors = { products: Product[]; flowers: number[] }
+type Marbles = { name: string; groups: number; size: number; pattern: number }
+
+export type MentalPractice =
+  | { kind: 'truth'; calculation: string; statements: Statement[]; result: number }
+  | { kind: 'closest'; calculation: string; target: number; distractor: number }
+  | { kind: 'squirrel' | 'pond'; trail: Trail }
+  | { kind: 'move'; limit: number; weights: number[]; trips: number[][]; total: number }
+  | { kind: 'marbles'; colors: Marbles[] }
+  | { kind: 'match'; productMatch: ProductMatch }
+  | { kind: 'flowers'; productColors: ProductColors }
+  | { kind: 'pastries' | 'chocolates'; rows: number; columns: number; visible: number[] }
+
+export function isMentalTable(type: string): boolean {
+  return type === mentalTypes.sums || type === mentalTypes.differences || type === mentalTypes.closest
+}
+
+export function isArithmeticTrail(type: string): boolean {
+  return type === mentalTypes.squirrel || type === mentalTypes.pond
+}
+
+export function squirrelLimit(difficulty: Difficulty, maximum?: number): number {
+  const fallback = difficulty === 'facile' ? 60 : difficulty === 'avance' ? 400 : 180
+  if (maximum == null || !Number.isFinite(maximum)) return fallback
+  return Math.max(SQUIRREL_MIN, Math.min(SQUIRREL_MAX, Math.trunc(maximum)))
+}
+
+function item(mentalPractice: MentalPractice, answer: string): MathItem {
+  return { layout: 'picture-math', mentalPractice, answer, hideItemNumber: true }
+}
+
+function calculationStats(value: number, step: number, kind: number, correct: boolean, rng: Rng): Statement {
+  const lower = Math.floor(value / step) * step
+  const upper = lower + step
+  if (kind === 0) {
+    return { text: `est plus ${correct ? 'petit' : 'grand'} que ${upper}.`, correct }
+  }
+  if (kind === 1) {
+    return { text: `est plus ${correct && value !== lower ? 'grand' : 'petit'} que ${value === lower ? lower + Number(correct) : lower}.`, correct }
+  }
+  if (kind === 2) {
+    const distance = int(rng, 1, 3) * (rng() < .5 ? 1 : -1)
+    return { text: `est égal à ${correct ? value : value + distance}.`, correct }
+  }
+  if (kind === 3) {
+    const leftDistance = value - lower
+    if (leftDistance === step / 2) return { text: correct ? `est à égale distance de ${lower} et de ${upper}.` : `est plus proche de ${lower} que de ${upper}.`, correct }
+    const closest = (leftDistance < step / 2) === correct ? lower : upper
+    return { text: `est plus proche de ${closest} que de ${closest === lower ? upper : lower}.`, correct }
+  }
+  if (kind === 4) {
+    const digit = value % 10
+    return { text: `a ${correct ? digit : (digit + int(rng, 1, 9)) % 10} comme chiffre des unités.`, correct }
+  }
+  const digits = String(value).length
+  return { text: `s’écrit avec ${correct ? digits : digits + 1} chiffres.`, correct }
+}
+
+function truthQuestions(type: string, count: number, difficulty: Difficulty, rng: Rng): MathItem[] {
+  const sums = type === mentalTypes.sums
+  const max = difficulty === 'facile' ? 100 : difficulty === 'avance' ? 2500 : 900
+  const step = max === 100 ? 10 : 100
+  const questionTypes = shuffle(rng, [0, 1, 2, 3, 4, 5])
+  const truthValues = shuffle(rng, Array.from({ length: count }, (_, index) => index % 2 === 0))
+  const used = new Set<string>()
+  return Array.from({ length: count }, (_, index) => {
+    let calculation: string
+    let result: number
+    do {
+      const left = int(rng, 21, max)
+      const right = int(rng, 11, sums ? max : left - 5)
+      const extra = sums && index % 4 === 3 ? int(rng, 10, step * 2) : 0
+      calculation = sums ? [left, right, ...(extra ? [extra] : [])].join(' + ') : `${left} − ${right}`
+      result = sums ? left + right + extra : left - right
+    } while (used.has(calculation))
+    used.add(calculation)
+    const kind = questionTypes[index % questionTypes.length]!
+    const correct = truthValues[index]!
+    const statements = sums
+      ? [calculationStats(result, step, kind, correct, rng),
+        calculationStats(result, step, questionTypes[(index + 2) % questionTypes.length]!, !correct, rng)]
+      : [calculationStats(result, step, kind, correct, rng)]
+    return item({ kind: 'truth', calculation, result, statements },
+      statements.map(({ correct }) => correct ? 'Vrai' : 'Faux').join(' · '))
+  })
+}
+
+function closestDifferences(count: number, difficulty: Difficulty, rng: Rng): MathItem[] {
+  const unit = difficulty === 'facile' ? 10 : difficulty === 'avance' ? 500 : 100
+  const [distractor, ...targets] = shuffle(rng, Array.from({ length: 9 }, (_, i) => (i + 1) * unit))
+  return targets.slice(0, count).map(target => {
+    const actual = target + int(rng, -Math.floor(unit / 2) + 1, Math.floor(unit / 2) - 1)
+    const subtract = int(rng, 4, unit * 3)
+    return item({ kind: 'closest', calculation: `${actual + subtract} − ${subtract}`, target, distractor: distractor! }, String(target))
+  })
+}
+
+function adjacent(cell: number, width: number, height: number): number[] {
+  const column = cell % width
+  const row = Math.floor(cell / width)
+  return [column > 0 ? cell - 1 : -1, column + 1 < width ? cell + 1 : -1,
+    row > 0 ? cell - width : -1, row + 1 < height ? cell + width : -1].filter(position => position >= 0)
+}
+
+function squirrelRoute(rng: Rng, width: number, height: number, length: number): number[] {
+  const start = pick(rng, [0, width - 1, (height - 1) * width, height * width - 1])
+  const firstNeighbors = adjacent(start, width, height)
+  const path = [start]
+  function visit() {
+    if (path.length === length) return true
+    for (const cell of shuffle(rng, adjacent(path.at(-1)!, width, height))) {
+      if (path.includes(cell) || (path.length > 1 && firstNeighbors.includes(cell))) continue
+      path.push(cell)
+      if (visit()) return true
+      path.pop()
+    }
+    return false
+  }
+  visit()
+  return path
+}
+
+function growing(start: number, next: number, size: number): number[] {
+  const sequence = [start, next]
+  while (sequence.length < size) sequence.push(sequence.at(-1)! + sequence.at(-2)!)
+  return sequence
+}
+
+function squirrel(config: PageConfig, difficulty: Difficulty, rng: Rng): MathItem {
+  const width = difficulty === 'avance' ? 7 : difficulty === 'facile' ? 4 : 5
+  const height = difficulty === 'facile' ? 4 : 5
+  const maximum = squirrelLimit(difficulty, config.numberMax)
+  const preferredLength = difficulty === 'avance' ? 11 : difficulty === 'facile' ? 7 : 9
+  const length = Math.min(preferredLength + int(rng, -1, 1),
+    growing(1, 2, 13).filter(number => number < maximum).length)
+  const startingValues: number[][] = []
+  for (let first = 1; first <= 20; first++) {
+    for (let second = first + 1; second <= 30; second++) {
+      const sequence = growing(first, second, length)
+      if (sequence.at(-1)! < maximum) startingValues.push(sequence)
+    }
+  }
+  const sequence = pick(rng, startingValues)
+  const path = squirrelRoute(rng, width, height, sequence.length)
+  const routeNumbers = new Map(path.map((cell, index) => [cell, sequence[index]!]))
+  const unused = Array.from({ length: Math.min(maximum, sequence.at(-1)! + 11) }, (_, i) => i + 1)
+    .filter(value => !sequence.includes(value))
+  // Les autres premiers sauts dépassent le nid. Ensuite, chaque somme a une seule case.
+  const wrongStarts = new Set(adjacent(path[0]!, width, height).filter(cell => cell !== path[1]))
+  const cells = Array.from({ length: width * height }, (_, index) =>
+    String(routeNumbers.get(index) ?? (wrongStarts.has(index) ? maximum : pick(rng, unused))))
+  return item({ kind: 'squirrel', trail: { width, cells, path } }, sequence.join(' → '))
+}
+
+export function isPondValue(value: number): boolean {
+  return value < 50 || value > 100
+}
+
+function pond(difficulty: Difficulty, rng: Rng): MathItem {
+  const width = 5
+  const height = difficulty === 'facile' ? 6 : difficulty === 'avance' ? 9 : 8
+  let column = int(rng, 0, width - 1)
+  const path: number[] = []
+  for (let row = height - 1; row >= 0; row--) {
+    path.push(row * width + column)
+    if (row === height - 1 || row === 0 || rng() < .42) continue
+    column = pick(rng, [column - 1, column + 1].filter(position => position >= 0 && position < width))
+    path.push(row * width + column)
+  }
+  const approved = new Set(path)
+  for (const cell of shuffle(rng, Array.from({ length: width * height }, (_, index) => index))) {
+    const row = Math.floor(cell / width)
+    if (row > 0 && row < height - 1 && adjacent(cell, width, height).filter(position => approved.has(position)).length === 1 && rng() < .45) {
+      approved.add(cell)
+    }
+  }
+  const results = Array.from({ length: width * height }, (_, index) => approved.has(index)
+    ? rng() < .55 ? int(rng, 11, 49) : int(rng, 101, difficulty === 'avance' ? 199 : 150)
+    : index % 13 === 0 ? 50 : index % 11 === 0 ? 100 : int(rng, 51, 99))
+  const cells = results.map((value, index) => {
+    if (index % 3 === 0) {
+      const amount = int(rng, 8, 59)
+      return `${value + amount} − ${amount}`
+    }
+    const left = int(rng, 5, value - 5)
+    return `${left} + ${value - left}`
+  })
+  return item({ kind: 'pond', trail: { width, cells, path } }, path.map(cell => results[cell]!).join(' → '))
+}
+
+function optimalTrips(weights: number[], limit: number): number[][] {
+  const crates = weights.map((weight, index) => ({ weight, index })).sort((a, b) => b.weight - a.weight)
+  const total = weights.reduce((sum, weight) => sum + weight, 0)
+  for (let count = Math.ceil(total / limit); count <= weights.length; count++) {
+    const loads = Array<number>(count).fill(0)
+    const trips = Array.from({ length: count }, () => [] as number[])
+    function place(index: number): boolean {
+      if (index === crates.length) return true
+      const { weight, index: crate } = crates[index]!
+      const tried = new Set<number>()
+      for (let trip = 0; trip < count; trip++) {
+        const load = loads[trip]!
+        if (load + weight > limit || tried.has(load)) continue
+        tried.add(load)
+        loads[trip] = load + weight
+        trips[trip]!.push(crate)
+        if (place(index + 1)) return true
+        trips[trip]!.pop()
+        loads[trip] = load
+      }
+      return false
+    }
+    if (place(0)) return trips
+  }
+  return weights.map((_, index) => [index])
+}
+
+function moving(difficulty: Difficulty, rng: Rng): MathItem {
+  const limit = difficulty === 'facile' ? 100 : difficulty === 'avance' ? 250 : 200
+  const weights = Array.from({ length: 7 }, () => int(rng, Math.round(limit * .16), Math.round(limit * .5)))
+  const trips = optimalTrips(weights, limit)
+  const total = weights.reduce((sum, weight) => sum + weight, 0)
+  return item({ kind: 'move', limit, weights, trips, total }, `Il faut au minimum ${trips.length} trajets.`)
+}
+
+const colorNames = ['bleu', 'rose', 'vert', 'orange']
+function marbles(difficulty: Difficulty, rng: Rng, index: number): MathItem {
+  const colors = colorNames.slice(0, difficulty === 'facile' ? 3 : 4).map((name, i) => ({
+    name, groups: int(rng, 2, difficulty === 'avance' ? 7 : 5),
+    size: int(rng, 3, difficulty === 'facile' ? 6 : 8), pattern: (index + i) % 3,
+  }))
+  return item({ kind: 'marbles', colors }, colors.map(({ name, groups, size }) => `${name} : ${groups} × ${size} = ${groups * size}`).join(' · '))
+}
+
+function products(rng: Rng): Product[] {
+  return shuffle(rng, Array.from({ length: 8 }, (_, i) => i + 2).flatMap(tens =>
+    Array.from({ length: 8 }, (_, i) => ({ left: tens * 10, right: i + 2, total: tens * 10 * (i + 2) }))))
+}
+
+function productsWithDifferentResults(source: Product[], count: number): Product[] {
+  const found = new Set<number>()
+  return source.filter(({ total }) => {
+    if (found.has(total)) return false
+    found.add(total)
+    return true
+  }).slice(0, count)
+}
+
+function matchTens(rng: Rng): MathItem {
+  const ordered = productsWithDifferentResults(products(rng), 5)
+  const left = ordered.slice(0, 4)
+  const right = shuffle(rng, [ordered[0]!, ordered[1]!, ordered[3]!, ordered[4]!])
+    .map(({ left, right, total }) => ({ left: right, right: left, total }))
+  // Un calcul de chaque côté peut ne pas avoir de résultat proposé.
+  const targets = shuffle(rng, [ordered[0]!.total, ordered[1]!.total, ordered[2]!.total, ordered[4]!.total])
+  return item({ kind: 'match', productMatch: { left, right, targets } },
+    [...left, ...right].map(({ left, right, total }) => `${left} × ${right} : ${targets.includes(total) ? total : 'sans réponse'}`).join(' · '))
+}
+
+function flowerProducts(difficulty: Difficulty, rng: Rng): MathItem {
+  const selected = productsWithDifferentResults(products(rng), difficulty === 'facile' ? 5 : difficulty === 'avance' ? 9 : 7)
+  const distractors = productsWithDifferentResults(products(rng).filter(({ total }) => selected.every(p => p.total !== total)), 5)
+  const flowers = shuffle(rng, [...selected, ...distractors].map(({ total }) => total))
+  return item({ kind: 'flowers', productColors: { products: selected, flowers } },
+    selected.map(({ left, right, total }) => `${left} × ${right} = ${total}`).join(' · '))
+}
+
+function filledTray(kind: 'pastries' | 'chocolates', difficulty: Difficulty, rng: Rng): MathItem {
+  const rows = int(rng, 3, difficulty === 'facile' ? 4 : 7)
+  const columns = int(rng, 4, difficulty === 'facile' ? 6 : 8)
+  const visible = Array.from({ length: rows * columns }, (_, i) => i).filter(i => kind === 'pastries'
+    ? i < columns || i % columns === 0 || rng() < .22
+    : rng() < .65)
+  return item({ kind, rows, columns, visible }, `${rows} × ${columns} = ${rows * columns}`)
+}
+
+export function mentalPracticeItems(config: PageConfig, difficulty: Difficulty, rng: Rng): MathItem[] | undefined {
+  const type = config.exerciseType
+  if (!Object.values<string>(mentalTypes).includes(type)) return undefined
+  const count = Math.max(1, Math.min(config.count, TRAIL_MAX_COUNT))
+  if (type === mentalTypes.sums || type === mentalTypes.differences) return truthQuestions(type, count, difficulty, rng)
+  if (type === mentalTypes.closest) return closestDifferences(count, difficulty, rng)
+  const used = new Set<string>()
+  return Array.from({ length: count }, (_, index) => {
+    const make = () => {
+      switch (type) {
+        case mentalTypes.squirrel: return squirrel(config, difficulty, rng)
+        case mentalTypes.pond: return pond(difficulty, rng)
+        case mentalTypes.move: return moving(difficulty, rng)
+        case mentalTypes.marbles: return marbles(difficulty, rng, index)
+        case mentalTypes.tens: return matchTens(rng)
+        case mentalTypes.butterfly: return flowerProducts(difficulty, rng)
+        default: return filledTray(type === mentalTypes.pastries ? 'pastries' : 'chocolates', difficulty, rng)
+      }
+    }
+    let result = make()
+    for (let retry = 0; retry < 30 && used.has(JSON.stringify(result.mentalPractice)); retry++) result = make()
+    used.add(JSON.stringify(result.mentalPractice))
+    return result
+  })
+}

@@ -1,10 +1,15 @@
+import { measurementWorkshopTypes } from './measurement-workshop'
+import { worksheetPracticeTypes } from './worksheet-practice'
+import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
+import { falcProblemTypes } from './falc-problems'
 import { COMPARISON_TOPIC } from './comparison'
+import { mentalTypes, TRAIL_MAX_COUNT } from './mental-practice'
 import { COUNTING_TOPIC, ENUMERATION_TOPIC } from './counting'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, measurementPractices, multiplicationPicturePractices, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
-import { ADDITION_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitsByTopic } from './theory-lessons'
+import { ADDITION_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitsByTopic, mentalStrategyTheories } from './theory-lessons'
 import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './number-reading'
 import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
@@ -86,6 +91,7 @@ export const topics: Topic[] = [
   { id: 'relatifs', label: 'Nombres relatifs', domain: 'algèbre' },
   { id: 'puissances', label: 'Puissances et racines', domain: 'algèbre' },
   { id: 'expressions', label: 'Expressions algébriques', domain: 'algèbre' },
+  { id: CHART_TOPIC, label: 'Lecture de graphiques', domain: 'algèbre' },
   { id: 'fonctions', label: 'Fonctions', domain: 'algèbre' },
   { id: 'equations', label: 'Équations', domain: 'algèbre' },
   { id: 'glossaire-geometrie', label: 'Glossaire', domain: 'géométrie' },
@@ -562,6 +568,9 @@ export const exerciseTypes: ExerciseType[] = [
     'Calcule l’addition de chaque poisson. Relie le poisson à la canne qui porte le résultat.', 'ligne',
     { preferredColumns: 1, preferredCount: 1, maxCount: 5, supportsNumberRange: false }),
   ...additionPicturePractices,
+  t(mentalTypes.squirrel, 'addition', 'Écureuil · Le chemin des sommes', 'Trouver le chemin jusqu’au nid.',
+    'Trace le chemin de l’écureuil. Avance vers un arbre voisin. À partir du troisième arbre, chaque nombre est la somme des deux précédents. Avance en haut, en bas, à gauche ou à droite.',
+    'texte', { preferredColumns: 1, preferredCount: 1, maxCount: TRAIL_MAX_COUNT, supportsNumberRange: false }),
   t('addition-ligne', 'addition', 'En ligne', 'Calculer 46 + 37 = ?', 'Calculez chaque addition.', 'ligne'),
   t(DICE_TOTALS, 'addition', 'Compléter les dés', 'Compléter deux lancers pour que Tina gagne ou perde.',
     'Tina joue avec Ali. Elle gagne toujours. Complète les dés.', 'ligne',
@@ -674,15 +683,45 @@ export const exerciseTypes: ExerciseType[] = [
   ),
 
   ...comparisonPractices,
+  t(mentalTypes.sums, COMPARISON_TOPIC, 'Estimer des sommes · Vrai ou faux', 'Comparer et estimer des sommes.',
+    'Coche Vrai ou Faux pour chaque phrase. Fais-le sans poser les calculs.',
+    'texte', { preferredColumns: 1, preferredCount: 5, maxCount: 25, supportsNumberRange: false }),
+  t(mentalTypes.pond, COMPARISON_TOPIC, 'Nénuphars · Traverser l’étang', 'Tracer un chemin avec des résultats inférieurs à 50 ou supérieurs à 100.',
+    'Trace un chemin pour les grenouilles. Le résultat de chaque calcul du chemin doit être plus petit que 50 ou plus grand que 100. Avance en haut, en bas, à gauche ou à droite.',
+    'texte', { preferredColumns: 1, preferredCount: 1, maxCount: TRAIL_MAX_COUNT, supportsNumberRange: false }),
   ...countingPractices,
   ...measurementPractices,
+  ...worksheetPracticeTypes,
+  ...measurementWorkshopTypes,
+  ...chartExerciseTypes,
 
   t('estimation-dizaine', 'estimation', 'Arrondir à la dizaine', 'Arrondir 47 à la dizaine la plus proche.', 'Arrondissez à la dizaine la plus proche.', 'ligne'),
   t('estimation-centaine', 'estimation', 'Arrondir à la centaine', 'Arrondir 382 à la centaine la plus proche.', 'Arrondissez à la centaine la plus proche.', 'ligne'),
   t('estimation-somme', 'estimation', 'Estimer une somme', 'Estimer 48 + 33 à la dizaine.', 'Estimez le résultat à la dizaine la plus proche.', 'ligne'),
   t('estimation-difference', 'estimation', 'Estimer une différence', 'Estimer 91 − 28 à la dizaine.', 'Estimez le résultat à la dizaine la plus proche.', 'ligne'),
+  t(mentalTypes.closest, 'estimation', 'Résultats les plus proches', 'Associer chaque soustraction à son résultat approché.',
+    'Pour chaque soustraction, colorie le nombre le plus proche du résultat. Tu peux aussi noter la lettre dans la case.',
+    'texte', { preferredColumns: 1, preferredCount: 5, maxCount: 8, supportsNumberRange: false }),
+  t(mentalTypes.differences, 'estimation', 'Estimer des différences · Vrai ou faux', 'Comparer et estimer des différences.',
+    'Coche Vrai ou Faux. Tu peux utiliser un ordre de grandeur ou regarder le chiffre des unités.',
+    'texte', { preferredColumns: 1, preferredCount: 7, maxCount: 25, supportsNumberRange: false }),
 
   ...multiplicationPicturePractices,
+  t(mentalTypes.marbles, 'multiplication', 'Billes de couleur', 'Compter des billes en multipliant le nombre de groupes.',
+    'Pour chaque couleur, compte les groupes et les billes dans un groupe. Écris le calcul et le total.', 'texte',
+    { preferredColumns: 1, preferredCount: 1, maxCount: 8, supportsNumberRange: false }),
+  t(mentalTypes.tens, 'multiplication', 'Relier les produits de dizaines', 'Associer des produits de dizaines à leurs résultats.',
+    'Relie chaque calcul à son résultat. Si le résultat manque, laisse le calcul sans trait.', 'texte',
+    { preferredColumns: 1, preferredCount: 1, maxCount: 8, supportsNumberRange: false }),
+  t(mentalTypes.butterfly, 'multiplication', 'Papillon · Les fleurs à colorier', 'Associer les produits aux fleurs correspondantes.',
+    'Calcule chaque multiplication. Colorie la fleur qui porte son résultat avec la même couleur. Tu peux aussi écrire la lettre sur la fleur.',
+    'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 8, supportsNumberRange: false }),
+  t(mentalTypes.pastries, 'multiplication', 'Petits gâteaux sur un plateau', 'Retrouver combien de gâteaux tenaient sur un plateau plein.',
+    'Au départ, toutes les rangées étaient pleines. Combien de gâteaux y avait-il sur chaque plateau ?',
+    'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 8, supportsNumberRange: false }),
+  t(mentalTypes.chocolates, 'multiplication', 'Boîte de chocolats', 'Calculer la capacité d’une boîte rectangulaire.',
+    'Compte les lignes et les colonnes. Combien de chocolats y avait-il dans chaque boîte pleine ?',
+    'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 8, supportsNumberRange: false }),
   t('multiplication-ligne', 'multiplication', 'En ligne (tables)', 'Calculer 7 × 8 = ?', 'Calculez chaque produit.', 'ligne'),
   t('multiplication-addition-iteree', 'multiplication', 'Transformer une addition répétée', 'Reconnaître des termes identiques puis écrire et calculer la multiplication correspondante.', 'Écrivez le nombre de termes × la valeur d’un terme, puis calculez.', 'ligne', { preferredColumns: 2, preferredCount: 8 }),
   choiceNumberType('multiplication'),
@@ -699,6 +738,9 @@ export const exerciseTypes: ExerciseType[] = [
   t('division-colonne-poser', 'division', 'En colonnes (à poser)', 'Poser dividende et diviseur dans la grille, puis diviser.', 'Posez la division, puis calculez le quotient et le reste.', 'colonne-vide', { preferredColumns: 1 }),
 
   theoryType(`${MATH_THEORY_PREFIX}problemes`, 'problemes', 'Théorie'),
+  ...falcProblemTypes,
+  t(mentalTypes.move, 'problemes', 'Déménagement · Le moins de trajets', 'Répartir les caisses en respectant une charge maximale.', '', 'texte',
+    { preferredColumns: 1, preferredCount: 1, maxCount: 25, supportsNumberRange: false }),
   t(READ_PROBLEM, 'problemes', 'Lire un problème', 'Reconnaître les textes qui demandent un calcul.', READ_PROBLEM_INSTRUCTION, 'texte',
     { preferredColumns: 2, preferredCount: PROBLEM_READING_COUNT, maxCount: PROBLEM_READING_COUNT, supportsNumberRange: false }),
   t(UNDERSTAND_PROBLEM, 'problemes', 'Comprendre le problème', 'Choisir la réponse en texte ou en images.', UNDERSTAND_PROBLEM_INSTRUCTION, 'texte',
@@ -979,6 +1021,7 @@ export const exerciseTypes: ExerciseType[] = [
   ...Object.values(mathTheoryUnitsByTopic).flat().map(({ id, topic, label }) =>
     theoryType(id, topic, label),
   ),
+  ...mentalStrategyTheories.map(({ id, topic, label }) => theoryType(id, topic, label)),
   t(LEGACY_ALGEBRA_GLOSSARY, legacyAlgebraGlossaryTopic.id, 'Mots du glossaire', 'Définitions et schémas des termes d’algèbre (opérations, nombres…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: ALGEBRA_GLOSSARY.length }),
   t('glossaire-geometrie-mots', 'glossaire-geometrie', 'Mots du glossaire', 'Définitions et schémas des termes de géométrie (droite, segment, angle…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: GEOMETRY_GLOSSARY.length }),
 

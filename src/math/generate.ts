@@ -1,3 +1,8 @@
+import { isMeasurementWorkshop, measurementWorkshopItems } from './measurement-workshop'
+import { isWorksheetPractice, worksheetPracticeItems } from './worksheet-practice'
+import { chartExerciseTypes, readingChartItems } from './reading-charts'
+import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
+import { mentalPracticeItems, mentalTypes } from './mental-practice'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { picturePracticeCapacity } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
@@ -446,6 +451,16 @@ function buildSingleBlock(
   if (numbers) return { title: fallbackTitle, ...numbers }
   const workshop = geometryWorkshopItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant)
   if (workshop) return { title: fallbackTitle, ...workshop }
+  const measurementWorkshop = measurementWorkshopItems(config.exerciseType, config.count, rng, difficulty)
+  if (measurementWorkshop) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: measurementWorkshop }
+  const practice = worksheetPracticeItems(config.exerciseType, config.count, rng, difficulty)
+  if (practice) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: practice }
+  const charts = readingChartItems(config.exerciseType, config.count, rng)
+  if (charts) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: charts }
+  const falc = falcProblemItems(config.exerciseType, config.count, difficulty, rng)
+  if (falc) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: falc }
+  const mental = mentalPracticeItems(config, difficulty, rng)
+  if (mental) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: mental }
   const generated = generateItems(
     config.exerciseType,
     Math.min(config.count, type?.maxCount ?? config.count),
@@ -670,7 +685,8 @@ export function buildPage(
         ? 'Informations'
         : isMathTheory || block.exerciseType === REAL_MAP_TYPE
           ? result.title
-          : isTopicGlossary || isProblemStudyType(block.exerciseType) || block.exerciseType === FRISE_TYPE ||
+          : isTopicGlossary || items.some(item => item.readingChart || item.mentalPractice || item.worksheetPractice || item.measurementWorkshop) ||
+            isFalcProblem(block.exerciseType) || isProblemStudyType(block.exerciseType) || block.exerciseType === FRISE_TYPE ||
             block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS || isIllustratedArithmetic(block.exerciseType) ||
             isFigureConstructionType(block.exerciseType) || isGeometryWorkshop(block.exerciseType) || isNumberWorkshop(block.exerciseType) ||
             block.exerciseType === GRID_TRAILS || block.exerciseType === SNACK_TABLE || block.exerciseType === 'figures-nommer'
@@ -685,7 +701,9 @@ export function buildPage(
       answerLineHeightPx: block.answerLineHeightPx,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
-      columns: isTopicGlossary || config.domain === 'gattegno' || items.some(item => item.spatialReasoning) ? 1 : block.columns,
+      columns: isTopicGlossary || config.domain === 'gattegno' ||
+        items.some(item => item.spatialReasoning || item.worksheetPractice || item.measurementWorkshop || item.mentalPractice || item.readingChart)
+        ? 1 : block.columns,
       questionGapPx: block.questionGapPx,
       columnGapPx: block.columnGapPx,
       exerciseType: block.exerciseType,
@@ -790,7 +808,7 @@ function theoryPageSlices(items: MathItem[], breaks?: boolean[], continueOnNextP
 }
 
 export function worksheetActivityCanContinue(type: string): boolean {
-  return Boolean(picturePracticeCapacity(type, false)) ||
+  return isWorksheetPractice(type) || isMeasurementWorkshop(type) || chartExerciseTypes.some(entry => entry.id === type) || isFalcProblem(type) || Object.values<string>(mentalTypes).includes(type) || Boolean(picturePracticeCapacity(type, false)) ||
     isMathTopicGlossary(type) || isProblemStudyType(type) || isNumberWorkshop(type) || isIllustratedArithmetic(type) || isConfigurableArithmeticLine(type) ||
     isGeometryWorkshop(type) || isFigureConstructionType(type) ||
     [FRISE_TYPE, CONNECT_NUMBERS, COUNT_COLLECTIONS, GRID_TRAILS, SNACK_TABLE, SIDE_VIEW, TOP_VIEW,
@@ -800,6 +818,15 @@ export function worksheetActivityCanContinue(type: string): boolean {
 function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText: boolean,
   noHeader: boolean, soutienOrder: boolean): number {
   const type = block.exerciseType
+  if (isWorksheetPractice(type) || isMeasurementWorkshop(type)) return 1
+  if (isOperationWordProblem(type)) return a5 ? 6 : 10
+  if (isFalcProblem(type)) return a5 ? 1 : 2
+  const gap = Math.max(0, (block.questionGapPx ?? 4) - 4)
+  if (type === mentalTypes.sums) return Math.max(2, Math.floor((a5 ? 5 : largeText ? 7 : 10) * 60 / (60 + gap)))
+  if (type === mentalTypes.differences) return Math.max(3, Math.floor((a5 ? 9 : largeText ? 12 : 16) * 31 / (31 + gap)))
+  if (type === mentalTypes.closest) return 8
+  if (type === mentalTypes.pastries || type === mentalTypes.chocolates) return a5 ? 1 : 2
+  if (Object.values<string>(mentalTypes).includes(type)) return 1
   if (isMathTopicGlossary(type)) return a5 ? (largeText ? 3 : 4) : (largeText ? 6 : 8)
   const pictureCapacity = picturePracticeCapacity(type, a5)
   if (pictureCapacity != null) return pictureCapacity

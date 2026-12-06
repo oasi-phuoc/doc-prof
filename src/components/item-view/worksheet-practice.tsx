@@ -1,0 +1,140 @@
+import { Fragment } from 'react'
+import type { PracticeGrid, PracticeTrack, WorksheetPractice } from '@/math/worksheet-practice'
+import './worksheet-practice.css'
+
+export function PracticeNumberTrack({ track, show }: { track: PracticeTrack; show: boolean }) {
+  const width = 610
+  const from = 30
+  const to = width - from
+  const step = track.step ?? 1
+  const x = (at: number) => from + (at - track.start) * (to - from) / (track.end - track.start)
+  const ticks = Array.from({ length: (track.end - track.start) / step + 1 }, (_, i) => track.start + i * step)
+  const points = track.points.filter(({ given }) => given || show).slice().sort((a, b) => a.at - b.at)
+  return <svg className="practice-track" viewBox={`0 0 ${width} 100`} role="img" aria-label="Droite graduée">
+    <path d={`M17 55H${width - 14}l-7 -4m7 4-7 4`} />
+    {ticks.map(at => {
+      const major = (at - track.start) % track.labelEvery === 0
+      return <path key={at} className={major ? undefined : 'practice-other-tick'} d={`M${x(at)} ${major ? 44 : 50}v${major ? 22 : 10}`} />
+    })}
+    {track.labels.map(({ at, text, solution }) => (show || !solution) && <text key={at} x={x(at)} y="83" textAnchor="middle">{text}</text>)}
+    {points.map(({ at, label, given }, i) => {
+      const tip = i > 0 && x(at) - x(points[i - 1]!.at) < 45 ? 18 : 33
+      return <g key={label} className={given ? undefined : 'practice-solution-mark'}>
+        <path d={`M${x(at)} ${tip}V45m-3-4 3 4 3-4`} />
+        <text x={x(at)} y={tip - 4} textAnchor="middle">{label}</text>
+      </g>
+    })}
+  </svg>
+}
+
+function UnitGrid({ model, show }: { model: PracticeGrid; show: boolean }) {
+  const square = model.parts === 100 || model.parts === 10
+  const height = square ? 60 : 23
+  const width = square ? 60 : 96
+  const columns = square ? 10 : model.parts
+  const rows = model.parts === 100 ? 10 : 1
+  const shapeClass = model.secondColor ? 'practice-fill-second' : 'practice-fill'
+  return <div className="practice-unit-grid">
+    {Array.from({ length: model.units }, (_, unit) =>
+      <svg key={unit} width={width + 2} height={height + 2} viewBox={`-1 -1 ${width + 2} ${height + 2}`} role="img"
+        aria-label={`Unité ${unit + 1} partagée en ${model.parts} parts égales`}>
+        {Array.from({ length: model.parts }, (_, part) => {
+          const filled = unit * model.parts + part < model.bands + (model.removed ?? 0)
+          const crossed = show && model.removed && unit * model.parts + part >= model.bands && filled
+          const x = Math.floor(part / rows) * width / columns
+          const y = (part % rows) * height / rows
+          return <g key={part}>
+            <rect x={x} y={y} width={width / columns} height={height / rows}
+              className={filled && (model.given || show) ? shapeClass : 'practice-empty'} />
+            {crossed ? <path className="practice-solution-mark" d={`M${x} ${y}l${width / columns} ${height / rows}m${-width / columns} 0l${width / columns} ${-height / rows}`} /> : null}
+          </g>
+        })}
+      </svg>)}
+  </div>
+}
+
+function CrossedNumbers({ grid, show }: { grid: NonNullable<WorksheetPractice['arithmeticGrid']>; show: boolean }) {
+  return <table className="practice-crossed" aria-label="Produits en lignes et en colonnes">
+    <tbody>
+      {grid.values.map((line, y) => <Fragment key={y}>
+        {y > 0 && <tr>{line.map((_, x) => <td colSpan={2} key={x}>×</td>)}</tr>}
+        <tr>{line.map((value, x) => <Fragment key={x}>
+          <td className="practice-crossed-cell"><span className="practice-correct">{show && value}</span></td>
+          <td>{x < line.length - 1 ? '×' : '='}</td>
+        </Fragment>)}<td>{grid.rowTotals[y]}</td></tr>
+      </Fragment>)}
+      <tr>{grid.columnTotals.map((_, x) => <td key={x} colSpan={2}>=</td>)}</tr>
+      <tr>{grid.columnTotals.map((value, x) => <td key={x} colSpan={2}>{value}</td>)}</tr>
+    </tbody>
+  </table>
+}
+
+function HexagonPyramid({ pyramid, show }: { pyramid: NonNullable<WorksheetPractice['pyramid']>; show: boolean }) {
+  return <svg className="practice-pyramid" viewBox="0 0 212 175" role="img" aria-label="Pyramide d’alvéoles">
+    {pyramid.values.map((line, y) => line.map((value, x) => {
+      const printed = pyramid.visible.some(([row, col]) => row === y && col === x)
+      return <g key={`${y}-${x}`} transform={`translate(${106 + (x - (line.length - 1) / 2) * 51} ${145 - y * 37.5})`}>
+        <polygon points="0,-25 25.5,-12.5 25.5,12.5 0,25 -25.5,12.5 -25.5,-12.5" />
+        {(printed || show) && <text x="0" y="1" textAnchor="middle" dominantBaseline="central" className={printed ? undefined : 'practice-correct'}>{value}</text>}
+      </g>
+    }))}
+  </svg>
+}
+
+function PrioritySquare({ puzzle, show }: { puzzle: NonNullable<WorksheetPractice['priority']>; show: boolean }) {
+  const coordinates = [
+    [25, 16], [110, 16], [195, 16], [66, 58], [154, 58], [25, 100], [110, 100],
+    [195, 100], [66, 142], [154, 142], [25, 184], [110, 184], [195, 184],
+  ] as const
+  const arrows = [[1, 0], [1, 2], [5, 0], [7, 2], [3, 1], [4, 1], [3, 5], [8, 5], [4, 7], [9, 7],
+    [3, 6], [4, 6], [8, 6], [9, 6], [8, 11], [9, 11], [5, 10], [7, 12], [11, 10], [11, 12]] as const
+  return <svg className="practice-priority" viewBox="0 0 220 200" role="img" aria-label="Grille de nombres et de flèches">
+    {arrows.map(([from, to]) => {
+      const [x, y] = coordinates[from]
+      const [a, b] = coordinates[to]
+      const dist = Math.hypot(a - x, b - y)
+      const u = (a - x) / dist, v = (b - y) / dist
+      const offset = v === 0 ? 24 : 15
+      const tipX = a - offset * u, tipY = b - offset * v
+      return <path key={`${from}-${to}`} d={`M${x + offset * u} ${y + offset * v}L${tipX} ${tipY}
+        m${-5 * u + 2.5 * v} ${-5 * v - 2.5 * u}l${5 * u - 2.5 * v} ${5 * v + 2.5 * u}l${-5 * u - 2.5 * v} ${-5 * v + 2.5 * u}`} />
+    })}
+    {coordinates.map(([x, y], index) => {
+      const given = puzzle.printed.includes(index)
+      const value = puzzle.values[index]!
+      return <g key={index}>
+        <rect x={x - 20} y={y - 11} width="40" height="22" rx="3" />
+        {(given || show) && <text x={x} y={y + 1} textAnchor="middle" dominantBaseline="middle"
+          className={given ? undefined : 'practice-correct'}>{puzzle.decimals ? String(value / 100).replace('.', ',') : value}</text>}
+      </g>
+    })}
+  </svg>
+}
+
+export function WorksheetPracticeView({ activity, show }: { activity: WorksheetPractice; show: boolean }) {
+  return <div className="worksheet-practice">
+    {activity.rows?.map(({ question, answer }, index) => <div className="practice-row" key={index}>
+      <p>{question}</p>
+      {activity.grids?.[index] && <UnitGrid model={activity.grids[index]} show={show} />}
+      <span className="practice-answer">{show && <b className="practice-correct">{answer}</b>}</span>
+    </div>)}
+    {activity.track && <PracticeNumberTrack track={activity.track} show={show} />}
+    {activity.tracks?.map((track, index) => <PracticeNumberTrack key={index} track={track} show={show} />)}
+    {activity.partitions && <div className="practice-partitions">
+      {activity.partitions.map(({ widths, correct, label, shade }) => <div key={label}>
+        <strong className={show && correct ? 'practice-correct' : undefined}>{label}</strong>
+        <div className="practice-partition" aria-label={`Bande ${label}`}>
+          {widths.map((width, i) => <span key={i} style={{ flex: width }}
+            className={show && i < shade ? 'practice-fill' : undefined} />)}
+        </div>
+      </div>)}
+    </div>}
+    {activity.arithmeticGrid && <CrossedNumbers grid={activity.arithmeticGrid} show={show} />}
+    {activity.pyramid && <HexagonPyramid pyramid={activity.pyramid} show={show} />}
+    {activity.priority && <PrioritySquare puzzle={activity.priority} show={show} />}
+    {activity.mosaic && <table className="practice-mosaic" aria-label="Motif à colorier"><tbody>
+      {activity.mosaic.values.map((line, y) => <tr key={y}>{line.map(({ filled, text }, x) =>
+        <td key={x} className={filled && show ? 'practice-fill' : undefined}>{text}</td>)}</tr>)}
+    </tbody></table>}
+  </div>
+}

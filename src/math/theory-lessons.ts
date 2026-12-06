@@ -1,4 +1,5 @@
 import { COMPARISON_TOPIC } from './comparison'
+import { CHART_TOPIC, type ReadingChart } from './reading-charts'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { CONNECT_NUMBERS, FRENCH_NUMBER_THEORY } from './number-reading'
 import { COUNT_COLLECTIONS } from './counting-collections'
@@ -48,6 +49,8 @@ export type MathTheoryLesson = {
   subtraction?: SubtractionTheoryDetails
   numberWords?: boolean
   additionSheet?: { lesson: AdditionTheoryKind; page: 1 | 2 }
+  jumps?: { start: number; moves: number[] }
+  chart?: ReadingChart
 }
 
 type MathTheoryCourse = MathTheoryLesson & { continuation?: MathTheoryLesson[] }
@@ -93,6 +96,25 @@ export function additionTheoryCourse(typeId: string): MathTheoryCourse | undefin
 }
 
 const baseTheoryLessons: Record<string, MathTheoryCourse> = {
+  [CHART_TOPIC]: {
+    title: 'Lire un graphique',
+    goal: 'Je repère une valeur et son unité.',
+    words: [
+      ['Axe horizontal', 'La ligne du bas. Elle indique ici le jour.'],
+      ['Axe vertical', 'La ligne de gauche. Elle indique ici la hauteur d’eau.'],
+      ['Graduation', 'Un repère qui aide à lire la valeur.'],
+    ],
+    steps: ['Lis le titre. Le graphique montre la pluie tombée chaque jour.',
+      'Cherche le mardi sur la ligne du bas. Suis sa barre jusqu’à son sommet.',
+      'Lis la hauteur au même niveau sur la ligne de gauche. L’unité est le millimètre.'],
+    example: 'Il est tombé 6 mm de pluie mardi.',
+    visualAlt: 'Trois barres indiquent 2 mm lundi, 6 mm mardi et 4 mm mercredi.',
+    chart: {
+      kind: 'bars', title: 'La pluie pendant trois jours', context: '', xTitle: 'Jour', yTitle: 'Pluie (mm)',
+      step: 2, minorStep: 1, questions: [],
+      bars: [{ label: 'Lundi', value: 2 }, { label: 'Mardi', value: 6 }, { label: 'Mercredi', value: 4 }],
+    },
+  },
   [COMPARISON_TOPIC]: {
     title: 'Comparer des nombres',
     goal: 'Je compare deux nombres.\nJe choisis le signe <, = ou >.',
@@ -596,6 +618,39 @@ type MathTheoryUnit = {
   parts: MathTheoryLesson[]
 }
 
+export const mentalStrategyTheories: MathTheoryUnit[] = [
+  {
+    id: `${MATH_THEORY_PREFIX}addition-dizaine-suivante`, topic: 'addition', label: 'Passer par la dizaine suivante',
+    exercises: [], parts: [{
+      title: 'Passer par la dizaine suivante', goal: 'Je peux couper un nombre en deux pour additionner de tête.',
+      words: [], visualAlt: 'Deux sauts de 48 à 75, en passant par 50.',
+      steps: ['Pars de 48. Pour atteindre 50, ajoute 2.', 'Décompose 27 en 2 et 25.', 'Tu as déjà ajouté 2. Ajoute les 25 qui restent.'],
+      example: '48 + 27 = 48 + 2 + 25 = 50 + 25 = 75.',
+      jumps: { start: 48, moves: [2, 25] },
+    }],
+  },
+  {
+    id: `${MATH_THEORY_PREFIX}soustraction-en-deux-sauts`, topic: 'soustraction', label: 'Enlever les dizaines puis les unités',
+    exercises: [], parts: [{
+      title: 'Enlever les dizaines puis les unités', goal: 'Je sépare le nombre que je retire en dizaines et unités.',
+      words: [], visualAlt: 'De 82, on recule de 40 puis de 6.',
+      steps: ['Décompose 46 en 40 et 6.', 'Enlève d’abord 40 à 82. Tu arrives à 42.', 'Enlève encore 6. Tu arrives à 36.'],
+      example: '82 − 46 = 82 − 40 − 6 = 36.',
+      jumps: { start: 82, moves: [-40, -6] },
+    }],
+  },
+  {
+    id: `${MATH_THEORY_PREFIX}soustraction-compter-en-avant`, topic: 'soustraction', label: 'Trouver l’écart en avançant',
+    exercises: [], parts: [{
+      title: 'Trouver l’écart en avançant', goal: 'J’additionne les sauts pour mesurer l’écart entre deux nombres.',
+      words: [], visualAlt: 'Les sauts de 3, 10 et 4 relient 47 à 64.',
+      steps: ['Pars du plus petit nombre, 47. Avance de 3 jusqu’à 50.', 'Avance de 10 jusqu’à 60, puis de 4 jusqu’à 64.', 'Additionne les trois sauts pour trouver la différence.'],
+      example: '64 − 47 = 3 + 10 + 4 = 17.',
+      jumps: { start: 47, moves: [3, 10, 4] },
+    }],
+  },
+]
+
 function shapeTheoryUnit(id: string, part: MathTheoryLesson, exercise: string): MathTheoryUnit {
   return {
     id: `${MATH_THEORY_PREFIX}${SHAPE_PROPERTIES_TOPIC}-${id}`,
@@ -633,7 +688,7 @@ mathTheoryUnitsByTopic[SHAPE_PROPERTIES_TOPIC] = [
   ...shapeStudies.map((study, i) => shapeTheoryUnit(study.id, shapePropertyLesson(study, theoryNumerals[i] ?? String(i + 1)), shapePropertyType(study))),
   shapeTheoryUnit('comparer', geometryPropertiesReview, SHAPE_PROPERTIES_REVIEW),
 ]
-const mathTheoryUnitById = new Map(Object.values(mathTheoryUnitsByTopic).flat().map((unit) => [unit.id, unit]))
+const mathTheoryUnitById = new Map([...Object.values(mathTheoryUnitsByTopic).flat(), ...mentalStrategyTheories].map((unit) => [unit.id, unit]))
 
 export function mathTheoryUnitForType(typeId: string) {
   return mathTheoryUnitById.get(typeId)

@@ -1,0 +1,41 @@
+.worksheet-practice { display: grid; gap: .5em; min-width: 0; }
+.practice-row { display: grid; gap: .2em; }
+.practice-row p { margin: 0; }
+.practice-answer { min-height: 1.05em; border-bottom: 1px solid #8996a5; }
+.practice-correct { color: #135b44; fill: #135b44; }
+.practice-unit-grid { display: flex; flex-wrap: wrap; align-items: center; gap: .3em; padding: .15em 0; }
+.practice-unit-grid svg { display: block; }
+.practice-unit-grid rect { stroke: #323d4a; stroke-width: .45; }
+.practice-fill { fill: #b9dbe9; background: #b9dbe9; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.practice-fill-second { fill: #f1c3ad; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.practice-empty { fill: #fff; }
+.practice-track { display: block; width: 100%; max-width: 35rem; margin: .15em auto; }
+.practice-track path { stroke: #293748; fill: none; }
+.practice-track .practice-other-tick { stroke: #64879e; }
+.practice-track text { font: 14px system-ui, sans-serif; fill: #16283a; }
+.practice-solution-mark, .practice-solution-mark path { stroke: #135b44; stroke-width: 1; fill: none; }
+.practice-solution-mark text { fill: #135b44; stroke: none; font-weight: 700; }
+.practice-crossed { border-spacing: .3rem .18rem; margin: .4em auto; text-align: center; }
+.practice-crossed .practice-crossed-cell { width: 2.4em; height: 2em; border: 1px solid #394959; }
+.practice-pyramid { display: block; width: min(100%, 220px); margin: .5em auto; }
+.practice-pyramid polygon { fill: #fff; stroke: #394959; stroke-width: 1; }
+.practice-pyramid text { font: 14px system-ui, sans-serif; }
+.practice-mosaic { margin: .4em auto; text-align: center; border-collapse: collapse; }
+.practice-mosaic td { border: 1px solid #394959; min-width: 2em; height: 1.85em; padding: .1em; }
+.measurement-drawing { display: block; width: 100%; max-width: 30rem; margin: .4em auto; }
+.measurement-drawing.is-physical { width: auto; max-width: none; flex: none; }
+.measurement-drawing line, .measurement-drawing polygon, .measurement-drawing polyline { stroke: #30455a; stroke-width: .34; }
+.measurement-drawing text { font: 3.25px system-ui, sans-serif; fill: #16283a; }
+.measurement-drawing .measurement-grid line { stroke: #88929a; stroke-width: .18; }
+.measurement-drawing.has-grid polygon { fill-opacity: .55; }
+.measurement-drawing .measurement-solution,
+.measurement-drawing .measurement-solution * { stroke: #135b44; stroke-width: .6; }
+.measurement-drawing text.measurement-solution { stroke: none; fill: #135b44; font-weight: 700; }
+.practice-priority { display: block; margin: .4em auto; width: min(100%, 260px); }
+.practice-priority path { stroke: #59748c; fill: none; stroke-width: 1; }
+.practice-priority rect { stroke: #394959; fill: #fff; stroke-width: 1; }
+.practice-priority text { font: 13px system-ui, sans-serif; }
+.practice-partitions { display: grid; gap: .6em; max-width: 24em; }
+.practice-partitions > div { display: flex; align-items: center; gap: .5em; }
+.practice-partition { display: flex; flex: 1; height: 1.5em; border: 1px solid #394959; }
+.practice-partition > span + span { border-left: 1px solid #394959; }

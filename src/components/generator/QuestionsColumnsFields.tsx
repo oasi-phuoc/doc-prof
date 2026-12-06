@@ -1,3 +1,7 @@
+import { isArithmeticTrail, mentalTypes } from '@/math/mental-practice'
+import { isWorksheetPractice } from '@/math/worksheet-practice'
+import { isMeasurementWorkshop } from '@/math/measurement-workshop'
+import { chartExerciseTypes } from '@/math/reading-charts'
 import { mathTheoryTopic } from '@/math/theory-lessons'
 import { isMathTopicGlossary, mathGlossaryBank } from '@/math/glossary-banks'
 import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/math/guided-practice'
@@ -238,6 +242,10 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     : soutienKind && (!isSoutienCompleter || !activeBlock.soutienCompleterLibre) ? SOUTIEN_COUNT_HELP[soutienKind] : undefined)
   const hideTcmCscColumns = activeBlock.exerciseType.startsWith('tcm-csc-') && !['tcm-csc-ex07', 'tcm-csc-ex10', 'tcm-csc-ex11'].includes(activeBlock.exerciseType)
   const grammarSituations=activeBlock.grammarPresentation==='scenario-set'
+  const isTrail = isArithmeticTrail(activeBlock.exerciseType)
+  const hasFixedMathColumns = isWorksheetPractice(activeBlock.exerciseType) || isMeasurementWorkshop(activeBlock.exerciseType) ||
+    Object.values<string>(mentalTypes).includes(activeBlock.exerciseType) ||
+    chartExerciseTypes.some(({ id }) => id === activeBlock.exerciseType)
   const isMathGlossary = Boolean(mathGlossaryBank(activeBlock.exerciseType))
   const isAlphaPhraseOrder = soutienKind === 'ordre-phrases'
   const isAlphaWordGrid = soutienKind === 'lire-grille' || soutienKind === 'lire-cursive' || soutienKind === 'entourer'
@@ -431,7 +439,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                           ? 'Lignes'
                           : isSoutienMotsCount
                             ? 'Mots'
-                            : isMathGlossary ? 'Notions' : isAlphaPhraseOrder ? 'Phrases' : isAlphaWordGrid ? 'Grilles' : 'QUESTIONS'}
+                            : isTrail ? 'Grilles' : isMathGlossary ? 'Notions' : isAlphaPhraseOrder ? 'Phrases' : isAlphaWordGrid ? 'Grilles' : 'QUESTIONS'}
                   </label>
                   {quantityHelp && <FieldHelp label="la quantité" id={`${quantityId}-help`}>{quantityHelp}</FieldHelp>}
                 </div>
@@ -444,7 +452,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                       ? 'Nombre de lignes'
                       : isSoutienMotsCount
                         ? 'Nombre de mots'
-                        : isMathGlossary ? 'Nombre de notions' : isAlphaPhraseOrder ? 'Nombre de phrases'
+                        : isTrail ? 'Nombre de grilles' : isMathGlossary ? 'Nombre de notions' : isAlphaPhraseOrder ? 'Nombre de phrases'
                           : isAlphaWordGrid ? 'Nombre de grilles' : 'Nombre de questions'
                   }
                   aria-invalid={questionsInputOverflow}
@@ -1084,6 +1092,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               isVocabPool ||
               isGramTheory ||
               mathTheoryTopic(activeBlock.exerciseType) ||
+              hasFixedMathColumns ||
               isSingleColumnPractice(activeBlock.exerciseType) ||
               (isFundamentalPractice(activeBlock.exerciseType) && activeBlock.exerciseType !== SHAPE_PRACTICE) ||
               isGrammaireDomain ||

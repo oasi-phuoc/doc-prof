@@ -1,0 +1,300 @@
+import { int, pick, shuffle, type Rng } from './rng'
+import type { Difficulty, ExerciseType, MathItem } from './types'
+
+type Point = readonly [number, number]
+export type DrawingMark =
+  | { kind: 'line' | 'polygon'; points: Point[]; fill?: string; endMarks?: boolean; dashed?: boolean; solution?: boolean }
+  | { kind: 'text'; at: Point; text: string; align?: 'start' | 'middle' | 'end'; solution?: boolean }
+  | { kind: 'circle'; at: Point; radius: number; fill?: string; solution?: boolean }
+
+export type MeasurementWorkshop = {
+  width: number
+  height: number
+  physical?: boolean
+  grid?: { step: number; x: number; y: number }
+  marks: DrawingMark[]
+  questions: { prompt: string; solution: string }[]
+}
+
+const line = (points: Point[], options: Partial<Omit<Extract<DrawingMark, { points: Point[] }>, 'kind' | 'points'>> = {}): DrawingMark =>
+  ({ kind: 'line', points, ...options })
+const polygon = (points: Point[], fill = 'none', solution = false): DrawingMark => ({ kind: 'polygon', points, fill, solution })
+const text = (x: number, y: number, label: string, solution = false): DrawingMark => ({ kind: 'text', at: [x, y], text: label, solution })
+const circle = (x: number, y: number, radius: number, fill: string, solution = false): DrawingMark => ({ kind: 'circle', at: [x, y], radius, fill, solution })
+const question = (prompt: string, solution: string) => ({ prompt, solution })
+const format = (n: number) => String(Number(n.toFixed(2))).replace('.', ',')
+const colors = ['#c9dcea', '#f4cdb6', '#d7e4b7', '#dcd1e9', '#edccd7', '#bce2d9']
+
+function rectangle(x: number, y: number, width: number, height: number): Point[] {
+  return [[x, y], [x + width, y], [x + width, y + height], [x, y + height]]
+}
+
+function measureSegments(rng: Rng): MeasurementWorkshop {
+  const sizes = shuffle(rng, [35, 50, 65, 80])
+  const labels = ['A', 'B', 'C', 'D']
+  const marks = sizes.flatMap((size, index) => {
+    const x = int(rng, 15, 29), y = 9 + index * 9
+    return [text(x - 5, y + 1, labels[index]!), line([[x, y], [x + size, y]], { endMarks: true })]
+  })
+  const ordered = labels.slice().sort((a, b) => sizes[labels.indexOf(a)]! - sizes[labels.indexOf(b)]!)
+  return { width: 119, height: 43, physical: true, marks, questions: [
+    question('Mesure chaque segment en millimètres.', labels.map((label, i) => label + ' = ' + sizes[i] + ' mm').join(' · ')),
+    question('Range les segments du plus court au plus long.', ordered.join(' < ')),
+    question('Combien de centimètres le plus long mesure-t-il de plus que le plus court ?', '4,5 cm'),
+  ] }
+}
+
+function unitStrip(rng: Rng): MeasurementWorkshop {
+  const unit = pick(rng, [12, 14, 15, 16, 18])
+  const [a, b] = shuffle(rng, [3, 4, 5, 6]).slice(0, 2) as [number, number]
+  return { width: 119, height: 38, physical: true, marks: [
+    text(22, 6, 'Bande unité'), polygon(rectangle(12, 9, unit, 4), '#ec9c9a'),
+    text(9, 23, 'A'), line([[15, 22], [15 + a * unit, 22]], { endMarks: true }),
+    text(9, 33, 'B'), line([[15, 32], [15 + b * unit, 32]], { endMarks: true }),
+  ], questions: [
+    question('Reporte la bande unité sur les segments. Combien de bandes couvrent A ? Et B ?', `A = ${a} bandes · B = ${b} bandes`),
+    question('Combien de bandes séparent les deux longueurs ?', String(Math.abs(a - b))),
+  ] }
+}
+
+function drawSegments(rng: Rng): MeasurementWorkshop {
+  const length = pick(rng, [6, 7, 8, 9])
+  const shorter = pick(rng, [25, 32, 45])
+  return { width: 119, height: 65, physical: true, marks: [
+    circle(12, 20, .65, '#233950'), text(12, 16, 'A'),
+    circle(12, 40, .65, '#233950'), text(12, 36, 'C'),
+    circle(12, 60, .65, '#233950'), text(12, 56, 'E'),
+    line([[12, 20], [12 + 10 * length, 20]], { solution: true, endMarks: true }),
+    line([[12, 40], [12 + shorter, 40]], { solution: true, endMarks: true }),
+    line([[12, 60], [112, 60]], { solution: true, endMarks: true }),
+    text(12 + 10 * length, 16, 'B', true), text(12 + shorter, 36, 'D', true), text(112, 56, 'F', true),
+  ], questions: [
+    question(`Trace à droite de chaque point.   AB = ${format(length / 10)} dm · CD = ${shorter} mm · EF = 1 dm.`,
+      `AB = ${length} cm · CD = ${format(shorter / 10)} cm · EF = 10 cm`),
+  ] }
+}
+
+function pointsAtDistance(rng: Rng, level: Difficulty): MeasurementWorkshop {
+  const horizontal = pick(rng, [20, 25, 30, 35])
+  const vertical = pick(rng, [15, 20, 25])
+  const x = 59, y = 34
+  const cross = level !== 'facile'
+  const points: { x: number; y: number; label: string }[] = [
+    { x: x - horizontal, y, label: 'A' }, { x: x + horizontal, y, label: 'B' },
+    ...(cross ? [{ x, y: y - vertical, label: 'C' }, { x, y: y + vertical, label: 'D' }] : []),
+  ]
+  return { width: 119, height: cross ? 69 : 49, physical: true, marks: [
+    line([[6, y], [113, y]]), text(113, y - 3, 'd'),
+    ...(cross ? [line([[x, 4], [x, 65]]), text(x + 4, 6, 'e')] : []),
+    circle(x, y, .7, '#233950'), text(x + 4, y - 3, 'O'),
+    ...points.flatMap(point => [circle(point.x, point.y, .7, '#135b44', true), text(point.x + (cross && point.x === x ? 5 : 0), point.y - 3, point.label, true)]),
+  ], questions: [
+    question(`Sur d, place A à ${format(horizontal / 10)} cm à gauche de O. Place B à la même distance à droite de O.`, `AB = ${format(2 * horizontal / 10)} cm.`),
+    ...(cross ? [question(`Sur e, place C et D à ${vertical} mm de O. Mets C au-dessus de O.`, `C au-dessus de O. D au-dessous. CD = ${2 * vertical} mm.`)] : []),
+  ] }
+}
+
+function brokenRoutes(rng: Rng): MeasurementWorkshop {
+  const a = pick(rng, [15, 20, 25])
+  const b = pick(rng, [16, 24, 32])
+  const x = 15, y = 13
+  const inner = [x + .6 * a, y + .8 * a] as const
+  const end = [inner[0] + b, inner[1]] as const
+  const shortest = a + b - int(rng, 4, 8)
+  return { width: 119, height: 64, physical: true, marks: [
+    text(8, y + 1, 'A'), line([[x, y], inner, end], { endMarks: true }),
+    text(8, 47, 'B'), line([[x, 46], [x + shortest - 15, 46], [x + shortest - 15, 61]], { endMarks: true }),
+  ], questions: [
+    question('Mesure les deux lignes brisées. Quelle est la plus longue ?', `A = ${a + b} mm · B = ${shortest} mm. A est la plus longue.`),
+    question('De combien dois-tu prolonger la plus courte pour obtenir la même longueur ?', `${a + b - shortest} mm`),
+  ] }
+}
+
+function floorboards(rng: Rng): MeasurementWorkshop {
+  const measure = pick(rng, [1, 1.2, 1.4])
+  const lengths = shuffle(rng, [25, 35, 40, 48]).map(length => Math.round(length * measure))
+  const first = Math.round(25 * measure), second = Math.round(48 * measure)
+  const target = first + second
+  const names = ['A', 'B', 'C', 'D']
+  return {
+    width: 119, height: 64, physical: true,
+    marks: [
+      text(15, 6, 'Espace'), line([[16, 10], [16 + target, 10]], { endMarks: true }),
+      ...lengths.flatMap((length, i) => {
+        const x = 17 + int(rng, 0, 14), y = 18 + 11 * i
+        return [text(x - 5, y + 4, names[i]!), polygon(rectangle(x, y, length, 6), colors[1])]
+      }),
+    ],
+    questions: [
+      question('Mesure l’espace et les planches. Trouve les deux planches qui remplissent exactement l’espace.', [
+        names[lengths.indexOf(first)], names[lengths.indexOf(second)],
+      ].join(' et ') + `.   ${first} + ${second} = ${target} mm.`),
+    ],
+  }
+}
+
+function angles(rng: Rng): MeasurementWorkshop {
+  const angles = shuffle(rng, [25, 45, 70, 105])
+  const marks = angles.flatMap((angle, i) => {
+    const center: Point = [22 + (i % 2) * 60, 25 + Math.floor(i / 2) * 35]
+    const rotation = pick(rng, [-35, -20, 5, 20])
+    const point = (phi: number, length: number): Point => {
+      const rad = phi * Math.PI / 180
+      return [center[0] + length * Math.cos(rad), center[1] - length * Math.sin(rad)]
+    }
+    const size = int(rng, 17, 27)
+    return [
+      polygon([center, ...Array.from({ length: 19 }, (_, i) => point(rotation + angle * i / 18, 9))], colors[i]),
+      line([point(rotation, size), center, point(rotation + angle, 41 - size)]),
+      text(center[0] - 5, center[1] + 5, ['A', 'B', 'C', 'D'][i]!),
+    ]
+  })
+  const labels = ['A', 'B', 'C', 'D']
+  return { width: 119, height: 72, marks, questions: [
+    question('Quel angle est le plus petit entre A et B ? Entre C et D ?', `${angles[0]! < angles[1]! ? 'A' : 'B'} et ${angles[2]! < angles[3]! ? 'C' : 'D'}`),
+    question('Range les quatre angles du plus petit au plus grand. Vérifie avec un gabarit.', labels.slice().sort((a, b) => angles[labels.indexOf(a)]! - angles[labels.indexOf(b)]!).join(' < ')),
+  ] }
+}
+
+function hiddenSides(rng: Rng): MeasurementWorkshop {
+  const square = pick(rng, [3, 4, 5])
+  const width = int(rng, 2, 3), length = width + 2
+  const green = length + 1
+  const redX = 70, redY = 8
+  const scale = 7
+  return { width: 120, height: 57, marks: [
+    polygon(rectangle(redX, redY, square * scale, square * scale), colors[1]),
+    polygon(rectangle(9, 8, length * scale, width * scale), colors[3]),
+    polygon(rectangle(28, 36, green * scale, (width - 1) * scale), colors[2]),
+    polygon([[35, 12], [43, 8], [54, 9], [66, 5], [77, 10], [82, 18], [85, 29], [80, 39], [74, 43], [59, 44], [53, 50], [42, 45], [33, 47], [25, 41], [25, 27], [30, 19]], '#c5e5f1'),
+    text(16, 5, `${length} cm`), text(16, 20, `${width} cm`),
+    text(redX + square * scale + 6, redY + square * scale / 2, `${square} cm`),
+    text(28 + green * scale / 2, 55, `${green} cm`),
+  ], questions: [
+    question('Quel est le périmètre du carré orange ?', `4 × ${square} = ${4 * square} cm`),
+    question('Quel est le périmètre du rectangle violet ?', `2 × (${length} + ${width}) = ${2 * (length + width)} cm`),
+    question('Le rectangle vert a le même périmètre que le violet. Quelle est sa largeur ?', `${length + width} − ${green} = ${width - 1} cm`),
+  ] }
+}
+
+function polygonMeasures(rng: Rng): MeasurementWorkshop {
+  const a = int(rng, 2, 4)
+  const b = int(rng, 1, 3)
+  const x = a + 2, y = 2 * b + 1
+  const triangle = [[9, 9], [9 + 6 * a, 9], [9, 9 + 8 * a]] as Point[]
+  const rect = rectangle(56, 9, 10 * x, 10 * y)
+  return { width: 119, height: Math.max(9 + 8 * a, 9 + 10 * y) + 4, physical: true, marks: [
+    polygon(triangle, colors[0]), text(13, 16, 'A'),
+    polygon(rect, colors[1]), text(61, 16, 'B'),
+  ], questions: [
+    question('Mesure les côtés et donne le périmètre de A en millimètres.', `${6 * a} + ${8 * a} + ${10 * a} = ${24 * a} mm`),
+    question('Donne le périmètre de B en centimètres.', `2 × (${x} + ${y}) = ${2 * (x + y)} cm`),
+  ] }
+}
+
+function cutout(rng: Rng): MeasurementWorkshop {
+  const w = int(rng, 7, 10), h = int(rng, 6, 9)
+  const cutW = int(rng, 2, w - 3), cutH = int(rng, 2, h - 3)
+  const x = 8, y = 7, left = y + 10, right = left + cutH * 10
+  return { width: 119, height: y + 10 * h + 5, physical: true, marks: [
+    polygon([[x, y], [x + 10 * w, y], [x + 10 * w, y + h * 10], [x, y + h * 10], [x, right],
+      [x + cutW * 10, right], [x + cutW * 10, left], [x, left]], colors[2]),
+    line([[x + cutW * 10, y], [x + cutW * 10, y + h * 10]], { solution: true, dashed: true }),
+  ], questions: [
+    question('Mesure les longueurs. Trouve l’aire en découpant la figure en rectangles que tu additionnes.',
+      `(${w - cutW} × ${h}) + (${cutW} × 1) + (${cutW} × ${h - cutH - 1}) = ${w * h - cutW * cutH} cm²`),
+    question('Trouve la même aire sans addition.', `(${w} × ${h}) − (${cutW} × ${cutH}) = ${w * h - cutW * cutH} cm²`),
+  ] }
+}
+
+function rotated(points: Point[], cx: number, cy: number, angle: number): Point[] {
+  const phi = angle * Math.PI / 180
+  return points.map(([x, y]) => [cx + x * Math.cos(phi) - y * Math.sin(phi), cy + x * Math.sin(phi) + y * Math.cos(phi)])
+}
+
+function areasToSort(rng: Rng): MeasurementWorkshop {
+  const sizes = shuffle(rng, [[2, 2], [2, 3], [2, 4], [3, 3], [2, 5], [3, 4]])
+  const labels = ['A', 'B', 'C', 'D', 'E', 'F']
+  return { width: 119, height: 117, physical: true, marks: sizes.flatMap(([w, h], i) => {
+    const cx = i % 2 ? 88 : 30, cy = 20 + Math.floor(i / 2) * 38
+    return [
+      polygon(rotated(rectangle(-5 * h!, -5 * w!, 10 * h!, 10 * w!), cx, cy, i % 2 ? 10 : -12), colors[i]),
+      text(cx, cy + 1, labels[i]!),
+    ]
+  }), questions: [
+    question('Mesure les côtés. Calcule l’aire de chaque figure.', sizes.map(([w, h], i) => `${labels[i]} : ${w} × ${h} = ${w! * h!} cm²`).join(' · ')),
+    question('Range les rectangles de la plus petite aire à la plus grande.', sizes.map(([w, h], i) => ({ label: labels[i], area: w! * h! }))
+      .sort((a, b) => a.area - b.area).map(entry => entry.label).join(' < ')),
+  ] }
+}
+
+function metamorphosis(rng: Rng, level: Difficulty, variant?: number): MeasurementWorkshop {
+  const cell = 8, y = 12, x = 10
+  const a = int(rng, 4, 6), b = pick(rng, [4, 6])
+  const mode = variant ?? int(rng, 0, level === 'facile' ? 1 : 3)
+  const points: Point[][] = [
+    [[x + 2 * cell, y], [x + (a + 2) * cell, y], [x + a * cell, y + b * cell], [x, y + b * cell]],
+    [[x + 3 * cell, y], [x + 6 * cell, y + b * cell / 2], [x + 3 * cell, y + b * cell], [x, y + b * cell / 2]],
+    [[x + a * cell / 2, y], [x + a * cell, y + b * cell], [x, y + b * cell]],
+    [[x, y], [x + a * cell, y + b * cell], [x, y + b * cell]],
+  ]
+  const width = mode === 1 ? 6 : a, height = mode === 0 ? b : b / 2
+  const base = y + b * cell
+  const cutX = x + 2 * cell
+  const cutY = y + b * cell / 2
+  const cut: Point[] = mode === 0 ? [[cutX, y], [cutX, base]] : mode === 1
+    ? [[x, cutY], [x + 6 * cell, cutY]]
+    : [[mode === 2 ? x + .25 * a * cell : x, cutY], [x + (mode === 2 ? .75 : .5) * a * cell, cutY]]
+  const instructions = [
+    'Découpe le triangle à gauche. Déplace-le de l’autre côté.',
+    'Coupe le long de la diagonale horizontale. Partage un des deux triangles au milieu et déplace ses moitiés aux deux coins.',
+    'Coupe à mi-hauteur. Partage la pointe en deux, puis tourne chaque morceau pour remplir un des coins.',
+    'Coupe à mi-hauteur. Tourne le triangle du haut d’un demi-tour et place-le dans le coin.',
+  ]
+  return { width: 130, height: base + 14, grid: { step: cell, x: x % cell, y: y % cell }, marks: [
+    polygon(points[mode]!, '#e0eef4'), line(cut, { solution: true, dashed: true }),
+    polygon(rectangle(82, y, width * cell, height * cell), 'none', true),
+  ], questions: [
+    question('Transforme la figure en rectangle. Chaque carreau vaut 1 cm². Donne l’aire de la figure.',
+      `${instructions[mode]} Le rectangle mesure ${width} sur ${height} carreaux. Aire = ${width} × ${height} = ${width * height} cm².`),
+  ] }
+}
+
+type Builder = (rng: Rng, level: Difficulty) => MeasurementWorkshop
+type Definition = readonly [topic: string, label: string, instruction: string, builder: Builder]
+const definitions = {
+  'grandeurs-segments-a-mesurer': ['grandeurs-mesures', 'Segments à mesurer et à comparer', 'Imprime à 100 %. Utilise une règle.', measureSegments],
+  'grandeurs-petits-traits': ['grandeurs-mesures', 'Petits traits et bande unité', 'Imprime à 100 %. Reporte la longueur de la bande colorée.', unitStrip],
+  'grandeurs-trace-et-mesure': ['grandeurs-mesures', 'Trace et mesure', 'Imprime à 100 %. Commence chaque segment au point donné.', drawSegments],
+  'grandeurs-sur-la-ligne': ['grandeurs-mesures', 'Sur la ligne', 'Imprime à 100 %. Place les points à la bonne distance.', pointsAtDistance],
+  'grandeurs-comparer-trajets': ['grandeurs-mesures', 'Deux lignes brisées', 'Imprime à 100 %. Compare les longueurs des trajets.', brokenRoutes],
+  'grandeurs-mesurer-plancher': ['grandeurs-mesures', 'Planches pour le plancher', 'Imprime à 100 %. Mesure les longueurs avec une règle.', floorboards],
+  'figures-comparer-angles': ['figures', 'Comparer des angles', 'Compare l’ouverture des angles. Vérifie avec un gabarit ou du papier calque.', angles],
+  'mesures-perimetres-caches': ['perimetres', 'Périmètres sous le nuage', 'Utilise les longueurs données pour répondre.', hiddenSides],
+  'mesures-perimetres-segments': ['perimetres', 'Mesurer le périmètre à la règle', 'Imprime à 100 %. Mesure le contour de chaque figure.', polygonMeasures],
+  'mesures-aires-decompositions': ['aires', 'Décompositions', 'Imprime à 100 %. Tous les angles de la figure sont droits.', cutout],
+  'mesures-aires-papiers-a-trier': ['aires', 'Papiers à trier', 'Imprime à 100 %. Les figures sont des rectangles.', areasToSort],
+  'mesures-aires-metamorphoses': ['aires', 'Métamorphoses', 'Découpe ou déplace des parties de la figure pour former un rectangle.', metamorphosis],
+} satisfies Record<string, Definition>
+
+export const measurementWorkshopTypes: ExerciseType[] = Object.entries(definitions).map(([id, [topic, label, instruction]]) => ({
+  id, topic, label, description: instruction, instruction, visual: 'geo',
+  supportsNumberRange: false, preferredColumns: 1, preferredCount: 1, maxCount: 8,
+}))
+
+export function isMeasurementWorkshop(type: string): boolean {
+  return Object.hasOwn(definitions, type)
+}
+
+export function measurementWorkshopItems(type: string, count: number, rng: Rng, level: Difficulty): MathItem[] | undefined {
+  if (!isMeasurementWorkshop(type)) return undefined
+  const [, , , build] = definitions[type as keyof typeof definitions]
+  const variants = shuffle(rng, [0, 1, 2, 3])
+  return Array.from({ length: Math.min(count, 8) }, (_, index) => {
+    const measurementWorkshop = type === 'mesures-aires-metamorphoses'
+      ? metamorphosis(rng, level, variants[index % variants.length])
+      : build(rng, level)
+    return { layout: 'picture-math', hideItemNumber: true, measurementWorkshop,
+      answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · ') }
+  })
+}

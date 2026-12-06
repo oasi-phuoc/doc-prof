@@ -492,6 +492,10 @@ export type MathItem = {
   comparison?: import('./comparison').ComparisonActivity
   counting?: import('./counting').CountingActivity
   pictureMath?: import('./arithmetic-pictures').PictureMathActivity
+  measurementWorkshop?: import('./measurement-workshop').MeasurementWorkshop
+  worksheetPractice?: import('./worksheet-practice').WorksheetPractice
+  readingChart?: import('./reading-charts').ReadingChart
+  mentalPractice?: import('./mental-practice').MentalPractice
   measurement?: import('./measurement-pictures').MeasurementPicture
   santePractice?: import('@/sante/pratique-types').SantePracticeItem
   societeSupport?: import('@/societe/types').SocieteSupport

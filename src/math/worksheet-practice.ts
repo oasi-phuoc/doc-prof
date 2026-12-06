@@ -1,0 +1,485 @@
+import { int, pick, shuffle, type Rng } from './rng'
+import type { Difficulty, ExerciseType, MathItem } from './types'
+
+export type PracticeTrack = {
+  start: number
+  end: number
+  step?: number
+  labelEvery: number
+  labels: { at: number; text: string; solution?: boolean }[]
+  points: { at: number; label: string; given?: boolean }[]
+}
+export type PracticeGrid = { units: number; parts: number; bands: number; given?: boolean; removed?: number; secondColor?: boolean }
+type ExerciseRow = { question: string; answer: string }
+export type WorksheetPractice = {
+  grids?: PracticeGrid[]
+  partitions?: { widths: number[]; correct: boolean; label: string; shade: number }[]
+  rows?: ExerciseRow[]
+  track?: PracticeTrack
+  tracks?: PracticeTrack[]
+  arithmeticGrid?: {
+    values: number[][]
+    rowTotals: number[]
+    columnTotals: number[]
+  }
+  pyramid?: { values: number[][]; visible: [number, number][] }
+  priority?: { values: number[]; printed: number[]; decimals: boolean }
+  mosaic?: { values: { filled: boolean; text: string }[][] }
+}
+
+const decimal = (n: number) => String(n / 100).replace('.', ',')
+const sum = (values: number[]) => values.reduce((total, value) => total + value, 0)
+const product = (values: number[]) => values.reduce((total, value) => total * value, 1)
+const mixed = (n: number) => `${Math.floor(n / 100)} + ${Math.floor(n / 10) % 10}/10 + ${n % 10}/100`
+const stepLabel = (n: number, steps: number) => `${Number((n / steps).toFixed(2))}`.replace('.', ',')
+const grid = (parts: number, bands: number, given = false, removed = 0): PracticeGrid => ({
+  parts, bands, units: Math.max(1, Math.ceil((bands + removed) / parts)), given, removed,
+})
+const row = (question: string, answer: string | number): ExerciseRow => ({ question, answer: String(answer) })
+
+function decimalGrids(rng: Rng, difficulty: Difficulty): WorksheetPractice {
+  const parts = difficulty === 'facile' ? 10 : 100
+  const values = [int(rng, 2, parts - 1), int(rng, parts + 1, 2 * parts - 1), int(rng, 2 * parts + 1, 3 * parts - 1)]
+  const shown = int(rng, 0, values.length - 1)
+  return {
+    grids: values.map((n, i) => grid(parts, n, i === shown)),
+    rows: values.map((n, i) => {
+      const amount = n * (100 / parts)
+      const model = parts === 100 ? mixed(amount) : `${Math.floor(n / 10)} + ${n % 10}/10`
+      const cue = i === shown ? 'Lis la surface coloriée.' : i === (shown + 1) % 3 ? `Colorie ${model}.` : `Colorie ${decimal(amount)}.`
+      return row(cue + ' Écris le nombre sous les deux formes.', model + ' = ' + decimal(amount))
+    }),
+  }
+}
+
+function decimalComparison(rng: Rng, difficulty: Difficulty): WorksheetPractice {
+  const whole = int(rng, 0, 2) * 100
+  const n = whole + 10 * int(rng, 2, 8)
+  const delta = difficulty === 'facile' ? pick(rng, [-20, 0, 20]) : pick(rng, [-11, -1, 0, 1, 19])
+  const m = n + delta
+  const right = n === m ? decimal(m) + '0' : decimal(m)
+  return {
+    grids: [grid(100, n), grid(100, m)],
+    rows: [
+      row(`Colorie ${decimal(n)}. Écris-le comme une somme puis en centièmes.`, `${mixed(n)} = ${n}/100`),
+      row(`Colorie ${right}. Écris-le comme une somme puis en centièmes.`, `${mixed(m)} = ${m}/100`),
+      row(`Compare ${decimal(n)} et ${right} avec <, > ou =.`, `${decimal(n)} ${delta > 0 ? '<' : delta < 0 ? '>' : '='} ${right}`),
+    ],
+    track: {
+      start: n - 25, end: n + 25, labelEvery: 5,
+      labels: [n - 20, n + 20].map(at => ({ at, text: decimal(at) })),
+      points: n === m ? [{ at: n, label: 'A et B' }] : [{ at: n, label: 'A' }, { at: m, label: 'B' }],
+    },
+  }
+}
+
+function decimalCalculation(rng: Rng, difficulty: Difficulty, subtract: boolean): WorksheetPractice {
+  const a = int(rng, 25, difficulty === 'facile' ? 135 : 245)
+  const b = int(rng, 11, subtract ? Math.min(98, a - 1) : 99)
+  const value = subtract ? a - b : a + b
+  const symbol = subtract ? '−' : '+'
+  return {
+    grids: subtract ? [grid(100, value, true, b)] : [grid(100, a), { ...grid(100, b), secondColor: true }],
+    rows: [
+      row(`Calcule ${decimal(a)} ${symbol} ${decimal(b)}.`, `${decimal(a)} ${symbol} ${decimal(b)} = ${decimal(value)}`),
+      row(subtract ? 'Barre la quantité retirée. Écris la différence sous forme de somme.' : 'Colorie les deux nombres. Écris le résultat sous forme de somme.', mixed(value)),
+    ],
+    track: {
+      start: Math.floor(Math.min(a, value) / 10) * 10, end: Math.ceil(Math.max(a, value) / 10) * 10,
+      labels: [Math.floor(Math.min(a, value) / 10) * 10, Math.ceil(Math.max(a, value) / 10) * 10]
+        .map(at => ({ at, text: decimal(at) })),
+      labelEvery: 10, step: 1,
+      points: [{ at: a, label: 'Départ', given: true }, { at: value, label: 'Arrivée' }],
+    },
+  }
+}
+
+function decimalPlace(rng: Rng): WorksheetPractice {
+  const names = ['centaines', 'dizaines', 'unités', 'dixièmes', 'centièmes']
+  const digits = shuffle(rng, [1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 5)
+  const place = int(rng, 0, 4)
+  const n = digits.join('').replace(/^(...)/, '$1,')
+  const seq = digits.slice(0, 4).join('')
+  return { rows: [
+    row(`Dans ${n}, que représente le chiffre ${digits[place]} ?`, `Le chiffre des ${names[place]}.`),
+    row(`Écris ${n} en centièmes.`, `${digits.join('')}/100`),
+    row(`Place une virgule dans ${seq}. Le chiffre ${digits[2]} doit être celui des dixièmes.`, seq.slice(0, 2) + ',' + seq.slice(2)),
+    row(`Dans ${seq}, ajoute un zéro à droite. Que représente maintenant le chiffre ${digits[2]} ?`, 'Le chiffre des centaines.'),
+  ] }
+}
+
+function decimalBounds(rng: Rng, difficulty: Difficulty): WorksheetPractice {
+  return { rows: shuffle(rng, [11, 20, 27, 49, 65, 80, 91, 99]).map((tail, i) => {
+    const n = 100 * int(rng, 1, 48) + tail
+    const step = difficulty === 'facile' || i < 4 ? 100 : 10
+    const lower = (Math.ceil(n / step) - 1) * step
+    const upper = (Math.floor(n / step) + 1) * step
+    const rule = step === 100 ? 'à l’unité' : 'au dixième'
+    return row(`Encadre ${decimal(n)} ${rule}.   … < ${decimal(n)} < …`, `${decimal(lower)} < ${decimal(n)} < ${decimal(upper)}`)
+  }) }
+}
+
+function decimalConversions(rng: Rng): WorksheetPractice {
+  return { rows: Array.from({ length: 8 }, (_, index) => {
+    const amount = int(rng, 2, 469)
+    return index < 4
+      ? row(`Écris sous forme décimale.   ${index % 2 ? mixed(amount) : amount + '/100'}`, decimal(amount))
+      : row(`Décompose ${decimal(amount)} en unités, dixièmes et centièmes.`, `${mixed(amount)} = ${amount}/100`)
+  }) }
+}
+
+function fractionStrips(rng: Rng, difficulty: Difficulty): WorksheetPractice {
+  const parts = pick(rng, difficulty === 'facile' ? [2, 3, 4] : [3, 4, 5, 6, 8, 10])
+  const values = shuffle(rng, [int(rng, 1, parts - 1), int(rng, parts + 1, 2 * parts - 1), int(rng, 2 * parts + 1, 3 * parts - 1)])
+  return {
+    grids: values.map((n, i) => grid(parts, n, i === 1)),
+    rows: values.map((n, i) => {
+      const whole = Math.floor(n / parts)
+      const fraction = `${n}/${parts}`
+      return row(i === 1 ? 'Lis la fraction coloriée et décompose-la.' : `Colorie ${fraction}. Écris le nombre d’unités entières et la fraction restante.`,
+        `${fraction} = ${whole} + ${n % parts}/${parts}`)
+    }),
+  }
+}
+
+function fractionPartitions(rng: Rng, difficulty: Difficulty): WorksheetPractice {
+  const parts = int(rng, 3, difficulty === 'facile' ? 5 : 8)
+  const piece = int(rng, 1, parts - 1)
+  const equal = Array<number>(parts).fill(2)
+  const different = [1, 3, ...equal.slice(2)]
+  const options = shuffle(rng, [
+    { widths: equal, correct: true },
+    { widths: shuffle(rng, different), correct: false },
+    { widths: Array<number>(parts + 1).fill(2), correct: false },
+  ]).map((option, index) => ({ ...option, label: ['A', 'B', 'C'][index]!, shade: option.correct ? piece : 0 }))
+  return {
+    partitions: options,
+    rows: [row(`Choisis la bande qui permet de représenter ${piece}/${parts}. Colorie ${piece} part${piece > 1 ? 's' : ''} sur cette bande.`,
+      `Bande ${options.find(option => option.correct)!.label}. Elle a ${parts} parts égales. Il faut en colorier ${piece}.`)],
+  }
+}
+
+function fractionTrack(rng: Rng, difficulty: Difficulty): WorksheetPractice {
+  const parts = pick(rng, difficulty === 'facile' ? [3, 4] : [3, 4, 5, 6, 8])
+  const shift = difficulty === 'avance' ? parts : 0
+  const end = shift + 3 * parts
+  const [a, b, c, d] = shuffle(rng, Array.from({ length: 3 * parts - 1 }, (_, i) => shift + i + 1).filter(n => n % parts)).slice(0, 4) as [number, number, number, number]
+  return {
+    track: {
+      start: shift, end, labelEvery: parts,
+      labels: [0, 1, 2, 3].map(i => ({ at: shift + i * parts, text: String(shift / parts + i) })),
+      points: [{ at: a, label: 'A', given: true }, { at: b, label: 'B', given: true }, { at: c, label: 'C' }, { at: d, label: 'D' }],
+    },
+    rows: [
+      row('En combien de parts égales chaque unité est-elle divisée ?', parts),
+      row('Écris les fractions qui correspondent à A et B.', `A = ${a}/${parts} · B = ${b}/${parts}`),
+      row(`Place C = ${c}/${parts} et D = ${d}/${parts}.`, `C = ${c}/${parts} · D = ${d}/${parts}`),
+    ],
+  }
+}
+
+function chooseFractionTrack(rng: Rng): WorksheetPractice {
+  const divisors = shuffle(rng, [3, 4, 5, 10])
+  const names = ['A', 'B', 'C', 'D']
+  const fractions = divisors.map((parts, index) => {
+    const unit = int(rng, 2, 3)
+    const remainder = pick(rng, parts === 10 ? [1, 3, 7, 9] : parts === 4 ? [1, 3] : [1, 2])
+    return { parts, numerator: parts * unit + remainder, label: names[(index + 2) % names.length]! }
+  })
+  return {
+    tracks: divisors.map((parts, i) => ({
+      start: 2 * parts, end: 4 * parts, labelEvery: parts,
+      labels: [2, 3, 4].map(unit => ({ at: unit * parts, text: String(unit) })),
+      points: [{ at: fractions[i]!.numerator, label: fractions[i]!.label }],
+    })),
+    rows: [row('Place ' + shuffle(rng, fractions).map(({ numerator, parts, label }) => `${label} = ${numerator}/${parts}`).join(' · ') + '.',
+      fractions.map(({ label, parts }, i) => `${label} sur la droite ${i + 1} (${parts} intervalles par unité)`).join(' · '))],
+  }
+}
+
+function placeOnTrack(rng: Rng, difficulty: Difficulty, decimals: boolean): WorksheetPractice {
+  const major = decimals ? 10 : 100
+  const divisions = decimals ? 40 : 30
+  const unit = decimals ? (difficulty === 'facile' ? 10 : 100) : 1
+  const base = decimals ? int(rng, 0, 80) * major : major * int(rng, 10, difficulty === 'facile' ? 60 : 400)
+  const step = decimals ? 1 : 10
+  const display = (n: number) => stepLabel(n, unit)
+  const letters = ['A', 'B', 'C', 'D', 'E']
+  const points = shuffle(rng, Array.from({ length: divisions - 1 }, (_, index) => base + step * (index + 1))
+    .filter(n => (n - base) % major !== 0)).slice(0, 5).map((at, i) => ({ at, label: letters[i]! }))
+  return {
+    track: {
+      start: base, end: base + divisions * step, step, labelEvery: major, points,
+      labels: [base + major, base + 2 * major].map(at => ({ at, text: display(at) })),
+    },
+    rows: [row('Place ' + points.map(({ at, label }) => label + ' = ' + display(at)).join(' · ') + '.',
+      [...points].sort((a, b) => a.at - b.at).map(({ label }) => label).join(' · ') + ' (de gauche à droite)')],
+  }
+}
+
+function numberIntervals(rng: Rng, difficulty: Difficulty): WorksheetPractice {
+  const step = 1000
+  const low = step * int(rng, 2, difficulty === 'facile' ? 8 : 35)
+  const number = low + int(rng, 1, step - 1)
+  const digits = shuffle(rng, [1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4)
+  const ordered = digits.slice().sort((a, b) => a - b)
+  const a = Number(ordered.join(''))
+  const b = Number([ordered[0], ordered[2], ordered[1], ordered[3]].join(''))
+  const c = Number([ordered[0], ordered[3], ordered[1], ordered[2]].join(''))
+  const base = int(rng, 2, 9) * 1000
+  return {
+    rows: [
+      row(`Encadre ${number} entre deux milliers consécutifs.`, `${low} < ${number} < ${low + step}`),
+      row(`Utilise chacun de ces chiffres une fois.   ${digits.join(' · ')}. Écris un nombre entre ${a} et ${c}.`, `${b} convient.`),
+      row(`Écris tous les entiers compris strictement entre ${base + 27} et ${base + 32}.`, [28, 29, 30, 31].map(n => base + n).join(' · ')),
+      row(`Suis les flèches.   ${base} → + 1 000 → … → − 100 → … → + 10 → …`, [base + 1000, base + 900, base + 910].join(' → ')),
+    ],
+  }
+}
+
+function trackClues(rng: Rng): WorksheetPractice {
+  const first = int(rng, 2, 5) * 100
+  const tracks = [10, 100].map(pas => ({
+    start: 0, end: 8, labelEvery: 2,
+    labels: [{ at: 2, text: String(first) }, { at: 6, text: String(first + 4 * pas), solution: true }],
+    points: [{ at: 4, label: 'A', given: true }],
+  }))
+  return { tracks, rows: [
+    row('Peux-tu trouver une seule valeur pour A sur la droite du haut ? Explique.', 'Deux graduations numérotées permettent de calculer le pas.'),
+    row('Imagine que le pas vaut 10 sur la première droite et 100 sur la deuxième. Lis A dans les deux cas.', `En haut A = ${first + 20}. En bas A = ${first + 200}.`),
+  ] }
+}
+
+function rounding(rng: Rng, difficulty: Difficulty): WorksheetPractice {
+  const scale = difficulty === 'facile' ? 10 : 100
+  return { rows: Array.from({ length: 6 }, (_, i) => {
+    const second = int(rng, scale, scale * 8 - 1)
+    const first = second + int(rng, scale, scale * 8 - 1)
+    const op = i % 2 ? '−' : '+'
+    const x = Math.round(first / scale) * scale
+    const y = Math.round(second / scale) * scale
+    return row(`${first} ${op} ${second} ≈ … ${op} … ≈ …`, `${x} ${op} ${y} = ${op === '+' ? x + y : x - y}`)
+  }) }
+}
+
+function targets(rng: Rng, difficulty: Difficulty): WorksheetPractice {
+  const target = pick(rng, difficulty === 'facile' ? [100, 200, 500] : [500, 1000, 2000, 5000, 10000])
+  return { rows: Array.from({ length: 8 }, (_, i) => {
+    const n = int(rng, Math.ceil(target / 6), 4 * target / 5)
+    return i % 2 ? row(`${target + n} − … = ${target}`, n) : row(`${n} + … = ${target}`, target - n)
+  }) }
+}
+
+function products(rng: Rng, difficulty: Difficulty): WorksheetPractice {
+  const a = int(rng, 12, difficulty === 'facile' ? 26 : 59)
+  const b = int(rng, 3, 8)
+  const c = int(rng, 3, 8)
+  const d = int(rng, 11, 37)
+  const value = c * d
+  const nearest = Math.round(value / 10) * 10
+  return { rows: [
+    row(`Décompose ${a} en dizaines et unités. Utilise cette décomposition pour calculer ${a} × ${b}.`, `(${a - a % 10} × ${b}) + (${a % 10} × ${b}) = ${a * b}`),
+    row(`Quel nombre est le plus proche de ${c} × ${d} ?   ${shuffle(rng, [nearest - 20, nearest, nearest + 20]).join(' · ')}`, nearest),
+    row(`Quel est le résultat exact de ${c} × ${d} ?   ${shuffle(rng, [value - 10, value, value + 10]).join(' · ')}`, value),
+  ] }
+}
+
+function estimateOnTrack(rng: Rng, multiplication: boolean): WorksheetPractice {
+  const results = shuffle(rng, [120, 240, 360, 480, 570, 690]).slice(0, 4)
+  const names = ['A', 'B', 'C', 'D']
+  const calculations = results.map((result, index) => {
+    if (multiplication) return `${result / 30} × ${int(rng, 27, 33)}`
+    const offset = int(rng, 20, 110)
+    const op = index % 2 ? '−' : '+'
+    const first = result + (op === '−' ? offset : -offset)
+    return `${first} ${op} ${offset}`
+  })
+  const exact = calculations.map(calculation => {
+    const [a, op, b] = calculation.split(' ')
+    return op === '×' ? Number(a) * Number(b) : op === '−' ? Number(a) - Number(b) : Number(a) + Number(b)
+  })
+  const max = 800
+  return {
+    track: { start: 0, end: max, labelEvery: 100, step: 10,
+      labels: [0, 200, 400, 600, 800].map(at => ({ at, text: String(at) })),
+      points: exact.map((at, index) => ({ at, label: names[index]! })),
+    },
+    rows: [row(calculations.map((value, index) => names[index] + ' = ' + value).join(' · '),
+      exact.map((value, index) => names[index] + ' = ' + value).join(' · '))],
+  }
+}
+
+function productMask(rng: Rng): WorksheetPractice {
+  const patterns = [
+    ['0100010', '1010101', '1101011', '0111110', '0111110', '1101011', '1001001'],
+    ['0001000', '0011100', '0111110', '1111111', '0110110', '0110110', '0111110'],
+  ]
+  const pixels = pick(rng, patterns)
+  const threshold = pick(rng, [24, 30, 36])
+  const ops = [[], []] as string[][]
+  for (let a = 2; a <= 10; a++) for (let b = a; b <= 10; b++) {
+    ops[Number(a * b > threshold)]!.push(`${a}×${b}`)
+  }
+  const values = pixels.map(line => Array.from(line, char => Number(char)))
+  return {
+    rows: [row(`Colorie les cases dont le résultat est strictement supérieur à ${threshold}.`, 'Les cases remplies forment le motif.')],
+    mosaic: { values: values.map(line => line.map(pixel => ({ filled: Boolean(pixel), text: pick(rng, ops[pixel]!) }))) },
+  }
+}
+
+function multiplicativePractice(rng: Rng, difficulty: Difficulty): WorksheetPractice {
+  const divisor = int(rng, 3, 9)
+  const amounts = shuffle(rng, [divisor * 4, divisor * 7, divisor * 10, divisor * 9 + 1, divisor * 4 - 1, divisor * 3 + 2])
+  const a = int(rng, 4, 9)
+  const b = int(rng, 4, 9)
+  const swiss = pick(rng, [2, 5, 10, 20])
+  const coins = int(rng, 3, difficulty === 'facile' ? 9 : 16)
+  return { rows: [
+    row(`Entoure les multiples de ${divisor}.   ${amounts.join(' · ')}`, amounts.filter(n => n % divisor === 0).join(' · ')),
+    row(`${divisor * b + 1} est un multiple de ${divisor}. Vrai ou faux ?`, 'Faux.'),
+    row(`Écris les trois premiers multiples non nuls de ${divisor}.`, [divisor, 2 * divisor, 3 * divisor].join(' · ')),
+    row(`Complète.   … × ${a} = ${a * b}   et   ${a} × ${b + 1} = …`, `${b} et ${a * (b + 1)}`),
+    row(`Tu paies ${swiss * coins} francs avec des pièces ou billets de ${swiss} francs. Combien en faut-il ?`, coins),
+  ] }
+}
+
+function arithmeticGrid(rng: Rng, difficulty: Difficulty): WorksheetPractice {
+  const width = difficulty === 'facile' ? 2 : 3
+  const numbers = shuffle(rng, Array.from({ length: 2 * width }, (_, i) => i + intBase(difficulty)))
+  const values = [numbers.slice(0, width), numbers.slice(width)]
+  return {
+    arithmeticGrid: {
+      values,
+      rowTotals: values.map(product),
+      columnTotals: values[0]!.map((n, i) => n * values[1]![i]!),
+    },
+    rows: [row(`Utilise une fois chacun de ces nombres.   ${[...numbers].sort((a, b) => a - b).join(' · ')}`,
+      values.map(line => line.join(' × ')).join(' et '))],
+  }
+}
+
+function intBase(difficulty: Difficulty): number {
+  return difficulty === 'facile' ? 2 : difficulty === 'moyen' ? 3 : 4
+}
+
+function pyramid(rng: Rng, difficulty: Difficulty, multiply: boolean): WorksheetPractice {
+  const values = [Array.from({ length: 4 }, () => int(rng, multiply ? 2 : 1, multiply ? 5 : 12))]
+  for (let size = 3; size > 0; size--) {
+    const lower = values.at(-1)!
+    values.push(Array.from({ length: size }, (_, index) => multiply ? lower[index]! * lower[index + 1]! : lower[index]! + lower[index + 1]!))
+  }
+  const visible: [number, number][] = difficulty === 'facile' ? [[0, 0], [0, 1], [0, 2], [0, 3]]
+    : difficulty === 'moyen' ? [[0, 0], [1, 0], [1, 1], [1, 2]] : [[0, 0], [2, 0], [2, 1], [1, 1]]
+  return { pyramid: { values, visible } }
+}
+
+function money(rng: Rng): WorksheetPractice {
+  return { rows: [500, 500, 1000, 1000, 2000, 2000].map(payment => {
+    const cost = int(rng, 10, payment / 5 - 1) * 5
+    const francs = (n: number) => decimal(n) + ' CHF'
+    return row(`Prix ${francs(cost)}. Tu donnes ${francs(payment)}. Quelle monnaie reçois-tu ?`, francs(payment - cost))
+  }) }
+}
+
+function priorityNumbers(rng: Rng, level: Difficulty, decimals: boolean): WorksheetPractice {
+  const [a, b, c, d] = Array.from({ length: 4 }, () => int(rng, 2, decimals ? 90 : 23)) as [number, number, number, number]
+  const top = a + b, left = a + c, right = b + d, bottom = c + d
+  return {
+    priority: {
+      values: [top + left, top, top + right, a, b, left, a + b + c + d, right, c, d, left + bottom, bottom, right + bottom],
+      printed: level === 'facile' ? [3, 4, 8, 9] : level === 'moyen' ? [1, 3, 5, 7] : [0, 1, 3, 7],
+      decimals,
+    },
+  }
+}
+
+function chains(rng: Rng, difficulty: Difficulty): WorksheetPractice {
+  const n = int(rng, 310, 525)
+  const units = difficulty === 'facile' ? 10 : 1
+  const steps = Array.from({ length: 5 }, () => int(rng, 1, 6) * units * pick(rng, [-1, 1]))
+  const values = steps.map((_, i) => n + sum(steps.slice(0, i + 1)))
+  return { rows: [
+    row(`${decimal(n)}` + steps.map(step => `   → ${step < 0 ? '−' : '+'}${decimal(Math.abs(step))} →   …`).join(''), values.map(decimal).join(' → ')),
+    ...Array.from({ length: 3 }, () => {
+      const a = int(rng, 11, 52)
+      const b = int(rng, 14, 51)
+      const outcomes = shuffle(rng, [a + b, a + b, a + b + 3])
+      const operations = outcomes.map((v, j) => {
+        const shift = 10 + 3 * j
+        return j % 2 ? `${decimal(v + shift)} − ${decimal(shift)}` : `${decimal(v - shift)} + ${decimal(shift)}`
+      })
+      return row(`Entoure les deux calculs de même résultat.   ${operations.join(' · ')}`,
+        operations.filter((_, j) => outcomes[j] === a + b).join(' et ') + ' donnent ' + decimal(a + b))
+    }),
+  ] }
+}
+
+function deliveries(rng: Rng): WorksheetPractice {
+  const a = int(rng, 4, 7), b = int(rng, 4, 7)
+  const sizes = [[a, b], [a + 2, b], [a + 2, b + 2]]
+  const boxes = sizes.map(([x, y]) => x! * y!)
+  const demand = int(rng, boxes[0]! + 1, boxes[2]!)
+  const selected = boxes.findIndex(size => size >= demand)
+  return { rows: [
+    row(`Il y a ${demand} pots à livrer. Voici les caisses et leurs rangées de places.   A : ${a} × ${b} · B : ${a + 2} × ${b} · C : ${a + 2} × ${b + 2}. Quelle est la plus petite caisse qui contient tous les pots ?`,
+      `Caisse ${['A', 'B', 'C'][selected]}, ${boxes[selected]} places.`),
+    row(`Un carrelage forme un rectangle de ${a + 2} rangées de ${b + 2} carreaux. Dans un coin, il manque un rectangle de 2 rangées de ${b} carreaux. Combien de carreaux restent ?`,
+      `(${a + 2} × ${b + 2}) − (2 × ${b}) = ${boxes[2]! - 2 * b}`),
+  ] }
+}
+
+type Builder = (rng: Rng, difficulty: Difficulty) => WorksheetPractice
+type Definition = readonly [topic: string, label: string, instruction: string, builder: Builder]
+const definitions = {
+  'decimaux-surfaces': ['decimaux', 'Décimaux sur des surfaces', 'Chaque grand rectangle vaut une unité. Complète les écritures.', decimalGrids],
+  'decimaux-surfaces-comparer': ['decimaux', 'Comparer des surfaces et des décimaux', 'Lis A dans le premier modèle et B dans le second. Colorie et place A et B sur la droite.', decimalComparison],
+  'decimaux-surfaces-addition': ['decimaux', 'Additionner avec des carrés unités', 'Un carré vaut 1. Chaque petite case vaut 0,01. Utilise deux couleurs puis place l’arrivée sur la droite.', (rng, level) => decimalCalculation(rng, level, false)],
+  'decimaux-surfaces-soustraction': ['decimaux', 'Soustraire avec des carrés unités', 'Barre les petites cases pour vérifier ton calcul puis place l’arrivée sur la droite.', (rng, level) => decimalCalculation(rng, level, true)],
+  'decimaux-valeur-chiffres': ['decimaux', 'La position des chiffres', 'Observe la place des chiffres de chaque côté de la virgule.', decimalPlace],
+  'decimaux-encadrer': ['decimaux', 'Encadrer à l’unité ou au dixième', 'Écris le nombre le plus proche de chaque côté. Les deux signes < sont stricts.', decimalBounds],
+  'decimaux-correspondances': ['decimaux', 'Dixièmes et centièmes', 'Passe d’une écriture à l’autre.', decimalConversions],
+  'decimaux-placer-droite': ['decimaux', 'Placer les décimaux sur une droite', 'Trouve la valeur d’un petit intervalle avant de placer les lettres.', (rng, level) => placeOnTrack(rng, level, true)],
+  'decimaux-monnaie-rendue': ['decimaux', 'Rendre la monnaie', 'Calcule de tête. Écris la somme à rendre en francs.', money],
+  'decimaux-enchainements': ['decimaux', 'Chaînes et résultats égaux', 'Suis les flèches. Dans les autres lignes, repère les deux résultats égaux.', chains],
+  'fractions-bandes-et-unites': ['fractions', 'Représenter plusieurs unités', 'Chaque bande vaut une unité. Les parts d’une bande sont égales.', fractionStrips],
+  'fractions-choisir-le-partage': ['fractions', 'Choisir un partage', 'Vérifie le nombre et la taille des parts.', fractionPartitions],
+  'fractions-sur-droite': ['fractions', 'Lire et placer sur une droite', 'Utilise le partage de l’unité pour retrouver le dénominateur.', fractionTrack],
+  'fractions-choisir-la-droite': ['fractions', 'Sur quelle droite ?', 'Place chaque fraction exactement. Utilise chaque droite une fois.', chooseFractionTrack],
+  'nombres-placer-entiers': ['nombres', 'Placer les grands nombres', 'Calcule le pas entre deux graduations puis place les lettres.', (rng, level) => placeOnTrack(rng, level, false)],
+  'nombres-encadrements-et-intervalles': ['nombres', 'Encadrements et intervalles', 'Lis les bornes. Les nombres cherchés se trouvent strictement entre les bornes.', numberIntervals],
+  'nombres-droite-indice-manquant': ['nombres', 'Une graduation suffit-elle ?', 'Observe le repère déjà écrit sur les deux droites.', trackClues],
+  'estimation-remplacer-nombres-ronds': ['estimation', 'Remplacer par des nombres ronds', 'En facile, arrondis à la dizaine. En moyen ou avancé, arrondis à la centaine.', rounding],
+  'estimation-nombres-cibles': ['estimation', 'Atteindre un nombre cible', 'Complète chaque calcul pour atteindre le résultat indiqué.', targets],
+  'estimation-placer-resultats': ['estimation', 'Estimer et placer les résultats', 'Place chaque lettre près de la valeur du résultat. Vérifie ensuite par le calcul.', rng => estimateOnTrack(rng, false)],
+  'multiplication-produits-decomposer': ['multiplication', 'Calculs organisés et produits approchés', 'Utilise les dizaines et les unités pour décomposer et estimer.', products],
+  'multiplication-placer-produits': ['multiplication', 'Estime les produits sur une droite', 'Place chaque lettre près de la valeur du produit. Vérifie ensuite par le calcul.', rng => estimateOnTrack(rng, true)],
+  'multiplication-produits-motifs': ['multiplication', 'Motif caché dans les produits', 'Calcule dans chaque case. Respecte la limite donnée pour colorier.', productMask],
+  'multiplication-multiples-et-trous': ['multiplication', 'Bouts de tables et multiples', 'Vérifie les produits et les multiples.', multiplicativePractice],
+  'multiplication-nombres-croises': ['multiplication', 'Nombres croisés', 'Le produit de chaque ligne se lit à droite. Le produit de chaque colonne se lit en bas.', arithmeticGrid],
+  'multiplication-pyramide-apicole': ['multiplication', 'Pyramide apicole des produits', 'Écris dans chaque alvéole le produit des deux nombres juste en dessous.', (rng, level) => pyramid(rng, level, true)],
+  'addition-pyramide-apicole': ['addition', 'Pyramide apicole des sommes', 'Écris dans chaque alvéole la somme des deux nombres juste en dessous.', (rng, level) => pyramid(rng, level, false)],
+  'addition-nombres-prioritaires': ['addition', 'Nombres prioritaires', 'Dans chaque case où des flèches arrivent, écris la somme des nombres indiqués par ces flèches.', (rng, level) => priorityNumbers(rng, level, false)],
+  'decimaux-nombres-prioritaires': ['decimaux', 'Nombres à virgule prioritaires', 'Dans chaque case où des flèches arrivent, écris la somme des nombres indiqués par ces flèches.', (rng, level) => priorityNumbers(rng, level, true)],
+  'multiplication-livraisons-carrelage': ['multiplication', 'Livraisons et carrelage', 'Écris les produits qui t’aident à répondre.', deliveries],
+} satisfies Record<string, Definition>
+
+export function isWorksheetPractice(type: string): boolean {
+  return Object.hasOwn(definitions, type)
+}
+
+export const worksheetPracticeTypes: ExerciseType[] = Object.entries(definitions).map(([id, [topic, label, instruction]]) => ({
+  id, topic, label, description: instruction, instruction,
+  visual: 'texte', supportsNumberRange: false, preferredColumns: 1, preferredCount: 1, maxCount: 12,
+}))
+
+export function worksheetPracticeItems(type: string, count: number, rng: Rng, level: Difficulty): MathItem[] | undefined {
+  if (!isWorksheetPractice(type)) return undefined
+  const [, , , builder] = definitions[type as keyof typeof definitions]
+  return Array.from({ length: Math.min(count, 12) }, () => {
+    const worksheetPractice = builder(rng, level)
+    return { layout: 'picture-math', hideItemNumber: true, worksheetPractice,
+      answer: worksheetPractice.rows?.map(({ answer }) => answer).join(' · ') ??
+        worksheetPractice.pyramid?.values.map(line => line.join(' · ')).join(' / ') ??
+        worksheetPractice.priority?.values.map(n => worksheetPractice.priority!.decimals ? decimal(n) : n).join(' · ') ?? '' }
+  })
+}

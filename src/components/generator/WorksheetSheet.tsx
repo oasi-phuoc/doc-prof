@@ -1,3 +1,5 @@
+import { MentalTable } from '@/components/item-view/mental-practice'
+import { isMentalTable } from '@/math/mental-practice'
 import { picturePracticeCapacity } from '@/math/picture-exercise-catalog'
 import { isLogistiqueDomain, logistiqueType } from '@/logistique/catalog'
 import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
@@ -607,7 +609,7 @@ export function WorksheetSheet({
               {!evalMode && <MathGeometryExample exerciseType={block.exerciseType} />}
               {!evalMode && <FundamentalExample exerciseType={block.exerciseType} />}
               {!evalMode && !block.itemOffset && shortProblem && <ShortProblemExample problem={shortProblem} />}
-              <WorksheetItems
+              {isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0} show={mode === 'answers'} evaluation={evalMode} /> : <WorksheetItems
                 groupedOperations={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)}
                 study={studyTheory ? { items: block.items, title: exerciseTypeById[block.exerciseType]?.label ?? page.title } : undefined}
                 className={`exercise-grid${block.questionGapPx == null ? '' : ' has-question-gap'}${block.exerciseType === 'transformations-tracer-axes' ? ' coord-grid-columns' : ''}${
@@ -795,7 +797,7 @@ export function WorksheetSheet({
                     />
                   )
                 }))}
-              </WorksheetItems>
+              </WorksheetItems>}
             </section>
             </WorksheetSettingsScope>
           )
