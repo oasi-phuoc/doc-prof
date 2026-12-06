@@ -162,6 +162,6 @@ export function etreModel(settings?: EtreTheoryLayout): GuidedGrammarTheory {
         ],
       },
     ],
-    pageStarts: { a4: ['rule', 'practice', 'warning'], a5: ['rule', 'practice', 'warning'] },
+    pageStarts: { a4: ['rule', 'warning'], a5: ['rule', 'warning'] },
   }
 }

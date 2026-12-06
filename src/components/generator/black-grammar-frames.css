@@ -264,6 +264,21 @@
 .a5-half .study-theory[data-black-frames] [data-study-role="discovery"] .grammar-support-image img { max-height: 31mm; }
 .a5-half .study-theory[data-black-frames] [data-study-role="discovery"] img[src$="/etre-bande-dessinee.webp"] { width: min(100%, 112mm); }
 
-.a5-half .study-theory [data-study-layout="illustrated-questions"] .study-theory-blocks {
-  --study-image-height: 20mm;
+.a5-half .study-theory[data-black-frames] :is([data-study-role="rule"], [data-study-role="example"]) .theory-table :is(th, td) {
+  padding-block: .4mm;
+}
+
+.a5-half .study-theory[data-black-frames] [data-study-role="example"] .theory-table { line-height: 1.2; }
+
+.a5-half .study-theory[data-black-frames] [data-study-layout="illustrated-questions"] .study-theory-blocks {
+  --study-image-height: 17mm;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.a5-half .study-theory[data-black-frames] [data-study-layout="illustrated-questions"] .theory-image-table tbody:has(> tr + tr) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.a5-half .study-theory[data-black-frames] [data-study-layout="illustrated-questions"] .theory-image-table td {
+  height: 100%;
 }

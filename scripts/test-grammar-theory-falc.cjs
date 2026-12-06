@@ -108,12 +108,16 @@ assert.equal(falcLessonBlocks(map)[1].cells.length, 2)
 
 const etre = configFor(theoryDocByTypeId['gram-m2-theorie'])
 const etreSheets = buildWorksheets([etre], 1)
-assert.equal(etreSheets.length, 4)
-assert.equal(buildWorksheets([pageForA5Half(etre, 'left')], 1).length, 4)
+const etrePageRoles = ({ items }) => [...new Set(items.map(item => item.studyTheoryRole).filter(Boolean))]
+const expectedEtrePages = [
+  ['objective', 'words', 'discovery'], ['rule', 'example', 'practice'], ['warning', 'summary'],
+]
+assert.deepEqual(etreSheets.map(etrePageRoles), expectedEtrePages)
+assert.deepEqual(buildWorksheets([pageForA5Half(etre, 'left')], 1).map(etrePageRoles), expectedEtrePages)
 const modelEtre = etreSheets.flatMap(sheet => sheet.items)
 assert(modelEtre.every(item => item.grammarStudy.blackFrames))
 const everyBreak = buildWorksheets([{ ...etre, tcfPageBreakAfter: modelEtre.map(() => true) }], 1)
-assert.deepEqual(everyBreak.map(({ items }) => [...new Set(items.map(item => item.studyTheoryRole).filter(Boolean))]), [
+assert.deepEqual(everyBreak.map(etrePageRoles), [
   ['objective', 'words'], ['discovery'], ['rule'], ['example'], ['practice'], ['warning'], ['summary'],
 ])
 assert.equal(buildWorksheets([{ ...etre, tcfPageBreakAfter: modelEtre.map(() => false) }], 1).length, 1)
