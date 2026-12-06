@@ -2,12 +2,14 @@ import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
 import type { StudyTheoryRole } from '@/francais/theory-study'
 import type { MathItem } from '@/math/types'
 
-type GrammarStudyLayout = 'dialogue' | 'marks' | 'forms' | 'map'
+type GrammarStudyLayout = 'dialogue' | 'marks' | 'forms' | 'map' | 'illustrated-questions' | 'mind-map'
 type GrammarStudyLevel = 'A1' | 'A2' | 'B1'
 
 export type GrammarStudyPresentation = {
   title?: string
   level?: GrammarStudyLevel
+  blackFrames?: true
+  sectionEnd?: true
   layout?: GrammarStudyLayout
   number?: number
   objective?: string
@@ -18,7 +20,8 @@ export type GrammarStudyPresentation = {
 
 export type GuidedGrammarTheory = {
   title: string
-  level: GrammarStudyLevel
+  level?: GrammarStudyLevel
+  blackFrames?: true
   stages: readonly {
     role: StudyTheoryRole
     layout?: GrammarStudyLayout
@@ -38,7 +41,7 @@ const numberByRole: Partial<Record<StudyTheoryRole, number>> = {
 }
 
 export function guidedGrammarItems(guide: GuidedGrammarTheory, paper: 'a4' | 'a5'): MathItem[] {
-  const presentation = { title: guide.title, level: guide.level, strict: true } as const
+  const presentation = { title: guide.title, level: guide.level, blackFrames: guide.blackFrames, strict: true } as const
   const base = { layout: 'theory', answer: '', noPoints: true, grammarTheoryFalc: true } as const
   const items: MathItem[] = [{
     ...base,
@@ -46,16 +49,20 @@ export function guidedGrammarItems(guide: GuidedGrammarTheory, paper: 'a4' | 'a5
     theoryBlock: { kind: 'heading', text: guide.title },
     grammarStudy: presentation,
   }]
-  for (const { role, layout, blocks } of guide.stages) {
+  for (const [stageIndex, { role, layout, blocks }] of guide.stages.entries()) {
     const previous = items.at(-1)
-    if (previous && guide.pageStarts[paper].includes(role)) previous.theoryPageBreakAfter = true
-    for (const block of blocks) {
+    if (previous && guide.pageStarts[paper].includes(role) && (!guide.blackFrames || previous.grammarStudy?.sectionEnd)) {
+      previous.theoryPageBreakAfter = true
+    }
+    const sharesOpeningRow = role === 'objective' && guide.stages[stageIndex + 1]?.role === 'words'
+    for (const [blockIndex, block] of blocks.entries()) {
+      const sectionEnd = guide.blackFrames && !sharesOpeningRow && blockIndex === blocks.length - 1 ? true : undefined
       items.push({
         ...base,
         prompt: `${guide.title}-${items.length}`,
         theoryBlock: block,
         studyTheoryRole: role,
-        grammarStudy: { ...presentation, layout, number: numberByRole[role] },
+        grammarStudy: { ...presentation, layout, sectionEnd, number: guide.blackFrames ? undefined : numberByRole[role] },
       })
     }
   }

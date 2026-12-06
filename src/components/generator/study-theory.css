@@ -63,6 +63,29 @@
 .study-theory-words dt { font-weight: 700; color: var(--addition-outline); }
 .study-theory .theory-section-content { display: grid; gap: 1.2mm; }
 
+.theory-feedback {
+  padding: .7mm 1.5mm;
+  border: 1px solid currentColor;
+  border-radius: 1.1mm;
+  background: white;
+}
+.theory-feedback-pair { display: flex; flex-wrap: wrap; gap: 1mm 4mm; }
+.theory-feedback-pair + .theory-feedback-pair { margin-top: 1mm; }
+.theory-feedback-example { display: flex; align-items: center; gap: 1.5mm; }
+.theory-feedback-badge {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 1.3em;
+  height: 1.3em;
+  border-radius: 50%;
+  color: white;
+  font-weight: 700;
+  line-height: 1;
+  print-color-adjust: exact;
+}
+.theory-feedback-badge.is-wrong { background: #aa292f; }
+.theory-feedback-badge.is-right { background: #19643d; }
+
 .a5-half .addition-theory.study-theory {
   --study-size: calc(9.7pt * var(--app-font-scale, 1));
   --study-image-height: 23mm;

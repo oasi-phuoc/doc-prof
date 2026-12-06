@@ -7,6 +7,7 @@ import { theoryDocByTypeId } from './theory'
 import { falcLessonBlocks } from './theory/falc-lesson'
 import { guidedGrammarItems } from './theory/guided-theory'
 import { etreGuide } from './theory/etre-guide'
+import { etreModel } from './theory/etre-model'
 import { sourceGrammarTheoryItems } from './theory/source-theory'
 import { buildGrammarScenario, grammarScenarioFor } from './exercises/parcours'
 import { isGrammaireTheoryType } from './types'
@@ -62,8 +63,12 @@ export function tryGenerateGrammaireBlock(
     }
   }
   if (doc.id === 'm2') {
+    const model = guidedGrammarItems(etreModel, config.worksheetPaper ?? 'a4')
+    if (!config.tcfPageBreakAfter || config.tcfPageBreakAfter.length === model.length) {
+      return { instruction: etreModel.title, items: model }
+    }
     const guided = guidedGrammarItems(etreGuide, config.worksheetPaper ?? 'a4')
-    if (!config.tcfPageBreakAfter || config.tcfPageBreakAfter.length === guided.length) {
+    if (config.tcfPageBreakAfter.length === guided.length) {
       return { instruction: etreGuide.title, items: guided }
     }
   }

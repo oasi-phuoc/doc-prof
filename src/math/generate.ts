@@ -783,7 +783,8 @@ function theoryPageSlices(items: MathItem[], breaks?: boolean[], continueOnNextP
       return
     }
     segments[segments.length - 1]!.push(item)
-    if (index < items.length - 1 && (breaks?.[index] ?? item.theoryPageBreakAfter)) segments.push([])
+    const canBreak = !item.grammarStudy?.blackFrames || item.grammarStudy.sectionEnd
+    if (index < items.length - 1 && canBreak && (breaks?.[index] ?? item.theoryPageBreakAfter)) segments.push([])
   })
   return segments.filter(slice => slice.length > 0)
 }

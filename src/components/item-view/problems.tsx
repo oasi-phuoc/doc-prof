@@ -223,15 +223,33 @@ function TheoryExamplesView({
   marker,
   columns,
   border,
+  feedback,
   entries,
 }: {
   label: string
   marker: 'border' | 'puces' | 'trait' | 'numeros'
   columns?: 2
   border?: boolean
+  feedback?: 'badges'
   entries: Array<{ text: string; wrong?: string }>
 }) {
   if (entries.length === 0) return null
+  if (feedback === 'badges') return (
+    <div className="theory-feedback">
+      {entries.map(({ text, wrong }, index) => (
+        <div className="theory-feedback-pair" key={index}>
+          {wrong && <div className="theory-feedback-example">
+            <span className="theory-feedback-badge is-wrong" role="img" aria-label="Faux">✗</span>
+            <TheoryRichText text={wrong} />
+          </div>}
+          <div className="theory-feedback-example">
+            <span className="theory-feedback-badge is-right" role="img" aria-label="Correct">✓</span>
+            <TheoryRichText text={text} />
+          </div>
+        </div>
+      ))}
+    </div>
+  )
   const ListTag = marker === 'numeros' ? 'ol' : 'ul'
   const className = `theory-examples-block is-${marker}${border ? ' has-border' : ''}`
   const tabularRows = entries.map((entry) => theoryTabRows(entry.text))
@@ -397,7 +415,7 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
       <table className={`theory-image-table${block.headers?.length ? ' has-column-headings' : ''}`} aria-label={block.label}>
         {block.caption && <caption>{block.caption}</caption>}
         {!!block.headers?.length && <thead><tr>{block.headers.map((heading, index) =>
-          <th key={index} scope="col">{heading}</th>)}</tr></thead>}
+          <th key={index} scope="col"><TheoryInlineContent text={heading} /></th>)}</tr></thead>}
         <tbody>
           {theoryImageRows(block).map((row, index) => <tr key={index}>
             {row.map(({ src, alt, caption, description, example }) => (
@@ -538,6 +556,7 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
         marker={block.marker ?? 'puces'}
         columns={block.columns}
         border={block.border}
+        feedback={block.feedback}
         entries={theoryExampleEntries(block.items)}
       />
     )

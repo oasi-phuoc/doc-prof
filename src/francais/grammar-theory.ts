@@ -45,6 +45,7 @@ export type GrammarTheoryBlock =
       columns?: 2
       border?: boolean
       label?: string
+      feedback?: 'badges'
     }
   /** Colonnes alignées. `puce` ajoute une puce dans l’espace de tabulation. */
   | { kind: 'tab'; rows: string[][]; tab?: number; fleche?: boolean; puce?: boolean }

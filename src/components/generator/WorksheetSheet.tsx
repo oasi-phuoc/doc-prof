@@ -659,6 +659,7 @@ export function WorksheetSheet({
                     item.layout === 'theory' &&
                     (item.theoryBlock?.kind === 'section' || isLogistiqueDomain(page.domain) ||
                       (item.grammarTheoryFalc && item.theoryBlock?.kind !== 'heading')) &&
+                    (!item.grammarStudy?.blackFrames || item.grammarStudy.sectionEnd) &&
                     theorySlice?.isLast !== false &&
                     sourceIndex < theoryBreakCount - 1
                   const isGrammarPageBreakable=page.domain==='grammaire'&&block.exerciseType.startsWith('gram-ex-')&&(
@@ -773,7 +774,7 @@ export function WorksheetSheet({
                           : undefined
                       }
                       pageBreakAfterKind={isQuestionPageBreakable ? 'question' :
-                        isTheoryPageBreakable && isLogistiqueDomain(page.domain) ? 'section' : undefined}
+                        isTheoryPageBreakable && (isLogistiqueDomain(page.domain) || item.grammarStudy?.sectionEnd) ? 'section' : undefined}
                       theoryPageBreakAfter={canBreakAfter ? theoryPageBreakAfter : undefined}
                       onToggleTheoryPageBreakAfter={
                         interactiveTcfPageBreaks && canBreakAfter && onToggleTcfPageBreak

@@ -41,16 +41,13 @@ Le catalogue compte **98 fiches actives dans 19 thèmes**. L’archive contient 
 | Exprimer quelque chose | 11 |
 | **Total** | **98** |
 
-### Fiche pilote « Être au présent »
+### Fiche pilote « Le verbe être »
 
-La fiche A1 suit le cadre des additions. Dans « Je découvre », Léa et Karim parlent dans deux vignettes avec des bulles. « Je forme » présente les six formes d’« être » dans un tableau. « J’utilise » associe cinq questions à leur illustration et à leur réponse. Les formes d’« être » prennent la couleur du thème. Les illustrations WebP reprennent le style TCF sur fond transparent.
+La fiche reprend le modèle du commit `cf1cd2d`. Les titres et les cadres sont noirs. « Objectif » et « Mots » restent ensemble sur la même rangée, avec un fond jaune clair et un fond bleu clair. « Attention ! » a un fond pêche clair. Les autres cadres ont le fond de la feuille. Les sections sont espacées de 25 px. Le bouton de saut de page dans l’aperçu agit après chaque section complète.
 
-| Source | Reprise dans le générateur |
-|---|---|
-| Page 1 de la fiche A1 | Objectif, Mots, rappel des pronoms, dialogue, schéma de phrase et exemples Qui, Où, Comment |
-| Page 2 de la fiche A1 | Six lignes de conjugaison illustrées, prononciation, modèles de réponses, âge et équivalence orale de « on est » et « nous sommes » |
+« Je découvre » présente une bande dessinée sur fond transparent avec les quatre répliques de Léa et Karim dans l’image. « Je comprends » relie « Qui ? », « Où ? » et « Comment ? » à une réponse, puis présente les trois parties de la phrase. Les mots interrogatifs de ce premier groupe et les formes conjuguées prennent la couleur du thème. « Je forme » rassemble la conjugaison au présent. « J’utilise » propose des réponses illustrées dans trois colonnes. « Attention ! » présente l’erreur fréquente sur l’âge avec deux pastilles. « Je retiens » réunit les six formes, les usages et la carte mentale en image. [Données du modèle](../../src/grammaire/theory/etre-model.ts)
 
-[PDF de la fiche A1](implementation/integration-pdf-a1-a2/sources/Fiche%20A1%20-%20etre%20au%20present.pdf) · [Contenu du générateur](../../src/grammaire/theory/etre-guide.ts)
+L’option `blackFrames` permet d’appliquer cette présentation et les sauts entre sections à une autre théorie guidée. [PDF de la fiche A1](implementation/integration-pdf-a1-a2/sources/Fiche%20A1%20-%20etre%20au%20present.pdf)
 
 ### Conservation du contenu
 

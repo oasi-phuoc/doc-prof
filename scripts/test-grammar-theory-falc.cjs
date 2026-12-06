@@ -7,6 +7,8 @@ const { falcLessonBlocks } = load(root + '/src/grammaire/theory/falc-lesson.ts')
 const { falcRevisions } = load(root + '/src/grammaire/theory/falc-revisions.ts')
 const { sourceGrammarTheoryItems } = load(root + '/src/grammaire/theory/source-theory.ts')
 const { tryGenerateGrammaireBlock } = load(root + '/src/grammaire/generate.ts')
+const { guidedGrammarItems } = load(root + '/src/grammaire/theory/guided-theory.ts')
+const { etreGuide } = load(root + '/src/grammaire/theory/etre-guide.ts')
 const { normalizeTheoryBlocks, theorySpacerDivisor } = load(root + '/src/francais/grammar-theory.ts')
 const { buildWorksheets } = load(root + '/src/math/generate.ts')
 const { defaultPage } = load(root + '/src/math/catalog.ts')
@@ -80,10 +82,11 @@ for (const doc of docs) {
     sourceBlocks += source.length
   }
 
-  const visuals = active.filter(item => item.theoryBlock.kind === 'image-row')
+  const visuals = active.flatMap(({ theoryBlock }) => theoryBlock.kind === 'image-row' ? theoryBlock.cells
+    : theoryBlock.kind === 'image' ? [theoryBlock] : [])
   assert(visuals.length > 0, doc.typeId)
-  for (const { theoryBlock } of visuals) for (const scene of theoryBlock.cells) {
-    assert(scene.alt && scene.caption && scene.src.endsWith('.webp'), doc.typeId)
+  for (const scene of visuals) {
+    assert(scene.alt && scene.src.endsWith('.webp'), doc.typeId)
     illustrations.add(scene.src)
   }
   assert(a4.every(sheet => sheet.items.at(-1).theoryBlock.kind !== 'heading'), doc.typeId)
@@ -104,19 +107,44 @@ const map = theoryDocByTypeId['gram-e6-theorie']
 assert.equal(falcLessonBlocks(map)[1].cells.length, 2)
 
 const etre = configFor(theoryDocByTypeId['gram-m2-theorie'])
-const guidedEtre = buildWorksheets([etre], 1).flatMap(sheet => sheet.items)
-const stage = role => guidedEtre.filter(item => item.studyTheoryRole === role).map(item => item.theoryBlock)
-const dialogues = stage('discovery').filter(block => block.kind === 'image')
-assert.equal(dialogues.length, 2)
-assert(dialogues.every(block => block.speech?.length === 2))
-assert.match(dialogues[1].speech[0], /Tu \{verbe\}es\{\/verbe\} étudiant/)
+const etreSheets = buildWorksheets([etre], 1)
+assert.equal(etreSheets.length, 3)
+assert.equal(buildWorksheets([pageForA5Half(etre, 'left')], 1).length, 4)
+const modelEtre = etreSheets.flatMap(sheet => sheet.items)
+assert(modelEtre.every(item => item.grammarStudy.blackFrames))
+const everyBreak = buildWorksheets([{ ...etre, tcfPageBreakAfter: modelEtre.map(() => true) }], 1)
+assert.deepEqual(everyBreak.map(({ items }) => [...new Set(items.map(item => item.studyTheoryRole).filter(Boolean))]), [
+  ['objective', 'words'], ['discovery'], ['rule'], ['example'], ['practice'], ['warning'], ['summary'],
+])
+assert.equal(buildWorksheets([{ ...etre, tcfPageBreakAfter: modelEtre.map(() => false) }], 1).length, 1)
+const stage = role => modelEtre.filter(item => item.studyTheoryRole === role).map(item => item.theoryBlock)
+const [comic] = stage('discovery')
+assert.equal(stage('discovery').length, 1)
+assert.equal(comic.kind, 'image')
+assert.equal(comic.speech, undefined)
+for (const line of ['Bonjour ! Je suis Léa.', 'Bonjour, Léa ! Je suis Karim.', 'Tu es étudiant ?', 'Oui, je suis étudiant.']) {
+  assert(comic.alt.includes(line), line)
+}
+const rules = stage('rule')
+assert.deepEqual(rules.filter(block => block.kind === 'table').map(block => block.headers), [
+  ['{c}Qui ?{/c}', '{c}Où ?{/c}', '{c}Comment ?{/c}'],
+  ['Sujet', 'Verbe', 'Information'],
+])
+assert.equal(rules.at(-1).text, '{g}Verbe{/g} = le mot qui change avec la personne.')
 const conjugation = stage('example').find(block => block.kind === 'table')
-assert.deepEqual(conjugation.headers, ['Sujet', 'Verbe', 'Exemple'])
-assert.deepEqual(conjugation.rows.map(row => row[1].replace(/\{\/?verbe\}/gu, '')), ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'])
-const illustratedModels = stage('practice').filter(block => block.kind === 'image-row')
-assert(illustratedModels.every(block => block.captionBeforeImage))
-assert.equal(new Set(illustratedModels.flatMap(block => block.cells.map(cell => cell.src))).size, 5)
-assert.match(JSON.stringify(stage('warning')), /J’ai 20 ans/)
+assert.deepEqual(conjugation.rows.map(row => row[1]), ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'].map(form => `{c}${form}{/c}`))
+assert.deepEqual(stage('practice').map(block => block.label), ['Qui es-tu ?', 'Où es-tu ?', 'Comment es-tu ?'])
+assert.deepEqual(stage('practice')[0].cells.map(cell => cell.example), ['Je {c}suis{/c} cuisinier.', 'Je {c}suis{/c} Sacha.'])
+assert.equal(stage('practice')[1].cells[0].example, 'Je {c}suis{/c} à la maison.')
+assert.deepEqual(stage('practice')[2].cells.map(cell => cell.example), ['Je {c}suis{/c} content.', 'Je {c}suis{/c} blonde.'])
+assert.deepEqual(stage('warning').find(block => block.feedback === 'badges').items, [
+  { wrong: 'Je {c}suis{/c} 20 ans.', text: '{g}J’ai 20 ans.{/g}' },
+])
+const summary = stage('summary')
+assert(summary.every(block => ['paragraph', 'image'].includes(block.kind)))
+assert(summary.some(block => block.kind === 'image' && block.src.endsWith('/carte-mentale-etre.webp')))
+const guidedEtre = guidedGrammarItems(etreGuide, 'a4')
+assert.deepEqual(tryGenerateGrammaireBlock({ ...etre, tcfPageBreakAfter: guidedEtre.map(() => false) }, 1).items, guidedEtre)
 const sourceEtre = sourceGrammarTheoryItems(theoryDocByTypeId[etre.exerciseType])
 assert.deepEqual(tryGenerateGrammaireBlock({ ...etre, tcfPageBreakAfter: sourceEtre.map(() => false) }, 1).items, sourceEtre)
 const oldBreaks = [false, false, false, false, true, false]
