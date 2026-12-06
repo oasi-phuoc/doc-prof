@@ -84,10 +84,19 @@
 .picture-match-column { display: grid; grid-template-rows: repeat(6, 17mm); gap: 1mm; }
 .picture-match-card { display: grid; align-content: center; border: 1px solid #85778a; border-radius: 1mm; padding: .8mm; text-align: center; font-size: .87em; }
 .picture-match svg { width: 100%; height: 107mm; }
-.picture-base-ten { display: flex; gap: .8mm; justify-content: center; }
-.picture-base-ten > span { display: grid; grid-template-columns: repeat(3, auto); gap: .3mm; }
-.picture-ten, .picture-unit { border: 1px solid #866d99; border-radius: 1px; font-size: 6pt; padding-inline: .35mm; line-height: 1; }
-.picture-unit { width: 2.1mm; height: 2mm; background: #eedaf4; }
+.picture-base-ten {
+  --base-ten-rod-width: 7.5mm;
+  --base-ten-cube-width: 2.6mm;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 1mm;
+}
+.picture-base-ten > .base-ten-pieces {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: .35mm;
+}
 .picture-place-entry, .picture-tile-activity p { margin: 0; }
 .picture-place-choices { display: inline-flex; gap: 1mm; margin-inline-start: 1mm; }
 .picture-place-choices .picture-choice { padding: .3mm 1.2mm; min-width: 4mm; }

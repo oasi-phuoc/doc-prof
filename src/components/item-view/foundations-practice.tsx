@@ -1,30 +1,5 @@
 import type { MathItem, PreviewMode } from '@/math/types'
 import { formatMenuPrice } from '@/math/foundations-practice'
-import plate from '@/math/media/base-ten/plaque.png'
-import rod from '@/math/media/base-ten/barre.png'
-import cube from '@/math/media/base-ten/cube.png'
-
-export function BaseTenCollection({ collection }: { collection: NonNullable<MathItem['baseTen']> }) {
-  const groups = [
-    { label: 'Plaques', image: plate, style: 'plate', count: collection.hundreds },
-    { label: 'Barres', image: rod, style: 'rod', count: collection.tens },
-    { label: 'Cubes', image: cube, style: 'cube', count: collection.ones },
-  ]
-  return (
-    <div className="math-base-ten">
-      {groups.map(({ label, image, style, count }) => (
-        <div key={label} className={`math-base-ten-group math-base-ten-${style}`}>
-          <b>{label}</b>
-          <div className="math-base-ten-tiles" role="img" aria-label={`${label} : ${count}`}>
-            {count === 0 ? <span aria-hidden="true">–</span> : Array.from({ length: count }, (_, i) => (
-              <img key={i} src={image} alt="" />
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
 
 export function MenuPriceTable({ prices }: { prices: NonNullable<MathItem['menuPrices']> }) {
   return (

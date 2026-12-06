@@ -103,7 +103,8 @@ import { RealMapFigure, RealMapQuestions } from './item-view/real-map'
 import { FundamentalLength, FundamentalShape } from './item-view/fundamental-practice'
 import { MathTheoryView } from './item-view/math-theory'
 import { SocieteSupportView } from '@/societe/SupportView'
-import { BaseTenCollection, LengthUnitComparison, MenuPriceTable } from './item-view/foundations-practice'
+import { LengthUnitComparison, MenuPriceTable } from './item-view/foundations-practice'
+import { BaseTenCollection } from './item-view/base-ten'
 import { FunctionValueTable, NumberLinePractice } from './item-view/number-representations'
 
 const exerciseImages = import.meta.glob<string>(['../math/media/angles/*.png', '../math/media/cube-nets/*.png'], {

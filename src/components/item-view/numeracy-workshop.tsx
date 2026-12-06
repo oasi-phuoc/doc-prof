@@ -1,6 +1,7 @@
 import { Fragment, type CSSProperties } from 'react'
 import type { NumberWorkshop } from '@/math/numeracy-workshop'
 import type { PreviewMode } from '@/math/types'
+import { BaseTenCollection } from './base-ten'
 import './numeracy-workshop.css'
 
 const colors = ['#e9ad20','#d7635b','#329cba','#7aa843','#8877ac']
@@ -14,13 +15,11 @@ const labels = { moutons:'Les moutons', feuilles:'Les feuilles', billes:'Les bil
 const total = ([a,b,c]:readonly number[]) => a!*100+b!*10+c!
 const blank = (value:string|number, solved:boolean) => <span className="numeracy-blank">{solved?value:' '}</span>
 
-function Pieces({ counts, money }: { counts: readonly number[]; money?:boolean }) {
-  return <div className={`numeracy-pieces${money?' is-money':''}`}>{counts.map((count,index)=><div key={index}>
-    <strong>{money ? ['100 CHF','10 CHF','1 CHF'][index] : ['100 · Plaques','10 · Barres','1 · Cubes'][index]}</strong>
+function MoneyPieces({ counts }: { counts: readonly number[] }) {
+  return <div className="numeracy-pieces">{counts.map((count,index)=><div key={index}>
+    <strong>{['100 CHF','10 CHF','1 CHF'][index]}</strong>
     <div className="numeracy-pieces-group">
-      {Array.from({length:count},(_,i)=><i key={i} data-piece={index}>
-        {money ? [100,10,1][index] : ''}
-      </i>)}
+      {Array.from({length:count},(_,i)=><i key={i} data-piece={index}>{[100,10,1][index]}</i>)}
     </div>
   </div>)}</div>
 }
@@ -86,9 +85,11 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
     case 'axis':return <Axis data={data} solved={solved}/>
     case 'base-ten': {
       const value=total(data.amount)
+      const [hundreds, tens, ones] = data.amount
       return <div className="numeracy-base-ten">
         <p>{data.exchange?'Fais des échanges. Utilise le moins de pièces possible.':data.money?'Quelle somme est représentée ?':'Quel nombre est représenté ?'}</p>
-        <Pieces counts={data.amount} money={data.money}/>
+        {data.money ? <MoneyPieces counts={data.amount} />
+          : <BaseTenCollection collection={{ hundreds, tens, ones }} showValues />}
         {data.exchange&&<div className="numeracy-chips">
           {[Math.floor(value/100),Math.floor(value/10)%10,value%10].map((part,i)=><Fragment key={i}>{blank(part,solved)} {data.money?['billets de 100','billets de 10','pièces de 1'][i]:['plaques','barres','cubes'][i]}</Fragment>)}
         </div>}

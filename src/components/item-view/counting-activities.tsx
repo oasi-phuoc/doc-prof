@@ -1,5 +1,6 @@
 import { numberToFrench } from '@/francais/french-numbers'
 import { countingDotPattern, type CountingActivity } from '@/math/counting'
+import { BaseTenPieces } from './base-ten'
 import { ChoiceNumber, PictureAnswer, TileGrid } from './picture-elements'
 
 type NumberLineActivity = Extract<CountingActivity, { kind: 'line' }>
@@ -80,9 +81,9 @@ export function CountingActivityView({ activity, show }: { activity: CountingAct
         const tens = Math.floor(value / 10), units = value % 10
         return <div key={value} className="picture-match-card">
           {display === 'number' ? value : display === 'words' ? numberToFrench(value) : display === 'parts'
-            ? <Decomposition tens={tens} units={units} /> : <span className="picture-base-ten" aria-label={`${tens} dizaines et ${units} unités`}>
-              <span>{Array.from({ length: tens }, (_, i) => <span className="picture-ten" key={i}>10</span>)}</span>
-              <span>{Array.from({ length: units }, (_, i) => <span className="picture-unit" key={i} />)}</span>
+            ? <Decomposition tens={tens} units={units} /> : <span className="picture-base-ten" role="img" aria-label={`${tens} dizaines et ${units} unités`}>
+              <BaseTenPieces kind="rod" count={tens} />
+              <BaseTenPieces kind="cube" count={units} />
             </span>}
         </div>
       })}</div>

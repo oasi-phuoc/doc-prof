@@ -1,0 +1,38 @@
+.math-base-ten {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 1.5mm;
+  margin-bottom: var(--ex-prompt-gap);
+  font-size: .85em;
+}
+
+.base-ten-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: .7mm;
+}
+
+.math-base-ten-group > .base-ten-pieces { margin-top: 1mm; }
+
+.base-ten-pieces > img {
+  display: block;
+  flex: none;
+  width: var(--base-ten-piece-width);
+  height: auto;
+}
+
+.base-ten-pieces[data-base-ten-kind="plate"] { --base-ten-piece-width: var(--base-ten-plate-width, 14mm); }
+.base-ten-pieces[data-base-ten-kind="rod"] { --base-ten-piece-width: var(--base-ten-rod-width, 11mm); }
+.base-ten-pieces[data-base-ten-kind="cube"] { --base-ten-piece-width: var(--base-ten-cube-width, 3.5mm); }
+
+.a5-half .math-base-ten {
+  --base-ten-plate-width: 12mm;
+  --base-ten-rod-width: 9.5mm;
+  --base-ten-cube-width: 3.2mm;
+}
+
+.a5-half [data-exercise-type="nombres-groupements-guide"] .math-base-ten {
+  --base-ten-plate-width: 10.5mm;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, .9fr);
+}

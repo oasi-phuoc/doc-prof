@@ -20,13 +20,11 @@
 .numeracy-pieces{display:grid;grid-template-columns:1.2fr 1.1fr 1fr;gap:1mm;margin:.25em 0}
 .numeracy-pieces strong{font-size:.83em}
 .numeracy-pieces-group{display:flex;gap:1mm;flex-wrap:wrap;align-items:start}
-.numeracy-pieces i{display:grid;place-content:center;font-style:normal;font-weight:700;color:#20323b;flex:none;border:1px solid #586c79;--grid:linear-gradient(90deg,#4e677c66 1px,transparent 1px),linear-gradient(#4e677c66 1px,transparent 1px)}
-.numeracy-pieces [data-piece="0"]{width:10mm;height:10mm;background:var(--grid),#ec96ad;background-size:10% 10%}
-.numeracy-pieces [data-piece="1"]{width:10mm;height:1.5mm;background:var(--grid),#88c7e8;background-size:10% 100%}
-.numeracy-pieces [data-piece="2"]{width:2.2mm;height:2.2mm;background:#9dd291}
-.numeracy-pieces.is-money [data-piece="0"],.numeracy-pieces.is-money [data-piece="1"]{width:10mm;height:5mm;background:#a4daf0;font-size:.75em}
-.numeracy-pieces.is-money [data-piece="1"]{background:#f6c389}
-.numeracy-pieces.is-money [data-piece="2"]{width:4mm;height:4mm;border-radius:50%;background:#d0d7df;font-size:.7em}
+.numeracy-pieces i{display:grid;place-content:center;font-style:normal;font-weight:700;color:#20323b;flex:none;border:1px solid #586c79}
+.numeracy-pieces [data-piece="0"],.numeracy-pieces [data-piece="1"]{width:10mm;height:5mm;background:#a4daf0;font-size:.75em}
+.numeracy-pieces [data-piece="1"]{background:#f6c389}
+.numeracy-pieces [data-piece="2"]{width:4mm;height:4mm;border-radius:50%;background:#d0d7df;font-size:.7em}
+.numeracy-base-ten .math-base-ten{margin:.25em 0}
 .large-number-collection h3,.numeracy-group h3{margin:0 0 .2em;font-size:1em}
 .large-number-collection p,.numeracy-base-ten p,.numeracy-group p,.numeracy-throws p{margin:0 0 .2em}
 .large-number-objects{display:grid;grid-template-columns:repeat(15,1fr);align-items:center;gap:1px;padding:.25em;border-radius:.7em}
@@ -72,7 +70,5 @@
 .a5-half .numeracy-throw-zone i{width:2mm;height:2mm}
 .numeracy-axis-tick[data-edge="first"] span { transform:translateX(0); }
 .numeracy-axis-tick[data-edge="last"] span { transform:translateX(-100%); }
-.a5-half .numeracy-pieces [data-piece="0"]{width:8mm;height:8mm}
-.a5-half .numeracy-pieces [data-piece="1"]{width:8mm;height:1.3mm}
-.a5-half .numeracy-pieces.is-money [data-piece="0"],.a5-half .numeracy-pieces.is-money [data-piece="1"]{width:7mm;height:3.4mm}
-.a5-half .numeracy-pieces.is-money [data-piece="2"]{width:3mm;height:3mm}
+.a5-half .numeracy-pieces [data-piece="0"],.a5-half .numeracy-pieces [data-piece="1"]{width:7mm;height:3.4mm}
+.a5-half .numeracy-pieces [data-piece="2"]{width:3mm;height:3mm}

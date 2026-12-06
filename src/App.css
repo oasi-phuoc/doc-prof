@@ -6204,15 +6204,6 @@ textarea.pill-input,
 }
 .tcm-cfr-audio-btn:disabled{opacity:.5;cursor:default}
 .math-exercise-image{display:block;width:100%;height:23mm;object-fit:contain;object-position:center;margin-bottom:var(--ex-prompt-gap)}
-.math-base-ten{
-  display:grid;grid-template-columns:minmax(0, 4fr) minmax(0, 2fr) minmax(0, 1.4fr);
-  gap:1.5mm;margin-bottom:var(--ex-prompt-gap);font-size:.85em
-}
-.math-base-ten-tiles{display:flex;align-items:flex-start;flex-wrap:wrap;gap:.65mm;margin-top:1mm}
-.math-base-ten-tiles img{display:block;flex:none;object-fit:fill}
-.math-base-ten-plate img{width:9mm;height:9mm}
-.math-base-ten-rod img{width:9mm;height:.9mm}
-.math-base-ten-cube img{width:.9mm;height:.9mm}
 .math-problem-help{font-size:.8em;margin-block:1.5mm}
 .math-problem-pictures{display:flex;flex-wrap:wrap;gap:2mm 3mm}
 .math-problem-pictures figure{display:grid;justify-items:center;max-width:30mm;margin:0;text-align:center;line-height:1.2}
@@ -7256,8 +7247,6 @@ textarea.pill-input,
   background: #e8f1f9;
 }
 .math-fundamental-length span:first-child { background: #f5ebdd; }
-[data-exercise-type='nombres-groupements-guide'] .math-base-ten-rod img { height: 1.7mm; }
-[data-exercise-type='nombres-groupements-guide'] .math-base-ten-cube img { width: 2.8mm; height: 2.8mm; }
 [data-exercise-type='nombres-groupements-guide'] .prompt-stack-text,
 [data-exercise-type='decimaux-droite-guide'] .prompt-stack-text,
 [data-exercise-type='figures-nommer-guide'] .prompt-stack-text,
@@ -7546,10 +7535,4 @@ svg[data-diagram-source='ready'] { display: none !important; }
 [data-real-map-part='combined'] .real-map-questions > ol { margin-top: 1mm; }
 [data-real-map-part='combined'] .real-map-questions > ol > li + li { margin-top: 1.5mm; }
 
-[data-exercise-type='nombres-groupements'] .math-base-ten { grid-template-columns: 1.3fr 1fr .9fr; }
-[data-exercise-type='nombres-groupements'] .math-base-ten-tiles { gap: 1mm; }
-[data-exercise-type='nombres-groupements'] .math-base-ten-plate img { width: 16mm; height: 16mm; filter: sepia(1) saturate(4) hue-rotate(155deg); }
-[data-exercise-type='nombres-groupements'] .math-base-ten-rod img { width: 15mm; height: 2.2mm; filter: sepia(1) saturate(5) hue-rotate(335deg); }
-[data-exercise-type='nombres-groupements'] .math-base-ten-cube img { width: 3.8mm; height: 3.8mm; filter: sepia(1) saturate(5) hue-rotate(55deg); }
-.a5-half [data-exercise-type='nombres-groupements'] .math-base-ten-plate img { width: 12mm; height: 12mm; }
 .a5-half .math-sion-map.is-geneva figure { max-width: 101mm; }
