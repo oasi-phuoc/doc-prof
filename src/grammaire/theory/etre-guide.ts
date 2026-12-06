@@ -1,16 +1,23 @@
-import type { TheoryImageCell } from '@/francais/grammar-theory'
+import type { GrammarTheoryBlock, TheoryImageCell, TheoryImageRow } from '@/francais/grammar-theory'
 import { p, table } from './falc-sheet'
 import type { GuidedGrammarTheory } from './guided-theory'
 
 const imageDirectory = '/lib/images/grammaire/falc/etre/'
-const sourceDirectory = '/lib/images/grammaire/theorie/source/'
 
 function visual(name: string, alt: string) {
   return { src: `${imageDirectory}${name}.webp`, alt }
 }
 
-function phrase(subject: string, verb: string, information: string, sign = '.') {
-  return `{sujet}${subject}{/sujet} {verbe}${verb}{/verbe} {fin}${information}{/fin}${sign}`
+function dialoguePicture(name: string, alt: string, speech: [string, string]): GrammarTheoryBlock {
+  return { kind: 'image', ...visual(name, alt), caption: '', speech }
+}
+
+function verb(form: string) {
+  return `{verbe}${form}{/verbe}`
+}
+
+function phrase(subject: string, form: string, information: string) {
+  return `{sujet}${subject}{/sujet} ${verb(form)} {fin}${information}{/fin}.`
 }
 
 const people = [
@@ -22,51 +29,49 @@ const people = [
   { pronouns: 'Ils / Elles', form: 'sont', example: phrase('Ils', 'sont', 'à l’école'), image: visual('ils-elles', 'Une main montre deux hommes.') },
 ]
 
-const models: TheoryImageCell[] = [
+const situations: TheoryImageCell[] = [
   {
-    ...visual('lea-badge', 'Léa porte un badge avec son prénom.'),
-    imageLabel: { text: 'Léa', x: 64.7, y: 69 },
-    caption: 'Qui es-tu ?',
-    example: `${phrase('Je', 'suis', 'Léa')}/n${phrase('Il', 'est', 'professeur')}`,
+    ...visual('lea-badge', 'Léa montre son badge, sur lequel on lit son prénom.'),
+    caption: `Qui ${verb('es')}-tu ?`,
+    example: phrase('Je', 'suis', 'Léa'),
   },
   {
-    ...visual('karim-gare', 'Karim est devant la gare.'),
-    caption: 'Où es-tu ?',
-    example: `${phrase('Je', 'suis', 'à la gare')}/n${phrase('Il', 'est', 'à la maison')}`,
+    ...visual('karim-gare', 'Karim se tient devant la gare.'),
+    caption: `Où ${verb('es')}-tu ?`,
+    example: phrase('Je', 'suis', 'à la gare'),
   },
   {
     ...visual('lea-sourire', 'Léa sourit.'),
-    caption: 'Comment es-tu ?',
-    example: `${phrase('Je', 'suis', 'contente')}/nAutre exemple · ${phrase('Elle', 'est', 'fatiguée')}`,
+    caption: `Comment ${verb('es')}-tu ?`,
+    example: phrase('Je', 'suis', 'contente'),
   },
   {
-    src: `${sourceDirectory}etre-cuisinier.webp`,
-    alt: 'Un cuisinier prépare un plat.',
-    caption: 'Tu es cuisinier ?',
-    example: `Oui, ${phrase('je', 'suis', 'cuisinier')}`,
+    ...visual('professeur', 'Un professeur tient un livre devant un tableau.'),
+    caption: `Qui ${verb('est')}-il ?`,
+    example: phrase('Il', 'est', 'professeur'),
   },
   {
-    src: `${sourceDirectory}etre-suisse.webp`,
-    alt: 'Une femme montre son passeport suisse.',
-    caption: 'Tu es suisse ?',
-    example: `Oui, ${phrase('je', 'suis', 'suisse')}`,
+    ...visual('maison', 'Karim est à l’entrée de sa maison.'),
+    caption: `Où ${verb('est')}-il ?`,
+    example: phrase('Il', 'est', 'à la maison'),
   },
 ]
 
+function models(label: string, cells: TheoryImageCell[]): TheoryImageRow {
+  return { kind: 'image-row', label, captionBeforeImage: true, cells }
+}
+
 function shortForm({ pronouns, form }: (typeof people)[number]) {
-  return `{sujet}${pronouns.toLowerCase()}{/sujet} {verbe}${form}{/verbe}`
+  return `{sujet}${pronouns}{/sujet} ${verb(form)}`
 }
 
 export const etreGuide = {
   title: 'Être au présent',
   level: 'A1',
-  frames: 'black',
   stages: [
     {
       role: 'objective',
-      blocks: [
-        p('{g}Tu apprends à{/g}/nDire qui tu es./nDire où tu es./nDire comment tu es.'),
-      ],
+      blocks: [p('{g}Tu apprends à{/g}/nDire qui tu es./nDire où tu es./nDire comment tu es.')],
     },
     {
       role: 'words',
@@ -82,8 +87,8 @@ export const etreGuide = {
       blocks: [
         p('{g}Les pronoms sujets{/g}'),
         {
-          kind: 'image-row', label: 'Les mots de la fiche précédente',
-          cells: people.map(({ pronouns, image }) => ({ ...image, caption: pronouns.toLowerCase() })),
+          kind: 'image-row', label: 'Les pronoms sujets',
+          cells: people.map(({ pronouns, image }) => ({ ...image, caption: pronouns })),
         },
       ],
     },
@@ -92,35 +97,24 @@ export const etreGuide = {
       layout: 'dialogue',
       blocks: [
         p('Léa arrive dans la classe. Elle parle avec Karim.'),
-        {
-          kind: 'section', role: 'regarder', blocks: [
-            { kind: 'image', ...visual('dialogue-lea', 'Léa salue Karim en entrant en classe.'), caption: '' },
-            {
-              kind: 'section', role: 'regarder', blocks: [
-                p(`{g}Léa{/g} : « Bonjour ! ${phrase('Je', 'suis', 'Léa')} »`),
-                p(`{g}Karim{/g} : « Bonjour, Léa ! ${phrase('Je', 'suis', 'Karim')} »`),
-              ],
-            },
-            { kind: 'image', ...visual('dialogue-karim', 'Karim parle à Léa dans la classe.'), caption: '' },
-            {
-              kind: 'section', role: 'regarder', blocks: [
-                p(`{g}Léa{/g} : « ${phrase('Tu', 'es', 'étudiant', ' ?')} »`),
-                p(`{g}Karim{/g} : « Oui, ${phrase('je', 'suis', 'étudiant')} »`),
-              ],
-            },
-          ],
-        },
-        p('Regarde les mots en couleur. C’est le verbe {verbe}être{/verbe}.'),
+        dialoguePicture('dialogue-rencontre', 'Léa salue Karim.', [
+          `{g}Léa{/g}/nBonjour ! Je ${verb('suis')} Léa.`,
+          `{g}Karim{/g}/nBonjour, Léa ! Je ${verb('suis')} Karim.`,
+        ]),
+        dialoguePicture('dialogue-etudiant', 'Léa pose une question à Karim. Il lui répond.', [
+          `{g}Léa{/g}/nTu ${verb('es')} étudiant ?`,
+          `{g}Karim{/g}/nOui, je ${verb('suis')} étudiant.`,
+        ]),
+        p(`Regarde les mots en couleur. C’est le verbe ${verb('être')}.`),
       ],
     },
     {
       role: 'rule',
       blocks: [
-        p('Le {verbe}verbe{/verbe} change avec le {sujet}sujet{/sujet}.'),
-        table(['{sujet}Sujet{/sujet} +', '{verbe}Être{/verbe} +', '{fin}Information{/fin}'], [
-          ['↓ {sujet}Je{/sujet}', '↓ {verbe}suis{/verbe}', '↓ {fin}à l’école{/fin}.'],
-        ], false),
-        p('« {verbe}Suis{/verbe} » et « {verbe}es{/verbe} » sont deux formes.'),
+        p('Le verbe change avec le sujet.'),
+        table(['Sujet', 'Verbe', 'Information'], [
+          ['{sujet}Je{/sujet}', verb('suis'), '{fin}à l’école{/fin}.'],
+        ]),
       ],
     },
     {
@@ -129,32 +123,26 @@ export const etreGuide = {
       blocks: [
         {
           kind: 'table', headers: ['Sujet', 'Verbe', 'Exemple'], colHeader: true, rowHeader: true,
-          widths: [25, 20, 55],
-          rows: people.map(({ pronouns, form, example }) => [
-            `{sujet}${pronouns}{/sujet}`, `{verbe}${form}{/verbe}`, example,
-          ]),
+          widths: [27, 18, 55],
+          rows: people.map(({ pronouns, form, example }) => [pronouns, verb(form), example]),
         },
-        p('« Vous » peut parler à 1 personne.'),
-        p('On entend {g}« è »{/g} (es, est), {g}« vou-zète »{/g} (vous êtes).'),
+        p('« Vous » peut parler à une personne.'),
       ],
     },
     {
       role: 'practice',
-      blocks: [{
-        kind: 'section', role: 'regarder',
-        blocks: [
-          { kind: 'image-row', label: 'Qui, où et comment', cells: models.slice(0, 3) },
-          { kind: 'image-row', label: 'Métier et nationalité', cells: models.slice(3) },
-        ],
-      }],
+      blocks: [
+        models('Se présenter, dire où on est et dire comment on se sent', situations.slice(0, 3)),
+        models('Présenter une autre personne et dire où elle est', situations.slice(3)),
+        p(`{g}Autre exemple{/g} · ${phrase('Elle', 'est', 'fatiguée')}`),
+      ],
     },
     {
       role: 'warning',
       blocks: [
-        p('{g}1. Pour l’âge, on ne dit pas « je suis ».{/g}'),
-        p('FAUX   Je suis 20 ans./nJUSTE   {g}J’ai 20 ans.{/g}'),
-        p('{g}2. À l’oral, « on est » veut dire « nous sommes ».{/g}'),
-        p(`${phrase('On', 'est', 'amis')} = ${phrase('Nous', 'sommes', 'amis')}`),
+        p(`{g}Pour ton âge, dis « j’ai ».{/g}/n✗ Je ${verb('suis')} 20 ans./n✓ {g}J’ai 20 ans.{/g}`),
+        p(`À l’oral, « on ${verb('est')} » peut remplacer « nous ${verb('sommes')} ».`),
+        p(`Écris « tu ${verb('es')} » et « il ${verb('est')} »./n« ${verb('Es')} » et « ${verb('est')} » se prononcent pareil.`),
       ],
     },
     {
@@ -165,12 +153,11 @@ export const etreGuide = {
           [shortForm(people[0]!), shortForm(people[3]!)],
           [shortForm(people[1]!), shortForm(people[4]!)],
           [shortForm(people[2]!), shortForm(people[5]!)],
-        ], false),
-        p('Pour ton âge, dis « J’ai ».'),
-        p('{verbe}Être{/verbe} change avec le {sujet}sujet{/sujet}.'),
-        p('{verbe}Être{/verbe} → Qui ? · Où ? · Comment ?'),
+        ]),
+        p('Pour ton âge, dis « j’ai ».'),
+        table(['', verb('Être'), ''], [['↙/nQui ?', '↓/nOù ?', '↘/nComment ?']]),
       ],
     },
   ],
-  pageStarts: { a4: ['example'], a5: ['rule', 'example', 'practice', 'summary'] },
+  pageStarts: { a4: ['example'], a5: ['discovery', 'example', 'practice', 'summary'] },
 } satisfies GuidedGrammarTheory

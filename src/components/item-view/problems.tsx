@@ -373,6 +373,18 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
   }
   if (block.kind === 'page') return null
   if (block.kind === 'image') {
+    if (block.speech) {
+      return (
+        <figure className="theory-dialogue-image">
+          <WorksheetImage src={block.src} alt={block.alt} width={640} height={480} />
+          <figcaption>
+            {block.speech.map((text, index) => <span className="theory-dialogue-bubble" key={index}>
+              <TheoryInlineContent text={text} />
+            </span>)}
+          </figcaption>
+        </figure>
+      )
+    }
     return (
       <figure className="grammar-support-image">
         <WorksheetImage src={block.src} alt={block.alt} />
@@ -388,22 +400,17 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
           <th key={index} scope="col">{heading}</th>)}</tr></thead>}
         <tbody>
           {theoryImageRows(block).map((row, index) => <tr key={index}>
-            {row.map(({ src, alt, caption, description, example, imageLabel }) => (
+            {row.map(({ src, alt, caption, description, example }) => (
               <td key={caption}>
+                {block.captionBeforeImage && <p className="theory-scene-question"><TheoryInlineContent text={caption} /></p>}
                 <figure>
-                  {src && imageLabel ? (
-                    <span className="theory-labeled-image">
-                      <WorksheetImage src={src} alt={alt} />
-                      <span className="theory-image-label" aria-hidden="true"
-                        style={{ left: `${imageLabel.x}%`, top: `${imageLabel.y}%` }}>{imageLabel.text}</span>
-                    </span>
-                  ) : src ? <WorksheetImage src={src} alt={alt} /> : (
+                  {src ? <WorksheetImage src={src} alt={alt} /> : (
                     <div className="theory-image-placeholder" aria-label={`Image à ajouter. ${alt}`} role="img">
                       <span>Image à ajouter</span>
                     </div>
                   )}
                   <figcaption>
-                    <strong>{caption}</strong>
+                    {!block.captionBeforeImage && <strong>{caption}</strong>}
                     {description && <span>{description}</span>}
                     {example && <span className="theory-scene-example"><TheoryRichText text={example} /></span>}
                   </figcaption>

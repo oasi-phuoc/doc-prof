@@ -56,10 +56,7 @@ function ImageFields({ image, onChange, description }: {
 }) {
   return (
     <>
-      <ImageField durable label="Illustration" value={image.src} onChange={(src) =>
-        onChange({ src, ...(image.imageLabel && src !== image.src ? { imageLabel: undefined } : {}) })} />
-      {image.imageLabel && <TextField label="Texte sur l’image" value={image.imageLabel.text} onChange={(text) =>
-        onChange({ imageLabel: { ...image.imageLabel!, text } })} />}
+      <ImageField durable label="Illustration" value={image.src} onChange={(src) => onChange({ src })} />
       <TextField label="Texte alternatif" value={image.alt} onChange={(alt) => onChange({ alt })} />
       <TextField label="Légende" value={image.caption} onChange={(caption) => onChange({ caption })} />
       {description && <TextField label="Description" value={image.description ?? ''} onChange={(text) => onChange({ description: text })} />}
@@ -85,8 +82,16 @@ function BlockFields({ block, update, removable, remove }: BlockEditing) {
             ? () => update({ ...block, blocks: withoutAt(block.blocks, index) })
             : remove} />
       ))
-    case 'image':
-      return <ImageFields image={block} onChange={(patch) => update({ ...block, ...patch })} />
+    case 'image': {
+      const speech = block.speech
+      return <>
+        <ImageFields image={block} onChange={(patch) => update({ ...block, ...patch })} />
+        {speech && <>
+          <TextField label="Bulle de gauche" value={speech[0]} onChange={(text) => update({ ...block, speech: [text, speech[1]] })} multiline />
+          <TextField label="Bulle de droite" value={speech[1]} onChange={(text) => update({ ...block, speech: [speech[0], text] })} multiline />
+        </>}
+      </>
+    }
     case 'image-row':
       return (
         <>

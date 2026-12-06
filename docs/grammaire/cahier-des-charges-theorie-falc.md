@@ -43,7 +43,7 @@ Le catalogue compte **98 fiches actives dans 19 thèmes**. L’archive contient 
 
 ### Fiche pilote « Être au présent »
 
-La fiche A1 suit le cadre des additions. Elle montre d’abord une rencontre en classe, puis trois façons d’employer « être ». La deuxième page donne les formes, les modèles à l’oral, les deux pièges et le résumé. Les illustrations WebP montrent des adultes variés. Elles reprennent le style TCF avec un fond transparent. Le sous-thème « Être » garde son lien vers la fiche et ses exercices.
+La fiche A1 suit le cadre des additions. Dans « Je découvre », Léa et Karim parlent dans deux vignettes avec des bulles. « Je forme » présente les six formes d’« être » dans un tableau. « J’utilise » associe cinq questions à leur illustration et à leur réponse. Les formes d’« être » prennent la couleur du thème. Les illustrations WebP reprennent le style TCF sur fond transparent.
 
 | Source | Reprise dans le générateur |
 |---|---|

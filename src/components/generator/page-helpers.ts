@@ -589,9 +589,6 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
             coordUnitSquares: undefined,
           }),
     continueOnNextPage: isComQcm || isTheory ? (prev?.continueOnNextPage ?? isTheory) : undefined,
-    ...(type.id === 'gram-m2-theorie' && type.id !== prev?.exerciseType
-      ? { tcfPageBreakAfter: undefined, tcfQuestionPageBreakBefore: undefined, continueOnNextPage: true }
-      : {}),
     ...(isSanteType(type.id) && type.id !== prev?.exerciseType
       ? { tcfFormModes: undefined, tcfPageBreakAfter: undefined, tcfQuestionPageBreakBefore: undefined }
       : {}),

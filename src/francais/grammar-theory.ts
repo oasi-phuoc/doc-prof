@@ -5,16 +5,16 @@ export type TheoryExamplesMarker = 'border' | 'puces' | 'trait' | 'numeros'
 
 export type TheoryExampleItem = string | { text: string; wrong?: string }
 
-export type TheoryImageCell = {
-  src: string
-  alt: string
-  caption: string
-  description?: string
-  example?: string
-  imageLabel?: { text: string; x: number; y: number }
-}
+export type TheoryImageCell = { src: string; alt: string; caption: string; description?: string; example?: string }
 
-export type TheoryImageRow = { kind: 'image-row'; label: string; caption?: string; headers?: string[]; cells: TheoryImageCell[] }
+export type TheoryImageRow = {
+  kind: 'image-row'
+  label: string
+  caption?: string
+  headers?: string[]
+  captionBeforeImage?: boolean
+  cells: TheoryImageCell[]
+}
 
 export function theoryImageRows({ headers, cells }: TheoryImageRow): TheoryImageCell[][] {
   const columns = headers?.length || cells.length || 1
@@ -24,7 +24,14 @@ export function theoryImageRows({ headers, cells }: TheoryImageRow): TheoryImage
 
 export type GrammarTheoryBlock =
   | { kind: 'section'; role: 'regarder' | 'expliquer' | 'retenir'; blocks: GrammarTheoryBlock[] }
-  | { kind: 'image'; src: string; alt: string; caption: string; logistiquePlacement?: 'gauche' | 'droite' }
+  | {
+      kind: 'image'
+      src: string
+      alt: string
+      caption: string
+      speech?: [string, string]
+      logistiquePlacement?: 'gauche' | 'droite'
+    }
   | TheoryImageRow
   | { kind: 'practice'; instruction: string; items: { prompt: string; answer: string; explanation: string }[] }
   | { kind: 'heading'; text: string; sub?: boolean; logistiqueFalcTone?: 'notion' | 'action' | 'vigilance' | 'chiffre' }
