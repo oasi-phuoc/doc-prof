@@ -142,8 +142,19 @@ assert.deepEqual(stage('warning').find(block => block.feedback === 'badges').ite
   { wrong: 'Je {c}suis{/c} 20 ans.', text: '{g}J’ai 20 ans.{/g}' },
 ])
 const summary = stage('summary')
-assert(summary.every(block => ['paragraph', 'image'].includes(block.kind)))
+assert.deepEqual(summary.map(block => block.kind), ['examples', 'table', 'image', 'list'])
+assert.deepEqual(summary[0].items, ['Qui ?', 'Où ?', 'Comment ?'])
+assert.deepEqual(summary[1].headers, ['Singulier', 'Pluriel'])
+assert.deepEqual(summary[1].rows, [
+  ['je {c}suis{/c}', 'nous {c}sommes{/c}'],
+  ['tu {c}es{/c}', 'vous {c}êtes{/c}'],
+  ['il, elle, on {c}est{/c}', 'ils, elles {c}sont{/c}'],
+])
 assert(summary.some(block => block.kind === 'image' && block.src.endsWith('/carte-mentale-etre.webp')))
+assert.deepEqual(summary[3].items.map(text => text.split(' | ')[1]), [
+  'Je {c}suis{/c} Melina.', 'Je {c}suis{/c} suisse.', 'Je {c}suis{/c} professeur.',
+  'Je {c}suis{/c} à l’école.', 'Je {c}suis{/c} fatiguée.', 'Je {c}suis{/c} très gentille.',
+])
 const guidedEtre = guidedGrammarItems(etreGuide, 'a4')
 assert.deepEqual(tryGenerateGrammaireBlock({ ...etre, tcfPageBreakAfter: guidedEtre.map(() => false) }, 1).items, guidedEtre)
 const sourceEtre = sourceGrammarTheoryItems(theoryDocByTypeId[etre.exerciseType])

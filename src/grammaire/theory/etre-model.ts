@@ -129,17 +129,32 @@ export const etreModel = {
     },
     {
       role: 'summary',
-      layout: 'mind-map',
+      layout: 'summary-cards',
+      intro: 'Être répond à 3 questions.',
       blocks: [
-        p('{g}Être répond à 3 questions.{/g}'),
+        { kind: 'examples', marker: 'numeros', items: ['Qui ?', 'Où ?', 'Comment ?'] },
+        table(['Singulier', 'Pluriel'], [
+          ['je {c}suis{/c}', 'nous {c}sommes{/c}'],
+          ['tu {c}es{/c}', 'vous {c}êtes{/c}'],
+          ['il, elle, on {c}est{/c}', 'ils, elles {c}sont{/c}'],
+        ]),
         {
           kind: 'image',
           src: '/lib/images/grammaire/falc/etre/carte-mentale-etre.webp',
           alt: 'Carte mentale. Trois branches relient « Être » à « Qui ? », « Où ? » et « Comment ? ».',
           caption: '',
         },
-        p('je {c}suis{/c} · tu {c}es{/c} · il, elle, on {c}est{/c}/nnous {c}sommes{/c} · vous {c}êtes{/c} · ils, elles {c}sont{/c}'),
-        p('{g}J’utilise être pour…{/g}/nDire mon nom, ma nationalité et mon métier./nDire où je {c}suis{/c}, dire mon état et me décrire.'),
+        {
+          kind: 'list', title: 'J’utilise être pour…',
+          items: [
+            '{tab:1}Dire mon nom | Je {c}suis{/c} Melina.',
+            '{tab:1}Dire ma nationalité | Je {c}suis{/c} suisse.',
+            '{tab:1}Dire mon métier | Je {c}suis{/c} professeur.',
+            '{tab:1}Dire où je {c}suis{/c} | Je {c}suis{/c} à l’école.',
+            '{tab:1}Dire mon état | Je {c}suis{/c} fatiguée.',
+            '{tab:1}Me décrire | Je {c}suis{/c} très gentille.',
+          ],
+        },
       ],
     },
   ],
