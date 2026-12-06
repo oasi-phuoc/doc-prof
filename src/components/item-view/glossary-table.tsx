@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { WorksheetSettings } from '@/components/generator/WorksheetSettings'
 import { GlossaryFigure } from '@/components/math/GlossaryFigure'
+import { FORMES_VOCABULARY } from '@/math/glossary-banks'
 import type { WorksheetBlock } from '@/math/types'
 import { TheoryInlineContent } from './theory-marks'
 
@@ -42,6 +43,19 @@ function GlossaryTable({ rows, caption, className = '' }: { rows: GlossaryRow[];
 }
 
 export function MathGlossaryTable({ block, caption }: { block: WorksheetBlock; caption?: string }) {
+  if (block.exerciseType === FORMES_VOCABULARY) {
+    return <>
+      {caption && <h3 className="shape-vocabulary-title">{caption}</h3>}
+      <ul className="shape-vocabulary" aria-label="Vocabulaire des formes">
+        {block.items.map(({ glossary: entry, libreId }, index) => entry && <li key={libreId ?? index}>
+          <figure>
+            {entry.figure && <GlossaryFigure id={entry.figure} />}
+            <figcaption>{entry.term}</figcaption>
+          </figure>
+        </li>)}
+      </ul>
+    </>
+  }
   return <GlossaryTable caption={caption} rows={block.items.flatMap(({ glossary: entry, libreId }, index) => entry ? [{
     key: libreId ?? index,
     term: entry.term,

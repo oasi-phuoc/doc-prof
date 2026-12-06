@@ -2160,6 +2160,20 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .a5-half .glossary-table th,.a5-half .glossary-table td{padding:3px 5px}
 .a5-half .glossary-table img{height:61px}
 .a5-half .glossary-table img[src*="-photo-"]{height:86px}
+.sheet-body > .exercise-block:has(> .shape-vocabulary){
+  display:flex;flex:1 1 0;flex-direction:column;min-height:0;padding-bottom:2mm
+}
+.shape-vocabulary-title{margin:0 0 3mm;color:var(--purple)}
+.shape-vocabulary{
+  list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:minmax(0,1fr);flex:1 1 0;min-height:0;gap:3mm 2mm;padding:0;margin:0;text-align:center
+}
+.shape-vocabulary li{border:.5pt solid var(--line);padding:2mm;min-height:0;break-inside:avoid}
+.shape-vocabulary figure{margin:0;display:flex;flex-direction:column;height:100%;min-height:0}
+.shape-vocabulary img{display:block;flex:1 1 0;width:100%;height:0;min-height:0;object-fit:contain}
+.shape-vocabulary figcaption{flex:none;font-weight:700;line-height:1.2}
+.a5-half .shape-vocabulary{font-size:.8em;gap:1.5mm}
+.a5-half .shape-vocabulary li{padding:1mm}
 .logistique-table-editor>summary{cursor:pointer;font-weight:600}
 .logistique-table-editor fieldset{display:grid;gap:6px;min-width:0;margin:8px 0 0;padding:6px;border:1px solid var(--line)}
 .logistique-exercise-table{

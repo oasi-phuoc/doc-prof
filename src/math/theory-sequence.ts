@@ -1,7 +1,7 @@
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
 import { BASE_TEN_EXCHANGES, NUMBER_RIDDLES, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
-import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
-import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
+import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
+import { COMPLETE_GRID_SQUARES } from './figure-construction'
 import { READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { MISSING_NUMBER_TYPES } from './illustrated-arithmetic'
 
@@ -180,7 +180,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Si le problème demande une longueur, elle doit être positive. Une équation au carré peut avoir deux solutions.', 'Je distingue la valeur d’une racine carrée et les solutions d’une équation au carré.'),
   ],
   figures: [
-    unit('formes', ['figures-familles'], ['figures-nommer', SHAPE_REASONS, COMPLETE_GRID_SQUARES, COMPLETE_FIGURES, RIGHT_ANGLE_WORKSHOP, CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, DESCRIPTION_WORKSHOP, POINT_CLOUD_WORKSHOP, COPY_FIGURES_WORKSHOP],
+    unit('formes', ['figures-familles'], ['figures-nommer', COMPLETE_GRID_SQUARES, CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, COPY_FIGURES_WORKSHOP],
       'Une figure peut être tournée tout en gardant ses propriétés.', 'Je reconnais une famille de figures en regardant son contour et ses côtés.'),
     unit('formes-tournees', ['figures-classer'], ['figures-nommer-guide'],
       'Les longueurs et les angles restent les mêmes quand je tourne une figure.', 'Je compte les côtés et je vérifie leurs longueurs et les angles.'),

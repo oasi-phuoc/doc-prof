@@ -14,7 +14,7 @@ import { isMathProblemHelpType } from '@/math/problem-help'
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
 import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionPageSize, countingCollectionTemplateFor } from '@/math/counting-collections'
 import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, NUMBER_SEQUENCE, type NumeracyVariantType } from '@/math/numeracy-workshop'
-import { SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, type GeometryWorkshopType } from '@/math/geometry-workshop'
+import { CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, workshopFigureCount, type GeometryWorkshopType } from '@/math/geometry-workshop'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
 import { BAG_OBJECTS, DICE_TOTALS, isBagArithmetic, type BagObject } from '@/math/illustrated-arithmetic'
 import { isConfigurableArithmeticLine, type LineTermCount } from '@/math/line-arithmetic'
@@ -807,6 +807,16 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopVariant: value,
                     ...(activeBlock.exerciseType === SUPERPOSITION_WORKSHOP ? { count: value === 'retourner' ? 3 : 4 } : {}) })}>
                   {Object.entries(workshopVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </SelectBox>
+              )}
+              {(activeBlock.exerciseType === CIRCLE_SHAPE_WORKSHOP || activeBlock.exerciseType === MOSAIC_WORKSHOP ||
+                activeBlock.exerciseType === POINT_CLOUD_WORKSHOP) && (
+                <SelectBox label="Nombre de figures"
+                  value={String(workshopFigureCount(activeBlock.exerciseType, activeBlock.geometryWorkshopFigureCount))}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopFigureCount: Number(value), count: 1 })}>
+                  {(activeBlock.exerciseType === CIRCLE_SHAPE_WORKSHOP
+                    ? Array.from({ length: 27 }, (_, i) => i + 4)
+                    : Array.from({ length: 8 }, (_, i) => i + 1)).map(count => <option key={count} value={count}>{count}</option>)}
                 </SelectBox>
               )}
               {activeBlock.exerciseType === COMPLETE_FIGURES && (

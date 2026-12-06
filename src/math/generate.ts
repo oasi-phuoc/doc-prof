@@ -15,7 +15,7 @@ import { isShortProblemType } from './short-problems'
 import { isConfigurableArithmeticLine } from './line-arithmetic'
 import { GRID_TRAILS, SNACK_TABLE, snackItems, trailItems } from './reperage-games'
 import { BASE_TEN_EXCHANGES, COMPARISON_WORKSHOP, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, THROWING_GAME } from './numeracy-workshop'
-import { DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop } from './geometry-workshop'
+import { COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP } from './geometry-workshop'
 import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
@@ -53,7 +53,7 @@ import { paginateSoutienAudioA5 } from '@/francais/soutien/audio-pagination'
 import { parseSoutienType } from '@/francais/soutien/kinds'
 import { hasSoutienOrderFilters } from '@/francais/soutien/order-options'
 import { parseAlphaType } from '@/alphabetisation/kinds'
-import { isMathTopicGlossary, mathGlossaryBank } from './glossary-banks'
+import { FORMES_VOCABULARY, isMathTopicGlossary, LEGACY_FIGURES_GLOSSARY, mathGlossaryBank } from './glossary-banks'
 import { alphaPhraseOrderItem, tryGenerateAlphabetisationBatch } from '@/alphabetisation/generate'
 import { tryGenerateLectureBatch } from '@/francais/lecture'
 import { tryGeneratePhraseBatch } from '@/francais/phrase'
@@ -287,7 +287,10 @@ function buildSingleBlock(
   const glossaryBank = mathGlossaryBank(config.exerciseType)
   if (glossaryBank) {
     const byTopic = isMathTopicGlossary(config.exerciseType)
-    const count = Math.max(1, Math.min(config.count || (byTopic ? glossaryBank.length : 8), glossaryBank.length))
+    const completeGeometryGlossary = byTopic && config.domain === 'géométrie' && config.exerciseType !== LEGACY_FIGURES_GLOSSARY
+    const count = completeGeometryGlossary
+      ? glossaryBank.length
+      : Math.max(1, Math.min(config.count || (byTopic ? glossaryBank.length : 8), glossaryBank.length))
     const picked = (byTopic ? glossaryBank : shuffle(rng, [...glossaryBank])).slice(0, count)
     return {
       title: fallbackTitle,
@@ -454,7 +457,7 @@ function buildSingleBlock(
   }
   const numbers = numeracyItems(config.exerciseType, config.count, rng, config.numeracyVariant, config.sequenceIncrement)
   if (numbers) return { title: fallbackTitle, ...numbers }
-  const workshop = geometryWorkshopItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant)
+  const workshop = geometryWorkshopItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant, config.geometryWorkshopFigureCount)
   if (workshop) return { title: fallbackTitle, ...workshop }
   const measurementWorkshop = measurementWorkshopItems(config.exerciseType, config.count, rng, difficulty)
   if (measurementWorkshop) return { title: fallbackTitle, instruction: type?.instruction ?? '', items: measurementWorkshop }
@@ -523,7 +526,8 @@ function isInfoPageType(typeId: string): boolean {
 }
 
 function isUnnumberedExercise(typeId: string): boolean {
-  return typeId === REAL_MAP_TYPE || isInfoPageType(typeId)
+  return [REAL_MAP_TYPE, COMPLETE_GRID_SQUARES, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, COPY_FIGURES_WORKSHOP].includes(typeId) ||
+    isInfoPageType(typeId)
 }
 
 export function buildPage(
@@ -824,6 +828,7 @@ function activityNumberSpan(type: string, items: readonly MathItem[]) {
 function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText: boolean,
   noHeader: boolean, soutienOrder: boolean): number {
   const type = block.exerciseType
+  if (type === FORMES_VOCABULARY) return Math.max(1, block.items.length)
   if (isWorksheetPractice(type) || isMeasurementWorkshop(type)) return 1
   if (isOperationWordProblem(type)) return a5 ? 6 : 10
   if (isFalcProblem(type)) return a5 ? 1 : 2

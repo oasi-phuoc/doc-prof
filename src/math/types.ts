@@ -1139,6 +1139,7 @@ export type ExerciseBlock = {
   sequenceIncrement?: number
   reperageVariant?: string
   geometryWorkshopVariant?: string
+  geometryWorkshopFigureCount?: number
   figureCompletionVariant?: import('./figure-construction').FigureCompletionVariant
   friseMode?: import('@/logique/frise').FriseMode
   targetShape?: import('./figure-construction').TargetShape

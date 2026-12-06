@@ -61,6 +61,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     sequenceIncrement: page.sequenceIncrement,
     reperageVariant: page.reperageVariant,
     geometryWorkshopVariant: page.geometryWorkshopVariant,
+    geometryWorkshopFigureCount: page.geometryWorkshopFigureCount,
     figureCompletionVariant: page.figureCompletionVariant,
     friseMode: page.friseMode,
     targetShape: page.targetShape,

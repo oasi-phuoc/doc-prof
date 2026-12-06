@@ -1,6 +1,51 @@
 .figure-construction { margin: 0 auto; width: 100%; }
 .figure-construction figcaption { margin-bottom: .2em; }
 .figure-construction img { margin: 0 auto; display: block; width: auto; height: 34mm; max-width: 100%; object-fit: contain; }
-.figure-construction[data-construction="grid"] img { height: 125mm; }
 .a5-half .figure-construction img { height: 21mm; }
-.a5-half .figure-construction[data-construction="grid"] img { height: 70mm; }
+.figure-construction[data-construction="grid"] { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.square-completion-space { flex: 1; min-height: 0; container-type: size; position: relative; }
+.square-completion-dots {
+  --grid-step: min(calc(100cqw / var(--grid-columns)), calc(100cqh / var(--grid-rows)));
+  --grid-width: calc(var(--grid-step) * var(--grid-columns));
+  --grid-height: calc(var(--grid-step) * var(--grid-rows));
+  --grid-left: calc((100cqw - var(--grid-width)) / 2);
+  --grid-top: calc((100cqh - var(--grid-height)) / 2);
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, #78828b .65px, transparent 1px);
+  background-size: var(--grid-step) var(--grid-step);
+  background-position: var(--grid-left) var(--grid-top);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.square-completion-dots svg {
+  position: absolute; left: var(--grid-left); top: var(--grid-top);
+  width: var(--grid-width); height: var(--grid-height);
+  fill: none; stroke: var(--ink); stroke-width: .095;
+}
+.square-completion-dots .square-completion-answer { stroke: #136748; stroke-dasharray: .32 .16; }
+
+.sheet-body > :is(
+  [data-exercise-type="figures-completer-carres-quadrillage"],
+  [data-exercise-type="figures-entourer"],
+  [data-exercise-type="figures-colorier-mosaique"],
+  [data-exercise-type="figures-constellations"],
+  [data-exercise-type="figures-six-sur-quadrillage"]
+) { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; padding-bottom: 2mm; }
+.sheet-body > :is(
+  [data-exercise-type="figures-completer-carres-quadrillage"],
+  [data-exercise-type="figures-entourer"],
+  [data-exercise-type="figures-colorier-mosaique"],
+  [data-exercise-type="figures-constellations"],
+  [data-exercise-type="figures-six-sur-quadrillage"]
+) > .exercise-grid { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; }
+.sheet-body > :is(
+  [data-exercise-type="figures-completer-carres-quadrillage"],
+  [data-exercise-type="figures-entourer"],
+  [data-exercise-type="figures-colorier-mosaique"],
+  [data-exercise-type="figures-constellations"],
+  [data-exercise-type="figures-six-sur-quadrillage"]
+) :is(.exercise-item, .item-content) {
+  display: flex; flex: 1 1 0; flex-direction: column;
+  align-self: stretch; width: 100%; min-height: 0;
+}
+[data-exercise-type="figures-colorier-mosaique"] .exercise-instruction { white-space: pre-line; text-align: left; }

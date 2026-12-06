@@ -1,8 +1,11 @@
-import { MATH_GLOSSARY_TOPICS } from './glossary-topics'
+import { planeShapeVocabulary } from './geometry-glossary-content'
+import { MATH_GLOSSARY_TOPICS, type IllustratedGlossaryEntry } from './glossary-topics'
 
 export const LEGACY_ALGEBRA_GLOSSARY = 'glossaire-algebre-mots'
 export const LEGACY_GEOMETRY_GLOSSARY = 'glossaire-geometrie-mots'
 export const MATH_TOPIC_GLOSSARY_PREFIX = 'math-glossaire-'
+export const LEGACY_FIGURES_GLOSSARY = MATH_TOPIC_GLOSSARY_PREFIX + 'figures'
+export const FORMES_VOCABULARY = MATH_TOPIC_GLOSSARY_PREFIX + 'vocabulaire-formes'
 
 export type GlossaryEntry = {
   id: string
@@ -11,21 +14,28 @@ export type GlossaryEntry = {
   figure: string
 }
 
+const topicEntries = Object.entries<readonly IllustratedGlossaryEntry[]>(MATH_GLOSSARY_TOPICS)
+topicEntries.push(['vocabulaire-formes', planeShapeVocabulary])
+
 const topicBanks = new Map<string, readonly GlossaryEntry[]>(
-  Object.entries(MATH_GLOSSARY_TOPICS).map(([topic, entries]) => [
+  topicEntries.map(([topic, entries]) => [
     MATH_TOPIC_GLOSSARY_PREFIX + topic,
     entries.map(([id, term, definition]) => ({ id, term, definition, figure: `${topic}/${id}` })),
   ]),
 )
 
-const figureDescriptions = new Map<string, string>(
-  Object.entries(MATH_GLOSSARY_TOPICS).flatMap(([topic, entries]) =>
-    entries.map(([id, , , alt]) => [`${topic}/${id}`, alt] as const),
+const figureMetadata = new Map<string, { alt: string; image?: string }>(
+  topicEntries.flatMap(([topic, entries]) =>
+    entries.map(([id, , , alt, image]) => [`${topic}/${id}`, { alt, image }] as const),
   ),
 )
 
 export function mathGlossaryFigureDescription(figure: string): string {
-  return figureDescriptions.get(figure) ?? ''
+  return figureMetadata.get(figure)?.alt ?? ''
+}
+
+export function mathGlossaryFigureSource(figure: string): string {
+  return figureMetadata.get(figure)?.image ?? figure
 }
 
 export function isMathTopicGlossary(typeId: string): boolean {

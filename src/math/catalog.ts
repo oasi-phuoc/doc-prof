@@ -23,7 +23,7 @@ import { subtractionTheories } from './subtraction-theory'
 import { SHAPE_PROPERTIES_REVIEW, SHAPE_PROPERTIES_TOPIC, shapePropertyType, shapeStudies } from './shape-properties'
 import { DECIMAL_LINE_PRACTICE, LENGTH_PRACTICE, PLACE_VALUE_PRACTICE, SHAPE_PRACTICE } from './fundamental-practice'
 import { SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
-import { ALGEBRA_GLOSSARY, GEOMETRY_GLOSSARY, LEGACY_ALGEBRA_GLOSSARY, LEGACY_GEOMETRY_GLOSSARY, MATH_TOPIC_GLOSSARY_PREFIX, mathGlossaryBank } from './glossary-banks'
+import { ALGEBRA_GLOSSARY, FORMES_VOCABULARY, GEOMETRY_GLOSSARY, LEGACY_ALGEBRA_GLOSSARY, LEGACY_FIGURES_GLOSSARY, LEGACY_GEOMETRY_GLOSSARY, MATH_TOPIC_GLOSSARY_PREFIX, mathGlossaryBank } from './glossary-banks'
 import { CFR_GUIDED_TYPES } from './cfr-guided-practice'
 import { ASSEMBLE_SOLID, CAMERA_VIEWS, DRAW_SOLID_VIEWS, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
 import {
@@ -206,6 +206,9 @@ const subtractionTheoryTypes = subtractionTheories.map(({ id, lesson }) =>
 
 // Ces types restent résolus par leur identifiant pour les fiches déjà enregistrées.
 const archivedMathPractices = [
+  t(LEGACY_FIGURES_GLOSSARY, 'figures', 'Glossaire', 'Notions des anciennes fiches du thème Formes.', '', 'texte',
+    { preferredColumns: 1, preferredCount: mathGlossaryBank(LEGACY_FIGURES_GLOSSARY)!.length,
+      maxCount: mathGlossaryBank(LEGACY_FIGURES_GLOSSARY)!.length, supportsNumberRange: false }),
   t('reperage-grille-carree', 'reperage', 'Se repérer sur un quadrillage carré', 'Lire des cases et dessiner des symboles sur une grille carrée.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('reperage-grille-rectangulaire', 'reperage', 'Se repérer sur un quadrillage rectangulaire', 'Lire des cases sur une grille plus large que haute.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(PLACE_VALUE_PRACTICE, 'nombres', 'Lire les groupements', 'Lire des centaines, dizaines et unités, avec un zéro si une colonne est vide.', 'Écrivez chaque nombre.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
@@ -819,19 +822,19 @@ export const exerciseTypes: ExerciseType[] = [
   t('equations-systeme', 'equations', 'Systèmes (substitution)', 'Deux équations, deux inconnues.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
   t('equations-systeme-add', 'equations', 'Systèmes (addition)', 'Combinaison linéaire.', 'Résolvez le système. Écrivez le développement, puis l’ensemble solution.', 'texte', { preferredColumns: 1 }),
 
-  t('figures-nommer', 'figures', 'Nommer des figures', 'Reconnaître des figures de plusieurs tailles et couleurs.', 'Écris le nom de chaque figure.', 'geo', { preferredColumns: 2, preferredCount: 10 }),
+  t('figures-nommer', 'figures', 'Nommer des figures', 'Reconnaître des figures planes de plusieurs tailles et couleurs.', 'Écris le nom de chaque figure.', 'geo', { preferredColumns: 2, preferredCount: 10 }),
   t(SHAPE_PRACTICE, 'figures', 'Reconnaître une forme tournée', 'Reconnaître un triangle, un rectangle ou un carré, même tourné.', 'Nommez chaque forme.', 'texte', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
-  t(SHAPE_REASONS, 'figures', 'Justifier la forme', 'Expliquer pourquoi une figure ne correspond pas à une forme choisie.',
+  t(SHAPE_REASONS, SHAPE_PROPERTIES_TOPIC, 'Justifier la forme', 'Expliquer pourquoi une figure ne correspond pas à une forme choisie.',
     '', 'geo', { preferredColumns: 2, preferredCount: 4, maxCount: 16, supportsNumberRange: false }),
   t(COMPLETE_GRID_SQUARES, 'figures', 'Compléter des carrés sur le quadrillage', 'Tracer les trois côtés manquants de sept carrés.',
     'On a dessiné un côté de chaque carré. Dessine les trois autres côtés. Place tous les sommets sur les points du quadrillage.',
     'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
-  t(COMPLETE_FIGURES, 'figures', 'Figures à compléter', 'Finir de tracer un rectangle, un carré et un triangle rectangle.',
+  t(COMPLETE_FIGURES, SHAPE_PROPERTIES_TOPIC, 'Figures à compléter', 'Finir de tracer un rectangle, un carré et un triangle rectangle.',
     '', 'geo', { preferredColumns: 1, preferredCount: 3, maxCount: 4, supportsNumberRange: false }),
-  geometryWorkshopType(RIGHT_ANGLE_WORKSHOP, 'figures', 'Angles droits', 'Estimer, repérer et tracer des angles droits.'),
-  geometryWorkshopType(CIRCLE_SHAPE_WORKSHOP, 'figures', 'Entourer les figures', 'Reconnaître des carrés, rectangles ou triangles rectangles.'),
-  geometryWorkshopType(MOSAIC_WORKSHOP, 'figures', 'Colorier les figures', 'Distinguer carrés, rectangles et triangles rectangles dans une mosaïque.'),
-  geometryWorkshopType(DESCRIPTION_WORKSHOP, 'figures', 'Associer une figure à sa description', 'Retrouver dix figures à partir de leurs propriétés.'),
+  geometryWorkshopType(RIGHT_ANGLE_WORKSHOP, SHAPE_PROPERTIES_TOPIC, 'Angles droits', 'Estimer, repérer et tracer des angles droits.'),
+  geometryWorkshopType(CIRCLE_SHAPE_WORKSHOP, 'figures', 'Entourer les figures', 'Reconnaître des cercles, des carrés, des rectangles ou des triangles rectangles.'),
+  geometryWorkshopType(MOSAIC_WORKSHOP, 'figures', 'Colorier les figures', 'Distinguer carrés, autres rectangles et triangles dans une mosaïque.'),
+  geometryWorkshopType(DESCRIPTION_WORKSHOP, SHAPE_PROPERTIES_TOPIC, 'Associer une figure à sa description', 'Retrouver dix figures à partir de leurs propriétés.'),
   geometryWorkshopType(POINT_CLOUD_WORKSHOP, 'figures', 'Figures dans les nuages de points', 'Relier des points pour dessiner des carrés et des rectangles.'),
   geometryWorkshopType(COPY_FIGURES_WORKSHOP, 'figures', 'Six figures sur un quadrillage', 'Recopier six figures avec des sommets sur les intersections.'),
   t('figures-proprietes', 'figures', 'Propriétés', 'Côtés, angles droits et symétries, y compris les triangles et les trapèzes.', 'Complétez les propriétés.', 'geo', { preferredColumns: 1 }),
@@ -1146,10 +1149,12 @@ export const exerciseTypes: ExerciseType[] = [
 ]
 
 for (const { id: topic } of [...algebraTopics, ...geometryTopics]) {
-  const id = MATH_TOPIC_GLOSSARY_PREFIX + topic
+  const forms = topic === 'figures'
+  const id = forms ? FORMES_VOCABULARY : MATH_TOPIC_GLOSSARY_PREFIX + topic
   const bank = mathGlossaryBank(id)
   if (!bank) continue
-  exerciseTypes.push(t(id, topic, 'Glossaire', 'Notions du thème avec des définitions et des illustrations.',
+  exerciseTypes.push(t(id, topic, forms ? 'Vocabulaire des formes' : 'Glossaire',
+    forms ? 'Les formes planes et leurs noms sur une page.' : 'Notions du thème avec des définitions et des illustrations.',
     '', 'texte', { preferredColumns: 1, preferredCount: bank.length, maxCount: bank.length, supportsNumberRange: false }))
 }
 
@@ -1264,7 +1269,12 @@ export function typesForTopic(topic: string, track?: FrenchTrack): ExerciseType[
   const ordered = units.flatMap(({ id, exercises }) => [id, ...exercises].map((typeId) => exerciseTypeById[typeId]!))
   const orderedIds = new Set(ordered.map(({ id }) => id))
   // La théorie intégrale conserve son identifiant pour les fiches enregistrées.
-  return [...ordered, ...choices.filter(({ id }) => id !== `${MATH_THEORY_PREFIX}${topic}` && !orderedIds.has(id))]
+  const topicChoices = [...ordered, ...choices.filter(({ id }) => id !== `${MATH_THEORY_PREFIX}${topic}` && !orderedIds.has(id))]
+  if (topic === 'figures') {
+    return [exerciseTypeById[FORMES_VOCABULARY]!, ...topicChoices.filter(({ id }) =>
+      id !== FORMES_VOCABULARY && !id.startsWith(MATH_THEORY_PREFIX))]
+  }
+  return topicChoices
 }
 
 export function isQuadExercise(typeId: string): boolean {
@@ -1318,6 +1328,7 @@ export function firstTypeFor(domain: Domain, topic?: string, track?: FrenchTrack
 export function defaultPage(domain: Domain = 'algèbre'): PageConfigLike {
   const type = firstTypeFor(domain)
   const count =
+    type.id === FORMES_VOCABULARY ? type.preferredCount! :
     domain === 'jeux' ||
     domain === 'calligraphie' ||
     isTpfFamilyDomain(domain) ||

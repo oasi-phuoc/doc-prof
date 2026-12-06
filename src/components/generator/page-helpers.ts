@@ -287,6 +287,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     sequenceIncrement: prev?.exerciseType === type.id ? prev.sequenceIncrement : undefined,
     reperageVariant: prev?.exerciseType === type.id ? prev.reperageVariant : undefined,
     geometryWorkshopVariant: prev?.exerciseType === type.id ? prev.geometryWorkshopVariant : undefined,
+    geometryWorkshopFigureCount: prev?.exerciseType === type.id ? prev.geometryWorkshopFigureCount : undefined,
     figureCompletionVariant: prev?.exerciseType === type.id ? prev.figureCompletionVariant : undefined,
     friseMode: prev?.exerciseType === type.id ? prev.friseMode : undefined,
     targetShape: prev?.exerciseType === type.id ? prev.targetShape : undefined,

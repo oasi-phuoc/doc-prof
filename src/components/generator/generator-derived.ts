@@ -1,7 +1,8 @@
 import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { grammarScenarios } from '@/grammaire/exercises/parcours'
 import { exerciseTypeById, isArchivedMathPractice, typesForTopic } from '@/math/catalog'
-import { isMathTopicGlossary } from '@/math/glossary-banks'
+import { FORMES_VOCABULARY, isMathTopicGlossary } from '@/math/glossary-banks'
+import { SHAPE_PROPERTIES_TOPIC } from '@/math/shape-properties'
 import { isTpfFamilyDomain } from '@/tcf/catalog'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import { blockPointsTotal } from '@/tpm/test'
@@ -125,7 +126,10 @@ export function typeChoicesForBlock(
   const theoryId = `${MATH_THEORY_PREFIX}${block.topic}`
   const theory = choices.find((type) => type.id === theoryId)
   const savedType = exerciseTypeById[block.exerciseType]
-  const practice = savedType && (isArchivedMathPractice(savedType.id) || block.topic === 'figures' && savedType.topic === 'vues-solides')
+  const movedFromFigures = block.topic === 'figures' && savedType &&
+    (savedType.topic === 'vues-solides' || savedType.topic === SHAPE_PROPERTIES_TOPIC || mathTheoryTopic(savedType.id) === 'figures')
+  const practice = savedType && (isArchivedMathPractice(savedType.id) || movedFromFigures) &&
+    !choices.some(({ id }) => id === savedType.id)
     ? [...choices.filter(({ id }) => !isMathTopicGlossary(id)), savedType, ...choices.filter(({ id }) => isMathTopicGlossary(id))]
     : choices
   if (theory) return [theory, ...practice.filter((type) => type.id !== theoryId)]
@@ -134,7 +138,15 @@ export function typeChoicesForBlock(
 
 export function typeMenuChoicesForBlock(domain: Domain, block: Pick<ExerciseBlock, 'exerciseType' | 'topic' | 'track'>) {
   const types = typeChoicesForBlock(domain, block)
-  const menu = domain === 'grammaire' ? grammarSkillMenuChoices(block.topic, types) : types
+  let menu = domain === 'grammaire' ? grammarSkillMenuChoices(block.topic, types) : types
+  if (domain === 'géométrie' && block.topic !== 'figures') {
+    const glossary = menu.find(({ id }) => isMathTopicGlossary(id) && id !== FORMES_VOCABULARY)
+    if (glossary) menu = [
+      ...menu.filter(({ id }) => isTheoryMenuType(id)),
+      glossary,
+      ...menu.filter(type => type !== glossary && !isTheoryMenuType(type.id)),
+    ]
+  }
   let theoryIndex = 0
   return menu.map(type => isTheoryMenuType(type.id) ? { ...type, label: `Théorie ${romanNumber(++theoryIndex)}` } : type)
 }

@@ -13,13 +13,9 @@ const NAMES: { figure: Figure; answer: string; dims?: FigureDims }[] = [
   { figure: 'trapezoid', answer: 'trapèze', dims: { trapezoidKind: 'isosceles' } },
   { figure: 'parallelogram', answer: 'parallélogramme' },
   { figure: 'rhombus', answer: 'losange' },
+  { figure: 'pentagon', answer: 'pentagone' },
   { figure: 'circle', answer: 'cercle' },
   { figure: 'oval', answer: 'ovale' },
-  { figure: 'cube', answer: 'cube' },
-  { figure: 'cuboid', answer: 'pavé droit' },
-  { figure: 'cylinder', answer: 'cylindre' },
-  { figure: 'cone', answer: 'cône' },
-  { figure: 'sphere', answer: 'sphère' },
 ]
 
 function lines(rows: Line[]): MathItem['propertyLines'] {
@@ -192,10 +188,7 @@ export type FigureAppearance = { color: string; scale: number; angle: number; pr
 export function schoolNamingFigures(count: number, rng: Rng): MathItem[] {
   const colors = shuffle(rng, shapeColors)
   const scale = shuffle(rng, [.38, .53, .67, .76, .86, .98])
-  const indices = [
-    ...shuffle(rng, NAMES.slice(0, 11).map((_, index) => index)),
-    ...shuffle(rng, NAMES.slice(11).map((_, index) => index + 11)),
-  ]
+  const indices = shuffle(rng, NAMES.map((_, index) => index))
   return Array.from({ length: count }, (_, index) => ({
     ...tryGenerateFigure('figures-nommer', indices[index % indices.length]!)!,
     figureAppearance: {

@@ -1,5 +1,7 @@
+import { geometryGlossaryAdditions } from './geometry-glossary-content'
+
 /** Mots des glossaires classés dans l’ordre de découverte de chaque thème. */
-type IllustratedGlossaryEntry = readonly [id: string, term: string, definition: string, imageDescription: string]
+export type IllustratedGlossaryEntry = readonly [id: string, term: string, definition: string, imageDescription: string, image?: string]
 
 export const MATH_GLOSSARY_TOPICS = {
   nombres: [
@@ -170,6 +172,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["etalon", "Étalon", "Objet ou quantité de référence que l’on reporte pour mesurer.", "Quatre cubes identiques servent d’étalon pour mesurer une bande."],
     ["graduation", "Graduation", "Trait d’un instrument qui repère une valeur. Deux traits voisins sont espacés d’un même intervalle sur une échelle régulière.", "La graduation 3 est mise en évidence sur la règle."],
     ["duree", "Durée", "Temps qui s’écoule entre un début et une fin.", "De 8 h 15 à 8 h 45, trente minutes passent."],
+    ...geometryGlossaryAdditions['grandeurs-mesures'],
   ],
   "proprietes-formes": [
     ["carre", "Carré", "Quadrilatère qui a quatre côtés de même longueur et quatre angles droits.", "Un carré, avec des côtés égaux."],
@@ -191,6 +194,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["cylindre", "Cylindre", "Solide à deux bases en forme de disques identiques, reliées par une surface courbe.", "Une boîte de conserve cylindrique."],
     ["cone", "Cône", "Solide à base ronde dont la surface se resserre jusqu’à une pointe.", "Un cornet de glace dont la pointe est en bas."],
     ["sphere", "Sphère", "Surface dont tous les points sont à la même distance du centre. La boule comprend aussi l’intérieur.", "La surface sphérique d’un ballon violet."],
+    ...geometryGlossaryAdditions['proprietes-formes'],
   ],
   "vues-solides": [
     ["solide", "Solide", "Objet en trois dimensions. Il a une longueur, une largeur et une hauteur.", "Un empilement de cubes en perspective."],
@@ -199,6 +203,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["vue-dessus", "Vue de dessus", "Dessin de ce que l’on voit en regardant depuis le haut.", "Vue de dessus : deux cases côte à côte."],
     ["arete", "Arête", "Segment le long duquel deux faces planes d’un solide se rejoignent.", "Une arête du pavé est mise en couleur."],
     ["patron", "Patron", "Figure plane qu’on peut plier pour former le solide.", "Six carrés reliés forment un patron du cube."],
+    ...geometryGlossaryAdditions['vues-solides'],
   ],
   conversions: [
     ["conversion", "Conversion", "Exprimer la même mesure dans une autre unité, sans changer la grandeur.", "Deux mètres et deux cents centimètres désignent la même longueur."],
@@ -207,6 +212,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["contenance", "Unités de contenance", "Unités comme le litre et le millilitre qui mesurent ce que peut contenir un récipient. Un litre vaut 1 000 millilitres.", "Un récipient gradué illustre l’égalité entre un litre et mille millilitres."],
     ["surface", "Unités d’aire", "Unités comme le mètre carré et le décimètre carré. Un mètre carré vaut 100 décimètres carrés.", "Un carré de 1 m de côté contient 100 petits carrés de 1 dm de côté."],
     ["temps", "Unités de temps", "Unités comme la seconde, la minute et l’heure. Une heure vaut 60 minutes.", "Une heure correspond à 60 minutes et 3 600 secondes."],
+    ...geometryGlossaryAdditions['conversions'],
   ],
   perimetres: [
     ["perimetre", "Périmètre", "Longueur du contour d’une figure. Pour un polygone, on additionne les longueurs des côtés.", "Tous les côtés d’un rectangle sont tracés en couleur."],
@@ -215,6 +221,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["circonference", "Circonférence", "Périmètre du cercle. On peut le calculer en multipliant le diamètre par π.", "Le contour du cercle est mis en évidence."],
     ["diametre", "Diamètre", "Segment qui relie deux points du cercle en passant par le centre. Sa longueur vaut deux rayons.", "Un diamètre traverse le cercle en passant par son centre."],
     ["rayon", "Rayon", "Segment qui va du centre jusqu’au cercle. Il mesure la moitié d’un diamètre.", "Un rayon relie le centre au cercle."],
+    ...geometryGlossaryAdditions['perimetres'],
   ],
   aires: [
     ["aire", "Aire", "Mesure de la surface couverte par une figure. On l’exprime en unités carrées.", "Douze petits carrés recouvrent toute la surface du rectangle."],
@@ -222,6 +229,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["base", "Base", "Côté de référence choisi pour calculer l’aire de certaines figures, comme le triangle.", "La base du triangle est tracée plus épaisse."],
     ["hauteur", "Hauteur", "Distance mesurée perpendiculairement à la base jusqu’au sommet opposé ou à la droite opposée.", "Un segment en pointillé part du sommet et forme un angle droit avec la base."],
     ["disque", "Disque", "Partie du plan comprise à l’intérieur du cercle et sur son bord.", "Tout l’intérieur du cercle est coloré."],
+    ...geometryGlossaryAdditions['aires'],
   ],
   volumes: [
     ["volume", "Volume", "Mesure de l’espace occupé par un solide. On l’exprime en unités cubiques.", "Des petits cubes remplissent un pavé droit."],
@@ -229,6 +237,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["base", "Base d’un solide", "Face de référence. Pour le volume d’un prisme, on multiplie l’aire de la base par la hauteur.", "La base d’un pavé droit est mise en couleur."],
     ["hauteur", "Hauteur d’un solide", "Distance mesurée perpendiculairement à la base. Elle n’est pas toujours une arête du solide.", "La distance verticale entre les deux bases d’un pavé est repérée."],
     ["face", "Face", "Surface plane délimitée par des arêtes sur un polyèdre.", "Une face du pavé est mise en évidence."],
+    ...geometryGlossaryAdditions['volumes'],
   ],
   reperage: [
     ["plan", "Plan", "Dessin qui représente un lieu vu d’en haut et aide à se repérer.", "Un trajet relie deux points sur un quadrillage."],
@@ -237,6 +246,7 @@ export const MATH_GLOSSARY_TOPICS = {
     ["abscisse", "Abscisse", "Première coordonnée d’un point. Elle se lit sur l’axe horizontal.", "Le point P a une abscisse de 3."],
     ["ordonnee", "Ordonnée", "Deuxième coordonnée d’un point. Elle se lit sur l’axe vertical.", "Le point P a une ordonnée de 2."],
     ["coordonnees", "Coordonnées", "Deux nombres qui indiquent l’emplacement d’un point. On écrit l’abscisse avant l’ordonnée.", "Le point P (3 ; 2) est trois cases à droite et deux vers le haut."],
+    ...geometryGlossaryAdditions['reperage'],
   ],
   transformations: [
     ["translation", "Translation", "Déplacement d’une figure dans la même direction et de la même longueur pour tous ses points.", "Le triangle se déplace vers la droite et vers le haut, sans tourner."],
@@ -244,5 +254,6 @@ export const MATH_GLOSSARY_TOPICS = {
     ["symetrie-axiale", "Symétrie axiale", "Transformation qui place la figure en miroir de l’autre côté d’une droite appelée axe.", "Les deux triangles se font face de part et d’autre de l’axe."],
     ["symetrie-centrale", "Symétrie centrale", "Transformation qui fait faire un demi-tour à une figure autour d’un point.", "Deux triangles sont séparés par le centre O, à égale distance et en sens opposé."],
     ["agrandissement", "Agrandissement", "Transformation qui multiplie les longueurs par un même nombre supérieur à 1 sans changer les angles.", "Le triangle de droite a des côtés deux fois plus longs."],
+    ...geometryGlossaryAdditions['transformations'],
   ],
 } satisfies Record<string, readonly IllustratedGlossaryEntry[]>

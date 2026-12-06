@@ -10,7 +10,7 @@ export const TARGET_SHAPES = { square: 'carré', rectangle: 'rectangle', rhombus
 export type TargetShape = keyof typeof TARGET_SHAPES
 type Point = readonly [number, number]
 type Side = readonly [Point, Point]
-export type FigureConstruction = { kind: 'grid'; squares: Point[][] } |
+export type FigureConstruction = { kind: 'grid'; squares: Point[][]; columns?: number; rows?: number } |
   { kind: 'figure'; points: Point[]; visibleSides: number; cloud?: { x: number; y: number; width: number; height: number; conceal?: boolean }; target?: { x: number; y: number; radius: number } }
 
 export function isFigureConstructionType(type: string) {
@@ -47,18 +47,23 @@ export function figureConstructionItems(type: string, count: number, rng: Rng, t
     })
   }
   if (type === COMPLETE_GRID_SQUARES) {
-    const origins: Point[] = [[1, 1], [8, 1], [15, 1], [3, 9], [13, 9], [3, 17], [13, 17]]
-    return Array.from({ length: count }, () => {
-      const squares = origins.map((origin) => {
-        const size = int(rng, 2, 3)
-        const points = rng() < .5
-          ? square([[0, 0], [size + 1, 0]])
-          : square([[0, size], [size, 0]])
-        const start = int(rng, 0, 3)
-        return [...points.slice(start), ...points.slice(0, start)].map((point) => add(origin, point))
-      })
-      return { layout: 'text', figureConstruction: { kind: 'grid', squares }, answer: 'Sept carrés complétés dans le corrigé.' }
+    const columns = 24, rows = 32
+    const centers: Point[] = [[6, 6], [17, 6], [6, 15], [13, 16], [20, 17], [6, 25], [17, 26]]
+    const sizes = [9, ...shuffle(rng, [3, 4, 5, 6, 7, 8])]
+    const squares = centers.map(([x, y], index) => {
+      const size = sizes[index]!
+      const diagonal = index > 0 && rng() < .4
+      const extent = diagonal ? size * 2 : size
+      const origin: Point = [
+        Math.max(1, Math.min(columns - extent - 2, x - Math.floor(extent / 2) + int(rng, -1, 1))),
+        Math.max(1, Math.min(rows - extent - 2, y - Math.floor(extent / 2) + int(rng, -1, 1))),
+      ]
+      const points = square(diagonal ? [[0, size], [size, 0]] : [[0, 0], [size, 0]])
+      const start = int(rng, 0, 3)
+      return [...points.slice(start), ...points.slice(0, start)].map(point => add(origin, point))
     })
+    return [{ layout: 'text', hideItemNumber: true, figureConstruction: { kind: 'grid', squares, columns, rows },
+      answer: 'Sept carrés complétés dans le corrigé.' }]
   }
   if (type === COMPLETE_FIGURES && variant === 'nuages') {
     const situations: { prompt: string; points: Point[]; visibleSides: number; cloud: NonNullable<Extract<FigureConstruction, { kind: 'figure' }>['cloud']> }[] = [

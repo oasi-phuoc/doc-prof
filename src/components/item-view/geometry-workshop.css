@@ -26,3 +26,23 @@
 .a5-half .geometry-workshop[data-size="large"] img { height: 65mm; }
 .a5-half .geometry-workshop figure { padding: 0; }
 .a5-half .geometry-workshop table { font-size: 9pt; }
+
+.outline-search { flex: 1; position: relative; min-height: 0; width: 100%; }
+.outline-search-figure { position: absolute; display: block; transform: translate(-50%, -50%); fill: none; stroke-width: 1.6; stroke-linejoin: round; }
+.outline-search-answer { stroke: #16754f; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.geometry-workshop[data-fill-page] { display: flex; flex: 1; min-height: 0; }
+.geometry-workshop[data-fill-page] .geometry-workshop-panels {
+  width: 100%; min-height: 0; grid-template-rows: repeat(var(--workshop-rows), minmax(0, 1fr)); gap: 2mm;
+}
+.geometry-workshop[data-fill-page] figure { border: 0; padding: 0; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+.geometry-workshop[data-fill-page] img { height: 100%; min-height: 0; }
+
+.geometry-workshop[data-fill-page] figure:has(strong) { grid-template-rows: minmax(0, 1fr) auto; }
+.geometry-workshop[data-fill-page] figure strong { font-size: .8em; line-height: 1.1; }
+.copy-grid-workshop { display: flex; flex: 1; flex-direction: column; gap: 3mm; min-height: 0; }
+.copy-grid-workshop figure { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; margin: 0; }
+.copy-grid-workshop figcaption { margin-bottom: 1mm; font-weight: 700; }
+.copy-grid-workshop svg { display: block; flex: 1 1 0; width: 100%; min-height: 0; }
+.copy-grid-workshop svg line { stroke: #8292a0; stroke-width: .20; }
+.copy-grid-workshop svg rect { fill: none; stroke: #657780; stroke-width: .35; }
+.copy-grid-workshop svg polygon { fill: none; stroke-width: .83; stroke-linejoin: round; }

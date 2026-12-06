@@ -103,8 +103,42 @@ function GeometryPanel({ panel, solved }: { panel: WorkshopPanel; solved: boolea
 
 export function GeometryWorkshopView({ workshop, mode, part }: { workshop: Workshop; mode: PreviewMode; part?: 'figures' | 'clues' }) {
   const solved = mode === 'answers'
+  if (workshop.copyGrid) {
+    return <div className="copy-grid-workshop">
+      {workshop.panels.map(({ label, paths, solution, pathColors }, panel) => <figure key={panel}>
+        <figcaption>{label}</figcaption>
+        <svg viewBox="0 0 100 60" role="img" aria-label={label}>
+          <rect x=".3" y=".3" width="99.4" height="59.4" />
+          {Array.from({ length: 19 }, (_, i) => <line key={i} x1={5 * (i + 1)} y1="0" x2={5 * (i + 1)} y2="60" />)}
+          {Array.from({ length: 11 }, (_, i) => <line key={i} x1="0" y1={5 * (i + 1)} x2="100" y2={5 * (i + 1)} />)}
+          {(paths ?? (solved ? solution : undefined))?.map((path, index) => <polygon key={index}
+            points={path.map(([x, y]) => `${x},${y}`).join(' ')} stroke={pathColors?.[index] ?? 'currentColor'} />)}
+        </svg>
+      </figure>)}
+    </div>
+  }
+  if (workshop.scattered) {
+    const columns = workshop.columns
+    const rows = workshop.scattered.rows
+    return <div className="outline-search" role="group" aria-label="Figures à entourer">
+      {workshop.panels.map(({ position, paths, closed, color, selected }, index) => {
+        const [x, y] = position!
+        const style = { left: `${x}%`, top: `${y}%`, width: `${88 / columns}%`, height: `${88 / rows}%` }
+        return <svg key={index} className="outline-search-figure" style={style}
+          viewBox="0 0 100 100" role="img" aria-label={solved && selected ? 'Figure à entourer' : 'Figure à observer'}>
+          {paths?.map((path, pathIndex) => {
+            const Tag = closed ? 'polygon' : 'polyline'
+            return <Tag key={pathIndex} points={path.map(([x, y]) => `${x},${y}`).join(' ')} stroke={color} />
+          })}
+          {solved && selected && <circle className="outline-search-answer" cx="50" cy="50" r="47" />}
+        </svg>
+      })}
+    </div>
+  }
   return <div className="geometry-workshop" data-size={workshop.plotSize}
-    style={{ '--workshop-columns': workshop.columns } as CSSProperties}>
+    data-fill-page={workshop.fillPage || undefined}
+    style={{ '--workshop-columns': workshop.columns,
+      '--workshop-rows': Math.ceil(workshop.panels.length / workshop.columns) } as CSSProperties}>
     {part !== 'clues' && <div className="geometry-workshop-panels">
       {workshop.panels.map((panel,i) => <GeometryPanel key={i} panel={panel} solved={solved} />)}
     </div>}
