@@ -1437,6 +1437,7 @@ export type WorksheetBlock = {
   realMapPart?: 'map' | 'questions' | 'combined'
   /** Original block index when manual page breaks distribute exercises across sheets. */
   sourceBlockIndex?: number
+  sourceQuestionCount?: number
   exerciseIndex: number
   title: string
   instruction: string
@@ -1515,6 +1516,8 @@ export type WorksheetPage = PageConfig & {
   configIndex?: number
   /** Feuille de suite (questions débordantes). */
   isContinuation?: boolean
+  /** Feuille d’exercices dont la hauteur des rangées peut servir à repaginer l’algèbre. */
+  measureMathRows?: boolean
   /** Feuille dédiée à un document de compréhension écrite illustré. */
   cePosterSheet?: boolean
   /** Orientation de la feuille dédiée, selon les proportions du document. */

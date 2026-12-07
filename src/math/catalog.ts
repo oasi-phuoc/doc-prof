@@ -1,3 +1,4 @@
+import { NUMBER_RIDDLE_MODELS } from './number-riddles'
 import { measurementWorkshopTypes } from './measurement-workshop'
 import { worksheetPracticeTypes } from './worksheet-practice'
 import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
@@ -9,11 +10,11 @@ import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, measurementPractices, multiplicationPicturePractices, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
-import { ADDITION_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, mentalStrategyTheories } from './theory-lessons'
+import { ADDITION_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, mentalStrategyTheories } from './theory-lessons'
 import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './number-reading'
 import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
-import { BASE_TEN_EXCHANGES, COMPARISON_WORKSHOP, LARGE_COLLECTIONS, NUMBER_RIDDLES, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
+import { BASE_TEN_EXCHANGES, COMPARISON_WORKSHOP, LARGE_COLLECTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
 import { BAG_ADD, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, MISSING_NUMBER_TYPES, MISSING_SIGNS, SUM_BUBBLES } from './illustrated-arithmetic'
@@ -76,9 +77,10 @@ export const topics: Topic[] = [
   { id: 'tpm-info', label: 'Informations', domain: 'tpm' },
   ...TCF_TOPICS,
   { id: 'nombres', label: 'Nombres naturels', domain: 'algèbre' },
+  { id: COMPARISON_TOPIC, label: 'Comparaison', domain: 'algèbre' },
+  { id: NUMBER_SEQUENCES_TOPIC, label: 'Suite de nombres', domain: 'algèbre' },
   { id: 'addition', label: 'Additions', domain: 'algèbre' },
   { id: 'soustraction', label: 'Soustractions', domain: 'algèbre' },
-  { id: COMPARISON_TOPIC, label: 'Comparaison', domain: 'algèbre' },
   { id: COUNTING_TOPIC, label: 'Compter', domain: 'algèbre' },
   { id: ENUMERATION_TOPIC, label: 'Dénombrement', domain: 'algèbre' },
   { id: 'estimation', label: 'Estimation et arrondi', domain: 'algèbre' },
@@ -206,6 +208,17 @@ const subtractionTheoryTypes = subtractionTheories.map(({ id, lesson }) =>
 
 // Ces types restent résolus par leur identifiant pour les fiches déjà enregistrées.
 const archivedMathPractices = [
+  theoryType(ARCHIVED_WRITE_NUMBERS_THEORY, 'nombres', mathTheoryUnitForType(ARCHIVED_WRITE_NUMBERS_THEORY)!.label),
+  theoryType(ARCHIVED_COUNT_SHAPES_THEORY, 'nombres', mathTheoryUnitForType(ARCHIVED_COUNT_SHAPES_THEORY)!.label),
+  t(
+    'nombres-compter-formes',
+    'nombres',
+    'Compter les formes',
+    'Cadre d’icônes N&B (notes, trèfles, cœurs…) placées au hasard sans se toucher ; deux styles distracteurs à ignorer.',
+    'Comptez le nombre de formes.',
+    'geo',
+    { preferredColumns: 2 },
+  ),
   theoryType(ARCHIVED_TURNED_SHAPES_THEORY, 'figures', mathTheoryUnitForType(ARCHIVED_TURNED_SHAPES_THEORY)!.label),
   t(SHAPE_PRACTICE, 'figures', 'Reconnaître une forme tournée', 'Reconnaître un triangle, un rectangle ou un carré, même tourné.', 'Nommez chaque forme.', 'texte', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t(LEGACY_FIGURES_GLOSSARY, 'figures', 'Glossaire', 'Notions des anciennes fiches du thème Formes.', '', 'texte',
@@ -539,31 +552,22 @@ export const exerciseTypes: ExerciseType[] = [
   geometryWorkshopType(BASE_TEN_EXCHANGES, 'nombres', 'Échanges et groupements', 'Compter des blocs et de l’argent ou faire des échanges.', 4, 24),
   geometryWorkshopType(NUMBER_TAGS, 'nombres', 'Relier les étiquettes', 'Associer des écritures différentes du même nombre.', 8, 24),
   geometryWorkshopType(THROWING_GAME, 'nombres', 'Jeu de lancers', 'Calculer les points obtenus dans des cases de 1, 10 et 100 points.', 1, 12),
-  geometryWorkshopType(NUMBER_RIDDLES, 'nombres', 'Qui suis-je ?', 'Identifier un nombre avec des indices sur ses chiffres.', 3, 3),
+  geometryWorkshopType(NUMBER_RIDDLES, 'nombres', 'Qui suis-je ?', 'Identifier un nombre avec des indices sur ses chiffres.', 3, NUMBER_RIDDLE_MODELS),
   geometryWorkshopType(COMPARISON_WORKSHOP, COMPARISON_TOPIC, 'Comparer et classer', 'Comparer par écarts, place, intervalles ou ordre.', 6, 24),
   t('nombres-chiffres', 'nombres', 'Écrire en chiffres', 'Le nombre est écrit en lettres, on l’écrit en chiffres.', 'Écrivez chaque nombre en chiffres.', 'texte', { preferredColumns: 1 }),
   t('nombres-lettres', 'nombres', 'Écrire en lettres', 'Le nombre est écrit en chiffres, on l’écrit en lettres (Suisse romande).', 'Écrivez chaque nombre en lettres.', 'texte', { preferredColumns: 1 }),
-  t(
-    'nombres-compter-formes',
-    'nombres',
-    'Compter les formes',
-    'Cadre d’icônes N&B (notes, trèfles, cœurs…) placées au hasard sans se toucher ; deux styles distracteurs à ignorer.',
-    'Comptez le nombre de formes.',
-    'geo',
-    { preferredColumns: 2 },
-  ),
-  t('nombres-groupements', 'nombres', 'Compter par groupements', 'Lire une collection de plaques, barres et unités mélangées.', '', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 4 }),
-  t('nombres-intercaler', 'nombres', 'Intercaler un nombre', 'Trouver un nombre strictement compris entre deux bornes.', 'Écrivez un nombre strictement compris entre les deux bornes.', 'texte', { preferredColumns: 2, preferredCount: 6, maxCount: 10 }),
+  t('nombres-groupements', 'nombres', 'Compter par groupements', 'Lire une collection de plaques, barres et unités mélangées.', 'Écris le total d’unités et le nombre de dizaines complètes.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 12, supportsNumberRange: false }),
+  t('nombres-intercaler', NUMBER_SEQUENCES_TOPIC, 'Intercaler un nombre', 'Trouver un nombre strictement compris entre deux bornes.', 'Écrivez un nombre strictement compris entre les deux bornes.', 'texte', { preferredColumns: 2, preferredCount: 6, maxCount: 10 }),
   t('nombres-position', 'nombres', 'Valeur positionnelle', 'Retrouver le chiffre des unités, dizaines, centaines…', 'Indiquez le chiffre demandé.', 'texte', { preferredColumns: 1 }),
   t('nombres-decompose', 'nombres', 'Décomposer', 'Écrire un nombre en sommes de puissances de 10 (milliers… unités).', 'Décomposez chaque nombre.', 'ligne', { preferredColumns: 1 }),
-  t('nombres-comparer', 'nombres', 'Comparer', 'Choisir le symbole correct : <, = ou >.', 'Coloriez la pastille correcte.', 'ligne', { preferredColumns: 2 }),
-  t('nombres-encadrer-10', 'nombres', 'Encadrer (pas de 10)', 'Encadrer un nombre entre deux dizaines consécutives.', 'Complétez l’encadrement par pas de 10.', 'ligne', { preferredColumns: 2 }),
-  t('nombres-encadrer-100', 'nombres', 'Encadrer (pas de 100)', 'Encadrer un nombre entre deux centaines consécutives.', 'Complétez l’encadrement par pas de 100.', 'ligne', { preferredColumns: 2 }),
+  t('nombres-comparer', COMPARISON_TOPIC, 'Comparer', 'Choisir le symbole correct : <, = ou >.', 'Coloriez la pastille correcte.', 'ligne', { preferredColumns: 2 }),
+  t('nombres-encadrer-10', NUMBER_SEQUENCES_TOPIC, 'Encadrer (pas de 10)', 'Encadrer un nombre entre deux dizaines consécutives.', 'Complétez l’encadrement par pas de 10.', 'ligne', { preferredColumns: 2 }),
+  t('nombres-encadrer-100', NUMBER_SEQUENCES_TOPIC, 'Encadrer (pas de 100)', 'Encadrer un nombre entre deux centaines consécutives.', 'Complétez l’encadrement par pas de 100.', 'ligne', { preferredColumns: 2 }),
   t('nombres-pair', 'nombres', 'Pairs et impairs', 'Reconnaître un nombre pair ou impair.', 'Coloriez la pastille correcte.', 'ligne', { preferredColumns: 2 }),
-  t('nombres-ranger', 'nombres', 'Ranger', 'Ranger cinq nombres dans l’ordre croissant ou décroissant.', 'Rangez les nombres dans l’ordre demandé.', 'suite', { preferredColumns: 1 }),
-  t('nombres-suite', 'nombres', 'Suites de nombres', 'Compléter une suite numérique de pas fixe.', 'Complète les suites.', 'suite', { preferredColumns: 1, preferredCount: 4, maxCount: 24, supportsNumberRange: false }),
+  t('nombres-ranger', NUMBER_SEQUENCES_TOPIC, 'Ranger', 'Ranger cinq nombres dans l’ordre croissant ou décroissant.', 'Rangez les nombres dans l’ordre demandé.', 'suite', { preferredColumns: 1 }),
+  t('nombres-suite', NUMBER_SEQUENCES_TOPIC, 'Suites de nombres', 'Compléter une suite numérique de pas fixe.', 'Complète les suites.', 'suite', { preferredColumns: 1, preferredCount: 4, maxCount: 24, supportsNumberRange: false }),
 
-  t('nombres-droite-graduee', 'nombres', 'Lire une droite graduée', 'Déterminer la valeur d’une graduation à partir de deux repères.', 'Écris les nombres indiqués par les flèches.', 'ligne', { preferredColumns: 1, preferredCount: 4, maxCount: 12, supportsNumberRange: false }),
+  t('nombres-droite-graduee', NUMBER_SEQUENCES_TOPIC, 'Lire une droite graduée', 'Déterminer la valeur d’une graduation à partir de deux repères.', 'Écris les nombres indiqués par les flèches.', 'ligne', { preferredColumns: 1, preferredCount: 4, maxCount: 12, supportsNumberRange: false }),
   additionTheoryType(ADDITION_THEORY.introduction),
   t('addition-images', 'addition', 'Additions en images', 'Additionner deux groupes d’objets, avec un total de 5 au maximum.', 'Compte les objets. Écris le total.', 'ligne', { preferredColumns: 2, preferredCount: 6, maxCount: 10, supportsNumberRange: false }),
   t(BAG_ADD, 'addition', 'Addition en images II', 'Ajouter les objets visibles à ceux du sac.',
@@ -1023,7 +1027,7 @@ export const exerciseTypes: ExerciseType[] = [
     'Lisez les indices. Écrivez le nom le plus précis de la forme.', 'texte',
     { preferredColumns: 1, preferredCount: 6, maxCount: 12, supportsNumberRange: false }),
   ...Object.entries(mathTheoryLessons)
-    .filter(([topic]) => topic !== 'addition' && topic !== 'soustraction' && topic !== 'problemes')
+    .filter(([topic]) => topic !== 'addition' && topic !== 'soustraction' && topic !== 'problemes' && topic !== COMPARISON_TOPIC)
     .map(([topic, lesson]) => theoryType(`${MATH_THEORY_PREFIX}${topic}`, topic, lesson.title)),
   ...Object.values(mathTheoryUnitsByTopic).flat().map(({ id, topic, label }) =>
     theoryType(id, topic, label),

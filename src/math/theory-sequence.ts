@@ -1,5 +1,6 @@
+import { COMPARISON_TOPIC } from './comparison'
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
-import { BASE_TEN_EXCHANGES, NUMBER_RIDDLES, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
+import { BASE_TEN_EXCHANGES, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
 import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
@@ -22,22 +23,22 @@ function unit(id: string, lessons: readonly string[], exercises: readonly string
 // Les références sont les identifiants des illustrations des fiches source.
 export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan[]>> = {
   nombres: [
-    unit('numeration', ['nombres', 'numeration-zero'], [BASE_TEN_EXCHANGES, 'nombres-groupements', 'nombres-position', NUMBER_TAGS, THROWING_GAME, NUMBER_RIDDLES, 'nombres-decompose'],
+    unit('numeration', ['nombres'], [BASE_TEN_EXCHANGES, 'nombres-groupements', 'nombres-position', NUMBER_TAGS, THROWING_GAME, NUMBER_RIDDLES, 'nombres-decompose'],
       'Un zéro peut tenir la place d’un groupe vide. Dans 406, il indique zéro dizaine.', 'Je repère la place de chaque chiffre avant de lire ou de décomposer le nombre.'),
     unit('compter', ['nombres-compter-formes'], ['nombres-compter-formes'],
       'Une forme que tu as déjà comptée garde sa place dans le total.', 'Je compte chaque objet une fois. Je peux faire des groupes pour m’aider.'),
     unit('ecrire', ['nombres-ecrire'], ['nombres-chiffres', 'nombres-lettres'],
       'Relis les nombres de chaque groupe. « Cent quatre » s’écrit 104.', 'Je vérifie que l’écriture en lettres et l’écriture en chiffres disent le même nombre.'),
     unit('comparer', ['numeration-comparer'], ['nombres-comparer'],
-      'Quand deux nombres ont autant de chiffres, compare d’abord les chiffres à gauche.', 'Le premier chiffre différent, lu de gauche à droite, permet de comparer.'),
+      'Quand deux nombres ont autant de chiffres, compare d’abord les chiffres à gauche.', 'Le premier chiffre différent, lu de gauche à droite, permet de comparer.', COMPARISON_TOPIC),
     unit('ranger', ['nombres-encadrer-ranger'], ['nombres-encadrer-10', 'nombres-encadrer-100', 'nombres-intercaler', 'nombres-ranger'],
-      'Vérifie le sens demandé. L’ordre croissant part du plus petit.', 'Pour encadrer, je trouve une borne plus petite et une borne plus grande.'),
+      'Vérifie le sens demandé. L’ordre croissant part du plus petit.', 'Pour encadrer, je trouve une borne plus petite et une borne plus grande.', NUMBER_SEQUENCES_TOPIC),
     unit('pair', ['nombres-pairs'], ['nombres-pair'],
       'Le chiffre des unités détermine si un nombre entier est pair.', 'Un nombre pair se partage en deux groupes égaux sans reste.'),
     unit('suites', ['nombres-suite'], ['nombres-suite'],
-      'Compare plusieurs passages d’un nombre au suivant avant de choisir une règle.', 'Je repère la règle, puis je l’applique à chaque place.'),
+      'Compare plusieurs passages d’un nombre au suivant avant de choisir une règle.', 'Je repère la règle, puis je l’applique à chaque place.', NUMBER_SEQUENCES_TOPIC),
     unit('droite', ['nombres-lire-graduations'], ['nombres-droite-graduee'],
-      'Compte les intervalles entre deux repères connus pour trouver le pas.', 'Je pars d’un repère et j’avance d’un pas pour chaque intervalle.'),
+      'Compte les intervalles entre deux repères connus pour trouver le pas.', 'Je pars d’un repère et j’avance d’un pas pour chaque intervalle.', NUMBER_SEQUENCES_TOPIC),
   ],
   estimation: [
     unit('dizaine', ['estimation'], ['estimation-dizaine'],

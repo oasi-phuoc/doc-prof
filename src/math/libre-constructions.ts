@@ -15,7 +15,14 @@ export function isConstructionExercise(type: string): boolean {
   return types.includes(type)
 }
 
-export type MathEditorControl = { label: string; value: number; options?: readonly string[] }
+export type MathEditorControl = {
+  label: string
+  value: number
+  options?: readonly string[]
+  min?: number
+  max?: number
+  integer?: boolean
+}
 export type MathEditorModel = { controls: MathEditorControl[]; change: (position: number, value: number) => MathItem | string }
 
 export function constructionEditor(item: MathItem, type: string): MathEditorModel | undefined {

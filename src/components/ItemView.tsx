@@ -584,7 +584,7 @@ export function ItemView({
             alt={item.exerciseImage.kind === 'angles' ? 'Angle à classer' : 'Assemblage de six carrés'}
           />
         )}
-        {item.baseTen && (mixedBaseTen ? <MixedBaseTenCollection collection={item.baseTen} mode={mode} exerciseNumber={independentExerciseNumber} />
+        {item.baseTen && (mixedBaseTen ? <MixedBaseTenCollection collection={item.baseTen} mode={mode} />
           : <BaseTenCollection collection={item.baseTen} />)}
         {item.shapePractice && <FundamentalShape shape={item.shapePractice} />}
         {item.lengthPractice && <FundamentalLength length={item.lengthPractice} />}

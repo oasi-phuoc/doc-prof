@@ -3,7 +3,7 @@ import { scoredPointWeights } from '@/tpm/test'
 import { COUNT_COLLECTIONS } from './counting-collections'
 
 export function hasIndividualExerciseHeadings(type: string) {
-  return type === COUNT_COLLECTIONS || type === 'nombres-groupements'
+  return type === COUNT_COLLECTIONS
 }
 
 /**

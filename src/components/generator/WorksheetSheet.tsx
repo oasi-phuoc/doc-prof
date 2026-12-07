@@ -351,6 +351,8 @@ export function WorksheetSheet({
       data-worksheet-domain={page.domain}
       data-worksheet-config={page.configIndex}
       data-worksheet-questions={page.items.length}
+      data-algebra-flow={page.measureMathRows || undefined}
+      data-worksheet-continuation={page.isContinuation || undefined}
       className={rootClass + domainClass + posterClass + (compactMathHeader ? ' has-compact-math-header' : compactHeader ? ' has-compact-header' : '') +
         (hasLogistiqueStory ? ' has-logistique-story' : '') + (hasCompactLogistiqueActivity ? ' has-compact-logistique-activity' : '')}
       style={{ '--sheet-columns': sheetColumns, ...(page.domain === 'tcm-csc' ? { '--csc-exercise-gap': `${page.exerciseGapPx ?? 50}px` } : {}) } as CSSProperties}
@@ -493,6 +495,8 @@ export function WorksheetSheet({
               data-exercise-type={block.exerciseType}
               data-collection-grid={collectionGrid ? collection?.id : undefined}
               data-source-block-index={blockIndex}
+              data-question-offset={page.measureMathRows ? block.itemOffset ?? 0 : undefined}
+              data-groupings-size={block.exerciseType === 'nombres-groupements' ? Math.min(3, block.sourceQuestionCount ?? block.items.length) : undefined}
               style={activityStyle}
             >
               {continuedSlice && page.domain === 'tpf' && block.exerciseType.startsWith('tpf-ce-') ? (
@@ -619,10 +623,10 @@ export function WorksheetSheet({
                   )}
                 </div>
               ) : null}
-              {!evalMode && <MathWorkedExample exerciseType={block.exerciseType} subtractionAcrossZero={block.items[0]?.subtractionExchange?.digits.length === 3} />}
+              {!evalMode && !continuedSlice && <MathWorkedExample exerciseType={block.exerciseType} subtractionAcrossZero={block.items[0]?.subtractionExchange?.digits.length === 3} />}
               {!evalMode && block.items[0]?.cfrGuided && <CfrGuidedExample practice={block.items[0].cfrGuided} />}
               {!evalMode && <MathGeometryExample exerciseType={block.exerciseType} />}
-              {!evalMode && <FundamentalExample exerciseType={block.exerciseType} />}
+              {!evalMode && !continuedSlice && <FundamentalExample exerciseType={block.exerciseType} />}
               {!evalMode && !block.itemOffset && shortProblem && <ShortProblemExample problem={shortProblem} />}
               {isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0} show={mode === 'answers'} evaluation={evalMode} /> : <WorksheetItems
                 groupedOperations={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)}
@@ -743,7 +747,7 @@ export function WorksheetSheet({
                       independentExerciseNumber={individualHeadings && !collectionGrid && index > 0 ? block.exerciseIndex + index : undefined}
                       mixedBaseTen={block.exerciseType === 'nombres-groupements'}
                       index={block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(page.domain) || interview || page.domain === 'grammaire' ||
-                        page.domain === 'santé' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
+                        page.domain === 'santé' || (page.domain === 'algèbre' && !individualHeadings) || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
                       algebraPadLeft={padLeft}
                       draftGrid={draftGrid}
                       problemHelp={block.problemHelp ?? false}

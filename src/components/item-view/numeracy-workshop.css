@@ -20,10 +20,18 @@
 .numeracy-pieces{display:grid;grid-template-columns:1.2fr 1.1fr 1fr;gap:1mm;margin:.25em 0}
 .numeracy-pieces strong{font-size:.83em}
 .numeracy-pieces-group{display:flex;gap:1mm;flex-wrap:wrap;align-items:start}
-.numeracy-pieces i{display:grid;place-content:center;font-style:normal;font-weight:700;color:#20323b;flex:none;border:1px solid #586c79}
-.numeracy-pieces [data-piece="0"],.numeracy-pieces [data-piece="1"]{width:10mm;height:5mm;background:#a4daf0;font-size:.75em}
-.numeracy-pieces [data-piece="1"]{background:#f6c389}
-.numeracy-pieces [data-piece="2"]{width:4mm;height:4mm;border-radius:50%;background:#d0d7df;font-size:.7em}
+.numeracy-pieces-group > span {
+  display: block;
+  flex: none;
+  background: transparent;
+  overflow: hidden;
+}
+.numeracy-pieces-group .is-note { height: 15mm; border-radius: .25mm; }
+.numeracy-pieces-group .is-note img { display: block; height: 100%; width: auto; }
+.numeracy-pieces-group .is-coin { width: 7.5mm; aspect-ratio: 1; }
+.numeracy-pieces-group .is-coin img { display: block; height: 100%; width: auto; max-width: none; }
+.a5-half .numeracy-pieces-group .is-note { height: 12mm; }
+.a5-half .numeracy-pieces-group .is-coin { width: 6.5mm; }
 .numeracy-base-ten .math-base-ten{margin:.25em 0}
 .numeracy-block-answers{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:1.4em;align-items:center;margin-top:.4em}
 .numeracy-block-counts,.numeracy-block-total{display:grid;grid-template-columns:max-content max-content;align-items:center;gap:.25em .75em;margin:0}
@@ -83,5 +91,20 @@
 .a5-half .numeracy-throw-zone i{width:2mm;height:2mm}
 .numeracy-axis-tick[data-edge="first"] span { transform:translateX(0); }
 .numeracy-axis-tick[data-edge="last"] span { transform:translateX(-100%); }
-.a5-half .numeracy-pieces [data-piece="0"],.a5-half .numeracy-pieces [data-piece="1"]{width:7mm;height:3.4mm}
-.a5-half .numeracy-pieces [data-piece="2"]{width:3mm;height:3mm}
+
+.numeracy-riddle {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2mm;
+  width: 100%;
+  align-items: stretch;
+}
+.numeracy-riddle > :is(ol, .numeracy-chips) {
+  border: 1px solid #8b9eb0;
+  border-radius: .35em;
+  margin: 0;
+  padding: .4em .6em;
+}
+.numeracy-riddle > ol { padding-inline-start: 1.75em; }
+.numeracy-riddle .numeracy-chips { align-content: center; justify-content: center; }
+.numeracy-riddle .numeracy-chips [data-match] { outline: 1.5px solid #286b47; }

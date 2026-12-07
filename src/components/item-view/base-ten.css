@@ -42,7 +42,7 @@
 .mixed-base-ten-field {
   display: grid;
   grid-template-columns: repeat(var(--mixed-columns), minmax(0, 1fr));
-  grid-auto-rows: minmax(13mm, auto);
+  grid-auto-rows: minmax(var(--mixed-cell-height, 11mm), auto);
   place-items: center;
   gap: 2mm;
   padding: 3mm;
@@ -62,3 +62,9 @@
   text-align: center;
   color: #226b4a;
 }
+
+[data-groupings-size="1"] .mixed-base-ten-field { min-height: 58mm; --mixed-cell-height: 17mm; }
+[data-groupings-size="2"] .mixed-base-ten-field { min-height: 36mm; --mixed-cell-height: 13mm; }
+[data-groupings-size="3"] .mixed-base-ten-field { min-height: 27mm; --mixed-cell-height: 10mm; }
+.a5-half [data-groupings-size] .mixed-base-ten-field { min-height: 25mm; --mixed-cell-height: 8mm; }
+.a5-half [data-groupings-size="1"] .mixed-base-ten-field { min-height: 40mm; }

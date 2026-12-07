@@ -1,3 +1,4 @@
+import { NUMBER_RIDDLE_INSTRUCTION, numberRiddle, numberRiddleOrder } from './number-riddles'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { MathItem } from './types'
 
@@ -9,8 +10,11 @@ export const LARGE_COLLECTIONS = 'nombres-compter-en-images'
 export const COMPARISON_WORKSHOP = 'nombres-atelier-comparaison'
 export const NUMBER_LINE = 'nombres-droite-graduee'
 export const NUMBER_SEQUENCE = 'nombres-suite'
+export const NUMBER_SEQUENCES_TOPIC = 'suites-nombres'
+export const NUMBER_DECOMPOSITION = 'nombres-decompose'
 export const NUMERACY_VARIANTS = {
   [BASE_TEN_EXCHANGES]: { blocs: 'Compter les pièces', argent: 'Échanger des billets et des pièces', somme: 'Somme des billets et des pièces' },
+  [NUMBER_DECOMPOSITION]: { guidee: 'Aide sous les nombres', ligne: 'Exemple puis un seul trait' },
   [NUMBER_LINE]: { fleches: 'Lire les flèches', intervalles: 'Colorier les intervalles', traits: 'Colorier les graduations' },
   [COMPARISON_WORKSHOP]: {
     faisceaux: 'Faisceaux de couleurs', place: 'Chaque nombre à sa place', combine: 'Combiner des chiffres', encadrer: 'Encadrer par 10 ou 100',
@@ -29,35 +33,15 @@ export type NumberWorkshop =
   | { kind:'collection'; subject:'moutons'|'carres'|'billes'|'feuilles'; number:number; goal?:number }
   | { kind:'throws'; players:{ name:string; tokens:[number,number,number] }[] }
   | { kind:'tags'; number:number; options:Chip[] }
-  | { kind:'group'; title?:string; prompt?:string; clues?:string[]; options:Chip[]; rows?:PromptRow[]; circle?:boolean; frogs?:boolean }
+  | { kind:'group'; riddle?: true; title?:string; prompt?:string; clues?:string[]; options:Chip[]; rows?:PromptRow[]; circle?:boolean; frogs?:boolean }
 
 export function isNumberWorkshop(type:string) {
-  return Object.hasOwn(NUMERACY_VARIANTS,type) || [NUMBER_TAGS,THROWING_GAME,NUMBER_RIDDLES,LARGE_COLLECTIONS,NUMBER_SEQUENCE].includes(type)
+  return (type !== NUMBER_DECOMPOSITION && Object.hasOwn(NUMERACY_VARIANTS,type)) || [NUMBER_TAGS,THROWING_GAME,NUMBER_RIDDLES,LARGE_COLLECTIONS,NUMBER_SEQUENCE].includes(type)
 }
 
 const colors = ['#15916a','#dd4153','#1879be','#d79408','#8a57b4']
 const options = (numbers:readonly number[]) => numbers.map(number => ({text:String(number)}))
 const rows = (entries:readonly [string,number|string][]) => entries.map(([text,answer]) => ({text,answer:String(answer)}))
-function numberRiddle(rng: Rng, kind: number): NumberWorkshop {
-  const unit = int(rng, 4, 9)
-  const clues = kind === 0
-    ? ['J’ai deux chiffres.', `Mon chiffre des unités est ${unit}.`, 'Mes unités sont plus grandes que mes dizaines.']
-    : kind === 1
-      ? ['J’ai trois chiffres.', 'Mes centaines et mes unités sont identiques.', 'Mes dizaines sont plus grandes que mes centaines.', 'Je suis pair.']
-      : ['J’ai trois chiffres.', 'Mes centaines sont plus grandes que mes unités.', 'Mes dizaines sont plus petites que mes centaines.', 'Mon chiffre des unités est impair.']
-  const matches = (n: number) => {
-    const hundreds = Math.floor(n / 100), tens = Math.floor(n / 10) % 10, units = n % 10
-    if (kind === 0) return hundreds === 0 && units === unit && units > tens
-    if (kind === 1) return hundreds === units && tens > hundreds && units % 2 === 0
-    return hundreds > units && tens < hundreds && units % 2 === 1
-  }
-  const numbers = shuffle(rng, Array.from({ length: 990 }, (_, i) => i + 10))
-  const answer = numbers.find(matches)!
-  const choices = shuffle(rng, [answer, ...numbers.filter(n => !matches(n)).slice(0, 8)])
-  return { kind: 'group', prompt: 'Lis les indices. Entoure le seul nombre qui convient.', clues,
-    options: choices.map(value => ({ text: String(value), match: value === answer })) }
-}
-
 function comparison(variant:string,rng:Rng):NumberWorkshop {
   const n = int(rng,180,650)
   if (variant==='faisceaux') {
@@ -147,6 +131,7 @@ function answer(data:NumberWorkshop):string {
 export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,increment?:number): { instruction:string; items:MathItem[] } | undefined {
   if(!isNumberWorkshop(type))return undefined
   const selected=variant??(type===NUMBER_LINE?'fleches':type===BASE_TEN_EXCHANGES?'blocs':'faisceaux')
+  const riddles = type === NUMBER_RIDDLES ? numberRiddleOrder(rng) : undefined
   const make=(i:number):NumberWorkshop=>{
     if(type===NUMBER_SEQUENCE){
       const step=typeof increment==='number'?Math.max(1,Math.min(100,Math.round(increment))):[1,1,10,10,2,3,4,5,6,25,50,100][i%12]!
@@ -188,10 +173,10 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
         options:shuffle(rng,[{text:`${a*100} + ${b*10} + ${c}`,match:true},{text:`${a*10+b} dizaines et ${c} unités`,match:true},
           {text:`${a} centaines, ${c} dizaines et ${b+1} unités`,match:false}])}
     }
-    if (type === NUMBER_RIDDLES) return numberRiddle(rng, i % 3)
+    if (riddles) return numberRiddle(rng, riddles[i % riddles.length]!)
     return comparison(selected,rng)
   }
-  const instruction=type===NUMBER_SEQUENCE?'Complète les suites.':type===NUMBER_LINE?
+  const instruction=type===NUMBER_RIDDLES ? NUMBER_RIDDLE_INSTRUCTION : type===NUMBER_SEQUENCE?'Complète les suites.':type===NUMBER_LINE?
     selected==='intervalles'?'Colorie l’intervalle de chaque nombre avec sa couleur.':
       selected==='traits'?'Colorie la graduation de chaque nombre avec sa couleur.':'Écris les nombres indiqués par les flèches.':''
   return {instruction,items:Array.from({length:count},(_,i)=>{

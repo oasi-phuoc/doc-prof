@@ -1,4 +1,5 @@
 import { headingForSlice } from './page-break-heading'
+import { worksheetBlockColumns } from './worksheet-columns'
 import { isWrittenProblem } from './problem-help'
 import type { MathItem, WorksheetBlock } from './types'
 
@@ -6,9 +7,19 @@ export function usesMathAutoPagination(domain: string | undefined): boolean {
   return domain === 'algèbre' || domain === 'géométrie'
 }
 
-type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number }
+export type AlgebraPageMetrics = {
+  firstBody?: number
+  laterBody?: number
+  blocks: Record<number, { first?: number; continued?: number; rows: Record<number, number> }>
+}
 
-function questionHeight(item: MathItem, block: WorksheetBlock): number {
+type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics }
+
+function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
+  if (item.numberWorkshop?.kind === 'base-ten') return a5 ? 153 : 180
+  if (item.numberWorkshop?.kind === 'sequence') return 38
+  if (item.numberWorkshop) return 130
+  if (item.pictureMath || item.countingCase || item.mentalPractice) return a5 ? 205 : 265
   if (item.baseTen) return 220
   if (item.problemStudy || block.problemHelp || isWrittenProblem(item)) return 235
   if (item.layout === 'count-icons') return 350
@@ -35,6 +46,8 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
   let pendingItems = 0
   const headingHeight = 80 * Math.max(1, paper.fontScale)
   const pageHeight = () => {
+    const measured = hasEarlierPage() ? paper.metrics?.laterBody : paper.metrics?.firstBody
+    if (measured !== undefined) return measured - 2
     if (paper.a5) return paper.hideChrome ? 640 : 382
     return paper.hideChrome || hasEarlierPage() ? 925 : 735
   }
@@ -46,17 +59,19 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
   }
   for (const block of blocks) {
     const fullWidth = block.exerciseType !== 'transformations-tracer-axes' && block.items.some(item => item.layout === 'coord')
-    const columns = fullWidth ? 1 : Math.max(1, Math.min(block.columns ?? 1, paper.maxItems ?? Infinity))
+    const columns = fullWidth ? 1 : Math.max(1, Math.min(worksheetBlockColumns(block), paper.maxItems ?? Infinity))
+    const metrics = block.sourceBlockIndex == null ? undefined : paper.metrics?.blocks[block.sourceBlockIndex]
     const gap = Math.max(8, block.questionGapPx ?? 0)
     const answerExtra = Math.max(0, (block.answerLineHeightPx ?? 0) - 28)
     let start = 0
     while (start < block.items.length) {
       let end = start
-      let sliceHeight = start === 0 ? headingHeight : 16
+      let sliceHeight = start === 0 ? metrics?.first ?? headingHeight : metrics?.continued ?? 16
       while (end < block.items.length) {
         const row = block.items.slice(end, end + columns)
         if (pendingItems + end - start + row.length > (paper.maxItems ?? Infinity)) break
-        const height = Math.max(...row.map(item => questionHeight(item, block))) * Math.max(1, paper.fontScale) + gap + answerExtra
+        const height = metrics?.rows[end] ?? (Math.max(...row.map(item => questionHeight(item, block, paper.a5))) *
+          Math.max(1, paper.fontScale) + gap + answerExtra)
         if ((end > start || pending.length) && used + sliceHeight + height > pageHeight()) break
         sliceHeight += height
         end += row.length

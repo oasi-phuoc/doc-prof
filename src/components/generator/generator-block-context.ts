@@ -1,3 +1,4 @@
+import { BASE_TEN_EXCHANGES } from '@/math/numeracy-workshop'
 import { isLogistiqueReferenceType, logistiquePresentationFor, logistiqueType } from '@/logistique/catalog'
 import { logistiqueModuleCapacities } from '@/logistique/generate'
 import { isOralComprehensionExercise } from '@/components/generator/page-helpers'
@@ -175,6 +176,7 @@ const isAlphaSyllabeTableCols =
 const isAlphaPrononcerCols = isAlphabetisation && soutienKind === 'syllabes-prononcer'
 /** Types sans option colonnes (lettre / souligner). */
 const hideColumnsOption =
+  activeBlock.exerciseType === BASE_TEN_EXCHANGES || activeBlock.exerciseType === 'nombres-groupements' ||
   (activePage.domain === 'santé' && activeBlock.exerciseType !== SANTE_PAIN_FORM_TYPE) ||
   isPhraseDomain ||
   isTransformationExercise(activeBlock.exerciseType) ||

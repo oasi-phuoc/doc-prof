@@ -1,3 +1,6 @@
+import { countingTypes, FRENCH_COUNTING_CASES } from '@/math/counting'
+import { CONNECT_NUMBERS } from '@/math/number-reading'
+import { DEFAULT_NUMBER_DRAWING, numberDrawingTemplates } from '@/math/number-drawing-templates'
 import { mentalTypes, squirrelLimit, SQUIRREL_MIN, SQUIRREL_MAX } from '@/math/mental-practice'
 import { isWordVocabType, wordVocabInstruction } from '@/grammaire/exercises/word-vocab'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
@@ -183,9 +186,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
       .filter(item => item.grammar?.readingPart?.kind === 'question').length
     : undefined
   const isCountingCollection = activeBlock.exerciseType === COUNT_COLLECTIONS
-  const TypeFields = isCountingCollection ? 'div' : Fragment
   const collectionTemplate = countingCollectionTemplateFor(activeBlock.countingCollectionTemplate)
-  const countingItems = isCountingCollection
+  const countingItems = activePage.domain === 'algèbre' || activePage.domain === 'géométrie'
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items : undefined
   const countingStart = countingItems?.length ? worksheets.flatMap((sheet, index) =>
     (sheet.configIndex ?? index) === pageIndex
@@ -198,6 +200,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const santeLevel = santeBodyGame ? activeBlock.santeBodyGameLevel ?? 'A1' : santeMenuLevel
   const numeracyVariants = NUMERACY_VARIANTS[activeBlock.exerciseType as NumeracyVariantType]
   const workshopVariants = WORKSHOP_VARIANTS[activeBlock.exerciseType as GeometryWorkshopType]
+  const hasVariant = Boolean(isCountingCollection || numeracyVariants || workshopVariants || isBagArithmetic(activeBlock.exerciseType) ||
+    [CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, COMPLETE_FIGURES, SHAPE_REASONS,
+      DICE_TOTALS, UNDERSTAND_PROBLEM, FRISE_TYPE].includes(activeBlock.exerciseType))
+  const TypeFields = hasVariant ? 'div' : Fragment
   const visibleTypeChoices = activePage.domain === 'santé'
     ? santeTypeMenuChoices(typeChoices, activeBlock.exerciseType, santeMenuLevel) : typeChoices
   const santePractice = santePracticeForType(activeBlock.exerciseType)
@@ -463,7 +469,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {logistiquePqPosts.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
                 </SelectBox>
               )}
-              <TypeFields {...(isCountingCollection ? { className: 'collection-type-fields' } : {})}>
+              <TypeFields {...(hasVariant ? { className: 'exercise-type-variant-fields' } : {})}>
               {activePage.domain === 'acm' ? (
                 <AcmActivityPicker
                   key={`${pageIndex}:${safeBlockIndex}:${activeBlock.topic}`}
@@ -549,14 +555,99 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               </SelectBox>
               )}
               {isCountingCollection && (
-                <SelectBox label="Modèle de l’exercice" value={collectionTemplate?.id ?? ''}
+                <SelectBox label="Variante" value={collectionTemplate?.id ?? ''}
                   onChange={value => {
                     const template = countingCollectionTemplateFor(value)
                     if (template) updatePage({ ...clearLibreContentFreeze(), countingCollectionTemplate: template.id,
                       countingCollectionQuantities: undefined, count: countingCollectionDefaultCount(template.id) })
                   }}>
-                  {!collectionTemplate && <option value="" disabled>Choisir un modèle</option>}
+                  {!collectionTemplate && <option value="" disabled>Choisir une variante</option>}
                   {COUNTING_CASES.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
+                </SelectBox>
+              )}
+              {numeracyVariants && (
+                <SelectBox label="Variante" value={activeBlock.exerciseType === BASE_TEN_EXCHANGES && activeBlock.numeracyVariant === 'compter'
+                  ? 'blocs' : activeBlock.numeracyVariant ?? Object.keys(numeracyVariants)[0]}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), numeracyVariant: value })}>
+                  {Object.entries(numeracyVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === GRID_TRAILS && (
+                <SelectBox label="Variante" value={activeBlock.reperageVariant ?? 'pirate'}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), reperageVariant: value })}>
+                  <option value="pirate">Le pirate</option>
+                  <option value="damier">Le damier</option>
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === SNACK_TABLE && (
+                <SelectBox label="Variante" value={activeBlock.reperageVariant ?? 'tous'}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), reperageVariant: value, count: value === 'tous' ? 20 : 10 })}>
+                  <option value="tous">20 cas · filles et garçons</option>
+                  <option value="filles">10 cas avec des filles</option>
+                  <option value="garcons">10 cas avec des garçons</option>
+                </SelectBox>
+              )}
+              {workshopVariants && (
+                <SelectBox label="Variante" value={activeBlock.geometryWorkshopVariant ?? Object.keys(workshopVariants)[0]}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopVariant: value,
+                    ...(activeBlock.exerciseType === SUPERPOSITION_WORKSHOP ? { count: value === 'retourner' ? 3 : 4 } : {}) })}>
+                  {Object.entries(workshopVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === COMPLETE_FIGURES && (
+                <SelectBox label="Variante" value={activeBlock.figureCompletionVariant ?? 'classique'}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), figureCompletionVariant: value === 'nuages' ? 'nuages' : 'classique', count: value === 'nuages' ? 4 : 3 })}>
+                  <option value="classique">Figures à compléter</option>
+                  <option value="nuages">Figures dans les nuages</option>
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === SHAPE_REASONS && (
+                <SelectBox label="Variante" value={activeBlock.targetShape ?? 'square'}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), targetShape: value as TargetShape })}>
+                  {Object.entries(TARGET_SHAPES).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === DICE_TOTALS && (
+                <SelectBox label="Variante" value={activeBlock.diceOutcome ?? 'wins'}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), diceOutcome: value === 'loses' ? 'loses' : 'wins' })}>
+                  <option value="wins">Tina gagne toujours</option>
+                  <option value="loses">Tina perd toujours</option>
+                </SelectBox>
+              )}
+              {isBagArithmetic(activeBlock.exerciseType) && (
+                <SelectBox label="Variante" value={activeBlock.bagObject ?? 'auto'}
+                  onChange={value => updatePage({ bagObject: Object.hasOwn(BAG_OBJECTS, value) ? value as BagObject : undefined })}>
+                  <option value="auto">Mélangés</option>
+                  {Object.entries(BAG_OBJECTS).map(([value, { label }]) => <option key={value} value={value}>{label}</option>)}
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === UNDERSTAND_PROBLEM && (
+                <SelectBox label="Variante" value={activeBlock.problemChoiceFormat ?? 'texte'}
+                  onChange={value => updatePage({ problemChoiceFormat: value === 'images' ? 'images' : 'texte' })}>
+                  <option value="texte">Texte</option>
+                  <option value="images">Images</option>
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === FRISE_TYPE && (
+                <SelectBox label="Variante" value={activeBlock.friseMode ?? 'formes'}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), friseMode: value === 'quadrillage' ? 'quadrillage' : 'formes',
+                    count: value === 'quadrillage' ? 1 : 7 })}>
+                  <option value="formes">Formes et couleurs</option>
+                  <option value="quadrillage">Bandes quadrillées</option>
+                </SelectBox>
+              )}
+
+              {activeBlock.exerciseType === CONNECT_NUMBERS && (
+                <SelectBox label="Variante" value={activeBlock.numberDrawingTemplateId ?? DEFAULT_NUMBER_DRAWING.id}
+                  onChange={numberDrawingTemplateId => updatePage({ ...clearLibreContentFreeze(), numberDrawingTemplateId })}>
+                  {numberDrawingTemplates.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+                </SelectBox>
+              )}
+              {activeBlock.exerciseType === countingTypes.french && (
+                <SelectBox label="Variante" value={String(activeBlock.countingFrenchCase ?? '')}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), countingFrenchCase: value === '' ? undefined : Number(value) })}>
+                  <option value="">Tirage aléatoire</option>
+                  {Array.from({ length: FRENCH_COUNTING_CASES }, (_, i) => <option key={i} value={i}>Grille {i + 1}</option>)}
                 </SelectBox>
               )}
               </TypeFields>
@@ -786,47 +877,19 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     updatePage({ numberMax: limit })
                   }} />
               </label>}
-              {numeracyVariants && (
-                <SelectBox label="Variante de l’exercice" value={activeBlock.exerciseType === BASE_TEN_EXCHANGES && activeBlock.numeracyVariant === 'compter'
-                  ? 'blocs' : activeBlock.numeracyVariant ?? Object.keys(numeracyVariants)[0]}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), numeracyVariant: value })}>
-                  {Object.entries(numeracyVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                </SelectBox>
-              )}
               {countingItems && <CountingCollectionSettings
                   key={`${pageIndex}:${safeBlockIndex}`}
                   items={countingItems}
+                  exerciseType={activeBlock.exerciseType}
                   firstExerciseNumber={countingStart ?? 1}
                   quantities={activeBlock.countingCollectionQuantities}
-                  onChange={(countingCollectionQuantities) => updatePage({ ...clearLibreContentFreeze(), countingCollectionQuantities })}
+                  onChange={(countingCollectionQuantities) => updatePage({ ...(isCountingCollection ? clearLibreContentFreeze() : {}), countingCollectionQuantities })}
                 />}
               {activeBlock.exerciseType === NUMBER_SEQUENCE && (
                 <SelectBox label="Pas de la suite" value={String(activeBlock.sequenceIncrement ?? 'auto')}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), sequenceIncrement: value === 'auto' ? undefined : Number(value) })}>
                   <option value="auto">Pas variés</option>
                   {Array.from({ length: 100 }, (_, index) => index + 1).map(step => <option key={step} value={step}>De {step} en {step}</option>)}
-                </SelectBox>
-              )}
-              {activeBlock.exerciseType === GRID_TRAILS && (
-                <SelectBox label="Variante de l’exercice" value={activeBlock.reperageVariant ?? 'pirate'}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), reperageVariant: value })}>
-                  <option value="pirate">Le pirate</option>
-                  <option value="damier">Le damier</option>
-                </SelectBox>
-              )}
-              {activeBlock.exerciseType === SNACK_TABLE && (
-                <SelectBox label="Personnages du goûter" value={activeBlock.reperageVariant ?? 'tous'}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), reperageVariant: value, count: value === 'tous' ? 20 : 10 })}>
-                  <option value="tous">20 cas · filles et garçons</option>
-                  <option value="filles">10 cas avec des filles</option>
-                  <option value="garcons">10 cas avec des garçons</option>
-                </SelectBox>
-              )}
-              {workshopVariants && (
-                <SelectBox label="Variante de l’exercice" value={activeBlock.geometryWorkshopVariant ?? Object.keys(workshopVariants)[0]}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), geometryWorkshopVariant: value,
-                    ...(activeBlock.exerciseType === SUPERPOSITION_WORKSHOP ? { count: value === 'retourner' ? 3 : 4 } : {}) })}>
-                  {Object.entries(workshopVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>
               )}
               {(activeBlock.exerciseType === CIRCLE_SHAPE_WORKSHOP || activeBlock.exerciseType === MOSAIC_WORKSHOP ||
@@ -839,19 +902,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     : Array.from({ length: 8 }, (_, i) => i + 1)).map(count => <option key={count} value={count}>{count}</option>)}
                 </SelectBox>
               )}
-              {activeBlock.exerciseType === COMPLETE_FIGURES && (
-                <SelectBox label="Variante de l’exercice" value={activeBlock.figureCompletionVariant ?? 'classique'}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), figureCompletionVariant: value === 'nuages' ? 'nuages' : 'classique', count: value === 'nuages' ? 4 : 3 })}>
-                  <option value="classique">Figures à compléter</option>
-                  <option value="nuages">Figures dans les nuages</option>
-                </SelectBox>
-              )}
-              {activeBlock.exerciseType === SHAPE_REASONS && (
-                <SelectBox label="Forme à étudier" value={activeBlock.targetShape ?? 'square'}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), targetShape: value as TargetShape })}>
-                  {Object.entries(TARGET_SHAPES).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                </SelectBox>
-              )}
               {isConfigurableArithmeticLine(activeBlock.exerciseType) && <>
                 <SelectBox label="Nombre de termes" value={String(activeBlock.lineTermCount ?? 2)}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), lineTermCount: Number(value) as LineTermCount })}>
@@ -862,35 +912,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   Deux termes donnent un nombre rond
                 </button>
               </>}
-              {activeBlock.exerciseType === DICE_TOTALS && (
-                <SelectBox label="Résultat du jeu" value={activeBlock.diceOutcome ?? 'wins'}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), diceOutcome: value === 'loses' ? 'loses' : 'wins' })}>
-                  <option value="wins">Tina gagne toujours</option>
-                  <option value="loses">Tina perd toujours</option>
-                </SelectBox>
-              )}
-              {isBagArithmetic(activeBlock.exerciseType) && (
-                <SelectBox label="Objets du sac" value={activeBlock.bagObject ?? 'auto'}
-                  onChange={value => updatePage({ bagObject: Object.hasOwn(BAG_OBJECTS, value) ? value as BagObject : undefined })}>
-                  <option value="auto">Mélangés</option>
-                  {Object.entries(BAG_OBJECTS).map(([value, { label }]) => <option key={value} value={value}>{label}</option>)}
-                </SelectBox>
-              )}
-              {activeBlock.exerciseType === UNDERSTAND_PROBLEM && (
-                <SelectBox label="Format des réponses" value={activeBlock.problemChoiceFormat ?? 'texte'}
-                  onChange={value => updatePage({ problemChoiceFormat: value === 'images' ? 'images' : 'texte' })}>
-                  <option value="texte">Texte</option>
-                  <option value="images">Images</option>
-                </SelectBox>
-              )}
-              {activeBlock.exerciseType === FRISE_TYPE && (
-                <SelectBox label="Format de la frise" value={activeBlock.friseMode ?? 'formes'}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), friseMode: value === 'quadrillage' ? 'quadrillage' : 'formes',
-                    count: value === 'quadrillage' ? 1 : 7 })}>
-                  <option value="formes">Formes et couleurs</option>
-                  <option value="quadrillage">Bandes quadrillées</option>
-                </SelectBox>
-              )}
               {activeBlock.exerciseType === FRISE_TYPE && activeBlock.friseMode !== 'quadrillage' && (
                 <SelectBox label="Couleurs du lot" value={activeBlock.frisePalette ?? 'auto'}
                   onChange={value => updatePage({ frisePalette: Object.hasOwn(FRISE_PALETTES, value) ? value as FrisePalette : undefined })}>

@@ -1,15 +1,6 @@
 import type { MathTheoryLesson } from './theory-lessons'
 
 export const mathTheorySupplements = {
-  zeroPlace: {
-    title: 'Le zéro dans un nombre', heading: 'Quelle place faut-il garder ?',
-    goal: 'Le zéro montre que la colonne est vide.',
-    words: [['Centaine', 'Un paquet de 100 unités.', 'given'], ['Dizaine', 'Un paquet de 10 unités.', 'step'], ['Unité', 'Un objet seul.', 'result']],
-    steps: ['Je place 4 centaines.', 'Je n’ai aucune dizaine. J’écris 0 dans cette colonne.', 'Je place 6 unités. Je lis 406.'],
-    example: '406 = 400 + 0 + 6.',
-    visualAlt: 'Dans le tableau, 4 est dans la colonne des centaines, 0 dans celle des dizaines et 6 dans celle des unités.',
-    illustration: 'numeration-zero',
-  },
   compareWhole: {
     title: 'Comparer des nombres entiers', heading: 'Quel nombre est le plus grand ?',
     goal: 'Je compare les chiffres de gauche à droite.',

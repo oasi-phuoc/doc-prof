@@ -59,7 +59,7 @@ export function supportsActivityQuestionCount(type: string, min: number, max: nu
 
 
 const fixedNumberRanges = new Set([
-  'nombres-compter-formes', 'nombres-encadrer-100',
+  'nombres-compter-formes', 'nombres-encadrer-100', 'nombres-groupements',
   'problemes-addition', 'problemes-soustraction', 'problemes-add-sub', 'problemes-multiplication',
   'problemes-division', 'problemes-melange', 'multiples-diviseurs', 'multiples-pgcd', 'multiples-ppcm',
   'fractions-identifier', 'fractions-colorier', 'fractions-lire-figure', 'fractions-vers-decimal',

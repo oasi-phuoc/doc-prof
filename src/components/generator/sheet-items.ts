@@ -1,27 +1,6 @@
 import type { MathItem, WorksheetBlock, WorksheetPage } from '@/math/types'
 import type { TcfExercise } from '@/tcf/types'
-import { isGuidedColumnType, isSingleColumnPractice } from '@/math/guided-practice'
-import { isFundamentalPractice, SHAPE_PRACTICE } from '@/math/fundamental-practice'
-import { NUMBER_LINE, NUMBER_SEQUENCE } from '@/math/numeracy-workshop'
-import { MISSING_SIGNS } from '@/math/illustrated-arithmetic'
-import { READ_PROBLEM, UNDERSTAND_PROBLEM } from '@/math/problem-study'
-
-const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
-  'vocab-table', 'letter-grid', 'syllable-table', 'vocab-match', 'syllable-complete',
-  'listen-check', 'syllable-sound', 'syllable-pronounce', 'mark-letter', 'phrase-scramble',
-  'determinant-fill', 'dictee-grid', 'count-sound', 'read-phrases', 'audio-match', 'audio-order', 'word-search',
-])
-
-export function worksheetBlockColumns({ columns, exerciseType, items }: WorksheetBlock): number {
-  if (exerciseType === READ_PROBLEM) return 2
-  if (exerciseType === NUMBER_LINE || exerciseType === NUMBER_SEQUENCE || exerciseType === MISSING_SIGNS) return 1
-  if (exerciseType === UNDERSTAND_PROBLEM || items.some(item => (item.lineOperands?.length ?? 0) > 2)) return 1
-  if (isSingleColumnPractice(exerciseType) ||
-    (isFundamentalPractice(exerciseType) && exerciseType !== SHAPE_PRACTICE) ||
-    items.some(({ layout }) => internalGridLayouts.has(layout))) return 1
-  if (isGuidedColumnType(exerciseType) || exerciseType === SHAPE_PRACTICE) return Math.min(columns ?? 2, 2)
-  return columns ?? 1
-}
+export { worksheetBlockColumns } from '@/math/worksheet-columns'
 
 export type SheetBlockItems = {
   items: MathItem[]

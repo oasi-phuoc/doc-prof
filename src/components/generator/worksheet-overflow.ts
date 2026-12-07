@@ -1,5 +1,5 @@
 import { TCF_B1_DOMAIN, TCF_CFR_DOMAIN, TCF_CSC_DOMAIN } from '@/tcf/catalog'
-import { usesMathAutoPagination } from '@/math/worksheet-math-pagination'
+import { usesMathAutoPagination, type AlgebraPageMetrics } from '@/math/worksheet-math-pagination'
 
 const tcfDomains = new Set<string>(['tcf', TCF_CSC_DOMAIN, TCF_CFR_DOMAIN, TCF_B1_DOMAIN])
 
@@ -32,4 +32,40 @@ export function mathOverflowLimit(panel: HTMLElement): number | undefined {
   const body = panel.querySelector<HTMLElement>(':scope > .sheet-body')
   const ratio = body && body.scrollHeight > 0 ? body.clientHeight / body.scrollHeight : 1
   return Math.max(1, Math.min(items - 1, Math.floor(items * ratio)))
+}
+
+
+/** Mesure les rangées avec les dimensions de la fiche, indépendamment du zoom de l’aperçu. */
+export function measureAlgebraPages(panels: readonly HTMLElement[], configIndex: number): AlgebraPageMetrics | undefined {
+  const metrics: AlgebraPageMetrics = { blocks: {} }
+  for (const panel of panels) {
+    if (panel.dataset.algebraFlow !== 'true' || Number(panel.dataset.worksheetConfig) !== configIndex) continue
+    const body = panel.querySelector<HTMLElement>(':scope > .sheet-body')
+    if (!body?.clientHeight) continue
+    const usesFirstBody = configIndex === 0 && panel.dataset.worksheetContinuation !== 'true'
+    const bodyKey = usesFirstBody ? 'firstBody' : 'laterBody'
+    metrics[bodyKey] = Math.min(metrics[bodyKey] ?? Infinity, body.clientHeight)
+    const blockGap = Number.parseFloat(getComputedStyle(body).rowGap) || 0
+    for (const section of body.querySelectorAll<HTMLElement>(':scope > [data-question-offset]')) {
+      const grid = section.querySelector<HTMLElement>(':scope > .exercise-grid')
+      const items = grid?.querySelectorAll<HTMLElement>(':scope > .exercise-item')
+      if (!grid || !items?.length) continue
+      const offset = Number(section.dataset.questionOffset)
+      const blockIndex = Number(section.dataset.sourceBlockIndex)
+      const block = metrics.blocks[blockIndex] ??= { rows: {} }
+      const heading = offset === 0 ? 'first' : 'continued'
+      block[heading] = Math.max(block[heading] ?? 0, section.offsetHeight - grid.offsetHeight + blockGap)
+      const gap = Number.parseFloat(getComputedStyle(grid).rowGap) || 0
+      let top = -Infinity
+      let rowStart = offset
+      items.forEach((item, index) => {
+        if (item.offsetTop !== top) {
+          top = item.offsetTop
+          rowStart = offset + index
+        }
+        block.rows[rowStart] = Math.max(block.rows[rowStart] ?? 0, item.offsetHeight + gap)
+      })
+    }
+  }
+  return Object.keys(metrics.blocks).length ? metrics : undefined
 }

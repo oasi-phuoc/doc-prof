@@ -31,7 +31,13 @@ test('les thèmes et les activités sont placés dans les rubriques demandées',
   assert(exerciseTypeById['math-theorie-grandeurs-mesures'])
   const algebra = topics.filter(({ domain }) => domain === 'algèbre')
   const geometry = topics.filter(({ domain }) => domain === 'géométrie')
-  assert.equal(algebra[algebra.findIndex(({ id }) => id === 'soustraction') + 1].id, 'comparaison')
+  const naturalNumbersIndex = algebra.findIndex(({ id }) => id === 'nombres')
+  assert.deepEqual(algebra.slice(naturalNumbersIndex, naturalNumbersIndex + 4).map(({ id }) => id),
+    ['nombres', 'comparaison', 'suites-nombres', 'addition'])
+  assert.equal(exerciseTypeById['nombres-comparer'].topic, 'comparaison')
+  for (const id of ['nombres-suite', 'nombres-droite-graduee', 'nombres-encadrer-10', 'nombres-encadrer-100', 'nombres-intercaler', 'nombres-ranger']) {
+    assert.equal(exerciseTypeById[id].topic, 'suites-nombres')
+  }
   assert.equal(geometry[geometry.findIndex(({ id }) => id === 'figures') + 1].id, 'grandeurs-mesures')
   assert.equal(exerciseTypeById[measurementTypes.paper].topic, 'comparaison')
 })

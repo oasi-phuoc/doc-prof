@@ -1,6 +1,5 @@
 import { GeneratorMobileToolbar, useGeneratorMobile } from './GeneratorMobileToolbar'
 import { GeneratorWorkspace } from './GeneratorWorkspace'
-import { countingTypes, FRENCH_COUNTING_CASES } from '@/math/counting'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { isLogistiqueDomain } from '@/logistique/catalog'
 import { logistiqueDocumentTitle } from '@/logistique/generate'
@@ -102,7 +101,7 @@ import { frenchAssessmentFormat, markFrenchAssessmentCopy } from '@/tcf/assessme
 import { resolveTcfExercise, withEditableTcfPoints } from '@/tcf/generate'
 import { BookStudio, type BookRequest } from '@/livres/BookStudio'
 import { worksheetActivityCanContinue, buildWorksheets } from '@/math/generate'
-import { usesMathAutoPagination } from '@/math/worksheet-math-pagination'
+import { usesMathAutoPagination, type AlgebraPageMetrics } from '@/math/worksheet-math-pagination'
 import {
   blockFromPage,
   exerciseStartIndex,
@@ -270,13 +269,26 @@ export function GeneratorPage({
       return (limits[index] ?? Infinity) <= limit ? current : { key: mathLayoutKey, limits: { ...limits, [index]: limit } }
     })
   }, [mathLayoutKey])
+  const [algebraLayout, setAlgebraLayout] = useState<{ key: object; metrics: Record<number, AlgebraPageMetrics> }>()
+  const algebraMetricsByConfig = algebraLayout?.key === mathLayoutKey ? algebraLayout.metrics : undefined
+  const recordAlgebraMetrics = useCallback((index: number, measured: AlgebraPageMetrics) => {
+    setAlgebraLayout(current => {
+      const metrics = current?.key === mathLayoutKey ? current.metrics : {}
+      const previous = metrics[index]
+      // Preserve a measured opening or continuation if only the other is currently displayed.
+      const next = { ...previous, ...measured }
+      return JSON.stringify(previous) === JSON.stringify(next) ? current
+        : { key: mathLayoutKey, metrics: { ...metrics, [index]: next } }
+    })
+  }, [mathLayoutKey])
   const logisticsLayout = useMemo(() => ({
     a5: isA5DoubleFormat(sheetFormat),
     hideChrome,
     fontScale: fontSizes.default / DEFAULT_BASE_FONT_SIZE,
     evaluation: evalMode,
     mathMaxItemsByConfig,
-  }), [sheetFormat, hideChrome, fontSizes.default, evalMode, mathMaxItemsByConfig])
+    algebraMetricsByConfig,
+  }), [sheetFormat, hideChrome, fontSizes.default, evalMode, mathMaxItemsByConfig, algebraMetricsByConfig])
   const worksheets = useMemo(() => buildWorksheets(pages, seed, pointsPerQuestion, logisticsLayout), [pages, seed, pointsPerQuestion, logisticsLayout])
   const [libreSnapshot, setLibreSnapshot] = useState<PageConfig[] | null>(
     () => openedFiche?.recipe.libreMode ? openedFiche.recipe.libreSnapshot : null,
@@ -460,6 +472,7 @@ export function GeneratorPage({
     evalMode,
     institutional,
     onMathOverflow: recordMathOverflow,
+    onAlgebraMeasured: recordAlgebraMetrics,
   })
   const [countLimit, setCountLimit] = useState('')
   const countLimitKey = JSON.stringify([
@@ -1178,18 +1191,8 @@ export function GeneratorPage({
               <FooterFields {...footerFields} />
             </>}
             activityActions={
-              (canInsertTheory || (ctx.isTcf && liveTcf && !frenchAssessment) || activeBlock.exerciseType === countingTypes.french) && (
+              (canInsertTheory || (ctx.isTcf && liveTcf && !frenchAssessment)) && (
               <div className="worksheet-draw-actions" role="group" aria-label="Actions de l’activité">
-                {activeBlock.exerciseType === countingTypes.french && (
-                  <label className="libre-field picture-case-picker">
-                    <span>Grille de mots croisés</span>
-                    <select value={activeBlock.countingFrenchCase ?? ''} onChange={(event) =>
-                      updatePage({ countingFrenchCase: event.target.value === '' ? undefined : Number(event.target.value), libreItems: undefined })}>
-                      <option value="">Tirage aléatoire</option>
-                      {Array.from({ length: FRENCH_COUNTING_CASES }, (_, i) => <option key={i} value={i}>Grille {i + 1}</option>)}
-                    </select>
-                  </label>
-                )}
                 {canInsertTheory && (
                   <button type="button" className="button small secondary" onClick={() => addTheoryBeforeExercise(safeBlockIndex)}>
                     Ajouter la théorie avant l’exercice

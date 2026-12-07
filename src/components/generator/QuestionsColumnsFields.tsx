@@ -4,7 +4,6 @@ import { isMeasurementWorkshop } from '@/math/measurement-workshop'
 import { chartExerciseTypes } from '@/math/reading-charts'
 import { COUNT_COLLECTIONS, isCountingCollectionTableTemplate } from '@/math/counting-collections'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
-import { DEFAULT_NUMBER_DRAWING, numberDrawingTemplates } from '@/math/number-drawing-templates'
 import { mathTheoryTopic } from '@/math/theory-lessons'
 import { isMathTopicGlossary, mathGlossaryBank } from '@/math/glossary-banks'
 import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/math/guided-practice'
@@ -345,15 +344,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   <option value="consecutive">Nombres qui se suivent</option>
                   <option value="gaps">Nombres avec des sauts</option>
                 </SelectBox>
-                <SelectBox label="Dessin" value={activeBlock.numberDrawingTemplateId ?? DEFAULT_NUMBER_DRAWING.id}
-                  onChange={(numberDrawingTemplateId) => updatePage({
-                    numberDrawingTemplateId,
-                    libreItems: undefined,
-                    libreInstruction: undefined,
-                    a5RightLibre: undefined,
-                  })}>
-                  {numberDrawingTemplates.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
-                </SelectBox>
                 </>
               )}
               {mapPlan && (
@@ -514,10 +504,11 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   <p className="questions-overflow-hint" role="status">
                     La question supplémentaire ne tient pas sur cette feuille.
                   </p>
-                ) : questionsOverflow && !activeBlock.continueOnNextPage ? (
+                ) : questionsOverflow && (!activeBlock.continueOnNextPage || activeSheet?.domain === 'algèbre') ? (
                   <p className="questions-overflow-hint" role="status">
-                    Les questions suivantes dépassent de la fiche. Réduisez le nombre, activez le
-                    saut de page, ou ajoutez une page.
+                    {activeSheet?.domain === 'algèbre'
+                      ? 'Un bloc dépasse la place disponible. Réduisez sa taille ou utilisez un format de page plus grand.'
+                      : 'Les questions suivantes dépassent de la fiche. Réduisez le nombre, activez le saut de page, ou ajoutez une page.'}
                   </p>
                 ) : null}
               </div>

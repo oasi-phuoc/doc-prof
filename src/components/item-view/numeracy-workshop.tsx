@@ -1,6 +1,9 @@
 import { Fragment, type CSSProperties } from 'react'
 import type { NumberWorkshop } from '@/math/numeracy-workshop'
 import type { PreviewMode } from '@/math/types'
+import hundredFrancs from '@/math/media/swiss-currency/chf-100.jpg'
+import tenFrancs from '@/math/media/swiss-currency/chf-10.jpg'
+import oneFranc from '@/math/media/swiss-currency/chf-1.png'
 import { BaseTenCollection } from './base-ten'
 import './numeracy-workshop.css'
 
@@ -15,11 +18,19 @@ const labels = { moutons:'Les moutons', feuilles:'Les feuilles', billes:'Les bil
 const total = ([a,b,c]:readonly number[]) => a!*100+b!*10+c!
 const blank = (value:string|number, solved:boolean) => <span className="numeracy-blank">{solved?value:' '}</span>
 
+const swissMoney = [
+  { src: hundredFrancs, label: 'Billets de 100 CHF', coin: false },
+  { src: tenFrancs, label: 'Billets de 10 CHF', coin: false },
+  { src: oneFranc, label: 'Pièces de 1 CHF', coin: true },
+] as const
+
 function MoneyPieces({ counts }: { counts: readonly number[] }) {
-  return <div className="numeracy-pieces">{counts.map((count,index)=><div key={index}>
-    <strong>{['100 CHF','10 CHF','1 CHF'][index]}</strong>
-    <div className="numeracy-pieces-group">
-      {Array.from({length:count},(_,i)=><i key={i} data-piece={index}>{[100,10,1][index]}</i>)}
+  return <div className="numeracy-pieces">{swissMoney.map(({ src, label, coin }, index) => <div key={label}>
+    <strong>{label}</strong>
+    <div className="numeracy-pieces-group" role="img" aria-label={`${label} : ${counts[index]}`}>
+      {Array.from({ length: counts[index]! }, (_, i) => <span className={coin ? 'is-coin' : 'is-note'} key={i}>
+        <img src={src} alt="" />
+      </span>)}
     </div>
   </div>)}</div>
 }
@@ -51,6 +62,16 @@ function Axis({ data, solved }: { data:Extract<NumberWorkshop,{kind:'axis'}>; so
 }
 
 function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>; solved:boolean }) {
+  if (data.riddle) return (
+    <div className="numeracy-riddle">
+      <ol aria-label="Indices">
+        {data.clues?.map(clue => <li key={clue}>{clue}</li>)}
+      </ol>
+      <div className="numeracy-chips" role="group" aria-label="Nombres proposés">
+        {data.options.map(({ text, match }) => <b key={text} data-match={solved && match || undefined}>{text}</b>)}
+      </div>
+    </div>
+  )
   const positions=data.options.map((_,i)=>{
     const angle=i*2*Math.PI/data.options.length
     return [50+39*Math.cos(angle),50+39*Math.sin(angle)] as const
@@ -145,7 +166,8 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
       </div>
     }
     case 'throws': {
-      const winner=data.players.reduce((best,player)=>total(player.tokens)>total(best.tokens)?player:best)
+      const best = Math.max(...data.players.map(player => total(player.tokens)))
+      const winners = data.players.filter(player => total(player.tokens) === best).map(player => player.name)
       return <div className="numeracy-throws">
         <p>Chaque jeton rapporte les points écrits dans sa case. Calcule le total de chaque enfant.</p>
         <div className="numeracy-throw-boards">{data.players.map(({name,tokens})=><section key={name}>
@@ -155,7 +177,7 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
           </div>)}
           {blank(total(tokens),solved)}
         </section>)}</div>
-        <p>Qui a gagné ? {blank(winner.name,solved)}</p>
+        <p>Qui a gagné ? {blank(winners.join(' et '),solved)}</p>
       </div>
     }
     case 'group':return <Group data={data} solved={solved}/>

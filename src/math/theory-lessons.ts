@@ -1,4 +1,4 @@
-import { COMPARISON_TOPIC } from './comparison'
+import { COMPARISON_THEORY, COMPARISON_TOPIC, comparisonTypes } from './comparison'
 import { CHART_TOPIC, type ReadingChart } from './reading-charts'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { CONNECT_NUMBERS, FRENCH_NUMBER_THEORY } from './number-reading'
@@ -51,6 +51,8 @@ export type MathTheoryLesson = {
   guide?: MathTheoryGuideDetails
   subtraction?: SubtractionTheoryDetails
   numberWords?: boolean
+  placeValueWithZero?: true
+  singleStudyPage?: true
   additionSheet?: { lesson: AdditionTheoryKind; page: 1 | 2 }
   jumps?: { start: number; moves: number[] }
   chart?: ReadingChart
@@ -59,6 +61,8 @@ export type MathTheoryLesson = {
 type MathTheoryCourse = MathTheoryLesson & { continuation?: MathTheoryLesson[] }
 
 export const MATH_THEORY_PREFIX = 'math-theorie-'
+export const ARCHIVED_WRITE_NUMBERS_THEORY = `${MATH_THEORY_PREFIX}nombres-ecrire`
+export const ARCHIVED_COUNT_SHAPES_THEORY = `${MATH_THEORY_PREFIX}nombres-compter`
 export const ARCHIVED_TURNED_SHAPES_THEORY = `${MATH_THEORY_PREFIX}figures-formes-tournees`
 
 export const ADDITION_THEORY = {
@@ -149,15 +153,20 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
     visualAlt: 'Une règle graduée. Le segment commence à zéro et se termine à cinq centimètres.',
   },
   nombres: {
-    title: 'Lire un nombre',
-    heading: 'Combien de centaines, de dizaines et d’unités ?',
-    goal: 'La place du chiffre indique sa valeur.',
-    words: [['Centaine', 'Un groupe de 100 unités.', 'given'], ['Dizaine', 'Un groupe de 10 unités.', 'step'], ['Unité', 'Un objet pris seul.', 'result']],
-    steps: ['Je lis 2 dans la colonne des centaines.', 'Je lis 4 dans la colonne des dizaines.', 'Je lis 3 dans la colonne des unités.'],
-    example: '243 = 200 + 40 + 3.',
-    visualAlt: 'Tableau : 2 centaines dans la première colonne, 4 dizaines au milieu, 3 unités à droite.',
+    title: 'Lire un nombre et comprendre le zéro',
+    goal: 'Une centaine vaut 100 unités. Une dizaine vaut 10 unités.',
+    words: [],
+    steps: [
+      'Je lis les colonnes de gauche à droite. Dans 243, je vois 2 centaines, 4 dizaines et 3 unités.',
+      'Dans 203, je vois 2 centaines, 0 dizaine et 3 unités. Le zéro garde la place des dizaines.',
+      'Dans 240, le zéro est à droite. Il indique que le nombre contient 0 unité en dehors des dizaines et des centaines.',
+    ],
+    example: '243 = 200 + 40 + 3. 203 = 200 + 0 + 3. 240 = 200 + 40 + 0.',
+    studyTakeaway: 'Le zéro indique une colonne vide. Sa place permet de distinguer 203 et 230.',
+    visualAlt: 'Le tableau compare les centaines, les dizaines et les unités de 243, 203 et 240.',
     illustration: 'nombres',
-    continuation: [extra.zeroPlace, extra.compareWhole],
+    placeValueWithZero: true,
+    continuation: [extra.compareWhole],
   },
   addition: {
     ...simple.addition,
@@ -536,7 +545,7 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
 
 export const mathTheoryLessons: Record<string, MathTheoryCourse> = Object.fromEntries(
   Object.entries(baseTheoryLessons).map(([topic, { continuation = [], ...lesson }]) => [
-    topic, { ...lesson, continuation: [...continuation, ...curriculumTheory(topic)] },
+    topic, { ...lesson, continuation: [...continuation, ...curriculumTheory(topic).filter(part => part.illustration !== 'nombres-compter-formes')] },
   ]),
 )
 
@@ -682,6 +691,9 @@ function shapeTheoryUnit(id: string, part: MathTheoryLesson, exercise: string): 
   }
 }
 
+const archivedCountShapes = curriculumTheory('nombres').find(part => part.illustration === 'nombres-compter-formes')!
+lessonsByIllustration.set('nombres-compter-formes', archivedCountShapes)
+
 const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEntries(Object.entries(mathTheorySequence).map(([topic, plan]) => [
   topic,
   plan.map(({ id, lessons, exercises, warning, takeaway, targetTopic }, index) => {
@@ -699,22 +711,47 @@ const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEn
   }),
 ]))
 
-const archivedTurnedShapesTheory = theoryUnitsBySourceTopic.figures!.find(({ id }) => id === ARCHIVED_TURNED_SHAPES_THEORY)!
+const archivedTheoryIds = new Set([ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY])
+const archivedTheoryUnits = Object.values(theoryUnitsBySourceTopic).flat().filter(({ id }) => archivedTheoryIds.has(id))
 export const mathTheoryUnitsByTopic: Record<string, MathTheoryUnit[]> = Object.fromEntries(
   Object.entries(theoryUnitsBySourceTopic).map(([sourceTopic, units]) =>
-    [sourceTopic, units.filter(unit => unit.topic === sourceTopic && unit !== archivedTurnedShapesTheory)]),
+    [sourceTopic, units.filter(unit => unit.topic === sourceTopic && !archivedTheoryIds.has(unit.id))]),
 )
 for (const [sourceTopic, units] of Object.entries(theoryUnitsBySourceTopic)) {
   for (const unit of units) {
     if (unit.topic !== sourceTopic) (mathTheoryUnitsByTopic[unit.topic] ??= []).push(unit)
   }
 }
+mathTheoryUnitsByTopic[COMPARISON_TOPIC]?.push({
+  id: COMPARISON_THEORY,
+  topic: COMPARISON_TOPIC,
+  label: mathTheoryLessons[COMPARISON_TOPIC]!.title,
+  exercises: [comparisonTypes.symbol],
+  parts: [mathTheoryLessons[COMPARISON_TOPIC]!],
+})
 mathTheoryUnitsByTopic.nombres?.unshift({
   id: FRENCH_NUMBER_THEORY,
   topic: 'nombres',
   label: 'Nombre en français',
-  exercises: [CONNECT_NUMBERS, COUNT_COLLECTIONS],
-  parts: [{ title: 'Nombre en français', goal: '', words: [], steps: [], example: '', visualAlt: '', numberWords: true }],
+  exercises: [CONNECT_NUMBERS, COUNT_COLLECTIONS, 'nombres-chiffres', 'nombres-lettres'],
+  parts: [
+    { title: 'Nombre en français', goal: '', words: [], steps: [], example: '', visualAlt: '', numberWords: true },
+    {
+      title: 'Écrire un nombre en chiffres et en lettres',
+      goal: 'Je passe de l’écriture en chiffres à l’écriture en lettres.',
+      words: [],
+      steps: [
+        'Pour écrire 243 en lettres, je lis 200 puis 43. J’écris « deux cent quarante-trois ».',
+        'Je garde le zéro dans une colonne vide. « Deux cent trois » s’écrit 203.',
+        'J’écris « cents » dans 200. J’écris « cent » dans 203, car un autre nombre suit.',
+      ],
+      example: '70 s’écrit septante. 80 s’écrit huitante. 90 s’écrit nonante.',
+      studyTakeaway: 'Pour écrire en chiffres, je place les centaines, les dizaines et les unités dans l’ordre.',
+      illustration: 'nombres-ecrire',
+      visualAlt: 'De 243 à deux cent quarante-trois, en passant par les centaines et les dizaines.',
+      singleStudyPage: true,
+    },
+  ],
 })
 mathTheoryUnitsByTopic[SHAPE_PROPERTIES_TOPIC] = [
   ...(mathTheoryUnitsByTopic[SHAPE_PROPERTIES_TOPIC] ?? []),
@@ -722,7 +759,7 @@ mathTheoryUnitsByTopic[SHAPE_PROPERTIES_TOPIC] = [
   shapeTheoryUnit('comparer', geometryPropertiesReview, SHAPE_PROPERTIES_REVIEW),
 ]
 const mathTheoryUnitById = new Map(
-  [...Object.values(mathTheoryUnitsByTopic).flat(), ...mentalStrategyTheories, archivedTurnedShapesTheory].map(unit => [unit.id, unit]),
+  [...Object.values(mathTheoryUnitsByTopic).flat(), ...mentalStrategyTheories, ...archivedTheoryUnits].map(unit => [unit.id, unit]),
 )
 
 export function mathTheoryUnitForType(typeId: string) {

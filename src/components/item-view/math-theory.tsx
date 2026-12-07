@@ -9,6 +9,10 @@ import { WorksheetImage } from '@/components/WorksheetImage'
 import { MathStudySheet } from './math-study-sheet'
 import { HealthTheorySheet } from './health-theory-sheet'
 import { FrenchNumberChart } from './number-reading'
+import { StudyTheorySheet } from '@/components/generator/StudyTheorySheet'
+import { MathTheoryPanel } from './math-theory-panel'
+import { MathIllustratedSteps } from './math-illustrated-steps'
+import { TheoryBlockView } from './problems'
 import { AdditionTheoryView } from './addition-theory'
 import { ReadingChartView } from './reading-chart'
 import './worksheet-practice.css'
@@ -27,9 +31,10 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
 }) {
   if (lesson.additionSheet) return <AdditionTheoryView lesson={lesson} sheet={lesson.additionSheet} page={studyPage} />
   const page = studyPage === 3 ? undefined : studyPage
-  if (lesson.topic === COMPARISON_TOPIC) return <ComparisonTheoryView lesson={lesson} page={page} />
+  if (lesson.topic === COMPARISON_TOPIC && !lesson.illustration) return <ComparisonTheoryView lesson={lesson} page={page} />
   if (lesson.topic === MEASUREMENT_TOPIC) return <RulerTheoryView lesson={lesson} page={page} />
   if (lesson.numberWords) return <FrenchNumberChart title={lesson.title} />
+  if (lesson.placeValueWithZero) return <PlaceValueWithZero lesson={lesson} />
   if (lesson.chart || lesson.jumps) return <MathStudySheet lesson={lesson} page={page}
     stepsOnSecondPage={Boolean(page)} visual={lesson.chart ? <ReadingChartView chart={lesson.chart} show={false} />
       : <JumpDiagram jumps={lesson.jumps!} />} />
@@ -93,6 +98,29 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
         </section>}
       </div>}
     </article>
+  )
+}
+
+function PlaceValueWithZero({ lesson }: { lesson: NonNullable<MathItem['mathTheory']> }) {
+  return (
+    <StudyTheorySheet className="math-study-sheet" data-math-model>
+      <h2>{lesson.title}</h2>
+      <p>{lesson.goal}</p>
+      {!lesson.hideVisual && <MathTheoryPanel title="Je découvre">
+        {lesson.visualSrc ? <div className="math-study-discovery"><figure>
+          <WorksheetImage src={lesson.visualSrc} alt={lesson.visualAlt} />
+        </figure></div> : <TheoryBlockView study item={{ layout: 'theory', answer: '', theoryBlock: {
+          kind: 'table',
+          headers: ['Nombre', 'Centaines', 'Dizaines', 'Unités'],
+          rows: [['243', '2', '4', '3'], ['203', '2', '{c}0{/c}', '3'], ['240', '2', '4', '{c}0{/c}']],
+        } }} />}
+      </MathTheoryPanel>}
+      <MathTheoryPanel title="Je comprends">
+        <MathIllustratedSteps steps={lesson.steps} plain={lesson.stepNumbering === 'plain'} />
+        <p className="math-study-calculation">{lesson.example}</p>
+      </MathTheoryPanel>
+      {lesson.studyTakeaway && <MathTheoryPanel title="Je retiens" accent="summary"><p>{lesson.studyTakeaway}</p></MathTheoryPanel>}
+    </StudyTheorySheet>
   )
 }
 

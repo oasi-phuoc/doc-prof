@@ -51,8 +51,8 @@ export function BaseTenCollection({ collection, showValues }: {
   )
 }
 
-export function MixedBaseTenCollection({ collection, mode, exerciseNumber }: {
-  collection: NonNullable<MathItem['baseTen']>; mode: PreviewMode; exerciseNumber?: number
+export function MixedBaseTenCollection({ collection, mode }: {
+  collection: NonNullable<MathItem['baseTen']>; mode: PreviewMode
 }) {
   const { hundreds, tens, ones } = collection
   const rng = createRng(collection.scatterSeed ?? (hundreds * 10_000 + tens * 100 + ones + 1))
@@ -64,8 +64,6 @@ export function MixedBaseTenCollection({ collection, mode, exerciseNumber }: {
   const columns = Math.max(4, Math.min(11, Math.ceil(Math.sqrt(pieces.length * 2.7))))
   const value = hundreds * 100 + tens * 10 + ones
   return <div className="mixed-base-ten">
-    {exerciseNumber != null && <h3>Exercice {exerciseNumber}</h3>}
-    <p>Écris le total d’unités et le nombre de dizaines complètes.</p>
     <div className="mixed-base-ten-field" style={{ '--mixed-columns': columns } as CSSProperties}>
       {pieces.map((kind, index) => <div className="mixed-base-ten-piece" key={index} style={{
         transform: `translate(${((rng() - .5) * 16).toFixed(1)}%, ${((rng() - .5) * 16).toFixed(1)}%)`,

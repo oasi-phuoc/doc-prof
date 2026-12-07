@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { mathObjectQuantityFields } from '@/math/object-quantities'
 import type { CountingCollectionQuantityField } from '@/math/counting-collections'
 import type { ExerciseBlock, MathItem } from '@/math/types'
 import { SelectBox } from './SelectBox'
@@ -45,25 +46,25 @@ function QuantityField({ field, onChange }: { field: CountingCollectionQuantityF
   )
 }
 
-export function CountingCollectionSettings({ items, firstExerciseNumber, quantities, onChange }: {
+export function CountingCollectionSettings({ items, exerciseType, firstExerciseNumber, quantities, onChange }: {
   items: readonly MathItem[]
+  exerciseType: string
   firstExerciseNumber: number
   quantities: QuantityOverrides
   onChange: (quantities: QuantityOverrides) => void
 }) {
-  const exercises = items.flatMap(({ countingCase }, index) => {
-    if (!countingCase) return []
-    const fields = countingCase.quantityFields
-    return fields?.length ? [{ key: index, title: countingCase.title, number: firstExerciseNumber + index, fields }] : []
+  const exercises = items.flatMap((item, index) => {
+    const fields = mathObjectQuantityFields(item, index, exerciseType)
+    return fields.length ? [{ key: index, title: item.countingCase?.title, number: firstExerciseNumber + index, fields }] : []
   })
   if (!exercises.length) return null
 
   return (
     <details className="libre-theory-block">
-      <summary>Nombre d’objets par question</summary>
+      <summary>Quantités par question</summary>
       {exercises.map(({ key, title, number, fields }) => (
         <fieldset className="m-0 min-w-0 border-0 p-0" key={key}>
-          <legend>Exercice {number} · {title}</legend>
+          <legend>{title ? `Exercice ${number} · ${title}` : `Question ${key + 1}`}</legend>
           {fields.map((field) => (
             <QuantityField key={field.key} field={field}
               onChange={value => onChange({ ...quantities, [field.key]: value })} />
