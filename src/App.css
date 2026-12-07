@@ -5446,7 +5446,9 @@ textarea.pill-input,
   overflow:visible;-webkit-overflow-scrolling:auto
 }
 
-/* Espace de travail à deux colonnes avec défilement indépendant. */
+/* Espace de travail redimensionnable avec défilement indépendant. */
+.workspace-splitter{display:none}
+.workspace-activity-panes{display:contents}
 @media screen and (min-width:900px){
   .generator-page{
     max-width:none;width:100%;
@@ -5456,16 +5458,40 @@ textarea.pill-input,
     display:flex;flex-direction:column;overflow:hidden
   }
   .generator-workspace{
+    --workspace-splitter-size:14px;
+    --workspace-pane-width:calc(100% - var(--workspace-splitter-size));
     flex:1 1 auto;min-height:0;max-width:none;width:100%;margin:0;
-    display:grid;grid-template-columns:minmax(340px,1fr) minmax(480px,2fr);
+    display:grid;
+    grid-template-columns:min(
+        calc(var(--workspace-pane-width) * var(--worksheet-preview-share,.33)),
+        calc(var(--workspace-pane-width) - var(--workspace-settings-min-width,0px))
+      )
+      var(--workspace-splitter-size) minmax(0,1fr);
     grid-template-rows:minmax(0,1fr);align-items:stretch;overflow:hidden
   }
   .generator-workspace > .result-panel{
-    border-right:1px solid var(--line);border-radius:18px 0 0 18px;
+    border-radius:18px 0 0 18px;
     overflow:hidden
   }
-  .generator-workspace > .side-tool-panel{
-    display:flex;flex-direction:column;min-width:0;overflow:hidden;
+  .workspace-splitter{
+    display:grid;place-items:center;cursor:col-resize;touch-action:none;user-select:none;
+    border-inline:1px solid var(--line);background:#fff;color:var(--muted)
+  }
+  .workspace-splitter::before{
+    content:"";width:4px;height:4px;border-radius:50%;background:currentColor;
+    box-shadow:0 -7px currentColor,0 7px currentColor
+  }
+  .workspace-splitter:is(:hover,:active,:focus-visible){background:var(--lavender);color:var(--purple)}
+  .workspace-splitter:focus-visible{outline:2px solid var(--purple);outline-offset:-2px}
+  .workspace-activity-panes{
+    display:grid;min-width:0;min-height:0;
+    grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)
+  }
+  .generator-workspace[data-activity-options] > .workspace-activity-panes{
+    grid-template-columns:minmax(var(--activity-editor-min-width),1.3fr) minmax(var(--activity-options-min-width),1fr)
+  }
+  .workspace-activity-panes > .side-tool-panel{
+    display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;
     border-radius:0 18px 18px 0;background:#fff
   }
   .generator-workspace .side-tool-panel-body{
@@ -5473,10 +5499,7 @@ textarea.pill-input,
     padding:14px 16px 22px;display:flex;flex-direction:column;gap:14px
   }
   .generator-workspace .sheet-preview-wrap{padding:clamp(12px,1.4vw,22px)}
-  .generator-workspace[data-activity-options]{
-    grid-template-columns:minmax(240px,1.4fr) minmax(320px,1.3fr) minmax(252px,1fr)
-  }
-  .generator-workspace[data-activity-options] > #activity-editor{
+  .generator-workspace[data-activity-options] #activity-editor{
     border-radius:0;border-right:1px solid var(--line)
   }
   .generator-workspace[data-activity-options] .workspace-panel-head{
@@ -5681,11 +5704,11 @@ textarea.pill-input,
     border-top:1px solid var(--line);border-radius:0 0 18px 18px;background:#fff
   }
   .generator-workspace{position:relative}
-  .generator-workspace > .activity-options-panel:not([hidden]){
+  .generator-workspace .activity-options-panel:not([hidden]){
     position:absolute;inset:68px 0 0 auto;z-index:5;width:min(420px,100%);
     max-height:none;box-shadow:-12px 4px 28px #322b1e24
   }
-  .generator-workspace[data-activity-options="questions"] > .activity-options-panel:not([hidden]){
+  .generator-workspace[data-activity-options="questions"] .activity-options-panel:not([hidden]){
     position:static;width:100%;max-height:72dvh;box-shadow:none
   }
   .generator-workspace .side-tool-panel-body{
@@ -5697,7 +5720,7 @@ textarea.pill-input,
   }
   .libre-mobile-switch.mode-toggle > button{flex:1 1 0;min-width:0}
   .generator-workspace[data-libre-view="editor"] > .result-panel,
-  .generator-workspace[data-libre-view="preview"] > .side-tool-panel{display:none}
+  .generator-workspace[data-libre-view="preview"] .side-tool-panel{display:none}
 }
 @media screen and (min-width:441px) and (max-width:620px){
   .generator-workspace .workspace-panel-head{

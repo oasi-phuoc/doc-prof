@@ -1,4 +1,5 @@
 import { GeneratorMobileToolbar, useGeneratorMobile } from './GeneratorMobileToolbar'
+import { GeneratorWorkspace } from './GeneratorWorkspace'
 import { countingTypes, FRENCH_COUNTING_CASES } from '@/math/counting'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { isLogistiqueDomain } from '@/logistique/catalog'
@@ -1139,10 +1140,9 @@ export function GeneratorPage({
         {isLogistiqueDomain(activePage.domain) && logistiqueDrawUnavailable &&
           <p role="status" className="no-print">Le tirage ne peut pas être renouvelé avec les places et les questions disponibles.</p>}
         <WorksheetImageProvider enabled overrides={imageOverrides} onChange={setImageOverrides}>
-        <div
-          className="workspace generator-workspace"
+        <GeneratorWorkspace
           data-libre-view={libreView}
-          data-activity-options={activityOptionsMenu ?? undefined}
+          optionsMenu={activityOptionsMenu}
           onInputCapture={libreHistory.onInputCapture}
           onBlurCapture={libreHistory.stopInputGroup}
           onPointerDownCapture={libreHistory.stopInputGroup}
@@ -1150,8 +1150,7 @@ export function GeneratorPage({
           onFocusCapture={(event) => {
             if (event.target.closest('#activity-editor')) editorFocusRef.current = event.target
           }}
-        >
-          {isMobile && <GeneratorMobileToolbar view={libreView} onView={changeLibreView}
+          toolbar={isMobile && <GeneratorMobileToolbar view={libreView} onView={changeLibreView}
             worksheets={worksheets} sheetIndex={safeSheetIndex} feedbackRef={setPdfFeedbackTarget}
             onPage={(index) => {
               setSheetIndex(index)
@@ -1163,7 +1162,8 @@ export function GeneratorPage({
             <div ref={setMobileStructureTarget} />
             <TopbarTools onLogout={logout} compact />
           </GeneratorMobileToolbar>}
-          <ResultPanel {...resultPanelProps} documentMode={isMobile ? undefined : documentMode} />
+          preview={<ResultPanel {...resultPanelProps} documentMode={isMobile ? undefined : documentMode} />}
+        >
           <SettingsPanel
             settings={settingsPanelProps}
             header={<LibrePanelHeader>{!isMobile && worksheetActions}</LibrePanelHeader>}
@@ -1348,7 +1348,7 @@ export function GeneratorPage({
               </button>
             )}
           </SettingsPanel>
-        </div>
+        </GeneratorWorkspace>
         </WorksheetImageProvider>
       </main>
       {saveOpen ? (

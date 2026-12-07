@@ -107,7 +107,7 @@
     font-size: 16px;
   }
 
-  .generator-shell .generator-workspace > :is(#activity-preview, #activity-editor, #activity-options-panel) {
+  .generator-shell .generator-workspace :is(#activity-preview, #activity-editor, #activity-options-panel) {
     flex: 1 1 0;
     min-height: 0;
     max-height: none;
@@ -116,15 +116,15 @@
     overflow: hidden;
   }
 
-  .generator-shell .generator-workspace > #activity-options-panel:not([hidden]) {
+  .generator-shell .generator-workspace #activity-options-panel:not([hidden]) {
     position: static;
     width: auto;
     max-height: none;
     box-shadow: none;
   }
 
-  .generator-shell .generator-workspace[data-activity-options] > #activity-editor { display: none; }
-  .generator-shell .generator-workspace[data-libre-view="preview"] > #activity-options-panel { display: none; }
+  .generator-shell .generator-workspace[data-activity-options] #activity-editor { display: none; }
+  .generator-shell .generator-workspace[data-libre-view="preview"] #activity-options-panel { display: none; }
 
   .generator-shell .generator-workspace :is(#activity-editor, #activity-options-panel) .workspace-panel-head {
     display: flex;
