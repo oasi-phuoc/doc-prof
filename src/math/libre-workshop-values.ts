@@ -6,6 +6,7 @@ import { buildAngleComparison, buildAreaCutout, buildDrawnSegments, buildMeasure
 import { buildHotelChart, buildRailwayChart, buildRainChart, buildSalaryChart, buildSkiChart, chartExerciseTypes, type ReadingChart } from './reading-charts'
 import { numberRiddle } from './number-riddles'
 import { createRng } from './rng'
+import { hasIllustratedArithmeticValues, illustratedArithmeticValueEditor } from './libre-illustrated-arithmetic'
 
 const measurementTypes = new Set([
   'grandeurs-segments-a-mesurer', 'grandeurs-petits-traits', 'grandeurs-trace-et-mesure',
@@ -13,10 +14,13 @@ const measurementTypes = new Set([
 ])
 
 export function hasEditableWorkshop(type: string): boolean {
-  return measurementTypes.has(type) || hasNumberWorkshopFields(type) || chartExerciseTypes.some(({ id }) => id === type)
+  return measurementTypes.has(type) || hasNumberWorkshopFields(type) || hasIllustratedArithmeticValues(type) ||
+    chartExerciseTypes.some(({ id }) => id === type)
 }
 
 export function workshopValueEditor(item: MathItem, type: string): MathEditorModel | undefined {
+  const illustrated = illustratedArithmeticValueEditor(item)
+  if (illustrated) return illustrated
   const model = numericQuestionModel(item)
   const workshop = item.numberWorkshop
   const updateWorkshop = (numberWorkshop: NumberWorkshop): Partial<MathItem> => ({

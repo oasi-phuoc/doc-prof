@@ -133,7 +133,7 @@ export function IllustratedArithmeticView({ item, exercise, mode }: {
           </div>)}
         </div>
         <div className="fishing-sums">
-          {exercise.sums.map(([a, b]) => <div className="fishing-fish" key={`${a}+${b}`}>
+          {exercise.sums.map(([a, b], index) => <div className="fishing-fish" key={index}>
             <img src={fish} alt="" />
             <span>{a} + {b}{solved && <strong> = {a + b}</strong>}</span>
           </div>)}
