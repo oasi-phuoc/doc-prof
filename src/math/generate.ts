@@ -16,7 +16,7 @@ import { isMathProblemHelpType } from './problem-help'
 import { isShortProblemType } from './short-problems'
 import { isConfigurableArithmeticLine } from './line-arithmetic'
 import { GRID_TRAILS, SNACK_TABLE, snackItems, trailItems } from './reperage-games'
-import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, comparisonWorkshopVariant, isComparisonWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, THROWING_GAME } from './numeracy-workshop'
+import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopVariant, isComparisonWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, THROWING_GAME } from './numeracy-workshop'
 import { COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP } from './geometry-workshop'
 import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
@@ -594,7 +594,9 @@ export function buildPage(
         single.logistiqueEvaluation?.story && isLogistiqueStoryQuestion(item.logistiqueSource?.revision)) &&
       validLogistiquePages([single])
     const colorBeams = colorBeamsVariant(block.exerciseType, block.numeracyVariant)
-    const combineDigits = comparisonWorkshopVariant(block.exerciseType, block.numeracyVariant) === 'combine'
+    const comparisonVariant = comparisonWorkshopVariant(block.exerciseType, block.numeracyVariant)
+    const combineDigits = comparisonVariant === 'combine'
+    const frogColoring = comparisonVariant === 'grenouilles'
     const comparisonFormat = page.domain === 'algèbre' && block.exerciseType === 'nombres-comparer'
     const rawItems = isLogistiqueDomain(page.domain) && result.items.length === 0 && !hasStandaloneQuestions
       ? result.items : block.exerciseType === COUNT_COLLECTIONS && libre?.items
@@ -742,8 +744,8 @@ export function buildPage(
           ? result.title
           : isTheory
             ? ((libre?.instruction ?? result.instruction)?.replace(/^Théorie — /, '') || `Théorie`)
-            : block.sheetTitle?.trim() || (numbered ? `Exercice ${exerciseIndex}` : result.title),
-      instruction: colorBeams ? result.instruction : combineDigits || block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
+            : block.sheetTitle?.trim() || (frogColoring ? COMPARISON_WORKSHOP_EXERCISES.grenouilles : numbered ? `Exercice ${exerciseIndex}` : result.title),
+      instruction: colorBeams ? result.instruction : frogColoring || combineDigits || block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
         ? libre?.instruction.trim() || result.instruction : libre?.instruction ?? result.instruction,
       answerLineHeightPx: block.answerLineHeightPx,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
@@ -960,7 +962,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
     }
     const flowsWithAlgebra = (block: WorksheetBlock) => page.domain === 'algèbre' &&
       ![CONNECT_NUMBERS, COUNT_COLLECTIONS, LARGE_COLLECTIONS, THROWING_GAME, NUMBER_RIDDLES].includes(block.exerciseType) &&
-      !(block.items[0]?.numberWorkshop?.kind === 'group' && block.items[0].numberWorkshop.circle) &&
+      !(block.items[0]?.numberWorkshop?.kind === 'group' && (block.items[0].numberWorkshop.circle || block.items[0].numberWorkshop.frogs)) &&
       !isMathTopicGlossary(block.exerciseType) &&
       !isMentalTable(block.exerciseType) && !isWorksheetPractice(block.exerciseType)
     const hasFullPageContent = (block: WorksheetBlock) =>

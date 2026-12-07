@@ -15,13 +15,20 @@ export const COLOR_BEAMS_DEFAULT_NUMBERS = 12
 export const COLOR_BEAMS_MAX_NUMBERS = 20
 export const NUMBER_PLACEMENT_MAX_QUESTIONS = 6
 const COMBINE_DIGITS_INSTRUCTION = 'Utilise chacune des neuf cartes une fois. Compose trois nombres qui se suivent.'
+const FROG_COLORING_INSTRUCTION = 'Colorie chaque mouche avec la couleur de sa grenouille.'
+export const FROG_COLORS = [
+  { name: 'verte', color: '#5fad54' },
+  { name: 'bleue', color: '#35a5d0' },
+  { name: 'jaune', color: '#e8ba26' },
+] as const
 export const NUMBER_LINE = 'nombres-droite-graduee'
 export const NUMBER_SEQUENCE = 'nombres-suite'
 export const NUMBER_SEQUENCES_TOPIC = 'suites-nombres'
 export const NUMBER_DECOMPOSITION = 'nombres-decompose'
 export const COMPARISON_WORKSHOP_EXERCISES = {
   faisceaux: 'Faisceaux de couleurs', place: 'Chaque nombre à sa place', combine: 'Combiner des chiffres',
-  encadrer: 'Encadrer par 10 ou 100', grenouilles: 'Les grenouilles ont faim', entre: 'Un nombre entre deux',
+  'encadrer-10': 'Encadrer par 10', 'encadrer-100': 'Encadrer par 100',
+  grenouilles: 'Les grenouilles ont faim', entre: 'Un nombre entre deux',
   classer: 'Nombres à classer', ranger: 'Ranger les nombres', extremes: 'Plus petit ou plus grand', taches: 'Les nombres tachés',
 } as const
 export const NUMERACY_VARIANTS = {
@@ -40,7 +47,8 @@ export type NumberWorkshop =
   | { kind:'collection'; subject:'moutons'|'carres'|'billes'|'feuilles'; number:number; goal?:number }
   | { kind:'throws'; players:{ name:string; tokens:[number,number,number] }[] }
   | { kind:'tags'; number:number; options:Chip[] }
-  | { kind:'group'; riddle?: true; title?:string; prompt?:string; clues?:string[]; options:Chip[]; rows?:PromptRow[]; circle?:boolean; frogs?:boolean; consecutiveNumbers?: string[] }
+  | { kind: 'bounds'; step: 10 | 100; number: number; lower: number; upper: number }
+  | { kind:'group'; riddle?: true; riddleModel?: number; title?:string; prompt?:string; clues?:string[]; options:Chip[]; rows?:PromptRow[]; circle?:boolean; frogs?:boolean; consecutiveNumbers?: string[] }
 
 export function isNumberWorkshop(type:string) {
   return isComparisonWorkshop(type) || (type !== NUMBER_DECOMPOSITION && Object.hasOwn(NUMERACY_VARIANTS,type)) ||
@@ -55,7 +63,12 @@ export function comparisonWorkshopVariant(type: string, variant?: string) {
   if (type === COMPARISON_WORKSHOP) return variant ?? 'faisceaux'
   if (!type.startsWith(`${COMPARISON_WORKSHOP}-`)) return undefined
   const key = type.slice(COMPARISON_WORKSHOP.length + 1)
-  return Object.hasOwn(COMPARISON_WORKSHOP_EXERCISES, key) ? key : undefined
+  return key === 'encadrer' || Object.hasOwn(COMPARISON_WORKSHOP_EXERCISES, key) ? key : undefined
+}
+
+export function numberBounds(number: number, step: 10 | 100) {
+  const lower = Math.floor(number / step) * step
+  return { number, lower, upper: lower + step }
 }
 
 export function isComparisonWorkshop(type: string) {
@@ -69,6 +82,14 @@ export function colorBeamsVariant(type: string, variant?: string) {
 export function colorBeamsNumberCount(value = COLOR_BEAMS_DEFAULT_NUMBERS) {
   if (!Number.isFinite(value)) return COLOR_BEAMS_DEFAULT_NUMBERS
   return Math.max(COLOR_BEAMS_MIN_NUMBERS, Math.min(COLOR_BEAMS_MAX_NUMBERS, Math.round(value)))
+}
+
+const numberWorkshopEditableTypes = new Set([
+  BASE_TEN_EXCHANGES, NUMBER_TAGS, THROWING_GAME, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES,
+])
+const numberWorkshopEditableVariants = new Set(['faisceaux', 'combine', 'encadrer-10', 'encadrer-100', 'grenouilles'])
+export function hasNumberWorkshopFields(type: string) {
+  return numberWorkshopEditableTypes.has(type) || numberWorkshopEditableVariants.has(comparisonWorkshopVariant(type) ?? '')
 }
 
 const colors = ['#15916a','#dd4153','#1879be','#d79408','#8a57b4']
@@ -118,11 +139,12 @@ function comparison(variant: string, rng: Rng, palette: typeof beamColors, numbe
   }
   if (variant==='grenouilles') {
     const limits = [[200,340],[660,710],[400,610]] as const
-    const frogColors=['#5fad54','#35a5d0','#e8ba26']
     const nums = [78,149,351,621,711,983,...limits.flatMap(([a,b])=>Array.from({length:4},()=>int(rng,a+1,b-1)))]
-    return {kind:'group',title:'Les grenouilles ont faim',frogs:true,prompt:'Colorie chaque mouche avec la couleur de sa grenouille.',
-      clues:['Grenouille verte · entre 200 et 340','Grenouille bleue · entre 660 et 710','Grenouille jaune · entre 400 et 610'],
-      options:shuffle(rng,[...new Set(nums)]).map(value=>({text:String(value),color:frogColors[limits.findIndex(([a,b])=>a<value&&value<b)]}))}
+    return { kind: 'group', frogs: true,
+      clues: limits.map(([lower, upper], index) => `Grenouille ${FROG_COLORS[index]!.name} · entre ${lower} et ${upper}`),
+      options: shuffle(rng, [...new Set(nums)]).map(value => ({
+        text: String(value), color: FROG_COLORS[limits.findIndex(([lower, upper]) => lower < value && value < upper)]?.color,
+      })) }
   }
   if (variant==='entre') {
     const right=pick(rng,[n-5,n+1,n+2,n+10])
@@ -157,7 +179,7 @@ function comparison(variant: string, rng: Rng, palette: typeof beamColors, numbe
     options:shuffle(rng,[{text:String(small),color:mode!==0?colors[0]:undefined},{text:String(n)},{text:String(big),color:mode!==1?colors[1]:undefined}])}
 }
 
-function answer(data:NumberWorkshop):string {
+export function numberWorkshopAnswer(data:NumberWorkshop):string {
   switch(data.kind) {
     case 'sequence':return data.values.filter((_,i)=>!data.clues.includes(i)).join(' · ')
     case 'axis':return data.marks.join(' · ')
@@ -165,6 +187,7 @@ function answer(data:NumberWorkshop):string {
     case 'collection':return String(data.goal!=null?data.goal-data.number:data.number)
     case 'throws': return data.players.map(({tokens:[a,b,c]})=>a*100+b*10+c).join(' · ')
     case 'tags': return data.options.filter(option => option.match).map(option => option.text).join(' · ')
+    case 'bounds': return `${data.lower} < ${data.number} < ${data.upper}`
     case 'group':return data.consecutiveNumbers?.join(' < ') || data.rows?.map(({answer})=>answer).join(' · ') || data.options.filter(option=>option.match||option.color).map(option=>option.text).join(' · ') || 'Voir le corrigé.'
   }
 }
@@ -172,11 +195,17 @@ function answer(data:NumberWorkshop):string {
 export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,increment?:number,beamNumberCount?:number): { instruction:string; items:MathItem[] } | undefined {
   if(!isNumberWorkshop(type))return undefined
   const selected = comparisonWorkshopVariant(type, variant) ?? variant ?? (type === NUMBER_LINE ? 'fleches' : 'blocs')
+  const boundsStep = selected === 'encadrer-10' ? 10 : selected === 'encadrer-100' ? 100 : undefined
+  const boundsNumbers = boundsStep && shuffle(rng, Array.from({ length: 900 }, (_, i) => i + 100)
+    .filter(value => value % boundsStep !== 0))
   const beams = colorBeamsVariant(type, selected)
   const numbersPerDisc = colorBeamsNumberCount(beamNumberCount)
   const palette = beams ? shuffle(rng, beamColors).slice(0, beamGaps.length) : beamColors
   const riddles = type === NUMBER_RIDDLES ? numberRiddleOrder(rng) : undefined
   const make=(i:number):NumberWorkshop=>{
+    if (boundsStep && boundsNumbers) {
+      return { kind: 'bounds', step: boundsStep, ...numberBounds(boundsNumbers[i % boundsNumbers.length]!, boundsStep) }
+    }
     if(type===NUMBER_SEQUENCE){
       const step=typeof increment==='number'?Math.max(1,Math.min(100,Math.round(increment))):[1,1,10,10,2,3,4,5,6,25,50,100][i%12]!
       const start=int(rng,0,step===1?94:200)
@@ -222,6 +251,8 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
   }
   const instruction = beams ? `Relie deux nombres. ${palette.map(({ name }, index) => `${name} pour ${beamGaps[index]} d’écart.`).join(' ')}`
     : selected === 'combine' ? COMBINE_DIGITS_INSTRUCTION
+    : selected === 'grenouilles' ? FROG_COLORING_INSTRUCTION
+    : boundsStep ? `Encadre chaque nombre entre les deux ${boundsStep === 10 ? 'dizaines' : 'centaines'} qui l’entourent.`
     : type===NUMBER_RIDDLES ? NUMBER_RIDDLE_INSTRUCTION : type===NUMBER_SEQUENCE?'Complète les suites.':type===NUMBER_LINE?
     selected==='intervalles'?'Colorie l’intervalle de chaque nombre avec sa couleur.':
       selected==='traits'?'Colorie la graduation de chaque nombre avec sa couleur.':'Écris les nombres indiqués par les flèches.':''
@@ -231,6 +262,6 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
         : selected === 'place' ? NUMBER_PLACEMENT_MAX_QUESTIONS : count
   return {instruction,items:Array.from({length: Math.min(count, maximum)},(_,i)=>{
     const numberWorkshop=make(i)
-    return {layout:'text',numberWorkshop,answer:answer(numberWorkshop), ...(beams ? { hideItemNumber: true } : {})}
+    return {layout:'text',numberWorkshop,answer:numberWorkshopAnswer(numberWorkshop), ...(beams ? { hideItemNumber: true } : {})}
   })}
 }

@@ -38,6 +38,7 @@ import { CfrGuidedExample } from '@/components/item-view/cfr-guided'
 import { MathGeometryExample } from '@/components/item-view/guided-geometry'
 import { FundamentalExample } from '@/components/item-view/fundamental-practice'
 import { ShortProblemExample } from '@/components/item-view/short-problems'
+import { NumberBoundsExample } from '@/components/item-view/numeracy-workshop'
 import { LogistiqueGlossaryTable, MathGlossaryTable } from '@/components/item-view/glossary-table'
 import { isMathTopicGlossary } from '@/math/glossary-banks'
 import { exerciseTypeById, isDraftPadExercise } from '@/math/catalog'
@@ -439,6 +440,7 @@ export function WorksheetSheet({
           const sideProblemInstruction = cfrSideProblemInstruction(block)
           const cscCopy = sideProblemInstruction == null && block.instruction && (/^tcm-c(?:sc|fr)-/.test(block.exerciseType) || block.exerciseType.startsWith('tpm-decompose')) ? cscSheetCopy(block.exerciseType, block.instruction) : null
           const collection = block.items[0]?.countingCase
+          const numberWorkshop = block.items[0]?.numberWorkshop
           const collectionGrid = isCountingCollectionCardTemplate(collection?.id) && block.items.every(({ countingCase }) =>
               countingCase?.id === collection?.id && countingCase?.panels.length === 1)
           const groupQuestion = collectionGrid && collection?.id === 'groupes-de-dix'
@@ -589,7 +591,9 @@ export function WorksheetSheet({
                     ) : null}
                   </div>
                   {mode==='answers' && hasMathAudioPrompts(block.exerciseType) && <MathExerciseAudio block={block}/>}
-                  {sharedCollectionInstructions || (instructionText ? (
+                  {sharedCollectionInstructions || (instructionText && numberWorkshop?.kind === 'group' && numberWorkshop.frogs ? (
+                    <IllustratedCountingInstructions lines={[instructionText]} />
+                  ) : instructionText ? (
                     <p className="exercise-instruction">{renderSheetCopy(instructionText, true)}</p>
                   ) : null)}
                   {cscCopy?.example ? <p className="csc-decompose-example">{cscCopy.example}</p> : null}
@@ -631,6 +635,7 @@ export function WorksheetSheet({
               {!evalMode && <MathGeometryExample exerciseType={block.exerciseType} />}
               {!evalMode && !continuedSlice && <FundamentalExample exerciseType={block.exerciseType} />}
               {!evalMode && !block.itemOffset && shortProblem && <ShortProblemExample problem={shortProblem} />}
+              {!continuedSlice && numberWorkshop?.kind === 'bounds' && <NumberBoundsExample step={numberWorkshop.step} />}
               {isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0} show={mode === 'answers'} evaluation={evalMode} /> : <WorksheetItems
                 groupedOperations={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)}
                 study={studyTheory ? { items: block.items, title: exerciseTypeById[block.exerciseType]?.label ?? page.title,

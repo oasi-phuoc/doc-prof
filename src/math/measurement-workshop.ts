@@ -32,26 +32,36 @@ function rectangle(x: number, y: number, width: number, height: number): Point[]
 
 function measureSegments(rng: Rng): MeasurementWorkshop {
   const sizes = shuffle(rng, [35, 50, 65, 80])
+  return buildMeasuredSegments(sizes, sizes.map(() => int(rng, 15, 29)))
+}
+
+export function buildMeasuredSegments(sizes: readonly number[], starts: readonly number[]): MeasurementWorkshop {
   const labels = ['A', 'B', 'C', 'D']
   const marks = sizes.flatMap((size, index) => {
-    const x = int(rng, 15, 29), y = 9 + index * 9
+    const x = starts[index]!, y = 9 + index * 9
     return [text(x - 5, y + 1, labels[index]!), line([[x, y], [x + size, y]], { endMarks: true })]
   })
   const ordered = labels.slice().sort((a, b) => sizes[labels.indexOf(a)]! - sizes[labels.indexOf(b)]!)
   return { width: 119, height: 43, physical: true, marks, questions: [
     question('Mesure chaque segment en millimètres.', labels.map((label, i) => label + ' = ' + sizes[i] + ' mm').join(' · ')),
     question('Range les segments du plus court au plus long.', ordered.join(' < ')),
-    question('Combien de centimètres le plus long mesure-t-il de plus que le plus court ?', '4,5 cm'),
+    question('Combien de centimètres le plus long mesure-t-il de plus que le plus court ?',
+      `${format((Math.max(...sizes) - Math.min(...sizes)) / 10)} cm`),
   ] }
 }
 
 function unitStrip(rng: Rng): MeasurementWorkshop {
   const unit = pick(rng, [12, 14, 15, 16, 18])
   const [a, b] = shuffle(rng, [3, 4, 5, 6]).slice(0, 2) as [number, number]
+  return buildUnitStrip(unit, a, b)
+}
+
+export function buildUnitStrip(unit: number, a: number, b: number): MeasurementWorkshop {
+  const start = Math.min(15, 115 - Math.max(a, b) * unit)
   return { width: 119, height: 38, physical: true, marks: [
     text(22, 6, 'Bande unité'), polygon(rectangle(12, 9, unit, 4), '#ec9c9a'),
-    text(9, 23, 'A'), line([[15, 22], [15 + a * unit, 22]], { endMarks: true }),
-    text(9, 33, 'B'), line([[15, 32], [15 + b * unit, 32]], { endMarks: true }),
+    text(start - 6, 23, 'A'), line([[start, 22], [start + a * unit, 22]], { endMarks: true }),
+    text(start - 6, 33, 'B'), line([[start, 32], [start + b * unit, 32]], { endMarks: true }),
   ], questions: [
     question('Reporte la bande unité sur les segments. Combien de bandes couvrent A ? Et B ?', `A = ${a} bandes · B = ${b} bandes`),
     question('Combien de bandes séparent les deux longueurs ?', String(Math.abs(a - b))),
@@ -61,25 +71,33 @@ function unitStrip(rng: Rng): MeasurementWorkshop {
 function drawSegments(rng: Rng): MeasurementWorkshop {
   const length = pick(rng, [6, 7, 8, 9])
   const shorter = pick(rng, [25, 32, 45])
+  return buildDrawnSegments(length * 10, shorter, 100)
+}
+
+export function buildDrawnSegments(ab: number, cd: number, ef: number): MeasurementWorkshop {
   return { width: 119, height: 65, physical: true, marks: [
     circle(12, 20, .65, '#233950'), text(12, 16, 'A'),
     circle(12, 40, .65, '#233950'), text(12, 36, 'C'),
     circle(12, 60, .65, '#233950'), text(12, 56, 'E'),
-    line([[12, 20], [12 + 10 * length, 20]], { solution: true, endMarks: true }),
-    line([[12, 40], [12 + shorter, 40]], { solution: true, endMarks: true }),
-    line([[12, 60], [112, 60]], { solution: true, endMarks: true }),
-    text(12 + 10 * length, 16, 'B', true), text(12 + shorter, 36, 'D', true), text(112, 56, 'F', true),
+    line([[12, 20], [12 + ab, 20]], { solution: true, endMarks: true }),
+    line([[12, 40], [12 + cd, 40]], { solution: true, endMarks: true }),
+    line([[12, 60], [12 + ef, 60]], { solution: true, endMarks: true }),
+    text(12 + ab, 16, 'B', true), text(12 + cd, 36, 'D', true), text(12 + ef, 56, 'F', true),
   ], questions: [
-    question(`Trace à droite de chaque point.   AB = ${format(length / 10)} dm · CD = ${shorter} mm · EF = 1 dm.`,
-      `AB = ${length} cm · CD = ${format(shorter / 10)} cm · EF = 10 cm`),
+    question(`Trace à droite de chaque point.   AB = ${format(ab / 100)} dm · CD = ${cd} mm · EF = ${format(ef / 100)} dm.`,
+      `AB = ${format(ab / 10)} cm · CD = ${format(cd / 10)} cm · EF = ${format(ef / 10)} cm`),
   ] }
 }
 
 function pointsAtDistance(rng: Rng, level: Difficulty): MeasurementWorkshop {
   const horizontal = pick(rng, [20, 25, 30, 35])
   const vertical = pick(rng, [15, 20, 25])
+  return buildPointsAtDistance(horizontal, level !== 'facile' ? vertical : undefined)
+}
+
+export function buildPointsAtDistance(horizontal: number, vertical?: number): MeasurementWorkshop {
   const x = 59, y = 34
-  const cross = level !== 'facile'
+  const cross = vertical !== undefined
   const points: { x: number; y: number; label: string }[] = [
     { x: x - horizontal, y, label: 'A' }, { x: x + horizontal, y, label: 'B' },
     ...(cross ? [{ x, y: y - vertical, label: 'C' }, { x, y: y + vertical, label: 'D' }] : []),
@@ -158,14 +176,18 @@ function splitProducts(rng: Rng, difficulty: Difficulty): MeasurementWorkshop {
 
 function angles(rng: Rng): MeasurementWorkshop {
   const angles = shuffle(rng, [25, 45, 70, 105])
+  const rays = angles.map(() => ({ rotation: pick(rng, [-35, -20, 5, 20]), size: int(rng, 17, 27) }))
+  return buildAngleComparison(angles, rays)
+}
+
+export function buildAngleComparison(angles: readonly number[], rays: readonly { rotation: number; size: number }[]): MeasurementWorkshop {
   const marks = angles.flatMap((angle, i) => {
     const center: Point = [22 + (i % 2) * 60, 25 + Math.floor(i / 2) * 35]
-    const rotation = pick(rng, [-35, -20, 5, 20])
+    const { rotation, size } = rays[i]!
     const point = (phi: number, length: number): Point => {
       const rad = phi * Math.PI / 180
       return [center[0] + length * Math.cos(rad), center[1] - length * Math.sin(rad)]
     }
-    const size = int(rng, 17, 27)
     return [
       polygon([center, ...Array.from({ length: 19 }, (_, i) => point(rotation + angle * i / 18, 9))], colors[i]),
       line([point(rotation, size), center, point(rotation + angle, 41 - size)]),
@@ -268,6 +290,10 @@ function polygonMeasures(rng: Rng): MeasurementWorkshop {
 function cutout(rng: Rng): MeasurementWorkshop {
   const w = int(rng, 7, 10), h = int(rng, 6, 9)
   const cutW = int(rng, 2, w - 3), cutH = int(rng, 2, h - 3)
+  return buildAreaCutout(w, h, cutW, cutH)
+}
+
+export function buildAreaCutout(w: number, h: number, cutW: number, cutH: number): MeasurementWorkshop {
   const x = 8, y = 7, left = y + 10, right = left + cutH * 10
   return { width: 119, height: y + 10 * h + 5, physical: true, marks: [
     polygon([[x, y], [x + 10 * w, y], [x + 10 * w, y + h * 10], [x, y + h * 10], [x, right],

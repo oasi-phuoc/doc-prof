@@ -1,12 +1,18 @@
 import { Fragment, type CSSProperties } from 'react'
-import type { NumberWorkshop } from '@/math/numeracy-workshop'
+import { FROG_COLORS, numberBounds, type NumberWorkshop } from '@/math/numeracy-workshop'
+import { COUNT_PICTURES } from '@/math/counting-collections'
 import { scatterCountingObjects } from '@/math/counting-scatter'
 import { createRng } from '@/math/rng'
 import type { PreviewMode } from '@/math/types'
 import hundredFrancs from '@/math/media/swiss-currency/chf-100.jpg'
 import tenFrancs from '@/math/media/swiss-currency/chf-10.jpg'
 import oneFranc from '@/math/media/swiss-currency/chf-1.png'
+import outlinedFly2 from '@/math/media/fly-coloring/mouche-2.webp'
+import outlinedFly3 from '@/math/media/fly-coloring/mouche-3.webp'
+import outlinedFly4 from '@/math/media/fly-coloring/mouche-4.webp'
+import outlinedFly5 from '@/math/media/fly-coloring/mouche-5.webp'
 import { BaseTenCollection } from './base-ten'
+import { EncadrementRow } from './compare'
 import './numeracy-workshop.css'
 
 const colors = ['#e9ad20','#d7635b','#329cba','#7aa843','#8877ac']
@@ -19,6 +25,7 @@ const objects = {
 const labels = { moutons:'Les moutons', feuilles:'Les feuilles', billes:'Les billes', carres:'Les petits carrés' }
 const total = ([a,b,c]:readonly number[]) => a!*100+b!*10+c!
 const blank = (value:string|number, solved:boolean) => <span className="numeracy-blank">{solved?value:' '}</span>
+const flyPictures = [COUNT_PICTURES.fly, outlinedFly2, outlinedFly3, outlinedFly4, outlinedFly5]
 
 const swissMoney = [
   { src: hundredFrancs, label: 'Billets de 100 CHF', coin: false },
@@ -63,7 +70,52 @@ function Axis({ data, solved }: { data:Extract<NumberWorkshop,{kind:'axis'}>; so
   </div>
 }
 
+export function NumberBoundsExample({ step }: { step: 10 | 100 }) {
+  const { number, lower, upper } = numberBounds(step === 10 ? 47 : 243, step)
+  const left = 36
+  const right = 64
+  const position = left + (right - left) * (number - lower) / step
+  return (
+    <figure className="numeracy-bounds-example">
+      <figcaption>Exemple</figcaption>
+      <div className="numeracy-axis-line" role="img" aria-label={`Sur la droite graduée de ${step} en ${step}, ${number} se trouve entre ${lower} et ${upper}.`}>
+        <div className="numeracy-axis-rail" />
+        <span className="numeracy-axis-band" style={{ left: `${left}%`, width: `${right - left}%` }} />
+        {[lower - step, lower, upper, upper + step].map((value, i) =>
+          <span className="numeracy-axis-tick" data-major
+            data-bound={value === lower || value === upper || undefined} style={{ left: `${8 + i * 28}%` }} key={value}>
+            <span>{value}</span>
+          </span>)}
+        <strong className="numeracy-bounds-marker" style={{ left: `${position}%` }}>{number}</strong>
+      </div>
+      <div className="numeracy-bounds-key">
+        <span>Borne inférieure <strong>{lower}</strong></span>
+        <span>Nombre <strong>{number}</strong></span>
+        <span>Borne supérieure <strong>{upper}</strong></span>
+      </div>
+      <strong className="numeracy-bounds-inequality">{lower} &lt; {number} &lt; {upper}</strong>
+    </figure>
+  )
+}
+
 function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>; solved:boolean }) {
+  if (data.frogs) return (
+    <div className="numeracy-frog-scene">
+      <div className="numeracy-frogs">
+        {FROG_COLORS.map(({ name }, index) => <figure key={name}>
+          <img data-frog={name} src={COUNT_PICTURES.frog} alt={`Grenouille ${name}`} />
+          <figcaption>{data.clues?.[index]?.split(' · ').at(-1)}</figcaption>
+        </figure>)}
+      </div>
+      <div className="numeracy-fly-frame" role="group" aria-label="Mouches à colorier">
+        {data.options.map(({ text, color }, index) => <div key={text} className="numeracy-fly"
+          data-frog-color={solved ? FROG_COLORS.find(frog => frog.color === color)?.name : undefined}>
+          <img src={flyPictures[index % flyPictures.length]} alt="" />
+          <b>{text}</b>
+        </div>)}
+      </div>
+    </div>
+  )
   if (data.consecutiveNumbers) return (
     <div className="numeracy-group">
       <div className="numeracy-chips" aria-label="Cartes de chiffres">{data.options.map(({ text }, i) => <b key={i}>{text}</b>)}</div>
@@ -110,10 +162,7 @@ function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>;
       })}
       {data.options.map(({text},i)=><b key={i} style={{left:positions[i]![0]+'%',top:positions[i]![1]+'%'}}>{text}</b>)}
     </div> : <div className="numeracy-chips">{data.options.map(({text,color,match},i)=><b key={i} data-match={solved&&match||undefined}
-      style={solved&&color?{background:color}:undefined}>{data.frogs && <img src="/lib/images/vocabulaire/insectes-petites-betes/mouche.webp" alt="" />}{text}</b>)}</div>}
-    {data.frogs && <div className="numeracy-frogs">
-      {['verte','bleue','jaune'].map(name=><img key={name} data-frog={name} src="/lib/images/vocabulaire/animaux-sauvages/grenouille.webp" alt={`Grenouille ${name}`} />)}
-    </div>}
+      style={solved&&color?{background:color}:undefined}>{text}</b>)}</div>}
     {data.rows?.map(({text,answer},i)=><div className="numeracy-prompt-row" key={i}><span>{text}</span>{blank(answer,solved)}</div>)}
   </div>
 }
@@ -125,6 +174,8 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
       {data.values.map((value,i)=><span data-solution={solved&&!data.clues.includes(i)||undefined} key={i}>{solved||data.clues.includes(i)?value:' '}</span>)}
     </div></div>
     case 'axis':return <Axis data={data} solved={solved}/>
+    case 'bounds':return <EncadrementRow item={{ layout: 'encadrement', prompt: String(data.number),
+      a: data.lower, b: data.upper, answer: `${data.lower} < ${data.number} < ${data.upper}` }} mode={mode} />
     case 'tags': return <div className="numeracy-tags">
       <p>Cochez la ou les bonnes réponses.</p>
       <table className="numeracy-tag-table" aria-label="Écritures du nombre">

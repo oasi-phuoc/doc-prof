@@ -1,0 +1,256 @@
+import type { MathEditorModel } from './libre-constructions'
+import { control, numericQuestionModel } from './libre-question-values'
+import type { MathItem } from './types'
+import { FROG_COLORS, hasNumberWorkshopFields, numberBounds, numberWorkshopAnswer, type NumberWorkshop } from './numeracy-workshop'
+import { buildAngleComparison, buildAreaCutout, buildDrawnSegments, buildMeasuredSegments, buildPointsAtDistance, buildUnitStrip, type MeasurementWorkshop } from './measurement-workshop'
+import { buildHotelChart, buildRailwayChart, buildRainChart, buildSalaryChart, buildSkiChart, chartExerciseTypes, type ReadingChart } from './reading-charts'
+import { numberRiddle } from './number-riddles'
+import { createRng } from './rng'
+
+const measurementTypes = new Set([
+  'grandeurs-segments-a-mesurer', 'grandeurs-petits-traits', 'grandeurs-trace-et-mesure',
+  'grandeurs-sur-la-ligne', 'figures-comparer-angles', 'mesures-aires-decompositions',
+])
+
+export function hasEditableWorkshop(type: string): boolean {
+  return measurementTypes.has(type) || hasNumberWorkshopFields(type) || chartExerciseTypes.some(({ id }) => id === type)
+}
+
+export function workshopValueEditor(item: MathItem, type: string): MathEditorModel | undefined {
+  const model = numericQuestionModel(item)
+  const workshop = item.numberWorkshop
+  const updateWorkshop = (numberWorkshop: NumberWorkshop): Partial<MathItem> => ({
+    numberWorkshop,
+    answer: numberWorkshopAnswer(numberWorkshop),
+  })
+  if (workshop?.kind === 'group' && workshop.riddle) {
+    const number = Number(workshop.options.find(option => option.match)?.text)
+    return model([control('Nombre à trouver', number, 10, 999)], ([value]) =>
+      updateWorkshop(numberRiddle(createRng(value!), workshop.riddleModel ?? 0, value!)))
+  }
+  if (workshop?.kind === 'bounds') {
+    const { number, step } = workshop
+    return model([control('Nombre à encadrer', number, 1, 9999)], ([value]) =>
+      value! % step === 0 ? `Choisissez un nombre situé entre deux multiples de ${step}.`
+        : updateWorkshop({ ...workshop, ...numberBounds(value!, step) }))
+  }
+  if (workshop?.kind === 'base-ten') {
+    const labels = workshop.money ? ['Billets de 100 CHF', 'Billets de 10 CHF', 'Pièces de 1 CHF'] : ['Plaques', 'Barres', 'Cubes']
+    return model(workshop.amount.map((count, index) => control(labels[index]!, count, 0, workshop.money ? 22 : 20)), values =>
+      updateWorkshop({ ...workshop, amount: [values[0]!, values[1]!, values[2]!] }))
+  }
+  if (workshop?.kind === 'throws') {
+    return model(workshop.players.flatMap(({ name, tokens }) => tokens.map((count, index) =>
+      control(`${name} · jetons de ${[100, 10, 1][index]} point${index < 2 ? 's' : ''}`, count, 0, 9))), values =>
+      updateWorkshop({ ...workshop, players: workshop.players.map(({ name }, i) => ({
+        name, tokens: [values[i * 3]!, values[i * 3 + 1]!, values[i * 3 + 2]!],
+      })) }))
+  }
+  if (workshop?.kind === 'collection') {
+    const { number, goal } = workshop
+    return model([
+      control('Objets représentés', number, 1, 250),
+      ...(goal === undefined ? [] : [control('Nombre à atteindre', goal, 1, 250)]),
+    ], ([count, target]) => target != null && target < count! ? 'Le nombre à atteindre doit couvrir la collection affichée.'
+      : updateWorkshop({ ...workshop, number: count!, goal: target }))
+  }
+  if (workshop?.kind === 'tags') {
+    return model([control('Nombre à représenter', workshop.number, 100, 999)], ([number]) => {
+      const [h, t, u] = String(number).split('').map(Number)
+      return updateWorkshop({ ...workshop, number: number!, options: workshop.options.map(option => ({
+        ...option, text: option.text.includes('+') ? `${h! * 100} + ${t! * 10} + ${u}`
+          : option.match ? `${h! * 10 + t!} dizaines et ${u} unités`
+            : `${h} centaines, ${t! + 1} dizaines et ${u} unités`,
+      })) })
+    })
+  }
+  if (workshop?.kind === 'axis') {
+    const { start, step, divisions, marks, variant } = workshop
+    return model([
+      control('Début de la droite', start, -9999, 9999),
+      control('Pas d’une graduation', step, variant === 'intervalles' ? 2 : 1, 100),
+      ...marks.map((value, index) => control(`Nombre repéré ${index + 1}`, value, -9999, 19999)),
+    ], ([newStart, newStep, ...enteredMarks], position) => {
+      const newMarks = position >= 2 ? enteredMarks : marks.map(value => {
+        const coordinate = (value - start) / step
+        const tick = Math.floor(coordinate)
+        return variant === 'intervalles'
+          ? newStart! + tick * newStep! + Math.min(newStep! - 1, Math.max(1, Math.round((coordinate - tick) * newStep!)))
+          : newStart! + Math.round(coordinate) * newStep!
+      })
+      if (new Set(newMarks).size !== newMarks.length || newMarks.some(value =>
+        value <= newStart! || value >= newStart! + divisions * newStep! ||
+        ((value - newStart!) % newStep! === 0) === (variant === 'intervalles'))) {
+        return 'Choisissez des nombres distincts sur la droite, placés selon le type de repère de l’exercice.'
+      }
+      return updateWorkshop({ ...workshop, start: newStart!, step: newStep!, marks: newMarks })
+    })
+  }
+  if (workshop?.kind === 'group' && workshop.consecutiveNumbers) {
+    const sequence = workshop.consecutiveNumbers
+    return model([control('Premier nombre de la suite', Number(sequence[0]), 100, 997)], ([first]) => {
+      const consecutiveNumbers = Array.from({ length: 3 }, (_, i) => String(first! + i))
+      const digits = [...sequence.join('')]
+      const updatedDigits = [...consecutiveNumbers.join('')]
+      return updateWorkshop({ ...workshop, consecutiveNumbers, options: workshop.options.map(option => {
+        const index = digits.indexOf(option.text)
+        if (index < 0) return option
+        digits[index] = ''
+        return { ...option, text: updatedDigits[index]! }
+      }) })
+    })
+  }
+  if (workshop?.kind === 'group' && workshop.frogs) {
+    const bounds = (workshop.clues ?? []).flatMap(clue => [...clue.matchAll(/\d+/g)].map(match => Number(match[0])))
+    if (bounds.length !== FROG_COLORS.length * 2) return undefined
+    return model([
+      ...bounds.map((value, index) => control(`Borne ${index % 2 ? 'haute' : 'basse'} · grenouille ${FROG_COLORS[Math.floor(index / 2)]!.name}`, value, 0, 9999)),
+      ...workshop.options.map(({ text }, index) => control(`Mouche ${index + 1}`, Number(text), 0, 999)),
+    ], (values) => {
+      const ranges = FROG_COLORS.map((frog, i) => ({ ...frog, low: values[2 * i]!, high: values[2 * i + 1]! }))
+      const flies = values.slice(bounds.length)
+      if (ranges.some(({ low, high }, i) => low >= high || ranges.some((other, j) =>
+        j !== i && Math.max(low, other.low) < Math.min(high, other.high)))) {
+        return 'Choisissez trois intervalles distincts qui ne se chevauchent pas.'
+      }
+      if (new Set(flies).size !== flies.length) return 'Donnez un nombre différent à chaque mouche.'
+      return updateWorkshop({ ...workshop,
+        clues: ranges.map(({ name, low, high }) => `Grenouille ${name} · entre ${low} et ${high}`),
+        options: flies.map(value => ({ text: String(value), color: ranges.find(({ low, high }) => low < value && value < high)?.color })),
+      })
+    })
+  }
+  if (workshop?.kind === 'group' && workshop.circle) {
+    const pairs = [100, 10, 1].map((gap, pair) => {
+      const options = workshop.options.filter(option => option.pair === pair)
+      return { gap, pair, low: Math.min(...options.map(({ text }) => Number(text))) }
+    })
+    const distractors = workshop.options.filter(option => option.pair === undefined)
+    return model([
+      ...pairs.map(({ gap, low }) => control(`Premier nombre · écart de ${gap}`, low, 0, 999 - gap)),
+      ...distractors.map(({ text }, index) => control(`Autre nombre ${index + 1}`, Number(text), 0, 999)),
+    ], (numbers) => {
+      let nextDistractor = pairs.length
+      const options = workshop.options.map(option => ({
+        ...option,
+        text: String(option.pair === undefined ? numbers[nextDistractor++]
+          : numbers[option.pair]! + (Number(option.text) === pairs[option.pair]!.low ? 0 : pairs[option.pair]!.gap)),
+      }))
+      const values = options.map(({ text }) => Number(text))
+      const gaps = pairs.map(({ gap }) => gap)
+      if (new Set(values).size !== values.length || values.some((value, i) =>
+        values.slice(i + 1).some((other, j) => gaps.includes(Math.abs(value - other)) &&
+          (options[i]!.pair === undefined || options[i]!.pair !== options[i + 1 + j]!.pair)))) {
+        return 'Gardez des nombres distincts et une seule paire par écart.'
+      }
+      return updateWorkshop({ ...workshop, options })
+    })
+  }
+  if (item.measurementWorkshop) {
+    const { marks, width } = item.measurementWorkshop
+    const segments = marks.flatMap(mark => mark.kind === 'line' && mark.points.length === 2 ? [mark] : [])
+    const lengths = segments.map(({ points }) => points[1]![0] - points[0]![0])
+    const updated = (measurementWorkshop: MeasurementWorkshop): Partial<MathItem> => ({
+      measurementWorkshop,
+      answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · '),
+    })
+    if (type === 'grandeurs-segments-a-mesurer' && lengths.length === 4) {
+      const starts = segments.map(({ points }) => points[0]![0])
+      return model(lengths.map((value, index) => control(`Longueur ${'ABCD'[index]} (mm)`, value, 1, width - 6 - starts[index]!)),
+        values => new Set(values).size !== values.length ? 'Utilisez quatre longueurs différentes pour pouvoir les classer.'
+          : updated(buildMeasuredSegments(values, starts)))
+    }
+    if (type === 'grandeurs-petits-traits' && lengths.length === 2) {
+      const strip = marks.find(mark => mark.kind === 'polygon')
+      if (!strip || strip.kind !== 'polygon') return undefined
+      const unit = strip.points[1]![0] - strip.points[0]![0]
+      return model([control('Longueur de la bande unité (mm)', unit, 1, 30),
+        ...lengths.map((value, index) => control(`Nombre de bandes pour ${'AB'[index]}`, value / unit, 1, 10))], ([length, a, b]) =>
+        Math.max(a!, b!) * length! > 108 ? 'Les segments doivent tenir à leur taille réelle sur la fiche.'
+          : updated(buildUnitStrip(length!, a!, b!)))
+    }
+    if (type === 'grandeurs-trace-et-mesure' && lengths.length === 3) {
+      return model(lengths.map((value, index) => control(`Longueur ${['AB', 'CD', 'EF'][index]} (mm)`, value, 1, 100)),
+        ([ab, cd, ef]) => updated(buildDrawnSegments(ab!, cd!, ef!)))
+    }
+    if (type === 'grandeurs-sur-la-ligne') {
+      const positions = marks.flatMap(mark => mark.kind === 'circle' && mark.solution ? [mark.at] : [])
+      const [a, b, c, d] = positions
+      if (!a || !b) return undefined
+      return model([control('Distance de O à A (mm)', (b[0] - a[0]) / 2, 1, 50),
+        ...(c && d ? [control('Distance de O à C (mm)', (d[1] - c[1]) / 2, 1, 28)] : [])], ([horizontal, vertical]) =>
+        updated(buildPointsAtDistance(horizontal!, vertical)))
+    }
+    if (type === 'figures-comparer-angles') {
+      const rays = marks.flatMap(mark => mark.kind === 'line' && mark.points.length === 3 ? [mark.points] : [])
+      if (rays.length !== 4) return undefined
+      const dimensions = rays.map(([start, center, end]) => {
+        const direction = ([x, y]: readonly [number, number]) => Math.atan2(center![1] - y, x - center![0]) * 180 / Math.PI
+        const rotation = direction(start!)
+        const angle = (direction(end!) - rotation + 360) % 360
+        return { angle: Math.round(angle), rotation, size: 20 }
+      })
+      return model(dimensions.map(({ angle }, index) => control(`Angle ${'ABCD'[index]} (degrés)`, angle, 5, 179)),
+        values => new Set(values).size !== values.length ? 'Choisissez quatre angles différents pour pouvoir les classer.'
+          : updated(buildAngleComparison(values, dimensions)))
+    }
+    if (type === 'mesures-aires-decompositions') {
+      const outline = marks.find(mark => mark.kind === 'polygon')
+      if (!outline || outline.kind !== 'polygon' || outline.points.length !== 8) return undefined
+      const [a, b, c, , , innerBottom, innerTop] = outline.points
+      return model([
+        control('Largeur de la figure (cm)', (b![0] - a![0]) / 10, 3, 10),
+        control('Hauteur de la figure (cm)', (c![1] - a![1]) / 10, 3, 9),
+        control('Largeur de la découpe (cm)', (innerBottom![0] - a![0]) / 10, 1, 9),
+        control('Hauteur de la découpe (cm)', (innerBottom![1] - innerTop![1]) / 10, 1, 7),
+      ], ([w, h, cw, ch]) => cw! >= w! || ch! > h! - 2 ? 'La découpe doit laisser des bandes de chaque côté.'
+        : updated(buildAreaCutout(w!, h!, cw!, ch!)))
+    }
+  }
+  if (item.readingChart) {
+    const chart = item.readingChart
+    const updated = (readingChart: ReadingChart): Partial<MathItem> => ({
+      readingChart, answer: readingChart.questions.map(({ answer }) => answer).join(' · '),
+    })
+    if (chart.kind === 'lines' && type === 'graphiques-salaires') {
+      const mila = chart.series[0]?.points[1]?.y
+      const sami = chart.series[1]?.points[1]?.y
+      const hours = Number(chart.questions[0]?.prompt.match(/(\d+) h/)?.[1])
+      return model([control('Salaire de Mila (CHF par heure)', mila ?? NaN, 1, 60),
+        control('Salaire de Sami (CHF par heure)', sami ?? NaN, 1, 60),
+        control('Durée dans la première question (h)', hours, 1, 10)], ([high, low, time]) =>
+        updated(buildSalaryChart(high!, low!, time!)))
+    }
+    if (chart.kind === 'lines' && type === 'graphiques-train-altitudes') {
+      const points = chart.series[0]?.points
+      if (!points?.length) return undefined
+      return model([
+        ...points.slice(1).map(point => control(`Distance jusqu’à la gare ${point.name} (km)`, point.x, 1, 250)),
+        ...points.map(point => control(`Altitude de la gare ${point.name} (m)`, point.y, 0, 3000)),
+      ], values => {
+        const distances = [0, ...values.slice(0, points.length - 1)]
+        if (distances.some((x, i) => i > 0 && x <= distances[i - 1]!)) return 'Les distances doivent augmenter de gare en gare.'
+        return updated(buildRailwayChart(points.map((point, i) => ({
+          ...point, x: distances[i]!, y: values[i + points.length - 1]!,
+        }))))
+      })
+    }
+    if (chart.kind === 'horizontal' || chart.kind === 'bars') {
+      if (type === 'graphiques-stations-ski') {
+        return model(chart.bars.map(({ label, value }) => control(`${label} (milliers de visites)`, value, 0, 2000)),
+          values => updated(buildSkiChart(chart.bars.map(({ label }, i) => ({ label, value: values[i]! })))))
+      }
+      if (type === 'graphiques-precipitations') {
+        const target = Number(chart.questions[3]?.prompt.match(/(\d+) mm/)?.[1] ?? 100)
+        return model([...chart.bars.map(({ label, value }) => control(`${label} (mm)`, value, 0, 300)),
+          control('Hauteur à retrouver dans les mois (mm)', target, 0, 300)], values =>
+          updated(buildRainChart(chart.bars.map(({ label }, i) => ({ label, value: values[i]! })), values.at(-1))))
+      }
+      if (type === 'graphiques-nuitees') {
+        return model([control('Première année', Number(chart.bars[0]?.label), 1900, 2100),
+          ...chart.bars.map(({ label, value }) => control(`Prix en ${label} (CHF)`, value, 1, 200))], ([year, ...prices]) =>
+          updated(buildHotelChart(prices.map((value, i) => ({ value, label: String(year! + i) })))))
+      }
+    }
+  }
+}

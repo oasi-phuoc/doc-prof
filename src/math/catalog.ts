@@ -212,6 +212,7 @@ const archivedMathPractices = [
   ...worksheetPracticeTypes.filter(({ id }) => archivedWorksheetPracticeIds.has(id)),
   ...comparisonPractices.filter(({ id }) => id === comparisonTypes.symbol),
   geometryWorkshopType(COMPARISON_WORKSHOP, COMPARISON_TOPIC, 'Comparer et classer', 'Comparer par écarts, place, intervalles ou ordre.', COLOR_BEAMS_MAX_DISCS, 24),
+  geometryWorkshopType(comparisonWorkshopExercise('encadrer'), COMPARISON_TOPIC, 'Encadrer par 10 ou 100', 'Encadrer entre deux graduations.', 6, 24),
   theoryType(ARCHIVED_WRITE_NUMBERS_THEORY, 'nombres', mathTheoryUnitForType(ARCHIVED_WRITE_NUMBERS_THEORY)!.label),
   theoryType(ARCHIVED_COUNT_SHAPES_THEORY, 'nombres', mathTheoryUnitForType(ARCHIVED_COUNT_SHAPES_THEORY)!.label),
   theoryType(ARCHIVED_NUMBER_COMPARISON_THEORY, COMPARISON_TOPIC, mathTheoryUnitForType(ARCHIVED_NUMBER_COMPARISON_THEORY)!.label),

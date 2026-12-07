@@ -119,6 +119,8 @@ export function liveEditorProfile(domain: Domain, exerciseType: string, format: 
   if (format === 'a4-portrait') {
     if (isTpfFamilyDomain(domain) && isTcfConsignesType(exerciseType)) return 'informations-tcf'
     if (isTpmFamilyConsignesType(exerciseType)) return 'theorie'
+  }
+  if (format === 'a4-portrait' || domain === 'algèbre' || domain === 'géométrie') {
     const structured = structuredMathProfile(domain, exerciseType)
     if (structured) return structured
   }

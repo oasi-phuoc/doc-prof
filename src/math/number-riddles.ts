@@ -93,10 +93,13 @@ export function numberRiddleOrder(rng: Rng): number[] {
   return shuffle(rng, Array.from({ length: models.length }, (_, index) => index))
 }
 
-export function numberRiddle(rng: Rng, index: number) {
-  const model = models[index]!
+export function numberRiddle(rng: Rng, index: number, requestedNumber?: number) {
+  const requestedSize = requestedNumber === undefined ? undefined : requestedNumber < 100 ? 2 : 3
+  const model = requestedSize && models[index]?.size !== requestedSize
+    ? models.find(candidate => candidate.size === requestedSize)!
+    : models[index]!
   const pool = shuffle(rng, candidates.filter(({ n }) => (n < 100 ? 2 : 3) === model.size))
-  const secret = pool.find(digits => !model.choose || model.choose(digits))!
+  const secret = requestedNumber === undefined ? pool.find(digits => !model.choose || model.choose(digits))! : digits(requestedNumber)
   const clues = model.clues.map(clue => clue(secret))
   const score = (candidate: Digits) => clues.filter(clue => clue.matches(candidate)).length
   const distractors = pool.map(candidate => ({ candidate, score: score(candidate) }))
@@ -108,6 +111,7 @@ export function numberRiddle(rng: Rng, index: number) {
   return {
     kind: 'group' as const,
     riddle: true as const,
+    riddleModel: models.indexOf(model),
     clues: [model.size === 2 ? 'J’ai deux chiffres.' : 'J’ai trois chiffres.', ...clues.map(clue => clue.text)],
     options: shuffle(rng, [secret.n, ...distractors, ...otherSize.map(({ n }) => n)]).map(value => ({ text: String(value), match: value === secret.n })),
   }

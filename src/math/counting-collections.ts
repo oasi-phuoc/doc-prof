@@ -1,5 +1,6 @@
 import { findCountingPositions, scatterCountingObjects, scatterCountingObjectsInArea, type CountingScatterLayout } from './counting-scatter'
 import { int, pick, shuffle, type Rng } from './rng'
+import outlinedFly from './media/fly-coloring/mouche-1.webp'
 import type { MathItem } from './types'
 
 export const COUNT_COLLECTIONS = 'nombres-denombrer-collections'
@@ -36,6 +37,8 @@ export const COUNT_PICTURES = {
   costume: COLLECTION_ART + 'costume-uni.webp',
   fish: COLLECTION_ART + 'classroom-fish-1.webp',
   house: COLLECTION_ART + 'classroom-house-1.webp',
+  fly: outlinedFly,
+  frog: '/lib/images/vocabulaire/animaux-sauvages/grenouille.webp',
   girl: COLLECTION_ART + 'enfant-1.webp',
   boy: COLLECTION_ART + 'enfant-2.webp',
   girl2: COLLECTION_ART + 'enfant-3.webp',
@@ -156,6 +159,7 @@ const INSTRUCTION_PICTURES = new Map<string, CountIcon>([
   ['étoile', 'star'], ['lune', 'moon'], ['confetti', 'confetti'], ['pot', 'pot'], ['pinceau', 'brush'],
   ['pinceaux', 'brush'], ['carré', 'square'], ['cœur', 'heart'], ['triangle', 'triangle'],
   ['pomme', 'apple'], ['pommier', 'tree'], ['poisson', 'fish'], ['maison', 'house'],
+  ['mouche', 'fly'], ['grenouille', 'frog'],
   ['bonnet', 'hat'], ['moufle', 'mitten'], ['dauphin', 'dolphin'], ['orque', 'orca'],
   ['requin', 'shark'], ['otarie', 'seal'], ['chaussure', 'pair-shoe-1'], ['œuf', 'egg-group-1'],
   ...BASKET_FRUITS.map(([fruit], index): [string, CountIcon] => [fruit, `basket-fruit-${index + 1}`]),

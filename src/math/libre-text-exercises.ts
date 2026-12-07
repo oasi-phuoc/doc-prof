@@ -1,7 +1,9 @@
 import { fmt } from './column-arith'
 import { CFR_DAYS, cfrPrompt, cfrSolution, type CfrGuidedPractice } from './cfr-guided-practice'
-import type { MathEditorControl, MathEditorModel } from './libre-constructions'
+import type { MathEditorModel } from './libre-constructions'
 import type { MathItem } from './types'
+import { hasEditableWorkshop, workshopValueEditor } from './libre-workshop-values'
+import { control, numericQuestionModel } from './libre-question-values'
 import { parseFrNumber } from '@/tpm/libre-parse'
 
 const TYPES = new Set([
@@ -14,12 +16,11 @@ const TYPES = new Set([
   'figures-nommer-guide', 'figures-angles', 'figures-patrons-cube',
 ])
 
-export function hasEditableTextExercise(type: string): boolean { return TYPES.has(type) }
+export function hasEditableTextExercise(type: string): boolean {
+  return TYPES.has(type) || hasEditableWorkshop(type)
+}
 
-type Bound = MathEditorControl & { min: number; max: number; integer: boolean }
-const control = (label: string, value: number, min = 0, max = 9999, integer = true): Bound =>
-  ({ label, value, min, max, integer })
-const choice = (label: string, value: number, options: readonly string[]): Bound =>
+const choice = (label: string, value: number, options: readonly string[]) =>
   ({ ...control(label, value, 0, options.length - 1), options })
 
 function updatedGuided(cfrGuided: CfrGuidedPractice): Partial<MathItem> {
@@ -27,19 +28,9 @@ function updatedGuided(cfrGuided: CfrGuidedPractice): Partial<MathItem> {
 }
 
 export function textExerciseEditor(item: MathItem, type: string): MathEditorModel | undefined {
-  function model(controls: Bound[], build: (values: number[]) => Partial<MathItem> | string): MathEditorModel | undefined {
-    if (controls.some(({ value }) => !Number.isFinite(value))) return
-    return {
-      controls,
-      change(position, value) {
-        const field = controls[position]
-        if (!field || !Number.isFinite(value) || value < field.min || value > field.max ||
-          field.integer && !Number.isInteger(value)) return 'Saisissez une valeur adaptée à l’exercice.'
-        const next = build(controls.map((c, i) => i === position ? value : c.value))
-        return typeof next === 'string' ? next : { ...item, ...next }
-      },
-    }
-  }
+  const workshop = workshopValueEditor(item, type)
+  if (workshop) return workshop
+  const model = numericQuestionModel(item)
   if (item.baseTen) {
     const { hundreds, tens, ones } = item.baseTen
     const max = type === 'nombres-groupements' ? 29 : 9

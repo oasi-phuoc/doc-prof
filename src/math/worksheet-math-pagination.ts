@@ -21,6 +21,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (isPortraitComparison(block.exerciseType)) return a5 ? 65 : 145
   if (item.numberWorkshop?.kind === 'base-ten') return a5 ? 153 : 180
   if (item.numberWorkshop?.kind === 'sequence') return 38
+  if (item.numberWorkshop?.kind === 'bounds') return 46
   if (item.numberWorkshop) return 130
   if (item.pictureMath || item.countingCase || item.mentalPractice) return a5 ? 205 : 265
   if (item.baseTen) return 220
@@ -69,7 +70,8 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
     let start = 0
     while (start < block.items.length) {
       let end = start
-      let sliceHeight = start === 0 ? metrics?.first ?? headingHeight : metrics?.continued ?? 16
+      const exampleHeight = block.items[0]?.numberWorkshop?.kind === 'bounds' ? 150 : 0
+      let sliceHeight = start === 0 ? metrics?.first ?? headingHeight + exampleHeight : metrics?.continued ?? 16
       while (end < block.items.length) {
         const row = block.items.slice(end, end + columns)
         if (pendingItems + end - start + row.length > (paper.maxItems ?? Infinity)) break
