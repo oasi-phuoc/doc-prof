@@ -3,6 +3,7 @@ import { logistiqueModuleCapacities } from '@/logistique/generate'
 import { isOralComprehensionExercise } from '@/components/generator/page-helpers'
 import { grammarEligibleCount } from '@/grammaire/curriculum/generate'
 import { maxQuestionsFor } from '@/components/generator/generator-derived'
+import { COUNT_COLLECTIONS, COUNT_TEN_GROUP_MAX, isCountingCollectionTableTemplate } from '@/math/counting-collections'
 import { cscQuestionLimit } from '@/tcm-csc/catalog'
 import {
   defaultCalliPhraseCount,
@@ -289,6 +290,9 @@ const maxQuestions = (logisticsCap === undefined ? undefined : Math.max(1, logis
   ?? (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? (activeBlock.santeListeningTrack === 'phrases' ? anatomyVocabulary.corps.length : 3) : undefined)
   ?? (santePractice ? santePracticeMaxCount({ ...santePractice, kind: santePractice.kind === 'definition'
     ? santeDefinitionFormatFor(activeBlock.santeDefinitionFormat) : santePractice.kind }) : undefined)
+  ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && isCountingCollectionTableTemplate(activeBlock.countingCollectionTemplate) ? 2 : undefined)
+  ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'tableau-de-formes' ? 3 : undefined)
+  ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'groupes-de-dix' ? COUNT_TEN_GROUP_MAX : undefined)
   ?? exerciseTypeById[activeBlock.exerciseType]?.maxCount
   ?? cscQuestionLimit(activeBlock.exerciseType)
   ?? audioSeriesCap

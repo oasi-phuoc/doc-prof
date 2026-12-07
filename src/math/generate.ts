@@ -868,6 +868,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
     case CONNECT_NUMBERS: return a5 ? 1 : 2
     case COUNT_COLLECTIONS: {
       const template = block.items[0]?.countingCase?.id
+      if (template === 'pommier-le-plus-charge' && block.items.some(item => (item.countingCase?.panels.length ?? 0) > 3)) return 1
       return block.items.every(item => item.countingCase?.id === template) ? countingCollectionPageSize(template, a5) : 1
     }
     case COMPLETE_GRID_SQUARES:

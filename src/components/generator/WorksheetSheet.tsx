@@ -33,6 +33,7 @@ import {
 import { DecomposeExample } from '@/components/item-view/decompose'
 import { MathWorkedExample } from '@/components/item-view/guided-practice'
 import { RealMapFigure, RealMapQuestions } from '@/components/item-view/real-map'
+import { CountQuestion } from '@/components/item-view/counting-collections'
 import { CfrGuidedExample } from '@/components/item-view/cfr-guided'
 import { MathGeometryExample } from '@/components/item-view/guided-geometry'
 import { FundamentalExample } from '@/components/item-view/fundamental-practice'
@@ -46,7 +47,7 @@ import { worksheetBlockColumns } from './sheet-items'
 import { blockPointsTotal, formatPointsLabel, sumPointWeights } from '@/tpm/test'
 import { isReperageConstruire } from '@/math/coord-reperage'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
-import { COUNT_COLLECTIONS } from '@/math/counting-collections'
+import { COUNT_COLLECTIONS, isCountingCollectionCardTemplate, isCountingCollectionTableTemplate } from '@/math/counting-collections'
 import { hasIndividualExerciseHeadings } from '@/math/page-break-heading'
 import type {
   CoordReply,
@@ -436,8 +437,14 @@ export function WorksheetSheet({
             (institutional.documentTitle.trim() || page.title) !== blockHeading
           const sideProblemInstruction = cfrSideProblemInstruction(block)
           const cscCopy = sideProblemInstruction == null && block.instruction && (/^tcm-c(?:sc|fr)-/.test(block.exerciseType) || block.exerciseType.startsWith('tpm-decompose')) ? cscSheetCopy(block.exerciseType, block.instruction) : null
+          const collection = block.items[0]?.countingCase
+          const collectionGrid = (isCountingCollectionCardTemplate(collection?.id) ||
+            block.items.length === 2 && isCountingCollectionTableTemplate(collection?.id)) && block.items.every(({ countingCase }) =>
+              countingCase?.id === collection?.id && countingCase?.panels.length === 1)
+          const groupQuestion = collectionGrid && collection?.id === 'groupes-de-dix'
+            ? block.items.at(-1)?.countingCase?.questions?.[0] : undefined
           const instructionText = interview && mode === 'answers' ? 'Repères de réponse'
-            : sideProblemInstruction ?? (cscCopy ? cscCopy.text : block.instruction)
+            : sideProblemInstruction ?? (cscCopy ? cscCopy.text : block.instruction || (collectionGrid ? collection?.instructions.join(' ') : ''))
           const shortProblem = block.items[0]?.shortProblem
           const studyTheory = isStudyTheoryBlock(block)
           const isTheoryBlock = studyTheory || block.items.some((item) => item.layout === 'theory')
@@ -484,6 +491,7 @@ export function WorksheetSheet({
             <section
               className={`exercise-block${evalMode ? ' is-evaluation' : ''}${isGrammarScenario ? ' is-grammar-scenario' : ''}${inlineBlankClass}${answerLineClass}`}
               data-exercise-type={block.exerciseType}
+              data-collection-grid={collectionGrid ? collection?.id : undefined}
               data-source-block-index={blockIndex}
               style={activityStyle}
             >
@@ -732,7 +740,7 @@ export function WorksheetSheet({
                       itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
                       seriesNumber={/^tcm-csc-ex16$/.test(block.exerciseType)||/^tcm-cfr-ex16$/.test(block.exerciseType)?index+itemOffset+1:undefined}
                       hideNumber={block.exerciseType === CONNECT_NUMBERS || individualHeadings || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) || /^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
-                      independentExerciseNumber={individualHeadings && index > 0 ? block.exerciseIndex + index : undefined}
+                      independentExerciseNumber={individualHeadings && !collectionGrid && index > 0 ? block.exerciseIndex + index : undefined}
                       mixedBaseTen={block.exerciseType === 'nombres-groupements'}
                       index={block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(page.domain) || interview || page.domain === 'grammaire' ||
                         page.domain === 'santé' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
@@ -808,6 +816,7 @@ export function WorksheetSheet({
                   )
                 }))}
               </WorksheetItems>}
+              {groupQuestion && <CountQuestion question={groupQuestion} solved={mode === 'answers'} />}
             </section>
             </WorksheetSettingsScope>
           )

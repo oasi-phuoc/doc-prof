@@ -4,6 +4,9 @@ import type { MathItem } from './types'
 
 export const COUNT_COLLECTIONS = 'nombres-denombrer-collections'
 export const COLLECTION_ART = '/lib/images/maths/collections/'
+export const APPLE_TREE_LETTERS = 'ABCDEF'
+export const CONFETTI_BOWL_LETTERS = 'ABCD'
+export const COUNT_TEN_GROUP_MAX = 8
 
 export const COUNT_PICTURES = {
   planet: COLLECTION_ART + 'planete-anneaux.webp',
@@ -41,7 +44,8 @@ type CollectionPictureSet = 'classroom-house' | 'classroom-fish' | 'winter-hat' 
 type CollectionPictureVariant = `${CollectionPictureSet}-${number}`
 type PaintPotColor = 'red' | 'green' | 'blue'
 type PaintPotPicture = `paint-pot-${'empty' | 'filled'}-${PaintPotColor}`
-export type CountIcon = keyof typeof COUNT_PICTURES | CollectionPictureVariant | PaintPotPicture |
+type ChildPortrait = `enfant-${4 | 5 | 6 | 7 | 8 | 9 | 10}`
+export type CountIcon = keyof typeof COUNT_PICTURES | CollectionPictureVariant | PaintPotPicture | ChildPortrait |
   'confetti' | 'confetti-diamond' | 'confetti-flower' | 'dot' | 'square' | 'triangle' | 'heart'
 
 const paintPotColors: Partial<Record<CountIcon, PaintPotColor>> = {
@@ -58,7 +62,7 @@ export function matchingPaintPots(original: CountIcon = 'pot'): { pot: PaintPotP
 }
 
 export function countPictureSource(icon: CountIcon) {
-  if (/^(classroom|winter|pair-shoe|egg-group|basket|paint|space|completion-star)-/u.test(icon)) return `${COLLECTION_ART}${icon}.webp`
+  if (/^(classroom|winter|pair-shoe|egg-group|basket|paint|space|completion-star|enfant)-/u.test(icon)) return `${COLLECTION_ART}${icon}.webp`
   return COUNT_PICTURES[icon as keyof typeof COUNT_PICTURES]
 }
 type Tiles = { icon: CountIcon; count: number }
@@ -94,6 +98,7 @@ export type CountingCase = {
   instructions: readonly string[]
   instructionPicture?: { icon: keyof typeof COUNT_PICTURES; alt: string }
   eggCartonSize?: number
+  paintTableCount?: number
   panels: readonly CountPanel[]
   questions?: readonly Question[]
   children?: readonly CountIcon[]
@@ -122,7 +127,16 @@ const BASKET_FRUITS = [
   ['citron', 'citrons'], ['kiwi', 'kiwis'], ['cerise', 'cerises'], ['prune', 'prunes'], ['figue', 'figues'],
 ] as const
 
-const ORCHARD_FRUITS: readonly { label: string; icon: CountIcon }[] = [
+type CollectionCardKind = { label: string; icon: CountIcon }
+
+const FORM_CARD_KINDS: readonly CollectionCardKind[] = [
+  { label: 'Carrés', icon: 'square' }, { label: 'Cœurs', icon: 'heart' },
+  { label: 'Triangles', icon: 'triangle' }, { label: 'Étoiles', icon: 'star' },
+]
+
+const SHARING_CHILDREN = ['girl', 'boy', 'girl2', 'enfant-4', 'enfant-5', 'enfant-6', 'enfant-7', 'enfant-8', 'enfant-9', 'enfant-10'] as const
+
+const ORCHARD_FRUITS: readonly CollectionCardKind[] = [
   { label: 'Pommes', icon: 'orchardApple' },
   ...BASKET_FRUITS.slice(0, 9).map(([, plural], index) => ({
     label: plural[0]!.toUpperCase() + plural.slice(1),
@@ -181,11 +195,8 @@ export const COUNTING_CASES = [
   {
     id: 'formes',
     title: 'Une forme à la fois',
-    instructions: ['Compte les formes de chaque collection.', 'Écris chaque nombre sur la ligne.'],
-    panels: [countPanel('Carrés', 'square', 18), countPanel('Cœurs', 'heart', 12),
-      countPanel('Triangles', 'triangle', 15), countPanel('Étoiles', 'star', 20),
-      countPanel('Cœurs', 'heart', 10), countPanel('Carrés', 'square', 16),
-      countPanel('Étoiles', 'star', 14), countPanel('Triangles', 'triangle', 13)],
+    instructions: ['Compte les formes dans chaque cadre.', 'Écris le nombre dans la case.'],
+    panels: FORM_CARD_KINDS.map(({ label, icon }, index) => countPanel(label, icon, [18, 12, 15, 20][index]!)),
   },
   {
     id: 'verger',
@@ -256,8 +267,8 @@ export const COUNTING_CASES = [
     instructions: ['Compte les pommes dans le premier panier et les poires dans le deuxième.',
       'Écris le nombre de fruits dans les deux paniers ensemble.'],
     panels: [
-      { ...countPanel('Panier A', 'apple', 14), basket: 'appleBasket' },
-      { ...countPanel('Panier B', 'basket-fruit-2', 19), basket: 'fruitBasket' },
+      { ...countPanel('Premier panier', 'apple', 14), basket: 'appleBasket' },
+      { ...countPanel('Deuxième panier', 'basket-fruit-2', 19), basket: 'fruitBasket' },
     ],
     questions: [{ text: 'Combien de fruits en tout ?', answer: 33 }],
   },
@@ -278,9 +289,10 @@ export const COUNTING_CASES = [
   {
     id: 'pommier-le-plus-charge',
     title: 'Le pommier le plus chargé',
-    instructions: ['Compte les pommes sur les trois arbres.', 'Écris la lettre du pommier qui a le plus de pommes.'],
+    instructions: ['Compte les pommes sur chaque arbre.', 'Écris la lettre du pommier pour chaque question.'],
     panels: [tree('Pommier A', 17), tree('Pommier B', 20), tree('Pommier C', 14)],
-    questions: [{ text: 'Quel pommier a le plus de pommes ?', answer: 'B' }],
+    questions: [{ text: 'Quel est le pommier le plus chargé ?', answer: 'B' },
+      { text: 'Quel est le pommier le moins chargé ?', answer: 'C' }],
   },
   {
     id: 'maison-a-decorer',
@@ -298,10 +310,10 @@ export const COUNTING_CASES = [
   },
   {
     id: 'bols-de-confettis',
-    title: 'Trois bols de confettis',
+    title: 'Quatre bols de confettis',
     instructions: ['Compte les confettis dans chaque bol.', 'Range les bols en commençant par celui qui a le moins de confettis.'],
-    panels: [countPanel('Bol A', 'confetti', 23), countPanel('Bol B', 'confetti', 16), countPanel('Bol C', 'confetti', 19)],
-    questions: [{ text: 'Écris les lettres dans l’ordre.', answer: 'B, C, A' }],
+    panels: [...CONFETTI_BOWL_LETTERS].map((letter, index) => panel(`Bol ${letter}`, 'confetti', [23, 16, 19, 12][index]!)),
+    questions: [{ text: 'Écris les lettres dans l’ordre.', answer: 'D, B, C, A' }],
   },
   {
     id: 'fete',
@@ -328,13 +340,13 @@ export const COUNTING_CASES = [
     id: 'pommes-a-partager',
     title: 'Les pommes à partager',
     instructions: ['Partage les pommes entre 3 enfants.', 'Donne le même nombre de pommes à chaque enfant.'],
-    panels: [panel('Pommes à partager', 'apple', 24)],
-    questions: [{ text: 'Combien de pommes pour chaque enfant ?', answer: 8 }],
+    panels: [panel('Pommes à partager', 'orchardApple', 24)],
+    questions: [{ text: 'Combien de pommes pour chaque enfant ?', answer: 8 }, { text: 'Combien de pommes reste-t-il ?', answer: 0 }],
   },
   {
     id: 'tableau-de-formes',
     title: 'Le tableau de formes',
-    instructions: ['Compte les carrés et les triangles.', 'Dessine une étoile pour chaque carré. Dessine une lune pour chaque triangle.'],
+    instructions: ['Compte les carrés et les triangles.', 'Dessine une étoile pour chaque carré.', 'Dessine une lune pour chaque triangle.'],
     panels: [{ label: 'Les formes', contents: [tiles('triangle', 11), tiles('square', 8)] },
       drawPanel('Étoiles à dessiner', 'star', 8), drawPanel('Lunes à dessiner', 'moon', 11)],
   },
@@ -354,10 +366,23 @@ export function countingCollectionTemplateFor(id?: string) {
   return COUNTING_CASES.find(template => template.id === id)
 }
 
+export function isCountingCollectionCardTemplate(id?: string) {
+  return id === 'formes' || id === 'verger' || id === 'tableau-de-formes' || id === 'groupes-de-dix'
+}
+
+export function isCountingCollectionTableTemplate(id?: string): id is 'hiver' | 'paires-de-moufles' {
+  return id === 'hiver' || id === 'paires-de-moufles'
+}
+
 export function countingCollectionPageSize(id?: string, a5 = false) {
+  if (id === 'pommes-a-partager') return 1
+  if (id === 'tableau-de-formes') return 3
+  if (id === 'groupes-de-dix') return COUNT_TEN_GROUP_MAX
+  if (isCountingCollectionCardTemplate(id)) return 8
   if (id === 'confettis') return 4
-  if (id === 'collection-a-completer') return 3
-  if (id === 'espace' || id === 'pinceaux' || id === 'pommier-le-plus-charge') return 2
+  if (id === 'collection-a-completer') return a5 ? 2 : 3
+  if (id === 'pinceaux' || id === 'pommier-le-plus-charge') return a5 ? 1 : 2
+  if (isCountingCollectionTableTemplate(id) || id === 'espace' || id === 'planetes-en-groupes') return 2
   const template: CountingCase | undefined = countingCollectionTemplateFor(id)
   if (!a5 && template?.panels.length === 1 && !template.animals && (template.questions?.length ?? 0) <= 2) return 2
   return 1
@@ -365,8 +390,10 @@ export function countingCollectionPageSize(id?: string, a5 = false) {
 
 export function countingCollectionDefaultCount(id: CountingCollectionTemplate) {
   if (id === 'collection-a-completer') return COMPLETION_SHAPES.length
-  if (id === 'confettis') return 4
-  if (id === 'pinceaux' || id === 'pommier-le-plus-charge') return 2
+  if (id === 'tableau-de-formes') return 3
+  if (id === 'formes') return 8
+  if (id === 'confettis' || id === 'verger') return 4
+  if (id === 'pinceaux' || id === 'pommier-le-plus-charge' || id === 'planetes-en-groupes' || id === 'groupes-de-dix') return 2
   return 1
 }
 
@@ -374,7 +401,8 @@ const eggCartonSizes = [4, 6, 8, 10, 12]
 type ResolveQuantity = (field: string, label: string, fallback: number, min?: number, max?: number, step?: number, choices?: readonly number[]) => number
 
 function varyCountingCase(entry: CountingCase, rng: Rng, index: number, quantity: ResolveQuantity,
-  completionShape?: (typeof COMPLETION_SHAPES)[number], pairPicture?: number): CountingCase {
+  completionShape?: (typeof COMPLETION_SHAPES)[number], pairPicture?: number, cardKind?: CollectionCardKind,
+  tenGroupCount = 2): CountingCase {
   const a = int(rng, 9, 16), b = int(rng, 5, 11)
   const withExtras = (target: number) => target + int(rng, 1, 5)
   const unique = (start: number, length: number, count: number) =>
@@ -433,18 +461,11 @@ function varyCountingCase(entry: CountingCase, rng: Rng, index: number, quantity
         { ...brushes!, ...circlePanel(brushes!.label, 'brush', available, empty) },
       ] }
     }
-    case 'formes': {
-      const ordered = shuffle(rng, countPanels(unique(9, 16, 8)).panels)
-      return { ...entry, panels: ordered.map((part, i) =>
-        countPanel(part.label, part.contents[0]!.icon, collectionQuantity(i, part.count!, part))) }
-    }
+    case 'formes':
     case 'verger': {
-      const fruits = shuffle(rng, ORCHARD_FRUITS).slice(0, 4)
-      const counts = unique(8, 12, 4)
-      return { ...entry, panels: fruits.map(({ label, icon }, index) => {
-        const value = quantity(`collection-${index + 1}`, `Cadre ${index + 1} · ${label}`, counts[index]!, 1, 30)
-        return countPanel(label, icon, value)
-      }) }
+      const { label, icon } = cardKind ?? pick(rng, entry.id === 'formes' ? FORM_CARD_KINDS : ORCHARD_FRUITS)
+      const count = quantity('collection-1', label, entry.id === 'formes' ? int(rng, 9, 24) : int(rng, 8, 19), 1, 30)
+      return { ...entry, panels: [countPanel(label, icon, count)] }
     }
     case 'otarie': {
       const fish = quantity('poissons', 'Poissons dans l’eau', 2 * a + 2 * b + 31, 1, 120)
@@ -506,14 +527,14 @@ function varyCountingCase(entry: CountingCase, rng: Rng, index: number, quantity
     }
     case 'paniers': {
       const fruit = int(rng, 1, BASKET_FRUITS.length)
-      const apples = quantity('panier-a', 'Pommes du panier A', a + 1, 1, BASKET_INTERIOR.length)
-      const others = quantity('panier-b', 'Fruits du panier B', b + 8, 1, BASKET_INTERIOR.length)
+      const apples = quantity('panier-a', 'Pommes du premier panier', a + 1, 1, BASKET_INTERIOR.length)
+      const others = quantity('panier-b', 'Fruits du deuxième panier', b + 8, 1, BASKET_INTERIOR.length)
       return { ...entry,
         instructions: [`Compte les pommes dans le premier panier et les ${BASKET_FRUITS[fruit - 1]![1]} dans le deuxième.`,
           'Écris le nombre de fruits dans les deux paniers ensemble.'],
         panels: [
-          { ...countPanel('Panier A', 'apple', apples), basket: 'appleBasket' },
-          { ...countPanel('Panier B', `basket-fruit-${fruit}`, others), basket: 'fruitBasket' },
+          { ...countPanel('Premier panier', 'apple', apples), basket: 'appleBasket' },
+          { ...countPanel('Deuxième panier', `basket-fruit-${fruit}`, others), basket: 'fruitBasket' },
         ],
         questions: [{ text: 'Combien de fruits en tout ?', answer: apples + others }],
       }
@@ -537,19 +558,24 @@ function varyCountingCase(entry: CountingCase, rng: Rng, index: number, quantity
       return { ...countPanels([stars, moons]), questions: answers([moons, stars - moons]) }
     }
     case 'pommier-le-plus-charge': {
-      const values = unique(11, 14, 3).map((value, i) => collectionQuantity(i, value, entry.panels[i]!, APPLE_CANOPY.length))
-      const least = index % 2 === 1
-      const extreme = least ? Math.min(...values) : Math.max(...values)
-      const trees = [...'ABC'].filter((_, i) => values[i] === extreme)
-      const choice = least ? 'moins' : 'plus'
-      const question = trees.length === 1 ? `Écris la lettre du pommier qui a le ${choice} de pommes.`
-        : `Écris les lettres des pommiers qui ont le ${choice} de pommes.`
-      return { ...entry, panels: countPanels(values).panels.map(part => ({ ...part, count: undefined })), instructions: [entry.instructions[0]!],
-        questions: [{ text: question, answer: trees.join(' et ') }] }
+      const treeCount = quantity('pommiers', 'Nombre de pommiers', 3, 3, APPLE_TREE_LETTERS.length, 1, [3, 4, 5, 6])
+      const letters = [...APPLE_TREE_LETTERS.slice(0, treeCount)]
+      const panels = unique(11, 14, treeCount).map((value, i) => {
+        const part = tree(`Pommier ${letters[i]}`, value)
+        return { ...part, count: undefined, contents: [tiles('apple', collectionQuantity(i, value, part, APPLE_CANOPY.length))] }
+      })
+      const values = panels.map(part => part.contents[0]!.count)
+      const max = Math.max(...values)
+      const min = Math.min(...values)
+      const most = letters.filter((_, i) => values[i] === max)
+      const least = letters.filter((_, i) => values[i] === min)
+      return { ...entry, panels, questions: answers([most.join(' et '), least.join(' et ')]),
+        instructions: most.length > 1 || least.length > 1
+          ? [entry.instructions[0]!, 'Écris toutes les lettres qui répondent à chaque question.'] : entry.instructions }
     }
     case 'bols-de-confettis': {
-      const values = unique(11, 14, 3).map((value, i) => collectionQuantity(i, value, entry.panels[i]!))
-      const order = [...'ABC'].sort((x, y) => values['ABC'.indexOf(x)]! - values['ABC'.indexOf(y)]!)
+      const values = unique(11, 14, CONFETTI_BOWL_LETTERS.length).map((value, i) => collectionQuantity(i, value, entry.panels[i]!))
+      const order = [...values.keys()].sort((x, y) => values[x]! - values[y]!).map(i => CONFETTI_BOWL_LETTERS[i])
       const lesson = countPanels(values)
       const instructions = new Set(values).size === values.length ? lesson.instructions
         : [...lesson.instructions, 'Si deux bols ont le même nombre, écris leurs lettres dans l’ordre alphabétique.']
@@ -564,7 +590,7 @@ function varyCountingCase(entry: CountingCase, rng: Rng, index: number, quantity
       const perTable = quantity('pots-par-table', 'Pots par table', int(rng, 3, 4), 1, 6)
       const needed = tables * perTable
       const pots = quantity('pots', 'Pots disponibles', needed - int(rng, 2, 5), 0, needed)
-      return { ...countPanels([pots]),
+      return { ...countPanels([pots]), paintTableCount: tables,
         instructions: [`Il y a ${tables} table${tables > 1 ? 's' : ''}. Il faut ${perTable} pot${perTable > 1 ? 's' : ''} par table.`, entry.instructions[1]!],
         questions: answers([needed - pots]) }
     }
@@ -593,10 +619,12 @@ function varyCountingCase(entry: CountingCase, rng: Rng, index: number, quantity
         'Dessine les maisons qui manquent dans le cadre du bas.'], questions: answers([difference]) }
     }
     case 'pommes-a-partager': {
-      const children = shuffle(rng, ['girl', 'boy', 'girl2'] as const)
-      const apples = quantity('pommes', 'Pommes à partager', children.length * int(rng, 4, 8), children.length, 60, children.length)
+      const childCount = quantity('enfants', 'Nombre d’enfants', 3, 2, 6, 1, [2, 3, 4, 5, 6])
+      const children = shuffle(rng, SHARING_CHILDREN).slice(0, childCount)
+      const apples = quantity('pommes', 'Pommes à partager', childCount * int(rng, 4, 8) + int(rng, 0, childCount - 1), 1, 60)
       return { ...countPanels([apples]), children,
-        instructions: [`Partage les pommes entre ${children.length} enfants.`, entry.instructions[1]!], questions: answers([apples / children.length]) }
+        instructions: [`Partage les pommes entre ${childCount} enfants.`, entry.instructions[1]!, 'Laisse de côté les pommes qui restent.'],
+        questions: answers([Math.floor(apples / childCount), apples % childCount]) }
     }
     case 'tableau-de-formes': {
       const triangles = quantity('triangles', 'Triangles illustrés', a, 1, 30)
@@ -605,9 +633,18 @@ function varyCountingCase(entry: CountingCase, rng: Rng, index: number, quantity
         drawPanel('Étoiles à dessiner', 'star', squares), drawPanel('Lunes à dessiner', 'moon', triangles)] }
     }
     case 'groupes-de-dix': {
-      const stars = quantity('etoiles', 'Étoiles illustrées', withExtras(10), 10, 36)
-      const moons = quantity('lunes', 'Lunes illustrées', withExtras(10), 10, 36)
-      return { ...countPanels([stars, moons]), questions: answers([stars + moons - 20]) }
+      const groups = Array.from({ length: tenGroupCount }, (_, groupIndex) => {
+        const stars = groupIndex % 2 === 0
+        const label = stars ? 'Étoiles' : 'Lunes'
+        const key = groupIndex === 0 ? 'etoiles' : groupIndex === 1 ? 'lunes' : `groupe-${groupIndex + 1}`
+        const total = quantity(key, `Groupe ${groupIndex + 1} · ${label}`, withExtras(10), 10, 36)
+        return circlePanel(label, stars ? 'star' : 'moon', total, 10)
+      })
+      const leftover = groups.reduce((sum, group) => sum + group.contents[0]!.count - 10, 0)
+      return { ...entry, panels: groups,
+        instructions: ['Dans chaque cadre, entoure 10 formes avec une corde.'],
+        questions: [{ text: 'Combien de formes restent en dehors des cordes en tout ?', answer: leftover }],
+      }
     }
     default:
       return entry
@@ -688,10 +725,16 @@ function withPictureVariants(exercise: CountingCase, rng: Rng, basketApple?: Col
 
 export function countingCollectionItems(count: number, rng: Rng, templateId?: string, quantities?: Readonly<Record<string, number>>): MathItem[] {
   const selected = countingCollectionTemplateFor(templateId)
-  const cases = selected ? Array.from({ length: count }, () => selected)
+  const shapeTable = selected?.id === 'tableau-de-formes'
+  const tenGroups = selected?.id === 'groupes-de-dix'
+  const linkedCards = shapeTable || tenGroups
+  const linkedCount = tenGroups ? Math.min(COUNT_TEN_GROUP_MAX, Math.max(2, count)) : count
+  const cases = selected ? Array.from({ length: linkedCards ? Math.min(1, count) : count }, () => selected)
     : count >= COUNTING_CASES.length ? COUNTING_CASES : shuffle(rng, COUNTING_CASES).slice(0, count)
   const completionShapes = selected?.id === 'collection-a-completer' ? shuffle(rng, COMPLETION_SHAPES) : undefined
   const pairPictures = selected?.id.startsWith('paires-de-') ? shuffle(rng, Array.from({ length: 10 }, (_, index) => index + 1)) : undefined
+  const cardKinds = selected?.id === 'formes' ? shuffle(rng, [...FORM_CARD_KINDS, ...FORM_CARD_KINDS])
+    : selected?.id === 'verger' ? shuffle(rng, ORCHARD_FRUITS) : undefined
   const basketApple = cases.some(entry => entry.id === 'paniers') ? `basket-apple-${int(rng, 1, 10)}` as const : undefined
   const variations = cases.map((entry, index) => {
     const quantityFields: CountingCollectionQuantityField[] = []
@@ -705,9 +748,15 @@ export function countingCollectionItems(count: number, rng: Rng, templateId?: st
       return value
     }
     return { ...varyCountingCase(entry, rng, selected ? index : 0, resolve,
-      completionShapes?.[index % COMPLETION_SHAPES.length], pairPictures?.[index % pairPictures.length]), quantityFields }
+      completionShapes?.[index % COMPLETION_SHAPES.length], pairPictures?.[index % pairPictures.length],
+      cardKinds?.[index % cardKinds.length], tenGroups ? linkedCount : undefined), quantityFields }
   })
-  const items = variations.map(entry => {
+  const cardCases = linkedCards ? variations.flatMap(entry => entry.panels.slice(0, linkedCount).map((part, index) => ({
+    ...entry, panels: [part], instructions: shapeTable ? entry.instructions.slice(0, count) : entry.instructions,
+    questions: index === entry.panels.length - 1 ? entry.questions : undefined,
+    quantityFields: index === 0 ? entry.quantityFields : undefined,
+  }))) : variations
+  const items = cardCases.map(entry => {
     const { panels, ...exercise } = withPictureVariants(entry, rng, entry.id === 'paniers' ? basketApple : undefined)
     return {
       layout: 'text' as const, hideItemNumber: true,
@@ -721,7 +770,7 @@ export function countingCollectionItems(count: number, rng: Rng, templateId?: st
   })
   return items.map(item => {
     const exercise = item.countingCase
-    const wide = exercise.panels.length === 1 || exercise.id === 'maisons-de-la-rue'
+    const wide = exercise.id === 'maisons-de-la-rue' || exercise.panels.length === 1 && !isCountingCollectionCardTemplate(exercise.id)
     const panels = exercise.panels.map(part => {
       if (part.base || part.basket || part.circle || part.draw || part.question || part.shelf) return part
       const count = part.contents.reduce((sum, group) => sum + group.count, 0)
