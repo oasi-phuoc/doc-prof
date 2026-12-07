@@ -14,6 +14,8 @@
 }
 .sheet-body [data-exercise-type="nombres-denombrer-collections"] .item-content { display: flex; }
 .sheet-body [data-exercise-type="nombres-denombrer-collections"] .exercise-item:last-child { margin-bottom: 2mm; }
+.sheet-body:has(> [data-exercise-type="nombres-denombrer-collections"]):has(+ .doc-footer) { padding-block-end: 25px; }
+.sheet-body:has(+ .doc-footer) [data-exercise-type="nombres-denombrer-collections"] .exercise-item:last-child { margin-bottom: 0; }
 .count-collections, .count-activity-frame, .count-panel-step, .count-panel {
   display: flex;
   flex-direction: column;
@@ -28,6 +30,19 @@
 .count-instructions p { margin: 0 0 .12em; }
 .count-instructions-with-example { display: flex; align-items: center; justify-content: space-between; gap: .55em; }
 .count-instruction-example { width: 25mm; height: 23mm; object-fit: contain; }
+.count-egg-carton {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(var(--egg-columns), 5mm);
+  gap: 1mm;
+  padding: 1.5mm;
+  border: 1px solid #8e7861;
+  border-radius: 2mm;
+  background: #e9ddca;
+  print-color-adjust: exact;
+}
+.count-egg-carton > span { aspect-ratio: 1; border: 1px solid #a9957b; border-radius: 50%; background: #c9b79e; }
+.a5-half .count-egg-carton { grid-template-columns: repeat(var(--egg-columns), 4mm); }
 .count-instruction-object { display: inline-flex; align-items: center; gap: .22em; vertical-align: middle; }
 .count-instruction-object :is(.count-picture, .count-symbol) { width: 1.05em; height: 1.05em; }
 .count-panels-area { flex: 1 1 auto; display: flex; min-height: 0; }
@@ -36,7 +51,8 @@
 .count-panel { flex: 1 1 auto; padding: .3em; border: 1px solid #8a9bad; border-radius: .38em; background: #f5f9fc; text-align: center; }
 .count-panel-step:nth-child(3n+2) .count-panel { background: #fff8e9; }
 .count-panel-step:nth-child(3n) .count-panel { background: #f2f8eb; }
-.count-panel > strong { display: block; font-size: .83em; }
+.count-panel-marker { display: flex; justify-content: center; align-items: center; gap: .25em; font-size: .83em; }
+.count-panel-marker :is(.count-picture, .count-symbol) { width: 1.1em; height: 1.1em; }
 .count-panel-visual { position: relative; flex: 1 1 auto; min-height: 10mm; display: grid; align-content: center; gap: 2px; margin-top: .2em; }
 .count-panel-visual[data-draw] { min-height: 21mm; border: 1px dashed #9bafc0; background: white; border-radius: .25em; }
 .count-panel-visual[data-grid] { container-type: size; }
@@ -78,7 +94,7 @@
 .count-question { margin: .3em 0 0; }
 .count-question + .count-question { padding-top: 15px; }
 .count-question-prompt, .count-phrase { display: flex; align-items: baseline; gap: .45em; margin: 0; }
-.count-question-prompt { flex-wrap: wrap; }
+.count-question-prompt { flex-wrap: wrap; padding-block-end: 15px; }
 .count-phrase > span { flex: 1; border-bottom: 1px solid #687e92; min-width: 0; }
 .count-question .count-picture { align-self: center; width: 18mm; height: 20mm; }
 .count-answer { display: inline-block; border: 1px solid #687e92; border-radius: 2px; background: white; min-width: 8mm; min-height: 1.15em; padding: 0 .22em; text-align: center; color: #245c48; }
@@ -130,19 +146,55 @@
 }
 .count-shelf-slot .count-picture { height: 20mm; }
 .count-collections[data-counting-template="espace"] .count-panels { grid-auto-rows: minmax(0, 1fr); }
-.count-collections[data-counting-template="espace"] .count-panel:has(> [data-draw]) > strong { display: none; }
-.count-collections[data-counting-template="pinceaux"] .count-panels { grid-template-rows: minmax(0, 1.15fr) minmax(0, .85fr); }
-.count-collections[data-counting-template="pinceaux"] .count-panel-visual { min-height: 0; --count-picture-height: 10mm; }
+.count-collections[data-counting-template="espace"] .count-panel-marker { display: none; }
+.count-collections[data-counting-template="pinceaux"] .count-panels {
+  grid-template-rows: auto minmax(0, 1fr) auto auto minmax(0, 1fr);
+  row-gap: .24em;
+}
+.sheet-body [data-exercise-type="nombres-denombrer-collections"] .exercise-grid:has(.count-collections[data-counting-template="pinceaux"]) {
+  --brush-exercise-heading: calc(34px * var(--app-font-scale, 1));
+}
+.sheet-body [data-exercise-type="nombres-denombrer-collections"] .exercise-item:has(.count-collections[data-counting-template="pinceaux"] > h3) {
+  flex-basis: var(--brush-exercise-heading);
+}
+.count-collections[data-counting-template="pinceaux"] > h3 {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: var(--brush-exercise-heading);
+  margin: 0;
+}
+.count-collections[data-counting-template="pinceaux"] .count-panel-step { display: contents; }
+.count-collections[data-counting-template="pinceaux"] .count-panel-visual { min-height: 0; --count-picture-height: 16mm; }
+.count-panel-visual[data-brush-row] .count-scatter { width: min(100%, calc(var(--count-ratio) * min(11mm, 100cqh))); }
+.count-collections[data-counting-template="formes"] .count-panel {
+  display: grid;
+  grid-template: 'visual answer' minmax(0, 1fr) / minmax(0, 1fr) auto;
+  column-gap: .5em;
+}
+.count-collections[data-counting-template="formes"] .count-panel-step:nth-child(even) .count-panel {
+  grid-template: 'answer visual' minmax(0, 1fr) / auto minmax(0, 1fr);
+}
+.count-collections[data-counting-template="formes"] .count-panel-visual { grid-area: visual; }
+.count-collections[data-counting-template="formes"] .count-answer { grid-area: answer; margin-top: 0; }
 .count-collections[data-counting-template="pommier-le-plus-charge"] .count-panel-step:last-child { grid-column: 1 / -1; }
 .count-collections[data-counting-template="pommier-le-plus-charge"] .count-panel-visual[data-canopy] { min-height: 0; }
 .count-sharing-children { display: flex; justify-content: space-evenly; margin-top: .35em; }
 .count-sharing-children .count-picture { width: 24mm; height: 27mm; }
 .count-road { width: 100%; height: 16mm; object-fit: fill; display: block; }
+.count-collections[data-counting-template="hiver"] .count-panels-area { flex: 0 1 auto; height: 106mm; }
+.count-panel-visual[data-table="round"] .count-scatter { width: min(100%, 100cqh, 96mm); }
+.count-table-top { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
 .count-collections[data-counting-template="dessins"] .count-panel {
-  background-color: #fbf4e8;
-  background-image: linear-gradient(130deg, #fffaf1, #f0dfc8);
+  background: #f5f0e7 url('/lib/images/maths/collections/mur-clair-des-dessins.webp') center / cover;
+  print-color-adjust: exact;
+}
+.count-collections[data-counting-template="otarie"] .count-panel {
+  background: #e4f4f9 url('/lib/images/maths/collections/eau-claire-des-poissons.webp') center / cover;
+  print-color-adjust: exact;
 }
 .a5-half .count-collections { --count-picture-height: 8mm; --count-symbol-size: 4mm; font-size: .9em; line-height: 1.2; }
+.a5-half .count-collections[data-counting-template="hiver"] .count-panels-area { height: 69mm; }
 .a5-half .count-instruction-example { width: 19mm; height: 17mm; }
 .a5-half .count-panel-visual[data-base="tree"]:not([data-canopy]) { width: min(100%, 23mm); }
 .a5-half .count-panel-visual[data-base]:not([data-canopy]) .count-picture { width: 2.2mm; height: 2.2mm; }
@@ -163,6 +215,6 @@
 .a5-half .count-collections[data-counting-template="pinceaux"] .count-instructions p { font-size: .88em; }
 .a5-half .count-collections[data-counting-template="pinceaux"] .count-question-prompt,
 .a5-half .count-collections[data-counting-template="pinceaux"] .count-phrase { line-height: 1.12; }
-.a5-half .count-collections[data-counting-template="pinceaux"] .count-panel-visual[data-grid] { --count-picture-height: 7mm; }
+.a5-half .count-collections[data-counting-template="pinceaux"] .count-panel-visual[data-grid] { --count-picture-height: 11mm; }
 .a5-half .count-collections[data-counting-template="collection-a-completer"] .count-panel-visual { min-height: 0; }
 .a5-half .count-collections[data-counting-template="dessins"] .count-grid { --count-picture-height: 9mm; }

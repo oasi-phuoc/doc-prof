@@ -85,7 +85,7 @@ export type CountPanel = {
   basketPositions?: readonly { x: number; y: number }[]
   shelf?: { columns: number; positions: readonly boolean[] }
 }
-export type CountingCollectionQuantityField = { key: string; label: string; value: number; min: number; max: number; step?: number }
+export type CountingCollectionQuantityField = { key: string; label: string; value: number; min: number; max: number; step?: number; choices?: readonly number[] }
 
 export type CountingCase = {
   id?: string
@@ -93,6 +93,7 @@ export type CountingCase = {
   title: string
   instructions: readonly string[]
   instructionPicture?: { icon: keyof typeof COUNT_PICTURES; alt: string }
+  eggCartonSize?: number
   panels: readonly CountPanel[]
   questions?: readonly Question[]
   children?: readonly CountIcon[]
@@ -209,9 +210,8 @@ export const COUNTING_CASES = [
   {
     id: 'dessins',
     title: 'Les dessins de la classe',
-    instructions: ['Chaque élève présent fait un dessin. Chaque fille dessine un poisson. Chaque garçon dessine une maison.',
-      'Laura et Mia sont deux filles de la classe. Elles sont malades. Leurs dessins manquent.',
-      'Compte tous les élèves de la classe, avec Laura et Mia.'],
+    instructions: ['Dans la classe, les filles dessinent des poissons et les garçons dessinent des maisons.',
+      'Laura et Mia sont malades. Leurs dessins manquent.'],
     panels: [{ label: 'Les dessins au mur', contents: [tiles('fish', 9), tiles('house', 8)] }],
     questions: [{ text: 'Combien y a-t-il de filles dans la classe ?', answer: 11 },
       { text: 'Combien y a-t-il de garçons dans la classe ?', answer: 8 }],
@@ -368,7 +368,8 @@ export function countingCollectionDefaultCount(id: CountingCollectionTemplate) {
   return id === 'collection-a-completer' ? COMPLETION_SHAPES.length : countingCollectionPageSize(id)
 }
 
-type ResolveQuantity = (field: string, label: string, fallback: number, min?: number, max?: number, step?: number) => number
+const eggCartonSizes = [4, 6, 8, 10, 12]
+type ResolveQuantity = (field: string, label: string, fallback: number, min?: number, max?: number, step?: number, choices?: readonly number[]) => number
 
 function varyCountingCase(entry: CountingCase, rng: Rng, index: number, quantity: ResolveQuantity,
   completionShape?: (typeof COMPLETION_SHAPES)[number], pairPicture?: number): CountingCase {
@@ -472,12 +473,16 @@ function varyCountingCase(entry: CountingCase, rng: Rng, index: number, quantity
         questions: answers([Math.floor(total / 2), total % 2]) }
     }
     case 'paquets-d-oeufs': {
-      const size = 4
+      const size = quantity('oeufs-par-boite', 'Œufs par boîte', 4, 4, 12, 2, eggCartonSizes)
       const total = quantity('oeufs', 'Œufs illustrés', int(rng, 2, 4) * size + int(rng, 0, size - 1), 1, 40)
       const icon = `egg-group-${int(rng, 1, 10)}` as const
       return { ...entry,
+        eggCartonSize: size,
+        instructions: [`Fais des groupes de ${size} œufs.`, ...entry.instructions.slice(1)],
+        instructionPicture: size === 4 ? entry.instructionPicture : undefined,
         panels: [panel('Les œufs', icon, total)],
-        questions: answers([Math.floor(total / size), total % size]),
+        questions: [{ text: `Combien de boîtes de ${size} œufs peux-tu remplir ?`, answer: Math.floor(total / size) },
+          { text: 'Combien d’œufs restent seuls ?', answer: total % size }],
       }
     }
     case 'collection-a-completer': {
@@ -681,13 +686,13 @@ export function countingCollectionItems(count: number, rng: Rng, templateId?: st
   const basketApple = cases.some(entry => entry.id === 'paniers') ? `basket-apple-${int(rng, 1, 10)}` as const : undefined
   const variations = cases.map((entry, index) => {
     const quantityFields: CountingCollectionQuantityField[] = []
-    const resolve: ResolveQuantity = (field, label, fallback, min = 1, max = 30, step = 1) => {
+    const resolve: ResolveQuantity = (field, label, fallback, min = 1, max = 30, step = 1, choices) => {
       const key = `${index + 1}:${entry.id}:${field}`
       const override = quantities?.[key]
       const requested = typeof override === 'number' && Number.isFinite(override) ? override : fallback
       const upper = Math.floor((max - min) / step)
       const value = min + step * Math.min(upper, Math.max(0, Math.round((requested - min) / step)))
-      quantityFields.push({ key, label, value, min, max: min + step * upper, ...(step > 1 && { step }) })
+      quantityFields.push({ key, label, value, min, max: min + step * upper, ...(step > 1 && { step }), ...(choices && { choices }) })
       return value
     }
     return { ...varyCountingCase(entry, rng, selected ? index : 0, resolve,

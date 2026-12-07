@@ -1,11 +1,30 @@
 import { Fragment, type CSSProperties } from 'react'
-import { COUNT_PICTURES, countPictureSource, countingInstructionParts, matchingPaintPots, type CountingCase, type CountIcon, type CountPanel } from '@/math/counting-collections'
+import { COLLECTION_ART, COUNT_PICTURES, countPictureSource, countingInstructionParts, matchingPaintPots, type CountingCase, type CountIcon, type CountPanel } from '@/math/counting-collections'
+import { scatterCountingObjects } from '@/math/counting-scatter'
+import { createRng } from '@/math/rng'
 import type { PreviewMode } from '@/math/types'
 import './counting-collections.css'
 
 type Pictures = CountingCase['pictures']
 type InstructionLine = ReturnType<typeof countingInstructionParts>
 const STAR_HUES = [0, 65, 140, 210, 290]
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
+const panelLetters: Readonly<Record<string, string>> = {
+  'pommier-le-plus-charge': 'ABC', 'bols-de-confettis': 'ABC', 'planetes-en-groupes': 'AB',
+  'maisons-de-la-rue': 'AB', paniers: 'AB',
+}
+const tablePictures = { round: 'table-ronde-vue-du-dessus.webp', rectangular: 'table-rectangulaire-vue-du-dessus.webp' }
+
+function roundTableLayout(count: number) {
+  const symbolWidth = Math.min(.26, .56 / Math.sqrt(Math.max(1, count)))
+  const maxRadius = Math.min(.39, .46 - symbolWidth / Math.SQRT2)
+  const positions = Array.from({ length: count }, (_, index) => {
+    const radius = maxRadius * Math.sqrt((index + .5) / count)
+    const angle = index * GOLDEN_ANGLE
+    return { x: .5 + Math.cos(angle) * radius, y: .5 + Math.sin(angle) * radius }
+  })
+  return { columns: 1, rows: 1, positions, symbolWidth }
+}
 
 function Picture({ icon, index = 0, pictures }: { icon: CountIcon; index?: number; pictures?: Pictures }) {
   const picture = pictures?.[icon] ?? icon
@@ -37,36 +56,55 @@ function CountQuestion({ question, solved, animal }: {
   </div>
 }
 
-function CollectionPanel({ panel, solved, pictures }: { panel: CountPanel; solved: boolean; pictures?: Pictures }) {
+function CollectionPanel({ panel, solved, pictures, table, letter }: {
+  panel: CountPanel; solved: boolean; pictures?: Pictures; table?: keyof typeof tablePictures; letter?: string
+}) {
   const icons = panel.contents.flatMap(({ icon, count }, index) => Array.from({ length: count }, (_, i) => ({
     icon, key: i * panel.contents.length + index,
   }))).sort((a, b) => a.key - b.key).map(({ icon }) => icon)
   if (panel.draw && solved) icons.push(...Array<CountIcon>(panel.draw.count).fill(panel.draw.icon))
   const ropeCount = solved ? panel.circle?.count ?? 0 : 0
-  const columns = panel.question ? 14 : icons.length > 60 ? 11 : icons.length > 29 ? 9 : icons.length > 16 ? 7 : icons.length > 8 ? 6 : 4
+  const pots = icons.includes('potBrush')
+  const columns = pots && icons.length > 9 ? Math.min(14, Math.ceil(icons.length / 2))
+    : panel.question ? 14 : icons.length > 60 ? 11 : icons.length > 29 ? 9 : icons.length > 16 ? 7 : icons.length > 8 ? 6 : 4
   const grid = (icons: CountIcon[], rope = false) => <div className={rope ? 'count-grid count-rope' : 'count-grid'}
     style={{ '--count-columns': columns, '--count-rows': Math.ceil(icons.length / columns) } as CSSProperties}>
     {icons.map((icon, i) => <Picture key={i} icon={icon} index={i} pictures={pictures} />)}
   </div>
-  const { circleLayout, scatterLayout, applePositions, basket, basketPositions, shelf } = panel
-  const positions = circleLayout ?? scatterLayout
-  const alignBrushes = panel.circle?.icon === 'brush'
-  const displayedPosition = (value: number) => alignBrushes ? Math.floor(value) + .5 : value
+  const { scatterLayout, applePositions, basket, basketPositions, shelf } = panel
+  const brushes = panel.circle?.icon === 'brush' ? panel.circle.count : undefined
+  const circleLayout = brushes == null ? panel.circleLayout : {
+    columns: icons.length,
+    rows: 1,
+    rope: { x: panel.circleLayout?.rope.x ? icons.length - brushes : 0, columns: brushes },
+    positions: icons.map((_, index) => ({ x: index + .5, y: .5 })),
+  }
+  const tabletopLayout = table === 'round' ? roundTableLayout(icons.length)
+    : table === 'rectangular' ? scatterLayout ?? scatterCountingObjects(icons.length, 3, createRng(icons.length))
+    : undefined
+  const positions = tabletopLayout ?? circleLayout ?? scatterLayout
+  const inset = table === 'rectangular' ? .08 : 0
+  const pictureScale = 1 - 2 * inset
+  const drawQuantity = panel.draw ? /^\d+/u.exec(panel.label)?.[0] : undefined
   return <div className="count-panel" data-large={icons.length > 29 || undefined} data-panel-question={Boolean(panel.question) || undefined}>
-    {(!panel.instructions || panel.draw) && <strong>{panel.label}</strong>}
+    {(letter || panel.draw) && <strong className="count-panel-marker">
+      {letter ?? drawQuantity}{panel.draw && <Picture icon={panel.draw.icon} pictures={pictures} />}
+    </strong>}
     <div className="count-panel-visual" data-base={panel.base} data-draw={panel.draw != null || undefined}
       data-scattered={Boolean(positions) || undefined} data-canopy={Boolean(applePositions) || undefined}
-      data-basket={Boolean(basket) || undefined} data-shelf={Boolean(shelf) || undefined}
+      data-basket={Boolean(basket) || undefined} data-shelf={Boolean(shelf) || undefined} data-brush-row={brushes != null || undefined}
+      data-table={table}
       data-grid={(!panel.base && !positions && !basket && !shelf && !ropeCount) || undefined}>
       {positions ? (
         <div className="count-scatter" style={{ '--count-ratio': positions.columns / positions.rows } as CSSProperties}>
+          {table && <img className="count-table-top" src={COLLECTION_ART + tablePictures[table]} alt="" />}
           {solved && circleLayout && <div className="count-scatter-rope" style={{
             left: `${100 * circleLayout.rope.x / circleLayout.columns}%`, width: `${100 * circleLayout.rope.columns / circleLayout.columns}%`,
           }} />}
           {positions.positions.map(({ x, y }, index) => <span className="count-scatter-icon" key={index} style={{
-            left: `${100 * displayedPosition(x) / positions.columns}%`,
-            top: `${100 * displayedPosition(y) / positions.rows}%`,
-            width: `${100 * (scatterLayout?.symbolWidth ?? .66) / positions.columns}%`,
+            left: `${100 * (inset + pictureScale * x / positions.columns)}%`,
+            top: `${100 * (inset + pictureScale * y / positions.rows)}%`,
+            width: `${100 * pictureScale * (tabletopLayout?.symbolWidth ?? scatterLayout?.symbolWidth ?? .66) / positions.columns}%`,
           }}><Picture icon={icons[index]!} index={index} pictures={pictures} /></span>)}
         </div>
       ) : applePositions ? (
@@ -104,6 +142,7 @@ export function CountingCollectionsView({ exercise, mode, exerciseNumber }: { ex
   const columns = exercise.panels.length <= 2 ? exercise.panels.length
     : [4, 8].includes(exercise.panels.length) || exercise.id === 'pommier-le-plus-charge' ? 2 : 3
   const street = exercise.id === 'maisons-de-la-rue'
+  const table = exercise.id === 'hiver' ? 'round' : exercise.id === 'paires-de-moufles' ? 'rectangular' : undefined
   const sequential = street || exercise.panels.some(panel => panel.instructions?.length || panel.basket)
   const predators = exercise.animals?.filter(animal => animal.count != null)
   const mascot = exercise.animals?.find(animal => animal.count == null)
@@ -133,12 +172,19 @@ export function CountingCollectionsView({ exercise, mode, exerciseNumber }: { ex
       return part
     })))
   const instructionBlock = <Instructions lines={instructions ?? []} pictures={pictures} />
+  const cartonSize = exercise.eggCartonSize
+  const instructionExample = exercise.instructionPicture
+    ? <img className="count-instruction-example" src={COUNT_PICTURES[exercise.instructionPicture.icon]} alt={exercise.instructionPicture.alt} />
+    : cartonSize && <div className="count-egg-carton" role="img" aria-label={`Boîte vide avec ${cartonSize} places`}
+        style={{ '--egg-columns': cartonSize / 2 } as CSSProperties}>
+        {Array.from({ length: cartonSize }, (_, index) => <span key={index} aria-hidden="true" />)}
+      </div>
   return <div className="count-collections" data-counting-template={exercise.id}>
     {exerciseNumber != null && <h3>Exercice {exerciseNumber}</h3>}
     <div className="count-activity-frame">
-      {exercise.instructionPicture ? <div className="count-instructions-with-example">
+      {instructionExample ? <div className="count-instructions-with-example">
         {instructionBlock}
-        <img className="count-instruction-example" src={COUNT_PICTURES[exercise.instructionPicture.icon]} alt={exercise.instructionPicture.alt} />
+        {instructionExample}
       </div> : instructionBlock}
       {!!predators?.length && <div className="count-animals">
         {predators.map(({ label, icon, count }) => <div key={icon}>
@@ -157,7 +203,8 @@ export function CountingCollectionsView({ exercise, mode, exerciseNumber }: { ex
           {exercise.panels.map((panel, i) => <Fragment key={i}>
             <div className="count-panel-step">
               <Instructions lines={panelInstructions[i] ?? []} pictures={pictures} />
-              <CollectionPanel panel={panel} solved={solved} pictures={pictures} />
+              <CollectionPanel panel={panel} solved={solved} pictures={pictures} table={table}
+                letter={panelLetters[exercise.id ?? '']?.[i]} />
               {panel.question && <CountQuestion question={panel.question} solved={solved} />}
             </div>
             {street && i === 0 && <img className="count-road" src={COUNT_PICTURES.road} alt="La rue entre les deux côtés" />}

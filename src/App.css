@@ -5632,6 +5632,9 @@ textarea.pill-input,
 .vocab-occurrence-image{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .libre-mobile-switch.mode-toggle{display:none}
 .activity-route-fields,.page-navigation-controls{display:contents}
+.collection-type-fields{display:flex;flex-wrap:wrap;align-items:start;gap:12px}
+.collection-type-fields>.select-shell{flex:1 1 calc(10.5rem * var(--app-font-scale, 1));min-width:0}
+.collection-type-fields>.select-shell:first-child{flex-basis:calc(12.5rem * var(--app-font-scale, 1))}
 .side-tool-panel.is-libre .activity-settings{
   min-width:0;gap:12px;border-bottom:1px solid var(--line)
 }

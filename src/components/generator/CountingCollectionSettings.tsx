@@ -1,12 +1,18 @@
 import { useState } from 'react'
 import type { CountingCollectionQuantityField } from '@/math/counting-collections'
 import type { ExerciseBlock, MathItem } from '@/math/types'
+import { SelectBox } from './SelectBox'
 
 type QuantityOverrides = ExerciseBlock['countingCollectionQuantities']
 
 function QuantityField({ field, onChange }: { field: CountingCollectionQuantityField; onChange: (value: number) => void }) {
   const [draft, setDraft] = useState<string | null>(null)
   const step = field.step ?? 1
+  if (field.choices) return (
+    <SelectBox label={field.label} value={String(field.value)} onChange={value => onChange(Number(value))}>
+      {field.choices.map(choice => <option key={choice} value={choice}>{choice}</option>)}
+    </SelectBox>
+  )
   return (
     <label className="select-shell">
       <span>{field.label}</span>

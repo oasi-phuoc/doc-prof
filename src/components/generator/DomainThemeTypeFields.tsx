@@ -64,7 +64,7 @@ import { TCF_B1_DOMAIN, tcfMenuLabel, tcfSlotShownInMenu } from '@/tcf/catalog'
 import { tcfTaggedSlotKind } from '@/tcf/tagged-picker'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import type { TcfNiveau } from '@/tcf/types'
-import type { Dispatch, SetStateAction } from 'react'
+import { Fragment, type Dispatch, type SetStateAction } from 'react'
 import type {
   Difficulty,
   Domain,
@@ -182,7 +182,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items
       .filter(item => item.grammar?.readingPart?.kind === 'question').length
     : undefined
-  const countingItems = activeBlock.exerciseType === COUNT_COLLECTIONS
+  const isCountingCollection = activeBlock.exerciseType === COUNT_COLLECTIONS
+  const TypeFields = isCountingCollection ? 'div' : Fragment
+  const collectionTemplate = countingCollectionTemplateFor(activeBlock.countingCollectionTemplate)
+  const countingItems = isCountingCollection
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items : undefined
   const countingStart = countingItems?.length ? worksheets.flatMap((sheet, index) =>
     (sheet.configIndex ?? index) === pageIndex
@@ -460,6 +463,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {logistiquePqPosts.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
                 </SelectBox>
               )}
+              <TypeFields {...(isCountingCollection ? { className: 'collection-type-fields' } : {})}>
               {activePage.domain === 'acm' ? (
                 <AcmActivityPicker
                   key={`${pageIndex}:${safeBlockIndex}:${activeBlock.topic}`}
@@ -544,6 +548,18 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   })}
               </SelectBox>
               )}
+              {isCountingCollection && (
+                <SelectBox label="Modèle de l’exercice" value={collectionTemplate?.id ?? ''}
+                  onChange={value => {
+                    const template = countingCollectionTemplateFor(value)
+                    if (template) updatePage({ ...clearLibreContentFreeze(), countingCollectionTemplate: template.id,
+                      countingCollectionQuantities: undefined, count: countingCollectionDefaultCount(template.id) })
+                  }}>
+                  {!collectionTemplate && <option value="" disabled>Choisir un modèle</option>}
+                  {COUNTING_CASES.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
+                </SelectBox>
+              )}
+              </TypeFields>
               {(activePage.domain === 'santé' || activePage.domain === 'vie-scolaire' || activePage.domain === 'société') && (
                 <CurriculumSupportPicker domain={activePage.domain} block={activeBlock} onChange={updatePage} />
               )}
@@ -777,24 +793,13 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {Object.entries(numeracyVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>
               )}
-              {activeBlock.exerciseType === COUNT_COLLECTIONS && <>
-                <SelectBox label="Modèle de l’exercice" value={countingCollectionTemplateFor(activeBlock.countingCollectionTemplate)?.id ?? ''}
-                  onChange={value => {
-                    const template = countingCollectionTemplateFor(value)
-                    if (template) updatePage({ ...clearLibreContentFreeze(), countingCollectionTemplate: template.id,
-                      countingCollectionQuantities: undefined, count: countingCollectionDefaultCount(template.id) })
-                  }}>
-                  {!countingCollectionTemplateFor(activeBlock.countingCollectionTemplate) && <option value="" disabled>Choisir un modèle</option>}
-                  {COUNTING_CASES.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
-                </SelectBox>
-                {countingItems && <CountingCollectionSettings
+              {countingItems && <CountingCollectionSettings
                   key={`${pageIndex}:${safeBlockIndex}`}
                   items={countingItems}
                   firstExerciseNumber={countingStart ?? 1}
                   quantities={activeBlock.countingCollectionQuantities}
                   onChange={(countingCollectionQuantities) => updatePage({ ...clearLibreContentFreeze(), countingCollectionQuantities })}
                 />}
-              </>}
               {activeBlock.exerciseType === NUMBER_SEQUENCE && (
                 <SelectBox label="Pas de la suite" value={String(activeBlock.sequenceIncrement ?? 'auto')}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), sequenceIncrement: value === 'auto' ? undefined : Number(value) })}>
