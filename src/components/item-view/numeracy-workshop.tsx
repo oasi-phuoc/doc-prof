@@ -64,6 +64,17 @@ function Axis({ data, solved }: { data:Extract<NumberWorkshop,{kind:'axis'}>; so
 }
 
 function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>; solved:boolean }) {
+  if (data.consecutiveNumbers) return (
+    <div className="numeracy-group">
+      <div className="numeracy-chips" aria-label="Cartes de chiffres">{data.options.map(({ text }, i) => <b key={i}>{text}</b>)}</div>
+      <div className="numeracy-digit-assembly" aria-label="Trois nombres qui se suivent">
+        {data.consecutiveNumbers.map((number, index) => <Fragment key={number}>
+          {index > 0 && <strong>&lt;</strong>}
+          {[...number].map((digit, place) => <span className="numeracy-digit-square" key={place}>{solved ? digit : '\u00a0'}</span>)}
+        </Fragment>)}
+      </div>
+    </div>
+  )
   if (data.riddle) {
     const seed = data.options.reduce((value, { text }) => (value * 1009 + Number(text)) % 2147483647, 1)
     const { columns, rows, positions } = scatterCountingObjects(data.options.length, 1.4, createRng(seed))
@@ -84,7 +95,7 @@ function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>;
   }
   const positions=data.options.map((_,i)=>{
     const angle=i*2*Math.PI/data.options.length
-    return [50+39*Math.cos(angle),50+39*Math.sin(angle)] as const
+    return [50+41*Math.cos(angle),50+41*Math.sin(angle)] as const
   })
   return <div className="numeracy-group">
     {data.title&&<h3>{data.title}</h3>}

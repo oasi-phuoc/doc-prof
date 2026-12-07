@@ -1140,6 +1140,7 @@ export type ExerciseBlock = {
   problemHelp?: boolean
   bagObject?: import('./illustrated-arithmetic').BagObject
   numeracyVariant?: string
+  beamNumberCount?: number
   sequenceIncrement?: number
   reperageVariant?: string
   geometryWorkshopVariant?: string

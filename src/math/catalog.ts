@@ -14,7 +14,7 @@ import { ADDITION_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_NUMBER_COMPARIS
 import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './number-reading'
 import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
-import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, LARGE_COLLECTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME, THROWING_GAME_MAX_QUESTIONS } from './numeracy-workshop'
+import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, LARGE_COLLECTIONS, NUMBER_PLACEMENT_MAX_QUESTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME, THROWING_GAME_MAX_QUESTIONS } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
 import { BAG_ADD, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, MISSING_NUMBER_TYPES, MISSING_SIGNS, SUM_BUBBLES } from './illustrated-arithmetic'
@@ -211,7 +211,7 @@ const archivedWorksheetPracticeIds = new Set(['nombres-encadrements-et-intervall
 const archivedMathPractices = [
   ...worksheetPracticeTypes.filter(({ id }) => archivedWorksheetPracticeIds.has(id)),
   ...comparisonPractices.filter(({ id }) => id === comparisonTypes.symbol),
-  geometryWorkshopType(COMPARISON_WORKSHOP, COMPARISON_TOPIC, 'Comparer et classer', 'Comparer par écarts, place, intervalles ou ordre.', 6, 24),
+  geometryWorkshopType(COMPARISON_WORKSHOP, COMPARISON_TOPIC, 'Comparer et classer', 'Comparer par écarts, place, intervalles ou ordre.', COLOR_BEAMS_MAX_DISCS, 24),
   theoryType(ARCHIVED_WRITE_NUMBERS_THEORY, 'nombres', mathTheoryUnitForType(ARCHIVED_WRITE_NUMBERS_THEORY)!.label),
   theoryType(ARCHIVED_COUNT_SHAPES_THEORY, 'nombres', mathTheoryUnitForType(ARCHIVED_COUNT_SHAPES_THEORY)!.label),
   theoryType(ARCHIVED_NUMBER_COMPARISON_THEORY, COMPARISON_TOPIC, mathTheoryUnitForType(ARCHIVED_NUMBER_COMPARISON_THEORY)!.label),
@@ -560,7 +560,8 @@ export const exerciseTypes: ExerciseType[] = [
   geometryWorkshopType(NUMBER_RIDDLES, 'nombres', 'Qui suis-je ?', 'Identifier un nombre avec des indices sur ses chiffres.', 3, NUMBER_RIDDLE_MAX_QUESTIONS),
   ...Object.entries(COMPARISON_WORKSHOP_EXERCISES).map(([variant, label]) => geometryWorkshopType(
     comparisonWorkshopExercise(variant), COMPARISON_TOPIC, label, label,
-    variant === 'faisceaux' ? COLOR_BEAMS_MAX_DISCS : 6, variant === 'faisceaux' ? COLOR_BEAMS_MAX_DISCS : 24)),
+    variant === 'faisceaux' ? COLOR_BEAMS_MAX_DISCS : 6,
+    variant === 'faisceaux' ? COLOR_BEAMS_MAX_DISCS : variant === 'place' ? NUMBER_PLACEMENT_MAX_QUESTIONS : 24)),
   t('nombres-chiffres', 'nombres', 'Écrire en chiffres', 'Le nombre est écrit en lettres, on l’écrit en chiffres.', 'Écrivez chaque nombre en chiffres.', 'texte', { preferredColumns: 1 }),
   t('nombres-lettres', 'nombres', 'Écrire en lettres', 'Le nombre est écrit en chiffres, on l’écrit en lettres (Suisse romande).', 'Écrivez chaque nombre en lettres.', 'texte', { preferredColumns: 1 }),
   t('nombres-groupements', 'nombres', 'Compter par groupements', 'Lire une collection de plaques, barres et unités mélangées.', 'Écris le total d’unités et le nombre de dizaines complètes.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 12, supportsNumberRange: false }),

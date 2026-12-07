@@ -288,6 +288,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     santeDiagramFormat: undefined,
     bagObject: prev?.exerciseType === type.id ? prev.bagObject : undefined,
     numeracyVariant: prev?.exerciseType === type.id ? prev.numeracyVariant : undefined,
+    beamNumberCount: prev?.exerciseType === type.id ? prev.beamNumberCount : undefined,
     sequenceIncrement: prev?.exerciseType === type.id ? prev.sequenceIncrement : undefined,
     reperageVariant: prev?.exerciseType === type.id ? prev.reperageVariant : undefined,
     geometryWorkshopVariant: prev?.exerciseType === type.id ? prev.geometryWorkshopVariant : undefined,

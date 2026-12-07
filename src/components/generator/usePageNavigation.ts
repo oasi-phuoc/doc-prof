@@ -258,13 +258,14 @@ export function usePageNavigation({
       : nextChoice
     const fields = applyType(nextType, activeBlock)
     const isSoutienNext = nextType.topic.startsWith('soutien-')
-    const count = isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN
+    const count = isSoutienNext || activePage.domain === LOGISTIQUE_PQ_DOMAIN || nextType.id === 'nombres-pair'
       ? (fields.count ?? nextType.preferredCount ?? 6)
       : Math.min(fields.count ?? 4, 4)
     return {
       topic: nextType.topic,
       exerciseType: nextType.id,
       mathTheoryStepNumbering: fields.mathTheoryStepNumbering,
+      beamNumberCount: fields.beamNumberCount,
       difficulty: activeBlock.difficulty,
       count,
       ...spacingForType(nextType.id),

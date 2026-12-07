@@ -3,7 +3,7 @@ import { isWorksheetPractice } from '@/math/worksheet-practice'
 import { isMeasurementWorkshop } from '@/math/measurement-workshop'
 import { chartExerciseTypes } from '@/math/reading-charts'
 import { isPortraitComparison } from '@/math/comparison'
-import { colorBeamsVariant, NUMBER_RIDDLES, THROWING_GAME } from '@/math/numeracy-workshop'
+import { COLOR_BEAMS_MAX_NUMBERS, COLOR_BEAMS_MIN_NUMBERS, colorBeamsNumberCount, colorBeamsVariant, comparisonWorkshopVariant, NUMBER_RIDDLES, THROWING_GAME } from '@/math/numeracy-workshop'
 import { APPLE_TREE_MIN, COUNT_COLLECTIONS, countingCollectionAppleTreeCount, countingCollectionBowlCount, countingCollectionQuestionLimit, isCountingCollectionSupportTemplate } from '@/math/counting-collections'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { mathTheoryTopic } from '@/math/theory-lessons'
@@ -49,7 +49,7 @@ import {
   tcfCeQuestionCountHint,
   tcfIsPeTaggedSlot,
 } from '@/tcf/tagged-picker'
-import { isOralComprehensionExercise } from '@/components/generator/page-helpers'
+import { clearLibreContentFreeze, isOralComprehensionExercise } from '@/components/generator/page-helpers'
 import { useEffect, useId, useState } from 'react'
 import type { ExerciseBlock, LogistiqueFormatSelection, WorksheetPage } from '@/math/types'
 import { SOUTIEN_LEVEL_FILTERS } from '@/francais/soutien/phrases-data'
@@ -66,6 +66,11 @@ const SOUTIEN_COUNT_HELP: Readonly<Partial<Record<string, string>>> = {
   'associer-audio': 'Chaque série comporte quatre codes QR et quatre mots.',
   'associer-image': 'Chaque série comporte quatre codes QR et quatre images de type 1.',
 }
+
+const beamNumberCounts = Array.from(
+  { length: COLOR_BEAMS_MAX_NUMBERS - COLOR_BEAMS_MIN_NUMBERS + 1 },
+  (_, index) => COLOR_BEAMS_MIN_NUMBERS + index,
+)
 
 function CountIconTotalField({
   value,
@@ -241,6 +246,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     countingCollectionQuestionLimit(activeBlock.countingCollectionTemplate) !== undefined
   const countsRugs = countsSupports && activeBlock.countingCollectionTemplate === 'paires-de-chaussures'
   const countsDiscs = colorBeamsVariant(activeBlock.exerciseType, activeBlock.numeracyVariant)
+  const limitsPlacementQuestions = comparisonWorkshopVariant(activeBlock.exerciseType, activeBlock.numeracyVariant) === 'place'
   const cscQuestionHint = activeBlock.exerciseType === 'tcm-csc-ex03' ? 'Nombres à entourer, 1 point chacun.'
     : activeBlock.exerciseType === 'tcm-csc-ex14' ? 'Segments à mesurer. Le tableau ajoute une colonne par segment.'
     : activeBlock.exerciseType === 'tcm-csc-ex15' ? 'Paires de points, 5 au plus.'
@@ -255,7 +261,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const hideTcmCscColumns = activeBlock.exerciseType.startsWith('tcm-csc-') && !['tcm-csc-ex07', 'tcm-csc-ex10', 'tcm-csc-ex11'].includes(activeBlock.exerciseType)
   const grammarSituations=activeBlock.grammarPresentation==='scenario-set'
   const isTrail = isArithmeticTrail(activeBlock.exerciseType)
-  const hasFixedMathColumns = countsDiscs || isPortraitComparison(activeBlock.exerciseType) ||
+  const hasFixedMathColumns = countsDiscs || comparisonWorkshopVariant(activeBlock.exerciseType, activeBlock.numeracyVariant) === 'combine' ||
+    isPortraitComparison(activeBlock.exerciseType) ||
     isWorksheetPractice(activeBlock.exerciseType) || isMeasurementWorkshop(activeBlock.exerciseType) ||
     Object.values<string>(mentalTypes).includes(activeBlock.exerciseType) ||
     chartExerciseTypes.some(({ id }) => id === activeBlock.exerciseType)
@@ -497,7 +504,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   value={santeReading ? Math.min(activeBlock.tcfExercise?.questions.length ?? activeBlock.count, maxQuestions)
                     : countsBowls ? countingCollectionBowlCount(activeBlock.count)
                     : countsAppleTrees ? countingCollectionAppleTreeCount(activeBlock.count, activeBlock.countingCollectionQuantities)
-                      : countsDiscs || countsGroups || countsSupports || limitsCollectionQuestions || [THROWING_GAME, NUMBER_RIDDLES].includes(activeBlock.exerciseType)
+                      : countsDiscs || countsGroups || countsSupports || limitsCollectionQuestions || limitsPlacementQuestions ||
+                        [THROWING_GAME, NUMBER_RIDDLES].includes(activeBlock.exerciseType)
                         ? Math.min(maxQuestions, Math.max(questionMin, activeBlock.count)) : activeBlock.count}
                   onChange={(event) => {
                     const next = Math.max(
@@ -525,6 +533,10 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 ) : null}
               </div>
               )}
+              {countsDiscs && <SelectBox label="Nombres par disque" value={String(colorBeamsNumberCount(activeBlock.beamNumberCount))}
+                onChange={value => updatePage({ ...clearLibreContentFreeze(), beamNumberCount: Number(value) })}>
+                {beamNumberCounts.map(count => <option key={count} value={count}>{count}</option>)}
+              </SelectBox>}
               {mathAssessment !== 'standard' && isTpmLike && evalMode && blockPointsTotal(sheetItems, 1) > 0 &&
               (mathAssessment !== 'custom' || sheetItems.some((item) => !item.noPoints && item.layout !== 'theory' && item.points == null)) &&
               !(

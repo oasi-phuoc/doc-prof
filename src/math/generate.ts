@@ -16,7 +16,7 @@ import { isMathProblemHelpType } from './problem-help'
 import { isShortProblemType } from './short-problems'
 import { isConfigurableArithmeticLine } from './line-arithmetic'
 import { GRID_TRAILS, SNACK_TABLE, snackItems, trailItems } from './reperage-games'
-import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, isComparisonWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, THROWING_GAME } from './numeracy-workshop'
+import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, comparisonWorkshopVariant, isComparisonWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, THROWING_GAME } from './numeracy-workshop'
 import { COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP } from './geometry-workshop'
 import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
@@ -457,7 +457,7 @@ function buildSingleBlock(
     items: config.exerciseType === GRID_TRAILS ? trailItems(config.count, rng, config.reperageVariant)
       : snackItems(config.count, rng, config.reperageVariant),
   }
-  const numbers = numeracyItems(config.exerciseType, config.count, rng, config.numeracyVariant, config.sequenceIncrement)
+  const numbers = numeracyItems(config.exerciseType, config.count, rng, config.numeracyVariant, config.sequenceIncrement, config.beamNumberCount)
   if (numbers) return { title: fallbackTitle, ...numbers }
   const workshop = geometryWorkshopItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant, config.geometryWorkshopFigureCount)
   if (workshop) return { title: fallbackTitle, ...workshop }
@@ -594,6 +594,7 @@ export function buildPage(
         single.logistiqueEvaluation?.story && isLogistiqueStoryQuestion(item.logistiqueSource?.revision)) &&
       validLogistiquePages([single])
     const colorBeams = colorBeamsVariant(block.exerciseType, block.numeracyVariant)
+    const combineDigits = comparisonWorkshopVariant(block.exerciseType, block.numeracyVariant) === 'combine'
     const comparisonFormat = page.domain === 'algèbre' && block.exerciseType === 'nombres-comparer'
     const rawItems = isLogistiqueDomain(page.domain) && result.items.length === 0 && !hasStandaloneQuestions
       ? result.items : block.exerciseType === COUNT_COLLECTIONS && libre?.items
@@ -623,6 +624,12 @@ export function buildPage(
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
       if (block.exerciseType === 'nombres-position') return normalizeDigitPositionItem(sanitized)
+      if (combineDigits && sanitized.numberWorkshop?.kind === 'group' && !sanitized.numberWorkshop.consecutiveNumbers) {
+        const savedSequence = sanitized.numberWorkshop.rows?.[0]?.answer
+        if (savedSequence && /^\d{3} < \d{3} < \d{3}$/.test(savedSequence)) return {
+          ...sanitized, numberWorkshop: { ...sanitized.numberWorkshop, consecutiveNumbers: savedSequence.split(' < ') },
+        }
+      }
       if (comparisonFormat && sanitized.layout === 'compare') return { ...sanitized,
         cscTask: block.numeracyVariant === 'ligne' ? { kind: 'compare-line' as const } : undefined }
       const { countingCase } = sanitized
@@ -736,13 +743,13 @@ export function buildPage(
           : isTheory
             ? ((libre?.instruction ?? result.instruction)?.replace(/^Théorie — /, '') || `Théorie`)
             : block.sheetTitle?.trim() || (numbered ? `Exercice ${exerciseIndex}` : result.title),
-      instruction: colorBeams ? result.instruction : block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
+      instruction: colorBeams ? result.instruction : combineDigits || block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
         ? libre?.instruction.trim() || result.instruction : libre?.instruction ?? result.instruction,
       answerLineHeightPx: block.answerLineHeightPx,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
       sourceQuestionCount: items.length,
-      columns: isTopicGlossary || config.domain === 'gattegno' || block.exerciseType === COUNT_COLLECTIONS ||
+      columns: isTopicGlossary || combineDigits || config.domain === 'gattegno' || block.exerciseType === COUNT_COLLECTIONS ||
         items.some(item => item.spatialReasoning || item.worksheetPractice || item.measurementWorkshop || item.mentalPractice || item.readingChart)
         ? 1 : block.columns,
       questionGapPx: block.questionGapPx,
@@ -880,7 +887,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   if (pictureCapacity != null) return pictureCapacity
   if (soutienOrder) return a5 ? (largeText ? 1 : 2) : (largeText ? 2 : 3)
   if (isComparisonWorkshop(type)) return block.items[0]?.numberWorkshop?.kind === 'group' && block.items[0].numberWorkshop.circle
-    ? COLOR_BEAMS_MAX_DISCS : a5 ? 1 : 2
+    ? (a5 ? 2 : COLOR_BEAMS_MAX_DISCS) : a5 ? 1 : 2
   switch (type) {
     case READ_PROBLEM: return a5 ? 4 : largeText ? 6 : 8
     case UNDERSTAND_PROBLEM: return a5 ? 3 : largeText ? 5 : 6
@@ -953,6 +960,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
     }
     const flowsWithAlgebra = (block: WorksheetBlock) => page.domain === 'algèbre' &&
       ![CONNECT_NUMBERS, COUNT_COLLECTIONS, LARGE_COLLECTIONS, THROWING_GAME, NUMBER_RIDDLES].includes(block.exerciseType) &&
+      !(block.items[0]?.numberWorkshop?.kind === 'group' && block.items[0].numberWorkshop.circle) &&
       !isMathTopicGlossary(block.exerciseType) &&
       !isMentalTable(block.exerciseType) && !isWorksheetPractice(block.exerciseType)
     const hasFullPageContent = (block: WorksheetBlock) =>

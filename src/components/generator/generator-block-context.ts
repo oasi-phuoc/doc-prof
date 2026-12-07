@@ -1,4 +1,4 @@
-import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant } from '@/math/numeracy-workshop'
+import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, comparisonWorkshopVariant, NUMBER_PLACEMENT_MAX_QUESTIONS } from '@/math/numeracy-workshop'
 import { isLogistiqueReferenceType, logistiquePresentationFor, logistiqueType } from '@/logistique/catalog'
 import { logistiqueModuleCapacities } from '@/logistique/generate'
 import { isOralComprehensionExercise } from '@/components/generator/page-helpers'
@@ -298,6 +298,7 @@ const maxQuestions = (logisticsCap === undefined ? undefined : Math.max(1, logis
   ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'bols-de-confettis' ? CONFETTI_BOWL_LETTERS.length : undefined)
   ?? (activeBlock.exerciseType === COUNT_COLLECTIONS ? countingCollectionQuestionLimit(activeBlock.countingCollectionTemplate) : undefined)
   ?? (colorBeamsVariant(activeBlock.exerciseType, activeBlock.numeracyVariant) ? COLOR_BEAMS_MAX_DISCS : undefined)
+  ?? (comparisonWorkshopVariant(activeBlock.exerciseType, activeBlock.numeracyVariant) === 'place' ? NUMBER_PLACEMENT_MAX_QUESTIONS : undefined)
   ?? exerciseTypeById[activeBlock.exerciseType]?.maxCount
   ?? cscQuestionLimit(activeBlock.exerciseType)
   ?? audioSeriesCap

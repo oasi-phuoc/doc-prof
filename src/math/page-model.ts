@@ -61,6 +61,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     problemHelp: page.problemHelp,
     bagObject: page.bagObject,
     numeracyVariant: page.numeracyVariant,
+    beamNumberCount: page.beamNumberCount,
     sequenceIncrement: page.sequenceIncrement,
     reperageVariant: page.reperageVariant,
     geometryWorkshopVariant: page.geometryWorkshopVariant,
