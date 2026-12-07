@@ -2,6 +2,8 @@ import { isLogistiqueDomain, isLogistiqueReferenceType } from '@/logistique/cata
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { useWorksheetImageSources, WorksheetPrintImages } from '@/components/WorksheetImage'
+import { waitForGrammarPrintImages } from '@/components/grammar/print-media'
+import { waitForWorksheetDiagrams } from '@/components/math/diagram-print'
 import { PeEvaluationSheet } from '@/components/tcf/PeEvaluationSheet'
 import { peEvaluationsOf, type PeEvaluation } from '@/tcf/pe-evaluation'
 import { isGrammarReadingType } from '@/grammaire/exercises/reading-types'
@@ -414,14 +416,10 @@ export function ResultPanel({
       setPdfProgress('Préparation des PDF…')
     })
     try {
-      const { createWorksheetPdfs, MathPdfPagination, worksheetPdfBaseName } = await import('./worksheet-pdf')
-      const name = worksheetPdfBaseName(printName, chromeProps.institutional.documentTitle, printWorksheets[0]?.title)
       const limits: Record<number, number> = {}
       let worksheets = printWorksheets
       let pairs = printA5Pairs
-      let files: Awaited<ReturnType<typeof createWorksheetPdfs>>
-      while (true) {
-        task.signal.throwIfAborted()
+      const capture = () => {
         flushSync(() => setPrintCapture(
           <WorksheetPrintImages sources={imageSources}>
             {renderPrintSheets(withCorrections, style, worksheets, pairs)}
@@ -429,6 +427,24 @@ export function ResultPanel({
         ))
         const root = printRoot.current
         if (!root) throw new Error('Les pages de la fiche sont indisponibles.')
+        return root
+      }
+      const pdf = await import('./worksheet-pdf').catch(() => undefined)
+      task.signal.throwIfAborted()
+      if (!pdf) {
+        const root = capture()
+        setPdfProgress('Ouverture de l’impression du navigateur…')
+        await Promise.all([document.fonts.ready, waitForGrammarPrintImages(root), waitForWorksheetDiagrams(root)])
+        task.signal.throwIfAborted()
+        window.print()
+        return
+      }
+      const { createWorksheetPdfs, MathPdfPagination, worksheetPdfBaseName } = pdf
+      const name = worksheetPdfBaseName(printName, chromeProps.institutional.documentTitle, printWorksheets[0]?.title)
+      let files: Awaited<ReturnType<typeof createWorksheetPdfs>>
+      while (true) {
+        task.signal.throwIfAborted()
+        const root = capture()
         try {
           files = await createWorksheetPdfs(root, pairs?.length ?? worksheets.length, name, task.signal, (page, total) =>
             setPdfProgress(`Préparation des PDF… ${page} sur ${total} pages`))
