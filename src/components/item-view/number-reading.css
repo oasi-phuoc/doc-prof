@@ -26,7 +26,10 @@
 .a5-half .french-number-chart .theory-table { line-height: 1.13; }
 .a5-half .french-number-chart .theory-table :is(td, th) { padding-block: .35mm; }
 .a5-half .french-number-listening .print-audio-qr { width: 20mm; height: 20mm; }
-.connect-number-drawing { margin: 0 auto; width: min(100%, var(--connect-number-width, 122mm)); }
+.connect-number-drawing {
+  margin: 0 auto;
+  width: min(100%, var(--connect-number-width, 140mm), calc(var(--connect-number-height, 194mm) * var(--connect-number-ratio, 1)));
+}
 .connect-number-drawing figcaption {
   font-size: 11pt;
   font-weight: 700;
@@ -39,7 +42,8 @@
   border: 1px solid var(--purple);
   border-radius: 2mm;
 }
-.connect-number-image { display: block; width: 100%; height: auto; }
+.connect-number-art { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.connect-number-image { position: relative; display: block; width: 100%; height: auto; }
 .connect-number-start {
   position: absolute;
   width: 2.1%;
@@ -58,5 +62,8 @@
   border-radius: 50%;
   background: var(--purple);
 }
-.exercise-grid:has(.exercise-item + .exercise-item .connect-number-drawing) { --connect-number-width: 103mm; }
-.a5-half .connect-number-drawing { width: min(100%, 88mm); }
+[data-exercise-type="nombres-compter-jusqua-100"] .exercise-grid:has(> .exercise-item + .exercise-item) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  --connect-number-height: 120mm;
+}
+.a5-half .connect-number-drawing { --connect-number-width: 104mm; --connect-number-height: 72mm; }

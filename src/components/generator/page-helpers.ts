@@ -235,6 +235,8 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
       : undefined,
     countingCollectionQuantities: type.id === COUNT_COLLECTIONS && prev?.exerciseType === type.id
       ? prev.countingCollectionQuantities : undefined,
+    numberDrawingMode: prev?.exerciseType === type.id ? prev.numberDrawingMode : undefined,
+    numberDrawingTemplateId: prev?.exerciseType === type.id ? prev.numberDrawingTemplateId : undefined,
     exerciseType: type.id,
     mathTheoryStepNumbering: prev?.exerciseType === type.id ? prev.mathTheoryStepNumbering : undefined,
     sheetTitle: prev?.exerciseType === type.id ? prev.sheetTitle : undefined,

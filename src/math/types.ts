@@ -1057,6 +1057,8 @@ export type ExerciseBlock = {
   countingFrenchCase?: number
   countingCollectionTemplate?: import('./counting-collections').CountingCollectionTemplate
   countingCollectionQuantities?: Record<string, number>
+  numberDrawingMode?: import('./number-reading').NumberDrawingMode
+  numberDrawingTemplateId?: string
   /** Identité locale de l’activité éditée. */
   libreId?: string
   /** Contenu édité sur la moitié droite d’une feuille double A5. */

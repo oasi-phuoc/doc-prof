@@ -481,6 +481,8 @@ function buildSingleBlock(
     { coordRange: config.coordRange, coordUnitSquares: config.coordUnitSquares, countingFrenchCase: config.countingFrenchCase,
       countingCollectionTemplate: config.countingCollectionTemplate,
       countingCollectionQuantities: config.countingCollectionQuantities,
+      numberDrawingMode: config.numberDrawingMode,
+      numberDrawingTemplateId: config.numberDrawingTemplateId,
       targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
       realMap: { planId: config.realMapId, columns: config.realMapColumns, rows: config.realMapRows,
         notation: config.realMapNotation, questionCount: config.realMapQuestionCount } },

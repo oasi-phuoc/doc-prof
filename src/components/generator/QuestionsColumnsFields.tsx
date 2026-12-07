@@ -2,6 +2,8 @@ import { isArithmeticTrail, mentalTypes } from '@/math/mental-practice'
 import { isWorksheetPractice } from '@/math/worksheet-practice'
 import { isMeasurementWorkshop } from '@/math/measurement-workshop'
 import { chartExerciseTypes } from '@/math/reading-charts'
+import { CONNECT_NUMBERS } from '@/math/number-reading'
+import { DEFAULT_NUMBER_DRAWING, numberDrawingTemplates } from '@/math/number-drawing-templates'
 import { mathTheoryTopic } from '@/math/theory-lessons'
 import { isMathTopicGlossary, mathGlossaryBank } from '@/math/glossary-banks'
 import { isGuidedColumnType, isSingleColumnPractice, REAL_MAP_TYPE } from '@/math/guided-practice'
@@ -328,6 +330,29 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const mapPlan = activeBlock.exerciseType === REAL_MAP_TYPE ? realMapPlan(activeBlock.realMapId) : undefined
   return (
     <>
+              {activeBlock.exerciseType === CONNECT_NUMBERS && (
+                <>
+                <SelectBox label="Suite de nombres" value={activeBlock.numberDrawingMode ?? 'consecutive'}
+                  onChange={(value) => updatePage({
+                    numberDrawingMode: value === 'gaps' ? 'gaps' : 'consecutive',
+                    libreItems: undefined,
+                    libreInstruction: undefined,
+                    a5RightLibre: undefined,
+                  })}>
+                  <option value="consecutive">Nombres qui se suivent</option>
+                  <option value="gaps">Nombres avec des sauts</option>
+                </SelectBox>
+                <SelectBox label="Dessin" value={activeBlock.numberDrawingTemplateId ?? DEFAULT_NUMBER_DRAWING.id}
+                  onChange={(numberDrawingTemplateId) => updatePage({
+                    numberDrawingTemplateId,
+                    libreItems: undefined,
+                    libreInstruction: undefined,
+                    a5RightLibre: undefined,
+                  })}>
+                  {numberDrawingTemplates.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+                </SelectBox>
+                </>
+              )}
               {mapPlan && (
                 <>
                   <SelectBox label="Série de plans" value={mapPlan.family} onChange={(family) => {
