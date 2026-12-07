@@ -13,20 +13,9 @@ export function useGeneratorMobile() {
   return useSyncExternalStore(subscribeToMobile, () => window.matchMedia(mobileQuery).matches, () => false)
 }
 
-export function GeneratorMobileToolbar({
-  view, onView, worksheets, sheetIndex, onPage, feedbackRef, children,
-}: {
-  view: 'editor' | 'preview'
-  onView: (view: 'editor' | 'preview') => void
-  worksheets: WorksheetPage[]
-  sheetIndex: number
-  onPage: (index: number) => void
-  feedbackRef: (element: HTMLDivElement | null) => void
-  children: ReactNode
-}) {
+export function GeneratorActionsMenu({ children }: { children: ReactNode }) {
   const menu = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
-  const entries = worksheetPageEntries(worksheets, sheetIndex)
 
   function openMenu() {
     menu.current?.showModal()
@@ -51,6 +40,39 @@ export function GeneratorMobileToolbar({
 
   return (
     <>
+      <button className="generator-mobile-menu-button" type="button" onClick={openMenu}
+        aria-expanded={open} aria-haspopup="dialog" aria-controls="generator-actions-menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        Actions
+      </button>
+      <dialog ref={menu} id="generator-actions-menu" className="generator-mobile-menu no-print"
+        aria-labelledby="generator-actions-title" onClose={() => setOpen(false)}>
+        <div className="generator-mobile-menu-head">
+          <h2 id="generator-actions-title">Actions de la fiche</h2>
+          <button type="button" autoFocus className="side-tool-close" aria-label="Fermer les actions" onClick={() => menu.current?.close()}>×</button>
+        </div>
+        <div className="generator-mobile-menu-body">{children}</div>
+      </dialog>
+    </>
+  )
+}
+
+export function GeneratorMobileToolbar({
+  view, onView, worksheets, sheetIndex, onPage, feedbackRef, children,
+}: {
+  view: 'editor' | 'preview'
+  onView: (view: 'editor' | 'preview') => void
+  worksheets: WorksheetPage[]
+  sheetIndex: number
+  onPage: (index: number) => void
+  feedbackRef: (element: HTMLDivElement | null) => void
+  children: ReactNode
+}) {
+  const entries = worksheetPageEntries(worksheets, sheetIndex)
+  return (
+    <>
       <div className="generator-mobile-toolbar no-print">
         <div className="libre-mobile-switch mode-toggle is-2" role="group" aria-label="Vue du générateur">
           <button type="button" className={view === 'preview' ? 'active' : undefined} aria-pressed={view === 'preview'}
@@ -58,13 +80,7 @@ export function GeneratorMobileToolbar({
           <button type="button" className={view === 'editor' ? 'active' : undefined} aria-pressed={view === 'editor'}
             aria-controls="activity-editor" onClick={() => onView('editor')}>Édition</button>
         </div>
-        <button className="generator-mobile-menu-button" type="button" onClick={openMenu}
-          aria-expanded={open} aria-haspopup="dialog" aria-controls="generator-actions-menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            <path d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          Actions
-        </button>
+        <GeneratorActionsMenu>{children}</GeneratorActionsMenu>
       </div>
       {entries.length > 1 && <div className="generator-mobile-page no-print">
         <label htmlFor="generator-mobile-page">Page de la fiche</label>
@@ -76,14 +92,6 @@ export function GeneratorMobileToolbar({
         </select>
       </div>}
       <div className="worksheet-pdf-feedback generator-mobile-feedback no-print" ref={feedbackRef} />
-      <dialog ref={menu} id="generator-actions-menu" className="generator-mobile-menu no-print"
-        aria-labelledby="generator-actions-title" onClose={() => setOpen(false)}>
-        <div className="generator-mobile-menu-head">
-          <h2 id="generator-actions-title">Actions de la fiche</h2>
-          <button type="button" autoFocus className="side-tool-close" aria-label="Fermer les actions" onClick={() => menu.current?.close()}>×</button>
-        </div>
-        <div className="generator-mobile-menu-body">{children}</div>
-      </dialog>
     </>
   )
 }

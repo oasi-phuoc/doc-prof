@@ -1,7 +1,8 @@
 import { PhraseSettings } from './PhraseSettings'
 import type { LogistiqueDiploma } from '@/logistique/catalog'
-import { useCallback, useEffect, useRef, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react'
 import { ActivityQuestionsContext } from './ActivityQuestions'
+import { GeneratorActionsMenu } from './GeneratorMobileToolbar'
 import { PageStructureTabs } from '@/components/generator/PageStructureTabs'
 import {
   DomainThemeTypeFields,
@@ -621,8 +622,31 @@ function ActivityToolbarGroup({ label, caption, children, buttonsRef }: {
   )
 }
 
+// Reserve room for the heading and all action groups, including optional exports.
+const INLINE_ACTIONS_MIN_EM = 44
+
 export function LibrePanelHeader({ children }: { children?: ReactNode }) {
-  return <div className="side-tool-panel-head workspace-panel-head"><h3>Paramètres de l’activité</h3>{children}</div>
+  const header = useRef<HTMLDivElement>(null)
+  const [compact, setCompact] = useState(false)
+  const hasActions = Boolean(children)
+
+  useLayoutEffect(() => {
+    const element = header.current
+    if (!hasActions || !element) return
+    const measure = () => {
+      const fontSize = parseFloat(getComputedStyle(element).fontSize)
+      setCompact(element.clientWidth < INLINE_ACTIONS_MIN_EM * fontSize)
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    measure()
+    return () => observer.disconnect()
+  }, [hasActions])
+
+  return <div ref={header} className="side-tool-panel-head workspace-panel-head">
+    <h3>Paramètres de l’activité</h3>
+    {hasActions && (compact ? <GeneratorActionsMenu>{children}</GeneratorActionsMenu> : children)}
+  </div>
 }
 
 export function WorksheetActions({ history, onGenerate, onRefresh, documentActionsRef, previewActions, optionsMenu, onOptionsMenu }: {

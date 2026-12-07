@@ -5523,6 +5523,7 @@ textarea.pill-input,
   display:flex;align-items:flex-start;block-size:auto;min-block-size:64px;
 }
 #activity-editor .workspace-panel-head > h3{align-self:center}
+#activity-editor .workspace-panel-head > .activity-panel-actions{flex:none;flex-wrap:nowrap}
 .activity-toolbar-group{
   display:flex;flex-direction:column;align-items:center;gap:3px;padding-inline:7px
 }
@@ -5532,21 +5533,21 @@ textarea.pill-input,
 .activity-toolbar-buttons{
   display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;min-width:0
 }
-#activity-editor .activity-toolbar-buttons .print-chip.is-icon{
+#activity-editor .workspace-panel-head > .activity-panel-actions .print-chip.is-icon{
   width:34px;min-width:34px;height:34px;min-height:34px;
   background:#fff;color:var(--purple);border-color:color-mix(in srgb,var(--purple) 40%,#fff);
   transition:background-color .15s,color .15s,border-color .15s
 }
-#activity-editor .activity-toolbar-group:first-child .print-chip.is-icon{
+#activity-editor .workspace-panel-head > .activity-panel-actions .activity-toolbar-group:first-child .print-chip.is-icon{
   color:var(--muted);background:#f4f3f5;border-color:var(--line)
 }
-#activity-editor .activity-toolbar-buttons .print-chip.is-icon:disabled{
+#activity-editor .workspace-panel-head > .activity-panel-actions .print-chip.is-icon:disabled{
   color:var(--muted);background:#f4f3f5;border-color:var(--line);opacity:.52
 }
-#activity-editor .activity-toolbar-buttons .print-chip:is([aria-pressed="true"],[aria-expanded="true"]){
+#activity-editor .workspace-panel-head > .activity-panel-actions .print-chip:is([aria-pressed="true"],[aria-expanded="true"]){
   background:var(--lavender);border-color:var(--purple)
 }
-#activity-editor .activity-toolbar-buttons .print-chip:hover:not(:disabled){
+#activity-editor .workspace-panel-head > .activity-panel-actions .print-chip:hover:not(:disabled){
   background:var(--purple);color:var(--theme-on);border-color:var(--purple)
 }
 .activity-panel-actions .print-chip svg{width:18px;height:18px}
@@ -5737,7 +5738,7 @@ textarea.pill-input,
     block-size:max(98px,calc(3.4em + 16px));padding-inline:10px
   }
   .activity-toolbar-group{padding-inline:4px}
-  #activity-editor .activity-toolbar-buttons .print-chip.is-icon{
+  #activity-editor .workspace-panel-head > .activity-panel-actions .print-chip.is-icon{
     width:32px;min-width:32px;height:32px;min-height:32px
   }
 }
