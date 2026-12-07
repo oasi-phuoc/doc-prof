@@ -59,13 +59,15 @@
 .count-grid { display: grid; justify-content: center; justify-items: center; align-items: center; grid-template-columns: repeat(var(--count-columns), minmax(0, 12mm)); gap: 3px; }
 .count-panel-visual[data-grid] .count-grid {
   --count-cell-height: max(0px, calc((100cqh - (var(--count-rows) - 1) * 3px) / var(--count-rows)));
+  --count-cell-width: max(0px, calc((100cqw - (var(--count-columns) - 1) * 3px) / var(--count-columns)));
+  grid-template-columns: repeat(var(--count-columns), minmax(0, 1fr));
 }
 .count-panel-visual[data-grid] .count-grid > .count-picture {
-  height: min(var(--count-cell-height), var(--count-picture-height, 13mm));
+  height: min(var(--count-cell-height), var(--count-picture-height, var(--count-cell-height)));
 }
 .count-panel-visual[data-grid] .count-grid > .count-symbol {
-  width: min(var(--count-cell-height), var(--count-symbol-size, 5.5mm));
-  height: min(var(--count-cell-height), var(--count-symbol-size, 5.5mm));
+  width: min(var(--count-cell-height), var(--count-cell-width), var(--count-symbol-size, 9mm));
+  height: min(var(--count-cell-height), var(--count-cell-width), var(--count-symbol-size, 9mm));
 }
 .count-picture { width: 100%; height: 8mm; object-fit: contain; }
 .count-symbol { background: var(--count-color); display: block; width: 4.6mm; height: 4.6mm; border-radius: 50%; }
@@ -95,9 +97,9 @@
 .count-question + .count-question { padding-top: 15px; }
 .count-question-prompt, .count-phrase { display: flex; align-items: baseline; gap: .45em; margin: 0; }
 .count-question-prompt { flex-wrap: wrap; padding-block-end: 15px; }
-.count-phrase > span { flex: 1; border-bottom: 1px solid #687e92; min-width: 0; }
+.count-phrase > span { flex: 1; border-bottom: 1px solid var(--purple); min-width: 0; }
 .count-question .count-picture { align-self: center; width: 18mm; height: 20mm; }
-.count-answer { display: inline-block; border: 1px solid #687e92; border-radius: 2px; background: white; min-width: 8mm; min-height: 1.15em; padding: 0 .22em; text-align: center; color: #245c48; }
+.count-answer { display: inline-block; border: 1px solid var(--purple); border-radius: 2px; background: white; min-width: 8mm; min-height: 1.15em; padding: 0 .22em; text-align: center; color: var(--purple); }
 .count-panel .count-answer { align-self: center; margin-top: .13em; }
 .count-panel-visual:is([data-scattered], [data-canopy], [data-basket]) { container-type: size; place-items: center; }
 .count-panel-visual[data-scattered] { min-height: 16mm; }
@@ -122,31 +124,39 @@
 .count-panel-visual[data-shelf] { align-content: stretch; padding: .35em; }
 .count-shelf {
   display: grid;
-  grid-template-columns: repeat(var(--shelf-columns), minmax(0, 1fr));
-  grid-auto-rows: 1fr;
   border: 5px solid #8a633e;
   border-block-end: 0;
   background: #faeecc;
 }
+.count-shelf-row {
+  display: grid;
+  grid-template-columns: repeat(var(--shelf-columns), minmax(0, 1fr));
+  border-bottom: 6px solid #8a633e;
+}
 .count-shelf-slot {
-  position: relative;
   display: grid;
   place-items: end center;
-  border-bottom: 6px solid #8a633e;
   padding: .2em;
   min-height: 14mm;
 }
-.count-shelf-slot[data-occupied="false"]::after {
-  content: '';
-  position: absolute;
-  inset: auto 12% .25em;
-  height: 60%;
-  border: 1px dashed #907852;
-  border-radius: .2em;
-}
+.count-shelf-slot + .count-shelf-slot { border-inline-start: 1.5px solid #a78d6b; }
 .count-shelf-slot .count-picture { height: 20mm; }
 .count-collections[data-counting-template="espace"] .count-panels { grid-auto-rows: minmax(0, 1fr); }
 .count-collections[data-counting-template="espace"] .count-panel-marker { display: none; }
+.count-collections[data-counting-template="confettis"] .count-panel-visual { min-height: 0; }
+.count-collections[data-counting-template="confettis"] .count-panel-marker { display: none; }
+.exercise-grid:has(> .exercise-item + .exercise-item) .count-collections[data-counting-template="espace"] .count-panels {
+  grid-template: auto minmax(0, 1fr) / repeat(3, minmax(0, 1fr));
+}
+.exercise-grid:has(> .exercise-item + .exercise-item) .count-collections[data-counting-template="espace"] .count-panel-step {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+.exercise-grid:has(> .exercise-item + .exercise-item) .count-collections[data-counting-template="espace"] .count-panel-visual {
+  min-height: 0;
+}
 .count-collections[data-counting-template="pinceaux"] .count-panels {
   grid-template-rows: auto minmax(0, 1fr) auto auto minmax(0, 1fr);
   row-gap: .24em;
@@ -166,6 +176,11 @@
 }
 .count-collections[data-counting-template="pinceaux"] .count-panel-step { display: contents; }
 .count-collections[data-counting-template="pinceaux"] .count-panel-visual { min-height: 0; --count-picture-height: 16mm; }
+.exercise-grid:not(:has(> .exercise-item + .exercise-item)) .count-collections[data-counting-template="pinceaux"] [data-panel-question] .count-grid {
+  --count-picture-height: max(0px, calc((100cqh - (var(--pot-rows) - 1) * 3px) / var(--pot-rows)));
+  --count-cell-height: var(--count-picture-height);
+  grid-template-columns: repeat(var(--pot-columns), minmax(0, 1fr));
+}
 .count-panel-visual[data-brush-row] .count-scatter { width: min(100%, calc(var(--count-ratio) * min(11mm, 100cqh))); }
 .count-collections[data-counting-template="formes"] .count-panel {
   display: grid;
@@ -193,7 +208,15 @@
   background: #e4f4f9 url('/lib/images/maths/collections/eau-claire-des-poissons.webp') center / cover;
   print-color-adjust: exact;
 }
-.a5-half .count-collections { --count-picture-height: 8mm; --count-symbol-size: 4mm; font-size: .9em; line-height: 1.2; }
+.count-panel:has(> :is([data-basket], [data-shelf], [data-base], [data-table])) {
+  background: none;
+  border: 0;
+}
+.count-collections:is([data-counting-template="dessins"], [data-counting-template="otarie"]) .count-panel {
+  border: 0;
+  border-radius: 0;
+}
+.a5-half .count-collections { --count-symbol-size: 7mm; font-size: .9em; line-height: 1.2; }
 .a5-half .count-collections[data-counting-template="hiver"] .count-panels-area { height: 69mm; }
 .a5-half .count-instruction-example { width: 19mm; height: 17mm; }
 .a5-half .count-panel-visual[data-base="tree"]:not([data-canopy]) { width: min(100%, 23mm); }

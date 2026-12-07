@@ -9,8 +9,8 @@ export type CountingScatterLayout = {
   symbolWidth: number
 }
 
-const SYMBOL_WIDTH = 0.55
-const SEPARATION = 0.58
+const SYMBOL_WIDTH = 0.64
+const SEPARATION = 0.70
 const MARGIN = SEPARATION / 2
 const CANDIDATE_COUNT = 80
 

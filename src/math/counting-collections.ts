@@ -162,12 +162,8 @@ export const COUNTING_CASES = [
   {
     id: 'confettis',
     title: 'Les confettis',
-    instructions: ['Compte les confettis dans les cadres remplis. Écris le nombre sur chaque étiquette.',
-      'Dessine le nombre de confettis demandé dans les cadres vides.'],
-    panels: [drawPanel('18 confettis', 'confetti', 18), countPanel('Combien de confettis ?', 'confetti', 17),
-      countPanel('Combien de confettis ?', 'confetti', 12), drawPanel('14 confettis', 'confetti', 14),
-      countPanel('Combien de confettis ?', 'confetti', 19), drawPanel('16 confettis', 'confetti', 16),
-      drawPanel('11 confettis', 'confetti', 11), countPanel('Combien de confettis ?', 'confetti', 13)],
+    instructions: ['Dessine 18 confettis.'],
+    panels: [drawPanel('Confettis à dessiner', 'confetti', 18)],
   },
   {
     id: 'pinceaux',
@@ -358,14 +354,20 @@ export function countingCollectionTemplateFor(id?: string) {
   return COUNTING_CASES.find(template => template.id === id)
 }
 
-export function countingCollectionPageSize(id?: string) {
+export function countingCollectionPageSize(id?: string, a5 = false) {
+  if (id === 'confettis') return 4
   if (id === 'collection-a-completer') return 3
-  if (id === 'pinceaux' || id === 'pommier-le-plus-charge') return 2
+  if (id === 'espace' || id === 'pinceaux' || id === 'pommier-le-plus-charge') return 2
+  const template: CountingCase | undefined = countingCollectionTemplateFor(id)
+  if (!a5 && template?.panels.length === 1 && !template.animals && (template.questions?.length ?? 0) <= 2) return 2
   return 1
 }
 
 export function countingCollectionDefaultCount(id: CountingCollectionTemplate) {
-  return id === 'collection-a-completer' ? COMPLETION_SHAPES.length : countingCollectionPageSize(id)
+  if (id === 'collection-a-completer') return COMPLETION_SHAPES.length
+  if (id === 'confettis') return 4
+  if (id === 'pinceaux' || id === 'pommier-le-plus-charge') return 2
+  return 1
 }
 
 const eggCartonSizes = [4, 6, 8, 10, 12]
@@ -412,8 +414,15 @@ function varyCountingCase(entry: CountingCase, rng: Rng, index: number, quantity
             instructions: [`Dessine ${moons} lune${moons === 1 ? '' : 's'}.`] },
         ] }
     }
-    case 'confettis':
-      return countPanels(unique(10, 15, 8).map((value, i) => collectionQuantity(i, value, entry.panels[i]!, 30)))
+    case 'confettis': {
+      const draw = index % 2 === 0
+      const label = draw ? 'Confettis à dessiner' : 'Confettis à compter'
+      const amount = quantity('collection-1', label, int(rng, 10, 24), 1, 30)
+      return { ...entry,
+        instructions: [draw ? `Dessine ${amount} confetti${amount === 1 ? '' : 's'}.` : 'Compte les confettis. Écris le nombre.'],
+        panels: [draw ? drawPanel(label, 'confetti', amount) : countPanel(label, 'confetti', amount)],
+      }
+    }
     case 'pinceaux': {
       const [pots, brushes] = entry.panels
       const filled = quantity('pots-pleins', 'Pots avec pinceau', a, 1, 24)

@@ -67,11 +67,16 @@ function CollectionPanel({ panel, solved, pictures, table, letter }: {
   const pots = icons.includes('potBrush')
   const columns = pots && icons.length > 9 ? Math.min(14, Math.ceil(icons.length / 2))
     : panel.question ? 14 : icons.length > 60 ? 11 : icons.length > 29 ? 9 : icons.length > 16 ? 7 : icons.length > 8 ? 6 : 4
+  const potColumns = pots ? Math.min(icons.length, Math.ceil(Math.sqrt(icons.length * 2.4))) : undefined
   const grid = (icons: CountIcon[], rope = false) => <div className={rope ? 'count-grid count-rope' : 'count-grid'}
-    style={{ '--count-columns': columns, '--count-rows': Math.ceil(icons.length / columns) } as CSSProperties}>
+    style={{ '--count-columns': columns, '--count-rows': Math.ceil(icons.length / columns), ...(potColumns && {
+      '--pot-columns': potColumns, '--pot-rows': Math.ceil(icons.length / potColumns),
+    }) } as CSSProperties}>
     {icons.map((icon, i) => <Picture key={i} icon={icon} index={i} pictures={pictures} />)}
   </div>
   const { scatterLayout, applePositions, basket, basketPositions, shelf } = panel
+  const shelfRows = shelf && Array.from({ length: Math.ceil(shelf.positions.length / shelf.columns) }, (_, row) =>
+    shelf.positions.slice(row * shelf.columns, (row + 1) * shelf.columns))
   const brushes = panel.circle?.icon === 'brush' ? panel.circle.count : undefined
   const circleLayout = brushes == null ? panel.circleLayout : {
     columns: icons.length,
@@ -119,10 +124,13 @@ function CollectionPanel({ panel, solved, pictures, table, letter }: {
           {basketPositions.map(({ x, y }, index) => <span className="count-basket-fruit" key={index}
             style={{ left: `${100 * x}%`, top: `${100 * y}%` }}><Picture icon={icons[index]!} pictures={pictures} /></span>)}
         </div>
-      ) : shelf ? (
-        <div className="count-shelf" style={{ '--shelf-columns': shelf.columns } as CSSProperties}>
-          {shelf.positions.map((occupied, index) => <div className="count-shelf-slot" key={index} data-occupied={occupied}>
-            {occupied && <Picture icon="pot" pictures={pictures} />}
+      ) : shelfRows ? (
+        <div className="count-shelf">
+          {shelfRows.map((row, rowIndex) => <div className="count-shelf-row" key={rowIndex}
+            style={{ '--shelf-columns': row.length } as CSSProperties}>
+            {row.map((occupied, index) => <div className="count-shelf-slot" key={index} data-occupied={occupied}>
+              {occupied && <Picture icon="pot" pictures={pictures} />}
+            </div>)}
           </div>)}
         </div>
       ) : <>
