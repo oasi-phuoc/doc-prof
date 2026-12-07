@@ -7,7 +7,7 @@ import {
 } from '@/components/math/PrintDocumentChrome'
 import type { TranscriptionEntry } from '@/tcf/transcriptions'
 
-/** Page(s) de fin du corrigé : toutes les transcriptions audio. */
+/** Page de transcription d’un document audio dans le corrigé. */
 export function TranscriptionAppendixSheet({
   entries,
   pageNumber,
@@ -43,9 +43,6 @@ export function TranscriptionAppendixSheet({
           <header className="exercise-heading">
             <div className="exercise-heading-main">
               <h3>{title}</h3>
-              <p className="exercise-instruction">
-                Transcriptions des documents audio — à consulter après les corrigés des exercices.
-              </p>
             </div>
           </header>
           <div className="tcf-transcriptions">

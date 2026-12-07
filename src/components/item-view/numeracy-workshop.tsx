@@ -1,5 +1,7 @@
 import { Fragment, type CSSProperties } from 'react'
 import type { NumberWorkshop } from '@/math/numeracy-workshop'
+import { scatterCountingObjects } from '@/math/counting-scatter'
+import { createRng } from '@/math/rng'
 import type { PreviewMode } from '@/math/types'
 import hundredFrancs from '@/math/media/swiss-currency/chf-100.jpg'
 import tenFrancs from '@/math/media/swiss-currency/chf-10.jpg'
@@ -62,16 +64,24 @@ function Axis({ data, solved }: { data:Extract<NumberWorkshop,{kind:'axis'}>; so
 }
 
 function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>; solved:boolean }) {
-  if (data.riddle) return (
-    <div className="numeracy-riddle">
-      <ol aria-label="Indices">
-        {data.clues?.map(clue => <li key={clue}>{clue}</li>)}
-      </ol>
-      <div className="numeracy-chips" role="group" aria-label="Nombres proposés">
-        {data.options.map(({ text, match }) => <b key={text} data-match={solved && match || undefined}>{text}</b>)}
+  if (data.riddle) {
+    const seed = data.options.reduce((value, { text }) => (value * 1009 + Number(text)) % 2147483647, 1)
+    const { columns, rows, positions } = scatterCountingObjects(data.options.length, 1.4, createRng(seed))
+    return (
+      <div className="numeracy-riddle">
+        <ol aria-label="Indices">
+          {data.clues?.map(clue => <li key={clue}>{clue}</li>)}
+        </ol>
+        <div className="numeracy-riddle-numbers" role="group" aria-label="Nombres proposés">
+          {data.options.map(({ text, match }, index) => {
+            const { x, y } = positions[index]!
+            return <b key={text} data-match={solved && match || undefined}
+              style={{ left: `${100 * x / columns}%`, top: `${100 * y / rows}%` }}>{text}</b>
+          })}
+        </div>
       </div>
-    </div>
-  )
+    )
+  }
   const positions=data.options.map((_,i)=>{
     const angle=i*2*Math.PI/data.options.length
     return [50+39*Math.cos(angle),50+39*Math.sin(angle)] as const
@@ -105,15 +115,14 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
     </div></div>
     case 'axis':return <Axis data={data} solved={solved}/>
     case 'tags': return <div className="numeracy-tags">
-      <p>Relie le nombre à toutes les étiquettes qui lui correspondent.</p>
-      <table className="numeracy-tag-table" aria-label="Nombre et étiquettes à relier">
-        <colgroup><col /><col className="numeracy-tag-link-col" /><col className="numeracy-tag-link-col" /><col /></colgroup>
+      <p>Cochez la ou les bonnes réponses.</p>
+      <table className="numeracy-tag-table" aria-label="Écritures du nombre">
+        <colgroup><col /><col className="numeracy-tag-checkbox-col" /><col /></colgroup>
         <tbody>{data.options.map(({ text, match }, index) => <tr key={text}>
-          {index === 0 && <>
-            <th scope="rowgroup" rowSpan={data.options.length}>{data.number}</th>
-            <td rowSpan={data.options.length} className="numeracy-tag-link"><span /></td>
-          </>}
-          <td className="numeracy-tag-link" data-solution={solved && match || undefined}><span /></td>
+          {index === 0 && <th scope="rowgroup" rowSpan={data.options.length}>{data.number}</th>}
+          <td className="numeracy-tag-checkbox" data-solution={solved && match || undefined}>
+            <span>{solved && match ? '✓' : null}</span>
+          </td>
           <td data-solution={solved && match || undefined}>{text}</td>
         </tr>)}</tbody>
       </table>

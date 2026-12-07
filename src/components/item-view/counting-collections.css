@@ -83,7 +83,13 @@
   height: min(var(--count-cell-height), var(--count-cell-width), var(--count-symbol-size, 9mm));
 }
 .count-picture { width: 100%; height: 8mm; object-fit: contain; }
-.count-picture:is([src$="/paint-pot-1.webp"], [src$="/paint-pot-2.webp"]) { object-view-box: inset(0 0 10%); }
+.count-pot-crop { container-type: size; display: grid; place-items: center; }
+.count-pot-crop > span {
+  width: min(100%, calc(100cqh * var(--count-pot-ratio)));
+  aspect-ratio: var(--count-pot-ratio);
+  overflow: hidden;
+}
+.count-pot-crop img { display: block; width: 100%; height: auto; }
 .count-symbol { background: var(--count-color); display: block; width: 4.6mm; height: 4.6mm; border-radius: 50%; }
 .count-symbol[data-shape="triangle"] { clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }
 .count-symbol[data-shape="square"] { border-radius: 0; }
@@ -117,6 +123,16 @@
 .count-answer { display: inline-block; border: 1px solid var(--purple); border-radius: 2px; background: white; min-width: 8mm; min-height: 1.15em; padding: 0 .22em; text-align: center; color: var(--purple); }
 .count-panel .count-answer { align-self: center; margin-top: .13em; }
 .count-collections[data-counting-template="bols-de-confettis"] .count-panel .count-answer { display: none; }
+.count-collections[data-counting-template="bols-de-confettis"] .count-panel-marker {
+  flex: none;
+  align-self: center;
+  width: 1.85em;
+  aspect-ratio: 1;
+  margin-block-end: .3em;
+  border: 1px solid var(--purple);
+  border-radius: 50%;
+  color: var(--purple);
+}
 .count-bowl-order { margin-block-start: .3em; }
 .count-bowl-order > p { margin: 0 0 15px; }
 .count-bowl-answers { display: flex; justify-content: space-between; gap: .5em; text-align: center; }
@@ -167,9 +183,43 @@
 .count-panel:has(> .count-basket-answer) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .75em; }
 .count-basket-answer { display: grid; align-content: center; justify-items: center; gap: .3em; }
 .count-basket-answer .count-answer { min-width: 9mm; min-height: 9mm; margin: 0; }
-.count-collections[data-counting-supports] .count-panel { padding: 8px; }
-.count-collections[data-counting-supports="1"] .count-panels-area { flex: 0 0 65mm; }
-.a5-half .count-collections[data-counting-supports="1"] .count-panels-area { flex-basis: 48mm; }
+.count-collections[data-counting-supports] {
+  --count-support-max-height: 90mm;
+  --count-support-ratio: 1.8;
+}
+.count-collections[data-counting-template="hiver"] { --count-support-ratio: 1; }
+.count-collections[data-counting-supports="1"] { --count-support-max-height: 115mm; }
+.count-collections:is([data-counting-supports="3"], [data-counting-supports="4"]) { --count-support-max-height: 65mm; }
+.a5-half .count-collections[data-counting-supports] { --count-support-max-height: 58mm; }
+.a5-half .count-collections[data-counting-supports="1"] { --count-support-max-height: 74mm; }
+.a5-half .count-collections:is([data-counting-supports="3"], [data-counting-supports="4"]) { --count-support-max-height: 39mm; }
+.count-collections[data-stack-supports] { --count-support-max-height: 76mm; }
+.a5-half .count-collections[data-stack-supports] { --count-support-max-height: 40mm; }
+.count-collections[data-stack-supports] .count-panels { grid-template-columns: minmax(0, 1fr); }
+.count-collections[data-stack-supports] .count-panel-visual[data-surface] .count-scatter {
+  width: 100%;
+  height: min(100cqh, calc(100cqw / var(--count-ratio)));
+  aspect-ratio: auto;
+}
+.count-collections[data-counting-supports] .count-panels-area { flex: 0 1 auto; }
+.count-collections[data-counting-supports] .count-panels { grid-auto-rows: minmax(0, 1fr); }
+.count-collections[data-counting-supports] .count-panel {
+  flex: 0 1 auto;
+  aspect-ratio: var(--count-support-ratio);
+  max-height: var(--count-support-max-height);
+  padding: 5px;
+}
+.count-panel[data-dense-surface] {
+  --count-dense-row-height: 20mm;
+  height: calc(var(--count-dense-surface-rows) * var(--count-dense-row-height));
+  aspect-ratio: auto;
+}
+.a5-half .count-panel[data-dense-surface] { --count-dense-row-height: 12mm; }
+.count-panel[data-dense-surface] .count-panel-visual[data-surface] .count-scatter {
+  width: 100%;
+  height: 100cqh;
+  aspect-ratio: auto;
+}
 .count-collections[data-counting-template="places-des-pots"] .count-panels-area { flex: 0 1 auto; }
 .count-panel-visual[data-shelf] { align-content: start; }
 .count-shelf {
@@ -207,13 +257,14 @@
   min-width: 0;
 }
 .count-collections[data-counting-template="pinceaux"] .count-panels {
-  grid-template-rows: auto minmax(0, 1fr) auto auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto var(--brush-panel-height, 17mm);
   row-gap: .24em;
 }
 .count-collections[data-counting-template="pinceaux"] .count-panel-step { display: contents; }
 .count-collections[data-counting-template="pinceaux"] .count-panel-visual { --count-picture-height: 16mm; }
-.exercise-grid:not(:has(> .exercise-item + .exercise-item)) .count-collections[data-counting-template="pinceaux"] .count-panels {
-  grid-template-rows: auto minmax(0, 1fr) auto auto min(28mm, 30%);
+.count-collections[data-counting-template="pinceaux"] [data-panel-question] .count-scatter-icon > .count-picture {
+  height: min(100%, 18mm);
+  margin: auto;
 }
 .exercise-grid:not(:has(> .exercise-item + .exercise-item)) .count-collections[data-counting-template="pinceaux"] [data-panel-question] .count-grid {
   --count-picture-height: max(0px, calc((100cqh - (var(--pot-rows) - 1) * 3px) / var(--pot-rows)));
@@ -227,8 +278,11 @@
   transform: scale(.88);
 }
 .count-panel-visual[data-brush-row][data-scattered] .count-scatter {
-  width: min(100%, calc(var(--count-ratio) * min(var(--scatter-rows) * 11mm, 100cqh)));
+  width: min(100%, calc(var(--count-ratio) * 11mm));
+  height: min(100cqh, 14mm);
+  aspect-ratio: auto;
 }
+.count-panel:has(> [data-brush-row]) { padding: 3px 8px; }
 .count-collections:is([data-counting-template="formes"], [data-counting-template="confettis"]) .count-panel {
   display: grid;
   grid-template: 'answer visual' minmax(0, 1fr) / auto minmax(0, 1fr);
@@ -266,6 +320,16 @@
   background: #f5f0e7 url('/lib/images/maths/collections/mur-clair-des-dessins.webp') center / cover;
   print-color-adjust: exact;
 }
+.count-collections[data-counting-template="dessins"] .count-scatter-icon > .count-picture {
+  width: min(100%, 80cqh);
+  height: min(100%, 125cqw);
+  margin: auto;
+  padding: 8cqw;
+  background: #fffdf6;
+  border: 1px solid #d8cfc1;
+  box-shadow: 1px 2px 3px #59443245;
+  print-color-adjust: exact;
+}
 .count-collections[data-counting-template="otarie"] .count-panel {
   background: #e4f4f9;
   print-color-adjust: exact;
@@ -292,6 +356,7 @@
 .a5-half .count-sharing-children .count-picture { width: 15mm; height: 17mm; }
 .a5-half .count-road { height: 4.5mm; }
 .a5-half .count-panels { gap: .35em; }
+.a5-half .count-collections[data-counting-template="pinceaux"] { --brush-panel-height: 14mm; }
 .a5-half .count-collections[data-counting-template="pinceaux"] .count-instructions { margin-block-end: .23em; }
 .a5-half .count-collections[data-counting-template="pinceaux"] .count-instructions p { font-size: .88em; }
 .a5-half .count-collections[data-counting-template="pinceaux"] .count-question-prompt,

@@ -211,14 +211,19 @@ export function useGenerateActions({
   }
 
   /** Régénère uniquement l’exercice ciblé (les autres blocs / pages restent inchangés). */
-  function regenerateBlock(targetBlock: number, half?: 'left' | 'right', target?: string | readonly string[]) {
+  function regenerateBlock(targetBlock: number, half?: 'left' | 'right', target?: string | readonly string[], fromPreview = false) {
     const nextSeed = randomSeed()
     if (!Array.isArray(target) && redrawEvaluationBlock(targetBlock, nextSeed, half, typeof target === 'string' ? target : undefined)) return
     if (!libreMode) setMode('student')
     setBlockIndex(targetBlock)
-    setPages((current) => current.map((page, index) => index === pageIndex
+    const redraw = (current: PageConfig[]) => current.map((page, index) => index === pageIndex
       ? redrawBlock(page, current, index, targetBlock, nextSeed, { half, target })
-      : page))
+      : page)
+    setPages(redraw)
+    if (fromPreview) {
+      // Les activités avec validation conservent leurs réglages déjà appliqués.
+      setLibreSnapshot((current) => current && current.length === pages.length ? redraw(current) : current)
+    }
   }
 
   function refreshSheet() {

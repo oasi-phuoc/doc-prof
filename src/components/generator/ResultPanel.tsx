@@ -31,6 +31,14 @@ import type {
 } from '@/math/types'
 import type { TcfTypeReponse } from '@/tcf/types'
 
+type PdfExportProgress = 'preparing' | 'browser-print' | { page: number; total: number }
+
+type CorrectionAppendix =
+  | { kind: 'pe'; evaluation: PeEvaluation; afterSheet: number }
+  | { kind: 'po'; exercise: TcfPoImageInteraction }
+
+type PreviewAppendix = CorrectionAppendix | { kind: 'transcription'; index: number }
+
 export type ResultPanelProps = {
   editCoordinates: boolean
   settingsTarget?: HTMLElement | null
@@ -175,9 +183,10 @@ export function ResultPanel({
   placeOrigin,
   removeCoordMark,
 }: ResultPanelProps) {
-  const renderedSheets = useMemo(() => a5Pairs
-    ? a5Pairs.flatMap(({ left, right }) => [left, right].filter((sheet) => sheet !== undefined))
-    : previewWorksheets, [a5Pairs, previewWorksheets])
+  const physicalSheets = useMemo(() => a5Pairs
+    ? a5Pairs.map(({ left, right }) => [left, right].filter((sheet) => sheet !== undefined))
+    : previewWorksheets.map((sheet) => [sheet]), [a5Pairs, previewWorksheets])
+  const renderedSheets = useMemo(() => physicalSheets.flat(), [physicalSheets])
   const transcriptionPacks = useMemo(
     () => paginateTranscriptions(collectWorksheetTranscriptions(renderedSheets)),
     [renderedSheets],
@@ -208,35 +217,51 @@ export function ResultPanel({
     items.length > 0 && items.every(({ grammarStudy, theoryBlock }) => grammarStudy?.strict && theoryBlock?.kind !== 'practice'),
   )
   const hasCorrections = !isCalliDomain && !isJeuxDomain && !logisticsReferenceOnly && !acmOnly && !mathStudyOnly && !grammarReadingOnly
-  const answersBaseCount = hasCorrections ? physicalPageCount : 0
-  /** Corrigé PO : une page pour l’interaction, après la dernière feuille. */
   const correctionFollow = useMemo(() => {
-    const seen = new Set<string>()
-    const pages: Array<
-      { kind: 'pe'; evaluation: PeEvaluation } | { kind: 'po'; exercise: TcfPoImageInteraction }
-    > = []
-    for (const sheet of renderedSheets) {
-      for (const evaluation of peEvaluationsOf(sheet)) {
-        const key = `pe:${evaluation.id}:${evaluation.title}`
-        if (seen.has(key)) continue
-        seen.add(key)
-        pages.push({ kind: 'pe', evaluation })
+    const pages = new Map<string, CorrectionAppendix>()
+    physicalSheets.forEach((sheets, afterSheet) => {
+      for (const sheet of sheets) {
+        for (const evaluation of peEvaluationsOf(sheet)) {
+          pages.set(`pe:${evaluation.id}:${evaluation.title}`, { kind: 'pe', evaluation, afterSheet })
+        }
+        for (const exercise of imageInteractionsOf(sheet)) {
+          const key = `po:${exercise.id}`
+          if (!pages.has(key)) pages.set(key, { kind: 'po', exercise })
+        }
       }
-      for (const exercise of imageInteractionsOf(sheet)) {
-        const key = `po:${exercise.id}`
-        if (seen.has(key)) continue
-        seen.add(key)
-        pages.push({ kind: 'po', exercise })
+    })
+    return [...pages.values()]
+  }, [physicalSheets])
+  const previewCorrections = useMemo(() => {
+    if (sheetProps.mode !== 'answers') return null
+    const groups: PreviewAppendix[][] = physicalSheets.map(() => [])
+    const lastPageByExercise = new Map<number, number>()
+    physicalSheets.forEach((sheets, index) => {
+      for (const sheet of sheets) {
+        for (const block of sheet.blocks) lastPageByExercise.set(block.exerciseIndex, index)
       }
+    })
+    transcriptionPacks.forEach(([entry], index) => {
+      if (!entry) return
+      const afterSheet = lastPageByExercise.get(entry.exerciseNo)
+      if (afterSheet !== undefined) groups[afterSheet]?.push({ kind: 'transcription', index })
+    })
+    for (const appendix of correctionFollow) {
+      const afterSheet = appendix.kind === 'pe' ? appendix.afterSheet : groups.length - 1
+      groups[afterSheet]?.push(appendix)
     }
-    return pages
-  }, [renderedSheets])
-  /** Corrigé : pages exercices + pages PE/PO + transcriptions. */
-  const corrigeTotalPages = answersBaseCount + correctionFollow.length + transcriptionPacks.length
+    let pageNumber = 1
+    return groups.map((appendices) => {
+      const group = { pageNumber, appendices }
+      pageNumber += 1 + appendices.length
+      return group
+    })
+  }, [sheetProps.mode, physicalSheets, transcriptionPacks, correctionFollow])
+  const corrigeTotalPages = physicalSheets.length + correctionFollow.length + transcriptionPacks.length
   const [printCapture, setPrintCapture] = useState<ReactNode>(null)
   const printRoot = useRef<HTMLDivElement>(null)
   const printTask = useRef<AbortController | null>(null)
-  const [pdfProgress, setPdfProgress] = useState('')
+  const [pdfProgress, setPdfProgress] = useState<PdfExportProgress | null>(null)
   const [pdfDownloads, setPdfDownloads] = useState<Array<{ name: string; url: string }>>([])
   useEffect(() => () => printTask.current?.abort(), [])
   useEffect(() => () => {
@@ -268,13 +293,8 @@ export function ResultPanel({
     const inset = parseFloat(getComputedStyle(container).paddingTop)
     container.scrollTop += frame.getBoundingClientRect().top - container.getBoundingClientRect().top - inset
   }, [showCardStack, activePreviewIndex, previewFrameRef])
-  const lastPreview = previewWorksheets[previewWorksheets.length - 1]
-  const onLastPage =
-    previewWorksheets.length > 0 &&
-    (lastPreview?.configIndex ?? previewWorksheets.length - 1) === activeConfig
-  const showCorrectionFollow = sheetProps.mode === 'answers' && onLastPage && correctionFollow.length > 0
-  const showTranscriptionPreview =
-    sheetProps.mode === 'answers' && transcriptionPacks.length > 0 && onLastPage
+  const showAppendices = (a5Group ?? pageGroup).some(({ index }) => Boolean(previewCorrections?.[index]?.appendices.length))
+  const previewStackClass = showPageStack || showAppendices ? ' is-page-stack' : ''
   const coordEdit = editCoordinates
       ? {
           selectedKind: selectedCoordShape,
@@ -287,9 +307,9 @@ export function ResultPanel({
   const renderEditableSheet = (sheet: WorksheetPage, index: number) => (
     <WorksheetSheet
       page={sheet}
-      pageNumber={index + 1}
+      pageNumber={previewCorrections?.[index]?.pageNumber ?? index + 1}
       sheetIndex={index + 1}
-      total={previewWorksheets.length}
+      total={previewCorrections ? corrigeTotalPages : previewWorksheets.length}
       settingsTarget={settingsTarget}
       settingsBlockIndex={settingsBlockIndex}
       interactiveDraftGrids={pageExerciseBlocks.some((block) => isProblemExercise(block.exerciseType))}
@@ -318,6 +338,28 @@ export function ResultPanel({
       {...sheetProps}
     />
   )
+
+  function renderPreviewAppendices(index: number) {
+    const group = previewCorrections?.[index]
+    return group?.appendices.map((appendix, offset) => (
+      <A4Frame key={`appendix-${index}-${offset}`}>
+        {appendix.kind === 'transcription' ? (
+          <TranscriptionAppendixSheet
+            entries={transcriptionPacks[appendix.index]!}
+            pageNumber={group.pageNumber + offset + 1}
+            totalPages={corrigeTotalPages}
+            institutional={chromeProps.institutional}
+            appendixIndex={appendix.index + 1}
+            appendixTotal={transcriptionPacks.length}
+          />
+        ) : appendix.kind === 'pe' ? (
+          <PeEvaluationSheet evaluation={appendix.evaluation} />
+        ) : (
+          <InteractionCorrigeSheet exercise={appendix.exercise} />
+        )}
+      </A4Frame>
+    ))
+  }
 
   function renderPrintSheets(withCorrections: boolean, style?: CSSProperties,
     worksheets = printWorksheets, pairs = printA5Pairs) {
@@ -413,7 +455,7 @@ export function ResultPanel({
       [name, computed.getPropertyValue(name)]))
     flushSync(() => {
       setPdfDownloads([])
-      setPdfProgress('Préparation des PDF…')
+      setPdfProgress('preparing')
     })
     try {
       const limits: Record<number, number> = {}
@@ -433,7 +475,7 @@ export function ResultPanel({
       task.signal.throwIfAborted()
       if (!pdf) {
         const root = capture()
-        setPdfProgress('Ouverture de l’impression du navigateur…')
+        setPdfProgress('browser-print')
         await Promise.all([document.fonts.ready, waitForGrammarPrintImages(root), waitForWorksheetDiagrams(root)])
         task.signal.throwIfAborted()
         window.print()
@@ -447,7 +489,7 @@ export function ResultPanel({
         const root = capture()
         try {
           files = await createWorksheetPdfs(root, pairs?.length ?? worksheets.length, name, task.signal, (page, total) =>
-            setPdfProgress(`Préparation des PDF… ${page} sur ${total} pages`))
+            setPdfProgress({ page, total }))
           break
         } catch (error) {
           if (!(error instanceof MathPdfPagination)) throw error
@@ -478,7 +520,7 @@ export function ResultPanel({
       printTask.current = null
       if (!task.signal.aborted) {
         setPrintCapture(null)
-        setPdfProgress('')
+        setPdfProgress(null)
       }
     }
   }
@@ -619,7 +661,23 @@ export function ResultPanel({
             )}
             {pdfFeedbackTarget && (pdfProgress || pdfDownloads.length > 0) && createPortal(
               <>
-                {pdfProgress && <p role="status" className="no-print">{pdfProgress}</p>}
+                {pdfProgress && (
+                  <div className="no-print">
+                    <p role="status">
+                      {pdfProgress === 'browser-print' ? 'Ouverture de l’impression du navigateur…'
+                        : pdfProgress === 'preparing' ? 'Préparation des PDF…'
+                          : `Préparation des PDF… ${pdfProgress.page} sur ${pdfProgress.total} pages`}
+                    </p>
+                    {pdfProgress !== 'browser-print' && (
+                      <progress
+                        className="worksheet-pdf-progress"
+                        aria-label="Progression de l’export PDF"
+                        max={pdfProgress === 'preparing' ? undefined : pdfProgress.total}
+                        value={pdfProgress === 'preparing' ? undefined : pdfProgress.page}
+                      />
+                    )}
+                  </div>
+                )}
                 {pdfDownloads.length > 0 && (
                   <p className="no-print">
                     {pdfDownloads.map((file, index) => (
@@ -655,93 +713,70 @@ export function ResultPanel({
             <div ref={previewScrollRef} className="sheet-preview-wrap no-print-nav"
               role="region" aria-label="Défilement de l’aperçu" tabIndex={0}>
               <div className="sheet-preview-cluster">
-                <div className={`sheet-preview-row${showCorrectionFollow || showTranscriptionPreview ? ' is-po-stack' : ''}${showPageStack ? ' is-page-stack' : ''}`}>
-                  <div className={`sheet-stage${a5Pairs ? ' is-a5-double' : ''}${showPageStack ? ' is-page-stack' : ''}`}>
+                <div className={`sheet-preview-row${previewStackClass}`}>
+                  <div className={`sheet-stage${a5Pairs ? ' is-a5-double' : ''}${previewStackClass}`}>
                     {a5Group ? a5Group.map(({ pair: { left, right }, index }, stackIndex) => {
                       const domain = (left ?? right)?.domain
                       return (
-                        <A4Frame key={`a5-${activeConfig}-${seed}-${index}`}
-                          ref={stackIndex === 0 ? previewFrameRef : undefined}
-                          className="is-landscape">
-                          <DualA5Sheet
-                            leftPage={left}
-                            rightPage={right}
-                            pageNumber={index + 1}
-                            sheetIndex={index + 1}
-                            total={a5Pairs?.length ?? physicalPageCount}
-                            settingsTarget={settingsTarget}
-                            settingsBlockIndex={settingsBlockIndex}
-                            interactiveDraftGrids={pageExerciseBlocks.some((block) => isProblemExercise(block.exerciseType))}
-                            onToggleDraftGrid={toggleDraftGrid}
-                            interactiveOralModes={isOralComprehensionExercise(activeBlock.exerciseType)}
-                            onCycleOralAnswerMode={cycleOralAnswerMode}
-                            interactiveTcfOptions={isTcf || left?.domain === 'santé' || right?.domain === 'santé' ||
-                              left?.domain === 'société' || right?.domain === 'société' ||
-                              left?.domain === 'vie-scolaire' || right?.domain === 'vie-scolaire' ||
-                              (Boolean(isGrammaireExercise) && activeBlock.tcfExercise == null)}
-                            interactiveTcfPageBreaks={domain === 'grammaire' || domain === 'société' || domain === 'vie-scolaire' || domain === 'santé' || (domain != null && isLogistiqueDomain(domain)) ||
-                              isTcf || pageExerciseBlocks.some((block) => block.grammarPresentation === 'document-set' ||
-                                block.grammarPresentation === 'scenario-set' || isGrammarReadingType(block.exerciseType) ||
-                                block.exerciseType === 'tcm-cfr-ex28')}
-                            onSelectTcfForm={selectTcfForm}
-                            onSelectTcfFormForExercise={selectTcfFormForExercise}
-                            onToggleFormulaireLetterGrid={toggleFormulaireLetterGrid}
-                            onToggleTcfPageBreak={(itemIndex, block, question, sheet) =>
-                              toggleTcfPageBreak(itemIndex, block, undefined, question, sheet)}
-                            {...sheetProps}
-                          />
-                        </A4Frame>
+                        <Fragment key={`a5-${activeConfig}-${seed}-${index}`}>
+                          <A4Frame
+                            ref={stackIndex === 0 ? previewFrameRef : undefined}
+                            className="is-landscape">
+                            <DualA5Sheet
+                              leftPage={left}
+                              rightPage={right}
+                              pageNumber={previewCorrections?.[index]?.pageNumber ?? index + 1}
+                              sheetIndex={index + 1}
+                              total={previewCorrections ? corrigeTotalPages : a5Pairs?.length ?? physicalPageCount}
+                              settingsTarget={settingsTarget}
+                              settingsBlockIndex={settingsBlockIndex}
+                              interactiveDraftGrids={pageExerciseBlocks.some((block) => isProblemExercise(block.exerciseType))}
+                              onToggleDraftGrid={toggleDraftGrid}
+                              interactiveOralModes={isOralComprehensionExercise(activeBlock.exerciseType)}
+                              onCycleOralAnswerMode={cycleOralAnswerMode}
+                              interactiveTcfOptions={isTcf || left?.domain === 'santé' || right?.domain === 'santé' ||
+                                left?.domain === 'société' || right?.domain === 'société' ||
+                                left?.domain === 'vie-scolaire' || right?.domain === 'vie-scolaire' ||
+                                (Boolean(isGrammaireExercise) && activeBlock.tcfExercise == null)}
+                              interactiveTcfPageBreaks={domain === 'grammaire' || domain === 'société' || domain === 'vie-scolaire' || domain === 'santé' || (domain != null && isLogistiqueDomain(domain)) ||
+                                isTcf || pageExerciseBlocks.some((block) => block.grammarPresentation === 'document-set' ||
+                                  block.grammarPresentation === 'scenario-set' || isGrammarReadingType(block.exerciseType) ||
+                                  block.exerciseType === 'tcm-cfr-ex28')}
+                              onSelectTcfForm={selectTcfForm}
+                              onSelectTcfFormForExercise={selectTcfFormForExercise}
+                              onToggleFormulaireLetterGrid={toggleFormulaireLetterGrid}
+                              onToggleTcfPageBreak={(itemIndex, block, question, sheet) =>
+                                toggleTcfPageBreak(itemIndex, block, undefined, question, sheet)}
+                              {...sheetProps}
+                            />
+                          </A4Frame>
+                          {renderPreviewAppendices(index)}
+                        </Fragment>
                       )
                     }) : showPageStack ? (
                       pageGroup.map(({ sheet, index }, stackIdx) => (
-                        <A4Frame
-                          key={`page-stack-${sheet.exerciseType}-${seed}-${index}`}
-                          ref={(showCardStack ? index === activePreviewIndex : stackIdx === 0) ? previewFrameRef : undefined}
-                          className={sheet.cePosterLandscape ? 'is-landscape' : undefined}
-                        >
-                          {renderEditableSheet(sheet, index)}
-                        </A4Frame>
+                        <Fragment key={`page-stack-${sheet.exerciseType}-${seed}-${index}`}>
+                          <A4Frame
+                            ref={(showCardStack ? index === activePreviewIndex : stackIdx === 0) ? previewFrameRef : undefined}
+                            className={sheet.cePosterLandscape ? 'is-landscape' : undefined}
+                          >
+                            {renderEditableSheet(sheet, index)}
+                          </A4Frame>
+                          {renderPreviewAppendices(index)}
+                        </Fragment>
                       ))
                     ) : (
-                      <A4Frame
-                        ref={previewFrameRef}
-                        className={previewSheet?.cePosterLandscape ? 'is-landscape' : undefined}
-                        key={`${previewSheet?.exerciseType}-${seed}-${safeSheetIndex}-${pageExerciseBlocks.length}`}
-                      >
-                        {previewSheet ? renderEditableSheet(previewSheet, safeSheetIndex) : null}
-                      </A4Frame>
+                      <>
+                        <A4Frame
+                          ref={previewFrameRef}
+                          className={previewSheet?.cePosterLandscape ? 'is-landscape' : undefined}
+                          key={`${previewSheet?.exerciseType}-${seed}-${safeSheetIndex}-${pageExerciseBlocks.length}`}
+                        >
+                          {previewSheet ? renderEditableSheet(previewSheet, safeSheetIndex) : null}
+                        </A4Frame>
+                        {renderPreviewAppendices(activePreviewIndex)}
+                      </>
                     )}
-                    {showCorrectionFollow
-                      ? correctionFollow.map((page, i) => (
-                          <A4Frame
-                            key={
-                              page.kind === 'pe'
-                                ? `pe-follow-${page.evaluation.id}-${i}`
-                                : `${page.kind}-follow-${page.exercise.id}`
-                            }
-                          >
-                            {page.kind === 'pe' ? (
-                              <PeEvaluationSheet evaluation={page.evaluation} />
-                            ) : (
-                              <InteractionCorrigeSheet exercise={page.exercise} />
-                            )}
-                          </A4Frame>
-                        ))
-                      : null}
-                    {showTranscriptionPreview
-                      ? transcriptionPacks.map((entries, i) => (
-                          <A4Frame key={`transcription-prev-${i}`}>
-                            <TranscriptionAppendixSheet
-                              entries={entries}
-                              pageNumber={answersBaseCount + correctionFollow.length + i + 1}
-                              totalPages={corrigeTotalPages}
-                              institutional={chromeProps.institutional}
-                              appendixIndex={i + 1}
-                              appendixTotal={transcriptionPacks.length}
-                            />
-                          </A4Frame>
-                        ))
-                      : null}
                   </div>
                 </div>
               </div>

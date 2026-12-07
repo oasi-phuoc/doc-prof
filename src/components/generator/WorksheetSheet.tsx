@@ -219,7 +219,7 @@ export type WorksheetSheetProps = {
   /** Bouton refresh : régénère uniquement cet exercice (et éventuellement une moitié A5). */
   onRegenerateBlock?: (blockIndex: number, half?: 'left' | 'right') => void
   canRegenerateBlock?: (blockIndex: number) => boolean
-  /** Afficher le refresh à côté du titre (désactivé en mode libre). */
+  /** Afficher le bouton de régénération à côté du titre dans l’aperçu. */
   showExerciseRefresh?: boolean
   /**
    * Force l’en-tête même si pageNumber > 1.

@@ -891,9 +891,9 @@ export function GeneratorPage({
     mode,
     ...chromeProps,
     hideChrome,
-    onRegenerateBlock: regenerateBlock,
+    onRegenerateBlock: (index: number, half?: 'left' | 'right') => regenerateBlock(index, half, undefined, true),
     canRegenerateBlock: (index: number) => canRerollTcfExercise(pageExerciseBlocks[index]?.tcfExercise, ctx.isTcf),
-    showExerciseRefresh: !canEditContent && !frenchAssessment,
+    showExerciseRefresh: !frenchAssessment,
   } as const
 
   const showModeSwitch = !mathAssessment && !frenchAssessmentStatus && !isLogistiqueDomain(activePage.domain) &&

@@ -58,6 +58,7 @@ import { tryGenerateGuidedPractice } from './guided-practice'
 import { tryGenerateFundamentalPractice } from './fundamental-practice'
 import { tryGenerateMathFoundations } from './foundations-practice'
 import { tryGenerateNumberRepresentations } from './number-representations'
+import { availableDigitPlaces, digitPositionItem } from './digit-positions'
 import { generateCountIcons } from '@/math/count-icons'
 import { int, pick, shuffle, type Rng } from './rng'
 import type {
@@ -84,8 +85,6 @@ import {
   simplify,
   twoDigitMulItem,
 } from './column-arith'
-
-const PLACE = ['unités', 'dizaines', 'centaines', 'milliers'] as const
 
 const PICTURE_ADDITION_PAIRS = [
   [1, 1], [1, 2], [2, 1], [1, 3], [2, 2], [3, 1], [1, 4], [2, 3], [3, 2], [4, 1],
@@ -262,15 +261,8 @@ function generateOne(
       return item ?? { layout: 'inline', prompt: 'Calculez 1 + 1 =', answer: '2' }
     }
     case 'nombres-position': {
-      const n = range ? rangeInt(rng, range, 10, 9999) : int(rng, 100, 9999)
-      const place = PLACE[int(rng, 0, Math.min(3, String(n).length - 1))]!
-      const idx = { unités: 0, dizaines: 1, centaines: 2, milliers: 3 }[place]
-      const digit = Math.floor(n / 10 ** idx) % 10
-      return {
-        layout: 'text',
-        prompt: `Dans ${n.toLocaleString('fr-CH')}, le chiffre des ${place} est`,
-        answer: String(digit),
-      }
+      const n = range ? rangeInt(rng, range, 10, 9999) : index % 2 === 0 ? int(rng, 100, 999) : int(rng, 1000, 9999)
+      return digitPositionItem(n, shuffle(rng, availableDigitPlaces(n)).slice(0, 2))
     }
     case 'nombres-decompose': {
       const digitCount = index % 2 === 0 ? 3 : 4

@@ -1,15 +1,14 @@
 import { numberToFrench } from '@/francais/french-numbers'
+import { digitPositionItem, normalizeDigitPositionItem, type DigitPlace } from '@/math/digit-positions'
 import type { MathItem } from '@/math/types'
 import { parseFrNumber } from '@/tpm/libre-parse'
 import { recalcTpmLibreItem } from '@/tpm/libre-recalc'
 
-export const NUMBER_PLACES = ['unités', 'dizaines', 'centaines', 'milliers'] as const
-type NumberPlace = typeof NUMBER_PLACES[number]
 type NumberQuestion = {
   value: string
-  place?: NumberPlace
+  digitPlaces?: readonly DigitPlace[]
   validate: (number: number) => string | undefined
-  apply: (number: number, place?: NumberPlace) => MathItem
+  apply: (number: number, digitPlaces?: readonly DigitPlace[]) => MathItem
 }
 
 function integerRange(minimum: number, maximum: number) {
@@ -39,16 +38,14 @@ export function numberQuestion(item: MathItem, type: string): NumberQuestion | u
       }
     }
     case 'nombres-position': {
-      const found = /^Dans (.+?), le chiffre des (unités|dizaines|centaines|milliers) est$/.exec(item.prompt ?? '')
-      const place = NUMBER_PLACES.find((value) => value === found?.[2])
-      if (!found || !place || parseFrNumber(found[1]!) === null) return undefined
+      const normalized = normalizeDigitPositionItem(item)
+      const { digitPlaces, prompt } = normalized
+      if (!digitPlaces?.length || !prompt || parseFrNumber(prompt) === null) return undefined
       return {
-        value: found[1]!, place, validate: integerRange(10 ** NUMBER_PLACES.indexOf(place), 9999),
-        apply: (number, next = place) => ({
-          ...item,
-          prompt: `Dans ${number.toLocaleString('fr-CH')}, le chiffre des ${next} est`,
-          answer: String(Math.floor(number / 10 ** NUMBER_PLACES.indexOf(next)) % 10),
-        }),
+        value: prompt,
+        digitPlaces,
+        validate: integerRange(10 ** Math.max(...digitPlaces), 9999),
+        apply: (number, next = digitPlaces) => ({ ...normalized, ...digitPositionItem(number, next) }),
       }
     }
     case 'nombres-decompose':

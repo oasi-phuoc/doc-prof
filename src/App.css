@@ -1139,6 +1139,13 @@ html.is-margin-facing .worksheet-sheet.is-jeux.sheet-even{padding:10mm 12mm 8mm}
   flex:0 0 auto;font-size:calc(13pt * var(--app-font-scale, 1));font-weight:600;color:var(--ink);white-space:nowrap
 }
 
+.digit-position-question p{margin:0 0 .35em}
+.digit-position-question dl{display:flex;flex-wrap:wrap;column-gap:1.65em;row-gap:.3em;margin:0}
+.digit-position-question dl>div{display:flex;align-items:center;gap:.35em;white-space:nowrap}
+.digit-position-question dd{
+  display:grid;place-items:center;width:8mm;height:8mm;margin:0;border:1px solid var(--purple);
+  color:var(--purple);font-weight:600;font-variant-numeric:tabular-nums
+}
 .place-value-row{
   display:flex;align-items:flex-start;gap:6px;width:100%;min-width:0;
   font-size:calc(13pt * var(--app-font-scale, 1));font-weight:600;line-height:1.4
@@ -2297,6 +2304,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 }
 .exercise-heading-title-row:has(h3){border-bottom:.5pt solid var(--purple);padding-bottom:2px}
 .exercise-heading-title-row h3{min-width:0;overflow-wrap:anywhere}
+.print-only-sheets .exercise-heading-title-row h3{flex-grow:1;max-width:100%;overflow-wrap:break-word}
 .exercise-heading-audio{
   width:min(260px,100%);height:32px;margin:0 0 1px;flex:1 1 180px;max-width:280px
 }
@@ -2352,13 +2360,11 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   width:100%;
 }
 /* Saut de page et corrigé : la feuille suivante est sous la principale, le cadre défile. */
-.sheet-preview-wrap:has(.is-page-stack) .sheet-preview-cluster,
-.sheet-preview-wrap:has(.is-po-stack) .sheet-preview-cluster{
+.sheet-preview-wrap:has(.is-page-stack) .sheet-preview-cluster{
   flex:0 0 auto;
   min-height:auto;
 }
-.sheet-preview-wrap .sheet-stage.is-page-stack,
-.sheet-preview-wrap:has(.is-po-stack) .sheet-stage{
+.sheet-preview-wrap .sheet-stage.is-page-stack{
   overflow:visible;
   flex:0 0 auto;
   min-height:auto;
@@ -5579,6 +5585,7 @@ textarea.pill-input,
 .result-panel-meta:not(:has(p,h3,button)),.worksheet-pdf-feedback:empty{display:none}
 .result-panel-status{min-width:0}
 .result-panel-status :is(p,h3),.worksheet-pdf-feedback p{margin:0;overflow-wrap:anywhere}
+.worksheet-pdf-progress{display:block;width:100%;height:8px;margin-top:6px;accent-color:var(--purple)}
 .result-panel-status h3{font-size:1em}
 .result-panel-status :is(h3,p) + p{margin-top:4px}
 .generator-workspace .activity-options-panel[hidden]{display:none}

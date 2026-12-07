@@ -41,11 +41,10 @@
 .numeracy-tag-table{width:100%;border-collapse:collapse}
 .numeracy-tag-table th,.numeracy-tag-table td{border:1px solid #7e90a0;padding:.25em .5em}
 .numeracy-tag-table th{width:14%;background:#f3e6f3}
-.numeracy-tag-table .numeracy-tag-link-col{width:10%}
-.numeracy-tag-link{text-align:center}
-.numeracy-tag-link span{display:inline-block;width:.8em;height:.8em;border:1.4px solid currentColor;border-radius:50%;vertical-align:middle}
+.numeracy-tag-table .numeracy-tag-checkbox-col{width:10%}
+.numeracy-tag-checkbox{text-align:center}
+.numeracy-tag-checkbox span{display:inline-grid;place-items:center;width:1em;height:1em;border:1px solid currentColor;line-height:1;vertical-align:middle}
 .numeracy-tag-table [data-solution]{color:#226b4a;background:#e8f5ed}
-.numeracy-tag-link[data-solution] span{background:currentColor}
 .large-number-collection h3,.numeracy-group h3{margin:0 0 .2em;font-size:1em}
 .large-number-collection p,.numeracy-base-ten p,.numeracy-group p,.numeracy-throws p{margin:0 0 .2em}
 .large-number-objects{display:grid;grid-template-columns:repeat(15,1fr);align-items:center;gap:1px;padding:.25em;border-radius:.7em}
@@ -92,19 +91,24 @@
 .numeracy-axis-tick[data-edge="first"] span { transform:translateX(0); }
 .numeracy-axis-tick[data-edge="last"] span { transform:translateX(-100%); }
 
+.sheet-body [data-exercise-type="nombres-qui-suis-je"] .exercise-grid { grid-auto-rows: 1fr; }
+[data-exercise-type="nombres-qui-suis-je"] :is(.exercise-item, .item-content) { align-self: stretch; }
 .numeracy-riddle {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: 2mm;
   width: 100%;
+  height: 100%;
+  min-height: 28mm;
   align-items: stretch;
 }
-.numeracy-riddle > :is(ol, .numeracy-chips) {
+.numeracy-riddle > :is(ol, .numeracy-riddle-numbers) {
   border: 1px solid #8b9eb0;
   border-radius: .35em;
   margin: 0;
   padding: .4em .6em;
 }
 .numeracy-riddle > ol { padding-inline-start: 1.75em; }
-.numeracy-riddle .numeracy-chips { align-content: center; justify-content: center; }
-.numeracy-riddle .numeracy-chips [data-match] { outline: 1.5px solid #286b47; }
+.numeracy-riddle-numbers { position: relative; }
+.numeracy-riddle-numbers b { position: absolute; transform: translate(-50%, -50%); }
+.numeracy-riddle-numbers [data-match] { color: #226b4a; }

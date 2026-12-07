@@ -11,6 +11,10 @@ export const CONFETTI_BOWL_LETTERS = 'ABCD'
 export const COUNT_TEN_GROUP_MAX = 8
 export const NARROW_COUNTING_SYMBOL_HEIGHT = .36
 
+export function scatterPaintPots(count: number, rng: Rng) {
+  return scatterCountingObjects(count, 3.5, rng, .9)
+}
+
 export const COUNT_PICTURES = {
   planet: COLLECTION_ART + 'planete-anneaux.webp',
   mars: COLLECTION_ART + 'mars.webp',
@@ -390,7 +394,7 @@ export function isCountingCollectionCardTemplate(id?: string) {
   return id === 'formes' || id === 'confettis' || id === 'verger' || id === 'tableau-de-formes' || id === 'groupes-de-dix'
 }
 
-export const COUNT_COLLECTION_SUPPORT_MAX = 4
+export const COUNT_COLLECTION_SUPPORT_MAX = 2
 
 export function isCountingCollectionSupportTemplate(id?: string): id is 'hiver' | 'paires-de-moufles' | 'paires-de-chaussures' {
   return id === 'hiver' || id === 'paires-de-moufles' || id === 'paires-de-chaussures'
@@ -410,7 +414,7 @@ export function countingCollectionPageSize(id?: string, a5 = false) {
 }
 
 export function countingCollectionDefaultCount(id: CountingCollectionTemplate) {
-  if (id === 'collection-a-completer') return COMPLETION_SHAPES.length
+  if (id === 'collection-a-completer') return 3
   if (id === 'tableau-de-formes') return 3
   if (id === 'formes' || id === 'confettis') return 8
   if (id === 'verger') return 4
@@ -723,6 +727,17 @@ export function placeCountingPanelImages(panel: CountPanel, rng: Rng): CountPane
   if (!panel.circle) return panel
   const target = panel.circle.count
   const remaining = panel.contents.reduce((sum, group) => sum + group.count, 0) - target
+  if (panel.circle.icon === 'brush') {
+    const total = target + remaining
+    return { ...panel, circleLayout: {
+      columns: total,
+      rows: 1,
+      rope: { x: (panel.circleLayout ? panel.circleLayout.rope.x > 0 : rng() < .5) ? remaining : 0, columns: target },
+      symbolWidth: .8,
+      symbolHeight: .92,
+      positions: Array.from({ length: total }, (_, index) => ({ x: index + .5, y: .5 })),
+    } }
+  }
   const groupColumns = Math.ceil(Math.sqrt(target * 1.6))
   const rows = Math.ceil(target / groupColumns)
   const spareColumns = Math.ceil(remaining / rows)
@@ -842,6 +857,7 @@ export function countingCollectionItems(count: number, rng: Rng, templateId?: st
     const panels = exercise.panels.map(part => {
       if (part.base || part.basket || part.circle || part.draw || part.shelf) return part
       const count = part.contents.reduce((sum, group) => sum + group.count, 0)
+      if (exercise.id === 'pinceaux') return { ...part, scatterLayout: scatterPaintPots(count, rng) }
       const scatterHeight = wide ? undefined : NARROW_COUNTING_SYMBOL_HEIGHT
       return count > 1 ? { ...part, scatterLayout: scatterCountingObjects(count, wide ? 3 : 1.6, rng, scatterHeight) } : part
     })

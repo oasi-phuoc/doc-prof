@@ -48,6 +48,14 @@ export function scatterCountingObjects(count: number, widthRatio: number, rng: R
   return scatterCountingObjectsInArea(count, columns, rows, rng, symbolHeight)
 }
 
+export function staggerCountingObjects(count: number, columns: number, rng: Rng): CountingScatterLayout {
+  const rows = Math.ceil(count / columns)
+  const symbolWidth = .88
+  const symbolHeight = .9
+  const positions = staggeredPositions(count, columns, rows, { x: symbolWidth + GAP, y: symbolHeight + GAP }, rng)
+  return { columns, rows, symbolWidth, symbolHeight, positions }
+}
+
 export function scatterCountingObjectsInArea(count: number, columns: number, rows: number, rng: Rng, symbolHeight = SYMBOL_WIDTH): CountingScatterLayout {
   for (const scale of [1, .9, .8, .68]) {
     const width = SYMBOL_WIDTH * scale

@@ -683,6 +683,7 @@ export type MathItem = {
   systemBrace?: boolean
   /** Valeurs par case pour la décomposition (layout place-value). */
   placeParts?: string[]
+  digitPlaces?: readonly import('./digit-positions').DigitPlace[]
   /** Figure composée cotée (périmètre). */
   compositeScene?: CompositeScene
   compositeTemplate?: number

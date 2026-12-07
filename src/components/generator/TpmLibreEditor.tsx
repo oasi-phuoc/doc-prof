@@ -44,7 +44,8 @@ import type { CountIconKind } from '@/math/types'
 import { RefreshIcon } from '@/components/generator/WorksheetSheet'
 import { fractionPartsFromItem, fractionTermFr } from '@/tpm/fraction-words'
 import { hasMeasureDims, recalcTpmLibreItem } from '@/tpm/libre-recalc'
-import { NUMBER_PLACES, numberQuestion } from './libre/number-notation'
+import { DIGIT_PLACE_LABELS, availableDigitPlaces } from '@/math/digit-positions'
+import { numberQuestion } from './libre/number-notation'
 import { numberSequence } from './libre/number-sequence'
 import { buildDecompose, decomposeAnswer, decomposeError } from '@/math/decompose'
 import { algebraProblemOptions, rebuildAlgebraProblem, rollAlgebraProblem } from '@/math/word-problems'
@@ -1020,6 +1021,7 @@ function renderFields(
   if (notation) {
     const input = transientInput(transient, item, 'nombre')
     const applied = parseFrNumber(notation.value)
+    const digitPlaces = notation.digitPlaces ?? []
     return <>
       <Field label="Nombre">
         <NumInput value={notation.value} ariaLabel={`Nombre ${index + 1}`} applyWhileTyping
@@ -1029,18 +1031,24 @@ function renderFields(
             if (value !== null) patch(index, notation.apply(value))
           }} />
       </Field>
-      {notation.place && applied !== null && <Field label="Position du chiffre">
-        <LineSelect value={notation.place} ariaLabel={`Position du chiffre ${index + 1}`}
-          options={NUMBER_PLACES.filter((_, position) => applied >= 10 ** position).map((place) => ({ value: place, label: place }))}
-          onChange={(value) => {
-            const place = NUMBER_PLACES.find((entry) => entry === value)
-            if (!place) return
-            const pending = input?.value ? parseFrNumber(input.value) : null
-            const usable = pending !== null && Number.isInteger(pending) && pending <= 9999 && pending >= 10 ** NUMBER_PLACES.indexOf(place)
-            if (usable) input?.write(null)
-            patch(index, notation.apply(usable ? pending : applied, place))
-          }} />
-      </Field>}
+      {applied !== null && digitPlaces.map((place, slot) => {
+        const available = availableDigitPlaces(applied).filter(candidate => candidate === place || !digitPlaces.includes(candidate))
+        return (
+          <Field key={slot} label={`Position ${slot + 1}`}>
+            <LineSelect value={String(place)} ariaLabel={`Position ${slot + 1} du nombre ${index + 1}`}
+              options={available.map(candidate => ({ value: String(candidate), label: DIGIT_PLACE_LABELS[candidate] }))}
+              onChange={(value) => {
+                const selected = available.find(candidate => String(candidate) === value)
+                if (selected === undefined) return
+                const nextPlaces = digitPlaces.map((current, currentSlot) => currentSlot === slot ? selected : current)
+                const pending = input?.value ? parseFrNumber(input.value) : null
+                const usable = pending !== null && Number.isInteger(pending) && pending <= 9999 && pending >= 10 ** Math.max(...nextPlaces)
+                if (usable) input?.write(null)
+                patch(index, notation.apply(usable ? pending : applied, nextPlaces))
+              }} />
+          </Field>
+        )
+      })}
       <Field label="Corrigé">
         <CorrigeBox value={item.answer} ariaLabel={`Corrigé ${index + 1}`} />
       </Field>

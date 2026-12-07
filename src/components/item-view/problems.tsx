@@ -1,6 +1,7 @@
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { renderEnonceText } from '@/components/tcf/TcfQuestions'
 import { Fragment, type ReactNode } from 'react'
+import { DIGIT_PLACE_LABELS } from '@/math/digit-positions'
 import { logistiqueVisualPath } from '@/logistique/catalog'
 import { validLibreRaster } from '@/fiches/libre-metadata'
 import { logistiqueQuestionImages, logistiqueQuestionImageUrl } from '@/logistique/question-images'
@@ -730,6 +731,21 @@ export function PlaceValueRow({ item, mode }: { item: MathItem; mode: PreviewMod
   const show = mode === 'answers'
   const labels = item.labels ?? []
   const parts = item.placeParts ?? []
+  if (item.digitPlaces) {
+    return (
+      <div className="digit-position-question">
+        <p>Dans <strong>{item.prompt}</strong></p>
+        <dl>
+          {item.digitPlaces.map((place, index) => (
+            <div key={place}>
+              <dt>{DIGIT_PLACE_LABELS[place]} :</dt>
+              <dd>{show ? parts[index] : null}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    )
+  }
   if (item.cscTask?.kind === 'place-plain') {
     return (
       <div className="place-value-row is-plain" aria-label="Décomposition">

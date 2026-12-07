@@ -1,4 +1,5 @@
 import { withMathObjectQuantities } from './object-quantities'
+import { normalizeDigitPositionItem } from './digit-positions'
 import { isMeasurementWorkshop, measurementWorkshopItems } from './measurement-workshop'
 import { isWorksheetPractice, worksheetPracticeItems } from './worksheet-practice'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
@@ -620,6 +621,7 @@ export function buildPage(
       const sanitized = item.logistiqueWording
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
+      if (block.exerciseType === 'nombres-position') return normalizeDigitPositionItem(sanitized)
       if (comparisonFormat && sanitized.layout === 'compare') return { ...sanitized,
         cscTask: block.numeracyVariant === 'ligne' ? { kind: 'compare-line' as const } : undefined }
       const { countingCase } = sanitized
