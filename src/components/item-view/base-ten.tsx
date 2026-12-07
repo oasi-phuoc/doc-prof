@@ -12,17 +12,19 @@ const blocks = {
   cube: { image: cube, label: 'Unités', value: 1 },
 } as const
 
-export function BaseTenPieces({ kind, count, label, showEmpty }: {
+export function BaseTenPieces({ kind, count, label, showEmpty, verticalRods }: {
   kind: keyof typeof blocks
   count: number
   label?: string
   showEmpty?: boolean
+  verticalRods?: boolean
 }) {
   return (
     <span className="base-ten-pieces" data-base-ten-kind={kind} role={label ? 'img' : undefined} aria-label={label}>
-      {count === 0 && showEmpty ? <span aria-hidden="true">–</span> : Array.from({ length: count }, (_, i) => (
-        <img key={i} src={blocks[kind].image} alt="" />
-      ))}
+      {count === 0 && showEmpty ? <span aria-hidden="true">–</span> : Array.from({ length: count }, (_, i) =>
+        kind === 'rod' && verticalRods ? (
+          <span className="base-ten-vertical-rod" key={i}><img src={blocks.rod.image} alt="" /></span>
+        ) : <img key={i} src={blocks[kind].image} alt="" />)}
     </span>
   )
 }
@@ -67,7 +69,7 @@ export function MixedBaseTenCollection({ collection, mode }: {
     <div className="mixed-base-ten-field" style={{ '--mixed-columns': columns } as CSSProperties}>
       {pieces.map((kind, index) => <div className="mixed-base-ten-piece" key={index} style={{
         transform: `translate(${((rng() - .5) * 16).toFixed(1)}%, ${((rng() - .5) * 16).toFixed(1)}%)`,
-      }}><BaseTenPieces kind={kind} count={1} /></div>)}
+      }}><BaseTenPieces kind={kind} count={1} verticalRods /></div>)}
     </div>
     <div className="mixed-base-ten-answers">
       <span>Unités en tout <b>{mode === 'answers' ? value : ' '}</b></span>

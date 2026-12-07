@@ -1,6 +1,7 @@
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { StudyTheorySheet } from '@/components/generator/StudyTheorySheet'
-import { COMPARISON_ASSETS } from '@/math/comparison'
+import salomeWithBooks from '@/math/media/comparison-livres-salome.webp'
+import minhWithBooks from '@/math/media/comparison-livres-minh.webp'
 import type { MathItem } from '@/math/types'
 import { MathIllustratedSteps } from './math-illustrated-steps'
 import { MathTheoryPanel as Panel } from './math-theory-panel'
@@ -14,10 +15,10 @@ const examples = [
   { left: 5, right: 4, sign: '>', sentence: '5 est plus grand que 4.' },
 ]
 
-function Objects({ count, object }: { count: number; object: 'pomme' | 'cahier' }) {
-  return <span className="comparison-object-group" role="img" aria-label={`${count} ${object}${count === 1 ? '' : 's'}`}>
+function Apples({ count }: { count: number }) {
+  return <span className="comparison-object-group" role="img" aria-label={`${count} pommes`}>
     {Array.from({ length: count }, (_, index) =>
-      <img key={index} src={`/lib/images/maths/addition/${object}.png`} alt="" />)}
+      <img key={index} src="/lib/images/maths/addition/pomme.png" alt="" />)}
   </span>
 }
 
@@ -34,30 +35,42 @@ export function ComparisonTheoryView({ lesson, page }: { lesson: Lesson; page?: 
         <Panel title="Je découvre">
           <div className="comparison-discovery">
             {examples.map(({ left, right, sign, sentence }) => <figure key={sign}>
-              {visual && <div className="comparison-objects"><Objects count={left} object="pomme" /><strong>{sign}</strong><Objects count={right} object="pomme" /></div>}
+              {visual && <div className="comparison-objects"><Apples count={left} /><strong>{sign}</strong><Apples count={right} /></div>}
               <figcaption>{sentence}</figcaption>
             </figure>)}
           </div>
         </Panel>
-      </>}
-      {page !== 1 && <>
         <Panel title="Je comprends">
-          {lesson.steps.length > 0 && <ol className="picture-steps">{lesson.steps.map((step, i) => <li key={i}>{step}</li>)}</ol>}
           <p>Le côté ouvert du signe est tourné vers le plus grand nombre.</p>
-          {visual && <div className="comparison-memory" aria-label="Le signe vu dans les deux sens"><strong>2 &lt; 4</strong><strong>4 &gt; 2</strong></div>}
-        </Panel>
-        <Panel title="J’utilise">
-          <div className="comparison-in-use">
-            {visual && <WorksheetImage src={lesson.visualSrc || COMPARISON_ASSETS + 'cahiers.webp'} alt={lesson.visualAlt} />}
-            <div><p>Salomé a 5 cahiers. Minh a 4 cahiers.</p>
-              {visual && <div className="comparison-objects"><Objects count={5} object="cahier" /><strong>&gt;</strong><Objects count={4} object="cahier" /></div>}
-              {lesson.example && <p><strong>{lesson.example}</strong></p>}
-            </div>
+          <p><strong>Quel symbole utiliser ?</strong></p>
+          {lesson.steps.length > 0 && <ol className="picture-steps">{lesson.steps.map((step, i) => <li key={i}>{step}</li>)}</ol>}
+          <div className="comparison-rule-cards" aria-label="Le signe vu dans les deux sens">
+            <strong>2 &lt; 4</strong><strong>4 &gt; 2</strong>
           </div>
         </Panel>
+      </>}
+      {page !== 1 && <>
+        <Panel title="J’utilise">
+          <div className="comparison-in-use">
+            <figure>
+              {visual && <WorksheetImage src={salomeWithBooks} alt="Salomé, une jeune fille blonde, tient cinq livres." width={720} height={960} />}
+              <figcaption>Salomé a <strong>5 livres</strong>.</figcaption>
+            </figure>
+            <figure>
+              {visual && <WorksheetImage src={minhWithBooks} alt="Minh tient quatre livres." width={720} height={960} />}
+              <figcaption>Minh a <strong>4 livres</strong>.</figcaption>
+            </figure>
+          </div>
+          <p className="comparison-in-use-equation theory-mark-theme"><strong>{lesson.example}</strong></p>
+        </Panel>
         <Panel title="Je retiens" accent="summary">
-          <div className="comparison-memory">{examples.map(({ sign, sentence }) =>
-            <p key={sign}>{visual && <strong className="comparison-mark">{sign}</strong>}{sentence}</p>)}</div>
+          <div className="comparison-memory">{examples.map(({ left, right, sign, sentence }) =>
+            <figure key={sign}>
+              <strong className="comparison-summary-expression">
+                {left} <span className="comparison-mark">{sign}</span> {right}
+              </strong>
+              <figcaption>{sentence}</figcaption>
+            </figure>)}</div>
         </Panel>
       </>}
     </StudyTheorySheet>

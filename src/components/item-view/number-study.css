@@ -16,6 +16,7 @@
   text-align: center;
 }
 .number-study-card h4 { margin: 0; font-size: 1em; }
+.number-study-digits { font-size: 2em; line-height: 1; white-space: nowrap; }
 .number-study .base-ten-pieces {
   --base-ten-plate-width: 16mm;
   --base-ten-rod-width: 7mm;

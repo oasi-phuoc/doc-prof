@@ -51,7 +51,7 @@ export type MathTheoryLesson = {
   guide?: MathTheoryGuideDetails
   subtraction?: SubtractionTheoryDetails
   numberWords?: boolean | 'discovery' | 'writing'
-  numberStudy?: { kind: 'place-value' | 'parity'; page: 1 | 2 | 3 }
+  numberStudy?: { kind: 'place-value' | 'parity'; page: 1 | 2 }
   placeValueWithZero?: true
   singleStudyPage?: true
   additionSheet?: { lesson: AdditionTheoryKind; page: 1 | 2 }
@@ -64,6 +64,7 @@ type MathTheoryCourse = MathTheoryLesson & { continuation?: MathTheoryLesson[] }
 export const MATH_THEORY_PREFIX = 'math-theorie-'
 export const ARCHIVED_WRITE_NUMBERS_THEORY = `${MATH_THEORY_PREFIX}nombres-ecrire`
 export const ARCHIVED_COUNT_SHAPES_THEORY = `${MATH_THEORY_PREFIX}nombres-compter`
+export const ARCHIVED_NUMBER_COMPARISON_THEORY = `${MATH_THEORY_PREFIX}nombres-comparer`
 export const ARCHIVED_TURNED_SHAPES_THEORY = `${MATH_THEORY_PREFIX}figures-formes-tournees`
 
 export const ADDITION_THEORY = {
@@ -137,9 +138,9 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
       ['=', 'Est égal à.'],
       ['>', 'Est plus grand que.'],
     ],
-    steps: ['Compte les objets de chaque groupe.', 'Compare les deux nombres.', 'Lis la comparaison de gauche à droite.'],
+    steps: ['Compter les objets de chaque groupe.', 'Compare les deux nombres.', 'Lis la comparaison de gauche à droite.'],
     example: '5 > 4',
-    visualAlt: 'Deux personnes regardent leurs cahiers.',
+    visualAlt: 'Salomé tient cinq livres et Minh en tient quatre.',
   },
   [MEASUREMENT_TOPIC]: {
     title: 'Mesurer avec une règle',
@@ -154,7 +155,7 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
     visualAlt: 'Une règle graduée. Le segment commence à zéro et se termine à cinq centimètres.',
   },
   nombres: {
-    title: 'Lire un nombre et comprendre le zéro',
+    title: 'Unité, dizaine et centaine',
     goal: 'Une centaine vaut 100 unités. Une dizaine vaut 10 unités.',
     words: [],
     steps: [
@@ -719,7 +720,7 @@ const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEn
   plan.map(({ id, lessons, exercises, warning, takeaway, targetTopic }, index) => {
     const numeral = theoryNumerals[index] ?? String(index + 1)
     const numberStudy = topic === 'nombres' && (id === 'numeration' || id === 'pair') ? id === 'numeration' ? 'place-value' : 'parity' : undefined
-    const parts: MathTheoryLesson[] = numberStudy ? ([1, 2, 3] as const).map(page => ({
+    const parts: MathTheoryLesson[] = numberStudy ? ([1, 2] as const).map(page => ({
       title: lessonsByIllustration.get(lessons[0]!)!.title,
       ...(page === 1 ? numberStudyIntroductions[numberStudy] : { goal: '', words: [] }),
       steps: [], example: '', visualAlt: '', numberStudy: { kind: numberStudy, page }, singleStudyPage: true,
@@ -736,7 +737,9 @@ const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEn
   }),
 ]))
 
-const archivedTheoryIds = new Set([ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY])
+const archivedTheoryIds = new Set([
+  ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY,
+])
 const archivedTheoryUnits = Object.values(theoryUnitsBySourceTopic).flat().filter(({ id }) => archivedTheoryIds.has(id))
 export const mathTheoryUnitsByTopic: Record<string, MathTheoryUnit[]> = Object.fromEntries(
   Object.entries(theoryUnitsBySourceTopic).map(([sourceTopic, units]) =>
@@ -744,14 +747,14 @@ export const mathTheoryUnitsByTopic: Record<string, MathTheoryUnit[]> = Object.f
 )
 for (const [sourceTopic, units] of Object.entries(theoryUnitsBySourceTopic)) {
   for (const unit of units) {
-    if (unit.topic !== sourceTopic) (mathTheoryUnitsByTopic[unit.topic] ??= []).push(unit)
+    if (unit.topic !== sourceTopic && !archivedTheoryIds.has(unit.id)) (mathTheoryUnitsByTopic[unit.topic] ??= []).push(unit)
   }
 }
-mathTheoryUnitsByTopic[COMPARISON_TOPIC]?.push({
+(mathTheoryUnitsByTopic[COMPARISON_TOPIC] ??= []).push({
   id: COMPARISON_THEORY,
   topic: COMPARISON_TOPIC,
   label: mathTheoryLessons[COMPARISON_TOPIC]!.title,
-  exercises: [],
+  exercises: ['nombres-comparer'],
   parts: [mathTheoryLessons[COMPARISON_TOPIC]!],
 })
 mathTheoryUnitsByTopic.nombres?.unshift({

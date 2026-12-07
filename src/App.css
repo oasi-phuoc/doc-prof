@@ -351,6 +351,12 @@ html,body,#root{
 }
 .compare-side.left{text-align:center;justify-self:center}
 .compare-side.right{text-align:center;justify-self:center}
+[data-worksheet-domain="algèbre"] [data-exercise-type="nombres-comparer"] .compare-row.is-line{
+  width:fit-content;max-width:100%;grid-template-columns:minmax(3ch,max-content) 2.4em minmax(3ch,max-content);gap:.4em
+}
+[data-worksheet-domain="algèbre"] [data-exercise-type="nombres-comparer"] .is-line .compare-side.left{justify-self:end}
+[data-worksheet-domain="algèbre"] [data-exercise-type="nombres-comparer"] .is-line .compare-side.right{justify-self:start}
+[data-worksheet-domain="algèbre"] [data-exercise-type="nombres-comparer"] .compare-write{text-align:center}
 .compare-choices{display:inline-grid;grid-template-columns:repeat(3,minmax(2.2em,1fr));gap:8px;justify-items:center;align-items:center;min-width:8em}
 .compare-choice{display:inline-flex;align-items:center;justify-content:center;width:100%}
 .compare-circle{
@@ -1140,8 +1146,12 @@ html.is-margin-facing .worksheet-sheet.is-jeux.sheet-even{padding:10mm 12mm 8mm}
 }
 
 .digit-position-question p{margin:0 0 .35em}
-.digit-position-question dl{display:flex;flex-wrap:wrap;column-gap:1.65em;row-gap:.3em;margin:0}
-.digit-position-question dl>div{display:flex;align-items:center;gap:.35em;white-space:nowrap}
+.digit-position-question dl{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7em,100%),7em));gap:.3em 1.65em;margin:0
+}
+.digit-position-question dl>div{
+  display:grid;grid-template-columns:minmax(0,1fr) 8mm;align-items:center;gap:.35em;white-space:nowrap
+}
 .digit-position-question dd{
   display:grid;place-items:center;width:8mm;height:8mm;margin:0;border:1px solid var(--purple);
   color:var(--purple);font-weight:600;font-variant-numeric:tabular-nums
@@ -1152,6 +1162,10 @@ html.is-margin-facing .worksheet-sheet.is-jeux.sheet-even{padding:10mm 12mm 8mm}
 }
 .place-value-num{flex:0 0 auto;font-variant-numeric:tabular-nums;padding-top:2px}
 .place-value-eq{flex:0 0 auto;padding-top:2px}
+[data-exercise-type="nombres-decompose"] .place-value-row{
+  display:grid;grid-template-columns:5ch auto minmax(0,1fr)
+}
+[data-exercise-type="nombres-decompose"] .place-value-num{text-align:right;white-space:nowrap}
 .place-value-slots{
   flex:1 1 auto;min-width:0;display:flex;align-items:flex-start;gap:4px
 }

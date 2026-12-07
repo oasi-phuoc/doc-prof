@@ -1,7 +1,7 @@
 import { Fragment, type CSSProperties } from 'react'
-import { APPLE_TREE_LETTERS, COLLECTION_ART, CONFETTI_BOWL_LETTERS, COUNT_PICTURES, NARROW_COUNTING_SYMBOL_HEIGHT, countPictureSource, countingInstructionParts, isCountingCollectionCardTemplate, matchingPaintPots, placeCountingPanelImages, scatterPaintPots, type CountingCase, type CountIcon, type CountPanel } from '@/math/counting-collections'
+import { APPLE_TREE_LETTERS, COLLECTION_ART, CONFETTI_BOWL_LETTERS, COUNT_PICTURES, NARROW_COUNTING_SYMBOL_HEIGHT, countPictureSource, countingInstructionParts, isCountingCollectionCardTemplate, matchingPaintPots, placeCountingPanelImages, type CountingCase, type CountIcon, type CountPanel } from '@/math/counting-collections'
 import { scatterCountingObjects, staggerCountingObjects, type CountingScatterLayout } from '@/math/counting-scatter'
-import { createRng } from '@/math/rng'
+import { createRng, shuffle } from '@/math/rng'
 import type { PreviewMode } from '@/math/types'
 import './counting-collections.css'
 
@@ -103,10 +103,44 @@ function BowlOrder({ question, solved }: { question: NonNullable<CountPanel['que
   </div>
 }
 
-function CollectionPanel({ panel, solved, pictures, surface, letter, showDrawCount, varyPictureSizes, wideScatter }: {
+function PaintPots({ icons, pictures, seed, compact }: {
+  icons: readonly CountIcon[]; pictures?: Pictures; seed: number; compact: boolean
+}) {
+  const rng = createRng(seed)
+  const columns = Math.min(icons.length, compact ? 10 : 14)
+  const rows = Math.ceil(icons.length / columns)
+  const cells = shuffle(rng, Array.from({ length: columns * rows }, (_, index) => index)).slice(0, icons.length)
+  const occupiedColumns = Array<number>(columns).fill(0)
+  for (const cell of cells) {
+    const column = cell % columns
+    occupiedColumns[column] = occupiedColumns[column]! + 1
+  }
+  return (
+    <div className="count-paint-pots" style={{ '--paint-pot-rows': rows } as CSSProperties}>
+      {icons.map((icon, index) => {
+        const cell = cells[index]!
+        const column = cell % columns
+        const spreadsVertically = occupiedColumns[column] === 1
+        const x = (column + .5) * 100 / columns
+        const y = (Math.floor(cell / columns) + .5) * 100 / rows
+        // Les décalages restent dans l’espace libre autour du dessin de chaque pot.
+        const left = `calc(${x}% + ${rng() - .5} * max(0px, ${100 / columns}cqw - var(--paint-pot-size) * .62))`
+        const top = spreadsVertically
+          ? `clamp(var(--paint-pot-size) / 2, ${20 + rng() * 60}%, 100% - var(--paint-pot-size) / 2)`
+          : `calc(${y}% + ${rng() - .5} * max(0px, ${100 / rows}cqh - var(--paint-pot-size) * .96))`
+        return <span className="count-paint-pot" key={index} style={{ left, top }}>
+          <Picture icon={icon} index={index} pictures={pictures} />
+        </span>
+      })}
+    </div>
+  )
+}
+
+function CollectionPanel({ panel, solved, pictures, surface, letter, showDrawCount, varyPictureSizes, wideScatter, compact }: {
   panel: CountPanel; solved: boolean; pictures?: Pictures; surface?: keyof typeof surfacePictures; letter?: string; showDrawCount?: boolean
   varyPictureSizes?: boolean
   wideScatter: boolean
+  compact: boolean
 }) {
   const icons = panel.contents.flatMap(({ icon, count }, index) => Array.from({ length: count }, (_, i) => ({
     icon, key: i * panel.contents.length + index,
@@ -114,13 +148,9 @@ function CollectionPanel({ panel, solved, pictures, surface, letter, showDrawCou
   if (panel.draw && solved) icons.push(...Array<CountIcon>(panel.draw.count).fill(panel.draw.icon))
   const ropeCount = solved ? panel.circle?.count ?? 0 : 0
   const pots = icons.includes('potBrush')
-  const columns = pots && icons.length > 9 ? Math.min(14, Math.ceil(icons.length / 2))
-    : panel.question ? 14 : icons.length > 60 ? 11 : icons.length > 29 ? 9 : icons.length > 16 ? 7 : icons.length > 8 ? 6 : 4
-  const potColumns = pots ? Math.min(icons.length, Math.ceil(Math.sqrt(icons.length * 2.4))) : undefined
+  const columns = panel.question ? 14 : icons.length > 60 ? 11 : icons.length > 29 ? 9 : icons.length > 16 ? 7 : icons.length > 8 ? 6 : 4
   const grid = (icons: CountIcon[], rope = false) => <div className={rope ? 'count-grid count-rope' : 'count-grid'}
-    style={{ '--count-columns': columns, '--count-rows': Math.ceil(icons.length / columns), ...(potColumns && {
-      '--pot-columns': potColumns, '--pot-rows': Math.ceil(icons.length / potColumns),
-    }) } as CSSProperties}>
+    style={{ '--count-columns': columns, '--count-rows': Math.ceil(icons.length / columns) } as CSSProperties}>
     {icons.map((icon, i) => <Picture key={i} icon={icon} index={i} pictures={pictures} />)}
   </div>
   const brushRow = panel.circle?.icon === 'brush'
@@ -129,13 +159,11 @@ function CollectionPanel({ panel, solved, pictures, surface, letter, showDrawCou
     ((panel.base === 'tree' || panel.basket) && panel.fruitScale == null)
   const placed = needsPlacement ? placeCountingPanelImages(panel, createRng(icons.length * 19 + (panel.circle?.count ?? 0))) : panel
   const { applePositions, basket, basketPositions, shelf, fruitScale, circleLayout } = placed
-  const freeScatter = icons.length > 1 && !circleLayout && !basket && !shelf && !panel.base
   const savedScatter = panel.scatterLayout
-  const scatterLayout = freeScatter && pots && (!savedScatter || (savedScatter.symbolHeight ?? 0) <= savedScatter.symbolWidth)
-    ? scatterPaintPots(icons.length, createRng(icons.length))
-    : freeScatter && (!savedScatter || !wideScatter && savedScatter.symbolHeight == null)
-      ? scatterCountingObjects(icons.length, wideScatter ? 3 : 1.6, createRng(icons.length), wideScatter ? undefined : NARROW_COUNTING_SYMBOL_HEIGHT)
-      : savedScatter
+  const freeScatter = icons.length > 1 && !circleLayout && !basket && !shelf && !panel.base
+  const scatterLayout = pots ? undefined : freeScatter && (!savedScatter || !wideScatter && savedScatter.symbolHeight == null)
+    ? scatterCountingObjects(icons.length, wideScatter ? 3 : 1.6, createRng(icons.length), wideScatter ? undefined : NARROW_COUNTING_SYMBOL_HEIGHT)
+    : savedScatter
   const shelfRows = shelf && Array.from({ length: shelf.rows ?? Math.ceil(shelf.positions.length / shelf.columns) }, (_, row) => {
     const rowStart = (index: number) => shelf.rows ? Math.floor(index * shelf.positions.length / shelf.rows) : index * shelf.columns
     return shelf.positions.slice(rowStart(row), rowStart(row + 1))
@@ -172,8 +200,12 @@ function CollectionPanel({ panel, solved, pictures, surface, letter, showDrawCou
       data-scattered={Boolean(positions) || undefined} data-canopy={Boolean(applePositions) || undefined}
       data-basket={Boolean(basket) || undefined} data-shelf={Boolean(shelf) || undefined} data-brush-row={brushRow || undefined}
       data-surface={surface}
-      data-grid={(!panel.base && !positions && !basket && !shelf && !ropeCount) || undefined}>
-      {positions ? (
+      data-paint-pots={pots || undefined}
+      data-grid={(!pots && !panel.base && !positions && !basket && !shelf && !ropeCount) || undefined}>
+      {pots ? (
+        <PaintPots icons={icons} pictures={pictures} compact={compact}
+          seed={Math.round((savedScatter?.positions[0]?.x ?? 0) * 1000) + icons.length} />
+      ) : positions ? (
         <div className="count-scatter" style={{ '--count-ratio': positions.columns / positions.rows } as CSSProperties}>
           {surface && <img className="count-surface-picture" src={COLLECTION_ART + surfacePictures[surface]} alt="" />}
           {solved && circleLayout && <div className="count-scatter-rope" style={{
@@ -221,10 +253,11 @@ function CollectionPanel({ panel, solved, pictures, surface, letter, showDrawCou
   </div>
 }
 
-export function CountingCollectionsView({ exercise, mode }: { exercise: CountingCase; mode: PreviewMode }) {
+export function CountingCollectionsView({ exercise, mode, compact = false }: { exercise: CountingCase; mode: PreviewMode; compact?: boolean }) {
   const solved = mode === 'answers'
   const supports = exercise.id === 'hiver' || exercise.id === 'paires-de-moufles' || exercise.id === 'paires-de-chaussures'
   const columns = exercise.panels.length <= 2 ? exercise.panels.length
+    : exercise.id === 'bols-de-confettis' ? exercise.panels.length <= 4 ? 2 : 3
     : supports || [4, 8].includes(exercise.panels.length) || exercise.id === 'pommier-le-plus-charge' ? 2 : 3
   const street = exercise.id === 'maisons-de-la-rue'
   const wideScatter = street || exercise.panels.length === 1 && !isCountingCollectionCardTemplate(exercise.id)
@@ -294,7 +327,7 @@ export function CountingCollectionsView({ exercise, mode }: { exercise: Counting
           {exercise.panels.map((panel, i) => <Fragment key={i}>
             <div className="count-panel-step">
               <Instructions lines={panelInstructions[i] ?? []} pictures={pictures} />
-              <CollectionPanel panel={panel} solved={solved} pictures={pictures} surface={surface}
+              <CollectionPanel panel={panel} solved={solved} pictures={pictures} surface={surface} compact={compact}
                 showDrawCount={exercise.id === 'confettis'} varyPictureSizes={exercise.id === 'dessins'} wideScatter={wideScatter}
                 letter={panelLetters[exercise.id ?? '']?.[i]} />
               {panel.question && <CountQuestion question={panel.question} solved={solved} />}

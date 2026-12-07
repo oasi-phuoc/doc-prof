@@ -20,8 +20,6 @@ const figureHeightWithoutCaption: Readonly<Record<string, number>> = {
   'division/division': 340, 'division/reste': 340,
   'expressions/variable': 230, 'figures/paralleles': 318, 'fonctions/image': 235, 'grandeurs-mesures/etalon': 355,
   'multiples/diviseur': 340, 'multiples/premier': 230, 'multiplication/facteur': 230, 'multiplication/multiplication': 340,
-  'nombres/centaine': 380, 'nombres/chiffre': 230, 'nombres/dizaine': 249,
-  'nombres/nombre-naturel': 285, 'nombres/unite': 285, 'nombres/valeur-position': 230,
   'problemes/operation': 282, 'problemes/reponse': 260, 'relatifs/signe': 230,
   'soustraction/echange': 352, 'soustraction/quantite-depart': 260, 'soustraction/soustraction': 260,
   'volumes/unite-cubique': 393, 'vues-solides/vue-cote': 371, 'vues-solides/vue-dessus': 315, 'vues-solides/vue-face': 371,

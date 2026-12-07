@@ -1,10 +1,11 @@
-import { NUMBER_RIDDLE_INSTRUCTION, numberRiddle, numberRiddleOrder } from './number-riddles'
+import { NUMBER_RIDDLE_INSTRUCTION, NUMBER_RIDDLE_MAX_QUESTIONS, numberRiddle, numberRiddleOrder } from './number-riddles'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { MathItem } from './types'
 
 export const BASE_TEN_EXCHANGES = 'nombres-echanges-base-dix'
 export const NUMBER_TAGS = 'nombres-associer-ecritures'
 export const THROWING_GAME = 'nombres-jeu-de-lancers'
+export const THROWING_GAME_MAX_QUESTIONS = 4
 export const NUMBER_RIDDLES = 'nombres-qui-suis-je'
 export const LARGE_COLLECTIONS = 'nombres-compter-en-images'
 export const COMPARISON_WORKSHOP = 'nombres-atelier-comparaison'
@@ -204,7 +205,10 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
     : type===NUMBER_RIDDLES ? NUMBER_RIDDLE_INSTRUCTION : type===NUMBER_SEQUENCE?'Complète les suites.':type===NUMBER_LINE?
     selected==='intervalles'?'Colorie l’intervalle de chaque nombre avec sa couleur.':
       selected==='traits'?'Colorie la graduation de chaque nombre avec sa couleur.':'Écris les nombres indiqués par les flèches.':''
-  return {instruction,items:Array.from({length: beams ? Math.min(count, COLOR_BEAMS_MAX_DISCS) : count},(_,i)=>{
+  const maximum = beams ? COLOR_BEAMS_MAX_DISCS
+    : type === THROWING_GAME ? THROWING_GAME_MAX_QUESTIONS
+      : type === NUMBER_RIDDLES ? NUMBER_RIDDLE_MAX_QUESTIONS : count
+  return {instruction,items:Array.from({length: Math.min(count, maximum)},(_,i)=>{
     const numberWorkshop=make(i)
     return {layout:'text',numberWorkshop,answer:answer(numberWorkshop), ...(beams ? { hideItemNumber: true } : {})}
   })}

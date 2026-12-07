@@ -4,7 +4,7 @@ import { logistiqueModuleCapacities } from '@/logistique/generate'
 import { isOralComprehensionExercise } from '@/components/generator/page-helpers'
 import { grammarEligibleCount } from '@/grammaire/curriculum/generate'
 import { maxQuestionsFor } from '@/components/generator/generator-derived'
-import { APPLE_TREE_LETTERS, COUNT_COLLECTIONS, COUNT_COLLECTION_SUPPORT_MAX, COUNT_TEN_GROUP_MAX, isCountingCollectionSupportTemplate } from '@/math/counting-collections'
+import { APPLE_TREE_LETTERS, CONFETTI_BOWL_LETTERS, COUNT_COLLECTIONS, COUNT_COLLECTION_SUPPORT_MAX, COUNT_TEN_GROUP_MAX, countingCollectionQuestionLimit, isCountingCollectionSupportTemplate } from '@/math/counting-collections'
 import { cscQuestionLimit } from '@/tcm-csc/catalog'
 import {
   defaultCalliPhraseCount,
@@ -294,8 +294,9 @@ const maxQuestions = (logisticsCap === undefined ? undefined : Math.max(1, logis
     ? santeDefinitionFormatFor(activeBlock.santeDefinitionFormat) : santePractice.kind }) : undefined)
   ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && isCountingCollectionSupportTemplate(activeBlock.countingCollectionTemplate) ? COUNT_COLLECTION_SUPPORT_MAX : undefined)
   ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'pommier-le-plus-charge' ? APPLE_TREE_LETTERS.length : undefined)
-  ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'tableau-de-formes' ? 3 : undefined)
   ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'groupes-de-dix' ? COUNT_TEN_GROUP_MAX : undefined)
+  ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'bols-de-confettis' ? CONFETTI_BOWL_LETTERS.length : undefined)
+  ?? (activeBlock.exerciseType === COUNT_COLLECTIONS ? countingCollectionQuestionLimit(activeBlock.countingCollectionTemplate) : undefined)
   ?? (colorBeamsVariant(activeBlock.exerciseType, activeBlock.numeracyVariant) ? COLOR_BEAMS_MAX_DISCS : undefined)
   ?? exerciseTypeById[activeBlock.exerciseType]?.maxCount
   ?? cscQuestionLimit(activeBlock.exerciseType)

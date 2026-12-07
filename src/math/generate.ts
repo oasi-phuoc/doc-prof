@@ -476,7 +476,8 @@ function buildSingleBlock(
     Math.min(config.count, type?.maxCount ?? config.count),
     rng,
     difficulty,
-    numberRangeFrom(config),
+    numberRangeFrom(config) ?? (config.domain === 'algèbre' && config.exerciseType === 'nombres-comparer'
+      ? { min: 1, max: 100, decimals: false } : undefined),
     config.quadLibre ? config.quadShapes : undefined,
     worksheetSeed,
     config.orderAscending,
@@ -890,7 +891,8 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
     case NUMBER_LINE:
     case CALCULATION_CHAIN: return a5 ? 2 : 4
     case BASE_TEN_EXCHANGES: return a5 ? 1 : 2
-    case NUMBER_RIDDLES:
+    case THROWING_GAME: return a5 ? 1 : 2
+    case NUMBER_RIDDLES: return a5 ? 1 : 4
     case NUMBER_TAGS: return a5 ? 1 : 3
     case 'nombres-groupements': return a5 || largeText || block.items.some(item => item.baseTen &&
       item.baseTen.hundreds + item.baseTen.tens + item.baseTen.ones > 39) ? 1 : 2
@@ -908,7 +910,6 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
     case FISHING_ADDITION:
     case SUM_BUBBLES:
     case LARGE_COLLECTIONS:
-    case THROWING_GAME:
     case GRID_TRAILS:
     case SNACK_TABLE: return 1
   }
@@ -951,7 +952,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       })
     }
     const flowsWithAlgebra = (block: WorksheetBlock) => page.domain === 'algèbre' &&
-      ![CONNECT_NUMBERS, COUNT_COLLECTIONS, LARGE_COLLECTIONS, THROWING_GAME].includes(block.exerciseType) &&
+      ![CONNECT_NUMBERS, COUNT_COLLECTIONS, LARGE_COLLECTIONS, THROWING_GAME, NUMBER_RIDDLES].includes(block.exerciseType) &&
       !isMathTopicGlossary(block.exerciseType) &&
       !isMentalTable(block.exerciseType) && !isWorksheetPractice(block.exerciseType)
     const hasFullPageContent = (block: WorksheetBlock) =>

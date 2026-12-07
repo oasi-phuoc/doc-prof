@@ -26,6 +26,25 @@
 .base-ten-pieces[data-base-ten-kind="rod"] { --base-ten-piece-width: var(--base-ten-rod-width, 11mm); }
 .base-ten-pieces[data-base-ten-kind="cube"] { --base-ten-piece-width: var(--base-ten-cube-width, 3.5mm); }
 
+.base-ten-vertical-rod {
+  position: relative;
+  flex: none;
+  width: calc(var(--base-ten-piece-width) * 167 / 516);
+  height: var(--base-ten-piece-width);
+}
+.base-ten-vertical-rod > img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--base-ten-piece-width);
+  height: auto;
+  max-width: none;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.mixed-base-ten-field .base-ten-vertical-rod {
+  --base-ten-piece-width: min(11mm, var(--mixed-cell-height, 11mm));
+}
+
 .a5-half .math-base-ten {
   --base-ten-plate-width: 12mm;
   --base-ten-rod-width: 9.5mm;

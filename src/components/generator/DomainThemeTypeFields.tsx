@@ -851,6 +851,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               ) : null}
               {activePage.domain === 'acm' ||
               activePage.domain === 'santé' ||
+              (activePage.domain === 'algèbre' && activeBlock.topic === 'nombres') ||
               isReperage ||
               isPhraseDomain ||
               isJeuxDomain ||

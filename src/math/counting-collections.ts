@@ -7,7 +7,8 @@ export const COLLECTION_ART = '/lib/images/maths/collections/'
 export const APPLE_TREE_LETTERS = 'ABCDEF'
 export const APPLE_TREE_MIN = 3
 export const APPLE_TREE_DEFAULT = 4
-export const CONFETTI_BOWL_LETTERS = 'ABCD'
+export const CONFETTI_BOWL_LETTERS = 'ABCDEFGHI'
+export const CONFETTI_BOWL_DEFAULT = 4
 export const COUNT_TEN_GROUP_MAX = 8
 export const NARROW_COUNTING_SYMBOL_HEIGHT = .36
 
@@ -334,9 +335,10 @@ export const COUNTING_CASES = [
   },
   {
     id: 'bols-de-confettis',
-    title: 'Quatre bols de confettis',
+    title: 'Les bols de confettis',
     instructions: ['Comptez les confettis dans chaque bol.', 'Rangez les bols en commençant par celui qui a le moins de confettis.'],
-    panels: [...CONFETTI_BOWL_LETTERS].map((letter, index) => panel(`Bol ${letter}`, 'confetti', [23, 16, 19, 12][index]!)),
+    panels: [...CONFETTI_BOWL_LETTERS.slice(0, CONFETTI_BOWL_DEFAULT)]
+      .map((letter, index) => panel(`Bol ${letter}`, 'confetti', [23, 16, 19, 12][index]!)),
     questions: [{ text: 'Écrivez les lettres dans l’ordre.', answer: 'D, B, C, A' }],
   },
   {
@@ -400,13 +402,24 @@ export function isCountingCollectionSupportTemplate(id?: string): id is 'hiver' 
   return id === 'hiver' || id === 'paires-de-moufles' || id === 'paires-de-chaussures'
 }
 
+const twoQuestionCollections = new Set([
+  'paquets-d-oeufs', 'paniers', 'places-des-pots', 'etoiles-et-lunes', 'maison-a-decorer',
+  'reserve-de-peinture', 'fete', 'planetes-en-groupes', 'maisons-de-la-rue', 'pommes-a-partager', 'tableau-de-formes',
+])
+
+export function countingCollectionQuestionLimit(id?: string): number | undefined {
+  if (id && twoQuestionCollections.has(id)) return 2
+  if (id === 'collection-a-completer') return 3
+  return undefined
+}
+
 export function countingCollectionPageSize(id?: string, a5 = false) {
   if (id === 'pommes-a-partager' || id === 'dessins' || id === 'pommier-le-plus-charge' || isCountingCollectionSupportTemplate(id)) return 1
-  if (id === 'tableau-de-formes') return 3
+  if (id === 'tableau-de-formes') return 2
   if (id === 'groupes-de-dix') return COUNT_TEN_GROUP_MAX
   if (isCountingCollectionCardTemplate(id)) return 8
   if (id === 'collection-a-completer') return a5 ? 2 : 3
-  if (id === 'pinceaux') return a5 ? 1 : 2
+  if (id === 'pinceaux' || id === 'places-des-pots' || id === 'maison-a-decorer' || id === 'fete') return a5 ? 1 : 2
   if (id === 'espace' || id === 'planetes-en-groupes') return 2
   const template: CountingCase | undefined = countingCollectionTemplateFor(id)
   if (!a5 && template?.panels.length === 1 && !template.animals && (template.questions?.length ?? 0) <= 2) return 2
@@ -414,13 +427,18 @@ export function countingCollectionPageSize(id?: string, a5 = false) {
 }
 
 export function countingCollectionDefaultCount(id: CountingCollectionTemplate) {
+  if (id === 'bols-de-confettis') return CONFETTI_BOWL_DEFAULT
   if (id === 'collection-a-completer') return 3
-  if (id === 'tableau-de-formes') return 3
+  if (id === 'tableau-de-formes') return 2
   if (id === 'formes' || id === 'confettis') return 8
   if (id === 'verger') return 4
   if (id === 'pommier-le-plus-charge') return APPLE_TREE_DEFAULT
   if (id === 'pinceaux' || id === 'planetes-en-groupes' || id === 'groupes-de-dix') return 2
   return 1
+}
+
+export function countingCollectionBowlCount(count: number) {
+  return count < 2 ? CONFETTI_BOWL_DEFAULT : Math.min(CONFETTI_BOWL_LETTERS.length, Math.round(count))
 }
 
 export function countingCollectionAppleTreeCount(count: number, quantities?: Readonly<Record<string, number>>) {
@@ -605,12 +623,14 @@ function varyCountingCase(entry: CountingCase, rng: Rng, index: number, quantity
           ? [entry.instructions[0]!, 'Écrivez toutes les lettres qui répondent à chaque question.'] : entry.instructions }
     }
     case 'bols-de-confettis': {
-      const values = unique(11, 14, CONFETTI_BOWL_LETTERS.length).map((value, i) => collectionQuantity(i, value, entry.panels[i]!))
-      const order = [...values.keys()].sort((x, y) => values[x]! - values[y]!).map(i => CONFETTI_BOWL_LETTERS[i])
-      const lesson = countPanels(values)
-      const instructions = new Set(values).size === values.length ? lesson.instructions
-        : [...lesson.instructions, 'Si deux bols ont le même nombre, écrivez leurs lettres dans l’ordre alphabétique.']
-      return { ...lesson, instructions, questions: answers([order.join(', ')]) }
+      const letters = [...CONFETTI_BOWL_LETTERS.slice(0, groupCount ?? CONFETTI_BOWL_DEFAULT)]
+      const values = unique(11, 14, letters.length).map((value, index) =>
+        quantity(`collection-${index + 1}`, `Bol ${letters[index]}`, value))
+      const order = [...values.keys()].sort((x, y) => values[x]! - values[y]!).map(i => letters[i])
+      const panels = letters.map((letter, index) => panel(`Bol ${letter}`, 'confetti', values[index]!))
+      const instructions = new Set(values).size === values.length ? entry.instructions
+        : [...entry.instructions, 'Si deux bols ont le même nombre, écrivez leurs lettres dans l’ordre alphabétique.']
+      return { ...entry, panels, instructions, questions: answers([order.join(', ')]) }
     }
     case 'maison-a-decorer': {
       const houses = quantity('maisons', 'Maisons à décorer', b, 1, 18)
@@ -808,10 +828,13 @@ export function countingCollectionItems(count: number, rng: Rng, templateId?: st
   const shapeTable = selected?.id === 'tableau-de-formes'
   const tenGroups = selected?.id === 'groupes-de-dix'
   const appleTrees = selected?.id === 'pommier-le-plus-charge'
+  const confettiBowls = selected?.id === 'bols-de-confettis'
   const linkedCards = shapeTable || tenGroups
-  const linkedCount = tenGroups ? Math.min(COUNT_TEN_GROUP_MAX, Math.max(2, count)) : count
-  const countLimit = linkedCards || appleTrees ? 1 : groupedSupports ? COUNT_COLLECTION_SUPPORT_MAX : count
-  const groupCount = appleTrees ? countingCollectionAppleTreeCount(count, quantities) : tenGroups ? linkedCount : undefined
+  const questionLimit = countingCollectionQuestionLimit(selected?.id) ?? count
+  const linkedCount = tenGroups ? Math.min(COUNT_TEN_GROUP_MAX, Math.max(2, count)) : Math.min(count, questionLimit)
+  const countLimit = linkedCards || appleTrees || confettiBowls ? 1 : groupedSupports ? COUNT_COLLECTION_SUPPORT_MAX : questionLimit
+  const groupCount = appleTrees ? countingCollectionAppleTreeCount(count, quantities)
+    : confettiBowls ? countingCollectionBowlCount(count) : tenGroups ? linkedCount : undefined
   const cases = selected ? Array.from({ length: Math.min(count, countLimit) }, () => selected)
     : count >= COUNTING_CASES.length ? COUNTING_CASES : shuffle(rng, COUNTING_CASES).slice(0, count)
   const completionShapes = selected?.id === 'collection-a-completer' ? shuffle(rng, COMPLETION_SHAPES) : undefined
@@ -835,7 +858,7 @@ export function countingCollectionItems(count: number, rng: Rng, templateId?: st
       cardKinds?.[index % cardKinds.length], groupCount), quantityFields }
   })
   const cardCases = linkedCards ? variations.flatMap(entry => entry.panels.slice(0, linkedCount).map((part, index) => ({
-    ...entry, panels: [part], instructions: shapeTable ? entry.instructions.slice(0, count) : entry.instructions,
+    ...entry, panels: [part], instructions: shapeTable ? entry.instructions.slice(0, linkedCount) : entry.instructions,
     questions: index === entry.panels.length - 1 ? entry.questions : undefined,
     quantityFields: index === 0 ? entry.quantityFields : undefined,
   }))) : variations

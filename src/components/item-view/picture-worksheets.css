@@ -7,11 +7,14 @@
 .comparison-objects strong { color: #7037a7; font-size: 1.3em; }
 .comparison-object-group { display: grid; grid-template-columns: repeat(3, minmax(0, 6mm)); place-content: center; min-height: 12mm; flex-wrap: wrap; }
 .comparison-object-group img { width: 100%; aspect-ratio: 1; object-fit: contain; }
-.comparison-in-use { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; gap: 3mm; text-align: center; }
-.comparison-in-use > div:only-child { grid-column: 1 / -1; }
-.comparison-in-use img:not(.comparison-object-group img) { display: block; margin-inline: auto; width: 100%; height: 22mm; object-fit: contain; }
+.comparison-in-use { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; text-align: center; }
+.comparison-in-use img { display: block; margin: 0 auto 2mm; width: 100%; height: 96mm; object-fit: contain; }
+.comparison-in-use-equation { text-align: center; font-size: 1.7em; }
+.comparison-rule-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; text-align: center; }
+.comparison-rule-cards strong { border: 1px solid #d9d4dc; border-radius: 1.6mm; padding: .35em; }
 .comparison-memory { grid-template-columns: repeat(auto-fit, minmax(22mm, 1fr)); text-align: center; gap: 1.4mm; }
-.comparison-mark { display: inline-grid; place-items: center; margin-inline-end: .35em; border-radius: 50%; border: 1px solid #8e446a; min-width: 1.2em; color: #73304f; line-height: 1.1; }
+.comparison-summary-expression { display: inline-flex; align-items: center; gap: .22em; font-size: 1.25em; margin-bottom: .2em; }
+.comparison-mark { display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid #8e446a; width: 1.35em; height: 1.35em; color: #73304f; line-height: 1; }
 .picture-theory .picture-steps { margin: 0 0 1mm; padding-inline-start: 5mm; }
 .ruler-glossary > div { display: grid; grid-template-columns: minmax(22mm, 1fr) minmax(0, 3fr); gap: 2mm; }
 .ruler-glossary dt { font-weight: 700; }
@@ -200,7 +203,7 @@
 :is(.a5-half, .a5-preview-half) .picture-theory { --addition-gap: 1.2mm; --addition-padding: 1.15mm; font-size: 10pt; }
 :is(.a5-half, .a5-preview-half) .picture-theory h2 { font-size: 17pt; }
 :is(.a5-half, .a5-preview-half) .picture-theory h3 { font-size: 11pt; }
-:is(.a5-half, .a5-preview-half) .comparison-in-use img:not(.comparison-object-group img) { height: 12mm; }
+:is(.a5-half, .a5-preview-half) .comparison-in-use img { height: 55mm; }
 :is(.a5-half, .a5-preview-half) .comparison-object-group { grid-template-columns: repeat(3, minmax(0, 4mm)); min-height: 8mm; }
 :is(.a5-half, .a5-preview-half) .picture-ruler { max-height: 21mm; }
 :is(.a5-half, .a5-preview-half) .picture-honeycomb { max-height: 87mm; }

@@ -5,10 +5,10 @@ export type IllustratedGlossaryEntry = readonly [id: string, term: string, defin
 
 export const MATH_GLOSSARY_TOPICS = {
   nombres: [
-    ["nombre-naturel", "Nombre naturel", "Nombre entier qui sert à compter. Les nombres naturels commencent à 0.", "Les trois pommes correspondent au nombre 3."],
+    ["nombre-naturel", "Nombre naturel", "Nombre entier qui sert à compter. Les nombres naturels commencent à 0.", "Les nombres naturels commencent par 0, 1, 2 et 3."],
     ["chiffre", "Chiffre", "Signe qui sert à écrire un nombre. Il existe dix chiffres, de 0 à 9.", "Le nombre 407 s’écrit avec les chiffres 4, 0 et 7."],
-    ["unite", "Unité", "Un seul élément. Dans un nombre entier, le chiffre des unités est tout à droite.", "Une pomme représente une unité."],
-    ["dizaine", "Dizaine", "Groupe de dix unités.", "Une barre verte contient dix cubes alignés."],
+    ["unite", "Unité", "Un seul élément. Dans un nombre entier, le chiffre des unités est tout à droite.", "Un cube vert représente une unité."],
+    ["dizaine", "Dizaine", "Groupe de dix unités.", "Une barre bleue contient dix cubes alignés."],
     ["centaine", "Centaine", "Groupe de cent unités ou de dix dizaines.", "Une plaque contient 10 rangées de 10 cubes."],
     ["valeur-position", "Valeur de position", "Valeur que prend un chiffre selon sa place. Dans 352, le 5 vaut 50.", "Dans 352, le 5 est celui des dizaines."],
   ],

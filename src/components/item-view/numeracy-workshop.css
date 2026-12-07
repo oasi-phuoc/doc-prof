@@ -62,6 +62,7 @@
 [data-subject="carres"] .large-number-objects i{width:2.6mm;height:2.6mm;margin:auto;background:#d96470;border:1px solid #a34551}
 .large-number-objects [data-added]{outline:1px solid #289856;border-radius:50%}
 .numeracy-throw-boards{display:grid;grid-template-columns:repeat(2,1fr);gap:.45em;margin:.25em 0}
+.exercise-grid:has(> .exercise-item + .exercise-item) .numeracy-throw-boards{grid-template-columns:repeat(4,minmax(0,1fr))}
 .numeracy-throw-boards section{border:1px solid #6d9eb6;border-radius:.4em;padding:.25em;text-align:center;background:#edf8fa}
 .numeracy-throw-zone{display:grid;grid-template-columns:2em 1fr;align-items:center;min-height:1.35em;border-top:1px solid #91b8c6}
 .numeracy-throw-zone span{display:flex;gap:.19em;flex-wrap:wrap}
@@ -93,14 +94,16 @@
 
 .sheet-body [data-exercise-type="nombres-qui-suis-je"] .exercise-grid { grid-auto-rows: 1fr; }
 [data-exercise-type="nombres-qui-suis-je"] :is(.exercise-item, .item-content) { align-self: stretch; }
+[data-exercise-type="nombres-qui-suis-je"] .exercise-item { padding-block: 4px; }
 .numeracy-riddle {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
   gap: 2mm;
   width: 100%;
   height: 100%;
   min-height: 28mm;
   align-items: stretch;
+  line-height: 1.28;
 }
 .numeracy-riddle > :is(ol, .numeracy-riddle-numbers) {
   border: 1px solid #8b9eb0;
@@ -111,4 +114,11 @@
 .numeracy-riddle > ol { padding-inline-start: 1.75em; }
 .numeracy-riddle-numbers { position: relative; }
 .numeracy-riddle-numbers b { position: absolute; transform: translate(-50%, -50%); }
-.numeracy-riddle-numbers [data-match] { color: #226b4a; }
+.numeracy-riddle-numbers [data-match] {
+  color: #226b4a;
+  background: #e4f4e9;
+  border: 1.5px solid currentColor;
+  border-radius: .3em;
+  padding: .03em .22em;
+  print-color-adjust: exact;
+}

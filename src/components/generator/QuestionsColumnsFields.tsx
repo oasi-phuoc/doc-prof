@@ -3,8 +3,8 @@ import { isWorksheetPractice } from '@/math/worksheet-practice'
 import { isMeasurementWorkshop } from '@/math/measurement-workshop'
 import { chartExerciseTypes } from '@/math/reading-charts'
 import { isPortraitComparison } from '@/math/comparison'
-import { colorBeamsVariant } from '@/math/numeracy-workshop'
-import { APPLE_TREE_MIN, COUNT_COLLECTIONS, countingCollectionAppleTreeCount, isCountingCollectionSupportTemplate } from '@/math/counting-collections'
+import { colorBeamsVariant, NUMBER_RIDDLES, THROWING_GAME } from '@/math/numeracy-workshop'
+import { APPLE_TREE_MIN, COUNT_COLLECTIONS, countingCollectionAppleTreeCount, countingCollectionBowlCount, countingCollectionQuestionLimit, isCountingCollectionSupportTemplate } from '@/math/counting-collections'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { mathTheoryTopic } from '@/math/theory-lessons'
 import { isMathTopicGlossary, mathGlossaryBank } from '@/math/glossary-banks'
@@ -234,8 +234,11 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const grammarAudioOnly = isAudioOnlyGrammarCo(activeBlock.exerciseType,activeBlock.grammarCoLevel,activeBlock.grammarCoAudioId)
   const countsGroups = activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'groupes-de-dix'
   const countsAppleTrees = activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'pommier-le-plus-charge'
-  const questionMin = countsAppleTrees ? APPLE_TREE_MIN : isTransform ? 3 : activeBlock.exerciseType === 'tcm-csc-ex14' || countsGroups ? 2 : 1
+  const countsBowls = activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'bols-de-confettis'
+  const questionMin = countsAppleTrees ? APPLE_TREE_MIN : isTransform ? 3 : activeBlock.exerciseType === 'tcm-csc-ex14' || countsGroups || countsBowls ? 2 : 1
   const countsSupports = activeBlock.exerciseType === COUNT_COLLECTIONS && isCountingCollectionSupportTemplate(activeBlock.countingCollectionTemplate)
+  const limitsCollectionQuestions = activeBlock.exerciseType === COUNT_COLLECTIONS &&
+    countingCollectionQuestionLimit(activeBlock.countingCollectionTemplate) !== undefined
   const countsRugs = countsSupports && activeBlock.countingCollectionTemplate === 'paires-de-chaussures'
   const countsDiscs = colorBeamsVariant(activeBlock.exerciseType, activeBlock.numeracyVariant)
   const cscQuestionHint = activeBlock.exerciseType === 'tcm-csc-ex03' ? 'Nombres à entourer, 1 point chacun.'
@@ -455,7 +458,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               <div className="select-shell" data-control-help>
                 <div className="help-field-heading">
                   <label htmlFor={quantityId}>
-                    {countsDiscs ? 'Disques' : countsAppleTrees ? 'Pommiers' : countsSupports ? (countsRugs ? 'Tapis' : 'Tables') : countsGroups ? 'Groupes' : grammarSituations?'SITUATIONS':isTransform
+                    {countsBowls ? 'Bols' : countsDiscs ? 'Disques' : countsAppleTrees ? 'Pommiers' : countsSupports ? (countsRugs ? 'Tapis' : 'Tables') : countsGroups ? 'Groupes' : grammarSituations?'SITUATIONS':isTransform
                       ? 'Sommets'
                       : isReperage
                         ? 'Questions'
@@ -472,7 +475,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   aria-describedby={quantityHelp ? `${quantityId}-help` : undefined}
                   className={`pill-input${questionsInputOverflow ? ' is-overflow' : ''}`}
                   aria-label={
-                    countsDiscs ? 'Nombre de disques' : countsAppleTrees ? 'Nombre de pommiers' : countsSupports ? (countsRugs ? 'Nombre de tapis' : 'Nombre de tables') : countsGroups ? 'Nombre de groupes' : isTransform ? 'Nombre de sommets' : grammarSituations?'Nombre de situations':isSoutienLignes
+                    countsBowls ? 'Nombre de bols' : countsDiscs ? 'Nombre de disques' : countsAppleTrees ? 'Nombre de pommiers' : countsSupports ? (countsRugs ? 'Nombre de tapis' : 'Nombre de tables') : countsGroups ? 'Nombre de groupes' : isTransform ? 'Nombre de sommets' : grammarSituations?'Nombre de situations':isSoutienLignes
                       ? 'Nombre de lignes'
                       : isSoutienMotsCount
                         ? 'Nombre de mots'
@@ -492,8 +495,10 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   max={maxQuestions}
                   step={1}
                   value={santeReading ? Math.min(activeBlock.tcfExercise?.questions.length ?? activeBlock.count, maxQuestions)
+                    : countsBowls ? countingCollectionBowlCount(activeBlock.count)
                     : countsAppleTrees ? countingCollectionAppleTreeCount(activeBlock.count, activeBlock.countingCollectionQuantities)
-                      : countsDiscs || countsGroups || countsSupports ? Math.min(maxQuestions, Math.max(questionMin, activeBlock.count)) : activeBlock.count}
+                      : countsDiscs || countsGroups || countsSupports || limitsCollectionQuestions || [THROWING_GAME, NUMBER_RIDDLES].includes(activeBlock.exerciseType)
+                        ? Math.min(maxQuestions, Math.max(questionMin, activeBlock.count)) : activeBlock.count}
                   onChange={(event) => {
                     const next = Math.max(
                       questionMin,

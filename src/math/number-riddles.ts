@@ -86,7 +86,7 @@ const models: readonly Model[] = [
 
 const candidates = Array.from({ length: 990 }, (_, index) => digits(index + 10))
 
-export const NUMBER_RIDDLE_MODELS = models.length
+export const NUMBER_RIDDLE_MAX_QUESTIONS = 8
 export const NUMBER_RIDDLE_INSTRUCTION = 'Lis les indices. Entoure le seul nombre qui convient.'
 
 export function numberRiddleOrder(rng: Rng): number[] {
