@@ -12,7 +12,7 @@ import { subtractionTheoryForType } from '@/math/subtraction-theory'
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isMathProblemHelpType } from '@/math/problem-help'
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
-import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionPageSize, countingCollectionTemplateFor } from '@/math/counting-collections'
+import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount, countingCollectionTemplateFor } from '@/math/counting-collections'
 import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, NUMBER_SEQUENCE, type NumeracyVariantType } from '@/math/numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, workshopFigureCount, type GeometryWorkshopType } from '@/math/geometry-workshop'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
@@ -24,6 +24,7 @@ import { TcfCeFormatControl, TcfCeTextFontControl } from './TcfCeFormatControl'
 import { PhraseImageLabelControls } from './PhraseImageLabelControls'
 import { GrammarCoLevelControl } from './GrammarCoLevelControl'
 import { GrammarLevelControl } from './GrammarLevelControl'
+import { CountingCollectionSettings } from './CountingCollectionSettings'
 import { grammarSupportChange, GrammarSupportPicker } from './GrammarSupportPicker'
 import { CurriculumSupportPicker } from './CurriculumSupportPicker'
 import { canReplaceActivitySupport } from './SupportBankSelect'
@@ -181,6 +182,13 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items
       .filter(item => item.grammar?.readingPart?.kind === 'question').length
     : undefined
+  const countingItems = activeBlock.exerciseType === COUNT_COLLECTIONS
+    ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items : undefined
+  const countingStart = countingItems?.length ? worksheets.flatMap((sheet, index) =>
+    (sheet.configIndex ?? index) === pageIndex
+      ? sheet.blocks.filter((block, blockIndex) => (block.sourceBlockIndex ?? blockIndex) === safeBlockIndex)
+      : [],
+  )[0]?.exerciseIndex : undefined
   const santeLevels = activePage.domain === 'santé' ? santeMenuLevels(activeBlock.topic) : []
   const santeMenuLevel = santeLevelForMenu(activeBlock.exerciseType, santeLevels)
   const santeBodyGame = activeBlock.exerciseType === BODY_GAME_TYPE
@@ -769,17 +777,24 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {Object.entries(numeracyVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>
               )}
-              {activeBlock.exerciseType === COUNT_COLLECTIONS && (
+              {activeBlock.exerciseType === COUNT_COLLECTIONS && <>
                 <SelectBox label="Modèle de l’exercice" value={countingCollectionTemplateFor(activeBlock.countingCollectionTemplate)?.id ?? ''}
                   onChange={value => {
                     const template = countingCollectionTemplateFor(value)
                     if (template) updatePage({ ...clearLibreContentFreeze(), countingCollectionTemplate: template.id,
-                      count: countingCollectionPageSize(template.id) })
+                      countingCollectionQuantities: undefined, count: countingCollectionDefaultCount(template.id) })
                   }}>
                   {!countingCollectionTemplateFor(activeBlock.countingCollectionTemplate) && <option value="" disabled>Choisir un modèle</option>}
                   {COUNTING_CASES.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
                 </SelectBox>
-              )}
+                {countingItems && <CountingCollectionSettings
+                  key={`${pageIndex}:${safeBlockIndex}`}
+                  items={countingItems}
+                  firstExerciseNumber={countingStart ?? 1}
+                  quantities={activeBlock.countingCollectionQuantities}
+                  onChange={(countingCollectionQuantities) => updatePage({ ...clearLibreContentFreeze(), countingCollectionQuantities })}
+                />}
+              </>}
               {activeBlock.exerciseType === NUMBER_SEQUENCE && (
                 <SelectBox label="Pas de la suite" value={String(activeBlock.sequenceIncrement ?? 'auto')}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), sequenceIncrement: value === 'auto' ? undefined : Number(value) })}>

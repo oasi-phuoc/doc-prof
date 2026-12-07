@@ -5,6 +5,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
   return {
     countingFrenchCase: page.countingFrenchCase,
     countingCollectionTemplate: page.countingCollectionTemplate,
+    countingCollectionQuantities: page.countingCollectionQuantities,
     libreId: page.libreId,
     a5RightLibre: page.a5RightLibre,
     logistiqueBankRevision: page.logistiqueBankRevision,
@@ -181,6 +182,7 @@ export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig
     grammarSupportId: block.grammarSupportId,
     grammarDocumentCount:block.grammarDocumentCount,grammarPageBreakAfterQuestionIds:block.grammarPageBreakAfterQuestionIds,
     grammarScenarioExercises: block.grammarScenarioExercises,
+    countingCollectionQuantities: block.countingCollectionQuantities,
     etreTheoryLayout: block.etreTheoryLayout,
     studyTableWidths: block.studyTableWidths,
     ...(page.domain === 'grammaire' ? {

@@ -63,6 +63,7 @@ import { int, pick, shuffle, type Rng } from './rng'
 import type {
   ArithOp,
   Difficulty,
+  ExerciseBlock,
   Figure,
   MathItem,
 } from './types'
@@ -120,7 +121,8 @@ export function generateItems(
   shapes?: Figure[],
   worksheetSeed?: number,
   orderAscending?: boolean,
-  coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; countingFrenchCase?: number; countingCollectionTemplate?: CountingCollectionTemplate; realMap?: import('./types').RealMapSettings; diceOutcome?: DiceOutcome; targetShape?: TargetShape; figureCompletionVariant?: FigureCompletionVariant } & LineArithmeticSettings,
+  coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; countingFrenchCase?: number; countingCollectionTemplate?: CountingCollectionTemplate; realMap?: import('./types').RealMapSettings; diceOutcome?: DiceOutcome; targetShape?: TargetShape; figureCompletionVariant?: FigureCompletionVariant } &
+    Pick<ExerciseBlock, 'countingCollectionQuantities'> & LineArithmeticSettings,
 ): MathItem[] {
   const line = lineArithmeticItems(typeId, count, rng, difficulty, range, coordOptions)
   if (line) return line
@@ -130,7 +132,9 @@ export function generateItems(
   if (constructionsForShape) return constructionsForShape
   if (typeId === 'figures-nommer') return schoolNamingFigures(count, rng)
   if (typeId === CONNECT_NUMBERS) return numberDrawingItems(count, rng)
-  if (typeId === COUNT_COLLECTIONS) return countingCollectionItems(count, rng, coordOptions?.countingCollectionTemplate)
+  if (typeId === COUNT_COLLECTIONS) {
+    return countingCollectionItems(count, rng, coordOptions?.countingCollectionTemplate, coordOptions?.countingCollectionQuantities)
+  }
   if (isProblemStudyType(typeId)) return problemStudyItems(typeId, count, rng)
   const measurement = measurementPictures(typeId, count, rng)
   if (measurement) return measurement

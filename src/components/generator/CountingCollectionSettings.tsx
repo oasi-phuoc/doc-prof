@@ -1,0 +1,74 @@
+import { useState } from 'react'
+import type { CountingCollectionQuantityField } from '@/math/counting-collections'
+import type { ExerciseBlock, MathItem } from '@/math/types'
+
+type QuantityOverrides = ExerciseBlock['countingCollectionQuantities']
+
+function QuantityField({ field, onChange }: { field: CountingCollectionQuantityField; onChange: (value: number) => void }) {
+  const [draft, setDraft] = useState<string | null>(null)
+  const step = field.step ?? 1
+  return (
+    <label className="select-shell">
+      <span>{field.label}</span>
+      <input
+        className="pill-input"
+        type="number"
+        inputMode="numeric"
+        min={field.min}
+        max={field.max}
+        step={step}
+        value={draft ?? field.value}
+        onChange={(event) => setDraft(event.currentTarget.value)}
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter') return
+          event.preventDefault()
+          event.currentTarget.blur()
+        }}
+        onBlur={({ currentTarget }) => {
+          if (draft === null) return
+          setDraft(null)
+          const entered = currentTarget.valueAsNumber
+          if (!Number.isFinite(entered)) return
+          const upper = Math.floor((field.max - field.min) / step)
+          const steps = Math.min(upper, Math.max(0, Math.round((entered - field.min) / step)))
+          const value = field.min + steps * step
+          if (value !== field.value) onChange(value)
+        }}
+      />
+    </label>
+  )
+}
+
+export function CountingCollectionSettings({ items, firstExerciseNumber, quantities, onChange }: {
+  items: readonly MathItem[]
+  firstExerciseNumber: number
+  quantities: QuantityOverrides
+  onChange: (quantities: QuantityOverrides) => void
+}) {
+  const exercises = items.flatMap(({ countingCase }, index) => {
+    if (!countingCase) return []
+    const fields = countingCase.quantityFields
+    return fields?.length ? [{ key: index, title: countingCase.title, number: firstExerciseNumber + index, fields }] : []
+  })
+  if (!exercises.length) return null
+
+  return (
+    <details className="libre-theory-block">
+      <summary>Nombre d’objets par question</summary>
+      {exercises.map(({ key, title, number, fields }) => (
+        <fieldset className="m-0 min-w-0 border-0 p-0" key={key}>
+          <legend>Exercice {number} · {title}</legend>
+          {fields.map((field) => (
+            <QuantityField key={field.key} field={field}
+              onChange={value => onChange({ ...quantities, [field.key]: value })} />
+          ))}
+        </fieldset>
+      ))}
+      {quantities && Object.keys(quantities).length > 0 && (
+        <button type="button" className="button small secondary" onClick={() => onChange(undefined)}>
+          Rétablir les quantités
+        </button>
+      )}
+    </details>
+  )
+}

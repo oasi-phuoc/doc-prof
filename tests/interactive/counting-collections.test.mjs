@@ -1,0 +1,255 @@
+import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import test from 'node:test'
+
+const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-loader.cjs')
+const { COUNT_COLLECTIONS, COUNTING_CASES, countPictureSource, countingCollectionDefaultCount, countingCollectionItems,
+  countingInstructionParts, matchingPaintPots } = load(root + '/src/math/counting-collections.ts')
+const { createRng } = load(root + '/src/math/rng.ts')
+
+function generate(id, { count = 1, seed = 27, quantities } = {}) {
+  return countingCollectionItems(count, createRng(seed), id, quantities)
+}
+
+function panelTotal(panel) {
+  return panel.contents.reduce((sum, { count }) => sum + count, 0)
+}
+
+function checkDrawingAndCorrection(item) {
+  const { panels, questions = [] } = item.countingCase
+  for (const panel of panels) {
+    const total = panelTotal(panel)
+    if (panel.count != null) assert.equal(panel.count, total)
+    if (panel.circle) assert(panel.circle.count > 0 && panel.circle.count <= total)
+    if (panel.applePositions) assert.equal(panel.applePositions.length, total)
+    if (panel.basketPositions) assert.equal(panel.basketPositions.length, total)
+    if (panel.shelf) assert.equal(panel.shelf.positions.filter(Boolean).length, total)
+  }
+  const answers = [
+    ...questions.map(({ answer }) => answer),
+    ...panels.flatMap(panel => [panel.question?.answer, panel.count, panel.draw?.count, panel.circle?.count]),
+  ].filter(value => value != null)
+  assert.equal(item.answer, answers.join(' · '))
+}
+
+test('les 25 modèles exposent des quantités et gardent le tirage sans réglage', () => {
+  assert.equal(COUNTING_CASES.length, 25)
+  for (const { id } of COUNTING_CASES) {
+    const [item] = generate(id)
+    assert.equal(item.countingCase.id, id)
+    const { quantityFields } = item.countingCase
+    assert(quantityFields?.length, id)
+    assert.equal(new Set(quantityFields.map(({ key }) => key)).size, quantityFields.length, id)
+    for (const field of quantityFields) {
+      assert(field.key && field.label, id)
+      assert(Number.isInteger(field.value), `${id} · ${field.label}`)
+      assert(field.value >= field.min && field.value <= field.max, `${id} · ${field.label}`)
+    }
+    assert.deepEqual(generate(id, { quantities: {} }), [item], id)
+    checkDrawingAndCorrection(item)
+  }
+})
+
+test('Verger propose dix fruits distincts dans des cadres, sans pommier', () => {
+  const fruits = new Map()
+  for (let seed = 0; seed < 40; seed++) {
+    const [{ countingCase }] = generate('verger', { seed })
+    assert.equal(countingCase.title, 'Verger')
+    assert.equal(countingCase.panels.length, 4)
+    assert.equal(new Set(countingCase.panels.map(({ label }) => label)).size, 4)
+    for (const panel of countingCase.panels) {
+      assert.equal(panel.base, undefined)
+      assert.equal(panel.basket, undefined)
+      assert.equal(panel.contents.length, 1)
+      assert.equal(panel.count, panelTotal(panel))
+      const [{ icon }] = panel.contents
+      const src = countPictureSource(icon)
+      assert(src && existsSync(root + '/public' + src), icon)
+      fruits.set(panel.label, src)
+    }
+  }
+  assert.deepEqual([...fruits.keys()].sort(), ['Bananes', 'Cerises', 'Citrons', 'Fraises', 'Kiwis', 'Oranges', 'Poires', 'Pommes', 'Prunes', 'Pêches'].sort())
+  assert.equal(new Set(fruits.values()).size, 10)
+})
+
+test('Pinceaux associe les mêmes pots pleins et vides et entoure le nombre de pots vides', () => {
+  for (let seed = 0; seed < 12; seed++) {
+    const [item] = generate('pinceaux', { seed })
+    const { panels: [pots, brushes], pictures } = item.countingCase
+    const filled = pots.contents.find(({ icon }) => icon === 'potBrush')
+    const empty = pots.contents.find(({ icon }) => icon === 'pot')
+    assert(filled.count > 0)
+    assert(empty.count > 0)
+    assert.equal(pots.question.answer, empty.count)
+    assert.equal(brushes.circle.count, empty.count)
+    assert(panelTotal(brushes) >= empty.count)
+    const pair = matchingPaintPots(pictures.pot)
+    assert.equal(pair.pot.replace('-empty-', '-filled-'), pair.potBrush)
+    for (const icon of Object.values(pair)) assert(existsSync(root + '/public' + countPictureSource(icon)), icon)
+    checkDrawingAndCorrection(item)
+  }
+})
+
+test('Otarie et Dessins calculent les réponses à partir des collections illustrées', () => {
+  for (let seed = 0; seed < 12; seed++) {
+    const [otarie] = generate('otarie', { seed })
+    const exercise = otarie.countingCase
+    const predators = exercise.animals.filter(({ count }) => count != null)
+    assert.equal(predators.length, 3)
+    assert.equal(exercise.questions[0].answer, panelTotal(exercise.panels[0]) - predators.reduce((sum, { count }) => sum + count, 0))
+    for (const { label, count } of predators) {
+      assert(exercise.instructions.some(line => line.toLowerCase().includes(`${label.toLowerCase()} mange ${count} poissons`)), label)
+    }
+    checkDrawingAndCorrection(otarie)
+
+    const [drawings] = generate('dessins', { seed })
+    const { panels: [{ contents }], questions, instructions } = drawings.countingCase
+    const fish = contents.filter(({ icon }) => icon.startsWith('classroom-fish-')).reduce((sum, { count }) => sum + count, 0)
+    const houses = contents.filter(({ icon }) => icon.startsWith('classroom-house-')).reduce((sum, { count }) => sum + count, 0)
+    assert.deepEqual(questions.map(({ answer }) => answer), [fish + 2, houses])
+    assert(instructions.some(line => /Laura et Mia sont deux filles/u.test(line)))
+    checkDrawingAndCorrection(drawings)
+  }
+})
+
+test('les quantités de Pinceaux sont indépendantes pour chaque exercice de la feuille', () => {
+  const quantities = {
+    '1:pinceaux:pots-pleins': 11, '1:pinceaux:pots-vides': 6, '1:pinceaux:pinceaux-disponibles': 10,
+    '2:pinceaux:pots-pleins': 12, '2:pinceaux:pots-vides': 7, '2:pinceaux:pinceaux-disponibles': 13,
+  }
+  const items = generate('pinceaux', { count: 2, quantities })
+  assert.equal(items.length, 2)
+  items.forEach((item, index) => {
+    const { panels: [pots, brushes], quantityFields } = item.countingCase
+    const prefix = `${index + 1}:pinceaux:`
+    const empty = quantities[prefix + 'pots-vides']
+    assert.equal(pots.contents.find(({ icon }) => icon === 'potBrush').count, quantities[prefix + 'pots-pleins'])
+    assert.equal(pots.contents.find(({ icon }) => icon === 'pot').count, empty)
+    assert.equal(pots.question.answer, empty)
+    assert.equal(brushes.circle.count, empty)
+    assert.equal(panelTotal(brushes), quantities[prefix + 'pinceaux-disponibles'])
+    for (const { key, value } of quantityFields) if (key in quantities) assert.equal(value, quantities[key], key)
+    checkDrawingAndCorrection(item)
+  })
+})
+
+test('les réglages actualisent les consignes, les nombres dessinés et les réponses liées', () => {
+  const [otarie] = generate('otarie', { quantities: {
+    '1:otarie:poissons': 70, '1:otarie:dauphin': 22, '1:otarie:orque': 16, '1:otarie:requin': 19,
+  } })
+  const { panels, animals, instructions, questions } = otarie.countingCase
+  assert.equal(panelTotal(panels[0]), 70)
+  assert.deepEqual(animals.map(({ count }) => count), [22, 16, 19, undefined])
+  assert.match(instructions.join(' '), /dauphin mange 22 poissons.*orque mange 16 poissons.*requin mange 19 poissons/u)
+  assert.equal(questions[0].answer, 13)
+  checkDrawingAndCorrection(otarie)
+
+  const [dessins] = generate('dessins', { quantities: { '1:dessins:poissons': 13, '1:dessins:maisons': 8 } })
+  assert.equal(panelTotal(dessins.countingCase.panels[0]), 21)
+  assert.deepEqual(dessins.countingCase.questions.map(({ answer }) => answer), [15, 8])
+  checkDrawingAndCorrection(dessins)
+
+  const quantities = Object.fromEntries([8, 14, 17, 19].map((value, index) => [`1:verger:collection-${index + 1}`, value]))
+  const [verger] = generate('verger', { quantities })
+  assert.deepEqual(verger.countingCase.panels.map(panelTotal), [8, 14, 17, 19])
+  checkDrawingAndCorrection(verger)
+})
+
+test('les paquets d’œufs utilisent des boîtes de quatre, avec quotient et reste', () => {
+  const [item] = generate('paquets-d-oeufs', { quantities: { '1:paquets-d-oeufs:oeufs': 19 } })
+  const { panels, questions, instructions, instructionPicture } = item.countingCase
+  assert.equal(panelTotal(panels[0]), 19)
+  assert.match(instructions.join(' '), /(?:boîtes|groupes) de 4/u)
+  assert.equal(instructionPicture.icon, 'eggCartonFour')
+  assert(existsSync(root + '/public' + countPictureSource(instructionPicture.icon)))
+  assert.deepEqual(questions.map(({ answer }) => answer), [4, 3])
+  checkDrawingAndCorrection(item)
+})
+
+test('Compléter la collection utilise les cinq silhouettes d’étoiles sur ses cinq exercices', () => {
+  const id = 'collection-a-completer'
+  const count = countingCollectionDefaultCount(id)
+  assert.equal(count, 5)
+  const silhouettes = generate(id, { count }).map(item => {
+    const { panels: [given, missing], questions } = item.countingCase
+    const icon = given.contents[0].icon
+    assert.equal(missing.draw.icon, icon)
+    assert.equal(questions[0].answer, missing.draw.count)
+    assert(existsSync(root + '/public' + countPictureSource(icon)), icon)
+    checkDrawingAndCorrection(item)
+    return icon
+  })
+  assert.deepEqual(silhouettes.sort(), Array.from({ length: 5 }, (_, i) => `completion-star-${i + 1}`))
+})
+
+test('les paniers gardent une seule variété de pomme pour toute une génération', () => {
+  const varieties = new Set()
+  for (let seed = 0; seed < 12; seed++) {
+    const items = generate('paniers', { count: 3, seed })
+    const apple = items[0].countingCase.pictures.apple
+    const picture = countPictureSource(apple)
+    assert.match(apple, /^basket-apple-(?:[1-9]|10)$/u)
+    assert(existsSync(root + '/public' + picture), apple)
+    for (const item of items) {
+      const { panels: [firstBasket, secondBasket], instructions, pictures, questions } = item.countingCase
+      assert.deepEqual(firstBasket.contents.map(({ icon }) => icon), ['apple'])
+      const instructionApple = instructions.flatMap(countingInstructionParts).find(({ icon }) => icon === 'apple')
+      assert(instructionApple)
+      assert.equal(countPictureSource(pictures[instructionApple.icon]), picture)
+      assert.equal(countPictureSource(pictures[firstBasket.contents[0].icon]), picture)
+      assert.equal(questions[0].answer, panelTotal(firstBasket) + panelTotal(secondBasket))
+      checkDrawingAndCorrection(item)
+    }
+    assert.deepEqual(generate('paniers', { count: 3, seed }), items)
+    varieties.add(apple)
+  }
+  assert(varieties.size > 1, 'une nouvelle série peut choisir une autre variété')
+})
+
+test('les objets à compter sont dispersés sans chevauchement et les supports structurés gardent leur disposition', () => {
+  for (const id of ['verger', 'dessins', 'otarie']) {
+    const [{ countingCase }] = generate(id)
+    for (const panel of countingCase.panels) {
+      const { positions, columns, rows, symbolWidth } = panel.scatterLayout
+      const half = symbolWidth / 2
+      assert.equal(positions.length, panelTotal(panel), id)
+      assert(new Set(positions.map(({ x }) => Math.round(x * 100))).size > columns, id)
+      assert(new Set(positions.map(({ y }) => Math.round(y * 100))).size > rows, id)
+      positions.forEach(({ x, y }, index) => {
+        assert(x >= half && x <= columns - half && y >= half && y <= rows - half, id)
+        for (const other of positions.slice(index + 1)) {
+          assert(Math.abs(x - other.x) >= symbolWidth || Math.abs(y - other.y) >= symbolWidth, id)
+        }
+      })
+    }
+  }
+
+  for (const id of ['pinceaux', 'paniers', 'pommier-le-plus-charge', 'places-des-pots', 'groupes-de-dix']) {
+    const [{ countingCase }] = generate(id)
+    assert(countingCase.panels.every(({ scatterLayout }) => scatterLayout === undefined), id)
+  }
+})
+
+test('les quantités persistent dans une recette enregistrée et une ancienne collection garde ses données', () => {
+  const { buildPage } = load(root + '/src/math/generate.ts')
+  const { parseFicheRecipe } = load(root + '/src/fiches/recipe.ts')
+  const page = {
+    domain: 'algèbre', topic: 'nombres', exerciseType: COUNT_COLLECTIONS, difficulty: 'moyen', count: 1, columns: 1,
+    countingCollectionTemplate: 'dessins',
+    countingCollectionQuantities: { '1:dessins:poissons': 13, '1:dessins:maisons': 8 },
+  }
+  const saved = parseFicheRecipe(JSON.parse(JSON.stringify({
+    version: 1, pages: [page], seed: 27, institutional: {}, evalMode: false,
+    pointsPerQuestion: 1, libreMode: false, libreSnapshot: null,
+  })))
+  assert(saved)
+  assert.deepEqual(saved.pages[0].countingCollectionQuantities, page.countingCollectionQuantities)
+  const [block] = buildPage(saved.pages[0], saved.seed).blocks
+  assert.deepEqual(block.items[0].countingCase.questions.map(({ answer }) => answer), [15, 8])
+
+  const [item] = generate('dessins')
+  const { quantityFields, ...countingCase } = item.countingCase
+  const [oldBlock] = buildPage({ ...page, countingCollectionQuantities: undefined, libreItems: [{ ...item, countingCase }] }, 49).blocks
+  assert.deepEqual(oldBlock.items[0].countingCase, countingCase)
+})
