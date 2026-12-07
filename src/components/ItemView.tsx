@@ -464,7 +464,7 @@ export function ItemView({
         {item.layout === 'select' && !item.problemStudy && <SelectPillsRow item={oralItem} mode={mode} />}
         {item.layout === 'theory' && (
           item.mathTheory ? <MathTheoryView lesson={item.mathTheory} studyLayout={mathStudyLayout} studyPage={mathStudyPage}
-            compact={compactMathStudy} mode={mode} /> : <TheoryBlockView item={item} mode={mode} study={studyTheory} />
+            compact={compactMathStudy} /> : <TheoryBlockView item={item} study={studyTheory} />
         )}
         {item.layout === 'glossary' && item.glossary ? (
           <div className={item.glossary.figure ? 'glossary-card' : 'glossary-card without-figure'}>

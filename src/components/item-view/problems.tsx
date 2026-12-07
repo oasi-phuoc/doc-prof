@@ -304,14 +304,14 @@ function TheoryExamplesView({
   )
 }
 
-export function TheoryBlockView({ item, mode = 'student', study = false }: { item: MathItem; mode?: PreviewMode; study?: boolean }) {
+export function TheoryBlockView({ item, study = false }: { item: MathItem; study?: boolean }) {
   const block = item.theoryBlock
   if (!block) return null
-  if (study) return <TheoryBlockContent block={block} mode={mode} study />
+  if (study) return <TheoryBlockContent block={block} study />
   const figure = item.logistiqueGlossaryFigure
   if (item.grammarTheoryPart) return (
     <div className="grammar-falc-step" data-falc-part={item.grammarTheoryPart}>
-      <TheoryBlockContent block={block} mode={mode} />
+      <TheoryBlockContent block={block} />
     </div>
   )
   if (figure) {
@@ -322,11 +322,11 @@ export function TheoryBlockView({ item, mode = 'student', study = false }: { ite
           <WorksheetImage src={figure.src} alt={figure.alt} />
           {figure.caption && <figcaption>{figure.caption}</figcaption>}
         </figure>
-        <TheoryBlockContent block={block} mode={mode} />
+        <TheoryBlockContent block={block} />
       </div>
     )
   }
-  return <TheoryBlockContent block={block} mode={mode} />
+  return <TheoryBlockContent block={block} />
 }
 
 function InfoNoticeIcon() {
@@ -355,10 +355,10 @@ function AttentionNoticeIcon() {
   )
 }
 
-function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheoryBlock; mode: PreviewMode; study?: boolean }) {
+function TheoryBlockContent({ block, study = false }: { block: GrammarTheoryBlock; study?: boolean }) {
   if (block.kind === 'section') {
     if (study) return <div className="theory-section-content">
-      {block.blocks.map((child, index) => <TheoryBlockContent key={index} block={child} mode={mode} study />)}
+      {block.blocks.map((child, index) => <TheoryBlockContent key={index} block={child} study />)}
     </div>
     const sectionLabels = {
       regarder: 'Je regarde',
@@ -383,7 +383,7 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
         <div className="theory-section-content">
           <h4 className="theory-heading is-sub">{sectionLabels[block.role]}</h4>
           {block.blocks.map((child, index) => (
-            <TheoryBlockContent key={`${child.kind}-${index}`} block={child} mode={mode} />
+            <TheoryBlockContent key={`${child.kind}-${index}`} block={child} />
           ))}
         </div>
       </section>
@@ -458,24 +458,23 @@ function TheoryBlockContent({ block, mode, study = false }: { block: GrammarTheo
   }
   if (block.kind === 'practice') {
     return (
-      <div className="theory-practice">
-        {block.instruction && (!study || !genericStudyLabel(block.instruction)) && <p className="theory-practice-instruction">{block.instruction}</p>}
-        <ol>
-          {block.items.map(({ prompt, answer, explanation }, index) => {
-            const [before, after] = prompt.split('___', 2)
-            if (study && after === undefined) return <li key={index}>
-              {prompt}
-              {mode === 'answers'
-                ? <strong className="theory-practice-answer">{answer}</strong>
-                : <span className="theory-practice-answer theory-practice-blank" aria-label="réponse à écrire" role="img" />}
-              {mode === 'answers' && explanation && <p className="theory-practice-explanation">{explanation}</p>}
-            </li>
-            return <li key={index}>
-              <span>{before}{mode === 'answers' ? <strong>{answer}</strong> : <span className="theory-practice-blank inline-answer-line" aria-label="mot à compléter" role="img" />}{after}</span>
-              {mode === 'answers' && <p className="theory-practice-explanation">{explanation}</p>}
-            </li>
-          })}
-        </ol>
+      <div className="theory-worked-examples">
+        {block.items.map(({ prompt, answer, explanation }, index) => {
+          const parts = prompt.split(/_{3,}/u)
+          return (
+            <div key={index}>
+              {parts.length === 2 ? (
+                <p><TheoryRichText text={parts[0]!} /><strong><TheoryRichText text={answer} /></strong><TheoryRichText text={parts[1]!} /></p>
+              ) : (
+                <>
+                  {parts.length === 1 && prompt && <p><TheoryRichText text={prompt} /></p>}
+                  <p><strong><TheoryRichText text={answer} /></strong></p>
+                </>
+              )}
+              {explanation && <p><TheoryRichText text={explanation} /></p>}
+            </div>
+          )
+        })}
       </div>
     )
   }

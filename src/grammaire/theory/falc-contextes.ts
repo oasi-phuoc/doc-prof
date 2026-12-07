@@ -149,8 +149,8 @@ export const falcContextualLessons: Readonly<Record<string, ContextualLesson | u
     'Tu peux répondre {c}de rien{/c} ou « avec plaisir » quand quelqu’un te remercie.',
     'Dans « Ça va bien, merci » ou « Merci, bonne journée », merci fait aussi partie de l’échange.',
   ], 'Complète avec « merci » ou « de rien ». Regarde qui parle.', [
-    exercise('On te prête un stylo. Tu dis « ___ ! »', 'Merci', 'Tu remercies la personne qui te prête le stylo.'),
-    exercise('Tu rends service. La personne te dit merci. Tu réponds « ___ ! »', 'De rien', 'Tu réponds à la personne qui remercie.'),
+    exercise('On me prête un stylo. Je dis « ___ ! »', 'Merci', 'Je remercie la personne qui me prête le stylo.'),
+    exercise('Je rends service. On me dit merci. Je réponds « ___ ! »', 'De rien', 'Je réponds à la personne qui me remercie.'),
   ], reference('Exemples de formules', ['Pour remercier', 'Pour répondre'], [
     ['Merci pour ton aide.', 'De rien !'],
     ['Merci beaucoup !', 'Avec plaisir !'],

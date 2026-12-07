@@ -75,14 +75,14 @@ export const falcPractices: Readonly<Record<string, Practice | undefined>> = {
   j2: fill('Le bus est parti il y a une minute. Il ___ partir.', 'vient de', 'va', '« Vient de » indique ici que le départ vient de se produire.'),
   j3: fill('Lina écoute la radio et prépare le repas en même temps. Elle écoute la radio ___ le repas.', 'en préparant', 'en préparer', 'Le gérondif « en préparant » présente la deuxième action faite en même temps.'),
   j4: fill('Ce soir, nous ___ préparer le dîner ensemble.', 'allons', 'allez', 'Au futur proche, écris « nous allons », puis l’infinitif.'),
-  j5: fill('Demain, vous ___ à la gare à 10 heures. Utilise le futur simple.', 'arriverez', 'arriverons', 'Avec « vous », le futur simple prend la fin « -ez ». '),
-  o1: fill('Annonce cette décision avec « aller » et l’infinitif. « Je vais ___ le cabinet. »', 'appeler', 'appellerai', 'Au futur proche, « vais » est suivi de l’infinitif « appeler ». '),
+  j5: fill('Demain, vous ___ à la gare à 10 heures.', 'arriverez', 'arriverons', 'Avec « vous », le futur simple prend la fin « -ez ». '),
+  o1: fill('J’annonce ma décision. « Je vais ___ le cabinet. »', 'appeler', 'appellerai', 'Au futur proche, « vais » est suivi de l’infinitif « appeler ». '),
   o2: fill('Le repas sera terminé avant que nous sortions. Quand nous aurons ___, nous sortirons.', 'mangé', 'manger', '« Aurons mangé » indique l’action déjà finie avant la sortie.'),
   o3: fill('Demain, le temps est incertain. S’il ___, nous prendrons le bus.', 'pleut', 'pleuvra', 'Après « si » qui introduit cette condition possible, utilise le présent.'),
 
   j6: fill('Les employés ouvrent la salle. À la forme passive, « La salle est ___ par les employés. »', 'ouverte', 'ouvert', '« Ouverte » s’accorde avec « la salle », féminin singulier.'),
   j7: fill('Mon frère dit « J’arrive à midi. » Je rapporte ses paroles. « Mon frère dit ___ arrive à midi. »', 'qu’il', 'que je', '« Je » désigne mon frère dans ses mots. Quand je parle de lui, j’utilise « il ». '),
-  j8: fill('Demande un service avec « pouvoir » au conditionnel. « Est-ce que vous ___ fermer la porte ? »', 'pourriez', 'pouviez', '« Pourriez » sert ici à demander un service avec politesse.'),
+  j8: fill('Je demande un service avec politesse. « Est-ce que vous ___ fermer la porte ? »', 'pourriez', 'pouviez', '« Pourriez » sert ici à demander un service avec politesse.'),
   j9: fill('J’imagine une situation. Si j’___ plus de temps, je viendrais avec toi.', 'avais', 'aurais', 'Après « si » dans cette situation imaginée, écris l’imparfait.'),
   j10: fill('Le train est parti. Si j’étais arrivé plus tôt, je l’___ pris.', 'aurais', 'aurai', '« Aurais pris » parle d’une action passée qui n’a pas eu lieu.'),
 

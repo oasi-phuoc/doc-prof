@@ -15,7 +15,7 @@ export function GrammarTheoryReading({ items, mode }: { items: MathItem[]; mode:
             <div className="grammar-theory-item is-falc" key={item.libreId ?? index}>
               {item.societeSupport
                 ? <SocieteSupportView support={item.societeSupport} mode={mode} />
-                : <TheoryBlockView item={item} mode={mode} study />}
+                : <TheoryBlockView item={item} study />}
             </div>
           ))} />
         </div>

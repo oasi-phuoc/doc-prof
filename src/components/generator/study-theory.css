@@ -3,7 +3,7 @@
   --addition-gap: 2mm;
   --study-size: calc(12pt * var(--app-font-scale, 1));
   --theory-size: var(--study-size);
-  --study-image-height: 30mm;
+  --study-image-height: 36mm;
   font-size: var(--study-size);
   line-height: 1.35;
   min-width: 0;
@@ -25,13 +25,13 @@
 }
 .study-theory :is(.exercise-item, .item-content, .theory-section-content) { min-width: 0; }
 .study-theory :is(.theory-text, .theory-paragraph, .theory-heading, .theory-table, .theory-image-table,
-  .theory-example, .theory-examples, .theory-examples-block, .theory-practice, .theory-notice) { margin-block: 0; }
+  .theory-example, .theory-examples, .theory-examples-block, .theory-worked-examples, .theory-notice) { margin-block: 0; }
 .study-theory .theory-heading.is-sub { font-size: 1.06em; }
 .study-theory :is(.theory-paragraph, .theory-examples, .theory-examples-label) { line-height: inherit; text-align: left; }
 .study-theory :is(.theory-table, .theory-image-table, .theory-tabs) { font-size: 1em; line-height: 1.28; }
 .study-theory .theory-table :is(th, td) { padding: .85mm 1.5mm; overflow-wrap: anywhere; }
 .study-theory .theory-table-illustration { text-align: center; vertical-align: middle; }
-.study-theory .theory-table-illustration img { display: block; width: 100%; height: 26mm; object-fit: contain; }
+.study-theory .theory-table-illustration img { display: block; width: 100%; height: 30mm; object-fit: contain; }
 .study-theory .theory-image-table td { border: 0; padding: .5mm 1mm; }
 .study-theory .theory-image-table td + td { border-inline-start: 1px solid #d8d4d0; }
 .study-theory .theory-image-table img { height: var(--study-image-height); background: transparent; }
@@ -39,11 +39,9 @@
 .study-theory .grammar-support-image img { max-height: var(--study-image-height); object-fit: contain; }
 .study-theory .grammar-support-image { text-align: center; }
 .study-theory .grammar-support-image figcaption { font-size: .93em; line-height: 1.25; }
-.study-theory :is(.theory-practice, .theory-notice, .theory-attention-box) { border: 0; padding: 0; background: none; }
+.study-theory :is(.theory-notice, .theory-attention-box) { border: 0; padding: 0; background: none; }
 .study-theory .theory-attention-label { display: none; }
-.study-theory .theory-practice ol { list-style: none; padding: 0; counter-reset: study-step; }
-.study-theory .theory-practice li { position: relative; padding-inline-start: 1.9em; counter-increment: study-step; }
-.study-theory :is(.theory-examples-block.is-numeros .theory-examples li:not(.is-ligne), .theory-practice li)::before {
+.study-theory .theory-examples-block.is-numeros .theory-examples li:not(.is-ligne)::before {
   display: grid;
   place-items: center;
   width: 1.35em;
@@ -55,9 +53,6 @@
   font-weight: 700;
 }
 .study-theory .theory-examples-block.is-numeros .theory-examples li:not(.is-ligne)::before { content: counter(theory-ex); }
-.study-theory .theory-practice li::before { content: counter(study-step); position: absolute; inset-inline-start: 0; top: 0; }
-.study-theory .theory-practice-answer { display: block; }
-.study-theory .theory-practice-answer.theory-practice-blank { width: min(100%, 24em); height: 1.15em; }
 .study-theory .study-theory-pair { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--addition-gap); }
 .study-theory-words { display: grid; gap: .4em; }
 .study-theory-words dt { font-weight: 700; color: var(--addition-outline); }
@@ -103,7 +98,7 @@
 
 .a5-half .addition-theory.study-theory {
   --study-size: calc(9.7pt * var(--app-font-scale, 1));
-  --study-image-height: 23mm;
+  --study-image-height: 27mm;
   --addition-gap: 1.65mm;
   --addition-padding: 1.25mm;
   line-height: 1.25;
@@ -112,7 +107,7 @@
 .a5-half .study-theory .addition-theory-frame { border-radius: 1.65mm; }
 .a5-half .study-theory-blocks { gap: .85mm; }
 .a5-half .study-theory .theory-table :is(th, td) { padding: .6mm 1.1mm; }
-.a5-half .study-theory .theory-table-illustration img { height: 20mm; }
+.a5-half .study-theory .theory-table-illustration img { height: 23mm; }
 .a5-half .study-theory .theory-image-table :is(td, th) { padding: .35mm .65mm; }
 .a5-half .study-theory .theory-image-table img { height: var(--study-image-height); }
 .a5-half .study-theory .societe-cantons-table { font-size: 10pt; }

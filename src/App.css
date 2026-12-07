@@ -12,6 +12,7 @@
   --calli-rule:#9aa3ad;
   --calli-margin:#c45c5c;
   --paper:#fff;
+  --theory-table-blue:#e4f2fa;
   --purple:#7c3aed;
   --lavender:color-mix(in srgb, var(--purple) 14%, #fff);
   --blue:#4f46e5;
@@ -564,9 +565,6 @@ html,body,#root{
 .theory-section .theory-examples-block.is-puces .theory-tabs.is-puces .theory-tab-marker::before{
   background:var(--theory-accent)
 }
-.theory-section .theory-table.has-col-head thead th{
-  background:color-mix(in srgb,var(--theory-accent) 16%,#fff)
-}
 .theory-section .theory-attention-label{color:var(--theory-accent)}
 .theory-section .theory-attention-box{border-color:var(--theory-accent)}
 .theory-section .theory-astuce-icon{border-color:var(--theory-accent);color:var(--theory-accent)}
@@ -671,6 +669,12 @@ html,body,#root{
 }
 .theory-table.has-col-head thead th{
   font-weight:700;background:color-mix(in srgb,var(--purple) 16%,#fff);color:var(--ink)
+}
+:is(.study-theory, .layout-theory, .grammar-theory-reading)
+  :is(.theory-table.has-col-head, .theory-image-table.has-column-headings, .societe-cantons-table,
+     .addition-theory-columns, .subtraction-column) > thead > tr > th {
+  background: var(--theory-table-blue);
+  print-color-adjust: exact;
 }
 .theory-table.has-row-head tbody th{
   font-weight:700;background:transparent;text-align:left
@@ -7162,12 +7166,9 @@ textarea.pill-input,
   text-align: center;
 }
 .grammar-theory-item .theory-scene-example { margin-top: .25em; }
-.theory-practice { border: 1px solid #8996a4; padding: .5em .7em; border-radius: .25em; }
-.theory-practice-instruction { margin: 0 0 .35em; font-weight: 700; }
-.theory-practice ol { margin: 0; padding-left: 1.2em; }
-.theory-practice li + li { margin-top: .35em; }
-.theory-practice-blank { display: inline-block; min-width: 4em; border-bottom: 1px solid currentColor; }
-.theory-practice-explanation { margin: 0; }
+.theory-worked-examples { display: grid; gap: .55em; }
+.theory-worked-examples p { margin: 0; }
+.theory-worked-examples strong { color: var(--purple); }
 .a5-half .is-grammar-scenario .tcf-qcm-texte {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -7200,27 +7201,18 @@ textarea.pill-input,
 .grammar-falc-step[data-falc-part="title"] .theory-heading {
   border-bottom: 2px solid var(--falc-accent);
 }
-.grammar-falc-step[data-falc-part="discovery"] :is(.theory-image-table, .theory-table) {
-  outline: 1px solid var(--falc-accent);
-  outline-offset: -1px;
-}
-.grammar-falc-step[data-falc-part="discovery"] :is(figcaption, thead th) {
+.grammar-falc-step[data-falc-part="discovery"] figcaption {
   background: color-mix(in srgb, var(--falc-accent) 10%, white);
 }
 .grammar-falc-step[data-falc-part="discovery"] .theory-scene-example {
   font-weight: 700;
 }
-.grammar-falc-step[data-falc-part="rule"] {
+.grammar-falc-step[data-falc-part="rule"]:not(:has(.theory-table, .theory-image-table)) {
   --falc-accent: var(--theory-expliquer, #18a66a);
   background: color-mix(in srgb, var(--falc-accent) 11%, white);
   border-radius: .25em;
   box-shadow: inset 0 0 0 1px var(--falc-accent);
   padding-inline: .45em;
-}
-.grammar-falc-step[data-falc-part="practice"] .theory-practice {
-  --falc-accent: var(--theory-retenir, #c45c12);
-  border-color: var(--falc-accent);
-  background: color-mix(in srgb, var(--falc-accent) 9%, white);
 }
 .grammar-theory-reading {
   width: min(100%, 70ch);

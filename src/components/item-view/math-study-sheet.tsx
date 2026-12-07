@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { MathTheoryRole } from '@/math/theory-lessons'
 import type { SubtractionTheoryExample } from '@/math/subtraction-theory'
-import type { MathItem, PreviewMode } from '@/math/types'
+import type { MathItem } from '@/math/types'
 import { StudyTheorySheet } from '@/components/generator/StudyTheorySheet'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { MathIllustratedSteps } from './math-illustrated-steps'
@@ -22,7 +22,7 @@ function isCalculation(sentence: string) {
   return /[=≈×÷<>]/u.test(math) && !/\p{L}{3,}/u.test(math)
 }
 
-export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnSecondPage, separateSummary, mode }: {
+export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnSecondPage, separateSummary }: {
   lesson: Lesson
   image?: string
   visual?: ReactNode
@@ -30,7 +30,6 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
   stepsKey?: string
   stepsOnSecondPage?: boolean
   separateSummary?: boolean
-  mode?: PreviewMode
 }) {
   const { guide, subtraction } = lesson
   const geometry = guide?.geometry
@@ -114,7 +113,7 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
   })
   else if (lesson.studyPractice) sections.push({
     title: 'J’utilise',
-    content: <TheoryBlockView item={{ layout: 'theory', answer: '', theoryBlock: lesson.studyPractice }} mode={mode} study />,
+    content: <TheoryBlockView item={{ layout: 'theory', answer: '', theoryBlock: lesson.studyPractice }} study />,
   })
   const opening = page == null || page === 1
   const shownSections = page === 1 ? sections.slice(0, openingCount) : page === 2 ? sections.slice(openingCount) : page === 3 ? [] : sections

@@ -1,15 +1,13 @@
 import { StudyTheoryLayout } from '@/components/generator/StudyTheoryLayout'
 import { studyExamples, studyLessonItems, studyParagraph } from '@/francais/study-lesson'
 import type { MathTheoryLesson } from '@/math/theory-lessons'
-import type { PreviewMode } from '@/math/types'
 import { santeTheoryPractice, santeTheorySummary } from '@/sante/theory-summaries'
 import { mathStudyWords } from '@/math/study-words'
 import { TheoryBlockView } from './problems'
 
-export function HealthTheorySheet({ lesson, image, mode, page }: {
+export function HealthTheorySheet({ lesson, image, page }: {
   lesson: MathTheoryLesson
   image?: string
-  mode?: PreviewMode
   page?: 1 | 2
 }) {
   const { title, heading, goal, steps, example } = lesson
@@ -32,5 +30,5 @@ export function HealthTheorySheet({ lesson, image, mode, page }: {
   ]
   const items = studyLessonItems(title, page === 1 ? sections.slice(0, 3) : page === 2 ? sections.slice(3) : sections)
   return <StudyTheoryLayout opening={page !== 2} items={items} content={items.map((item, index) =>
-    <TheoryBlockView item={item} mode={mode} study key={index} />)} />
+    <TheoryBlockView item={item} study key={index} />)} />
 }

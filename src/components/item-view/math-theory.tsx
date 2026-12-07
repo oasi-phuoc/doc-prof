@@ -1,7 +1,7 @@
 import { COMPARISON_TOPIC } from '@/math/comparison'
 import { MEASUREMENT_TOPIC } from '@/math/measurement-pictures'
 import { ComparisonTheoryView, RulerTheoryView } from './picture-theories'
-import type { MathItem, PreviewMode } from '@/math/types'
+import type { MathItem } from '@/math/types'
 import { geometryTopics } from '@/math/catalog'
 import { SHAPE_PROPERTIES_TOPIC, shapeStudies } from '@/math/shape-properties'
 import { mathStudySummaryOnThirdPage } from '@/math/study-pagination'
@@ -19,19 +19,18 @@ const visuals = import.meta.glob<string>(['../../math/media/theory/*.png', '../.
   query: '?url',
 })
 
-export function MathTheoryView({ lesson, studyLayout, studyPage, compact, mode }: {
+export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
   lesson: NonNullable<MathItem['mathTheory']>
   studyLayout?: boolean
   studyPage?: 1 | 2 | 3
   compact?: boolean
-  mode?: PreviewMode
 }) {
   if (lesson.additionSheet) return <AdditionTheoryView lesson={lesson} sheet={lesson.additionSheet} page={studyPage} />
   const page = studyPage === 3 ? undefined : studyPage
   if (lesson.topic === COMPARISON_TOPIC) return <ComparisonTheoryView lesson={lesson} page={page} />
   if (lesson.topic === MEASUREMENT_TOPIC) return <RulerTheoryView lesson={lesson} page={page} />
   if (lesson.numberWords) return <FrenchNumberChart title={lesson.title} />
-  if (lesson.chart || lesson.jumps) return <MathStudySheet lesson={lesson} page={page} mode={mode}
+  if (lesson.chart || lesson.jumps) return <MathStudySheet lesson={lesson} page={page}
     stepsOnSecondPage={Boolean(page)} visual={lesson.chart ? <ReadingChartView chart={lesson.chart} show={false} />
       : <JumpDiagram jumps={lesson.jumps!} />} />
 
@@ -47,10 +46,10 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact, mode }
     : lesson.topic === SHAPE_PROPERTIES_TOPIC && lesson.illustration === 'figures-familles' ? 'proprietes-comparer'
       : geometryTopics.some(({ id }) => id === lesson.topic) ? lesson.illustration : undefined
   const showVisual = !lesson.hideVisual && Boolean(image)
-  if (lesson.topic.startsWith('sante-')) return <HealthTheorySheet lesson={lesson} image={showVisual ? image : undefined} mode={mode} page={page} />
+  if (lesson.topic.startsWith('sante-')) return <HealthTheorySheet lesson={lesson} image={showVisual ? image : undefined} page={page} />
   if (studyLayout || lesson.guide || lesson.subtraction) return <MathStudySheet lesson={lesson} image={showVisual ? image : undefined} page={studyPage}
     stepsKey={stepsKey} stepsOnSecondPage={Boolean(studyPage && (compact || !lesson.subtraction))}
-    separateSummary={mathStudySummaryOnThirdPage(lesson, Boolean(compact))} mode={mode} />
+    separateSummary={mathStudySummaryOnThirdPage(lesson, Boolean(compact))} />
   const { title, heading } = lesson
   const showTitle = !lesson.topic.startsWith('sante-')
   const plainNumbers = lesson.stepNumbering === 'plain'

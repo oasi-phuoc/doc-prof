@@ -30,28 +30,28 @@ export function santeTheorySummary(title: string): string | undefined {
   return summaries[title]
 }
 
-const applications: Partial<Record<string, readonly [string, string]>> = {
-  'Blessures et douleurs': ['Tu montres tes dents. Comment dis-tu où tu as mal ?', 'J’ai mal aux dents.'],
-  'Raconter une chute': ['Tu as glissé devant le gymnase à midi. Raconte ce qui est arrivé et indique que ton poignet gauche te fait mal.', 'À midi, j’ai glissé devant le gymnase. J’ai mal au poignet gauche.'],
-  'Préciser depuis quand j’ai mal': ['Tu as mal au genou droit. La douleur est là depuis hier. Formule une phrase.', 'J’ai mal au genou droit depuis hier.'],
-  'Prendre rendez-vous': ['Le cabinet te donne rendez-vous vendredi à 9 h. Répète le jour et l’heure pour confirmer.', 'D’accord, vendredi à 9 h. Merci.'],
-  'Chez le dentiste': ['Une dent du bas te fait mal depuis hier. Explique ce qui te gêne.', 'J’ai mal à une dent du bas depuis hier.'],
-  'Comprendre les mots d’une ordonnance': ['Tu ne comprends pas une indication sur l’ordonnance. Que demandes-tu au comptoir ?', 'Pouvez-vous m’expliquer cette indication, s’il vous plaît ?'],
-  'Les gestes d’hygiène': ['Tu parles de toi, puis de Lina. Complète « Je ___ lave les mains. Lina ___ lave les mains. »', 'Je me lave les mains. Lina se lave les mains.'],
-  'Je prépare mon sac de piscine': ['Quel objet prends-tu pour te sécher après la piscine ? Réponds par une phrase.', 'Je prends une serviette pour me sécher.'],
-  'Parler de ses repas': ['Au repas du soir, tu prends de la soupe et du pain. Présente ce repas avec « avec ».', 'Le soir, je mange de la soupe avec du pain.'],
-  'Je choisis un plat à la cantine': ['Au comptoir de la cantine, demande le plat de riz avec une formule polie.', 'Je voudrais le riz, s’il vous plaît.'],
-  'Parler de santé mentale': ['Tu aimerais parler de ce que tu ressens. Demande où trouver une personne à qui parler.', 'J’aimerais parler de ce que je ressens. Où puis-je trouver de l’aide ?'],
-  'Je demande un moment pour parler': ['Une personne propose un rendez-vous demain. Demande l’heure.', 'À quelle heure pouvons-nous nous voir demain ?'],
-  'Décrire le bien-être et le mal-être': ['Le bruit te gêne et tu aimerais faire une pause ailleurs. Explique ce qui pourrait t’aider.', 'Le bruit me gêne. Une pause dans un endroit calme m’aiderait.'],
-  'Je dis ce dont j’ai besoin': ['Tu as besoin de parler dans un endroit calme. Utilise « J’ai besoin de ».', 'J’ai besoin de parler dans un endroit calme.'],
-  'Exprimer et gérer le stress': ['Avant l’oral, tu peux répéter seul ou devant une amie. Choisis une option et donne une raison.', 'Je préfère répéter devant une amie. Elle peut me dire si mon introduction est claire.'],
-  'Je demande un essai avant un oral': ['Demande à une camarade si tu peux faire un essai devant elle.', 'Est-ce que je peux répéter mon exposé devant toi ?'],
+const applications: Partial<Record<string, readonly [string, string, string]>> = {
+  'Blessures et douleurs': ['Je montre mes dents.', 'J’ai mal aux dents.', 'Je dis « aux » avec le pluriel « dents ».'],
+  'Raconter une chute': ['Je raconte ma chute devant le gymnase.', 'À midi, j’ai glissé devant le gymnase. J’ai mal au poignet gauche.', 'Je dis où et quand je suis tombé. Je précise où j’ai mal.'],
+  'Préciser depuis quand j’ai mal': ['La douleur au genou a commencé hier.', 'J’ai mal au genou droit depuis hier.', '« Depuis hier » indique quand la douleur a commencé.'],
+  'Prendre rendez-vous': ['Le cabinet propose un rendez-vous vendredi à 9 h.', 'D’accord, vendredi à 9 h. Merci.', 'Je répète le jour et l’heure pour confirmer le rendez-vous.'],
+  'Chez le dentiste': ['Une dent du bas me fait mal.', 'J’ai mal à une dent du bas depuis hier.', 'Je situe la dent et je dis depuis quand j’ai mal.'],
+  'Comprendre les mots d’une ordonnance': ['Une indication sur mon ordonnance est difficile à comprendre.', 'Pouvez-vous m’expliquer cette indication, s’il vous plaît ?', 'Je montre l’indication à la personne qui me répond.'],
+  'Les gestes d’hygiène': ['Je parle de moi, puis de Lina.', 'Je me lave les mains. Lina se lave les mains.', 'Je dis « me » avec « je » et « se » avec « Lina ».'],
+  'Je prépare mon sac de piscine': ['Je prépare mon sac avant d’aller à la piscine.', 'Je prends une serviette pour me sécher.', '« Pour me sécher » explique à quoi sert la serviette.'],
+  'Parler de ses repas': ['Je parle de mon repas du soir.', 'Le soir, je mange de la soupe avec du pain.', '« Avec » introduit ce qui accompagne la soupe.'],
+  'Je choisis un plat à la cantine': ['Au comptoir de la cantine, je choisis le riz.', 'Je voudrais le riz, s’il vous plaît.', '« Je voudrais » permet de demander le plat poliment.'],
+  'Parler de santé mentale': ['Je cherche quelqu’un à qui parler.', 'J’aimerais parler de ce que je ressens. Où puis-je trouver de l’aide ?', 'Je dis que je veux en parler et je demande où trouver de l’aide.'],
+  'Je demande un moment pour parler': ['Une personne propose un rendez-vous demain.', 'À quelle heure pouvons-nous nous voir demain ?', 'Je demande l’heure pour préciser le rendez-vous.'],
+  'Décrire le bien-être et le mal-être': ['Je décris ce qui me gêne et je propose une solution.', 'Le bruit me gêne. Une pause dans un endroit calme m’aiderait.', 'Je nomme la gêne avant de proposer une solution.'],
+  'Je dis ce dont j’ai besoin': ['Je précise ce qui m’aiderait.', 'J’ai besoin de parler dans un endroit calme.', '« J’ai besoin de » annonce ce qui peut m’aider.'],
+  'Exprimer et gérer le stress': ['Avant un oral, je choisis de répéter devant une amie.', 'Je préfère répéter devant une amie. Elle peut me dire si mon introduction est claire.', 'La deuxième phrase explique mon choix.'],
+  'Je demande un essai avant un oral': ['Je veux m’entraîner avant un exposé.', 'Est-ce que je peux répéter mon exposé devant toi ?', '« Est-ce que je peux » introduit ma demande.'],
 }
 
 export function santeTheoryPractice(title: string): Extract<GrammarTheoryBlock, { kind: 'practice' }> | undefined {
   const application = applications[title]
   if (!application) return undefined
-  const [prompt, answer] = application
-  return { kind: 'practice', instruction: '', items: [{ prompt, answer, explanation: '' }] }
+  const [prompt, answer, explanation] = application
+  return { kind: 'practice', instruction: '', items: [{ prompt, answer, explanation }] }
 }

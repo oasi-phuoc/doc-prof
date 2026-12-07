@@ -12,7 +12,7 @@ import { SelectBox } from '../SelectBox'
 import { TheoryTableWidthFields } from '../TheoryTableWidthFields'
 
 const labels: Record<GrammarTheoryBlock['kind'], string> = {
-  section: 'Section', image: 'Image', 'image-row': 'Images', practice: 'Phrases à compléter', heading: 'Titre',
+  section: 'Section', image: 'Image', 'image-row': 'Images', practice: 'Exemples expliqués', heading: 'Titre',
   paragraph: 'Paragraphe', note: 'Note', rule: 'Règle', examples: 'Exemples',
   tab: 'Colonnes de texte', list: 'Liste', table: 'Tableau', attention: 'Attention',
   astuce: 'Astuce', notice: 'Consigne', page: 'Saut de page',
@@ -129,14 +129,13 @@ function BlockFields({ block, update, removable, remove }: BlockEditing) {
     case 'practice':
       return (
         <>
-          <TextField label="Consigne" value={block.instruction} onChange={instruction => update({ ...block, instruction })} />
           {block.items.map((item, index) => {
             const edit = (patch: Partial<typeof item>) => update({ ...block, items: replaceAt(block.items, index, { ...item, ...patch }) })
             return <fieldset key={index}>
               <legend>Phrase {index + 1}</legend>
-              <TextField label="Phrase avec ___" value={item.prompt} onChange={prompt => edit({ prompt })} />
-              <TextField label="Mot attendu" value={item.answer} onChange={answer => edit({ answer })} />
-              <TextField label="Explication du corrigé" value={item.explanation} onChange={explanation => edit({ explanation })} />
+              <TextField label="Situation ou phrase avec ___" value={item.prompt} onChange={prompt => edit({ prompt })} />
+              <TextField label="Réponse montrée" value={item.answer} onChange={answer => edit({ answer })} />
+              <TextField label="Explication" value={item.explanation} onChange={explanation => edit({ explanation })} />
             </fieldset>
           })}
         </>
