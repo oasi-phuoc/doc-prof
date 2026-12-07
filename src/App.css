@@ -112,7 +112,18 @@ select.select-control{text-overflow:ellipsis}
 .niveau-row.is-libre .select-control{opacity:.55}
 .number-libre-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;align-items:end}
 .number-libre-fields .mode-toggle-block{grid-column:1 / -1}
-.libre-number-generation[open]{display:grid;gap:8px;justify-items:start}
+.libre-number-generation{display:grid;gap:12px;padding:12px}
+.libre-number-generation-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.libre-number-generation>.button{justify-self:start}
+.libre-number-generation-switch{
+  flex:none;display:flex;align-items:center;width:42px;height:26px;padding:3px;
+  border:0;border-radius:999px;background:#777481
+}
+.libre-number-generation-switch::before{
+  content:"";height:20px;width:20px;border-radius:50%;background:#fff
+}
+.libre-number-generation-switch[aria-checked="true"]{justify-content:end;background:var(--purple)}
+.libre-number-generation-switch:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
 .quad-libre-block{display:flex;flex-direction:column;gap:10px}
 .quad-libre-block>b{font-size:calc(12px * var(--app-font-scale, 1))}
 .quad-shape-list{display:flex;flex-wrap:wrap;gap:6px}
@@ -1701,7 +1712,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   width:72px;height:54px;border:1px solid var(--line);border-radius:6px;
   display:flex;align-items:center;justify-content:center;background:#fff;color:var(--ink)
 }
-.glossary-figure{width:64px;height:48px;display:block}
+.glossary-figure{width:64px;height:48px;display:block;object-fit:contain;object-view-box:var(--glossary-view-box,none)}
 .glossary-term{margin:0 0 4px;font-size:calc(14px * var(--app-font-scale, 1));font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 .glossary-definition{margin:0;font-size:calc(13pt * var(--app-font-scale, 1));line-height:1.45;text-align:justify;color:var(--ink)}
 .glossary-example{margin:4px 0 0;font-style:italic}
@@ -2153,8 +2164,8 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .glossary-table tbody tr{break-inside:avoid}
 .glossary-table figure{margin:0}
 .glossary-table img{display:block;width:100%;height:76px;object-fit:contain}
+.glossary-table:not(.logistique-glossary-table) img{height:72px}
 .glossary-table img[src*="-photo-"]{height:116px}
-.glossary-table figcaption{font-size:.78em;line-height:1.24;margin-top:3px}
 .glossary-table caption{font-weight:700;text-align:left;margin-bottom:.3em}
 .glossary-table tbody th{position:relative}
 .logistique-glossary-break{position:absolute;inset:auto 4px 3px auto}
@@ -2163,6 +2174,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .a5-half .glossary-table .glossary-image-col{width:26%}
 .a5-half .glossary-table th,.a5-half .glossary-table td{padding:3px 5px}
 .a5-half .glossary-table img{height:61px}
+.a5-half .glossary-table:not(.logistique-glossary-table) img{height:61px}
 .a5-half .glossary-table img[src*="-photo-"]{height:86px}
 .sheet-body > .exercise-block:has(> .shape-vocabulary){
   display:flex;flex:1 1 0;flex-direction:column;min-height:0;padding-bottom:2mm

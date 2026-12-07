@@ -1,0 +1,40 @@
+.study-theory.number-study[data-math-model] { --study-card-gap: 25px; }
+.number-study-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.number-study-cards-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.number-study-card {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: .35em;
+  padding: .45em;
+  border: 1px solid;
+  border-radius: var(--study-card-radius);
+  text-align: center;
+}
+.number-study-card h4 { margin: 0; font-size: 1em; }
+.number-study .base-ten-pieces {
+  --base-ten-plate-width: 16mm;
+  --base-ten-rod-width: 7mm;
+  --base-ten-cube-width: 5mm;
+  justify-content: center;
+  align-items: end;
+  min-height: 17mm;
+}
+.number-study .addition-theory-frame { gap: .5em; }
+.number-study-equation { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .45em; }
+.number-study-equation strong:nth-of-type(n+2) { padding: .22em .6em; border: 1px solid; border-radius: var(--study-card-radius); }
+.number-study-equation strong:nth-of-type(2) { background: var(--study-objective-fill); }
+.number-study-equation strong:nth-of-type(3) { background: var(--study-words-fill); }
+.number-study-equation strong:nth-of-type(4) { background: #e9f2e5; }
+.number-study-pairs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 2px 0; }
+.number-study-pairs > span { display: flex; align-items: center; justify-content: center; gap: 2px; padding: 2px; border-radius: 4px; }
+.number-study-pair { background: #e9f2e5; border: 1px solid #557254; }
+.number-study-single { background: var(--study-warning-fill); border: 1px dashed #9a4c35; }
+.number-study-pairs img { width: 5.5mm; height: 5.5mm; object-fit: contain; }
+.a5-half .study-theory.number-study[data-math-model] { --study-card-gap: 15px; }
+.a5-half .number-study .base-ten-pieces { --base-ten-plate-width: 12mm; --base-ten-rod-width: 6mm; --base-ten-cube-width: 4mm; min-height: 13mm; }
+.a5-half .number-study-pairs img { width: 4mm; height: 4mm; }

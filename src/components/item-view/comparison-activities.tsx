@@ -1,32 +1,40 @@
 import { COMPARISON_ASSETS, type ComparisonActivity } from '@/math/comparison'
+import comparisonAdolescents from '@/math/media/comparison-adolescents.webp'
 import { ChoiceNumber, PictureAnswer, PictureSprite } from './picture-elements'
 
 export function ComparisonActivityView({ activity, prompt, answer, show }: {
   activity: ComparisonActivity; prompt?: string; answer: string; show: boolean
 }) {
-  if (activity.kind === 'girls' || activity.kind === 'boys' || activity.kind === 'parcels') {
-    const parcel = activity.kind === 'parcels'
-    return <div className={`picture-pair${parcel ? ' is-parcels' : ' is-balloons'}`} data-comparison-kind={activity.kind}>
+  if (activity.kind === 'girls' || activity.kind === 'boys') {
+    return <div className="picture-teen-comparison" data-comparison-kind={activity.kind} data-alternate={activity.portrait % 2 === 1}>
+      <span className="picture-sprite" aria-hidden="true"><img src={comparisonAdolescents} alt="" /></span>
+      <ChoiceNumber value={activity.left} selected={show && activity.selected === 'left'} className="picture-teen-ball is-left" />
+      <ChoiceNumber value={activity.right} selected={show && activity.selected === 'right'} className="picture-teen-ball is-right" />
+    </div>
+  }
+  if (activity.kind === 'parcels') {
+    return <div className="picture-pair is-parcels" data-comparison-kind={activity.kind}>
       {([activity.left, activity.right] as const).map((number, index) => {
         const selected = show && activity.selected === (index === 0 ? 'left' : 'right')
-        return parcel ? <span key={index} className={`picture-parcel${selected ? ' is-solution' : ''}`}>
+        return <span key={index} className={`picture-parcel${selected ? ' is-solution' : ''}`}>
           <img src={COMPARISON_ASSETS + 'paquet.webp'} alt="" />
           <span>{number}</span>
-        </span> : <ChoiceNumber key={index} value={number} selected={selected} className="picture-balloon" />
+        </span>
       })}
-      {!parcel && <PictureSprite file={activity.kind === 'girls' ? 'filles' : 'garcons'} index={activity.portrait} className="picture-portrait" />}
     </div>
   }
   if (activity.kind === 'ordering') {
-    return <div className="picture-order" data-comparison-kind={activity.kind}>
+    return <div className="picture-order is-two-column" data-comparison-kind={activity.kind}>
+      <div className="picture-order-numbers">
+        <p className="picture-order-given">{activity.numbers.join('  –  ')}</p>
+        <div className="picture-slots">
+          {activity.solution.map((number, index) => <PictureAnswer key={index} value={show ? number : undefined} />)}
+        </div>
+      </div>
       {activity.showCue && <div className="picture-order-cue" aria-label={activity.ascending ? 'Du plus petit au plus grand' : 'Du plus grand au plus petit'}>
         {(activity.ascending ? [0, 1, 2] : [2, 1, 0]).map((size) =>
           <PictureSprite key={size} className={`animal-size-${size}`} file="animaux" index={activity.ascending ? 0 : 1} columns={2} />)}
       </div>}
-      <p className="picture-order-given">{activity.numbers.join('  –  ')}</p>
-      <div className="picture-slots">
-        {activity.solution.map((number, index) => <PictureAnswer key={index} value={show ? number : undefined} />)}
-      </div>
     </div>
   }
   if (activity.kind === 'digits') return <div className="picture-order">

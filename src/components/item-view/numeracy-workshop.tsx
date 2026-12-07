@@ -78,7 +78,7 @@ function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>;
   })
   return <div className="numeracy-group">
     {data.title&&<h3>{data.title}</h3>}
-    {data.prompt&&<p>{data.prompt}</p>}
+    {data.prompt&&!data.circle&&<p>{data.prompt}</p>}
     {data.clues&&<ul>{data.clues.map(clue=><li key={clue}>{clue}</li>)}</ul>}
     {data.circle ? <div className="number-beams">
       {solved&&[0,1,2].map(pair=>{

@@ -3,9 +3,10 @@ import { createRequire } from 'node:module'
 import test from 'node:test'
 
 const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-loader.cjs')
-const { exerciseTypeById, topics } = load(root + '/src/math/catalog.ts')
+const { exerciseTypeById, topics, typesForTopic } = load(root + '/src/math/catalog.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 const { comparisonTypes, COMPARISON_THEORY, compareSign, comparisonItems } = load(root + '/src/math/comparison.ts')
+const { COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, numeracyItems } = load(root + '/src/math/numeracy-workshop.ts')
 const { countingTypes, frenchCountingCase, FRENCH_COUNTING_CASES, countingItems, countingDotPattern, DOT_COUNTING_CASES } = load(root + '/src/math/counting.ts')
 const { measurementTypes, measurementPictures, paperFigureArea } = load(root + '/src/math/measurement-pictures.ts')
 const { pictureMathTypes, pictureMathItems } = load(root + '/src/math/arithmetic-pictures.ts')
@@ -40,6 +41,32 @@ test('les thèmes et les activités sont placés dans les rubriques demandées',
   }
   assert.equal(geometry[geometry.findIndex(({ id }) => id === 'figures') + 1].id, 'grandeurs-mesures')
   assert.equal(exerciseTypeById[measurementTypes.paper].topic, 'comparaison')
+})
+
+test('les exercices de comparaison ont leur propre entrée et les faisceaux partagent leurs couleurs', () => {
+  const visible = new Set(typesForTopic('comparaison').map(({ id }) => id))
+  assert(!visible.has(comparisonTypes.symbol))
+  assert(!visible.has(COMPARISON_WORKSHOP))
+  for (const variant of Object.keys(COMPARISON_WORKSHOP_EXERCISES)) {
+    assert(visible.has(comparisonWorkshopExercise(variant)))
+  }
+  const result = numeracyItems(comparisonWorkshopExercise('faisceaux'), 12, createRng(63))
+  assert.match(result.instruction, /^Relie deux nombres\. .+100.+10.+1 d’écart\.$/)
+  assert.equal(result.items.length, 4)
+  for (const { numberWorkshop: disc, hideItemNumber } of result.items) {
+    assert(hideItemNumber && disc.circle)
+    assert.equal(disc.prompt, undefined)
+    assert.equal(disc.options.length, 8)
+    for (const [pair, gap] of [100, 10, 1].entries()) {
+      const [first, second] = disc.options.filter(option => option.pair === pair)
+      assert.equal(Math.abs(Number(first.text) - Number(second.text)), gap)
+      assert.equal(first.color, second.color)
+      assert.equal(first.color, result.items[0].numberWorkshop.options.find(option => option.pair === pair).color)
+    }
+  }
+  assert.equal(read(comparisonTypes.girls, 63, undefined, 9).length, 8)
+  assert.equal(read(comparisonTypes.boys, 63, undefined, 9).length, 8)
+  assert.equal(exerciseTypeById[comparisonTypes.parcels].maxCount, 18)
 })
 
 test('les 25 grilles ont des listes de mots distinctes et des croisements de lettres cohérents', () => {

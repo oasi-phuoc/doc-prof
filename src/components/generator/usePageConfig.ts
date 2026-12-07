@@ -28,6 +28,7 @@ import type { SpacingPreferences } from '@/components/generator/libre/preference
 import { blockItemsForConfig } from '@/components/generator/sheet-items'
 import { scoredPointWeights } from '@/tpm/test'
 import { defaultCoordQuestionReply } from '@/components/generator/WorksheetSheet'
+import { comparisonTypes, isPortraitComparison } from '@/math/comparison'
 import { isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'
 import {
   resizeCoordQuestionsLibre,
@@ -361,7 +362,8 @@ export function usePageConfig({
       // Les tableaux et les associations sont générés à partir du nouveau nombre de lignes.
       patch = { ...patch, libreItems: undefined }
     }
-    const resizesAppliedItems = santeQuestionItems || glossaryBank || inlineArithmetic || editorProfile === 'question-simple' || isFigureMeasureProfile(editorProfile) ||
+    const resizePictureComparison = isPortraitComparison(activeBlock.exerciseType) || activeBlock.exerciseType === comparisonTypes.parcels
+    const resizesAppliedItems = santeQuestionItems || glossaryBank || resizePictureComparison || inlineArithmetic || editorProfile === 'question-simple' || isFigureMeasureProfile(editorProfile) ||
       isAlphaWordGridProfile(editorProfile) || editorProfile === 'logique-visuelle' || editorProfile === 'mots-dans-l-ordre' ||
       editorProfile === 'questions-alphabetisation' || editorProfile === 'syntaxe-gattegno' || editorProfile === 'vocabulaire-illustre' ||
       resizeMathAssessment && activeBlock.libreItems?.length === activeBlock.count

@@ -1,10 +1,10 @@
-import { BASE_TEN_EXCHANGES } from '@/math/numeracy-workshop'
+import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant } from '@/math/numeracy-workshop'
 import { isLogistiqueReferenceType, logistiquePresentationFor, logistiqueType } from '@/logistique/catalog'
 import { logistiqueModuleCapacities } from '@/logistique/generate'
 import { isOralComprehensionExercise } from '@/components/generator/page-helpers'
 import { grammarEligibleCount } from '@/grammaire/curriculum/generate'
 import { maxQuestionsFor } from '@/components/generator/generator-derived'
-import { COUNT_COLLECTIONS, COUNT_TEN_GROUP_MAX, isCountingCollectionTableTemplate } from '@/math/counting-collections'
+import { APPLE_TREE_LETTERS, COUNT_COLLECTIONS, COUNT_COLLECTION_SUPPORT_MAX, COUNT_TEN_GROUP_MAX, isCountingCollectionSupportTemplate } from '@/math/counting-collections'
 import { cscQuestionLimit } from '@/tcm-csc/catalog'
 import {
   defaultCalliPhraseCount,
@@ -292,9 +292,11 @@ const maxQuestions = (logisticsCap === undefined ? undefined : Math.max(1, logis
   ?? (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? (activeBlock.santeListeningTrack === 'phrases' ? anatomyVocabulary.corps.length : 3) : undefined)
   ?? (santePractice ? santePracticeMaxCount({ ...santePractice, kind: santePractice.kind === 'definition'
     ? santeDefinitionFormatFor(activeBlock.santeDefinitionFormat) : santePractice.kind }) : undefined)
-  ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && isCountingCollectionTableTemplate(activeBlock.countingCollectionTemplate) ? 2 : undefined)
+  ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && isCountingCollectionSupportTemplate(activeBlock.countingCollectionTemplate) ? COUNT_COLLECTION_SUPPORT_MAX : undefined)
+  ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'pommier-le-plus-charge' ? APPLE_TREE_LETTERS.length : undefined)
   ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'tableau-de-formes' ? 3 : undefined)
   ?? (activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'groupes-de-dix' ? COUNT_TEN_GROUP_MAX : undefined)
+  ?? (colorBeamsVariant(activeBlock.exerciseType, activeBlock.numeracyVariant) ? COLOR_BEAMS_MAX_DISCS : undefined)
   ?? exerciseTypeById[activeBlock.exerciseType]?.maxCount
   ?? cscQuestionLimit(activeBlock.exerciseType)
   ?? audioSeriesCap

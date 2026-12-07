@@ -320,7 +320,6 @@ export function TheoryBlockView({ item, study = false }: { item: MathItem; study
       <div className={`logistique-glossary-entry${diagram ? ' is-diagram' : ''}`}>
         <figure>
           <WorksheetImage src={figure.src} alt={figure.alt} />
-          {figure.caption && <figcaption>{figure.caption}</figcaption>}
         </figure>
         <TheoryBlockContent block={block} />
       </div>

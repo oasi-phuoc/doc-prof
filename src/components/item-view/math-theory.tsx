@@ -7,8 +7,9 @@ import { SHAPE_PROPERTIES_TOPIC, shapeStudies } from '@/math/shape-properties'
 import { mathStudySummaryOnThirdPage } from '@/math/study-pagination'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { MathStudySheet } from './math-study-sheet'
+import { NumberStudy } from './number-study'
 import { HealthTheorySheet } from './health-theory-sheet'
-import { FrenchNumberChart } from './number-reading'
+import { FrenchNumberChart, FrenchNumberListening } from './number-reading'
 import { StudyTheorySheet } from '@/components/generator/StudyTheorySheet'
 import { MathTheoryPanel } from './math-theory-panel'
 import { MathIllustratedSteps } from './math-illustrated-steps'
@@ -33,7 +34,10 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
   const page = studyPage === 3 ? undefined : studyPage
   if (lesson.topic === COMPARISON_TOPIC && !lesson.illustration) return <ComparisonTheoryView lesson={lesson} page={page} />
   if (lesson.topic === MEASUREMENT_TOPIC) return <RulerTheoryView lesson={lesson} page={page} />
-  if (lesson.numberWords) return <FrenchNumberChart title={lesson.title} />
+  if (lesson.numberWords === 'writing') return <MathStudySheet lesson={lesson} page={2} stepsOnSecondPage
+    summary={<FrenchNumberListening takeaway={lesson.studyTakeaway} />} />
+  if (lesson.numberWords) return <FrenchNumberChart title={lesson.title} withSummary={lesson.numberWords === true} />
+  if (lesson.numberStudy) return <NumberStudy lesson={lesson} {...lesson.numberStudy} />
   if (lesson.placeValueWithZero) return <PlaceValueWithZero lesson={lesson} />
   if (lesson.chart || lesson.jumps) return <MathStudySheet lesson={lesson} page={page}
     stepsOnSecondPage={Boolean(page)} visual={lesson.chart ? <ReadingChartView chart={lesson.chart} show={false} />

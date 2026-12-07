@@ -1,7 +1,7 @@
-import { COMPARISON_THEORY, COMPARISON_TOPIC, comparisonTypes } from './comparison'
+import { COMPARISON_THEORY, COMPARISON_TOPIC } from './comparison'
 import { CHART_TOPIC, type ReadingChart } from './reading-charts'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
-import { CONNECT_NUMBERS, FRENCH_NUMBER_THEORY } from './number-reading'
+import { FRENCH_NUMBER_THEORY } from './number-reading'
 import { COUNT_COLLECTIONS } from './counting-collections'
 import { mathGlossaryBank } from './glossary-banks'
 import { mathTheorySupplements as extra } from './theory-supplements'
@@ -50,7 +50,8 @@ export type MathTheoryLesson = {
   guideFigure?: { type: Figure; dims?: FigureDims }
   guide?: MathTheoryGuideDetails
   subtraction?: SubtractionTheoryDetails
-  numberWords?: boolean
+  numberWords?: boolean | 'discovery' | 'writing'
+  numberStudy?: { kind: 'place-value' | 'parity'; page: 1 | 2 | 3 }
   placeValueWithZero?: true
   singleStudyPage?: true
   additionSheet?: { lesson: AdditionTheoryKind; page: 1 | 2 }
@@ -694,11 +695,35 @@ function shapeTheoryUnit(id: string, part: MathTheoryLesson, exercise: string): 
 const archivedCountShapes = curriculumTheory('nombres').find(part => part.illustration === 'nombres-compter-formes')!
 lessonsByIllustration.set('nombres-compter-formes', archivedCountShapes)
 
+const numberStudyIntroductions = {
+  'place-value': {
+    goal: 'Je repère les centaines, les dizaines et les unités.\nJe décompose un nombre avec des plaques, des barres et des cubes.',
+    words: [
+      ['Centaine', 'Un groupe de 100 unités.'],
+      ['Dizaine', 'Un groupe de 10 unités.'],
+      ['Unité', 'Un objet compté seul.'],
+    ],
+  },
+  parity: {
+    goal: 'Je reconnais les nombres pairs et impairs.\nJe vérifie en faisant des paires ou en regardant le chiffre des unités.',
+    words: [
+      ['Paire', 'Un groupe de 2 objets.'],
+      ['Pair', 'Tous les objets peuvent être mis par deux.'],
+      ['Impair', 'Un objet reste seul quand je fais des paires.'],
+    ],
+  },
+} satisfies Record<NonNullable<MathTheoryLesson['numberStudy']>['kind'], Pick<MathTheoryLesson, 'goal' | 'words'>>
+
 const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEntries(Object.entries(mathTheorySequence).map(([topic, plan]) => [
   topic,
   plan.map(({ id, lessons, exercises, warning, takeaway, targetTopic }, index) => {
     const numeral = theoryNumerals[index] ?? String(index + 1)
-    const parts = lessons.map((key, i) => geometryTheoryPart(lessonsByIllustration.get(key)!, {
+    const numberStudy = topic === 'nombres' && (id === 'numeration' || id === 'pair') ? id === 'numeration' ? 'place-value' : 'parity' : undefined
+    const parts: MathTheoryLesson[] = numberStudy ? ([1, 2, 3] as const).map(page => ({
+      title: lessonsByIllustration.get(lessons[0]!)!.title,
+      ...(page === 1 ? numberStudyIntroductions[numberStudy] : { goal: '', words: [] }),
+      steps: [], example: '', visualAlt: '', numberStudy: { kind: numberStudy, page }, singleStudyPage: true,
+    })) : lessons.map((key, i) => geometryTheoryPart(lessonsByIllustration.get(key)!, {
       numeral, warning, takeaway, ...(lessons.length > 1 && { page: { number: i + 1, total: lessons.length } }),
     }))
     return {
@@ -726,29 +751,29 @@ mathTheoryUnitsByTopic[COMPARISON_TOPIC]?.push({
   id: COMPARISON_THEORY,
   topic: COMPARISON_TOPIC,
   label: mathTheoryLessons[COMPARISON_TOPIC]!.title,
-  exercises: [comparisonTypes.symbol],
+  exercises: [],
   parts: [mathTheoryLessons[COMPARISON_TOPIC]!],
 })
 mathTheoryUnitsByTopic.nombres?.unshift({
   id: FRENCH_NUMBER_THEORY,
   topic: 'nombres',
   label: 'Nombre en français',
-  exercises: [CONNECT_NUMBERS, COUNT_COLLECTIONS, 'nombres-chiffres', 'nombres-lettres'],
+  exercises: [COUNT_COLLECTIONS, 'nombres-chiffres', 'nombres-lettres'],
   parts: [
-    { title: 'Nombre en français', goal: '', words: [], steps: [], example: '', visualAlt: '', numberWords: true },
+    { title: 'Nombre en français', goal: '', words: [], steps: [], example: '', visualAlt: '', numberWords: 'discovery' },
     {
       title: 'Écrire un nombre en chiffres et en lettres',
-      goal: 'Je passe de l’écriture en chiffres à l’écriture en lettres.',
+      goal: '',
       words: [],
       steps: [
-        'Pour écrire 243 en lettres, je lis 200 puis 43. J’écris « deux cent quarante-trois ».',
-        'Je garde le zéro dans une colonne vide. « Deux cent trois » s’écrit 203.',
-        'J’écris « cents » dans 200. J’écris « cent » dans 203, car un autre nombre suit.',
+        'Je lis {c}243{/c} en deux parties, {c}200{/c} puis {c}43{/c}./nJ’écris « deux cent quarante-trois ».',
+        'Dans « deux cent trois », il n’y a pas de dizaine./nJ’écris {c}203{/c} avec un {c}0{/c} à la place des dizaines.',
+        'Pour {c}200{/c}, j’écris « deux cents » avec un « s »./nPour {c}203{/c}, j’écris « deux cent trois ». Il n’y a pas de « s » parce que « trois » suit « cent ».',
       ],
-      example: '70 s’écrit septante. 80 s’écrit huitante. 90 s’écrit nonante.',
+      example: '{c}70{/c} s’écrit septante. {c}80{/c} s’écrit huitante. {c}90{/c} s’écrit nonante.',
       studyTakeaway: 'Pour écrire en chiffres, je place les centaines, les dizaines et les unités dans l’ordre.',
-      illustration: 'nombres-ecrire',
-      visualAlt: 'De 243 à deux cent quarante-trois, en passant par les centaines et les dizaines.',
+      visualAlt: '',
+      numberWords: 'writing',
       singleStudyPage: true,
     },
   ],

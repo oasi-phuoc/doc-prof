@@ -164,7 +164,6 @@ export function ItemView({
   hideMotsBanque = false,
   problemChoiceFormat,
   geometryWorkshopPart,
-  independentExerciseNumber,
   mixedBaseTen = false,
   bagObject,
   frisePalette,
@@ -194,7 +193,6 @@ export function ItemView({
   problemHelp?: boolean
   bagObject?: BagObject
   geometryWorkshopPart?: 'figures' | 'clues'
-  independentExerciseNumber?: number
   mixedBaseTen?: boolean
   problemChoiceFormat?: ProblemChoiceFormat
   frisePalette?: FrisePalette
@@ -456,7 +454,7 @@ export function ItemView({
         {item.gridFrieze && <GridFriezeView patterns={item.gridFrieze} mode={mode} />}
         {item.figureConstruction && <FigureConstructionView item={item} exercise={item.figureConstruction} mode={mode} />}
         {item.numberDrawing && <ConnectNumberDrawing drawing={item.numberDrawing} mode={mode} />}
-        {item.countingCase && <CountingCollectionsView exercise={item.countingCase} mode={mode} exerciseNumber={independentExerciseNumber} />}
+        {item.countingCase && <CountingCollectionsView exercise={item.countingCase} mode={mode} />}
         {item.bagObject && <BagArithmeticView item={item} mode={mode} object={bagObject} />}
         {item.illustratedArithmetic && <IllustratedArithmeticView item={item} exercise={item.illustratedArithmetic} mode={mode} />}
         {item.problemStudy && <ProblemStudyView item={item} study={item.problemStudy} mode={mode} format={problemChoiceFormat} />}

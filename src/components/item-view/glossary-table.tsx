@@ -74,10 +74,7 @@ export function LogistiqueGlossaryTable({ block, onBreakAfter }: {
     key: prompt ?? index,
     term: entry.term,
     definition: <TheoryInlineContent text={entry.definition} />,
-    image: figure && <figure>
-      <WorksheetImage src={figure.src} alt={figure.alt} editable={false} applyOverrides={false} />
-      {figure.caption && <figcaption>{figure.caption}</figcaption>}
-    </figure>,
+    image: figure && <WorksheetImage src={figure.src} alt={figure.alt} editable={false} applyOverrides={false} />,
     action: onBreakAfter && offset + index < count - 1 && (
       <WorksheetSettings label={entry.term}>
         <button type="button" className="draft-grid-chip logistique-glossary-break no-print"

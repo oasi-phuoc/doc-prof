@@ -1227,20 +1227,20 @@ export function GeneratorPage({
                   </div>
                 )}
                 {ctx.isNumberLibreDomain && supportsActivityNumberRange(activeBlock.exerciseType) && (
-                  <details className="libre-theory-block libre-number-generation">
-                    <summary>Valeurs du prochain tirage</summary>
-                    <label className="libre-field">
-                      <input type="checkbox" checked={Boolean(activeBlock.numberLibre)} onChange={(event) =>
-                        updatePage({ numberLibre: event.target.checked })} />
-                      Utiliser des valeurs personnalisées
-                    </label>
-                    {activeBlock.numberLibre && <FreeNumberControls activeBlock={activeBlock} updatePage={updatePage} />}
-                    {activeBlock.numberLibre && (
+                  <section className="libre-theory-block libre-number-generation" aria-label="Valeurs du prochain tirage">
+                    <div className="libre-number-generation-header">
+                      <strong>Valeurs du prochain tirage</strong>
+                      <button type="button" className="libre-number-generation-switch" role="switch"
+                        aria-label="Utiliser des valeurs personnalisées" aria-checked={Boolean(activeBlock.numberLibre)}
+                        onClick={() => updatePage({ numberLibre: !activeBlock.numberLibre })} />
+                    </div>
+                    {activeBlock.numberLibre && <>
+                      <FreeNumberControls activeBlock={activeBlock} updatePage={updatePage} />
                       <button type="button" className="button small secondary" onClick={() => regenerateBlock(safeBlockIndex)}>
                         Générer avec ces valeurs
                       </button>
-                    )}
-                  </details>
+                    </>}
+                  </section>
                 )}
                 {doubleA5 && questionsOverflow && (
                   <p role="alert" className="libre-field-error">Le contenu dépasse une demi-feuille A5. Répartissez-le sur plusieurs pages ou réduisez le contenu.</p>

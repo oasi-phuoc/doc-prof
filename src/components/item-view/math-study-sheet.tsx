@@ -9,6 +9,7 @@ import { MathTheoryPanel } from './math-theory-panel'
 import { MathStudyWords } from './math-study-words'
 import { SubtractionColumn, SubtractionObjectRow } from './subtraction'
 import { TheoryBlockView } from './problems'
+import { TheoryRichText } from './theory-marks'
 import './math-study-sheet.css'
 
 type Lesson = NonNullable<MathItem['mathTheory']>
@@ -22,7 +23,7 @@ function isCalculation(sentence: string) {
   return /[=≈×÷<>]/u.test(math) && !/\p{L}{3,}/u.test(math)
 }
 
-export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnSecondPage, separateSummary }: {
+export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnSecondPage, separateSummary, summary }: {
   lesson: Lesson
   image?: string
   visual?: ReactNode
@@ -30,6 +31,7 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
   stepsKey?: string
   stepsOnSecondPage?: boolean
   separateSummary?: boolean
+  summary?: ReactNode
 }) {
   const { guide, subtraction } = lesson
   const geometry = guide?.geometry
@@ -46,7 +48,7 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
   const highlight = (text: string): ReactNode => subtraction ? text.split(/(\d+|−|□)/u).map((part, index) => {
     const role = wordRoles.get(part)
     return role ? <strong key={index} data-math-role={role}>{part}</strong> : part
-  }) : text
+  }) : <TheoryRichText text={text} />
 
   const objects = subtraction?.objects
   const objectStages = objects && !lesson.visualSrc ? [
@@ -132,7 +134,9 @@ export function MathStudySheet({ lesson, image, visual, page, stepsKey, stepsOnS
         <MathTheoryPanel key={title} title={title}>{content}</MathTheoryPanel>
       ))}
       {showSummary && warning && <MathTheoryPanel title="Attention !" accent="attention"><p>{warning}</p></MathTheoryPanel>}
-      {showSummary && takeaway && <MathTheoryPanel title="Je retiens" accent="summary"><p>{takeaway}</p></MathTheoryPanel>}
+      {showSummary && (summary || takeaway) && <MathTheoryPanel title="Je retiens" accent="summary">
+        {summary ?? <p>{takeaway}</p>}
+      </MathTheoryPanel>}
     </StudyTheorySheet>
   )
 }

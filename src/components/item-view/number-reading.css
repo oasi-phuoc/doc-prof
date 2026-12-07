@@ -6,8 +6,15 @@
 .french-number-digit { color: #006f92; display: inline-block; min-width: 3ch; margin-inline-end: .45em; }
 .french-number-sound { color: #ad2b26; }
 .french-number-silent { color: #68747d; }
+.french-number-writing-table {
+  display: block;
+  width: min(100%, 128mm);
+  height: auto;
+  margin: 2mm auto 0;
+}
 .a5-half .french-number-chart table { font-size: calc(11pt * var(--app-font-scale, 1)); }
 .a5-half .french-number-chart td { padding: 1.3mm 1.2mm; }
+.a5-half .french-number-writing-table { width: min(100%, 80mm); margin-top: 1mm; }
 .french-number-listening {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

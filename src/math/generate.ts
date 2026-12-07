@@ -15,12 +15,12 @@ import { isMathProblemHelpType } from './problem-help'
 import { isShortProblemType } from './short-problems'
 import { isConfigurableArithmeticLine } from './line-arithmetic'
 import { GRID_TRAILS, SNACK_TABLE, snackItems, trailItems } from './reperage-games'
-import { BASE_TEN_EXCHANGES, COMPARISON_WORKSHOP, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, THROWING_GAME } from './numeracy-workshop'
+import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, isComparisonWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, THROWING_GAME } from './numeracy-workshop'
 import { COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP } from './geometry-workshop'
 import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
-import { COUNT_COLLECTIONS, countingCollectionPageSize } from './counting-collections'
+import { COUNT_COLLECTIONS, countingCollectionPageSize, groupCountingCollectionSupports } from './counting-collections'
 import { BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { GENEVA_MAP_ID } from './real-map-catalog'
@@ -106,7 +106,7 @@ import type {
   WorksheetPage,
 } from './types'
 import { generateItems } from './generate-items'
-import { hasIndividualExerciseHeadings, headingForSlice } from './page-break-heading'
+import { headingForSlice } from './page-break-heading'
 import { appendMathExercisePages, usesMathAutoPagination, type AlgebraPageMetrics } from './worksheet-math-pagination'
 
 /** CE instructions multi-docs → un bloc Exercice par document. */
@@ -489,18 +489,19 @@ function buildSingleBlock(
         notation: config.realMapNotation, questionCount: config.realMapQuestionCount } },
   )
   const plainDecomposition = config.exerciseType === NUMBER_DECOMPOSITION && config.numeracyVariant === 'ligne'
-  const tpmCompareLine = config.domain === 'tpm' && config.exerciseType === 'nombres-comparer'
+  const compareLine = config.exerciseType === 'nombres-comparer' &&
+    (config.domain === 'tpm' || config.domain === 'algèbre' && config.numeracyVariant === 'ligne')
   return {
     title: fallbackTitle,
-    instruction: tpmCompareLine
-      ? 'Comparez les nombres. Écrivez <, = ou >.'
+    instruction: compareLine
+      ? config.domain === 'tpm' ? 'Comparez les nombres. Écrivez <, = ou >.' : 'Comparez les nombres et écrivez <, > ou =.'
       : config.exerciseType === DICE_TOTALS && config.diceOutcome === 'loses'
         ? 'Tina joue avec Ali. Elle perd toujours. Complète les dés.'
         : config.exerciseType === SHAPE_REASONS
           ? `Cherche les propriétés d’un ${TARGET_SHAPES[config.targetShape ?? 'square']}. Pour chaque figure, écris une propriété qui manque.`
           : plainDecomposition ? 'Décompose chaque nombre.\nExemple : 2 345 = 2 000 + 300 + 40 + 5.'
           : cfrOrder ?? type?.instruction ?? 'Calculez, complète ou simplifiez chaque expression.',
-    items: tpmCompareLine
+    items: compareLine
       ? generated.map((item) => ({ ...item, cscTask: { kind: 'compare-line' as const } }))
       : plainDecomposition ? generated.map(item => ({ ...item, cscTask: { kind: 'place-plain' as const } }))
       : generated,
@@ -590,8 +591,20 @@ export function buildPage(
       libre?.items.some((item) => item.logistiqueLocalModule ||
         single.logistiqueEvaluation?.story && isLogistiqueStoryQuestion(item.logistiqueSource?.revision)) &&
       validLogistiquePages([single])
+    const colorBeams = colorBeamsVariant(block.exerciseType, block.numeracyVariant)
+    const comparisonFormat = page.domain === 'algèbre' && block.exerciseType === 'nombres-comparer'
     const rawItems = isLogistiqueDomain(page.domain) && result.items.length === 0 && !hasStandaloneQuestions
-      ? result.items : (libre?.items ?? result.items)
+      ? result.items : block.exerciseType === COUNT_COLLECTIONS && libre?.items
+        ? groupCountingCollectionSupports(libre.items) : colorBeams && libre?.items
+          ? result.items.map((item, index) => {
+            const frozen = libre.items[index]
+            const oldDisc = frozen?.numberWorkshop
+            const newDisc = item.numberWorkshop
+            if (oldDisc?.kind !== 'group' || !oldDisc.circle || newDisc?.kind !== 'group') return item
+            return { ...frozen, hideItemNumber: true, numberWorkshop: { ...oldDisc, options: oldDisc.options.map(option => ({
+              ...option, color: newDisc.options.find(chip => chip.pair === option.pair)?.color,
+            })) } }
+          }) : libre?.items ?? result.items
     const numbered = !isTheory && !isTopicGlossary && !isJeux && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
     const exerciseIndex = numbered ? exerciseCursor : 0
     if (numbered) exerciseCursor += activityNumberSpan(block.exerciseType, rawItems)
@@ -607,6 +620,14 @@ export function buildPage(
       const sanitized = item.logistiqueWording
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
+      if (comparisonFormat && sanitized.layout === 'compare') return { ...sanitized,
+        cscTask: block.numeracyVariant === 'ligne' ? { kind: 'compare-line' as const } : undefined }
+      const { countingCase } = sanitized
+      const drawingQuestions = countingCase?.id === 'dessins' ? countingCase.questions : undefined
+      if (countingCase && drawingQuestions && drawingQuestions.length > 1) {
+        const question = drawingQuestions[index % drawingQuestions.length]!
+        return { ...sanitized, answer: String(question.answer), countingCase: { ...countingCase, questions: [question] } }
+      }
       if (block.exerciseType === SANTE_PAIN_FORM_TYPE && sanitized.santePractice?.kind === 'gaps') {
         return { ...sanitized, santePractice: { ...sanitized.santePractice, answerFormat: block.santePainFormat ?? 'texte' } }
       }
@@ -712,13 +733,13 @@ export function buildPage(
           : isTheory
             ? ((libre?.instruction ?? result.instruction)?.replace(/^Théorie — /, '') || `Théorie`)
             : block.sheetTitle?.trim() || (numbered ? `Exercice ${exerciseIndex}` : result.title),
-      instruction: block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
+      instruction: colorBeams ? result.instruction : block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
         ? libre?.instruction.trim() || result.instruction : libre?.instruction ?? result.instruction,
       answerLineHeightPx: block.answerLineHeightPx,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
       sourceQuestionCount: items.length,
-      columns: isTopicGlossary || config.domain === 'gattegno' || hasIndividualExerciseHeadings(block.exerciseType) ||
+      columns: isTopicGlossary || config.domain === 'gattegno' || block.exerciseType === COUNT_COLLECTIONS ||
         items.some(item => item.spatialReasoning || item.worksheetPractice || item.measurementWorkshop || item.mentalPractice || item.readingChart)
         ? 1 : block.columns,
       questionGapPx: block.questionGapPx,
@@ -833,7 +854,6 @@ export function worksheetActivityCanContinue(type: string): boolean {
 }
 
 function activityNumberSpan(type: string, items: readonly MathItem[]) {
-  if (hasIndividualExerciseHeadings(type)) return Math.max(items.length, 1)
   if (grammarScenarioFor(type)) return Math.max(1, new Set(items.flatMap(item =>
     item.grammarScenarioStage == null ? [] : [item.grammarScenarioStage])).size)
   return 1
@@ -856,6 +876,8 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   const pictureCapacity = picturePracticeCapacity(type, a5)
   if (pictureCapacity != null) return pictureCapacity
   if (soutienOrder) return a5 ? (largeText ? 1 : 2) : (largeText ? 2 : 3)
+  if (isComparisonWorkshop(type)) return block.items[0]?.numberWorkshop?.kind === 'group' && block.items[0].numberWorkshop.circle
+    ? COLOR_BEAMS_MAX_DISCS : a5 ? 1 : 2
   switch (type) {
     case READ_PROBLEM: return a5 ? 4 : largeText ? 6 : 8
     case UNDERSTAND_PROBLEM: return a5 ? 3 : largeText ? 5 : 6
@@ -865,8 +887,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
     case NUMBER_SEQUENCE: return a5 ? 5 : 12
     case NUMBER_LINE:
     case CALCULATION_CHAIN: return a5 ? 2 : 4
-    case BASE_TEN_EXCHANGES:
-    case COMPARISON_WORKSHOP: return a5 ? 1 : 2
+    case BASE_TEN_EXCHANGES: return a5 ? 1 : 2
     case NUMBER_RIDDLES:
     case NUMBER_TAGS: return a5 ? 1 : 3
     case 'nombres-groupements': return a5 || largeText || block.items.some(item => item.baseTen &&
@@ -879,7 +900,6 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
     case CONNECT_NUMBERS: return a5 ? 1 : 2
     case COUNT_COLLECTIONS: {
       const template = block.items[0]?.countingCase?.id
-      if (template === 'pommier-le-plus-charge' && block.items.some(item => (item.countingCase?.panels.length ?? 0) > 3)) return 1
       return block.items.every(item => item.countingCase?.id === template) ? countingCollectionPageSize(template, a5) : 1
     }
     case COMPLETE_GRID_SQUARES:
@@ -929,8 +949,8 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       })
     }
     const flowsWithAlgebra = (block: WorksheetBlock) => page.domain === 'algèbre' &&
-      ![CONNECT_NUMBERS, LARGE_COLLECTIONS, THROWING_GAME].includes(block.exerciseType) &&
-      !hasIndividualExerciseHeadings(block.exerciseType) && !isMathTopicGlossary(block.exerciseType) &&
+      ![CONNECT_NUMBERS, COUNT_COLLECTIONS, LARGE_COLLECTIONS, THROWING_GAME].includes(block.exerciseType) &&
+      !isMathTopicGlossary(block.exerciseType) &&
       !isMentalTable(block.exerciseType) && !isWorksheetPractice(block.exerciseType)
     const hasFullPageContent = (block: WorksheetBlock) =>
       (!flowsWithAlgebra(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
@@ -1030,14 +1050,9 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
         for (let offset = 0; offset < block.items.length; offset += capacity) {
           const end = offset + capacity
           const items = block.items.slice(offset, end)
-          const individualHeadings = hasIndividualExerciseHeadings(block.exerciseType)
-          const exerciseIndex = block.exerciseIndex + (individualHeadings ? offset : 0)
           const slice = {
             ...block,
-            ...(individualHeadings
-              ? headingForSlice({ ...block, title: `Exercice ${exerciseIndex}` }, 0, items)
-              : headingForSlice(block, offset, block.items)),
-            exerciseIndex,
+            ...headingForSlice(block, offset, block.items),
             sourceBlockIndex,
             itemOffset: offset,
             document: offset === 0 ? block.document : undefined,

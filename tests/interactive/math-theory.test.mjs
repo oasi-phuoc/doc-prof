@@ -86,7 +86,7 @@ try {
     assert.equal(firstTypeFor('algèbre', 'addition').id, addition.exerciseType)
     const { buildTopicWorksheetPages } = await server.ssrLoadModule('/src/components/generator/usePageNavigation.ts')
     const generated = buildTopicWorksheetPages('algèbre', addition, () => ({}))
-    assert.deepEqual(generated.map(({ exerciseType }) => exerciseType), types.map(({ id }) => id))
+    assert.deepEqual([...new Set(generated.map(({ exerciseType }) => exerciseType))], types.map(({ id }) => id))
     assert.equal(generated[0].count, 1)
     assert.equal(generated[1].count, 6)
   })

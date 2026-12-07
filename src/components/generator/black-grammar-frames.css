@@ -105,6 +105,16 @@
 .study-theory[data-black-frames] .theory-table:not([data-study-layout="rule-cards"] *) tbody tr > * { border-block-start: 1px solid; }
 .study-theory[data-black-frames] .theory-table { table-layout: fixed; }
 .study-theory[data-black-frames] [data-study-role="words"] .theory-table :is(th, td) { padding-block: .5mm; }
+.study-theory :is([data-study-role="words"], .addition-theory-step.is-words) .theory-table {
+  border: 1px solid var(--addition-outline, currentColor);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--study-card-radius, 6px);
+  overflow: hidden;
+}
+.study-theory[data-black-frames] :is([data-study-role="words"], .addition-theory-step.is-words) .theory-table:not(:has(thead)) tbody tr:first-child > * {
+  border-block-start: 0;
+}
 .study-theory[data-black-frames] .theory-image-table.has-column-headings figcaption > strong { display: none; }
 .study-theory[data-black-frames] .theory-image-table figcaption { line-height: 1.25; }
 .study-theory[data-black-frames] .study-theory-stage:not([data-study-layout="illustrated-questions"]) .theory-image-table {

@@ -16,6 +16,7 @@ import {
 import { santeLevelForMenu, santeMenuLevels, santeTypeMenuChoices, typeMenuChoicesForBlock } from '@/components/generator/generator-derived'
 import { applyType, isOralComprehensionExercise, isProblemExercise } from '@/components/generator/page-helpers'
 import { readingSeries, type ReadingSeriesSelection } from '@/components/generator/reading-series'
+import { mathTopicVariants } from '@/components/generator/math-topic-variants'
 import {
   defaultPage,
   exerciseTypeById,
@@ -134,12 +135,11 @@ export function buildTopicWorksheetPages(
     }
     for (const [id, type] of types) if (!ordered.has(id)) ordered.set(id, type)
   }
-  return [...ordered.values()].map((type) => ({
-    ...defaults,
-    ...applyType(type, block),
-    ...spacingForType(type.id, domain),
-    difficulty: block.difficulty,
-  }))
+  const expandVariants = domain === 'algèbre' || domain === 'géométrie'
+  return [...ordered.values()].flatMap(type => {
+    const config = { ...defaults, ...applyType(type, block), ...spacingForType(type.id, domain), difficulty: block.difficulty }
+    return expandVariants ? mathTopicVariants(type.id).map(variant => ({ ...config, ...variant })) : [config]
+  })
 }
 
 export function usePageNavigation({

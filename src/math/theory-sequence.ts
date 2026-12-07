@@ -37,7 +37,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Le chiffre des unités détermine si un nombre entier est pair.', 'Un nombre pair se partage en deux groupes égaux sans reste.'),
     unit('suites', ['nombres-suite'], ['nombres-suite'],
       'Compare plusieurs passages d’un nombre au suivant avant de choisir une règle.', 'Je repère la règle, puis je l’applique à chaque place.', NUMBER_SEQUENCES_TOPIC),
-    unit('droite', ['nombres-lire-graduations'], ['nombres-droite-graduee'],
+    unit('droite', ['nombres-lire-graduations'], ['nombres-droite-graduee', 'nombres-placer-entiers'],
       'Compte les intervalles entre deux repères connus pour trouver le pas.', 'Je pars d’un repère et j’avance d’un pas pour chaque intervalle.', NUMBER_SEQUENCES_TOPIC),
   ],
   estimation: [

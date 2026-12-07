@@ -1,4 +1,5 @@
 import { int, pick, shuffle, type Rng } from './rng'
+import { NUMBER_SEQUENCES_TOPIC } from './numeracy-workshop'
 import type { Difficulty, ExerciseType, MathItem } from './types'
 
 export type PracticeTrack = {
@@ -445,7 +446,7 @@ const definitions = {
   'fractions-choisir-le-partage': ['fractions', 'Choisir un partage', 'Vérifie le nombre et la taille des parts.', fractionPartitions],
   'fractions-sur-droite': ['fractions', 'Lire et placer sur une droite', 'Utilise le partage de l’unité pour retrouver le dénominateur.', fractionTrack],
   'fractions-choisir-la-droite': ['fractions', 'Sur quelle droite ?', 'Place chaque fraction exactement. Utilise chaque droite une fois.', chooseFractionTrack],
-  'nombres-placer-entiers': ['nombres', 'Placer les grands nombres', 'Calcule le pas entre deux graduations puis place les lettres.', (rng, level) => placeOnTrack(rng, level, false)],
+  'nombres-placer-entiers': [NUMBER_SEQUENCES_TOPIC, 'Placer les grands nombres', 'Calcule le pas entre deux graduations puis place les lettres.', (rng, level) => placeOnTrack(rng, level, false)],
   'nombres-encadrements-et-intervalles': ['nombres', 'Encadrements et intervalles', 'Lis les bornes. Les nombres cherchés se trouvent strictement entre les bornes.', numberIntervals],
   'nombres-droite-indice-manquant': ['nombres', 'Une graduation suffit-elle ?', 'Observe le repère déjà écrit sur les deux droites.', trackClues],
   'estimation-remplacer-nombres-ronds': ['estimation', 'Remplacer par des nombres ronds', 'En facile, arrondis à la dizaine. En moyen ou avancé, arrondis à la centaine.', rounding],

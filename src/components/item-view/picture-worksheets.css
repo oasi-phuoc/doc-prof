@@ -30,17 +30,22 @@
 .picture-choice { display: inline-grid; place-items: center; font-weight: 700; }
 .picture-choice.is-solution, .picture-parcel.is-solution, .picture-paint-grid .is-solution, .picture-vessels .is-solution, .picture-pirate-scrolls .is-solution { outline: 2px solid #216199; outline-offset: 2px; border-radius: 3px; color: #15456d; }
 .picture-pair { display: grid; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; position: relative; gap: 2mm; border: 1px solid #8d838e; border-radius: 2mm; padding: 1.2mm; min-height: 20mm; box-sizing: border-box; }
-.picture-pair.is-balloons { grid-template-columns: 1fr minmax(9mm, 1.25fr) 1fr; }
-.picture-portrait { grid-row: 1; grid-column: 2; height: 25mm; width: auto; aspect-ratio: .69; }
-.picture-balloon { border: 1.3px solid #453b50; border-radius: 50%; aspect-ratio: 1; min-width: 8.5mm; width: 100%; max-width: 12mm; position: relative; background: white; z-index: 1; }
-.picture-balloon::after { content: ''; position: absolute; width: 1px; height: 4mm; background: #807987; left: 50%; top: 100%; transform: rotate(12deg); transform-origin: top; }
-.picture-balloon.is-solution { background: #b2dcfa; border-color: #216199; }
+.picture-teen-comparison { --sprite-columns: 2; --sprite-rows: 2; --sprite-x: 0; --sprite-y: 0; position: relative; width: min(100%, 35mm); margin-inline: auto; }
+.picture-teen-comparison[data-alternate="true"] { --sprite-x: 1; }
+.picture-teen-comparison[data-comparison-kind="boys"] { --sprite-y: 1; }
+.picture-teen-ball { position: absolute; top: 63.5%; left: 19%; width: 21%; aspect-ratio: 1; transform: translate(-50%, -50%); color: #24202c; font-size: 1.25em; }
+.picture-teen-ball.is-right { left: 80.4%; }
+.picture-teen-ball.is-solution { border-radius: 50%; outline-offset: 0; }
 .picture-parcel { width: 100%; max-width: 25mm; position: relative; }
 .picture-parcel > img { display: block; width: 100%; }
 .picture-parcel > span { position: absolute; top: 54%; left: 23%; width: 43%; text-align: center; font-size: 1em; line-height: 1.2; background: white; border: 1px solid #794c26; color: #262025; }
+.picture-pair.is-parcels { min-height: 17mm; padding-block: .5mm; }
+.picture-pair.is-parcels img { max-height: 16mm; object-fit: contain; }
 .picture-pair.is-parcels > :first-child { transform: translateY(-1mm); }
 .picture-pair.is-parcels > :last-child { transform: translateY(1mm); }
 .picture-order { margin-block: .5mm; display: grid; gap: 1.1mm; }
+.picture-order.is-two-column { grid-template-columns: minmax(0, 1fr) minmax(28mm, .38fr); column-gap: 3mm; align-items: center; }
+.picture-order-numbers { display: grid; gap: 1.1mm; min-width: 0; }
 .picture-order p, .picture-short-instruction, .picture-worksheet-text { margin: 0; }
 .picture-order-given { font-weight: 700; word-spacing: .14em; }
 .picture-order-cue { display: flex; align-items: end; gap: .4mm; min-height: 12mm; }
@@ -50,6 +55,7 @@
 .picture-slots { display: flex; align-items: center; gap: 1mm; }
 .picture-slots > .picture-answer { flex: 0 1 12mm; }
 .picture-slots .picture-answer, .picture-complement .picture-answer { border: 1px solid #65576c; min-width: 4mm; height: 6.5mm; }
+.picture-order-numbers .picture-answer { flex-basis: 13mm; height: 8mm; border-color: var(--purple); }
 .picture-ticket { border-style: dashed !important; border-radius: 2px; }
 .picture-ticket.is-given { background: #fdb7ad; color: #251b24; }
 .picture-digit-number { display: flex; }
@@ -200,11 +206,12 @@
 :is(.a5-half, .a5-preview-half) .picture-honeycomb { max-height: 87mm; }
 :is(.a5-half, .a5-preview-half) .picture-parcel { max-width: 14.5mm; }
 :is(.a5-half, .a5-preview-half) .picture-pair { min-height: 15mm; }
-:is(.a5-half, .a5-preview-half) .picture-portrait { height: 15mm; }
+:is(.a5-half, .a5-preview-half) .picture-teen-comparison { width: min(100%, 25mm); }
+:is(.a5-half, .a5-preview-half) .picture-pair.is-parcels img { max-height: 12mm; }
 :is(.a5-half, .a5-preview-half) .picture-number-line { max-height: 16mm; }
 :is(.a5-half, .a5-preview-half) .picture-multiply .picture-tile-grid { --tile-side: 2mm; }
 @media print {
-  :is(.picture-balloon, .picture-ticket, .picture-selection, .picture-pyramid, .picture-complement, .picture-maze-grid, .picture-multiply-collection, .picture-parasol) { print-color-adjust: exact; }
+  :is(.picture-teen-comparison, .picture-ticket, .picture-selection, .picture-pyramid, .picture-complement, .picture-maze-grid, .picture-multiply-collection, .picture-parasol) { print-color-adjust: exact; }
 }
 
 .a5-half .exercise-block:has(:is(.layout-comparison-activity, .layout-counting-activity, .layout-picture-math, .layout-measurement-picture)) {

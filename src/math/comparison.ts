@@ -3,6 +3,7 @@ import type { MathItem } from './types'
 
 export const COMPARISON_TOPIC = 'comparaison'
 export const COMPARISON_THEORY = 'math-theorie-comparaison'
+export const COMPARISON_PORTRAIT_LIMIT = 8
 export const comparisonTypes = {
   symbol: 'comparaison-symbole',
   girls: 'comparaison-ballons-grand',
@@ -16,6 +17,7 @@ export const comparisonTypes = {
   bags: 'comparaison-sacs',
   lotto: 'comparaison-loto',
 } as const
+export const isPortraitComparison = (type: string) => type === comparisonTypes.girls || type === comparisonTypes.boys
 export const COMPARISON_ASSETS = '/lib/images/maths/comparaison/'
 
 export const compareSign = (left: number, right: number) => left < right ? '<' : left > right ? '>' : '='
@@ -135,7 +137,8 @@ export function comparisonItems(type: string, count: number, rng: Rng): MathItem
   const entry = Object.entries(comparisonTypes).find(([, id]) => id === type)
   if (!entry) return
   const kind = entry[0] as keyof typeof comparisonTypes
-  return Array.from({ length: count }, (_, index) => {
+  const portraits = isPortraitComparison(type)
+  return Array.from({ length: portraits ? Math.min(count, COMPARISON_PORTRAIT_LIMIT) : count }, (_, index) => {
     if (kind === 'symbol') {
       const left = int(rng, 1, index < 5 ? 30 : 99)
       const right = index % 4 === 2 ? left : left + (left < 50 ? 1 : -1) * int(rng, 1, 12)
@@ -145,7 +148,8 @@ export function comparisonItems(type: string, count: number, rng: Rng): MathItem
     if (kind === 'girls' || kind === 'boys' || kind === 'parcels') {
       const [left, right] = distinct(rng, 2, kind === 'parcels' ? 10 : 2, kind === 'parcels' ? 99 : 30) as [number, number]
       const pickLeft = kind === 'boys' ? left < right : left > right
-      return item({ kind, left, right, selected: pickLeft ? 'left' : 'right', portrait: index % 3 }, String(pickLeft ? left : right))
+      return { ...item({ kind, left, right, selected: pickLeft ? 'left' : 'right', portrait: index % 2 }, String(pickLeft ? left : right)),
+        ...(portraits ? { hideItemNumber: true } : {}) }
     }
     if (kind === 'ascending' || kind === 'descending') {
       const ascending = kind === 'ascending'

@@ -1,4 +1,4 @@
-import { comparisonTypes as c, COMPARISON_TOPIC } from './comparison'
+import { COMPARISON_PORTRAIT_LIMIT, comparisonTypes as c, COMPARISON_TOPIC } from './comparison'
 import { countingTypes as n, COUNTING_TOPIC, ENUMERATION_TOPIC } from './counting'
 import { measurementTypes as g, MEASUREMENT_TOPIC } from './measurement-pictures'
 import { pictureMathTypes as p } from './arithmetic-pictures'
@@ -12,11 +12,11 @@ function practice(id: string, topic: string, label: string, instruction: string,
 export const comparisonPractices = [
   practice(c.symbol, COMPARISON_TOPIC, 'Quel symbole ?', 'Compare les deux nombres. Écris <, = ou > sur le trait.', 12, 18, 3),
   practice(c.girls, COMPARISON_TOPIC, 'Comparaison en images · Le plus grand',
-    'Regarde les deux ballons de chaque fille. Colorie le ballon qui porte le plus grand nombre.', 6, 9, 3),
+    'Regardez les deux balles de chaque fille. Entourez la balle qui porte le plus grand nombre.', 6, COMPARISON_PORTRAIT_LIMIT, 2),
   practice(c.boys, COMPARISON_TOPIC, 'Comparaison en images · Le plus petit',
-    'Regarde les deux ballons de chaque garçon. Colorie le ballon qui porte le plus petit nombre.', 6, 9, 3),
+    'Regardez les deux balles de chaque garçon. Entourez la balle qui porte le plus petit nombre.', 6, COMPARISON_PORTRAIT_LIMIT, 2),
   practice(c.parcels, COMPARISON_TOPIC, 'Comparer des paquets',
-    'Lis le nombre sur chaque paquet. Dans chaque case, entoure le paquet qui contient le plus d’objets.', 9, 9, 3),
+    'Lis le nombre sur chaque paquet. Dans chaque case, entoure le paquet qui contient le plus d’objets.', 9, 18, 3),
   practice(c.ascending, COMPARISON_TOPIC, 'Ordonner les nombres · Du plus petit au plus grand',
     'Lis les nombres. Recopie-les dans les cases, du plus petit au plus grand.', 3, 5),
   practice(c.descending, COMPARISON_TOPIC, 'Ordonner les nombres · Du plus grand au plus petit',
@@ -112,7 +112,7 @@ const picturePractices = [
 ]
 const picturePracticeById = new Map(picturePractices.map((type) => [type.id, type]))
 const a5Capacity: Readonly<Record<string, number>> = {
-  [c.symbol]: 15, [c.girls]: 6, [c.boys]: 6, [c.parcels]: 9, [c.ascending]: 4, [c.descending]: 4,
+  [c.symbol]: 15, [c.girls]: COMPARISON_PORTRAIT_LIMIT, [c.boys]: COMPARISON_PORTRAIT_LIMIT, [c.parcels]: 18, [c.ascending]: 4, [c.descending]: 4,
   [c.digits]: 5, [c.tickets]: 4, [c.bricks]: 3, [c.bags]: 3,
   [n.dots]: 1, [n.bubbles]: 5, [n.arrow]: 5, [n.interval]: 5, [n.write]: 10, [n.choice]: 8, [n.tiles]: 6,
   [p.pyramid]: 9, [p.bricks]: 9, [p.thirty]: 12, [p.twenty]: 12, [p.maze]: 3,

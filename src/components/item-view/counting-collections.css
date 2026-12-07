@@ -21,12 +21,7 @@
 .sheet-body [data-collection-grid] .exercise-grid:has(> .exercise-item + .exercise-item) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.a5-half [data-exercise-type="nombres-denombrer-collections"] .exercise-grid:has(> .exercise-item + .exercise-item .count-collections[data-counting-template="confettis"]) {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(0, 1fr);
-}
-.sheet-body [data-collection-grid] .count-instructions { display: none; }
+.sheet-body [data-collection-grid] .count-instructions:not(.count-shared-instructions) { display: none; }
 [data-collection-grid="groupes-de-dix"] .count-collections .count-question { display: none; }
 [data-collection-grid="tableau-de-formes"] .exercise-item:first-child,
 [data-collection-grid="tableau-de-formes"] .exercise-item:last-child:nth-child(2) { grid-column: 1 / -1; }
@@ -39,7 +34,6 @@
   min-height: 0;
 }
 .count-collections { width: 100%; }
-.count-collections h3 { margin: .2em 0 .25em; font-size: 1em; }
 .count-activity-frame {
   flex: 1 1 auto;
 }
@@ -67,9 +61,9 @@
 .count-panels[data-sequential] { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
 .count-panel { flex: 1 1 auto; padding: 20px; border: 1px solid #8a9bad; border-radius: .38em; background: #f5f9fc; text-align: center; }
 .count-panel-step:nth-child(3n+2) .count-panel,
-:is([data-collection-grid="formes"], [data-collection-grid="verger"]) .exercise-item:nth-child(3n+2) .count-panel { background: #fff8e9; }
+:is([data-collection-grid="formes"], [data-collection-grid="confettis"], [data-collection-grid="verger"]) .exercise-item:nth-child(3n+2) .count-panel { background: #fff8e9; }
 .count-panel-step:nth-child(3n) .count-panel,
-:is([data-collection-grid="formes"], [data-collection-grid="verger"]) .exercise-item:nth-child(3n) .count-panel { background: #f2f8eb; }
+:is([data-collection-grid="formes"], [data-collection-grid="confettis"], [data-collection-grid="verger"]) .exercise-item:nth-child(3n) .count-panel { background: #f2f8eb; }
 .count-panel-marker { display: flex; justify-content: center; align-items: center; gap: .25em; font-size: .83em; }
 .count-panel-marker :is(.count-picture, .count-symbol) { width: 1.1em; height: 1.1em; }
 .count-panel-visual { position: relative; flex: 1 1 auto; min-height: 0; display: grid; align-content: center; gap: 2px; }
@@ -89,6 +83,7 @@
   height: min(var(--count-cell-height), var(--count-cell-width), var(--count-symbol-size, 9mm));
 }
 .count-picture { width: 100%; height: 8mm; object-fit: contain; }
+.count-picture:is([src$="/paint-pot-1.webp"], [src$="/paint-pot-2.webp"]) { object-view-box: inset(0 0 10%); }
 .count-symbol { background: var(--count-color); display: block; width: 4.6mm; height: 4.6mm; border-radius: 50%; }
 .count-symbol[data-shape="triangle"] { clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }
 .count-symbol[data-shape="square"] { border-radius: 0; }
@@ -96,7 +91,7 @@
 .count-symbol[data-shape="dot"] { background: #3c5366; }
 .count-symbol[data-shape="confetti-diamond"] { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); border-radius: 0; }
 .count-symbol[data-shape="confetti-flower"] { clip-path: polygon(50% 1%, 62% 33%, 98% 33%, 70% 55%, 81% 91%, 50% 70%, 19% 91%, 30% 55%, 2% 33%, 38% 33%); border-radius: 0; }
-.count-panel[data-large] .count-picture { height: 8.2mm; }
+.count-panel[data-large] .count-picture:where(:not(.count-scatter-icon > *)) { height: 8.2mm; }
 .count-rope { border: 1.5px solid #2e6452; border-radius: 2em; padding: .15em .25em; }
 .count-base-picture { display: block; width: 100%; height: 23mm; object-fit: fill; position: relative; }
 .count-panel-visual[data-base="tree"] { width: min(100%, 31mm); margin-inline: auto; }
@@ -113,6 +108,7 @@
 .count-animals > div { flex-direction: column; border: 1px solid #8a9bad; border-radius: .38em; padding: .25em; }
 .count-animals .count-picture { height: 20mm; }
 .count-question { margin: .3em 0 0; }
+:is(.count-panel, .count-panels-area, [data-collection-grid] .exercise-grid) + .count-question { margin-block-start: calc(.3em + 15px); }
 .count-question + .count-question { padding-top: 15px; }
 .count-question-prompt, .count-phrase { display: flex; align-items: baseline; gap: .45em; margin: 0; }
 .count-question-prompt { flex-wrap: wrap; padding-block-end: 15px; }
@@ -124,7 +120,8 @@
 .count-bowl-order { margin-block-start: .3em; }
 .count-bowl-order > p { margin: 0 0 15px; }
 .count-bowl-answers { display: flex; justify-content: space-between; gap: .5em; text-align: center; }
-.count-bowl-answers > div { flex: 1; display: grid; justify-items: center; gap: .25em; }
+.count-bowl-answers > div { flex: 1; display: grid; align-content: start; justify-items: center; gap: .25em; }
+.count-bowl-answers .count-answer { display: grid; place-items: center; width: 8mm; height: 8mm; padding: 0; }
 .count-panel-visual:is([data-scattered], [data-canopy], [data-basket]) { container-type: size; place-items: center; }
 .count-panel-visual[data-scattered] { align-content: stretch; }
 .count-scatter {
@@ -141,7 +138,7 @@
 .count-scatter-icon, .count-tree-apple, .count-basket-fruit { position: absolute; transform: translate(-50%, -50%); }
 .count-tree-apple, .count-basket-fruit { aspect-ratio: 1; }
 .count-scatter-icon { container-type: size; display: grid; place-items: center; }
-.count-scatter .count-scatter-icon > .count-picture,
+.count-scatter-icon > .count-picture { position: absolute; inset: 0; width: 100%; height: 100%; }
 .count-tree-picture .count-tree-apple > .count-picture,
 .count-basket-picture .count-basket-fruit > .count-picture { width: 100%; height: 100%; }
 .count-scatter-icon > .count-symbol { width: min(100cqw, 100cqh); height: auto; aspect-ratio: 1; }
@@ -149,12 +146,37 @@
 .count-panel-visual[data-canopy] { width: 100%; }
 .count-tree-picture { position: relative; width: min(100%, calc(100cqh * 1426 / 1049)); aspect-ratio: 1426 / 1049; }
 .count-tree-picture > img, .count-basket-picture > img { display: block; width: 100%; height: 100%; }
-.count-tree-apple { width: 5.8%; }
-.count-basket-picture { position: relative; width: min(100%, calc(100cqh * 1.85)); aspect-ratio: 1.85; }
-.count-basket-fruit { width: 8%; }
-.count-panel-visual[data-shelf] { align-content: stretch; }
-.count-shelf {
+.count-tree-apple { width: calc(5.8% * var(--fruit-scale, 1)); }
+.count-tree-letter {
+  position: absolute;
+  inset: 88% auto auto 50%;
+  transform: translate(-50%, -50%);
   display: grid;
+  place-items: center;
+  width: 1.65em;
+  aspect-ratio: 1;
+  border: 1px solid var(--purple);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--purple);
+  font-size: .85em;
+  line-height: 1;
+}
+.count-basket-picture { position: relative; width: min(100%, calc(100cqh * 1.85)); aspect-ratio: 1.85; }
+.count-basket-fruit { width: calc(8% * var(--fruit-scale, 1)); }
+.count-panel:has(> .count-basket-answer) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .75em; }
+.count-basket-answer { display: grid; align-content: center; justify-items: center; gap: .3em; }
+.count-basket-answer .count-answer { min-width: 9mm; min-height: 9mm; margin: 0; }
+.count-collections[data-counting-supports] .count-panel { padding: 8px; }
+.count-collections[data-counting-supports="1"] .count-panels-area { flex: 0 0 65mm; }
+.a5-half .count-collections[data-counting-supports="1"] .count-panels-area { flex-basis: 48mm; }
+.count-collections[data-counting-template="places-des-pots"] .count-panels-area { flex: 0 1 auto; }
+.count-panel-visual[data-shelf] { align-content: start; }
+.count-shelf {
+  --count-shelf-slot-height: 14mm;
+  display: grid;
+  width: min(100%, 145mm);
+  margin-inline: auto;
   border: 5px solid #8a633e;
   border-block-end: 0;
   background: #faeecc;
@@ -168,13 +190,13 @@
   display: grid;
   place-items: end center;
   padding: .2em;
-  min-height: 14mm;
+  height: var(--count-shelf-slot-height);
 }
 .count-shelf-slot + .count-shelf-slot { border-inline-start: 1.5px solid #a78d6b; }
-.count-shelf-slot .count-picture { height: 20mm; }
+.count-shelf-slot .count-picture { height: calc(var(--count-shelf-slot-height) - .4em); }
 .count-collections[data-counting-template="espace"] .count-panels { grid-auto-rows: minmax(0, 1fr); }
-.count-collections[data-counting-template="espace"] .count-panel-marker { display: none; }
-.count-collections[data-counting-template="confettis"] .count-panel-marker { display: none; }
+.count-collections:is([data-counting-template="espace"], [data-counting-template="collection-a-completer"]) .count-panel-marker { display: none; }
+.count-collections[data-counting-template="confettis"] .count-panel { padding: 12px; }
 .exercise-grid:has(> .exercise-item + .exercise-item) .count-collections[data-counting-template="espace"] .count-panels {
   grid-template: auto minmax(0, 1fr) / repeat(3, minmax(0, 1fr));
 }
@@ -187,19 +209,6 @@
 .count-collections[data-counting-template="pinceaux"] .count-panels {
   grid-template-rows: auto minmax(0, 1fr) auto auto minmax(0, 1fr);
   row-gap: .24em;
-}
-.sheet-body [data-exercise-type="nombres-denombrer-collections"] .exercise-grid:has(.count-collections[data-counting-template="pinceaux"]) {
-  --brush-exercise-heading: calc(34px * var(--app-font-scale, 1));
-}
-.sheet-body [data-exercise-type="nombres-denombrer-collections"] .exercise-item:has(.count-collections[data-counting-template="pinceaux"] > h3) {
-  flex-basis: var(--brush-exercise-heading);
-}
-.count-collections[data-counting-template="pinceaux"] > h3 {
-  flex: none;
-  display: flex;
-  align-items: center;
-  height: var(--brush-exercise-heading);
-  margin: 0;
 }
 .count-collections[data-counting-template="pinceaux"] .count-panel-step { display: contents; }
 .count-collections[data-counting-template="pinceaux"] .count-panel-visual { --count-picture-height: 16mm; }
@@ -217,19 +226,26 @@
 .count-collections[data-counting-template="pinceaux"] [data-panel-question] .count-grid > .count-picture:nth-child(5n + 2) {
   transform: scale(.88);
 }
-.count-panel-visual[data-brush-row][data-scattered] .count-scatter { width: min(100%, calc(var(--count-ratio) * min(11mm, 100cqh))); }
-.count-collections[data-counting-template="formes"] .count-panel {
+.count-panel-visual[data-brush-row][data-scattered] .count-scatter {
+  width: min(100%, calc(var(--count-ratio) * min(var(--scatter-rows) * 11mm, 100cqh)));
+}
+.count-collections:is([data-counting-template="formes"], [data-counting-template="confettis"]) .count-panel {
   display: grid;
   grid-template: 'answer visual' minmax(0, 1fr) / auto minmax(0, 1fr);
   column-gap: .5em;
 }
-.count-collections[data-counting-template="formes"] .count-panel-step:nth-child(even) .count-panel,
-[data-collection-grid="formes"] .exercise-item:nth-child(even) .count-panel {
+.count-collections:is([data-counting-template="formes"], [data-counting-template="confettis"]) .count-panel-step:nth-child(even) .count-panel,
+:is([data-collection-grid="formes"], [data-collection-grid="confettis"]) .exercise-item:nth-child(even) .count-panel {
   grid-template: 'visual answer' minmax(0, 1fr) / minmax(0, 1fr) auto;
 }
-.count-collections[data-counting-template="formes"] .count-panel-visual { grid-area: visual; }
-.count-collections[data-counting-template="formes"] .count-answer { grid-area: answer; margin-top: 0; }
-.count-collections[data-counting-template="pommier-le-plus-charge"] .count-panel-step:nth-child(3):last-child { grid-column: 1 / -1; }
+.count-collections:is([data-counting-template="formes"], [data-counting-template="confettis"]) .count-panel-visual { grid-area: visual; }
+.count-collections:is([data-counting-template="formes"], [data-counting-template="confettis"]) :is(.count-answer, .count-panel-marker) {
+  grid-area: answer;
+  align-self: center;
+  margin-top: 0;
+}
+.count-collections[data-counting-template="pommier-le-plus-charge"] .count-panel { padding: 5px; }
+.count-collections[data-counting-template="pommier-le-plus-charge"] .count-panel-step:nth-child(odd):last-child { grid-column: 1 / -1; }
 .count-sharing-children {
   display: grid;
   grid-template-columns: repeat(var(--sharing-children), minmax(0, 1fr));
@@ -270,9 +286,9 @@
 .a5-half .count-grid .count-picture { height: 6mm; }
 .a5-half .count-symbol { width: 3.6mm; height: 3.6mm; }
 .a5-half .count-instruction-object .count-symbol { width: 1.05em; height: 1.05em; }
-.a5-half .count-panel[data-large] .count-picture { height: 6.5mm; }
+.a5-half .count-panel[data-large] .count-picture:where(:not(.count-scatter-icon > *)) { height: 6.5mm; }
 .a5-half .count-animals .count-picture, .a5-half .count-question .count-picture { height: 13mm; }
-.a5-half .count-shelf-slot .count-picture { height: 14mm; }
+.a5-half .count-shelf { --count-shelf-slot-height: 10mm; }
 .a5-half .count-sharing-children .count-picture { width: 15mm; height: 17mm; }
 .a5-half .count-road { height: 4.5mm; }
 .a5-half .count-panels { gap: .35em; }

@@ -8,19 +8,20 @@ export const THROWING_GAME = 'nombres-jeu-de-lancers'
 export const NUMBER_RIDDLES = 'nombres-qui-suis-je'
 export const LARGE_COLLECTIONS = 'nombres-compter-en-images'
 export const COMPARISON_WORKSHOP = 'nombres-atelier-comparaison'
+export const COLOR_BEAMS_MAX_DISCS = 4
 export const NUMBER_LINE = 'nombres-droite-graduee'
 export const NUMBER_SEQUENCE = 'nombres-suite'
 export const NUMBER_SEQUENCES_TOPIC = 'suites-nombres'
 export const NUMBER_DECOMPOSITION = 'nombres-decompose'
+export const COMPARISON_WORKSHOP_EXERCISES = {
+  faisceaux: 'Faisceaux de couleurs', place: 'Chaque nombre à sa place', combine: 'Combiner des chiffres',
+  encadrer: 'Encadrer par 10 ou 100', grenouilles: 'Les grenouilles ont faim', entre: 'Un nombre entre deux',
+  classer: 'Nombres à classer', ranger: 'Ranger les nombres', extremes: 'Plus petit ou plus grand', taches: 'Les nombres tachés',
+} as const
 export const NUMERACY_VARIANTS = {
   [BASE_TEN_EXCHANGES]: { blocs: 'Compter les pièces', argent: 'Échanger des billets et des pièces', somme: 'Somme des billets et des pièces' },
   [NUMBER_DECOMPOSITION]: { guidee: 'Aide sous les nombres', ligne: 'Exemple puis un seul trait' },
   [NUMBER_LINE]: { fleches: 'Lire les flèches', intervalles: 'Colorier les intervalles', traits: 'Colorier les graduations' },
-  [COMPARISON_WORKSHOP]: {
-    faisceaux: 'Faisceaux de couleurs', place: 'Chaque nombre à sa place', combine: 'Combiner des chiffres', encadrer: 'Encadrer par 10 ou 100',
-    grenouilles: 'Les grenouilles ont faim', entre: 'Un nombre entre deux', classer: 'Nombres à classer',
-    ranger: 'Ranger les nombres', extremes: 'Plus petit ou plus grand', taches: 'Les nombres tachés',
-  },
 } as const
 export type NumeracyVariantType = keyof typeof NUMERACY_VARIANTS
 
@@ -36,20 +37,41 @@ export type NumberWorkshop =
   | { kind:'group'; riddle?: true; title?:string; prompt?:string; clues?:string[]; options:Chip[]; rows?:PromptRow[]; circle?:boolean; frogs?:boolean }
 
 export function isNumberWorkshop(type:string) {
-  return (type !== NUMBER_DECOMPOSITION && Object.hasOwn(NUMERACY_VARIANTS,type)) || [NUMBER_TAGS,THROWING_GAME,NUMBER_RIDDLES,LARGE_COLLECTIONS,NUMBER_SEQUENCE].includes(type)
+  return isComparisonWorkshop(type) || (type !== NUMBER_DECOMPOSITION && Object.hasOwn(NUMERACY_VARIANTS,type)) ||
+    [NUMBER_TAGS,THROWING_GAME,NUMBER_RIDDLES,LARGE_COLLECTIONS,NUMBER_SEQUENCE].includes(type)
+}
+
+export function comparisonWorkshopExercise(variant: string) {
+  return `${COMPARISON_WORKSHOP}-${variant}`
+}
+
+function comparisonWorkshopVariant(type: string, variant?: string) {
+  if (type === COMPARISON_WORKSHOP) return variant ?? 'faisceaux'
+  if (!type.startsWith(`${COMPARISON_WORKSHOP}-`)) return undefined
+  const key = type.slice(COMPARISON_WORKSHOP.length + 1)
+  return Object.hasOwn(COMPARISON_WORKSHOP_EXERCISES, key) ? key : undefined
+}
+
+export function isComparisonWorkshop(type: string) {
+  return comparisonWorkshopVariant(type) !== undefined
+}
+
+export function colorBeamsVariant(type: string, variant?: string) {
+  return comparisonWorkshopVariant(type, variant) === 'faisceaux'
 }
 
 const colors = ['#15916a','#dd4153','#1879be','#d79408','#8a57b4']
+const beamColors = ['Vert', 'Rouge', 'Bleu', 'Orange', 'Violet'].map((name, index) => ({ name, value: colors[index]! }))
+const beamGaps = [100, 10, 1]
 const options = (numbers:readonly number[]) => numbers.map(number => ({text:String(number)}))
 const rows = (entries:readonly [string,number|string][]) => entries.map(([text,answer]) => ({text,answer:String(answer)}))
-function comparison(variant:string,rng:Rng):NumberWorkshop {
+function comparison(variant: string, rng: Rng, palette: typeof beamColors): NumberWorkshop {
   const n = int(rng,180,650)
   if (variant==='faisceaux') {
     const pairs = [[n,n+100],[n+26,n+36],[n+64,n+65]]
-    const chips: Chip[] = pairs.flatMap((pair,index) => pair.map(value => ({text:String(value),color:colors[index],pair:index})))
+    const chips: Chip[] = pairs.flatMap((pair,index) => pair.map(value => ({text:String(value),color:palette[index]?.value,pair:index})))
     chips.push({ text: String(n+3) }, { text: String(n+93) })
-    return { kind:'group', circle:true, prompt:'Relie deux nombres. Vert pour 100 d’écart. Rouge pour 10 d’écart. Bleu pour 1 d’écart.',
-      options:shuffle(rng,chips) }
+    return { kind:'group', circle:true, options:shuffle(rng,chips) }
   }
   if (variant==='place') {
     const values = [n,n+47,n+92,n+133,n+207]
@@ -130,7 +152,9 @@ function answer(data:NumberWorkshop):string {
 
 export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,increment?:number): { instruction:string; items:MathItem[] } | undefined {
   if(!isNumberWorkshop(type))return undefined
-  const selected=variant??(type===NUMBER_LINE?'fleches':type===BASE_TEN_EXCHANGES?'blocs':'faisceaux')
+  const selected = comparisonWorkshopVariant(type, variant) ?? variant ?? (type === NUMBER_LINE ? 'fleches' : 'blocs')
+  const beams = colorBeamsVariant(type, selected)
+  const palette = beams ? shuffle(rng, beamColors).slice(0, beamGaps.length) : beamColors
   const riddles = type === NUMBER_RIDDLES ? numberRiddleOrder(rng) : undefined
   const make=(i:number):NumberWorkshop=>{
     if(type===NUMBER_SEQUENCE){
@@ -174,13 +198,14 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
           {text:`${a} centaines, ${c} dizaines et ${b+1} unités`,match:false}])}
     }
     if (riddles) return numberRiddle(rng, riddles[i % riddles.length]!)
-    return comparison(selected,rng)
+    return comparison(selected,rng,palette)
   }
-  const instruction=type===NUMBER_RIDDLES ? NUMBER_RIDDLE_INSTRUCTION : type===NUMBER_SEQUENCE?'Complète les suites.':type===NUMBER_LINE?
+  const instruction = beams ? `Relie deux nombres. ${palette.map(({ name }, index) => `${name} pour ${beamGaps[index]} d’écart.`).join(' ')}`
+    : type===NUMBER_RIDDLES ? NUMBER_RIDDLE_INSTRUCTION : type===NUMBER_SEQUENCE?'Complète les suites.':type===NUMBER_LINE?
     selected==='intervalles'?'Colorie l’intervalle de chaque nombre avec sa couleur.':
       selected==='traits'?'Colorie la graduation de chaque nombre avec sa couleur.':'Écris les nombres indiqués par les flèches.':''
-  return {instruction,items:Array.from({length:count},(_,i)=>{
+  return {instruction,items:Array.from({length: beams ? Math.min(count, COLOR_BEAMS_MAX_DISCS) : count},(_,i)=>{
     const numberWorkshop=make(i)
-    return {layout:'text',numberWorkshop,answer:answer(numberWorkshop)}
+    return {layout:'text',numberWorkshop,answer:answer(numberWorkshop), ...(beams ? { hideItemNumber: true } : {})}
   })}
 }

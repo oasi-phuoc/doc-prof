@@ -199,8 +199,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const santeBodyGame = activeBlock.exerciseType === BODY_GAME_TYPE
   const santeLevel = santeBodyGame ? activeBlock.santeBodyGameLevel ?? 'A1' : santeMenuLevel
   const numeracyVariants = NUMERACY_VARIANTS[activeBlock.exerciseType as NumeracyVariantType]
+  const comparisonFormat = activePage.domain === 'algèbre' && activeBlock.exerciseType === 'nombres-comparer'
   const workshopVariants = WORKSHOP_VARIANTS[activeBlock.exerciseType as GeometryWorkshopType]
-  const hasVariant = Boolean(isCountingCollection || numeracyVariants || workshopVariants || isBagArithmetic(activeBlock.exerciseType) ||
+  const hasVariant = Boolean(isCountingCollection || numeracyVariants || comparisonFormat || workshopVariants || isBagArithmetic(activeBlock.exerciseType) ||
     [CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, COMPLETE_FIGURES, SHAPE_REASONS,
       DICE_TOTALS, UNDERSTAND_PROBLEM, FRISE_TYPE].includes(activeBlock.exerciseType))
   const TypeFields = hasVariant ? 'div' : Fragment
@@ -570,6 +571,13 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   ? 'blocs' : activeBlock.numeracyVariant ?? Object.keys(numeracyVariants)[0]}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), numeracyVariant: value })}>
                   {Object.entries(numeracyVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </SelectBox>
+              )}
+              {comparisonFormat && (
+                <SelectBox label="Format de réponse" value={activeBlock.numeracyVariant ?? 'pastilles'}
+                  onChange={numeracyVariant => updatePage({ numeracyVariant, libreInstruction: undefined })}>
+                  <option value="pastilles">Pastilles à colorier</option>
+                  <option value="ligne">Trait pour écrire le symbole</option>
                 </SelectBox>
               )}
               {activeBlock.exerciseType === GRID_TRAILS && (

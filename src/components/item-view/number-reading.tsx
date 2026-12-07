@@ -4,6 +4,8 @@ import { numberDrawingTemplates } from '@/math/number-drawing-templates'
 import type { NumberDrawing } from '@/math/number-reading'
 import type { PreviewMode } from '@/math/types'
 import { StudyTheorySheet } from '@/components/generator/StudyTheorySheet'
+import { WorksheetImage } from '@/components/WorksheetImage'
+import numberWritingTable from '@/math/media/theory/falc/nombres-ecrire.png'
 import { AudioQr } from './AudioQr'
 import { MathTheoryPanel } from './math-theory-panel'
 import './number-reading.css'
@@ -25,11 +27,14 @@ const markedWords: Record<number, string> = {
   70: 'sept[an]t(e)', 80: '(h)uit[an]t(e)', 90: 'non[an]t(e)', 100: 'c[en](t)',
 }
 
-export function FrenchNumberChart({ title }: { title: string }) {
+export function FrenchNumberChart({ title, withSummary }: { title: string; withSummary: boolean }) {
   return (
     <StudyTheorySheet className="french-number-chart" data-math-model>
       <h2>{title}</h2>
-      <MathTheoryPanel title="Objectif" accent="goal"><p>Je lis un nombre en chiffres et je le dis en français.</p></MathTheoryPanel>
+      <MathTheoryPanel title="Objectif" accent="goal">
+        <p>Je lis un nombre en chiffres et je le dis en français.</p>
+        <p>Je passe de l’écriture en chiffres à l’écriture en lettres.</p>
+      </MathTheoryPanel>
       <MathTheoryPanel title="Je découvre">
         <table className="theory-table has-col-head" aria-label="Les nombres en chiffres et en lettres">
           <thead><tr><th scope="col">1 à 10</th><th scope="col">11 à 20</th><th scope="col">Après 20</th></tr></thead>
@@ -45,20 +50,26 @@ export function FrenchNumberChart({ title }: { title: string }) {
             ))}</tr>)}
           </tbody>
         </table>
+        <WorksheetImage className="french-number-writing-table" src={numberWritingTable} width={920} height={258}
+          alt="Centaines, 2 → deux cent. Dizaines et unités, 43 → quarante-trois. Nombre entier, 243 → deux cent quarante-trois." />
       </MathTheoryPanel>
-      <MathTheoryPanel title="Je retiens" accent="summary">
-        <div className="french-number-listening">
-          <div>
-            <p>On dit « vingt et un », puis « vingt-deux ». La fiche emploie « septante », « huitante » et « nonante ».</p>
-            <p>Écoute les nombres de haut en bas, une colonne à la fois.</p>
-          </div>
-          <a href={chartAudio} target="_blank" rel="noreferrer">
-            <span>Denise −25 %</span>
-            <AudioQr src={chartAudio} label="Écouter les nombres de la fiche" placeholder="french-number-qr-placeholder" />
-          </a>
-        </div>
-      </MathTheoryPanel>
+      {withSummary && <MathTheoryPanel title="Je retiens" accent="summary"><FrenchNumberListening /></MathTheoryPanel>}
     </StudyTheorySheet>
+  )
+}
+
+export function FrenchNumberListening({ takeaway }: { takeaway?: string }) {
+  return (
+    <div className="french-number-listening">
+      <div>
+        {takeaway && <p>{takeaway}</p>}
+        <p>On dit « vingt <strong className="theory-mark-theme">et</strong> un », puis « vingt-deux ».</p>
+        <p>Écoute les nombres de haut en bas, une colonne à la fois.</p>
+      </div>
+      <a href={chartAudio} target="_blank" rel="noreferrer" aria-label="Écouter les nombres de la fiche">
+        <AudioQr src={chartAudio} label="Écouter les nombres de la fiche" placeholder="french-number-qr-placeholder" />
+      </a>
+    </div>
   )
 }
 
