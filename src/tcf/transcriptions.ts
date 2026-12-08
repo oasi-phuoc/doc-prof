@@ -1,5 +1,8 @@
 import type { WorksheetPage } from '@/math/types'
+import { TCF_CFR_DOMAIN, TCF_CSC_DOMAIN, TPF_DOMAIN } from './catalog'
 import type { TcfExercise } from './types'
+
+const domainsWithoutCoTranscription = new Set<string>([TPF_DOMAIN, TCF_CSC_DOMAIN, TCF_CFR_DOMAIN, 'tcf'])
 
 export type TranscriptionEntry = {
   /** N° d’exercice affiché sur la fiche. */
@@ -58,11 +61,13 @@ export function collectWorksheetTranscriptions(sheets: WorksheetPage[]): Transcr
   const out: TranscriptionEntry[] = []
   const seen = new Set<string>()
   for (const sheet of sheets) {
+    const skipCo = domainsWithoutCoTranscription.has(sheet.domain)
     for (const block of sheet.blocks) {
       for (const item of block.items) {
         const tcf = item.tcf
         if (!tcf || tcf.kind !== 'support') continue
         const ex = tcf.exercise
+        if (skipCo && ex.competence === 'CO') continue
         const parts = exerciseTranscriptionParts(ex)
         if (parts.length === 0) continue
         const key = `${ex.id}::${block.exerciseIndex}`

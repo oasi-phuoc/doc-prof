@@ -1,5 +1,5 @@
 import type { WorksheetPage } from '@/math/types'
-import type { TcfPoImageInteraction } from './types'
+import type { TcfPoImageInteraction, TcfRepliqueLocuteur } from './types'
 
 /** Interactions d’une feuille, pour le corrigé sur page séparée. */
 export function imageInteractionsOf(page: WorksheetPage | undefined): TcfPoImageInteraction[] {
@@ -13,89 +13,64 @@ export function imageInteractionsOf(page: WorksheetPage | undefined): TcfPoImage
   return out
 }
 
-/** Première lettre en majuscule, pour le titre de colonne. */
+/** Première lettre en majuscule, pour le nom du rôle. */
 export function roleLabel(raw: string): string {
   const t = raw.trim()
   if (!t) return 'Rôle'
   return t.charAt(0).toUpperCase() + t.slice(1)
 }
 
-function pushUnique(out: string[], line: string) {
-  const t = line.replace(/\s+/g, ' ').trim()
-  if (!t) return
-  const key = t.toLowerCase()
-  if (out.some((x) => x.toLowerCase() === key)) return
-  out.push(t)
-}
+const frenchSentences = new Intl.Segmenter('fr', { granularity: 'sentence' })
+const simplePhrases = new Map<string, string[]>([
+  ['Qu’est-ce qui vous ferait plaisir ?', ['Je peux vous aider ?']],
+  ['Qu’est-ce que je peux faire pour vous ?', ['Je peux vous aider ?']],
+  ['Vous désirez ?', ['Qu’est-ce que vous voulez ?']],
+  ['Laquelle vous convient le mieux ?', ['Laquelle vous préférez ?']],
+  ['Vous pouvez régler par carte.', ['Vous pouvez payer par carte.']],
+  ['Je vous prie de patienter.', ['Attendez un peu, s’il vous plaît.']],
+  ['« Le Monde des ados » coûte 5 francs, « Stars Live » 4 francs et « Science & Vie Junior » 7 francs.',
+    ['« Le Monde des ados » coûte 5 francs.', '« Stars Live » coûte 4 francs.', '« Science & Vie Junior » coûte 7 francs.']],
+  ['Il y a une visite de la vieille ville à pied et un tour en bateau sur la Rade, près du Jet d’eau.',
+    ['Vous pouvez visiter la vieille ville à pied.', 'Vous pouvez aussi faire un tour en bateau sur la Rade, près du Jet d’eau.']],
+  ['Ce soir, nous avons « Le Grand Lac », un film d’aventure, et « Deux cœurs à Genève », une comédie romantique.',
+    ['Ce soir, il y a « Le Grand Lac ».', 'C’est un film d’aventure.', 'Il y a aussi « Deux cœurs à Genève ».', 'C’est une comédie romantique.']],
+  ['Le matin de 9 h à 12 h, ou le soir de 18 h à 20 h, du lundi au jeudi.',
+    ['C’est du lundi au jeudi.', 'Vous pouvez venir le matin de 9 h à 12 h.', 'Vous pouvez aussi venir le soir de 18 h à 20 h.']],
+  ['Il y a « Intouchables », c’est une comédie, ou « La nouvelle guerre des boutons », un film d’aventure.',
+    ['Il y a « Intouchables ».', 'C’est une comédie.', 'Il y a aussi « La nouvelle guerre des boutons ».', 'C’est un film d’aventure.']],
+  ['Il y a un train à 8 h 02, un à 9 h 37 et un à 10 h 07.',
+    ['Un train part à 8 h 02.', 'Un autre part à 9 h 37.', 'Il y a aussi un train à 10 h 07.']],
+  ['Il y a un concert de rock le samedi 12 et un concert de jazz le vendredi 20.',
+    ['Le concert de rock est le samedi 12.', 'Le concert de jazz est le vendredi 20.']],
+  ['Le menu coûte 12 francs : une boisson chaude, un jus d’orange et deux croissants ou une tartine.',
+    ['Le menu coûte 12 francs.', 'Il y a une boisson chaude et un jus d’orange.', 'Vous pouvez choisir deux croissants ou une tartine.']],
+  ['Des animaux, des plantes, des minéraux… Et au Musée d’archéologie, il y a une exposition sur l’Égypte ancienne.',
+    ['Il y a des animaux, des plantes et des minéraux.', 'Le Musée d’archéologie présente une exposition sur l’Égypte ancienne.']],
+  ['Pas grand-chose : tu dors chez moi, tu paies seulement le train et un peu pour les repas.',
+    ['Tu dors chez moi.', 'Tu paies seulement le train et un peu pour les repas.']],
+  ['Je cherche un appartement de trois pièces à louer, pour ma femme, mes deux enfants et moi.',
+    ['Je cherche un appartement de trois pièces à louer.', 'C’est pour ma femme, mes deux enfants et moi.']],
+  ['Nous avons deux modèles intéressants : le Nova à 199 dollars et le Sky à 349 dollars.',
+    ['Nous avons deux modèles.', 'Le Nova coûte 199 dollars.', 'Le Sky coûte 349 dollars.']],
+  ['C’est la rentrée et il me faut des cahiers, des stylos et une trousse pour mon fils.',
+    ['C’est la rentrée.', 'Mon fils a besoin de cahiers, de stylos et d’une trousse.']],
+  ['Du mardi au samedi, de 10 h à 14 h et de 18 h à 22 h.',
+    ['C’est ouvert du mardi au samedi.', 'De 10 h à 14 h.', 'Puis de 18 h à 22 h.']],
+  ['On commence entre 8 h et 9 h, et on finit entre 17 h et 18 h.',
+    ['On commence entre 8 h et 9 h.', 'On finit entre 17 h et 18 h.']],
+])
 
-/**
- * Deux colonnes de répliques possibles (demander et répondre),
- * assez longues pour remplir la page du corrigé.
- * Les répliques déjà écrites dans la banque passent en premier.
- */
-export function interactionColumns(ex: TcfPoImageInteraction): { staff: string[]; guest: string[] } {
-  const s = ex.support
-  const staff: string[] = []
-  const guest: string[] = []
-  for (const r of s.repliques) {
-    const bucket = r.locuteur === 'eleve' ? guest : staff
-    pushUnique(bucket, r.texte)
-    for (const v of r.variantes ?? []) pushUnique(bucket, v)
+/** Un numéro par tour de parole, commun aux deux rôles. */
+export function interactionTurns(exercise: TcfPoImageInteraction) {
+  const turns: { number: number; speaker: TcfRepliqueLocuteur; lines: string[] }[] = []
+  for (const { locuteur, texte, variantes } of exercise.support.repliques) {
+    const text = texte.trim() || variantes?.find(variant => variant.trim())?.trim()
+    if (!text) continue
+    const lines = [...frenchSentences.segment(text.replace(/\s+/g, ' '))].flatMap(({ segment }) => {
+      const sentence = segment.trim()
+      return simplePhrases.get(sentence) ?? [sentence]
+    })
+    turns.push({ number: turns.length + 1, speaker: locuteur, lines })
   }
-  if (ex.id.startsWith('ss-po-')) return { staff, guest }
-
-  const want = s.vous_voulez.trim() || 'faire cette démarche'
-  const lieu = s.lieu.trim() || 'ici'
-  const scene = (ex.scene || ex.theme || 'cette situation').trim()
-
-  const staffExtra = [
-    'Bonjour. Qu’est-ce que je peux faire pour vous ?',
-    `Vous êtes ${lieu}, et vous voulez ${want}. C’est bien cela ?`,
-    'Je peux vous proposer une solution simple et une solution plus rapide.',
-    'Laquelle vous convient le mieux ?',
-    'Vous avez un document ou une pièce d’identité ?',
-    'Vous pouvez me montrer ça, s’il vous plaît ?',
-    'Vous payez en espèces ou par carte ?',
-    'Je vérifie tout de suite. Un petit instant.',
-    `Pour « ${scene} », il me manque encore un détail.`,
-    'Vous pouvez répéter plus lentement, s’il vous plaît ?',
-    'Voilà, c’est noté.',
-    'Le montant est indiqué ici.',
-    'Vous voulez un reçu ou une confirmation écrite ?',
-    'Vous préférez revenir demain, ou on termine aujourd’hui ?',
-    'Autre chose pour vous ?',
-    'Je vous remercie. Passez une bonne journée.',
-    'Si vous avez encore une question, je suis là.',
-    'Au revoir, et à bientôt.',
-  ]
-  const guestExtra = [
-    `Bonjour. Je voudrais ${want}.`,
-    `Je suis bien ${lieu} ?`,
-    'C’est possible aujourd’hui ?',
-    'Combien ça coûte ?',
-    'Je préfère la solution la plus simple.',
-    'Oui, j’ai mon document avec moi.',
-    'Non, je n’ai pas de carte sur moi aujourd’hui.',
-    'Par carte, s’il vous plaît.',
-    'En espèces. Voilà.',
-    'Vous pouvez répéter ? Je n’ai pas compris.',
-    'D’accord, je prends la première option.',
-    'À quelle heure est-ce que je dois revenir ?',
-    'C’est pour quelle date ?',
-    'Oui, je veux un reçu.',
-    'Non merci, c’est tout.',
-    'Merci beaucoup pour votre aide.',
-    'Je reviendrai si j’ai encore une question.',
-    'Au revoir.',
-  ]
-
-  for (const line of staffExtra) {
-    if (staff.length >= 16) break
-    pushUnique(staff, line)
-  }
-  for (const line of guestExtra) {
-    if (guest.length >= 16) break
-    pushUnique(guest, line)
-  }
-  return { staff: staff.slice(0, 16), guest: guest.slice(0, 16) }
+  return turns
 }

@@ -5116,14 +5116,21 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-entretien-questions li::marker{font-weight:800;color:var(--purple);font-variant-numeric:tabular-nums}
 .tcf-interaction .tcf-text{margin:2px 0}
 .tcf-interaction-sheet .sheet-body{display:flex;flex-direction:column;gap:4mm;min-height:0}
-.tcf-interaction-sheet .tcf-text{margin:0}
-.tcf-interaction-cols{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:8mm;min-height:0}
-.tcf-interaction-cols section{display:flex;flex-direction:column;min-height:0}
-.tcf-interaction-cols ul{
-  flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;
-  margin:4mm 0 0;padding-left:1.1em
+.tcf-interaction-heading{padding-bottom:3mm;border-bottom:1px solid var(--purple)}
+.tcf-interaction-heading .tcf-po-theme{margin:0 0 3mm;text-align:left}
+.tcf-interaction-heading dl{
+  display:grid;grid-template-columns:max-content minmax(0,1fr);gap:1mm 3mm;
+  margin:0;font-size:calc(13pt * var(--app-font-scale,1));line-height:1.35
 }
-.tcf-interaction-cols li{break-inside:avoid}
+.tcf-interaction-heading dt{font-weight:700}
+.tcf-interaction-heading dd,.tcf-interaction-sheet .tcf-text{margin:0}
+.tcf-interaction-sheet .tcf-text{text-align:left}
+.tcf-interaction-turns{
+  margin:0;padding-inline-start:2em;font-size:calc(16pt * var(--app-font-scale,1));line-height:1.4
+}
+.tcf-interaction-turns li{margin-bottom:3mm;padding-inline-start:.25em;break-inside:avoid}
+.tcf-interaction-turns li::marker{font-weight:700;color:var(--purple)}
+.tcf-interaction-turns p{margin:0}
 .tcf-entretien-dialogue{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
 .tcf-entretien-dialogue ol{
   list-style:none;margin:4mm 0 0;padding:0;flex:1 1 auto;

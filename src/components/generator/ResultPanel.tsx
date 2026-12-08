@@ -16,7 +16,7 @@ import { DualA5Sheet, WorksheetSheet } from '@/components/generator/WorksheetShe
 import { InteractionCorrigeSheet } from '@/components/tcf/InteractionCorrigeSheet'
 import { TranscriptionAppendixSheet } from '@/components/tcf/TranscriptionAppendixSheet'
 import { imageInteractionsOf } from '@/tcf/interaction-lines'
-import type { TcfPoImageInteraction } from '@/tcf/types'
+import type { TcfPoImageInteraction, TcfRepliqueLocuteur } from '@/tcf/types'
 import {
   collectWorksheetTranscriptions,
   paginateTranscriptions,
@@ -35,7 +35,7 @@ type PdfExportProgress = 'preparing' | 'browser-print' | { page: number; total: 
 
 type CorrectionAppendix =
   | { kind: 'pe'; evaluation: PeEvaluation; afterSheet: number }
-  | { kind: 'po'; exercise: TcfPoImageInteraction }
+  | { kind: 'po'; exercise: TcfPoImageInteraction; speaker: TcfRepliqueLocuteur; afterSheet: number }
 
 type PreviewAppendix = CorrectionAppendix | { kind: 'transcription'; index: number }
 
@@ -225,8 +225,10 @@ export function ResultPanel({
           pages.set(`pe:${evaluation.id}:${evaluation.title}`, { kind: 'pe', evaluation, afterSheet })
         }
         for (const exercise of imageInteractionsOf(sheet)) {
-          const key = `po:${exercise.id}`
-          if (!pages.has(key)) pages.set(key, { kind: 'po', exercise })
+          for (const speaker of ['examinateur', 'eleve'] as const) {
+            const key = `po:${exercise.id}:${speaker}`
+            if (!pages.has(key)) pages.set(key, { kind: 'po', exercise, speaker, afterSheet })
+          }
         }
       }
     })
@@ -247,8 +249,7 @@ export function ResultPanel({
       if (afterSheet !== undefined) groups[afterSheet]?.push({ kind: 'transcription', index })
     })
     for (const appendix of correctionFollow) {
-      const afterSheet = appendix.kind === 'pe' ? appendix.afterSheet : groups.length - 1
-      groups[afterSheet]?.push(appendix)
+      groups[appendix.afterSheet]?.push(appendix)
     }
     let pageNumber = 1
     return groups.map((appendices) => {
@@ -355,7 +356,13 @@ export function ResultPanel({
         ) : appendix.kind === 'pe' ? (
           <PeEvaluationSheet evaluation={appendix.evaluation} />
         ) : (
-          <InteractionCorrigeSheet exercise={appendix.exercise} />
+          <InteractionCorrigeSheet
+            exercise={appendix.exercise}
+            speaker={appendix.speaker}
+            pageNumber={group.pageNumber + offset + 1}
+            totalPages={corrigeTotalPages}
+            reference={chromeProps.institutional.reference}
+          />
         )}
       </A4Frame>
     ))
@@ -364,6 +371,7 @@ export function ResultPanel({
   function renderPrintSheets(withCorrections: boolean, style?: CSSProperties,
     worksheets = printWorksheets, pairs = printA5Pairs) {
     const total = pairs?.length ?? worksheets.length
+    const correctionTotal = total + correctionFollow.length + transcriptionPacks.length
     return (
       <div ref={printRoot} className="sheet-stage print-only-sheets" style={style} aria-hidden>
         {pairs
@@ -400,7 +408,7 @@ export function ResultPanel({
                     rightPage={right}
                     pageNumber={index + 1}
                     sheetIndex={style ? index + 1 : total + index + 1}
-                    total={total}
+                    total={correctionTotal}
                     {...chromeProps}
                     mode="answers"
                   />
@@ -411,7 +419,7 @@ export function ResultPanel({
                     page={page}
                     pageNumber={index + 1}
                     sheetIndex={style ? index + 1 : total + index + 1}
-                    total={total}
+                    total={correctionTotal}
                     {...chromeProps}
                     mode="answers"
                   />
@@ -421,15 +429,22 @@ export function ResultPanel({
               page.kind === 'pe' ? (
                 <PeEvaluationSheet key={`print-pe-${page.evaluation.id}-${i}`} evaluation={page.evaluation} />
               ) : (
-                <InteractionCorrigeSheet key={`print-po-${page.exercise.id}`} exercise={page.exercise} />
+                <InteractionCorrigeSheet
+                  key={`print-po-${page.exercise.id}-${page.speaker}`}
+                  exercise={page.exercise}
+                  speaker={page.speaker}
+                  pageNumber={total + i + 1}
+                  totalPages={correctionTotal}
+                  reference={chromeProps.institutional.reference}
+                />
               ),
             )}
             {transcriptionPacks.map((entries, i) => (
               <TranscriptionAppendixSheet
                 key={`print-transcription-${i}`}
                 entries={entries}
-                pageNumber={(hasCorrections ? total : 0) + correctionFollow.length + i + 1}
-                totalPages={(hasCorrections ? total : 0) + correctionFollow.length + transcriptionPacks.length}
+                pageNumber={total + correctionFollow.length + i + 1}
+                totalPages={correctionTotal}
                 institutional={chromeProps.institutional}
                 appendixIndex={i + 1}
                 appendixTotal={transcriptionPacks.length}
