@@ -68,6 +68,11 @@ const LECTURES: TcfPoLecture[] = [
     questions: [],
     support: {
       titre: 'Un mercredi à la bibliothèque',
+      description: [
+        'Nina et son frère vont à la bibliothèque le mercredi. Ils aiment choisir des livres.',
+        'Un mercredi, il pleut. Ils entrent dans la bibliothèque. La bibliothécaire leur montre un nouveau coin pour lire.',
+        'Nina comprend que la bibliothèque sert aussi à rencontrer des gens et à découvrir de nouveaux livres.',
+      ],
       texte: 'Je m’appelle Nina. J’habite près de la bibliothèque. Le mercredi, j’y vais avec mon frère. Nous aimons lire et choisir des livres.\n\nMercredi dernier, il pleuvait. Nous sommes entrés pour nous mettre à l’abri et la bibliothécaire nous a proposé de découvrir un nouveau coin lecture. Nous sommes restés plus longtemps que prévu.\n\nDepuis cette visite, je comprends mieux pourquoi un lieu comme celui-ci est important. Même si nous pouvons trouver beaucoup de choses sur Internet, une bibliothèque nous permet de rencontrer d’autres personnes et de découvrir des livres que nous n’aurions pas choisis seuls.',
     },
   },
@@ -79,6 +84,11 @@ const LECTURES: TcfPoLecture[] = [
     questions: [],
     support: {
       titre: 'Le jardin de notre école',
+      description: [
+        'Les élèves font pousser des fleurs et des tomates à l’école. Deux élèves arrosent les plantes chaque mardi.',
+        'Il fait très chaud. Des plantes sèchent. Deux élèves installent une réserve d’eau près des tomates.',
+        'Le jardin apprend aux élèves à s’organiser. Ils doivent aussi trouver quelqu’un pour arroser les plantes pendant les vacances.',
+      ],
       texte: 'Dans mon école, il y a un petit jardin. Nous avons des fleurs et des tomates. Chaque mardi, deux élèves donnent de l’eau aux plantes.\n\nLa semaine dernière, il a fait très chaud et certaines plantes ont séché. Avec mon voisin de classe, j’ai fabriqué une petite réserve d’eau. Nous l’avons installée près des tomates.\n\nAu début, je pensais que le projet servait seulement à cultiver des légumes. Maintenant, je me rends compte qu’il nous apprend aussi à nous organiser. Si personne n’accepte de s’occuper du jardin pendant les vacances, il sera difficile de garder nos plantes en bonne santé.',
     },
   },

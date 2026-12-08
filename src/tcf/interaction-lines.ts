@@ -1,11 +1,11 @@
 import type { MathItem, WorksheetPage } from '@/math/types'
 import CSC_ORAL_VARIANTS from './content/po-csc-variants.json'
 import { threeThemesDialogue } from './three-themes-dialogues'
-import type { TcfExercise, TcfPoDialogue, TcfPoEntretien, TcfPoImageInteraction, TcfPoTroisThemes, TcfReplique, TcfRepliqueLocuteur } from './types'
+import type { TcfExercise, TcfPoDialogue, TcfPoEntretien, TcfPoImageInteraction, TcfPoLecture, TcfPoTroisThemes, TcfReplique, TcfRepliqueLocuteur } from './types'
 
 const cscOralVariants: Readonly<Partial<Record<string, Partial<Record<string, string>>>>> = CSC_ORAL_VARIANTS
 
-export type OralCorrectionExercise = TcfPoImageInteraction | TcfPoDialogue | TcfPoEntretien | TcfPoTroisThemes
+export type OralCorrectionExercise = TcfPoImageInteraction | TcfPoDialogue | TcfPoEntretien | TcfPoLecture | TcfPoTroisThemes
 
 export function oralCorrectionExercise(exercise: TcfExercise | undefined): OralCorrectionExercise | undefined {
   switch (exercise?.type_exercice) {
@@ -16,6 +16,8 @@ export function oralCorrectionExercise(exercise: TcfExercise | undefined): OralC
       return exercise.support.echanges?.some(({ question, reponse }) => question.trim() && reponse.trim()) ? exercise : undefined
     case 'trois_themes':
       return exercise.support.themes.some(({ theme }) => threeThemesDialogue(theme)) ? exercise : undefined
+    case 'lecture_progressive':
+      return exercise.support.texte.trim() ? exercise : undefined
   }
 }
 
@@ -25,7 +27,7 @@ export function oralInteractionsOf(page: WorksheetPage): { key: string; exercise
   const exercises = new Map<string, OralCorrectionExercise>()
   for (const [index, block] of blocks.entries()) {
     for (const item of block.items) {
-      const exercise = oralExerciseOf(item)
+      const exercise = oralExerciseOf(item) ?? grammarOralDescription(item)
       if (!exercise) continue
       const key = `${page.domain}:${page.configIndex ?? block.exerciseIndex}:${block.sourceBlockIndex ?? index}:${exercise.id}`
       exercises.set(key, exercise)
@@ -40,6 +42,29 @@ export function isOralOnlyWorksheet(page: WorksheetPage): boolean {
 
 function oralExerciseOf({ tcf }: MathItem): OralCorrectionExercise | undefined {
   return oralCorrectionExercise(tcf?.kind === 'support' ? tcf.exercise : tcf?.kind === 'dialogue' ? tcf.oralExercise : undefined)
+}
+
+function grammarOralDescription({ grammar }: MathItem): TcfPoDialogue | undefined {
+  const unit = grammar?.unit
+  if (!unit) return undefined
+  const isProduction = grammar?.presentation === 'open-oral' && unit.kind === 'production' && unit.mode === 'oral'
+  const isScenario = grammar?.presentation === 'scenario-set' && unit.kind === 'scenario' && unit.contract === 'open'
+  if (!isProduction && !isScenario) return undefined
+  return {
+    id: unit.id,
+    competence: 'PO',
+    niveau: 'A0-A1',
+    type_exercice: 'dialogue',
+    scene: unit.prompt.split('\n')[0],
+    consigne: unit.task,
+    questions: [],
+    support: {
+      situation: isScenario ? unit.situation : unit.prompt,
+      images: isProduction ? unit.imageSupports?.map(({ src }) => src) : undefined,
+      descriptions_images: isProduction ? unit.imageSupports?.map(({ alt }) => alt) : undefined,
+      repliques: [],
+    },
+  }
 }
 
 /** Première lettre en majuscule, pour le nom du rôle. */
@@ -111,6 +136,7 @@ export function oralRoleInformation(exercise: OralCorrectionExercise) {
 }
 
 export function oralRepliesOf(exercise: OralCorrectionExercise): (TcfReplique & { topic?: string })[] {
+  if (exercise.type_exercice === 'lecture_progressive') return []
   if (exercise.type_exercice === 'trois_themes') return exercise.support.themes.flatMap(({ theme }) =>
     (threeThemesDialogue(theme) ?? []).flatMap(([question, answer]) => [
       { locuteur: 'eleve', texte: question, topic: theme },

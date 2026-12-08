@@ -335,7 +335,7 @@ export type TcfPoEntretien = TcfBase<
   'entretien',
   { questions: string[]; echanges?: { question: string; reponse: string }[] }
 >
-export type TcfPoLecture = TcfBase<'PO', 'lecture_progressive', { titre: string; texte: string }>
+export type TcfPoLecture = TcfBase<'PO', 'lecture_progressive', { titre: string; texte: string; description?: string[] }>
 export type TcfPoTheme = { theme: string; images: string[]; exemples_questions: string[] }
 /** Trois thèmes tirés au hasard (graine), 4 images chacun : l’élève pose des questions. */
 export type TcfPoTroisThemes = TcfBase<'PO', 'trois_themes', { themes: TcfPoTheme[] }>
@@ -374,6 +374,7 @@ export type TcfPoDialogue = TcfBase<
     audio?: string
     images?: string[]
     grille?: TcfGrille
+    descriptions_images?: string[]
     /** Dialogue simulé : répliques affichées au corrigé seulement (fiche élève = situation). */
     repliques_au_corrige?: boolean
   }

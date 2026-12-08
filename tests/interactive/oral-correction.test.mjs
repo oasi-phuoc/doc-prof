@@ -7,8 +7,13 @@ const { buildWorksheets } = load(root + '/src/math/generate.ts')
 const { exerciseTypeById } = load(root + '/src/math/catalog.ts')
 const { tcfBank } = load(root + '/src/tcf/loader.ts')
 const { buildTpfFamilyTestPages } = load(root + '/src/tcf/generate.ts')
+const { SCHOOL_LESSONS } = load(root + '/src/vie-scolaire/lecons.ts')
+const { schoolCommunicationBank } = load(root + '/src/vie-scolaire/communication.ts')
+const { societeSupportBank } = load(root + '/src/societe/communication-bank.ts')
+const { santeOralActivities, santeOralBank } = load(root + '/src/sante/oral.ts')
+const { grammarBankFor } = load(root + '/src/grammaire/curriculum/registry.ts')
 const { oralDescription } = load(root + '/src/tcf/oral-description.ts')
-const { oralInteractionsOf, interactionCorrectionPages, interactionTurns } = load(root + '/src/tcf/interaction-lines.ts')
+const { oralInteractionsOf, isOralOnlyWorksheet, interactionCorrectionPages, interactionTurns } = load(root + '/src/tcf/interaction-lines.ts')
 
 const config = (domain, exerciseType, extra = {}) => ({
   domain, exerciseType, topic: exerciseTypeById[exerciseType].topic, count: 1, columns: 1, difficulty: 'facile', ...extra,
@@ -47,7 +52,10 @@ test('every TPF task with two speakers uses the oral correction and argumentatio
     for (const sheet of sheets) {
       const sources = oralInteractionsOf(sheet)
       if (sheet.exerciseType === 'tpf-po-lecture') {
-        assert.equal(sources.length, 0)
+        assert.equal(sources.length, 1)
+        const { exercise } = sources[0]
+        assert.deepEqual(interactionTurns(exercise, true), [])
+        assert.equal(oralDescription(exercise).observations[1].points.length, 3)
         continue
       }
       assert.equal(sources.length, 1, sheet.exerciseType)
@@ -74,7 +82,8 @@ test('the three selected themes keep their actual images and their order in CSC,
       const description = oralDescription(exercise)
       assert.equal(expected.length, 3)
       assert.ok(expected.every(({ images }) => images.length === 4))
-      assert.deepEqual(description.themes, expected)
+      assert.deepEqual(description.themes.map(({ title, images }) => ({ title, images })), expected)
+      assert.ok(description.themes.every(({ captions }) => captions.length === 4 && captions.every(Boolean)))
       const turns = interactionTurns(exercise, true)
       assert.deepEqual(turns.map(({ topic }) => topic), expected.flatMap(({ title }) => Array(4).fill(title)))
       assert.deepEqual(turns.map(({ speaker }) => speaker), Array.from({ length: 12 }, (_, index) => index % 2 ? 'examinateur' : 'eleve'))
@@ -97,6 +106,59 @@ test('every four-image CSC story has one action per image, in the order of the s
     const { images, observations } = oralDescription(exercise)
     assert.deepEqual(images, exercise.support.images)
     assert.equal(observations[2].steps.length, images.length, exercise.id)
+  }
+})
+
+test('each illustrated oral bank has specific people and scenery or a description of the document', () => {
+  const illustratedExercises = [
+    ...tcfBank('A0-A1', 'PO', 'image_interaction'),
+    ...tcfBank('A1-A2', 'PO', 'image_interaction'),
+    ...SCHOOL_LESSONS.flatMap(({ id }) => schoolCommunicationBank(id, 'po').map(({ exercise }) => exercise)),
+    ...Object.keys(exerciseTypeById).filter(id => id.startsWith('societe-') && id.includes('-po'))
+      .flatMap(id => societeSupportBank(id).map(({ exercise }) => exercise)),
+    ...santeOralActivities.flatMap(({ id }) => santeOralBank(`sante-${id}`) ?? []),
+  ].filter(exercise => exercise.type_exercice === 'image_interaction' ||
+    (exercise.type_exercice === 'dialogue' && exercise.support.images?.length))
+  for (const exercise of new Map(illustratedExercises.map(exercise => [exercise.id, exercise])).values()) {
+    const { images, observations } = oralDescription(exercise)
+    assert.ok(observations.length >= 2, exercise.id)
+    for (const { answer, steps } of observations) {
+      const content = steps?.length ? steps : [answer]
+      assert.ok(content.every(line => line && !/^(?:Nommez|Décrivez le lieu|Regardez cette image|Dites ce que vous voyez)/.test(line)), exercise.id)
+    }
+    if (images.length > 1 && observations.length === 5) assert.equal(observations[2].steps?.length, images.length, exercise.id)
+  }
+})
+
+test('the sports shop describes the visible details and keeps the sequence after an image replacement', () => {
+  const exercise = tcfBank('A0-A1', 'PO', 'image_interaction').find(({ id }) => id === 'delf-a1v-po-009')
+  const { images, observations, vocabulary } = oralDescription(exercise)
+  assert.match(observations[2].steps[2], /attache ses lacets.*short noir/)
+  assert.match(observations[3].answer, /roux.*survêtement vert.*chauve.*barbe.*moustache/)
+  assert.match(observations[4].answer, /banc.*étagères.*cintres/)
+  assert.ok(vocabulary.includes('un terminal de paiement'))
+  const replacement = oralDescription(exercise, { [images[0]]: '/image-modifiee.webp' })
+  assert.doesNotMatch(replacement.observations[3].answer, /survêtement vert/)
+  assert.doesNotMatch(replacement.observations[4].answer, /cintres/)
+  assert.equal(replacement.observations[2].steps.length, 4)
+  assert.equal(replacement.observations[2].steps[2], observations[2].steps[2])
+})
+
+test('native grammar oral tasks retain their original answer and get a description of the actual support', () => {
+  for (const [type, presentation] of [['gram-ex-a1-po-images', 'open-oral'], ['gram-ex-futur-proche-curriculum-s', 'scenario-set']]) {
+    const bank = grammarBankFor(type, 'A1')
+    const unit = bank.units[0]
+    const [sheet] = buildWorksheets([config('grammaire', type, {
+      grammarLevel: 'A1', grammarActivityId: type, grammarPresentation: presentation,
+      grammarBankRevision: bank.revision, grammarSupportId: unit.id,
+    })], 42)
+    const [{ exercise }] = oralInteractionsOf(sheet)
+    assert.equal(exercise.id, unit.id)
+    assert.equal(isOralOnlyWorksheet(sheet), false)
+    assert.equal(sheet.items[0].answer, unit.answers[0])
+    const { images, observations } = oralDescription(exercise)
+    assert.deepEqual(images, unit.imageSupports?.map(({ src }) => src) ?? [])
+    assert.ok(observations.every(({ answer }) => answer))
   }
 })
 

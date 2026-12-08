@@ -3,7 +3,7 @@ import { ceFalcTextFor } from '@/tcf/ce-falc'
 import { cfrMatchingFor, cfrNumberedDocuments, cfrReadingPair } from '@/tcf/cfr-ce-documents'
 import { textFontFamily, type CeTextFontId } from '@/typography/font-families'
 import { CePoster } from './CePoster'
-import { useWorksheetImageSource, WorksheetImage } from '@/components/WorksheetImage'
+import { useWorksheetImageSource, useWorksheetImageSources, WorksheetImage } from '@/components/WorksheetImage'
 import { useState, type ReactNode } from 'react'
 import { SheetCopy } from '@/components/sheet-copy'
 import type { PreviewMode } from '@/math/types'
@@ -133,36 +133,46 @@ function Modele({ text, mode, title = 'Réponse possible' }: { text?: string; mo
   )
 }
 
-function OralDescriptionImages({ images }: { images: string[] }) {
+function OralDescriptionImages({ images, captions }: { images: string[]; captions?: string[] }) {
   if (!images.length) return null
   return <ol className={`tcf-oral-description-images${images.length === 1 ? ' is-single' : ''}`}>
     {images.map((src, index) => <li key={`${index}:${src}`}>
       <TcfImage src={src} alt={`Image ${index + 1}`} />
       {images.length > 1 && <span>Image {index + 1}</span>}
+      {captions?.[index] && <p className="tcf-oral-image-caption">{captions[index]}</p>}
     </li>)}
   </ol>
 }
 
 export function OralDescriptionPanel({ exercise }: { exercise: OralCorrectionExercise }) {
-  const { images, themes, observations } = oralDescription(exercise)
+  const imageSources = useWorksheetImageSources()
+  const { images, themes, observations, vocabulary } = oralDescription(exercise, imageSources)
   return (
     <section className="tcf-oral-description" aria-label="Description de la situation">
       <h2>Description de la situation</h2>
       <OralDescriptionImages images={images} />
-      {themes?.map(({ title, images: themeImages }, index) => <section className="tcf-oral-description-theme" key={`${index}:${title}`}>
+      {themes?.map(({ title, images: themeImages, captions }, index) => <section className="tcf-oral-description-theme" key={`${index}:${title}`}>
         <h3>{title}</h3>
-        <OralDescriptionImages images={themeImages.map(threeThemeImageSrc)} />
+        <OralDescriptionImages images={themeImages.map(threeThemeImageSrc)} captions={captions} />
       </section>)}
-      <ol className="tcf-oral-description-answers">
-        {observations.map(({ question, answer, steps, habits }) => <li key={question}>
+      <ol className={`tcf-oral-description-answers${images.length > 0 && observations.length === 5 ? ' is-visual' : ''}`}>
+        {observations.map(({ question, answer, steps, points, habits }) => <li key={question}>
           <strong>{question}</strong>
           {answer && <p>{answer}</p>}
           {habits && <p>{habits}</p>}
-          {Boolean(steps?.length) && <ol className="tcf-oral-description-steps">
-            {steps!.map((step, index) => <li key={index}><b>Image {index + 1}.</b> {step}</li>)}
+          {steps && steps.length > 0 && <ol className="tcf-oral-description-steps">
+            {steps.map((step, index) => <li key={index}><b>Image {index + 1}.</b> {step}</li>)}
           </ol>}
+          {points && points.length > 0 && <ul className="tcf-oral-description-points">
+            {points.map((point, index) => <li key={index}>{point}</li>)}
+          </ul>}
         </li>)}
       </ol>
+      {!!vocabulary?.length && <div className="tcf-oral-description-vocabulary">
+        <strong>Mots pour décrire</strong>
+        <p>{vocabulary.join(' · ')}</p>
+        <p>Il y a… · À gauche, on voit… · La personne porte…</p>
+      </div>}
     </section>
   )
 }

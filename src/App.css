@@ -5140,11 +5140,20 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-oral-description-theme > h3{margin:0 0 1mm;font-size:1em}
 .tcf-oral-description-theme .tcf-image{height:22mm}
 .tcf-oral-description-theme .tcf-oral-description-images{margin-bottom:2mm}
+.tcf-oral-description-theme .tcf-oral-image-caption{margin:0;font-size:.92em;text-align:left}
+.tcf-oral-description-vocabulary{margin-block-start:2mm;padding-block-start:2mm;border-top:1px solid var(--purple);font-size:.9em}
+.tcf-oral-description-vocabulary p{margin:0}
 .tcf-oral-description-answers{margin:0;padding-inline-start:1.65em;list-style:decimal}
 .tcf-oral-description-answers > li{padding-inline-start:.2em;margin-block:0 2.5mm;break-inside:avoid}
 .tcf-oral-description-answers > li::marker{color:var(--purple);font-weight:700}
+.tcf-oral-description-answers.is-visual{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm 8mm
+}
+.tcf-oral-description-answers.is-visual > li{margin-block:0}
+.tcf-oral-description-answers.is-visual > li:nth-child(3){grid-column:1/-1}
 .tcf-oral-description-answers p{margin:0}
 .tcf-oral-description-steps{list-style:none;margin:0;padding:0}
+.tcf-oral-description-points{margin:1mm 0 0;padding-inline-start:1.25em;list-style:disc}
 .tcf-interaction-sheet .sheet-body{display:flex;flex-direction:column;gap:4mm;min-height:0}
 .tcf-interaction-heading{padding-bottom:3mm;border-bottom:1px solid var(--purple)}
 .tcf-interaction-heading .tcf-po-theme{margin:0 0 3mm;text-align:left}
