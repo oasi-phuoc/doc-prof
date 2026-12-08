@@ -269,6 +269,8 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
         )
       }
       const text = falcText ?? ex.support.texte
+      const readingParts = falcText && ex.niveau === 'A2-B1' ? text.split(/\n{2,}/) : []
+      const readingOffers = readingParts.length === 6 && readingParts[1]?.startsWith('– ') ? readingParts : undefined
       const association = parseAssociationDocuments(text)
       if (association) {
         const answers = associationAnswersFromExercise(ex as TcfCeAnnonce)
@@ -333,6 +335,24 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
                 <ul className="tcf-annonce-points">
                   {text.split('\n').filter(Boolean).map((line, index) => <li key={index}>{line}</li>)}
                 </ul>
+              ) : readingOffers ? (
+                <div className="tcf-b1-falc-selection">
+                  <Paragraphs text={readingOffers[0]!} />
+                  <ul className="tcf-b1-falc-criteria">
+                    {readingOffers[1]!.split('\n').map((line) => (
+                      <li key={line}>{line.replace(/^–\s*/u, '')}</li>
+                    ))}
+                  </ul>
+                  <div className="tcf-b1-falc-offers">
+                    {readingOffers.slice(2).map((offer) => {
+                      const [heading, ...description] = offer.split('\n')
+                      return <section key={heading}>
+                        <b>{heading}</b>
+                        <Paragraphs text={description.join('\n')} />
+                      </section>
+                    })}
+                  </div>
+                </div>
               ) : (
                 <div><Paragraphs text={text} /></div>
               )}

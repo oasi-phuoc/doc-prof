@@ -161,7 +161,8 @@ function questionItem(
   const variants = questionFormVariants(q, filled, rng)
   const formSelect: TcfFormSelect | undefined =
     filled.length > 0
-      ? { active: resolved.type_reponse, filled, variants, imagePossible: q.lecture && Boolean(q.lecture.illustration) }
+      ? { active: resolved.type_reponse, filled, variants,
+          imagePossible: q.lecture && Boolean(q.lecture.illustration && !q.image && !q.images?.length) }
       : undefined
   const variant = variants[resolved.type_reponse] ?? buildFormVariant(resolved, rng)
   if (variant.kind === 'lignes') {
@@ -835,7 +836,7 @@ export function tryGenerateTcfBlock(
     tcfExerciseId: ex.id,
     ...(ex.competence === 'CE' && item.tcf?.kind === 'support'
       ? { tcf: { ...item.tcf, ceTextFont: config.tcfCeTextFont, ceCfr,
-          ceFormat: ceCfr || config.domain === 'tcf-csc' ? config.tcfCeFormat ?? 'texte' : undefined } } : {}),
+          ceFormat: ceCfr || config.domain === 'tcf-csc' || config.domain === TCF_B1_DOMAIN ? config.tcfCeFormat ?? 'texte' : undefined } } : {}),
   }))
   // PE : points = total de l’exercice (un seul barème), pas par question.
   if (ex.competence === 'PE' && config.pointsPerQuestion != null) {

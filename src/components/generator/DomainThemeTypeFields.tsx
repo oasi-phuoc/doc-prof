@@ -306,13 +306,14 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const ceExercise = ceSupport?.kind === 'support' && ceSupport.exercise.competence === 'CE' ? ceSupport.exercise : undefined
   const isCscReading = activePage.domain === 'tcf-csc'
   const isCfrReading = activePage.domain === 'tcf-cfr'
+  const isB1Reading = activePage.domain === TCF_B1_DOMAIN
   const isCfrMatching = Boolean(isCfrReading && ceExercise && cfrMatchingFor(ceExercise))
   const cfrPair = isCfrReading && ceExercise ? cfrReadingPair(ceExercise) : undefined
   const ceCanUseImage = Boolean(ceExercise && (cfrPair
     ? cfrPair.every(({ exercise }) => ceArtFor(exercise, true))
     : (isCscReading || isCfrReading || curriculumReading) && ceArtFor(ceExercise, isCfrReading)))
-  const falcLevel = ceExercise && (isCscReading || isCfrReading) && ceFalcTextFor(ceExercise)
-    ? isCfrReading ? 'A2.1' : 'A1.1'
+  const falcLevel = ceExercise && (isCscReading || isCfrReading || isB1Reading) && ceFalcTextFor(ceExercise)
+    ? isB1Reading ? 'B1.1' : isCfrReading ? 'A2.1' : 'A1.1'
     : undefined
   const preferredCeFormat = activeBlock.tcfCeFormat ?? (activePage.domain === 'société' ? 'image' : 'texte')
   const ceShowsImage = preferredCeFormat === 'image' && ceCanUseImage

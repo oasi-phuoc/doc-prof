@@ -770,7 +770,7 @@ export function buildPage(
         if (page.domain === 'tcf-cfr') return { ...clean, tcf: {
           ...clean.tcf, ceCfr: true, ceFormat: block.tcfCeFormat ?? 'texte', ceTextFont: block.tcfCeTextFont,
         } }
-        if (page.domain === 'tcf-csc' || page.domain === 'santé' || page.domain === 'société' || page.domain === 'vie-scolaire') return { ...clean, tcf: {
+        if (page.domain === 'tcf-csc' || page.domain === 'tcf-b1' || page.domain === 'santé' || page.domain === 'société' || page.domain === 'vie-scolaire') return { ...clean, tcf: {
           ...clean.tcf, ceFormat: block.tcfCeFormat ?? (page.domain === 'société' ? 'image' : 'texte'), ceTextFont: block.tcfCeTextFont,
           exercise: page.domain === 'tcf-csc' ? refreshCscCeSupport(clean.tcf.exercise) : clean.tcf.exercise,
         } }

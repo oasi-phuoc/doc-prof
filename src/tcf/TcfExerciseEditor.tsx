@@ -1509,7 +1509,9 @@ export function TcfExerciseEditor({
                               <span>
                                 {q.audio && (audioCount ?? 0) > 1 ? `Audio ${q.audio} · ` : ''}{preview}
                                 {q.lecture?.illustration && <small className="tcf-bank-image-note">
-                                  Illustration possible — {q.lecture.illustration}
+                                  {q.formes?.qcm_image ? 'QCM image disponible'
+                                    : q.image || q.images?.length ? 'Image de contexte'
+                                    : `Illustration possible — ${q.lecture.illustration}`}
                                 </small>}
                               </span>
                             </label>

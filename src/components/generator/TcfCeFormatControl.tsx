@@ -21,7 +21,7 @@ const formats = [
 export function TcfCeFormatControl({ value, canUseImage, falcLevel, hasMatchingTable, onChange }: {
   value: TcfCeFormat
   canUseImage: boolean
-  falcLevel?: 'A1.1' | 'A2.1'
+  falcLevel?: 'A1.1' | 'A2.1' | 'B1.1'
   hasMatchingTable?: boolean
   onChange: (format: TcfCeFormat) => void
 }) {
