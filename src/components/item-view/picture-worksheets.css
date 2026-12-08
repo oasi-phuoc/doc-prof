@@ -154,7 +154,6 @@
 }
 .pyramid-shape-choice { display: flex; align-items: center; gap: .5em; min-height: 2.5em; }
 .pyramid-shape-label { font-weight: 700; font-size: .85em; }
-.picture-pyramid .picture-answer.pyramid-hexagon { border: 0; position: relative; background: transparent; }
 .pyramid-hexagon svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pyramid-hexagon polygon { fill: white; stroke: #af7336; }
 .pyramid-hexagon.is-given polygon { fill: #f9e2a6; }
@@ -167,6 +166,7 @@
   line-height: 1.07;
 }
 .picture-pyramid .picture-answer.is-given { background: #f9e2a6; }
+.picture-pyramid .picture-answer.pyramid-hexagon { border: 0; position: relative; background: transparent; }
 .picture-complement { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm; max-width: 20mm; margin: auto; }
 .picture-complement .picture-answer { min-width: 6mm; }
 .picture-blackjack {
