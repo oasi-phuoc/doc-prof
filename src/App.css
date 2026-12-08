@@ -404,8 +404,8 @@ html,body,#root{
 [data-worksheet-domain="algèbre"] [data-exercise-type="nombres-comparer"] .is-line .compare-side.left{justify-self:end}
 [data-worksheet-domain="algèbre"] [data-exercise-type="nombres-comparer"] .is-line .compare-side.right{justify-self:start}
 [data-worksheet-domain="algèbre"] [data-exercise-type="nombres-comparer"] .compare-write{text-align:center}
-[data-exercise-type="addition-comparer"] .compare-write{width:2.4em;text-align:center}
-[data-exercise-type="addition-comparer"] .compare-row{column-gap:.35em}
+:is([data-exercise-type="addition-comparer"],[data-exercise-type="soustraction-comparer"]) .compare-write{width:2.4em;text-align:center}
+:is([data-exercise-type="addition-comparer"],[data-exercise-type="soustraction-comparer"]) .compare-row{column-gap:.35em}
 .compare-choices{display:inline-flex;gap:.25em;align-items:center}
 .compare-choice{display:inline-flex;align-items:center;justify-content:center}
 .compare-circle{
@@ -1255,13 +1255,13 @@ html.is-margin-facing .worksheet-sheet.is-jeux.sheet-even{padding:10mm 12mm 8mm}
 .inline-prompt.equation.aligned-eq .answer-line-field{
   flex:none;display:block;width:100%;min-width:3em;margin:0
 }
-.inline-prompt.equation.aligned-eq.is-multi-addition {
+.inline-prompt.equation.aligned-eq.is-multi-arithmetic {
   grid-template-columns:minmax(0,1fr) auto 3em;
 }
-.inline-prompt.equation.aligned-eq.is-multi-addition .eq-text {
+.inline-prompt.equation.aligned-eq.is-multi-arithmetic .eq-text {
   justify-self:stretch;justify-content:flex-end;flex-wrap:wrap;gap:.1em .3em;
 }
-.addition-line-term {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.arithmetic-line-term {max-width:100%;white-space:normal;overflow-wrap:anywhere}
 /* Puissance / racine (ex. 27 Q1–Q2) : trait = 3,8 em comme eq-row (Q3–Q4). */
 .inline-prompt.equation.aligned-eq.fixed-ans{
   grid-template-columns:max-content auto 3.8em;

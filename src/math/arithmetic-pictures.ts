@@ -24,6 +24,7 @@ export const pictureMathTypes = {
 } as const
 
 export const ADDITION_MENTAL = 'addition-decompose'
+export const SUBTRACTION_MENTAL = 'soustraction-decompose'
 export const ADDITION_MENTAL_VARIANTS = {
   decomposition: {
     label: 'Décomposition',
@@ -46,11 +47,36 @@ export const ADDITION_MENTAL_VARIANTS = {
 } as const
 export type AdditionMentalVariant = keyof typeof ADDITION_MENTAL_VARIANTS
 
-export function additionMentalVariant(value?: string): AdditionMentalVariant {
-  return value === 'compenser' || value === 'dizaine' ? value : 'decomposition'
+const SUBTRACTION_MENTAL_VARIANTS = {
+  decomposition: ADDITION_MENTAL_VARIANTS.decomposition,
+  dizaine: {
+    label: 'Échanger une dizaine',
+    instruction: 'Séparez une dizaine du nombre de départ. Enlevez les unités à cette dizaine. Complétez les traits.',
+    pictureType: pictureMathTypes.subBridge,
+    example: '50 − 7 = 40 + 10 − 7 = 40 + 3 = 43',
+  },
+} as const
+
+export const isMentalArithmetic = (type: string) => type === ADDITION_MENTAL || type === SUBTRACTION_MENTAL
+
+export function mentalArithmeticVariants(type: string) {
+  return type === SUBTRACTION_MENTAL ? SUBTRACTION_MENTAL_VARIANTS : ADDITION_MENTAL_VARIANTS
 }
 
-export function normalizeLegacyAdditionMentalBlock<T extends ExerciseBlock>(block: T): T {
+export function mentalArithmeticVariant(type: string, value?: string): AdditionMentalVariant {
+  return value === 'dizaine' || type === ADDITION_MENTAL && value === 'compenser' ? value : 'decomposition'
+}
+
+export function mentalArithmeticSettings(type: string, value?: string) {
+  const variant = mentalArithmeticVariant(type, value)
+  if (variant === 'compenser') return ADDITION_MENTAL_VARIANTS.compenser
+  return mentalArithmeticVariants(type)[variant]
+}
+
+export function normalizeLegacyMentalBlock<T extends ExerciseBlock>(block: T): T {
+  if (block.exerciseType === pictureMathTypes.subBridge) {
+    return { ...block, exerciseType: SUBTRACTION_MENTAL, additionMentalVariant: 'dizaine' }
+  }
   if (block.exerciseType !== pictureMathTypes.addRound && block.exerciseType !== pictureMathTypes.addBridge) return block
   return { ...block, exerciseType: ADDITION_MENTAL,
     additionMentalVariant: block.exerciseType === pictureMathTypes.addRound ? 'compenser' : 'dizaine' }
@@ -320,7 +346,8 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
       const bridge = 10 - a % 10
       if (kind === 'subBridge') return activity({ kind: 'decompose',
         formula: [a, ' − ', b, ' = ', a - 10, ' + ', 10, ' − ', b, ' = ', a - 10, ' + ', 10 - b, ' = ', a - b],
-        missing: [4, 6, 8, 10, 12, 14], example: i === 0 ? '50 − 7 = 40 + 10 − 7 = 40 + 3 = 43' : undefined }, String(a - b))
+        missing: [4, 6, 8, 10, 12, 14], example: i === 0 && !settings.additionMentalVariant
+          ? SUBTRACTION_MENTAL_VARIANTS.dizaine.example : undefined }, String(a - b))
       const compensating = kind === 'addRound'
       return activity({ kind: 'decompose', formula: [a, ' + ', b, ' = ', a, ' + ', compensating ? 10 : bridge,
         compensating ? ' − ' : ' + ', compensating ? 10 - b : b - bridge, ' = ', a + b], missing: [6, 8, 10],

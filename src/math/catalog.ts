@@ -1,12 +1,12 @@
-import { ADDITION_COLUMN, ADDITION_COLUMN_VARIANTS, LEGACY_ADDITION_COLUMN } from './column-arith'
-import { ADDITION_TABLE, ADDITION_TABLE_VARIANTS, LEGACY_ADDITION_TABLES } from './op-table'
+import { ADDITION_COLUMN, ADDITION_COLUMN_VARIANTS, LEGACY_ADDITION_COLUMN, SUBTRACTION_COLUMN, LEGACY_SUBTRACTION_COLUMN, schoolColumnVariants } from './column-arith'
+import { ADDITION_TABLE, ADDITION_TABLE_VARIANTS, LEGACY_ADDITION_TABLES, SUBTRACTION_TABLE, LEGACY_SUBTRACTION_TABLES, operationTableVariants } from './op-table'
 import { NUMBER_RIDDLE_MAX_QUESTIONS } from './number-riddles'
 import { measurementWorkshopTypes } from './measurement-workshop'
 import { worksheetPracticeTypes } from './worksheet-practice'
 import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
 import { COMPARISON_TOPIC, comparisonTypes } from './comparison'
-import { ADDITION_MENTAL, ADDITION_MENTAL_VARIANTS, LEGACY_HEXAGON_ADDITION } from './arithmetic-pictures'
+import { ADDITION_MENTAL, ADDITION_MENTAL_VARIANTS, SUBTRACTION_MENTAL, LEGACY_HEXAGON_ADDITION } from './arithmetic-pictures'
 import { mentalTypes, TRAIL_MAX_COUNT } from './mental-practice'
 import { COUNTING_TOPIC, ENUMERATION_TOPIC } from './counting'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
@@ -207,7 +207,7 @@ const geometryWorkshopType = (id: string, topic: string, label: string, descript
 const choiceNumberType = (topic: keyof typeof MISSING_NUMBER_TYPES) =>
   t(MISSING_NUMBER_TYPES[topic], topic, 'Choisir le nombre', 'Compléter un calcul en choisissant parmi quatre nombres.',
     'Calcule. Entoure le nombre qui complète le calcul.', 'trou',
-    { preferredColumns: topic === 'addition' ? 3 : 2, preferredCount: topic === 'addition' ? 12 : 10,
+    { preferredColumns: topic === 'addition' || topic === 'soustraction' ? 3 : 2, preferredCount: topic === 'addition' || topic === 'soustraction' ? 12 : 10,
       maxCount: 25, supportsNumberRange: false })
 
 const subtractionTheoryTypes = subtractionTheories.map(({ id, lesson }) =>
@@ -225,11 +225,18 @@ const archivedMathPractices = [
     const { label, instruction } = ADDITION_TABLE_VARIANTS[variant]
     return t(id, 'addition', label, instruction, instruction, 'ligne', { preferredColumns: 2, preferredCount: 4 })
   }),
+  t(LEGACY_SUBTRACTION_COLUMN, 'soustraction', 'En colonnes (à poser)', 'Poser les nombres dans le tableau.',
+    schoolColumnVariants(SUBTRACTION_COLUMN)['a-poser'].instruction, 'colonne-vide', { preferredColumns: 3, preferredCount: 12 }),
+  ...Object.entries(LEGACY_SUBTRACTION_TABLES).map(([id, variant]) => {
+    const { label, instruction } = operationTableVariants(SUBTRACTION_TABLE)[variant]
+    return t(id, 'soustraction', label, instruction, instruction, 'ligne', { preferredColumns: 2, preferredCount: 4 })
+  }),
   legacyAdditionMazePractice,
   legacyPyramidBricksPractice,
   legacyTwentyCardsPractice,
   additionTheoryType(ADDITION_THEORY.decomposition),
   ...decompositionPractices.addition,
+  decompositionPractices.subtraction,
   ...worksheetPracticeTypes.filter(({ id }) => archivedWorksheetPracticeIds.has(id)),
   ...comparisonPractices.filter(({ id }) => archivedComparisonIds.has(id)),
   t(mentalTypes.pond, COMPARISON_TOPIC, 'Nénuphars · Traverser l’étang', 'Tracer un chemin avec des résultats inférieurs à 50 ou supérieurs à 100.',
@@ -649,11 +656,11 @@ export const exerciseTypes: ExerciseType[] = [
 
   subtractionTheoryTypes[0]!,
   t(SUBTRACTION_IMAGES, 'soustraction', 'Soustractions en images', 'Compter ce qui reste après avoir enlevé des objets.', 'Regardez les objets barrés. Comptez les objets qui restent. Complétez chaque soustraction.', 'ligne', {
-    preferredColumns: 2, preferredCount: 6, maxCount: 8, supportsNumberRange: false,
+    preferredColumns: 1, preferredCount: 6, maxCount: 8, supportsNumberRange: false,
   }),
-  t(BAG_SUBTRACT, 'soustraction', 'Soustraction en images II', 'Soustraire les objets entourés dans le sac.',
-    'Compte les objets au départ. Enlève les objets entourés. Compte les objets qui restent. Écris la soustraction.', 'ligne',
-    { preferredColumns: 2, preferredCount: 6, maxCount: 24, supportsNumberRange: false }),
+  t(BAG_SUBTRACT, 'soustraction', 'Soustraction en images II', 'Soustraire du total les objets du cadre.',
+    'Lisez le nombre dans le sac. Comptez les objets dans le cadre. Soustrayez-les du total. Écrivez le résultat.', 'ligne',
+    { preferredColumns: 1, preferredCount: 6, maxCount: 24, supportsNumberRange: false }),
   t(CALCULATION_CHAIN, 'soustraction', 'Chaînes de calcul', 'Enchaîner des additions et des soustractions.',
     'Suis les flèches. Fais le calcul. Écris chaque résultat dans la case suivante.', 'ligne',
     { preferredColumns: 1, preferredCount: 3, maxCount: 15, supportsNumberRange: false }),
@@ -661,52 +668,27 @@ export const exerciseTypes: ExerciseType[] = [
     'Écris les signes =, + ou − entre les nombres. L’égalité doit être correcte.', 'ligne',
     { preferredColumns: 2, preferredCount: 12, maxCount: 25, supportsNumberRange: false }),
   ...subtractionPicturePractices,
-  t('soustraction-ligne', 'soustraction', 'En ligne', 'Calculer 83 − 46 = ?', 'Calculez chaque soustraction.', 'ligne'),
+  t('soustraction-ligne', 'soustraction', 'En ligne', 'Calculer 83 − 46 = ?', 'Calculez chaque soustraction.', 'ligne', { preferredColumns: 2, preferredCount: 12 }),
   subtractionTheoryTypes[1]!,
   t(
-    'soustraction-decompose',
+    SUBTRACTION_MENTAL,
     'soustraction',
-    'Calcul mental (décomposition)',
+    'Calcul mental',
     'Séparer dizaines et unités, les regrouper, puis écrire le résultat.',
     'Effectuez les calculs comme dans l’exemple.',
     'ligne',
     { preferredColumns: 1 },
   ),
-  decompositionPractices.subtraction,
   subtractionTheoryTypes[2]!,
   choiceNumberType('soustraction'),
   t('soustraction-trou', 'soustraction', 'En ligne avec des trous', 'Compléter 83 − ? = 46 ou ? − 37 = 46.', 'Complétez le nombre manquant.', 'trou'),
   subtractionTheoryTypes[3]!,
-  t('soustraction-colonne', 'soustraction', 'En colonnes (nombres posés)', 'Les nombres sont déjà alignés dans le tableau.', 'Effectuez les soustractions en colonnes. Écrivez le résultat et les emprunts.', 'colonne', { preferredColumns: 2 }),
-  t('soustraction-colonne-poser', 'soustraction', 'En colonnes (à poser)', 'Poser soi-même les nombres dans le tableau.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
-  t('soustraction-comparer', 'soustraction', 'Comparer des différences', 'Comparer 90 − 12 et 88 − 8.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
-  t(
-    'soustraction-tableau',
-    'soustraction',
-    'Tableau à compléter',
-    'En-têtes donnés. L’élève écrit chaque différence.',
-    'Complétez le tableau. Chaque case est le nombre de la ligne moins celui de la colonne.',
-    'ligne',
-    { preferredColumns: 2 },
-  ),
-  t(
-    'soustraction-tableau-entetes',
-    'soustraction',
-    'En-têtes à trouver',
-    'Une série d’en-têtes est vide. Des résultats permettent de la retrouver.',
-    'Retrouvez les en-têtes, puis complétez le tableau. Chaque case est le nombre de la ligne moins celui de la colonne.',
-    'ligne',
-    { preferredColumns: 2 },
-  ),
-  t(
-    'soustraction-tableau-melange',
-    'soustraction',
-    'Tableau mélangé',
-    'Des nombres manquent dans les cases et dans les en-têtes de ligne ou de colonne.',
-    'Complétez les nombres manquants, dans les cases et dans les en-têtes. Chaque case est le nombre de la ligne moins celui de la colonne.',
-    'ligne',
-    { preferredColumns: 2 },
-  ),
+  t(SUBTRACTION_COLUMN, 'soustraction', 'En colonnes', 'Effectuer des soustractions en colonnes, avec des nombres posés ou à poser.',
+    schoolColumnVariants(SUBTRACTION_COLUMN).poses.instruction, 'colonne', { preferredColumns: 3, preferredCount: 12 }),
+  t('soustraction-comparer', 'soustraction', 'Comparer des différences', 'Comparer 90 − 12 et 88 − 8.',
+    'Comparez les différences. Écrivez <, = ou > sur le trait.', 'ligne', { preferredColumns: 2 }),
+  t(SUBTRACTION_TABLE, 'soustraction', 'Tableau à compléter', 'Compléter les différences ou les en-têtes.',
+    operationTableVariants(SUBTRACTION_TABLE).cells.instruction, 'ligne', { preferredColumns: 2, preferredCount: 4 }),
 
   ...comparisonPractices.filter(({ id }) => !archivedComparisonIds.has(id)),
   t(mentalTypes.sums, COMPARISON_TOPIC, 'Estimer des sommes · Vrai ou faux', 'Comparer et estimer des sommes.',

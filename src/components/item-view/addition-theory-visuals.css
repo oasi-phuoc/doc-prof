@@ -114,3 +114,23 @@
   width: 100%;
   margin: 0;
 }
+
+.addition-picture-exercise.is-subtraction {
+  grid-template-columns: minmax(0, 120mm) max-content 1em 2.8em;
+}
+
+.addition-picture-exercise .subtraction-object-row {
+  justify-content: center;
+  flex-wrap: nowrap;
+  min-height: 22mm;
+  margin: 0;
+}
+
+.a5-half .addition-picture-exercise .subtraction-object-row {
+  min-height: 16mm;
+}
+
+.subtraction-picture-expression {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

@@ -5,6 +5,8 @@ import type { ArithOp, DivisionStep, ExerciseBlock, MathItem, MissingPos } from 
 
 export const ADDITION_COLUMN = 'addition-colonne'
 export const LEGACY_ADDITION_COLUMN = 'addition-colonne-poser'
+export const SUBTRACTION_COLUMN = 'soustraction-colonne'
+export const LEGACY_SUBTRACTION_COLUMN = 'soustraction-colonne-poser'
 export const ADDITION_COLUMN_VARIANTS = {
   poses: { label: 'Nombres posés', instruction: 'Effectuez les additions en colonnes. Écrivez le résultat et les retenues.' },
   'a-poser': { label: 'À poser', instruction: 'Posez les nombres dans le tableau, puis calculez.' },
@@ -13,13 +15,27 @@ export const ADDITION_GRID_MIN = 2
 export const ADDITION_GRID_MAX = 12
 export type AdditionColumnVariant = keyof typeof ADDITION_COLUMN_VARIANTS
 
+const SUBTRACTION_COLUMN_VARIANTS = {
+  ...ADDITION_COLUMN_VARIANTS,
+  poses: { label: 'Nombres posés', instruction: 'Effectuez les soustractions en colonnes. Écrivez le résultat et les emprunts.' },
+}
+
+export const isSchoolColumn = (type: string) => type === ADDITION_COLUMN || type === SUBTRACTION_COLUMN
+export const isSchoolColumnLayout = (type: string) =>
+  isSchoolColumn(type) || type === LEGACY_ADDITION_COLUMN || type === LEGACY_SUBTRACTION_COLUMN
+export const schoolColumnVariants = (type: string) =>
+  type === SUBTRACTION_COLUMN ? SUBTRACTION_COLUMN_VARIANTS : ADDITION_COLUMN_VARIANTS
+
 export function additionGridColumns(value = 7) {
   return Number.isFinite(value) ? Math.max(ADDITION_GRID_MIN, Math.min(ADDITION_GRID_MAX, Math.trunc(value))) : 7
 }
 
-export function normalizeLegacyAdditionColumn<T extends ExerciseBlock>(block: T): T {
-  return block.exerciseType === LEGACY_ADDITION_COLUMN
-    ? { ...block, exerciseType: ADDITION_COLUMN, additionColumnVariant: 'a-poser' } : block
+export function normalizeLegacySchoolColumn<T extends ExerciseBlock>(block: T): T {
+  if (block.exerciseType === LEGACY_ADDITION_COLUMN || block.exerciseType === LEGACY_SUBTRACTION_COLUMN) {
+    const exerciseType = block.exerciseType === LEGACY_ADDITION_COLUMN ? ADDITION_COLUMN : SUBTRACTION_COLUMN
+    return { ...block, exerciseType, additionColumnVariant: 'a-poser' }
+  }
+  return block
 }
 
 /**
@@ -368,7 +384,7 @@ function padDigitRow(row: string[] | undefined, width: number): string[] {
   return [...Array.from({ length: width - src.length }, () => ''), ...src]
 }
 
-export function resizeAdditionColumns(items: MathItem[], columns?: number): MathItem[] {
+export function resizeSchoolColumns(items: MathItem[], columns?: number): MathItem[] {
   const rows = (item: MathItem) => [item.digitsA, item.digitsB, item.digitsResult, item.carries]
   let width = additionGridColumns(columns)
   for (const item of items) {

@@ -106,11 +106,6 @@
   transform: rotate(-28deg);
 }
 
-.subtraction-image-exercise {
-  width: 100%;
-  min-width: 0;
-}
-
 .subtraction-column {
   border-spacing: .42em 0;
   text-align: center;
@@ -150,15 +145,6 @@
   height: 7.5mm;
 }
 
-.a5-half .subtraction-image-exercise .subtraction-object-row {
-  gap: .6mm;
-  margin-block: 0 .5mm;
-}
-
-.a5-half .subtraction-image-exercise .subtraction-object-row img {
-  width: 8mm;
-  height: 6mm;
-}
 .math-study-object-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4em; grid-column: 1 / -1; }
 .math-study-object-stages figure { display: grid; align-content: space-between; min-width: 0; gap: .3em; text-align: center; }
 .math-study-object-stages .subtraction-object-row { justify-content: center; flex-wrap: wrap; }

@@ -6,6 +6,10 @@ const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-lo
 const { buildWorksheets } = load(root + '/src/math/generate.ts')
 const { exerciseTypeById } = load(root + '/src/math/catalog.ts')
 const { MATH_LEVEL_OPTIONS, calcBound } = load(root + '/src/math/difficulty.ts')
+const { normalizeLegacySchoolColumn } = load(root + '/src/math/column-arith.ts')
+const { normalizeLegacyOperationTable } = load(root + '/src/math/op-table.ts')
+const { worksheetBlockColumns } = load(root + '/src/math/worksheet-columns.ts')
+const { normalizeLegacyMentalBlock } = load(root + '/src/math/arithmetic-pictures.ts')
 
 const readNumbers = (text = '') => (text.match(/\d+(?:,\d+)?/g) ?? []).map(value => Number(value.replace(',', '.')))
 const worksheet = (domain, exerciseType, difficulty, seed, extra = {}) => buildWorksheets([{
@@ -48,4 +52,28 @@ test('CSC, CFR and CAP change the number scale in algebra and geometry', () => {
 test('a custom number range remains available for existing worksheets', () => {
   const items = worksheet('algèbre', 'nombres-lettres', 'facile', 42, { numberLibre: true, numberMin: 2500, numberMax: 2600 })
   assert.ok(items.every(item => Number(item.prompt) >= 2500 && Number(item.prompt) <= 2600))
+})
+
+test('subtraction uses the addition layouts for lines, columns, tables and comparisons', () => {
+  const build = (type, extra) => worksheet('algèbre', 'soustraction-' + type, 'moyen', 42, extra)
+  const toPlace = build('colonne', { additionColumnVariant: 'a-poser', additionColumnDigits: 8 })
+  assert.equal(toPlace.length, 5)
+  assert.ok(toPlace.every(item => item.layout === 'column-empty' && item.digitsA.length === 8 &&
+    item.prompt.includes('−') && item.result === item.a - item.b))
+  for (const variant of ['cells', 'headers', 'mixed']) {
+    assert.ok(build('tableau', { additionTableVariant: variant }).every(({ opTable }) =>
+      opTable.op === '−' && opTable.variant === variant && opTable.rows.length === 4))
+  }
+  assert.ok(build('comparer').every(({ cscTask }) => cscTask?.kind === 'compare-line'))
+  assert.ok(build('comparer', { numeracyVariant: 'pastilles' }).every(({ cscTask }) => !cscTask))
+  const items = build('ligne', { lineTermCount: 5 })
+  assert.equal(worksheetBlockColumns({ columns: 2, exerciseType: 'soustraction-ligne', items }), 2)
+  assert.deepEqual(normalizeLegacySchoolColumn({ exerciseType: 'soustraction-colonne-poser' }),
+    { exerciseType: 'soustraction-colonne', additionColumnVariant: 'a-poser' })
+  assert.deepEqual(normalizeLegacyOperationTable({ exerciseType: 'soustraction-tableau-melange' }),
+    { exerciseType: 'soustraction-tableau', additionTableVariant: 'mixed' })
+  const mental = normalizeLegacyMentalBlock({ exerciseType: 'soustraction-decompose-dizaine' })
+  assert.deepEqual(mental, { exerciseType: 'soustraction-decompose', additionMentalVariant: 'dizaine' })
+  assert.ok(build('decompose', mental).every(({ pictureMath }) => pictureMath?.kind === 'decompose' &&
+    pictureMath.formula[1] === ' − ' && !pictureMath.example))
 })

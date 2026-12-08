@@ -9,7 +9,6 @@ import { CountingActivityView } from './item-view/counting-activities'
 import { ArithmeticPictureView } from './item-view/picture-arithmetic'
 import { MeasurementPictureView } from './item-view/measurement-pictures'
 import { AcmActivityView } from '@/acm/AcmActivityView'
-import { SubtractionObjectRow } from './item-view/subtraction'
 import { SantePracticeView } from './item-view/sante-pratique'
 import {PhraseSvcBlock} from './item-view/phrase-svc'
 import type { CoordShape, MathItem, PreviewMode } from '@/math/types'
@@ -621,12 +620,7 @@ export function ItemView({
         {!isProblem &&
           !isStackedText &&
           !item.bagObject && !item.illustratedArithmetic && item.layout === 'inline' &&
-          (item.convert ? <ConvertRow item={item} mode={mode} /> : item.subtractionObjects ? (
-            <div className="subtraction-image-exercise">
-              <SubtractionObjectRow {...item.subtractionObjects} />
-              <InlinePrompt item={item} mode={mode} />
-            </div>
-          ) : <InlinePrompt item={item} mode={mode} />)}
+          (item.convert ? <ConvertRow item={item} mode={mode} /> : <InlinePrompt item={item} mode={mode} />)}
         {isInlineDraft ? (
           <div
             className={`draft-pad draft-pad-short ${draftGrid ? 'with-grid' : 'plain'}`}

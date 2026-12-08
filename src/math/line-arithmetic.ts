@@ -5,6 +5,9 @@ import { int, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
 
 export const isConfigurableArithmeticLine = (type: string) => type === 'addition-ligne' || type === 'soustraction-ligne'
+export const comparisonOperations = (type: string) =>
+  type === 'addition-comparer' || type === 'soustraction-comparer'
+
 export type LineTermCount = 2 | 3 | 4 | 5
 export type LineArithmeticSettings = { lineTermCount?: LineTermCount; lineRoundPair?: boolean }
 

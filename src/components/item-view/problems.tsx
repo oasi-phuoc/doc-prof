@@ -27,6 +27,7 @@ import { MoneyChangeBoard } from './money-change'
 import { LogistiqueTableView } from './logistique-table'
 import { LogistiqueVisualExerciseView } from './logistique-visual'
 import { AdditionGroups } from './addition-theory-visuals'
+import { SubtractionObjectRow } from './subtraction'
 import { formatPointsLabel } from '@/tpm/test'
 import type { LogistiqueResponseLines, MathItem, PreviewMode } from '@/math/types'
 import {
@@ -959,21 +960,27 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
 
   if (item.lineOperands) {
     const expression = prompt.replace(/\s*=\s*□\s*$/u, '')
-    const addition = item.op === '+'
-    return <div className={`inline-prompt equation aligned-eq${addition ? ' is-multi-addition' : ''}`}>
-      <span className="eq-text">{addition ? expression.split(' + ').map((term, index) => (
-        <span className="addition-line-term" key={index}>{index > 0 ? '+ ' : ''}{renderMathText(term)}</span>
-      )) : renderMathText(expression)}</span>
+    const operator = item.op === '−' ? '−' : '+'
+    return <div className="inline-prompt equation aligned-eq is-multi-arithmetic">
+      <span className="eq-text">{expression.split(` ${operator} `).map((term, index) => (
+        <span className="arithmetic-line-term" key={index}>{index > 0 ? `${operator} ` : ''}{renderMathText(term)}</span>
+      ))}</span>
       <span className="eq-sign">=</span>
       <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? item.answer : ' '}</span>
     </div>
   }
 
-  if (item.additionObject && item.a != null && item.b != null &&
-      Number.isInteger(item.a) && Number.isInteger(item.b) && item.a > 0 && item.b > 0 && item.a + item.b <= PICTURE_ADDITION_MAX_TOTAL) {
+  const subtraction = item.subtractionObjects
+  const addition = item.additionObject && item.a != null && item.b != null &&
+    Number.isInteger(item.a) && Number.isInteger(item.b) && item.a > 0 && item.b > 0 && item.a + item.b <= PICTURE_ADDITION_MAX_TOTAL
+    ? { object: item.additionObject, left: item.a, right: item.b } : undefined
+  if (addition || subtraction) {
     return (
-      <div className="addition-picture-exercise" data-addition-object={item.additionObject}>
-        <AdditionGroups object={item.additionObject} left={item.a} right={item.b} />
+      <div className={`addition-picture-exercise${subtraction ? ' is-subtraction' : ''}`} data-addition-object={addition?.object}>
+        {subtraction ? <>
+          <div className="addition-theory-group"><SubtractionObjectRow {...subtraction} transparent /></div>
+          <span className="subtraction-picture-expression">{subtraction.start} − {subtraction.removed}</span>
+        </> : addition && <AdditionGroups {...addition} />}
         <span className="addition-picture-equals">=</span>
         <span className={`answer-line-field compact inline-answer-line${show ? ' filled' : ''}`}>
           {show ? item.answer : '\u00a0'}

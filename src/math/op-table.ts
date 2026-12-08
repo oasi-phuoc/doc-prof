@@ -4,9 +4,14 @@ import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, ExerciseBlock, MathItem, OpTable, OpTableVariant } from './types'
 
 export const ADDITION_TABLE = 'addition-tableau'
+export const SUBTRACTION_TABLE = 'soustraction-tableau'
 export const LEGACY_ADDITION_TABLES = {
   'addition-tableau-entetes': 'headers',
   'addition-tableau-melange': 'mixed',
+} as const
+export const LEGACY_SUBTRACTION_TABLES = {
+  'soustraction-tableau-entetes': 'headers',
+  'soustraction-tableau-melange': 'mixed',
 } as const
 
 export const ADDITION_TABLE_VARIANTS = {
@@ -15,13 +20,26 @@ export const ADDITION_TABLE_VARIANTS = {
   mixed: { label: 'Tableau mélangé', instruction: 'Complétez les nombres manquants, dans les cases et dans les en-têtes. Chaque case est la somme du nombre de la ligne et de celui de la colonne.' },
 } satisfies Record<OpTableVariant, { label: string; instruction: string }>
 
+const SUBTRACTION_TABLE_VARIANTS = {
+  cells: { label: ADDITION_TABLE_VARIANTS.cells.label, instruction: 'Complétez le tableau. Dans chaque case, soustrayez le nombre de la colonne de celui de la ligne.' },
+  headers: { label: ADDITION_TABLE_VARIANTS.headers.label, instruction: 'Retrouvez les en-têtes, puis complétez le tableau. Dans chaque case, soustrayez le nombre de la colonne de celui de la ligne.' },
+  mixed: { label: ADDITION_TABLE_VARIANTS.mixed.label, instruction: 'Complétez les nombres manquants, dans les cases et dans les en-têtes. Dans chaque case, soustrayez le nombre de la colonne de celui de la ligne.' },
+} satisfies typeof ADDITION_TABLE_VARIANTS
+
+export const isOperationTable = (type: string) => type === ADDITION_TABLE || type === SUBTRACTION_TABLE
+export const operationTableVariants = (type: string) =>
+  type === SUBTRACTION_TABLE ? SUBTRACTION_TABLE_VARIANTS : ADDITION_TABLE_VARIANTS
+
 export function additionTableVariant(value?: string): OpTableVariant {
   return value === 'headers' || value === 'mixed' ? value : 'cells'
 }
 
-export function normalizeLegacyAdditionTable<T extends ExerciseBlock>(block: T): T {
+export function normalizeLegacyOperationTable<T extends ExerciseBlock>(block: T): T {
   if (block.exerciseType === 'addition-tableau-entetes' || block.exerciseType === 'addition-tableau-melange') {
     return { ...block, exerciseType: ADDITION_TABLE, additionTableVariant: LEGACY_ADDITION_TABLES[block.exerciseType] }
+  }
+  if (block.exerciseType === 'soustraction-tableau-entetes' || block.exerciseType === 'soustraction-tableau-melange') {
+    return { ...block, exerciseType: SUBTRACTION_TABLE, additionTableVariant: LEGACY_SUBTRACTION_TABLES[block.exerciseType] }
   }
   return block
 }

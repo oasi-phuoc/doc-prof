@@ -17,7 +17,7 @@ import { generateLogistiquePq, LOGISTIQUE_PQ_QUESTIONS_PER_PAGE } from '@/logist
 import { ADDITION_THEORY, additionTheoryCourse, mathTheoryLessons, mathTheoryTopic, mathTheoryUnitForType, savedMathTheoryPart } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
 import { isShortProblemType } from './short-problems'
-import { isConfigurableArithmeticLine } from './line-arithmetic'
+import { comparisonOperations, isConfigurableArithmeticLine } from './line-arithmetic'
 import { GRID_TRAILS, SNACK_TABLE, snackItems, trailItems } from './reperage-games'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopVariant, isComparisonWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, numberWorkshopAnswer, THROWING_GAME } from './numeracy-workshop'
 import { COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP } from './geometry-workshop'
@@ -25,7 +25,7 @@ import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
 import { COUNT_COLLECTIONS, countingCollectionPageSize, groupCountingCollectionSupports } from './counting-collections'
-import { ADDITION_MENTAL, additionMentalVariant, ADDITION_MENTAL_VARIANTS,
+import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticSettings,
   beeMazeInstruction, blackjackInstruction, feederDecoyCount, feederInstruction, previousFeederInstruction, pictureMathTypes, pyramidRows } from './arithmetic-pictures'
 import { BAG_ADD, BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, fishingInstruction, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagAddition, normalizeBubbles, normalizeFishingAddition, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
@@ -102,9 +102,9 @@ import { isGrammarTheoryType } from '@/francais/grammar-theory'
 import { studyColumnWidths } from '@/francais/study-lesson'
 import { mathStudyWords } from './study-words'
 import { mathStudySummaryOnThirdPage } from './study-pagination'
-import { ADDITION_COLUMN, ADDITION_COLUMN_VARIANTS, LEGACY_ADDITION_COLUMN,
-  resizeAdditionColumns, sanitizeItemNumberNoise } from './column-arith'
-import { ADDITION_TABLE, additionTableVariant, ADDITION_TABLE_VARIANTS } from './op-table'
+import { isSchoolColumn, isSchoolColumnLayout, schoolColumnVariants,
+  resizeSchoolColumns, sanitizeItemNumberNoise } from './column-arith'
+import { isOperationTable, additionTableVariant, operationTableVariants } from './op-table'
 import { BLOCK_SEED_STEP, createRng, shuffle } from './rng'
 import type {
   AlgebraGiven,
@@ -528,19 +528,23 @@ function buildSingleBlock(
         notation: config.realMapNotation, questionCount: config.realMapQuestionCount } },
   )
   const plainDecomposition = config.exerciseType === NUMBER_DECOMPOSITION && config.numeracyVariant === 'ligne'
-  const compareSums = config.exerciseType === 'addition-comparer'
-  const compareLine = compareSums ? config.numeracyVariant !== 'pastilles' : config.exerciseType === 'nombres-comparer' &&
+  const compareOperations = comparisonOperations(config.exerciseType)
+  const compareLine = compareOperations ? config.numeracyVariant !== 'pastilles' : config.exerciseType === 'nombres-comparer' &&
     (config.domain === 'tpm' || config.domain === 'algèbre' && config.numeracyVariant === 'ligne')
-  const additionInstruction = config.exerciseType === ADDITION_TABLE
-    ? ADDITION_TABLE_VARIANTS[additionTableVariant(config.additionTableVariant)].instruction
-    : config.exerciseType === ADDITION_COLUMN ? ADDITION_COLUMN_VARIANTS[config.additionColumnVariant === 'a-poser' ? 'a-poser' : 'poses'].instruction
-    : compareSums ? compareLine ? type?.instruction : 'Comparez les sommes. Entourez le bon symbole.' : undefined
+  const arithmeticInstruction = isOperationTable(config.exerciseType)
+    ? operationTableVariants(config.exerciseType)[additionTableVariant(config.additionTableVariant)].instruction
+    : isSchoolColumn(config.exerciseType)
+      ? schoolColumnVariants(config.exerciseType)[config.additionColumnVariant === 'a-poser' ? 'a-poser' : 'poses'].instruction
+    : compareOperations
+      ? compareLine ? type?.instruction
+        : `Comparez les ${config.exerciseType === 'addition-comparer' ? 'sommes' : 'différences'}. Entourez le bon symbole.`
+      : undefined
   return {
     title: fallbackTitle,
-    instruction: additionInstruction ?? (config.exerciseType === SUM_BUBBLES
+    instruction: arithmeticInstruction ?? (config.exerciseType === SUM_BUBBLES
       ? `Colorie toutes les bulles qui font ${bubbleTarget(config.bubbleTarget)}.`
-      : config.exerciseType === ADDITION_MENTAL
-        ? ADDITION_MENTAL_VARIANTS[additionMentalVariant(config.additionMentalVariant)].instruction
+      : isMentalArithmetic(config.exerciseType)
+        ? mentalArithmeticSettings(config.exerciseType, config.additionMentalVariant).instruction
       : config.exerciseType === pictureMathTypes.pyramid && config.pyramidVariant === 'trous'
         ? 'Additionne les deux nombres du dessous pour trouver celui du dessus. Si un nombre du dessous manque, soustrais l’autre nombre. Complète les cases vides.'
       : compareLine
@@ -633,13 +637,18 @@ export function buildPage(
       Array.isArray(block.libreItems) &&
       block.libreItems.length > 0 &&
       block.libreItems.length < result.items.length
+    const savedInstruction = block.libreInstruction
+    const outdatedInstruction =
+      savedInstruction === 'Coloriez la pastille correcte.' && block.exerciseType.endsWith('-comparer') ||
+      savedInstruction === 'Entourez le bon symbole.' && block.exerciseType === 'soustraction-comparer' ||
+      savedInstruction === 'Compte les objets au départ. Enlève les objets entourés. Compte les objets qui restent. Écris la soustraction.' &&
+        block.exerciseType === BAG_SUBTRACT
     const libre =
       !structuredCfrReading && block.exerciseType !== TCF_REGLEMENT_TYPE && !libreIsPartialSlice &&
       Array.isArray(block.libreItems) && (logisticsQuestions || block.libreItems.length > 0)
         ? {
             items: block.libreItems,
-            instruction: block.libreInstruction === 'Coloriez la pastille correcte.' && block.exerciseType.endsWith('-comparer')
-              ? result.instruction : block.libreInstruction ?? result.instruction,
+            instruction: outdatedInstruction ? result.instruction : savedInstruction ?? result.instruction,
           }
         : null
     const hasStandaloneQuestions = logisticsQuestions && result.items.length === 0 &&
@@ -651,8 +660,9 @@ export function buildPage(
     const combineDigits = comparisonVariant === 'combine'
     const frogColoring = comparisonVariant === 'grenouilles'
     const commonComparisonInstruction = colorBeams || ['entre', 'classer', 'ranger', 'extremes'].includes(comparisonVariant ?? '')
-    const comparisonFormat = page.domain === 'algèbre' && ['nombres-comparer', 'addition-comparer'].includes(block.exerciseType)
-    const comparisonUsesLine = block.exerciseType === 'addition-comparer' ? block.numeracyVariant !== 'pastilles' : block.numeracyVariant === 'ligne'
+    const compareOperations = comparisonOperations(block.exerciseType)
+    const comparisonFormat = page.domain === 'algèbre' && (compareOperations || block.exerciseType === 'nombres-comparer')
+    const comparisonUsesLine = compareOperations ? block.numeracyVariant !== 'pastilles' : block.numeracyVariant === 'ligne'
     const selectedItems = isLogistiqueDomain(page.domain) && result.items.length === 0 && !hasStandaloneQuestions
       ? result.items : block.exerciseType === COUNT_COLLECTIONS && libre?.items
         ? groupCountingCollectionSupports(libre.items) : colorBeams && libre?.items
@@ -670,8 +680,8 @@ export function buildPage(
           }) : libre?.items ?? result.items
     const needsPyramidExample = block.exerciseType === pictureMathTypes.pyramid &&
       !selectedItems.some(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.example)
-    const rawItems = block.exerciseType === ADDITION_COLUMN || block.exerciseType === LEGACY_ADDITION_COLUMN
-      ? resizeAdditionColumns(selectedItems, block.additionColumnDigits)
+    const rawItems = isSchoolColumnLayout(block.exerciseType)
+      ? resizeSchoolColumns(selectedItems, block.additionColumnDigits)
       : block.exerciseType === FISHING_ADDITION ? selectedItems.slice(0, 1)
       : needsPyramidExample ? [...result.items.slice(0, 1), ...selectedItems] : selectedItems
     const numbered = !isTheory && !isTopicGlossary && !isJeux && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
@@ -702,7 +712,7 @@ export function buildPage(
         }
         return { ...sanitized, pictureMath, hideItemNumber: true, noPoints: true }
       }
-      if (block.exerciseType === ADDITION_MENTAL && sanitized.pictureMath?.kind === 'decompose' && sanitized.pictureMath.example) {
+      if (isMentalArithmetic(block.exerciseType) && sanitized.pictureMath?.kind === 'decompose' && sanitized.pictureMath.example) {
         return { ...sanitized, pictureMath: { ...sanitized.pictureMath, example: undefined } }
       }
       if (block.exerciseType === 'nombres-position') return normalizeDigitPositionItem(sanitized)
@@ -878,7 +888,7 @@ export function buildPage(
       problemDraftGrids: block.problemDraftGrids,
       problemHelp: isMathProblemHelpType(block.exerciseType) ? block.problemHelp : undefined,
       bagObject: block.exerciseType === BAG_SUBTRACT ? block.bagObject : undefined,
-      additionMentalVariant: block.exerciseType === ADDITION_MENTAL ? additionMentalVariant(block.additionMentalVariant) : undefined,
+      additionMentalVariant: isMentalArithmetic(block.exerciseType) ? mentalArithmeticVariant(block.exerciseType, block.additionMentalVariant) : undefined,
       problemChoiceFormat: block.exerciseType === UNDERSTAND_PROBLEM ? block.problemChoiceFormat : undefined,
       frisePalette: block.exerciseType === FRISE_TYPE ? block.frisePalette ?? frisePaletteFor(seed + index * BLOCK_SEED_STEP + local) : undefined,
       formulaireLetterGrid: block.formulaireLetterGrid,
@@ -1038,7 +1048,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
     case GRID_TRAILS:
     case SNACK_TABLE: return 1
   }
-  if (isBagArithmetic(type)) return a5 ? (type === BAG_SUBTRACT ? 2 : 4) : 6
+  if (isBagArithmetic(type)) return a5 ? 4 : 6
   if (isConfigurableArithmeticLine(type)) return a5 ? (block.items.some(item => item.lineOperands) ? 4 : 8) : 10
   if (isNumberWorkshop(type)) return a5 ? 3 : 6
   if (isIllustratedArithmetic(type)) return a5 ? 6 : 12

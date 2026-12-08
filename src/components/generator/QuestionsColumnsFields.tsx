@@ -1,7 +1,7 @@
 import { NumberEntry } from '@/components/generator/NumberEntry'
-import { ADDITION_COLUMN, ADDITION_COLUMN_VARIANTS, ADDITION_GRID_MIN, ADDITION_GRID_MAX, additionGridColumns } from '@/math/column-arith'
-import { ADDITION_TABLE, additionTableVariant, ADDITION_TABLE_VARIANTS } from '@/math/op-table'
-import { ADDITION_MENTAL, additionMentalVariant, ADDITION_MENTAL_VARIANTS, BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, feederBagCount, feederDecoyCount, FEEDER_BAG_COUNTS, FEEDER_DECOY_COUNTS, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount } from '@/math/arithmetic-pictures'
+import { isSchoolColumn, ADDITION_GRID_MIN, ADDITION_GRID_MAX, additionGridColumns } from '@/math/column-arith'
+import { SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
+import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, feederBagCount, feederDecoyCount, FEEDER_BAG_COUNTS, FEEDER_DECOY_COUNTS, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount } from '@/math/arithmetic-pictures'
 import { bubbleCount, bubbleTarget, FISHING_ADDITION, fishingDecoyCount, fishingRodCount, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_FISHING_DECOYS, MAX_FISHING_COUNT, MIN_FISHING_COUNT, PICTURE_ADDITIONS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { isArithmeticTrail, mentalTypes, squirrelDimensions, SQUIRREL_MIN_SIDE } from '@/math/mental-practice'
 import { isWorksheetPractice } from '@/math/worksheet-practice'
@@ -282,7 +282,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const sizesPyramid = activeBlock.exerciseType === pictureMathTypes.pyramid
   const beeSize = beeMazeSize(activeBlock.beeColumns, activeBlock.beeRows)
   const hasFixedMathColumns = countsBubbles || sizesBeeMaze || sizesPyramid ||
-    [PICTURE_ADDITIONS, FISHING_ADDITION].includes(activeBlock.exerciseType) || hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
+    [PICTURE_ADDITIONS, SUBTRACTION_IMAGES, FISHING_ADDITION].includes(activeBlock.exerciseType) || hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
     isWorksheetPractice(activeBlock.exerciseType) || isMeasurementWorkshop(activeBlock.exerciseType) ||
     Object.values<string>(mentalTypes).includes(activeBlock.exerciseType) ||
     chartExerciseTypes.some(({ id }) => id === activeBlock.exerciseType)
@@ -611,31 +611,14 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   {BEE_ROWS.map(rows => <option key={rows} value={rows}>{rows}</option>)}
                 </SelectBox>
               </>}
-              {activeBlock.exerciseType === ADDITION_COLUMN && <>
-                <SelectBox label="Variante" value={activeBlock.additionColumnVariant ?? 'poses'}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), additionColumnVariant: value === 'a-poser' ? 'a-poser' : 'poses' })}>
-                  {Object.entries(ADDITION_COLUMN_VARIANTS).map(([id, variant]) =>
-                    <option key={id} value={id}>{variant.label}</option>)}
-                </SelectBox>
+              {isSchoolColumn(activeBlock.exerciseType) &&
                 <div className="select-shell">
                   <label htmlFor={`${quantityId}-grid-columns`}>Colonnes de la grille</label>
                   <NumberEntry id={`${quantityId}-grid-columns`} className="pill-input" min={ADDITION_GRID_MIN} max={ADDITION_GRID_MAX}
                     value={additionGridColumns(activeBlock.additionColumnDigits)}
                     onChange={event => updatePage({ additionColumnDigits: additionGridColumns(Number(event.target.value)) })} />
                 </div>
-              </>}
-              {activeBlock.exerciseType === ADDITION_TABLE && <SelectBox label="Variante"
-                value={additionTableVariant(activeBlock.additionTableVariant)}
-                onChange={value => updatePage({ ...clearLibreContentFreeze(), additionTableVariant: additionTableVariant(value) })}>
-                {Object.entries(ADDITION_TABLE_VARIANTS).map(([id, variant]) =>
-                  <option key={id} value={id}>{variant.label}</option>)}
-              </SelectBox>}
-              {activeBlock.exerciseType === ADDITION_MENTAL && <SelectBox label="Variante"
-                value={additionMentalVariant(activeBlock.additionMentalVariant)}
-                onChange={value => updatePage({ ...clearLibreContentFreeze(), additionMentalVariant: additionMentalVariant(value) })}>
-                {Object.entries(ADDITION_MENTAL_VARIANTS).map(([id, variant]) =>
-                  <option key={id} value={id}>{variant.label}</option>)}
-              </SelectBox>}
+              }
               {activeBlock.exerciseType === pictureMathTypes.thirty && <>
                 <SelectBox label="Nombre de cartes" value={String(activeBlock.blackjackCards ?? 2)}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), blackjackCards: value === '4' ? 4 : 2 })}>

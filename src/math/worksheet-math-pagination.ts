@@ -18,12 +18,12 @@ export type AlgebraPageMetrics = {
 type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
-  if (item.additionObject) return a5 ? 76 : 103
+  if (item.additionObject || item.subtractionObjects) return a5 ? 76 : 103
   if (item.pictureMath?.kind === 'thirty') return a5 ? 108 : 130
   if (block.exerciseType === pictureMathTypes.pyramid && item.pictureMath?.kind === 'pyramid') {
     return item.pictureMath.rows.length * 42.2 + (item.pictureMath.example ? 40 : 15)
   }
-  if (item.bagObject && item.op === '+') return a5 ? 118 : 112
+  if (item.bagObject) return a5 ? 118 : 112
   if (item.comparison?.kind === 'parcels') return a5 ? 40 : 90
   if (item.comparison?.kind === 'bricks') return 32 + comparisonSelectionLayout(item.comparison).rows.length * 28
   if (item.comparison?.kind === 'bags') return 35 + comparisonSelectionLayout(item.comparison).rows.length * (a5 ? 57 : 80)

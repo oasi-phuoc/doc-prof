@@ -11,56 +11,32 @@ const diePips = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3
 const fish = ['poisson-clown', 'poisson-ange', 'poisson-papillon', 'poisson-chirurgien', 'poisson-globe',
   'poisson-coffre', 'poisson-carpe', 'poisson-rouge', 'poisson-sandre', 'poisson-bourse']
 
-function Objects({ count, object }: { count: number; object: BagObject }) {
-  return <span className="bag-objects" role="img" aria-label={`${count} ${BAG_OBJECTS[object].label.toLowerCase()}`}>
-    {Array.from({ length: count }, (_, i) => <img key={i} src={BAG_OBJECTS[object].src} alt="" />)}
-  </span>
-}
-
 export function BagArithmeticView({ item, mode, object }: { item: MathItem; mode: PreviewMode; object?: BagObject }) {
-  const selected = object ?? item.bagObject ?? 'bille'
   const start = item.a ?? 0
   const moved = item.b ?? 0
-  const result = item.result ?? 0
   const add = item.op === '+'
   const solved = mode === 'answers'
-  return <div className="bag-arithmetic" data-bag-addition={add || undefined}>
+  const selected = BAG_OBJECTS[object ?? item.bagObject ?? 'bille']
+  const images = add ? bagSweets(start, moved) : Array.from({ length: moved }, () => selected.src)
+  const objectsLabel = add ? `${moved} ${moved === 1 ? 'sucrerie' : 'sucreries'} à ajouter`
+    : `${moved} ${selected.label.toLowerCase()} à retirer`
+  return <div className="bag-arithmetic">
     <div className="bag-arithmetic-figure">
       <div className="bag-arithmetic-step">
         <div className="bag-art">
           <img src={art + 'sac-a-compter.webp'} alt="" />
-          {add ? <span className="bag-label"><b className="bag-number" aria-label={`Nombre dans le sac ${start}`}>{start}</b></span>
-            : <span className="bag-label bag-label-objects">
-              <Objects count={result} object={selected} />
-              <span className="bag-removed"><Objects count={moved} object={selected} /></span>
-            </span>}
+          <span className="bag-label"><b className="bag-number" aria-label={`Nombre dans le sac ${start}`}>{start}</b></span>
         </div>
-        {!add && <span>Au départ</span>}
       </div>
-      <strong className="bag-arithmetic-symbol" aria-label={add ? 'plus' : 'on enlève'}>{add ? '+' : '→'}</strong>
-      {add ? <>
-          <div className="bag-sweets" role="img" aria-label={`${moved} ${moved === 1 ? 'sucrerie' : 'sucreries'} à ajouter`}>
-            {bagSweets(start, moved).map((src, index) => <img key={index} src={src} alt="" />)}
-          </div>
-          <span className="bag-arithmetic-symbol">=</span>
-          <span className={`answer-line-field compact bag-addition-answer${solved ? ' filled' : ''}`} aria-label="Résultat">
-            {solved ? result : ' '}
-          </span>
-        </>
-        : <div className="bag-arithmetic-step">
-          <div className="bag-art">
-            <img src={art + 'sac-ferme.webp'} alt="" />
-            <span className="bag-label bag-label-objects"><Objects count={result} object={selected} /></span>
-          </div>
-          <span>Il reste</span>
-        </div>}
+      <strong className="bag-arithmetic-symbol" aria-label={add ? 'plus' : 'moins'}>{add ? '+' : '−'}</strong>
+      <div className="bag-sweets" role="img" aria-label={objectsLabel}>
+        {images.map((src, index) => <img key={index} src={src} alt="" />)}
+      </div>
+      <span className="bag-arithmetic-symbol">=</span>
+      <span className={`answer-line-field compact bag-answer${solved ? ' filled' : ''}`} aria-label="Résultat">
+        {solved ? item.result ?? 0 : '\u00a0'}
+      </span>
     </div>
-    {!add && <div className="illustrated-equation">
-      {[start, moved, result].map((number, index) => <Fragment key={index}>
-        {index > 0 && <span>{index === 1 ? item.op : '='}</span>}
-        <span className="illustrated-blank">{solved ? number : ''}</span>
-      </Fragment>)}
-    </div>}
   </div>
 }
 

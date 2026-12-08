@@ -1,5 +1,5 @@
 import { measurementPictures } from './measurement-pictures'
-import { ADDITION_MENTAL, additionMentalVariant, ADDITION_MENTAL_VARIANTS, pictureMathItems, type PictureMathSettings } from './arithmetic-pictures'
+import { isMentalArithmetic, mentalArithmeticSettings, SUBTRACTION_MENTAL, pictureMathItems, type PictureMathSettings } from './arithmetic-pictures'
 import { countingItems } from './counting'
 import { comparisonItems } from './comparison'
 /** Tirage des items maths purs (nombres, opérations, fractions…) — extrait de generate.ts. */
@@ -30,7 +30,7 @@ import {
 } from './difficulty'
 import { numberToFrench } from '@/francais/french-numbers'
 import { generateDecomposeItem } from './decompose'
-import { ADDITION_TABLE, additionTableVariant, generateOpTableItem } from './op-table'
+import { SUBTRACTION_TABLE, isOperationTable, additionTableVariant, generateOpTableItem } from './op-table'
 import { generatePerimetreCompose } from './perimetre-compose'
 import { generateLengthConversionBatch, tryGenerateConversion } from './conversions'
 import { tryGenerateTpmItems } from '@/tpm/items'
@@ -70,7 +70,7 @@ import type {
   MathItem,
 } from './types'
 import {
-  ADDITION_COLUMN, LEGACY_ADDITION_COLUMN,
+  ADDITION_COLUMN, LEGACY_ADDITION_COLUMN, SUBTRACTION_COLUMN, LEGACY_SUBTRACTION_COLUMN, isSchoolColumn,
   columnItem,
   dec,
   decStr,
@@ -124,11 +124,13 @@ export function generateItems(
   coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; countingFrenchCase?: number; countingCollectionTemplate?: CountingCollectionTemplate; realMap?: import('./types').RealMapSettings; diceOutcome?: DiceOutcome; bubbleCount?: number; bubbleTarget?: number; fishingRodCount?: number; targetShape?: TargetShape; figureCompletionVariant?: FigureCompletionVariant } &
     Pick<ExerciseBlock, 'countingCollectionQuantities' | 'numberDrawingMode' | 'numberDrawingTemplateId' | 'additionColumnVariant' | 'additionTableVariant'> & LineArithmeticSettings & PictureMathSettings,
 ): MathItem[] {
-  const typeId = configuredType === ADDITION_COLUMN && coordOptions?.additionColumnVariant === 'a-poser'
-    ? LEGACY_ADDITION_COLUMN : configuredType
-  if (typeId === ADDITION_TABLE) {
+  const typeId = isSchoolColumn(configuredType) && coordOptions?.additionColumnVariant === 'a-poser'
+    ? configuredType === ADDITION_COLUMN ? LEGACY_ADDITION_COLUMN : LEGACY_SUBTRACTION_COLUMN
+    : configuredType
+  if (isOperationTable(typeId)) {
+    const op = typeId === SUBTRACTION_TABLE ? '−' : '+'
     const variant = additionTableVariant(coordOptions?.additionTableVariant)
-    return Array.from({ length: count }, () => generateOpTableItem('+', variant, rng, difficulty, range))
+    return Array.from({ length: count }, () => generateOpTableItem(op, variant, rng, difficulty, range))
   }
   const line = lineArithmeticItems(typeId, count, rng, difficulty, range, coordOptions)
   if (line) return line
@@ -144,8 +146,8 @@ export function generateItems(
   if (isProblemStudyType(typeId)) return problemStudyItems(typeId, count, rng)
   const measurement = measurementPictures(typeId, count, rng)
   if (measurement) return measurement
-  const pictureType = typeId === ADDITION_MENTAL
-    ? ADDITION_MENTAL_VARIANTS[additionMentalVariant(coordOptions?.additionMentalVariant)].pictureType ?? typeId : typeId
+  const pictureType = isMentalArithmetic(typeId)
+    ? mentalArithmeticSettings(typeId, coordOptions?.additionMentalVariant).pictureType ?? typeId : typeId
   const pictureMath = pictureMathItems(pictureType, count, rng, difficulty, coordOptions)
   if (pictureMath) return pictureMath
   const counting = countingItems(typeId, count, rng, coordOptions?.countingFrenchCase)
@@ -405,15 +407,13 @@ function generateOne(
       const p = pairSub(rng, difficulty, range)
       return inlineOp('−', p.a, p.b, p.result, pick(rng, ['a', 'b'] as const))
     }
-    case 'soustraction-colonne':
-    case 'soustraction-colonne-poser': {
+    case SUBTRACTION_COLUMN:
+    case LEGACY_SUBTRACTION_COLUMN: {
       const p = columnSubPair(rng, difficulty, range)
       return columnItem('−', p.a, p.b, p.result, typeId.endsWith('poser'))
     }
-    case 'soustraction-decompose':
+    case SUBTRACTION_MENTAL:
       return generateDecomposeItem('−', rng, difficulty, range)
-    case 'soustraction-tableau':
-      return generateOpTableItem('−', 'cells', rng, difficulty, range)
     case 'soustraction-tableau-entetes':
       return generateOpTableItem('−', 'headers', rng, difficulty, range)
     case 'soustraction-tableau-melange':
