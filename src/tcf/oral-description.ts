@@ -1,6 +1,7 @@
 import { oralRoleInformation, oralSentences, roleLabel, type OralCorrectionExercise } from './interaction-lines'
 import { oralVisualDescription, oralVisualVocabulary } from './oral-visual-description'
 import { tcfImageSrc } from './media'
+import { refreshThreeThemeQuestions } from './three-themes-questions'
 
 type Observation = { question: string; answer?: string; steps?: string[]; points?: string[]; habits?: string }
 
@@ -48,7 +49,7 @@ export function oralDescription(exercise: OralCorrectionExercise, sourceOverride
     ] }
   }
   if (exercise.type_exercice === 'trois_themes') {
-    const themeQuestions = exercise.support.themes.map(({ theme, exemples_questions }) => ({
+    const themeQuestions = refreshThreeThemeQuestions(exercise).support.themes.map(({ theme, exemples_questions }) => ({
       title: theme,
       questions: [...new Set(exemples_questions.map(question => question.trim()).filter(Boolean))].slice(0, 8),
     }))

@@ -1,41 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
-function mid(theme) {
-  const t = theme.trim()
-  if (!t) return 'ce thème'
-  return t.charAt(0).toLowerCase() + t.slice(1)
-}
-
-function de(t) {
-  if (t.startsWith('les ')) return `des ${t.slice(4)}`
-  if (t.startsWith('le ')) return `du ${t.slice(3)}`
-  if (t.startsWith('la ')) return `de la ${t.slice(3)}`
-  if (t.startsWith('l’') || t.startsWith("l'")) return `de ${t}`
-  return `de ${t}`
-}
-
-function a(t) {
-  if (t.startsWith('les ')) return `aux ${t.slice(4)}`
-  if (t.startsWith('le ')) return `au ${t.slice(3)}`
-  if (t.startsWith('la ')) return `à la ${t.slice(3)}`
-  if (t.startsWith('l’') || t.startsWith("l'")) return `à ${t}`
-  return `à ${t}`
-}
-
-function questionsFor(theme) {
-  const t = mid(theme)
-  return [
-    `Est-ce que vous aimez ${t} ?`,
-    `Aimez-vous ${t} ?`,
-    `Qui aime ${t} avec vous ?`,
-    `Quand est-ce que vous parlez ${de(t)} ?`,
-    `Où allez-vous pour ${t} ?`,
-    `Comment est-ce que vous organisez ${t} ?`,
-    `Combien de temps consacrez-vous ${a(t)} ?`,
-    `Quel moment préférez-vous pour ${t} ?`,
-  ]
-}
-
 const entretiens = {
   'tcf-a0a1-po-entretien': [
     { question: 'Bonjour ! Comment vous appelez-vous ?', reponse: 'Bonjour. Je m’appelle Nora Benali.' },
@@ -75,25 +39,14 @@ const entretiens = {
 
 for (const file of ['src/tcf/content/a0-a1/po.json', 'src/tcf/content/a1-a2/po.json']) {
   const bank = JSON.parse(readFileSync(file, 'utf8'))
-  let themes = 0
   for (const ex of bank) {
-    if (ex.type_exercice === 'trois_themes') {
-      for (const theme of ex.support.themes) {
-        theme.exemples_questions = questionsFor(theme.theme)
-        themes += 1
-      }
-    }
-    if (ex.type_exercice === 'mots_theme') {
-      ex.support.exemples_questions = questionsFor(ex.support.theme || ex.theme || 'ce sujet')
-      themes += 1
-    }
     if (ex.type_exercice === 'entretien' && entretiens[ex.id]) {
       ex.support.echanges = entretiens[ex.id]
       ex.support.questions = entretiens[ex.id].map((e) => e.question)
     }
   }
   writeFileSync(file, JSON.stringify(bank, null, 2) + '\n')
-  console.log(file, 'themes', themes)
+  console.log(file, 'entretiens')
 }
 
 const acts = [

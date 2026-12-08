@@ -97,6 +97,32 @@ test('the three selected themes keep their images and get their own possible que
   }
 })
 
+test('CFR example questions cover every theme and replace old templates in saved corrections', () => {
+  const [bank] = tcfBank('A1-A2', 'PO', 'trois_themes')
+  assert.equal(bank.support.themes.length, 15)
+  for (const { theme, exemples_questions } of bank.support.themes) {
+    assert.equal(new Set(exemples_questions).size, 8, theme)
+    assert.ok(exemples_questions.every(question => question.endsWith(' ?')), theme)
+    assert.ok(exemples_questions.every(question => !/^Quel moment préférez-vous pour|^Comment est-ce que vous organisez/u.test(question)), theme)
+  }
+
+  const examples = new Map(oralDescription(bank).themeQuestions.map(({ title, questions }) => [title, questions]))
+  assert.ok(examples.get('La météo').includes('Quel temps fait-il aujourd’hui ?'))
+  assert.ok(examples.get('La santé').includes('Où avez-vous mal ?'))
+  assert.ok(examples.get('La famille').includes('Avez-vous des frères ou des sœurs ?'))
+
+  const custom = 'Est-ce qu’il gèle souvent dans votre ville ?'
+  const saved = { ...bank, support: { themes: [
+    { theme: 'La météo', images: ['meteo.webp'], exemples_questions: ['Est-ce que vous aimez la météo ?', custom] },
+    { theme: 'Au restaurant', images: ['restaurant.webp'], exemples_questions: ['Où allez-vous pour au restaurant ?'] },
+  ] } }
+  assert.deepEqual(oralDescription(saved).themeQuestions, [
+    { title: 'La météo', questions: [examples.get('La météo')[0], custom] },
+    { title: 'Au restaurant', questions: [examples.get('Au restaurant')[4]] },
+  ])
+  assert.equal(saved.support.themes[0].exemples_questions[0], 'Est-ce que vous aimez la météo ?')
+})
+
 test('the hospital visit gives the two speaking roles to the people in the room', () => {
   const exercise = tcfBank('A0-A1', 'PO', 'image_interaction').find(({ id }) => id === 'tcf-a0a1-po-img-visite-hopital')
   assert.equal(exercise.support.je_suis, 'la patiente hospitalisée')

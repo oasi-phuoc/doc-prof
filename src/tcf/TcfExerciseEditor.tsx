@@ -2,6 +2,7 @@ import { ActivityQuestions, type QuestionActions } from '@/components/generator/
 import { createRng, randomSeed } from '@/math/rng'
 import { drawTpfPlacementExercise, tpfPlacementExercises } from './tpf-content'
 import { tpfPlacementTask } from './tpf-placement'
+import { refreshThreeThemeQuestions } from './three-themes-questions'
 import { markMotATrouver, resetMotsATrouver } from './texte-images-editing'
 import { useMemo, useRef, useState } from 'react'
 import { SelectBox } from '@/components/generator/SelectBox'
@@ -1207,7 +1208,9 @@ export function TcfExerciseEditor({
     const first = legacy ?? TCF_TYPES.find((t) => t.competence === competence)!
     return emptyTcfExercise(niveau, competence, first.typeExercice, tcfExerciseId(niveau, competence, 1))
   }, [placement, typeId, competence, legacy, bankId, shownId, bank, niveau, hasNativeSource, fallbackExercise, questionCount, domain])
-  const selected = assessment ? fallbackExercise : edited ? edits : fallback
+  const sourceExercise = assessment ? fallbackExercise : edited ? edits : fallback
+  const selected = useMemo(() => sourceExercise?.type_exercice === 'trois_themes'
+    ? refreshThreeThemeQuestions(sourceExercise) : sourceExercise, [sourceExercise])
   /** Choisir un audio recharge ses questions et sa transcription. */
   const coAudioEntries = useMemo(
     () =>
