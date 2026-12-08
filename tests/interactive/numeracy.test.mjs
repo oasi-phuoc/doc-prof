@@ -81,11 +81,12 @@ try {
       ...['nombres-comparer', 'nombres-suite', 'addition-comparer', 'soustraction-comparer', 'fractions-comparer', 'decimaux-comparer', 'relatifs-comparer'].map((type) => ['algèbre', type]),
       ...['tcm-csc-ex04', 'tcm-csc-ex05', 'tcm-csc-ex07'].map((type) => ['tcm-csc', type]), ['tcm-cfr', 'tcm-cfr-ex04'],
     ]
-    for (const [domain, type] of families) for (const difficulty of ['facile', 'moyen', 'difficile']) for (let seed = 1; seed <= 100; seed++) {
+    for (const [domain, type] of families) for (const difficulty of ['facile', 'moyen', 'avance']) for (let seed = 1; seed <= 100; seed++) {
       const config = { ...defaultPage(domain), topic: exerciseTypes.find((entry) => entry.id === type).topic, exerciseType: type, difficulty, count: 6, libreItems: undefined }
       const recipe = { ...base, pages: [config], seed, libreMode: false }
       const items = buildPage(config, seed).blocks.flatMap((block) => block.items)
-      const expected = items.reduce((total, item) => total + (item.layout === 'compare' ? 1 : item.blankIndexes.length), 0)
+      const expected = items.reduce((total, item) => total + (item.layout === 'compare' ? 1 : item.numberWorkshop?.kind === 'sequence'
+        ? item.numberWorkshop.values.length - item.numberWorkshop.clues.length : item.blankIndexes.length), 0)
       const paper = seed === 1 ? structuredClone(buildWorksheets(recipe.pages, seed)) : undefined
       const source = seed === 1 ? structuredClone(recipe) : undefined
       const game = convertRecipe(recipe)

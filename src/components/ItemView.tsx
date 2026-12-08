@@ -275,7 +275,7 @@ export function ItemView({
   const isMetroQuestion = item.layout === 'metro-map' && Boolean(item.metroMapHidden) && (item.metroQuestions?.length ?? 0) > 0
   const showTcfPageChip = Boolean(
     onToggleTcfPageBreak &&
-      (isMetroQuestion ||
+      (isMetroQuestion || item.grammarCoTrueFalse?.length ||
         (item.layout === 'tcf' &&
           (item.tcf?.kind === 'qcm' ||
             item.tcf?.kind === 'lignes' ||
@@ -294,7 +294,7 @@ export function ItemView({
     : tcfPageBreakBefore
       ? 'Remettre cette question et les suivantes sur la page précédente'
       : 'Passer cette question et les suivantes sur une nouvelle page'
-  const pageBreakInPreview = inlineTcfPageBreak && !showTheoryPageChip
+  const pageBreakInPreview = inlineTcfPageBreak && (!showTheoryPageChip || pageBreakAfterKind === 'question')
   const pageBreakChip = showTcfPageChip || showTheoryPageChip ? (
     <button
       type="button"
@@ -600,7 +600,8 @@ export function ItemView({
         {item.areaFigures && <AreaFigures figures={item.areaFigures} />}
         {item.solidViews && <SolidViewChoices solid={item.solidViews} />}
         {item.grammarWordVocab && <GrammarWordVocab card={item.grammarWordVocab} mode={mode} schoolStyle={schoolVocabulary} />}
-        {item.grammarCoTrueFalse && item.tcf?.kind !== 'audio_cadre' && <GrammarCoTrueFalse statements={item.grammarCoTrueFalse} mode={mode} />}
+        {item.grammarCoTrueFalse && item.tcf?.kind !== 'audio_cadre' && <GrammarCoTrueFalse statements={item.grammarCoTrueFalse} mode={mode}
+          offset={item.grammarCoStatementOffset} breaks={tcfQuestionPageBreakBefore} onBreak={onToggleTcfQuestionPageBreak} />}
         {item.spatial && <SpatialPracticeView practice={item.spatial} mode={mode} />}
         {item.spatialReasoning && <SpatialReasoningView practice={item.spatialReasoning} mode={mode} showDrawingExample={showSolidDrawingExample} />}
         {item.measureScale && <MeasurementScale scale={item.measureScale} />}

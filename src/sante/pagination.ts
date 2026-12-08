@@ -1,6 +1,5 @@
 import type { WorksheetPage } from '@/math/types'
-import { splitTcfAudioQuestionPages } from '@/tcf/audio-question-pages'
-import { paginateCePosters } from '@/tcf/ce-poster-pages'
+import { paginateCommunicationQuestions } from '@/tcf/audio-question-pages'
 import { headingForSlice } from '@/math/page-break-heading'
 import { isSanteTheoryType, SANTE_TOPICS, santeActivityForType } from './catalog'
 import { BODY_GAME_TYPE } from './jeu-corps'
@@ -73,7 +72,7 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, a5 = false): Wo
         }] }
       })
     }
-    return paginateCePosters(page) ?? splitTcfAudioQuestionPages(page, true) ?? [page]
+    return paginateCommunicationQuestions(page)
   })
   return pages.map((page, index) => ({ ...page, isContinuation: index > 0 }))
 }

@@ -178,7 +178,8 @@ export function TcfItemView({
               : undefined
           }
         >
-          {item.grammarCoTrueFalse && <GrammarCoTrueFalse statements={item.grammarCoTrueFalse} mode={mode} />}
+          {item.grammarCoTrueFalse && <GrammarCoTrueFalse statements={item.grammarCoTrueFalse} mode={mode}
+            offset={item.grammarCoStatementOffset} breaks={tcfQuestionPageBreakBefore} onBreak={onToggleTcfQuestionPageBreak} />}
         </AudioCadre>
       )
     }

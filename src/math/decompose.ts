@@ -1,5 +1,5 @@
 import { fmt } from './column-arith'
-import type { NumberRange } from './difficulty'
+import { calcBound, type NumberRange } from './difficulty'
 import { int, type Rng } from './rng'
 import type { DecomposeCalc, DecomposeTerm, Difficulty, MathItem } from './types'
 
@@ -53,12 +53,11 @@ export function buildDecompose(op: '+' | '−', a: number, b: number): Decompose
   }
 }
 
-function pickOperand(rng: Rng, difficulty: Difficulty, range?: NumberRange): number {
+function pickOperand(rng: Rng, max: number, range?: NumberRange): number {
   if (range && range.max >= range.min) {
     return int(rng, Math.max(0, Math.round(range.min)), Math.max(0, Math.round(range.max)))
   }
-  const [lo, hi] = difficulty === 'facile' ? [12, 49] : difficulty === 'moyen' ? [18, 79] : [24, 99]
-  return int(rng, lo, hi)
+  return int(rng, 11, max)
 }
 
 export function generateDecomposeItem(
@@ -67,15 +66,16 @@ export function generateDecomposeItem(
   difficulty: Difficulty,
   range?: NumberRange,
 ): MathItem {
-  let a = pickOperand(rng, difficulty, range)
-  let b = pickOperand(rng, difficulty, range)
+  const max = calcBound(difficulty)
+  let a = pickOperand(rng, op === '+' ? max - 11 : max, range)
+  let b = pickOperand(rng, op === '+' ? max - a : max, range)
   if (op === '−') {
     for (let i = 0; i < 16 && a <= b; i++) {
-      a = pickOperand(rng, difficulty, range)
-      b = pickOperand(rng, difficulty, range)
+      a = pickOperand(rng, max, range)
+      b = pickOperand(rng, max, range)
       if (b > a) [a, b] = [b, a]
     }
-    if (a <= b) a = b + 12
+    if (a < b) [a, b] = [b, a]
   }
   const decompose = buildDecompose(op, a, b)
   return {

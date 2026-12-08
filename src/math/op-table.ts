@@ -1,5 +1,5 @@
 import { fmt } from './column-arith'
-import type { NumberRange } from './difficulty'
+import { calcBound, type NumberRange } from './difficulty'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, ExerciseBlock, MathItem, OpTable, OpTableVariant } from './types'
 
@@ -67,9 +67,7 @@ function limits(difficulty: Difficulty, range?: NumberRange): [number, number] {
   if (range && range.max > range.min) {
     return [Math.max(0, Math.round(range.min)), Math.round(range.max)]
   }
-  if (difficulty === 'facile') return [1, 9]
-  if (difficulty === 'moyen') return [4, 30]
-  return [10, 60]
+  return [1, calcBound(difficulty) / 2]
 }
 
 function uniqueInts(rng: Rng, count: number, min: number, max: number): number[] {

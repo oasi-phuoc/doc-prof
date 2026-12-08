@@ -251,24 +251,25 @@ function alignedPoints(rng: Rng): MeasurementWorkshop {
   ] }
 }
 
-function hiddenSides(rng: Rng): MeasurementWorkshop {
+function hiddenSides(rng: Rng, difficulty: Difficulty): MeasurementWorkshop {
   const square = pick(rng, [3, 4, 5])
   const width = int(rng, 2, 3), length = width + 2
   const green = length + 1
   const redX = 70, redY = 8
   const scale = 7
+  const unit = difficulty === 'facile' ? 1 : difficulty === 'moyen' ? 10 : 100
   return { width: 120, height: 57, marks: [
     polygon(rectangle(redX, redY, square * scale, square * scale), colors[1]),
     polygon(rectangle(9, 8, length * scale, width * scale), colors[3]),
     polygon(rectangle(28, 36, green * scale, (width - 1) * scale), colors[2]),
     polygon([[35, 12], [43, 8], [54, 9], [66, 5], [77, 10], [82, 18], [85, 29], [80, 39], [74, 43], [59, 44], [53, 50], [42, 45], [33, 47], [25, 41], [25, 27], [30, 19]], '#c5e5f1'),
-    text(16, 5, `${length} cm`), text(16, 20, `${width} cm`),
-    text(redX + square * scale + 6, redY + square * scale / 2, `${square} cm`),
-    text(28 + green * scale / 2, 55, `${green} cm`),
+    text(16, 5, `${length * unit} cm`), text(16, 20, `${width * unit} cm`),
+    text(redX + square * scale + 6, redY + square * scale / 2, `${square * unit} cm`),
+    text(28 + green * scale / 2, 55, `${green * unit} cm`),
   ], questions: [
-    question('Quel est le périmètre du carré orange ?', `4 × ${square} = ${4 * square} cm`),
-    question('Quel est le périmètre du rectangle violet ?', `2 × (${length} + ${width}) = ${2 * (length + width)} cm`),
-    question('Le rectangle vert a le même périmètre que le violet. Quelle est sa largeur ?', `${length + width} − ${green} = ${width - 1} cm`),
+    question('Quel est le périmètre du carré orange ?', `4 × ${square * unit} = ${4 * square * unit} cm`),
+    question('Quel est le périmètre du rectangle violet ?', `2 × (${length * unit} + ${width * unit}) = ${2 * (length + width) * unit} cm`),
+    question('Le rectangle vert a le même périmètre que le violet. Quelle est sa largeur ?', `${(length + width) * unit} − ${green * unit} = ${(width - 1) * unit} cm`),
   ] }
 }
 
@@ -360,6 +361,8 @@ function metamorphosis(rng: Rng, level: Difficulty, variant?: number): Measureme
     [[x, y], [x + a * cell, y + b * cell], [x, y + b * cell]],
   ]
   const width = mode === 1 ? 6 : a, height = mode === 0 ? b : b / 2
+  const areaPerCell = level === 'facile' ? 1 : level === 'moyen' ? 10 : 100
+  const calculation = [width, height, ...(areaPerCell === 1 ? [] : [areaPerCell])].join(' × ')
   const base = y + b * cell
   const cutX = x + 2 * cell
   const cutY = y + b * cell / 2
@@ -376,8 +379,8 @@ function metamorphosis(rng: Rng, level: Difficulty, variant?: number): Measureme
     polygon(points[mode]!, '#e0eef4'), line(cut, { solution: true, dashed: true }),
     polygon(rectangle(82, y, width * cell, height * cell), 'none', true),
   ], questions: [
-    question('Transforme la figure en rectangle. Chaque carreau vaut 1 cm². Donne l’aire de la figure.',
-      `${instructions[mode]} Le rectangle mesure ${width} sur ${height} carreaux. Aire = ${width} × ${height} = ${width * height} cm².`),
+    question(`Transforme la figure en rectangle. Chaque carreau vaut ${areaPerCell} cm². Donne l’aire de la figure.`,
+      `${instructions[mode]} Le rectangle mesure ${width} sur ${height} carreaux. Aire = ${calculation} = ${width * height * areaPerCell} cm².`),
   ] }
 }
 

@@ -101,6 +101,42 @@ try {
     }
   })
 
+  await test('Grammaire, Société, Vie scolaire and Santé apply and remove the same audio question cuts', () => {
+    for (const [domain, topic, exerciseType] of [
+      ['grammaire', 'gram-espace', 'gram-ex-co-se-deplacer-co-theme'],
+      ['société', 'societe-transports', 'societe-transports-co'],
+      ['vie-scolaire', 'vie-scolaire-heure', 'vie-scolaire-heure-co'],
+      ['santé', 'sante-douleurs', 'sante-douleurs-co-a2'],
+    ]) {
+      const config = { ...base, domain, topic, exerciseType, count: 5, tcfQuestionPageBreakBefore: [] }
+      const joined = buildWorksheets([config], 42)
+      assert.equal(joined.length, 1, domain)
+      const cuts = q(joined).slice(1, 3).map(({ formModeIndex }) => formModeIndex)
+      assert.ok(cuts.length >= 1, domain)
+      const split = buildWorksheets([{ ...config, tcfQuestionPageBreakBefore: cuts }], 42)
+      assert.equal(split.length, cuts.length + 1, domain)
+      assert.deepEqual(q(split), q(joined), domain)
+      assert.equal(points(split), points(joined), domain)
+      assert.deepEqual(split.map(sheet => q([sheet])[0].formModeIndex), [1, ...cuts], domain)
+    }
+  })
+
+  await test('true-false tables can resume and keep their original numbering and score', () => {
+    for (const [domain, topic, exerciseType] of [
+      ['grammaire', 'gram-espace', 'gram-ex-co-se-deplacer-co-theme'],
+      ['société', 'societe-transports', 'societe-transports-co'],
+    ]) {
+      const config = { ...base, domain, topic, exerciseType, count: 5, grammarCoFormat: 'true-false' }
+      const joined = buildWorksheets([config], 42)
+      const split = buildWorksheets([{ ...config, tcfQuestionPageBreakBefore: [2] }], 42)
+      const tables = sheets => sheets.flatMap(({ items }) => items.filter(item => item.grammarCoTrueFalse?.length))
+      assert.equal(split.length, 2, domain)
+      assert.deepEqual(tables(split).map(item => item.grammarCoStatementOffset), [0, 1], domain)
+      assert.deepEqual(tables(split).flatMap(item => item.grammarCoTrueFalse), tables(joined).flatMap(item => item.grammarCoTrueFalse))
+      assert.equal(points(split), points(joined), domain)
+    }
+  })
+
   await test('multiple recordings and another exercise survive internal and existing item cuts together', () => {
     const multi = { ...exercise, support: { audios: ['/one.mp3', '/two.mp3'], transcription: ['Premier.', 'Deuxième.'] }, questions: questions.map((question, i) => ({ ...question, audio: i < 2 ? 1 : 2 })) }
     const config = { ...base, tcfExercise: multi, tcfQuestionPageBreakBefore: [2, 4], tcfPageBreakAfter: [false, true], extraBlocks: [{ ...base, exerciseNo: 9, tcfExercise: exercise }] }
@@ -113,7 +149,8 @@ try {
   })
 
   await test('illustrated reading pages stay separate when the same worksheet also has a cut inside an audio', () => {
-    const reading = tcfExerciseById('tcf-a0a1-ce-001')
+    const source = tcfExerciseById('tcf-a0a1-ce-001')
+    const reading = { ...source, questions: source.questions.slice(0, 6) }
     const ce = { ...base, topic: 'tcf-ce', exerciseType: 'tcf-ce-ex-1', tcfExercise: reading, tcfCeFormat: 'image' }
     const audio = { ...base, tcfExercise: exercise, tcfQuestionPageBreakBefore: [3] }
     const mixed = buildWorksheets([{ ...audio, extraBlocks: [ce] }], 42)
@@ -123,7 +160,7 @@ try {
     assert.equal(mixed.length, 4)
     assert.deepEqual(q(mixed), q(audioSheets))
     assert.equal(points(mixed), points(withoutAudioCut))
-    assert.equal(mixed[2].cePosterLandscape, true)
+    assert.equal(mixed[2].cePosterSheet, true)
     assert.equal(mixed[2].blocks[0].sourceBlockIndex, 1)
     assert.equal(mixed[3].blocks[0].itemOffset, 1)
     assert.equal(mixed[3].blocks[0].tcfPageBreakAfter[0], true)

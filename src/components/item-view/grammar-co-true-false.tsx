@@ -1,7 +1,10 @@
 import type { GrammarCoStatement } from '../../grammaire/exercises/co-true-false'
 import type { PreviewMode } from '../../math/types'
+import { QuestionPageBreak } from '@/components/tcf/QuestionPageBreak'
 
-export function GrammarCoTrueFalse({ statements, mode }: { statements: GrammarCoStatement[]; mode: PreviewMode }) {
+export function GrammarCoTrueFalse({ statements, mode, offset = 0, breaks, onBreak }: {
+  statements: GrammarCoStatement[]; mode: PreviewMode; offset?: number; breaks?: number[]; onBreak?: (number: number) => void
+}) {
   const show = mode === 'answers'
   const hasProposedAnswers = statements.some((statement) => statement.proposedAnswer)
   return (
@@ -10,10 +13,14 @@ export function GrammarCoTrueFalse({ statements, mode }: { statements: GrammarCo
         <tr><th scope="col">{hasProposedAnswers ? 'Question et réponse proposée' : 'Affirmation'}</th><th scope="col">Vrai</th><th scope="col">Faux</th></tr>
       </thead>
       <tbody>
-        {statements.map((statement, index) => (
+        {statements.map((statement, index) => {
+          const number = offset + index + 1
+          return (
           <tr key={statement.id}>
             <th scope="row">
-              <span>{index + 1}. {statement.text}</span>
+              {mode === 'student' && number > 1 && onBreak && <QuestionPageBreak question={number}
+                active={Boolean(breaks?.includes(number))} onClick={() => onBreak(number)} />}
+              <span>{number}. {statement.text}</span>
               {statement.proposedAnswer && <div><strong>Réponse proposée</strong> · {statement.proposedAnswer}</div>}
               {show && <small>{statement.evidence}</small>}
             </th>
@@ -25,7 +32,8 @@ export function GrammarCoTrueFalse({ statements, mode }: { statements: GrammarCo
               </td>
             ))}
           </tr>
-        ))}
+          )
+        })}
       </tbody>
     </table>
   )

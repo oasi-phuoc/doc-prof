@@ -10,6 +10,7 @@ import {
 } from './algebra'
 import {
   columnAddPair,
+  calcBound,
   columnDivPair,
   columnMulPair,
   columnSubPair,
@@ -149,7 +150,7 @@ export function generateItems(
   if (pictureMath) return pictureMath
   const counting = countingItems(typeId, count, rng, coordOptions?.countingFrenchCase)
   if (counting) return counting
-  const comparison = comparisonItems(typeId, count, rng)
+  const comparison = comparisonItems(typeId, count, rng, undefined, undefined, undefined, difficulty)
   if (comparison) return comparison
   if (typeId === SUBTRACTION_IMAGES) return subtractionObjectItems(rng, count)
   if (typeId === PICTURE_ADDITIONS) return generatePictureAdditions(count, rng)
@@ -189,7 +190,7 @@ export function generateItems(
   if (numberRepresentations) return numberRepresentations
   if (typeId === 'conversions-longueur' && count >= 2) {
     // Lot unique (pas deux fois mm→cm) ; Q5–Q6 en décimal si count ≥ 5.
-    return generateLengthConversionBatch(rng, count, range)
+    return generateLengthConversionBatch(rng, count, range, difficulty)
   }
   if (typeId === 'fractions-equivalentes') {
     const reducingFirst = rng() < 0.5
@@ -221,11 +222,11 @@ function generateOne(
   const nMax = range ? range.max : nombreBound(difficulty)
   switch (typeId) {
     case 'nombres-chiffres': {
-      const n = range ? rangeInt(rng, range, 0, 999_999) : int(rng, 0, Math.min(999, nMax))
+      const n = range ? rangeInt(rng, range, 0, 999_999) : int(rng, 0, nMax)
       return { layout: 'text', prompt: numberToFrench(n), answer: String(n) }
     }
     case 'nombres-lettres': {
-      const n = range ? rangeInt(rng, range, 0, 999_999) : int(rng, 0, Math.min(999, nMax))
+      const n = range ? rangeInt(rng, range, 0, 999_999) : int(rng, 0, nMax)
       return { layout: 'text', prompt: String(n), answer: numberToFrench(n) }
     }
     case 'nombres-compter-formes': {
@@ -269,13 +270,12 @@ function generateOne(
       return item ?? { layout: 'inline', prompt: 'Calculez 1 + 1 =', answer: '2' }
     }
     case 'nombres-position': {
-      const n = range ? rangeInt(rng, range, 10, 9999) : index % 2 === 0 ? int(rng, 100, 999) : int(rng, 1000, 9999)
+      const n = range ? rangeInt(rng, range, 10, 9999) : int(rng, Math.max(10, nMax / 10), nMax - 1)
       return digitPositionItem(n, shuffle(rng, availableDigitPlaces(n)).slice(0, 2))
     }
     case 'nombres-decompose': {
-      const digitCount = index % 2 === 0 ? 3 : 4
-      const lo = digitCount === 3 ? 111 : 1111
-      const hi = digitCount === 3 ? 999 : 9999
+      const lo = Math.max(11, nMax / 10)
+      const hi = nMax - 1
       let n = range ? rangeInt(rng, range, 11, 9999) : int(rng, lo, hi)
       for (let guard = 0; guard < 20 && n % 10 === 0; guard++) {
         n = range ? rangeInt(rng, range, 11, 9999) : int(rng, lo, hi)
@@ -292,8 +292,8 @@ function generateOne(
       }
     }
     case 'nombres-comparer': {
-      const a = range ? pickInRange(rng, range) : int(rng, 1, 999)
-      let b = range ? pickInRange(rng, range) : int(rng, 1, 999)
+      const a = range ? pickInRange(rng, range) : int(rng, 0, max)
+      let b = range ? pickInRange(rng, range) : int(rng, 0, max)
       if (index % 5 === 0) b = a
       const answer = a < b ? '<' : a > b ? '>' : '='
       return { layout: 'compare', left: fmt(a), right: fmt(b), answer }
@@ -301,11 +301,11 @@ function generateOne(
     case 'nombres-encadrer-10':
     case 'nombres-encadrer-100': {
       const unit = typeId === 'nombres-encadrer-10' ? 10 : 100
-      const nLo = range ? Math.max(unit + 1, Math.ceil(range.min)) : unit + 1
-      const nHi = Math.max(nLo + 1, unit * 2 + 1, max)
-      let n = int(rng, nLo, nHi)
-      for (let guard = 0; guard < 40 && n % unit === 0; guard++) n = int(rng, nLo, nHi)
-      if (n % unit === 0) n += 1
+      const min = range ? Math.ceil(range.min) : 1
+      const hi = range ? Math.max(min, Math.floor(max)) : max - 1
+      let n = int(rng, min, hi)
+      for (let guard = 0; guard < 40 && n % unit === 0; guard++) n = int(rng, min, hi)
+      if (n % unit === 0) n += n < hi ? 1 : -1
       const lo = Math.floor(n / unit) * unit
       return {
         layout: 'encadrement',
@@ -316,7 +316,7 @@ function generateOne(
       }
     }
     case 'nombres-pair': {
-      const n = range ? rangeInt(rng, range, 0, 999_999) : int(rng, 1, Math.min(999, max))
+      const n = range ? rangeInt(rng, range, 0, 999_999) : int(rng, 0, max)
       return {
         layout: 'select',
         prompt: String(n),
@@ -334,13 +334,7 @@ function generateOne(
             }
             return values
           })()
-        : [
-            int(rng, 1, Math.min(50, max)),
-            int(rng, 10, Math.min(99, max)),
-            int(rng, 10, Math.min(99, max)),
-            int(rng, Math.min(100, max), Math.min(999, max)),
-            int(rng, Math.min(100, max), Math.min(999, max)),
-          ].map((n) => Math.min(n, max))
+        : Array.from({ length: 5 }, (_, i) => int(rng, i * max / 5, (i + 1) * max / 5 - 1))
       const numbers = shuffle(rng, pool)
       const ascending = rng() < 0.5
       const ordered = [...numbers].sort((a, b) => (ascending ? a - b : b - a))
@@ -437,24 +431,23 @@ function generateOne(
       }
     }
     case 'estimation-dizaine': {
-      const draw = () => (range ? pickInRange(rng, range) : int(rng, 11, Math.min(99, max)))
+      const draw = () => (range ? pickInRange(rng, range) : int(rng, 1, max - 1))
       let n = draw()
       for (let guard = 0; guard < 20 && n % 10 === 0; guard++) n = draw()
       return { layout: 'inline', prompt: `${fmt(n)} ≈`, answer: String(roundTo(n, 10)) }
     }
     case 'estimation-centaine': {
-      const hi = Math.max(101, Math.min(999, max))
-      const draw = () => (range ? pickInRange(rng, range) : int(rng, 101, hi))
+      const draw = () => (range ? pickInRange(rng, range) : int(rng, 1, max - 1))
       let n = draw()
       for (let guard = 0; guard < 20 && n % 100 === 0; guard++) n = draw()
       return { layout: 'inline', prompt: `${fmt(n)} ≈`, answer: String(roundTo(n, 100)) }
     }
     case 'estimation-somme': {
-      const p = pairAdd(rng, difficulty === 'facile' ? 'facile' : 'moyen', range)
+      const p = pairAdd(rng, difficulty, range)
       return { layout: 'inline', prompt: `${fmt(p.a)} + ${fmt(p.b)} ≈`, answer: String(roundTo(p.a, 10) + roundTo(p.b, 10)) }
     }
     case 'estimation-difference': {
-      const p = pairSub(rng, difficulty === 'facile' ? 'facile' : 'moyen', range)
+      const p = pairSub(rng, difficulty, range)
       return { layout: 'inline', prompt: `${fmt(p.a)} − ${fmt(p.b)} ≈`, answer: String(roundTo(p.a, 10) - roundTo(p.b, 10)) }
     }
     case 'multiplication-ligne': {
@@ -472,10 +465,11 @@ function generateOne(
     }
     case 'multiplication-2chiffres':
     case 'multiplication-2chiffres-poser': {
-      const aMax = difficulty === 'facile' ? 49 : difficulty === 'moyen' ? 99 : 999
-      const a = range ? Math.max(range.decimals ? 0.1 : 1, pickInRange(rng, range)) : int(rng, 12, aMax)
+      const limit = calcBound(difficulty)
       let b = int(rng, 12, difficulty === 'facile' ? 29 : 99)
       while (b % 10 === 0) b = int(rng, 12, difficulty === 'facile' ? 29 : 99)
+      const a = range ? Math.max(range.decimals ? 0.1 : 1, pickInRange(rng, range))
+        : int(rng, difficulty === 'facile' ? 2 : 10, Math.floor(limit / b))
       return twoDigitMulItem(a, b, typeId.endsWith('poser'))
     }
     case 'division-ligne': {
@@ -493,14 +487,15 @@ function generateOne(
         return divisionColumnItem(p.a, p.b, typeId.endsWith('poser'))
       }
       const divisor = int(rng, 2, difficulty === 'avance' ? 12 : 9)
+      const remainder = int(rng, 0, divisor - 1)
+      const upper = Math.floor((calcBound(difficulty) - remainder) / divisor)
       const quotient = int(
         rng,
-        difficulty === 'facile' ? 4 : 12,
-        difficulty === 'facile' ? 20 : difficulty === 'moyen' ? 99 : 250,
+        Math.max(4, Math.floor(upper / 10)),
+        upper,
       )
-      const remainder = int(rng, 0, divisor - 1)
       const dividend = divisor * quotient + remainder
-      return divisionColumnItem(dividend, divisor, typeId.endsWith('poser'))
+      return divisionColumnItem(dividend, divisor, typeId.endsWith('poser'), 0)
     }
     case 'problemes-addition':
       return makeWordProblem(rng, difficulty, 'addition')
@@ -539,10 +534,11 @@ function generateOne(
       const gMax = difficulty === 'facile' ? 8 : difficulty === 'moyen' ? 24 : 48
       const fMin = difficulty === 'facile' ? 2 : 3
       const fMax = difficulty === 'facile' ? 9 : difficulty === 'moyen' ? 18 : 30
-      const g = int(rng, gMin, gMax)
       const k1 = int(rng, fMin, fMax)
       let k2 = int(rng, fMin, fMax)
       while (k2 === k1) k2 = int(rng, fMin, fMax)
+      const upper = Math.floor(calcBound(difficulty) / Math.max(k1, k2))
+      const g = int(rng, Math.min(gMin, upper), Math.min(gMax, upper))
       const a = g * k1
       const b = g * k2
       return { layout: 'inline', prompt: `PGCD(${a} ; ${b}) =`, answer: String(gcd(a, b)) }
@@ -552,10 +548,11 @@ function generateOne(
       const gMax = difficulty === 'facile' ? 4 : difficulty === 'moyen' ? 12 : 24
       const fMin = difficulty === 'facile' ? 2 : 3
       const fMax = difficulty === 'facile' ? 8 : difficulty === 'moyen' ? 16 : 28
-      const g = int(rng, gMin, gMax)
       const k1 = int(rng, fMin, fMax)
       let k2 = int(rng, fMin, fMax)
       while (k2 === k1) k2 = int(rng, fMin, fMax)
+      const upper = Math.floor(calcBound(difficulty) / lcm(k1, k2))
+      const g = int(rng, Math.min(gMin, upper), Math.min(gMax, upper))
       const a = g * k1
       const b = g * k2
       return { layout: 'inline', prompt: `PPCM(${a} ; ${b}) =`, answer: String(lcm(a, b)) }
@@ -656,9 +653,8 @@ function generateOne(
         { label: '0,01', div: 100 },
         { label: '0,001', div: 1000 },
       ] as const
-      const pickF = pick(rng, [...factors])
-      const maxK = difficulty === 'facile' ? 12 : difficulty === 'moyen' ? 40 : 120
-      const k = range ? rangeInt(rng, range, 1, 100_000) : int(rng, 2, maxK)
+      const pickF = pick(rng, factors.filter(({ div }) => range || div * 2 <= max))
+      const k = range ? rangeInt(rng, range, 1, 100_000) : int(rng, 2, Math.floor(max / pickF.div))
       const n = k * pickF.div
       return {
         layout: 'inline',
@@ -676,9 +672,8 @@ function generateOne(
         { label: '0,01', mul: 100 },
         { label: '0,001', mul: 1000 },
       ] as const
-      const pickF = pick(rng, [...factors])
-      const maxN = difficulty === 'facile' ? 20 : difficulty === 'moyen' ? 80 : 200
-      const n = range ? pickInRange(rng, range) : int(rng, 1, maxN)
+      const pickF = pick(rng, factors.filter(({ mul }) => range || mul <= max))
+      const n = range ? pickInRange(rng, range) : int(rng, 1, Math.floor(max / pickF.mul))
       const result = roundToPlaces(n * pickF.mul, 3)
       return {
         layout: 'inline',

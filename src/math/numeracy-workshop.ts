@@ -1,8 +1,9 @@
 import { comparisonTypes, portraitComparisonVariants, selectionComparisonVariants } from './comparison'
+import { calcBound } from './difficulty'
 import { doughVariants, measurementTypes } from './measurement-pictures'
 import { NUMBER_RIDDLE_INSTRUCTION, NUMBER_RIDDLE_MAX_QUESTIONS, numberRiddle, numberRiddleOrder } from './number-riddles'
 import { int, pick, shuffle, type Rng } from './rng'
-import type { MathItem } from './types'
+import type { Difficulty, MathItem } from './types'
 
 export const BASE_TEN_EXCHANGES = 'nombres-echanges-base-dix'
 export const NUMBER_TAGS = 'nombres-associer-ecritures'
@@ -31,6 +32,7 @@ export const NUMBER_LINE = 'nombres-droite-graduee'
 export const NUMBER_SEQUENCE = 'nombres-suite'
 export const NUMBER_SEQUENCES_TOPIC = 'suites-nombres'
 export const NUMBER_DECOMPOSITION = 'nombres-decompose'
+export const sequenceStepLimit = (difficulty: Difficulty) => Math.min(100, Math.floor(calcBound(difficulty) / 6))
 export const COMPARISON_WORKSHOP_EXERCISES = {
   faisceaux: 'Faisceaux de couleurs', place: 'Chaque nombre à sa place', combine: 'Combiner des chiffres',
   'encadrer-10': 'Encadrer par 10', 'encadrer-100': 'Encadrer par 100',
@@ -250,11 +252,12 @@ export function numberWorkshopAnswer(data:NumberWorkshop):string {
 }
 
 export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,increment?:number,beamNumberCount?:number,
-  configuredComparisonNumberCount?: number, comparisonPlainNumbers?: boolean): { instruction:string; items:MathItem[] } | undefined {
+  configuredComparisonNumberCount?: number, comparisonPlainNumbers?: boolean, difficulty: Difficulty = 'moyen'): { instruction:string; items:MathItem[] } | undefined {
   if(!isNumberWorkshop(type))return undefined
+  const max = calcBound(difficulty)
   const selected = comparisonWorkshopVariant(type, variant) ?? variant ?? (type === NUMBER_LINE ? 'fleches' : 'blocs')
   const boundsStep = selected === 'encadrer-10' ? 10 : selected === 'encadrer-100' ? 100 : undefined
-  const boundsNumbers = boundsStep && shuffle(rng, Array.from({ length: 900 }, (_, i) => i + 100)
+  const boundsNumbers = boundsStep && shuffle(rng, Array.from({ length: max - 1 }, (_, i) => i + 1)
     .filter(value => value % boundsStep !== 0))
   const beams = colorBeamsVariant(type, selected)
   const numbersPerDisc = colorBeamsNumberCount(beamNumberCount)
@@ -268,15 +271,17 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
       return { kind: 'bounds', step: boundsStep, ...numberBounds(boundsNumbers[i % boundsNumbers.length]!, boundsStep) }
     }
     if(type===NUMBER_SEQUENCE){
-      const step=typeof increment==='number'?Math.max(1,Math.min(100,Math.round(increment))):[1,1,10,10,2,3,4,5,6,25,50,100][i%12]!
-      const start=int(rng,0,step===1?94:200)
+      const steps = [1, 1, 10, 10, 2, 3, 4, 5, 6, 25, 50, 100].filter(step => step <= sequenceStepLimit(difficulty))
+      const step=typeof increment==='number'?Math.max(1,Math.min(sequenceStepLimit(difficulty),Math.round(increment))):steps[i%steps.length]!
+      const start=int(rng,0,max-6*step)
       const visible=int(rng,0,5)
       return {kind:'sequence',step,values:Array.from({length:7},(_,i)=>start+i*step),clues:[visible,visible+1]}
     }
     if(type===NUMBER_LINE){
-      const step=selected==='intervalles'?pick(rng,[10,20,50,100]):selected==='traits'?pick(rng,[1,2,5,10]):pick(rng,[1,1,2,10])
       const divisions=selected==='intervalles'?12:selected==='traits'?50:28
-      const start=step*int(rng,0,step===1?760:70)
+      const steps=selected==='intervalles'?[2,5,10,20,50,100]:selected==='traits'?[1,2,5,10,20,50]:[1,1,2,5,10,20,50,100]
+      const step=pick(rng,steps.filter(step=>step*divisions<=max))
+      const start=step*int(rng,0,Math.floor(max/step)-divisions)
       const marks=selected==='intervalles'?shuffle(rng,[1,2,3,4,5,6,7,8,9,10]).slice(0,5).map(v=>start+v*step+int(rng,1,step-1)):
         selected==='traits'?shuffle(rng,Array.from({length:divisions-3},(_,i)=>i+2)).slice(0,5).map(v=>start+v*step):
           [start+int(rng,3,11)*step,start+int(rng,16,25)*step]
@@ -310,7 +315,7 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
     if (riddles) return numberRiddle(rng, riddles[i % riddles.length]!)
     if (selected === 'ranger' || selected === 'extremes') {
       const length = comparisonNumberCount(selected, configuredComparisonNumberCount)
-      const start = int(rng, 130, 840)
+      const start = int(rng, 0, max - 80)
       const numbers = shuffle(rng, Array.from({ length: 81 }, (_, index) => start + index)).slice(0, length)
       return selected === 'ranger' ? { kind: 'sort', numbers, ascending, plainNumbers: comparisonPlainNumbers }
         : { kind: 'extreme', numbers, greatest, color: extremeColor!.value }

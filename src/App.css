@@ -7704,6 +7704,7 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .grammar-co-true-false tr{break-inside:avoid}
 .grammar-co-true-false th,.grammar-co-true-false td{border:.25mm solid #78818a;padding:2mm}
 .grammar-co-true-false tbody th{font-weight:400;text-align:left}
+.a4-frame .worksheet-sheet .grammar-co-true-false .tcf-question-page-chip{position:static;display:inline-flex;margin-inline-end:.35em;vertical-align:middle}
 .grammar-co-true-false tbody small{display:block;color:#394758;line-height:1.35;margin-top:1mm}
 .grammar-co-true-false td,.grammar-co-true-false thead th:not(:first-child){width:14mm;text-align:center}
 .a5-half [data-exercise-type^="vie-scolaire-"] .grammar-co-true-false { margin-top: 1mm; }

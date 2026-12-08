@@ -1,4 +1,5 @@
 import { formatSwissFrancs } from './money-change'
+import { calcBound } from './difficulty'
 import { int, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
 
@@ -96,11 +97,11 @@ function prices({ variant }: ShortProblemContext, { first, second }: Values): Pr
 function distances({ difficulty, variant }: ShortProblemContext, { first, second, third, fourth }: Values): ProblemDetails | undefined {
   const compare = difficulty === 'avance'
   const mixed = difficulty === 'moyen'
-  if (!(compare ? [first, second, third, fourth] : [first, second]).every(value => Number.isInteger(value) && value! > 0 && value! <= 9999) ||
-      (mixed && first! > 9)) return undefined
+  if (!(compare ? [first, second, third, fourth] : [second]).every(value => Number.isInteger(value) && value! > 0 && value! <= 9999) ||
+      !(first! > 0 && (mixed ? first! <= 9 && Number.isInteger(first! * 1000) : Number.isInteger(first) && first! <= 9999))) return undefined
 
   const firstMetres = mixed ? first! * 1000 : first!
-  const firstLabel = `${first} ${mixed ? 'km' : 'm'}`
+  const firstLabel = `${String(first).replace('.', ',')} ${mixed ? 'km' : 'm'}`
   const total = firstMetres + second!
   const sum = `${firstMetres} m + ${second} m = ${total} m.`
   const route = routes[variant]!
@@ -159,9 +160,10 @@ function generateValues(type: ShortProblemType, difficulty: Difficulty, rng: Rng
     const cents = () => difficulty === 'facile' ? 0 : difficulty === 'moyen' ? 5 * int(rng, 1, 9) : 5 * int(rng, 11, 19)
     return { first: (100 * francs[0]! + cents()) / 100, second: (100 * francs[1]! + cents()) / 100 }
   }
-  const second = 10 * int(rng, 11, 95)
-  if (difficulty === 'moyen') return { first: int(rng, 1, 4), second }
-  const first = 10 * int(rng, 9, 70)
+  const max = calcBound(difficulty)
+  const second = (max / 100) * int(rng, 12, 47)
+  if (difficulty === 'moyen') return { first: int(rng, 1, 5) / 10, second }
+  const first = (max / 100) * int(rng, 9, 45)
   if (difficulty === 'facile') return { first, second }
   return { first, second, third: first + 10 * int(rng, -3, 3), fourth: second + (rng() < 0.5 ? -1 : 1) * 10 * int(rng, 4, 9) }
 }

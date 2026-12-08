@@ -137,6 +137,23 @@ export function usePageConfig({
     let patch = writesNativePayload(editorProfile, change)
       ? { ...change, libreItems: undefined, libreInstruction: undefined }
       : change
+    if (patch.difficulty && patch.difficulty !== activeBlock.difficulty && activeSheet &&
+        (activeSheet.domain === 'algèbre' || activeSheet.domain === 'géométrie') && !activeBlock.numberLibre &&
+        (activeBlock.libreItems?.length || activeBlock.a5RightLibre?.items.length)) {
+      const next = { ...activeBlock, ...patch }
+      const baseSeed = seed + pageIndex * 7919 + safeBlockIndex * 10007
+      const draw = (previous: MathItem[], count: number, localSeed: number) => {
+        if (previous.every(item => item.libreLocked)) return previous
+        const generated = buildPage(pageAsConfig(activeSheet, { ...next, count, libreItems: undefined }), baseSeed + localSeed, 1, seed).items
+        return previous.map((item, i) => item.libreLocked || !generated[i] ? item : { ...generated[i]!, libreId: item.libreId })
+      }
+      const localSeed = activeBlock.contentSeed ?? 0
+      const right = activeBlock.a5RightLibre
+      patch = { ...patch,
+        ...(activeBlock.libreItems && { libreItems: draw(activeBlock.libreItems, activeBlock.count, localSeed) }),
+        ...(right && { a5RightLibre: { ...right, items: draw(right.items, right.count ?? activeBlock.count, activeBlock.contentSeedTwin ?? localSeed) } }),
+      }
+    }
     if (patch.exerciseType && patch.exerciseType !== activeBlock.exerciseType && activeBlock.societeCoStatements) {
       patch = { ...patch, societeCoStatements: undefined }
     }

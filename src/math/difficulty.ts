@@ -109,6 +109,12 @@ export const DIFFICULTY_OPTIONS: Array<{ value: Difficulty; label: string }> = [
   { value: 'avance', label: 'Avancé' },
 ]
 
+export const MATH_LEVEL_OPTIONS = [
+  { value: 'facile', label: 'CSC' },
+  { value: 'moyen', label: 'CFR' },
+  { value: 'avance', label: 'CAP' },
+] as const satisfies ReadonlyArray<{ value: Difficulty; label: string }>
+
 export function upperBound(difficulty: Difficulty, range?: NumberRange): number {
   if (range) return range.max
   return calcBound(difficulty)
@@ -156,8 +162,8 @@ export function pairAdd(
     return { a, b, result: a + b }
   }
   const max = calcBound(difficulty)
-  const a = int(rng, 1, max)
-  const b = int(rng, 1, max)
+  const a = int(rng, 1, max - 1)
+  const b = int(rng, 1, max - a)
   return { a, b, result: a + b }
 }
 
@@ -209,8 +215,8 @@ export function pairMul(
     return { a, b, result: a * b }
   }
   const max = mulBound(difficulty)
-  const a = int(rng, 2, max)
   const b = int(rng, 2, difficulty === 'avance' ? max : Math.min(max, 12))
+  const a = int(rng, 2, Math.floor(calcBound(difficulty) / b))
   return { a, b, result: a * b }
 }
 
@@ -224,8 +230,8 @@ export function pairDiv(
     return intDivInRange(rng, range, 12)
   }
   const { qMax, dMax } = divQuotientBound(difficulty)
-  const result = int(rng, 2, qMax)
   const b = int(rng, 2, dMax)
+  const result = int(rng, 2, Math.min(qMax, Math.floor(calcBound(difficulty) / b)))
   return { a: result * b, b, result }
 }
 
@@ -249,8 +255,9 @@ export function columnAddPair(
     return { a, b, result: a + b }
   }
   const { min, max } = columnBounds(difficulty)
-  const a = int(rng, min, max)
-  const b = int(rng, min, max)
+  const limit = calcBound(difficulty)
+  const a = int(rng, min, Math.min(max, limit - min))
+  const b = int(rng, min, Math.min(max, limit - a))
   return { a, b, result: a + b }
 }
 
@@ -328,10 +335,9 @@ export function columnMulPair(
     const b = int(rng, 2, Math.max(2, bMax))
     return { a, b, result: a * b }
   }
-  const aMax = difficulty === 'facile' ? 99 : difficulty === 'moyen' ? 999 : 9999
   const bMax = difficulty === 'avance' ? 12 : 9
-  const a = int(rng, 12, aMax)
   const b = int(rng, 2, bMax)
+  const a = int(rng, 10, Math.floor(calcBound(difficulty) / b))
   return { a, b, result: a * b }
 }
 

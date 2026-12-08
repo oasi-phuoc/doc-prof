@@ -1,8 +1,14 @@
-import { pickInRange, type NumberRange } from './difficulty'
+import { calcBound, pickInRange, type NumberRange } from './difficulty'
 import { int, pick, type Rng } from './rng'
 import type { Difficulty, Figure, FigureDims, MathItem } from './types'
 
 const PI = 3.14
+
+function measureDimensions(difficulty: Difficulty, kind: 'perimeter' | 'area' | 'volume'): NumberRange {
+  const limit = calcBound(difficulty)
+  const max = kind === 'perimeter' ? limit / (2 * PI) : kind === 'area' ? Math.sqrt(limit / PI) : Math.cbrt(limit / (4 * PI / 3))
+  return { min: 1, max: Math.floor(max), decimals: difficulty === 'avance', places: 1 }
+}
 
 export const PERI_QUAD_FIGURES: Figure[] = ['square', 'rectangle', 'parallelogram', 'rhombus', 'trapezoid']
 export const AREA_QUAD_FIGURES: Figure[] = ['square', 'rectangle', 'parallelogram', 'rhombus', 'trapezoid']
@@ -520,7 +526,7 @@ export function perimeterChoices(type: string): { figure: Figure; label: string 
 
 export function withPerimeterFigure(item: MathItem, figure: Figure, rng: Rng, difficulty: Difficulty): MathItem {
   if (!Object.hasOwn(perimeterGenerators, figure) || figure === item.figure) return item
-  const next = perimeterGenerators[figure as PlanarMeasureFigure](rng, difficulty, Boolean(item.dims?.ask))
+  const next = perimeterGenerators[figure as PlanarMeasureFigure](rng, difficulty, Boolean(item.dims?.ask), measureDimensions(difficulty, 'perimeter'))
   return { ...item, ...(editPerimeter(next, { unit: item.dims?.unit ?? 'cm' }) ?? next) }
 }
 
@@ -532,7 +538,7 @@ export function areaChoices(type: string): { figure: Figure; label: string }[] {
 
 export function withAreaFigure(item: MathItem, figure: Figure, rng: Rng, difficulty: Difficulty): MathItem {
   if (!Object.hasOwn(areaGenerators, figure) || figure === item.figure) return item
-  const next = areaGenerators[figure as PlanarMeasureFigure](rng, difficulty, Boolean(item.dims?.ask))
+  const next = areaGenerators[figure as PlanarMeasureFigure](rng, difficulty, Boolean(item.dims?.ask), measureDimensions(difficulty, 'area'))
   return { ...item, ...(editArea(next, { unit: item.dims?.unit ?? 'cm' }) ?? next) }
 }
 
@@ -557,7 +563,7 @@ export function volumeChoices(type: string): { figure: Figure; label: string }[]
 
 export function withVolumeFigure(item: MathItem, figure: Figure, rng: Rng, difficulty: Difficulty): MathItem {
   if (!Object.hasOwn(volumeGenerators, figure) || figure === item.figure) return item
-  const next = volumeGenerators[figure as VolumeFigure](rng, difficulty, Boolean(item.dims?.ask))
+  const next = volumeGenerators[figure as VolumeFigure](rng, difficulty, Boolean(item.dims?.ask), measureDimensions(difficulty, 'volume'))
   return { ...item, ...(editVolume(next, { unit: item.dims?.unit ?? 'cm' }) ?? next) }
 }
 
@@ -589,6 +595,8 @@ export function tryGenerateMesure(
   shapes?: Figure[],
 ): MathItem | null {
   const d = difficulty
+  const kind = typeId.startsWith('perimetres-') ? 'perimeter' : typeId.startsWith('aires-') ? 'area' : 'volume'
+  range ??= measureDimensions(d, kind)
   if (typeId === 'perimetres-quadrilatere' || typeId === 'perimetres-quadrilatere-manquant') {
     return pickQuad(rng, perimeterGenerators, PERI_QUAD_FIGURES, shapes, d, typeId.endsWith('-manquant'), range)
   }

@@ -57,7 +57,7 @@ export function paginateCePosters(sheet: WorksheetPage): WorksheetPage[] | null 
       { length: Math.max(offset + fullItems.length, block.tcfPageBreakAfter?.length ?? 0) },
       (_, i) => {
         if (isCfrDocument(support)) return isCfrDocument(fullItems[i - offset + 1]) || Boolean(block.tcfPageBreakAfter?.[i])
-        if (isReglement(support)) return true
+        if (isReglement(support)) return block.tcfPageBreakAfter?.[i] ?? true
         if (sheet.domain === 'tcf-b1' && expandedReading && i >= offset) {
           const position = i - offset
           questionWeight += b1QuestionWeight(fullItems[position])

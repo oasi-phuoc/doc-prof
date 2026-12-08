@@ -1,4 +1,5 @@
 import { int, shuffle, type Rng } from './rng'
+import { calcBound } from './difficulty'
 import type { Difficulty, ExerciseBlock, MathItem } from './types'
 
 export const pictureMathTypes = {
@@ -82,7 +83,6 @@ export function beeMazeSize(columns?: number, rows?: number) {
   }
 }
 
-const beeMaximum = { facile: 10, moyen: 100, avance: 1000 } satisfies Record<Difficulty, number>
 export const beeColorTargets = (max: number) => [max - 2, max - 1, max]
 export function beeMazeInstruction(max = 10) {
   const [green, yellow, blue] = beeColorTargets(max)
@@ -167,7 +167,7 @@ function calculation(rng: Rng, result: number, minus: boolean, small = false): C
 
 function bee(rng: Rng, difficulty: Difficulty, settings: PictureMathSettings) {
   const { width, height } = beeMazeSize(settings.beeColumns, settings.beeRows)
-  const max = beeMaximum[difficulty]
+  const max = calcBound(difficulty)
   let column = Math.floor(width / 2)
   const route = Array.from({ length: height }, (_, row) => {
     if (row > 0) column = Math.max(1, Math.min(width - 2, column + (row % 2 ? -int(rng, 0, 1) : int(rng, 0, 1))))
@@ -220,11 +220,11 @@ export function mazePaths(width: number, height: number, finish: number): number
   return paths
 }
 
-function sumMaze(rng: Rng) {
+function sumMaze(rng: Rng, max: number) {
   const width = 4, height = 3, finish = 7
   const paths = mazePaths(width, height, finish)
   for (let attempt = 0; attempt < 80; attempt++) {
-    const numbers = Array.from({ length: width * height }, () => int(rng, 1, 18))
+    const numbers = Array.from({ length: width * height }, () => int(rng, 1, Math.floor(max * .18)))
     const totals = new Map<number, number[][]>()
     for (const path of paths) {
       const value = sum(path.map((position) => numbers[position]!))
@@ -232,13 +232,14 @@ function sumMaze(rng: Rng) {
       current.push(path)
       totals.set(value, current)
     }
-    const choices = [...totals].filter(([, candidates]) => candidates.length === 1 && candidates[0]!.length >= 6)
+    const choices = [...totals].filter(([target, candidates]) => target <= max && candidates.length === 1 && candidates[0]!.length >= 6)
     if (!choices.length) continue
     const [target, [route]] = choices[int(rng, 0, choices.length - 1)]!
     return activity({ kind: 'maze', width, height, cells: numbers.map(String).map((text) => ({ text })), route: route!, target }, String(target))
   }
-  const numbers = [9, 80, 18, 75, 7, 11, 8, 14, 95, 71, 90, 90]
-  return activity({ kind: 'maze', width, height, cells: numbers.map(String).map((text) => ({ text })), route: [0, 4, 5, 6, 7], target: 49 }, '49')
+  const numbers = [9, 80, 18, 75, 7, 11, 8, 14, 95, 71, 90, 90].map(n => n * max / 100)
+  const target = 49 * max / 100
+  return activity({ kind: 'maze', width, height, cells: numbers.map(String).map((text) => ({ text })), route: [0, 4, 5, 6, 7], target }, String(target))
 }
 
 export function pictureMathItems(type: string, count: number, rng: Rng,
@@ -246,16 +247,18 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
   const entry = Object.entries(pictureMathTypes).find(([, id]) => id === type)
   if (!entry) return
   const kind = entry[0] as keyof typeof pictureMathTypes
+  const max = calcBound(difficulty)
   const eggCase = kind === 'eggs' ? int(rng, 0, 29) : 0
   const outlines = kind === 'thirty' ? shuffle(rng, BLACKJACK_OUTLINES) : BLACKJACK_OUTLINES
   return Array.from({ length: count + (kind === 'pyramid' ? 1 : 0) }, (_, i) => {
     if (kind === 'bee') return bee(rng, difficulty, settings)
     if (kind === 'paths') return subtractionPaths(rng)
-    if (kind === 'maze') return sumMaze(rng)
+    if (kind === 'maze') return sumMaze(rng, max)
     if (kind === 'pyramid' || kind === 'bricks') {
       const example = kind === 'pyramid' && i === 0
       const size = example ? 3 : kind === 'pyramid' ? pyramidLevelCount(settings.pyramidLevels) : i % 2 === 0 ? 4 : 3
-      const rows = pyramidRows(Array.from({ length: size }, () => int(rng, 0, 9)))
+      const baseMax = example ? 9 : Math.floor(max / 2 ** (size - 1))
+      const rows = pyramidRows(Array.from({ length: size }, () => int(rng, 0, baseMax)))
       const given = rows[0]!.map((_, at) => at)
       if (kind === 'bricks' ? i % 3 !== 0 : !example && settings.pyramidVariant === 'trous') {
         const missing = int(rng, 0, size - 1)
@@ -284,7 +287,7 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
       return activity({ kind, values: numbers, hidden }, String(missing))
     }
     if (kind === 'addBridge' || kind === 'addRound' || kind === 'subBridge') {
-      const tens = int(rng, 2, 9) * 10
+      const tens = int(rng, 2, max / 10 - (kind === 'subBridge' ? 0 : 2)) * 10
       const a = kind === 'subBridge' ? tens : tens + int(rng, 4, 9)
       const b = kind === 'subBridge' ? int(rng, 2, 9) : int(rng, Math.max(7, 11 - a % 10), 9)
       const bridge = 10 - a % 10
@@ -298,23 +301,23 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
           ? ADDITION_MENTAL_VARIANTS[compensating ? 'compenser' : 'dizaine'].example : undefined }, String(a + b))
     }
     if (kind === 'keys') {
-      const available = shuffle(rng, Array.from({ length: 60 }, (_, n) => n + 18))
+      const available = shuffle(rng, Array.from({ length: max - 27 }, (_, n) => n + 18))
       const doors = available.slice(0, 5)
       const keys = shuffle(rng, [...doors, ...doors.slice(0, 3), ...available.slice(5, 8)]
         .map((n, index) => calculation(rng, n, index >= 5)))
       return activity({ kind, doors, keys }, keys.map(({ result }) => doors.includes(result) ? result : '—').join(', '))
     }
     if (kind === 'birds') {
-      const bags = shuffle(rng, Array.from({ length: 13 }, (_, n) => n + 2)).slice(0, 9)
+      const bags = shuffle(rng, Array.from({ length: Math.floor(max / 6) - 1 }, (_, n) => n + 2)).slice(0, 9)
       const birds = ['Paco', 'Lali', 'Nino'].map((name, at) => {
-        const given = at === 0 ? [int(rng, 2, 8), int(rng, 2, 8)] : at === 2 ? [int(rng, 3, 9)] : []
+        const given = at === 0 ? [int(rng, 2, max * .08), int(rng, 2, max * .08)] : at === 2 ? [int(rng, 3, max * .09)] : []
         const needed = bags.slice(3 * at, 3 * at + 3)
         return { name, given, bags: needed, total: sum([...given, ...needed]) }
       })
       return activity({ kind, bags: shuffle(rng, bags), birds }, birds.map(({ name, bags }) => `${name} : ${bags.join(' + ')}`).join(' ; '))
     }
     if (kind === 'pirates') {
-      const numbers = shuffle(rng, Array.from({ length: 75 }, (_, n) => n + 15))
+      const numbers = shuffle(rng, Array.from({ length: max - 24 }, (_, n) => n + 15))
       const code = numbers.slice(0, 4)
       const winners = new Set(shuffle(rng, [0, 1, 2, 3, 4]).slice(0, 2))
       const scrolls = shuffle(rng, names).slice(0, 5).map((name, at) => {

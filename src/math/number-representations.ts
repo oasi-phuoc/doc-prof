@@ -1,5 +1,5 @@
 import { fmt } from './column-arith'
-import { pickInRange, type NumberRange } from './difficulty'
+import { calcBound, pickInRange, type NumberRange } from './difficulty'
 import { int, pick, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
 
@@ -33,7 +33,7 @@ function generateNumberLine(rng: Rng, difficulty: Difficulty, range?: NumberRang
 
 function generateRepeatedAddition(rng: Rng, difficulty: Difficulty, range?: NumberRange): MathItem {
   const copies = int(rng, 2, difficulty === 'facile' ? 4 : 6)
-  const value = range ? pickInRange(rng, range) : int(rng, 2, difficulty === 'facile' ? 5 : 12)
+  const value = range ? pickInRange(rng, range) : int(rng, 2, Math.floor(calcBound(difficulty) / copies))
   const term = value < 0 ? `(${fmt(value)})` : fmt(value)
   return {
     layout: 'inline',

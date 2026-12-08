@@ -5,7 +5,7 @@ import { SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
 import { isCfrGuidedType } from '@/math/cfr-guided-practice'
 import { grammarScenarioFor } from '@/grammaire/exercises/parcours'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
-import { isNumberWorkshop } from '@/math/numeracy-workshop'
+import { comparisonWorkshopVariant, isNumberWorkshop, NUMBER_LINE, NUMBER_SEQUENCE } from '@/math/numeracy-workshop'
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
 import { isGeometryWorkshop } from '@/math/geometry-workshop'
 import { isFigureConstructionType } from '@/math/figure-construction'
@@ -13,13 +13,21 @@ import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { COUNT_COLLECTIONS } from '@/math/counting-collections'
 import { isIllustratedArithmetic } from '@/math/illustrated-arithmetic'
 import { isProblemStudyType } from '@/math/problem-study'
+import { pictureMathTypes } from '@/math/arithmetic-pictures'
+import { comparisonTypes } from '@/math/comparison'
+import { countingTypes } from '@/math/counting'
+import { measurementTypes } from '@/math/measurement-pictures'
+import { isFalcProblem, isOperationWordProblem } from '@/math/falc-problems'
 
 // Les générateurs de ces séries utilisent leurs propres bornes et règles de tirage.
 const fixedDifficultyTypes = new Set([
   SUBTRACTION_IMAGES,
-  'nombres-compter-formes', 'nombres-position', 'nombres-decompose', 'nombres-comparer',
+  pictureMathTypes.paths, pictureMathTypes.thirty, pictureMathTypes.twenty,
+  ...Object.values(countingTypes), ...Object.values(measurementTypes),
+  comparisonTypes.girls, comparisonTypes.boys, comparisonTypes.lotto, comparisonTypes.digits,
+  'nombres-compter-formes',
   'addition-images',
-  'estimation-dizaine', 'multiples-reconnaitre', 'multiples-diviseurs',
+  'multiples-reconnaitre', 'multiples-diviseurs',
   'fractions-identifier', 'fractions-colorier', 'fractions-lire-figure', 'fractions-vers-decimal',
   'fractions-equivalentes', 'fractions-simplifier', 'fractions-comparer', 'fractions-add', 'fractions-mul', 'fractions-div',
   'decimaux-comparer', 'decimaux-add-colonne', 'decimaux-add-colonne-poser',
@@ -34,13 +42,21 @@ const fixedDifficultyTypes = new Set([
   'figures-vues-solide', 'figures-angles', 'figures-reproduire', 'figures-agrandir',
   'mesures-segments',
   'aires-composees-quadrillage', 'aires-perimetres-comparer',
+  'decimaux-correspondances', 'fractions-choisir-la-droite', 'multiplication-produits-motifs',
+  'grandeurs-segments-a-mesurer', 'grandeurs-petits-traits', 'grandeurs-trace-et-mesure', 'grandeurs-comparer-trajets',
+  'grandeurs-mesurer-plancher', 'mesures-perimetres-segments', 'mesures-aires-decompositions', 'multiplication-livraisons-carrelage',
+  'figures-comparer-angles', 'figures-droites-a-comparer', 'figures-points-et-intersection', 'figures-familles-quadrilateres',
+  'mesures-aires-papiers-a-trier', 'proprietes-formes-deviner', 'multiplication-relier-dizaines',
   'acm-placeholder', 'sante-placeholder', 'vocabulaire-placeholder',
 ])
 
-export function supportsActivityDifficulty(type: string, count: number) {
+export function supportsActivityDifficulty(type: string, _count: number, variant?: string) {
   if (type === TRANSLATION_PRACTICE_TYPE || isCfrGuidedType(type)) return true
-  return !isProblemStudyType(type) && !isIllustratedArithmetic(type) && !isFigureConstructionType(type) && !isGeometryWorkshop(type) && !isNumberWorkshop(type) && type !== GRID_TRAILS && type !== SNACK_TABLE && type !== CONNECT_NUMBERS && type !== COUNT_COLLECTIONS && !fixedDifficultyTypes.has(type) && !/^(transformations-|societe-|logistique-pq-)/.test(type) &&
-    (type !== 'conversions-longueur' || count < 2)
+  if (isNumberWorkshop(type)) return type === NUMBER_LINE || type === NUMBER_SEQUENCE ||
+    ['ranger', 'extremes', 'encadrer-10', 'encadrer-100'].includes(comparisonWorkshopVariant(type, variant) ?? '')
+  return !isProblemStudyType(type) && !isIllustratedArithmetic(type) && !isFigureConstructionType(type) && !isGeometryWorkshop(type) &&
+    (!isFalcProblem(type) || isOperationWordProblem(type)) && type !== GRID_TRAILS && type !== SNACK_TABLE && type !== CONNECT_NUMBERS &&
+    type !== COUNT_COLLECTIONS && !fixedDifficultyTypes.has(type) && !/^(transformations-|societe-|logistique-pq-|graphiques-|multiplication-images-)/.test(type)
 }
 
 const fixedQuestionCounts = new Set([

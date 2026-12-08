@@ -228,6 +228,11 @@
   line-height: 1.1;
   white-space: nowrap;
 }
+.picture-honeycomb[data-wrap-operands] .picture-honeycomb-number {
+  width: calc(88cqw / var(--bee-columns));
+  text-align: center;
+  white-space: normal;
+}
 .picture-maze-icon { display: flex; align-items: center; justify-content: center; gap: 1mm; font-weight: 700; }
 .picture-maze-icon .picture-sprite { width: 14mm; }
 .picture-square-maze { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1mm; margin: 1mm auto; max-width: 112mm; }

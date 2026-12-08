@@ -1,4 +1,5 @@
 import { fmt } from './column-arith'
+import { calcBound } from './difficulty'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
 
@@ -10,8 +11,10 @@ const quantities = [
 
 function readMeasurement(rng: Rng, index: number, difficulty: Difficulty): MathItem {
   const { kind, title, unit, steps } = quantities[index % quantities.length]!
-  const step = difficulty === 'facile' ? steps[1] : pick(rng, steps)
-  const tick = pick(rng, difficulty === 'facile' ? [2, 4, 6, 8] : [1, 3, 5, 7])
+  const max = calcBound(difficulty)
+  const candidates = steps.filter(step => step * 10 <= max)
+  const step = (candidates.length ? pick(rng, candidates) : max / 10) * (difficulty === 'avance' ? 2 : 1)
+  const tick = pick(rng, difficulty === 'facile' ? [2, 4, 6, 8] : difficulty === 'moyen' ? [1, 3, 5, 7] : [3, 5, 7, 9])
   return {
     layout: 'text',
     measureScale: { kind, unit, step, tick },
@@ -22,7 +25,9 @@ function readMeasurement(rng: Rng, index: number, difficulty: Difficulty): MathI
 
 function compareMeasurement(rng: Rng, index: number, difficulty: Difficulty): MathItem {
   const { unit, smaller, factor, steps } = quantities[index % quantities.length]!
-  const step = difficulty === 'facile' ? steps[1] : pick(rng, steps)
+  const max = calcBound(difficulty)
+  const intended = difficulty === 'facile' ? steps[1] : pick(rng, steps) * (difficulty === 'avance' ? 2 : 1)
+  const step = Math.min(intended, max / (8 * Math.max(1, factor)))
   const a = int(rng, 2, 8)
   const b = int(rng, 2, 8)
   const left = `${fmt(a * step)} ${unit}`

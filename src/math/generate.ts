@@ -38,8 +38,7 @@ import { generateLogistique, logistiqueDocumentTitle } from '@/logistique/genera
 import { isLogistiqueStoryQuestion } from '@/logistique/evaluation'
 import { completeLogistiqueGlossaryItem } from '@/logistique/glossary'
 import { validLogistiquePages } from '@/logistique/recipe'
-import { paginateCePosters } from '@/tcf/ce-poster-pages'
-import { splitTcfAudioQuestionPages } from '@/tcf/audio-question-pages'
+import { paginateCommunicationQuestions } from '@/tcf/audio-question-pages'
 import { splitCscColumnPages } from '@/tcm-csc/pagination'
 import { ceArtFor } from '@/tcf/ce-art'
 import { withTcfInformationTotals } from '@/tcf/information-totals'
@@ -194,7 +193,7 @@ function buildSingleBlock(
     title: fallbackTitle,
     instruction: type?.instruction ?? '',
     items: comparisonItems(config.exerciseType, config.count, rng, config.numeracyVariant,
-      config.comparisonGridRows, config.comparisonGridColumns) ?? [],
+      config.comparisonGridRows, config.comparisonGridColumns, difficulty) ?? [],
   }
   if (config.exerciseType === measurementTypes.dough) return {
     title: fallbackTitle,
@@ -489,7 +488,7 @@ function buildSingleBlock(
       : snackItems(config.count, rng, config.reperageVariant),
   }
   const numbers = numeracyItems(config.exerciseType, config.count, rng, config.numeracyVariant, config.sequenceIncrement,
-    config.beamNumberCount, config.comparisonNumberCount, config.comparisonPlainNumbers)
+    config.beamNumberCount, config.comparisonNumberCount, config.comparisonPlainNumbers, difficulty)
   if (numbers) return { title: fallbackTitle, ...numbers }
   const workshop = geometryWorkshopItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant, config.geometryWorkshopFigureCount)
   if (workshop) return { title: fallbackTitle, ...workshop }
@@ -508,8 +507,7 @@ function buildSingleBlock(
     Math.min(config.count, type?.maxCount ?? config.count),
     rng,
     difficulty,
-    numberRangeFrom(config) ?? (config.domain === 'algèbre' && config.exerciseType === 'nombres-comparer'
-      ? { min: 1, max: 100, decimals: false } : undefined),
+    numberRangeFrom(config),
     config.quadLibre ? config.quadShapes : undefined,
     worksheetSeed,
     config.orderAscending,
@@ -629,7 +627,7 @@ export function buildPage(
     // Une feuille « suite » ne doit pas figer seulement sa tranche : sinon le mode
     // libre efface la page des premières questions.
     const libreIsPartialSlice =
-      (isTpfFamilyDomain(page.domain) || block.exerciseType === 'tcm-cfr-ex28') &&
+      result.items.some(item => item.tcf || item.grammarCoTrueFalse || item.metroMapHidden) &&
       Boolean(block.tcfPageBreakAfter?.some((on, i) => on && i < result.items.length - 1) || block.tcfQuestionPageBreakBefore?.some(index => index > 1)) &&
       Array.isArray(block.libreItems) &&
       block.libreItems.length > 0 &&
@@ -676,8 +674,8 @@ export function buildPage(
       : block.exerciseType === FISHING_ADDITION ? selectedItems.slice(0, 1)
       : needsPyramidExample ? [...result.items.slice(0, 1), ...selectedItems] : selectedItems
     const numbered = !isTheory && !isTopicGlossary && !isJeux && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
-    const exerciseIndex = numbered ? exerciseCursor : 0
-    if (numbered) exerciseCursor += activityNumberSpan(block.exerciseType, rawItems)
+    const exerciseIndex = numbered ? block.exerciseNo ?? exerciseCursor : 0
+    if (numbered) exerciseCursor = Math.max(exerciseCursor, exerciseIndex + activityNumberSpan(block.exerciseType, rawItems))
     const glossaryBank = mathGlossaryBank(block.exerciseType)
     const alphaKind = page.domain === 'alphabetisation' ? parseAlphaType(block.exerciseType)?.kind : undefined
     const items = rawItems.map<MathItem>((originalItem, index) => {
@@ -833,7 +831,6 @@ export function buildPage(
       : undefined
     const tcfPageBreakAfter =
       block.tcfPageBreakAfter ??
-      (isGrammaireTheoryType(block.exerciseType) ? undefined : page.tcfPageBreakAfter) ??
       placementReadingBreaks ??
       schoolBreaks ??
       (isTheory ? items.map((item) => Boolean(item.theoryPageBreakAfter)) : undefined)
@@ -1096,10 +1093,8 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
           isContinuation: continuation,
           measureMathRows,
         }
-        const schoolActivities = page.domain === 'vie-scolaire' && !blocks.some(hasFullPageContent)
-          ? splitTcfAudioQuestionPages(sheet, true)
-          : null
-        out.push(...(schoolActivities?.map((part, index) => ({ ...part, isContinuation: continuation || index > 0 })) ?? [sheet]))
+        const canSplitQuestions = ['grammaire', 'société', 'vie-scolaire'].includes(page.domain) || isTpfFamilyDomain(page.domain)
+        out.push(...(canSplitQuestions && !blocks.some(hasFullPageContent) ? paginateCommunicationQuestions(sheet) : [sheet]))
         continuation = true
       }
       const a5 = logisticsLayout?.a5 ?? page.worksheetPaper === 'a5'
@@ -1312,75 +1307,17 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       out.push(...sheets.map((sheet) => ({ ...sheet, configIndex: index })))
       return
     }
-    const gradedPages=splitGradedGrammarPages(worksheet)
-    if (gradedPages) {
-      out.push(...gradedPages.map(sheet=>({...sheet,configIndex:index})))
-      return
-    }
-
     if (page.domain === 'acm') {
       const singleRow = page.worksheetPaper === 'a5' || (logisticsLayout?.fontScale ?? 1) > 1.25
       out.push(...paginateAcmWorksheet(worksheet, singleRow).map((sheet) => ({ ...sheet, configIndex: index })))
       return
     }
 
-    const audioQuestionPages = page.domain === 'société' || page.domain === 'vie-scolaire'
-      ? splitTcfAudioQuestionPages(worksheet, true)
-      : isTpfFamilyDomain(page.domain) ? splitTcfAudioQuestionPages(worksheet) : null
-    if (audioQuestionPages) {
-      out.push(...audioQuestionPages
-        .flatMap(sheet => paginateCePosters(sheet) ?? [sheet])
-        .map(sheet => ({ ...sheet, configIndex: index })))
-      return
-    }
-    const cePosterPages = paginateCePosters(worksheet)
-    if (cePosterPages) {
-      out.push(...cePosterPages.map((sheet) => ({ ...sheet, configIndex: index })))
-      return
-    }
-
-    // TPF / TCF, et le plan de métro CFR : sauts de page après certaines questions.
-    if (isTpfFamilyDomain(page.domain) || worksheet.blocks.some((block) => block.exerciseType === 'tcm-cfr-ex28')) {
-      const sourceBlock = worksheet.blocks[0]
-      const breaks = sourceBlock?.tcfPageBreakAfter ?? page.tcfPageBreakAfter
-      const items = sourceBlock?.items ?? worksheet.items
-      const cutAfter = new Set<number>()
-      breaks?.forEach((on, i) => {
-        if (on && i < items.length - 1) cutAfter.add(i)
-      })
-      if (cutAfter.size > 0 && sourceBlock) {
-        const segments: number[][] = []
-        let current: number[] = []
-        items.forEach((_, i) => {
-          current.push(i)
-          if (cutAfter.has(i)) {
-            segments.push(current)
-            current = []
-          }
-        })
-        if (current.length) segments.push(current)
-        segments.forEach((indexes, part) => {
-          const sliceItems = indexes.map((i) => items[i]!)
-          const offset = indexes[0] ?? 0
-          out.push({
-            ...worksheet,
-            items: sliceItems,
-            blocks: [
-              {
-                ...sourceBlock,
-                ...headingForSlice(sourceBlock, offset, items),
-                items: sliceItems,
-                itemOffset: offset,
-                // Tableaux complets : les callbacks UI rajoutent itemOffset.
-                tcfPageBreakAfter: breaks,
-                tcfFormModes: sourceBlock.tcfFormModes,
-              },
-            ],
-            configIndex: index,
-            // Même bouton de page : feuille physique en plus, pas un onglet « suite ».
-            isContinuation: part > 0,
-          })
-        })
+    if (isTpfFamilyDomain(page.domain) || ['grammaire', 'société', 'vie-scolaire'].includes(page.domain) ||
+        worksheet.blocks.some((block) => block.exerciseType === 'tcm-cfr-ex28')) {
+      const sheets = (splitGradedGrammarPages(worksheet) ?? [worksheet]).flatMap(paginateCommunicationQuestions)
+      if (sheets.length > 1 || sheets[0] !== worksheet) {
+        out.push(...sheets.map((sheet) => ({ ...sheet, configIndex: index })))
         return
       }
     }

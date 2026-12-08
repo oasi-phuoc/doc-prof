@@ -678,10 +678,10 @@ export function WorksheetSheet({
                     sourceIndex > 0 &&
                     !(item.tcf?.kind === 'audio_cadre' && item.tcf.startsInsideAudio) &&
                     Boolean(
-                      block.tcfPageBreakAfter?.[sourceIndex - 1] ?? page.tcfPageBreakAfter?.[sourceIndex - 1],
+                      block.tcfPageBreakAfter?.[sourceIndex - 1],
                     )
                   const theoryBreakCount = block.logistiqueSourceItemCount ??
-                    block.tcfPageBreakAfter?.length ?? page.tcfPageBreakAfter?.length ??
+                    block.tcfPageBreakAfter?.length ??
                     block.items.length + (block.itemOffset ?? 0)
                   const isTheoryPageBreakable =
                     item.layout === 'theory' &&
@@ -695,9 +695,9 @@ export function WorksheetSheet({
                   )
                   const isQuestionPageBreakable = isGrammarPageBreakable || (isLogistiqueDomain(page.domain) && item.layout !== 'theory')
                   const canBreakAfter = isTheoryPageBreakable || isQuestionPageBreakable && theorySlice?.isLast !== false
-                  const theoryPageBreakAfter = isGrammarPageBreakable ? Boolean(item.grammar&&block.grammarPageBreakAfterQuestionIds?.includes(grammarPageBreakQuestionId(item)!)||!item.grammar&&(block.tcfPageBreakAfter?.[sourceIndex]??page.tcfPageBreakAfter?.[sourceIndex])) : Boolean(
+                  const theoryPageBreakAfter = isGrammarPageBreakable && item.grammar
+                    ? Boolean(block.grammarPageBreakAfterQuestionIds?.includes(grammarPageBreakQuestionId(item)!)) : Boolean(
                     block.tcfPageBreakAfter?.[sourceIndex] ??
-                      page.tcfPageBreakAfter?.[sourceIndex] ??
                       item.theoryPageBreakAfter,
                   )
                   const blockAllowsDraftGrid = isDraftPadExercise(block.exerciseType)
@@ -711,6 +711,7 @@ export function WorksheetSheet({
                   const isTcfPageBreakable =
                     isTcfQuestion ||
                     isTcfAudioCadre ||
+                    Boolean(item.grammarCoTrueFalse?.length && !item.grammarCoStatementOffset) ||
                     isMetroQuestion ||
                     (item.layout === 'tcf' && (item.tcf?.kind === 'dialogue' || item.tcf?.kind === 'ce_association_answers'))
                   const showMarginForms =
@@ -795,9 +796,9 @@ export function WorksheetSheet({
                               onSelectTcfForm(modeIndex - itemOffset, form, blockIndex, page)
                           : undefined
                       }
-                      inlineTcfPageBreak={isTpfFamilyDomain(page.domain)}
+                      inlineTcfPageBreak={isTpfFamilyDomain(page.domain) || ['grammaire', 'société', 'vie-scolaire', 'santé'].includes(page.domain)}
                       tcfQuestionPageBreakBefore={block.tcfQuestionPageBreakBefore}
-                      onToggleTcfQuestionPageBreak={interactiveTcfPageBreaks && isTcfAudioCadre && onToggleTcfPageBreak
+                      onToggleTcfQuestionPageBreak={interactiveTcfPageBreaks && (isTcfAudioCadre || item.grammarCoTrueFalse?.length) && onToggleTcfPageBreak
                         ? question => onToggleTcfPageBreak(index, blockIndex, question, page) : undefined}
                       tcfPageBreakBefore={isTcfPageBreakable ? tcfPageBreakBefore : undefined}
                       onToggleTcfPageBreak={

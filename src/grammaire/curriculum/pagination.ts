@@ -31,7 +31,7 @@ export function splitGradedGrammarPages(page: WorksheetPage): WorksheetPage[] | 
     const isExercise=block.exerciseType.startsWith('gram-ex-')
     const cuts=isExercise?block.items.flatMap((item,index)=>{
       const id=grammarPageBreakQuestionId(item)
-      const selected=item.grammar ? id&&block.grammarPageBreakAfterQuestionIds?.includes(id) : block.tcfPageBreakAfter?.[index]
+      const selected=id&&block.grammarPageBreakAfterQuestionIds?.includes(id)
       return selected?[index+1]:[]
     }):[]
     let start=0

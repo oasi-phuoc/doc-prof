@@ -398,16 +398,20 @@ export function GeneratorPage({
         const previous = oldBlocks[index]
         if (liveEditor(block) || previous && liveEditor(previous)) return replacePageBlock(applied, index, block)
         if (previous?.exerciseType !== block.exerciseType) return applied
+        if ((live.domain === 'algèbre' || live.domain === 'géométrie') && previous.difficulty !== block.difficulty) {
+          return replacePageBlock(applied, index, block)
+        }
         const { inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat,
-          tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore } = block
+          tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore, grammarPageBreakAfterQuestionIds } = block
         if (previous.inlineBlankPx === inlineBlankPx && previous.questionGapPx === questionGapPx &&
             previous.columnGapPx === columnGapPx && previous.santePainFormat === santePainFormat &&
             previous.santePainComprehensionFormat === santePainComprehensionFormat && previous.tcfFormModes === tcfFormModes &&
             previous.tcfPageBreakAfter === tcfPageBreakAfter &&
-            previous.tcfQuestionPageBreakBefore === tcfQuestionPageBreakBefore) return applied
+            previous.tcfQuestionPageBreakBefore === tcfQuestionPageBreakBefore &&
+            previous.grammarPageBreakAfterQuestionIds === grammarPageBreakAfterQuestionIds) return applied
         return replacePageBlock(applied, index, { ...previous,
           inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat,
-          tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore })
+          tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore, grammarPageBreakAfterQuestionIds })
       }, page)
       return live.domain === 'tcm-csc' && live.exerciseGapPx !== page.exerciseGapPx
         ? { ...presentation, exerciseGapPx: live.exerciseGapPx }

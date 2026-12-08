@@ -756,6 +756,7 @@ export type MathItem = {
   solidViews?: SolidViews
   grammarWordVocab?: { id: string; label: string; image?: string; imageAlt?: string; hideImageInRecall?: boolean; clue?: string; audioSrc?: string; recall: boolean }
   grammarCoTrueFalse?: GrammarCoStatement[]
+  grammarCoStatementOffset?: number
   spatial?: SpatialPractice
   spatialReasoning?: import('./spatial-reasoning').SpatialReasoning
   measureScale?: { kind: 'mass' | 'capacity' | 'duration'; unit: string; step: number; tick: number }

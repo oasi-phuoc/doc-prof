@@ -28,7 +28,7 @@ test('les nouvelles activités ont une consigne et un corrigé pour chaque quest
 })
 
 test('la ruche respecte le niveau, la taille et les cases du chemin', () => {
-  for (const [difficulty, max] of [['facile', 10], ['moyen', 100], ['avance', 1000]]) {
+  for (const [difficulty, max] of [['facile', 100], ['moyen', 1000], ['avance', 10000]]) {
     const [item] = pictureMathItems(pictureMathTypes.bee, 1, createRng(41), difficulty, { beeColumns: 12, beeRows: 8 })
     const { cells, route, width, height, beeTargetMax } = item.pictureMath
     assert.deepEqual([width, height, beeTargetMax], [12, 8, max])

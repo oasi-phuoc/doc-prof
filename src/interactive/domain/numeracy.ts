@@ -9,6 +9,14 @@ const reject = (message: string): Result => ({ items: [], issues: [message] })
 
 /** Verify the worksheet itself before creating any answer or masking its blanks. */
 export function adaptNumeracy(item: MathItem, seedFor: (part: number) => number): Result | undefined {
+  const workshop = item.numberWorkshop
+  if (workshop?.kind === 'sequence') {
+    const blankIndexes = workshop.values.flatMap((_, index) => workshop.clues.includes(index) ? [] : [index])
+    const sequence = workshop.values.map((value, index) => blankIndexes.includes(index) ? '□' : String(value))
+    const answer = item.answer.split(' · ').join(' ; ')
+    return adaptNumeracy({ ...item, numberWorkshop: undefined, layout: 'sequence', sequence, blankIndexes, answer,
+      prompt: `Aide : ${workshop.step}` }, seedFor)
+  }
   if (item.layout === 'place-value') {
     const number = exactDecimal(item.prompt ?? '')
     if (!number || number.precision !== 0 || number.units < 10n || number.units > 9999n) return reject('La décomposition doit porter sur un entier de deux à quatre chiffres.')

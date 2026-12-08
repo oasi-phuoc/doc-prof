@@ -1,5 +1,6 @@
 import { int, shuffle, type Rng } from './rng'
-import type { MathItem } from './types'
+import { calcBound } from './difficulty'
+import type { Difficulty, MathItem } from './types'
 
 export const COMPARISON_TOPIC = 'comparaison'
 export const COMPARISON_THEORY = 'math-theorie-comparaison'
@@ -91,15 +92,15 @@ export function comparisonSelectionLayout(activity: Selection) {
   return activity.arrangement ?? { columns, rows: selectionRows(activity.numbers, columns, activity.kind === 'bricks') }
 }
 
-function comparisonSelection(kind: Selection['kind'], rng: Rng, variant?: string, gridRows?: number, gridColumns?: number) {
+function comparisonSelection(kind: Selection['kind'], rng: Rng, max: number, variant?: string, gridRows?: number, gridColumns?: number) {
   const { rows, columns } = comparisonSelectionSize(gridRows, gridColumns)
   const staggered = kind === 'bricks'
   const total = rows * columns - (staggered ? Math.floor(rows / 2) : 0)
   const rule = variant === 'grands' ? 1 : variant === 'entre' ? 2 : 0
-  const low = int(rng, 38, 52)
-  const high = low + int(rng, 24, 34)
+  const low = int(rng, max * .38, max * .52)
+  const high = low + int(rng, max * .24, max * .34)
   const matches = (value: number) => rule === 0 ? value < low : rule === 1 ? value > low : low < value && value < high
-  const pool = Array.from({ length: 90 }, (_, index) => index + 10)
+  const pool = Array.from({ length: max - max / 10 }, (_, index) => index + max / 10)
   const selected = shuffle(rng, pool.filter(matches)).slice(0, Math.ceil(total / 2))
   const others = shuffle(rng, pool.filter(value => !matches(value))).slice(0, total - selected.length)
   const numbers = shuffle(rng, [...selected, ...others])
@@ -138,22 +139,24 @@ function lotto(rng: Rng) {
   return { ...item({ kind: 'lotto', numbers, cards }, answer), hideItemNumber: true }
 }
 
-export function comparisonItems(type: string, count: number, rng: Rng, variant?: string, gridRows?: number, gridColumns?: number): MathItem[] | undefined {
+export function comparisonItems(type: string, count: number, rng: Rng, variant?: string, gridRows?: number, gridColumns?: number,
+  difficulty: Difficulty = 'facile'): MathItem[] | undefined {
   const entry = Object.entries(comparisonTypes).find(([, id]) => id === type)
   if (!entry) return
   const portraits = isPortraitComparison(type)
   const kind = portraits ? usesBoys(type, variant) ? 'boys' : 'girls' : entry[0] as keyof typeof comparisonTypes
+  const max = calcBound(difficulty)
   const portraitPairs = portraits ? shuffle(rng, Array.from({ length: 28 }, (_, i) => i + 2).flatMap(left =>
     Array.from({ length: 30 - left }, (_, i) => [left, left + i + 1] as const))) : []
   return Array.from({ length: portraits ? Math.min(count, COMPARISON_PORTRAIT_LIMIT) : count }, (_, index) => {
     if (kind === 'symbol') {
-      const left = int(rng, 1, index < 5 ? 30 : 99)
-      const right = index % 4 === 2 ? left : left + (left < 50 ? 1 : -1) * int(rng, 1, 12)
+      const left = int(rng, 1, index < 5 ? max * .3 : max)
+      const right = index % 4 === 2 ? left : left + (left < max / 2 ? 1 : -1) * int(rng, 1, max * .12)
       const [a, b] = rng() < .5 ? [right, left] : [left, right]
       return { layout: 'compare', left: String(a), right: String(b), answer: compareSign(a, b), cscTask: { kind: 'compare-line' } }
     }
     if (kind === 'girls' || kind === 'boys' || kind === 'parcels') {
-      const [left, right] = kind === 'parcels' ? distinct(rng, 2, 10, 99) as [number, number]
+      const [left, right] = kind === 'parcels' ? distinct(rng, 2, max / 10, max) as [number, number]
         : shuffle(rng, portraitPairs[index]!) as [number, number]
       const pickLeft = kind === 'boys' ? left < right : left > right
       return { ...item({ kind, left, right, selected: pickLeft ? 'left' : 'right', portrait: index % 2 }, String(pickLeft ? left : right)),
@@ -162,18 +165,18 @@ export function comparisonItems(type: string, count: number, rng: Rng, variant?:
     if (kind === 'ascending' || kind === 'descending') {
       const ascending = kind === 'ascending'
       const length = [6, 7, 9][index % 3]!
-      const numbers = distinct(rng, length, 1, index % 3 === 0 ? 24 : 99)
+      const numbers = distinct(rng, length, 1, index % 3 === 0 ? max * .24 : max)
       const solution = [...numbers].sort((a, b) => ascending ? a - b : b - a)
       return item({ kind: 'ordering', ascending, numbers, solution, showCue: index === 0 }, solution.join(ascending ? ' < ' : ' > '))
     }
     if (kind === 'digits') return missingDigits(rng, index)
     if (kind === 'tickets') {
-      const start = int(rng, 3, 61)
+      const start = int(rng, 3, max - 36)
       const numbers = [start]
       while (numbers.length < 7) numbers.push(numbers.at(-1)! + int(rng, 2, 6))
       return item({ kind, numbers, blanks: [1, 2, 4, 6] }, numbers.join(' < '), `${names[index % names.length]} classe ses billets.`)
     }
-    if (kind === 'bricks' || kind === 'bags') return comparisonSelection(kind, rng, variant, gridRows, gridColumns)
+    if (kind === 'bricks' || kind === 'bags') return comparisonSelection(kind, rng, max, variant, gridRows, gridColumns)
     return lotto(rng)
   })
 }

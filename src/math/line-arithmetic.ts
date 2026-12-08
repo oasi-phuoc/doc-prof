@@ -39,6 +39,7 @@ export function lineArithmeticItems(type: string, count: number, rng: Rng, diffi
   const mins = steps.map(step => Math.max(0, Math.ceil((range?.min ?? 1) * scale / step - 1e-9)) * step)
   const maxes = steps.map(step => Math.floor((range?.max ?? calcBound(difficulty)) * scale / step + 1e-9) * step)
   const tailMin = mins.slice(2).reduce((sum, min) => sum + min, 0)
+  const sumLimit = range ? Infinity : calcBound(difficulty) * scale
   if (maxes.some((max, i) => !Number.isSafeInteger(max) || max < mins[i]!) ||
       subtract && maxes[0]! < mins[1]! + tailMin) {
     if (size === 2 && range?.decimals) return tryGenerateFreeArithmetic(type, rng, count, range)
@@ -50,10 +51,10 @@ export function lineArithmeticItems(type: string, count: number, rng: Rng, diffi
     const [maxA, maxB] = maxes as [number, number]
     const step = Math.max(steps[0]!, steps[1]!)
     const round = preferRound ? wholeTen(rng, subtract ? Math.max(tailMin, minA - maxB) : minA + minB,
-      subtract ? maxA - minB : maxA + maxB, 10 * scale) : undefined
+      subtract ? maxA - minB : Math.min(maxA + maxB, sumLimit - tailMin), 10 * scale) : undefined
     const lowA = subtract ? Math.max(minA, minB + tailMin) : minA
-    let a = sample(lowA, maxA, steps[0]!)
-    let b = sample(minB, subtract ? Math.min(maxB, a - tailMin) : maxB, steps[1]!)
+    let a = sample(lowA, subtract ? maxA : Math.min(maxA, sumLimit - minB - tailMin), steps[0]!)
+    let b = sample(minB, Math.min(maxB, (subtract ? a : sumLimit - a) - tailMin), steps[1]!)
     if (round != null) {
       const low = Math.max(minA, subtract ? round + minB : round - maxB)
       const high = Math.min(maxA, subtract ? round + maxB : round - minB)
@@ -63,11 +64,11 @@ export function lineArithmeticItems(type: string, count: number, rng: Rng, diffi
       }
     }
     const terms = [a, b]
-    let left = a - b
+    let left = subtract ? a - b : sumLimit - a - b
     let reserved = tailMin
     for (let i = 2; i < size; i++) {
       reserved -= mins[i]!
-      const term = sample(mins[i]!, subtract ? Math.min(maxes[i]!, left - reserved) : maxes[i]!, steps[i]!)
+      const term = sample(mins[i]!, Math.min(maxes[i]!, left - reserved), steps[i]!)
       terms.push(term)
       left -= term
     }

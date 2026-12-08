@@ -20,7 +20,7 @@ function BeeMaze({ activity, show }: { activity: Maze; show: boolean }) {
   const positionedCells = cells.map((cell, index) => ({ ...cell, position: pos(index) }))
   return <div className="picture-bee" style={{ '--bee-columns': width, '--bee-rows': height } as CSSProperties}>
     <div className="picture-maze-icon"><PictureSprite file="animaux-calcul" index={0} rows={2} /><span>Abeille</span></div>
-    <div className="picture-honeycomb" data-large-numbers={max > 100 || undefined}>
+    <div className="picture-honeycomb" data-large-numbers={max > 100 || undefined} data-wrap-operands={max > 1000 || undefined}>
       <svg viewBox={`0 0 ${viewWidth} ${viewHeight}`} preserveAspectRatio="none" aria-hidden="true">
         {positionedCells.map(({ color, position: [x, y] }, i) => (
           <polygon key={i} transform={`translate(${x} ${y})`} points="0,-18 15.59,-9 15.59,9 0,18 -15.59,9 -15.59,-9"

@@ -1,4 +1,4 @@
-import { pickInRange, type NumberRange } from './difficulty'
+import { calcBound, pickInRange, type NumberRange } from './difficulty'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
 
@@ -10,7 +10,7 @@ const MASS = ['mg', 'g', 'kg']
 const TIME = ['s', 'min', 'h']
 
 function fmt(n: number): string {
-  const r = Math.round(n * 1000) / 1000
+  const r = Math.round(n * 1_000_000) / 1_000_000
   return String(r).replace('.', ',')
 }
 
@@ -28,6 +28,14 @@ function stepFactor(kind: 'length' | 'area' | 'volume' | 'capacity' | 'mass' | '
   if (kind === 'volume' || kind === 'mass') return 1000
   if (kind === 'time') return 60
   return 10
+}
+
+function conversionValue(rng: Rng, difficulty: Difficulty, factor: number, towardSmaller: boolean, decimal: boolean) {
+  const max = calcBound(difficulty) / (towardSmaller ? factor : 1)
+  const scale = max < 2 ? 1000 : decimal ? 10 : 1
+  const upper = Math.floor(max * scale)
+  const slot = int(rng, Math.max(1, Math.floor(upper / 10)), upper)
+  return decimal && scale > 1 && slot % scale === 0 ? (slot - 1) / scale : slot / scale
 }
 
 function convert(
@@ -48,20 +56,20 @@ function convert(
   if (difficulty === 'facile') {
     const fromIdx = int(rng, 1, units.length - 1)
     const toIdx = fromIdx - 1
-    const value = int(rng, 1, 12)
+    const value = conversionValue(rng, difficulty, factor, true, false)
     return item(value, units[fromIdx]!, units[toIdx]!, value * factor, units[toIdx]!)
   }
   if (difficulty === 'moyen') {
     const fromIdx = int(rng, 0, units.length - 2)
     const toIdx = fromIdx + 1
-    const value = int(rng, 2, 25)
+    const value = conversionValue(rng, difficulty, factor, false, false)
     return item(value, units[fromIdx]!, units[toIdx]!, value / factor, units[toIdx]!)
   }
   const fromIdx = int(rng, 0, units.length - 1)
   const neighbors = [fromIdx - 1, fromIdx + 1].filter((n) => n >= 0 && n < units.length)
   const toIdx = pick(rng, neighbors)
   const towardSmaller = toIdx < fromIdx
-  const value = int(rng, 11, 99) / 10
+  const value = conversionValue(rng, difficulty, factor, towardSmaller, true)
   const answer = towardSmaller ? value * factor : value / factor
   return item(value, units[fromIdx]!, units[toIdx]!, answer, units[toIdx]!)
 }
@@ -81,7 +89,7 @@ function adjacentDirectedPairs(units: string[]): Array<[number, number]> {
  * - chaque couple d’unités (from→to) est unique dans le lot ;
  * - les deux dernières questions (5 et 6 si count ≥ 5) sont en décimal.
  */
-export function generateLengthConversionBatch(rng: Rng, count: number, range?: NumberRange): MathItem[] {
+export function generateLengthConversionBatch(rng: Rng, count: number, range?: NumberRange, difficulty: Difficulty = 'moyen'): MathItem[] {
   const n = Math.max(1, count)
   const factor = stepFactor('length')
   const pairs = shuffle(rng, adjacentDirectedPairs(LENGTH))
@@ -100,16 +108,7 @@ export function generateLengthConversionBatch(rng: Rng, count: number, range?: N
     const to = LENGTH[toIdx]!
     const towardSmaller = toIdx < fromIdx
     const decimal = index >= n - 2 && n >= 5
-    let value: number
-    if (range) {
-      value = pickInRange(rng, range)
-    } else if (decimal) {
-      let tenths = int(rng, 11, 99)
-      while (tenths % 10 === 0) tenths = int(rng, 11, 99)
-      value = tenths / 10
-    } else {
-      value = int(rng, 2, 25)
-    }
+    const value = range ? pickInRange(rng, range) : conversionValue(rng, difficulty, factor, towardSmaller, decimal)
     const answer = towardSmaller ? value * factor : value / factor
     return item(value, from, to, answer, to)
   })

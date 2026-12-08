@@ -30,12 +30,14 @@ export function optionsFromChildren(children: ReactNode): SelectOption[] {
 export function SelectBox({
   label,
   value,
+  description,
   multipleValues,
   children,
   onChange,
 }: {
   label: string
   value?: string
+  description?: string
   multipleValues?: readonly string[]
   children: ReactNode
   onChange: (value: string) => void
@@ -109,6 +111,7 @@ export function SelectBox({
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-label={`${label} · ${displayValue}`}
+          aria-describedby={description ? `${listId}-description` : undefined}
           aria-controls={open ? listId : undefined}
           onClick={() => { openAt.current = 'first'; setOpen((current) => !current) }}
         >
@@ -143,6 +146,7 @@ export function SelectBox({
           </ul>
         )}
       </div>
+      {description && <small id={`${listId}-description`}>{description}</small>}
     </div>
   )
 }

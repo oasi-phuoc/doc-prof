@@ -456,7 +456,7 @@ export function splitLogistiquePages(
       ? 12 + (!a5 ? Math.max(0, fontScale - 1) * 200 : 0)
       : 0
     const breakAfter = ({ item, sourceIndex, isLast }: TheoryLayoutSlice) =>
-      isLast && (item.theoryPageBreakAfter || block.tcfPageBreakAfter?.[sourceIndex])
+      isLast && (block.tcfPageBreakAfter?.[sourceIndex] ?? item.theoryPageBreakAfter)
     let start = 0
     let overhead = glossary ? glossaryHeadingHeight : block.items.some((item) => item.layout === 'theory') ? 16 : 84 * fontScale
     const append = (end: number) => {
