@@ -151,17 +151,18 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
     style={ex.competence === 'CE' && ceTextFont ? { fontFamily: textFontFamily(ceTextFont) } : undefined}>{children}</div>
   const banque = <MotsBanque mots={ex.mots_banque} />
   if (ceCfr && ex.type_exercice === 'annonce') {
+    const documents = cfrNumberedDocuments(falcText ?? ex.support.texte)
     if (ceCfrDocument != null) {
       const part = cfrReadingPair(ex)?.find(({ card }) => card.number === ceCfrDocument)
       if (part) {
         if (ceFormat === 'image' && ceArtFor(part.exercise, true)) return <CePoster exercise={part.exercise} ceCfr />
+        const card = documents?.cards.find(({ number }) => number === ceCfrDocument) ?? part.card
         return ceDoc(<section className="tcf-cfr-card">
-          <p className="tcf-cfr-card-label">{part.card.heading}</p>
-          <Paragraphs text={part.card.text} />
+          <p className="tcf-cfr-card-label">{card.heading}</p>
+          <Paragraphs text={card.text} />
         </section>)
       }
     }
-    const documents = cfrNumberedDocuments(ex.support.texte)
     if (documents) {
       const matching = cfrMatchingFor(ex, documents)
       const showImage = ceFormat === 'image' && ceArtFor(ex, true)

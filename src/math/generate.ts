@@ -768,7 +768,7 @@ export function buildPage(
       }
       if (clean.tcf?.kind === 'support' && clean.tcf.exercise.competence === 'CE') {
         if (page.domain === 'tcf-cfr') return { ...clean, tcf: {
-          ...clean.tcf, ceCfr: true, ceFormat: block.tcfCeFormat === 'image' ? 'image' : 'texte', ceTextFont: block.tcfCeTextFont,
+          ...clean.tcf, ceCfr: true, ceFormat: block.tcfCeFormat ?? 'texte', ceTextFont: block.tcfCeTextFont,
         } }
         if (page.domain === 'tcf-csc' || page.domain === 'santé' || page.domain === 'société' || page.domain === 'vie-scolaire') return { ...clean, tcf: {
           ...clean.tcf, ceFormat: block.tcfCeFormat ?? (page.domain === 'société' ? 'image' : 'texte'), ceTextFont: block.tcfCeTextFont,

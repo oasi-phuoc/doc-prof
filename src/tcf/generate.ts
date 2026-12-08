@@ -824,8 +824,7 @@ export function tryGenerateTcfBlock(
     tcfExerciseId: ex.id,
     ...(ex.competence === 'CE' && item.tcf?.kind === 'support'
       ? { tcf: { ...item.tcf, ceTextFont: config.tcfCeTextFont, ceCfr,
-          ceFormat: ceCfr ? (config.tcfCeFormat === 'image' ? 'image' : 'texte')
-            : config.domain === 'tcf-csc' ? config.tcfCeFormat ?? 'texte' : undefined } } : {}),
+          ceFormat: ceCfr || config.domain === 'tcf-csc' ? config.tcfCeFormat ?? 'texte' : undefined } } : {}),
   }))
   // PE : points = total de l’exercice (un seul barème), pas par question.
   if (ex.competence === 'PE' && config.pointsPerQuestion != null) {

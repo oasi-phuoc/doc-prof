@@ -18,14 +18,14 @@ const formats = [
   { id: 'falc', label: 'FALC' },
 ] as const
 
-export function TcfCeFormatControl({ value, canUseImage, canUseFalc, hasMatchingTable, onChange }: {
+export function TcfCeFormatControl({ value, canUseImage, falcLevel, hasMatchingTable, onChange }: {
   value: TcfCeFormat
   canUseImage: boolean
-  canUseFalc: boolean
+  falcLevel?: 'A1.1' | 'A2.1'
   hasMatchingTable?: boolean
   onChange: (format: TcfCeFormat) => void
 }) {
-  const choices = formats.filter(({ id }) => id === 'texte' || (id === 'image' ? canUseImage : canUseFalc))
+  const choices = formats.filter(({ id }) => id === 'texte' || (id === 'image' ? canUseImage : Boolean(falcLevel)))
   return (
     <div className="mode-toggle-block">
       <b>Format du document</b>
@@ -36,7 +36,7 @@ export function TcfCeFormatControl({ value, canUseImage, canUseFalc, hasMatching
           </button>
         ))}
       </div>
-      {canUseFalc ? <small>Le format FALC propose un texte simplifié vers A1.1 avec les mêmes questions.</small> : null}
+      {falcLevel ? <small>Le format FALC propose un texte au niveau {falcLevel} avec les mêmes {hasMatchingTable ? 'associations' : 'questions'}.</small> : null}
       {value === 'image' && !hasMatchingTable ? <small>Les boutons de saut de page permettent de choisir où commencent les questions.</small> : null}
     </div>
   )

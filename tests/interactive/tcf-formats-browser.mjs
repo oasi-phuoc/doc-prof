@@ -81,6 +81,14 @@ try {
       const count = await questions.count(); assert.ok(count > 0)
       assert.equal(await sheet.locator('.tcf-case.is-filled').count(), 0, 'Student copies contain no correction marks.')
       const choices = await questions.allTextContents()
+      if (domain === 'tcf-csc' || domain === 'tcf-cfr') {
+        const readingFormats = page.getByRole('group', { name: 'Format du document de compréhension écrite' })
+        await readingFormats.getByRole('button', { name: 'FALC', exact: true }).click()
+        await sheet.locator('.tcf-ce-doc.is-falc').waitFor()
+        assert.deepEqual(await questions.allTextContents(), choices, 'FALC changes only the reading support and keeps its questions on the sheet.')
+        await readingFormats.getByRole('button', { name: 'Texte', exact: true }).click()
+        await sheet.locator('.tcf-ce-doc:not(.is-falc)').waitFor()
+      }
       await button(page, 'Fiche élève (cliquer pour corrigé)').click()
       assert.equal(await sheet.locator('.tcf-case.is-filled').count(), count)
       for (const question of await questions.all()) assert.equal(await question.locator('.is-correct .tcf-case.is-filled').count(), 1)

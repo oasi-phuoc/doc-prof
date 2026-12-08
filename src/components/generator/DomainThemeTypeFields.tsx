@@ -305,15 +305,18 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     : undefined
   const ceExercise = ceSupport?.kind === 'support' && ceSupport.exercise.competence === 'CE' ? ceSupport.exercise : undefined
   const isCscReading = activePage.domain === 'tcf-csc'
-  const isCfrMatching = Boolean(activePage.domain === 'tcf-cfr' && ceExercise && cfrMatchingFor(ceExercise))
-  const cfrPair = activePage.domain === 'tcf-cfr' && ceExercise ? cfrReadingPair(ceExercise) : undefined
+  const isCfrReading = activePage.domain === 'tcf-cfr'
+  const isCfrMatching = Boolean(isCfrReading && ceExercise && cfrMatchingFor(ceExercise))
+  const cfrPair = isCfrReading && ceExercise ? cfrReadingPair(ceExercise) : undefined
   const ceCanUseImage = Boolean(ceExercise && (cfrPair
     ? cfrPair.every(({ exercise }) => ceArtFor(exercise, true))
-    : (isCscReading || activePage.domain === 'tcf-cfr' || curriculumReading) && ceArtFor(ceExercise, activePage.domain === 'tcf-cfr')))
-  const ceCanUseFalc = Boolean(ceExercise && isCscReading && ceFalcTextFor(ceExercise))
+    : (isCscReading || isCfrReading || curriculumReading) && ceArtFor(ceExercise, isCfrReading)))
+  const falcLevel = ceExercise && (isCscReading || isCfrReading) && ceFalcTextFor(ceExercise)
+    ? isCfrReading ? 'A2.1' : 'A1.1'
+    : undefined
   const preferredCeFormat = activeBlock.tcfCeFormat ?? (activePage.domain === 'société' ? 'image' : 'texte')
   const ceShowsImage = preferredCeFormat === 'image' && ceCanUseImage
-  const ceFormat = ceShowsImage ? 'image' : preferredCeFormat === 'falc' && ceCanUseFalc ? 'falc' : 'texte'
+  const ceFormat = ceShowsImage ? 'image' : preferredCeFormat === 'falc' && falcLevel ? 'falc' : 'texte'
   const showDocumentPoints = (showModeSwitch || logisticsDomain) && evalMode && !isTpmLike && !isTcf && worksheets.some(({ blocks }) =>
     blocks.some(({ items, pointsPerQuestion }) => pointsPerQuestion == null && items.some((item) =>
       item.layout !== 'theory' && !item.noPoints && item.points == null)))
@@ -857,8 +860,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               ) : null}
               {(libreMode && ceSupport?.kind === 'support' && ceSupport.exercise.competence === 'CE' && !ceShowsImage) || placementTask?.competence === 'CE' ? <TcfCeTextFontControl value={activeBlock.tcfCeTextFont} onChange={tcfCeTextFont => updatePage({ tcfCeTextFont })} /> : null}
-              {ceCanUseImage || ceCanUseFalc ? (
-                <TcfCeFormatControl value={ceFormat} canUseImage={ceCanUseImage} canUseFalc={ceCanUseFalc}
+              {ceCanUseImage || falcLevel ? (
+                <TcfCeFormatControl value={ceFormat} canUseImage={ceCanUseImage} falcLevel={falcLevel}
                   hasMatchingTable={isCfrMatching}
                   onChange={(tcfCeFormat) => updatePage({ tcfCeFormat })} />
               ) : null}
