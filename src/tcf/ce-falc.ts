@@ -7,9 +7,11 @@ const texts: Readonly<Partial<Record<string, string | { text: string; previous: 
 /** Met à jour les anciennes copies du texte de la banque, y compris les fiches figées. */
 export function refreshCscCeSupport(exercise: TcfCeExercise): TcfCeExercise {
   const entry = texts[exercise.id]
-  if (!entry || typeof entry === 'string' || exercise.support.texte !== entry.previous) return exercise
+  if (!entry || typeof entry === 'string') return exercise
   const source = tcfExerciseById(exercise.id)
   if (source?.competence !== 'CE') return exercise
+  const original = exercise.support.texte
+  if (original !== entry.previous && original !== source.support.texte.replaceAll('\n', '')) return exercise
   return { ...exercise, support: { ...exercise.support, texte: source.support.texte } } as TcfCeExercise
 }
 

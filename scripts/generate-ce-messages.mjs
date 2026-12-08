@@ -18,7 +18,7 @@ const sante = args.includes('--sante')
 const societe = args.includes('--societe')
 const school = args.includes('--vie-scolaire')
 const cfr = args.includes('--cfr')
-const compact = sante || societe || school || cfr
+const compactDomain = sante || societe || school || cfr
 const verify = args.includes('--verify')
 const force = args.includes('--force-render')
 const only = new Set(args.filter(arg => !arg.startsWith('--')))
@@ -79,7 +79,7 @@ async function documentJobs() {
   return Object.entries(formats).filter(([, format]) => format.engine === 'document-render').map(([id, format]) => {
     const exercise = source.find(ex => ex.id === id)
     assert(exercise)
-    return { exercise, genre: format.genre }
+    return { exercise, genre: format.genre, documentLayout: format.documentLayout }
   })
 }
 const font=readFileSync(resolve(root,'scripts/assets/ce-font/URWGothic-Book.otf'))
@@ -92,6 +92,7 @@ const posterCss = `.ce-poster-paper{width:1100px;min-height:1500px;max-height:16
 const compactCss = `.ce-message-export{height:auto;padding-block:36px}.ce-phone,.ce-phone-screen,.ce-letter-paper{height:auto}.ce-phone-conversation{flex:none;padding-block:28px}.ce-email-window,.ce-poster-paper{min-height:0;max-height:none}`
 const adCss = `.ce-ad-paper{border-color:#b35438;background:#fffaf2;border-bottom:16px solid #b35438}.ce-ad-paper .ce-poster-title{background:#a74128;color:white;border-bottom:8px solid #ecaf49;font-size:50px}.ce-ad-paper .ce-poster-text{color:#312419}`
 const noticeCss = `.ce-notice-paper{border:5px solid #364f67;background:#f5f8fa}.ce-notice-paper .ce-poster-title{background:#364f67}.ce-annonce-paper .ce-poster-title{background:#edefe9;color:#233632;border-bottom:4px solid #799187}`
+const postcardCss = `.ce-postcard-paper{border:10px solid #647c84;background:#fffef9}.ce-postcard-paper .ce-poster-title{background:none;color:#263d47;padding-bottom:24px;border-bottom:2px solid #c6d0d1}`
 const numberedCss = `
  .ce-numbered-export{padding:4px;background:#fff}
  .ce-numbered-paper{width:100%;color:#222}
@@ -102,7 +103,6 @@ const numberedCss = `
  .ce-numbered-card h2{color:#20594e;font-size:28px;margin:0 0 6px}
  .ce-numbered-card .ce-message-source{font-size:26px;line-height:1.34}
 `
-const documentLayout = compact ? 'compact' : undefined
 let browser
 try{
  const {CeMessageImage}=await server.ssrLoadModule('/src/components/tcf/CeMessageImage.tsx')
@@ -110,20 +110,22 @@ try{
  const page=await browser.newPage({viewport:{width:1240,height:1754},deviceScaleFactor:1})
  mkdirSync(resolve(root,`public${outputDirectory}`),{recursive:true})
  let exported=0,skipped=0
- for(const { exercise: ex, genre, documents } of await documentJobs()){
+ for(const { exercise: ex, genre, documents, documentLayout: sourceLayout } of await documentJobs()){
   if(only.size&&!only.has(ex.id))continue
+  const compact = compactDomain || sourceLayout === 'compact'
+  const documentLayout = compact ? 'compact' : undefined
   const sourceKey=JSON.stringify({support:ex.support,scene:ex.scene,theme:ex.theme})
   const currentIndex = catalog.findIndex(art => art.id === ex.id)
   const current = catalog[currentIndex]
   const upToDate = current?.engine === 'document-render' && current.sourceKey === sourceKey && current.genre === genre &&
     current.fontHash === fontHash && current.documentLayout === documentLayout && existsSync(resolve(root, 'public'+current.src))
   if(!verify&&!force&&upToDate){skipped++;continue}
-  const title = (school || cfr) && genre === 'whatsapp' ? ex.support.expediteur || 'Message'
+  const title = genre === 'sms' || (school || cfr) && genre === 'whatsapp' ? ex.support.expediteur || 'Message'
     : ex.type_exercice === 'sms' && societe ? ex.support.expediteur : ex.support.titre ?? (compact ? ex.scene : undefined)
   const imagePath = cfr && ex.support.image
   const illustration = imagePath ? `data:image/${imagePath.split('.').at(-1)};base64,${readFileSync(resolve(root,'public'+imagePath)).toString('base64')}` : undefined
   const html=renderToStaticMarkup(createElement(CeMessageImage,{exercise:ex,genre:genre||ex.type_exercice,title,illustration}))
-  await page.setContent(`<style>${css}${posterCss}${adCss}${noticeCss}${compact ? compactCss : ''}${numberedCss}${fontCss}</style>${html}`)
+  await page.setContent(`<style>${css}${posterCss}${adCss}${noticeCss}${postcardCss}${compact ? compactCss : ''}${numberedCss}${fontCss}</style>${html}`)
   await page.evaluate(()=>document.fonts.ready)
   assert(await page.evaluate(()=>document.fonts.check('28px "TCF CE Gothic"')))
   const body=page.locator('.ce-message-source')

@@ -5,7 +5,8 @@
   },
   "tcf-a0a1-ce-001": {
     "engine": "document-render",
-    "genre": "sms"
+    "genre": "sms",
+    "documentLayout": "compact"
   },
   "tcf-a1j-s1-ce-1": {
     "engine": "imagegen",
@@ -169,7 +170,8 @@
   },
   "tcf-a1-sem1-ce-3": {
     "engine": "document-render",
-    "genre": "postcard"
+    "genre": "postcard",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-001": {
     "engine": "document-render",
@@ -281,7 +283,8 @@
   },
   "delf-a1v-ce-028": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-029": {
     "engine": "imagegen",
@@ -293,7 +296,8 @@
   },
   "delf-a1v-ce-031": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-032": {
     "engine": "imagegen",
@@ -301,83 +305,103 @@
   },
   "delf-a1v-ce-033": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-034": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-035": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-036": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-037": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-038": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-039": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-040": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-041": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-042": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-043": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-044": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-045": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-046": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-047": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-048": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-049": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-050": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-051": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-052": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1v-ce-053": {
     "engine": "imagegen",
@@ -485,11 +509,13 @@
   },
   "delf-a1s-ce-015": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1s-ce-016": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1s-ce-017": {
     "engine": "imagegen",
@@ -501,7 +527,8 @@
   },
   "delf-a1s-ce-019": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1s-ce-020": {
     "engine": "document-render",
@@ -517,11 +544,13 @@
   },
   "delf-a1s-ce-023": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1s-ce-024": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1s-ce-025": {
     "engine": "document-render",
@@ -533,19 +562,23 @@
   },
   "delf-a1s-ce-027": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1s-ce-028": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1s-ce-029": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1s-ce-030": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1s-ce-031": {
     "engine": "imagegen",
@@ -553,11 +586,13 @@
   },
   "delf-a1s-ce-032": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1s-ce-033": {
     "engine": "document-render",
-    "genre": "notice"
+    "genre": "notice",
+    "documentLayout": "compact"
   },
   "delf-a1s-ce-034": {
     "engine": "imagegen",

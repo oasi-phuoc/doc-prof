@@ -39850,45 +39850,45 @@
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-015.webp",
-      "sha256": "f032b4457e06424db16afca841ad6caa95c7b61bf09fb6bba98f4ed1df9fe89b",
+      "sha256": "8c13921519178d1d0046ee762aae8ab613fb18e877b932896fed0c560ad451cc",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les activités de l’école",
       "previous_keywords": "Les activités de l’école notice",
-      "current_label": "Un panneau d’ateliers de cinéma et de danse et de spectacle de théâtre",
-      "current_keywords": "panneau ateliers cinéma danse spectacle théâtre",
-      "visual_label": "Un panneau d’ateliers de cinéma et de danse et de spectacle de théâtre",
+      "current_label": "Panneau d’activités de cinéma, de hip-hop et de théâtre",
+      "current_keywords": "panneau atelier cinéma hip-hop danse spectacle théâtre",
+      "visual_label": "Panneau d’activités de cinéma, de hip-hop et de théâtre",
       "visual_keywords": [
         "panneau",
-        "ateliers",
+        "atelier",
         "cinéma",
+        "hip-hop",
         "danse",
         "spectacle",
         "théâtre"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-016.webp",
-      "sha256": "245dd86129dd5637114b779fa2713e512f58aab0932970933a9c0a09ba617097",
+      "sha256": "3f16bfd0ca2bfd7835f64eb45f2300e2a1cb48ffdb522e43f2b377afdc06d115",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les activités de l’école",
       "previous_keywords": "Les activités de l’école notice",
-      "current_label": "Un panneau de collège avec une recherche de chanteur et les horaires de cantine",
-      "current_keywords": "panneau collège recherche chanteur horaires cantine",
-      "visual_label": "Un panneau de collège avec une recherche de chanteur et les horaires de cantine",
+      "current_label": "Panneau de recrutement d’un chanteur et horaires de cantine",
+      "current_keywords": "panneau collège chanteur groupe rock cantine horaires",
+      "visual_label": "Panneau de recrutement d’un chanteur et horaires de cantine",
       "visual_keywords": [
         "panneau",
         "collège",
-        "recherche",
         "chanteur",
-        "horaires",
-        "cantine"
+        "groupe",
+        "rock",
+        "cantine",
+        "horaires"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-017.webp",
@@ -39932,23 +39932,24 @@
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-019.webp",
-      "sha256": "c8dc46d4d1ea66baaf94597c6f264d6b23c95471f88153ef5d79efe6784fe333",
+      "sha256": "d535efd4937726718bd3b34fd601aaf640c2d7b0880c32dd48b3dd64dfbb46c5",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "La journée portes ouvertes",
       "previous_keywords": "La journée portes ouvertes notice",
-      "current_label": "Un programme de journée portes ouvertes dans une école",
-      "current_keywords": "programme journée portes ouvertes école",
-      "visual_label": "Un programme de journée portes ouvertes dans une école",
+      "current_label": "Programme des portes ouvertes de l’École des Chênes",
+      "current_keywords": "programme portes ouvertes École des Chênes visite cantine ateliers secrétariat",
+      "visual_label": "Programme des portes ouvertes de l’École des Chênes",
       "visual_keywords": [
         "programme",
-        "journée",
-        "portes",
-        "ouvertes",
-        "école"
+        "portes ouvertes",
+        "École des Chênes",
+        "visite",
+        "cantine",
+        "ateliers",
+        "secrétariat"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot032.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-020.webp",
@@ -40012,43 +40013,44 @@
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-023.webp",
-      "sha256": "1633a866b533ca769eead7991bb48c02875c585147394c18cf38178c67b499b8",
+      "sha256": "5b895a7b86f31777819d43dfe92cfd1f527eff8cb4655236ee88e57c35fa3202",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les horaires des magasins",
       "previous_keywords": "Les horaires des magasins notice",
-      "current_label": "Un panneau d’horaires de boulangerie et de magasins",
-      "current_keywords": "panneau horaires boulangerie magasins",
-      "visual_label": "Un panneau d’horaires de boulangerie et de magasins",
+      "current_label": "Panneau des horaires de trois magasins",
+      "current_keywords": "panneau horaires boulangerie magasin centre commercial ouverture",
+      "visual_label": "Panneau des horaires de trois magasins",
       "visual_keywords": [
         "panneau",
         "horaires",
         "boulangerie",
-        "magasins"
+        "magasin",
+        "centre commercial",
+        "ouverture"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-024.webp",
-      "sha256": "43fcf1a4114e3e1eacbef67057ff4a24224aa2d190e9ad196303e9a758527a61",
+      "sha256": "40ba2a409902aac417e54eaf7dc9972382acb908bd36b185312b6077b8f4c3e2",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les horaires des magasins",
       "previous_keywords": "Les horaires des magasins notice",
-      "current_label": "Des annonces de soldes et de location de vélos avec des tarifs",
-      "current_keywords": "annonces soldes location vélos tarifs bicyclettes",
-      "visual_label": "Des annonces de soldes et de location de vélos avec des tarifs",
+      "current_label": "Annonces de soldes et de location de vélos",
+      "current_keywords": "annonces soldes réductions location vélo tarifs BicyLoc",
+      "visual_label": "Annonces de soldes et de location de vélos",
       "visual_keywords": [
         "annonces",
         "soldes",
+        "réductions",
         "location",
-        "vélos",
+        "vélo",
         "tarifs",
-        "bicyclettes"
+        "BicyLoc"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-025.webp",
@@ -40095,86 +40097,91 @@
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-027.webp",
-      "sha256": "fef689e52fd1c05b58b8f5ae42d4590f5da242451b9b4e7d06ab3fdcb7db1bfd",
+      "sha256": "907b19bdd87e900f07a52f48d8f172b6efd90445bea0490140f16d6e486f20d0",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les horaires des magasins",
       "previous_keywords": "Les horaires des magasins notice",
-      "current_label": "Une fiche de magasin de cadeaux avec une adresse et des horaires",
-      "current_keywords": "fiche magasin cadeaux adresse horaires",
-      "visual_label": "Une fiche de magasin de cadeaux avec une adresse et des horaires",
+      "current_label": "Horaires du magasin Au plaisir d’offrir",
+      "current_keywords": "panneau magasin Au plaisir d’offrir adresse Genève horaires ouverture",
+      "visual_label": "Horaires du magasin Au plaisir d’offrir",
       "visual_keywords": [
-        "fiche",
+        "panneau",
         "magasin",
-        "cadeaux",
+        "Au plaisir d’offrir",
         "adresse",
-        "horaires"
+        "Genève",
+        "horaires",
+        "ouverture"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-028.webp",
-      "sha256": "ff53ebe33f3f4bdc73ecae7c779ca879b8873bca9e5857e0888dc76b2434a951",
+      "sha256": "f9865a10771245eace7a320b12ba6c77432e3ceffbcd156d4bbb9d0589590a31",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "À l’arrêt de bus",
       "previous_keywords": "À l’arrêt de bus notice",
-      "current_label": "Une fiche d’horaires de car postal avec un autobus jaune",
-      "current_keywords": "fiche horaires car postal autobus jaune bus",
-      "visual_label": "Une fiche d’horaires de car postal avec un autobus jaune",
+      "current_label": "Horaires du car postal de Martigny à Verbier",
+      "current_keywords": "horaires car postal Martigny Verbier gare semaine week-end été hiver",
+      "visual_label": "Horaires du car postal de Martigny à Verbier",
       "visual_keywords": [
-        "fiche",
         "horaires",
-        "car",
-        "postal",
-        "autobus",
-        "jaune",
-        "bus"
+        "car postal",
+        "Martigny",
+        "Verbier",
+        "gare",
+        "semaine",
+        "week-end",
+        "été",
+        "hiver"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot031.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-029.webp",
-      "sha256": "0d34fd2e9501686cbee5137114b81577275f6427517fbb89f908456447e95b24",
+      "sha256": "959548e2d9198331160524e4e21b969841174ed5f2902648caf4ca9508445366",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les transports en ville",
       "previous_keywords": "Les transports en ville notice",
-      "current_label": "Un panneau d’informations voyageurs avec des horaires de bus et de tram",
-      "current_keywords": "panneau informations voyageurs horaires bus tram",
-      "visual_label": "Un panneau d’informations voyageurs avec des horaires de bus et de tram",
+      "current_label": "Avis de changement de ligne et de retard des transports",
+      "current_keywords": "avis voyageurs bus tram ligne horaires retard arrêt",
+      "visual_label": "Avis de changement de ligne et de retard des transports",
       "visual_keywords": [
-        "panneau",
-        "informations",
+        "avis",
         "voyageurs",
-        "horaires",
         "bus",
-        "tram"
+        "tram",
+        "ligne",
+        "horaires",
+        "retard",
+        "arrêt"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-030.webp",
-      "sha256": "36d388894d9613f8617e03df0df46709423e40e4fbe5e21eec23b1551b110192",
+      "sha256": "ec6691ad80ca5a2c4571769a5d3ad601b81aa7178a515d9c054fd53c2973d038",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les transports en ville",
       "previous_keywords": "Les transports en ville notice",
-      "current_label": "Un panneau de travaux ferroviaires et d’horaires de parc",
-      "current_keywords": "panneau travaux ferroviaires horaires parc",
-      "visual_label": "Un panneau de travaux ferroviaires et d’horaires de parc",
+      "current_label": "Avis de travaux à la gare et horaires du parc des Bastions",
+      "current_keywords": "avis gare Cornavin Genève travaux fermeture parc des Bastions horaires",
+      "visual_label": "Avis de travaux à la gare et horaires du parc des Bastions",
       "visual_keywords": [
-        "panneau",
+        "avis",
+        "gare",
+        "Cornavin",
+        "Genève",
         "travaux",
-        "ferroviaires",
-        "horaires",
-        "parc"
+        "fermeture",
+        "parc des Bastions",
+        "horaires"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-031.webp",
@@ -40198,44 +40205,48 @@
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-032.webp",
-      "sha256": "b2775d78b328bbcbb146a30c1a0d14affb0df96d5d9971950c578f24c4c907e7",
+      "sha256": "eb5f5c7203551bac814f6fa8637e2f3d13c7b19cade4e505a5ca2bc78eadeafd",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "À la gare",
       "previous_keywords": "À la gare notice",
-      "current_label": "Un tableau des départs de trains avec des horaires et des retards",
-      "current_keywords": "tableau départs trains horaires retards",
-      "visual_label": "Un tableau des départs de trains avec des horaires et des retards",
+      "current_label": "Avis de départs et de retards des trains",
+      "current_keywords": "départs trains horaires voies retards Genève Lausanne Zurich",
+      "visual_label": "Avis de départs et de retards des trains",
       "visual_keywords": [
-        "tableau",
         "départs",
         "trains",
         "horaires",
-        "retards"
+        "voies",
+        "retards",
+        "Genève",
+        "Lausanne",
+        "Zurich"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot031.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-033.webp",
-      "sha256": "56ecf974def13647f6b9ce37dff05727837b391e38ffd2eaa8492291d885574a",
+      "sha256": "72571b4dd93ae8773df132ea1c8a06f162f6e65129d0404a4c54a4f35f9d8e1c",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les fournitures scolaires",
       "previous_keywords": "Les fournitures scolaires notice",
-      "current_label": "Une annonce de livres scolaires et de fournitures d’occasion",
-      "current_keywords": "annonce livres scolaires fournitures occasion lecture",
-      "visual_label": "Une annonce de livres scolaires et de fournitures d’occasion",
+      "current_label": "Annonce de vente de livres et fournitures scolaires",
+      "current_keywords": "annonce vente livres scolaires mathématiques sciences histoire trousse stylos occasion",
+      "visual_label": "Annonce de vente de livres et fournitures scolaires",
       "visual_keywords": [
         "annonce",
-        "livres",
-        "scolaires",
-        "fournitures",
-        "occasion",
-        "lecture"
+        "vente",
+        "livres scolaires",
+        "mathématiques",
+        "sciences",
+        "histoire",
+        "trousse",
+        "stylos",
+        "occasion"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1s-ce-034.webp",
@@ -41126,24 +41137,26 @@
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-028.webp",
-      "sha256": "94df6409ef746e9846e2dfad281065e520ddd7a549c3894e47a21439b510a0bf",
+      "sha256": "60024d7ec09557d644b76765eae3a351ce747b037a8ac0a78bc81802b48b48f0",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Dans le bus",
       "previous_keywords": "Dans le bus notice",
-      "current_label": "Une fiche d’horaires de bus modifiés pour cause de travaux",
-      "current_keywords": "fiche horaires bus modifiés cause travaux",
-      "visual_label": "Une fiche d’horaires de bus modifiés pour cause de travaux",
+      "current_label": "Avis de modification des horaires des lignes 12 et 15",
+      "current_keywords": "avis travaux bus ligne 12 ligne 15 horaires gare lac université",
+      "visual_label": "Avis de modification des horaires des lignes 12 et 15",
       "visual_keywords": [
-        "fiche",
-        "horaires",
+        "avis",
+        "travaux",
         "bus",
-        "modifiés",
-        "cause",
-        "travaux"
+        "ligne 12",
+        "ligne 15",
+        "horaires",
+        "gare",
+        "lac",
+        "université"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot031.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-029.webp",
@@ -41187,23 +41200,24 @@
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-031.webp",
-      "sha256": "460f6cc753ef6cebd7f33a47d4609ccd40e7ac3407054471ee8868d1fcddb122",
+      "sha256": "a9c5b3930d9c38d80fb64639c5d880a10a622dbee4967102fc35b5c3464419c9",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Au cinéma",
       "previous_keywords": "Au cinéma notice",
-      "current_label": "Un programme de cinéma avec quatre films et leurs horaires",
-      "current_keywords": "programme cinéma quatre films horaires",
-      "visual_label": "Un programme de cinéma avec quatre films et leurs horaires",
+      "current_label": "Programme de quatre films au cinéma Le Rex",
+      "current_keywords": "programme cinéma Le Rex films horaires tarifs langues sous-titres",
+      "visual_label": "Programme de quatre films au cinéma Le Rex",
       "visual_keywords": [
         "programme",
-        "cinéma",
-        "quatre",
+        "cinéma Le Rex",
         "films",
-        "horaires"
+        "horaires",
+        "tarifs",
+        "langues",
+        "sous-titres"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot031.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-032.webp",
@@ -41227,403 +41241,429 @@
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-033.webp",
-      "sha256": "39fc874e81a5ed59df0342d8f6e6358270e6a4b30efbfbc016967dd173e0ea1e",
+      "sha256": "b530d93fe7b6ee5765b405491ef61932d08cf9808f4c26aff93b32e72932d349",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Un panneau scolaire annonçant des cours de lecture et de musique",
-      "current_keywords": "panneau scolaire annonçant cours lecture musique",
-      "visual_label": "Un panneau scolaire annonçant des cours de lecture et de musique",
+      "current_label": "Annonces de club de lecture, cuisine et guitare",
+      "current_keywords": "annonces panneau école club de lecture cuisine guitare inscription horaires",
+      "visual_label": "Annonces de club de lecture, cuisine et guitare",
       "visual_keywords": [
+        "annonces",
         "panneau",
-        "scolaire",
-        "annonçant",
-        "cours",
-        "lecture",
-        "musique"
+        "école",
+        "club de lecture",
+        "cuisine",
+        "guitare",
+        "inscription",
+        "horaires"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-034.webp",
-      "sha256": "2e2a8f3803c5bdb3eee467945fdbf8e426e71839479771c5e6ca5d1118be38ee",
+      "sha256": "e5a22defd1a08fbd69af3a3af7171ffec4920c87a86860a101919798361f7b1e",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de location de studio et de petit-déjeuner d’hôtel",
-      "current_keywords": "annonces location studio petit déjeuner hôtel",
-      "visual_label": "Des annonces de location de studio et de petit-déjeuner d’hôtel",
+      "current_label": "Annonces de location d’un studio et de petit-déjeuner à l’hôtel",
+      "current_keywords": "annonces studio location visite hôtel Les Mouettes petit-déjeuner buffet",
+      "visual_label": "Annonces de location d’un studio et de petit-déjeuner à l’hôtel",
       "visual_keywords": [
         "annonces",
-        "location",
         "studio",
-        "petit",
-        "déjeuner",
-        "hôtel"
+        "location",
+        "visite",
+        "hôtel Les Mouettes",
+        "petit-déjeuner",
+        "buffet"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-035.webp",
-      "sha256": "ae2db23458f4ff8010b3a209a63e54792d90f644c541ee74137ad6df75736ca9",
+      "sha256": "cd0fceac0a4c20ad00cd14cf6221aca687751e7b6e99b151cb30a47566a14805",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des petites annonces de pharmacie et de réparation de téléphone",
-      "current_keywords": "petites annonces pharmacie réparation téléphone smartphone",
-      "visual_label": "Des petites annonces de pharmacie et de réparation de téléphone",
+      "current_label": "Annonces de pharmacie, promotion de fruits et réparation de téléphones",
+      "current_keywords": "annonces pharmacie de garde promotion fruits pommes réparation téléphone",
+      "visual_label": "Annonces de pharmacie, promotion de fruits et réparation de téléphones",
       "visual_keywords": [
-        "petites",
         "annonces",
-        "pharmacie",
+        "pharmacie de garde",
+        "promotion",
+        "fruits",
+        "pommes",
         "réparation",
-        "téléphone",
-        "smartphone"
+        "téléphone"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-036.webp",
-      "sha256": "e2589d3d9cb91952ce52421d6049df34a6375816d6d5f08d3472f61ad5a483e0",
+      "sha256": "c0ccd81d8fc35bcff957c457ec154b6361615d63e6ff29cbe13be387e54f0588",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de cours de théâtre et de recrutement de serveur",
-      "current_keywords": "annonces cours théâtre recrutement serveur",
-      "visual_label": "Des annonces de cours de théâtre et de recrutement de serveur",
+      "current_label": "Annonces de cours de théâtre et de recrutement au restaurant",
+      "current_keywords": "annonces cours théâtre enfants restaurant serveur serveuse CV",
+      "visual_label": "Annonces de cours de théâtre et de recrutement au restaurant",
       "visual_keywords": [
         "annonces",
         "cours",
         "théâtre",
-        "recrutement",
-        "serveur"
+        "enfants",
+        "restaurant",
+        "serveur",
+        "serveuse",
+        "CV"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-037.webp",
-      "sha256": "2301254b4f155438c1af709b50145d3e9c92395447e50ad48578a6b3ea55b028",
+      "sha256": "2819b78548c0c7751e84d1482822e012e00e057fb9079f7d3a5897939f17262e",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de scooter à vendre et de chaton à adopter",
-      "current_keywords": "annonces scooter vendre chaton adopter",
-      "visual_label": "Des annonces de scooter à vendre et de chaton à adopter",
+      "current_label": "Annonces de vente d’un scooter, adoption d’un chaton et cours de piano",
+      "current_keywords": "annonces scooter vente chaton adoption cours de piano Vevey",
+      "visual_label": "Annonces de vente d’un scooter, adoption d’un chaton et cours de piano",
       "visual_keywords": [
         "annonces",
         "scooter",
-        "vendre",
+        "vente",
         "chaton",
-        "adopter"
+        "adoption",
+        "cours de piano",
+        "Vevey"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-038.webp",
-      "sha256": "f6056457b27965adf2d842692dbbe6a3f2b86a421d86dbb9214284cfc510a067",
+      "sha256": "655a3a27b88b04937528fe2b9d6272fdda6e297d909976970f8bfe1d725365a3",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de cours de peinture et d’atelier d’écriture",
-      "current_keywords": "annonces cours peinture atelier écriture",
-      "visual_label": "Des annonces de cours de peinture et d’atelier d’écriture",
+      "current_label": "Annonces de cours de peinture et d’atelier d’écriture",
+      "current_keywords": "annonces supermarché cours de peinture atelier d’écriture français horaires",
+      "visual_label": "Annonces de cours de peinture et d’atelier d’écriture",
       "visual_keywords": [
         "annonces",
-        "cours",
-        "peinture",
-        "atelier",
-        "écriture"
+        "supermarché",
+        "cours de peinture",
+        "atelier d’écriture",
+        "français",
+        "horaires"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-039.webp",
-      "sha256": "b4b8fa2b1af849c6325fdac474b29739f7042fbe28e208a0b729f4b79c3b75d5",
+      "sha256": "cf4358a4d78435300e685ad9e6e6a0314539d1ba8cb9c0949d2cc39aaca8ff24",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de cinéma et de visite guidée de ville",
-      "current_keywords": "annonces cinéma visite guidée ville",
-      "visual_label": "Des annonces de cinéma et de visite guidée de ville",
+      "current_label": "Annonces de cinéma, visite de Berne et soirée de lecture",
+      "current_keywords": "annonces cinéma Lido film Berne visite librairie lecture réservation",
+      "visual_label": "Annonces de cinéma, visite de Berne et soirée de lecture",
       "visual_keywords": [
         "annonces",
-        "cinéma",
+        "cinéma Lido",
+        "film",
+        "Berne",
         "visite",
-        "guidée",
-        "ville"
+        "librairie",
+        "lecture",
+        "réservation"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-040.webp",
-      "sha256": "f22d0c326dc5aa027b5fdf6636efb7f2836fece078b71624a90fbbf752411b42",
+      "sha256": "cff6cdee285006c48f02ae5ff79a69fac2a1232d28a364a2aeab012946d7063f",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de promenade de chien et de fermeture de supermarché",
-      "current_keywords": "annonces promenade chien fermeture supermarché",
-      "visual_label": "Des annonces de promenade de chien et de fermeture de supermarché",
+      "current_label": "Annonces de promenade de chien et d’horaires du supermarché",
+      "current_keywords": "annonces chien promenade Lausanne supermarché fermeture horaires",
+      "visual_label": "Annonces de promenade de chien et d’horaires du supermarché",
       "visual_keywords": [
         "annonces",
-        "promenade",
         "chien",
+        "promenade",
+        "Lausanne",
+        "supermarché",
         "fermeture",
-        "supermarché"
+        "horaires"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-041.webp",
-      "sha256": "de3ecd1c9770dab9f79b5cfb4fec8aaed426f504cf2d9ba6e77afb8720df81a4",
+      "sha256": "826f4038bd7decf230582ab3864f015ccd7ce65a786e8aa06bf7f625b55425ca",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Un panneau d’immeuble avec vente de logement et garde d’enfants",
-      "current_keywords": "panneau immeuble vente logement garde enfants",
-      "visual_label": "Un panneau d’immeuble avec vente de logement et garde d’enfants",
+      "current_label": "Annonces de vente d’appartement, garde d’enfants et réparation de jouets",
+      "current_keywords": "annonces immeuble appartement vente balcon garde d’enfants jouets réparation",
+      "visual_label": "Annonces de vente d’appartement, garde d’enfants et réparation de jouets",
       "visual_keywords": [
-        "panneau",
+        "annonces",
         "immeuble",
+        "appartement",
         "vente",
-        "logement",
-        "garde",
-        "enfants"
+        "balcon",
+        "garde d’enfants",
+        "jouets",
+        "réparation"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-042.webp",
-      "sha256": "311404d8e0d0afe5e035d04448b653e2bf198fa4a56d662f78181cfb1c0b015a",
+      "sha256": "434e734b25cf596fac1721ebba09a71ad03d21260176f848ee9673046caa8a4a",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Un panneau d’immeuble avec cours de danse et ouverture de boucherie",
-      "current_keywords": "panneau immeuble cours danse ouverture boucherie",
-      "visual_label": "Un panneau d’immeuble avec cours de danse et ouverture de boucherie",
+      "current_label": "Annonces de cours de danse et d’ouverture d’une boucherie",
+      "current_keywords": "annonces immeuble cours de danse boucherie ouverture commande",
+      "visual_label": "Annonces de cours de danse et d’ouverture d’une boucherie",
       "visual_keywords": [
-        "panneau",
+        "annonces",
         "immeuble",
-        "cours",
-        "danse",
+        "cours de danse",
+        "boucherie",
         "ouverture",
-        "boucherie"
+        "commande"
       ],
-      "review_note": "Les danseuses sont espacées et leurs bras se distinguent. Les deux annonces gardent les horaires, la date et l’adresse e-mail de la banque.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json",
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image.",
       "review_date": "2026-12-04"
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-043.webp",
-      "sha256": "d09ea83cb5d25c907655226a477ba6456d89c07b1d07d0e810ae66eb3be9be35",
+      "sha256": "74557ded613bce6a5ecbf889765fa97f9ae6562d7328d28ef53a4294599250b4",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de concert et de restaurant",
-      "current_keywords": "annonces concert restaurant",
-      "visual_label": "Des annonces de concert et de restaurant",
+      "current_label": "Annonces du concert des Marmottes et du restaurant Le Chalet",
+      "current_keywords": "annonces concert Les Marmottes musique folk restaurant Le Chalet horaires réservation",
+      "visual_label": "Annonces du concert des Marmottes et du restaurant Le Chalet",
       "visual_keywords": [
         "annonces",
         "concert",
-        "restaurant"
+        "Les Marmottes",
+        "musique folk",
+        "restaurant Le Chalet",
+        "horaires",
+        "réservation"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-044.webp",
-      "sha256": "153c44aa47ade732501b13fc40ba6b726447d7b6e28bea173c9c702bc03c3cef",
+      "sha256": "5080489f19600911b164207bf5f77d28a7911f2147dc8515189ba8d72b74f0b7",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de cours de langue et de sorties en bateau",
-      "current_keywords": "annonces cours langue sorties bateau",
-      "visual_label": "Des annonces de cours de langue et de sorties en bateau",
+      "current_label": "Annonces de cours d’allemand, balades en bateau et ouverture d’un aquarium",
+      "current_keywords": "annonces cours d’allemand balade bateau lac de Neuchâtel aquarium billet",
+      "visual_label": "Annonces de cours d’allemand, balades en bateau et ouverture d’un aquarium",
       "visual_keywords": [
         "annonces",
-        "cours",
-        "langue",
-        "sorties",
-        "bateau"
+        "cours d’allemand",
+        "balade",
+        "bateau",
+        "lac de Neuchâtel",
+        "aquarium",
+        "billet"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-045.webp",
-      "sha256": "3315e425557e670b65abed338547aafa018dc963204873f3059ebb300f955238",
+      "sha256": "d91973aea060cea45822d5cb390f18b75b994f54ca0df5ac7e8c49cdafe43d39",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de contes et de match de hockey",
-      "current_keywords": "annonces contes match hockey",
-      "visual_label": "Des annonces de contes et de match de hockey",
+      "current_label": "Annonces de la Nuit du conte, d’un match de hockey et de cours d’informatique",
+      "current_keywords": "annonces Nuit du conte conteurs hockey match cours d’informatique ordinateur",
+      "visual_label": "Annonces de la Nuit du conte, d’un match de hockey et de cours d’informatique",
       "visual_keywords": [
         "annonces",
-        "contes",
+        "Nuit du conte",
+        "conteurs",
+        "hockey",
         "match",
-        "hockey"
+        "cours d’informatique",
+        "ordinateur"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-046.webp",
-      "sha256": "22b156a92030dbad310bf5217a5a2b3c38425e7b3e473feb47f93976786a686b",
+      "sha256": "72789cb5066f6824090bbb4430ad747f91d8619f8b90c11f783516e9e6b1148c",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de cantine et de série télévisée",
-      "current_keywords": "annonces cantine série télévisée",
-      "visual_label": "Des annonces de cantine et de série télévisée",
+      "current_label": "Annonces de cantine et de série télévisée",
+      "current_keywords": "annonces cantine Bon appétit menu plat dessert série télévisée Les Alpes en hiver",
+      "visual_label": "Annonces de cantine et de série télévisée",
       "visual_keywords": [
         "annonces",
-        "cantine",
-        "série",
-        "télévisée"
+        "cantine Bon appétit",
+        "menu",
+        "plat",
+        "dessert",
+        "série télévisée",
+        "Les Alpes en hiver"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-047.webp",
-      "sha256": "c5dd0cff3dfd097d5c8f1658bf631a14fffd40b3436ca3313eb0bf8cecc41f45",
+      "sha256": "af5b836db730d27c4f81f4b200b3cbee697e8e65eecf900814a384f9ebcab193",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de chalet à louer et de canapé à vendre",
-      "current_keywords": "annonces chalet louer canapé vendre",
-      "visual_label": "Des annonces de chalet à louer et de canapé à vendre",
+      "current_label": "Annonces de location d’un chalet et de vente de meubles",
+      "current_keywords": "annonces chalet location montagne canapé fauteuils vente meubles",
+      "visual_label": "Annonces de location d’un chalet et de vente de meubles",
       "visual_keywords": [
         "annonces",
         "chalet",
-        "louer",
+        "location",
+        "montagne",
         "canapé",
-        "vendre"
+        "fauteuils",
+        "vente",
+        "meubles"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-048.webp",
-      "sha256": "07e2f1d6aec0f9b708cdcd04dbc6ab636c8329216738416f571a881069d80d47",
+      "sha256": "c921bbb1d8cf875578fb45def1049214a0dcdd57d83bdf7750ac3e8b3e39bb94",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de magasin de chaussures et de patinoire",
-      "current_keywords": "annonces magasin chaussures patinoire",
-      "visual_label": "Des annonces de magasin de chaussures et de patinoire",
+      "current_label": "Annonces de magasin de chaussures, patinoire et crêperie",
+      "current_keywords": "annonces magasin de chaussures travaux patinoire crêperie ouverture menu",
+      "visual_label": "Annonces de magasin de chaussures, patinoire et crêperie",
       "visual_keywords": [
         "annonces",
-        "magasin",
-        "chaussures",
-        "patinoire"
+        "magasin de chaussures",
+        "travaux",
+        "patinoire",
+        "crêperie",
+        "ouverture",
+        "menu"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-049.webp",
-      "sha256": "f9b5a9b48a712046567e56529fb18e3e2d2785a43c05f54a2f64a055a0ec350a",
+      "sha256": "2b613601983c4696158ad9aad4217ee325f292853ead5847310dc4e055d531c7",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de coupure d’eau et de cours de yoga",
-      "current_keywords": "annonces coupure eau cours yoga",
-      "visual_label": "Des annonces de coupure d’eau et de cours de yoga",
+      "current_label": "Annonces de coupure d’eau, de cours de yoga et d’atelier de conversation",
+      "current_keywords": "annonces coupure d’eau yoga cours atelier de conversation français horaires",
+      "visual_label": "Annonces de coupure d’eau, de cours de yoga et d’atelier de conversation",
       "visual_keywords": [
         "annonces",
-        "coupure",
-        "eau",
+        "coupure d’eau",
+        "yoga",
         "cours",
-        "yoga"
+        "atelier de conversation",
+        "français",
+        "horaires"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-050.webp",
-      "sha256": "553c26f942dea29486752b8a607483b03c1a4320508a2e40b5e0956ef0cbfdb5",
+      "sha256": "2428ca06416236a69613723e1ca1f7825a6916ed4dc878587a4ffc5b441a3ba6",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de produits de ferme et de tombola de bibliothèque",
-      "current_keywords": "annonces produits ferme tombola bibliothèque",
-      "visual_label": "Des annonces de produits de ferme et de tombola de bibliothèque",
+      "current_label": "Annonces de vente à la ferme et de tombola à la bibliothèque",
+      "current_keywords": "annonces ferme fromage miel Fribourg tombola bibliothèque bons d’achat",
+      "visual_label": "Annonces de vente à la ferme et de tombola à la bibliothèque",
       "visual_keywords": [
         "annonces",
-        "produits",
         "ferme",
+        "fromage",
+        "miel",
+        "Fribourg",
         "tombola",
-        "bibliothèque"
+        "bibliothèque",
+        "bons d’achat"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-051.webp",
-      "sha256": "25dcf13e0e9fb34e1ddee6b62088bc96265eed31b667c147baee1006f66a8b22",
+      "sha256": "bfc6951e023a3e6096870457d074153a402257881eb4a6632f4e3806d035eb31",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de recrutement de restaurant et de pharmacie",
-      "current_keywords": "annonces recrutement restaurant pharmacie",
-      "visual_label": "Des annonces de recrutement de restaurant et de pharmacie",
+      "current_label": "Annonces d’emploi au restaurant et en pharmacie, horaires du guichet communal",
+      "current_keywords": "annonces emploi restaurant Rive serveurs pharmacie guichet commune horaires",
+      "visual_label": "Annonces d’emploi au restaurant et en pharmacie, horaires du guichet communal",
       "visual_keywords": [
         "annonces",
-        "recrutement",
-        "restaurant",
-        "pharmacie"
+        "emploi",
+        "restaurant Rive",
+        "serveurs",
+        "pharmacie",
+        "guichet",
+        "commune",
+        "horaires"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-052.webp",
-      "sha256": "5079b7c9e666621de83e756ec3bf64a22a20ef0f98e164c10f491846356e5700",
+      "sha256": "f8b33cd2be54782166f1114233a8b62d4517b5679f5eeb3192f0df95be04ab60",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Les petites annonces",
       "previous_keywords": "Les petites annonces notice",
-      "current_label": "Des annonces de tablette à vendre et de chat perdu",
-      "current_keywords": "annonces tablette vendre chat perdu",
-      "visual_label": "Des annonces de tablette à vendre et de chat perdu",
+      "current_label": "Annonces de vente d’une tablette et de recherche d’un chat perdu",
+      "current_keywords": "annonces tablette vente chat perdu Minou chat gris récompense",
+      "visual_label": "Annonces de vente d’une tablette et de recherche d’un chat perdu",
       "visual_keywords": [
         "annonces",
         "tablette",
-        "vendre",
-        "chat",
-        "perdu"
+        "vente",
+        "chat perdu",
+        "Minou",
+        "chat gris",
+        "récompense"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/delf-a1v-ce-053.webp",
@@ -41867,25 +41907,26 @@
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/tcf-a0a1-ce-001.webp",
-      "sha256": "dc4dc2625424030116e9beb653411a46abd7a337dcda30a6a5ee5f09a570fb49",
+      "sha256": "67491ff5552bb81b1a2107a0a8de805fa0b86e475abb6bddb865b17e12631682",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "Le rendez-vous",
       "previous_keywords": "Le rendez-vous sms",
-      "current_label": "Un message sur smartphone demandant de venir chercher une personne à la gare",
-      "current_keywords": "message smartphone demandant venir chercher personne gare",
-      "visual_label": "Un message sur smartphone demandant de venir chercher une personne à la gare",
+      "current_label": "Message de Léa sur un rendez-vous à la gare",
+      "current_keywords": "message smartphone Léa train gare rendez-vous boulangerie pain souper",
+      "visual_label": "Message de Léa sur un rendez-vous à la gare",
       "visual_keywords": [
         "message",
         "smartphone",
-        "demandant",
-        "venir",
-        "chercher",
-        "personne",
-        "gare"
+        "Léa",
+        "train",
+        "gare",
+        "rendez-vous",
+        "boulangerie",
+        "pain",
+        "souper"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot033.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/tcf-a1-s1-ce-1.webp",
@@ -42211,23 +42252,25 @@
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/tcf-a1-sem1-ce-3.webp",
-      "sha256": "4055e6f1ebaf05da1fe1b0695f973dcdc51179e0dcab356e306d0bb4071dc546",
+      "sha256": "9fa01212ef70115a997a817d466051b9d0aeefa632f602365bbcfc7bd7d5b82a",
       "collection": "TCF",
       "status": "visually_reviewed",
       "previous_label": "La carte postale",
       "previous_keywords": "La carte postale postcard",
-      "current_label": "Une carte de vacances illustrée d’un chalet et de montagnes",
-      "current_keywords": "carte vacances illustrée chalet montagnes",
-      "visual_label": "Une carte de vacances illustrée d’un chalet et de montagnes",
+      "current_label": "Carte de vacances chez une tante",
+      "current_keywords": "carte vacances tante piscine promenade forêt restaurant Célia",
+      "visual_label": "Carte de vacances chez une tante",
       "visual_keywords": [
         "carte",
         "vacances",
-        "illustrée",
-        "chalet",
-        "montagnes"
+        "tante",
+        "piscine",
+        "promenade",
+        "forêt",
+        "restaurant",
+        "Célia"
       ],
-      "review_note": "Fichier final examiné sur la planche de contrôle de ce lot ; titre et mots-clés limités aux sujets, gestes, objets et décors visibles. Aucun thème de question ou transcription ajouté.",
-      "review_batch": "docs/gallery/revue-mots-cles-tcf-20261123/lot032.json"
+      "review_note": "Version WebP relue le 8 décembre 2026. Les mots-clés reprennent le support et les éléments lisibles dans l’image."
     },
     {
       "path": "/lib/images/tcf/ce-art-generated/tcf-a1-tpa-ce-1.webp",

@@ -40,7 +40,10 @@ export function CeMessageImage({ exercise, genre, title, illustration }: { exerc
     </dl>
     <div className="ce-message-source ce-email-text">{text}</div>
   </div></div>
-  const layouts: Partial<Record<string, string>> = { affiche: '', publicite: 'ce-ad-paper', panneau: 'ce-notice-paper', annonce: 'ce-annonce-paper' }
+  const layouts: Partial<Record<string, string>> = {
+    affiche: '', publicite: 'ce-ad-paper', panneau: 'ce-notice-paper', notice: 'ce-notice-paper',
+    annonce: 'ce-annonce-paper', postcard: 'ce-postcard-paper',
+  }
   if (Object.hasOwn(layouts, medium)) return <div className="ce-message-export"><article
     className={`ce-poster-paper ${layouts[medium]}`.trim()}>
     {title ? <header className="ce-poster-title">{title}</header> : null}
