@@ -3,7 +3,8 @@ import { grammarScenarios } from '@/grammaire/exercises/parcours'
 import { exerciseTypeById, isArchivedMathPractice, typesForTopic } from '@/math/catalog'
 import { FORMES_VOCABULARY, isMathTopicGlossary } from '@/math/glossary-banks'
 import { SHAPE_PROPERTIES_TOPIC } from '@/math/shape-properties'
-import { isTpfFamilyDomain } from '@/tcf/catalog'
+import { isTpfFamilyDomain, TCF_CSC_DOMAIN } from '@/tcf/catalog'
+import { TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import { blockPointsTotal } from '@/tpm/test'
 import {
@@ -56,7 +57,8 @@ export function typeChoicesForBlock(
   if (isTpfFamilyDomain(domain)) {
     const types = typesForTopic(block.topic)
     const placement = domain === 'tpf' && Boolean(tpfPlacementTask(block.exerciseType))
-    return types.filter((type) => Boolean(tpfPlacementTask(type.id)) === placement)
+    return types.filter((type) => Boolean(tpfPlacementTask(type.id)) === placement &&
+      (type.id !== TCF_REGLEMENT_TYPE || domain === TCF_CSC_DOMAIN))
   }
   if (domain === 'soutien-fr') {
     const bankId =

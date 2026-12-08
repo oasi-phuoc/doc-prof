@@ -22,7 +22,7 @@ import {
   type TcfSlotMeta,
 } from './catalog'
 import { isAssociationAnnonce } from './association-documents'
-import { cfrMatchingFor } from './cfr-ce-documents'
+import { cfrMatchingFor, cfrReadingPair } from './cfr-ce-documents'
 import { refreshCscCeSupport } from './ce-falc'
 import { reglementExercise, TCF_REGLEMENT_INSTRUCTION, TCF_REGLEMENT_TYPE } from './ce-reglement'
 import { tcfAudioSrc } from './media'
@@ -649,7 +649,7 @@ function finishTcfExercise(
   if (config.domain === TCF_CSC_DOMAIN && ex.competence === 'CE') ex = refreshCscCeSupport(ex)
   // CE non édité : appliquer le nombre de questions choisi (ordre banque).
   const limited =
-    !edited && ex.competence === 'CE'
+    !edited && ex.competence === 'CE' && !(config.domain === 'tcf-cfr' && cfrReadingPair(ex))
       ? limitTcfCeQuestions(ex, config.tcfQuestionCount)
       : ex
   return withQuestionPoints(limited, config.tcfQuestionPoints)
@@ -802,9 +802,9 @@ export function tryGenerateTcfBlock(
   // PE : la situation (« Vous allez en vacances… ») est le texte élève, pas la grille.
   const peConsigne = tcfPeConsigne(ex)
   const ceCfr = config.domain === 'tcf-cfr' && ex.competence === 'CE'
-  const matching = config.domain === 'tcf-cfr' && ex.competence === 'CE' ? cfrMatchingFor(ex) : undefined
-  const instruction =
-    matching?.instruction ||
+  const matching = ceCfr && ex.competence === 'CE' ? cfrMatchingFor(ex) : undefined
+  const readingPair = ceCfr && ex.competence === 'CE' ? cfrReadingPair(ex) : undefined
+  const instruction = matching ? 'Lisez les documents.' : readingPair ? 'Lisez le document, puis répondez aux questions.' :
     peConsigne ||
     customConsigne ||
     typeConsigne ||
@@ -812,7 +812,11 @@ export function tryGenerateTcfBlock(
     fallbackInstruction
   const sourceItems = matching ? [tcfItem({ kind: 'support', exercise: ex }, true,
     Object.entries(matching.answers).map(([letter, number]) => `${letter} → ${number}`).join(' · '), 6)]
-    : tcfExerciseItems(ex, rng, config.tcfFormModes)
+    : readingPair ? readingPair.flatMap(({ card, exercise }, documentIndex) => [
+      tcfItem({ kind: 'support', exercise: ex, ceCfrDocument: card.number }, false),
+      ...exercise.questions.map((question, index) => questionItem(question, documentIndex * 3 + index + 1,
+        rng, config.tcfFormModes?.[documentIndex * 4 + index + 1], ex.competence, ex.id)),
+    ]) : tcfExerciseItems(ex, rng, config.tcfFormModes)
   let items = sourceItems.map((item) => ({
     ...item,
     tcfExerciseId: ex.id,

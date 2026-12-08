@@ -1,5 +1,5 @@
 import { Fragment, type CSSProperties } from 'react'
-import { FROG_COLORS, numberBounds, type NumberWorkshop } from '@/math/numeracy-workshop'
+import { beamConnections, classifyNumbers, extremeWorkshopNumber, FROG_COLORS, numberBounds, sortedWorkshopNumbers, type NumberWorkshop } from '@/math/numeracy-workshop'
 import { COUNT_PICTURES } from '@/math/counting-collections'
 import { scatterCountingObjects } from '@/math/counting-scatter'
 import { createRng } from '@/math/rng'
@@ -98,6 +98,91 @@ export function NumberBoundsExample({ step }: { step: 10 | 100 }) {
   )
 }
 
+function NumberBetween({ data, solved }: { data: Extract<NumberWorkshop, { kind: 'between' }>; solved: boolean }) {
+  const { lower, upper, ascending, answer } = data
+  const sign = ascending ? '<' : '>'
+  return (
+    <div className="numeracy-between">
+      <span>{ascending ? lower : upper}</span><strong>{sign}</strong>
+      {blank(answer, solved)}
+      <strong>{sign}</strong><span>{ascending ? upper : lower}</span>
+    </div>
+  )
+}
+
+function NumberClassification({ data, solved }: { data: Extract<NumberWorkshop, { kind: 'classification' }>; solved: boolean }) {
+  const { groups, outside } = classifyNumbers(data)
+  return (
+    <div className="numeracy-classification">
+      <div className="numeracy-chips" role="group" aria-label="Nombres à classer">
+        {data.numbers.map(number => <b key={number}>{number}</b>)}
+      </div>
+      <div className="numeracy-classification-bubbles">
+        {data.ranges.map(({ min, max }, index) => (
+          <section key={min} aria-label={`De ${min} à ${max}`}>
+            <p>Minimum <strong>{min}</strong><br />Maximum <strong>{max}</strong></p>
+            {solved && <p>{groups[index]?.join(', ')}</p>}
+          </section>
+        ))}
+      </div>
+      {solved && <p className="numeracy-classification-outside">Hors des bulles · {outside.join(', ')}</p>}
+    </div>
+  )
+}
+
+function NumberSort({ data, solved }: { data: Extract<NumberWorkshop, { kind: 'sort' }>; solved: boolean }) {
+  return (
+    <div className="numeracy-sort">
+      {data.plainNumbers ? <p className="numeracy-sort-plain" aria-label="Nombres à ranger">
+        <strong>{data.numbers.join(' – ')}</strong>
+      </p> : <div className="numeracy-chips" role="group" aria-label="Nombres à ranger">
+        {data.numbers.map(number => <b key={number}>{number}</b>)}
+      </div>}
+      <div className="numeracy-sort-chain" role="group" aria-label="Réponse">
+        {sortedWorkshopNumbers(data).map((number, index) => (
+          <span key={number}>
+            {index > 0 && <strong>{data.ascending ? '<' : '>'}</strong>}
+            {blank(number, solved)}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function NumberExtreme({ data, solved }: { data: Extract<NumberWorkshop, { kind: 'extreme' }>; solved: boolean }) {
+  const answer = extremeWorkshopNumber(data)
+  return (
+    <div className="numeracy-extreme" role="group" aria-label="Nombres à comparer">
+      {data.numbers.map(number => (
+        <b key={number} style={solved && number === answer ? { backgroundColor: data.color } : undefined}>{number}</b>
+      ))}
+    </div>
+  )
+}
+
+export function NumberBetweenExample() {
+  return (
+    <figure className="numeracy-workshop-example">
+      <figcaption>Exemple</figcaption>
+      <NumberBetween data={{ kind: 'between', lower: 124, upper: 131, ascending: true, answer: 128 }} solved />
+    </figure>
+  )
+}
+
+export function NumberCombinationExample() {
+  return (
+    <figure className="numeracy-workshop-example">
+      <figcaption>Exemple</figcaption>
+      <Group data={{
+        kind: 'group',
+        consecutiveNumbers: ['104', '105', '106'],
+        options: [...'061041501'].map(text => ({ text })),
+      }} solved />
+    </figure>
+  )
+}
+
 function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>; solved:boolean }) {
   if (data.frogs) return (
     <div className="numeracy-frog-scene">
@@ -154,11 +239,10 @@ function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>;
     {data.prompt&&!data.circle&&<p>{data.prompt}</p>}
     {data.clues&&<ul>{data.clues.map(clue=><li key={clue}>{clue}</li>)}</ul>}
     {data.circle ? <div className="number-beams">
-      {solved&&[0,1,2].map(pair=>{
-        const ids=data.options.flatMap((option,i)=>option.pair===pair?[i]:[])
-        const start=positions[ids[0]!]!,end=positions[ids[1]!]!
-        return <i key={pair} style={{left:start[0]+'%',top:start[1]+'%',width:Math.hypot(end[0]-start[0],end[1]-start[1])+'%',
-          transform:`rotate(${Math.atan2(end[1]-start[1],end[0]-start[0])}rad)`,background:data.options[ids[0]!]!.color}} />
+      {solved&&beamConnections(data).map(({ from, to, color })=>{
+        const start=positions[from]!,end=positions[to]!
+        return <i key={`${from}-${to}`} aria-hidden style={{left:start[0]+'%',top:start[1]+'%',width:Math.hypot(end[0]-start[0],end[1]-start[1])+'%',
+          transform:`rotate(${Math.atan2(end[1]-start[1],end[0]-start[0])}rad)`,background:color}} />
       })}
       {data.options.map(({text},i)=><b key={i} style={{left:positions[i]![0]+'%',top:positions[i]![1]+'%'}}>{text}</b>)}
     </div> : <div className="numeracy-chips">{data.options.map(({text,color,match},i)=><b key={i} data-match={solved&&match||undefined}
@@ -170,6 +254,10 @@ function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>;
 export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:PreviewMode }) {
   const solved=mode==='answers'
   switch(data.kind){
+    case 'between': return <NumberBetween data={data} solved={solved} />
+    case 'classification': return <NumberClassification data={data} solved={solved} />
+    case 'sort': return <NumberSort data={data} solved={solved} />
+    case 'extreme': return <NumberExtreme data={data} solved={solved} />
     case 'sequence':return <div className="numeracy-sequence"><strong>De {data.step} en {data.step}</strong><div className="numeracy-sequence-cells">
       {data.values.map((value,i)=><span data-solution={solved&&!data.clues.includes(i)||undefined} key={i}>{solved||data.clues.includes(i)?value:' '}</span>)}
     </div></div>

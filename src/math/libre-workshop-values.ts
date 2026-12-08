@@ -1,7 +1,7 @@
 import type { MathEditorModel } from './libre-constructions'
 import { control, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
-import { FROG_COLORS, hasNumberWorkshopFields, numberBounds, numberWorkshopAnswer, type NumberWorkshop } from './numeracy-workshop'
+import { beamConnections, COLOR_BEAMS_MIN_CONNECTIONS, FROG_COLORS, hasNumberWorkshopFields, numberBounds, numberWorkshopAnswer, type NumberWorkshop } from './numeracy-workshop'
 import { buildAngleComparison, buildAreaCutout, buildDrawnSegments, buildMeasuredSegments, buildPointsAtDistance, buildUnitStrip, type MeasurementWorkshop } from './measurement-workshop'
 import { buildHotelChart, buildRailwayChart, buildRainChart, buildSalaryChart, buildSkiChart, chartExerciseTypes, type ReadingChart } from './reading-charts'
 import { numberRiddle } from './number-riddles'
@@ -125,29 +125,12 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
     })
   }
   if (workshop?.kind === 'group' && workshop.circle) {
-    const pairs = [100, 10, 1].map((gap, pair) => {
-      const options = workshop.options.filter(option => option.pair === pair)
-      return { gap, pair, low: Math.min(...options.map(({ text }) => Number(text))) }
-    })
-    const distractors = workshop.options.filter(option => option.pair === undefined)
-    return model([
-      ...pairs.map(({ gap, low }) => control(`Premier nombre · écart de ${gap}`, low, 0, 999 - gap)),
-      ...distractors.map(({ text }, index) => control(`Autre nombre ${index + 1}`, Number(text), 0, 999)),
-    ], (numbers) => {
-      let nextDistractor = pairs.length
-      const options = workshop.options.map(option => ({
-        ...option,
-        text: String(option.pair === undefined ? numbers[nextDistractor++]
-          : numbers[option.pair]! + (Number(option.text) === pairs[option.pair]!.low ? 0 : pairs[option.pair]!.gap)),
-      }))
-      const values = options.map(({ text }) => Number(text))
-      const gaps = pairs.map(({ gap }) => gap)
-      if (new Set(values).size !== values.length || values.some((value, i) =>
-        values.slice(i + 1).some((other, j) => gaps.includes(Math.abs(value - other)) &&
-          (options[i]!.pair === undefined || options[i]!.pair !== options[i + 1 + j]!.pair)))) {
-        return 'Gardez des nombres distincts et une seule paire par écart.'
-      }
-      return updateWorkshop({ ...workshop, options })
+    return model(workshop.options.map(({ text }, index) => control(`Nombre ${index + 1}`, Number(text), 0, 999)), numbers => {
+      if (new Set(numbers).size !== numbers.length) return 'Utilisez des nombres distincts.'
+      const next = { ...workshop, options: workshop.options.map((option, index) => ({ ...option, text: String(numbers[index]!) })) }
+      if (workshop.beamPalette && beamConnections(next).length < COLOR_BEAMS_MIN_CONNECTIONS)
+        return `Gardez au moins ${COLOR_BEAMS_MIN_CONNECTIONS} liaisons possibles.`
+      return updateWorkshop(next)
     })
   }
   if (item.measurementWorkshop) {

@@ -1,5 +1,5 @@
 import type { TcfCeExercise } from '@/tcf/types'
-import { cfrNumberedDocuments } from '@/tcf/cfr-ce-documents'
+import { cfrMatchingFor, cfrNumberedDocuments } from '@/tcf/cfr-ce-documents'
 
 /** Modèles de correspondance : uniquement le support de communication et le texte original. */
 export function CeMessageImage({ exercise, genre, title, illustration }: { exercise: TcfCeExercise; genre: string; title?: string; illustration?: string }) {
@@ -11,7 +11,7 @@ export function CeMessageImage({ exercise, genre, title, illustration }: { exerc
     const documents = cfrNumberedDocuments(text)
     if (documents) return <div className="ce-message-export ce-numbered-export">
       <article className="ce-numbered-paper">
-        {title ? <header className="ce-numbered-title">{title}</header> : null}
+        {title && !cfrMatchingFor(exercise, documents) ? <header className="ce-numbered-title">{title}</header> : null}
         {documents.intro ? <p className="ce-numbered-intro">{documents.intro}</p> : null}
         <div className="ce-numbered-grid">
           {documents.cards.map((card, index) => <section className="ce-numbered-card" key={index}>

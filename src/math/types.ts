@@ -2,6 +2,7 @@ import type { GrammarCoStatement } from '@/grammaire/exercises/co-true-false'
 import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
 
 export type Domain =
+  | 'alicia'
   | 'français'
   | 'algèbre'
   | 'géométrie'
@@ -489,6 +490,7 @@ export type SpatialPractice =
   }
 
 export type MathItem = {
+  aliciaVoca?: import('@/alicia/voca').AliciaVoca
   comparison?: import('./comparison').ComparisonActivity
   counting?: import('./counting').CountingActivity
   pictureMath?: import('./arithmetic-pictures').PictureMathActivity
@@ -1141,6 +1143,11 @@ export type ExerciseBlock = {
   bagObject?: import('./illustrated-arithmetic').BagObject
   numeracyVariant?: string
   beamNumberCount?: number
+  comparisonNumberCount?: number
+  comparisonPlainNumbers?: boolean
+  comparisonGridRows?: number
+  comparisonGridColumns?: number
+  doughBalanceCount?: number
   sequenceIncrement?: number
   reperageVariant?: string
   geometryWorkshopVariant?: string

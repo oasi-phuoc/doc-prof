@@ -1,4 +1,4 @@
-import { COMPARISON_PORTRAIT_LIMIT, comparisonTypes as c, COMPARISON_TOPIC } from './comparison'
+import { COMPARISON_PORTRAIT_LIMIT, comparisonTypes as c, COMPARISON_TOPIC, portraitComparisonInstruction, REPLACEMENT_DIGITS } from './comparison'
 import { countingTypes as n, COUNTING_TOPIC, ENUMERATION_TOPIC } from './counting'
 import { measurementTypes as g, MEASUREMENT_TOPIC } from './measurement-pictures'
 import { pictureMathTypes as p } from './arithmetic-pictures'
@@ -11,10 +11,8 @@ function practice(id: string, topic: string, label: string, instruction: string,
 
 export const comparisonPractices = [
   practice(c.symbol, COMPARISON_TOPIC, 'Quel symbole ?', 'Compare les deux nombres. Écris <, = ou > sur le trait.', 12, 18, 3),
-  practice(c.girls, COMPARISON_TOPIC, 'Comparaison en images · Le plus grand',
-    'Regardez les deux balles de chaque fille. Entourez la balle qui porte le plus grand nombre.', 6, COMPARISON_PORTRAIT_LIMIT, 2),
-  practice(c.boys, COMPARISON_TOPIC, 'Comparaison en images · Le plus petit',
-    'Regardez les deux balles de chaque garçon. Entourez la balle qui porte le plus petit nombre.', 6, COMPARISON_PORTRAIT_LIMIT, 2),
+  practice(c.girls, COMPARISON_TOPIC, 'Comparaison en images', portraitComparisonInstruction(c.girls), 9, COMPARISON_PORTRAIT_LIMIT, 3),
+  practice(c.boys, COMPARISON_TOPIC, 'Comparaison en images · Le plus petit', portraitComparisonInstruction(c.boys), 9, COMPARISON_PORTRAIT_LIMIT, 3),
   practice(c.parcels, COMPARISON_TOPIC, 'Comparer des paquets',
     'Lis le nombre sur chaque paquet. Dans chaque case, entoure le paquet qui contient le plus d’objets.', 9, 18, 3),
   practice(c.ascending, COMPARISON_TOPIC, 'Ordonner les nombres · Du plus petit au plus grand',
@@ -22,7 +20,7 @@ export const comparisonPractices = [
   practice(c.descending, COMPARISON_TOPIC, 'Ordonner les nombres · Du plus grand au plus petit',
     'Lis les nombres. Recopie-les dans les cases, du plus grand au plus petit.', 3, 5),
   practice(c.digits, COMPARISON_TOPIC, 'Replacer les chiffres',
-    'Écris un chiffre dans chaque case vide. Utilise une fois chaque chiffre proposé. Les nombres vont du plus petit au plus grand.', 4, 6),
+    `Dans chaque série, place les chiffres ${REPLACEMENT_DIGITS.join(', ')} dans les cases vides. Utilise chaque chiffre une fois. Les nombres vont du plus petit au plus grand.`, 5, 6),
   practice(c.tickets, COMPARISON_TOPIC, 'Les billets de tombola',
     'Les billets portent les nombres de 1 à 100. Écris un nombre sur chaque billet vide. Les nombres doivent aller du plus petit au plus grand.', 3, 5),
   practice(c.bricks, COMPARISON_TOPIC, 'Entourer les briques',
@@ -31,16 +29,12 @@ export const comparisonPractices = [
     'Le nombre indique combien de noix contient chaque sac. Lis la phrase. Entoure tous les sacs qui conviennent.', 3, 4),
   practice(c.lotto, COMPARISON_TOPIC, 'Loto particulier',
     'Lis les nombres proposés. Pour chaque carte, écris les nombres dans les cases qui conviennent. Écris les autres dans la dernière case. Quel joueur place le plus de nombres ?', 1),
-  practice(g.paper, COMPARISON_TOPIC, 'L’air de rien',
-    'Regarde les deux formes vertes. Quelle forme utilise le plus de papier ? Si elles utilisent autant de papier, écris-le. Explique ta réponse.', 1),
   practice(g.dough, COMPARISON_TOPIC, 'Bonne pâte',
-    'La boule verte a toujours la même masse. Observe le côté qui descend. Pour chaque groupe de balances, dessine la forme la plus lourde.', 1),
-  practice(g.paint, COMPARISON_TOPIC, 'Les peintures',
-    'Regarde les six tableaux. Cherche le tableau où il y a moins de rouge que de blanc. Écris son numéro.', 1),
+    'Sur chaque balance, le plateau de la forme la plus lourde descend. Observe les balances et réponds.', 2, 6),
   practice(g.seesaw, COMPARISON_TOPIC, 'Les balançoires',
     'Regarde les balançoires. La personne la plus lourde est en bas. Qui fait monter les deux autres ?', 1),
   practice(g.weights, COMPARISON_TOPIC, 'Les balances',
-    'Lis les indices. Dessine les cinq formes dans l’ordre, de la plus lourde à la plus légère.', 1),
+    'Lis les indices. Classe les formes de la plus lourde à la plus légère. Écris le rang sous chaque forme.', 1),
 ]
 
 export const countingPractices = [
@@ -99,6 +93,10 @@ export const multiplicationPicturePractices = [
   practice(p.chocolate, 'multiplication', 'Les plaques de chocolat', 'Les plaques sont identiques. Calcule les carrés d’une plaque. Cherche ensuite le nombre total de carrés. Tu peux utiliser la calculatrice.', 2, 3, 2),
 ]
 export const measurementPractices = [
+  practice(g.paper, 'aires', 'L’air de rien',
+    'Regarde les deux formes vertes. Quelle forme utilise le plus de papier ? Si elles utilisent autant de papier, écris-le. Explique ta réponse.', 1),
+  practice(g.paint, 'aires', 'Les peintures',
+    'Regarde les six tableaux. Cherche le tableau où il y a moins de rouge que de blanc. Écris son numéro.', 1),
   practice(g.petanque, MEASUREMENT_TOPIC, 'La pétanque', 'Le petit point rouge est le cochonnet. Compare les longueurs des ficelles avec ta règle. La boule la plus proche gagne. Quelle boule a gagné ?', 1),
   practice(g.beach, MEASUREMENT_TOPIC, 'La plage', 'Mesure chaque distance entre les deux points noirs. Écris les lettres dans l’ordre, de l’enfant le plus proche du rivage au plus éloigné.', 1),
   practice(g.liquid, MEASUREMENT_TOPIC, 'Tous ces récipients', 'Les quatre récipients sont identiques. Entoure celui qui contient le moins d’eau. Classe ensuite les récipients du plus rempli au moins rempli.', 1),
@@ -114,6 +112,7 @@ const picturePracticeById = new Map(picturePractices.map((type) => [type.id, typ
 const a5Capacity: Readonly<Record<string, number>> = {
   [c.symbol]: 15, [c.girls]: COMPARISON_PORTRAIT_LIMIT, [c.boys]: COMPARISON_PORTRAIT_LIMIT, [c.parcels]: 18, [c.ascending]: 4, [c.descending]: 4,
   [c.digits]: 5, [c.tickets]: 4, [c.bricks]: 3, [c.bags]: 3,
+  [g.dough]: 6,
   [n.dots]: 1, [n.bubbles]: 5, [n.arrow]: 5, [n.interval]: 5, [n.write]: 10, [n.choice]: 8, [n.tiles]: 6,
   [p.pyramid]: 9, [p.bricks]: 9, [p.thirty]: 12, [p.twenty]: 12, [p.maze]: 3,
   [p.addBridge]: 8, [p.addRound]: 8, [p.subBridge]: 8, [p.eggs]: 4, [p.counters]: 4,

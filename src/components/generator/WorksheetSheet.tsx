@@ -38,7 +38,7 @@ import { CfrGuidedExample } from '@/components/item-view/cfr-guided'
 import { MathGeometryExample } from '@/components/item-view/guided-geometry'
 import { FundamentalExample } from '@/components/item-view/fundamental-practice'
 import { ShortProblemExample } from '@/components/item-view/short-problems'
-import { NumberBoundsExample } from '@/components/item-view/numeracy-workshop'
+import { NumberBetweenExample, NumberBoundsExample, NumberCombinationExample } from '@/components/item-view/numeracy-workshop'
 import { LogistiqueGlossaryTable, MathGlossaryTable } from '@/components/item-view/glossary-table'
 import { isMathTopicGlossary } from '@/math/glossary-banks'
 import { exerciseTypeById, isDraftPadExercise } from '@/math/catalog'
@@ -636,6 +636,7 @@ export function WorksheetSheet({
               {!evalMode && !continuedSlice && <FundamentalExample exerciseType={block.exerciseType} />}
               {!evalMode && !block.itemOffset && shortProblem && <ShortProblemExample problem={shortProblem} />}
               {!continuedSlice && numberWorkshop?.kind === 'bounds' && <NumberBoundsExample step={numberWorkshop.step} />}
+              {!continuedSlice && numberWorkshop?.kind === 'between' && <NumberBetweenExample />}
               {isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0} show={mode === 'answers'} evaluation={evalMode} /> : <WorksheetItems
                 groupedOperations={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)}
                 study={studyTheory ? { items: block.items, title: exerciseTypeById[block.exerciseType]?.label ?? page.title,
@@ -827,6 +828,7 @@ export function WorksheetSheet({
                   )
                 }))}
               </WorksheetItems>}
+              {!continuedSlice && numberWorkshop?.kind === 'group' && numberWorkshop.consecutiveNumbers && <NumberCombinationExample />}
               {groupQuestion && <CountQuestion question={groupQuestion} solved={mode === 'answers'} />}
             </section>
             </WorksheetSettingsScope>

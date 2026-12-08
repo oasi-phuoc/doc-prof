@@ -1,6 +1,7 @@
 import { canAccessLogistiquePq, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { readAccessAccount } from '@/access'
 import { ficheUsesLogistiquePq } from '@/logistique-pq/access'
+import { ficheUsesAlicia } from '@/alicia/access'
 import { normalizeLegacyAcmBlock } from '@/acm/catalog'
 import { normalizeLegacySanteBlock } from '@/sante/catalog'
 import { freezeLogistiquePages, validLogistiquePages } from '@/logistique/recipe'
@@ -193,7 +194,9 @@ export function parseStagedFiche(value: unknown): StagedFiche | null {
   const user = readSessionUser()
   if (user ? value.sessionOwner !== user.id : typeof value.sessionOwner === 'string') return null
   const recipe = parseFicheRecipe(value.recipe)
-  if (!recipe || (ficheUsesLogistiquePq(value.recipe) && !canAccessLogistiquePq(readAccessAccount()))) return null
+  const account = readAccessAccount()
+  if (!recipe || (!canAccessLogistiquePq(account) && ficheUsesLogistiquePq(value.recipe)) ||
+    (account !== 'admin' && ficheUsesAlicia(value.recipe))) return null
   const activity = value.activity
   const pageIndex = isRecord(activity) ? activity.pageIndex : undefined
   const blockIndex = isRecord(activity) ? activity.blockIndex : undefined

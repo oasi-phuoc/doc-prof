@@ -1,7 +1,7 @@
 import { headingForSlice } from './page-break-heading'
 import { worksheetBlockColumns } from './worksheet-columns'
 import { isWrittenProblem } from './problem-help'
-import { isPortraitComparison } from './comparison'
+import { comparisonSelectionLayout, isPortraitComparison } from './comparison'
 import type { MathItem, WorksheetBlock } from './types'
 
 export function usesMathAutoPagination(domain: string | undefined): boolean {
@@ -18,10 +18,19 @@ type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
   if (item.comparison?.kind === 'parcels') return a5 ? 40 : 90
+  if (item.comparison?.kind === 'bricks') return 32 + comparisonSelectionLayout(item.comparison).rows.length * 28
+  if (item.comparison?.kind === 'bags') return 35 + comparisonSelectionLayout(item.comparison).rows.length * (a5 ? 57 : 80)
+  if (item.comparison?.kind === 'lotto') return a5 ? 400 : 530
+  if (item.measurement?.kind === 'dough') return a5 ? 170 : 220
+  if (item.measurement?.kind === 'weights') return a5 ? 165 : 190
   if (isPortraitComparison(block.exerciseType)) return a5 ? 65 : 145
   if (item.numberWorkshop?.kind === 'base-ten') return a5 ? 153 : 180
   if (item.numberWorkshop?.kind === 'sequence') return 38
   if (item.numberWorkshop?.kind === 'bounds') return 46
+  if (item.numberWorkshop?.kind === 'between') return 46
+  if (item.numberWorkshop?.kind === 'classification') return 175
+  if (item.numberWorkshop?.kind === 'sort') return 100
+  if (item.numberWorkshop?.kind === 'extreme') return 62
   if (item.numberWorkshop) return 130
   if (item.pictureMath || item.countingCase || item.mentalPractice) return a5 ? 205 : 265
   if (item.baseTen) return 220
@@ -70,7 +79,9 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
     let start = 0
     while (start < block.items.length) {
       let end = start
-      const exampleHeight = block.items[0]?.numberWorkshop?.kind === 'bounds' ? 150 : 0
+      const workshop = block.items[0]?.numberWorkshop
+      const exampleHeight = workshop?.kind === 'bounds' ? 150 : workshop?.kind === 'between' ? 76
+        : workshop?.kind === 'group' && workshop.consecutiveNumbers ? 115 : 0
       let sliceHeight = start === 0 ? metrics?.first ?? headingHeight + exampleHeight : metrics?.continued ?? 16
       while (end < block.items.length) {
         const row = block.items.slice(end, end + columns)

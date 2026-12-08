@@ -3,7 +3,7 @@ import type { MathItem } from './types'
 
 export const COMPARISON_TOPIC = 'comparaison'
 export const COMPARISON_THEORY = 'math-theorie-comparaison'
-export const COMPARISON_PORTRAIT_LIMIT = 8
+export const COMPARISON_PORTRAIT_LIMIT = 18
 export const comparisonTypes = {
   symbol: 'comparaison-symbole',
   girls: 'comparaison-ballons-grand',
@@ -18,15 +18,32 @@ export const comparisonTypes = {
   lotto: 'comparaison-loto',
 } as const
 export const isPortraitComparison = (type: string) => type === comparisonTypes.girls || type === comparisonTypes.boys
+export const portraitComparisonVariants = { filles: 'Filles · Le plus grand', garcons: 'Garçons · Le plus petit' } as const
+export const selectionComparisonVariants = { petits: 'Plus petits que', grands: 'Plus grands que', entre: 'Entre deux nombres' } as const
+export const SELECTION_ROW_COUNTS = [1, 2, 3, 4] as const
+export const SELECTION_COLUMN_COUNTS = [2, 3, 4, 5, 6, 7, 8] as const
+
+export function comparisonSelectionSize(rows?: number, columns?: number) {
+  return { rows: SELECTION_ROW_COUNTS.find(count => count === rows) ?? 3,
+    columns: SELECTION_COLUMN_COUNTS.find(count => count === columns) ?? 4 }
+}
+
+const usesBoys = (type: string, variant?: string) => type === comparisonTypes.boys || variant === 'garcons'
+
+export function portraitComparisonInstruction(type: string, variant?: string) {
+  return usesBoys(type, variant) ? 'Pour chaque garçon, entoure la balle qui porte le plus petit nombre.'
+    : 'Pour chaque fille, entoure la balle qui porte le plus grand nombre.'
+}
 export const COMPARISON_ASSETS = '/lib/images/maths/comparaison/'
+export const REPLACEMENT_DIGITS = ['1', '2', '3', '4', '5'] as const
 
 export const compareSign = (left: number, right: number) => left < right ? '<' : left > right ? '>' : '='
 
-type Selection = { kind: 'bricks' | 'bags'; numbers: number[]; selected: number[] }
+type Selection = { kind: 'bricks' | 'bags'; numbers: number[]; selected: number[]; arrangement?: { rows: number[][]; columns: number } }
 export type ComparisonActivity =
   | { kind: 'girls' | 'boys' | 'parcels'; left: number; right: number; selected: 'left' | 'right'; portrait: number }
   | { kind: 'ordering'; ascending: boolean; numbers: number[]; solution: number[]; showCue: boolean }
-  | { kind: 'digits'; digits: string[]; slots: string[][]; solution: string[][] }
+  | { kind: 'digits'; digits: readonly string[]; slots: string[][]; solution: string[][]; sharedDigits?: true }
   | { kind: 'tickets'; numbers: number[]; blanks: number[] }
   | Selection
   | { kind: 'lotto'; numbers: number[]; cards: { name: string; groups: { label: string; matches: number[] }[] }[] }
@@ -39,49 +56,18 @@ function item(comparison: ComparisonActivity, answer: string, prompt?: string): 
   return { layout: 'comparison-activity', comparison, prompt, answer }
 }
 
-function countDigitSolutions(slots: string[][], available: string[]) {
-  const blanks = slots.flatMap((digits, number) => digits.flatMap((digit, position) => digit ? [] : [{ number, position }]))
-  const working = slots.map((digits) => [...digits])
-  let solutions = 0
-  function visit(index: number, remaining: string[]) {
-    if (solutions > 1) return
-    if (index === blanks.length) {
-      const numbers = working.map((digits) => Number(digits.join('')))
-      if (numbers.every((value, i) => value >= 10 && (i === 0 || value > numbers[i - 1]!))) solutions++
-      return
-    }
-    const { number, position } = blanks[index]!
-    for (const digit of new Set(remaining)) {
-      if (position === 0 && digit === '0') continue
-      working[number]![position] = digit
-      const left = [...remaining]
-      left.splice(left.indexOf(digit), 1)
-      visit(index + 1, left)
-    }
-  }
-  visit(0, available)
-  return solutions
-}
-
 function missingDigits(rng: Rng, index: number) {
-  const length = index % 3 === 0 ? 3 : index % 3 === 1 ? 4 : 5
-  for (let attempt = 0; attempt < 150; attempt++) {
-    const values = distinct(rng, length, 11, 89).sort((a, b) => a - b)
-    const solution = values.map((value) => String(value).split(''))
-    const slots = solution.map((digits) => digits.map((digit, position) => position === 0 ? '' : digit))
-    slots.forEach((digits, i) => {
-      if (attempt < 100 && rng() < .45) {
-        digits[0] = solution[i]![0]!
-        digits[1] = ''
-      }
-    })
-    const digits = shuffle(rng, solution.flatMap((value, i) => value.filter((_, j) => !slots[i]![j])))
-    if (countDigitSolutions(slots, digits) === 1) return item({ kind: 'digits', slots, digits, solution }, values.join(' < '))
-  }
-  const tens = distinct(rng, length, 1, 9).sort((a, b) => a - b).map(String)
-  const units = Array.from({ length }, () => String(int(rng, 0, 9)))
-  const solution = tens.map((digit, i) => [digit, units[i]!])
-  return item({ kind: 'digits', slots: units.map((digit) => ['', digit]), digits: shuffle(rng, tens), solution },
+  const anchor = index % 2 === 0 ? -1 : int(rng, 1, 3)
+  const candidates = REPLACEMENT_DIGITS.map((_, i) => i).filter(i => i !== anchor && i !== anchor - 1)
+  const doubleBlank = anchor < 0 ? -1 : shuffle(rng, candidates)[0]!
+  const solution = REPLACEMENT_DIGITS.map((tens, i) => {
+    // Deux terminaisons en 9 autour de la borne fixent les dizaines restantes.
+    const unit = i === anchor || i === anchor - 1 ? '9'
+      : i === doubleBlank ? REPLACEMENT_DIGITS[anchor]! : String(int(rng, 0, 9))
+    return [tens, unit]
+  })
+  const slots = solution.map(([tens, unit], i) => i === anchor ? [tens!, unit!] : ['', i === doubleBlank ? '' : unit!])
+  return item({ kind: 'digits', slots, digits: REPLACEMENT_DIGITS, solution, sharedDigits: true },
     solution.map((value) => value.join('')).join(' < '))
 }
 
@@ -89,20 +75,36 @@ const selectionInstructions = [
   (low: number) => `Entoure les nombres plus petits que ${low}.`,
   (low: number) => `Entoure les nombres plus grands que ${low}.`,
   (low: number, high: number) => `Entoure les nombres plus grands que ${low} et plus petits que ${high}.`,
-  (low: number, high: number) => `Entoure les nombres plus petits que ${low} ou plus grands que ${high}.`,
 ]
-function selection(rng: Rng, index: number, kind: Selection['kind']) {
-  const low = int(rng, 28, 52)
-  const high = low + int(rng, 19, 32)
-  const rule = index % selectionInstructions.length
-  const numbers = shuffle(rng, [
-    ...distinct(rng, 3, 10, low - 1), low,
-    ...distinct(rng, 3, low + 1, high - 1), high,
-    ...distinct(rng, 2, high + 1, 99),
-  ])
-  const selected = numbers.filter((value) =>
-    rule === 0 ? value < low : rule === 1 ? value > low : rule === 2 ? value > low && value < high : value < low || value > high)
-  return item({ kind, numbers, selected }, selected.join(', '), selectionInstructions[rule]!(low, high))
+function selectionRows(numbers: number[], columns: number, staggered: boolean) {
+  const rows: number[][] = []
+  for (let offset = 0; offset < numbers.length;) {
+    const length = columns - (staggered ? rows.length % 2 : 0)
+    rows.push(numbers.slice(offset, offset + length))
+    offset += length
+  }
+  return rows
+}
+
+export function comparisonSelectionLayout(activity: Selection) {
+  const columns = activity.kind === 'bricks' ? 4 : 5
+  return activity.arrangement ?? { columns, rows: selectionRows(activity.numbers, columns, activity.kind === 'bricks') }
+}
+
+function comparisonSelection(kind: Selection['kind'], rng: Rng, variant?: string, gridRows?: number, gridColumns?: number) {
+  const { rows, columns } = comparisonSelectionSize(gridRows, gridColumns)
+  const staggered = kind === 'bricks'
+  const total = rows * columns - (staggered ? Math.floor(rows / 2) : 0)
+  const rule = variant === 'grands' ? 1 : variant === 'entre' ? 2 : 0
+  const low = int(rng, 38, 52)
+  const high = low + int(rng, 24, 34)
+  const matches = (value: number) => rule === 0 ? value < low : rule === 1 ? value > low : low < value && value < high
+  const pool = Array.from({ length: 90 }, (_, index) => index + 10)
+  const selected = shuffle(rng, pool.filter(matches)).slice(0, Math.ceil(total / 2))
+  const others = shuffle(rng, pool.filter(value => !matches(value))).slice(0, total - selected.length)
+  const numbers = shuffle(rng, [...selected, ...others])
+  return item({ kind, numbers, selected, arrangement: { rows: selectionRows(numbers, columns, staggered), columns } },
+    numbers.filter(matches).join(', '), selectionInstructions[rule]!(low, high))
 }
 
 const names = ['Natacha', 'Sara', 'Daniel', 'Amira', 'Bao', 'Noé', 'Lina', 'Tiago', 'Noor']
@@ -121,6 +123,9 @@ function lotto(rng: Rng) {
     [{ label: 'Plus petit que 20', test: (n: number) => n < 20 },
       { label: 'De 20 à 49', test: (n: number) => n >= 20 && n < 50 },
       { label: 'Plus grand que 70 et plus petit que 80', test: (n: number) => n > 70 && n < 80 }],
+    [{ label: 'Plus petit que 25', test: (n: number) => n < 25 },
+      { label: 'De 45 à 63', test: (n: number) => n >= 45 && n <= 63 },
+      { label: 'Plus grand que 74', test: (n: number) => n > 74 }],
   ]
   const cards = shuffle(rng, names).slice(0, rules.length).map((name, i) => {
     const groups = rules[i]!.map(({ label, test }) => ({ label, matches: numbers.filter(test) }))
@@ -130,14 +135,16 @@ function lotto(rng: Rng) {
   })
   const counts = cards.map(({ groups }) => groups.slice(0, -1).reduce((sum, { matches }) => sum + matches.length, 0))
   const answer = cards.filter((_, i) => counts[i] === Math.max(...counts)).map(({ name }) => name).join(', ')
-  return item({ kind: 'lotto', numbers, cards }, answer)
+  return { ...item({ kind: 'lotto', numbers, cards }, answer), hideItemNumber: true }
 }
 
-export function comparisonItems(type: string, count: number, rng: Rng): MathItem[] | undefined {
+export function comparisonItems(type: string, count: number, rng: Rng, variant?: string, gridRows?: number, gridColumns?: number): MathItem[] | undefined {
   const entry = Object.entries(comparisonTypes).find(([, id]) => id === type)
   if (!entry) return
-  const kind = entry[0] as keyof typeof comparisonTypes
   const portraits = isPortraitComparison(type)
+  const kind = portraits ? usesBoys(type, variant) ? 'boys' : 'girls' : entry[0] as keyof typeof comparisonTypes
+  const portraitPairs = portraits ? shuffle(rng, Array.from({ length: 28 }, (_, i) => i + 2).flatMap(left =>
+    Array.from({ length: 30 - left }, (_, i) => [left, left + i + 1] as const))) : []
   return Array.from({ length: portraits ? Math.min(count, COMPARISON_PORTRAIT_LIMIT) : count }, (_, index) => {
     if (kind === 'symbol') {
       const left = int(rng, 1, index < 5 ? 30 : 99)
@@ -146,7 +153,8 @@ export function comparisonItems(type: string, count: number, rng: Rng): MathItem
       return { layout: 'compare', left: String(a), right: String(b), answer: compareSign(a, b), cscTask: { kind: 'compare-line' } }
     }
     if (kind === 'girls' || kind === 'boys' || kind === 'parcels') {
-      const [left, right] = distinct(rng, 2, kind === 'parcels' ? 10 : 2, kind === 'parcels' ? 99 : 30) as [number, number]
+      const [left, right] = kind === 'parcels' ? distinct(rng, 2, 10, 99) as [number, number]
+        : shuffle(rng, portraitPairs[index]!) as [number, number]
       const pickLeft = kind === 'boys' ? left < right : left > right
       return { ...item({ kind, left, right, selected: pickLeft ? 'left' : 'right', portrait: index % 2 }, String(pickLeft ? left : right)),
         ...(portraits ? { hideItemNumber: true } : {}) }
@@ -165,7 +173,7 @@ export function comparisonItems(type: string, count: number, rng: Rng): MathItem
       while (numbers.length < 7) numbers.push(numbers.at(-1)! + int(rng, 2, 6))
       return item({ kind, numbers, blanks: [1, 2, 4, 6] }, numbers.join(' < '), `${names[index % names.length]} classe ses billets.`)
     }
-    if (kind === 'bricks' || kind === 'bags') return selection(rng, index, kind)
+    if (kind === 'bricks' || kind === 'bags') return comparisonSelection(kind, rng, variant, gridRows, gridColumns)
     return lotto(rng)
   })
 }

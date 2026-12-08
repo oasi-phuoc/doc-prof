@@ -69,12 +69,14 @@ import {
 import { TCM_CFR_EXERCISE_TYPES, TCM_CFR_TOPICS } from '@/tcm-cfr/catalog'
 import { TCM_CSC_EXERCISE_TYPES, TCM_CSC_TOPICS } from '@/tcm-csc/catalog'
 import { VOCABULAIRE_EXERCISE_TYPES, VOCABULAIRE_TOPICS } from '@/vocabulaire/catalog'
+import { ALICIA_VOCA_TOPIC, ALICIA_VOCA_TYPE } from '@/alicia/voca'
 
 // Thèmes des anciennes fiches, disponibles uniquement quand le glossaire correspondant est actif.
 const legacyAlgebraGlossaryTopic: Topic = { id: 'glossaire-algebre', label: 'Glossaire', domain: 'algèbre' }
 const legacyGeometryGlossaryTopic: Topic = { id: 'glossaire-geometrie', label: 'Glossaire', domain: 'géométrie' }
 
 export const topics: Topic[] = [
+  ALICIA_VOCA_TOPIC,
   { id: 'tpm-info', label: 'Informations', domain: 'tpm' },
   ...TCF_TOPICS,
   { id: 'nombres', label: 'Nombres naturels', domain: 'algèbre' },
@@ -209,9 +211,15 @@ const subtractionTheoryTypes = subtractionTheories.map(({ id, lesson }) =>
 
 // Ces types restent résolus par leur identifiant pour les fiches déjà enregistrées.
 const archivedWorksheetPracticeIds = new Set(['nombres-encadrements-et-intervalles', 'nombres-droite-indice-manquant'])
+const archivedComparisonIds = new Set<string>([comparisonTypes.symbol, comparisonTypes.boys,
+  comparisonTypes.ascending, comparisonTypes.descending, comparisonTypes.tickets, 'comparaison-balancoires'])
+
 const archivedMathPractices = [
   ...worksheetPracticeTypes.filter(({ id }) => archivedWorksheetPracticeIds.has(id)),
-  ...comparisonPractices.filter(({ id }) => id === comparisonTypes.symbol),
+  ...comparisonPractices.filter(({ id }) => archivedComparisonIds.has(id)),
+  t(mentalTypes.pond, COMPARISON_TOPIC, 'Nénuphars · Traverser l’étang', 'Tracer un chemin avec des résultats inférieurs à 50 ou supérieurs à 100.',
+    'Trace un chemin pour les grenouilles. Le résultat de chaque calcul du chemin doit être plus petit que 50 ou plus grand que 100. Avance en haut, en bas, à gauche ou à droite.',
+    'texte', { preferredColumns: 1, preferredCount: 1, maxCount: TRAIL_MAX_COUNT, supportsNumberRange: false }),
   geometryWorkshopType(COMPARISON_WORKSHOP, COMPARISON_TOPIC, 'Comparer et classer', 'Comparer par écarts, place, intervalles ou ordre.', COLOR_BEAMS_MAX_DISCS, 24),
   geometryWorkshopType(comparisonWorkshopExercise('encadrer'), COMPARISON_TOPIC, 'Encadrer par 10 ou 100', 'Encadrer entre deux graduations.', 6, 24),
   theoryType(ARCHIVED_WRITE_NUMBERS_THEORY, 'nombres', mathTheoryUnitForType(ARCHIVED_WRITE_NUMBERS_THEORY)!.label),
@@ -560,10 +568,16 @@ export const exerciseTypes: ExerciseType[] = [
   geometryWorkshopType(NUMBER_TAGS, 'nombres', 'Relier les étiquettes', 'Associer des écritures différentes du même nombre.', 8, 24),
   geometryWorkshopType(THROWING_GAME, 'nombres', 'Jeu de lancers', 'Calculer les points obtenus dans des cases de 1, 10 et 100 points.', 1, THROWING_GAME_MAX_QUESTIONS),
   geometryWorkshopType(NUMBER_RIDDLES, 'nombres', 'Qui suis-je ?', 'Identifier un nombre avec des indices sur ses chiffres.', 3, NUMBER_RIDDLE_MAX_QUESTIONS),
-  ...Object.entries(COMPARISON_WORKSHOP_EXERCISES).map(([variant, label]) => geometryWorkshopType(
-    comparisonWorkshopExercise(variant), COMPARISON_TOPIC, label, label,
-    variant === 'faisceaux' ? COLOR_BEAMS_MAX_DISCS : 6,
-    variant === 'faisceaux' ? COLOR_BEAMS_MAX_DISCS : variant === 'place' ? NUMBER_PLACEMENT_MAX_QUESTIONS : 24)),
+  ...Object.entries(COMPARISON_WORKSHOP_EXERCISES).map(([variant, label]) => {
+    const bounds = variant === 'encadrer-10' || variant === 'encadrer-100'
+    const between = variant === 'entre'
+    const type = geometryWorkshopType(
+      comparisonWorkshopExercise(variant), COMPARISON_TOPIC, label, label,
+      variant === 'faisceaux' ? COLOR_BEAMS_MAX_DISCS : bounds ? 12 : between ? 2 : variant === 'ranger' ? 3 : 6,
+      variant === 'faisceaux' ? COLOR_BEAMS_MAX_DISCS : variant === 'place' ? NUMBER_PLACEMENT_MAX_QUESTIONS : 24,
+    )
+    return bounds || between ? { ...type, preferredColumns: 2 } : type
+  }),
   t('nombres-chiffres', 'nombres', 'Écrire en chiffres', 'Le nombre est écrit en lettres, on l’écrit en chiffres.', 'Écrivez chaque nombre en chiffres.', 'texte', { preferredColumns: 1 }),
   t('nombres-lettres', 'nombres', 'Écrire en lettres', 'Le nombre est écrit en chiffres, on l’écrit en lettres (Suisse romande).', 'Écrivez chaque nombre en lettres.', 'texte', { preferredColumns: 1 }),
   t('nombres-groupements', 'nombres', 'Compter par groupements', 'Lire une collection de plaques, barres et unités mélangées.', 'Écris le total d’unités et le nombre de dizaines complètes.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 12, supportsNumberRange: false }),
@@ -704,13 +718,10 @@ export const exerciseTypes: ExerciseType[] = [
     { preferredColumns: 2 },
   ),
 
-  ...comparisonPractices.filter(({ id }) => id !== comparisonTypes.symbol),
+  ...comparisonPractices.filter(({ id }) => !archivedComparisonIds.has(id)),
   t(mentalTypes.sums, COMPARISON_TOPIC, 'Estimer des sommes · Vrai ou faux', 'Comparer et estimer des sommes.',
     'Coche Vrai ou Faux pour chaque phrase. Fais-le sans poser les calculs.',
     'texte', { preferredColumns: 1, preferredCount: 5, maxCount: 25, supportsNumberRange: false }),
-  t(mentalTypes.pond, COMPARISON_TOPIC, 'Nénuphars · Traverser l’étang', 'Tracer un chemin avec des résultats inférieurs à 50 ou supérieurs à 100.',
-    'Trace un chemin pour les grenouilles. Le résultat de chaque calcul du chemin doit être plus petit que 50 ou plus grand que 100. Avance en haut, en bas, à gauche ou à droite.',
-    'texte', { preferredColumns: 1, preferredCount: 1, maxCount: TRAIL_MAX_COUNT, supportsNumberRange: false }),
   ...countingPractices,
   ...measurementPractices,
   ...worksheetPracticeTypes.filter(({ id }) => !archivedWorksheetPracticeIds.has(id)),
@@ -1152,6 +1163,7 @@ export const exerciseTypes: ExerciseType[] = [
   ...TPF_PLACEMENT_TYPES,
   ...GRAMMAIRE_EXERCISE_TYPES,
   ...VOCABULAIRE_EXERCISE_TYPES,
+  ALICIA_VOCA_TYPE,
   ...SOCIETE_EXERCISE_TYPES,
   ...SCHOOL_EXERCISE_TYPES,
   ...SANTE_EXERCISE_TYPES,
@@ -1346,6 +1358,7 @@ export function defaultPage(domain: Domain = 'algèbre'): PageConfigLike {
     type.id === FORMES_VOCABULARY ? type.preferredCount! :
     domain === 'jeux' ||
     domain === 'calligraphie' ||
+    domain === 'alicia' ||
     isTpfFamilyDomain(domain) ||
     domain === 'grammaire' ||
     isLogistiqueDomain(domain) ||

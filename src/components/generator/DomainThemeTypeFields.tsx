@@ -25,7 +25,7 @@ import { UNDERSTAND_PROBLEM } from '@/math/problem-study'
 import { FRISE_PALETTES, FRISE_TYPE, type FrisePalette } from '@/logique/frise'
 import { TcfCeFormatControl, TcfCeTextFontControl } from './TcfCeFormatControl'
 import { ceFalcTextFor } from '@/tcf/ce-falc'
-import { cfrMatchingFor } from '@/tcf/cfr-ce-documents'
+import { cfrMatchingFor, cfrReadingPair } from '@/tcf/cfr-ce-documents'
 import { MAX_REGLEMENT_COUNT, reglementCount, TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { PhraseImageLabelControls } from './PhraseImageLabelControls'
 import { GrammarCoLevelControl } from './GrammarCoLevelControl'
@@ -40,6 +40,7 @@ import { defaultGrammarCoLevel, grammarCoEntries, hasGrammarCoTheme } from '@/gr
 import { grammarSkillGroupForType, grammarSkillSupports, grammarTypeForMenu } from '@/grammaire/exercises/skill-banks'
 import { grammarScenarioFor, grammarScenarios } from '@/grammaire/exercises/parcours'
 import { ACCESS_DOMAIN_OPTIONS, ACTIVE_DOMAIN_OPTIONS } from '@/access'
+import { ALICIA_DOMAIN } from '@/alicia/access'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { applyType, clearLibreContentFreeze } from '@/components/generator/page-helpers'
 import { DIFFICULTY_OPTIONS } from '@/math/difficulty'
@@ -225,7 +226,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     : santePractice?.kind === 'ecouter' ? santePractice.anatomy : undefined
   const showTcfBank = isTcf && frenchAssessment !== 'standard'
   const isReglement = activeBlock.exerciseType === TCF_REGLEMENT_TYPE
-  const hasReglement = activePage.domain === 'tcf-csc' || activePage.domain === 'tcf-cfr'
   const tcfAudioSlotCount = tcfCoAudioSlotCount(activeBlock.exerciseType)
   const shownTcf = isTcf ? tcfExerciseOnConfig(worksheets, pageIndex, safeBlockIndex) ?? activeBlock.tcfExercise : undefined
   function changeTcfSource(patch: Partial<ExerciseBlock>) {
@@ -306,12 +306,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const ceExercise = ceSupport?.kind === 'support' && ceSupport.exercise.competence === 'CE' ? ceSupport.exercise : undefined
   const isCscReading = activePage.domain === 'tcf-csc'
   const isCfrMatching = Boolean(activePage.domain === 'tcf-cfr' && ceExercise && cfrMatchingFor(ceExercise))
-  const ceCanUseImage = Boolean(ceExercise && (isCscReading || activePage.domain === 'tcf-cfr' || curriculumReading)
-    && ceArtFor(ceExercise, activePage.domain === 'tcf-cfr'))
+  const cfrPair = activePage.domain === 'tcf-cfr' && ceExercise ? cfrReadingPair(ceExercise) : undefined
+  const ceCanUseImage = Boolean(ceExercise && (cfrPair
+    ? cfrPair.every(({ exercise }) => ceArtFor(exercise, true))
+    : (isCscReading || activePage.domain === 'tcf-cfr' || curriculumReading) && ceArtFor(ceExercise, activePage.domain === 'tcf-cfr')))
   const ceCanUseFalc = Boolean(ceExercise && isCscReading && ceFalcTextFor(ceExercise))
-  const cfrReglement = activePage.domain === 'tcf-cfr' ? visibleTypeChoices.find(type => type.id === TCF_REGLEMENT_TYPE) : undefined
-  const menuChoices = cfrReglement ? visibleTypeChoices.flatMap(type => type.id === TCF_REGLEMENT_TYPE ? []
-    : type.id === 'tcf-ce-ex-3' ? [cfrReglement, type] : [type]) : visibleTypeChoices
   const preferredCeFormat = activeBlock.tcfCeFormat ?? (activePage.domain === 'société' ? 'image' : 'texte')
   const ceShowsImage = preferredCeFormat === 'image' && ceCanUseImage
   const ceFormat = ceShowsImage ? 'image' : preferredCeFormat === 'falc' && ceCanUseFalc ? 'falc' : 'texte'
@@ -354,22 +353,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   ),
                 )}
               </SelectBox>}
-              {isTcf && !isReglement && (showTcfBank || onChooseAssessmentActivity) && <TcfActivityPicker
-                typeId={activeBlock.exerciseType} niveau={tcfNiveau} sameLevel={activePage.domain === TCF_B1_DOMAIN}
-                placement={Boolean(placementTask)} bankId={activeBlock.tcfBankId}
-                firstAudio={activeBlock.tcfAudioSlots?.[0]} exercise={shownTcf}
-                hideQuestionCount={isCfrMatching}
-                normalSettings={!libreMode && showTcfBank && !placementTask ? {
-                  scenario: activeBlock.tcfScenario,
-                  questionCount: activeBlock.tcfQuestionCount,
-                  filterThemes: tcfAudioSlotCount == null && tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) == null &&
-                    (shownTcf?.competence === 'PE' || shownTcf?.competence === 'PO'),
-                  onQuestionCount: (count) => {
-                    if (canReplaceActivitySupport(activeBlock)) updatePage({ tcfQuestionCount: count, tcfExercise: undefined })
-                  },
-                } : undefined}
-                onChange={changeTcfSource}
-              />}
               {grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock} onChange={updatePage} />}
               {grammarScenario && <SelectBox label="Parcours" value={grammarScenario.type.id} onChange={(id) => {
                 const next = grammarScenarioFor(id)
@@ -386,7 +369,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   themes={available} activeBlock={activeBlock} updatePage={updatePage} defaultPoints={pointsPerQuestion}
                   applyQuestionIncrease={applyQuestionIncrease}
                   items={blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items ?? []} />
-              ) : isTpmLike || frenchAssessment || (available.length < 2 && !interview) ? null : (
+              ) : isTpmLike || frenchAssessment || (available.length < 2 && !interview && activePage.domain !== ALICIA_DOMAIN) ? null : (
                 <SelectBox
                   label={isTcf ? 'Compétence' : 'Thème'}
                   value={soutienSelection?.theme.id ?? activeBlock.topic}
@@ -557,9 +540,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   updatePage(patch)
                 }}
               >
-                {(interviewPost?.subjects ?? menuChoices)
-                  .filter((type) => (type.id !== TCF_REGLEMENT_TYPE || hasReglement) &&
-                    (!isTcf || tcfSlotShownInMenu(type.id, tcfNiveau)))
+                {(interviewPost?.subjects ?? visibleTypeChoices)
+                  .filter((type) => !isTcf || tcfSlotShownInMenu(type.id, tcfNiveau))
                   .map((type) => {
                     const pending = logisticsDomain && logistiqueEligibleCount(type.id) === 0
                     return (
@@ -570,6 +552,22 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   })}
               </SelectBox>
               )}
+              {isTcf && !isReglement && (showTcfBank || onChooseAssessmentActivity) && <TcfActivityPicker
+                typeId={activeBlock.exerciseType} niveau={tcfNiveau} sameLevel={activePage.domain === TCF_B1_DOMAIN}
+                placement={Boolean(placementTask)} bankId={activeBlock.tcfBankId}
+                firstAudio={activeBlock.tcfAudioSlots?.[0]} exercise={shownTcf}
+                hideQuestionCount={isCfrMatching || Boolean(cfrPair)}
+                normalSettings={!libreMode && showTcfBank && !placementTask ? {
+                  scenario: activeBlock.tcfScenario,
+                  questionCount: activeBlock.tcfQuestionCount,
+                  filterThemes: tcfAudioSlotCount == null && tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) == null &&
+                    (shownTcf?.competence === 'PE' || shownTcf?.competence === 'PO'),
+                  onQuestionCount: (count) => {
+                    if (canReplaceActivitySupport(activeBlock)) updatePage({ tcfQuestionCount: count, tcfExercise: undefined })
+                  },
+                } : undefined}
+                onChange={changeTcfSource}
+              />}
               {isReglement ? <>
                 <SelectBox label="Nombre de panneaux" value={String(reglementCount(activeBlock.tcfReglementCount))}
                   onChange={value => updatePage({ tcfReglementCount: Number(value) })}>

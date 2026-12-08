@@ -2,6 +2,7 @@ import { FICHE_BODY_MAX_CHARS, validLibreMetadata, validLibreRaster } from '../.
 import { validLogistiqueCataloguePages } from '../../../src/logistique/catalog'
 import { canAccessLogistiquePq, canonicalLogistiqueDomain, isLogistiquePqDomain, logistiqueAccessDomains, LOGISTIQUE_DOMAIN_OPTIONS, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '../../../src/logistique/domains'
 import { ficheUsesLogistiquePq } from '../../../src/logistique-pq/access'
+import { ALICIA_DOMAIN, ficheUsesAlicia } from '../../../src/alicia/access'
 import { createPersonalAccount, handleAccounts, logistiqueSession, parsePersonalDomains, personalUser, safeEqual, type AccountsEnv } from './accounts'
 import { handleCompetitionRequest, type CompetitionEnv } from './competition'
 export { ClassroomCompetitionRoom } from './competition'
@@ -32,6 +33,7 @@ type Account = 'admin' | 'full' | 'partial' | 'log'
 const FULL_TEST_DOMAINS = ['tcf-csc', 'tcf-cfr', 'tcf-b1', 'tcm-csc', 'tcm-cfr'] as const
 
 const ADMIN_ONLY = new Set([
+  ALICIA_DOMAIN,
   'tpf',
   'tcf-csc',
   'tcf-cfr',
@@ -69,6 +71,7 @@ function migrateTpmToken(value: string): string {
 }
 
 const ALL_DOMAINS = [
+  ALICIA_DOMAIN,
   'français',
   'algèbre',
   'géométrie',
@@ -95,7 +98,7 @@ const ALL_DOMAINS = [
 ] as const
 
 const MAX_BODY = FICHE_BODY_MAX_CHARS
-const PERSONAL_DOMAIN_GRANTS = ALL_DOMAINS.filter((domain) => domain !== LOGISTIQUE_PQ_DOMAIN)
+const PERSONAL_DOMAIN_GRANTS = ALL_DOMAINS.filter((domain) => domain !== LOGISTIQUE_PQ_DOMAIN && domain !== ALICIA_DOMAIN)
 
 function corsHeaders(request: Request): Headers {
   const headers = new Headers()
@@ -209,9 +212,16 @@ function allowedDomains(account: Account, env: Env): Set<string> {
 function canAccess(account: Account, domains: string[], env: Env, personalDomains?: ReadonlySet<string>): boolean {
   if (domains.length === 0) return false
   const allowed = personalDomains ?? allowedDomains(account, env)
-  return domains.every((domain) => isLogistiquePqDomain(domain)
-    ? canAccessLogistiquePq(account)
-    : account === 'admin' && !personalDomains ? domain.length > 0 && domain.length < 40 : allowed.has(domain))
+  return domains.every((domain) => {
+    if (domain === ALICIA_DOMAIN) return account === 'admin'
+    if (isLogistiquePqDomain(domain)) return canAccessLogistiquePq(account)
+    return account === 'admin' && !personalDomains ? domain.length > 0 && domain.length < 40 : allowed.has(domain)
+  })
+}
+
+function canAccessRecipe(account: Account, recipe: unknown): boolean {
+  return (account === 'admin' || !ficheUsesAlicia(recipe)) &&
+    (canAccessLogistiquePq(account) || !ficheUsesLogistiquePq(recipe))
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -251,6 +261,7 @@ function domainsOf(recipe: Record<string, unknown>): string[] {
     if (!domains.includes(domain)) domains.push(domain)
   }
   if (!domains.some(isLogistiquePqDomain) && ficheUsesLogistiquePq(recipe)) domains.push(LOGISTIQUE_PQ_DOMAIN)
+  if (!domains.includes(ALICIA_DOMAIN) && ficheUsesAlicia(recipe)) domains.push(ALICIA_DOMAIN)
   return domains
 }
 
@@ -516,7 +527,7 @@ export default {
             if (!scope || !canAccess(account, scope, env, personalDomains)) return []
             if (readOnly && personalDomains && !canAccess('full', scope, env)) return []
             const fiche = toClient(row, domains, readOnly)
-            if (!canAccessLogistiquePq(account) && ficheUsesLogistiquePq(fiche.recipe)) return []
+            if (!canAccessRecipe(account, fiche.recipe)) return []
             return [fiche]
           })
         return privateJson(request, 200, { fiches })
@@ -564,7 +575,7 @@ export default {
       if (!existing) return json(request, 404, { error: 'Cette fiche n’existe plus.' })
       const existingDomains = JSON.parse(existing.domains) as string[]
       if (!canAccess(account, existingDomains, env, personalDomains) ||
-          (!canAccessLogistiquePq(account) && ficheUsesLogistiquePq(JSON.parse(existing.recipe)))) {
+          !canAccessRecipe(account, JSON.parse(existing.recipe))) {
         return json(request, 403, { error: 'Ce compte ne peut pas modifier cette fiche.' })
       }
 

@@ -1,10 +1,11 @@
 import type { MathItem, WorksheetBlock } from './types'
 import { isGuidedColumnType, isSingleColumnPractice } from './guided-practice'
 import { isFundamentalPractice, SHAPE_PRACTICE } from './fundamental-practice'
-import { BASE_TEN_EXCHANGES, isComparisonWorkshop, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS } from './numeracy-workshop'
+import { BASE_TEN_EXCHANGES, isComparisonWorkshop, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, SORT_NUMBERS } from './numeracy-workshop'
 import { MISSING_SIGNS } from './illustrated-arithmetic'
 import { READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
-import { isPortraitComparison } from './comparison'
+import { comparisonTypes } from './comparison'
+import { measurementTypes } from './measurement-pictures'
 
 const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
   'vocab-table', 'letter-grid', 'syllable-table', 'vocab-match', 'syllable-complete',
@@ -14,11 +15,13 @@ const internalGridLayouts: ReadonlySet<MathItem['layout']> = new Set([
 
 export function worksheetBlockColumns({ columns, exerciseType, items }: WorksheetBlock): number {
   if (exerciseType === NUMBER_RIDDLES || exerciseType === BASE_TEN_EXCHANGES || exerciseType === 'nombres-groupements' || exerciseType === NUMBER_TAGS) return 1
-  if (exerciseType === READ_PROBLEM || isPortraitComparison(exerciseType)) return 2
+  if (exerciseType === READ_PROBLEM) return 2
   if (isComparisonWorkshop(exerciseType) && items.some(({ numberWorkshop }) => numberWorkshop?.kind === 'group' && numberWorkshop.circle)) {
     return items.length > 1 ? 2 : 1
   }
-  if (exerciseType === NUMBER_LINE || exerciseType === NUMBER_SEQUENCE || exerciseType === MISSING_SIGNS) return 1
+  if (exerciseType === NUMBER_LINE || exerciseType === NUMBER_SEQUENCE || exerciseType === MISSING_SIGNS ||
+      exerciseType === SORT_NUMBERS || exerciseType === comparisonTypes.bricks || exerciseType === comparisonTypes.bags ||
+      exerciseType === measurementTypes.dough) return 1
   if (exerciseType === UNDERSTAND_PROBLEM || items.some(item => (item.lineOperands?.length ?? 0) > 2)) return 1
   if (isSingleColumnPractice(exerciseType) ||
     (isFundamentalPractice(exerciseType) && exerciseType !== SHAPE_PRACTICE) ||

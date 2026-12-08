@@ -1,4 +1,5 @@
 import { MeasurementWorkshopView } from './item-view/measurement-workshop'
+import { AliciaVocaView } from './item-view/alicia-voca'
 import { WorksheetPracticeView } from './item-view/worksheet-practice'
 import { ReadingChartView } from './item-view/reading-chart'
 import { MentalPracticeView } from './item-view/mental-practice'
@@ -241,7 +242,7 @@ export function ItemView({
   /** Inline (ex. substitution) : brouillon seulement si le chip grille est branché. */
   const isInlineDraft = item.layout === 'inline' && Boolean(onToggleDraftGrid)
   const isDraftPad = isProblem || isEquation || isGeoCalc || isAlgebraDraft || isInlineDraft
-  const isStackedText = item.layout === 'text' && !item.problemStudy && !item.numberDrawing && !item.countingCase && !item.figureConstruction && !item.geometryWorkshop && !item.numberWorkshop && !item.trail && !item.snackTable && !item.illustratedArithmetic && !isProblem && !item.rectangleMeasures && !item.translationPractice && !item.sionMap && !item.cfrGuided
+  const isStackedText = item.layout === 'text' && !item.aliciaVoca && !item.problemStudy && !item.numberDrawing && !item.countingCase && !item.figureConstruction && !item.geometryWorkshop && !item.numberWorkshop && !item.trail && !item.snackTable && !item.illustratedArithmetic && !isProblem && !item.rectangleMeasures && !item.translationPractice && !item.sionMap && !item.cfrGuided
   const isOralSelect = item.layout === 'select' && item.selectVariant === 'oral'
   const resolvedOralMode = oralAnswerMode ?? item.answerMode ?? 'qcm'
   const oralItem = isOralSelect ? { ...item, answerMode: resolvedOralMode } : item
@@ -428,6 +429,7 @@ export function ItemView({
       </WorksheetSettings>
       {item.coordScene || santeNumberInside || (hideNumber && itemLabel===undefined) || seriesNumber!==undefined ? null : <div className="item-number">{itemLabel ?? (grammarPart?.kind==='question'?grammarPart.number:index + 1)}.</div>}
       <div className="item-content">
+        {item.aliciaVoca && <AliciaVocaView word={item.aliciaVoca} />}
         {item.logistiqueNarrative && <p className="logistique-narrative-passage">{item.logistiqueNarrative}</p>}
         {assessmentPoints && <p className="logistique-assessment-points">{assessmentPoints}</p>}
         {item.layout === 'acm' && item.acm ? <AcmActivityView activity={item.acm} stepOffset={item.acmStepOffset} /> : null}

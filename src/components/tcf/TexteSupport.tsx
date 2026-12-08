@@ -1,6 +1,6 @@
 import { ceArtFor } from '@/tcf/ce-art'
 import { ceFalcTextFor } from '@/tcf/ce-falc'
-import { cfrMatchingFor, cfrNumberedDocuments } from '@/tcf/cfr-ce-documents'
+import { cfrMatchingFor, cfrNumberedDocuments, cfrReadingPair } from '@/tcf/cfr-ce-documents'
 import { textFontFamily, type CeTextFontId } from '@/typography/font-families'
 import { CePoster } from './CePoster'
 import { useWorksheetImageSource, WorksheetImage } from '@/components/WorksheetImage'
@@ -145,12 +145,22 @@ function MotsBanque({ mots }: { mots?: string[] }) {
 }
 
 /** Support de l’exercice : document à lire, audio, images, consignes de production. */
-export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ceTextFont }: { exercise: TcfExercise; mode: PreviewMode; ceFormat?: TcfCeFormat; ceCfr?: boolean; ceTextFont?: CeTextFontId }) {
+export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ceCfrDocument, ceTextFont }: { exercise: TcfExercise; mode: PreviewMode; ceFormat?: TcfCeFormat; ceCfr?: boolean; ceCfrDocument?: number; ceTextFont?: CeTextFontId }) {
   const falcText = ceFormat === 'falc' && ex.competence === 'CE' ? ceFalcTextFor(ex) : undefined
   const ceDoc = (children: ReactNode) => <div className={falcText ? 'tcf-ce-doc is-falc' : 'tcf-ce-doc'}
     style={ex.competence === 'CE' && ceTextFont ? { fontFamily: textFontFamily(ceTextFont) } : undefined}>{children}</div>
   const banque = <MotsBanque mots={ex.mots_banque} />
   if (ceCfr && ex.type_exercice === 'annonce') {
+    if (ceCfrDocument != null) {
+      const part = cfrReadingPair(ex)?.find(({ card }) => card.number === ceCfrDocument)
+      if (part) {
+        if (ceFormat === 'image' && ceArtFor(part.exercise, true)) return <CePoster exercise={part.exercise} ceCfr />
+        return ceDoc(<section className="tcf-cfr-card">
+          <p className="tcf-cfr-card-label">{part.card.heading}</p>
+          <Paragraphs text={part.card.text} />
+        </section>)
+      }
+    }
     const documents = cfrNumberedDocuments(ex.support.texte)
     if (documents) {
       const matching = cfrMatchingFor(ex, documents)
@@ -159,7 +169,7 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
       return ceDoc(<div className="tcf-assoc tcf-cfr-documents">
         {banque}
         {showImage ? <CePoster exercise={ex} ceCfr /> : <>
-          {ex.support.titre ? <p className="tcf-annonce-title"><SheetCopy text={ex.support.titre} /></p> : null}
+          {!matching && ex.support.titre ? <p className="tcf-annonce-title"><SheetCopy text={ex.support.titre} /></p> : null}
           {ex.support.image ? <TcfImage src={ex.support.image} alt={ex.support.titre} /> : null}
           <Paragraphs text={documents.intro} />
           <div className="tcf-cfr-cards">
@@ -169,16 +179,22 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
             </section>)}
           </div>
         </>}
-        {matching ? <table className="tcf-assoc-people tcf-cfr-people">
-          <thead><tr><th scope="col">{documents.profileTitle}</th><th scope="col">{matching.label}</th></tr></thead>
-          <tbody>{matching.profiles.map(({ letter, text }) => {
-            const fill = mode === 'answers' ? matching.answers[letter] ?? '—' : null
-            return <tr key={letter}>
-              <th scope="row"><strong className="tcf-assoc-letter">{letter}.</strong> <SheetCopy text={text} /></th>
-              <td><span className="tcf-assoc-answer">N° : <span className="answer-line-field tcf-assoc-num-line">{fill ?? '\u00a0'}</span></span></td>
-            </tr>
-          })}</tbody>
-        </table> : documents.profiles.map(({ letter, text }) =>
+        {matching ? <>
+          <p className="tcf-cfr-people-instruction">
+            Pour chaque personne, écrivez le numéro du document qui lui correspond.{' '}
+            <strong>Laissez deux lignes sans réponse.</strong>
+          </p>
+          <table className="tcf-assoc-people tcf-cfr-people">
+            <thead><tr><th scope="col">{documents.profileTitle}</th><th scope="col">{matching.label}</th></tr></thead>
+            <tbody>{matching.profiles.map(({ letter, text }) => {
+              const fill = mode === 'answers' ? matching.answers[letter] ?? '—' : null
+              return <tr key={letter}>
+                <th scope="row"><strong className="tcf-assoc-letter">{letter}.</strong> <SheetCopy text={text} /></th>
+                <td><span className="tcf-assoc-answer">N° : <span className="answer-line-field tcf-assoc-num-line">{fill ?? '\u00a0'}</span></span></td>
+              </tr>
+            })}</tbody>
+          </table>
+        </> : documents.profiles.map(({ letter, text }) =>
           <p className="tcf-text" key={letter}><strong>{letter}.</strong> <SheetCopy text={text} /></p>
         )}
       </div>)

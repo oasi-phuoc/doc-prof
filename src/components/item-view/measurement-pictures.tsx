@@ -1,4 +1,4 @@
-import { paperFigures, volumeLabels, type MeasurementPicture } from '@/math/measurement-pictures'
+import { doughVariants, paperFigures, volumeLabels, type MeasurementPicture } from '@/math/measurement-pictures'
 import { PictureAnswer, PictureSprite } from './picture-elements'
 
 type Point = readonly [number, number]
@@ -18,25 +18,44 @@ function Shape({ value, x = 0, y = 0 }: { value: string; x?: number; y?: number 
     {value === 'disque' ? <circle r="8" {...props} /> : value === 'carré' ? <rect x="-7" y="-7" width="14" height="14" {...props} /> :
       value === 'triangle' ? <path d="M0-9 9 7H-9Z" {...props} /> :
       value === 'croix' ? <path d="M-3-9H3V-3H9V3H3V9H-3V3H-9V-3H-3Z" {...props} /> :
+      value === 'étoile' ? <path d="M0-10 3-3 10-3 5 2 7 9 0 5-7 9-5 2-10-3-3-3Z" {...props} /> :
+      value === 'losange' ? <path d="M0-10 8 0 0 10-8 0Z" {...props} /> :
       <path d="M0 8Q-15-4-6-8Q-2-9 0-4Q2-9 6-8Q15-4 0 8Z" {...props} />}
   </g>
 }
 
-function Scale({ object, difference }: { object: string; difference: number }) {
+function Scale({ object, difference, right }: { object: string; difference: number; right?: string }) {
   const dy = Math.sign(difference) * 10
+  const description = right ? `À gauche, ${object}. À droite, ${right}. Le plateau ${dy > 0 ? 'de gauche' : 'de droite'} descend.`
+    : `${object} : ${dy > 0 ? 'son plateau descend' : dy < 0 ? 'son plateau monte' : 'les plateaux sont à la même hauteur'}`
   return <svg className="picture-scale" viewBox="0 0 106 76" role="img"
-    aria-label={`${object} : ${dy > 0 ? 'son plateau descend' : dy < 0 ? 'son plateau monte' : 'les plateaux sont à la même hauteur'}`}>
+    aria-label={description}>
     <path d="M53 14v53m-15 2h30" fill="none" stroke="#8e5d18" strokeWidth="3" />
     <path d={`M14 ${25 + dy}Q27 ${33 + dy} 53 21Q79 ${33 - dy} 92 ${25 - dy}`} fill="none" stroke="#ac791f" strokeWidth="2" />
     <path d={`M14 ${25 + dy}l-12 26h24zm78 ${-2 * dy}l-12 26h24z`} fill="none" stroke="#7a5928" />
     <path d={`M2 ${51 + dy}h24q-12 12-24 0 M80 ${51 - dy}h24q-12 12-24 0`} fill="#e6ad42" stroke="#8e5d18" />
     <Shape value={object} x={14} y={43 + dy} />
-    <circle cx="92" cy={43 - dy} r="8" fill="#5faf32" stroke="#286026" />
+    {right ? <Shape value={right} x={92} y={43 - dy} /> : <circle cx="92" cy={43 - dy} r="8" fill="#5faf32" stroke="#286026" />}
   </svg>
 }
 
 function rankedLine(values: string[], show: boolean) {
   return <div className="picture-slots">{values.map((value) => <PictureAnswer key={value} value={show ? value : undefined} />)}</div>
+}
+
+function ShapeAnswerTable({ choices, show, order, answer }: {
+  choices: readonly string[]; show: boolean; order?: readonly string[]; answer?: string
+}) {
+  return <table className="picture-dough-options" aria-label={order ? 'Rang de chaque forme' : 'Formes à cocher'}>
+    <thead><tr>{choices.map(shape => <th scope="col" key={shape}>
+      <svg viewBox="-12 -12 24 24" aria-hidden="true"><Shape value={shape} /></svg>
+      <span>{shape}</span>
+    </th>)}</tr></thead>
+    <tbody><tr>{choices.map(shape => <td key={shape}>
+      {order ? <span className="picture-dough-rank">{show ? order.indexOf(shape) + 1 : null}</span>
+        : <span className="picture-dough-box">{show && shape === answer ? '✓' : null}</span>}
+    </td>)}</tr></tbody>
+  </table>
 }
 
 export function MeasurementPictureView({ activity, show, answer }: { activity: MeasurementPicture; show: boolean; answer: string }) {
@@ -92,7 +111,18 @@ export function MeasurementPictureView({ activity, show, answer }: { activity: M
     <p>{show ? answer : 'Ma réponse et mon explication'}</p>
     {!show && <div className="picture-writing-lines"><PictureAnswer /><PictureAnswer /></div>}
   </div>
-  if (activity.kind === 'dough') return <div className="picture-dough">{activity.groups.map((group, i) => <section key={i}>
+  if (activity.kind === 'dough' && activity.question) {
+    const { variant, comparisons, choices, order } = activity.question
+    const choice = variant === 'lourde' || variant === 'legere'
+    return <section className="picture-dough picture-dough-question">
+      <div className="picture-scale-row">{comparisons.map(({ left, right, heavier }) =>
+        <Scale key={left + right} object={left} right={right} difference={heavier === left ? 1 : -1} />)}</div>
+      {choice ? <p>La forme la plus {variant === 'lourde' ? 'lourde' : 'légère'} est…</p>
+        : <p>Classe les formes {doughVariants[variant].toLowerCase()}. Écris le rang sous chaque forme.</p>}
+      <ShapeAnswerTable choices={choices} order={choice ? undefined : order} answer={answer} show={show} />
+    </section>
+  }
+  if (activity.kind === 'dough') return <div className="picture-dough">{activity.groups.map((group, i) => <section className="picture-dough-question" key={i}>
     <div className="picture-scale-row">{group.map(({ shape, weight }) => <Scale key={shape} object={shape} difference={weight - 5} />)}</div>
     <p>La forme la plus lourde est <PictureAnswer value={show ? [...group].sort((a, b) => b.weight - a.weight)[0]?.shape : undefined} />.</p>
   </section>)}</div>
@@ -124,6 +154,7 @@ export function MeasurementPictureView({ activity, show, answer }: { activity: M
         <span>est plus {heavier ? 'lourd' : 'léger'} que</span>
         <svg viewBox="0 0 22 22" role="img" aria-label={right}><Shape value={right} x={11} y={11} /></svg>
       </li>)}</ul>
-    {rankedLine(activity.order, show)}
+    <ShapeAnswerTable choices={activity.choices ?? activity.order.toSorted((a, b) => a.localeCompare(b, 'fr'))}
+      order={activity.order} show={show} />
   </div>
 }

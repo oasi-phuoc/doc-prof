@@ -10,7 +10,7 @@
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 815
+    "height": 763
   },
   {
     "id": "tcf-a2j-s1-ce-2",
@@ -62,7 +62,7 @@
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 641
+    "height": 589
   },
   {
     "id": "tcf-a2j-s2-ce-2",
@@ -114,7 +114,7 @@
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 676
+    "height": 624
   },
   {
     "id": "tcf-a2-s1-ce-2",
@@ -322,7 +322,7 @@
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 710
+    "height": 658
   },
   {
     "id": "tcf-a2-sa-ce-2",
@@ -374,7 +374,7 @@
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 710
+    "height": 658
   },
   {
     "id": "tcf-a2-sb-ce-2",
@@ -426,7 +426,7 @@
     "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
     "documentLayout": "compact",
     "width": 1240,
-    "height": 676
+    "height": 624
   },
   {
     "id": "tcf-a2-sc-ce-2",
@@ -2299,5 +2299,109 @@
     "documentLayout": "compact",
     "width": 1240,
     "height": 977
+  },
+  {
+    "id": "tcf-a2-s1-ce-3-doc1",
+    "label": "À la boulangerie",
+    "src": "/lib/images/tcf/cfr-ce-art/tcf-a2-s1-ce-3-doc1.webp",
+    "sourceKey": "{\"support\":{\"titre\":\"Document 1\",\"texte\":\"Règles du magasin\\n– Enlever tous les produits non vendus hier.\\n– Mettre les invendus à la poubelle.\\n– Nettoyer la vitrine avec du produit désinfectant.\\n– Aller à la cuisine chercher les nouveaux gâteaux.\\n– Mettre les gâteaux dans la vitrine.\\n– Laver les plats sales avec le produit vaisselle.\\n– Mettre les prix devant chaque gâteau.\\n– Se laver les mains avec le savon.\",\"image\":null},\"scene\":\"À la boulangerie\",\"theme\":\"Test blanc A2 · série 1 · À la boulangerie\"}",
+    "genre": "annonce",
+    "engine": "document-render",
+    "fontFamily": "URW Gothic",
+    "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
+    "width": 1240,
+    "height": 746
+  },
+  {
+    "id": "tcf-a2-s1-ce-3-doc2",
+    "label": "À la boulangerie",
+    "src": "/lib/images/tcf/cfr-ce-art/tcf-a2-s1-ce-3-doc2.webp",
+    "sourceKey": "{\"support\":{\"titre\":\"Document 2\",\"texte\":\"Recette de la tarte à la pêche\\n1. Faire une pâte à tarte (farine + eau + beurre).\\n2. Étaler la pâte à tarte.\\n3. Mettre les pêches en morceaux sur la pâte.\\n4. Battre les œufs avec le sucre.\\n5. Mettre le beurre mou.\\n6. Ajouter le jus et le zeste de citron vert pour finir la crème.\\n7. Mettre la crème par-dessus les fruits.\\n8. Faire cuire au four pendant 30 minutes à 180 °C.\",\"image\":null},\"scene\":\"À la boulangerie\",\"theme\":\"Test blanc A2 · série 1 · À la boulangerie\"}",
+    "genre": "annonce",
+    "engine": "document-render",
+    "fontFamily": "URW Gothic",
+    "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
+    "width": 1240,
+    "height": 746
+  },
+  {
+    "id": "tcf-a2-sa-ce-3-doc1",
+    "label": "À la bibliothèque",
+    "src": "/lib/images/tcf/cfr-ce-art/tcf-a2-sa-ce-3-doc1.webp",
+    "sourceKey": "{\"support\":{\"titre\":\"Document 1\",\"texte\":\"Pour faire une nouvelle carte\\n– Demandez à la personne sa pièce d’identité + 1 photo.\\n– Complétez un formulaire sur l’ordinateur.\\n– Imprimez le formulaire.\\n– Faites-le signer à la personne.\\n– Préparez une carte de bibliothèque en écrivant le nom et le prénom.\\n– Ajoutez le numéro d’abonné qui se trouve en haut à droite du formulaire.\\n– Collez la photo sur la carte d’abonné.\",\"image\":null},\"scene\":\"À la bibliothèque\",\"theme\":\"Test blanc A2 · série A · À la bibliothèque\"}",
+    "genre": "annonce",
+    "engine": "document-render",
+    "fontFamily": "URW Gothic",
+    "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
+    "width": 1240,
+    "height": 746
+  },
+  {
+    "id": "tcf-a2-sa-ce-3-doc2",
+    "label": "À la bibliothèque",
+    "src": "/lib/images/tcf/cfr-ce-art/tcf-a2-sa-ce-3-doc2.webp",
+    "sourceKey": "{\"support\":{\"titre\":\"Document 2\",\"texte\":\"Procédure pour le retour des livres\\n→ Demander la carte de bibliothèque.\\n→ Taper le code d’abonné dans l’ordinateur.\\n→ Vérifier le nombre de livres que la personne doit rendre.\\n→ Contrôler les livres (pas abîmés, pas de page déchirée) : s’il y a un problème avec un livre, appelez le directeur.\\n→ Écrire dans l’ordinateur que les livres sont rendus.\\n→ Ranger les livres dans la bibliothèque.\",\"image\":null},\"scene\":\"À la bibliothèque\",\"theme\":\"Test blanc A2 · série A · À la bibliothèque\"}",
+    "genre": "annonce",
+    "engine": "document-render",
+    "fontFamily": "URW Gothic",
+    "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
+    "width": 1240,
+    "height": 699
+  },
+  {
+    "id": "tcf-a2-sb-ce-3-doc1",
+    "label": "Le club de sport",
+    "src": "/lib/images/tcf/cfr-ce-art/tcf-a2-sb-ce-3-doc1.webp",
+    "sourceKey": "{\"support\":{\"titre\":\"Document 1\",\"texte\":\"Message de Paul\\nMarie, je dois partir, peux-tu nettoyer la salle ? Commence par passer l’aspirateur dans toutes les salles : cours collectifs + appareils de musculation. Lave les vitres avec le produit bleu et les appareils avec le produit désinfectant. Ramasse les objets oubliés et rapporte-les à l’accueil. Enfin, vérifie qu’il y a du savon et du papier dans les toilettes.\\nMerci et bon courage.\\nPaul\",\"image\":null},\"scene\":\"Le club de sport\",\"theme\":\"Test blanc A2 · série B · À la salle de sport\"}",
+    "genre": "annonce",
+    "engine": "document-render",
+    "fontFamily": "URW Gothic",
+    "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
+    "width": 1240,
+    "height": 699
+  },
+  {
+    "id": "tcf-a2-sb-ce-3-doc2",
+    "label": "Le club de sport",
+    "src": "/lib/images/tcf/cfr-ce-art/tcf-a2-sb-ce-3-doc2.webp",
+    "sourceKey": "{\"support\":{\"titre\":\"Document 2\",\"texte\":\"Numéros utiles\\nSi un appareil de sport est cassé : contactez le technicien au 06 78 89 89 78.\\nSi vous voyez un problème dans la salle (peinture ou électricité) : appelez le réparateur au 01 56 78 78 89 et prévenez aussi le directeur.\\nSi un client est malade, contactez le docteur Doussi (06 78 54 56 56).\\nSi un client fait un malaise, téléphonez immédiatement au numéro 15.\",\"image\":null},\"scene\":\"Le club de sport\",\"theme\":\"Test blanc A2 · série B · À la salle de sport\"}",
+    "genre": "annonce",
+    "engine": "document-render",
+    "fontFamily": "URW Gothic",
+    "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
+    "width": 1240,
+    "height": 653
+  },
+  {
+    "id": "tcf-a2-sc-ce-3-doc1",
+    "label": "La recette",
+    "src": "/lib/images/tcf/cfr-ce-art/tcf-a2-sc-ce-3-doc1.webp",
+    "sourceKey": "{\"support\":{\"titre\":\"Document 1\",\"texte\":\"Gâteau au chocolat\\nPréchauffez le four 15 minutes à 180 degrés.\\n– Mélangez les œufs (jaunes et blancs) avec le sucre, puis ajoutez le beurre.\\n– Mettez la farine, puis tout doucement le lait.\\n– Faites cuire le chocolat à feu doux et mélangez-le avec la préparation.\\n– Surveillez la cuisson.\\n– Piquez un couteau au bout de 35 minutes pour vérifier que le gâteau est cuit.\",\"image\":null},\"scene\":\"La recette\",\"theme\":\"Test blanc A2 · série C · Recette et message\"}",
+    "genre": "annonce",
+    "engine": "document-render",
+    "fontFamily": "URW Gothic",
+    "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
+    "width": 1240,
+    "height": 792
+  },
+  {
+    "id": "tcf-a2-sc-ce-3-doc2",
+    "label": "La recette",
+    "src": "/lib/images/tcf/cfr-ce-art/tcf-a2-sc-ce-3-doc2.webp",
+    "sourceKey": "{\"support\":{\"titre\":\"Document 2\",\"texte\":\"Message de Maria\\nCoucou !\\nAvant de partir, peux-tu donner à manger au chat ? Il a besoin de 2 cuillères de pâté, qui se trouve dans le frigo.\\nIl faut aussi sortir la poubelle et mettre un nouveau sac (tu en trouveras dans le grand placard).\\nAh, et n’oublie pas de fermer les volets des chambres à l’étage, à cause du soleil.\\nBonne journée !\\nMaria\",\"image\":null},\"scene\":\"La recette\",\"theme\":\"Test blanc A2 · série C · Recette et message\"}",
+    "genre": "annonce",
+    "engine": "document-render",
+    "fontFamily": "URW Gothic",
+    "fontHash": "04318316cee29950805110c9c8949eea189ef5575132881f4d4d7e03e5299903",
+    "documentLayout": "compact",
+    "width": 1240,
+    "height": 792
   }
 ]

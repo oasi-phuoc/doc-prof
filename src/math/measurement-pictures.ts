@@ -13,15 +13,29 @@ export const measurementTypes = {
   weights: 'comparaison-masses-formes',
 } as const
 
+export const DOUGH_BALANCE_COUNTS = [2, 3, 4, 5, 6] as const
+export const doughVariants = {
+  lourde: 'La plus lourde', legere: 'La plus légère',
+  decroissant: 'De la plus lourde à la plus légère', croissant: 'De la plus légère à la plus lourde',
+} as const
+export type DoughVariant = keyof typeof doughVariants
+export function doughBalanceCount(value?: number) {
+  return DOUGH_BALANCE_COUNTS.find(count => count === value) ?? 3
+}
+
+type ShapeComparison = { left: string; right: string; heavier: string }
+type DoughQuestion = { variant: DoughVariant; comparisons: ShapeComparison[]; choices: string[]; order: string[] }
+
 export type MeasurementPicture =
   | { kind: 'petanque'; balls: { color: string; name: string; x: number; y: number; distance: number }[] }
   | { kind: 'beach'; children: { label: string; distance: number; shore: number }[]; order: string[] }
   | { kind: 'liquid'; heights: number[]; order: string[] }
   | { kind: 'paper'; mirror?: boolean; pair?: [number, number] }
-  | { kind: 'dough'; groups: { shape: string; weight: number }[][] }
+  | { kind: 'dough'; groups: { shape: string; weight: number }[][]; question?: never }
+  | { kind: 'dough'; question: DoughQuestion; groups?: never }
   | { kind: 'paint'; pictures: number[]; answer: number }
   | { kind: 'seesaw'; names: string[]; pairs: { left: string; right: string; heavier: string }[] }
-  | { kind: 'weights'; order: string[]; comparisons: { left: string; right: string; heavier: boolean }[] }
+  | { kind: 'weights'; order: string[]; choices?: string[]; comparisons: { left: string; right: string; heavier: boolean }[] }
 
 export const volumeLabels = ['A', 'B', 'C', 'D', 'E']
 // Les sommets se trouvent sur un quadrillage de 3 × 3. La même géométrie sert au corrigé.
@@ -45,12 +59,23 @@ export function paperFigureArea(index: number): number {
 
 const colors = [['#bd8405', 'jaune'], ['#087baf', 'bleue'], ['#328922', 'verte'], ['#7847ad', 'violette']] as const
 export const weightShapes = ['disque', 'carré', 'triangle', 'croix', 'cœur']
+const rankingShapes = [...weightShapes, 'étoile']
+const doughShapes = [...rankingShapes, 'losange']
 
-export function measurementPictures(type: string, count: number, rng: Rng): MathItem[] | undefined {
+// Les cinq comparaisons consécutives fixent l’ordre. Dix indices supplémentaires
+// et deux sens de lecture donnent vingt modèles.
+const consecutiveWeights = rankingShapes.slice(1).map((_, i) => [i, i + 1] as const)
+const additionalWeights = rankingShapes.flatMap((_, heavy) =>
+  rankingShapes.slice(heavy + 2).map((_, index) => [heavy, heavy + 2 + index] as const))
+const weightTemplates = [false, true].flatMap(reverse => additionalWeights.map(extra =>
+  [...consecutiveWeights, extra].map(([higher, lower], i) => ({ higher, lower, heavier: (i % 2 === 0) !== reverse }))))
+
+export function measurementPictures(type: string, count: number, rng: Rng, variant?: string, balanceCount?: number): MathItem[] | undefined {
   const entry = Object.entries(measurementTypes).find(([, id]) => id === type)
   if (!entry) return
   const kind = entry[0] as keyof typeof measurementTypes
-  return Array.from({ length: count }, () => {
+  const templates = kind === 'weights' ? shuffle(rng, weightTemplates) : weightTemplates
+  return Array.from({ length: count }, (_, index) => {
     function item(measurement: MeasurementPicture, answer: string): MathItem {
       return { layout: 'measurement-picture', measurement, answer }
     }
@@ -85,10 +110,17 @@ export function measurementPictures(type: string, count: number, rng: Rng): Math
       return item({ kind, pair: [left, right] }, `${result} A couvre ${String(a).replace('.', ',')} carreaux. B couvre ${String(b).replace('.', ',')} carreaux.`)
     }
     if (kind === 'dough') {
-      const shapes = shuffle(rng, weightShapes)
-      const groups = [[{ shape: shapes[0]!, weight: 7 }, { shape: shapes[1]!, weight: 5 }],
-        shuffle(rng, [{ shape: shapes[2]!, weight: 8 }, { shape: shapes[3]!, weight: 5 }, { shape: shapes[4]!, weight: 3 }])]
-      return item({ kind, groups }, groups.map((group) => [...group].sort((a, b) => b.weight - a.weight)[0]!.shape).join(' ; '))
+      const selected = (variant && Object.hasOwn(doughVariants, variant) ? variant : 'lourde') as DoughVariant
+      const shapes = shuffle(rng, doughShapes).slice(0, doughBalanceCount(balanceCount) + 1)
+      // Les comparaisons voisines suffisent à déduire un seul ordre pour toutes les formes.
+      const comparisons = shuffle(rng, shapes.slice(0, -1).map((heavier, index) => {
+        const lighter = shapes[index + 1]!
+        const [left, right] = shuffle(rng, [heavier, lighter]) as [string, string]
+        return { left, right, heavier }
+      }))
+      const order = selected === 'croissant' ? shapes.toReversed() : shapes
+      const answer = selected === 'lourde' ? shapes[0]! : selected === 'legere' ? shapes.at(-1)! : order.join(' · ')
+      return { ...item({ kind, question: { variant: selected, comparisons, choices: shuffle(rng, shapes), order } }, answer), hideItemNumber: true }
     }
     if (kind === 'paint') {
       const pictures = shuffle(rng, [0, 1, 2, 3, 4, 5])
@@ -101,9 +133,10 @@ export function measurementPictures(type: string, count: number, rng: Rng): Math
         ({ left: names[a]!, right: names[b]!, heavier: names[Math.min(a, b)]! }))
       return item({ kind, names, pairs }, names[0]!)
     }
-    const order = shuffle(rng, weightShapes)
-    const comparisons = shuffle(rng, order.slice(0, -1).map((shape, i) => i % 2
-      ? { left: order[i + 1]!, right: shape, heavier: false } : { left: shape, right: order[i + 1]!, heavier: true }))
-    return item({ kind, order, comparisons }, order.join(' · '))
+    const order = shuffle(rng, rankingShapes)
+    const comparisons = shuffle(rng, templates[index % templates.length]!.map(({ higher, lower, heavier }) => ({
+      left: order[heavier ? higher : lower]!, right: order[heavier ? lower : higher]!, heavier,
+    })))
+    return item({ kind, order, choices: shuffle(rng, order), comparisons }, order.join(' · '))
   })
 }

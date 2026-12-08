@@ -2,8 +2,9 @@ import { isArithmeticTrail, mentalTypes } from '@/math/mental-practice'
 import { isWorksheetPractice } from '@/math/worksheet-practice'
 import { isMeasurementWorkshop } from '@/math/measurement-workshop'
 import { chartExerciseTypes } from '@/math/reading-charts'
-import { isPortraitComparison } from '@/math/comparison'
-import { COLOR_BEAMS_MAX_NUMBERS, COLOR_BEAMS_MIN_NUMBERS, colorBeamsNumberCount, colorBeamsVariant, comparisonWorkshopVariant, NUMBER_RIDDLES, THROWING_GAME } from '@/math/numeracy-workshop'
+import { comparisonSelectionSize, comparisonTypes, SELECTION_COLUMN_COUNTS, SELECTION_ROW_COUNTS } from '@/math/comparison'
+import { DOUGH_BALANCE_COUNTS, doughBalanceCount, measurementTypes } from '@/math/measurement-pictures'
+import { COLOR_BEAMS_MAX_NUMBERS, COLOR_BEAMS_MIN_NUMBERS, colorBeamsNumberCount, colorBeamsVariant, COMPARISON_NUMBER_COUNTS, comparisonNumberCount, comparisonWorkshopVariant, NUMBER_RIDDLES, THROWING_GAME } from '@/math/numeracy-workshop'
 import { APPLE_TREE_MIN, COUNT_COLLECTIONS, countingCollectionAppleTreeCount, countingCollectionBowlCount, countingCollectionQuestionLimit, isCountingCollectionSupportTemplate } from '@/math/counting-collections'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { mathTheoryTopic } from '@/math/theory-lessons'
@@ -246,7 +247,13 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     countingCollectionQuestionLimit(activeBlock.countingCollectionTemplate) !== undefined
   const countsRugs = countsSupports && activeBlock.countingCollectionTemplate === 'paires-de-chaussures'
   const countsDiscs = colorBeamsVariant(activeBlock.exerciseType, activeBlock.numeracyVariant)
-  const limitsPlacementQuestions = comparisonWorkshopVariant(activeBlock.exerciseType, activeBlock.numeracyVariant) === 'place'
+  const comparisonVariant = comparisonWorkshopVariant(activeBlock.exerciseType, activeBlock.numeracyVariant)
+  const adjustsNumbers = comparisonVariant === 'ranger' || comparisonVariant === 'extremes'
+  const hasBrickWall = activeBlock.exerciseType === comparisonTypes.bricks
+  const hasSelectionGrid = hasBrickWall || activeBlock.exerciseType === comparisonTypes.bags
+  const usesDoughBalances = activeBlock.exerciseType === measurementTypes.dough
+  const selectionSize = comparisonSelectionSize(activeBlock.comparisonGridRows, activeBlock.comparisonGridColumns)
+  const limitsPlacementQuestions = comparisonVariant === 'place'
   const cscQuestionHint = activeBlock.exerciseType === 'tcm-csc-ex03' ? 'Nombres à entourer, 1 point chacun.'
     : activeBlock.exerciseType === 'tcm-csc-ex14' ? 'Segments à mesurer. Le tableau ajoute une colonne par segment.'
     : activeBlock.exerciseType === 'tcm-csc-ex15' ? 'Paires de points, 5 au plus.'
@@ -261,8 +268,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const hideTcmCscColumns = activeBlock.exerciseType.startsWith('tcm-csc-') && !['tcm-csc-ex07', 'tcm-csc-ex10', 'tcm-csc-ex11'].includes(activeBlock.exerciseType)
   const grammarSituations=activeBlock.grammarPresentation==='scenario-set'
   const isTrail = isArithmeticTrail(activeBlock.exerciseType)
-  const hasFixedMathColumns = countsDiscs || comparisonWorkshopVariant(activeBlock.exerciseType, activeBlock.numeracyVariant) === 'combine' ||
-    isPortraitComparison(activeBlock.exerciseType) ||
+  const hasFixedMathColumns = hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
     isWorksheetPractice(activeBlock.exerciseType) || isMeasurementWorkshop(activeBlock.exerciseType) ||
     Object.values<string>(mentalTypes).includes(activeBlock.exerciseType) ||
     chartExerciseTypes.some(({ id }) => id === activeBlock.exerciseType)
@@ -536,6 +542,29 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               {countsDiscs && <SelectBox label="Nombres par disque" value={String(colorBeamsNumberCount(activeBlock.beamNumberCount))}
                 onChange={value => updatePage({ ...clearLibreContentFreeze(), beamNumberCount: Number(value) })}>
                 {beamNumberCounts.map(count => <option key={count} value={count}>{count}</option>)}
+              </SelectBox>}
+              {adjustsNumbers && <SelectBox label="Nombres par question" value={String(comparisonNumberCount(comparisonVariant, activeBlock.comparisonNumberCount))}
+                onChange={value => updatePage({ ...clearLibreContentFreeze(), comparisonNumberCount: Number(value) })}>
+                {COMPARISON_NUMBER_COUNTS.map(count => <option key={count} value={count}>{count}</option>)}
+              </SelectBox>}
+              {comparisonVariant === 'ranger' && <SelectBox label="Présentation des nombres" value={activeBlock.comparisonPlainNumbers ? 'texte' : 'cadres'}
+                onChange={value => updatePage({ comparisonPlainNumbers: value === 'texte' })}>
+                <option value="cadres">Avec cadres</option>
+                <option value="texte">En ligne, séparés par des tirets</option>
+              </SelectBox>}
+              {hasSelectionGrid && <>
+                <SelectBox label={hasBrickWall ? 'Lignes du mur' : 'Lignes de sacs'} value={String(selectionSize.rows)}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), comparisonGridRows: Number(value) })}>
+                  {SELECTION_ROW_COUNTS.map(count => <option key={count} value={count}>{count}</option>)}
+                </SelectBox>
+                <SelectBox label={hasBrickWall ? 'Colonnes du mur' : 'Colonnes de sacs'} value={String(selectionSize.columns)}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), comparisonGridColumns: Number(value) })}>
+                  {SELECTION_COLUMN_COUNTS.map(count => <option key={count} value={count}>{count}</option>)}
+                </SelectBox>
+              </>}
+              {usesDoughBalances && <SelectBox label="Balances par question" value={String(doughBalanceCount(activeBlock.doughBalanceCount))}
+                onChange={value => updatePage({ ...clearLibreContentFreeze(), doughBalanceCount: Number(value) })}>
+                {DOUGH_BALANCE_COUNTS.map(count => <option key={count} value={count}>{count}</option>)}
               </SelectBox>}
               {mathAssessment !== 'standard' && isTpmLike && evalMode && blockPointsTotal(sheetItems, 1) > 0 &&
               (mathAssessment !== 'custom' || sheetItems.some((item) => !item.noPoints && item.layout !== 'theory' && item.points == null)) &&

@@ -4605,8 +4605,10 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-cfr-card{padding:5px 8px;border:1.5px solid var(--ce-frame,var(--ink));border-radius:4px;break-inside:avoid}
 .tcf-cfr-card-label{margin:0 0 2px;font-weight:800;color:var(--purple)}
 .tcf-cfr-card .tcf-text{margin:0;text-align:left;font-size:.9em;line-height:1.32}
-.tcf-cfr-people{margin-top:3px}
+.tcf-cfr-people-instruction{margin:6px 0 3px}
+.tcf-cfr-people-instruction strong{color:var(--purple)}
 .tcf-cfr-people thead th{font-weight:800}
+.tcf-cfr-people tbody :is(th,td){height:calc(2lh + 6px)}
 .tcf-cfr-people thead th:last-child{width:22%}
 .tcf-cfr-people .tcf-assoc-letter{color:var(--purple)}
 .tcf-cfr-documents .tcf-ce-art img{max-height:none}

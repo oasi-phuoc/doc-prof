@@ -1,0 +1,16 @@
+.alicia-voca figure {
+  display: grid;
+  justify-items: center;
+  gap: 3mm;
+  margin: 0 0 9mm;
+}
+
+.alicia-voca figure img {
+  width: min(100%, 80mm);
+  height: 65mm;
+  object-fit: contain;
+}
+
+.alicia-voca figcaption { font-size: 1.4em; font-weight: 700; }
+.alicia-voca p { margin: 0 0 .5em; }
+.a5-half .alicia-voca figure img { height: 43mm; }

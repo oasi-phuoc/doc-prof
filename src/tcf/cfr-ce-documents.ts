@@ -3,6 +3,7 @@ import type { TcfCeExercise } from './types'
 const numberedHeading = /^(Document|Jeu|Menu|Atelier|Stage|Club|Exposé|Activité|Étape|Musée|Plat|Offre|Cadeau|Annonce|Sortie)\s+(?:n[°ºo]\s*)?(\d+)(?:\s*[-–—:.]\s*|\s*$)/iu
 const profileHeading = /^(Vos amis|Les personnes)\s*:?$/iu
 const profileLine = /^([A-H])[.)]\s+(.+)$/
+const questionDocument = /^Document\s+(\d+)\s*[—–.\-:]?\s*/iu
 
 type Profile = { letter: string; text: string }
 type Card = { label: string; number: number; heading: string; text: string }
@@ -37,6 +38,30 @@ export function cfrNumberedDocuments(text: string): Documents | undefined {
   }
   if (cards.length < 2) return undefined
   return { intro: intro.join('\n').trim(), cards: cards.map(card => ({ ...card, text: card.text.trim() })), profileTitle, profiles }
+}
+
+/** Deux documents autonomes, avec trois questions déjà rattachées à chacun dans la banque. */
+export function cfrReadingPair(exercise: TcfCeExercise) {
+  if (exercise.type_exercice !== 'annonce') return undefined
+  const documents = cfrNumberedDocuments(exercise.support.texte)
+  if (documents?.cards.length !== 2 || documents.profiles.length) return undefined
+  const parts = documents.cards.map(card => {
+    const questions = exercise.questions.flatMap(question => {
+      const match = questionDocument.exec(question.enonce.trimStart())
+      if (Number(match?.[1]) !== card.number) return []
+      return [{ ...question, enonce: question.enonce.trimStart().slice(match![0].length).trim() }]
+    }).slice(0, 3)
+    return {
+      card,
+      exercise: {
+        ...exercise,
+        id: `${exercise.id}-doc${card.number}`,
+        support: { ...exercise.support, titre: card.heading, texte: card.text, image: null },
+        questions,
+      },
+    }
+  })
+  return parts.every(part => part.exercise.questions.length === 3) ? parts : undefined
 }
 
 const associations: Record<string, { answers: Record<string, number>; edits: Partial<Record<string, string>> }> = {
@@ -87,9 +112,8 @@ export function cfrMatchingFor(exercise: TcfCeExercise, documents = cfrNumberedD
   if (documents.cards.some((card, index) => card.number !== index + 1)
     || documents.profiles.some((profile, index) => profile.letter !== 'ABCDEFGH'[index])) return undefined
   const label = documents.cards[0].label
-  const instruction = `Pour chaque personne, écrivez le numéro du ${label.toLowerCase()} qui lui correspond. Laissez deux lignes sans réponse.`
   return {
-    label, instruction, answers: association.answers,
+    label, answers: association.answers,
     profiles: documents.profiles.map(profile => ({ ...profile, text: association.edits[profile.letter] ?? profile.text })),
   }
 }

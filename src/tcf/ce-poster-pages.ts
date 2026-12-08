@@ -7,9 +7,11 @@ import { cfrMatchingFor } from './cfr-ce-documents'
 
 /** Séparer par défaut le document illustré de ses questions et conserver les coupures manuelles. */
 export function paginateCePosters(sheet: WorksheetPage): WorksheetPage[] | null {
+  const isCfrDocument = (item: MathItem | undefined) =>
+    item?.tcf?.kind === 'support' && item.tcf.ceCfrDocument != null
   const artworkOf = (item: MathItem | undefined) => {
     const tcf = item?.tcf
-    return tcf?.kind === 'support' && tcf.ceFormat === 'image' && tcf.exercise.competence === 'CE' &&
+    return tcf?.kind === 'support' && !isCfrDocument(item) && tcf.ceFormat === 'image' && tcf.exercise.competence === 'CE' &&
       !(tcf.ceCfr && cfrMatchingFor(tcf.exercise)) ? ceArtFor(tcf.exercise, tcf.ceCfr) : undefined
   }
   const a5 = sheet.worksheetPaper === 'a5'
@@ -24,7 +26,8 @@ export function paginateCePosters(sheet: WorksheetPage): WorksheetPage[] | null 
   const isSocieteReading = (item: MathItem | undefined) =>
     sheet.domain === 'société' && item?.tcf?.kind === 'support' && item.tcf.exercise.competence === 'CE'
   if (!['tcf-csc', 'tcf-cfr', 'santé', 'société', 'vie-scolaire'].includes(sheet.domain) ||
-    !sheet.blocks.some(block => artworkOf(block.items[0]) || isSocieteReading(block.items[0]) || longFalcText(block))) return null
+    !sheet.blocks.some(block => isCfrDocument(block.items[0]) || artworkOf(block.items[0]) ||
+      isSocieteReading(block.items[0]) || longFalcText(block))) return null
   const pages: WorksheetPage[] = []
   for (const [sourceIndex, block] of sheet.blocks.entries()) {
     const support = block.items[0], tcf = support?.tcf, artwork = artworkOf(support)
@@ -40,7 +43,8 @@ export function paginateCePosters(sheet: WorksheetPage): WorksheetPage[] | null 
     const followingReadingQuestions = a5 ? 2 : 4
     const breaks = Array.from(
       { length: Math.max(offset + fullItems.length, block.tcfPageBreakAfter?.length ?? 0) },
-      (_, i) => block.tcfPageBreakAfter?.[i] ?? (readingWithBreaks
+      (_, i) => isCfrDocument(support) ? isCfrDocument(fullItems[i - offset + 1]) :
+        block.tcfPageBreakAfter?.[i] ?? (readingWithBreaks
         ? i >= firstReadingQuestions && (i - firstReadingQuestions) % followingReadingQuestions === 0
         : sheet.domain !== 'santé' && i === 0 && artwork != null && fullItems.length > 1),
     )

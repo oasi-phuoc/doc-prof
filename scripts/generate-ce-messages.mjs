@@ -35,13 +35,14 @@ function healthDocumentGenre(exercise) {
 
 async function documentJobs() {
   if (cfr) {
-    const { cfrNumberedDocuments } = await server.ssrLoadModule('/src/tcf/cfr-ce-documents.ts')
+    const { cfrNumberedDocuments, cfrReadingPair } = await server.ssrLoadModule('/src/tcf/cfr-ce-documents.ts')
     const source = normalizeEditorialBank(parseEditorialJson(readFileSync(resolve(root, 'src/tcf/content/a1-a2/ce.json'), 'utf8')))
-    return source.map(exercise => {
+    return source.flatMap(exercise => {
       const documents = cfrNumberedDocuments(exercise.support.texte)
       const genre = documents ? 'numbered' : exercise.type_exercice === 'sms' ? 'whatsapp'
         : exercise.type_exercice === 'email' ? 'email' : 'annonce'
-      return { exercise, genre, documents }
+      const parts = cfrReadingPair(exercise)?.map(part => ({ exercise: part.exercise, genre: 'annonce' })) ?? []
+      return [{ exercise, genre, documents }, ...parts]
     })
   }
   if (school) {

@@ -1,11 +1,14 @@
 import { withMathObjectQuantities } from './object-quantities'
+import { ALICIA_DOMAIN } from '@/alicia/access'
+import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
 import { isMeasurementWorkshop, measurementWorkshopItems } from './measurement-workshop'
 import { isWorksheetPractice, worksheetPracticeItems } from './worksheet-practice'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
 import { isMentalTable, mentalPracticeItems, mentalTypes } from './mental-practice'
-import { COMPARISON_TOPIC } from './comparison'
+import { comparisonItems, comparisonTypes, COMPARISON_TOPIC, isPortraitComparison, portraitComparisonInstruction } from './comparison'
+import { measurementPictures, measurementTypes } from './measurement-pictures'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { picturePracticeCapacity } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
@@ -16,7 +19,7 @@ import { isMathProblemHelpType } from './problem-help'
 import { isShortProblemType } from './short-problems'
 import { isConfigurableArithmeticLine } from './line-arithmetic'
 import { GRID_TRAILS, SNACK_TABLE, snackItems, trailItems } from './reperage-games'
-import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopVariant, isComparisonWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, THROWING_GAME } from './numeracy-workshop'
+import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, colorBeamsVariant, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopVariant, isComparisonWorkshop, NUMBER_DECOMPOSITION, isNumberWorkshop, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, numeracyItems, numberWorkshopAnswer, THROWING_GAME } from './numeracy-workshop'
 import { COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, geometryWorkshopItems, isGeometryWorkshop, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP } from './geometry-workshop'
 import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
@@ -69,7 +72,7 @@ import { generateTpmInformations, isTpmFamilyConsignesType, withCustomMathAssess
 import { resolveTcfExercise, tryGenerateTcfBlock } from '@/tcf/generate'
 import { isTcfAudioDomain, isTcfConsignesType, isTpfFamilyDomain } from '@/tcf/catalog'
 import { splitMultiDocumentAnnonce } from '@/tcf/split-documents'
-import { cfrMatchingFor, cfrNumberedDocuments } from '@/tcf/cfr-ce-documents'
+import { cfrMatchingFor, cfrNumberedDocuments, cfrReadingPair } from '@/tcf/cfr-ce-documents'
 import { refreshCscCeSupport } from '@/tcf/ce-falc'
 import { TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { collectCorrigeAudioSrcs } from '@/tcf/download-audios'
@@ -176,6 +179,24 @@ function buildSingleBlock(
   const type = exerciseTypeById[config.exerciseType]
   const difficulty = config.difficulty ?? 'moyen'
   const fallbackTitle = type?.label ?? topic?.label ?? 'Exercices'
+  if (config.domain === ALICIA_DOMAIN && config.exerciseType === ALICIA_VOCA_TYPE.id)
+    return { title: fallbackTitle, instruction: '', items: aliciaVocaItems(rng) }
+  if (isPortraitComparison(config.exerciseType)) return {
+    title: fallbackTitle,
+    instruction: portraitComparisonInstruction(config.exerciseType, config.numeracyVariant),
+    items: comparisonItems(config.exerciseType, config.count, rng, config.numeracyVariant) ?? [],
+  }
+  if (config.exerciseType === comparisonTypes.bricks || config.exerciseType === comparisonTypes.bags) return {
+    title: fallbackTitle,
+    instruction: type?.instruction ?? '',
+    items: comparisonItems(config.exerciseType, config.count, rng, config.numeracyVariant,
+      config.comparisonGridRows, config.comparisonGridColumns) ?? [],
+  }
+  if (config.exerciseType === measurementTypes.dough) return {
+    title: fallbackTitle,
+    instruction: type?.instruction ?? '',
+    items: measurementPictures(config.exerciseType, config.count, rng, config.numeracyVariant, config.doughBalanceCount) ?? [],
+  }
   const theoryTopic = mathTheoryTopic(config.exerciseType)
   const subtractionTheory = config.domain === 'algèbre' ? subtractionTheoryForType(config.exerciseType) : undefined
   if (subtractionTheory) return {
@@ -463,7 +484,8 @@ function buildSingleBlock(
     items: config.exerciseType === GRID_TRAILS ? trailItems(config.count, rng, config.reperageVariant)
       : snackItems(config.count, rng, config.reperageVariant),
   }
-  const numbers = numeracyItems(config.exerciseType, config.count, rng, config.numeracyVariant, config.sequenceIncrement, config.beamNumberCount)
+  const numbers = numeracyItems(config.exerciseType, config.count, rng, config.numeracyVariant, config.sequenceIncrement,
+    config.beamNumberCount, config.comparisonNumberCount, config.comparisonPlainNumbers)
   if (numbers) return { title: fallbackTitle, ...numbers }
   const workshop = geometryWorkshopItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant, config.geometryWorkshopFigureCount)
   if (workshop) return { title: fallbackTitle, ...workshop }
@@ -581,8 +603,8 @@ export function buildPage(
     const isJeux = block.exerciseType.startsWith('jeux-')
     const isTpmConsignes = isInfoPageType(block.exerciseType)
     const cfrSupport = result.items[0]?.tcf
-    const cfrMatching = page.domain === 'tcf-cfr' && cfrSupport?.kind === 'support' &&
-      cfrSupport.exercise.competence === 'CE' && cfrMatchingFor(cfrSupport.exercise)
+    const structuredCfrReading = page.domain === 'tcf-cfr' && cfrSupport?.kind === 'support' &&
+      cfrSupport.exercise.competence === 'CE' && (cfrMatchingFor(cfrSupport.exercise) || cfrReadingPair(cfrSupport.exercise))
     // Une feuille « suite » ne doit pas figer seulement sa tranche : sinon le mode
     // libre efface la page des premières questions.
     const libreIsPartialSlice =
@@ -592,7 +614,7 @@ export function buildPage(
       block.libreItems.length > 0 &&
       block.libreItems.length < result.items.length
     const libre =
-      !cfrMatching && block.exerciseType !== TCF_REGLEMENT_TYPE && !libreIsPartialSlice &&
+      !structuredCfrReading && block.exerciseType !== TCF_REGLEMENT_TYPE && !libreIsPartialSlice &&
       Array.isArray(block.libreItems) && (logisticsQuestions || block.libreItems.length > 0)
         ? {
             items: block.libreItems,
@@ -607,6 +629,7 @@ export function buildPage(
     const comparisonVariant = comparisonWorkshopVariant(block.exerciseType, block.numeracyVariant)
     const combineDigits = comparisonVariant === 'combine'
     const frogColoring = comparisonVariant === 'grenouilles'
+    const commonComparisonInstruction = colorBeams || ['entre', 'classer', 'ranger', 'extremes'].includes(comparisonVariant ?? '')
     const comparisonFormat = page.domain === 'algèbre' && block.exerciseType === 'nombres-comparer'
     const rawItems = isLogistiqueDomain(page.domain) && result.items.length === 0 && !hasStandaloneQuestions
       ? result.items : block.exerciseType === COUNT_COLLECTIONS && libre?.items
@@ -616,9 +639,12 @@ export function buildPage(
             const oldDisc = frozen?.numberWorkshop
             const newDisc = item.numberWorkshop
             if (oldDisc?.kind !== 'group' || !oldDisc.circle || newDisc?.kind !== 'group') return item
-            return { ...frozen, hideItemNumber: true, numberWorkshop: { ...oldDisc, options: oldDisc.options.map(option => ({
-              ...option, color: newDisc.options.find(chip => chip.pair === option.pair)?.color,
-            })) } }
+            const numberWorkshop = oldDisc.beamPalette ? { ...oldDisc, beamPalette: newDisc.beamPalette } : {
+              ...oldDisc, options: oldDisc.options.map(option => ({
+                ...option, color: option.pair == null ? option.color : newDisc.beamPalette?.[option.pair],
+              })),
+            }
+            return { ...frozen, hideItemNumber: true, numberWorkshop }
           }) : libre?.items ?? result.items
     const numbered = !isTheory && !isTopicGlossary && !isJeux && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
     const exerciseIndex = numbered ? exerciseCursor : 0
@@ -636,6 +662,23 @@ export function buildPage(
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
       if (block.exerciseType === 'nombres-position') return normalizeDigitPositionItem(sanitized)
+      if (block.exerciseType === comparisonTypes.lotto || block.exerciseType === measurementTypes.dough) return { ...sanitized, hideItemNumber: true }
+      if ((comparisonVariant === 'entre' || comparisonVariant === 'classer') &&
+          sanitized.numberWorkshop?.kind === 'group' && result.items[index]?.numberWorkshop) {
+        const replacement = result.items[index]!
+        return { ...sanitized, numberWorkshop: replacement.numberWorkshop, answer: replacement.answer }
+      }
+      const frozenComparison = sanitized.numberWorkshop
+      if (libre && frozenComparison) {
+        const currentComparison = (result.items[index] ?? result.items[0])?.numberWorkshop
+        if (currentComparison?.kind === 'sort' || currentComparison?.kind === 'extreme') {
+          const numbers = frozenComparison.kind === 'sort' || frozenComparison.kind === 'extreme'
+            ? frozenComparison.numbers : frozenComparison.kind === 'group' ? frozenComparison.options.map(option => Number(option.text)) : []
+          const numberWorkshop = numbers.length === currentComparison.numbers.length && numbers.every(Number.isSafeInteger) &&
+            new Set(numbers).size === numbers.length ? { ...currentComparison, numbers } : currentComparison
+          return { ...sanitized, numberWorkshop, answer: numberWorkshopAnswer(numberWorkshop) }
+        }
+      }
       if (combineDigits && sanitized.numberWorkshop?.kind === 'group' && !sanitized.numberWorkshop.consecutiveNumbers) {
         const savedSequence = sanitized.numberWorkshop.rows?.[0]?.answer
         if (savedSequence && /^\d{3} < \d{3} < \d{3}$/.test(savedSequence)) return {
@@ -759,7 +802,7 @@ export function buildPage(
           : isTheory
             ? ((libre?.instruction ?? result.instruction)?.replace(/^Théorie — /, '') || `Théorie`)
             : block.sheetTitle?.trim() || (frogColoring ? COMPARISON_WORKSHOP_EXERCISES.grenouilles : numbered ? `Exercice ${exerciseIndex}` : result.title),
-      instruction: colorBeams ? result.instruction : frogColoring || combineDigits || block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
+      instruction: commonComparisonInstruction ? result.instruction : frogColoring || combineDigits || block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
         ? libre?.instruction.trim() || result.instruction : libre?.instruction ?? result.instruction,
       answerLineHeightPx: block.answerLineHeightPx,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.

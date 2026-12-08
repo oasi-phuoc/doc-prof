@@ -165,3 +165,24 @@
   padding: .03em .22em;
   print-color-adjust: exact;
 }
+.numeracy-between { display: flex; align-items: center; flex-wrap: wrap; gap: .4em; }
+.numeracy-workshop-example { margin: .65em 0; padding: .5em .65em; border: 1px solid var(--line); }
+.numeracy-workshop-example figcaption { font-weight: 700; margin-block-end: .35em; }
+.numeracy-classification-bubbles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7em; }
+.numeracy-classification-bubbles section {
+  min-height: 31mm; padding: .6em 1em; border: 1px solid #40799a; border-radius: 1.65em; background: #eaf5fb;
+}
+.numeracy-classification-bubbles section + section { border-color: #a87334; background: #fff1dc; }
+.numeracy-classification-bubbles p, .numeracy-classification-outside { margin: .25em 0; }
+.numeracy-classification-outside { font-size: .92em; }
+.numeracy-sort { width: 100%; }
+.numeracy-sort-plain { margin: .25em 0; color: var(--purple, #7e90a0); }
+.numeracy-sort-chain, .numeracy-extreme { display: flex; gap: .3em; align-items: center; flex-wrap: wrap; }
+.numeracy-sort-chain { margin-top: .45em; }
+.numeracy-sort-chain > span { display: inline-flex; gap: .3em; align-items: center; }
+.numeracy-sort-chain .numeracy-blank { min-width: 2.35em; }
+.numeracy-extreme > b {
+  display: inline-grid; place-items: center; min-width: 2.55em; min-height: 1.9em;
+  padding: .1em .3em; border: 1px solid var(--purple, #7e90a0); border-radius: .15em;
+  background: transparent; print-color-adjust: exact;
+}
