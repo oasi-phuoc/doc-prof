@@ -497,6 +497,7 @@ export function GeneratorPage({
 
 
   const {
+    applyMathValues,
     updatePage,
     toggleDraftGrid,
     cycleOralAnswerMode,
@@ -510,6 +511,7 @@ export function GeneratorPage({
     pageIndex,
     safeBlockIndex,
     safeSheetIndex,
+    pages,
     setPages,
     activeBlock,
     activeSheet,
@@ -963,6 +965,7 @@ export function GeneratorPage({
     libreMode: true,
     setVerbGroup,
     updatePage,
+    applyMathValues,
     typeChoices,
     activeAsPage,
     soutienBankSound: ctx.soutienBank?.sound,

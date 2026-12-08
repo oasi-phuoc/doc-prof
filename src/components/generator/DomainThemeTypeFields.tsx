@@ -629,10 +629,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   <option key={id} value={id}>{variant.label}</option>)}
               </SelectBox>}
               {comparisonFormat && (
-                <SelectBox label={compareOperations ? 'Variante' : 'Format de réponse'} value={activeBlock.numeracyVariant ?? (compareOperations ? 'ligne' : 'pastilles')}
+                <SelectBox label={compareOperations ? 'Variante' : 'Format de réponse'} value={activeBlock.numeracyVariant ?? 'ligne'}
                   onChange={numeracyVariant => updatePage({ numeracyVariant, libreInstruction: undefined })}>
-                  <option value="pastilles">Symboles à entourer</option>
                   <option value="ligne">Trait pour écrire le symbole</option>
+                  <option value="pastilles">Symboles à entourer</option>
                 </SelectBox>
               )}
               {activeBlock.exerciseType === GRID_TRAILS && (

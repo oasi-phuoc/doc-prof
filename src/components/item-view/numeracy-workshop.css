@@ -188,19 +188,12 @@
 .numeracy-classification-bubbles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr)); gap: .7em; }
 .numeracy-classification-bubbles > section {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  grid-template-areas: "bounds bubble";
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
   align-items: center;
   gap: .45em;
 }
-.numeracy-classification-bubbles > section[data-bounds-side="right"] {
-  grid-template-columns: minmax(0, 1fr) max-content;
-  grid-template-areas: "bubble bounds";
-}
-.numeracy-classification-bounds { grid-area: bounds; font-size: .83em; white-space: nowrap; }
-.numeracy-classification-bounds > span { display: block; }
+.numeracy-classification-bound { font-size: .9em; font-variant-numeric: tabular-nums; }
 .numeracy-classification-bubble {
-  grid-area: bubble;
   display: grid;
   place-items: center;
   text-align: center;

@@ -489,7 +489,7 @@ export const worksheetPracticeTypes: ExerciseType[] = Object.entries(definitions
   id, topic, label, description: instruction, instruction,
   visual: 'texte', supportsNumberRange: false,
   preferredColumns: id.endsWith('-nombres-prioritaires') ? 2 : 1,
-  preferredCount: id === PLACE_LARGE_NUMBERS ? 4 : id.endsWith('-nombres-prioritaires') ? 2 : 1, maxCount: 12,
+  preferredCount: id === PLACE_LARGE_NUMBERS || id.endsWith('-nombres-prioritaires') ? 4 : 1, maxCount: 12,
 }))
 
 export function worksheetPracticeItems(type: string, count: number, rng: Rng, level: Difficulty): MathItem[] | undefined {

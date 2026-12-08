@@ -37,9 +37,8 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
       return [{ additionTableVariant: 'cells' }, { additionTableVariant: 'headers' }, { additionTableVariant: 'mixed' }]
     case 'addition-comparer':
     case 'soustraction-comparer':
-      return [{ numeracyVariant: 'ligne' }, { numeracyVariant: 'pastilles' }]
     case 'nombres-comparer':
-      return [{ numeracyVariant: 'pastilles' }, { numeracyVariant: 'ligne' }]
+      return [{ numeracyVariant: 'ligne' }, { numeracyVariant: 'pastilles' }]
     case GRID_TRAILS:
       return [{ reperageVariant: 'pirate' }, { reperageVariant: 'damier' }]
     case SNACK_TABLE:

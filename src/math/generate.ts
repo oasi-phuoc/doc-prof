@@ -6,7 +6,7 @@ import { isMeasurementWorkshop, measurementWorkshopItems } from './measurement-w
 import { isWorksheetPractice, PLACE_LARGE_NUMBERS, worksheetPracticeItems } from './worksheet-practice'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
-import { isMentalTable, mentalPracticeItems, mentalTypes } from './mental-practice'
+import { isMentalTable, mentalPracticeItems, mentalTypes, previousSquirrelInstruction, squirrelInstruction } from './mental-practice'
 import { comparisonItems, comparisonTypes, COMPARISON_PORTRAIT_LIMIT, COMPARISON_TOPIC, isPortraitComparison, portraitComparisonInstruction } from './comparison'
 import { measurementPictures, measurementTypes } from './measurement-pictures'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
@@ -26,7 +26,7 @@ import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAP
 import { CONNECT_NUMBERS } from './number-reading'
 import { COUNT_COLLECTIONS, countingCollectionPageSize, groupCountingCollectionSupports } from './counting-collections'
 import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticSettings,
-  beeMazeInstruction, blackjackInstruction, feederDecoyCount, feederInstruction, previousFeederInstruction, pictureMathTypes, pyramidRows } from './arithmetic-pictures'
+  beeMazeInstruction, blackjackInstruction, feederDecoyCount, feederInstruction, isFeederDefaultInstruction, pictureMathTypes, pyramidRows } from './arithmetic-pictures'
 import { BAG_ADD, BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, fishingInstruction, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagAddition, normalizeBubbles, normalizeFishingAddition, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { GENEVA_MAP_ID } from './real-map-catalog'
@@ -537,7 +537,7 @@ function buildSingleBlock(
   const plainDecomposition = config.exerciseType === NUMBER_DECOMPOSITION && config.numeracyVariant === 'ligne'
   const compareOperations = comparisonOperations(config.exerciseType)
   const compareLine = compareOperations ? config.numeracyVariant !== 'pastilles' : config.exerciseType === 'nombres-comparer' &&
-    (config.domain === 'tpm' || config.domain === 'algèbre' && config.numeracyVariant === 'ligne')
+    (config.domain === 'tpm' || config.domain === 'algèbre' && config.numeracyVariant !== 'pastilles')
   const arithmeticInstruction = isOperationTable(config.exerciseType)
     ? operationTableVariants(config.exerciseType)[additionTableVariant(config.additionTableVariant)].instruction
     : isSchoolColumn(config.exerciseType)
@@ -644,10 +644,13 @@ export function buildPage(
       Array.isArray(block.libreItems) &&
       block.libreItems.length > 0 &&
       block.libreItems.length < result.items.length
+    const compareOperations = comparisonOperations(block.exerciseType)
+    const comparisonFormat = page.domain === 'algèbre' && (compareOperations || block.exerciseType === 'nombres-comparer')
+    const comparisonUsesLine = block.numeracyVariant !== 'pastilles'
     const savedInstruction = block.libreInstruction
     const outdatedInstruction =
       savedInstruction === 'Coloriez la pastille correcte.' && block.exerciseType.endsWith('-comparer') ||
-      savedInstruction === 'Entourez le bon symbole.' && block.exerciseType === 'soustraction-comparer' ||
+      savedInstruction === 'Entourez le bon symbole.' && comparisonFormat && comparisonUsesLine ||
       savedInstruction === 'Le nombre indique combien de noix contient chaque sac. Lis la phrase. Entoure tous les sacs qui conviennent.' &&
         block.exerciseType === comparisonTypes.bags ||
       savedInstruction === 'Lis les nombres proposés. Pour chaque carte, écris les nombres dans les cases qui conviennent. Écris les autres dans la dernière case. Quel joueur place le plus de nombres ?' &&
@@ -671,9 +674,6 @@ export function buildPage(
     const combineDigits = comparisonVariant === 'combine'
     const frogColoring = comparisonVariant === 'grenouilles'
     const commonComparisonInstruction = colorBeams || ['entre', 'classer', 'ranger', 'extremes'].includes(comparisonVariant ?? '')
-    const compareOperations = comparisonOperations(block.exerciseType)
-    const comparisonFormat = page.domain === 'algèbre' && (compareOperations || block.exerciseType === 'nombres-comparer')
-    const comparisonUsesLine = compareOperations ? block.numeracyVariant !== 'pastilles' : block.numeracyVariant === 'ligne'
     const selectedItems = isLogistiqueDomain(page.domain) && result.items.length === 0 && !hasStandaloneQuestions
       ? result.items : block.exerciseType === COUNT_COLLECTIONS && libre?.items
         ? groupCountingCollectionSupports(libre.items) : colorBeams && libre?.items
@@ -727,7 +727,8 @@ export function buildPage(
         return { ...sanitized, pictureMath: { ...sanitized.pictureMath, example: undefined } }
       }
       if (block.exerciseType === 'nombres-position') return normalizeDigitPositionItem(sanitized)
-      if (block.exerciseType === PLACE_LARGE_NUMBERS && sanitized.worksheetPractice?.track) return { ...sanitized,
+      if (isOperationTable(block.exerciseType) && sanitized.layout === 'op-table') return { ...sanitized, hideItemNumber: true }
+      if (block.exerciseType === PLACE_LARGE_NUMBERS && sanitized.worksheetPractice?.track) return { ...sanitized, hideItemNumber: false,
         worksheetPractice: { ...sanitized.worksheetPractice, compactTrack: true } }
       if (sanitized.numberWorkshop?.kind === 'sequence') return { ...sanitized,
         numberWorkshop: { ...sanitized.numberWorkshop, stepDisplay: block.sequenceStepDisplay ?? 'texte' } }
@@ -877,10 +878,13 @@ export function buildPage(
           : isTheory
             ? ((libre?.instruction ?? result.instruction)?.replace(/^Théorie — /, '') || `Théorie`)
             : block.sheetTitle?.trim() || (frogColoring ? COMPARISON_WORKSHOP_EXERCISES.grenouilles : numbered ? `Exercice ${exerciseIndex}` : result.title),
-      instruction: block.exerciseType === pictureMathTypes.bee && items[0]?.pictureMath?.kind === 'bee'
+      instruction: items[0]?.mentalPractice?.kind === 'squirrel' &&
+        (!savedInstruction || savedInstruction === previousSquirrelInstruction || savedInstruction === squirrelInstruction())
+        ? squirrelInstruction(items[0].mentalPractice.trail)
+        : block.exerciseType === pictureMathTypes.bee && items[0]?.pictureMath?.kind === 'bee'
         ? block.libreInstruction ?? beeMazeInstruction(items[0].pictureMath.beeTargetMax)
         : block.exerciseType === pictureMathTypes.birds
-          ? block.libreInstruction && ![previousFeederInstruction, feederInstruction(), feederInstruction(1)].includes(block.libreInstruction)
+          ? block.libreInstruction && !isFeederDefaultInstruction(block.libreInstruction)
             ? block.libreInstruction : feederInstruction(feederDecoyCount(block.feederDecoyCount))
         : block.exerciseType === FISHING_ADDITION && items[0]?.illustratedArithmetic?.kind === 'fishing'
           ? block.libreInstruction && block.libreInstruction !== fishingInstruction() && block.libreInstruction !== fishingInstruction(0)
@@ -1023,7 +1027,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   const type = block.exerciseType
   if (type === FORMES_VOCABULARY) return Math.max(1, block.items.length)
   if (type === PLACE_LARGE_NUMBERS) return a5 ? 4 : largeText ? 5 : 6
-  if (block.items.some(item => item.worksheetPractice?.priority)) return a5 ? 2 : 4
+  if (block.items.some(item => item.worksheetPractice?.priority)) return 4
   if (isWorksheetPractice(type) || isMeasurementWorkshop(type)) return 1
   if (isOperationWordProblem(type)) return a5 ? 6 : 10
   if (isFalcProblem(type)) return a5 ? 1 : 2

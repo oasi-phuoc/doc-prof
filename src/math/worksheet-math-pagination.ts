@@ -26,7 +26,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.bagObject) return a5 ? 118 : 112
   if (item.comparison?.kind === 'parcels') return (a5 ? 50 : 65) * (block.columns === 2 ? 1.5 : 1)
   if (item.comparison?.kind === 'bricks') return 32 + comparisonSelectionLayout(item.comparison).rows.length * 28
-  if (item.comparison?.kind === 'bags') return 35 + comparisonSelectionLayout(item.comparison).rows.length * (a5 ? 57 : 80)
+  if (item.comparison?.kind === 'bags') return 35 + comparisonSelectionLayout(item.comparison).rows.length * (a5 ? 91 : 136)
   if (item.comparison?.kind === 'lotto') return a5 ? 400 : 600
   if (item.measurement?.kind === 'dough') return a5 ? 170 : 220
   if (item.measurement?.kind === 'weights') return a5 ? 165 : 190

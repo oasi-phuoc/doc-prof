@@ -138,13 +138,18 @@ export function feederInstruction(decoys = 0) {
   return [
     'Lisez le total voulu dans la bulle de chaque oiseau.',
     'Comptez les graines dans ses sacs déjà reçus.',
-    'Reliez chaque oiseau aux sacs du haut qui lui manquent.',
-    'Utilisez chaque sac du haut une seule fois.',
-    ...(decoys ? ['Certains sacs restent en haut.'] : []),
+    'Reliez chaque oiseau aux sacs qui lui manquent, au-dessus ou au-dessous.',
+    'Utilisez chaque sac une seule fois.',
+    ...(decoys ? ['Certains sacs ne sont pas utilisés.'] : []),
   ].join('\n')
 }
 
 export const previousFeederInstruction = 'Lis le total dans le grand sac à côté de chaque oiseau. Les petits sacs montrent les graines qu’il a déjà. Relie chaque oiseau aux sacs du haut qui lui manquent. Utilise chaque sac du haut une seule fois.'
+
+export function isFeederDefaultInstruction(instruction: string) {
+  return [previousFeederInstruction, feederInstruction(), feederInstruction(1)].includes(instruction) ||
+    instruction.startsWith('Lisez le total voulu dans la bulle de chaque oiseau.\nComptez les graines dans ses sacs déjà reçus.\nReliez chaque oiseau aux sacs du haut qui lui manquent.\nUtilisez chaque sac du haut une seule fois.')
+}
 
 export function blackjackTarget(value = 30) {
   return Number.isFinite(value) ? Math.max(0, Math.min(BLACKJACK_MAX_TARGET, Math.trunc(value))) : 30

@@ -1,5 +1,5 @@
 import { fmt, fmtOperand, inlineOp } from './column-arith'
-import { calcBound, noWorksheetValues, roundToPlaces, type NumberRange } from './difficulty'
+import { boundedDifference, calcBound, noWorksheetValues, roundToPlaces, type NumberRange } from './difficulty'
 import { tryGenerateFreeArithmetic } from './free-arithmetic'
 import { int, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
@@ -49,6 +49,41 @@ export function lineArithmeticItems(type: string, count: number, rng: Rng, diffi
     return [noWorksheetValues()]
   }
   const sample = (low: number, high: number, step: number) => int(rng, Math.ceil(low / step), Math.floor(high / step)) * step
+  if (subtract && range?.resultMax !== undefined && range.resultMax < range.max) {
+    const [minA, minB] = mins as [number, number]
+    const [maxA, maxB] = maxes as [number, number]
+    const [stepA, stepB] = steps as [number, number]
+    const tailMax = (size - 2) * maxB
+    const limit = Math.floor(sumLimit + 1e-9)
+    const items: MathItem[] = []
+    for (let i = 0; i < count; i++) {
+      const rounded = preferRound ? wholeTen(rng, Math.max(tailMin, minA - maxB),
+        Math.min(maxA - minB, tailMax + limit), 10 * scale) : undefined
+      const roundStep = Math.max(stepA, stepB)
+      const roundLow = rounded === undefined ? Infinity : Math.max(minA, rounded + minB)
+      const roundHigh = rounded === undefined ? -Infinity : Math.min(maxA, rounded + maxB)
+      const terms: number[] = []
+      let remaining: number
+      if (rounded !== undefined && Math.ceil(roundLow / roundStep) <= Math.floor(roundHigh / roundStep)) {
+        const a = sample(roundLow, roundHigh, roundStep)
+        terms.push(a, a - rounded)
+        remaining = sample(Math.max(tailMin, rounded - limit), Math.min(tailMax, rounded), stepB)
+      } else {
+        const pair = boundedDifference(rng, [minA, maxA, stepA], [minB + tailMin, maxB + tailMax, stepB], limit)
+        if (!pair) return [noWorksheetValues()]
+        terms.push(pair[0])
+        remaining = pair[1]
+      }
+      while (terms.length < size) {
+        const rest = size - terms.length - 1
+        const value = sample(Math.max(minB, remaining - rest * maxB), Math.min(maxB, remaining - rest * minB), stepB)
+        terms.push(value)
+        remaining -= value
+      }
+      items.push(lineArithmeticItem('−', terms.map(value => value / scale), places))
+    }
+    return items
+  }
   return Array.from({ length: count }, () => {
     const [minA, minB] = mins as [number, number]
     const [maxA, maxB] = maxes as [number, number]

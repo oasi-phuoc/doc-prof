@@ -78,6 +78,18 @@ const beamNumberCounts = Array.from(
   (_, index) => COLOR_BEAMS_MIN_NUMBERS + index,
 )
 
+function ColumnsToggle({ label, value, choices, onChange }: {
+  label: string; value: number; choices: readonly number[]; onChange: (value: number) => void
+}) {
+  return <div className="mode-toggle-block activity-columns-field">
+    <b>{label}</b>
+    <div className="mode-toggle column-count-toggle" role="group" aria-label={label}>
+      {choices.map(count => <button type="button" key={count} className={count === value ? 'active' : ''}
+        aria-pressed={count === value} onClick={() => onChange(count)}>{count}</button>)}
+    </div>
+  </div>
+}
+
 function CountIconTotalField({
   value,
   onChange,
@@ -398,11 +410,9 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     onChange={(value) => updatePage({ sionMapBackground: value === 'annotated' || value === 'simplified' ? value : 'photo' })}>
                     {Object.entries(mapBackgroundLabels(mapPlan.family)).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                   </SelectBox>}
-                  <SelectBox label="Colonnes du plan" value={String(realMapGrid(activeBlock.realMapColumns, undefined, mapPlan.grid).columns)}
-                    onChange={(value) => updatePage({ realMapColumns: Number(value) })}>
-                    {Array.from({ length: REAL_MAP_GRID_LIMITS.maxColumns - REAL_MAP_GRID_LIMITS.minColumns + 1 }, (_, index) => index + REAL_MAP_GRID_LIMITS.minColumns)
-                      .map(count => <option key={count} value={count}>{count}</option>)}
-                  </SelectBox>
+                  <ColumnsToggle label="Colonnes du plan" value={realMapGrid(activeBlock.realMapColumns, undefined, mapPlan.grid).columns}
+                    choices={Array.from({ length: REAL_MAP_GRID_LIMITS.maxColumns - REAL_MAP_GRID_LIMITS.minColumns + 1 }, (_, index) => index + REAL_MAP_GRID_LIMITS.minColumns)}
+                    onChange={realMapColumns => updatePage({ realMapColumns })} />
                   <SelectBox label="Lignes du plan" value={String(realMapGrid(undefined, activeBlock.realMapRows, mapPlan.grid).rows)}
                     onChange={(value) => updatePage({ realMapRows: Number(value) })}>
                     {Array.from({ length: REAL_MAP_GRID_LIMITS.maxRows - REAL_MAP_GRID_LIMITS.minRows + 1 }, (_, index) => index + REAL_MAP_GRID_LIMITS.minRows)
@@ -590,11 +600,9 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 </SelectBox>
               </>}
               {isSquirrel && <>
-                <SelectBox label="Colonnes d’arbres" value={String(squirrelSize.width)}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), squirrelColumns: Number(value) })}>
-                  {Array.from({ length: squirrelSize.maxWidth - SQUIRREL_MIN_SIDE + 1 }, (_, i) => i + SQUIRREL_MIN_SIDE)
-                    .map(value => <option key={value} value={value}>{value}</option>)}
-                </SelectBox>
+                <ColumnsToggle label="Colonnes d’arbres" value={squirrelSize.width}
+                  choices={Array.from({ length: squirrelSize.maxWidth - SQUIRREL_MIN_SIDE + 1 }, (_, i) => i + SQUIRREL_MIN_SIDE)}
+                  onChange={squirrelColumns => updatePage({ ...clearLibreContentFreeze(), squirrelColumns })} />
                 <SelectBox label="Rangées d’arbres" value={String(squirrelSize.height)}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), squirrelRows: Number(value) })}>
                   {Array.from({ length: squirrelSize.maxHeight - SQUIRREL_MIN_SIDE + 1 }, (_, i) => i + SQUIRREL_MIN_SIDE)
@@ -602,22 +610,17 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 </SelectBox>
               </>}
               {sizesBeeMaze && <>
-                <SelectBox label="Colonnes de la ruche" value={String(beeSize.width)}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), beeColumns: Number(value) })}>
-                  {BEE_COLUMNS.map(columns => <option key={columns} value={columns}>{columns}</option>)}
-                </SelectBox>
+                <ColumnsToggle label="Colonnes de la ruche" value={beeSize.width} choices={BEE_COLUMNS}
+                  onChange={beeColumns => updatePage({ ...clearLibreContentFreeze(), beeColumns })} />
                 <SelectBox label="Rangées de la ruche" value={String(beeSize.height)}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), beeRows: Number(value) })}>
                   {BEE_ROWS.map(rows => <option key={rows} value={rows}>{rows}</option>)}
                 </SelectBox>
               </>}
               {isSchoolColumn(activeBlock.exerciseType) &&
-                <div className="select-shell">
-                  <label htmlFor={`${quantityId}-grid-columns`}>Colonnes de la grille</label>
-                  <NumberEntry id={`${quantityId}-grid-columns`} className="pill-input" min={ADDITION_GRID_MIN} max={ADDITION_GRID_MAX}
-                    value={additionGridColumns(activeBlock.additionColumnDigits)}
-                    onChange={event => updatePage({ additionColumnDigits: additionGridColumns(Number(event.target.value)) })} />
-                </div>
+                <ColumnsToggle label="Colonnes de la grille" value={additionGridColumns(activeBlock.additionColumnDigits)}
+                  choices={Array.from({ length: ADDITION_GRID_MAX - ADDITION_GRID_MIN + 1 }, (_, i) => i + ADDITION_GRID_MIN)}
+                  onChange={additionColumnDigits => updatePage({ additionColumnDigits })} />
               }
               {activeBlock.exerciseType === pictureMathTypes.thirty && <>
                 <SelectBox label="Nombre de cartes" value={String(activeBlock.blackjackCards ?? 2)}
@@ -652,10 +655,9 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), pyramidLevels: Number(value) })}>
                   {PYRAMID_LEVELS.map(levels => <option key={levels} value={levels}>{levels}</option>)}
                 </SelectBox>
-                <SelectBox label="Colonnes de pyramides" value={String(activeBlock.pyramidColumns ?? (pyramidLevelCount(activeBlock.pyramidLevels) === 3 ? 3 : 1))}
-                  onChange={value => updatePage({ pyramidColumns: Number(value) })}>
-                  {[1, 2, 3].map(columns => <option key={columns} value={columns}>{columns}</option>)}
-                </SelectBox>
+                <ColumnsToggle label="Colonnes de pyramides" choices={[1, 2, 3]}
+                  value={activeBlock.pyramidColumns ?? (pyramidLevelCount(activeBlock.pyramidLevels) === 3 ? 3 : 1)}
+                  onChange={pyramidColumns => updatePage({ pyramidColumns })} />
               </>}
               {countsDiscs && <SelectBox label="Nombres par disque" value={String(colorBeamsNumberCount(activeBlock.beamNumberCount))}
                 onChange={value => updatePage({ ...clearLibreContentFreeze(), beamNumberCount: Number(value) })}>
@@ -675,10 +677,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), comparisonGridRows: Number(value) })}>
                   {(hasBrickWall ? BRICK_ROW_COUNTS : SELECTION_ROW_COUNTS).map(count => <option key={count} value={count}>{count}</option>)}
                 </SelectBox>
-                <SelectBox label={hasBrickWall ? 'Colonnes du mur' : 'Colonnes de sacs'} value={String(selectionSize.columns)}
-                  onChange={value => updatePage({ ...clearLibreContentFreeze(), comparisonGridColumns: Number(value) })}>
-                  {SELECTION_COLUMN_COUNTS.map(count => <option key={count} value={count}>{count}</option>)}
-                </SelectBox>
+                <ColumnsToggle label={hasBrickWall ? 'Colonnes du mur' : 'Colonnes de sacs'} value={selectionSize.columns}
+                  choices={SELECTION_COLUMN_COUNTS} onChange={comparisonGridColumns => updatePage({ ...clearLibreContentFreeze(), comparisonGridColumns })} />
               </>}
               {usesDoughBalances && <SelectBox label="Balances par question" value={String(doughBalanceCount(activeBlock.doughBalanceCount))}
                 onChange={value => updatePage({ ...clearLibreContentFreeze(), doughBalanceCount: Number(value) })}>

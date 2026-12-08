@@ -9,29 +9,38 @@ type Multiplication = Extract<PictureMathActivity, { kind: 'multiply' }>
 
 function BeeMaze({ activity, show }: { activity: Maze; show: boolean }) {
   const { width, height, cells, route } = activity
+  const radius = 18
+  const cellWidth = radius * Math.sqrt(3)
+  const rowHeight = radius * 1.5
+  const halfWidth = cellWidth / 2
+  const outline = `0,${-radius} ${halfWidth},${-radius / 2} ${halfWidth},${radius / 2} 0,${radius} ${-halfWidth},${radius / 2} ${-halfWidth},${-radius / 2}`
   const pos = (index: number) => {
     const row = Math.floor(index / width)
-    return [22 + (index % width + (row % 2) * .5) * 31.17, 19 + row * 27] as const
+    return [halfWidth + 1 + (index % width + (row % 2) * .5) * cellWidth, radius + 1 + row * rowHeight] as const
   }
   const solution = new Set(route)
   const max = activity.beeTargetMax ?? 10
   const targets = beeColorTargets(max)
-  const viewWidth = width * 31.17 + 27.15
-  const viewHeight = height * 27 + 12
+  const viewWidth = (width + .5) * cellWidth + 2
+  const viewHeight = (height - 1) * rowHeight + 2 * radius + 2
   const positionedCells = cells.map((cell, index) => ({ ...cell, position: pos(index) }))
-  return <div className="picture-bee" style={{ '--bee-columns': width, '--bee-rows': height } as CSSProperties}>
+  return <div className="picture-bee">
     <div className="picture-maze-icon"><PictureSprite file="animaux-calcul" index={0} rows={2} /><span>Abeille</span></div>
-    <div className="picture-honeycomb" data-large-numbers={max > 100 || undefined} data-wrap-operands={max > 1000 || undefined}>
-      <svg viewBox={`0 0 ${viewWidth} ${viewHeight}`} preserveAspectRatio="none" aria-hidden="true">
+    <div className="picture-honeycomb">
+      <svg viewBox={`0 0 ${viewWidth} ${viewHeight}`} aria-label="Labyrinthe de calculs">
         {positionedCells.map(({ color, position: [x, y] }, i) => (
-          <polygon key={i} transform={`translate(${x} ${y})`} points="0,-18 15.59,-9 15.59,9 0,18 -15.59,9 -15.59,-9"
+          <polygon key={i} transform={`translate(${x} ${y})`} points={outline}
             stroke="#67583a" strokeWidth="1" vectorEffect="non-scaling-stroke"
             fill={show && color != null ? beeColors[targets.indexOf(color)] ?? '#fff' : '#fff'} />
         ))}
+        {positionedCells.map(({ text, position: [x, y] }, i) => {
+          const [a, b] = text.split(' + ')
+          return <text key={i} x={x} y={y} fontSize={max > 100 ? 7 : 9} textAnchor="middle" dominantBaseline="central"
+            className={show && solution.has(i) ? 'picture-svg-solution' : undefined}>
+            {max > 1000 ? <><tspan x={x} dy="-.53em">{a} +</tspan><tspan x={x} dy="1.06em">{b}</tspan></> : text}
+          </text>
+        })}
       </svg>
-      {positionedCells.map(({ text, position: [x, y] }, i) => <span key={i}
-        className={`picture-honeycomb-number${show && solution.has(i) ? ' picture-svg-solution' : ''}`}
-        style={{ left: `${100 * x / viewWidth}%`, top: `${100 * y / viewHeight}%` }}>{text}</span>)}
     </div>
     <div className="picture-maze-icon"><PictureSprite file="animaux-calcul" index={1} rows={2} /><span>Ruche</span></div>
   </div>
@@ -82,7 +91,7 @@ function Multiply({ activity, show, answer }: { activity: Multiplication; show: 
 function SeedBag({ quantity }: { quantity: number }) {
   return <span className="picture-seed-bag">
     <PictureSprite file="accessoires" index={0} rows={2} />
-    <strong>{quantity}</strong>
+    <strong style={{ '--seed-bag-digits': String(quantity).length } as CSSProperties}>{quantity}</strong>
   </span>
 }
 
@@ -120,11 +129,9 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
     const pairs = activity.values.length / 2
     const number = activity.values.reduce((seed, value) => seed * 3 + value, 0)
     const outline = activity.outline ?? BLACKJACK_OUTLINES[number % BLACKJACK_OUTLINES.length]
-    const firstColor = BLACKJACK_OUTLINES.indexOf(outline ?? 'bleu')
     return <div className="picture-blackjack" data-outline={outline} style={{ '--card-pairs': pairs } as CSSProperties}>
       {Array.from({ length: pairs }, (_, pair) => (
-        <div className="picture-blackjack-pair" key={pair}
-          data-outline={BLACKJACK_OUTLINES[(firstColor + pair) % BLACKJACK_OUTLINES.length]}>
+        <div className="picture-blackjack-pair" key={pair}>
           {activity.values.slice(pair * 2, pair * 2 + 2).map((value, i) => {
             const missing = pair * 2 + i === activity.hidden && !show
             return <span className="picture-blackjack-face" data-solution={show && pair * 2 + i === activity.hidden || undefined} key={i} aria-label={missing ? 'Carte à compléter' : undefined}>
@@ -158,26 +165,33 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
     <div>{activity.doors.map((number) => <div className="picture-door" key={number}><span className="picture-link-dot" />
       <PictureSprite file="accessoires" index={2} rows={2} /><strong>{number}</strong></div>)}</div>
   </div>
-  if (activity.kind === 'birds') return <div className="picture-feeders">
-    <div className="picture-bird-bags" style={{ '--seed-bag-columns': Math.ceil(activity.bags.length / (activity.bags.length > 9 ? 2 : 1)) } as CSSProperties}>
-      {activity.bags.map(number => <span key={number}>
+  if (activity.kind === 'birds') {
+    const half = Math.ceil(activity.bags.length / 2)
+    const bagRow = (bags: readonly number[], below = false) => <div className={`picture-bird-bags${below ? ' is-below' : ''}`}
+      style={{ '--seed-bag-columns': bags.length } as CSSProperties}>
+      {bags.map(number => <span key={number}>
         <SeedBag quantity={number} /><i className="picture-link-dot" aria-hidden="true" />
       </span>)}
     </div>
-    <div className="picture-feeder-cards">{activity.birds.map(({ name, given, bags, total }, i) => <section key={name} aria-label={name}>
-      <i className="picture-link-dot" aria-hidden="true" />
-      <div className="picture-feeder-target">
-        <PictureSprite file="accessoires" index={3} rows={2} className={`picture-feeder-bird picture-bird-${i}`} />
-        <strong className="picture-feeder-total" aria-label={`Total voulu par ${name} : ${total}`}>{total}</strong>
-      </div>
-      {given.length > 0 && <div className="picture-feeder-given" aria-label="Sacs déjà disponibles">
-        {given.map((quantity, index) => <SeedBag key={index} quantity={quantity} />)}
-      </div>}
-      {show && <div className="picture-feeder-solution" aria-label="Sacs à relier">
-        {bags.map((quantity, index) => <SeedBag key={index} quantity={quantity} />)}
-      </div>}
-    </section>)}</div>
-  </div>
+    return <div className="picture-feeders">
+      {bagRow(activity.bags.slice(0, half))}
+      <div className="picture-feeder-cards">{activity.birds.map(({ name, given, bags, total }, i) => <section key={name} aria-label={name}>
+        <i className="picture-link-dot" aria-hidden="true" />
+        <div className="picture-feeder-target">
+          <PictureSprite file="accessoires" index={3} rows={2} className={`picture-feeder-bird picture-bird-${i}`} />
+          <strong className="picture-feeder-total" aria-label={`Total voulu par ${name} : ${total}`}>{total}</strong>
+        </div>
+        {given.length > 0 && <div className="picture-feeder-given" aria-label="Sacs déjà disponibles">
+          {given.map((quantity, index) => <SeedBag key={index} quantity={quantity} />)}
+        </div>}
+        {show && <div className="picture-feeder-solution" aria-label="Sacs à relier">
+          {bags.map((quantity, index) => <SeedBag key={index} quantity={quantity} />)}
+        </div>}
+        <i className="picture-link-dot is-below" aria-hidden="true" />
+      </section>)}</div>
+      {bagRow(activity.bags.slice(half), true)}
+    </div>
+  }
   if (activity.kind === 'pirates') return <div className="picture-pirates">
     <div className="picture-pirate-chest"><PictureSprite file="accessoires" index={4} rows={2} />
       <strong>Code du coffre&nbsp;: {activity.code.join(' · ')}</strong></div>

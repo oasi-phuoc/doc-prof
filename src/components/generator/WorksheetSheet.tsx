@@ -22,6 +22,7 @@ import '@/logistique-pq/worksheet.css'
 import { ExerciseFrame } from '@/components/math/ExerciseFrame'
 import { renderMathInstruction, renderSheetCopy } from '@/components/sheet-copy'
 import { isSchoolColumnLayout } from '@/math/column-arith'
+import { minimumColumnGap } from '@/math/activity-spacing'
 import { ItemView, tokenizeAlgebra } from '@/components/ItemView'
 import { WorksheetSettings, WorksheetSettingsScope } from './WorksheetSettings'
 import {
@@ -477,6 +478,10 @@ export function WorksheetSheet({
           const studyTheory = isStudyTheoryBlock(block)
           const isTheoryBlock = studyTheory || block.items.some((item) => item.layout === 'theory')
           const blockColumns = worksheetBlockColumns(block)
+          const priorityGrid = block.items.some(item => item.worksheetPractice?.priority)
+          const intervalColumnGap = minimumColumnGap(blockColumns, block.items)
+          const columnGap = blockColumns > 1 ? block.columnGapPx ??
+            (block.items[0]?.illustratedArithmetic?.kind === 'dice' ? 28 : undefined) : undefined
           const perQ = block.pointsPerQuestion ?? pointsPerQuestion
           const blockPts = block.pointsWeights
             ? sumPointWeights(block.pointsWeights, perQ)
@@ -643,6 +648,8 @@ export function WorksheetSheet({
               {!continuedSlice && numberWorkshop?.kind === 'group' && numberWorkshop.consecutiveNumbers && <NumberCombinationExample />}
               {isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0} show={mode === 'answers'} evaluation={evalMode} /> : <WorksheetItems
                 data-columns={blockColumns}
+                data-priority-grid={priorityGrid || undefined}
+                data-interval-columns={intervalColumnGap > 0 || undefined}
                 groupedOperations={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)}
                 study={studyTheory ? { items: block.items, title: exerciseTypeById[block.exerciseType]?.label ?? page.title,
                   opening: (block.itemOffset ?? 0) === 0 } : undefined}
@@ -657,9 +664,8 @@ export function WorksheetSheet({
                 }`}
                 style={
                   {
-                    rowGap: block.questionGapPx,
-                    columnGap: blockColumns > 1 ? block.columnGapPx ??
-                      (block.items[0]?.illustratedArithmetic?.kind === 'dice' ? 28 : undefined) : undefined,
+                    rowGap: priorityGrid ? 50 : block.questionGapPx,
+                    columnGap: priorityGrid ? 50 : intervalColumnGap ? intervalColumnGap + (columnGap ?? 0) : columnGap,
                     '--sheet-columns': blockColumns,
                   } as CSSProperties
                 }

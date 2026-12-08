@@ -146,6 +146,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     plainInstructionColors: page.plainInstructionColors,
     numberMin: page.numberMin,
     numberMax: page.numberMax,
+    numberResultMax: page.numberResultMax,
     numberDecimals: page.numberDecimals,
     numberDecimalPlaces: page.numberDecimalPlaces,
     numberSecondDecimalPlaces: page.numberSecondDecimalPlaces,

@@ -72,10 +72,8 @@
   text-shadow: 0 1px 2px #112c29;
 }
 .is-pond .mental-trail-number { top: 48%; color: #142a21; text-shadow: 0 1px 1px #fff9; font-size: .85em; }
-.mental-trail-cell small {
-  position: absolute; bottom: 0; right: 0; padding: 0 .6mm; background: white;
-  color: #1c1b27; font-size: .7em; font-weight: 700;
-}
+.mental-trail-cell[data-tree="orange"] img { filter: sepia(1) saturate(3) hue-rotate(-12deg); }
+.mental-trail-cell[data-tree="blue"] img { filter: sepia(1) saturate(2.5) hue-rotate(175deg); }
 .mental-trail-cell.is-endpoint .mental-trail-number { border: 1px solid white; border-radius: 1em; padding-inline: .25em; }
 .mental-route-link { position: absolute; z-index: -1; background: var(--purple); pointer-events: none; }
 .mental-route-link.is-left, .mental-route-link.is-right { width: calc(100% + 1mm); height: .7mm; top: 50%; }

@@ -75,6 +75,37 @@ test('a custom number range remains available for existing worksheets', () => {
   assert.ok(items.every(item => Number(item.prompt) >= 2500 && Number(item.prompt) <= 2600))
 })
 
+test('the result ceiling is independent from the operand range', () => {
+  const range = { numberLibre: true, numberMin: 1, numberMax: 50 }
+  for (const [type, ceiling, options] of [
+    ['addition-ligne', 12, { lineTermCount: 4 }],
+    ['soustraction-ligne', 2, { lineTermCount: 4 }],
+    ['soustraction-colonne', 0, { numberDecimals: true, numberDecimalPlaces: 2, numberSecondDecimalPlaces: 1 }],
+    ['multiplication-ligne', 8, {}],
+    ['division-ligne', 2, {}],
+    ['division-colonne', 0, {}],
+  ]) {
+    for (const seed of [13, 42, 246]) {
+      const items = worksheet('algèbre', type, undefined, seed, { ...range, numberResultMax: ceiling, ...options })
+      assert.equal(items.length, 5, type)
+      for (const item of items) {
+        const result = item.result ?? item.quotient
+        assert(result >= 0 && result <= ceiling, type)
+        assert((item.lineOperands ?? [item.a, item.b]).every(value => value >= 1 && value <= 50), type)
+      }
+    }
+  }
+  const larger = worksheet('algèbre', 'multiplication-ligne', undefined, 42,
+    { ...range, numberMin: 4, numberMax: 6, numberResultMax: 36 })
+  assert(larger.every(({ result }) => result >= 16 && result <= 36))
+  const tables = worksheet('algèbre', 'addition-tableau', undefined, 42,
+    { ...range, numberMax: 5, numberResultMax: 100 })
+  assert(tables.every(({ opTable }) => [...opTable.rows, ...opTable.cols].every(value => value <= 5)))
+  const conversions = worksheet('géométrie', 'conversions-longueur', undefined, 42, { ...range, numberResultMax: .25 })
+  assert.equal(conversions.length, 5)
+  assert(conversions.every(({ answer }) => readNumbers(answer)[0] <= .25))
+})
+
 test('each sequence cell can anchor the progression and be shown independently', () => {
   const [fresh] = worksheet('algèbre', 'nombres-suite', undefined, 42)
   for (const item of [fresh, { ...fresh, numberWorkshop: { kind: 'sequence', step: 10, values: [1, 11, 21, 31, 41, 51, 61], clues: [1, 4] } }]) {

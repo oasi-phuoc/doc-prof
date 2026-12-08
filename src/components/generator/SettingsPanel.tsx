@@ -1,4 +1,4 @@
-import { MathValuesSettings } from './FreeNumberControls'
+import { MathValuesSettings, type ApplyMathValues } from './FreeNumberControls'
 import { worksheetValueKind } from '@/math/worksheet-values'
 import { PhraseSettings } from './PhraseSettings'
 import type { LogistiqueDiploma } from '@/logistique/catalog'
@@ -23,7 +23,7 @@ import { StudyTheoryTableSettings, studyTheoryTables } from './StudyTheoryTableS
 import { ETRE_THEORY_TYPE } from '@/grammaire/theory/etre-layout'
 import { RefreshIcon } from './WorksheetSheet'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
-import { ANSWER_LINE_HEIGHT_PX_MAX, ANSWER_LINE_HEIGHT_PX_MIN, COLUMN_GAP_PX_MAX, QUESTION_GAP_PX_DEFAULT, QUESTION_GAP_PX_MAX, QUESTION_GAP_PX_MIN } from '@/math/activity-spacing'
+import { ANSWER_LINE_HEIGHT_PX_MAX, ANSWER_LINE_HEIGHT_PX_MIN, COLUMN_GAP_PX_MAX, minimumColumnGap, QUESTION_GAP_PX_DEFAULT, QUESTION_GAP_PX_MAX, QUESTION_GAP_PX_MIN } from '@/math/activity-spacing'
 import { INLINE_BLANK_PX_DEFAULT, INLINE_BLANK_PX_MAX, INLINE_BLANK_PX_MIN } from '@/tcf/inline-blank'
 import type { CoordTool } from '@/components/generator/useCoordEditing'
 import type { VocabWordEntry } from '@/francais/vocab-learn'
@@ -117,6 +117,7 @@ export type SettingsPanelProps = {
   libreMode: boolean
   setVerbGroup: (next: PhraseVerbGroup) => void
   updatePage: (patch: Partial<ExerciseBlock>) => void
+  applyMathValues: ApplyMathValues
   typeChoices: Array<{ id: string; label: string }>
   activeAsPage: PageConfig
   isReperage: boolean
@@ -247,7 +248,7 @@ export function SettingsPanel({
           <div className="activity-settings">
             <ActivitySettings {...settings} activityActions={activityActions} presentation={presentation} mobileStructureTarget={mobileStructureTarget} />
           </div>
-          {valueKind && <MathValuesSettings key={questionScope} block={activeBlock} updatePage={updatePage} />}
+          {valueKind && <MathValuesSettings key={questionScope} block={activeBlock} onApply={settings.applyMathValues} />}
           <ActivityQuestionsContext.Provider value={{ target, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions }}>
             {children}
           </ActivityQuestionsContext.Provider>
@@ -488,6 +489,7 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
     .flatMap((sheet) => sheet.blocks.filter(isActiveBlock))[0]
   const items = rendered?.items ?? []
   const columns = rendered ? worksheetBlockColumns(rendered) : 1
+  const columnGapMinimum = minimumColumnGap(columns, items)
   const hasRowSpacing = items.length > columns || items.some(({ layout }) => layout !== 'inline')
   const hasColumnSpacing = columns > 1 && items.length > 1
   const standard = p.mathAssessment === 'standard' || p.frenchAssessment === 'standard'
@@ -565,7 +567,7 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
                   onChange={updateQuestionGap}
                   onReset={p.activeBlock.questionGapPx == null ? undefined : () => updateQuestionGap(undefined)} />
               </div>}
-              {hasColumnSpacing && <SpacingField name="Entre les colonnes" value={p.activeBlock.columnGapPx}
+              {hasColumnSpacing && <SpacingField name="Entre les colonnes" value={p.activeBlock.columnGapPx} minimum={columnGapMinimum}
                 onChange={(columnGapPx) => {
                   p.updatePage({ columnGapPx })
                   rememberSpacingPreferences(p.spacingPreferenceKey, { columnGapPx })
@@ -604,9 +606,10 @@ function ActivityOptionsPanel({ settings: p, menu, onClose, sheetLayout, sheetCh
   }
 }
 
-function SpacingField({ name, value, onChange }: {
+function SpacingField({ name, value, minimum, onChange }: {
   name: string
   value?: number
+  minimum: number
   onChange: (value: number | undefined) => void
 }) {
   const values = Array.from({ length: COLUMN_GAP_PX_MAX + 1 }, (_, pixels) => pixels)
@@ -617,8 +620,8 @@ function SpacingField({ name, value, onChange }: {
         const selected = event.target.value
         onChange(selected === '' ? undefined : Number(selected))
       }}>
-        <option value="">Par défaut</option>
-        {values.map((distance) => <option key={distance} value={distance}>{distance} px</option>)}
+        <option value="">{minimum ? `Par défaut (${minimum} px)` : 'Par défaut'}</option>
+        {values.map((distance) => <option key={distance} value={distance}>{minimum + distance} px</option>)}
       </select>
     </label>
   )

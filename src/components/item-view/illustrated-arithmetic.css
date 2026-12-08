@@ -229,6 +229,8 @@
   gap: .18em;
   width: min(100%, 42mm);
 }
+.dice-comparison > [data-player="ali"] { border-color: #bd8349; background: #fff1dc; }
+.dice-comparison > [data-player="ali"] > strong { color: #85450d; }
 .number-die { position: relative; display: block; aspect-ratio: 1; }
 .number-die img { display: block; width: 100%; height: 100%; }
 .number-die-face {

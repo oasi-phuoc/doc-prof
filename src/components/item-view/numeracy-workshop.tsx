@@ -138,15 +138,12 @@ function NumberClassification({ data, solved }: { data: Extract<NumberWorkshop, 
       <div className="numeracy-classification-bubbles">
         {data.ranges.map(({ min, max }, index) => {
           const rng = createRng(min * 4099 + max * 7351)
-          const side = rng() < .5 ? 'left' : 'right'
-          return <section key={min} data-bounds-side={side} aria-label={`De ${min} à ${max}`}>
-            <p className="numeracy-classification-bounds">
-              <span>Minimum <strong>{min}</strong></span>
-              <span>Maximum <strong>{max}</strong></span>
-            </p>
+          return <section key={min} aria-label={`De ${min} à ${max}`}>
+            <strong className="numeracy-classification-bound">{min}</strong>
             <div className="numeracy-classification-bubble" style={{ borderRadius: pick(rng, classificationOutlines) }}>
               {solved && <p>{groups[index]?.join(', ')}</p>}
             </div>
+            <strong className="numeracy-classification-bound">{max}</strong>
           </section>
         })}
       </div>

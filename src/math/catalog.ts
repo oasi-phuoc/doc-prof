@@ -7,7 +7,7 @@ import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
 import { COMPARISON_TOPIC, comparisonTypes } from './comparison'
 import { ADDITION_MENTAL, ADDITION_MENTAL_VARIANTS, SUBTRACTION_MENTAL, LEGACY_HEXAGON_ADDITION } from './arithmetic-pictures'
-import { mentalTypes, TRAIL_MAX_COUNT } from './mental-practice'
+import { mentalTypes, squirrelInstruction, TRAIL_MAX_COUNT } from './mental-practice'
 import { COUNTING_TOPIC, ENUMERATION_TOPIC } from './counting'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionPicturePractices } from './picture-exercise-catalog'
@@ -609,7 +609,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('nombres-intercaler', NUMBER_SEQUENCES_TOPIC, 'Intercaler un nombre', 'Trouver un nombre strictement compris entre deux bornes.', 'Écrivez un nombre strictement compris entre les deux bornes.', 'texte', { preferredColumns: 2, preferredCount: 6, maxCount: 10 }),
   t('nombres-position', 'nombres', 'Valeur positionnelle', 'Retrouver le chiffre des unités, dizaines, centaines…', 'Écrivez les chiffres demandés.', 'texte', { preferredColumns: 1 }),
   t('nombres-decompose', 'nombres', 'Décomposer', 'Écrire un nombre en sommes de puissances de 10 (milliers… unités).', 'Décomposez chaque nombre.', 'ligne', { preferredColumns: 1 }),
-  t('nombres-comparer', COMPARISON_TOPIC, 'Comparer', 'Choisir le symbole correct : <, = ou >.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
+  t('nombres-comparer', COMPARISON_TOPIC, 'Comparer', 'Choisir le symbole correct : <, = ou >.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 3, preferredCount: 15 }),
   t('nombres-encadrer-10', NUMBER_SEQUENCES_TOPIC, 'Encadrer (pas de 10)', 'Encadrer un nombre entre deux dizaines consécutives.', 'Complétez l’encadrement par pas de 10.', 'ligne', { preferredColumns: 2 }),
   t('nombres-encadrer-100', NUMBER_SEQUENCES_TOPIC, 'Encadrer (pas de 100)', 'Encadrer un nombre entre deux centaines consécutives.', 'Complétez l’encadrement par pas de 100.', 'ligne', { preferredColumns: 2 }),
   t('nombres-pair', 'nombres', 'Pairs et impairs', 'Reconnaître un nombre pair ou impair.', 'Coloriez la pastille correcte.', 'ligne', { preferredColumns: 2, preferredCount: 10 }),
@@ -629,7 +629,7 @@ export const exerciseTypes: ExerciseType[] = [
     fishingInstruction(), 'ligne', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   ...additionPicturePractices,
   t(mentalTypes.squirrel, 'addition', 'Écureuil', 'Trouver le chemin jusqu’au nid.',
-    'Trace le chemin de l’écureuil. Avance vers un arbre voisin. À partir du troisième arbre, chaque nombre est la somme des deux précédents. Avance en haut, en bas, à gauche ou à droite.',
+    squirrelInstruction(),
     'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('addition-ligne', 'addition', 'En ligne', 'Calculer 46 + 37 = ?', 'Calculez chaque addition.', 'ligne',
     { preferredColumns: 2, preferredCount: 12 }),

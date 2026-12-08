@@ -23,6 +23,14 @@ export const SQUIRREL_MAX_SIDE = 8
 
 type Statement = { text: string; correct: boolean }
 type Trail = { width: number; cells: string[]; path: number[] }
+
+export const previousSquirrelInstruction = 'Trace le chemin de l’écureuil. Avance vers un arbre voisin. À partir du troisième arbre, chaque nombre est la somme des deux précédents. Avance en haut, en bas, à gauche ou à droite.'
+
+export function squirrelInstruction(trail?: Trail) {
+  const start = trail ? ` ${trail.cells[trail.path[0]!]}` : ''
+  const end = trail ? ` ${trail.cells[trail.path.at(-1)!]}` : ''
+  return `Pars de l’arbre orange${start}. Rejoins le nid sur l’arbre bleu${end}. Avance en haut, en bas, à gauche ou à droite. À partir du troisième arbre, chaque nombre est la somme des deux précédents.`
+}
 type Product = { left: number; right: number; total: number }
 type ProductMatch = { left: Product[]; right: Product[]; targets: number[] }
 type ProductColors = { products: Product[]; flowers: number[] }

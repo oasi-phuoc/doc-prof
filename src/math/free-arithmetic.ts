@@ -1,5 +1,5 @@
 import { columnItem, divisionColumnItem, fmt, fmtOperand, inlineOp } from './column-arith'
-import { noWorksheetValues, type NumberRange } from './difficulty'
+import { boundedDifference, noWorksheetValues, type NumberRange } from './difficulty'
 import { int, pick, type Rng } from './rng'
 import type { ArithOp, MathItem } from './types'
 
@@ -38,23 +38,38 @@ export function tryGenerateFreeArithmetic(
 
   if (range.resultMax !== undefined && op === '÷' && pa === 0 && pb === 0) {
     const lastDivisor = Math.min(hiB, hiA)
-    if (loB > lastDivisor || limit < 1) return [noWorksheetValues()]
+    const quotientMax = Math.floor(limit)
+    const minDivisor = quotientMax === 0 && inColumns ? Math.max(loB, loA + 1) : loB
+    if (minDivisor > lastDivisor || quotientMax === 0 && !inColumns && loA > 0) return [noWorksheetValues()]
     return Array.from({ length: count }, () => {
-      const high = Math.min(lastDivisor, Math.max(12, loB))
-      const b = int(rng, loB === 1 && high > 1 ? 2 : loB, high)
-      if (inColumns) return divisionColumnItem(int(rng, Math.max(loA, b), hiA), b, empty, 0)
-      const result = int(rng, Math.max(1, Math.ceil(loA / b)), Math.floor(hiA / b))
+      const high = Math.min(lastDivisor, Math.max(12, minDivisor))
+      const b = int(rng, minDivisor === 1 && high > 1 ? 2 : minDivisor, high)
+      if (inColumns) {
+        const min = quotientMax === 0 ? loA : Math.max(loA, b)
+        return divisionColumnItem(int(rng, min, Math.min(hiA, (quotientMax + 1) * b - 1)), b, empty, 0)
+      }
+      const result = quotientMax === 0 ? 0 : int(rng, Math.max(1, Math.ceil(loA / b)), Math.min(quotientMax, Math.floor(hiA / b)))
       const missing = typeId.endsWith('-trou') ? pick(rng, ['a', 'b'] as const) : 'result'
       return inlineOp('÷', result * b, b, result, missing)
     })
   }
 
   const items: MathItem[] = []
+  const common = Math.max(sa, sb)
+  const stepA = common / sa
+  const stepB = common / sb
   for (let i = 0; i < count; i++) {
     let aUnits = int(rng, firstMin, hiA)
     const aValue = aUnits / sa
     const maxB = op === '+' ? limit - aValue : op === '×' && aUnits ? limit / aValue : op === '−' ? aValue : Infinity
     let bUnits = int(rng, loB, Math.min(hiB, Math.floor(maxB * sb + 1e-9)))
+    if (op === '−' && limit < range.max) {
+      const pair = boundedDifference(rng, [loA * stepA, hiA * stepA, stepA], [loB * stepB, hiB * stepB, stepB],
+        Math.floor(limit * common + 1e-9))
+      if (!pair) return [noWorksheetValues()]
+      aUnits = pair[0] / stepA
+      bUnits = pair[1] / stepB
+    }
     let divisionPlaces = 0
     if (op === '÷') {
       let exact = false
@@ -79,7 +94,6 @@ export function tryGenerateFreeArithmetic(
     }
     const a = aUnits / sa
     const b = bUnits / sb
-    const common = Math.max(sa, sb)
     const result = op === '+' ? (aUnits * (common / sa) + bUnits * (common / sb)) / common
       : op === '−' ? (aUnits * (common / sa) - bUnits * (common / sb)) / common
       : op === '×' ? aUnits * bUnits / (sa * sb)

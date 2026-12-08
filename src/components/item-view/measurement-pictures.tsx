@@ -148,12 +148,17 @@ export function MeasurementPictureView({ activity, show, answer }: { activity: M
     <p>Qui a gagné&nbsp;? <PictureAnswer value={show ? answer : undefined} /></p>
   </div>
   return <div className="picture-measure">
-    <ul className="picture-weight-clues">{activity.comparisons.map(({ left, right, heavier }) =>
-      <li key={left + right}>
-        <svg viewBox="0 0 22 22" role="img" aria-label={left}><Shape value={left} x={11} y={11} /></svg>
-        <span>est plus {heavier ? 'lourd' : 'léger'} que</span>
-        <svg viewBox="0 0 22 22" role="img" aria-label={right}><Shape value={right} x={11} y={11} /></svg>
-      </li>)}</ul>
+    <table className="picture-weight-clues" aria-label="Comparaisons de masses"><tbody>
+      {Array.from({ length: Math.ceil(activity.comparisons.length / 2) }, (_, row) => <tr key={row}>
+        {activity.comparisons.slice(row * 2, row * 2 + 2).map(({ left, right, heavier }) => <td key={left + right}>
+          <div>
+            <svg viewBox="0 0 22 22" role="img" aria-label={left}><Shape value={left} x={11} y={11} /></svg>
+            <span>est plus {heavier ? 'lourd' : 'léger'} que</span>
+            <svg viewBox="0 0 22 22" role="img" aria-label={right}><Shape value={right} x={11} y={11} /></svg>
+          </div>
+        </td>)}
+      </tr>)}
+    </tbody></table>
     <ShapeAnswerTable choices={activity.choices ?? activity.order.toSorted((a, b) => a.localeCompare(b, 'fr'))}
       order={activity.order} show={show} />
   </div>

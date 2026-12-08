@@ -1261,6 +1261,7 @@ export type ExerciseBlock = {
   plainInstructionColors?: boolean
   numberMin?: number
   numberMax?: number
+  numberResultMax?: number
   numberDecimals?: boolean
   numberDecimalPlaces?: number
   numberSecondDecimalPlaces?: number

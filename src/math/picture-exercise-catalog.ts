@@ -64,7 +64,7 @@ export const additionPicturePractices = [
   practice(p.bee, 'addition', 'L’abeille et la ruche',
     beeMazeInstruction(), 1),
   practice(p.pyramid, 'addition', 'Les pyramides',
-    'Regarde la pyramide complétée. Additionne les deux nombres d’en bas pour remplir la case juste au-dessus.', 9, 12),
+    'Regarde la pyramide complétée. Additionne les deux nombres d’en bas pour remplir la case juste au-dessus.', 12, 12),
   practice(p.thirty, 'addition', 'Black Jack', blackjackInstruction(), 9, 12, 3),
   practice(p.birds, 'addition', 'Les mangeoires',
     feederInstruction(), 1),

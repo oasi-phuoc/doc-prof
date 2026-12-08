@@ -1,4 +1,4 @@
-import { worksheetValueError } from '@/math/worksheet-values'
+import { worksheetValueError, worksheetValueKind, type WorksheetValueFields } from '@/math/worksheet-values'
 import { grammarPageBreakQuestionId } from '@/grammaire/curriculum/pagination'
 import { generateGrammarSelection, grammarCutIds, grammarRequestKey, grammarSelectionCount, withGrammarQuestions } from '@/grammaire/curriculum/generate'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
@@ -51,7 +51,7 @@ import {
 } from '@/math/coord-transformations'
 import { buildPage } from '@/math/generate'
 import { mathGlossaryBank } from '@/math/glossary-banks'
-import { createRng } from '@/math/rng'
+import { BLOCK_SEED_STEP, createRng } from '@/math/rng'
 import { parseAlphaType } from '@/alphabetisation/kinds'
 import { parseSoutienType } from '@/francais/soutien/kinds'
 import { soutienBankById } from '@/francais/soutien/banks'
@@ -63,6 +63,7 @@ import {
   blockFromPage,
   pageBlocks,
   pageAsConfig,
+  replacePageBlocks,
   setPageBlock,
 } from '@/math/page-model'
 import { isTpmDomain } from '@/tpm/test'
@@ -85,6 +86,7 @@ export type UsePageConfigParams = {
   pageIndex: number
   safeBlockIndex: number
   safeSheetIndex: number
+  pages: PageConfig[]
   setPages: Dispatch<SetStateAction<PageConfig[]>>
   activeBlock: ExerciseBlock
   activeSheet: WorksheetPage | undefined
@@ -104,6 +106,7 @@ export function usePageConfig({
   pageIndex,
   safeBlockIndex,
   safeSheetIndex,
+  pages,
   setPages,
   activeBlock,
   activeSheet,
@@ -118,6 +121,54 @@ export function usePageConfig({
   resizeMathAssessment = false,
   spacingForType,
 }: UsePageConfigParams) {
+  function applyMathValues(fields: WorksheetValueFields, all: boolean) {
+    let applied = 0
+    let skipped = 0
+    let firstError: string | undefined
+    const updated = pages.map((page, index) => {
+      if ((!all && index !== pageIndex) || (page.domain !== 'algèbre' && page.domain !== 'géométrie')) return page
+      let changed = false
+      const blocks = pageBlocks(page).map((block, blockIndex) => {
+        if (!worksheetValueKind(block)) return block
+        const next: ExerciseBlock = { ...block, ...fields, numberLibre: true }
+        const problem = worksheetValueError(next)
+        if (problem) {
+          skipped++
+          firstError ??= problem
+          return block
+        }
+        const draw = (count: number, contentSeed: number | undefined) => buildPage(pageAsConfig(page, {
+          ...next, count, contentSeed, libreItems: undefined,
+        }), seed + index * 7919 + blockIndex * BLOCK_SEED_STEP, 1, seed).items
+        const left = draw(next.count, next.contentSeed)
+        const right = next.a5RightLibre
+        const rightItems = right && draw(right.count ?? next.count, next.contentSeedTwin ?? next.contentSeed)
+        const feasible = (items: MathItem[]) => items.length > 0 && items.every(item => !item.noPoints || item.answer)
+        if (!feasible(left) || rightItems && !feasible(rightItems)) {
+          skipped++
+          firstError ??= 'Aucun calcul ne correspond aux valeurs choisies pour cette activité.'
+          return block
+        }
+        const redraw = (items: MathItem[], generated: MathItem[]) => items.map((item, i) => {
+          if (item.libreLocked) return item
+          const replacement = generated[i % generated.length]!
+          return { ...replacement, libreId: item.libreId, points: item.points }
+        })
+        changed = true
+        applied++
+        return { ...next,
+          ...(next.libreItems && { libreItems: redraw(next.libreItems, left) }),
+          ...(right && rightItems && { a5RightLibre: { ...right, items: redraw(right.items, rightItems) } }),
+        }
+      })
+      return changed ? replacePageBlocks(page, blocks) : page
+    })
+    if (applied) setPages(updated)
+    return { applied, message: applied
+      ? `Valeurs appliquées à ${applied} ${applied === 1 ? 'activité' : 'activités'}.${skipped ? ` Activités incompatibles ignorées (${skipped}).` : ''}`
+      : firstError ?? 'Aucune activité compatible sur cette fiche.' }
+  }
+
   const updatePage = (change: Partial<PageConfig>) => {
     if (fixedFrenchAssessment && ['pointsPerQuestion', 'tcfQuestionPoints', 'tcfQuestionCount', 'tcfBankId',
       'tcfAudioSlots', 'exerciseType', 'tcfFormModes'].some((key) => Object.hasOwn(change, key))) return
@@ -140,7 +191,7 @@ export function usePageConfig({
       : change
     const next = { ...activeBlock, ...patch }
     const rangeChanged = next.numberLibre &&
-      (['numberLibre', 'numberMin', 'numberMax', 'numberDecimals', 'numberDecimalPlaces', 'numberSecondDecimalPlaces'] as const)
+      (['numberLibre', 'numberMin', 'numberMax', 'numberResultMax', 'numberDecimals', 'numberDecimalPlaces', 'numberSecondDecimalPlaces'] as const)
         .some(key => Object.hasOwn(patch, key)) && !worksheetValueError(next)
     const feederSizeChanged = patch.feederBagCount !== undefined || patch.feederDecoyCount !== undefined
     if ((rangeChanged || feederSizeChanged) && activeSheet &&
@@ -719,6 +770,7 @@ export function usePageConfig({
   }
 
   return {
+    applyMathValues,
     updatePage,
     toggleDraftGrid,
     cycleOralAnswerMode,

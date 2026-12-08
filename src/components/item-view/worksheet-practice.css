@@ -35,7 +35,15 @@
 .measurement-drawing .measurement-solution,
 .measurement-drawing .measurement-solution * { stroke: var(--math-answer-color, #135b44); stroke-width: .6; }
 .measurement-drawing text.measurement-solution { stroke: none; fill: var(--math-answer-color, #135b44); font-weight: 700; }
+.sheet-body > .exercise-block:has([data-priority-grid]) {
+  display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; padding-block-end: 25px;
+}
+.sheet-body .exercise-grid[data-priority-grid] { flex: 1 1 0; align-content: stretch; grid-auto-rows: minmax(0, 1fr); }
+.exercise-grid[data-priority-grid] .exercise-item { min-height: 0; align-self: stretch; align-items: stretch; }
+.exercise-grid[data-priority-grid] :is(.item-content, .worksheet-practice) { display: flex; min-height: 0; width: 100%; }
+.exercise-grid[data-priority-grid] .worksheet-practice { position: relative; }
 .practice-priority { display: block; margin: .4em auto; width: min(100%, 260px); }
+.exercise-grid[data-priority-grid] .practice-priority { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
 .practice-priority path { stroke: #59748c; fill: none; stroke-width: 1; }
 .practice-priority rect { stroke: #394959; fill: #fff; stroke-width: 1; }
 .practice-priority text { font: 13px system-ui, sans-serif; }

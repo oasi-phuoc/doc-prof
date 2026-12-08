@@ -62,8 +62,8 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
 
   switch (exercise.kind) {
     case 'dice':
-      return <figure className="dice-question"><div className="dice-comparison">
-        {exercise.players.map((dice, player) => <div key={player}>
+      return <figure className="dice-question"><figcaption>Lancé n° {number}</figcaption><div className="dice-comparison">
+        {exercise.players.map((dice, player) => <div data-player={player === 0 ? 'tina' : 'ali'} key={player}>
           <strong>{player === 0 ? 'Tina' : 'Ali'}{solved && <span className="dice-result"> · {dice.reduce((sum, die) => sum + die, 0)}</span>}</strong>
           <div className="dice-roll">
             {dice.map((number, index) => {
@@ -80,7 +80,7 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
             })}
           </div>
         </div>)}
-      </div><figcaption>Lancé n° {number}</figcaption></figure>
+      </div></figure>
     case 'choice':
       return <div className="missing-number-card">
         <div className="missing-number-equation">

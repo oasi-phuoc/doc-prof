@@ -186,17 +186,20 @@ export function generateOpTableItem(
   if (range?.resultMax !== undefined) {
     const places = range.decimals ? range.places ?? 1 : 0
     const max = range.resultMax
-    const colHi = op === '+' ? max / 2 : (max + range.min) / 2
+    const scale = 10 ** places
+    const first = Math.ceil(range.min * scale - 1e-9) / scale
+    const colHi = Math.min(range.max, op === '+' ? max / 2 : first + max)
     const sample = (min: number, maxValue: number) => {
       const values = distinctRangeValues(rng, SIZE, min, maxValue, places)
       if (!values.length) return values
       while (values.length < SIZE) values.push(pick(rng, values))
       return values
     }
-    cols = sample(range.min, colHi)
+    cols = sample(first, colHi)
     if (!cols.length) return noWorksheetValues()
     const colMax = Math.max(...cols)
-    rows = op === '+' ? sample(range.min, max - colMax) : sample(colMax, max)
+    rows = op === '+' ? sample(first, Math.min(range.max, max - colMax))
+      : sample(colMax, Math.min(range.max, Math.min(...cols) + max))
     if (!rows.length) return noWorksheetValues()
   } else {
     let [min, max] = limits(difficulty, range)

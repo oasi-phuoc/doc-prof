@@ -87,14 +87,16 @@ function adjacentDirectedPairs(units: string[]): Array<[number, number]> {
 
 function rangedConversions(rng: Rng, count: number, units: string[], factor: number, range: NumberRange): MathItem[] {
   const slots = 10 ** (range.decimals ? range.places ?? 1 : 0)
-  const canMultiply = Math.ceil(range.min * slots - 1e-9) <= Math.floor(range.resultMax! * slots / factor + 1e-9)
-  const pairs = shuffle(rng, adjacentDirectedPairs(units).filter(([from, to]) => to > from || canMultiply))
+  const ceiling = Math.floor(range.resultMax! * 1_000_000 + 1e-9) / 1_000_000
+  const maxFor = (multiply: boolean) => Math.min(range.max, multiply ? ceiling / factor : ceiling * factor)
+  const first = Math.ceil(range.min * slots - 1e-9)
+  const pairs = shuffle(rng, adjacentDirectedPairs(units).filter(([from, to]) =>
+    first <= Math.floor(maxFor(to < from) * slots + 1e-9)))
   if (!pairs.length) return [noWorksheetValues()]
   return Array.from({ length: count }, (_, i) => {
     const [from, to] = pairs[i % pairs.length]!
     const multiply = to < from
-    const max = multiply ? Math.min(range.max, range.resultMax! / factor) : range.max
-    const value = pickInRange(rng, { ...range, max })
+    const value = pickInRange(rng, { ...range, max: maxFor(multiply) })
     return item(value, units[from]!, units[to]!, multiply ? value * factor : value / factor, units[to]!)
   })
 }

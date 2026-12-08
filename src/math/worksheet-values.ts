@@ -12,8 +12,10 @@ const integerTypes = new Set<string>([
   FIND_EXTREME, SORT_NUMBERS, NUMBER_LINE,
 ])
 
-type ValueConfig = Pick<ExerciseBlock, 'exerciseType' | 'numberLibre' | 'numberMin' | 'numberMax' | 'numberDecimals' |
-  'numberDecimalPlaces' | 'numberSecondDecimalPlaces' | 'numeracyVariant' | 'lineTermCount'>
+export type WorksheetValueFields = Pick<ExerciseBlock, 'numberMin' | 'numberMax' | 'numberResultMax' | 'numberDecimals' |
+  'numberDecimalPlaces' | 'numberSecondDecimalPlaces'>
+
+type ValueConfig = WorksheetValueFields & Pick<ExerciseBlock, 'exerciseType' | 'numberLibre' | 'numeracyVariant' | 'lineTermCount'>
 
 export function worksheetValueKind(config: ValueConfig) {
   const { exerciseType: type } = config
@@ -21,9 +23,13 @@ export function worksheetValueKind(config: ValueConfig) {
   if (freeArithmeticType(type) || /^(?:addition|soustraction)-comparer$/.test(type)) return 'operands'
   if (isOperationTable(type)) return 'table'
   if (isPerimeterExercise(type) || isAreaExercise(type) || isVolumeExercise(type)) return 'measure'
-  if (/^conversions-(?:longueur|masse|aire|volume|capacite|temps)$/.test(type)) return 'number'
+  if (/^conversions-(?:longueur|masse|aire|volume|capacite|temps)$/.test(type)) return 'conversion'
   if (integerTypes.has(type) || /^(?:ranger|extremes|encadrer-10|encadrer-100)$/.test(comparisonWorkshopVariant(type, config.numeracyVariant) ?? '')) return 'integer'
   if (['nombres-comparer', 'nombres-ranger', 'decimaux-comparer', NUMBER_SEQUENCE].includes(type)) return 'number'
+}
+
+export function worksheetHasResultMax(kind: ReturnType<typeof worksheetValueKind>) {
+  return kind === 'operands' || kind === 'table' || kind === 'measure' || kind === 'conversion'
 }
 
 export function worksheetValueRange(config: ValueConfig): NumberRange | undefined {
@@ -33,7 +39,8 @@ export function worksheetValueRange(config: ValueConfig): NumberRange | undefine
   const min = saved?.min ?? 1
   const max = saved?.max ?? 100
   const decimals = kind !== 'integer' && (saved?.decimals ?? config.exerciseType.startsWith('decimaux-'))
-  return { min, max, decimals, places: saved?.places ?? 1, secondPlaces: saved?.secondPlaces ?? 1, resultMax: max }
+  const resultMax = config.numberLibre && worksheetHasResultMax(kind) ? config.numberResultMax ?? max : max
+  return { min, max, decimals, places: saved?.places ?? 1, secondPlaces: saved?.secondPlaces ?? 1, resultMax }
 }
 
 export function worksheetValueError(config: ValueConfig): string | undefined {
@@ -44,6 +51,10 @@ export function worksheetValueError(config: ValueConfig): string | undefined {
   const decimals = kind !== 'integer' && !!config.numberDecimals
   if (!Number.isFinite(min) || !Number.isFinite(max) || min < 0 || max < min) {
     return 'Choisissez des bornes positives ou nulles, avec un minimum inférieur ou égal au maximum.'
+  }
+  const resultMax = config.numberResultMax
+  if (worksheetHasResultMax(kind) && resultMax != null && (!Number.isFinite(resultMax) || resultMax < 0)) {
+    return 'Choisissez un résultat maximal positif ou nul.'
   }
   if (/^nombres-(?:chiffres|lettres|position|decompose)$/.test(config.exerciseType) && max > 9999) {
     return 'Pour cet exercice, choisissez une valeur maximale de 9 999.'

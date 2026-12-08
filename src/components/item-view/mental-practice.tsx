@@ -78,12 +78,9 @@ function TrailView({ activity, show }: { activity: Extract<MentalPractice, { tra
   return <div className={`mental-trail is-${activity.kind}`}>
     <div className="mental-trail-guide">
       <Illustration name={squirrel ? 'ecureuil' : 'grenouille'} alt={squirrel ? 'Un écureuil sur une branche' : 'Une grenouille au bord de l’eau'} />
-      {squirrel ? <div>
-        <p>Pars de l’arbre <b>{cells[path[0]!]}</b>. Rejoins le nid sur l’arbre <b>{cells[path.at(-1)!]}</b>.</p>
-        <div className="mental-squirrel-example" aria-label="Exemples avec des arbres">
+      {squirrel ? <div className="mental-squirrel-example" aria-label="Exemples avec des arbres">
           <div><span aria-hidden="true">→</span><SquirrelExampleTree value={2} /> + <SquirrelExampleTree value={3} /> = <SquirrelExampleTree value={5} /></div>
           <div><span aria-hidden="true">→</span><SquirrelExampleTree value={5} /> + <SquirrelExampleTree value={4} /> = <SquirrelExampleTree value={9} /></div>
-        </div>
       </div> : <p>Pars en bas. Rejoins l’autre rive en haut.</p>}
     </div>
     <div className="mental-trail-grid" style={{ '--trail-columns': width, '--trail-rows': height } as CSSProperties}>
@@ -94,11 +91,11 @@ function TrailView({ activity, show }: { activity: Extract<MentalPractice, { tra
         const previous = step && step > 1 ? path[step - 2] : undefined
         const direction = previous == null ? '' : previous === index + 1 ? 'right' : previous === index - 1 ? 'left' : previous > index ? 'down' : 'up'
         return <span className={`mental-trail-cell${squirrel && (start || end) ? ' is-endpoint' : ''}${step ? ' is-route' : ''}`}
-          key={index} aria-label={squirrel && start ? `${value}, départ` : squirrel && end ? `${value}, nid` : undefined}>
+          data-tree={squirrel ? start ? 'orange' : end ? 'blue' : undefined : undefined}
+          key={index} aria-label={squirrel && start ? `Arbre orange ${value}` : squirrel && end ? `Arbre bleu ${value}` : undefined}>
           {direction && <i className={`mental-route-link is-${direction}`} aria-hidden="true" />}
           <Illustration name={squirrel ? 'arbre' : 'nenuphar'} />
           <span className="mental-trail-number">{value}</span>
-          {squirrel && (start || end) && <small>{start ? 'Départ' : 'Nid'}</small>}
           {step && <b className="mental-route-step">{step}</b>}
         </span>
       })}

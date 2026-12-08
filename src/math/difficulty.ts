@@ -56,6 +56,26 @@ export function roundToPlaces(n: number, places: number): number {
   return Math.round(n * factor) / factor
 }
 
+/** Tire deux opérandes sur leurs grilles entières, avec 0 ≤ a − b ≤ maximum. */
+export function boundedDifference(rng: Rng, [minA, maxA, stepA]: readonly [number, number, number],
+  [minB, maxB, stepB]: readonly [number, number, number], maximum: number): [number, number] | undefined {
+  const sample = (min: number, max: number, step: number) => {
+    const first = Math.ceil(min / step)
+    const last = Math.floor(max / step)
+    return last < first ? undefined : int(rng, first, last) * step
+  }
+  if (stepA <= stepB) {
+    const b = sample(Math.max(minB, minA - maximum), Math.min(maxB, maxA), stepB)
+    if (b === undefined) return
+    const a = sample(Math.max(minA, b), Math.min(maxA, b + maximum), stepA)
+    return a === undefined ? undefined : [a, b]
+  }
+  const a = sample(Math.max(minA, minB), Math.min(maxA, maxB + maximum), stepA)
+  if (a === undefined) return
+  const b = sample(Math.max(minB, a - maximum), Math.min(maxB, a), stepB)
+  return b === undefined ? undefined : [a, b]
+}
+
 export function distinctRangeValues(rng: Rng, count: number, min: number, max: number, places = 0): number[] {
   const scale = 10 ** places
   const first = Math.ceil(min * scale - 1e-9)
