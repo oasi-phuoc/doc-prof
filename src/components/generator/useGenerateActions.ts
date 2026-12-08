@@ -376,12 +376,12 @@ export function useGenerateActions({
       // Repérage : reprend un tirage banque (les marques figées bloqueraient le refresh).
       coordLibre: false,
     }
-    if (wholeSheet) {
+    if (wholeSheet || isTpfFamilyDomain(page.domain)) {
       patch.tcfQuestionCount = block.tcfQuestionCount
       patch.tcfQuestionPoints = block.tcfQuestionPoints
       patch.tcfPointsDetail = block.tcfPointsDetail
       patch.grammarCoStatementSelection = block.grammarCoStatementSelection
-      if (block.tcfAudioPickMode === 'libre') {
+      if (wholeSheet && block.tcfAudioPickMode === 'libre') {
         patch.tcfAudioPickMode = 'libre'
         patch.tcfBankId = block.tcfBankId
         patch.tcfAudioSlots = block.tcfAudioSlots

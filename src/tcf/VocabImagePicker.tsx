@@ -3,9 +3,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { VOCAB_IMAGE_THEMES } from '@/jeux/vocab-images'
 import { tcfImageSrc } from './media'
 import {GATTEGNO_PICTOGRAMS} from '@/francais/phrase-pictograms'
-import { REGLEMENT_SIGNS } from './ce-reglement'
+import { REGLEMENT_IMAGE_CHOICES } from './ce-reglement'
 
-type VocabHit = { label: string; src: string; theme: string }
+export type ImagePickerChoice = { label: string; src: string; theme: string }
 
 function norm(s: string) {
   return s
@@ -15,13 +15,13 @@ function norm(s: string) {
     .trim()
 }
 
-const ALL_WORDS: VocabHit[] = [
+const ALL_WORDS: ImagePickerChoice[] = [
   ...VOCAB_IMAGE_THEMES.flatMap((theme) => theme.words.map((word) => ({ label: word.label, src: word.src, theme: theme.label }))),
   ...CE_ARTWORKS.map((poster) => ({ label: poster.label, src: poster.src, theme: 'Affiches CE — TCF CSC' })),
-  ...REGLEMENT_SIGNS.map(({ text, src }) => ({ label: text, src, theme: 'Panneaux — Règlement' })),
+  ...REGLEMENT_IMAGE_CHOICES,
   ...GATTEGNO_PICTOGRAMS.map(image=>({...image,theme:'Gattegno — pronoms et actions'})),
 ]
-const uniquePictures=(images:readonly VocabHit[])=>{const seen=new Set<string>();return images.filter(image=>{if(seen.has(image.src))return false;seen.add(image.src);return true})}
+const uniquePictures=(images:readonly ImagePickerChoice[])=>{const seen=new Set<string>();return images.filter(image=>{if(seen.has(image.src))return false;seen.add(image.src);return true})}
 
 /**
  * Fenêtre de recherche d’images vocabulaire : tapez un mot → chemin
@@ -39,6 +39,7 @@ export function VocabImagePicker({
   uploadLabel = 'Importer une image temporaire',
   durableUpload = false,
   choices=ALL_WORDS,
+  title,
 }: {
   open: boolean
   onClose: () => void
@@ -50,7 +51,8 @@ export function VocabImagePicker({
   uploadAccept?: string
   uploadLabel?: string
   durableUpload?: boolean
-  choices?: readonly VocabHit[]
+  choices?: readonly ImagePickerChoice[]
+  title?: string
 }) {
   const [query, setQuery] = useState('')
   const inputRef = useRef<HTMLInputElement | null>(null)
@@ -73,8 +75,8 @@ export function VocabImagePicker({
 
   const hits = useMemo(() => {
     const q = norm(query)
-    if (!q) return uniquePictures(choices).slice(0, 48)
-    const scored: { hit: VocabHit; score: number }[] = []
+    if (!q) return choices === ALL_WORDS ? uniquePictures(choices).slice(0, 48) : uniquePictures(choices)
+    const scored: { hit: ImagePickerChoice; score: number }[] = []
     for (const hit of choices) {
       const label = norm(hit.label)
       const slug = norm(hit.src.split('/').pop()?.replace(/\.webp$/i, '') ?? '')
@@ -97,7 +99,7 @@ export function VocabImagePicker({
         className="tcf-vocab-picker"
         role="dialog"
         aria-modal="true"
-        aria-label="Choisir une image vocabulaire"
+        aria-label={title ?? 'Choisir une image vocabulaire'}
         onClick={(e) => e.stopPropagation()}
         onDragOver={onUpload ? (event) => event.preventDefault() : undefined}
         onDrop={onUpload ? (event) => {
@@ -107,7 +109,7 @@ export function VocabImagePicker({
         } : undefined}
       >
         <header className="tcf-vocab-picker-head">
-          <strong>Rechercher une image</strong>
+          <strong>{title ?? 'Rechercher une image'}</strong>
           <button type="button" className="tcf-btn" onClick={onClose}>
             Fermer
           </button>
@@ -133,7 +135,7 @@ export function VocabImagePicker({
           className="pill-input tcf-vocab-picker-search"
           type="search"
           value={query}
-          placeholder="Mot (ex. sushi, vélo, pluie…)"
+          placeholder={title ? 'Rechercher dans ces images' : 'Mot (ex. sushi, vélo, pluie…)'}
           onChange={(e) => setQuery(e.target.value)}
         />
         <ul className="tcf-vocab-picker-list">
@@ -154,8 +156,10 @@ export function VocabImagePicker({
                   </span>
                   <span className="tcf-vocab-picker-meta">
                     <span className="tcf-vocab-picker-label">{hit.label}</span>
-                    <span className="tcf-vocab-picker-path">{hit.src}</span>
-                    <span className="tcf-vocab-picker-theme">{hit.theme}</span>
+                    {choices === ALL_WORDS ? <>
+                      <span className="tcf-vocab-picker-path">{hit.src}</span>
+                      <span className="tcf-vocab-picker-theme">{hit.theme}</span>
+                    </> : null}
                   </span>
                 </button>
               </li>

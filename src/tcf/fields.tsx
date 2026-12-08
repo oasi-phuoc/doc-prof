@@ -6,7 +6,7 @@ import { GAME_IMAGE_ACCEPT, readGameImageFile } from '@/jeux/image'
 import { tcfAudioDisplayName, type TcfAudioEntry } from './audio-bank'
 import { tcfAudioSrc, tcfImageSrc } from './media'
 import { TcfAudioPicker } from './TcfAudioPicker'
-import { VocabImagePicker } from './VocabImagePicker'
+import { VocabImagePicker, type ImagePickerChoice } from './VocabImagePicker'
 import { LibreImageCrop } from './LibreImageCrop'
 import { useWorksheetImageSource } from '@/components/WorksheetImage'
 
@@ -120,12 +120,14 @@ export function ImageField({
   onChange,
   durable = false,
   removable = false,
+  imageChoices,
 }: {
   label: string
   value: string
   onChange: (value: string) => void
   durable?: boolean
   removable?: boolean
+  imageChoices?: readonly ImagePickerChoice[]
 }) {
   const fileRef = useRef<HTMLInputElement | null>(null)
   const cropButton = useRef<HTMLButtonElement>(null)
@@ -147,6 +149,20 @@ export function ImageField({
     setCropSource('')
     cropButton.current?.focus({ preventScroll: true })
   }
+  async function importImage(file: File) {
+    const update = ++updateNumber.current
+    try {
+      const read = durable ? readLibreImage : readGameImageFile
+      const dataUrl = await read(file)
+      if (update !== updateNumber.current || latest.current.value !== value) return
+      setCropSource('')
+      latest.current.onChange(dataUrl)
+      setError(null)
+      setPickerOpen(false)
+    } catch (err) {
+      if (update === updateNumber.current) setError(err instanceof Error ? err.message : 'Image refusée.')
+    }
+  }
   return (
     <div className={`tcf-field tcf-image-field${durable ? ' is-durable' : ''}`}>
       <span>{label}</span>
@@ -155,7 +171,7 @@ export function ImageField({
           type="button"
           className={`game-entry-thumb${src ? ' has-image' : ''}`}
           aria-label={durable ? `Choisir dans la banque d’images pour ${label}` : src ? `Aperçu : ${label}` : `Choisir une image : ${label}`}
-          title="Rechercher une image vocabulaire"
+          title={imageChoices ? 'Choisir une image du règlement' : 'Rechercher une image vocabulaire'}
           onClick={() => setPickerOpen(true)}
         >
           {src ? <img src={src} alt="" /> : <span aria-hidden>+</span>}
@@ -170,18 +186,7 @@ export function ImageField({
           onChange={(event) => {
             const file = event.target.files?.[0]
             event.target.value = ''
-            if (!file) return
-            const update = ++updateNumber.current
-            const source = value
-            const read = durable ? readLibreImage : readGameImageFile
-            read(file).then((dataUrl) => {
-              if (update !== updateNumber.current || latest.current.value !== source) return
-              setCropSource('')
-              latest.current.onChange(dataUrl)
-              setError(null)
-            }).catch((err: unknown) => {
-              if (update === updateNumber.current) setError(err instanceof Error ? err.message : 'Image refusée.')
-            })
+            if (file) void importImage(file)
           }}
         />
         {!durable && <input
@@ -230,6 +235,13 @@ export function ImageField({
         open={pickerOpen}
         onClose={() => setPickerOpen(false)}
         onPick={changeImage}
+        choices={imageChoices}
+        title={imageChoices ? 'Images du règlement' : undefined}
+        onUpload={imageChoices ? importImage : undefined}
+        uploadAccept={LIBRE_IMAGE_ACCEPT}
+        uploadLabel="Importer mon image"
+        uploadError={error ?? undefined}
+        durableUpload={durable}
       />
     </div>
   )

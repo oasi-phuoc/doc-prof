@@ -477,7 +477,7 @@ export const tcfSlotByTypeId: Readonly<Record<string, TcfSlotMeta>> = {
   [TCF_CE_LEGACY.typeId]: TCF_CE_LEGACY,
   [TCF_REGLEMENT_TYPE]: {
     typeId: TCF_REGLEMENT_TYPE, competence: 'CE', label: 'Règlement',
-    description: 'Relier les panneaux du règlement de l’école aux phrases.',
+    description: 'Relier les images du règlement de l’école aux phrases.',
     instruction: TCF_REGLEMENT_INSTRUCTION,
   },
 }

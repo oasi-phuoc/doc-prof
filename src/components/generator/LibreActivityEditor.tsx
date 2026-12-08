@@ -15,7 +15,7 @@ import {
 import { GameContentPanel } from '@/jeux/GameContentPanel'
 import { DEFAULT_GAME_FONT_SIZE } from '@/jeux/font-size'
 import { TcfExerciseEditor } from '@/tcf/TcfExerciseEditor'
-import { TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
+import { REGLEMENT_IMAGE_CHOICES, TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { cfrMatchingFor } from '@/tcf/cfr-ce-documents'
 import type { TcfExercise, TcfNiveau } from '@/tcf/types'
 import { isLogistiqueReferenceType, logistiqueModules, logistiquePresentationFor, logistiqueType } from '@/logistique/catalog'
@@ -734,11 +734,11 @@ export function LibreActivityEditor({
         </section>
       )}
       {reglement?.kind === 'ce_reglement' ? (
-        <section className="quad-libre-block" aria-label="Panneaux et phrases du règlement">
+        <section className="quad-libre-block" aria-label="Images et phrases du règlement">
           {reglement.signs.map((sign, index) => <div className="tcf-editor-card" key={sign.id}>
-            <ImageField label={`Panneau ${index + 1}`} value={sign.src} durable
+            <ImageField label={`Image ${index + 1}`} value={sign.src} durable imageChoices={REGLEMENT_IMAGE_CHOICES}
               onChange={src => updatePage({ tcfReglementImages: { ...activeBlock.tcfReglementImages, [sign.id]: src } })} />
-            <TextField label={`Phrase du panneau ${index + 1}`} value={sign.text}
+            <TextField label={`Phrase de l’image ${index + 1}`} value={sign.text}
               onChange={text => updatePage({ tcfReglementTexts: { ...activeBlock.tcfReglementTexts, [sign.id]: text } })} />
           </div>)}
         </section>

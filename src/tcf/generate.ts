@@ -751,14 +751,16 @@ export function tryGenerateTcfBlock(
 ): { instruction: string; items: MathItem[] } | null {
   const niveau = tcfNiveauForConfig(config.domain, config.difficulty)
   if (config.exerciseType === TCF_REGLEMENT_TYPE) {
-    const { signs, descriptions } = reglementExercise(rng, config.tcfReglementCount, config.tcfReglementTexts, config.tcfReglementImages)
+    const groups = reglementExercise(rng, config.tcfReglementCount, config.tcfReglementTexts, config.tcfReglementImages)
     const reversed = Boolean(config.tcfReglementReversed)
-    const [left, right] = reversed ? [descriptions, signs] : [signs, descriptions]
-    const answer = left.map((entry, index) => `${index + 1} → ${right.findIndex(({ id }) => id === entry.id) + 1}`).join(' · ')
     return {
       instruction: TCF_REGLEMENT_INSTRUCTION,
-      items: [{ ...tcfItem({ kind: 'ce_reglement', signs, descriptions, reversed },
-        true, answer, signs.length * (config.pointsPerQuestion ?? 1)), hideItemNumber: true }],
+      items: groups.map(({ signs, descriptions }) => {
+        const [left, right] = reversed ? [descriptions, signs] : [signs, descriptions]
+        const answer = left.map((entry, index) => `${index + 1} → ${right.findIndex(({ id }) => id === entry.id) + 1}`).join(' · ')
+        return { ...tcfItem({ kind: 'ce_reglement', signs, descriptions, reversed },
+          true, answer, signs.length * (config.pointsPerQuestion ?? 1)), hideItemNumber: true }
+      }),
     }
   }
   if (isTcfConsignesType(config.exerciseType)) {

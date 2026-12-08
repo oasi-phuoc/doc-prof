@@ -4612,18 +4612,28 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-cfr-people thead th:last-child{width:22%}
 .tcf-cfr-people .tcf-assoc-letter{color:var(--purple)}
 .tcf-cfr-documents .tcf-ce-art img{max-height:none}
-.tcf-reglement{width:100%;position:relative}
+.tcf-reglement{--reglement-side:39%;--reglement-middle:22%;--reglement-height:36mm;width:100%;position:relative}
+.a5-half .tcf-reglement{--reglement-height:26mm}
 .tcf-reglement-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:1em;line-height:1.25}
-.tcf-reglement-outer{width:32%}
-.tcf-reglement-table tr{height:13mm}
-.tcf-reglement-table td{padding:2px 8px;vertical-align:middle}
+.tcf-reglement-outer{width:var(--reglement-side)}
+.tcf-reglement-table tr{height:calc(var(--reglement-height) + 2mm)}
+.tcf-reglement-table td{padding:1mm 2mm;vertical-align:middle;overflow-wrap:anywhere}
 .tcf-reglement-table .tcf-reglement-left{text-align:right}
-.tcf-reglement-sign{width:12mm;height:12mm;object-fit:contain;vertical-align:middle}
+.tcf-reglement-table td:has(.tcf-reglement-illustration){padding-inline:1.2mm}
+.tcf-reglement-illustration{position:relative;display:block}
+.tcf-reglement-sign{display:block;width:100%;height:var(--reglement-height);object-fit:contain;object-position:left center}
+.tcf-reglement-left .tcf-reglement-sign{object-position:right center}
+.tcf-reglement-restriction{
+  position:absolute;top:.1em;right:0;pointer-events:none;width:1.12em;height:1.12em;
+  border:2px solid #b62630;border-radius:50%;background:#fffd;color:#b62630
+}
+.tcf-reglement-left .tcf-reglement-restriction{right:auto;left:0}
+.tcf-reglement-restriction::after{content:'';position:absolute;inset:50% 0 auto;border-top:2px solid currentColor;transform:rotate(-45deg)}
 .tcf-reglement-point{position:relative}
 .tcf-reglement-point span{position:absolute;top:50%;z-index:1;line-height:1;transform:translate(-50%,-50%)}
 .tcf-reglement-point.is-start span{left:0}
 .tcf-reglement-point.is-end span{left:100%}
-.tcf-reglement-lines{position:absolute;inset:0 auto 0 32%;width:36%;height:100%;overflow:visible;pointer-events:none}
+.tcf-reglement-lines{position:absolute;inset:0 auto 0 var(--reglement-side);width:var(--reglement-middle);height:100%;overflow:visible;pointer-events:none}
 .tcf-reglement-lines line{stroke:var(--purple);stroke-width:1.6px}
 .tcf-image{display:block;width:100%;height:28mm;object-fit:contain;object-position:center;background:#fff}
 .tcf-image.is-large{height:90mm}

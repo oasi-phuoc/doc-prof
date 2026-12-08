@@ -69,7 +69,7 @@ import {
 import { parseGramExerciseType } from '@/grammaire/exercises/subthemes'
 import { clampInlineBlankPx } from '@/tcf/inline-blank'
 import { tcfPeSlotDefaults } from '@/tcf/pe-defaults'
-import { isTpfFamilyDomain } from '@/tcf/catalog'
+import { isTcfConsignesType, isTpfFamilyDomain } from '@/tcf/catalog'
 
 const CSC_BOLD = ['Écrivez', 'Entourez', 'Complétez', 'Rangez', 'Comparez', 'Décomposez', 'Calculez', 'calculez', 'Posez', 'Reproduisez', 'reliez', 'Cochez', 'Dessinez', 'Résolvez', 'Coloriez', 'Nommez', 'Mesurez', 'Convertissez', 'Répondez', 'Lisez', 'milliers', 'centaines', 'dizaines', 'unités']
 function markCscInstruction(text: string): string {
@@ -528,7 +528,7 @@ export function WorksheetSheet({
                           </audio>
                         ))
                       : null}
-                    {!acmActivity && onRegenerateBlock && showExerciseRefresh ? (
+                    {!acmActivity && !isTcfConsignesType(block.exerciseType) && onRegenerateBlock && showExerciseRefresh ? (
                       <button
                         type="button"
                         className="no-print exercise-refresh-btn"

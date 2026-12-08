@@ -569,11 +569,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 onChange={changeTcfSource}
               />}
               {isReglement ? <>
-                <SelectBox label="Nombre de panneaux" value={String(reglementCount(activeBlock.tcfReglementCount))}
+                <SelectBox label="Nombre d’images" value={String(reglementCount(activeBlock.tcfReglementCount))}
                   onChange={value => updatePage({ tcfReglementCount: Number(value) })}>
                   {Array.from({ length: MAX_REGLEMENT_COUNT }, (_, index) => <option key={index + 1}>{index + 1}</option>)}
                 </SelectBox>
-                <SelectBox label="Position des panneaux" value={activeBlock.tcfReglementReversed ? 'droite' : 'gauche'}
+                <SelectBox label="Position des images" value={activeBlock.tcfReglementReversed ? 'droite' : 'gauche'}
                   onChange={value => updatePage({ tcfReglementReversed: value === 'droite' })}>
                   <option value="gauche">Images à gauche</option>
                   <option value="droite">Images à droite</option>

@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9830,
-    "visually_reviewed": 6286,
+    "total": 9890,
+    "visually_reviewed": 6346,
     "pending": 0,
     "not_started": 3544,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 179,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 6021,
+      "TCF": 6081,
       "Vocabulaire": 2226,
       "Vie scolaire": 108
     }
@@ -172272,6 +172272,1183 @@
       ],
       "review_note": "La veste rouge décontractée et le jean se distinguent du costume et du short. La silhouette est cadrée de la tête aux pieds.",
       "visual_review_register": "docs/tcf/edito-csc-20261203/qcm-logement-portraits-metiers-20261204.json"
+    },
+    {
+      "path": "/lib/images/tcf/reglement/manger-classe.webp",
+      "sha256": "884fc84f3a636632b263a5bd877233d65032467fc1a530607c312844deecb97c",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Manger classe",
+      "previous_keywords": "Manger classe",
+      "current_label": "Élève qui mange un sandwich à son pupitre",
+      "current_keywords": "élève sandwich manger pupitre cahier salle de classe",
+      "visual_label": "Élève qui mange un sandwich à son pupitre",
+      "visual_keywords": [
+        "élève",
+        "sandwich",
+        "manger",
+        "pupitre",
+        "cahier",
+        "salle de classe"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/telephone.webp",
+      "sha256": "6db4b561947e8a2883acc985e3533d4b5ac1e4857cd3019a95fbb61d35683ba3",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Telephone",
+      "previous_keywords": "Telephone",
+      "current_label": "Élève qui utilise son téléphone à son pupitre",
+      "current_keywords": "élève téléphone portable smartphone écran pupitre cahier",
+      "visual_label": "Élève qui utilise son téléphone à son pupitre",
+      "visual_keywords": [
+        "élève",
+        "téléphone portable",
+        "smartphone",
+        "écran",
+        "pupitre",
+        "cahier"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/courir.webp",
+      "sha256": "0c15253d5bf07a038b81e4409578b14ac88aa201c55d08eae2994d37d0d657bb",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Courir",
+      "previous_keywords": "Courir",
+      "current_label": "Élève qui court devant les casiers",
+      "current_keywords": "élève courir couloir casiers pull rouge sac à dos",
+      "visual_label": "Élève qui court devant les casiers",
+      "visual_keywords": [
+        "élève",
+        "courir",
+        "couloir",
+        "casiers",
+        "pull rouge",
+        "sac à dos"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/fumer.webp",
+      "sha256": "0e763bb91a6df101e69f5ca381ac1bc691a02445463dfdc10cfa935dcd35d6d4",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Fumer",
+      "previous_keywords": "Fumer",
+      "current_label": "Homme qui fume près d’une entrée",
+      "current_keywords": "homme fumer cigarette fumée porte entrée",
+      "visual_label": "Homme qui fume près d’une entrée",
+      "visual_keywords": [
+        "homme",
+        "fumer",
+        "cigarette",
+        "fumée",
+        "porte",
+        "entrée"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/photo.webp",
+      "sha256": "d62c658daad10dd4ba0d1780674113d3e54641a83b83e9d855c52c7124881cdd",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Photo",
+      "previous_keywords": "Photo",
+      "current_label": "Élève qui photographie une camarade",
+      "current_keywords": "élèves photographier photo appareil photo banc portrait",
+      "visual_label": "Élève qui photographie une camarade",
+      "visual_keywords": [
+        "élèves",
+        "photographier",
+        "photo",
+        "appareil photo",
+        "banc",
+        "portrait"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/chewing-gum.webp",
+      "sha256": "1de5bac4d07bab4f92a46496322394317d17ffffb1d25e2bb0ad68eb8d0bbe4a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Chewing gum",
+      "previous_keywords": "Chewing gum",
+      "current_label": "Élève qui fait une bulle de chewing-gum",
+      "current_keywords": "élève chewing-gum bulle rose pupitre cahier",
+      "visual_label": "Élève qui fait une bulle de chewing-gum",
+      "visual_keywords": [
+        "élève",
+        "chewing-gum",
+        "bulle rose",
+        "pupitre",
+        "cahier"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/chien.webp",
+      "sha256": "e59e19893ed99be79dfcc170fbc51939decc517926cb88c6be22c1d5896b47dd",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Chien",
+      "previous_keywords": "Chien",
+      "current_label": "Femme qui franchit une porte avec un chien en laisse",
+      "current_keywords": "femme chien laisse porte entrée manteau",
+      "visual_label": "Femme qui franchit une porte avec un chien en laisse",
+      "visual_keywords": [
+        "femme",
+        "chien",
+        "laisse",
+        "porte",
+        "entrée",
+        "manteau"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/velo-interieur.webp",
+      "sha256": "7e1b58c0e7cefcb1b150a1263d5b9bc1c2216d4ac2bbc011ca090b1ad076f256",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Velo interieur",
+      "previous_keywords": "Velo interieur",
+      "current_label": "Élève à vélo sur une marelle",
+      "current_keywords": "élève vélo bicyclette marelle cour grillage",
+      "visual_label": "Élève à vélo sur une marelle",
+      "visual_keywords": [
+        "élève",
+        "vélo",
+        "bicyclette",
+        "marelle",
+        "cour",
+        "grillage"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/trottinette.webp",
+      "sha256": "d46cb6f2cad71f0978a3aebfa0aadd7704ec953757c0631fb610277a3d29ca88",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Trottinette",
+      "previous_keywords": "Trottinette",
+      "current_label": "Élève en trottinette devant les casiers",
+      "current_keywords": "élève trottinette casiers couloir pull rose",
+      "visual_label": "Élève en trottinette devant les casiers",
+      "visual_keywords": [
+        "élève",
+        "trottinette",
+        "casiers",
+        "couloir",
+        "pull rose"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/boisson-sucree.webp",
+      "sha256": "30c257026c127b7b3302e795d3bc681f3fed6469482f4643d3b0cb2e37f125ee",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Boisson sucree",
+      "previous_keywords": "Boisson sucree",
+      "current_label": "Élève qui pose une canette rouge sur son pupitre",
+      "current_keywords": "élève canette rouge boisson pupitre cahier",
+      "visual_label": "Élève qui pose une canette rouge sur son pupitre",
+      "visual_keywords": [
+        "élève",
+        "canette rouge",
+        "boisson",
+        "pupitre",
+        "cahier"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/haut-parleur.webp",
+      "sha256": "fda5adf2db56ad816f36b4483f180bf69e11cb8c368f9d5198b8a0e1a8a18b8c",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Haut parleur",
+      "previous_keywords": "Haut parleur",
+      "current_label": "Élève qui allume une enceinte pendant qu’un garçon se bouche les oreilles",
+      "current_keywords": "enceinte haut-parleur volume bruit main oreilles élèves",
+      "visual_label": "Élève qui allume une enceinte pendant qu’un garçon se bouche les oreilles",
+      "visual_keywords": [
+        "enceinte",
+        "haut-parleur",
+        "volume",
+        "bruit",
+        "main",
+        "oreilles",
+        "élèves"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/jouer-ballon.webp",
+      "sha256": "4940acbe586dfd2d3b64413477bf6da779e0640bcd405014a261eabd0dfe2ab9",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Jouer ballon",
+      "previous_keywords": "Jouer ballon",
+      "current_label": "Deux élèves qui jouent au ballon devant les casiers",
+      "current_keywords": "élèves football ballon couloir casiers jouer au ballon",
+      "visual_label": "Deux élèves qui jouent au ballon devant les casiers",
+      "visual_keywords": [
+        "élèves",
+        "football",
+        "ballon",
+        "couloir",
+        "casiers",
+        "jouer au ballon"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/ecrire-mur.webp",
+      "sha256": "50a8ddb05842590010f839a7ab8cf08cae5f9b785d6ae9f5968ebe3e6da979ea",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Ecrire mur",
+      "previous_keywords": "Ecrire mur",
+      "current_label": "Élève qui gribouille sur un mur au feutre rouge",
+      "current_keywords": "élève mur feutre rouge gribouillis tracer graffiti",
+      "visual_label": "Élève qui gribouille sur un mur au feutre rouge",
+      "visual_keywords": [
+        "élève",
+        "mur",
+        "feutre rouge",
+        "gribouillis",
+        "tracer",
+        "graffiti"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/jeux-video.webp",
+      "sha256": "4db42ec291b243e56583df955241dac241261254564ae7bbe84f4ddffab9ba8b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Jeux video",
+      "previous_keywords": "Jeux video",
+      "current_label": "Élève qui utilise une manette devant un jeu de course",
+      "current_keywords": "élève jeu vidéo manette ordinateur voiture course cahier",
+      "visual_label": "Élève qui utilise une manette devant un jeu de course",
+      "visual_keywords": [
+        "élève",
+        "jeu vidéo",
+        "manette",
+        "ordinateur",
+        "voiture",
+        "course",
+        "cahier"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/visiteur.webp",
+      "sha256": "b7cfc487dac7240b171f279c01a1866de6977afb44979f760746d3b8bc97718a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Visiteur",
+      "previous_keywords": "Visiteur",
+      "current_label": "Adulte qui fait signe de s’arrêter à la porte d’un bureau",
+      "current_keywords": "porte bureau adulte élève s’arrêter main levée",
+      "visual_label": "Adulte qui fait signe de s’arrêter à la porte d’un bureau",
+      "visual_keywords": [
+        "porte",
+        "bureau",
+        "adulte",
+        "élève",
+        "s’arrêter",
+        "main levée"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/marcher-gazon.webp",
+      "sha256": "03cdf8a5d288f0fed81b45ac4287839553cdda9d9855d9108cc3acacfeb86cf8",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Marcher gazon",
+      "previous_keywords": "Marcher gazon",
+      "current_label": "Élève qui pose un pied sur le gazon",
+      "current_keywords": "élève gazon pelouse marcher pavés sac à dos",
+      "visual_label": "Élève qui pose un pied sur le gazon",
+      "visual_keywords": [
+        "élève",
+        "gazon",
+        "pelouse",
+        "marcher",
+        "pavés",
+        "sac à dos"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/jeter-papier.webp",
+      "sha256": "eec4f401125865cde44c4f971e5609bce983a0dafe4ea2c6e5bf1a090fb90c75",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Jeter papier",
+      "previous_keywords": "Jeter papier",
+      "current_label": "Élève qui laisse tomber du papier par terre",
+      "current_keywords": "élève jeter papier froissé déchet pavés",
+      "visual_label": "Élève qui laisse tomber du papier par terre",
+      "visual_keywords": [
+        "élève",
+        "jeter",
+        "papier froissé",
+        "déchet",
+        "pavés"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/sac-passage.webp",
+      "sha256": "18cf16585562a8d85697fcbe9f2a40e1cf61d94c2b5c1325a40558632ea0a533",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Sac passage",
+      "previous_keywords": "Sac passage",
+      "current_label": "Sac à dos qui bloque le passage d’une porte",
+      "current_keywords": "sac à dos porte obstacle passage élève",
+      "visual_label": "Sac à dos qui bloque le passage d’une porte",
+      "visual_keywords": [
+        "sac à dos",
+        "porte",
+        "obstacle",
+        "passage",
+        "élève"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/filmer.webp",
+      "sha256": "6e7faa97b05ac0fde8956bd16ab9048154386b65c4c135c948f6a746cac79dac",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Filmer",
+      "previous_keywords": "Filmer",
+      "current_label": "Élève qui filme une camarade avec une caméra",
+      "current_keywords": "élèves filmer caméra caméscope écran main",
+      "visual_label": "Élève qui filme une camarade avec une caméra",
+      "visual_keywords": [
+        "élèves",
+        "filmer",
+        "caméra",
+        "caméscope",
+        "écran",
+        "main"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/ciseaux-course.webp",
+      "sha256": "6adfbca857bc60bcd25198f9fedaeeb2821565426b514ad1576de0f792924b70",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Ciseaux course",
+      "previous_keywords": "Ciseaux course",
+      "current_label": "Élève qui marche avec des ciseaux fermés",
+      "current_keywords": "élève marcher ciseaux fermés feuille tablier",
+      "visual_label": "Élève qui marche avec des ciseaux fermés",
+      "visual_keywords": [
+        "élève",
+        "marcher",
+        "ciseaux fermés",
+        "feuille",
+        "tablier"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/casquette.webp",
+      "sha256": "851dc010b067e7a343547a4a7587a162e6f123d06cd9ece32071b45eaf5c53c9",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Casquette",
+      "previous_keywords": "Casquette",
+      "current_label": "Élève qui lit à son pupitre avec une casquette jaune",
+      "current_keywords": "élève casquette jaune lire livre pupitre",
+      "visual_label": "Élève qui lit à son pupitre avec une casquette jaune",
+      "visual_keywords": [
+        "élève",
+        "casquette jaune",
+        "lire",
+        "livre",
+        "pupitre"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/pousser.webp",
+      "sha256": "6a7c6a538062d5552e5bb1ee119ccacecd88e468df50074df7a146ba515ed20f",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Pousser",
+      "previous_keywords": "Pousser",
+      "current_label": "Élève qui tient la porte à une camarade",
+      "current_keywords": "élèves tenir la porte passage laisser passer sac à dos",
+      "visual_label": "Élève qui tient la porte à une camarade",
+      "visual_keywords": [
+        "élèves",
+        "tenir la porte",
+        "passage",
+        "laisser passer",
+        "sac à dos"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/bruit-bibliotheque.webp",
+      "sha256": "cc8c95e1fb14088d817bc2c0a5de34259dda53e707a58473fcd3e9865dca3fe7",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Bruit bibliotheque",
+      "previous_keywords": "Bruit bibliotheque",
+      "current_label": "Bibliothécaire qui demande le silence à deux élèves",
+      "current_keywords": "bibliothèque livres silence doigt sur les lèvres bibliothécaire élèves",
+      "visual_label": "Bibliothécaire qui demande le silence à deux élèves",
+      "visual_keywords": [
+        "bibliothèque",
+        "livres",
+        "silence",
+        "doigt sur les lèvres",
+        "bibliothécaire",
+        "élèves"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/toucher-prises.webp",
+      "sha256": "36a28116abff970e3d3517b65f33ff6ad1605e1c2321bafe38fd37574ded9c8b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Toucher prises",
+      "previous_keywords": "Toucher prises",
+      "current_label": "Adulte qui montre une prise électrique à un élève",
+      "current_keywords": "prise électrique électricité adulte élève mur",
+      "visual_label": "Adulte qui montre une prise électrique à un élève",
+      "visual_keywords": [
+        "prise électrique",
+        "électricité",
+        "adulte",
+        "élève",
+        "mur"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/manger-laboratoire.webp",
+      "sha256": "7b88b12dad117eadb887cd6b9cb9f703dff202d16e5cc7f155a5bfb34791f542",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Manger laboratoire",
+      "previous_keywords": "Manger laboratoire",
+      "current_label": "Élève qui mange une pomme à une table de laboratoire",
+      "current_keywords": "élève pomme manger blouse laboratoire tubes à essai",
+      "visual_label": "Élève qui mange une pomme à une table de laboratoire",
+      "visual_keywords": [
+        "élève",
+        "pomme",
+        "manger",
+        "blouse",
+        "laboratoire",
+        "tubes à essai"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/laver-mains.webp",
+      "sha256": "97931787a9d4531ed79eafcd0ea787182d02182ac7b00d0eef304355881f8373",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Laver mains",
+      "previous_keywords": "Laver mains",
+      "current_label": "Élève qui se lave les mains au lavabo",
+      "current_keywords": "élève lavage des mains savon mousse robinet lavabo",
+      "visual_label": "Élève qui se lave les mains au lavabo",
+      "visual_keywords": [
+        "élève",
+        "lavage des mains",
+        "savon",
+        "mousse",
+        "robinet",
+        "lavabo"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/lever-main.webp",
+      "sha256": "88cc84f078644634faf36ddbde8dcef421bd3be264f86714a1ecf7f1cc354dbb",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Lever main",
+      "previous_keywords": "Lever main",
+      "current_label": "Élève qui lève la main à son pupitre",
+      "current_keywords": "élève main levée pupitre cahier trousse",
+      "visual_label": "Élève qui lève la main à son pupitre",
+      "visual_keywords": [
+        "élève",
+        "main levée",
+        "pupitre",
+        "cahier",
+        "trousse"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/poubelle.webp",
+      "sha256": "ecf227ee504cd737ed305c2664617d42dfd184ce1c830e4e8e978869021bb012",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Poubelle",
+      "previous_keywords": "Poubelle",
+      "current_label": "Élève qui jette un papier dans une poubelle",
+      "current_keywords": "élève poubelle papier froissé jeter déchet",
+      "visual_label": "Élève qui jette un papier dans une poubelle",
+      "visual_keywords": [
+        "élève",
+        "poubelle",
+        "papier froissé",
+        "jeter",
+        "déchet"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/recyclage.webp",
+      "sha256": "b7c0285f907108cd4828af5a0bc2f3b950096a0bec4b49fe3f897ad05aa2fa4f",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Recyclage",
+      "previous_keywords": "Recyclage",
+      "current_label": "Deux élèves qui trient le plastique et le papier",
+      "current_keywords": "recyclage tri bacs colorés papier bouteille élèves",
+      "visual_label": "Deux élèves qui trient le plastique et le papier",
+      "visual_keywords": [
+        "recyclage",
+        "tri",
+        "bacs",
+        "colorés",
+        "papier",
+        "bouteille",
+        "élèves"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/heure.webp",
+      "sha256": "126938e43ca91ab302335aa6cbab0d40fbd8d0c1ae82d6f23e685c94aac5c29f",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Heure",
+      "previous_keywords": "Heure",
+      "current_label": "Élève qui regarde l’horloge en arrivant en classe",
+      "current_keywords": "élève horloge heure porte arriver sac à dos",
+      "visual_label": "Élève qui regarde l’horloge en arrivant en classe",
+      "visual_keywords": [
+        "élève",
+        "horloge",
+        "heure",
+        "porte",
+        "arriver",
+        "sac à dos"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/porte.webp",
+      "sha256": "2ce50d9f38cd534504d7fba87193e0a5535616ca7d1e8ac4a32dbc8baadc6b4a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Porte",
+      "previous_keywords": "Porte",
+      "current_label": "Élève qui frappe à une porte fermée",
+      "current_keywords": "élève porte frapper poing entrée",
+      "visual_label": "Élève qui frappe à une porte fermée",
+      "visual_keywords": [
+        "élève",
+        "porte",
+        "frapper",
+        "poing",
+        "entrée"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/cahier.webp",
+      "sha256": "dd2ba37aa254965a12633e3cf6b0993267c224c9d179d37838e5402e2f00122f",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Cahier",
+      "previous_keywords": "Cahier",
+      "current_label": "Élève qui arrive en classe avec un cahier",
+      "current_keywords": "élève cahier ouvert porte pupitre classe",
+      "visual_label": "Élève qui arrive en classe avec un cahier",
+      "visual_keywords": [
+        "élève",
+        "cahier ouvert",
+        "porte",
+        "pupitre",
+        "classe"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/mouchoir.webp",
+      "sha256": "e2b4c0df0ea7dedeaa6cbbc4c8b82e2bd16ab053c18b5b191f0016d79411f187",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Mouchoir",
+      "previous_keywords": "Mouchoir",
+      "current_label": "Élève qui éternue dans un mouchoir",
+      "current_keywords": "élève éternuer mouchoir nez",
+      "visual_label": "Élève qui éternue dans un mouchoir",
+      "visual_keywords": [
+        "élève",
+        "éternuer",
+        "mouchoir",
+        "nez"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/file.webp",
+      "sha256": "d16bc47ea7050107ee41e50c1374fe44804367e9d1435ded36adf5fe5ef4fc69",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "File",
+      "previous_keywords": "File",
+      "current_label": "Élèves qui font la file avec leur plateau à la cantine",
+      "current_keywords": "file queue attendre élèves plateau cantine comptoir",
+      "visual_label": "Élèves qui font la file avec leur plateau à la cantine",
+      "visual_keywords": [
+        "file",
+        "queue",
+        "attendre",
+        "élèves",
+        "plateau",
+        "cantine",
+        "comptoir"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/tenue-sport.webp",
+      "sha256": "c9335b0f33277404c9c735915d72af07a5cdda517990091ec58929aed6aa4404",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Tenue sport",
+      "previous_keywords": "Tenue sport",
+      "current_label": "Élève qui attache ses baskets au gymnase",
+      "current_keywords": "élève lacets baskets banc sport gymnase",
+      "visual_label": "Élève qui attache ses baskets au gymnase",
+      "visual_keywords": [
+        "élève",
+        "lacets",
+        "baskets",
+        "banc",
+        "sport",
+        "gymnase"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/casque.webp",
+      "sha256": "9125bca7283c75383acb137f303fc171c0eb8bbdeff3b3f76c3b77788e52993e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Casque",
+      "previous_keywords": "Casque",
+      "current_label": "Élève qui met un casque devant son vélo",
+      "current_keywords": "élève casque de vélo vélo bicyclette casque turquoise",
+      "visual_label": "Élève qui met un casque devant son vélo",
+      "visual_keywords": [
+        "élève",
+        "casque de vélo",
+        "vélo",
+        "bicyclette",
+        "casque turquoise"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/lunettes.webp",
+      "sha256": "b88d51254419c2c6df39c7c9e7ef230265163056439c5ae78b2f82dc1595e4b8",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Lunettes",
+      "previous_keywords": "Lunettes",
+      "current_label": "Élève en lunettes de protection au laboratoire",
+      "current_keywords": "élève lunettes de protection blouse expérience laboratoire tubes",
+      "visual_label": "Élève en lunettes de protection au laboratoire",
+      "visual_keywords": [
+        "élève",
+        "lunettes de protection",
+        "blouse",
+        "expérience",
+        "laboratoire",
+        "tubes"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/gants.webp",
+      "sha256": "a64d8495f3c70c421f44a25c34e0ecd79fe914986c1833646f666632e375bfcf",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Gants",
+      "previous_keywords": "Gants",
+      "current_label": "Élève qui plante un jeune plant avec des gants",
+      "current_keywords": "élève jardinage gants planter jeune plant terre",
+      "visual_label": "Élève qui plante un jeune plant avec des gants",
+      "visual_keywords": [
+        "élève",
+        "jardinage",
+        "gants",
+        "planter",
+        "jeune plant",
+        "terre"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/ranger-balai.webp",
+      "sha256": "b364bb63705204a0b5972a40cb58a83b662aaba61af46bc21e223614d6b5f455",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Ranger balai",
+      "previous_keywords": "Ranger balai",
+      "current_label": "Élève qui essuie sa table avec un chiffon",
+      "current_keywords": "élève essuyer nettoyer chiffon table papier coloré",
+      "visual_label": "Élève qui essuie sa table avec un chiffon",
+      "visual_keywords": [
+        "élève",
+        "essuyer",
+        "nettoyer",
+        "chiffon",
+        "table",
+        "papier coloré"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/sac-casier.webp",
+      "sha256": "4b589e254b7629bfb871b42e09f85f5f0cc534730baa1234afa8784a67d9edff",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Sac casier",
+      "previous_keywords": "Sac casier",
+      "current_label": "Élève qui range son sac dans un casier",
+      "current_keywords": "élève sac à dos casier bleu ranger école",
+      "visual_label": "Élève qui range son sac dans un casier",
+      "visual_keywords": [
+        "élève",
+        "sac à dos",
+        "casier bleu",
+        "ranger",
+        "école"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/bibliotheque.webp",
+      "sha256": "16c7e486c136b3f5a88b57be1246611c62df2f8ebdbd20a7f70260312e2bad3b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Bibliotheque",
+      "previous_keywords": "Bibliotheque",
+      "current_label": "Bibliothécaire qui prête des livres à un élève",
+      "current_keywords": "bibliothécaire élève livres prêt comptoir bibliothèque",
+      "visual_label": "Bibliothécaire qui prête des livres à un élève",
+      "visual_keywords": [
+        "bibliothécaire",
+        "élève",
+        "livres",
+        "prêt",
+        "comptoir",
+        "bibliothèque"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/gourde.webp",
+      "sha256": "1ca69aa092830d246eee938ed43d3ee2cb000e3d96ec34e067a4bcaeac06e0f6",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Gourde",
+      "previous_keywords": "Gourde",
+      "current_label": "Élève qui boit de l’eau à son pupitre",
+      "current_keywords": "élève gourde eau boire pupitre cahier",
+      "visual_label": "Élève qui boit de l’eau à son pupitre",
+      "visual_keywords": [
+        "élève",
+        "gourde",
+        "eau",
+        "boire",
+        "pupitre",
+        "cahier"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/cantine.webp",
+      "sha256": "0b4f900d617568f4e95219a726491df6f62ab20957676ef787e309b7d3a60d70",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Cantine",
+      "previous_keywords": "Cantine",
+      "current_label": "Trois élèves qui mangent à la cantine",
+      "current_keywords": "élèves cantine manger repas plateaux table",
+      "visual_label": "Trois élèves qui mangent à la cantine",
+      "visual_keywords": [
+        "élèves",
+        "cantine",
+        "manger",
+        "repas",
+        "plateaux",
+        "table"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/ping-pong.webp",
+      "sha256": "6ee41f500ddd539857f18c0ac21d4dac49cd642a91e2c8f50f881f65b154e517",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Ping pong",
+      "previous_keywords": "Ping pong",
+      "current_label": "Deux élèves qui jouent au tennis de table",
+      "current_keywords": "élèves ping-pong tennis de table raquettes filet balle",
+      "visual_label": "Deux élèves qui jouent au tennis de table",
+      "visual_keywords": [
+        "élèves",
+        "ping-pong",
+        "tennis de table",
+        "raquettes",
+        "filet",
+        "balle"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/jouer-musique.webp",
+      "sha256": "fec56fd6a53182c5146db0da8bb92531bda06153e24a0509875b952e9534c49e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Jouer musique",
+      "previous_keywords": "Jouer musique",
+      "current_label": "Deux élèves qui jouent de la guitare et du tambour",
+      "current_keywords": "élèves musique guitare acoustique tambour pupitre de musique",
+      "visual_label": "Deux élèves qui jouent de la guitare et du tambour",
+      "visual_keywords": [
+        "élèves",
+        "musique",
+        "guitare acoustique",
+        "tambour",
+        "pupitre de musique"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/ordinateur.webp",
+      "sha256": "361267dac7c5096c3510c76a398c6510ba4c637ae84edfe9e0e102dd1d474041",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Ordinateur",
+      "previous_keywords": "Ordinateur",
+      "current_label": "Élève à l’ordinateur avec un enseignant qui approuve",
+      "current_keywords": "élève ordinateur clavier écran adulte pouce levé",
+      "visual_label": "Élève à l’ordinateur avec un enseignant qui approuve",
+      "visual_keywords": [
+        "élève",
+        "ordinateur",
+        "clavier",
+        "écran",
+        "adulte",
+        "pouce levé"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/velo-parking.webp",
+      "sha256": "edbf0ff66a2527b747bec405e7acefc8211f6eaed2d16855cc9ac280f55439b6",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Velo parking",
+      "previous_keywords": "Velo parking",
+      "current_label": "Élève qui parque un vélo dans un râtelier",
+      "current_keywords": "élève vélo bicyclette râtelier stationner",
+      "visual_label": "Élève qui parque un vélo dans un râtelier",
+      "visual_keywords": [
+        "élève",
+        "vélo",
+        "bicyclette",
+        "râtelier",
+        "stationner"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/aider.webp",
+      "sha256": "5291689c031174a2696619841452e6bacf1592fc9eecc8d77efde8804cbec2d6",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Aider",
+      "previous_keywords": "Aider",
+      "current_label": "Élève qui aide une camarade à ramasser ses livres",
+      "current_keywords": "élèves aider ramasser livres livres par terre",
+      "visual_label": "Élève qui aide une camarade à ramasser ses livres",
+      "visual_keywords": [
+        "élèves",
+        "aider",
+        "ramasser",
+        "livres",
+        "livres par terre"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/premiers-secours.webp",
+      "sha256": "f12aa25f2c0b7c1da19cd63173ac3b4f5089777e3b117a8313a10cde4aa244de",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Premiers secours",
+      "previous_keywords": "Premiers secours",
+      "current_label": "Infirmière qui pose un pansement à un élève",
+      "current_keywords": "infirmière élève soins pansement main infirmerie",
+      "visual_label": "Infirmière qui pose un pansement à un élève",
+      "visual_keywords": [
+        "infirmière",
+        "élève",
+        "soins",
+        "pansement",
+        "main",
+        "infirmerie"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/sortie-secours.webp",
+      "sha256": "e1a307951aee3467fc0bd2aef25d24ca2dc6e55a5ecd77685ca079c28e89d5a8",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Sortie secours",
+      "previous_keywords": "Sortie secours",
+      "current_label": "Deux élèves qui suivent une flèche vers une sortie de secours",
+      "current_keywords": "élèves sortie de secours porte flèche panneau vert",
+      "visual_label": "Deux élèves qui suivent une flèche vers une sortie de secours",
+      "visual_keywords": [
+        "élèves",
+        "sortie de secours",
+        "porte",
+        "flèche",
+        "panneau vert"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/panneau-sortie-secours.webp",
+      "sha256": "1194aa636d718eb75611ba9bd812765f5af7271f5b43574d1f5e2af20d6e5222",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": null,
+      "previous_keywords": "",
+      "current_label": "Panneau vert de sortie de secours avec une flèche vers la droite",
+      "current_keywords": "panneau vert sortie de secours flèche droite personne qui court",
+      "visual_label": "Panneau vert de sortie de secours avec une flèche vers la droite",
+      "visual_keywords": [
+        "panneau",
+        "vert",
+        "sortie de secours",
+        "flèche droite",
+        "personne qui court"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/panneau-interdiction-fumer.webp",
+      "sha256": "3e22e25e92e057ec9214dbbec6815497d1fd43faafe4e5faae3129192e980b0c",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": null,
+      "previous_keywords": "",
+      "current_label": "Panneau rond d’interdiction de fumer",
+      "current_keywords": "panneau interdiction de fumer cigarette barrée fumée rouge",
+      "visual_label": "Panneau rond d’interdiction de fumer",
+      "visual_keywords": [
+        "panneau",
+        "interdiction de fumer",
+        "cigarette barrée",
+        "fumée",
+        "rouge"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/panneau-wc.webp",
+      "sha256": "ff0b197e032ea1a9650cfe950d3e4899c8d994c06508c0c08ac28fe48e84c31f",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": null,
+      "previous_keywords": "",
+      "current_label": "Plaque bleue de WC avec silhouettes de femme et d’homme",
+      "current_keywords": "panneau WC toilettes silhouettes femme homme bleu",
+      "visual_label": "Plaque bleue de WC avec silhouettes de femme et d’homme",
+      "visual_keywords": [
+        "panneau",
+        "WC",
+        "toilettes",
+        "silhouettes",
+        "femme",
+        "homme",
+        "bleu"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/panneau-wc-accessibles.webp",
+      "sha256": "c59b7d5afcb141af21266046da2eff75c1a81d30b6da62b641d47df20bfbc08a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": null,
+      "previous_keywords": "",
+      "current_label": "Plaque bleue de WC accessibles avec symbole de fauteuil roulant",
+      "current_keywords": "panneau WC toilettes accessibles fauteuil roulant bleu",
+      "visual_label": "Plaque bleue de WC accessibles avec symbole de fauteuil roulant",
+      "visual_keywords": [
+        "panneau",
+        "WC",
+        "toilettes accessibles",
+        "fauteuil roulant",
+        "bleu"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/panneau-eau-potable.webp",
+      "sha256": "b8623fa1fc07fadfcc6fda00162da63e2cbe27e25a09560a7cdb9ceb254bf7d4",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": null,
+      "previous_keywords": "",
+      "current_label": "Panneau bleu avec un robinet et un verre",
+      "current_keywords": "panneau robinet verre eau goutte eau potable bleu",
+      "visual_label": "Panneau bleu avec un robinet et un verre",
+      "visual_keywords": [
+        "panneau",
+        "robinet",
+        "verre",
+        "eau",
+        "goutte",
+        "eau potable",
+        "bleu"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/panneau-silence.webp",
+      "sha256": "38b581423c3d9fd6ab0ca23e6429484228e4ce59f9765dce8502d1de24e46040",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": null,
+      "previous_keywords": "",
+      "current_label": "Plaque bleue Silence avec un doigt sur les lèvres",
+      "current_keywords": "panneau silence doigt sur les lèvres bleu",
+      "visual_label": "Plaque bleue Silence avec un doigt sur les lèvres",
+      "visual_keywords": [
+        "panneau",
+        "silence",
+        "doigt sur les lèvres",
+        "bleu"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/panneau-danger-electrique.webp",
+      "sha256": "bd1defb72a5f8a93d73bd48c5d97346e0dab604c34be208a67a863a1bade5549",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": null,
+      "previous_keywords": "",
+      "current_label": "Panneau triangulaire jaune de danger électrique",
+      "current_keywords": "panneau danger électrique éclair noir triangle jaune",
+      "visual_label": "Panneau triangulaire jaune de danger électrique",
+      "visual_keywords": [
+        "panneau",
+        "danger électrique",
+        "éclair noir",
+        "triangle jaune"
+      ],
+      "review_note": "Panneau triangulaire jaune à éclair noir, détouré et vérifié sur fond transparent."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/panneau-voitures-interdites.webp",
+      "sha256": "f65f26be0ceb10e18649cdc04f2212ed88b883d1c6c7853712bf600e28ac7bc8",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": null,
+      "previous_keywords": "",
+      "current_label": "Panneau rouge avec une voiture barrée",
+      "current_keywords": "panneau voiture véhicule interdiction rouge cercle",
+      "visual_label": "Panneau rouge avec une voiture barrée",
+      "visual_keywords": [
+        "panneau",
+        "voiture",
+        "véhicule",
+        "interdiction",
+        "rouge",
+        "cercle"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/panneau-extincteur.webp",
+      "sha256": "c73285c1319b0ad0db2af49942ed8fb4fcd9d105f58b80d7a3912b072a8b511f",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": null,
+      "previous_keywords": "",
+      "current_label": "Panneau rouge avec un extincteur et une flamme",
+      "current_keywords": "panneau extincteur flamme incendie rouge",
+      "visual_label": "Panneau rouge avec un extincteur et une flamme",
+      "visual_keywords": [
+        "panneau",
+        "extincteur",
+        "flamme",
+        "incendie",
+        "rouge"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/reglement/panneau-lavage-mains.webp",
+      "sha256": "faa42814b6feff3f8bb549dcc2598d2109241d3190eea0bf5304555e42c27bcc",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": null,
+      "previous_keywords": "",
+      "current_label": "Panneau bleu avec un robinet et des mains savonneuses",
+      "current_keywords": "panneau lavage des mains robinet mousse savon bleu",
+      "visual_label": "Panneau bleu avec un robinet et des mains savonneuses",
+      "visual_keywords": [
+        "panneau",
+        "lavage des mains",
+        "robinet",
+        "mousse",
+        "savon",
+        "bleu"
+      ],
+      "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
     }
   ]
 }

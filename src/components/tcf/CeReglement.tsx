@@ -1,27 +1,32 @@
 import { SheetCopy } from '@/components/sheet-copy'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import type { PreviewMode } from '@/math/types'
-import type { ReglementPair } from '@/tcf/ce-reglement'
+import { REGLEMENT_IMAGE_CHOICES, type ReglementPair } from '@/tcf/ce-reglement'
 import type { TcfSheetItem } from '@/tcf/types'
 
-function Panneau({ entry }: { entry: ReglementPair }) {
-  return <WorksheetImage className="tcf-reglement-sign" src={entry.src} alt={entry.text} />
+function ReglementImage({ entry }: { entry: ReglementPair }) {
+  const showsSign = entry.src.startsWith('/lib/images/tcf/reglement/panneau-')
+  const restricted = /^Ne pas\b/.test(entry.text) && !showsSign
+  return <span className="tcf-reglement-illustration">
+    <WorksheetImage className="tcf-reglement-sign" src={entry.src} alt={entry.text} imageChoices={REGLEMENT_IMAGE_CHOICES} />
+    {restricted ? <span className="tcf-reglement-restriction" aria-hidden="true" /> : null}
+  </span>
 }
 
 export function CeReglement({ signs, descriptions, reversed, mode }: Extract<TcfSheetItem, { kind: 'ce_reglement' }> & { mode: PreviewMode }) {
   const left = reversed ? descriptions : signs
   const right = reversed ? signs : descriptions
   return <div className="tcf-reglement">
-    <table className="tcf-reglement-table" aria-label="Panneaux et règles à relier">
+    <table className="tcf-reglement-table" aria-label="Images et règles à relier">
       <colgroup><col className="tcf-reglement-outer" /><col /><col /><col className="tcf-reglement-outer" /></colgroup>
       <tbody>
         {left.map((entry, index) => {
           const opposite = right[index]
           return <tr key={entry.id}>
-            <td className="tcf-reglement-left">{reversed ? <SheetCopy text={entry.text} /> : <Panneau entry={entry} />}</td>
+            <td className="tcf-reglement-left">{reversed ? <SheetCopy text={entry.text} /> : <ReglementImage entry={entry} />}</td>
             <td className="tcf-reglement-point is-start" aria-hidden="true"><span>●</span></td>
             <td className="tcf-reglement-point is-end" aria-hidden="true"><span>●</span></td>
-            <td>{reversed ? <Panneau entry={opposite} /> : <SheetCopy text={opposite.text} />}</td>
+            <td>{reversed ? <ReglementImage entry={opposite} /> : <SheetCopy text={opposite.text} />}</td>
           </tr>
         })}
       </tbody>

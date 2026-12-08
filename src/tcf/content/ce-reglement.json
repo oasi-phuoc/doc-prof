@@ -97,7 +97,7 @@
   {
     "id": "ciseaux-course",
     "src": "/lib/images/tcf/reglement/ciseaux-course.webp",
-    "text": "Ne pas courir avec des ciseaux."
+    "text": "Marcher avec les ciseaux fermés."
   },
   {
     "id": "casquette",
@@ -107,7 +107,7 @@
   {
     "id": "pousser",
     "src": "/lib/images/tcf/reglement/pousser.webp",
-    "text": "Ne pas pousser les autres élèves."
+    "text": "Laisser passer les autres élèves."
   },
   {
     "id": "bruit-bibliotheque",
@@ -248,5 +248,61 @@
     "id": "sortie-secours",
     "src": "/lib/images/tcf/reglement/sortie-secours.webp",
     "text": "Suivre les flèches vers la sortie de secours."
+  },
+  {
+    "id": "panneau-sortie-secours",
+    "src": "/lib/images/tcf/reglement/panneau-sortie-secours.webp",
+    "text": "Suivre les flèches vers la sortie de secours.",
+    "variantOf": "sortie-secours"
+  },
+  {
+    "id": "panneau-interdiction-fumer",
+    "src": "/lib/images/tcf/reglement/panneau-interdiction-fumer.webp",
+    "text": "Ne pas fumer dans l’école.",
+    "variantOf": "fumer"
+  },
+  {
+    "id": "panneau-wc",
+    "src": "/lib/images/tcf/reglement/panneau-wc.webp",
+    "text": "Les toilettes sont ici."
+  },
+  {
+    "id": "panneau-wc-accessibles",
+    "src": "/lib/images/tcf/reglement/panneau-wc-accessibles.webp",
+    "text": "Les toilettes sont accessibles en fauteuil roulant."
+  },
+  {
+    "id": "panneau-eau-potable",
+    "src": "/lib/images/tcf/reglement/panneau-eau-potable.webp",
+    "text": "On peut boire cette eau.",
+    "variantOf": "gourde"
+  },
+  {
+    "id": "panneau-silence",
+    "src": "/lib/images/tcf/reglement/panneau-silence.webp",
+    "text": "Garder le silence ici.",
+    "variantOf": "bruit-bibliotheque"
+  },
+  {
+    "id": "panneau-danger-electrique",
+    "src": "/lib/images/tcf/reglement/panneau-danger-electrique.webp",
+    "text": "Attention, danger électrique.",
+    "variantOf": "toucher-prises"
+  },
+  {
+    "id": "panneau-voitures-interdites",
+    "src": "/lib/images/tcf/reglement/panneau-voitures-interdites.webp",
+    "text": "Les voitures ne peuvent pas entrer."
+  },
+  {
+    "id": "panneau-extincteur",
+    "src": "/lib/images/tcf/reglement/panneau-extincteur.webp",
+    "text": "L’extincteur se trouve ici."
+  },
+  {
+    "id": "panneau-lavage-mains",
+    "src": "/lib/images/tcf/reglement/panneau-lavage-mains.webp",
+    "text": "Se laver les mains avant de manger.",
+    "variantOf": "laver-mains"
   }
 ]
