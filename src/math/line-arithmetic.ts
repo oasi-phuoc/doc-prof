@@ -1,5 +1,5 @@
 import { fmt, fmtOperand, inlineOp } from './column-arith'
-import { calcBound, roundToPlaces, type NumberRange } from './difficulty'
+import { calcBound, noWorksheetValues, roundToPlaces, type NumberRange } from './difficulty'
 import { tryGenerateFreeArithmetic } from './free-arithmetic'
 import { int, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
@@ -42,11 +42,11 @@ export function lineArithmeticItems(type: string, count: number, rng: Rng, diffi
   const mins = steps.map(step => Math.max(0, Math.ceil((range?.min ?? 1) * scale / step - 1e-9)) * step)
   const maxes = steps.map(step => Math.floor((range?.max ?? calcBound(difficulty)) * scale / step + 1e-9) * step)
   const tailMin = mins.slice(2).reduce((sum, min) => sum + min, 0)
-  const sumLimit = range ? Infinity : calcBound(difficulty) * scale
+  const sumLimit = (range?.resultMax ?? (range ? Infinity : calcBound(difficulty))) * scale
   if (maxes.some((max, i) => !Number.isSafeInteger(max) || max < mins[i]!) ||
-      subtract && maxes[0]! < mins[1]! + tailMin) {
+      (subtract ? maxes[0]! < mins[1]! + tailMin : sumLimit < mins[0]! + mins[1]! + tailMin)) {
     if (size === 2 && range?.decimals) return tryGenerateFreeArithmetic(type, rng, count, range)
-    return [{ layout: 'text', prompt: 'Élargis la plage de nombres pour faire ce calcul avec tous les termes.', answer: '' }]
+    return [noWorksheetValues()]
   }
   const sample = (low: number, high: number, step: number) => int(rng, Math.ceil(low / step), Math.floor(high / step)) * step
   return Array.from({ length: count }, () => {

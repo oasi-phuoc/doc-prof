@@ -1,5 +1,5 @@
 import { columnItem, divisionColumnItem, fmt, fmtOperand, inlineOp } from './column-arith'
-import type { NumberRange } from './difficulty'
+import { noWorksheetValues, type NumberRange } from './difficulty'
 import { int, pick, type Rng } from './rng'
 import type { ArithOp, MathItem } from './types'
 
@@ -21,26 +21,40 @@ export function tryGenerateFreeArithmetic(
 ): MathItem[] | undefined {
   const op = freeArithmeticType(typeId)
   if (!op) return undefined
-  const [pa, pb] = [range.places ?? 1, range.secondPlaces ?? 1]
+  const [pa, pb] = range.decimals ? [range.places ?? 1, range.secondPlaces ?? 1] : [0, 0]
   const sa = 10 ** pa
   const sb = 10 ** pb
+  const limit = range.resultMax ?? Infinity
+  const twoDigits = typeId.includes('-2chiffres')
   const loA = Math.max(0, Math.ceil(range.min * sa - 1e-9))
-  const loB = Math.max(op === '÷' ? 1 : 0, Math.ceil(range.min * sb - 1e-9))
-  const hiA = Math.floor(range.max * sa + 1e-9)
-  const hiB = Math.floor(range.max * sb + 1e-9)
+  const loB = Math.max(twoDigits ? 10 * sb : op === '÷' ? 1 : 0, Math.ceil(range.min * sb - 1e-9))
+  const hiA = Math.floor(Math.min(range.max, op === '+' ? limit - loB / sb : op === '×' && loB ? limit / (loB / sb) : Infinity) * sa + 1e-9)
+  const hiB = Math.floor(Math.min(range.max, twoDigits ? 99 : Infinity) * sb + 1e-9)
   const firstMin = op === '−' ? Math.max(loA, Math.ceil(loB * sa / sb)) : loA
-  const incompatible: MathItem = {
-    layout: 'text',
-    prompt: 'La plage et les précisions choisies ne permettent pas ce calcul. Élargissez la plage de valeurs.',
-    answer: '',
-  }
+  const empty = typeId.endsWith('-poser')
+  const inColumns = typeId.includes('-colonne') || twoDigits
   if (hiA < firstMin || hiB < loB || !Number.isSafeInteger(hiA) || !Number.isSafeInteger(hiB) ||
-      (op === '×' && !Number.isSafeInteger(hiA * hiB))) return [incompatible]
+      (op === '×' && !Number.isSafeInteger(Math.min(hiA * hiB, limit * sa * sb)))) return [noWorksheetValues()]
+
+  if (range.resultMax !== undefined && op === '÷' && pa === 0 && pb === 0) {
+    const lastDivisor = Math.min(hiB, hiA)
+    if (loB > lastDivisor || limit < 1) return [noWorksheetValues()]
+    return Array.from({ length: count }, () => {
+      const high = Math.min(lastDivisor, Math.max(12, loB))
+      const b = int(rng, loB === 1 && high > 1 ? 2 : loB, high)
+      if (inColumns) return divisionColumnItem(int(rng, Math.max(loA, b), hiA), b, empty, 0)
+      const result = int(rng, Math.max(1, Math.ceil(loA / b)), Math.floor(hiA / b))
+      const missing = typeId.endsWith('-trou') ? pick(rng, ['a', 'b'] as const) : 'result'
+      return inlineOp('÷', result * b, b, result, missing)
+    })
+  }
 
   const items: MathItem[] = []
   for (let i = 0; i < count; i++) {
     let aUnits = int(rng, firstMin, hiA)
-    let bUnits = int(rng, loB, op === '−' ? Math.min(hiB, Math.floor(aUnits * sb / sa)) : hiB)
+    const aValue = aUnits / sa
+    const maxB = op === '+' ? limit - aValue : op === '×' && aUnits ? limit / aValue : op === '−' ? aValue : Infinity
+    let bUnits = int(rng, loB, Math.min(hiB, Math.floor(maxB * sb + 1e-9)))
     let divisionPlaces = 0
     if (op === '÷') {
       let exact = false
@@ -48,7 +62,7 @@ export function tryGenerateFreeArithmetic(
         bUnits = attempt === 149 ? loB : int(rng, loB, hiB)
         const core = decimalDivisorCore(bUnits)
         const min = Math.ceil(loA / core)
-        const max = Math.floor(hiA / core)
+        const max = Math.floor(Math.min(hiA, limit * bUnits * sa / sb) / core + 1e-9)
         if (min > max) continue
         aUnits = int(rng, min, max) * core
         const quotient = (aUnits / sa) / (bUnits / sb)
@@ -61,7 +75,7 @@ export function tryGenerateFreeArithmetic(
         exact = true
         break
       }
-      if (!exact) return [incompatible]
+      if (!exact) return [noWorksheetValues()]
     }
     const a = aUnits / sa
     const b = bUnits / sb
@@ -71,9 +85,8 @@ export function tryGenerateFreeArithmetic(
       : op === '×' ? aUnits * bUnits / (sa * sb)
       : Math.round((a / b) * 10 ** divisionPlaces) / 10 ** divisionPlaces
     const places: [number, number] = [pa, pb]
-    const empty = typeId.endsWith('-poser')
     let item: MathItem
-    if (typeId.includes('-colonne') || typeId.includes('-2chiffres')) {
+    if (inColumns) {
       if (op === '÷') {
         const shiftedPlaces = Math.max(0, pa - pb)
         const work = divisionColumnItem(aUnits / 10 ** shiftedPlaces * 10 ** Math.max(0, pb - pa), bUnits, empty, Math.max(shiftedPlaces, divisionPlaces))
@@ -84,7 +97,7 @@ export function tryGenerateFreeArithmetic(
           answer: fmt(result),
         }
       } else {
-        item = columnItem(op, a, b, result, empty, places, typeId.includes('-2chiffres'))
+        item = columnItem(op, a, b, result, empty, places, twoDigits)
       }
     } else {
       const missing = typeId.endsWith('-trou') ? pick(rng, ['a', 'b'] as const) : 'result'

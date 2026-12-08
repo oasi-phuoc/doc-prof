@@ -58,7 +58,7 @@ export function MentalTable({ items, offset, show, evaluation }: {
           </th>}
           <td>{text}</td>
           {[true, false].map(value => <td className="mental-true-choice" key={String(value)}>
-            {(show || demo) && value === correct ? <strong aria-label="Bonne réponse">×</strong> : ''}
+            {(show || demo) && value === correct && <span className="mental-true-filled" role="img" aria-label="Bonne réponse" data-worksheet-checked />}
           </td>)}
         </tr>)}
       </tbody>

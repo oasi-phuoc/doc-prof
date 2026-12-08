@@ -1,5 +1,5 @@
 import { fmt } from './column-arith'
-import { calcBound, type NumberRange } from './difficulty'
+import { calcBound, distinctRangeValues, noWorksheetValues, roundToPlaces, type NumberRange } from './difficulty'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, ExerciseBlock, MathItem, OpTable, OpTableVariant } from './types'
 
@@ -47,7 +47,7 @@ export function normalizeLegacyOperationTable<T extends ExerciseBlock>(block: T)
 const SIZE = 4
 
 export function opTableCell(op: OpTable['op'], row: number, col: number): number {
-  return op === '+' ? row + col : row - col
+  return roundToPlaces(op === '+' ? row + col : row - col, 6)
 }
 
 export function opTableAnswer(table: OpTable): string {
@@ -181,12 +181,31 @@ export function generateOpTableItem(
   difficulty: Difficulty,
   range?: NumberRange,
 ): MathItem {
-  let [min, max] = limits(difficulty, range)
-  if (max - min < SIZE - 1) max = min + SIZE + 4
-  const colHi = op === '−' ? min + Math.max(SIZE - 1, Math.floor((max - min) / 2)) : max
-  const cols = uniqueInts(rng, SIZE, min, Math.min(max, colHi))
-  const rowLo = op === '−' ? Math.max(...cols) : min
-  const rows = uniqueInts(rng, SIZE, rowLo, Math.max(max, rowLo + SIZE))
+  let cols: number[]
+  let rows: number[]
+  if (range?.resultMax !== undefined) {
+    const places = range.decimals ? range.places ?? 1 : 0
+    const max = range.resultMax
+    const colHi = op === '+' ? max / 2 : (max + range.min) / 2
+    const sample = (min: number, maxValue: number) => {
+      const values = distinctRangeValues(rng, SIZE, min, maxValue, places)
+      if (!values.length) return values
+      while (values.length < SIZE) values.push(pick(rng, values))
+      return values
+    }
+    cols = sample(range.min, colHi)
+    if (!cols.length) return noWorksheetValues()
+    const colMax = Math.max(...cols)
+    rows = op === '+' ? sample(range.min, max - colMax) : sample(colMax, max)
+    if (!rows.length) return noWorksheetValues()
+  } else {
+    let [min, max] = limits(difficulty, range)
+    if (max - min < SIZE - 1) max = min + SIZE + 4
+    const colHi = op === '−' ? min + Math.max(SIZE - 1, Math.floor((max - min) / 2)) : max
+    cols = uniqueInts(rng, SIZE, min, Math.min(max, colHi))
+    const rowLo = op === '−' ? Math.max(...cols) : min
+    rows = uniqueInts(rng, SIZE, rowLo, Math.max(max, rowLo + SIZE))
+  }
   const colBlank = flags(SIZE, false)
   const rowBlank = flags(SIZE, false)
   const cellBlank = blankGrid(SIZE, SIZE, true)

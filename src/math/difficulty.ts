@@ -1,6 +1,6 @@
-import type { Difficulty } from './types'
+import type { Difficulty, MathItem } from './types'
 import type { Rng } from './rng'
-import { int } from './rng'
+import { int, shuffle } from './rng'
 
 export type { Difficulty }
 
@@ -10,9 +10,13 @@ export type NumberRange = {
   decimals: boolean
   places?: number
   secondPlaces?: number
+  resultMax?: number
 }
 
 export const MAX_FREE_DECIMAL_PLACES = 3
+
+export const noWorksheetValues = (): MathItem => ({ layout: 'text',
+  prompt: 'Aucun calcul ne correspond à ces valeurs. Élargissez la plage dans les paramètres de l’exercice.', answer: '', noPoints: true, hideItemNumber: true })
 
 export function freeDecimalPlaces(value: number | undefined): number {
   return value != null && Number.isFinite(value)
@@ -47,21 +51,23 @@ export function numberRangeFrom(config: {
   }
 }
 
-export function geometryNumberRangeError(config: Parameters<typeof numberRangeFrom>[0] & { exerciseType: string }): string | undefined {
-  const min = config.numberMin ?? 1
-  const max = config.numberMax ?? 100
-  if (!Number.isFinite(min) || !Number.isFinite(max) || min < 0 || min > max) {
-    return 'Choisissez une borne minimale positive ou nulle et une borne maximale au moins égale.'
-  }
-  const conversion = config.exerciseType.startsWith('conversions-')
-  const scale = config.numberDecimals ? 10 ** freeDecimalPlaces(config.numberDecimalPlaces) : 1
-  const first = Math.max(conversion ? 0 : 1, Math.ceil(min * scale - 1e-9))
-  if (first > Math.floor(max * scale + 1e-9)) return 'Aucune valeur utilisable dans cette plage avec ce réglage de décimales.'
-}
-
 export function roundToPlaces(n: number, places: number): number {
   const factor = 10 ** Math.max(0, places)
   return Math.round(n * factor) / factor
+}
+
+export function distinctRangeValues(rng: Rng, count: number, min: number, max: number, places = 0): number[] {
+  const scale = 10 ** places
+  const first = Math.ceil(min * scale - 1e-9)
+  const last = Math.floor(max * scale + 1e-9)
+  const size = Math.max(0, Math.min(count, last - first + 1))
+  const chosen = new Set<number>()
+  for (let i = 0; i < size; i++) {
+    const end = last - size + i + 1
+    const value = int(rng, first, end)
+    chosen.add(chosen.has(value) ? end : value)
+  }
+  return shuffle(rng, [...chosen]).map(value => value / scale)
 }
 
 /** Nombre dans [min, max] avec exactement `places` chiffres après la virgule (0 = entier). */
@@ -120,12 +126,6 @@ export const DIFFICULTY_OPTIONS: Array<{ value: Difficulty; label: string }> = [
   { value: 'moyen', label: 'Moyen' },
   { value: 'avance', label: 'Avancé' },
 ]
-
-export const MATH_LEVEL_OPTIONS = [
-  { value: 'facile', label: 'CSC' },
-  { value: 'moyen', label: 'CFR' },
-  { value: 'avance', label: 'CAP' },
-] as const satisfies ReadonlyArray<{ value: Difficulty; label: string }>
 
 export function upperBound(difficulty: Difficulty, range?: NumberRange): number {
   if (range) return range.max

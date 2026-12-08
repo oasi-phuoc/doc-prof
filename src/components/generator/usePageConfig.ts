@@ -1,4 +1,4 @@
-import { geometryNumberRangeError } from '@/math/difficulty'
+import { worksheetValueError } from '@/math/worksheet-values'
 import { grammarPageBreakQuestionId } from '@/grammaire/curriculum/pagination'
 import { generateGrammarSelection, grammarCutIds, grammarRequestKey, grammarSelectionCount, withGrammarQuestions } from '@/grammaire/curriculum/generate'
 import { GrammarCurriculumError } from '@/grammaire/curriculum/types'
@@ -139,12 +139,11 @@ export function usePageConfig({
       ? { ...change, libreItems: undefined, libreInstruction: undefined }
       : change
     const next = { ...activeBlock, ...patch }
-    const levelChanged = patch.difficulty && patch.difficulty !== activeBlock.difficulty && !activeBlock.numberLibre
-    const geometryRangeChanged = activeSheet?.domain === 'géométrie' && next.numberLibre &&
-      (['numberLibre', 'numberMin', 'numberMax', 'numberDecimals', 'numberDecimalPlaces'] as const)
-        .some(key => Object.hasOwn(patch, key)) && !geometryNumberRangeError(next)
+    const rangeChanged = next.numberLibre &&
+      (['numberLibre', 'numberMin', 'numberMax', 'numberDecimals', 'numberDecimalPlaces', 'numberSecondDecimalPlaces'] as const)
+        .some(key => Object.hasOwn(patch, key)) && !worksheetValueError(next)
     const feederSizeChanged = patch.feederBagCount !== undefined || patch.feederDecoyCount !== undefined
-    if ((levelChanged || geometryRangeChanged || feederSizeChanged) && activeSheet &&
+    if ((rangeChanged || feederSizeChanged) && activeSheet &&
         (activeSheet.domain === 'algèbre' || activeSheet.domain === 'géométrie') &&
         (activeBlock.libreItems?.length || activeBlock.a5RightLibre?.items.length)) {
       const baseSeed = seed + pageIndex * 7919 + safeBlockIndex * 10007

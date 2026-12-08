@@ -1360,7 +1360,7 @@ export function defaultPage(domain: Domain = 'algèbre'): PageConfigLike {
     exerciseType: type.id,
     difficulty: isTpfFamilyDomain(domain)
       ? tcfDifficultyFromNiveau(tpfNiveauxForDomain(domain)[0]!)
-      : 'moyen',
+      : domain === 'algèbre' || domain === 'géométrie' ? 'facile' : 'moyen',
     count: domain === LOGISTIQUE_PQ_DOMAIN ? (type.preferredCount ?? 1) : count,
     columns: type.preferredColumns ?? 2,
     track: type.track,

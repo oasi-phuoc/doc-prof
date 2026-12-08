@@ -21,7 +21,7 @@ export type CrosswordWord = { number: number; word: string; x: number; y: number
 const key = (x: number, y: number) => `${x},${y}`
 const crosswordText = (number: number) => numberToFrench(number).replace(/[^\p{L}]/gu, '').toUpperCase()
 export type CountingActivity =
-  | { kind: 'dots'; scene: number; variant?: number }
+  | { kind: 'dots'; scene: number; variant?: number; start?: number }
   | { kind: 'line'; form: 'bubbles' | 'arrow' | 'interval'; start: number; step: number; graduations: number; known: number[]; blanks: number[]; slope: number }
   | { kind: 'french'; caseIndex: number; words: CrosswordWord[]; bank: number[] }
   | { kind: 'matching'; left: NumberReading[]; right: NumberReading[] }

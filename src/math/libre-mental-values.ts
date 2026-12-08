@@ -1,0 +1,143 @@
+import { fmt, gcd } from './column-arith'
+import { control, numericQuestionModel } from './libre-question-values'
+import { isPondValue, mentalTypes, optimalTrips, type MentalPractice } from './mental-practice'
+import type { MathItem } from './types'
+
+const types = new Set<string>(Object.values(mentalTypes))
+export const hasMentalValues = (type: string) => types.has(type)
+const numbers = (text: string) => (text.match(/\d+/g) ?? []).map(Number)
+const sum = (values: number[]) => values.reduce((total, value) => total + value, 0)
+const result = (values: number[], subtract: boolean) => subtract ? values[0]! - sum(values.slice(1)) : sum(values)
+const field = (label: string, value: number) => control(label, value, 0, 999_999)
+
+function checkStatement(text: string, value: number) {
+  const [a, b] = numbers(text)
+  if (a === undefined) return undefined
+  if (text.includes('plus petit que')) return value < a
+  if (text.includes('plus grand que')) return value > a
+  if (text.includes('est égal à')) return value === a
+  if (text.includes('chiffre des unités')) return value % 10 === a
+  if (text.includes('chiffres')) return String(value).length === a
+  if (b === undefined) return undefined
+  return text.includes('égale distance') ? Math.abs(value - a) === Math.abs(value - b)
+    : Math.abs(value - a) < Math.abs(value - b)
+}
+
+export function mentalValueEditor(item: MathItem) {
+  const data = item.mentalPractice
+  if (!data) return undefined
+  const model = numericQuestionModel(item)
+  const update = (mentalPractice: MentalPractice, answer: string) => ({ mentalPractice, answer })
+  if (data.kind === 'truth' || data.kind === 'closest') {
+    const operands = numbers(data.calculation)
+    const subtract = data.calculation.includes('−')
+    const statements = data.kind === 'truth' ? data.statements : []
+    return model([...operands.map((n, i) => field(`Terme ${i + 1}`, n)),
+      ...statements.flatMap(({ text }, i) => numbers(text).map((value, j) => field(`Affirmation ${i + 1} · nombre ${j + 1}`, value))),
+      ...(data.kind === 'closest' ? [control('Pas d’arrondi', data.unit ?? Math.min(100, gcd(data.target, data.distractor)), 1, 5000),
+        field('Autre résultat proposé', data.distractor)] : [])], values => {
+      const terms = values.slice(0, operands.length)
+      const calculation = terms.map(fmt).join(subtract ? ' − ' : ' + ')
+      const value = result(terms, subtract)
+      if (value < 0) return 'Le résultat doit être positif ou nul.'
+      if (data.kind === 'closest') {
+        const [unit, distractor] = values.slice(operands.length) as [number, number]
+        const target = Math.round(value / unit) * unit
+        if (target === distractor) return 'Choisissez un résultat distracteur différent de la bonne réponse.'
+        return update({ ...data, calculation, unit, target, distractor }, String(target))
+      }
+      let position = operands.length
+      const next = statements.map(statement => {
+        const text = statement.text.replace(/\d+/g, () => String(values[position++]!))
+        return { text, correct: checkStatement(text, value) ?? statement.correct }
+      })
+      return update({ ...data, calculation, result: value, statements: next }, next.map(s => s.correct ? 'Vrai' : 'Faux').join(' · '))
+    })
+  }
+  if (data.kind === 'move') {
+    return model([control('Charge maximale', data.limit, 1, 9999),
+      ...data.weights.map((weight, index) => control(`Poids de la caisse ${index + 1}`, weight, 1, 9999))], ([limit, ...weights]) => {
+      if (weights.some(weight => weight > limit!)) return 'Aucune caisse ne peut dépasser la charge maximale.'
+      const trips = optimalTrips(weights, limit!)
+      return update({ ...data, limit: limit!, weights, trips, total: sum(weights) }, `Il faut au minimum ${trips.length} trajets.`)
+    })
+  }
+  if (data.kind === 'marbles') {
+    return model(data.colors.flatMap(({ name, groups, size }) => [control(`${name} · groupes`, groups, 1, 12),
+      control(`${name} · billes par groupe`, size, 1, 12)]), values => {
+      const colors = data.colors.map((color, i) => ({ ...color, groups: values[i * 2]!, size: values[i * 2 + 1]! }))
+      return update({ ...data, colors }, colors.map(({ name, groups, size }) => `${name} : ${groups} × ${size} = ${groups * size}`).join(' · '))
+    })
+  }
+  if (data.kind === 'pastries' || data.kind === 'chocolates') {
+    return model([control('Nombre de lignes', data.rows, 1, 12), control('Nombre de colonnes', data.columns, 1, 12)], ([rows, columns]) => {
+      const visible = new Set(data.visible.map(index => [Math.floor(index / data.columns), index % data.columns])
+        .filter(([y, x]) => y! < rows! && x! < columns!).map(([y, x]) => y! * columns! + x!))
+      if (data.kind === 'pastries') {
+        for (let x = 0; x < columns!; x++) visible.add(x)
+        for (let y = 0; y < rows!; y++) visible.add(y * columns!)
+      }
+      return update({ ...data, rows: rows!, columns: columns!, visible: [...visible] }, `${rows} × ${columns} = ${rows! * columns!}`)
+    })
+  }
+  if (data.kind === 'squirrel') {
+    const { cells, path, width } = data.trail
+    const offPath = cells.flatMap((_, i) => path.includes(i) ? [] : [i])
+    return model([control('Premier nombre du chemin', Number(cells[path[0]!]), 1, 999),
+      control('Deuxième nombre du chemin', Number(cells[path[1]!]), 1, 999),
+      ...offPath.map(i => control(`Arbre ${i + 1} hors du chemin`, Number(cells[i]), 1, 9999))], ([first, second, ...others]) => {
+      const route = [first!, second!]
+      while (route.length < path.length) route.push(route.at(-1)! + route.at(-2)!)
+      if (first! >= second! || route.at(-1)! > 9999) return 'Le deuxième nombre doit être plus grand que le premier et le dernier doit tenir dans la case.'
+      const height = cells.length / width
+      const start = path[0]!
+      const neighbor = (i: number) => (Math.floor(i / width) === Math.floor(start / width) && Math.abs(i - start) === 1) ||
+        (i >= 0 && i < width * height && Math.abs(i - start) === width)
+      const visible = [...cells]
+      path.forEach((cell, i) => { visible[cell] = String(route[i]) })
+      offPath.forEach((cell, i) => {
+        const value = others[i]!
+        visible[cell] = String(route.includes(value) || neighbor(cell) && value <= route.at(-1)!
+          ? route.at(-1)! + 1 : value)
+      })
+      return update({ ...data, trail: { ...data.trail, cells: visible } }, route.join(' → '))
+    })
+  }
+  if (data.kind === 'pond') {
+    const { cells, path } = data.trail
+    const signs = cells.map(text => text.includes('−'))
+    return model(cells.flatMap((text, i) => numbers(text).map((n, j) => field(`Case ${i + 1} · terme ${j + 1}`, n))), values => {
+      const totals = cells.map((_, i) => result(values.slice(i * 2, i * 2 + 2), signs[i]!))
+      if (totals.some((total, i) => total < 0 || isPondValue(total) !== isPondValue(result(numbers(cells[i]!), signs[i]!)))) {
+        return 'Conservez une valeur autorisée sur le chemin et le statut des autres cases.'
+      }
+      const updated = cells.map((_, i) => `${values[i * 2]} ${signs[i] ? '−' : '+'} ${values[i * 2 + 1]}`)
+      return update({ ...data, trail: { ...data.trail, cells: updated } }, path.map(cell => totals[cell]).join(' → '))
+    })
+  }
+  if (data.kind === 'match' || data.kind === 'flowers') {
+    const entries = data.kind === 'match' ? [...data.productMatch.left, ...data.productMatch.right] : data.productColors.products
+    const proposed = data.kind === 'match' ? data.productMatch.targets : data.productColors.flowers
+    return model([...entries.flatMap(({ left, right }, i) => [field(`Produit ${i + 1} · premier facteur`, left),
+      field(`Produit ${i + 1} · second facteur`, right)]), ...proposed.map((n, i) => field(`Résultat proposé ${i + 1}`, n))], (values, position) => {
+      const products = entries.map((_, i) => ({ left: values[i * 2]!, right: values[i * 2 + 1]!, total: values[i * 2]! * values[i * 2 + 1]! }))
+      const targets = values.slice(entries.length * 2)
+      if (position < entries.length * 2) {
+        const i = Math.floor(position / 2)
+        const previous = entries[i]!.total
+        if (entries.filter(entry => entry.total === previous).length === 1 || data.kind === 'flowers') {
+          const slot = targets.indexOf(previous)
+          if (slot >= 0) targets[slot] = products[i]!.total
+        }
+      }
+      if (new Set(targets).size !== targets.length) return 'Choisissez des résultats proposés distincts.'
+      if (data.kind === 'flowers') {
+        if (products.some(({ total }) => !targets.includes(total))) return 'Chaque produit doit avoir un résultat parmi les fleurs.'
+        return update({ ...data, productColors: { products, flowers: targets } }, products.map(({ left, right, total }) => `${left} × ${right} = ${total}`).join(' · '))
+      }
+      const split = data.productMatch.left.length
+      return update({ ...data, productMatch: { left: products.slice(0, split), right: products.slice(split), targets } },
+        products.map(({ left, right, total }) => `${left} × ${right} : ${targets.includes(total) ? total : 'sans réponse'}`).join(' · '))
+    })
+  }
+}

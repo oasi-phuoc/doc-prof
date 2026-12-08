@@ -1,4 +1,5 @@
 import { int, pick, shuffle, type Rng } from './rng'
+import { calcBound } from './difficulty'
 import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
 import type { Difficulty, ExerciseType, MathItem } from './types'
 
@@ -153,9 +154,13 @@ function floorboards(rng: Rng): MeasurementWorkshop {
 }
 
 function splitProducts(rng: Rng, difficulty: Difficulty): MeasurementWorkshop {
-  const rows = int(rng, 3, 8)
   const tens = difficulty === 'facile' ? 10 : 20
   const rest = int(rng, 2, 8)
+  const rows = int(rng, 3, Math.min(8, Math.floor(calcBound(difficulty) / (tens + rest))))
+  return buildSplitProducts(rows, tens, rest)
+}
+
+export function buildSplitProducts(rows: number, tens: number, rest: number): MeasurementWorkshop {
   const cols = tens + rest
   const step = 4
   const x = 4, y = 8

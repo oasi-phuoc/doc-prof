@@ -5,23 +5,22 @@ import test from 'node:test'
 const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-loader.cjs')
 const { buildWorksheets } = load(root + '/src/math/generate.ts')
 const { exerciseTypeById } = load(root + '/src/math/catalog.ts')
-const { MATH_LEVEL_OPTIONS, calcBound } = load(root + '/src/math/difficulty.ts')
+const { worksheetValueError } = load(root + '/src/math/worksheet-values.ts')
 const { normalizeLegacySchoolColumn } = load(root + '/src/math/column-arith.ts')
 const { normalizeLegacyOperationTable } = load(root + '/src/math/op-table.ts')
 const { worksheetBlockColumns } = load(root + '/src/math/worksheet-columns.ts')
 const { normalizeLegacyMentalBlock } = load(root + '/src/math/arithmetic-pictures.ts')
 const { NUMBER_SEQUENCE, numberWorkshopAnswer } = load(root + '/src/math/numeracy-workshop.ts')
 const { workshopValueEditor } = load(root + '/src/math/libre-workshop-values.ts')
+const { numberSequence } = load(root + '/src/components/generator/libre/number-sequence.ts')
+const { textExerciseEditor } = load(root + '/src/math/libre-text-exercises.ts')
 
 const readNumbers = (text = '') => (text.match(/\d+(?:,\d+)?/g) ?? []).map(value => Number(value.replace(',', '.')))
 const worksheet = (domain, exerciseType, difficulty, seed, extra = {}) => buildWorksheets([{
   domain, exerciseType, difficulty, topic: exerciseTypeById[exerciseType].topic, count: 5, columns: 1, ...extra,
 }], seed).flatMap(({ items }) => items)
 
-test('CSC, CFR and CAP change the number scale in algebra and geometry', () => {
-  assert.deepEqual(MATH_LEVEL_OPTIONS.map(({ label, value }) => [label, calcBound(value)]), [
-    ['CSC', 100], ['CFR', 1000], ['CAP', 10000],
-  ])
+test('algebra and geometry use the worksheet values regardless of the legacy level', () => {
   const families = [
     ['algèbre', 'nombres-chiffres', item => [Number(item.answer)]],
     ['algèbre', 'nombres-lettres', item => [Number(item.prompt)]],
@@ -31,6 +30,7 @@ test('CSC, CFR and CAP change the number scale in algebra and geometry', () => {
     ['algèbre', 'comparaison-briques', ({ comparison }) => comparison.numbers],
     ['algèbre', 'addition-ligne', ({ a, b, lineOperands, result }) => [...(lineOperands ?? [a, b]), result], { lineTermCount: 5 }],
     ['algèbre', 'addition-colonne', ({ a, b, result }) => [a, b, result]],
+    ['algèbre', 'multiplication-ligne', ({ a, b, result }) => [a, b, result]],
     ['algèbre', 'division-colonne', ({ dividend, divisor, quotient, remainder }) => [dividend, divisor, quotient, remainder]],
     ['algèbre', 'addition-decompose', ({ decompose: { a, b, result } }) => [a, b, result]],
     ['géométrie', 'conversions-longueur', ({ convert, answer }) => [...readNumbers(convert.value), ...readNumbers(answer)]],
@@ -40,20 +40,71 @@ test('CSC, CFR and CAP change the number scale in algebra and geometry', () => {
     ['géométrie', 'volumes-sphere', ({ dims, answer }) => [dims.radius, Number(answer.split(' ')[0].replace(',', '.'))]],
   ]
   for (const [domain, type, numbers, extra] of families) {
-    const draws = MATH_LEVEL_OPTIONS.map(({ value }) => Array.from({ length: 10 }, (_, index) => 42 + index * 197)
-      .flatMap(seed => worksheet(domain, type, value, seed, extra).flatMap(numbers)))
-    for (const [index, { value }] of MATH_LEVEL_OPTIONS.entries()) {
-      const generated = draws[index]
-      assert.ok(generated.length > 0 && generated.every(number => number >= 0 && number <= calcBound(value)), type)
-    }
-    assert.notDeepEqual(draws[0], draws[1], type)
-    assert.notDeepEqual(draws[1], draws[2], type)
+    const draw = difficulty => Array.from({ length: 10 }, (_, index) => 42 + index * 197)
+      .flatMap(seed => worksheet(domain, type, difficulty, seed, extra).flatMap(numbers))
+    const values = draw('facile')
+    assert.ok(values.length > 0 && values.every(value => value >= 0 && value <= 100), type)
+    assert.deepEqual(draw('avance'), values, type)
   }
+  assert.ok(worksheet('algèbre', 'nombres-lettres', undefined, 42).every(item => Number(item.prompt) >= 1))
+})
+
+test('bounds and precision constrain the operands and computed totals', () => {
+  const custom = { numberLibre: true, numberMin: 2.5, numberMax: 12, numberDecimals: true, numberDecimalPlaces: 1,
+    numberSecondDecimalPlaces: 2 }
+  for (const type of ['addition-ligne', 'addition-colonne', 'multiplication-ligne']) {
+    const items = worksheet('algèbre', type, 'avance', 246, { ...custom, lineRoundPair: false })
+    assert.equal(items.length, 5, type)
+    assert(items.every(({ a, b, result, freeOperandPlaces }) => [a, b].every(value => value >= 2.5 && value <= 12)
+      && result <= 12 && freeOperandPlaces[0] === 1 && freeOperandPlaces[1] === 2), type)
+  }
+  const geometry = worksheet('géométrie', 'perimetres-carre', undefined, 42, { ...custom, numberMin: 2.1 })
+  assert(geometry.every(({ dims, answer }) => dims.side >= 2.1 && dims.side <= 3 && readNumbers(answer)[0] <= 12))
+  const tables = worksheet('algèbre', 'addition-tableau', undefined, 42)
+  assert(tables.every(({ opTable }) => opTable.rows.every(row => opTable.cols.every(col => row >= 1 && col >= 1 && row + col <= 100))))
+  const suites = worksheet('algèbre', NUMBER_SEQUENCE, undefined, 42, { ...custom,
+    numberMax: 2.55, numberDecimalPlaces: 2, count: 2 })
+  assert.deepEqual(suites.map(({ numberWorkshop }) => numberWorkshop.step).sort(), [-0.01, 0.01])
+  assert(suites.every(({ numberWorkshop }) => numberWorkshop.values.every(value => value >= 2.5 && value <= 2.55)))
+  assert(worksheetValueError({ ...custom, exerciseType: 'addition-ligne', numberMin: 15 }))
+  assert(worksheet('algèbre', 'addition-ligne', undefined, 42, { ...custom, numberMin: 9 }).every(({ noPoints }) => noPoints))
 })
 
 test('a custom number range remains available for existing worksheets', () => {
   const items = worksheet('algèbre', 'nombres-lettres', 'facile', 42, { numberLibre: true, numberMin: 2500, numberMax: 2600 })
   assert.ok(items.every(item => Number(item.prompt) >= 2500 && Number(item.prompt) <= 2600))
+})
+
+test('each sequence cell can anchor the progression and be shown independently', () => {
+  const [fresh] = worksheet('algèbre', 'nombres-suite', undefined, 42)
+  for (const item of [fresh, { ...fresh, numberWorkshop: { kind: 'sequence', step: 10, values: [1, 11, 21, 31, 41, 51, 61], clues: [1, 4] } }]) {
+    const series = numberSequence(item, 'nombres-suite', 0)
+    assert.equal(series.terms.length, item === fresh ? 6 : 7)
+    const changed = series.apply(53 - 2 * series.step, series.step, [0, 1, 3, 4])
+    assert.equal(changed.numberWorkshop.values[2], 53)
+    assert(changed.numberWorkshop.clues.includes(2))
+    assert.equal(changed.numberWorkshop.values[3], 53 + series.step)
+    assert(changed.answer.includes(String(53 + series.step)))
+  }
+})
+
+test('editing algebra questions updates the numbers used by their printed exercises', () => {
+  const edits = [
+    ['comparaison-paquets', 0, 125, item => [item.comparison.left, Number(item.answer)], [125, 125]],
+    ['nombres-atelier-comparaison-entre', 0, 5, item => item.numberWorkshop.lower, 5],
+    ['multiplication-images-oeufs', 0, 3, item => item.pictureMath.groups, 3],
+    ['multiplication-rectangle-decoupe', 0, 2, item => item.measurementWorkshop.questions[0].solution.startsWith('2 × '), true],
+    ['compter-points-a-relier', 0, 40, item => item.counting.start, 40],
+    ['multiplication-boite-chocolats', 0, 4, item => item.mentalPractice.rows, 4],
+  ]
+  for (const [type, field, value, read, expected] of edits) {
+    const [item] = worksheet('algèbre', type, undefined, 42)
+    const model = textExerciseEditor(item, type)
+    assert(model, type)
+    const edited = model.change(field, value)
+    assert.equal(typeof edited, 'object', type)
+    assert.deepEqual(read(edited), expected, type)
+  }
 })
 
 test('subtraction uses the addition layouts for lines, columns, tables and comparisons', () => {
@@ -81,7 +132,7 @@ test('subtraction uses the addition layouts for lines, columns, tables and compa
 })
 
 test('mixed suites use distinct magnitudes and both directions, and keep their answers editable', () => {
-  for (const { value: difficulty } of MATH_LEVEL_OPTIONS) {
+  for (const difficulty of ['facile', 'moyen', 'avance']) {
     const items = worksheet('algèbre', NUMBER_SEQUENCE, difficulty, 63, { count: 12, sequenceStepDisplay: 'signe' })
     const steps = items.map(({ numberWorkshop }) => numberWorkshop.step)
     assert.equal(new Set(steps.map(Math.abs)).size, 12)

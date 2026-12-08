@@ -4,6 +4,7 @@ import { COUNT_PICTURES } from '@/math/counting-collections'
 import { COMPARISON_ASSETS } from '@/math/comparison'
 import { scatterCountingObjects } from '@/math/counting-scatter'
 import { createRng, pick } from '@/math/rng'
+import { fmt } from '@/math/column-arith'
 import type { PreviewMode } from '@/math/types'
 import hundredFrancs from '@/math/media/swiss-currency/chf-100.jpg'
 import tenFrancs from '@/math/media/swiss-currency/chf-10.jpg'
@@ -281,14 +282,14 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
     case 'extreme': return <NumberExtreme data={data} solved={solved} />
     case 'sequence': {
       const display = data.stepDisplay ?? 'texte'
-      const magnitude = Math.abs(data.step)
+      const magnitude = fmt(Math.abs(data.step))
       return <div className="numeracy-sequence" data-step-display={display}>
         {display !== 'aucun' && <strong>{display === 'signe'
           ? `${data.step < 0 ? '−' : '+'}${magnitude}` : `De ${magnitude} en ${magnitude}`}</strong>}
         <div className="numeracy-sequence-cells">
           {data.values.map((value, index) => {
             const given = data.clues.includes(index)
-            return <span data-solution={solved && !given || undefined} key={index}>{solved || given ? value : ' '}</span>
+            return <span data-solution={solved && !given || undefined} key={index}>{solved || given ? fmt(value) : ' '}</span>
           })}
         </div>
       </div>
@@ -303,7 +304,7 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
         <tbody>{data.options.map(({ text, match }, index) => <tr key={text}>
           {index === 0 && <th scope="rowgroup" rowSpan={data.options.length}>{data.number}</th>}
           <td className="numeracy-tag-checkbox" data-solution={solved && match || undefined}>
-            <span data-worksheet-checked={solved && match || undefined} />
+            <span aria-hidden data-worksheet-checked={solved && match || undefined} />
           </td>
           <td data-solution={solved && match || undefined}>{text}</td>
         </tr>)}</tbody>

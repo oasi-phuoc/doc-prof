@@ -18,6 +18,8 @@ import {
   decimalDivPair,
   decimalMulPair,
   decimalSubPair,
+  distinctRangeValues,
+  noWorksheetValues,
   nombreBound,
   pairAdd,
   pairDiv,
@@ -76,6 +78,7 @@ import {
   decStr,
   divisionColumnItem,
   fmt,
+  fmtOperand,
   frac,
   gcd,
   inlineOp,
@@ -152,7 +155,7 @@ export function generateItems(
   if (pictureMath) return pictureMath
   const counting = countingItems(typeId, count, rng, coordOptions?.countingFrenchCase)
   if (counting) return counting
-  const comparison = comparisonItems(typeId, count, rng, undefined, undefined, undefined, difficulty)
+  const comparison = comparisonItems(typeId, count, rng, undefined, undefined, undefined, difficulty, range?.resultMax === undefined ? undefined : range)
   if (comparison) return comparison
   if (typeId === SUBTRACTION_IMAGES) return subtractionObjectItems(rng, count)
   if (typeId === PICTURE_ADDITIONS) return generatePictureAdditions(count, rng)
@@ -166,7 +169,7 @@ export function generateItems(
     return generateFractionFigures(rng, count, typeId === 'fractions-colorier' ? 'color' : 'read')
   }
   if (typeId === 'fractions-vers-decimal') return generateFractionDecimals(rng, count)
-  const freeArithmetic = range?.decimals && tryGenerateFreeArithmetic(typeId, rng, count, range)
+  const freeArithmetic = range && (range.decimals || range.resultMax !== undefined) && tryGenerateFreeArithmetic(typeId, rng, count, range)
   if (freeArithmetic) return normalizeDivisionLayouts(normalizeColumnLayouts(freeArithmetic))
   const spatial = tryGenerateSpatialReasoning(typeId, rng, count, difficulty) ?? tryGenerateSpatialPractice(typeId, rng, count, difficulty)
   if (spatial) return spatial
@@ -222,6 +225,14 @@ function generateOne(
   if (routed) return routed
   const max = upperBound(difficulty, range)
   const nMax = range ? range.max : nombreBound(difficulty)
+  if (range?.resultMax !== undefined && (typeId === 'addition-comparer' || typeId === 'soustraction-comparer')) {
+    const arithmetic = typeId === 'addition-comparer' ? 'addition-ligne' : 'soustraction-ligne'
+    const [first, second] = tryGenerateFreeArithmetic(arithmetic, rng, 2, range) ?? []
+    if (first?.result === undefined || second?.result === undefined) return noWorksheetValues()
+    const expression = (item: MathItem) => `${fmtOperand(item.a!, item.freeOperandPlaces?.[0])} ${item.op} ${fmtOperand(item.b!, item.freeOperandPlaces?.[1])}`
+    return { layout: 'compare', left: expression(first), right: expression(second),
+      answer: first.result < second.result ? '<' : first.result > second.result ? '>' : '=' }
+  }
   switch (typeId) {
     case 'nombres-chiffres': {
       const n = range ? rangeInt(rng, range, 0, 999_999) : int(rng, 0, nMax)
@@ -298,7 +309,8 @@ function generateOne(
       let b = range ? pickInRange(rng, range) : int(rng, 0, max)
       if (index % 5 === 0) b = a
       const answer = a < b ? '<' : a > b ? '>' : '='
-      return { layout: 'compare', left: fmt(a), right: fmt(b), answer }
+      const places = range?.decimals ? range.places : undefined
+      return { layout: 'compare', left: fmtOperand(a, places), right: fmtOperand(b, places), answer }
     }
     case 'nombres-encadrer-10':
     case 'nombres-encadrer-100': {
@@ -327,7 +339,9 @@ function generateOne(
       }
     }
     case 'nombres-ranger': {
-      const pool = range
+      const pool = range?.resultMax !== undefined
+        ? distinctRangeValues(rng, 5, range.min, range.max, range.decimals ? range.places : 0)
+        : range
         ? (() => {
             const values: number[] = []
             for (let guard = 0; guard < 60 && values.length < 5; guard++) {
@@ -337,6 +351,7 @@ function generateOne(
             return values
           })()
         : Array.from({ length: 5 }, (_, i) => int(rng, i * max / 5, (i + 1) * max / 5 - 1))
+      if (pool.length < 2) return noWorksheetValues()
       const numbers = shuffle(rng, pool)
       const ascending = rng() < 0.5
       const ordered = [...numbers].sort((a, b) => (ascending ? a - b : b - a))
@@ -610,14 +625,14 @@ function generateOne(
       return { layout: 'inline', prompt: `${frac(n1, d1)} ÷ ${frac(n2, d2)} =`, answer: sd === 1 ? String(sn) : frac(sn, sd) }
     }
     case 'decimaux-comparer': {
-      const decRange: NumberRange | undefined = range ? { ...range, decimals: true } : undefined
+      const decRange: NumberRange | undefined = range ? { ...range, decimals: range.resultMax === undefined || range.decimals } : undefined
       const a = decRange ? pickInRange(rng, decRange) : dec(rng, 9, 2)
       let b = decRange ? pickInRange(rng, decRange) : dec(rng, 9, 2)
       if (index % 5 === 0) b = a
       return {
         layout: 'compare',
-        left: decStr(a),
-        right: decStr(b),
+        left: decRange?.resultMax === undefined ? decStr(a) : fmtOperand(a, decRange.decimals ? decRange.places : 0),
+        right: decRange?.resultMax === undefined ? decStr(b) : fmtOperand(b, decRange.decimals ? decRange.places : 0),
         answer: a < b ? '<' : a > b ? '>' : '=',
       }
     }

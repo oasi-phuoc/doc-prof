@@ -30,7 +30,7 @@ type Marbles = { name: string; groups: number; size: number; pattern: number }
 
 export type MentalPractice =
   | { kind: 'truth'; calculation: string; statements: Statement[]; result: number }
-  | { kind: 'closest'; calculation: string; target: number; distractor: number }
+  | { kind: 'closest'; calculation: string; target: number; distractor: number; unit?: number }
   | { kind: 'squirrel' | 'pond'; trail: Trail }
   | { kind: 'move'; limit: number; weights: number[]; trips: number[][]; total: number }
   | { kind: 'marbles'; colors: Marbles[] }
@@ -94,9 +94,9 @@ function truthQuestions(type: string, count: number, difficulty: Difficulty, rng
     let calculation: string
     let result: number
     do {
-      const left = int(rng, 21, max)
-      const right = int(rng, 11, sums ? max : left - 5)
       const extra = sums && index % 4 === 3 ? int(rng, 10, step * 2) : 0
+      const left = int(rng, 21, sums ? max - extra - 11 : max)
+      const right = int(rng, 11, sums ? max - left - extra : left - 5)
       calculation = sums ? [left, right, ...(extra ? [extra] : [])].join(' + ') : `${left} − ${right}`
       result = sums ? left + right + extra : left - right
     } while (used.has(calculation))
@@ -118,7 +118,7 @@ function closestDifferences(count: number, difficulty: Difficulty, rng: Rng): Ma
   return targets.slice(0, count).map(target => {
     const actual = target + int(rng, -Math.floor(unit / 2) + 1, Math.floor(unit / 2) - 1)
     const subtract = int(rng, 4, unit * 3)
-    return item({ kind: 'closest', calculation: `${actual + subtract} − ${subtract}`, target, distractor: distractor! }, String(target))
+    return item({ kind: 'closest', calculation: `${actual + subtract} − ${subtract}`, target, distractor: distractor!, unit }, String(target))
   })
 }
 
@@ -221,7 +221,7 @@ function pond(difficulty: Difficulty, rng: Rng): MathItem {
   return item({ kind: 'pond', trail: { width, cells, path } }, path.map(cell => results[cell]!).join(' → '))
 }
 
-function optimalTrips(weights: number[], limit: number): number[][] {
+export function optimalTrips(weights: number[], limit: number): number[][] {
   const crates = weights.map((weight, index) => ({ weight, index })).sort((a, b) => b.weight - a.weight)
   const total = weights.reduce((sum, weight) => sum + weight, 0)
   for (let count = Math.ceil(total / limit); count <= weights.length; count++) {

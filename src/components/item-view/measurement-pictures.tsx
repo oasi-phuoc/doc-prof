@@ -53,7 +53,7 @@ function ShapeAnswerTable({ choices, show, order, answer }: {
     </th>)}</tr></thead>
     <tbody><tr>{choices.map(shape => <td key={shape}>
       {order ? <span className="picture-dough-rank">{show ? order.indexOf(shape) + 1 : null}</span>
-        : <span className="picture-dough-box" data-worksheet-checked={show && shape === answer || undefined} />}
+        : <span className="picture-dough-box" aria-hidden data-worksheet-checked={show && shape === answer || undefined} />}
     </td>)}</tr></tbody>
   </table>
 }

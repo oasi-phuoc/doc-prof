@@ -48,6 +48,7 @@ import { hasMeasureDims, recalcTpmLibreItem } from '@/tpm/libre-recalc'
 import { DIGIT_PLACE_LABELS, availableDigitPlaces } from '@/math/digit-positions'
 import { numberQuestion } from './libre/number-notation'
 import { numberSequence } from './libre/number-sequence'
+import { withWorksheetPractice } from '@/math/libre-worksheet-practice'
 import { buildDecompose, decomposeAnswer, decomposeError } from '@/math/decompose'
 import { algebraProblemOptions, rebuildAlgebraProblem, rollAlgebraProblem } from '@/math/word-problems'
 import { rebuildShortProblem } from '@/math/short-problems'
@@ -1013,7 +1014,67 @@ function renderFields(
       </>
     )
   }
-  const construction = liveArithmetic ? mathValueEditor(item, exerciseType) : undefined
+  const series = liveArithmetic ? numberSequence(item, exerciseType, index) : undefined
+  const construction = liveArithmetic && !(exerciseType === 'nombres-suite' && series) ? mathValueEditor(item, exerciseType) : undefined
+  const practice = liveArithmetic ? item.worksheetPractice : undefined
+  if (practice) {
+    const editRow = (indexRow: number, changes: { question?: string; answer?: string }) => patch(index,
+      withWorksheetPractice(item, { ...practice, rows: practice.rows?.map((row, i) => i === indexRow ? { ...row, ...changes } : row) }))
+    return <>
+      {construction && <MathValueFields model={construction} item={item} transient={transient} onChange={next => patch(index, next)} />}
+      {practice.rows?.map(({ question, answer }, i) => <details className="phrase-settings" key={i} open={!construction || undefined}>
+        <summary>Énoncé et corrigé {i + 1}</summary>
+        <Field label="Énoncé"><LineInput value={question} wide ariaLabel={`Énoncé ${i + 1}`}
+          onChange={value => editRow(i, { question: value })} /></Field>
+        <Field label="Corrigé"><LineInput value={answer} wide ariaLabel={`Corrigé ${i + 1}`}
+          onChange={value => editRow(i, { answer: value })} /></Field>
+      </details>)}
+      {practice.mosaic && <details className="phrase-settings"><summary>Cases de la mosaïque</summary>
+        {practice.mosaic.values.map((row, y) => <div className="libre-sequence-cells" key={y}>
+          {row.map(({ text, filled }, x) => {
+            const edit = (changes: { text?: string; filled?: boolean }) => patch(index, withWorksheetPractice(item,
+              { ...practice, mosaic: { values: practice.mosaic!.values.map((line, lineIndex) => lineIndex === y
+                ? line.map((cell, colIndex) => colIndex === x ? { ...cell, ...changes } : cell) : line) } }))
+            return <div className="libre-sequence-cell" key={x}>
+              <LineInput value={text} ariaLabel={`Mosaïque ligne ${y + 1}, colonne ${x + 1}`} onChange={text => edit({ text })} />
+              <label><input type="checkbox" checked={filled} onChange={event => edit({ filled: event.currentTarget.checked })} /> Corrigé</label>
+            </div>
+          })}
+        </div>)}
+      </details>}
+    </>
+  }
+  if (liveArithmetic && item.problemStudy) {
+    const study = item.problemStudy
+    const options = item.options ?? []
+    const correct = options.indexOf(item.answer)
+    return <>
+      <Field label="Énoncé"><textarea className="libre-line-input is-textarea" aria-label="Énoncé" rows={3}
+        value={item.prompt ?? ''} onChange={event => patch(index, { ...item, prompt: event.target.value })} /></Field>
+      {study.kind === 'recognise' ? <Field label="Corrigé"><LineSelect value={item.answer} ariaLabel="Corrigé"
+        options={['Problème mathématique', 'Autre texte'].map(value => ({ value, label: value }))}
+        onChange={answer => patch(index, { ...item, answer })} /></Field> : <>
+        {options.map((option, i) => <div className="libre-inline-triple" key={i}>
+          <Field label={`Choix ${i + 1}`}><LineInput wide value={option} ariaLabel={`Choix ${i + 1}`}
+            onChange={value => patch(index, { ...item, options: options.with(i, value), answer: correct === i ? value : item.answer })} /></Field>
+          <Field label="Objets illustrés"><NumInput value={String(study.quantities[i] ?? 0)} ariaLabel={`Quantité du choix ${i + 1}`}
+            validate={value => Number.isInteger(value) && value >= 0 && value <= 100 ? undefined : 'Saisissez un entier de 0 à 100.'}
+            onCommit={raw => {
+              const value = parseFrNumber(raw)
+              if (value === null || i > 1) return
+              const quantities: [number, number] = [...study.quantities]
+              quantities[i] = value
+              const text = option.replace(/\d+/, String(value))
+              patch(index, { ...item, options: options.with(i, text), answer: correct === i ? text : item.answer,
+                problemStudy: { ...study, quantities } })
+            }} /></Field>
+        </div>)}
+        <Field label="Bonne réponse"><LineSelect value={String(Math.max(0, correct))} ariaLabel="Bonne réponse"
+          options={options.map((_, i) => ({ label: `Choix ${i + 1}`, value: String(i) }))}
+          onChange={value => patch(index, { ...item, answer: options[Number(value)] ?? '' })} /></Field>
+      </>}
+    </>
+  }
   if (construction) return <>
     <MathValueFields model={construction} item={item} transient={transient} onChange={next => patch(index, next)} />
     <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={'Corrigé ' + (index + 1)} /></Field>
@@ -1107,9 +1168,41 @@ function renderFields(
       </Field>
     </>
   }
-  const series = liveArithmetic ? numberSequence(item, exerciseType, index) : undefined
   if (series) {
     const { start, step, blanks } = series
+    if (exerciseType === 'nombres-suite') return <>
+      <Field label="Sens de la suite">
+        <LineSelect ariaLabel="Sens de la suite" value={step < 0 ? 'decroissant' : 'croissant'}
+          options={[{ value: 'croissant', label: 'Croissant' }, { value: 'decroissant', label: 'Décroissant' }]}
+          onChange={() => {
+            const last = series.terms.length - 1
+            patch(index, series.apply(start + last * step, -step, blanks.map(position => last - position)))
+          }} />
+      </Field>
+      <Field label="Pas de la suite">
+        <NumInput value={fmt(Math.abs(step))} ariaLabel="Pas de la suite" applyWhileTyping transient={transientInput(transient, item, 'pas')}
+          validate={value => value <= 0 ? 'Indiquez un pas positif.' : series.validate(start, Math.sign(step) * value)}
+          onCommit={value => patch(index, series.apply(start, Math.sign(step) * parseFrNumber(value)!))} />
+      </Field>
+      <div className="libre-sequence-cells" role="group" aria-label={`Cases de la suite ${index + 1}`}>
+        {series.terms.map((term, position) => {
+          const blank = blanks.includes(position)
+          return <div className="libre-sequence-cell" key={position}>
+            <Field label={`Case ${position + 1}`}>
+              <NumInput compact value={term} ariaLabel={`Valeur de la case ${position + 1}`} applyWhileTyping
+                transient={transientInput(transient, item, `terme-${position}`)}
+                validate={value => series.validate(value - position * step, step)}
+                onCommit={value => patch(index, series.apply(parseFrNumber(value)! - position * step, step))} />
+            </Field>
+            <label><input type="checkbox" checked={!blank} aria-label={`Afficher la case ${position + 1} sur la fiche élève`}
+              disabled={blank ? blanks.length <= 1 : blanks.length >= series.terms.length - 1}
+              onChange={() => patch(index, series.apply(start, step, blank ? blanks.filter(entry => entry !== position)
+                : [...blanks, position].sort((a, b) => a - b)))} /> Visible</label>
+          </div>
+        })}
+      </div>
+      <p className="type-hint muted">Modifier une case recalcule la suite avec le même pas.</p>
+    </>
     return <>
       <div className="libre-inline-triple" role="group" aria-label={`Suite ${index + 1}`}>
         <Field label="Premier terme">
@@ -2632,15 +2725,15 @@ function renderFields(
             }}
           />
         </Field>
-        <Field label="Calcul (corrigé)">
+        {(item.calcAnswer || !liveArithmetic) && <Field label="Calcul (corrigé)">
           <CorrigeBox value={item.calcAnswer ?? ''} ariaLabel={`Calcul ${index + 1}`} wide />
-        </Field>
-        <Field label="Phrase réponse">
+        </Field>}
+        {(item.responseAnswer || !liveArithmetic) && <Field label="Phrase réponse">
           <CorrigeBox value={item.responseAnswer ?? ''} ariaLabel={`Phrase ${index + 1}`} wide />
-        </Field>
+        </Field>}
         <Field label="Réponse">
-          {liveArithmetic && exerciseType === 'problemes-donnees-utiles' ? (
-            <LineInput value={item.answer} wide ariaLabel="Données utiles et opération"
+          {liveArithmetic && !editDefs.length && !item.problemTemplateId && !item.shortProblem ? (
+            <LineInput value={item.answer} wide ariaLabel={`Réponse ${index + 1}`}
               onChange={(answer) => patch(index, { ...item, answer })} />
           ) : <CorrigeBox value={item.answer ?? ''} ariaLabel={'Réponse ' + (index + 1)} />}
         </Field>

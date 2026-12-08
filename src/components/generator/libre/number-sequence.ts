@@ -1,4 +1,5 @@
 import { fmt } from '@/math/column-arith'
+import { numberWorkshopAnswer, sequenceValues } from '@/math/numeracy-workshop'
 import type { MathItem } from '@/math/types'
 import { parseFrNumber } from '@/tpm/libre-parse'
 import { recalcTpmLibreItem } from '@/tpm/libre-recalc'
@@ -18,6 +19,12 @@ function stepInFamily(value: number, minimum: number, maximum: number, multiple:
 
 function sequenceError(type: string, index: number, start: number, step: number, length: number) {
   const end = start + step * (length - 1)
+  if (type === 'nombres-suite') {
+    if (step === 0 || Math.min(start, end) < -1e-9 || Math.max(start, end) > 999_999) {
+      return 'Choisissez un pas non nul et gardez les nombres entre 0 et 999 999.'
+    }
+    return undefined
+  }
   if (type.startsWith('tcm-csc-')) {
     if (!Number.isInteger(start) || !Number.isInteger(step) || step === 0 || Math.min(start, end) < 0 || Math.max(start, end) > 100) {
       return 'La suite doit progresser régulièrement avec des entiers entre 0 et 100.'
@@ -52,6 +59,21 @@ function sequenceError(type: string, index: number, start: number, step: number,
 }
 
 export function numberSequence(item: MathItem, type: string, index: number) {
+  const workshop = item.numberWorkshop
+  if (type === 'nombres-suite' && workshop?.kind === 'sequence') {
+    const { values, step, clues } = workshop
+    const blanks = values.flatMap((_, position) => clues.includes(position) ? [] : [position])
+    return {
+      terms: values.map(fmt), start: values[0]!, step, blanks,
+      validate: (first: number, delta: number) => sequenceError(type, index, first, delta, values.length),
+      apply: (first: number, delta: number, blankIndexes = blanks) => {
+        const nextValues = sequenceValues(first, delta, values.length)
+        const numberWorkshop = { ...workshop, values: nextValues, step: delta,
+          clues: nextValues.flatMap((_, position) => blankIndexes.includes(position) ? [] : [position]) }
+        return { ...item, numberWorkshop, answer: numberWorkshopAnswer(numberWorkshop) }
+      },
+    }
+  }
   if (item.layout !== 'sequence' || !TYPES.has(type)) return undefined
   const terms = sequenceTerms(item)
   const start = parseFrNumber(terms[0] ?? '')

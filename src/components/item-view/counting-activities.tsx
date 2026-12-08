@@ -69,7 +69,7 @@ export function CountingActivityView({ activity, show }: { activity: CountingAct
         fill="none" stroke="#6f7577" strokeWidth="1.5" />
       {show && <polygon points={points.map(([x, y]) => `${x},${y}`).join(' ')} fill="none" stroke="var(--math-answer-color, #235f9e)" strokeWidth="2" />}
       {points.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="1.9" />
-        <text x={x + (i % 2 === 0 ? 4 : -5)} y={y + (i % 2 === 0 ? -4 : 7)} textAnchor={i % 2 === 0 ? 'start' : 'end'}>{i + scene.start}</text></g>)}
+        <text x={x + (i % 2 === 0 ? 4 : -5)} y={y + (i % 2 === 0 ? -4 : 7)} textAnchor={i % 2 === 0 ? 'start' : 'end'}>{i + (activity.start ?? scene.start)}</text></g>)}
     </svg>
   }
   if (activity.kind === 'line') return <NumberLine activity={activity} show={show} />

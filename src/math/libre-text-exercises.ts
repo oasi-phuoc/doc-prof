@@ -5,6 +5,7 @@ import type { MathItem } from './types'
 import { hasEditableWorkshop, workshopValueEditor } from './libre-workshop-values'
 import { control, numericQuestionModel } from './libre-question-values'
 import { parseFrNumber } from '@/tpm/libre-parse'
+import { isProblemStudyType } from './problem-study'
 
 const TYPES = new Set([
   'nombres-groupements', 'nombres-intercaler', 'nombres-groupements-guide', 'nombres-droite-graduee',
@@ -17,7 +18,7 @@ const TYPES = new Set([
 ])
 
 export function hasEditableTextExercise(type: string): boolean {
-  return TYPES.has(type) || hasEditableWorkshop(type)
+  return TYPES.has(type) || hasEditableWorkshop(type) || isProblemStudyType(type)
 }
 
 const choice = (label: string, value: number, options: readonly string[]) =>

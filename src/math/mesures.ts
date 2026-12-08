@@ -1,4 +1,4 @@
-import { calcBound, pickInRange, type NumberRange } from './difficulty'
+import { calcBound, noWorksheetValues, pickInRange, type NumberRange } from './difficulty'
 import { int, pick, type Rng } from './rng'
 import type { Difficulty, Figure, FigureDims, MathItem } from './types'
 
@@ -36,9 +36,7 @@ function val(rng: Rng, difficulty: Difficulty, range?: NumberRange): number {
 }
 
 function fmt(n: number): string {
-  const r = Math.round(n * 100) / 100
-  const text = Number.isInteger(r) ? String(r) : String(r)
-  return text.replace('.', ',')
+  return String(Math.round(n * 1000) / 1000).replace('.', ',')
 }
 
 function round2(n: number): number {
@@ -67,6 +65,10 @@ function triangleSides(rng: Rng, difficulty: Difficulty, range?: NumberRange): [
   for (let i = 0; i < 24; i++) {
     const sides = [val(rng, difficulty, range), val(rng, difficulty, range), val(rng, difficulty, range)].sort((a, b) => a - b)
     if (sides[0]! + sides[1]! > sides[2]!) return [sides[0]!, sides[1]!, sides[2]!]
+  }
+  if (range?.resultMax !== undefined) {
+    const side = val(rng, difficulty, range)
+    return [side, side, side]
   }
   return difficulty === 'facile' ? [3, 4, 5] : [30, 40, 50]
 }
@@ -189,7 +191,7 @@ function periSquare(rng: Rng, difficulty: Difficulty, missing: boolean, range?: 
 function periRectangle(rng: Rng, difficulty: Difficulty, missing: boolean, range?: NumberRange): MathItem {
   const length = val(rng, difficulty, range)
   let width = val(rng, difficulty, range)
-  if (width === length) width = round2(width + (difficulty === 'avance' ? 0.5 : 1))
+  if (width === length && range?.resultMax === undefined) width = round2(width + (difficulty === 'avance' ? 0.5 : 1))
   return perimeterItem('rectangle', { length, width }, missing)
 }
 
@@ -355,7 +357,9 @@ function areaParallelogram(rng: Rng, difficulty: Difficulty, missing: boolean, r
 }
 
 function areaRhombus(rng: Rng, difficulty: Difficulty, missing: boolean, range?: NumberRange): MathItem {
-  return areaItem('rhombus', { side: val(rng, difficulty, range), height: val(rng, difficulty, range) }, missing)
+  const side = val(rng, difficulty, range)
+  const height = val(rng, difficulty, range?.resultMax === undefined ? range : { ...range, max: side })
+  return areaItem('rhombus', { side, height }, missing)
 }
 
 function areaTrapezoid(rng: Rng, difficulty: Difficulty, missing: boolean, range?: NumberRange): MathItem {
@@ -514,8 +518,6 @@ const areaGenerators: Record<PlanarMeasureFigure, MeasureFn> = {
   rhombus: areaRhombus, trapezoid: areaTrapezoid, circle: areaDisk,
 }
 
-const VOL = [volCube, volCuboid, volCylinder, volCone] as const
-
 type MeasureFn = (rng: Rng, d: Difficulty, missing: boolean, range?: NumberRange) => MathItem
 
 export function perimeterChoices(type: string): { figure: Figure; label: string }[] {
@@ -573,76 +575,50 @@ function allowedFigures(all: Figure[], chosen?: Figure[]): Figure[] {
   return keep.length ? keep : all
 }
 
-function pickQuad(
-  rng: Rng,
-  table: Partial<Record<Figure, MeasureFn>>,
-  all: Figure[],
-  chosen: Figure[] | undefined,
-  d: Difficulty,
-  missing: boolean,
-  range?: NumberRange,
-): MathItem {
-  const figure = pick(rng, allowedFigures(all, chosen))
-  const make = table[figure] ?? table[all[0]!]
-  return make!(rng, d, missing, range)
+const measureFigures: Readonly<Record<string, Figure>> = {
+  carre: 'square', rectangle: 'rectangle', triangle: 'triangle', parallelogramme: 'parallelogram',
+  losange: 'rhombus', trapeze: 'trapezoid', cercle: 'circle', disque: 'circle',
+  cube: 'cube', pave: 'cuboid', cylindre: 'cylinder', cone: 'cone', sphere: 'sphere',
+}
+
+const measureFactors = {
+  perimeter: { square: 4, rectangle: 4, triangle: 3, parallelogram: 4, rhombus: 4, trapezoid: 4, circle: 2 * PI },
+  area: { square: 1, rectangle: 1, triangle: 0.5, parallelogram: 1, rhombus: 1, trapezoid: 1, circle: PI },
+  volume: { cube: 1, cuboid: 1, cylinder: PI, cone: PI / 3, sphere: 4 * PI / 3 },
+} satisfies Record<string, Partial<Record<Figure, number>>>
+
+function boundedDimensions(kind: keyof typeof measureFactors, figure: Figure, range: NumberRange): NumberRange | undefined {
+  if (range.resultMax === undefined) return range
+  const power = kind === 'area' ? 2 : kind === 'volume' ? 3 : 1
+  const scale = 10 ** (range.decimals ? range.places ?? 1 : 0)
+  const factors: Partial<Record<Figure, number>> = measureFactors[kind]
+  const resultMax = Math.floor(range.resultMax * 100 + 1e-9) / 100
+  const max = Math.min(range.max, (resultMax / factors[figure]!) ** (1 / power))
+  const min = Math.max(1 / scale, range.min)
+  if (Math.ceil(min * scale - 1e-9) > Math.floor(max * scale + 1e-9)) return undefined
+  return { ...range, min, max }
 }
 
 export function tryGenerateMesure(
-  typeId: string,
-  rng: Rng,
-  difficulty: Difficulty,
-  range?: NumberRange,
-  shapes?: Figure[],
+  typeId: string, rng: Rng, difficulty: Difficulty, range?: NumberRange, shapes?: Figure[],
 ): MathItem | null {
-  const d = difficulty
-  const kind = typeId.startsWith('perimetres-') ? 'perimeter' : typeId.startsWith('aires-') ? 'area' : 'volume'
-  range ??= measureDimensions(d, kind)
-  if (typeId === 'perimetres-quadrilatere' || typeId === 'perimetres-quadrilatere-manquant') {
-    return pickQuad(rng, perimeterGenerators, PERI_QUAD_FIGURES, shapes, d, typeId.endsWith('-manquant'), range)
-  }
-  if (typeId === 'aires-quadrilatere' || typeId === 'aires-quadrilatere-manquant') {
-    return pickQuad(rng, areaGenerators, AREA_QUAD_FIGURES, shapes, d, typeId.endsWith('-manquant'), range)
-  }
-  if (typeId === 'volumes-quadrilatere' || typeId === 'volumes-quadrilatere-manquant') {
-    return pickQuad(rng, volumeGenerators, VOLUME_QUAD_FIGURES, shapes, d, typeId.endsWith('-manquant'), range)
-  }
-  if (typeId === 'perimetres-melange') {
-    const fn = pick(rng, Object.values(perimeterGenerators))
-    return fn(rng, d, rng() < 0.45, range)
-  }
-  if (typeId === 'aires-melange') {
-    const fn = pick(rng, Object.values(areaGenerators))
-    return fn(rng, d, rng() < 0.45, range)
-  }
-  if (typeId === 'volumes-melange') {
-    if (rng() < 0.15) return volSphere(rng, d, range)
-    const fn = pick(rng, [...VOL])
-    return fn(rng, d, rng() < 0.45, range)
-  }
-
-  const table: Record<string, (missing: boolean) => MathItem> = {
-    'perimetres-carre': (m) => periSquare(rng, d, m, range),
-    'perimetres-rectangle': (m) => periRectangle(rng, d, m, range),
-    'perimetres-triangle': (m) => periTriangle(rng, d, m, range),
-    'perimetres-parallelogramme': (m) => periParallelogram(rng, d, m, range),
-    'perimetres-losange': (m) => periRhombus(rng, d, m, range),
-    'perimetres-trapeze': (m) => periTrapezoid(rng, d, m, range),
-    'perimetres-cercle': (m) => periCircle(rng, d, m, range),
-    'aires-carre': (m) => areaSquare(rng, d, m, range),
-    'aires-rectangle': (m) => areaRectangle(rng, d, m, range),
-    'aires-triangle': (m) => areaTriangle(rng, d, m, range),
-    'aires-parallelogramme': (m) => areaParallelogram(rng, d, m, range),
-    'aires-losange': (m) => areaRhombus(rng, d, m, range),
-    'aires-trapeze': (m) => areaTrapezoid(rng, d, m, range),
-    'aires-disque': (m) => areaDisk(rng, d, m, range),
-    'volumes-cube': (m) => volCube(rng, d, m, range),
-    'volumes-pave': (m) => volCuboid(rng, d, m, range),
-    'volumes-cylindre': (m) => volCylinder(rng, d, m, range),
-    'volumes-cone': (m) => volCone(rng, d, m, range),
-  }
-  if (typeId === 'volumes-sphere') return volSphere(rng, d, range)
-  const base = typeId.endsWith('-manquant') ? typeId.slice(0, -'-manquant'.length) : typeId
-  const make = table[base]
-  if (!make) return null
-  return make(typeId.endsWith('-manquant'))
+  const [family, name, part] = typeId.split('-')
+  if (family !== 'perimetres' && family !== 'aires' && family !== 'volumes') return null
+  const kind = family === 'perimetres' ? 'perimeter' : family === 'aires' ? 'area' : 'volume'
+  const table: Partial<Record<Figure, MeasureFn>> =
+    kind === 'perimeter' ? perimeterGenerators : kind === 'area' ? areaGenerators : volumeGenerators
+  const quad = kind === 'perimeter' ? PERI_QUAD_FIGURES : kind === 'area' ? AREA_QUAD_FIGURES : VOLUME_QUAD_FIGURES
+  const mixture = name === 'melange'
+  const figure = name && measureFigures[name]
+  const figures = mixture ? Object.keys(table) as Figure[]
+    : name === 'quadrilatere' ? allowedFigures(quad, shapes) : figure ? [figure] : []
+  const options = figures.flatMap(shape => {
+    const make = table[shape]
+    return make ? [{ shape, make, dimensions: boundedDimensions(kind, shape, range ?? measureDimensions(difficulty, kind)) }] : []
+  })
+  if (!options.length) return null
+  const available = options.filter(option => option.dimensions)
+  if (!available.length) return noWorksheetValues()
+  const choice = available.length === 1 ? available[0]! : pick(rng, available)
+  return choice.make(rng, difficulty, part === 'manquant' || (mixture && rng() < 0.45), choice.dimensions)
 }

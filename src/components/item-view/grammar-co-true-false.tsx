@@ -26,8 +26,8 @@ export function GrammarCoTrueFalse({ statements, mode, offset = 0, breaks, onBre
             </th>
             {[true, false].map((answer) => (
               <td key={String(answer)}>
-                <span className="grammar-co-checkbox" data-worksheet-checked={show && answer === statement.correct || undefined}
-                  aria-label={show && answer === statement.correct ? 'Bonne réponse' : undefined} />
+                <span className="grammar-co-checkbox" aria-label={show && answer === statement.correct ? 'Bonne réponse' : undefined}
+                  data-worksheet-checked={show && answer === statement.correct || undefined} />
               </td>
             ))}
           </tr>

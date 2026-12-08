@@ -1,6 +1,5 @@
-import { FreeNumberControls } from './FreeNumberControls'
-import { supportsActivityNumberRange } from './activity-settings'
-import { geometryNumberRangeError } from '@/math/difficulty'
+import { MathValuesSettings } from './FreeNumberControls'
+import { worksheetValueKind } from '@/math/worksheet-values'
 import { PhraseSettings } from './PhraseSettings'
 import type { LogistiqueDiploma } from '@/logistique/catalog'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react'
@@ -227,9 +226,7 @@ export function SettingsPanel({
 
   const { activeBlock, activeAsPage, updatePage } = settings
   const math = activeAsPage.domain === 'algèbre' || activeAsPage.domain === 'géométrie'
-  const hasGeometryRange = activeAsPage.domain === 'géométrie' && supportsActivityNumberRange(activeBlock.exerciseType) &&
-    /^(?:conversions|perimetres|aires|volumes)-/.test(activeBlock.exerciseType)
-  const geometryRangeError = hasGeometryRange && activeBlock.numberLibre ? geometryNumberRangeError(activeBlock) : undefined
+  const valueKind = math ? worksheetValueKind(activeBlock) : undefined
 
   function openQuestion(key: string) {
     setSelection({ scope: questionScope, keys: new Set([key]) })
@@ -250,17 +247,13 @@ export function SettingsPanel({
           <div className="activity-settings">
             <ActivitySettings {...settings} activityActions={activityActions} presentation={presentation} mobileStructureTarget={mobileStructureTarget} />
           </div>
+          {valueKind && <MathValuesSettings key={questionScope} block={activeBlock} updatePage={updatePage} />}
           <ActivityQuestionsContext.Provider value={{ target, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions }}>
             {children}
           </ActivityQuestionsContext.Provider>
           {math && !/(?:theorie|glossaire)/.test(activeBlock.exerciseType) &&
             <details className="phrase-settings activity-math-content-settings">
-              <summary>{hasGeometryRange ? 'Valeurs et consigne' : 'Présentation de la consigne'}</summary>
-              {hasGeometryRange && <>
-                <FreeNumberControls geometry activeBlock={activeBlock}
-                  updatePage={change => updatePage({ ...change, numberLibre: true })} />
-                {geometryRangeError && <p role="alert" className="libre-field-error">{geometryRangeError}</p>}
-              </>}
+              <summary>Présentation de la consigne</summary>
               <label className="activity-instruction-color-setting">
                 <input type="checkbox" checked={!activeBlock.plainInstructionColors}
                   onChange={event => updatePage({ plainInstructionColors: !event.currentTarget.checked })} />

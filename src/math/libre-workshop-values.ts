@@ -2,7 +2,7 @@ import type { MathEditorModel } from './libre-constructions'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 import { beamConnections, COLOR_BEAMS_MIN_CONNECTIONS, FROG_COLORS, hasNumberWorkshopFields, numberBounds, numberWorkshopAnswer, sequenceValues, type NumberWorkshop } from './numeracy-workshop'
-import { buildAngleComparison, buildAreaCutout, buildDrawnSegments, buildMeasuredSegments, buildPointsAtDistance, buildUnitStrip, type MeasurementWorkshop } from './measurement-workshop'
+import { buildAngleComparison, buildAreaCutout, buildDrawnSegments, buildMeasuredSegments, buildPointsAtDistance, buildSplitProducts, buildUnitStrip, type DrawingMark, type MeasurementWorkshop } from './measurement-workshop'
 import { buildHotelChart, buildRailwayChart, buildRainChart, buildSalaryChart, buildSkiChart, chartExerciseTypes, type ReadingChart } from './reading-charts'
 import { numberRiddle } from './number-riddles'
 import { createRng } from './rng'
@@ -10,20 +10,26 @@ import { hasIllustratedArithmeticValues, illustratedArithmeticValueEditor } from
 import { hasPictureMathValues, pictureMathEditor } from './libre-picture-math'
 import { measurementPictureEditor } from './libre-measurement-pictures'
 import { measurementTypes as pictureTypes } from './measurement-pictures'
+import { comparisonValueEditor, hasComparisonValues } from './libre-comparison-values'
+import { worksheetPracticeValueEditor } from './libre-worksheet-practice'
+import { isWorksheetPractice } from './worksheet-practice'
+import { countingValueEditor, hasCountingValues } from './libre-counting-values'
+import { hasMentalValues, mentalValueEditor } from './libre-mental-values'
 
 const measurementTypes = new Set([
   'grandeurs-segments-a-mesurer', 'grandeurs-petits-traits', 'grandeurs-trace-et-mesure',
-  'grandeurs-sur-la-ligne', 'figures-comparer-angles', 'mesures-aires-decompositions',
+  'grandeurs-sur-la-ligne', 'figures-comparer-angles', 'mesures-aires-decompositions', 'multiplication-rectangle-decoupe',
 ])
 
 export function hasEditableWorkshop(type: string): boolean {
   return measurementTypes.has(type) || Object.values(pictureTypes).some((id) => id === type) ||
-    hasNumberWorkshopFields(type) || hasIllustratedArithmeticValues(type) || hasPictureMathValues(type) ||
-    chartExerciseTypes.some(({ id }) => id === type)
+    hasNumberWorkshopFields(type) || hasIllustratedArithmeticValues(type) || hasPictureMathValues(type) || hasComparisonValues(type) ||
+    isWorksheetPractice(type) || hasCountingValues(type) || hasMentalValues(type) || chartExerciseTypes.some(({ id }) => id === type)
 }
 
 export function workshopValueEditor(item: MathItem, type: string): MathEditorModel | undefined {
-  const illustrated = illustratedArithmeticValueEditor(item) ?? measurementPictureEditor(item) ?? pictureMathEditor(item)
+  const illustrated = illustratedArithmeticValueEditor(item) ?? measurementPictureEditor(item) ?? pictureMathEditor(item) ??
+    comparisonValueEditor(item) ?? countingValueEditor(item) ?? worksheetPracticeValueEditor(item, type) ?? mentalValueEditor(item)
   if (illustrated) return illustrated
   const model = numericQuestionModel(item)
   const workshop = item.numberWorkshop
@@ -46,6 +52,41 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
       const next = sequenceValues(given! - firstClue * signedStep, signedStep, values.length)
       if (next.some(value => value < 0 || value > 10_000)) return 'Gardez tous les nombres de la suite entre 0 et 10 000.'
       return updateWorkshop({ ...workshop, step: signedStep, values: next })
+    })
+  }
+  if (workshop?.kind === 'between') {
+    return model([control('Borne basse', workshop.lower), control('Borne haute', workshop.upper),
+      control('Exemple de réponse', workshop.answer)], ([lower, upper, answer], position) => {
+      if (upper! - lower! < 2) return 'Laissez au moins un entier entre les deux bornes.'
+      if (position === 2 && (answer! <= lower! || answer! >= upper!)) return 'Choisissez un nombre entre les bornes.'
+      return updateWorkshop({ ...workshop, lower: lower!, upper: upper!, answer: Math.min(upper! - 1, Math.max(lower! + 1, answer!)) })
+    })
+  }
+  if (workshop?.kind === 'sort' || workshop?.kind === 'extreme') {
+    return model(workshop.numbers.map((number, index) => control(`Nombre ${index + 1}`, number)), numbers =>
+      new Set(numbers).size !== numbers.length ? 'Utilisez des nombres distincts.' : updateWorkshop({ ...workshop, numbers }))
+  }
+  if (workshop?.kind === 'classification') {
+    const boundCount = workshop.ranges.length * 2
+    return model([
+      ...workshop.ranges.flatMap(({ min, max }, i) => [control(`Minimum de la bulle ${i + 1}`, min), control(`Maximum de la bulle ${i + 1}`, max)]),
+      ...workshop.numbers.map((number, index) => control(`Nombre ${index + 1}`, number)),
+    ], values => {
+      const ranges = workshop.ranges.map((_, i) => ({ min: values[i * 2]!, max: values[i * 2 + 1]! }))
+      if (ranges.some(({ min, max }, index) => min > max || ranges.some((other, j) => index !== j && min <= other.max && other.min <= max))) {
+        return 'Les bornes doivent former des intervalles distincts.'
+      }
+      const numbers = values.slice(boundCount)
+      if (new Set(numbers).size !== numbers.length) return 'Utilisez des nombres distincts.'
+      return updateWorkshop({ ...workshop, ranges, numbers })
+    })
+  }
+  if (type.endsWith('-place') && workshop?.kind === 'group' && workshop.rows?.length) {
+    const from = Math.min(...workshop.options.map(({ text }) => Number(text)))
+    return model([control('Plus petit nombre proposé', from)], ([value]) => {
+      const shift = (text: string) => text.replace(/\d+/g, number => String(Number(number) + value! - from))
+      return updateWorkshop({ ...workshop, options: workshop.options.map(option => ({ ...option, text: shift(option.text) })),
+        rows: workshop.rows?.map(row => ({ text: shift(row.text), answer: shift(row.answer) })) })
     })
   }
   if (workshop?.kind === 'group' && workshop.riddle) {
@@ -162,6 +203,15 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
       measurementWorkshop,
       answer: measurementWorkshop.questions.map(({ solution }) => solution).join(' · '),
     })
+    if (type === 'multiplication-rectangle-decoupe') {
+      const [left, right] = marks.filter((mark): mark is Extract<DrawingMark, { points: unknown }> => mark.kind === 'polygon')
+      if (!left || !right) return undefined
+      const rows = (left.points[2]![1] - left.points[0]![1]) / 4
+      const cols = (points: typeof left.points) => (points[1]![0] - points[0]![0]) / 4
+      return model([control('Nombre de rangées', rows, 1, 12), control('Colonnes de gauche', cols(left.points), 1, 26),
+        control('Colonnes de droite', cols(right.points), 1, 26)], ([height, first, second]) =>
+        first! + second! > 28 ? 'Le quadrillage peut contenir au plus 28 colonnes.' : updated(buildSplitProducts(height!, first!, second!)))
+    }
     if (type === 'grandeurs-segments-a-mesurer' && lengths.length === 4) {
       const starts = segments.map(({ points }) => points[0]![0])
       return model(lengths.map((value, index) => control(`Longueur ${'ABCD'[index]} (mm)`, value, 1, width - 6 - starts[index]!)),

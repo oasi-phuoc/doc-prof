@@ -30,8 +30,6 @@ import { FooterFields } from '@/components/generator/FooterSidePanel'
 import { Header } from '@/components/generator/Header'
 import { LibreActivityEditor } from '@/components/generator/LibreActivityEditor'
 import { LibrePanelHeader, SettingsPanel, WorksheetActions, type ActivityOptionsMenu } from '@/components/generator/SettingsPanel'
-import { FreeNumberControls } from '@/components/generator/FreeNumberControls'
-import { supportsActivityNumberRange } from '@/components/generator/activity-settings'
 import { ResultPanel } from '@/components/generator/ResultPanel'
 import { FormesPalette } from '@/components/generator/FormesPalette'
 import { contrastOnTheme, readThemeColor, theorySectionColors } from '@/components/generator/theme'
@@ -1237,22 +1235,6 @@ export function GeneratorPage({
                       onSelect={setSelectedCoordShape}
                     />
                   </div>
-                )}
-                {activePage.domain === 'algèbre' && supportsActivityNumberRange(activeBlock.exerciseType) && (
-                  <section className="libre-theory-block libre-number-generation" aria-label="Valeurs du prochain tirage">
-                    <div className="libre-number-generation-header">
-                      <strong>Valeurs du prochain tirage</strong>
-                      <button type="button" className="libre-number-generation-switch" role="switch"
-                        aria-label="Utiliser des valeurs personnalisées" aria-checked={Boolean(activeBlock.numberLibre)}
-                        onClick={() => updatePage({ numberLibre: !activeBlock.numberLibre })} />
-                    </div>
-                    {activeBlock.numberLibre && <>
-                      <FreeNumberControls activeBlock={activeBlock} updatePage={updatePage} />
-                      <button type="button" className="button small secondary" onClick={() => regenerateBlock(safeBlockIndex)}>
-                        Générer avec ces valeurs
-                      </button>
-                    </>}
-                  </section>
                 )}
                 {doubleA5 && questionsOverflow && (
                   <p role="alert" className="libre-field-error">Le contenu dépasse une demi-feuille A5. Répartissez-le sur plusieurs pages ou réduisez le contenu.</p>

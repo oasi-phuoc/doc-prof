@@ -47,7 +47,8 @@ import { ACCESS_DOMAIN_OPTIONS, ACTIVE_DOMAIN_OPTIONS } from '@/access'
 import { ALICIA_DOMAIN } from '@/alicia/access'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { applyType, clearLibreContentFreeze } from '@/components/generator/page-helpers'
-import { calcBound, DIFFICULTY_OPTIONS, MATH_LEVEL_OPTIONS } from '@/math/difficulty'
+import { DIFFICULTY_OPTIONS } from '@/math/difficulty'
+import { worksheetValueRange } from '@/math/worksheet-values'
 import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueSubthemes, logistiqueType, logistiqueTypeForDomain, logistiqueTypeForSubtheme, type LogistiqueDiploma } from '@/logistique/catalog'
 import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { logistiquePqMethod, logistiquePqPosts } from '@/logistique-pq/catalog'
@@ -189,14 +190,16 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     isQuadType,
     quadPool,
   } = p
-  const mathLevel = activePage.domain === 'algèbre'
+  const math = activePage.domain === 'algèbre' || activePage.domain === 'géométrie'
+  const sequenceMax = activeBlock.exerciseType === NUMBER_SEQUENCE ? sequenceStepLimit(activeBlock.difficulty ?? 'moyen',
+    math ? worksheetValueRange(activeBlock) : undefined) : 0
   const readingQuestionCount = isGrammaireDomain && activeBlock.grammarPresentation === 'document-set'
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items
       .filter(item => item.grammar?.readingPart?.kind === 'question').length
     : undefined
   const isCountingCollection = activeBlock.exerciseType === COUNT_COLLECTIONS
   const collectionTemplate = countingCollectionTemplateFor(activeBlock.countingCollectionTemplate)
-  const countingItems = mathLevel
+  const countingItems = activePage.domain === 'algèbre'
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items : undefined
   const countingStart = countingItems?.length ? worksheets.flatMap((sheet, index) =>
     (sheet.configIndex ?? index) === pageIndex
@@ -919,13 +922,12 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               isAlphabetisation ||
               isTcf ||
               isTpmLike ||
-              (mathLevel && activeBlock.numberLibre) ||
-              (!mathLevel && !libreMode && (activeBlock.libreItems?.length || activeBlock.numberLibre)) ||
+              math ||
+              (!libreMode && (activeBlock.libreItems?.length || activeBlock.numberLibre)) ||
               !supportsActivityDifficulty(activeBlock.exerciseType, activeBlock.count, activeBlock.numeracyVariant) ? null : (
-                <SelectBox label={!mathLevel && activeBlock.libreItems?.length ? 'Niveau du prochain tirage' : 'Niveau'} value={activeBlock.difficulty ?? 'moyen'}
-                  description={mathLevel ? `Nombres de 0 à ${calcBound(activeBlock.difficulty ?? 'moyen').toLocaleString('fr-CH')}` : undefined}
+                <SelectBox label={activeBlock.libreItems?.length ? 'Niveau du prochain tirage' : 'Niveau'} value={activeBlock.difficulty ?? 'moyen'}
                   onChange={(value) => updatePage({ difficulty: value as Difficulty })}>
-                  {(mathLevel ? MATH_LEVEL_OPTIONS : DIFFICULTY_OPTIONS).map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+                  {DIFFICULTY_OPTIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>
               )}
               {activeBlock.exerciseType === mentalTypes.squirrel && <label className="select-shell">
@@ -950,10 +952,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   onChange={(countingCollectionQuantities) => updatePage({ ...(isCountingCollection ? clearLibreContentFreeze() : {}), countingCollectionQuantities })}
                 />}
               {activeBlock.exerciseType === NUMBER_SEQUENCE && <>
-                <SelectBox label="Pas de la suite" value={String(activeBlock.sequenceIncrement == null ? 'auto' : Math.min(activeBlock.sequenceIncrement, sequenceStepLimit(activeBlock.difficulty ?? 'moyen')))}
+                <SelectBox label="Pas de la suite" value={String(activeBlock.sequenceIncrement == null || !sequenceMax ? 'auto' : Math.min(activeBlock.sequenceIncrement, sequenceMax))}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), sequenceIncrement: value === 'auto' ? undefined : Number(value) })}>
                   <option value="auto">Pas variés</option>
-                  {Array.from({ length: sequenceStepLimit(activeBlock.difficulty ?? 'moyen') }, (_, index) => index + 1).map(step => <option key={step} value={step}>De {step} en {step}</option>)}
+                  {Array.from({ length: sequenceMax }, (_, index) => index + 1).map(step => <option key={step} value={step}>De {step} en {step}</option>)}
                 </SelectBox>
                 <div className="mode-toggle-block">
                   <b>Affichage du pas</b>

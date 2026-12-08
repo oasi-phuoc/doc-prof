@@ -98,7 +98,7 @@ function GeometryPanel({ panel, solved, answerColor }: { panel: WorkshopPanel; s
     {panel.label && <figcaption>{panel.label}</figcaption>}
     {src && <img src={src} alt={panel.points ? 'Points à relier ou à suivre' : 'Figure à observer'} />}
     {panel.choice !== undefined && <div className="workshop-choices">
-      {[true,false].map(choice => <span key={String(choice)}><i data-worksheet-checked={solved && choice === panel.choice || undefined} />{choice ? 'oui' : 'non'}</span>)}
+      {[true,false].map(choice => <span key={String(choice)}><i aria-hidden data-worksheet-checked={solved && choice === panel.choice || undefined} />{choice ? 'oui' : 'non'}</span>)}
     </div>}
     {solved && panel.solutionLabel && <strong className="geometry-workshop-answer">{panel.solutionLabel}</strong>}
   </figure>

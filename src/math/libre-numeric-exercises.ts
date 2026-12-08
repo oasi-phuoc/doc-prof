@@ -207,10 +207,10 @@ export function numericExerciseFields(item: MathItem, type: string): ExerciseFie
       const [y1, y2] = numbers(item.right ?? '')
       const plus = type === 'addition-comparer'
       const sign = plus ? '+' : '−'
-      return editor([field('Gauche · premier terme', x1!), field('Gauche · second terme', x2!),
-        field('Droite · premier terme', y1!), field('Droite · second terme', y2!)], ([w, x, y, z]) =>
+      return editor([field('Gauche · premier terme', x1!, 0, 999_999, false), field('Gauche · second terme', x2!, 0, 999_999, false),
+        field('Droite · premier terme', y1!, 0, 999_999, false), field('Droite · second terme', y2!, 0, 999_999, false)], ([w, x, y, z]) =>
         comparison(`${fmt(w!)} ${sign} ${fmt(x!)}`, `${fmt(y!)} ${sign} ${fmt(z!)}`,
-          w! + (plus ? 1 : -1) * x!, y! + (plus ? 1 : -1) * z!))
+          roundToPlaces(w! + (plus ? 1 : -1) * x!, 6), roundToPlaces(y! + (plus ? 1 : -1) * z!, 6)))
     }
     case 'fractions-comparer': {
       const [x, den] = numbers(item.left ?? '')

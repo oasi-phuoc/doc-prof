@@ -49,7 +49,8 @@ import { tpfPlacementTask } from '@/tcf/tpf-placement'
  */
 import { tryGenerateAlgebraBatch } from './algebra'
 import { exerciseTypeById, topicById } from './catalog'
-import { geometryNumberRangeError, numberRangeFrom } from './difficulty'
+import { noWorksheetValues, numberRangeFrom } from './difficulty'
+import { worksheetValueError, worksheetValueRange } from './worksheet-values'
 import { generateConstruire } from './coord-construire'
 import { generateDroites } from './coord-droites'
 import { tryGenerateReperage } from './coord-reperage'
@@ -180,20 +181,26 @@ function buildSingleBlock(
   const rng = createRng(seed)
   const topic = topicById[config.topic]
   const type = exerciseTypeById[config.exerciseType]
-  const difficulty = config.difficulty ?? 'moyen'
+  const math = usesMathAutoPagination(config.domain)
+  const difficulty = math ? 'facile' : config.difficulty ?? 'moyen'
+  const values = math ? worksheetValueRange(config) : undefined
+  const range = values ?? numberRangeFrom(config)
   const fallbackTitle = type?.label ?? topic?.label ?? 'Exercices'
+  if (values && config.numberLibre && worksheetValueError(config)) return {
+    title: fallbackTitle, instruction: '', items: [noWorksheetValues()],
+  }
   if (config.domain === ALICIA_DOMAIN && config.exerciseType === ALICIA_VOCA_TYPE.id)
     return { title: fallbackTitle, instruction: '', items: aliciaVocaItems(rng) }
   if (isPortraitComparison(config.exerciseType)) return {
     title: fallbackTitle,
     instruction: portraitComparisonInstruction(config.exerciseType, config.numeracyVariant),
-    items: comparisonItems(config.exerciseType, config.count, rng, config.numeracyVariant) ?? [],
+    items: comparisonItems(config.exerciseType, config.count, rng, config.numeracyVariant, undefined, undefined, difficulty, values) ?? [],
   }
   if (config.exerciseType === comparisonTypes.bricks || config.exerciseType === comparisonTypes.bags) return {
     title: fallbackTitle,
     instruction: type?.instruction ?? '',
     items: comparisonItems(config.exerciseType, config.count, rng, config.numeracyVariant,
-      config.comparisonGridRows, config.comparisonGridColumns, difficulty) ?? [],
+      config.comparisonGridRows, config.comparisonGridColumns, difficulty, values) ?? [],
   }
   if (config.exerciseType === measurementTypes.dough) return {
     title: fallbackTitle,
@@ -488,7 +495,7 @@ function buildSingleBlock(
       : snackItems(config.count, rng, config.reperageVariant),
   }
   const numbers = numeracyItems(config.exerciseType, config.count, rng, config.numeracyVariant, config.sequenceIncrement,
-    config.beamNumberCount, config.comparisonNumberCount, config.comparisonPlainNumbers, difficulty)
+    config.beamNumberCount, config.comparisonNumberCount, config.comparisonPlainNumbers, difficulty, values)
   if (numbers) return { title: fallbackTitle, ...numbers }
   const workshop = geometryWorkshopItems(config.exerciseType, config.count, rng, config.geometryWorkshopVariant, config.geometryWorkshopFigureCount)
   if (workshop) return { title: fallbackTitle, ...workshop }
@@ -507,7 +514,7 @@ function buildSingleBlock(
     Math.min(config.count, type?.maxCount ?? config.count),
     rng,
     difficulty,
-    config.domain === 'géométrie' && geometryNumberRangeError(config) ? undefined : numberRangeFrom(config),
+    range,
     config.quadLibre ? config.quadShapes : undefined,
     worksheetSeed,
     config.orderAscending,

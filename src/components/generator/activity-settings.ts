@@ -1,4 +1,3 @@
-import { exerciseTypeById } from '@/math/catalog'
 import { parseAlphaType } from '@/alphabetisation/kinds'
 import { TRANSLATION_PRACTICE_TYPE } from '@/math/guided-practice'
 import { SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
@@ -71,24 +70,4 @@ const fixedQuestionCounts = new Set([
 export function supportsActivityQuestionCount(type: string, min: number, max: number) {
   return max > min && !fixedQuestionCounts.has(type) && !grammarScenarioFor(type) &&
     parseAlphaType(type)?.kind !== 'lire-phrases' && !isSchoolKind(type, 'lexique')
-}
-
-
-const fixedNumberRanges = new Set([
-  'nombres-compter-formes', 'nombres-encadrer-100', 'nombres-groupements',
-  'problemes-addition', 'problemes-soustraction', 'problemes-add-sub', 'problemes-multiplication',
-  'problemes-division', 'problemes-melange', 'multiples-diviseurs', 'multiples-pgcd', 'multiples-ppcm',
-  'fractions-identifier', 'fractions-colorier', 'fractions-lire-figure', 'fractions-vers-decimal',
-  'fractions-equivalentes', 'fractions-simplifier', 'fractions-comparer', 'fractions-add', 'fractions-mul', 'fractions-div',
-  'proportion-notion', 'puissances-10', 'puissances-racine', 'puissances-priorite',
-  'expressions-substituer', 'expressions-evaluer-2var', 'expressions-evaluer-3var', 'expressions-evaluer-avances',
-  'expressions-produits', 'expressions-reduire', 'expressions-developper', 'expressions-factoriser',
-  'equations-simple', 'equations-deux-cotes', 'equations-fractions', 'equations-systeme', 'equations-systeme-add',
-  'fonctions-regle', 'figures-nommer', 'figures-proprietes', 'figures-patrons-cube', 'figures-angles',
-  'figures-reproduire', 'figures-agrandir', 'mesures-segments',
-])
-
-export function supportsActivityNumberRange(type: string) {
-  return exerciseTypeById[type]?.supportsNumberRange !== false && !/^(transformations-|reperage-)/.test(type) &&
-    !/(?:theorie|glossaire)/.test(type) && !fixedNumberRanges.has(type)
 }

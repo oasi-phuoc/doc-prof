@@ -2,8 +2,7 @@ import { blackjackTarget, mazePaths, pictureMathTypes, pyramidRows, type Picture
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 
-const editableTypes = new Set<string>(Object.entries(pictureMathTypes)
-  .filter(([kind]) => !['eggs', 'counters', 'grids', 'patio', 'chocolate'].includes(kind)).map(([, type]) => type))
+const editableTypes = new Set<string>(Object.values(pictureMathTypes))
 export const hasPictureMathValues = (type: string) => editableTypes.has(type)
 const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0)
 const unique = (values: number[]) => new Set(values).size === values.length
@@ -127,6 +126,13 @@ export function pictureMathEditor(item: MathItem) {
         })
         return result({ ...picture, code, scrolls }, scrolls.filter(({ valid }) => valid).map(({ name }) => name).join(', '))
       }, mathObjects('Nombre', 'Nombres du code', picture.code.length))
-    case 'multiply': return undefined
+    case 'multiply': {
+      const groups = field('Nombre de groupes', picture.groups, 1, 16)
+      if (picture.groupSize) return model([groups, field('Objets par groupe', picture.groupSize, 1, 12)], ([count, size]) =>
+        result({ ...picture, groups: count!, groupSize: size!, columns: Math.ceil(size! / picture.rows) }, String(count! * size!)))
+      return model([field('Nombre de lignes', picture.rows, 1, 12), field('Nombre de colonnes', picture.columns, 1, 12),
+        ...(picture.form === 'chocolate' ? [groups] : [])], ([rows, columns, count = picture.groups]) =>
+        result({ ...picture, rows: rows!, columns: columns!, groups: count }, String(rows! * columns! * count)))
+    }
   }
 }

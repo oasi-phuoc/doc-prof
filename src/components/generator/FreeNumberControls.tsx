@@ -1,90 +1,77 @@
-import { NumberEntry } from '@/components/generator/NumberEntry'
+import { useState } from 'react'
+import { NumberEntry } from './NumberEntry'
 import { SelectBox } from './SelectBox'
-import { freeArithmeticType } from '@/math/free-arithmetic'
 import { freeDecimalPlaces, MAX_FREE_DECIMAL_PLACES } from '@/math/difficulty'
 import type { ExerciseBlock } from '@/math/types'
+import { worksheetValueError, worksheetValueKind, worksheetValueRange } from '@/math/worksheet-values'
 
-const decimalPlaceOptions = Array.from({ length: MAX_FREE_DECIMAL_PLACES + 1 }, (_, i) => i)
+type ValueFields = Pick<ExerciseBlock, 'numberMin' | 'numberMax' | 'numberDecimals' | 'numberDecimalPlaces' | 'numberSecondDecimalPlaces'>
 
-export function FreeNumberControls({
-  activeBlock,
-  updatePage,
-  geometry = false,
-}: {
-  geometry?: boolean
-  activeBlock: ExerciseBlock
+const decimalPlaceOptions = Array.from({ length: MAX_FREE_DECIMAL_PLACES + 1 }, (_, i) => <option key={i} value={i}>{i}</option>)
+const display = (value: number) => value.toLocaleString('fr-CH', { maximumFractionDigits: MAX_FREE_DECIMAL_PLACES })
+
+export function MathValuesSettings({ block, updatePage }: {
+  block: ExerciseBlock
   updatePage: (patch: Partial<ExerciseBlock>) => void
 }) {
-  const hasTwoFreeOperands = freeArithmeticType(activeBlock.exerciseType) !== undefined
-  return (
-    <div className="number-libre-fields">
-      <label className="select-shell">
-        <span>{geometry ? 'Valeur minimale' : 'De'}</span>
-        <NumberEntry
-          className="pill-input"
-          inputMode="decimal"
-          min={geometry ? 0 : undefined}
-          step={activeBlock.numberDecimals ? 'any' : 1}
-          value={activeBlock.numberMin ?? 1}
-          onChange={(event) => updatePage({ numberMin: Number(event.target.value) })}
-        />
-      </label>
-      <label className="select-shell">
-        <span>{geometry ? 'Valeur maximale' : 'À'}</span>
-        <NumberEntry
-          className="pill-input"
-          inputMode="decimal"
-          min={geometry ? 0 : undefined}
-          step={activeBlock.numberDecimals ? 'any' : 1}
-          value={activeBlock.numberMax ?? 100}
-          onChange={(event) => updatePage({ numberMax: Number(event.target.value) })}
-        />
-      </label>
-      <div className="mode-toggle-block">
-        <b>Décimales</b>
-        <div className="mode-toggle">
-          <button
-            type="button"
-            className={!activeBlock.numberDecimals ? 'active' : ''}
-            aria-pressed={!activeBlock.numberDecimals}
-            onClick={() => updatePage(geometry ? {
-              numberDecimals: false,
-              numberMin: Math.ceil(activeBlock.numberMin ?? 1),
-              numberMax: Math.floor(activeBlock.numberMax ?? 100),
-            } : { numberDecimals: false })}
-          >
-            Sans
-          </button>
-          <button
-            type="button"
-            className={activeBlock.numberDecimals ? 'active' : ''}
-            aria-pressed={Boolean(activeBlock.numberDecimals)}
-            onClick={() => updatePage({ numberDecimals: true })}
-          >
-            Avec
-          </button>
-        </div>
-      </div>
-      {activeBlock.numberDecimals && (
-        <>
-          <SelectBox
-            label={hasTwoFreeOperands ? 'Décimales du 1er nombre' : 'Chiffres après la virgule'}
-            value={String(freeDecimalPlaces(activeBlock.numberDecimalPlaces))}
-            onChange={(value) => updatePage({ numberDecimalPlaces: Number(value) })}
-          >
-            {decimalPlaceOptions.map((places) => <option key={places} value={places}>{places}</option>)}
-          </SelectBox>
-          {hasTwoFreeOperands && (
-            <SelectBox
-              label="Décimales du 2e nombre"
-              value={String(freeDecimalPlaces(activeBlock.numberSecondDecimalPlaces))}
-              onChange={(value) => updatePage({ numberSecondDecimalPlaces: Number(value) })}
-            >
-              {decimalPlaceOptions.map((places) => <option key={places} value={places}>{places}</option>)}
+  const range = worksheetValueRange(block)!
+  const kind = worksheetValueKind(block)
+  const separatePrecision = kind === 'operands'
+  const [edits, setEdits] = useState<ValueFields>({})
+  const fields = {
+    numberMin: range.min, numberMax: range.max,
+    numberDecimals: range.decimals, numberDecimalPlaces: range.places, numberSecondDecimalPlaces: range.secondPlaces,
+    ...edits,
+  }
+  const error = worksheetValueError({ ...block, ...fields })
+  const change = (patch: ValueFields) => setEdits(current => ({ ...current, ...patch }))
+  return <details className="phrase-settings activity-math-values">
+    <summary><span>Valeurs</span><small>{display(range.min)} à {display(range.max)}</small></summary>
+    <form noValidate onSubmit={event => {
+      event.preventDefault()
+      if (error) return
+      updatePage({ ...fields, numberLibre: true })
+      setEdits({})
+    }}>
+      <div className="number-libre-fields">
+        <label className="select-shell">
+          <span>Valeur minimale</span>
+          <NumberEntry className="pill-input" inputMode="decimal" min={0} step="any" value={fields.numberMin}
+            onChange={event => change({ numberMin: event.currentTarget.valueAsNumber })} />
+        </label>
+        <label className="select-shell">
+          <span>Valeur maximale</span>
+          <NumberEntry className="pill-input" inputMode="decimal" min={0} step="any" value={fields.numberMax}
+            onChange={event => change({ numberMax: event.currentTarget.valueAsNumber })} />
+        </label>
+        {kind !== 'integer' && <>
+          <div className="mode-toggle-block">
+            <b>Décimales</b>
+            <div className="mode-toggle" role="group" aria-label="Décimales">
+              <button type="button" className={!fields.numberDecimals ? 'active' : ''} aria-pressed={!fields.numberDecimals}
+                onClick={() => change({ numberDecimals: false })}>Sans</button>
+              <button type="button" className={fields.numberDecimals ? 'active' : ''} aria-pressed={Boolean(fields.numberDecimals)}
+                onClick={() => change({ numberDecimals: true })}>Avec</button>
+            </div>
+          </div>
+          {fields.numberDecimals && <>
+            <SelectBox label={separatePrecision ? 'Décimales du 1er nombre' : 'Chiffres après la virgule'}
+              value={String(freeDecimalPlaces(fields.numberDecimalPlaces))}
+              onChange={value => change({ numberDecimalPlaces: Number(value) })}>
+              {decimalPlaceOptions}
             </SelectBox>
-          )}
-        </>
-      )}
-    </div>
-  )
+            {separatePrecision && <SelectBox label="Décimales du 2e nombre"
+              value={String(freeDecimalPlaces(fields.numberSecondDecimalPlaces))}
+              onChange={value => change({ numberSecondDecimalPlaces: Number(value) })}>
+              {decimalPlaceOptions}
+            </SelectBox>}
+          </>}
+        </>}
+      </div>
+      {(kind === 'operands' || kind === 'table' || kind === 'measure') &&
+        <small>Les résultats sont limités à la valeur maximale.</small>}
+      {error && <p role="alert" className="libre-field-error">{error}</p>}
+      <button type="submit" className="button small secondary" disabled={Boolean(error)}>Appliquer les valeurs</button>
+    </form>
+  </details>
 }

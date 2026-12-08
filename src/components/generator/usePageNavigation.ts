@@ -33,6 +33,7 @@ import {
 import { buildTpfFamilyTestPages, tcfConsignesPage } from '@/tcf/generate'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
 import { randomSeed } from '@/math/rng'
+import { worksheetValueError, worksheetValueKind } from '@/math/worksheet-values'
 import {
   buildTpmTestPages,
   isTpmDomain,
@@ -138,7 +139,15 @@ export function buildTopicWorksheetPages(
   const expandVariants = domain === 'algèbre' || domain === 'géométrie'
   return [...ordered.values()].flatMap(type => {
     const config = { ...defaults, ...applyType(type, block), ...spacingForType(type.id, domain), difficulty: block.difficulty }
-    return expandVariants ? mathTopicVariants(type.id).map(variant => ({ ...config, ...variant })) : [config]
+    if (!expandVariants) return [config]
+    return mathTopicVariants(type.id).map(variant => {
+      const page = { ...config, ...variant }
+      if (!block.numberLibre || !worksheetValueKind(page)) return page
+      const withValues = { ...page, numberLibre: true, numberMin: block.numberMin, numberMax: block.numberMax,
+        numberDecimals: block.numberDecimals, numberDecimalPlaces: block.numberDecimalPlaces,
+        numberSecondDecimalPlaces: block.numberSecondDecimalPlaces }
+      return worksheetValueError(withValues) ? page : withValues
+    })
   })
 }
 

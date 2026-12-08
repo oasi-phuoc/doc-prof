@@ -110,20 +110,17 @@ select.select-control{text-overflow:ellipsis}
 }
 .niveau-libre-btn.active{border-color:var(--purple);color:var(--purple);background:var(--lavender)}
 .niveau-row.is-libre .select-control{opacity:.55}
-.number-libre-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;align-items:end}
+.number-libre-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;align-items:end}
 .number-libre-fields .mode-toggle-block{grid-column:1 / -1}
-.libre-number-generation{display:grid;gap:12px;padding:12px}
-.libre-number-generation-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.libre-number-generation>.button{justify-self:start}
-.libre-number-generation-switch{
-  flex:none;display:flex;align-items:center;width:42px;height:26px;padding:3px;
-  border:0;border-radius:999px;background:#777481
-}
-.libre-number-generation-switch::before{
-  content:"";height:20px;width:20px;border-radius:50%;background:#fff
-}
-.libre-number-generation-switch[aria-checked="true"]{justify-content:end;background:var(--purple)}
-.libre-number-generation-switch:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.libre-sequence-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.libre-sequence-cell{min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px}
+.libre-sequence-cell>label{display:flex;align-items:center;gap:4px;margin-top:5px;font-size:.82em}
+.libre-sequence-cell>label input{accent-color:var(--purple)}
+.mental-true-filled{display:inline-block;width:1em;height:1em;vertical-align:middle}
+.activity-math-values summary small{float:inline-end;color:var(--muted);font-weight:400}
+.activity-math-values form{display:grid;gap:10px;margin-top:8px}
+.activity-math-values form>.button{justify-self:start}
+.activity-math-values form>small{color:var(--muted)}
 .quad-libre-block{display:flex;flex-direction:column;gap:10px}
 .quad-libre-block>b{font-size:calc(12px * var(--app-font-scale, 1))}
 .quad-shape-list{display:flex;flex-wrap:wrap;gap:6px}
@@ -4854,8 +4851,10 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-qcm-texte li{display:flex;align-items:center;gap:8px}
 .tcf-case{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;border:1.5px solid var(--ink);font-size:.85em;line-height:1;flex:0 0 auto}
 .tcf-case.is-large{width:7mm;height:7mm;font-size:1.1em}
-:is(.tcf-case.is-filled, .oral-qcm-box.checked, .listen-check-box.checked, .logique-check.is-checked, .logique-choice.is-answer .logique-check, [data-worksheet-checked]){
-  background:var(--purple);border-color:var(--purple);print-color-adjust:exact
+/* Les cases du corrigé utilisent le même remplissage dans l’aperçu et à l’impression. */
+:is(.tcf-case.is-filled,.oral-qcm-box.checked,.listen-check-box.checked,.logique-check.is-checked,.logique-choice.is-answer .logique-check,.csc-length-check.is-checked,
+  [data-worksheet-checked],.numeracy-tag-checkbox[data-solution]>span){
+  border-color:var(--purple);background-color:var(--purple);print-color-adjust:exact;-webkit-print-color-adjust:exact
 }
 .tcf-lettre{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;font-weight:700;border-radius:50%;flex:0 0 auto}
 .tcf-qcm-images{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}

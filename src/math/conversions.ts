@@ -1,4 +1,4 @@
-import { calcBound, pickInRange, type NumberRange } from './difficulty'
+import { calcBound, noWorksheetValues, pickInRange, type NumberRange } from './difficulty'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, MathItem } from './types'
 
@@ -46,6 +46,7 @@ function convert(
   range?: NumberRange,
 ): MathItem {
   if (range) {
+    if (range.resultMax !== undefined) return rangedConversions(rng, 1, units, factor, range)[0]!
     const fromIdx = int(rng, 0, units.length - 1)
     const neighbors = [fromIdx - 1, fromIdx + 1].filter((n) => n >= 0 && n < units.length)
     const toIdx = pick(rng, neighbors)
@@ -84,6 +85,20 @@ function adjacentDirectedPairs(units: string[]): Array<[number, number]> {
   return pairs
 }
 
+function rangedConversions(rng: Rng, count: number, units: string[], factor: number, range: NumberRange): MathItem[] {
+  const slots = 10 ** (range.decimals ? range.places ?? 1 : 0)
+  const canMultiply = Math.ceil(range.min * slots - 1e-9) <= Math.floor(range.resultMax! * slots / factor + 1e-9)
+  const pairs = shuffle(rng, adjacentDirectedPairs(units).filter(([from, to]) => to > from || canMultiply))
+  if (!pairs.length) return [noWorksheetValues()]
+  return Array.from({ length: count }, (_, i) => {
+    const [from, to] = pairs[i % pairs.length]!
+    const multiply = to < from
+    const max = multiply ? Math.min(range.max, range.resultMax! / factor) : range.max
+    const value = pickInRange(rng, { ...range, max })
+    return item(value, units[from]!, units[to]!, multiply ? value * factor : value / factor, units[to]!)
+  })
+}
+
 /**
  * Lot de conversions de longueur :
  * - chaque couple d’unités (from→to) est unique dans le lot ;
@@ -92,6 +107,7 @@ function adjacentDirectedPairs(units: string[]): Array<[number, number]> {
 export function generateLengthConversionBatch(rng: Rng, count: number, range?: NumberRange, difficulty: Difficulty = 'moyen'): MathItem[] {
   const n = Math.max(1, count)
   const factor = stepFactor('length')
+  if (range?.resultMax !== undefined) return rangedConversions(rng, n, LENGTH, factor, range)
   const pairs = shuffle(rng, adjacentDirectedPairs(LENGTH))
   const chosen = pairs.slice(0, Math.min(n, pairs.length))
   while (chosen.length < n) {
