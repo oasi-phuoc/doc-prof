@@ -1,10 +1,11 @@
 import type { MathItem, WorksheetPage } from '@/math/types'
 import CSC_ORAL_VARIANTS from './content/po-csc-variants.json'
-import type { TcfExercise, TcfPoDialogue, TcfPoEntretien, TcfPoImageInteraction, TcfReplique, TcfRepliqueLocuteur } from './types'
+import { threeThemesDialogue } from './three-themes-dialogues'
+import type { TcfExercise, TcfPoDialogue, TcfPoEntretien, TcfPoImageInteraction, TcfPoTroisThemes, TcfReplique, TcfRepliqueLocuteur } from './types'
 
 const cscOralVariants: Readonly<Partial<Record<string, Partial<Record<string, string>>>>> = CSC_ORAL_VARIANTS
 
-export type OralCorrectionExercise = TcfPoImageInteraction | TcfPoDialogue | TcfPoEntretien
+export type OralCorrectionExercise = TcfPoImageInteraction | TcfPoDialogue | TcfPoEntretien | TcfPoTroisThemes
 
 export function oralCorrectionExercise(exercise: TcfExercise | undefined): OralCorrectionExercise | undefined {
   switch (exercise?.type_exercice) {
@@ -13,18 +14,24 @@ export function oralCorrectionExercise(exercise: TcfExercise | undefined): OralC
       return exercise.support.repliques.some(({ texte, variantes }) => texte.trim() || variantes?.some(line => line.trim())) ? exercise : undefined
     case 'entretien':
       return exercise.support.echanges?.some(({ question, reponse }) => question.trim() && reponse.trim()) ? exercise : undefined
+    case 'trois_themes':
+      return exercise.support.themes.some(({ theme }) => threeThemesDialogue(theme)) ? exercise : undefined
   }
 }
 
-/** Interactions d’une feuille, avec une seule occurrence par exercice. */
-export function oralInteractionsOf(page: WorksheetPage): OralCorrectionExercise[] {
-  const items = page.blocks?.length ? page.blocks.flatMap((b) => b.items) : page.items
+/** Une clé par activité, conservée quand son support est réparti sur plusieurs feuilles. */
+export function oralInteractionsOf(page: WorksheetPage): { key: string; exercise: OralCorrectionExercise }[] {
+  const blocks = page.blocks?.length ? page.blocks : [{ items: page.items, sourceBlockIndex: 0, exerciseIndex: 0 }]
   const exercises = new Map<string, OralCorrectionExercise>()
-  for (const item of items) {
-    const exercise = oralExerciseOf(item)
-    if (exercise) exercises.set(exercise.id, exercise)
+  for (const [index, block] of blocks.entries()) {
+    for (const item of block.items) {
+      const exercise = oralExerciseOf(item)
+      if (!exercise) continue
+      const key = `${page.domain}:${page.configIndex ?? block.exerciseIndex}:${block.sourceBlockIndex ?? index}:${exercise.id}`
+      exercises.set(key, exercise)
+    }
   }
-  return [...exercises.values()]
+  return [...exercises].map(([key, exercise]) => ({ key, exercise }))
 }
 
 export function isOralOnlyWorksheet(page: WorksheetPage): boolean {
@@ -91,6 +98,9 @@ function simpleLines(text: string): string[] {
 }
 
 export function oralRoleInformation(exercise: OralCorrectionExercise) {
+  if (exercise.type_exercice === 'trois_themes') {
+    return { examinateur: 'La personne qui répond', eleve: 'La personne qui pose les questions', place: '', goal: 'Posez une question sur chaque thème.' }
+  }
   if (exercise.type_exercice === 'image_interaction') {
     const { je_suis, vous_etes, lieu, vous_voulez } = exercise.support
     return { examinateur: je_suis, eleve: vous_etes, place: lieu, goal: vous_voulez }
@@ -100,7 +110,12 @@ export function oralRoleInformation(exercise: OralCorrectionExercise) {
   return { examinateur: partner || 'La personne qui pose les questions', eleve: 'La personne qui répond', place: '', goal: '' }
 }
 
-export function oralRepliesOf(exercise: OralCorrectionExercise): TcfReplique[] {
+export function oralRepliesOf(exercise: OralCorrectionExercise): (TcfReplique & { topic?: string })[] {
+  if (exercise.type_exercice === 'trois_themes') return exercise.support.themes.flatMap(({ theme }) =>
+    (threeThemesDialogue(theme) ?? []).flatMap(([question, answer]) => [
+      { locuteur: 'eleve', texte: question, topic: theme },
+      { locuteur: 'examinateur', texte: answer, topic: theme },
+    ]))
   if (exercise.type_exercice === 'entretien') return (exercise.support.echanges ?? [])
     .filter(({ question, reponse }) => question.trim() && reponse.trim())
     .flatMap(({ question, reponse }) => [{ locuteur: 'examinateur', texte: question }, { locuteur: 'eleve', texte: reponse }])
@@ -116,13 +131,14 @@ export type InteractionTurn = {
   speaker: TcfRepliqueLocuteur
   lines: string[]
   alternatives?: string[][]
+  topic?: string
 }
 
 /** Un numéro par tour de parole, commun aux deux rôles. */
 export function interactionTurns(exercise: OralCorrectionExercise, includeAlternatives = false): InteractionTurn[] {
   const cscVariants = includeAlternatives ? cscOralVariants[exercise.id] : undefined
   const turns: InteractionTurn[] = []
-  for (const { locuteur, texte, variantes } of oralRepliesOf(exercise)) {
+  for (const { locuteur, texte, variantes, topic } of oralRepliesOf(exercise)) {
     const text = texte.trim() || variantes?.find(variant => variant.trim())?.trim()
     if (!text) continue
     const lines = simpleLines(text)
@@ -136,7 +152,7 @@ export function interactionTurns(exercise: OralCorrectionExercise, includeAltern
       seen.add(key)
       return [phrases]
     }) : undefined
-    turns.push({ number: turns.length + 1, speaker: locuteur, lines, alternatives })
+    turns.push({ number: turns.length + 1, speaker: locuteur, lines, alternatives, topic })
   }
   return turns
 }
@@ -148,7 +164,8 @@ export function interactionCorrectionPages(exercise: OralCorrectionExercise, spe
   const pageBudget = Math.floor(24 / scale)
   let remaining = pageBudget
   for (const turn of turns) {
-    const cost = 1 + (turn.alternatives?.length ? 1 : 0) + [...turn.lines, ...(turn.alternatives?.flat() ?? [])]
+    const cost = 1 + (turn.topic && turn.topic !== pages.at(-1)!.at(-1)?.topic ? 1 : 0) +
+      (turn.alternatives?.length ? 1 : 0) + [...turn.lines, ...(turn.alternatives?.flat() ?? [])]
       .reduce((lines, phrase) => lines + Math.max(1, Math.ceil(phrase.length * scale / 55)), 0)
     if (cost > remaining && pages.at(-1)!.length) {
       pages.push([])

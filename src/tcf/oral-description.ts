@@ -24,7 +24,19 @@ function numberedActions(captions: string[], description: string, imageCount: nu
   return steps.length === imageCount ? steps.map(line => roleLabel(simpleDescription(line.replace(transition, '')))) : []
 }
 
-export function oralDescription(exercise: OralCorrectionExercise): { images: string[]; observations: Observation[] } {
+export function oralDescription(exercise: OralCorrectionExercise): {
+  images: string[]
+  themes?: { title: string; images: string[] }[]
+  observations: Observation[]
+} {
+  if (exercise.type_exercice === 'trois_themes') {
+    const themes = exercise.support.themes.map(({ theme, images }) => ({ title: theme, images }))
+    return { images: [], themes, observations: [
+      { question: 'Quels thèmes voyez-vous ?', answer: themes.map(({ title }) => roleLabel(title)).join(' · ') },
+      { question: 'Quels détails pouvez-vous décrire ?', answer: 'Pour chaque thème, nommez une personne, un lieu ou un objet que vous voyez. Si une personne fait quelque chose, dites ce qu’elle fait.' },
+      { question: 'Comment commencer le dialogue ?', answer: 'Choisissez une image. Posez une question sur son thème. Écoutez la réponse, puis passez au thème suivant.' },
+    ] }
+  }
   const { examinateur, eleve, place } = oralRoleInformation(exercise)
   if (exercise.type_exercice !== 'image_interaction' &&
       (exercise.type_exercice !== 'dialogue' || !exercise.support.images?.length)) {

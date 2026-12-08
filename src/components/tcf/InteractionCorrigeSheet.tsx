@@ -47,9 +47,10 @@ export function InteractionCorrigeSheet({ exercise, speaker, turns, domain, cont
         </header>
         <p className="tcf-text">Lisez vos répliques dans l’ordre des numéros. Écoutez l’autre personne avant de répondre.</p>
         <ol className="tcf-interaction-turns" aria-label="Vos répliques">
-          {turns.map(({ number, lines, alternatives }) => (
+          {turns.map(({ number, lines, alternatives, topic }, index) => (
             <li key={number} value={number}>
-              {lines.map((line, index) => <p key={index}>{line}</p>)}
+              {topic && topic !== turns[index - 1]?.topic && <p className="tcf-interaction-topic">{topic}</p>}
+              {lines.map((line, position) => <p key={position}>{line}</p>)}
               {alternatives?.length ? <div className="tcf-interaction-alternatives">
                 <strong>{alternatives.length === 1 ? 'Autre réplique possible' : 'Autres répliques possibles'}</strong>
                 <ul>

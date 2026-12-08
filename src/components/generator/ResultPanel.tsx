@@ -33,7 +33,7 @@ import type { TcfTypeReponse } from '@/tcf/types'
 
 type PdfExportProgress = 'preparing' | 'browser-print' | { page: number; total: number }
 
-type OralCorrectionAppendix = { exercise: OralCorrectionExercise; domain: string; afterSheet: number } & (
+type OralCorrectionAppendix = { exercise: OralCorrectionExercise; domain: string; afterSheet: number; activityKey: string } & (
   { kind: 'po-description' } | { kind: 'po'; speaker: TcfRepliqueLocuteur; turns: InteractionTurn[]; part: number }
 )
 
@@ -228,14 +228,14 @@ export function ResultPanel({
         for (const evaluation of peEvaluationsOf(sheet)) {
           pages.set(`pe:${evaluation.id}:${evaluation.title}`, { kind: 'pe', evaluation, afterSheet })
         }
-        for (const exercise of oralInteractionsOf(sheet)) {
-          const descriptionKey = `po-description:${exercise.id}`
+        for (const { key: activityKey, exercise } of oralInteractionsOf(sheet)) {
+          const descriptionKey = `po-description:${activityKey}`
           if (pages.has(descriptionKey)) continue
-          const common = { exercise, domain: sheet.domain, afterSheet }
+          const common = { exercise, domain: sheet.domain, afterSheet, activityKey }
           pages.set(descriptionKey, { ...common, kind: 'po-description' })
           const roles = [...new Set(oralRepliesOf(exercise).map(({ locuteur }) => locuteur))]
           for (const speaker of roles) {
-            const key = `po:${exercise.id}:${speaker}`
+            const key = `po:${activityKey}:${speaker}`
             interactionCorrectionPages(exercise, speaker, true, correctionFontScale).forEach((turns, part) =>
               pages.set(`${key}:${part}`, { ...common, kind: 'po', speaker, turns, part }))
           }
@@ -354,9 +354,9 @@ export function ResultPanel({
   function renderOralAppendix(appendix: OralCorrectionAppendix, pageNumber: number, total: number) {
     const props = { exercise: appendix.exercise, domain: appendix.domain, pageNumber, totalPages: total,
       reference: chromeProps.institutional.reference, hideChrome: chromeProps.hideChrome }
-    if (appendix.kind === 'po-description') return <OralDescriptionCorrigeSheet key={`${appendix.exercise.id}:description`} {...props} />
+    if (appendix.kind === 'po-description') return <OralDescriptionCorrigeSheet key={`${appendix.activityKey}:description`} {...props} />
     return <InteractionCorrigeSheet
-      key={`${appendix.exercise.id}:${appendix.speaker}:${appendix.part}`}
+      key={`${appendix.activityKey}:${appendix.speaker}:${appendix.part}`}
       {...props}
       speaker={appendix.speaker}
       turns={appendix.turns}
@@ -394,16 +394,16 @@ export function ResultPanel({
     const correctionByExercise = new Map<string, OralCorrectionAppendix[]>()
     for (const appendix of correctionFollow) {
       if (appendix.kind === 'pe') continue
-      const existing = correctionByExercise.get(appendix.exercise.id) ?? []
+      const existing = correctionByExercise.get(appendix.activityKey) ?? []
       existing.push(appendix)
-      correctionByExercise.set(appendix.exercise.id, existing)
+      correctionByExercise.set(appendix.activityKey, existing)
     }
     let answerPageNumber = 0
     const printOralAppendices = (sheets: (WorksheetPage | undefined)[]) => sheets.flatMap((sheet) => {
       if (!sheet) return []
-      return oralInteractionsOf(sheet).flatMap(({ id }) => {
-        const appendices = correctionByExercise.get(id) ?? []
-        correctionByExercise.delete(id)
+      return oralInteractionsOf(sheet).flatMap(({ key }) => {
+        const appendices = correctionByExercise.get(key) ?? []
+        correctionByExercise.delete(key)
         return appendices.map(appendix => renderOralAppendix(appendix, ++answerPageNumber, correctionTotal))
       })
     })

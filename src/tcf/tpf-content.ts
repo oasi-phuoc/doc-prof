@@ -84,7 +84,7 @@ const LECTURES: TcfPoLecture[] = [
   },
 ]
 
-function argumentation(id: string, sujet: string, relance: string, exemple: string): TcfPoDialogue {
+function argumentation(id: string, sujet: string, avis: string, relance: readonly [question: string, reponse: string], exemple: string): TcfPoDialogue {
   return {
     id: `tpf-argumentation-${id}`,
     niveau: 'A2-B1',
@@ -97,9 +97,11 @@ function argumentation(id: string, sujet: string, relance: string, exemple: stri
       repliques_au_corrige: true,
       repliques: [
         { locuteur: 'examinateur', texte: 'Êtes-vous pour ou contre cette idée ? Pourquoi ?' },
-        { locuteur: 'eleve', texte: exemple },
-        { locuteur: 'examinateur', texte: relance },
+        { locuteur: 'eleve', texte: avis },
+        { locuteur: 'examinateur', texte: relance[0] },
+        { locuteur: 'eleve', texte: relance[1] },
         { locuteur: 'examinateur', texte: 'Pouvez-vous donner un exemple dans votre vie quotidienne ?' },
+        { locuteur: 'eleve', texte: exemple },
       ],
     },
   }
@@ -108,20 +110,24 @@ function argumentation(id: string, sujet: string, relance: string, exemple: stri
 const ARGUMENTATIONS = [
   argumentation('telephone',
     'Votre école envisage d’interdire les téléphones pendant toute la journée, même à la récréation. Êtes-vous pour ou contre cette règle ?',
-    'Que dites-vous à quelqu’un qui a besoin d’appeler sa famille après le cours ?',
-    'Je suis contre une interdiction pendant toute la journée. À la récréation, un téléphone peut servir à joindre sa famille. Il permet aussi de consulter son trajet. Par exemple, si mon bus est annulé, je peux chercher un autre itinéraire.'),
+    'Je suis contre une interdiction pendant toute la journée. Le téléphone sert à joindre sa famille. Il permet aussi de vérifier son trajet.',
+    ['Et si un élève a besoin d’appeler sa famille après les cours ?', 'Il peut garder son téléphone éteint dans son sac. Il peut l’allumer à la sortie.'],
+    'Par exemple, si mon bus est annulé, je peux chercher un autre trajet et prévenir ma famille.'),
   argumentation('devoirs',
     'Votre école propose de supprimer les devoirs pour le week-end. Êtes-vous pour ou contre cette idée ?',
-    'Comment les élèves pourraient-ils réviser avant un contrôle le lundi ?',
-    'Je suis pour, car on a besoin de se reposer et de passer du temps avec sa famille. On pourrait commencer à réviser en classe le vendredi, par exemple en reprenant les exercices difficiles à deux.'),
+    'Je suis pour. Le week-end, on a besoin de se reposer. On a aussi besoin de passer du temps en famille.',
+    ['Comment réviser avant un contrôle le lundi ?', 'On peut garder un moment pour réviser en classe le vendredi.'],
+    'Par exemple, le vendredi, je peux revoir les exercices difficiles avec ma voisine de classe.'),
   argumentation('repas',
     'La cantine propose de servir un repas végétarien chaque semaine. Êtes-vous pour ou contre cette proposition ?',
-    'Que pourrait faire la cantine pour convaincre les personnes qui hésitent ?',
-    'Je suis pour, parce qu’on peut découvrir de nouveaux plats. Ce serait aussi l’occasion de manger davantage de légumes. Par exemple, la cantine pourrait proposer un curry de légumes et demander l’avis des élèves.'),
+    'Je suis pour. On peut découvrir de nouveaux plats. On peut aussi manger plus de légumes.',
+    ['Que peut faire la cantine pour les personnes qui hésitent ?', 'Elle peut proposer une petite portion à goûter et demander aux élèves leur avis.'],
+    'Par exemple, à la cantine, je pourrais goûter un curry de légumes et dire si j’aimerais en manger à nouveau.'),
   argumentation('transports',
     'Votre ville pense rendre les bus gratuits pour les jeunes le samedi et le dimanche. Êtes-vous pour ou contre cette idée ?',
-    'Quels pourraient être les inconvénients si les bus deviennent plus fréquentés ?',
-    'Je suis pour, parce que certains jeunes vivent loin du centre et que les trajets coûtent cher. Avec le bus gratuit, mes amis et moi pourrions aller à la bibliothèque sans demander une voiture à nos parents.'),
+    'Je suis pour. Certains jeunes vivent loin du centre. Le bus gratuit leur permet de se déplacer sans payer le trajet.',
+    ['Quel problème peut se poser si plus de personnes prennent le bus ?', 'Le bus peut être plein. La ville pourrait ajouter un départ aux heures où beaucoup de gens voyagent.'],
+    'Par exemple, mes amis et moi pourrions aller à la bibliothèque le samedi. Nos parents n’auraient pas besoin de nous emmener en voiture.'),
 ]
 
 function bankEntries(ids: readonly string[]): TcfExercise[] {

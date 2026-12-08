@@ -5137,6 +5137,9 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-oral-description-images .tcf-image{width:100%;height:32mm;object-fit:contain;margin:0 0 1mm}
 .tcf-oral-description-images.is-single{display:block;max-width:min(100%,108mm);margin-inline:auto}
 .tcf-oral-description-images.is-single .tcf-image{height:48mm}
+.tcf-oral-description-theme > h3{margin:0 0 1mm;font-size:1em}
+.tcf-oral-description-theme .tcf-image{height:22mm}
+.tcf-oral-description-theme .tcf-oral-description-images{margin-bottom:2mm}
 .tcf-oral-description-answers{margin:0;padding-inline-start:1.65em;list-style:decimal}
 .tcf-oral-description-answers > li{padding-inline-start:.2em;margin-block:0 2.5mm;break-inside:avoid}
 .tcf-oral-description-answers > li::marker{color:var(--purple);font-weight:700}
@@ -5158,6 +5161,7 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-interaction-turns > li{margin-bottom:3mm;padding-inline-start:.25em;break-inside:avoid}
 .tcf-interaction-turns > li::marker{font-weight:700;color:var(--purple)}
 .tcf-interaction-turns p{margin:0}
+.tcf-interaction-turns .tcf-interaction-topic{font-size:.8em;font-weight:700;color:var(--purple)}
 .tcf-interaction-alternatives{margin-block-start:2mm;font-size:.82em}
 .tcf-interaction-alternatives ul{margin:1mm 0 0;padding-inline-start:1.25em}
 .tcf-entretien-dialogue{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}

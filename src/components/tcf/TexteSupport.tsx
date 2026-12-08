@@ -15,6 +15,7 @@ import { tcfImageSrc } from '@/tcf/media'
 import { oralCorrectionExercise, type OralCorrectionExercise } from '@/tcf/interaction-lines'
 import { oralDescription } from '@/tcf/oral-description'
 import { threeThemeImageSrc } from '@/tcf/three-themes-images'
+import { threeThemesDialogue } from '@/tcf/three-themes-dialogues'
 import type { TcfCeAnnonce, TcfCeFormat, TcfExercise } from '@/tcf/types'
 
 /** Paragraphes : une ligne vide sépare deux paragraphes. */
@@ -132,17 +133,26 @@ function Modele({ text, mode, title = 'Réponse possible' }: { text?: string; mo
   )
 }
 
+function OralDescriptionImages({ images }: { images: string[] }) {
+  if (!images.length) return null
+  return <ol className={`tcf-oral-description-images${images.length === 1 ? ' is-single' : ''}`}>
+    {images.map((src, index) => <li key={`${index}:${src}`}>
+      <TcfImage src={src} alt={`Image ${index + 1}`} />
+      {images.length > 1 && <span>Image {index + 1}</span>}
+    </li>)}
+  </ol>
+}
+
 export function OralDescriptionPanel({ exercise }: { exercise: OralCorrectionExercise }) {
-  const { images, observations } = oralDescription(exercise)
+  const { images, themes, observations } = oralDescription(exercise)
   return (
     <section className="tcf-oral-description" aria-label="Description de la situation">
       <h2>Description de la situation</h2>
-      {images.length > 0 && <ol className={`tcf-oral-description-images${images.length === 1 ? ' is-single' : ''}`}>
-        {images.map((src, index) => <li key={`${index}:${src}`}>
-          <TcfImage src={src} alt={`Image ${index + 1}`} />
-          {images.length > 1 && <span>Image {index + 1}</span>}
-        </li>)}
-      </ol>}
+      <OralDescriptionImages images={images} />
+      {themes?.map(({ title, images: themeImages }, index) => <section className="tcf-oral-description-theme" key={`${index}:${title}`}>
+        <h3>{title}</h3>
+        <OralDescriptionImages images={themeImages.map(threeThemeImageSrc)} />
+      </section>)}
       <ol className="tcf-oral-description-answers">
         {observations.map(({ question, answer, steps, habits }) => <li key={question}>
           <strong>{question}</strong>
@@ -522,7 +532,7 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
               <div className="tcf-theme-frame-head">Thème {i + 1}</div>
               <div className="tcf-theme-frame-body">
                 <p className="tcf-po-theme">{t.theme}</p>
-                {mode === 'answers' && t.exemples_questions.some((q) => q.trim()) ? (
+                {mode === 'answers' && !threeThemesDialogue(t.theme) && t.exemples_questions.some((q) => q.trim()) ? (
                   <ol className="tcf-theme-questions">
                     {t.exemples_questions.filter((q) => q.trim()).slice(0, 4).map((q, questionIndex) => (
                       <li key={questionIndex}>{q}</li>

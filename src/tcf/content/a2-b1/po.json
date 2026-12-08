@@ -1248,7 +1248,15 @@
       "echanges": [
         {
           "question": "Avez-vous visité un pays francophone ?",
-          "reponse": "J’ai visité la Belgique avec une amie. J’ai particulièrement aimé les bandes dessinées dans les rues de Bruxelles. J’aimerais découvrir la Suisse romande pour comparer les paysages et les façons de parler."
+          "reponse": "Oui. J’ai visité la Belgique avec une amie."
+        },
+        {
+          "question": "Qu’y avez-vous particulièrement apprécié ? Pour quelles raisons ?",
+          "reponse": "J’ai aimé les bandes dessinées dans les rues de Bruxelles. J’ai découvert des personnages en me promenant."
+        },
+        {
+          "question": "Quel pays francophone aimeriez-vous découvrir et pourquoi ?",
+          "reponse": "J’aimerais visiter la Suisse romande. Je voudrais découvrir ses paysages et entendre d’autres façons de parler français."
         }
       ]
     },
@@ -1343,7 +1351,19 @@
       "echanges": [
         {
           "question": "Quelle est votre série préférée ?",
-          "reponse": "Ma série préférée raconte la vie d’une équipe de cuisine. Les nouveaux employés apprennent à se connaître pendant le service. J’aime la façon dont les personnages résolvent leurs désaccords."
+          "reponse": "Ma série préférée s’appelle « En cuisine »."
+        },
+        {
+          "question": "De quoi parle-t-elle ?",
+          "reponse": "Elle raconte la vie d’une équipe dans un restaurant. Les nouveaux employés apprennent à se connaître en travaillant ensemble."
+        },
+        {
+          "question": "Qui sont les personnages principaux ?",
+          "reponse": "On suit surtout la cheffe et deux nouveaux cuisiniers."
+        },
+        {
+          "question": "Pourquoi cette série vous plaît-elle ?",
+          "reponse": "J’aime la façon dont les personnages règlent leurs désaccords. Ils se parlent et trouvent des solutions ensemble."
         }
       ]
     },
@@ -1437,7 +1457,15 @@
       "echanges": [
         {
           "question": "Préférez-vous des vacances actives ou tranquilles ?",
-          "reponse": "Je préfère les vacances actives. J’aime commencer par visiter un marché ou un musée. Si je pars avec plusieurs personnes qui veulent se reposer, un hôtel tout compris peut faciliter l’organisation."
+          "reponse": "Je préfère les vacances actives. J’aime découvrir de nouveaux endroits."
+        },
+        {
+          "question": "Donnez un exemple d’activité que vous appréciez.",
+          "reponse": "J’aime visiter un marché le matin. Je regarde les produits et je parle avec les vendeurs."
+        },
+        {
+          "question": "Qu’est-ce qui pourrait vous faire choisir un hôtel tout compris ?",
+          "reponse": "Si mes amis veulent se reposer, je peux choisir cet hôtel. Les repas sont déjà compris. C’est plus facile de s’organiser."
         }
       ]
     },
