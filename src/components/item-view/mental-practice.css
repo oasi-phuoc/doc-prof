@@ -30,6 +30,15 @@
 .mental-trail-guide, .mental-move-intro { display: flex; gap: 4mm; align-items: center; margin-block: 1mm 2mm; }
 .mental-trail-guide img, .mental-move-intro img { width: 29mm; height: 20mm; object-fit: contain; }
 .mental-example { font-size: .87em; }
+.mental-squirrel-example { display: grid; gap: .25em; margin-top: .3em; }
+.mental-squirrel-example > div { display: flex; align-items: center; gap: .32em; }
+.mental-squirrel-example > div + div { margin-inline-start: 12mm; }
+.mental-example-tree { position: relative; display: grid; place-items: center; }
+.mental-trail-guide .mental-example-tree img { width: 12mm; height: 11mm; }
+.mental-example-tree > b {
+  position: absolute; top: 43%; left: 50%; transform: translate(-50%, -50%);
+  font-size: .78em; color: white; text-shadow: 0 1px 2px #112c29;
+}
 .mental-trail-grid {
   --trail-cell-height: 18mm;
   display: grid; position: relative; isolation: isolate;
@@ -38,6 +47,7 @@
   grid-auto-rows: var(--trail-cell-height);
   gap: 1mm;
 }
+.mental-trail.is-squirrel .mental-trail-grid { --trail-cell-height: min(18mm, calc(127mm / var(--trail-rows))); }
 .mental-trail.is-pond .mental-trail-grid {
   --trail-cell-height: 13mm;
   width: min(100%, 142mm); padding: 2mm;
@@ -130,5 +140,7 @@
 .mental-tray-grid > .is-missing::after { opacity: .42; outline: .3mm dashed var(--purple); }
 .a5-half .mental-trail-grid { --trail-cell-height: 14mm; }
 .a5-half .mental-trail.is-pond .mental-trail-grid { --trail-cell-height: 10mm; }
+.a5-half .mental-trail.is-squirrel .mental-trail-grid { --trail-cell-height: min(14mm, calc(55mm / var(--trail-rows))); }
+.a5-half .mental-trail-guide .mental-example-tree img { width: 9mm; height: 8mm; }
 .a5-half .mental-crates img { height: 19mm; }
 .a5-half .mental-marble-groups { column-gap: 2mm; }

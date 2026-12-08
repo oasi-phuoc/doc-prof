@@ -948,10 +948,12 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), lineTermCount: Number(value) as LineTermCount })}>
                   {[2, 3, 4, 5].map(count => <option key={count} value={count}>{count}</option>)}
                 </SelectBox>
-                <button type="button" className="button small secondary" aria-pressed={activeBlock.lineRoundPair !== false}
-                  onClick={() => updatePage({ ...clearLibreContentFreeze(), lineRoundPair: activeBlock.lineRoundPair === false })}>
-                  Deux termes donnent un nombre rond
-                </button>
+                <div className="libre-number-generation-header">
+                  <span>Deux termes donnent un nombre rond</span>
+                  <button type="button" role="switch" className="libre-number-generation-switch"
+                    aria-label="Deux termes donnent un nombre rond" aria-checked={activeBlock.lineRoundPair !== false}
+                    onClick={() => updatePage({ ...clearLibreContentFreeze(), lineRoundPair: activeBlock.lineRoundPair === false })} />
+                </div>
               </>}
               {activeBlock.exerciseType === FRISE_TYPE && activeBlock.friseMode !== 'quadrillage' && (
                 <SelectBox label="Couleurs du lot" value={activeBlock.frisePalette ?? 'auto'}

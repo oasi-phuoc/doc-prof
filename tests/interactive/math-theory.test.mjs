@@ -182,7 +182,7 @@ try {
   })
 
   await test('picture bags mix ten sweets and bubble count changes a single activity', async () => {
-    const { bagArithmeticItems, bagSweets } = await server.ssrLoadModule('/src/math/illustrated-arithmetic.ts')
+    const { bagArithmeticItems, bagSweets, BUBBLE_CHARACTERS, illustratedArithmeticItems } = await server.ssrLoadModule('/src/math/illustrated-arithmetic.ts')
     const { createRng } = await server.ssrLoadModule('/src/math/rng.ts')
     const { inlineOp } = await server.ssrLoadModule('/src/math/column-arith.ts')
     const type = 'addition-images-ii'
@@ -190,7 +190,9 @@ try {
     assert.equal(items.length, 2000)
     assert(items.every(({ a, b, result }) => a >= 1 && a <= 100 && b >= 1 && b <= 20 && result === a + b))
     assert(items.some(({ a, b }) => a === 100 && b === 20))
-    assert.equal(typesForTopic('addition').find(({ id }) => id === type).preferredColumns, 1)
+    const bagType = typesForTopic('addition').find(({ id }) => id === type)
+    assert.equal(bagType.preferredColumns, 1)
+    assert.equal(bagType.preferredCount, 5)
     const sweets = bagSweets(100, 20)
     assert.equal(sweets.length, 20)
     assert.equal(new Set(sweets).size, 10)
@@ -199,6 +201,12 @@ try {
       { ...inlineOp('+', 4, 25, 29), bagObject: 'pomme' },
     ] }], 41)
     assert.deepEqual([legacy.items[0].a, legacy.items[0].b, legacy.items[0].result], [4, 20, 24])
+
+    const drawn = new Set(Array.from({ length: 100 }, (_, seed) =>
+      illustratedArithmeticItems('addition-images-iii', 1, createRng(seed + 1), undefined, 1, 1)[0].illustratedArithmetic.character))
+    assert.deepEqual(drawn, new Set(BUBBLE_CHARACTERS))
+    assert.equal(drawn.size, 10)
+    await Promise.all([...drawn].map(slug => access(resolve(`public/lib/images/maths/collections/bulles/${slug}.webp`))))
 
     for (const [bubbleCount, bubbleTarget] of [[1, undefined], [14, 10], [24, 1], [24, 100]]) {
       const [sheet] = buildWorksheets([{ ...addition, exerciseType: 'addition-images-iii', count: 4, bubbleCount, bubbleTarget }], 41)
@@ -217,9 +225,19 @@ try {
 
   await test('fishing pairs one adjustable addition with each of ten different results', async () => {
     const { illustratedArithmeticValueEditor } = await server.ssrLoadModule('/src/math/libre-illustrated-arithmetic.ts')
-    const [sheet] = buildWorksheets([{ ...addition, exerciseType: 'addition-peche-aux-resultats', count: 1 }], 41)
+    const { fishingDecoys } = await server.ssrLoadModule('/src/math/illustrated-arithmetic.ts')
+    const { createRng } = await server.ssrLoadModule('/src/math/rng.ts')
+    const sheets = buildWorksheets([{ ...addition, exerciseType: 'addition-peche-aux-resultats', count: 5, fishingDecoyCount: 10 }], 41)
+    assert.equal(sheets.length, 1)
+    const [sheet] = sheets
+    assert.equal(sheet.items.length, 1)
     const [item] = sheet.items
-    const { sums, totals, mirroredFish } = item.illustratedArithmetic
+    const { sums, totals, mirroredFish, decoyCount } = item.illustratedArithmetic
+    assert.equal(decoyCount, 10)
+    const decoys = fishingDecoys(totals, createRng(41), decoyCount)
+    assert.equal(new Set(decoys).size, 10)
+    assert(decoys.every(value => !totals.includes(value)))
+    assert.deepEqual(fishingDecoys(totals, createRng(41), 0), [])
     assert.equal(sums.length, 10)
     assert.equal(new Set(totals).size, 10)
     assert.deepEqual(new Set(sums.map(([a, b]) => a + b)), new Set(totals))
@@ -232,6 +250,22 @@ try {
     const changed = model.change(0, next)
     assert.equal(changed.illustratedArithmetic.sums[0][0], next)
     assert(changed.illustratedArithmetic.totals.includes(next + sums[0][1]))
+  })
+
+  await test('line additions default to twelve questions and keep two columns with five terms', async () => {
+    const { worksheetBlockColumns } = await server.ssrLoadModule('/src/math/worksheet-columns.ts')
+    const exerciseType = 'addition-ligne'
+    const type = typesForTopic('addition').find(({ id }) => id === exerciseType)
+    assert.equal(type.preferredCount, 12)
+    assert.equal(type.preferredColumns, 2)
+    const config = { ...addition, exerciseType, count: type.preferredCount, columns: type.preferredColumns }
+    for (const terms of [undefined, 5]) {
+      const sheets = buildWorksheets([{ ...config, lineTermCount: terms }], 41)
+      const items = sheets.flatMap(sheet => sheet.items)
+      assert.equal(items.length, 12)
+      assert(sheets.every(sheet => sheet.blocks.every(block => worksheetBlockColumns(block) === 2)))
+      assert(items.every(item => (item.lineOperands?.length ?? 2) === (terms ?? 2)))
+    }
   })
 
   await test('TPM continues to generate the original addition theory', () => {

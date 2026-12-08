@@ -22,9 +22,12 @@ export const pictureMathTypes = {
   chocolate: 'multiplication-images-chocolat',
 } as const
 
-export const BEE_COLUMNS = [3, 4, 5, 6, 7] as const
-export const BEE_ROWS = [4, 5, 6, 7, 8, 9, 10, 11, 12] as const
+export const BEE_COLUMNS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const
+export const BEE_ROWS = [4, 5, 6, 7, 8] as const
 export const PYRAMID_LEVELS = [3, 4, 5] as const
+export const BLACKJACK_MAX_TARGET = 100
+export const BLACKJACK_OUTLINES = ['bleu', 'prune', 'foret', 'ocre', 'sarcelle',
+  'rouge', 'indigo', 'ardoise', 'bronze', 'rose'] as const
 export type PyramidVariant = 'base' | 'trous'
 
 export type PictureMathSettings = {
@@ -32,12 +35,14 @@ export type PictureMathSettings = {
   beeRows?: number
   pyramidLevels?: number
   pyramidVariant?: PyramidVariant
+  blackjackTarget?: number
+  blackjackCards?: 2 | 4
 }
 
 export function beeMazeSize(columns?: number, rows?: number) {
   return {
-    width: BEE_COLUMNS.find(value => value === columns) ?? 5,
-    height: BEE_ROWS.find(value => value === rows) ?? 9,
+    width: columns != null && Number.isFinite(columns) ? Math.max(BEE_COLUMNS[0], Math.min(BEE_COLUMNS.at(-1)!, Math.trunc(columns))) : 5,
+    height: rows != null && Number.isFinite(rows) ? Math.max(BEE_ROWS[0], Math.min(BEE_ROWS.at(-1)!, Math.trunc(rows))) : BEE_ROWS.at(-1)!,
   }
 }
 
@@ -45,7 +50,28 @@ const beeMaximum = { facile: 10, moyen: 100, avance: 1000 } satisfies Record<Dif
 export const beeColorTargets = (max: number) => [max - 2, max - 1, max]
 export function beeMazeInstruction(max = 10) {
   const [green, yellow, blue] = beeColorTargets(max)
-  return `Calcule les additions. Entoure en vert les résultats ${green}, en jaune les résultats ${yellow} et en bleu les résultats ${blue}. Trace le chemin de l’abeille à sa ruche en passant par les cases entourées.`
+  return [
+    'Calcule les additions.',
+    `Entoure en vert les résultats ${green}, en jaune les résultats ${yellow} et en bleu les résultats ${blue}.`,
+    'Trace le chemin de l’abeille à sa ruche en passant par les cases entourées.',
+  ].join('\n')
+}
+
+export function blackjackTarget(value = 30) {
+  return Number.isFinite(value) ? Math.max(0, Math.min(BLACKJACK_MAX_TARGET, Math.trunc(value))) : 30
+}
+
+export function blackjackInstruction(value?: number) {
+  return `Additionne les nombres sur les cartes. Complète la dernière carte pour faire ${blackjackTarget(value)}.`
+}
+
+export function pyramidRows(base: number[]) {
+  const rows = [base]
+  while (rows.at(-1)!.length > 1) {
+    const below = rows.at(-1)!
+    rows.push(below.slice(1).map((value, index) => below[index]! + value))
+  }
+  return rows
 }
 
 export function pyramidLevelCount(value?: number) {
@@ -64,7 +90,8 @@ type MazeCell = { text: string; route?: number; color?: number }
 export type PictureMathActivity =
   | { kind: 'bee' | 'paths' | 'maze'; width: number; height: number; cells: MazeCell[]; route: number[]; target?: number; beeTargetMax?: number }
   | { kind: 'pyramid'; rows: number[][]; given: number[]; example: boolean }
-  | { kind: 'thirty' | 'twenty'; values: number[]; hidden: number }
+  | { kind: 'thirty'; values: number[]; hidden: number; target?: number; outline?: typeof BLACKJACK_OUTLINES[number] }
+  | { kind: 'twenty'; values: number[]; hidden: number }
   | { kind: 'decompose'; formula: (number | string)[]; missing: number[]; example?: string }
   | { kind: 'keys'; doors: number[]; keys: Calculation[] }
   | { kind: 'birds'; bags: number[]; birds: { name: string; given: number[]; bags: number[]; total: number }[] }
@@ -166,15 +193,15 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
   if (!entry) return
   const kind = entry[0] as keyof typeof pictureMathTypes
   const eggCase = kind === 'eggs' ? int(rng, 0, 29) : 0
+  const outlines = kind === 'thirty' ? shuffle(rng, BLACKJACK_OUTLINES) : BLACKJACK_OUTLINES
   return Array.from({ length: count + (kind === 'pyramid' ? 1 : 0) }, (_, i) => {
     if (kind === 'bee') return bee(rng, difficulty, settings)
     if (kind === 'paths') return subtractionPaths(rng)
     if (kind === 'maze') return sumMaze(rng)
     if (kind === 'pyramid' || kind === 'bricks') {
       const example = kind === 'pyramid' && i === 0
-      const size = kind === 'pyramid' ? pyramidLevelCount(settings.pyramidLevels) : i % 2 === 0 ? 4 : 3
-      const rows = [Array.from({ length: size }, () => int(rng, 0, 9))]
-      while (rows.at(-1)!.length > 1) rows.push(rows.at(-1)!.slice(1).map((n, at) => n + rows.at(-1)![at]!))
+      const size = example ? 3 : kind === 'pyramid' ? pyramidLevelCount(settings.pyramidLevels) : i % 2 === 0 ? 4 : 3
+      const rows = pyramidRows(Array.from({ length: size }, () => int(rng, 0, 9)))
       const given = rows[0]!.map((_, at) => at)
       if (kind === 'bricks' ? i % 3 !== 0 : !example && settings.pyramidVariant === 'trous') {
         const missing = int(rng, 0, size - 1)
@@ -186,11 +213,19 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
         ...(example && { hideItemNumber: true, noPoints: true }),
       }
     }
-    if (kind === 'thirty' || kind === 'twenty') {
-      const target = kind === 'thirty' ? 30 : 20
-      const numbers = kind === 'thirty' ? [int(rng, 0, 30)] : [int(rng, 1, 7), int(rng, 1, 7), int(rng, 1, 6)]
-      const missing = target - sum(numbers)
-      const hidden = kind === 'thirty' ? 1 : int(rng, 0, 3)
+    if (kind === 'thirty') {
+      const target = blackjackTarget(settings.blackjackTarget)
+      const hidden = settings.blackjackCards === 4 ? 3 : 1
+      // Les coupures répartissent le total entre les cartes, y compris lorsque le total est petit.
+      const cuts = Array.from({ length: hidden }, () => int(rng, 0, target)).sort((a, b) => a - b)
+      const values = [...cuts, target].map((end, index) => end - (cuts[index - 1] ?? 0))
+      const shuffled = shuffle(rng, values)
+      return activity({ kind, values: shuffled, hidden, target, outline: outlines[i % outlines.length] }, String(shuffled[hidden]))
+    }
+    if (kind === 'twenty') {
+      const numbers = [int(rng, 1, 7), int(rng, 1, 7), int(rng, 1, 6)]
+      const missing = 20 - sum(numbers)
+      const hidden = int(rng, 0, 3)
       numbers.splice(hidden, 0, missing)
       return activity({ kind, values: numbers, hidden }, String(missing))
     }

@@ -18,6 +18,8 @@ export const mentalTypes = {
 export const TRAIL_MAX_COUNT = 25
 export const SQUIRREL_MIN = 20
 export const SQUIRREL_MAX = 9999
+export const SQUIRREL_MIN_SIDE = 3
+export const SQUIRREL_MAX_SIDE = 8
 
 type Statement = { text: string; correct: boolean }
 type Trail = { width: number; cells: string[]; path: number[] }
@@ -127,21 +129,12 @@ function adjacent(cell: number, width: number, height: number): number[] {
     row > 0 ? cell - width : -1, row + 1 < height ? cell + width : -1].filter(position => position >= 0)
 }
 
-function squirrelRoute(rng: Rng, width: number, height: number, length: number): number[] {
-  const start = pick(rng, [0, width - 1, (height - 1) * width, height * width - 1])
-  const firstNeighbors = adjacent(start, width, height)
-  const path = [start]
-  function visit() {
-    if (path.length === length) return true
-    for (const cell of shuffle(rng, adjacent(path.at(-1)!, width, height))) {
-      if (path.includes(cell) || (path.length > 1 && firstNeighbors.includes(cell))) continue
-      path.push(cell)
-      if (visit()) return true
-      path.pop()
-    }
-    return false
-  }
-  visit()
+function squirrelRoute(rng: Rng, width: number, height: number): number[] {
+  const fromTop = rng() < .5
+  const verticalStep = fromTop ? width : -width
+  const steps = shuffle(rng, [...Array<number>(width - 1).fill(1), ...Array<number>(height - 1).fill(verticalStep)])
+  const path = [fromTop ? 0 : (height - 1) * width]
+  for (const step of steps) path.push(path.at(-1)! + step)
   return path
 }
 
@@ -151,13 +144,24 @@ function growing(start: number, next: number, size: number): number[] {
   return sequence
 }
 
+export function squirrelDimensions(difficulty: Difficulty, maximum?: number, columns?: number, rows?: number) {
+  const limit = squirrelLimit(difficulty, maximum)
+  const sideBudget = growing(1, 2, 2 * SQUIRREL_MAX_SIDE - 1).filter(number => number < limit).length + 1
+  const dimension = (value: number, max: number) => Math.max(SQUIRREL_MIN_SIDE, Math.min(max, Math.trunc(value)))
+  const width = dimension(columns ?? (difficulty === 'avance' ? 7 : difficulty === 'facile' ? 4 : 5),
+    Math.min(SQUIRREL_MAX_SIDE, sideBudget - SQUIRREL_MIN_SIDE))
+  const height = dimension(rows ?? (difficulty === 'facile' ? 4 : 5), Math.min(SQUIRREL_MAX_SIDE, sideBudget - width))
+  return {
+    width, height,
+    maxWidth: Math.min(SQUIRREL_MAX_SIDE, sideBudget - height),
+    maxHeight: Math.min(SQUIRREL_MAX_SIDE, sideBudget - width),
+  }
+}
+
 function squirrel(config: PageConfig, difficulty: Difficulty, rng: Rng): MathItem {
-  const width = difficulty === 'avance' ? 7 : difficulty === 'facile' ? 4 : 5
-  const height = difficulty === 'facile' ? 4 : 5
+  const { width, height } = squirrelDimensions(difficulty, config.numberMax, config.squirrelColumns, config.squirrelRows)
   const maximum = squirrelLimit(difficulty, config.numberMax)
-  const preferredLength = difficulty === 'avance' ? 11 : difficulty === 'facile' ? 7 : 9
-  const length = Math.min(preferredLength + int(rng, -1, 1),
-    growing(1, 2, 13).filter(number => number < maximum).length)
+  const length = width + height - 1
   const startingValues: number[][] = []
   for (let first = 1; first <= 20; first++) {
     for (let second = first + 1; second <= 30; second++) {
@@ -166,7 +170,7 @@ function squirrel(config: PageConfig, difficulty: Difficulty, rng: Rng): MathIte
     }
   }
   const sequence = pick(rng, startingValues)
-  const path = squirrelRoute(rng, width, height, sequence.length)
+  const path = squirrelRoute(rng, width, height)
   const routeNumbers = new Map(path.map((cell, index) => [cell, sequence[index]!]))
   const unused = Array.from({ length: Math.min(maximum, sequence.at(-1)! + 11) }, (_, i) => i + 1)
     .filter(value => !sequence.includes(value))
@@ -306,7 +310,7 @@ function filledTray(kind: 'pastries' | 'chocolates', difficulty: Difficulty, rng
 export function mentalPracticeItems(config: PageConfig, difficulty: Difficulty, rng: Rng): MathItem[] | undefined {
   const type = config.exerciseType
   if (!Object.values<string>(mentalTypes).includes(type)) return undefined
-  const count = Math.max(1, Math.min(config.count, TRAIL_MAX_COUNT))
+  const count = type === mentalTypes.squirrel ? 1 : Math.max(1, Math.min(config.count, TRAIL_MAX_COUNT))
   if (type === mentalTypes.sums || type === mentalTypes.differences) return truthQuestions(type, count, difficulty, rng)
   if (type === mentalTypes.closest) return closestDifferences(count, difficulty, rng)
   const used = new Set<string>()

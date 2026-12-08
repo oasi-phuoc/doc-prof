@@ -83,23 +83,23 @@
 .calculation-chain li:not(:last-child)::after { content: '→'; position: absolute; right: -.47em; top: .27em; color: #1f526c; font-weight: 800; }
 .calculation-chain li:nth-child(4n)::after { content: '↙'; right: .1em; top: auto; bottom: -.8em; }
 .exercise-item:nth-child(2n) .calculation-chain li { background: #fff7ed; border-color: #c38758; }
-.sheet-body:has(> [data-exercise-type="addition-images-iii"]):has(+ .doc-footer) {
+.sheet-body:has(> :is([data-exercise-type="addition-images-iii"], [data-exercise-type="addition-peche-aux-resultats"], [data-exercise-type="addition-images-abeille"])):has(+ .doc-footer) {
   padding-block-end: 25px;
 }
-.sheet-body > [data-exercise-type="addition-images-iii"],
-.sheet-body [data-exercise-type="addition-images-iii"] .exercise-grid {
+.sheet-body > :is([data-exercise-type="addition-images-iii"], [data-exercise-type="addition-peche-aux-resultats"], [data-exercise-type="addition-images-abeille"]),
+.sheet-body :is([data-exercise-type="addition-images-iii"], [data-exercise-type="addition-peche-aux-resultats"], [data-exercise-type="addition-images-abeille"]) .exercise-grid {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
   min-height: 0;
 }
-.sheet-body [data-exercise-type="addition-images-iii"] .exercise-item {
+.sheet-body :is([data-exercise-type="addition-images-iii"], [data-exercise-type="addition-peche-aux-resultats"], [data-exercise-type="addition-images-abeille"]) .exercise-item {
   flex: 1 1 0;
   align-self: stretch;
   align-items: stretch;
   min-height: 0;
 }
-.sheet-body [data-exercise-type="addition-images-iii"] .item-content { display: flex; }
+.sheet-body :is([data-exercise-type="addition-images-iii"], [data-exercise-type="addition-peche-aux-resultats"], [data-exercise-type="addition-images-abeille"]) .item-content { display: flex; }
 .bubble-sums {
   --bubble-character-width: 88.5mm;
   --bubble-character-height: 66mm;
@@ -151,13 +151,14 @@
   grid-template-columns: minmax(0, 34mm) minmax(0, 1fr) minmax(0, 34mm);
   gap: .5em;
   align-items: stretch;
+  min-height: 0;
 }
-.fishing-rods, .fishing-sums {
+.fishing-rods {
   display: grid;
-  grid-template-rows: repeat(5, minmax(16mm, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
   gap: .35em;
+  padding: .3em 0;
 }
-.fishing-rods { padding: .3em 0; }
 .fishing-rod { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .15em; text-align: center; }
 .fishing-rods-right .fishing-rod { grid-template-columns: auto 1fr; }
 .fishing-rod img { width: 15mm; height: auto; }
@@ -166,24 +167,58 @@
 .fishing-calculation { font-size: .85em; line-height: 1.15; white-space: nowrap; }
 .fishing-calculation strong { display: block; color: #215d45; }
 .fishing-sums {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  justify-items: center;
-  padding: .3em;
+  position: relative;
+  container-type: size;
+  min-height: 0;
   border: 1px solid var(--ink);
   border-radius: .4em;
 }
-.fishing-fish { position: relative; display: grid; align-items: center; justify-items: center; width: 100%; }
-.fishing-fish img { width: min(100%, 34mm); height: 15mm; object-fit: contain; }
+.fishing-fish {
+  --fish-size: min(44mm, var(--fish-width), calc(var(--fish-height) * 452 / 304));
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: var(--fish-size);
+  aspect-ratio: 452 / 304;
+}
+.fishing-fish img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .fishing-fish[data-mirrored] img { transform: scaleX(-1); }
-.fishing-fish span { position: absolute; left: 45%; transform: translateX(-50%); font-weight: 700; }
+.fishing-fish span {
+  position: absolute;
+  left: 45%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: min(1em, calc(var(--fish-size) / 5));
+  font-weight: 700;
+  line-height: 1;
+}
 .fishing-fish[data-mirrored] span { left: 55%; }
 .chain-value { color: #215d45; }
 .dice-comparison { width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .3em; padding: .35em .2em .45em; border: 1px solid #9bbdcb; border-radius: .45em; background: #eaf6fa; }
 .dice-comparison > div { display: grid; justify-items: center; gap: .36em; }
-.dice-roll { display: flex; gap: .25em; align-items: center; }
-.number-die { display: grid; place-content: center; width: 1.2em; height: 1.2em; border: 1px solid #53687c; border-radius: .15em; background: #fff; box-shadow: .11em -.1em #c8d7e1; font-weight: 650; }
-.number-die:nth-child(2) { transform: translateY(-.12em); }
-.number-die[data-correct] { background: #d3f0e0; color: #20513f; }
+.dice-roll {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .18em;
+  width: min(100%, 42mm);
+}
+.number-die { position: relative; display: block; aspect-ratio: 1; }
+.number-die img { display: block; width: 100%; height: 100%; }
+.number-die-face {
+  position: absolute;
+  inset: 18% 20% 12% 17%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  place-items: center;
+}
+.number-die-face [data-pip] {
+  width: 54%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #25232b;
+  print-color-adjust: exact;
+}
+.number-die[data-correct] { outline: 1px solid #357951; border-radius: .3em; }
 .a5-half .bag-art { width: min(100%, 24mm); }
 .a5-half .bag-arithmetic-figure { min-height: 21mm; }
 .a5-half .bag-label .bag-objects > img { width: 2.1mm; height: 2.1mm; }
@@ -197,8 +232,6 @@
   grid-template-columns: minmax(0, 27mm) minmax(0, 1fr) minmax(0, 27mm);
   gap: .25em;
 }
-.a5-half :is(.fishing-rods, .fishing-sums) { grid-template-rows: repeat(5, minmax(10mm, 1fr)); gap: .2em; }
+.a5-half .fishing-rods { gap: .2em; }
 .a5-half .fishing-rod img { width: 10mm; }
 .a5-half .fishing-calculation { font-size: .72em; }
-.a5-half .fishing-fish img { height: 10mm; }
-.a5-half .fishing-fish span { font-size: .85em; }

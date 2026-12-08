@@ -1,5 +1,5 @@
 import { inlineOp } from './column-arith'
-import { createRng, int, shuffle, type Rng } from './rng'
+import { createRng, int, pick, shuffle, type Rng } from './rng'
 import type { ArithOp, MathItem } from './types'
 
 export const PICTURE_ADDITIONS = 'addition-images'
@@ -13,9 +13,23 @@ export const DEFAULT_BUBBLE_COUNT = 20
 export const MAX_BUBBLE_COUNT = 24
 export const DEFAULT_BUBBLE_TARGET = 10
 export const MAX_BUBBLE_TARGET = 100
+export const BUBBLE_CHARACTERS = [
+  'bulles-jeune-adulte-boucles',
+  'bulles-jeune-adulte-coupe-carree',
+  'bulles-jeune-adulte-foulard',
+  'bulles-jeune-adulte-tresses',
+  'bulles-jeune-adulte-rousse',
+  'bulles-jeune-adulte-blonde',
+  'bulles-jeune-adulte-cheveux-longs',
+  'bulles-jeune-adulte-torsades',
+  'bulles-jeune-adulte-cheveux-courts',
+  'bulles-jeune-adulte-chignon',
+] as const
 export const FISHING_ADDITION = 'addition-peche-aux-resultats'
 export const FISHING_COUNT = 10
 export const FISHING_MAX_TOTAL = 100
+export const MAX_FISHING_DECOYS = 10
+const DEFAULT_FISHING_DECOYS = 4
 export const CALCULATION_CHAIN = 'soustraction-chaines-de-calcul'
 export const DICE_TOTALS = 'addition-completer-des'
 export type DiceOutcome = 'wins' | 'loses'
@@ -68,8 +82,8 @@ const choiceOperators: Readonly<Record<string, ArithOp>> = {
 
 export type IllustratedArithmetic =
   | { kind: 'dice'; players: [number[], number[]]; blanks: number[] }
-  | { kind: 'bubbles'; sums: [number, number][]; target?: number }
-  | { kind: 'fishing'; sums: [number, number][]; totals: number[]; mirroredFish?: boolean[] }
+  | { kind: 'bubbles'; sums: [number, number][]; target?: number; character?: typeof BUBBLE_CHARACTERS[number] }
+  | { kind: 'fishing'; sums: [number, number][]; totals: number[]; mirroredFish?: boolean[]; decoyCount?: number }
   | { kind: 'chain'; start: number; changes: number[] }
   | { kind: 'signs'; numbers: number[]; signs: string[] }
   | { kind: 'choice'; choices: number[] }
@@ -91,9 +105,32 @@ export function fishingOrientations(rng: Rng) {
   return shuffle(rng, Array.from({ length: FISHING_COUNT }, (_, index) => index < FISHING_COUNT / 2))
 }
 
-export function normalizeFishingAddition(item: MathItem): MathItem {
+export function fishingDecoyCount(value = DEFAULT_FISHING_DECOYS) {
+  return Number.isFinite(value) ? Math.max(0, Math.min(MAX_FISHING_DECOYS, Math.trunc(value))) : DEFAULT_FISHING_DECOYS
+}
+
+export function fishingInstruction(requestedDecoys?: number) {
+  const instruction = 'Calcule chaque addition. Relie la canne au poisson qui porte le résultat.'
+  return fishingDecoyCount(requestedDecoys) ? `${instruction} Certains poissons ne correspondent à aucune canne.` : instruction
+}
+
+export function fishingDecoys(totals: readonly number[], rng: Rng, requestedDecoys?: number): number[] {
+  const count = fishingDecoyCount(requestedDecoys)
+  if (count === 0) return []
+  const used = new Set(totals)
+  const unused = Array.from({ length: FISHING_MAX_TOTAL + 1 }, (_, value) => value).filter(value => !used.has(value))
+  const nearby = unused.filter(value => totals.some(total => Math.abs(total - value) <= 2))
+  const close = new Set(nearby)
+  return [...shuffle(rng, nearby), ...shuffle(rng, unused.filter(value => !close.has(value)))].slice(0, count)
+}
+
+export function normalizeFishingAddition(item: MathItem, requestedDecoys?: number): MathItem {
   const fishing = item.illustratedArithmetic
-  if (fishing?.kind !== 'fishing' || fishing.sums.length === FISHING_COUNT && fishing.totals.length === FISHING_COUNT) return item
+  if (fishing?.kind !== 'fishing') return item
+  const decoyCount = fishingDecoyCount(requestedDecoys ?? fishing.decoyCount)
+  if (fishing.sums.length === FISHING_COUNT && fishing.totals.length === FISHING_COUNT) {
+    return decoyCount === fishing.decoyCount ? item : { ...item, illustratedArithmetic: { ...fishing, decoyCount } }
+  }
   const sumsByTotal = new Map<number, [number, number]>()
   for (const pair of fishing.sums) {
     const total = pair[0] + pair[1]
@@ -105,7 +142,7 @@ export function normalizeFishingAddition(item: MathItem): MathItem {
   const sums = [...sumsByTotal.values()].slice(0, FISHING_COUNT)
   const possible = new Set(sums.map(([a, b]) => a + b))
   const totals = [...fishing.totals.filter(total => possible.delete(total)), ...possible]
-  return { ...item, illustratedArithmetic: { ...fishing, sums, totals },
+  return { ...item, illustratedArithmetic: { ...fishing, sums, totals, decoyCount },
     answer: sums.map(([a, b]) => `${a} + ${b} = ${a + b}`).join(', ') }
 }
 
@@ -196,7 +233,7 @@ export function illustratedArithmeticItems(type: string, count: number, rng: Rng
     const correct = shuffle(rng, good).slice(0, correctCount)
     const sums = shuffle(rng, [...correct, ...shuffle(rng, other).slice(0, total - correctCount)])
     return [{
-      layout: 'text', illustratedArithmetic: { kind: 'bubbles', sums, target },
+      layout: 'text', illustratedArithmetic: { kind: 'bubbles', sums, target, character: pick(rng, BUBBLE_CHARACTERS) },
       answer: correct.map(([a, b]) => `${a} + ${b}`).join(', '),
     }]
   }

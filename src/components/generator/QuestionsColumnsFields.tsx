@@ -1,6 +1,6 @@
-import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount } from '@/math/arithmetic-pictures'
-import { bubbleCount, bubbleTarget, FISHING_ADDITION, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, PICTURE_ADDITIONS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
-import { isArithmeticTrail, mentalTypes } from '@/math/mental-practice'
+import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount } from '@/math/arithmetic-pictures'
+import { bubbleCount, bubbleTarget, FISHING_ADDITION, fishingDecoyCount, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_FISHING_DECOYS, PICTURE_ADDITIONS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
+import { isArithmeticTrail, mentalTypes, squirrelDimensions, SQUIRREL_MIN_SIDE } from '@/math/mental-practice'
 import { isWorksheetPractice } from '@/math/worksheet-practice'
 import { isMeasurementWorkshop } from '@/math/measurement-workshop'
 import { chartExerciseTypes } from '@/math/reading-charts'
@@ -270,7 +270,11 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const hideTcmCscColumns = activeBlock.exerciseType.startsWith('tcm-csc-') && !['tcm-csc-ex07', 'tcm-csc-ex10', 'tcm-csc-ex11'].includes(activeBlock.exerciseType)
   const grammarSituations=activeBlock.grammarPresentation==='scenario-set'
   const isTrail = isArithmeticTrail(activeBlock.exerciseType)
+  const isSquirrel = activeBlock.exerciseType === mentalTypes.squirrel
+  const squirrelSize = squirrelDimensions(activeBlock.difficulty ?? 'moyen', activeBlock.numberMax,
+    activeBlock.squirrelColumns, activeBlock.squirrelRows)
   const countsBubbles = activeBlock.exerciseType === SUM_BUBBLES
+  const countsFishingDecoys = activeBlock.exerciseType === FISHING_ADDITION
   const sizesBeeMaze = activeBlock.exerciseType === pictureMathTypes.bee
   const sizesPyramid = activeBlock.exerciseType === pictureMathTypes.pyramid
   const beeSize = beeMazeSize(activeBlock.beeColumns, activeBlock.beeRows)
@@ -456,7 +460,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 <option value="normal">Normal</option>
                 <option value="falc">FALC</option>
               </SelectBox>}
-              {countsBubbles || mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
+              {countsBubbles || countsFishingDecoys || isSquirrel || mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
               (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? activeBlock.santeListeningTrack === 'phrases'
                 : santePracticeForType(activeBlock.exerciseType)?.kind === 'ecouter') && Boolean(activeBlock.santeListeningPhrases?.length) ||
               activeBlock.grammarPresentation==='document-set' || activeBlock.grammarSupportId || grammarAudioOnly || isPhraseChart ||
@@ -560,6 +564,24 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     onChange={event => updatePage({ ...clearLibreContentFreeze(), bubbleTarget: bubbleTarget(Number(event.target.value)) })} />
                 </div>
               </>}
+              {countsFishingDecoys && <div className="select-shell">
+                <label htmlFor={quantityId}>Nombre de poissons leurres</label>
+                <input id={quantityId} type="number" className="pill-input" min={0} max={MAX_FISHING_DECOYS} step={1}
+                  value={fishingDecoyCount(activeBlock.fishingDecoyCount)}
+                  onChange={event => updatePage({ fishingDecoyCount: fishingDecoyCount(Number(event.target.value)) })} />
+              </div>}
+              {isSquirrel && <>
+                <SelectBox label="Colonnes d’arbres" value={String(squirrelSize.width)}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), squirrelColumns: Number(value) })}>
+                  {Array.from({ length: squirrelSize.maxWidth - SQUIRREL_MIN_SIDE + 1 }, (_, i) => i + SQUIRREL_MIN_SIDE)
+                    .map(value => <option key={value} value={value}>{value}</option>)}
+                </SelectBox>
+                <SelectBox label="Rangées d’arbres" value={String(squirrelSize.height)}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), squirrelRows: Number(value) })}>
+                  {Array.from({ length: squirrelSize.maxHeight - SQUIRREL_MIN_SIDE + 1 }, (_, i) => i + SQUIRREL_MIN_SIDE)
+                    .map(value => <option key={value} value={value}>{value}</option>)}
+                </SelectBox>
+              </>}
               {sizesBeeMaze && <>
                 <SelectBox label="Colonnes de la ruche" value={String(beeSize.width)}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), beeColumns: Number(value) })}>
@@ -569,6 +591,19 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), beeRows: Number(value) })}>
                   {BEE_ROWS.map(rows => <option key={rows} value={rows}>{rows}</option>)}
                 </SelectBox>
+              </>}
+              {activeBlock.exerciseType === pictureMathTypes.thirty && <>
+                <SelectBox label="Nombre de cartes" value={String(activeBlock.blackjackCards ?? 2)}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), blackjackCards: value === '4' ? 4 : 2 })}>
+                  <option value="2">Deux cartes</option>
+                  <option value="4">Quatre cartes</option>
+                </SelectBox>
+                <div className="select-shell">
+                  <label htmlFor={`${quantityId}-blackjack`}>Total à obtenir</label>
+                  <input id={`${quantityId}-blackjack`} type="number" className="pill-input" min={0} max={BLACKJACK_MAX_TARGET} step={1}
+                    value={blackjackTarget(activeBlock.blackjackTarget)}
+                    onChange={event => updatePage({ ...clearLibreContentFreeze(), blackjackTarget: blackjackTarget(Number(event.target.value)) })} />
+                </div>
               </>}
               {sizesPyramid && <>
                 <SelectBox label="Variante" value={activeBlock.pyramidVariant ?? 'base'}

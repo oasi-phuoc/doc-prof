@@ -7,7 +7,7 @@ import { COMPARISON_TOPIC, comparisonTypes } from './comparison'
 import { mentalTypes, TRAIL_MAX_COUNT } from './mental-practice'
 import { COUNTING_TOPIC, ENUMERATION_TOPIC } from './counting'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
-import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyPyramidBricksPractice, measurementPractices, multiplicationPicturePractices, subtractionPicturePractices } from './picture-exercise-catalog'
+import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyPyramidBricksPractice, measurementPractices, multiplicationPicturePractices, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
 import { ADDITION_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, mentalStrategyTheories } from './theory-lessons'
@@ -17,7 +17,7 @@ import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
 import { BASE_TEN_EXCHANGES, COLOR_BEAMS_MAX_DISCS, COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, LARGE_COLLECTIONS, NUMBER_PLACEMENT_MAX_QUESTIONS, NUMBER_RIDDLES, NUMBER_SEQUENCES_TOPIC, NUMBER_TAGS, THROWING_GAME, THROWING_GAME_MAX_QUESTIONS } from './numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, RIGHT_ANGLE_WORKSHOP, SUPERPOSITION_WORKSHOP, SYMMETRY_WORKSHOP } from './geometry-workshop'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
-import { BAG_ADD, BAG_ADD_MAX_MOVED, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, MISSING_NUMBER_TYPES, MISSING_SIGNS, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, SUM_BUBBLES } from './illustrated-arithmetic'
+import { BAG_ADD, BAG_ADD_MAX_MOVED, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, fishingInstruction, MISSING_NUMBER_TYPES, MISSING_SIGNS, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, PROBLEM_CHOICE_COUNT, PROBLEM_READING_COUNT, READ_PROBLEM, READ_PROBLEM_INSTRUCTION, UNDERSTAND_PROBLEM, UNDERSTAND_PROBLEM_INSTRUCTION } from './problem-study'
 import { SUBTRACTION_IMAGES } from './subtraction-objects'
 import { subtractionTheories } from './subtraction-theory'
@@ -215,6 +215,7 @@ const archivedComparisonIds = new Set<string>([comparisonTypes.symbol, compariso
   comparisonTypes.ascending, comparisonTypes.descending, comparisonTypes.tickets, 'comparaison-balancoires'])
 
 const archivedMathPractices = [
+  legacyAdditionMazePractice,
   legacyPyramidBricksPractice,
   ...worksheetPracticeTypes.filter(({ id }) => archivedWorksheetPracticeIds.has(id)),
   ...comparisonPractices.filter(({ id }) => archivedComparisonIds.has(id)),
@@ -597,18 +598,18 @@ export const exerciseTypes: ExerciseType[] = [
   t(PICTURE_ADDITIONS, 'addition', 'Additions en images', `Additionner deux groupes d’objets, avec un total de ${PICTURE_ADDITION_MAX_TOTAL} au maximum.`, 'Compte les objets. Écris le total.', 'ligne', { preferredColumns: 1, preferredCount: 6, maxCount: 10, supportsNumberRange: false }),
   t(BAG_ADD, 'addition', 'Addition en images II', `Ajouter de 1 à ${BAG_ADD_MAX_MOVED} sucreries au contenu d’un sac de 1 à 100 sucreries.`,
     'Lis le nombre sur le sac. Compte les sucreries dans le cadre. Écris le total.', 'ligne',
-    { preferredColumns: 1, preferredCount: 6, maxCount: 24, supportsNumberRange: false }),
+    { preferredColumns: 1, preferredCount: 5, maxCount: 24, supportsNumberRange: false }),
   t(SUM_BUBBLES, 'addition', 'Addition en images III', 'Reconnaître les additions qui font 10.',
     'Colorie toutes les bulles qui font 10.', 'ligne',
     { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(FISHING_ADDITION, 'addition', 'La pêche aux résultats', 'Relier une addition à son résultat.',
-    'Calcule l’addition de chaque canne. Relie la canne au poisson qui porte le résultat.', 'ligne',
-    { preferredColumns: 1, preferredCount: 1, maxCount: 5, supportsNumberRange: false }),
+    fishingInstruction(), 'ligne', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   ...additionPicturePractices,
-  t(mentalTypes.squirrel, 'addition', 'Écureuil · Le chemin des sommes', 'Trouver le chemin jusqu’au nid.',
+  t(mentalTypes.squirrel, 'addition', 'Écureuil', 'Trouver le chemin jusqu’au nid.',
     'Trace le chemin de l’écureuil. Avance vers un arbre voisin. À partir du troisième arbre, chaque nombre est la somme des deux précédents. Avance en haut, en bas, à gauche ou à droite.',
-    'texte', { preferredColumns: 1, preferredCount: 1, maxCount: TRAIL_MAX_COUNT, supportsNumberRange: false }),
-  t('addition-ligne', 'addition', 'En ligne', 'Calculer 46 + 37 = ?', 'Calculez chaque addition.', 'ligne'),
+    'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  t('addition-ligne', 'addition', 'En ligne', 'Calculer 46 + 37 = ?', 'Calculez chaque addition.', 'ligne',
+    { preferredColumns: 2, preferredCount: 12 }),
   t(DICE_TOTALS, 'addition', 'Compléter les dés', 'Compléter deux lancers pour que Tina gagne ou perde.',
     'Tina joue avec Ali. Elle gagne toujours. Complète les dés.', 'ligne',
     { preferredColumns: 2, preferredCount: 10, maxCount: 24, supportsNumberRange: false }),

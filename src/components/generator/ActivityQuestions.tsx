@@ -10,6 +10,18 @@ const ACTIONS = [
   { key: 'remove', label: 'Supprimer', path: 'M4 6h16M9 6V3h6v3M6 6l1 14h10l1-14M10 10v6m4-6v6' },
 ] as const
 
+export function QuestionLockIcon({ locked }: { locked: boolean }) {
+  return <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+    <rect x="3.5" y="7" width="9" height="7" rx="1.5" />
+    <path d={locked ? 'M5.5 7V4.5a2.5 2.5 0 0 1 5 0V7' : 'M5.5 7V4.5a2.5 2.5 0 0 1 5 0'} />
+  </svg>
+}
+
+export function QuestionRemoveIcon() {
+  return <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.75"
+    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ACTIONS[3].path} /></svg>
+}
+
 export type QuestionActions = Partial<Record<typeof ACTIONS[number]['key'], () => void>>
 
 export function editableItemQuestion(items: MathItem[], index: number, onChange: (items: MathItem[]) => void, maxQuestions?: number) {
@@ -97,10 +109,7 @@ export function ActivityQuestions<T>({ items, question, children, as: List = 'ul
                 <button type="button" className="activity-question-lock" aria-label={`Verrou de la question ${number}`}
                   aria-pressed={Boolean(locked)} title={locked ? `Déverrouiller la question ${number}` : `Verrouiller la question ${number}`}
                   onClick={toggleLock}>
-                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                    <rect x="3.5" y="7" width="9" height="7" rx="1.5" />
-                    <path d={locked ? 'M5.5 7V4.5a2.5 2.5 0 0 1 5 0V7' : 'M5.5 7V4.5a2.5 2.5 0 0 1 5 0'} />
-                  </svg>
+                  <QuestionLockIcon locked={Boolean(locked)} />
                 </button>
               )}
             </div>

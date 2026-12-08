@@ -112,7 +112,7 @@
 .picture-number-line, .picture-dot-scene { display: block; width: 100%; }
 .picture-number-line { max-height: 27mm; }
 .picture-number-line :is(line, path, rect, circle), .picture-crossword rect { stroke: #343039; stroke-width: 1; fill: white; }
-.picture-number-line :is(text), .picture-crossword text, .picture-honeycomb text { text-anchor: middle; dominant-baseline: central; font-family: 'ClairFLE Lecture', Arial, sans-serif; }
+.picture-number-line :is(text), .picture-crossword text { text-anchor: middle; dominant-baseline: central; font-family: 'ClairFLE Lecture', Arial, sans-serif; }
 .picture-number-line text { font-size: 10px; }
 .picture-dot-scene text { font-size: 7.5px; font-weight: 700; }
 .picture-svg-solution { color: #154e84; fill: #154e84; font-weight: 700; }
@@ -148,23 +148,79 @@
 .picture-pyramid p { margin: 0; }
 .picture-pyramid .picture-answer { width: clamp(4mm, 2em, 7mm); height: 5.8mm; border-color: #af7336; }
 [data-exercise-type="addition-images-pyramides"] .picture-pyramid .picture-answer {
-  flex: 0 0 21mm;
-  width: 21mm;
-  height: 17.4mm;
-  font-size: 1.15em;
+  flex: 0 0 10.5mm;
+  width: 10.5mm;
+  height: 8.7mm;
+}
+.picture-pyramid-calculation {
+  display: grid;
+  text-align: center;
+  white-space: nowrap;
+  font-size: min(.7em, 2.95mm);
+  line-height: 1.07;
 }
 .picture-pyramid .picture-answer.is-given { background: #f9e2a6; }
 .picture-complement { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm; max-width: 20mm; margin: auto; }
 .picture-complement .picture-answer { min-width: 6mm; }
-.picture-complement.is-thirty .picture-answer { border-radius: 50%; width: 8mm; height: 8mm; border-color: #a85146; }
+.picture-blackjack {
+  display: grid;
+  grid-template-columns: repeat(var(--card-pairs), minmax(0, 1fr));
+  gap: .24em;
+  width: min(100%, calc(46mm * var(--card-pairs)));
+  margin: 0 auto;
+  print-color-adjust: exact;
+}
+.picture-blackjack-pair { position: relative; }
+.picture-blackjack-pair > img { display: block; width: 100%; height: auto; }
+.picture-blackjack-face {
+  position: absolute;
+  inset: 3% auto 3% 2%;
+  display: grid;
+  place-items: center;
+  width: 45%;
+  border: 2px solid #395f8f;
+  border-radius: .35em;
+  background: #fff;
+  color: #222;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.picture-blackjack-face:last-child { inset-inline-start: 53%; }
+.picture-blackjack[data-outline="prune"] .picture-blackjack-face { border: 3px double #704671; }
+.picture-blackjack[data-outline="foret"] .picture-blackjack-face { border: 2px dashed #38654b; }
+.picture-blackjack[data-outline="ocre"] .picture-blackjack-face { border: 2px dotted #8f5b27; }
+.picture-blackjack[data-outline="sarcelle"] .picture-blackjack-face { border: 2px solid #327478; border-radius: .7em .2em; }
+.picture-blackjack[data-outline="rouge"] .picture-blackjack-face { border: 2px solid #973c48; border-block-width: 3px; }
+.picture-blackjack[data-outline="indigo"] .picture-blackjack-face { border: 2px solid #554c9d; border-inline-width: 3px; }
+.picture-blackjack[data-outline="ardoise"] .picture-blackjack-face { border: 3px ridge #636f7e; }
+.picture-blackjack[data-outline="bronze"] .picture-blackjack-face { border: 3px groove #8e624a; }
+.picture-blackjack[data-outline="rose"] .picture-blackjack-face { border: 2px solid #8f536c; border-radius: .8em; }
 .picture-complement.is-twenty .picture-answer { border-radius: .8mm; height: 8mm; background: #fff0c5; border-color: #8e7237; }
 .picture-example { display: inline-block; border: 1px solid #8a7477; padding: .5mm 1mm; }
 .picture-decompose p { margin: .5mm 0; }
 .picture-decompose .picture-answer { min-width: 4.7mm; }
-.picture-bee { width: min(100%, calc(16mm * var(--bee-columns))); margin-inline: auto; }
-.picture-honeycomb { width: 100%; max-height: 110mm; display: block; }
-.picture-honeycomb text { font-size: 7.6px; }
-.picture-honeycomb[data-large-numbers] text { font-size: 6.2px; }
+.picture-bee {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  min-height: 0;
+}
+.picture-honeycomb {
+  --bee-text-width-factor: .32;
+  position: relative;
+  container-type: size;
+  min-height: 0;
+}
+.picture-honeycomb[data-large-numbers] { --bee-text-width-factor: .23; }
+.picture-honeycomb svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.picture-honeycomb-number {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: min(1.2em, calc(100cqw / var(--bee-columns) * var(--bee-text-width-factor)),
+    calc(100cqh / var(--bee-rows) * .4));
+  line-height: 1.1;
+  white-space: nowrap;
+}
 .picture-maze-icon { display: flex; align-items: center; justify-content: center; gap: 1mm; font-weight: 700; }
 .picture-maze-icon .picture-sprite { width: 14mm; }
 .picture-square-maze { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1mm; margin: 1mm auto; max-width: 112mm; }
@@ -190,14 +246,69 @@
 .picture-key strong { color: var(--picture-answer); }
 .picture-door .picture-sprite { width: 14mm; }
 .picture-link-dot { width: 1.5mm; height: 1.5mm; display: inline-block; background: #44404a; border-radius: 50%; flex-shrink: 0; }
-.picture-bird-bags { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-items: center; }
-.picture-bird-bags > span { position: relative; display: grid; justify-items: center; }
-.picture-bird-bags .picture-sprite { width: 12mm; }
-.picture-bird-bags strong { position: absolute; top: 48%; }
-.picture-feeder-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1mm; margin-top: 14mm; }
+.picture-feeders { --seed-arc-rise: 17mm; }
+.picture-bird-bags {
+  display: grid;
+  grid-template-columns: repeat(var(--seed-bag-count), minmax(0, 1fr));
+  align-items: start;
+  gap: .7mm;
+}
+.picture-bird-bags > span {
+  display: grid;
+  justify-items: center;
+  margin-block-start: calc(var(--seed-bag-drop) * var(--seed-arc-rise));
+}
+.picture-seed-bag {
+  position: relative;
+  display: block;
+  width: min(100%, 20mm);
+  container-type: inline-size;
+}
+.picture-seed-bag > strong {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 58%;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--purple);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: clamp(.54em, 26cqi, 1.05em);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  print-color-adjust: exact;
+}
+.picture-feeders .picture-link-dot {
+  width: 1.8mm;
+  height: 1.8mm;
+  border: 1px solid var(--purple);
+  background: #fff;
+}
+.picture-feeder-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 2mm;
+  margin-top: 13mm;
+}
 .picture-feeder-cards > section { display: grid; justify-items: center; text-align: center; }
-.picture-feeder-cards p { margin: 0; }
-.picture-feeder-cards .picture-sprite { width: 16mm; }
+.picture-feeder-target {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+}
+.picture-feeder-bird { width: min(100%, 31mm); }
+.picture-feeder-target .picture-seed-bag { width: min(100%, 24mm); }
+.picture-feeder-given, .picture-feeder-solution { display: flex; justify-content: center; gap: 1mm; }
+.picture-feeder-given .picture-seed-bag, .picture-feeder-solution .picture-seed-bag { width: 11mm; }
+.picture-feeder-solution { border-top: 1px dashed var(--purple); margin-top: 1mm; }
+.a5-half .picture-feeders { --seed-arc-rise: 11mm; }
+.a5-half .picture-feeder-cards { margin-top: 8mm; }
 .picture-bird-1 { filter: hue-rotate(22deg); }
 .picture-bird-2 { filter: hue-rotate(-60deg); }
 .picture-pirate-chest { display: flex; align-items: center; gap: 3mm; }
@@ -255,7 +366,6 @@
 :is(.a5-half, .a5-preview-half) .comparison-in-use img { height: 55mm; }
 :is(.a5-half, .a5-preview-half) .comparison-object-group { grid-template-columns: repeat(3, minmax(0, 4mm)); min-height: 8mm; }
 :is(.a5-half, .a5-preview-half) .picture-ruler { max-height: 21mm; }
-:is(.a5-half, .a5-preview-half) .picture-honeycomb { max-height: 87mm; }
 :is(.a5-half, .a5-preview-half) .picture-parcel { max-width: 14.5mm; }
 :is(.a5-half, .a5-preview-half) .picture-pair { min-height: 15mm; }
 :is(.a5-half, .a5-preview-half) .picture-teen-comparison { width: min(100%, 25mm); }
@@ -287,7 +397,6 @@
 .a5-half .picture-order-cue .picture-sprite { max-width: 11mm; }
 .a5-half .picture-lotto-cards { gap: 2mm; }
 .a5-half .picture-lotto-groups > div { min-height: 18mm; padding: .8mm; }
-.a5-half .picture-honeycomb { max-height: 74mm; }
 .a5-half .picture-maze-icon .picture-sprite { width: 11mm; }
 
 .a5-half .picture-crossword svg { max-height: 89mm; }

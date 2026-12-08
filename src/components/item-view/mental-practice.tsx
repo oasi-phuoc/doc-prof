@@ -66,6 +66,10 @@ export function MentalTable({ items, offset, show, evaluation }: {
   </table>
 }
 
+function SquirrelExampleTree({ value }: { value: number }) {
+  return <span className="mental-example-tree"><Illustration name="arbre" /><b>{value}</b></span>
+}
+
 function TrailView({ activity, show }: { activity: Extract<MentalPractice, { trail: unknown }>; show: boolean }) {
   const { width, cells, path } = activity.trail
   const height = cells.length / width
@@ -76,7 +80,10 @@ function TrailView({ activity, show }: { activity: Extract<MentalPractice, { tra
       <Illustration name={squirrel ? 'ecureuil' : 'grenouille'} alt={squirrel ? 'Un écureuil sur une branche' : 'Une grenouille au bord de l’eau'} />
       {squirrel ? <div>
         <p>Pars de l’arbre <b>{cells[path[0]!]}</b>. Rejoins le nid sur l’arbre <b>{cells[path.at(-1)!]}</b>.</p>
-        <p className="mental-example">Exemple de sauts · 2, 3, 5, 8. On a 2 + 3 = 5, puis 3 + 5 = 8.</p>
+        <div className="mental-squirrel-example" aria-label="Exemples avec des arbres">
+          <div><span aria-hidden="true">→</span><SquirrelExampleTree value={2} /> + <SquirrelExampleTree value={3} /> = <SquirrelExampleTree value={5} /></div>
+          <div><span aria-hidden="true">→</span><SquirrelExampleTree value={5} /> + <SquirrelExampleTree value={4} /> = <SquirrelExampleTree value={9} /></div>
+        </div>
       </div> : <p>Pars en bas. Rejoins l’autre rive en haut.</p>}
     </div>
     <div className="mental-trail-grid" style={{ '--trail-columns': width, '--trail-rows': height } as CSSProperties}>

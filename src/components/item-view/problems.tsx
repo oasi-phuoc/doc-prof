@@ -958,8 +958,11 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
 
   if (item.lineOperands) {
     const expression = prompt.replace(/\s*=\s*□\s*$/u, '')
-    return <div className="inline-prompt equation aligned-eq">
-      <span className="eq-text">{renderMathText(expression)}</span>
+    const addition = item.op === '+'
+    return <div className={`inline-prompt equation aligned-eq${addition ? ' is-multi-addition' : ''}`}>
+      <span className="eq-text">{addition ? expression.split(' + ').map((term, index) => (
+        <span className="addition-line-term" key={index}>{index > 0 ? '+ ' : ''}{renderMathText(term)}</span>
+      )) : renderMathText(expression)}</span>
       <span className="eq-sign">=</span>
       <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? item.answer : ' '}</span>
     </div>

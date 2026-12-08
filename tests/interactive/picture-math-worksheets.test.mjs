@@ -29,10 +29,10 @@ test('les nouvelles activités ont une consigne et un corrigé pour chaque quest
 
 test('la ruche respecte le niveau, la taille et les cases du chemin', () => {
   for (const [difficulty, max] of [['facile', 10], ['moyen', 100], ['avance', 1000]]) {
-    const [item] = pictureMathItems(pictureMathTypes.bee, 1, createRng(41), difficulty, { beeColumns: 7, beeRows: 12 })
+    const [item] = pictureMathItems(pictureMathTypes.bee, 1, createRng(41), difficulty, { beeColumns: 12, beeRows: 8 })
     const { cells, route, width, height, beeTargetMax } = item.pictureMath
-    assert.deepEqual([width, height, beeTargetMax], [7, 12, max])
-    assert.equal(cells.length, 84)
+    assert.deepEqual([width, height, beeTargetMax], [12, 8, max])
+    assert.equal(cells.length, 96)
     assert.equal(route.length, height)
     for (const [index, { text, color }] of cells.entries()) {
       const [a, b] = text.split('+').map(Number)
@@ -51,6 +51,7 @@ test('les pyramides proposent deux variantes, avec un exemple séparé du nombre
     const [example, ...questions] = pictureMathItems(pictureMathTypes.pyramid, 2, createRng(19), 'moyen',
       { pyramidLevels, pyramidVariant })
     assert(example.hideItemNumber && example.noPoints && example.pictureMath.example)
+    assert.equal(example.pictureMath.rows.length, 3)
     assert.equal(questions.length, 2)
     for (const { pictureMath } of questions) {
       assert.equal(pictureMath.rows.length, pyramidLevels)
@@ -59,6 +60,39 @@ test('les pyramides proposent deux variantes, avec un exemple séparé du nombre
       assert.equal(shownBase.length, pyramidLevels - (pyramidVariant === 'base' ? 0 : 1))
     }
   }
+})
+
+test('Black Jack alterne les contours, les variantes de cartes et le total choisi', () => {
+  assert.equal(exerciseTypeById[pictureMathTypes.thirty].label, 'Black Jack')
+  assert(!typesForTopic('addition').some(({ id }) => id === pictureMathTypes.maze))
+  for (const blackjackCards of [2, 4]) {
+    const items = pictureMathItems(pictureMathTypes.thirty, 10, createRng(41), 'moyen', { blackjackCards, blackjackTarget: 71 })
+    assert.equal(new Set(items.map(item => item.pictureMath.outline)).size, 10)
+    for (const { pictureMath, answer } of items) {
+      assert.equal(pictureMath.values.length, blackjackCards)
+      assert.equal(pictureMath.values.reduce((a, b) => a + b), 71)
+      assert.equal(pictureMath.hidden, blackjackCards - 1)
+      assert.equal(Number(answer), pictureMath.values[pictureMath.hidden])
+    }
+  }
+})
+
+test('l’écureuil relie les coins opposés avec les dimensions choisies', () => {
+  const { mentalPracticeItems, mentalTypes } = load(root + '/src/math/mental-practice.ts')
+  const starts = new Set()
+  for (const seed of [34, 1214, 7429, 248125, 934556, 40000, 220000]) {
+    const items = mentalPracticeItems({ exerciseType: mentalTypes.squirrel, count: 4, numberMax: 1500,
+      squirrelColumns: 7, squirrelRows: 8 }, 'avance', createRng(seed))
+    assert.equal(items.length, 1)
+    const { width, cells, path } = items[0].mentalPractice.trail
+    assert.equal(width, 7)
+    assert.equal(cells.length, 56)
+    starts.add(path[0])
+    assert(path[0] === 0 ? path.at(-1) === 55 : path[0] === 49 && path.at(-1) === 6)
+    assert(path.slice(1).every((index, i) => Math.abs(index - path[i]) === 1 || Math.abs(index - path[i]) === width))
+    assert(path.slice(2).every((index, i) => Number(cells[index]) === Number(cells[path[i]]) + Number(cells[path[i+1]])))
+  }
+  assert.equal(starts.size, 2)
 })
 
 test('les thèmes et les activités sont placés dans les rubriques demandées', () => {

@@ -14,8 +14,8 @@ function Slot({ value, show }: { value: number; show: boolean }) {
   )
 }
 
-function Plain({ value }: { value: number }) {
-  return <span className="decompose-num">{fmt(value)}</span>
+function Plain({ value, place }: { value: number; place?: 'tens' | 'units' }) {
+  return <span className="decompose-num" data-place={place}>{fmt(value)}</span>
 }
 
 function Terms({
@@ -23,26 +23,29 @@ function Terms({
   show,
   example,
   grouped,
+  colorPlaces = false,
 }: {
   terms: DecomposeTerm[]
   show: boolean
   example: boolean
   grouped?: boolean
+  colorPlaces?: boolean
 }) {
   const piece = (term: DecomposeTerm, key: number) => (
     <span key={key} className="decompose-term">
       {term.op ? <span className="decompose-op">{term.op}</span> : null}
-      {example ? <Plain value={term.value} /> : <Slot value={term.value} show={show} />}
+      {example ? <Plain value={term.value} place={colorPlaces ? key < 2 ? 'tens' : 'units' : undefined} />
+        : <Slot value={term.value} show={show} />}
     </span>
   )
   if (!grouped) return <>{terms.map(piece)}</>
   return (
     <>
-      <span className="decompose-group">
+      <span className="decompose-group" data-boxed={colorPlaces || undefined}>
         {piece(terms[0]!, 0)}
         {piece(terms[1]!, 1)}
       </span>
-      <span className="decompose-group">
+      <span className="decompose-group" data-boxed={colorPlaces || undefined}>
         {piece(terms[2]!, 2)}
         {piece(terms[3]!, 3)}
       </span>
@@ -65,7 +68,7 @@ export function DecomposeView({
       <span className="decompose-given">
         {fmt(calc.a)} {calc.op} {fmt(calc.b)} =
       </span>
-      <Terms terms={calc.parts} show={show} example={example} grouped={example} />
+      <Terms terms={calc.parts} show={show} example={example} grouped={example} colorPlaces={example && calc.op === '+'} />
       <span className="decompose-op">=</span>
       <Terms terms={calc.partials} show={show} example={example} />
       <span className="decompose-op">=</span>

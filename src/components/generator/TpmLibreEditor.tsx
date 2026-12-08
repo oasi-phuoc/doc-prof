@@ -1,4 +1,4 @@
-import { ActivityQuestions, UnlockedQuestionsRefresh } from './ActivityQuestions'
+import { ActivityQuestions, QuestionLockIcon, QuestionRemoveIcon, UnlockedQuestionsRefresh } from './ActivityQuestions'
 import { updateInlineCalculation, type InlineCalculation } from '@/components/generator/libre/arithmetic'
 import { updateColumnCalculation } from '@/components/generator/libre/column-calculation'
 /**
@@ -54,6 +54,7 @@ import { opTableAnswer, opTableCell, opTableError } from '@/math/op-table'
 import { mulAudioParts, numberAudioParts } from '@/tcm-cfr/audio-nombres'
 import { clampFracShapeCfr } from '@/math/fraction-shapes'
 import { schoolFigureChoices } from '@/math/figures-school'
+import { FISHING_ADDITION } from '@/math/illustrated-arithmetic'
 import { numericExerciseFields } from '@/math/libre-numeric-exercises'
 import { constructionEditor } from '@/math/libre-constructions'
 import { textExerciseEditor } from '@/math/libre-text-exercises'
@@ -722,24 +723,29 @@ export function TpmLibreEditor({
             }} />
         </label>}
         <div className="libre-unit-actions" role="group" aria-label="Actions sur la sélection">
-          <button type="button" className="button secondary small" disabled={!unlocked.length}
+          <button type="button" className="button secondary small libre-batch-icon" disabled={!unlocked.length}
+            aria-label="Verrouiller la sélection" title="Verrouiller la sélection"
             onClick={() => onChangeItems(items.map((item) => selected.includes(item) ? { ...item, libreLocked: true } : item))}>
-            Verrouiller la sélection
+            <QuestionLockIcon locked />
           </button>
-          <button type="button" className="button secondary small" disabled={selected.length === unlocked.length}
+          <button type="button" className="button secondary small libre-batch-icon" disabled={selected.length === unlocked.length}
+            aria-label="Déverrouiller la sélection" title="Déverrouiller la sélection"
             onClick={() => onChangeItems(items.map((item) => selected.includes(item) ? { ...item, libreLocked: false } : item))}>
-            Déverrouiller la sélection
+            <QuestionLockIcon locked={false} />
           </button>
-          {onRegenerate && !groupedProblem && <button type="button" className="button secondary small" disabled={!unlocked.length}
+          {onRegenerate && !groupedProblem && <button type="button" className="button secondary small libre-batch-icon" disabled={!unlocked.length}
+            aria-label="Régénérer la sélection déverrouillée" title="Régénérer la sélection déverrouillée"
             onClick={() => onRegenerate(unlocked.flatMap(({ libreId }) => libreId ? [libreId] : []))}>
-            Régénérer la sélection déverrouillée
+            <RefreshIcon />
           </button>}
-          {!fixedTest && <button type="button" className="button secondary small" disabled={!unlocked.length || unlocked.length === items.length}
+          {!fixedTest && <button type="button" className="button secondary small libre-batch-icon"
+            disabled={!unlocked.length || unlocked.length === items.length}
+            aria-label="Supprimer la sélection déverrouillée" title="Supprimer la sélection déverrouillée"
             onClick={() => {
               if (window.confirm(`Supprimer les questions déverrouillées de la sélection (${unlocked.length}) ?`)) {
                 onChangeItems(items.filter((item) => !unlocked.includes(item)))
               }
-            }}>Supprimer la sélection déverrouillée</button>}
+            }}><QuestionRemoveIcon /></button>}
         </div>
       </div>
     )
@@ -798,6 +804,7 @@ export function TpmLibreEditor({
         </fieldset>
       ) : null}
       <ActivityQuestions items={items} className={`libre-item-list is-tpm${inlineCalculations ? ' is-inline-calculations' : ''}`}
+        numbered={exerciseType !== FISHING_ADDITION}
         selectionActions={liveArithmetic ? selectionActions : undefined}
         question={(item, index) => ({
           id: item.libreId,
@@ -815,7 +822,7 @@ export function TpmLibreEditor({
         {(item, index) => (
           <li key={item.libreId ?? `tpm-libre-${index}`} data-libre-id={item.libreId} className="libre-item-card is-tpm-row">
             <div className="libre-item-num-col">
-              <span className="libre-item-num is-accent">{index + 1}.</span>
+              {item.illustratedArithmetic?.kind !== 'fishing' && <span className="libre-item-num is-accent">{index + 1}.</span>}
               {!groupedProblem && <button
                 type="button"
                 className="libre-item-reroll no-print"
@@ -933,6 +940,32 @@ function renderFields(
   }
   const construction = liveArithmetic ? constructionEditor(item, exerciseType) ??
     textExerciseEditor(item, exerciseType) ?? spatialExerciseEditor(item, exerciseType) : undefined
+  if (construction && item.illustratedArithmetic?.kind === 'fishing') {
+    const operand = (position: number) => {
+      const { label, value } = construction.controls[position]!
+      return <div className="libre-fishing-operand">
+        <NumInput compact value={fmt(value)} ariaLabel={label} applyWhileTyping
+          transient={transientInput(transient, item, 'tracé-' + position)}
+          validate={(number) => {
+            const next = construction.change(position, number)
+            return typeof next === 'string' ? next : undefined
+          }}
+          onCommit={(raw) => {
+            const number = parseFrNumber(raw)
+            if (number == null) return
+            const next = construction.change(position, number)
+            if (typeof next !== 'string') patch(index, next)
+          }} />
+      </div>
+    }
+    return <ol className="libre-fishing-calculations">
+      {item.illustratedArithmetic.sums.map(([a, b], i) => <li key={i}>
+        <span className="libre-item-num" aria-hidden="true">{i + 1}.</span>
+        {operand(2 * i)}<span>+</span>{operand(2 * i + 1)}<span>=</span>
+        <output aria-label={`Résultat du calcul ${i + 1}`}>{a + b}</output>
+      </li>)}
+    </ol>
+  }
   if (construction) {
     return (
       <>

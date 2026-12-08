@@ -747,7 +747,7 @@ export function WorksheetSheet({
                       showSolidDrawingExample={!evalMode && sourceIndex === 0}
                       itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
                       seriesNumber={/^tcm-csc-ex16$/.test(block.exerciseType)||/^tcm-cfr-ex16$/.test(block.exerciseType)?index+itemOffset+1:undefined}
-                      hideNumber={block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) || /^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
+                      hideNumber={block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS || item.illustratedArithmetic?.kind === 'fishing' || item.pictureMath?.kind === 'bee' || item.pictureMath?.kind === 'thirty' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) || /^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
                       mixedBaseTen={block.exerciseType === 'nombres-groupements'}
                       index={pyramid ? Math.max(0, sourceIndex - 1) : block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(page.domain) || interview || page.domain === 'grammaire' ||
                         page.domain === 'santé' || page.domain === 'algèbre' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}

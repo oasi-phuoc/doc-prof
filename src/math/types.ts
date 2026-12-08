@@ -1158,6 +1158,11 @@ export type ExerciseBlock = {
   diceOutcome?: import('./illustrated-arithmetic').DiceOutcome
   bubbleCount?: number
   bubbleTarget?: number
+  fishingDecoyCount?: number
+  blackjackTarget?: number
+  blackjackCards?: 2 | 4
+  squirrelColumns?: number
+  squirrelRows?: number
   beeColumns?: number
   beeRows?: number
   pyramidLevels?: number

@@ -24,7 +24,10 @@ export function worksheetBlockColumns({ columns, exerciseType, items }: Workshee
       exerciseType === SORT_NUMBERS || exerciseType === comparisonTypes.bricks || exerciseType === comparisonTypes.bags ||
       exerciseType === measurementTypes.dough) return 1
   if ([PICTURE_ADDITIONS, SUM_BUBBLES, FISHING_ADDITION, pictureMathTypes.bee, pictureMathTypes.pyramid].includes(exerciseType)) return 1
-  if (exerciseType === UNDERSTAND_PROBLEM || items.some(item => (item.lineOperands?.length ?? 0) > 2)) return 1
+  if (exerciseType === pictureMathTypes.thirty &&
+    items.some(item => item.pictureMath?.kind === 'thirty' && item.pictureMath.values.length === 4)) return Math.min(columns ?? 2, 2)
+  if (exerciseType === UNDERSTAND_PROBLEM ||
+    exerciseType !== 'addition-ligne' && items.some(item => (item.lineOperands?.length ?? 0) > 2)) return 1
   if (isSingleColumnPractice(exerciseType) ||
     (isFundamentalPractice(exerciseType) && exerciseType !== SHAPE_PRACTICE) ||
     items.some(({ layout }) => internalGridLayouts.has(layout))) return 1

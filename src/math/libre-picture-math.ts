@@ -1,4 +1,4 @@
-import { mazePaths, pictureMathTypes, type PictureMathActivity } from './arithmetic-pictures'
+import { blackjackTarget, mazePaths, pictureMathTypes, pyramidRows, type PictureMathActivity } from './arithmetic-pictures'
 import { control, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 
@@ -22,7 +22,7 @@ export function pictureMathEditor(item: MathItem) {
 
   switch (picture.kind) {
     case 'thirty': case 'twenty': {
-      const total = picture.kind === 'thirty' ? 30 : 20
+      const total = picture.kind === 'thirty' ? blackjackTarget(picture.target) : 20
       const positions = picture.values.flatMap((_, index) => index === picture.hidden ? [] : [index])
       return model(positions.map((pos, index) => field(`Nombre donné ${index + 1}`, picture.values[pos]!, 0, total)), (values) => {
         const missing = total - sum(values)
@@ -34,11 +34,7 @@ export function pictureMathEditor(item: MathItem) {
     }
     case 'pyramid':
       return model(picture.rows[0]!.map((value, i) => field(`Brique de la base ${i + 1}`, value, 0, 100)), (base) => {
-        const rows = [base]
-        while (rows.at(-1)!.length > 1) {
-          const below = rows.at(-1)!
-          rows.push(below.slice(1).map((value, index) => value + below[index]!))
-        }
+        const rows = pyramidRows(base)
         return result({ ...picture, rows }, rows.flat().join(', '))
       })
     case 'decompose': {

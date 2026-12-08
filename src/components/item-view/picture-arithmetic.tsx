@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { beeColorTargets, type PictureMathActivity } from '@/math/arithmetic-pictures'
+import { beeColorTargets, BLACKJACK_OUTLINES, type PictureMathActivity } from '@/math/arithmetic-pictures'
 import { PictureAnswer, PictureSprite, TileGrid } from './picture-elements'
 
 const beeColors = ['#b8e8b1', '#ffe78d', '#aad8ef']
@@ -15,19 +15,23 @@ function BeeMaze({ activity, show }: { activity: Maze; show: boolean }) {
   const solution = new Set(route)
   const max = activity.beeTargetMax ?? 10
   const targets = beeColorTargets(max)
-  return <div className="picture-bee" style={{ '--bee-columns': width } as CSSProperties}>
+  const viewWidth = width * 31.17 + 27.15
+  const viewHeight = height * 27 + 12
+  const positionedCells = cells.map((cell, index) => ({ ...cell, position: pos(index) }))
+  return <div className="picture-bee" style={{ '--bee-columns': width, '--bee-rows': height } as CSSProperties}>
     <div className="picture-maze-icon"><PictureSprite file="animaux-calcul" index={0} rows={2} /><span>Abeille</span></div>
-    <svg className="picture-honeycomb" viewBox={`0 0 ${width * 31.17 + 27.15} ${height * 27 + 12}`}
-      data-large-numbers={max > 100 || undefined} role="img" aria-label="Cases hexagonales avec des additions">
-      {cells.map(({ text, color }, i) => {
-        const [x, y] = pos(i)
-        return <g key={i} transform={`translate(${x} ${y})`}>
-          <polygon points="0,-18 15.59,-9 15.59,9 0,18 -15.59,9 -15.59,-9" stroke="#67583a"
-            strokeWidth=".55" fill={show && color != null ? beeColors[targets.indexOf(color)] ?? '#fff' : '#fff'} />
-          <text className={show && solution.has(i) ? 'picture-svg-solution' : ''}>{text}</text>
-        </g>
-      })}
-    </svg>
+    <div className="picture-honeycomb" data-large-numbers={max > 100 || undefined}>
+      <svg viewBox={`0 0 ${viewWidth} ${viewHeight}`} preserveAspectRatio="none" aria-hidden="true">
+        {positionedCells.map(({ color, position: [x, y] }, i) => (
+          <polygon key={i} transform={`translate(${x} ${y})`} points="0,-18 15.59,-9 15.59,9 0,18 -15.59,9 -15.59,-9"
+            stroke="#67583a" strokeWidth="1" vectorEffect="non-scaling-stroke"
+            fill={show && color != null ? beeColors[targets.indexOf(color)] ?? '#fff' : '#fff'} />
+        ))}
+      </svg>
+      {positionedCells.map(({ text, position: [x, y] }, i) => <span key={i}
+        className={`picture-honeycomb-number${show && solution.has(i) ? ' picture-svg-solution' : ''}`}
+        style={{ left: `${100 * x / viewWidth}%`, top: `${100 * y / viewHeight}%` }}>{text}</span>)}
+    </div>
     <div className="picture-maze-icon"><PictureSprite file="animaux-calcul" index={1} rows={2} /><span>Ruche</span></div>
   </div>
 }
@@ -74,6 +78,13 @@ function Multiply({ activity, show, answer }: { activity: Multiplication; show: 
   </div>
 }
 
+function SeedBag({ quantity }: { quantity: number }) {
+  return <span className="picture-seed-bag">
+    <PictureSprite file="accessoires" index={0} rows={2} />
+    <strong>{quantity}</strong>
+  </span>
+}
+
 export function ArithmeticPictureView({ activity, show, answer }: { activity: PictureMathActivity; show: boolean; answer: string }) {
   if (activity.kind === 'bee') return <BeeMaze activity={activity} show={show} />
   if (activity.kind === 'maze' || activity.kind === 'paths') return <SquareMaze activity={activity} show={show} />
@@ -83,14 +94,38 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
       {activity.example && <p><strong>Exemple</strong></p>}
       {[...activity.rows].reverse().map((row) => {
         offset -= row.length
+        const below = activity.rows[activity.rows.length - row.length - 1]
         return <div className="picture-slots" key={row.length}>{row.map((number, i) => {
           const given = activity.example || activity.given.includes(offset + i)
-          return <PictureAnswer key={i} className={given ? 'is-given' : ''} value={given || show ? number : undefined} />
+          const value = activity.example && below ? (
+            <span className="picture-pyramid-calculation">
+              <span>{below[i]} + {below[i + 1]}</span><span>= {number}</span>
+            </span>
+          ) : given || show ? number : undefined
+          return <PictureAnswer key={i} className={given ? 'is-given' : ''} value={value} />
         })}</div>
       })}
     </div>
   }
-  if (activity.kind === 'thirty' || activity.kind === 'twenty') return <div className={`picture-complement is-${activity.kind}`}>
+  if (activity.kind === 'thirty') {
+    const pairs = activity.values.length / 2
+    const number = activity.values.reduce((seed, value) => seed * 3 + value, 0)
+    const outline = activity.outline ?? BLACKJACK_OUTLINES[number % BLACKJACK_OUTLINES.length]
+    return <div className="picture-blackjack" data-outline={outline} style={{ '--card-pairs': pairs } as CSSProperties}>
+      {Array.from({ length: pairs }, (_, pair) => (
+        <div className="picture-blackjack-pair" key={pair}>
+          <img src="/lib/images/maths/collections/black-jack-cartes.webp" alt="" />
+          {activity.values.slice(pair * 2, pair * 2 + 2).map((value, i) => {
+            const missing = pair * 2 + i === activity.hidden && !show
+            return <span className="picture-blackjack-face" key={i} aria-label={missing ? 'Carte à compléter' : undefined}>
+              {missing ? '' : value}
+            </span>
+          })}
+        </div>
+      ))}
+    </div>
+  }
+  if (activity.kind === 'twenty') return <div className="picture-complement is-twenty">
     {activity.values.map((number, i) => <PictureAnswer key={i} className={i !== activity.hidden ? 'is-given' : ''}
       value={i !== activity.hidden || show ? number : undefined} />)}
   </div>
@@ -115,14 +150,26 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
       <PictureSprite file="accessoires" index={2} rows={2} /><strong>{number}</strong></div>)}</div>
   </div>
   if (activity.kind === 'birds') return <div className="picture-feeders">
-    <div className="picture-bird-bags">{activity.bags.map((number) => <span key={number}>
-      <PictureSprite file="accessoires" index={0} rows={2} /><strong>{number}</strong><i className="picture-link-dot" />
-    </span>)}</div>
-    <div className="picture-feeder-cards">{activity.birds.map(({ name, given, bags, total }, i) => <section key={name}>
-      <i className="picture-link-dot" /><PictureSprite file="accessoires" index={3} rows={2} className={`picture-bird-${i}`} />
-      <strong>{name} · {total} graines</strong>
-      <p>{given.length ? `A déjà ${given.join(' + ')}` : 'Aucun sac au départ'}</p>
-      {show && <p className="picture-svg-solution">Une solution&nbsp;: {bags.join(' + ')}</p>}
+    <div className="picture-bird-bags" style={{ '--seed-bag-count': activity.bags.length } as CSSProperties}>
+      {activity.bags.map((number, index) => {
+        const x = 2 * index / Math.max(1, activity.bags.length - 1) - 1
+        return <span key={number} style={{ '--seed-bag-drop': x * x } as CSSProperties}>
+          <SeedBag quantity={number} /><i className="picture-link-dot" aria-hidden="true" />
+        </span>
+      })}
+    </div>
+    <div className="picture-feeder-cards">{activity.birds.map(({ name, given, bags, total }, i) => <section key={name} aria-label={name}>
+      <i className="picture-link-dot" aria-hidden="true" />
+      <div className="picture-feeder-target" aria-label={`Total demandé pour ${name}`}>
+        <PictureSprite file="accessoires" index={3} rows={2} className={`picture-feeder-bird picture-bird-${i}`} />
+        <SeedBag quantity={total} />
+      </div>
+      {given.length > 0 && <div className="picture-feeder-given" aria-label="Sacs déjà disponibles">
+        {given.map((quantity, index) => <SeedBag key={index} quantity={quantity} />)}
+      </div>}
+      {show && <div className="picture-feeder-solution" aria-label="Sacs à relier">
+        {bags.map((quantity, index) => <SeedBag key={index} quantity={quantity} />)}
+      </div>}
     </section>)}</div>
   </div>
   if (activity.kind === 'pirates') return <div className="picture-pirates">

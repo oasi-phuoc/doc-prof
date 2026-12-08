@@ -2,11 +2,12 @@ import { Fragment, useState, type CSSProperties } from 'react'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { scatterCountingObjects } from '@/math/counting-scatter'
 import { createRng } from '@/math/rng'
-import { BAG_OBJECTS, bagSweets, bubbleTarget, fishingOrientations, type BagObject, type IllustratedArithmetic } from '@/math/illustrated-arithmetic'
+import { BAG_OBJECTS, bagSweets, BUBBLE_CHARACTERS, bubbleTarget, fishingDecoys, fishingOrientations, type BagObject, type IllustratedArithmetic } from '@/math/illustrated-arithmetic'
 import type { MathItem, PreviewMode } from '@/math/types'
 import './illustrated-arithmetic.css'
 
 const art = '/lib/images/maths/collections/'
+const diePips = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]]
 const fish = ['poisson-clown', 'poisson-ange', 'poisson-papillon', 'poisson-chirurgien', 'poisson-globe',
   'poisson-coffre', 'poisson-carpe', 'poisson-rouge', 'poisson-sandre', 'poisson-bourse']
 
@@ -79,9 +80,14 @@ export function IllustratedArithmeticView({ item, exercise, mode }: {
           <div className="dice-roll">
             {dice.map((number, index) => {
               const blank = exercise.blanks.includes(player * 3 + index)
-              return <span className="number-die" role={blank && !solved ? 'img' : undefined} aria-label={blank && !solved ? 'Dé à compléter' : undefined}
+              const pips = blank && !solved ? [] : diePips[number - 1] ?? []
+              return <span className="number-die" role="img"
+                aria-label={blank && !solved ? 'Dé à compléter' : `Dé avec ${number} point${number === 1 ? '' : 's'}`}
                 data-correct={solved && blank || undefined} key={index}>
-                {blank && !solved ? '' : number}
+                <img src={art + 'de-a-jouer.webp'} alt="" />
+                <span className="number-die-face" aria-hidden="true">
+                  {Array.from({ length: 9 }, (_, position) => <i key={position} data-pip={pips.includes(position) || undefined} />)}
+                </span>
               </span>
             })}
           </div>
@@ -123,6 +129,8 @@ export function IllustratedArithmeticView({ item, exercise, mode }: {
       const target = bubbleTarget(exercise.target)
       const seed = exercise.sums.reduce((value, [a, b]) => (value * 31 + a * 11 + b) % 2147483647, 19)
       const rng = createRng(seed)
+      const character = BUBBLE_CHARACTERS.find(value => value === exercise.character) ??
+        BUBBLE_CHARACTERS[seed % BUBBLE_CHARACTERS.length]
       const split = Math.ceil(exercise.sums.length * .75)
       const fields = [
         { area: 'top', widthRatio: 2.2, sums: exercise.sums.slice(0, split) },
@@ -158,14 +166,16 @@ export function IllustratedArithmeticView({ item, exercise, mode }: {
             })}
           </div>
         })}
-        <WorksheetImage className="bubbles-character" src={art + 'souffler-bulles.webp'} alt="Une fille souffle des bulles." />
+        <WorksheetImage className="bubbles-character" src={`${art}bulles/${character}.webp`} alt="Une jeune femme souffle des bulles de savon." />
       </div>
     }
     case 'fishing': {
       const mid = Math.ceil(exercise.sums.length / 2)
-      const mirrored = exercise.mirroredFish ?? fishingOrientations(createRng(
-        exercise.totals.reduce((seed, total) => (seed * 31 + total) % 2147483647, 1),
-      ))
+      const seed = exercise.totals.reduce((value, total) => (value * 31 + total) % 2147483647, 1)
+      const rng = createRng(seed)
+      const mirrored = exercise.mirroredFish ?? fishingOrientations(rng)
+      const totals = [...exercise.totals, ...fishingDecoys(exercise.totals, rng, exercise.decoyCount)]
+      const { positions, columns, rows, symbolWidth } = scatterCountingObjects(totals.length, .62, rng)
       const rods = (sums: [number, number][], side: 'left' | 'right') => (
         <div className={`fishing-rods fishing-rods-${side}`}>
           {sums.map(([a, b], index) => <div className="fishing-rod" key={index}>
@@ -176,11 +186,18 @@ export function IllustratedArithmeticView({ item, exercise, mode }: {
       )
       return <div className="arithmetic-fishing">
         {rods(exercise.sums.slice(0, mid), 'left')}
-        <div className="fishing-sums">
-          {exercise.totals.map((total, index) => <div className="fishing-fish" data-mirrored={mirrored[index] || undefined} key={index}>
-            <img src={`${art}peche/${fish[index]}.webp`} alt="" />
-            <span>{total}</span>
-          </div>)}
+        <div className="fishing-sums" style={{
+          '--fish-width': `${100 * symbolWidth / columns}cqw`,
+          '--fish-height': `${100 * symbolWidth / rows}cqh`,
+        } as CSSProperties}>
+          {totals.map((total, index) => {
+            const { x, y } = positions[index]!
+            return <div className="fishing-fish" data-mirrored={(mirrored[index] ?? index % 2 === 0) || undefined}
+              key={total} style={{ left: `${100 * x / columns}%`, top: `${100 * y / rows}%` }}>
+              <img src={`${art}peche/${fish[index % fish.length]}.webp`} alt="" />
+              <span>{total}</span>
+            </div>
+          })}
         </div>
         {rods(exercise.sums.slice(mid), 'right')}
       </div>

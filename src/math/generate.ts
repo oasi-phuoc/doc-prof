@@ -25,8 +25,8 @@ import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
 import { COUNT_COLLECTIONS, countingCollectionPageSize, groupCountingCollectionSupports } from './counting-collections'
-import { beeMazeInstruction, pictureMathTypes } from './arithmetic-pictures'
-import { BAG_ADD, BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagAddition, normalizeFishingAddition, SUM_BUBBLES } from './illustrated-arithmetic'
+import { beeMazeInstruction, blackjackInstruction, pictureMathTypes, pyramidRows } from './arithmetic-pictures'
+import { BAG_ADD, BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, fishingInstruction, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagAddition, normalizeFishingAddition, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { GENEVA_MAP_ID } from './real-map-catalog'
 import { REAL_MAP_TYPE } from './guided-practice'
@@ -516,6 +516,7 @@ function buildSingleBlock(
       numberDrawingMode: config.numberDrawingMode,
       numberDrawingTemplateId: config.numberDrawingTemplateId,
       beeColumns: config.beeColumns, beeRows: config.beeRows,
+      blackjackTarget: config.blackjackTarget, blackjackCards: config.blackjackCards,
       pyramidLevels: config.pyramidLevels, pyramidVariant: config.pyramidVariant,
       targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, bubbleCount: config.bubbleCount, bubbleTarget: config.bubbleTarget, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
       realMap: { planId: config.realMapId, columns: config.realMapColumns, rows: config.realMapRows,
@@ -655,7 +656,8 @@ export function buildPage(
           }) : libre?.items ?? result.items
     const needsPyramidExample = block.exerciseType === pictureMathTypes.pyramid &&
       !selectedItems.some(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.example)
-    const rawItems = needsPyramidExample ? [...result.items.slice(0, 1), ...selectedItems] : selectedItems
+    const rawItems = block.exerciseType === FISHING_ADDITION ? selectedItems.slice(0, 1)
+      : needsPyramidExample ? [...result.items.slice(0, 1), ...selectedItems] : selectedItems
     const numbered = !isTheory && !isTopicGlossary && !isJeux && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
     const exerciseIndex = numbered ? exerciseCursor : 0
     if (numbered) exerciseCursor += activityNumberSpan(block.exerciseType, rawItems)
@@ -664,7 +666,7 @@ export function buildPage(
     const items = rawItems.map<MathItem>((originalItem, index) => {
       const riddle = block.exerciseType === NUMBER_RIDDLES && originalItem.numberWorkshop?.kind === 'group'
       const sourceItem = block.exerciseType === BAG_ADD ? normalizeBagAddition(originalItem)
-        : block.exerciseType === FISHING_ADDITION ? normalizeFishingAddition(originalItem)
+        : block.exerciseType === FISHING_ADDITION ? normalizeFishingAddition(originalItem, block.fishingDecoyCount)
         : riddle && originalItem.numberWorkshop?.kind === 'group' && !originalItem.numberWorkshop.riddle
           ? { ...originalItem, numberWorkshop: { ...originalItem.numberWorkshop, riddle: true as const } } : originalItem
       const item = block.countingCollectionQuantities && (page.domain === 'algèbre' || page.domain === 'géométrie')
@@ -674,6 +676,12 @@ export function buildPage(
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
       if (block.exerciseType === pictureMathTypes.pyramid && sanitized.pictureMath?.kind === 'pyramid' && sanitized.pictureMath.example) {
+        const pictureMath = sanitized.pictureMath
+        if (pictureMath.rows.length > 3) {
+          const rows = pyramidRows(pictureMath.rows[0]!.slice(0, 3))
+          return { ...sanitized, pictureMath: { ...pictureMath, rows, given: [0, 1, 2] },
+            answer: rows.flat().join(', '), hideItemNumber: true, noPoints: true }
+        }
         return { ...sanitized, hideItemNumber: true, noPoints: true }
       }
       if (block.exerciseType === 'nombres-position') return normalizeDigitPositionItem(sanitized)
@@ -819,6 +827,11 @@ export function buildPage(
             : block.sheetTitle?.trim() || (frogColoring ? COMPARISON_WORKSHOP_EXERCISES.grenouilles : numbered ? `Exercice ${exerciseIndex}` : result.title),
       instruction: block.exerciseType === pictureMathTypes.bee && items[0]?.pictureMath?.kind === 'bee'
         ? block.libreInstruction ?? beeMazeInstruction(items[0].pictureMath.beeTargetMax)
+        : block.exerciseType === FISHING_ADDITION && items[0]?.illustratedArithmetic?.kind === 'fishing'
+          ? block.libreInstruction && block.libreInstruction !== fishingInstruction() && block.libreInstruction !== fishingInstruction(0)
+            ? block.libreInstruction : fishingInstruction(items[0].illustratedArithmetic.decoyCount)
+        : block.exerciseType === pictureMathTypes.thirty && items[0]?.pictureMath?.kind === 'thirty'
+          ? blackjackInstruction(items[0].pictureMath.target)
         : commonComparisonInstruction ? result.instruction : frogColoring || combineDigits || block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
         ? libre?.instruction.trim() || result.instruction : libre?.instruction ?? result.instruction,
       answerLineHeightPx: block.answerLineHeightPx,

@@ -38,6 +38,8 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
       return [{ figureCompletionVariant: 'classique', count: 3 }, { figureCompletionVariant: 'nuages', count: 4 }]
     case SHAPE_REASONS:
       return (Object.keys(TARGET_SHAPES) as TargetShape[]).map(targetShape => ({ targetShape }))
+    case pictureMathTypes.thirty:
+      return [{ blackjackCards: 2 }, { blackjackCards: 4 }]
     case pictureMathTypes.pyramid:
       return [{ pyramidVariant: 'base' }, { pyramidVariant: 'trous' }]
     case DICE_TOTALS:
