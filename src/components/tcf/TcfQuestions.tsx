@@ -408,6 +408,7 @@ export function AudioCadre({
   children,
   mode,
   onSelectForm,
+  formsOnSheet,
   blankStyle,
   pageBreakBefore,
   framePageBreakBefore,
@@ -423,6 +424,7 @@ export function AudioCadre({
   children?: ReactNode
   mode: PreviewMode
   onSelectForm?: (modeIndex: number, form: TcfTypeReponse) => void
+  formsOnSheet?: boolean
   pageBreakBefore?: number[]
   framePageBreakBefore?: boolean
   onTogglePageBreak?: (modeIndex: number) => void
@@ -507,8 +509,9 @@ export function AudioCadre({
             )
           return (
             <div key={q.numero} className="tcf-audio-cadre-q" data-tcf-question-index={q.formModeIndex}>
+              {formsOnSheet && forms}
               <WorksheetSettings label={`Question ${q.numeroLabel ?? q.numero} · ${audioLabel}`}>
-              {forms}
+              {!formsOnSheet && forms}
               {questionIndex !== 0 || !framePageBreakBefore ? pageBreakButton(q) : null}
               </WorksheetSettings>
               {body}

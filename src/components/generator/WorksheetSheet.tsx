@@ -784,6 +784,7 @@ export function WorksheetSheet({
                           : undefined
                       }
                       hideTcfFormIcons={dualForm || !showMarginForms}
+                      tcfFormsOnSheet={isTpfFamilyDomain(page.domain)}
                       onSelectTcfForm={
                         showMarginForms && onSelectTcfForm
                           ? (form) => onSelectTcfForm(index, form, blockIndex, page)

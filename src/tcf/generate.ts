@@ -22,12 +22,12 @@ import {
   type TcfSlotMeta,
 } from './catalog'
 import { isAssociationAnnonce } from './association-documents'
-import { cfrMatchingFor, cfrReadingPair } from './cfr-ce-documents'
+import { cfrDocumentQuestionPrompt, cfrMatchingFor, cfrReadingPair, limitCfrReadingPair } from './cfr-ce-documents'
 import { refreshCscCeSupport } from './ce-falc'
 import { reglementExercise, TCF_REGLEMENT_INSTRUCTION, TCF_REGLEMENT_TYPE } from './ce-reglement'
 import { tcfAudioSrc } from './media'
 import { threeThemeImageSrc } from './three-themes-images'
-import { limitTcfCeQuestions } from './ce-questions'
+import { limitTcfCeQuestions, TCF_CFR_CE_DEFAULT_QUESTIONS } from './ce-questions'
 import { drawTpfPlacementExercise } from './tpf-content'
 import { TPF_PLACEMENT_TASKS, tpfPlacementTask } from './tpf-placement'
 import { tcfCoConsigneForExercise, tcfCoConsigneForSlot, tcfCoConsigneForType, tcfPeConsigne } from './consignes'
@@ -161,7 +161,7 @@ function questionItem(
   const variants = questionFormVariants(q, filled, rng)
   const formSelect: TcfFormSelect | undefined =
     filled.length > 0
-      ? { active: resolved.type_reponse, filled, variants }
+      ? { active: resolved.type_reponse, filled, variants, imagePossible: q.lecture && Boolean(q.lecture.illustration) }
       : undefined
   const variant = variants[resolved.type_reponse] ?? buildFormVariant(resolved, rng)
   if (variant.kind === 'lignes') {
@@ -648,10 +648,12 @@ function finishTcfExercise(
   if (!ex) return undefined
   if (config.domain === TCF_CSC_DOMAIN && ex.competence === 'CE') ex = refreshCscCeSupport(ex)
   // CE non édité : appliquer le nombre de questions choisi (ordre banque).
-  const limited =
-    !edited && ex.competence === 'CE' && !(config.domain === 'tcf-cfr' && cfrReadingPair(ex))
-      ? limitTcfCeQuestions(ex, config.tcfQuestionCount)
-      : ex
+  const limited = !edited && ex.competence === 'CE'
+    ? config.domain === 'tcf-cfr'
+      ? limitCfrReadingPair(ex, config.tcfQuestionCount) ??
+        limitTcfCeQuestions(ex, config.tcfQuestionCount, TCF_CFR_CE_DEFAULT_QUESTIONS)
+      : limitTcfCeQuestions(ex, config.tcfQuestionCount)
+    : ex
   return withQuestionPoints(limited, config.tcfQuestionPoints)
 }
 
@@ -812,13 +814,22 @@ export function tryGenerateTcfBlock(
     typeConsigne ||
     tcfTypeMeta(ex.competence, ex.type_exercice)?.instruction ||
     fallbackInstruction
-  const sourceItems = matching ? [tcfItem({ kind: 'support', exercise: ex }, true,
-    Object.entries(matching.answers).map(([letter, number]) => `${letter} → ${number}`).join(' · '), 6)]
-    : readingPair ? readingPair.flatMap(({ card, exercise }, documentIndex) => [
-      tcfItem({ kind: 'support', exercise: ex, ceCfrDocument: card.number }, false),
-      ...exercise.questions.map((question, index) => questionItem(question, documentIndex * 3 + index + 1,
-        rng, config.tcfFormModes?.[documentIndex * 4 + index + 1], ex.competence, ex.id)),
-    ]) : tcfExerciseItems(ex, rng, config.tcfFormModes)
+  let sourceItems: MathItem[]
+  if (readingPair) {
+    sourceItems = []
+    let number = 0
+    for (const { card, exercise } of readingPair) {
+      sourceItems.push(tcfItem({ kind: 'support', exercise: ex, ceCfrDocument: card.number }, false))
+      for (const question of exercise.questions) {
+        sourceItems.push(questionItem({ ...question, enonce: cfrDocumentQuestionPrompt(question.enonce) },
+          ++number, rng, config.tcfFormModes?.[sourceItems.length], ex.competence, ex.id))
+      }
+    }
+  } else {
+    sourceItems = matching ? [tcfItem({ kind: 'support', exercise: ex }, true,
+      Object.entries(matching.answers).map(([letter, number]) => `${letter} → ${number}`).join(' · '), 6)]
+      : tcfExerciseItems(ex, rng, config.tcfFormModes)
+  }
   let items = sourceItems.map((item) => ({
     ...item,
     tcfExerciseId: ex.id,

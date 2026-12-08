@@ -1,6 +1,7 @@
 import type { TcfExercise, TcfQuestion, TcfReadingSkill } from './types'
 
 export const TCF_CE_DEFAULT_QUESTIONS = 5
+export const TCF_CFR_CE_DEFAULT_QUESTIONS = 6
 
 const readingSkills: ReadonlyArray<[TcfReadingSkill, string]> = [
   ['reperer', 'Repérer une information'],
@@ -10,10 +11,10 @@ const readingSkills: ReadonlyArray<[TcfReadingSkill, string]> = [
 ]
 
 export function tcfCeQuestionGroups(questions: TcfQuestion[]) {
-  if (!questions.some(question => question.lecture)) return [{ label: '', questions }]
+  if (!questions.some(question => question.lecture?.competence)) return [{ label: '', questions }]
   return [
     ...readingSkills.map(([skill, label]) => ({ label, questions: questions.filter(question => question.lecture?.competence === skill) })),
-    { label: 'Autres questions', questions: questions.filter(question => !question.lecture) },
+    { label: 'Autres questions', questions: questions.filter(question => !question.lecture?.competence) },
   ].filter(group => group.questions.length > 0)
 }
 
@@ -28,14 +29,15 @@ export function tcfQuestionKey(q: TcfQuestion): string {
 
 /**
  * Limite le nombre de questions CE (ordre de la banque).
- * Cinq questions par défaut ; un choix explicite peut utiliser toute la banque.
+ * Un choix explicite peut utiliser toute la banque.
  */
 export function limitTcfCeQuestions(
   ex: TcfExercise,
   count: number | undefined,
+  defaultCount = TCF_CE_DEFAULT_QUESTIONS,
 ): TcfExercise {
   if (ex.competence !== 'CE') return ex
-  if (count == null || !Number.isFinite(count)) count = TCF_CE_DEFAULT_QUESTIONS
+  if (count == null || !Number.isFinite(count)) count = defaultCount
   const n = Math.max(1, Math.min(Math.round(count), ex.questions.length))
   if (n >= ex.questions.length) return ex
   return { ...ex, questions: ex.questions.slice(0, n) }

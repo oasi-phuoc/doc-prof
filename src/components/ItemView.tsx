@@ -150,6 +150,7 @@ export function ItemView({
   onToggleTcfQuestionPageBreak,
   onSelectTcfForm,
   onSelectTcfFormAt,
+  tcfFormsOnSheet,
   tcfPageBreakBefore,
   onToggleTcfPageBreak,
   theoryPageBreakAfter,
@@ -210,6 +211,7 @@ export function ItemView({
   onSelectTcfForm?: (form: TcfTypeReponse) => void
   /** TCF : sélection de forme par index global (ex. questions dans un cadre Audio). */
   onSelectTcfFormAt?: (modeIndex: number, form: TcfTypeReponse) => void
+  tcfFormsOnSheet?: boolean
   /** TCF : cette question (et les suivantes) commence une nouvelle page. */
   tcfPageBreakBefore?: boolean
   onToggleTcfPageBreak?: () => void
@@ -252,11 +254,12 @@ export function ItemView({
     item.layout === 'tcf' && (item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes')
       ? item.tcf.formSelect
       : undefined
-  const tcfActiveForm = tcfFormMode ?? tcfFormSelect?.active
-  /** Comme Page : en marge sauf si le sélecteur est sur le titre d’exercice. */
-  const showTcfFormIcons = Boolean(
-    !hideTcfFormIcons && tcfFormSelect && onSelectTcfForm && tcfActiveForm,
-  )
+  const tcfActiveForm = tcfFormMode && tcfFormSelect?.filled.includes(tcfFormMode)
+    ? tcfFormMode : tcfFormSelect?.active
+  const tcfFormIcons = !hideTcfFormIcons && tcfFormSelect && tcfActiveForm && onSelectTcfForm ? (
+    <TcfFormMarginIcons filled={tcfFormSelect.filled} active={tcfActiveForm}
+      imagePossible={tcfFormSelect.imagePossible} onSelect={onSelectTcfForm} />
+  ) : null
   const isFormulaire =
     item.layout === 'tcf' && item.tcf?.kind === 'formulaire'
   /** Support / production : pleine largeur ; QCM / lignes suivent les colonnes. */
@@ -383,13 +386,7 @@ export function ItemView({
           {oralModeLabel}
         </button>
       ) : null}
-      {showTcfFormIcons && tcfFormSelect && tcfActiveForm && onSelectTcfForm ? (
-        <TcfFormMarginIcons
-          filled={tcfFormSelect.filled}
-          active={tcfActiveForm}
-          onSelect={onSelectTcfForm}
-        />
-      ) : null}
+      {!tcfFormsOnSheet && tcfFormIcons}
       {showTcfPageChip || showTheoryPageChip ? (
         <button
           type="button"
@@ -427,6 +424,7 @@ export function ItemView({
         </button>
       ) : null}
       </WorksheetSettings>
+      {tcfFormsOnSheet && tcfFormIcons}
       {item.coordScene || santeNumberInside || (hideNumber && itemLabel===undefined) || seriesNumber!==undefined ? null : <div className="item-number">{itemLabel ?? (grammarPart?.kind==='question'?grammarPart.number:index + 1)}.</div>}
       <div className="item-content">
         {item.aliciaVoca && <AliciaVocaView word={item.aliciaVoca} />}
@@ -560,6 +558,7 @@ export function ItemView({
             tcfQuestionPageBreakBefore={tcfQuestionPageBreakBefore}
             onToggleTcfQuestionPageBreak={onToggleTcfQuestionPageBreak}
             onSelectTcfFormAt={onSelectTcfFormAt}
+            tcfFormsOnSheet={tcfFormsOnSheet}
             formulaireLetterGrid={formulaireLetterGrid}
             hideMotsBanque={hideMotsBanque}
           />

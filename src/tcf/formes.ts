@@ -11,6 +11,7 @@ import type {
   TcfFormeQcmTexte,
   TcfLigneTableau,
   TcfQuestion,
+  TcfQuestionBase,
   TcfTypeReponse,
 } from './types'
 
@@ -62,19 +63,14 @@ export function filledForms(q: TcfQuestion): TcfTypeReponse[] {
 }
 
 function asQuestion(
-  base: Pick<TcfQuestion, 'enonce' | 'audio' | 'points' | 'image' | 'images' | 'formes'>,
+  base: TcfQuestionBase,
   type: TcfTypeReponse,
   forme: TcfFormeQcmTexte | TcfFormeQcmImage | TcfFormeLignes,
 ): TcfQuestion {
   if (type === 'lignes') {
     const f = forme as TcfFormeLignes
     return {
-      enonce: base.enonce,
-      audio: base.audio,
-      points: base.points,
-      image: base.image,
-      images: base.images,
-      formes: base.formes,
+      ...base,
       type_reponse: 'lignes',
       nb_lignes: f.nb_lignes,
       reponse_modele: f.reponse_modele,
@@ -84,12 +80,7 @@ function asQuestion(
   if (type === 'qcm_image') {
     const f = forme as TcfFormeQcmImage
     return {
-      enonce: base.enonce,
-      audio: base.audio,
-      points: base.points,
-      image: base.image,
-      images: base.images,
-      formes: base.formes,
+      ...base,
       type_reponse: 'qcm_image',
       melanger: f.melanger,
       choix: f.choix as TcfChoixImage[],
@@ -97,12 +88,7 @@ function asQuestion(
   }
   const f = forme as TcfFormeQcmTexte
   return {
-    enonce: base.enonce,
-    audio: base.audio,
-    points: base.points,
-    image: base.image,
-    images: base.images,
-    formes: base.formes,
+    ...base,
     type_reponse: 'qcm_texte',
     melanger: f.melanger,
     choix: f.choix as TcfChoixTexte[],
@@ -124,19 +110,25 @@ export function switchQuestionForm(q: TcfQuestion, next: TcfTypeReponse): TcfQue
   const target = formes[next] ?? extractActiveForme(emptyTcfQuestion(next))
   delete formes[next]
   const nextFormes = Object.keys(formes).length ? formes : undefined
-  const question = asQuestion(
+  return asQuestion(
     {
       enonce: q.enonce,
       audio: q.audio,
       points: q.points,
       image: q.image,
       images: q.images,
+      numero_label: q.numero_label,
+      sourceKey: q.sourceKey,
+      libreId: q.libreId,
+      libreSourceKey: q.libreSourceKey,
+      libreLocked: q.libreLocked,
+      correctionARevoir: q.correctionARevoir,
+      lecture: q.lecture,
       formes: nextFormes,
     },
     next,
     target,
   )
-  return q.sourceKey ? { ...question, sourceKey: q.sourceKey } : question
 }
 
 /** Résout la question pour une forme active (génération fiche). */

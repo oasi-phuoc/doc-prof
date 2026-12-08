@@ -1,4 +1,5 @@
 import type { TcfCeExercise } from './types'
+import { TCF_CFR_CE_DEFAULT_QUESTIONS } from './ce-questions'
 
 const numberedHeading = /^(Document|Jeu|Menu|Atelier|Stage|Club|Exposé|Activité|Étape|Musée|Plat|Offre|Cadeau|Annonce|Sortie)\s+(?:n[°ºo]\s*)?(\d+)(?:\s*[-–—:.]\s*|\s*$)/iu
 const profileHeading = /^(Vos amis|Les personnes)\s*:?$/iu
@@ -40,17 +41,18 @@ export function cfrNumberedDocuments(text: string): Documents | undefined {
   return { intro: intro.join('\n').trim(), cards: cards.map(card => ({ ...card, text: card.text.trim() })), profileTitle, profiles }
 }
 
-/** Deux documents autonomes, avec trois questions déjà rattachées à chacun dans la banque. */
+/** Deux documents autonomes, avec des questions rattachées à chacun dans la banque. */
 export function cfrReadingPair(exercise: TcfCeExercise) {
   if (exercise.type_exercice !== 'annonce') return undefined
   const documents = cfrNumberedDocuments(exercise.support.texte)
   if (documents?.cards.length !== 2 || documents.profiles.length) return undefined
-  const parts = documents.cards.map(card => {
-    const questions = exercise.questions.flatMap(question => {
-      const match = questionDocument.exec(question.enonce.trimStart())
-      if (Number(match?.[1]) !== card.number) return []
-      return [{ ...question, enonce: question.enonce.trimStart().slice(match![0].length).trim() }]
-    }).slice(0, 3)
+  const cardNumbers = new Set(documents.cards.map(card => card.number))
+  const questionsByDocument = exercise.questions.map(question => ({ question,
+    number: Number(questionDocument.exec(question.enonce.trimStart())?.[1]) }))
+  if (!questionsByDocument.some(({ number }) => cardNumbers.has(number))) return undefined
+  return documents.cards.map((card, index) => {
+    const questions = questionsByDocument.filter(({ number }) => number === card.number ||
+      (index === documents.cards.length - 1 && !cardNumbers.has(number))).map(({ question }) => question)
     return {
       card,
       exercise: {
@@ -61,7 +63,23 @@ export function cfrReadingPair(exercise: TcfCeExercise) {
       },
     }
   })
-  return parts.every(part => part.exercise.questions.length === 3) ? parts : undefined
+}
+
+/** Répartit les questions du tirage entre les deux documents, sans changer leur ordre dans la banque. */
+export function limitCfrReadingPair(exercise: TcfCeExercise, count = TCF_CFR_CE_DEFAULT_QUESTIONS) {
+  const parts = cfrReadingPair(exercise)
+  if (!parts) return undefined
+  const first = parts[0].exercise.questions
+  const second = parts[1].exercise.questions
+  const limit = Math.max(1, Math.min(first.length + second.length,
+    Number.isFinite(count) ? Math.round(count) : TCF_CFR_CE_DEFAULT_QUESTIONS))
+  const firstCount = Math.min(first.length, Math.max(Math.ceil(limit / 2), limit - second.length))
+  const selected = new Set([...first.slice(0, firstCount), ...second.slice(0, limit - firstCount)])
+  return { ...exercise, questions: exercise.questions.filter(question => selected.has(question)) }
+}
+
+export function cfrDocumentQuestionPrompt(prompt: string) {
+  return prompt.trimStart().replace(questionDocument, '').trim()
 }
 
 const associations: Record<string, { answers: Record<string, number>; edits: Partial<Record<string, string>> }> = {

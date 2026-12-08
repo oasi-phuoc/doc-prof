@@ -559,7 +559,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 typeId={activeBlock.exerciseType} niveau={tcfNiveau} sameLevel={activePage.domain === TCF_B1_DOMAIN}
                 placement={Boolean(placementTask)} bankId={activeBlock.tcfBankId}
                 firstAudio={activeBlock.tcfAudioSlots?.[0]} exercise={shownTcf}
-                hideQuestionCount={isCfrMatching || Boolean(cfrPair)}
+                cfr={isCfrReading} hideQuestionCount={isCfrMatching}
                 normalSettings={!libreMode && showTcfBank && !placementTask ? {
                   scenario: activeBlock.tcfScenario,
                   questionCount: activeBlock.tcfQuestionCount,

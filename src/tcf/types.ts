@@ -33,7 +33,7 @@ export type TcfQuestionFormes = {
   lignes?: TcfFormeLignes
 }
 
-type TcfQuestionBase = {
+export type TcfQuestionBase = {
   /** Identité dans la banque, conservée lors d’une reformulation éditoriale. */
   sourceKey?: string
   /** Occurrence locale de la question dans une fiche en édition. */
@@ -42,7 +42,7 @@ type TcfQuestionBase = {
   libreLocked?: boolean
   correctionARevoir?: boolean
   /** Métadonnées de la banque CE. Une illustration est décrite si elle se prête à la question. */
-  lecture?: { competence: TcfReadingSkill; illustration: string | null }
+  lecture?: { competence?: TcfReadingSkill; illustration: string | null }
   /** Énoncé affiché au-dessus de la réponse. */
   enonce: string
   /** CO multi-pistes (six_courts / trois_moyens / complet découpé) : n° d’audio 1-based. */
@@ -92,6 +92,7 @@ export type TcfQuestion = TcfQuestionQcmTexte | TcfQuestionQcmImage | TcfQuestio
 export type TcfFormSelect = {
   active: TcfTypeReponse
   filled: TcfTypeReponse[]
+  imagePossible?: boolean
   variants: Partial<
     Record<
       TcfTypeReponse,

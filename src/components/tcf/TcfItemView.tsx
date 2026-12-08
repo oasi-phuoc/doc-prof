@@ -104,6 +104,7 @@ export function TcfItemView({
   tcfPageBreakBefore,
   onToggleTcfQuestionPageBreak,
   onSelectTcfFormAt,
+  tcfFormsOnSheet,
   formulaireLetterGrid,
   hideMotsBanque,
 }: {
@@ -116,6 +117,7 @@ export function TcfItemView({
   tcfPageBreakBefore?: boolean
   onToggleTcfQuestionPageBreak?: (modeIndex: number) => void
   onSelectTcfFormAt?: (modeIndex: number, form: TcfTypeReponse) => void
+  tcfFormsOnSheet?: boolean
   formulaireLetterGrid?: boolean
   hideMotsBanque?: boolean
 }) {
@@ -164,6 +166,7 @@ export function TcfItemView({
           pageBreakBefore={tcfQuestionPageBreakBefore}
           framePageBreakBefore={tcfPageBreakBefore}
           onTogglePageBreak={onToggleTcfQuestionPageBreak}
+          formsOnSheet={tcfFormsOnSheet}
           mode={mode}
           onSelectForm={
             onSelectTcfFormAt

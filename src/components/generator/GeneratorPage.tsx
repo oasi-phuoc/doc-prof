@@ -398,12 +398,12 @@ export function GeneratorPage({
         const previous = oldBlocks[index]
         if (liveEditor(block) || previous && liveEditor(previous)) return replacePageBlock(applied, index, block)
         if (previous?.exerciseType !== block.exerciseType) return applied
-        const { inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat } = block
+        const { inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat, tcfFormModes } = block
         if (previous.inlineBlankPx === inlineBlankPx && previous.questionGapPx === questionGapPx &&
             previous.columnGapPx === columnGapPx && previous.santePainFormat === santePainFormat &&
-            previous.santePainComprehensionFormat === santePainComprehensionFormat) return applied
+            previous.santePainComprehensionFormat === santePainComprehensionFormat && previous.tcfFormModes === tcfFormModes) return applied
         return replacePageBlock(applied, index, { ...previous,
-          inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat })
+          inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat, tcfFormModes })
       }, page)
       return live.domain === 'tcm-csc' && live.exerciseGapPx !== page.exerciseGapPx
         ? { ...presentation, exerciseGapPx: live.exerciseGapPx }
@@ -1092,7 +1092,7 @@ export function GeneratorPage({
     activeBlock,
     toggleDraftGrid,
     cycleOralAnswerMode,
-    selectTcfForm: frenchAssessmentStatus === 'standard' ? undefined : selectTcfForm,
+    selectTcfForm,
     selectTcfFormForExercise: frenchAssessmentStatus === 'standard' ? undefined : selectTcfFormForExercise,
     toggleFormulaireLetterGrid,
     toggleTcfPageBreak,

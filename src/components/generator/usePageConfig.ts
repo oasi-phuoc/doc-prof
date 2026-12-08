@@ -581,11 +581,11 @@ export function usePageConfig({
   }
 
   const selectTcfForm = (itemIndex: number, form: TcfTypeReponse, targetBlock = safeBlockIndex, renderedSheet?: WorksheetPage) => {
+    const sheet = renderedSheet ?? worksheets[safeSheetIndex]
     setPages((current) =>
       current.map((page, index) => {
-        if (index !== pageIndex) return page
+        if (index !== (sheet?.configIndex ?? pageIndex)) return page
         const block = pageBlocks(page)[targetBlock] ?? blockFromPage(page)
-        const sheet = renderedSheet ?? worksheets[safeSheetIndex]
         const sheetBlock = sheet?.blocks.find((entry, i) => (entry.sourceBlockIndex ?? i) === targetBlock)
         const offset = sheetBlock?.itemOffset ?? 0
         const modeIndex = itemIndex + offset

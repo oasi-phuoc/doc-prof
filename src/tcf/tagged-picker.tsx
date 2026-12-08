@@ -44,22 +44,23 @@ export function tcfCeQuestionCountHint(
   bankId?: string,
   exercise?: TcfExercise,
   questionCount?: number,
+  defaultCount = TCF_CE_DEFAULT_QUESTIONS,
 ): number {
   const full = (() => {
     if (exercise?.questions?.length) return exercise.questions.length
     const slot = tcfSlotByTypeId[typeId]
-    if (!slot) return 5
+    if (!slot) return defaultCount
     if (bankId) {
       const found = tcfSlotBank(['A0-A1', 'A1-A2', 'A2-B1'] as const, slot).find((e) => e.id === bankId)
       if (found?.questions?.length) return found.questions.length
     }
     const pool = tcfSlotBank(niveau, slot)
     const lens = pool.map((e) => e.questions?.length ?? 0).filter((n) => n > 0)
-    if (lens.length === 0) return 5
+    if (lens.length === 0) return defaultCount
     return Math.max(...lens)
   })()
   if (questionCount != null && Number.isFinite(questionCount) && questionCount > 0) {
     return Math.min(Math.round(questionCount), full)
   }
-  return exercise ? full : Math.min(TCF_CE_DEFAULT_QUESTIONS, full)
+  return exercise ? full : Math.min(defaultCount, full)
 }

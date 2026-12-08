@@ -80,12 +80,14 @@ const ALL_FORMS = ['qcm_texte', 'qcm_image', 'lignes'] as const
 export function TcfFormMarginIcons({
   filled,
   active,
+  imagePossible,
   onSelect,
   forms = ALL_FORMS,
   layout = 'margin',
 }: {
   filled: readonly TcfTypeReponse[]
   active: TcfTypeReponse
+  imagePossible?: boolean
   onSelect: (form: TcfTypeReponse) => void
   forms?: readonly TcfTypeReponse[]
   /** `cadre` : à gauche de chaque question d’un bandeau Audio N. */
@@ -101,6 +103,9 @@ export function TcfFormMarginIcons({
         const available = filled.includes(form)
         const on = active === form
         const Icon = FORM_ICONS[form]
+        const unavailable = form === 'qcm_image' && imagePossible !== undefined
+          ? imagePossible ? 'Illustration possible, images à ajouter' : 'Réponses à garder en texte'
+          : 'Non remplie (mode libre)'
         return (
           <button
             key={form}
@@ -115,7 +120,7 @@ export function TcfFormMarginIcons({
             title={
               available
                 ? TCF_FORME_LABELS[form]
-                : `${TCF_FORME_LABELS[form]} — non remplie (mode libre)`
+                : `${TCF_FORME_LABELS[form]} — ${unavailable}`
             }
             disabled={!available}
             onClick={() => {

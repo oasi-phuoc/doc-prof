@@ -33,12 +33,14 @@ import { AudioField, ImageField, LinesField, NumberField, TextField } from './fi
 import {
   limitTcfCeQuestions,
   tcfCeQuestionGroups,
+  TCF_CFR_CE_DEFAULT_QUESTIONS,
   tcfFreeQuestions,
   tcfQuestionKey,
   tcfSelectedBankQuestions,
   toggleTcfBankQuestion,
 } from './ce-questions'
 import { drawTcfSeries } from './draw-series'
+import { limitCfrReadingPair } from './cfr-ce-documents'
 import { tcfBank, tcfCoBankForLevel, tcfExerciseById, tcfSlotBank } from './loader'
 import { checkTcfSupport, hasTcfLockedQuestions, identifyTcfQuestions, isTcfStructuredCorrectionComplete, usesTcfStructuredCorrection } from './libre-questions'
 import { QuestionEditor } from './QuestionEditor'
@@ -1120,6 +1122,7 @@ export function TcfExerciseEditor({
   bankId,
   shownId,
   questionCount,
+  cfr,
   fallbackExercise,
   questionBank,
   fixedSource = false,
@@ -1143,6 +1146,7 @@ export function TcfExerciseEditor({
   shownId?: string
   /** CE : nombre de questions choisi dans le panneau (si pas encore édité). */
   questionCount?: number
+  cfr?: boolean
   /** Grammaire : exercice généré (support TCF) si le panneau n’a pas encore d’édition. */
   fallbackExercise?: TcfExercise
   questionBank?: TcfExercise
@@ -1196,11 +1200,13 @@ export function TcfExerciseEditor({
     )
     if (source) {
       const clone = structuredClone(source)
-      return competence === 'CE' ? limitTcfCeQuestions(clone, questionCount) : clone
+      if (clone.competence !== 'CE' || fallbackExercise) return clone
+      return cfr ? limitCfrReadingPair(clone, questionCount) ??
+        limitTcfCeQuestions(clone, questionCount, TCF_CFR_CE_DEFAULT_QUESTIONS) : limitTcfCeQuestions(clone, questionCount)
     }
     const first = legacy ?? TCF_TYPES.find((t) => t.competence === competence)!
     return emptyTcfExercise(niveau, competence, first.typeExercice, tcfExerciseId(niveau, competence, 1))
-  }, [placement, typeId, competence, legacy, bankId, shownId, bank, niveau, hasNativeSource, fallbackExercise, questionCount])
+  }, [placement, typeId, competence, legacy, bankId, shownId, bank, niveau, hasNativeSource, fallbackExercise, questionCount, cfr])
   const selected = assessment ? fallbackExercise : edited ? edits : fallback
   /** Choisir un audio recharge ses questions et sa transcription. */
   const coAudioEntries = useMemo(
