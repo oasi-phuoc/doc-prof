@@ -888,6 +888,7 @@ export function GeneratorPage({
     ? { ...institutional, documentTitle: automaticLogistiqueTitle }
     : institutional
   const chromeProps = {
+    themeColor,
     institutional: printInstitutional,
     evalMode,
     // TPM : total = somme des barèmes de la fiche (plus de plafond fixe à 100).
@@ -1237,7 +1238,7 @@ export function GeneratorPage({
                     />
                   </div>
                 )}
-                {ctx.isNumberLibreDomain && supportsActivityNumberRange(activeBlock.exerciseType) && (
+                {activePage.domain === 'algèbre' && supportsActivityNumberRange(activeBlock.exerciseType) && (
                   <section className="libre-theory-block libre-number-generation" aria-label="Valeurs du prochain tirage">
                     <div className="libre-number-generation-header">
                       <strong>Valeurs du prochain tirage</strong>

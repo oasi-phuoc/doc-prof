@@ -23,7 +23,12 @@ export type MathEditorControl = {
   max?: number
   integer?: boolean
 }
-export type MathEditorModel = { controls: MathEditorControl[]; change: (position: number, value: number) => MathItem | string }
+export type MathEditorObjects = { label: string; title: string; groups: number[][] }
+export type MathEditorModel = {
+  controls: MathEditorControl[]
+  change: (position: number, value: number) => MathItem | string
+  objects?: MathEditorObjects
+}
 
 export function constructionEditor(item: MathItem, type: string): MathEditorModel | undefined {
   const scene = item.coordScene

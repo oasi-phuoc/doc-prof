@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { useState } from 'react'
 import { logistiqueBloomLevels } from '@/logistique/evaluation'
 import { isLogistiqueChartPresentation, logistiqueCasePoints, logistiqueDocumentQuestionLimit, validLogistiqueExerciseTable, type LogistiqueDocumentQuestion, type LogistiqueExerciseTable } from '@/logistique/tables'
@@ -156,7 +157,7 @@ export function LogistiqueTableEditor({ table, onChange, photos = [] }: {
         {graded && <>
           <label className="libre-field is-line">
             <span>Points de la sous-question {index + 1}</span>
-            <input className="libre-line-input" type="number" min={0.5} max={20} step={0.5}
+            <NumberEntry className="libre-line-input" min={0.5} max={20} step={0.5}
               readOnly={Boolean(assessment)}
               value={Number.isNaN(question.points) ? '' : question.points ?? 1}
               onChange={(event) => setQuestion({ ...question, points: event.target.valueAsNumber })} />
@@ -179,7 +180,7 @@ export function LogistiqueTableEditor({ table, onChange, photos = [] }: {
               </label>
               <label className="libre-field is-line">
                 <span>Points du critère {position + 1}</span>
-                <input className="libre-line-input" type="number" min={0.5} max={20} step={0.5}
+                <NumberEntry className="libre-line-input" min={0.5} max={20} step={0.5}
                   value={Number.isNaN(criterion.points) ? '' : criterion.points}
                   onChange={(event) => {
                     const criteria = assessment.criteria.with(position, { ...criterion, points: event.target.valueAsNumber })

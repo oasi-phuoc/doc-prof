@@ -1,3 +1,4 @@
+import { renderMathInstruction } from '@/components/sheet-copy'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { renderEnonceText } from '@/components/tcf/TcfQuestions'
 import { Fragment, type ReactNode } from 'react'
@@ -800,7 +801,7 @@ function LogistiqueResponseFields({ response, answer, show }: { response: Logist
   </ol>
 }
 
-export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem; mode: PreviewMode; showHelp?: boolean }) {
+export function StackedPrompt({ item, mode, showHelp = false, mathInstructions = false }: { item: MathItem; mode: PreviewMode; showHelp?: boolean; mathInstructions?: boolean }) {
   const show = mode === 'answers'
   const prompt = item.prompt ?? ''
   if (item.labels?.includes('logistique-pq-oral')) return show
@@ -924,7 +925,7 @@ export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem
   return (
     <div className={`prompt-stack${line ? ' societe-line' : ''}`}>
       <LogistiqueIllustratedPrompt item={item} mode={mode}>
-        <p className="prompt-stack-text">{prompt}</p>
+        <p className="prompt-stack-text">{mathInstructions ? renderMathInstruction(prompt) : prompt}</p>
       </LogistiqueIllustratedPrompt>
       {showHelp && <ProblemHelp item={item} />}
       {item.areaFigures && !show && <span className="answer-line-field">{'\u00a0'}</span>}
@@ -1126,11 +1127,13 @@ export function ProblemBlock({
   mode,
   draftGrid = true,
   showHelp = false,
+  mathInstructions = false,
 }: {
   item: MathItem
   mode: PreviewMode
   draftGrid?: boolean
   showHelp?: boolean
+  mathInstructions?: boolean
 }) {
   const show = mode === 'answers'
   const prompt = item.prompt ?? ''
@@ -1139,7 +1142,7 @@ export function ProblemBlock({
     <div className={`problem-block${item.logistiqueTable ? ' has-logistique-table' : ''}${item.shortProblem ? ' short-problem' : ''}`}>
       <LogistiqueIllustratedPrompt item={item} mode={mode}>
         <p className="problem-prompt">
-          {parts ? <>{parts[1]}<strong>{parts[2]}</strong></> : prompt}
+          {mathInstructions ? renderMathInstruction(prompt) : parts ? <>{parts[1]}<strong>{parts[2]}</strong></> : prompt}
         </p>
       </LogistiqueIllustratedPrompt>
       {item.logistiqueTable ? <LogistiqueTableView table={item.logistiqueTable} mode={mode} /> : null}

@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { CoordGrid } from '@/components/math/CoordGrid'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { ReperageAxesFields } from '@/components/generator/FormesPalette'
@@ -96,7 +97,7 @@ export function CoordLibreSettings({
             <option value="2">2 carrés = 1 unité</option>
           </SelectBox>
           <label className="coord-param-label">Valeur maximale des axes
-            <input type="number" min={3} max={30} step={1} value={cfrMax}
+            <NumberEntry min={3} max={30} step={1} value={cfrMax}
               onChange={event => { const value = event.currentTarget.valueAsNumber; if (Number.isFinite(value)) updatePage({ coordRange: Math.max(3, Math.min(30, Math.round(value))), coordUnitSquares: cfrUnit, libreItems: undefined, libreInstruction: undefined }) }} />
           </label>
         </div>
@@ -143,9 +144,8 @@ export function CoordLibreSettings({
                   <div className="coord-size-row">
                     <label>
                       Largeur · max {maxFormesColsForCell(clampFormesCellMm(activeBlock.coordCellMm))}
-                      <input
+                      <NumberEntry
                         className="pill-input"
-                        type="number"
                         min={3}
                         max={maxFormesColsForCell(clampFormesCellMm(activeBlock.coordCellMm))}
                         value={formGrid.cols}
@@ -156,9 +156,8 @@ export function CoordLibreSettings({
                     </label>
                     <label>
                       Hauteur · max {maxFormesRowsForCell(clampFormesCellMm(activeBlock.coordCellMm))}
-                      <input
+                      <NumberEntry
                         className="pill-input"
-                        type="number"
                         min={3}
                         max={maxFormesRowsForCell(clampFormesCellMm(activeBlock.coordCellMm))}
                         value={formGrid.rows}

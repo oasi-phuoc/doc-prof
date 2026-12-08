@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { useCallback, useMemo, useState, type ReactNode } from 'react'
 import type { MathItem, PageConfig } from '@/math/types'
 import type { LogistiqueType } from '@/logistique/catalog'
@@ -152,7 +153,7 @@ export function LogistiqueEvaluationEditor({ config, type, story, modules, items
         }}>
           <label className="libre-field is-line">
             <span>Maximum de points</span>
-            <input className="libre-line-input" type="number" min="0.5" max="1000" step="0.5" value={maximumPoints}
+            <NumberEntry className="libre-line-input" min="0.5" max="1000" step="0.5" value={maximumPoints}
               onChange={(event) => setMaximumPoints(event.target.value)} />
           </label>
           <button type="submit" className="button small">Tirer jusqu’au maximum</button>

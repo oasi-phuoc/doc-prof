@@ -67,7 +67,7 @@ export function CountingActivityView({ activity, show }: { activity: CountingAct
     return <svg viewBox="0 0 400 202" className="picture-dot-scene" role="img" aria-label={show ? scene.name : 'Points à relier avec un décor'}>
       <path d={scene.decoration} transform={scene.mirrored ? 'translate(400) scale(-1 1)' : undefined}
         fill="none" stroke="#6f7577" strokeWidth="1.5" />
-      {show && <polygon points={points.map(([x, y]) => `${x},${y}`).join(' ')} fill="none" stroke="#235f9e" strokeWidth="2" />}
+      {show && <polygon points={points.map(([x, y]) => `${x},${y}`).join(' ')} fill="none" stroke="var(--math-answer-color, #235f9e)" strokeWidth="2" />}
       {points.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="1.9" />
         <text x={x + (i % 2 === 0 ? 4 : -5)} y={y + (i % 2 === 0 ? -4 : 7)} textAnchor={i % 2 === 0 ? 'start' : 'end'}>{i + scene.start}</text></g>)}
     </svg>
@@ -92,7 +92,7 @@ export function CountingActivityView({ activity, show }: { activity: CountingAct
       <svg viewBox="0 0 160 300" preserveAspectRatio="none" aria-hidden="true">
         {left.map(({ value }, i) => {
           const y = 25 + i * 50, target = 25 + right.findIndex((n) => n.value === value) * 50
-          return <g key={value}>{show && <line x1="8" y1={y} x2="152" y2={target} stroke="#2663a0" strokeWidth="2" />}
+          return <g key={value}>{show && <line x1="8" y1={y} x2="152" y2={target} stroke="var(--math-answer-color, #2663a0)" strokeWidth="2" />}
             <circle cx="8" cy={y} r="3" /><circle cx="152" cy={target} r="3" /></g>
         })}
       </svg>{side(right)}</div>

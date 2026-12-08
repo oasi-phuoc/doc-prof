@@ -32,7 +32,7 @@
 }
 .problem-study-row > :is(p, div) { padding: 2mm; }
 .problem-study-option { display: flex; align-items: center; gap: 1.4mm; border-inline-start: 1px solid var(--problem-card-line); }
-.problem-study-option[data-correct] { background: #e1f1df; color: #164d23; font-weight: 700; }
+.problem-study-option[data-correct] { background: var(--math-answer-fill, #e1f1df); color: var(--math-answer-color, #164d23); font-weight: 700; }
 .problem-study-objects { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: .65mm; }
 .problem-study-objects img { display: block; width: 100%; height: 6mm; object-fit: contain; }
 .a5-half .exercise-item[data-problem-study] { gap: 1.5mm; }

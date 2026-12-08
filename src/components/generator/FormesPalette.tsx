@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { CoordShapeButton } from '@/components/math/CoordGrid'
 import {
   CELL_MM_OPTIONS,
@@ -77,9 +78,8 @@ export function ReperageAxesFields({
       <div className="coord-size-row">
         <label>
           Colonnes · max {maxCols}
-          <input
+          <NumberEntry
             className="pill-input"
-            type="number"
             min={2}
             max={maxCols}
             step={2}
@@ -92,14 +92,13 @@ export function ReperageAxesFields({
               if (onLiveCols) onLiveCols(next)
               else onChange({ coordCols: next })
             }}
-            onBlur={() => onChange({ coordCols: clampAxesCols(cols, cellMm) })}
+            onBlur={event => onChange({ coordCols: clampAxesCols(event.currentTarget.valueAsNumber || cols, cellMm) })}
           />
         </label>
         <label>
           Lignes
-          <input
+          <NumberEntry
             className="pill-input"
-            type="number"
             min={2}
             max={maxRows}
             step={2}
@@ -111,7 +110,7 @@ export function ReperageAxesFields({
               if (onLiveRows) onLiveRows(next)
               else onChange({ coordRows: next })
             }}
-            onBlur={() => onChange({ coordRows: clampAxesRows(rows, cellMm) })}
+            onBlur={event => onChange({ coordRows: clampAxesRows(event.currentTarget.valueAsNumber || rows, cellMm) })}
           />
         </label>
       </div>

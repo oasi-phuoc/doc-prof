@@ -69,6 +69,8 @@ export type PyramidShape = 'carre' | 'hexagone'
 export type PictureMathSettings = {
   beeColumns?: number
   beeRows?: number
+  feederBagCount?: number
+  feederDecoyCount?: number
   pyramidLevels?: number
   pyramidVariant?: PyramidVariant
   blackjackTarget?: number
@@ -88,10 +90,35 @@ export function beeMazeInstruction(max = 10) {
   const [green, yellow, blue] = beeColorTargets(max)
   return [
     'Calcule les additions.',
-    `Entoure en vert les résultats ${green}, en jaune les résultats ${yellow} et en bleu les résultats ${blue}.`,
+    `Entoure en vert les résultats ${green}.`,
+    `Entoure en jaune les résultats ${yellow}.`,
+    `Entoure en bleu les résultats ${blue}.`,
     'Trace le chemin de l’abeille à sa ruche en passant par les cases entourées.',
   ].join('\n')
 }
+
+export const FEEDER_BAG_COUNTS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const
+export const FEEDER_DECOY_COUNTS = [0, 1, 2, 3, 4, 5, 6] as const
+
+export function feederBagCount(value = 9) {
+  return Math.max(FEEDER_BAG_COUNTS[0], Math.min(FEEDER_BAG_COUNTS.at(-1)!, Math.trunc(value) || 9))
+}
+
+export function feederDecoyCount(value = 0) {
+  return Math.max(0, Math.min(FEEDER_DECOY_COUNTS.at(-1)!, Math.trunc(value) || 0))
+}
+
+export function feederInstruction(decoys = 0) {
+  return [
+    'Lisez le total voulu dans la bulle de chaque oiseau.',
+    'Comptez les graines dans ses sacs déjà reçus.',
+    'Reliez chaque oiseau aux sacs du haut qui lui manquent.',
+    'Utilisez chaque sac du haut une seule fois.',
+    ...(decoys ? ['Certains sacs restent en haut.'] : []),
+  ].join('\n')
+}
+
+export const previousFeederInstruction = 'Lis le total dans le grand sac à côté de chaque oiseau. Les petits sacs montrent les graines qu’il a déjà. Relie chaque oiseau aux sacs du haut qui lui manquent. Utilise chaque sac du haut une seule fois.'
 
 export function blackjackTarget(value = 30) {
   return Number.isFinite(value) ? Math.max(0, Math.min(BLACKJACK_MAX_TARGET, Math.trunc(value))) : 30
@@ -308,13 +335,18 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
       return activity({ kind, doors, keys }, keys.map(({ result }) => doors.includes(result) ? result : '—').join(', '))
     }
     if (kind === 'birds') {
-      const bags = shuffle(rng, Array.from({ length: Math.floor(max / 6) - 1 }, (_, n) => n + 2)).slice(0, 9)
-      const birds = ['Paco', 'Lali', 'Nino'].map((name, at) => {
-        const given = at === 0 ? [int(rng, 2, max * .08), int(rng, 2, max * .08)] : at === 2 ? [int(rng, 3, max * .09)] : []
-        const needed = bags.slice(3 * at, 3 * at + 3)
+      const neededCount = feederBagCount(settings.feederBagCount)
+      const decoys = feederDecoyCount(settings.feederDecoyCount)
+      const bags = shuffle(rng, Array.from({ length: Math.floor(max / 6) - 1 },
+        (_, n) => n + 2)).slice(0, neededCount)
+      const birds = ['Paco', 'Lali', 'Nino'].map((name, index) => {
+        const given = index === 0 ? [int(rng, 2, max * .08), int(rng, 2, max * .08)] : index === 2 ? [int(rng, 3, max * .09)] : []
+        const needed = bags.slice(Math.ceil(index * neededCount / 3), Math.ceil((index + 1) * neededCount / 3))
         return { name, given, bags: needed, total: sum([...given, ...needed]) }
       })
-      return activity({ kind, bags: shuffle(rng, bags), birds }, birds.map(({ name, bags }) => `${name} : ${bags.join(' + ')}`).join(' ; '))
+      const maxNeeded = Math.max(...birds.map(bird => sum(bird.bags)))
+      const decoyBags = shuffle(rng, Array.from({ length: Math.min(20, max - maxNeeded) }, (_, index) => maxNeeded + index + 1)).slice(0, decoys)
+      return activity({ kind, bags: shuffle(rng, [...bags, ...decoyBags]), birds }, birds.map(({ name, bags }) => `${name} : ${bags.join(' + ')}`).join(' ; '))
     }
     if (kind === 'pirates') {
       const numbers = shuffle(rng, Array.from({ length: max - 24 }, (_, n) => n + 15))

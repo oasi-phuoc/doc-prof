@@ -1,5 +1,5 @@
 import type { MathEditorModel } from './libre-constructions'
-import { control, numericQuestionModel } from './libre-question-values'
+import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 import { beamConnections, COLOR_BEAMS_MIN_CONNECTIONS, FROG_COLORS, hasNumberWorkshopFields, numberBounds, numberWorkshopAnswer, type NumberWorkshop } from './numeracy-workshop'
 import { buildAngleComparison, buildAreaCutout, buildDrawnSegments, buildMeasuredSegments, buildPointsAtDistance, buildUnitStrip, type MeasurementWorkshop } from './measurement-workshop'
@@ -135,7 +135,7 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
       if (workshop.beamPalette && beamConnections(next).length < COLOR_BEAMS_MIN_CONNECTIONS)
         return `Gardez au moins ${COLOR_BEAMS_MIN_CONNECTIONS} liaisons possibles.`
       return updateWorkshop(next)
-    })
+    }, mathObjects('Nombre', 'Nombres', workshop.options.length))
   }
   if (item.measurementWorkshop) {
     const { marks, width } = item.measurementWorkshop
@@ -149,7 +149,7 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
       const starts = segments.map(({ points }) => points[0]![0])
       return model(lengths.map((value, index) => control(`Longueur ${'ABCD'[index]} (mm)`, value, 1, width - 6 - starts[index]!)),
         values => new Set(values).size !== values.length ? 'Utilisez quatre longueurs différentes pour pouvoir les classer.'
-          : updated(buildMeasuredSegments(values, starts)))
+          : updated(buildMeasuredSegments(values, starts)), mathObjects('Segment', 'Segments', lengths.length))
     }
     if (type === 'grandeurs-petits-traits' && lengths.length === 2) {
       const strip = marks.find(mark => mark.kind === 'polygon')
@@ -162,7 +162,7 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
     }
     if (type === 'grandeurs-trace-et-mesure' && lengths.length === 3) {
       return model(lengths.map((value, index) => control(`Longueur ${['AB', 'CD', 'EF'][index]} (mm)`, value, 1, 100)),
-        ([ab, cd, ef]) => updated(buildDrawnSegments(ab!, cd!, ef!)))
+        ([ab, cd, ef]) => updated(buildDrawnSegments(ab!, cd!, ef!)), mathObjects('Segment', 'Segments', lengths.length))
     }
     if (type === 'grandeurs-sur-la-ligne') {
       const positions = marks.flatMap(mark => mark.kind === 'circle' && mark.solution ? [mark.at] : [])
@@ -183,7 +183,7 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
       })
       return model(dimensions.map(({ angle }, index) => control(`Angle ${'ABCD'[index]} (degrés)`, angle, 5, 179)),
         values => new Set(values).size !== values.length ? 'Choisissez quatre angles différents pour pouvoir les classer.'
-          : updated(buildAngleComparison(values, dimensions)))
+          : updated(buildAngleComparison(values, dimensions)), mathObjects('Angle', 'Angles', dimensions.length))
     }
     if (type === 'mesures-aires-decompositions') {
       const outline = marks.find(mark => mark.kind === 'polygon')

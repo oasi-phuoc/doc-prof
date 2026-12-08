@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { ActivityQuestions, UnlockedQuestionsRefresh } from './ActivityQuestions'
 import { Fragment, useState } from 'react'
 import type { MathItem } from '@/math/types'
@@ -381,7 +382,7 @@ export function GenericLibreEditor({
                 <summary>Barème et objectifs</summary>
                 <label className="libre-field is-line">
                   <span>Points de la question</span>
-                  <input type="number" className="libre-line-input" min={0} max={1000} step={0.5}
+                  <NumberEntry className="libre-line-input" min={0} max={1000} step={0.5}
                     value={casePoints ?? item.points ?? ''} readOnly={casePoints !== undefined} placeholder="Barème de l’activité"
                     onChange={(event) => {
                       const points = event.target.valueAsNumber
@@ -406,7 +407,7 @@ export function GenericLibreEditor({
                 </SelectBox>
                 <label className="libre-field is-line">
                   <span>Durée indicative en minutes</span>
-                  <input type="number" className="libre-line-input" min={0.5} max={120} step={0.5}
+                  <NumberEntry className="libre-line-input" min={0.5} max={120} step={0.5}
                     value={item.logistiqueAssessment?.minutes ?? ''}
                     placeholder={String(logistiqueQuestionMinutes(item, logistique.diploma))}
                     onChange={(event) => {

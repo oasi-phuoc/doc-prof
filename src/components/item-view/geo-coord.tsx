@@ -1,3 +1,4 @@
+import { renderMathInstruction } from '@/components/sheet-copy'
 import type { CoordShape, MathItem, PreviewMode } from '@/math/types'
 import { resolvePromptPlaceholders } from '@/tpm/libre-recalc'
 import { NamingFigure } from './naming-figure'
@@ -21,6 +22,7 @@ export function GeoBlock({
   stack = false,
   showFigure = true,
   readableGeo = false,
+  mathInstructions = false,
 }: {
   item: MathItem
   mode: PreviewMode
@@ -29,6 +31,7 @@ export function GeoBlock({
   stack?: boolean
   showFigure?: boolean
   readableGeo?: boolean
+  mathInstructions?: boolean
 }) {
   const show = mode === 'answers'
   if (item.geoDualPads) {
@@ -45,7 +48,7 @@ export function GeoBlock({
       <div className={`geo-block geo-dual${item.geoDualTight ? ' is-tight' : ''}${stack ? ' is-cfr-stack' : ''}${readableGeo ? ' has-readable-geo' : ''}`} aria-label="Figure et calcul">
         {promptText ? (
           readableGeo ? <p className="geo-problem-prompt">{statement}{question && <>{'\n\n'}<strong>{question}</strong></>}</p>
-            : <p className="column-prompt">{promptText}</p>
+            : <p className="column-prompt">{mathInstructions ? renderMathInstruction(promptText) : promptText}</p>
         ) : null}
         <div className="geo-dual-top">
           {showFigure ? (
@@ -142,7 +145,7 @@ export function GeoBlock({
         </div>
       ) : null}
       <div className="geo-side">
-        {item.prompt && <p className="column-prompt">{item.prompt}</p>}
+        {item.prompt && <p className="column-prompt">{mathInstructions ? renderMathInstruction(item.prompt) : item.prompt}</p>}
         {item.propertyLines ? (
           <div className="property-lines">
             {item.propertyLines.map((line) => (

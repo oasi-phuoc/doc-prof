@@ -91,7 +91,9 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
         : workshop?.kind === 'group' && workshop.consecutiveNumbers ? 115 : 0
       let sliceHeight = start === 0 ? metrics?.first ?? headingHeight + exampleHeight : metrics?.continued ?? 16
       while (end < block.items.length) {
-        const row = block.items.slice(end, end + columns)
+        const item = block.items[end]
+        const example = item?.pictureMath?.kind === 'pyramid' && item.pictureMath.example
+        const row = block.items.slice(end, end + (example ? 1 : columns))
         if (pendingItems + end - start + row.length > (paper.maxItems ?? Infinity)) break
         const height = metrics?.rows[end] ?? (Math.max(...row.map(item => questionHeight(item, block, paper.a5))) *
           Math.max(1, paper.fontScale) + gap + answerExtra)

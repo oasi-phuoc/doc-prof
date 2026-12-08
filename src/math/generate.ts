@@ -26,8 +26,8 @@ import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAP
 import { CONNECT_NUMBERS } from './number-reading'
 import { COUNT_COLLECTIONS, countingCollectionPageSize, groupCountingCollectionSupports } from './counting-collections'
 import { ADDITION_MENTAL, additionMentalVariant, ADDITION_MENTAL_VARIANTS,
-  beeMazeInstruction, blackjackInstruction, pictureMathTypes, pyramidRows } from './arithmetic-pictures'
-import { BAG_ADD, BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, fishingInstruction, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagAddition, normalizeFishingAddition, SUM_BUBBLES } from './illustrated-arithmetic'
+  beeMazeInstruction, blackjackInstruction, feederDecoyCount, feederInstruction, previousFeederInstruction, pictureMathTypes, pyramidRows } from './arithmetic-pictures'
+import { BAG_ADD, BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, fishingInstruction, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagAddition, normalizeBubbles, normalizeFishingAddition, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { GENEVA_MAP_ID } from './real-map-catalog'
 import { REAL_MAP_TYPE } from './guided-practice'
@@ -49,7 +49,7 @@ import { tpfPlacementTask } from '@/tcf/tpf-placement'
  */
 import { tryGenerateAlgebraBatch } from './algebra'
 import { exerciseTypeById, topicById } from './catalog'
-import { numberRangeFrom } from './difficulty'
+import { geometryNumberRangeError, numberRangeFrom } from './difficulty'
 import { generateConstruire } from './coord-construire'
 import { generateDroites } from './coord-droites'
 import { tryGenerateReperage } from './coord-reperage'
@@ -507,7 +507,7 @@ function buildSingleBlock(
     Math.min(config.count, type?.maxCount ?? config.count),
     rng,
     difficulty,
-    numberRangeFrom(config),
+    config.domain === 'géométrie' && geometryNumberRangeError(config) ? undefined : numberRangeFrom(config),
     config.quadLibre ? config.quadShapes : undefined,
     worksheetSeed,
     config.orderAscending,
@@ -517,12 +517,13 @@ function buildSingleBlock(
       numberDrawingMode: config.numberDrawingMode,
       numberDrawingTemplateId: config.numberDrawingTemplateId,
       beeColumns: config.beeColumns, beeRows: config.beeRows,
+      feederBagCount: config.feederBagCount, feederDecoyCount: config.feederDecoyCount,
       blackjackTarget: config.blackjackTarget, blackjackCards: config.blackjackCards,
       additionMentalVariant: config.additionMentalVariant,
       additionColumnVariant: config.additionColumnVariant,
       additionTableVariant: config.additionTableVariant,
       pyramidLevels: config.pyramidLevels, pyramidVariant: config.pyramidVariant,
-      targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, bubbleCount: config.bubbleCount, bubbleTarget: config.bubbleTarget, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
+      targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, bubbleCount: config.bubbleCount, bubbleTarget: config.bubbleTarget, fishingRodCount: config.fishingRodCount, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
       realMap: { planId: config.realMapId, columns: config.realMapColumns, rows: config.realMapRows,
         notation: config.realMapNotation, questionCount: config.realMapQuestionCount } },
   )
@@ -681,7 +682,8 @@ export function buildPage(
     const items = rawItems.map<MathItem>((originalItem, index) => {
       const riddle = block.exerciseType === NUMBER_RIDDLES && originalItem.numberWorkshop?.kind === 'group'
       const sourceItem = block.exerciseType === BAG_ADD ? normalizeBagAddition(originalItem)
-        : block.exerciseType === FISHING_ADDITION ? normalizeFishingAddition(originalItem, block.fishingDecoyCount)
+        : block.exerciseType === FISHING_ADDITION ? normalizeFishingAddition(originalItem, block.fishingDecoyCount, block.fishingRodCount, result.items[index]?.illustratedArithmetic)
+        : block.exerciseType === SUM_BUBBLES ? normalizeBubbles(originalItem, block.bubbleCount, result.items[index]?.illustratedArithmetic)
         : riddle && originalItem.numberWorkshop?.kind === 'group' && !originalItem.numberWorkshop.riddle
           ? { ...originalItem, numberWorkshop: { ...originalItem.numberWorkshop, riddle: true as const } } : originalItem
       const item = block.countingCollectionQuantities && (page.domain === 'algèbre' || page.domain === 'géométrie')
@@ -692,7 +694,7 @@ export function buildPage(
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
       if (block.exerciseType === pictureMathTypes.pyramid && sanitized.pictureMath?.kind === 'pyramid') {
         const pictureMath = { ...sanitized.pictureMath, shape: block.pyramidShape }
-        if (!pictureMath.example) return { ...sanitized, pictureMath }
+        if (!pictureMath.example) return { ...sanitized, pictureMath, hideItemNumber: true }
         if (pictureMath.rows.length > 3) {
           const rows = pyramidRows(pictureMath.rows[0]!.slice(0, 3))
           return { ...sanitized, pictureMath: { ...pictureMath, rows, given: [0, 1, 2] },
@@ -845,6 +847,9 @@ export function buildPage(
             : block.sheetTitle?.trim() || (frogColoring ? COMPARISON_WORKSHOP_EXERCISES.grenouilles : numbered ? `Exercice ${exerciseIndex}` : result.title),
       instruction: block.exerciseType === pictureMathTypes.bee && items[0]?.pictureMath?.kind === 'bee'
         ? block.libreInstruction ?? beeMazeInstruction(items[0].pictureMath.beeTargetMax)
+        : block.exerciseType === pictureMathTypes.birds
+          ? block.libreInstruction && ![previousFeederInstruction, feederInstruction(), feederInstruction(1)].includes(block.libreInstruction)
+            ? block.libreInstruction : feederInstruction(feederDecoyCount(block.feederDecoyCount))
         : block.exerciseType === FISHING_ADDITION && items[0]?.illustratedArithmetic?.kind === 'fishing'
           ? block.libreInstruction && block.libreInstruction !== fishingInstruction() && block.libreInstruction !== fishingInstruction(0)
             ? block.libreInstruction : fishingInstruction(items[0].illustratedArithmetic.decoyCount)
@@ -852,6 +857,7 @@ export function buildPage(
           ? blackjackInstruction(items[0].pictureMath.target)
         : commonComparisonInstruction ? result.instruction : frogColoring || combineDigits || block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
         ? libre?.instruction.trim() || result.instruction : libre?.instruction ?? result.instruction,
+      plainInstructionColors: block.plainInstructionColors,
       answerLineHeightPx: block.answerLineHeightPx,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
@@ -859,7 +865,9 @@ export function buildPage(
       columns: items.some(item => item.worksheetPractice?.priority) ? 2
         : isTopicGlossary || combineDigits || config.domain === 'gattegno' || block.exerciseType === COUNT_COLLECTIONS ||
         items.some(item => item.spatialReasoning || item.worksheetPractice || item.measurementWorkshop || item.mentalPractice || item.readingChart)
-        ? 1 : block.columns,
+        ? 1 : block.exerciseType === pictureMathTypes.pyramid
+          ? block.pyramidColumns ?? (items.every(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.rows.length === 3) ? 3 : 1)
+          : block.columns,
       questionGapPx: block.questionGapPx,
       columnGapPx: block.columnGapPx,
       exerciseType: block.exerciseType,

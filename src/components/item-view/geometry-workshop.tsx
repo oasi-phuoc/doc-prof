@@ -5,7 +5,7 @@ import './geometry-workshop.css'
 
 const solutions = ['#188052','#7651a4','#b65c1c','#12758f','#b83f68']
 
-function plot(panel: WorkshopPanel, solved: boolean) {
+function plot(panel: WorkshopPanel, solved: boolean, answerColor?: string) {
   if (typeof document === 'undefined') return undefined
   const canvas = document.createElement('canvas')
   canvas.width = 600
@@ -33,11 +33,14 @@ function plot(panel: WorkshopPanel, solved: boolean) {
   }
   const polygons = panel.paths ?? []
   polygons.forEach((points,i) => {
-    const fill = solved && panel.solutionFill?.[i] || panel.fill
+    const solutionFill = solved ? panel.solutionFill?.[i] : undefined
+    const fill = solutionFill ? answerColor ?? solutionFill : panel.fill
     if (!fill) return
     path(points,panel.closed)
     ctx.fillStyle = fill
+    ctx.globalAlpha = solutionFill && answerColor ? .23 : 1
     ctx.fill()
+    ctx.globalAlpha = 1
   })
   if (panel.grid) {
     ctx.save()
@@ -55,14 +58,14 @@ function plot(panel: WorkshopPanel, solved: boolean) {
   polygons.forEach(points => line(points,panel.color ?? '#252f39',panel.closed))
   if (panel.target) fillCircle(panel.target,4.8,(panel.color ?? '#828c93')+'68')
   if (solved) {
-    panel.solution?.forEach((points,i) => line(points,solutions[i % solutions.length]!,points.length > 2 && panel.closed,.9))
+    panel.solution?.forEach((points,i) => line(points,answerColor ?? solutions[i % solutions.length]!,points.length > 2 && panel.closed,.9))
     panel.mark?.indices.forEach(i => {
       const { path: points, kind } = panel.mark!
       const p = points[i]!
       if (kind === 'turn') {
         ctx.beginPath()
         ctx.arc(p[0],p[1],4.6,0,Math.PI*2)
-        ctx.strokeStyle = '#a62133'
+        ctx.strokeStyle = answerColor ?? '#a62133'
         ctx.lineWidth = 1.1
         ctx.stroke()
         return
@@ -75,7 +78,7 @@ function plot(panel: WorkshopPanel, solved: boolean) {
       }
       const [ux,uy] = leg(a)
       const [vx,vy] = leg(b)
-      line([[p[0]+ux,p[1]+uy],[p[0]+ux+vx,p[1]+uy+vy],[p[0]+vx,p[1]+vy]],'#148058',false,.95)
+      line([[p[0]+ux,p[1]+uy],[p[0]+ux+vx,p[1]+uy+vy],[p[0]+vx,p[1]+vy]],answerColor ?? '#148058',false,.95)
     })
   }
   panel.points?.forEach((point,i) => {
@@ -89,19 +92,19 @@ function plot(panel: WorkshopPanel, solved: boolean) {
   return canvas.toDataURL()
 }
 
-function GeometryPanel({ panel, solved }: { panel: WorkshopPanel; solved: boolean }) {
-  const src = useMemo(() => plot(panel,solved), [panel,solved])
+function GeometryPanel({ panel, solved, answerColor }: { panel: WorkshopPanel; solved: boolean; answerColor?: string }) {
+  const src = useMemo(() => plot(panel,solved,answerColor), [panel,solved,answerColor])
   return <figure data-selected={solved && panel.selected || undefined}>
     {panel.label && <figcaption>{panel.label}</figcaption>}
     {src && <img src={src} alt={panel.points ? 'Points à relier ou à suivre' : 'Figure à observer'} />}
     {panel.choice !== undefined && <div className="workshop-choices">
       {[true,false].map(choice => <span key={String(choice)}><i>{solved && choice === panel.choice ? '✓' : ''}</i>{choice ? 'oui' : 'non'}</span>)}
     </div>}
-    {solved && panel.solutionLabel && <strong>{panel.solutionLabel}</strong>}
+    {solved && panel.solutionLabel && <strong className="geometry-workshop-answer">{panel.solutionLabel}</strong>}
   </figure>
 }
 
-export function GeometryWorkshopView({ workshop, mode, part }: { workshop: Workshop; mode: PreviewMode; part?: 'figures' | 'clues' }) {
+export function GeometryWorkshopView({ workshop, mode, part, answerColor }: { workshop: Workshop; mode: PreviewMode; answerColor?: string; part?: 'figures' | 'clues' }) {
   const solved = mode === 'answers'
   if (workshop.copyGrid) {
     return <div className="copy-grid-workshop">
@@ -112,7 +115,7 @@ export function GeometryWorkshopView({ workshop, mode, part }: { workshop: Works
           {Array.from({ length: 19 }, (_, i) => <line key={i} x1={5 * (i + 1)} y1="0" x2={5 * (i + 1)} y2="60" />)}
           {Array.from({ length: 11 }, (_, i) => <line key={i} x1="0" y1={5 * (i + 1)} x2="100" y2={5 * (i + 1)} />)}
           {(paths ?? (solved ? solution : undefined))?.map((path, index) => <polygon key={index}
-            points={path.map(([x, y]) => `${x},${y}`).join(' ')} stroke={pathColors?.[index] ?? 'currentColor'} />)}
+            points={path.map(([x, y]) => `${x},${y}`).join(' ')} stroke={(solved && !paths ? answerColor : undefined) ?? pathColors?.[index] ?? 'currentColor'} />)}
         </svg>
       </figure>)}
     </div>
@@ -140,11 +143,11 @@ export function GeometryWorkshopView({ workshop, mode, part }: { workshop: Works
     style={{ '--workshop-columns': workshop.columns,
       '--workshop-rows': Math.ceil(workshop.panels.length / workshop.columns) } as CSSProperties}>
     {part !== 'clues' && <div className="geometry-workshop-panels">
-      {workshop.panels.map((panel,i) => <GeometryPanel key={i} panel={panel} solved={solved} />)}
+      {workshop.panels.map((panel,i) => <GeometryPanel key={i} panel={panel} solved={solved} answerColor={answerColor} />)}
     </div>}
     {part !== 'figures' && workshop.clues && <table>
       <thead><tr><th scope="col">Description</th><th scope="col">Lettre</th></tr></thead>
-      <tbody>{workshop.clues.map(({ text, answer }) => <tr key={text}><td>{text}</td><td>{solved ? answer : ''}</td></tr>)}</tbody>
+      <tbody>{workshop.clues.map(({ text, answer }) => <tr key={text}><td>{text}</td><td className={solved ? 'geometry-workshop-answer' : undefined}>{solved ? answer : ''}</td></tr>)}</tbody>
     </table>}
   </div>
 }

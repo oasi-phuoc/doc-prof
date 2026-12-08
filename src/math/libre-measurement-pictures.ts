@@ -1,4 +1,4 @@
-import { control, numericQuestionModel } from './libre-question-values'
+import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import { paperFigureArea, paperFigures, volumeLabels, type MeasurementPicture } from './measurement-pictures'
 import type { MathItem } from './types'
 
@@ -29,20 +29,20 @@ export function measurementPictureEditor(item: MathItem) {
           return { ...ball, distance, x: 82 + Math.cos(angle) * distance, y: 17 + Math.sin(angle) * distance }
         })
         return result({ ...picture, balls }, balls.reduce((a, b) => a.distance < b.distance ? a : b).name)
-      })
+      }, mathObjects('Boule', 'Boules', picture.balls.length))
     case 'beach':
       return model(picture.children.map(({ label, distance, shore }) => control(`Distance · ${label} (mm)`, distance, 8, shore - 12)), (values) => {
         if (!distinct(values)) return 'Choisissez des distances différentes.'
         const children = picture.children.map((child, index) => ({ ...child, distance: values[index]! }))
         const order = children.toSorted((a, b) => a.distance - b.distance).map(({ label }) => label)
         return result({ ...picture, children, order }, order.join(' · '))
-      })
+      }, mathObjects('Enfant', 'Enfants', picture.children.length))
     case 'liquid':
       return model(picture.heights.map((height, i) => control(`Niveau du récipient ${volumeLabels[i]} (%)`, height, 0, 100)), (heights) => {
         if (!distinct(heights)) return 'Choisissez des niveaux différents.'
         const order = heights.map((_, i) => i).sort((a, b) => heights[b]! - heights[a]!).map((i) => volumeLabels[i]!)
         return result({ ...picture, heights, order }, `${order.at(-1)} contient le moins. ${order.join(' · ')}`)
-      })
+      }, mathObjects('Récipient', 'Récipients', picture.heights.length))
     case 'paper': {
       const [a, b] = picture.pair ?? [0, 1]
       const choices = paperFigures.map((_, index) => `Modèle ${index + 1}`)
@@ -52,7 +52,7 @@ export function measurementPictureEditor(item: MathItem) {
           : `La forme ${areaA > areaB ? 'A' : 'B'} utilise le plus de papier.`
         return result({ ...picture, pair: [left!, right!] },
           `${choice} A couvre ${String(areaA).replace('.', ',')} carreaux. B couvre ${String(areaB).replace('.', ',')} carreaux.`)
-      })
+      }, mathObjects('Forme', 'Formes', 2))
     }
     case 'paint':
       return model([control('Place du tableau qui utilise le moins de rouge', picture.answer, 1, picture.pictures.length)], ([position]) => {
@@ -69,7 +69,7 @@ export function measurementPictureEditor(item: MathItem) {
         const pairs = picture.pairs.map(({ left, right, heavier }) =>
           ({ left: rename(left), right: rename(right), heavier: rename(heavier) }))
         return result({ ...picture, names: nextNames, pairs }, rename(item.answer))
-      })
+      }, mathObjects('Enfant', 'Enfants', picture.names.length))
     }
     case 'dough': {
       const question = picture.question
@@ -92,7 +92,7 @@ export function measurementPictureEditor(item: MathItem) {
           ({ left: rename(left), right: rename(right), heavier: rename(heavier) }))
         const answer = variant === 'lourde' ? nextOrder[0]! : variant === 'legere' ? nextOrder.at(-1)! : nextOrder.join(' · ')
         return result({ ...picture, question: { ...question, comparisons: nextComparisons, order: nextOrder } }, answer)
-      })
+      }, mathObjects('Forme', 'Formes', order.length))
     }
     case 'weights': {
       const choices = picture.choices ?? [...picture.order]
@@ -102,7 +102,7 @@ export function measurementPictureEditor(item: MathItem) {
         const comparisons = picture.comparisons.map(({ left, right, heavier }) =>
           ({ left: rename(left), right: rename(right), heavier }))
         return result({ ...picture, order, comparisons, choices }, order.join(' · '))
-      })
+      }, mathObjects('Forme', 'Formes', picture.order.length))
     }
   }
 }

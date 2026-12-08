@@ -265,6 +265,17 @@ html,body,#root{
 .decompose-num[data-place="tens"]{--place-color:var(--blue)}
 .decompose-num[data-place="units"]{--place-color:var(--orange)}
 .decompose-slot{min-width:3em}
+.decompose-line:not(.is-example){
+  display:grid;grid-template-columns: minmax(0, 13.4ch) minmax(0, 1fr) repeat(var(--decompose-pairs), max-content minmax(0, 1fr));
+  column-gap:.35em;align-items:baseline
+}
+.decompose-line:not(.is-example) .decompose-given{
+  display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr) max-content;
+  align-items:baseline;column-gap:.19em;text-align:right
+}
+.decompose-line:not(.is-example) .decompose-term{display:contents}
+.decompose-line:not(.is-example) .decompose-slot{width:100%;min-width:0;min-height:1.5em;text-align:center}
+.decompose-line:not(.is-example) .decompose-num{text-align:center}
 .problem-sketch{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0 0 8px}
 .problem-sketch div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:4.2em}
 .problem-sketch b{font-size:calc(10pt * var(--app-font-scale, 1));font-weight:600;text-align:center}
@@ -2382,6 +2393,31 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--purple);font-weight:700
 }
 .sheet-num-text{min-width:0;text-align:justify}
+
+[data-math-correction]{
+  --math-answer-color: var(--purple);
+  --math-answer-fill: color-mix(in srgb, var(--purple) 18%, white);
+  --picture-answer: var(--math-answer-color)
+}
+[data-math-correction] :is(.count-answer, .picture-teen-ball.is-solution, .picture-blackjack-face[data-solution],
+  .numeracy-group-answers .answer-line-field.filled, .picture-feeder-solution, .picture-feeder-solution .picture-seed-bag > strong,
+  .geometry-workshop-answer, .picture-maze-solution, .dice-result) { color:var(--math-answer-color) }
+[data-instruction-color="blue"]{--instruction-color:#1c4e9f}
+[data-instruction-color="green"]{--instruction-color:#246b38}
+[data-instruction-color="yellow"]{--instruction-color:#886300}
+[data-instruction-color="red"]{--instruction-color:#a52030}
+[data-instruction-color="violet"]{--instruction-color:#763b9d}
+[data-instruction-color="orange"]{--instruction-color:#a64813}
+[data-instruction-color="pink"]{--instruction-color:#a32c69}
+[data-instruction-color="brown"]{--instruction-color:#785033}
+[data-instruction-color="gray"]{--instruction-color:#5a5d63}
+[data-instruction-color="black"]{--instruction-color:#151515}
+[data-instruction-color="white"]{--instruction-color:#fff;background-color:#525761;print-color-adjust:exact}
+[data-instruction-color]{color:var(--instruction-color)}
+[data-plain-instruction-colors="true"] [data-instruction-color]{color:inherit;background:none}
+.activity-math-content-settings{margin-block:12px}
+.activity-math-content-settings .number-libre-fields{margin-block-end:12px}
+.activity-instruction-color-setting{display:flex;align-items:center;gap:8px;min-height:35px}
 .exercise-heading .exercise-instruction .tcf-bell-icon{
   display:inline-block;vertical-align:-0.2em;margin:0 0.15em;color:var(--purple)
 }
@@ -6145,14 +6181,6 @@ textarea.pill-input,
 .libre-frac-op-row>.libre-corrige-box{align-self:center;min-width:3.5em}
 .libre-inline-triple{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
 .libre-inline-triple>.libre-field{flex:1 1 72px;min-width:64px}
-.libre-fishing-calculations{display:grid;gap:4px;margin:0;padding:0;list-style:none}
-.libre-fishing-calculations>li{
-  display:grid;grid-template-columns:2.4ch minmax(0,3.1em) auto minmax(0,3.1em) auto minmax(2.5ch,1fr);
-  align-items:baseline;gap:.35em
-}
-.libre-fishing-operand{min-width:0;overflow-wrap:anywhere}
-.libre-fishing-operand>.libre-line-input.is-num{width:100%;min-width:0;padding-inline:2px}
-.libre-fishing-calculations output{font-weight:700;font-variant-numeric:tabular-nums}
 /* Ex. 28 métro : plan, ordre des questions, sélecteurs. */
 .libre-metro-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
 .libre-metro-question{

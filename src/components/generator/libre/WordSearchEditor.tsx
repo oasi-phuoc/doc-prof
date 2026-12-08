@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { useState } from 'react'
 import {
   buildEditedWordSearch,
@@ -56,7 +57,7 @@ function PositionFields({ position, id, fields, writeField, size, directions, ap
       {(['row', 'col'] as const).map((field) => (
         <label key={field} className="libre-field is-line">
           <span>{field === 'row' ? 'Ligne' : 'Colonne'}</span>
-          <input className="libre-line-input" type="number" min={1} max={size} value={draft[field]}
+          <NumberEntry className="libre-line-input" min={1} max={size} value={draft[field]}
             aria-invalid={fields[`${id}:${field}`] !== undefined} onChange={(event) => change(field, event.target.value)} />
         </label>
       ))}

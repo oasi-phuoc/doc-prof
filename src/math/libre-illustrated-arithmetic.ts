@@ -1,7 +1,7 @@
 import { inlineOp } from './column-arith'
 import { bubbleTarget, DEFAULT_BUBBLE_TARGET, FISHING_MAX_TOTAL, isBagArithmetic, isIllustratedArithmetic, MAX_BUBBLE_TARGET, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, type IllustratedArithmetic } from './illustrated-arithmetic'
 import type { MathEditorModel } from './libre-constructions'
-import { control, numericQuestionModel } from './libre-question-values'
+import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import { SUBTRACTION_IMAGES } from './subtraction-objects'
 import type { MathItem } from './types'
 
@@ -37,7 +37,7 @@ export function illustratedArithmeticValueEditor(item: MathItem): MathEditorMode
         if (total < 0 || total > 20) return 'Chaque résultat de la chaîne doit rester entre 0 et 20.'
       }
       return updated({ ...picture, start: start!, changes }, String(total))
-    })
+    }, mathObjects('Étape', 'Étapes', picture.changes.length, 1, 1))
   }
   if (picture?.kind === 'dice') {
     const sum = (values: number[]) => values.reduce((total, value) => total + value, 0)
@@ -49,7 +49,7 @@ export function illustratedArithmeticValueEditor(item: MathItem): MathEditorMode
         return direction > 0 ? 'Tina doit garder le total le plus élevé.' : 'Ali doit garder le total le plus élevé.'
       }
       return updated({ ...picture, players }, picture.blanks.map(index => values[index]).join(' · '))
-    })
+    }, mathObjects('Dé', 'Dés', picture.players.flat().length))
   }
   if (picture?.kind === 'bubbles' || picture?.kind === 'fishing') {
     const target = picture.kind === 'bubbles' ? bubbleTarget(picture.target) : DEFAULT_BUBBLE_TARGET
@@ -70,7 +70,8 @@ export function illustratedArithmeticValueEditor(item: MathItem): MathEditorMode
       if (newTotals.size !== sums.length) return 'Choisissez un résultat différent pour chaque poisson.'
       const totalsInOrder = [...picture.totals.filter(total => newTotals.delete(total)), ...newTotals]
       return updated({ ...picture, sums, totals: totalsInOrder }, sums.map(([a, b]) => `${a} + ${b} = ${a + b}`).join(', '))
-    })
+    }, picture.kind === 'bubbles' ? mathObjects('Bulle', 'Bulles', picture.sums.length, 2)
+      : mathObjects('Canne', 'Cannes à pêche', picture.sums.length, 2))
   }
   if (picture?.kind === 'choice' && item.a != null && item.b != null && item.op) {
     const { op } = item

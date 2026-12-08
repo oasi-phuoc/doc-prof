@@ -121,7 +121,7 @@ export function generateItems(
   shapes?: Figure[],
   worksheetSeed?: number,
   orderAscending?: boolean,
-  coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; countingFrenchCase?: number; countingCollectionTemplate?: CountingCollectionTemplate; realMap?: import('./types').RealMapSettings; diceOutcome?: DiceOutcome; bubbleCount?: number; bubbleTarget?: number; targetShape?: TargetShape; figureCompletionVariant?: FigureCompletionVariant } &
+  coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; countingFrenchCase?: number; countingCollectionTemplate?: CountingCollectionTemplate; realMap?: import('./types').RealMapSettings; diceOutcome?: DiceOutcome; bubbleCount?: number; bubbleTarget?: number; fishingRodCount?: number; targetShape?: TargetShape; figureCompletionVariant?: FigureCompletionVariant } &
     Pick<ExerciseBlock, 'countingCollectionQuantities' | 'numberDrawingMode' | 'numberDrawingTemplateId' | 'additionColumnVariant' | 'additionTableVariant'> & LineArithmeticSettings & PictureMathSettings,
 ): MathItem[] {
   const typeId = configuredType === ADDITION_COLUMN && coordOptions?.additionColumnVariant === 'a-poser'
@@ -132,7 +132,7 @@ export function generateItems(
   }
   const line = lineArithmeticItems(typeId, count, rng, difficulty, range, coordOptions)
   if (line) return line
-  const illustratedArithmetic = illustratedArithmeticItems(typeId, count, rng, coordOptions?.diceOutcome, coordOptions?.bubbleCount, coordOptions?.bubbleTarget)
+  const illustratedArithmetic = illustratedArithmeticItems(typeId, count, rng, coordOptions?.diceOutcome, coordOptions?.bubbleCount, coordOptions?.bubbleTarget, coordOptions?.fishingRodCount)
   if (illustratedArithmetic) return illustratedArithmetic
   const constructionsForShape = figureConstructionItems(typeId, count, rng, coordOptions?.targetShape, coordOptions?.figureCompletionVariant)
   if (constructionsForShape) return constructionsForShape

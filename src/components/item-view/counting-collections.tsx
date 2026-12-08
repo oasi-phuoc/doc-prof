@@ -1,3 +1,5 @@
+import { mathInstructionLines } from '@/math/instructions'
+import { renderMathInstructionWords } from '@/components/sheet-copy'
 import { Fragment, type CSSProperties } from 'react'
 import { APPLE_TREE_LETTERS, COLLECTION_ART, CONFETTI_BOWL_LETTERS, COUNT_PICTURES, NARROW_COUNTING_SYMBOL_HEIGHT, countPictureSource, countingInstructionParts, isCountingCollectionCardTemplate, matchingPaintPots, placeCountingPanelImages, type CountingCase, type CountIcon, type CountPanel } from '@/math/counting-collections'
 import { scatterCountingObjects, staggerCountingObjects, type CountingScatterLayout } from '@/math/counting-scatter'
@@ -53,12 +55,12 @@ function Picture({ icon, index = 0, pictures }: { icon: CountIcon; index?: numbe
     style={{ '--count-color': ['#d8527b', '#e58c19', '#218a9f', '#786bb1', '#517b37'][index % 5] } as CSSProperties} />
 }
 
-function Instructions({ lines, pictures, shared }: { lines: readonly InstructionLine[]; pictures?: Pictures; shared?: boolean }) {
+function Instructions({ lines, pictures, shared, math = false }: { lines: readonly InstructionLine[]; pictures?: Pictures; shared?: boolean; math?: boolean }) {
   if (!lines.length) return null
   return <div className={`count-instructions${shared ? ' count-shared-instructions' : ''}`}>{lines.map((line, i) => <p key={i} className={shared ? 'exercise-instruction' : undefined}>
     {line.map(({ text, icon, bold }, index) => icon
       ? <span className="count-instruction-object" key={index}>{text}<Picture icon={icon} pictures={pictures} /></span>
-      : bold ? <strong key={index}>{text}</strong> : text)}
+      : math ? <Fragment key={index}>{renderMathInstructionWords(text)}</Fragment> : bold ? <strong key={index}>{text}</strong> : text)}
   </p>)}</div>
 }
 
@@ -73,8 +75,8 @@ function illustratedInstructionParts(lines: readonly string[], pictures: Picture
   }))
 }
 
-export function IllustratedCountingInstructions({ lines, pictures }: { lines: readonly string[]; pictures?: Pictures }) {
-  return <Instructions lines={illustratedInstructionParts(lines, pictures)} pictures={pictures} shared />
+export function IllustratedCountingInstructions({ lines, pictures, math }: { lines: readonly string[]; pictures?: Pictures; math?: boolean }) {
+  return <Instructions lines={illustratedInstructionParts(math ? lines.flatMap(mathInstructionLines) : lines, pictures)} pictures={pictures} math={math} shared />
 }
 
 export function CountQuestion({ question, solved, animal }: {

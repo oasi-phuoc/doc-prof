@@ -64,9 +64,10 @@ export function BagArithmeticView({ item, mode, object }: { item: MathItem; mode
   </div>
 }
 
-export function IllustratedArithmeticView({ item, exercise, mode }: {
+export function IllustratedArithmeticView({ item, exercise, mode, number }: {
   item: MathItem
   exercise: IllustratedArithmetic
+  number: number
   mode: PreviewMode
 }) {
   const solved = mode === 'answers'
@@ -74,9 +75,9 @@ export function IllustratedArithmeticView({ item, exercise, mode }: {
 
   switch (exercise.kind) {
     case 'dice':
-      return <div className="dice-comparison">
+      return <figure className="dice-question"><div className="dice-comparison">
         {exercise.players.map((dice, player) => <div key={player}>
-          <strong>{player === 0 ? 'Tina' : 'Ali'}{solved && ` · ${dice.reduce((sum, die) => sum + die, 0)}`}</strong>
+          <strong>{player === 0 ? 'Tina' : 'Ali'}{solved && <span className="dice-result"> · {dice.reduce((sum, die) => sum + die, 0)}</span>}</strong>
           <div className="dice-roll">
             {dice.map((number, index) => {
               const blank = exercise.blanks.includes(player * 3 + index)
@@ -92,7 +93,7 @@ export function IllustratedArithmeticView({ item, exercise, mode }: {
             })}
           </div>
         </div>)}
-      </div>
+      </div><figcaption>Lancé n° {number}</figcaption></figure>
     case 'choice':
       return <div className="missing-number-card">
         <div className="missing-number-equation">
@@ -173,18 +174,19 @@ export function IllustratedArithmeticView({ item, exercise, mode }: {
       const mid = Math.ceil(exercise.sums.length / 2)
       const seed = exercise.totals.reduce((value, total) => (value * 31 + total) % 2147483647, 1)
       const rng = createRng(seed)
-      const mirrored = exercise.mirroredFish ?? fishingOrientations(rng)
+      const mirrored = exercise.mirroredFish ?? fishingOrientations(rng, exercise.totals.length)
       const totals = [...exercise.totals, ...fishingDecoys(exercise.totals, rng, exercise.decoyCount)]
       const { positions, columns, rows, symbolWidth } = scatterCountingObjects(totals.length, .62, rng)
       const rods = (sums: [number, number][], side: 'left' | 'right') => (
         <div className={`fishing-rods fishing-rods-${side}`}>
           {sums.map(([a, b], index) => <div className="fishing-rod" key={index}>
-            <span className="fishing-calculation">{a} + {b}{solved && <strong>= {a + b}</strong>}</span>
+            <i className="fishing-point" data-correct={solved || undefined} aria-hidden="true" />
             <img src={art + 'canne-a-peche.webp'} alt="" />
+            <span className="fishing-calculation">{a} + {b}{solved && <strong>= {a + b}</strong>}</span>
           </div>)}
         </div>
       )
-      return <div className="arithmetic-fishing">
+      return <div className="arithmetic-fishing" style={{ '--fishing-rows': mid } as CSSProperties}>
         {rods(exercise.sums.slice(0, mid), 'left')}
         <div className="fishing-sums" style={{
           '--fish-width': `${100 * symbolWidth / columns}cqw`,
@@ -192,10 +194,11 @@ export function IllustratedArithmeticView({ item, exercise, mode }: {
         } as CSSProperties}>
           {totals.map((total, index) => {
             const { x, y } = positions[index]!
-            return <div className="fishing-fish" data-mirrored={(mirrored[index] ?? index % 2 === 0) || undefined}
+            const correct = solved && index < exercise.totals.length
+            return <div className="fishing-fish" data-correct={correct || undefined} data-mirrored={(mirrored[index] ?? index % 2 === 0) || undefined}
               key={total} style={{ left: `${100 * x / columns}%`, top: `${100 * y / rows}%` }}>
               <img src={`${art}peche/${fish[index % fish.length]}.webp`} alt="" />
-              <span>{total}</span>
+              <span>{total}</span><i className="fishing-point" data-correct={correct || undefined} aria-hidden="true" />
             </div>
           })}
         </div>

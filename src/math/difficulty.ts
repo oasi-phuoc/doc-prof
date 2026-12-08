@@ -47,6 +47,18 @@ export function numberRangeFrom(config: {
   }
 }
 
+export function geometryNumberRangeError(config: Parameters<typeof numberRangeFrom>[0] & { exerciseType: string }): string | undefined {
+  const min = config.numberMin ?? 1
+  const max = config.numberMax ?? 100
+  if (!Number.isFinite(min) || !Number.isFinite(max) || min < 0 || min > max) {
+    return 'Choisissez une borne minimale positive ou nulle et une borne maximale au moins égale.'
+  }
+  const conversion = config.exerciseType.startsWith('conversions-')
+  const scale = config.numberDecimals ? 10 ** freeDecimalPlaces(config.numberDecimalPlaces) : 1
+  const first = Math.max(conversion ? 0 : 1, Math.ceil(min * scale - 1e-9))
+  if (first > Math.floor(max * scale + 1e-9)) return 'Aucune valeur utilisable dans cette plage avec ce réglage de décimales.'
+}
+
 export function roundToPlaces(n: number, places: number): number {
   const factor = 10 ** Math.max(0, places)
   return Math.round(n * factor) / factor

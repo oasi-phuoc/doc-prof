@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { beeColorTargets, BLACKJACK_OUTLINES, type PictureMathActivity } from '@/math/arithmetic-pictures'
 import { PictureAnswer, PictureSprite, TileGrid } from './picture-elements'
+import { DecomposeFormula, DecomposeFormulaExample } from './decompose'
 
 const beeColors = ['#b8e8b1', '#ffe78d', '#aad8ef']
 type Maze = Extract<PictureMathActivity, { cells: unknown }>
@@ -91,7 +92,7 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
   if (activity.kind === 'pyramid') {
     let offset = activity.rows.flat().length
     const hexagons = activity.shape === 'hexagone'
-    return <div className="picture-pyramid" data-shape={hexagons ? 'hexagone' : 'carre'}>
+    return <div className="picture-pyramid" data-example={activity.example || undefined} style={{ '--pyramid-levels': activity.rows.length } as CSSProperties} data-shape={hexagons ? 'hexagone' : 'carre'}>
       {activity.example && <p><strong>Exemple</strong></p>}
       {[...activity.rows].reverse().map((row) => {
         offset -= row.length
@@ -119,13 +120,14 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
     const pairs = activity.values.length / 2
     const number = activity.values.reduce((seed, value) => seed * 3 + value, 0)
     const outline = activity.outline ?? BLACKJACK_OUTLINES[number % BLACKJACK_OUTLINES.length]
+    const firstColor = BLACKJACK_OUTLINES.indexOf(outline ?? 'bleu')
     return <div className="picture-blackjack" data-outline={outline} style={{ '--card-pairs': pairs } as CSSProperties}>
       {Array.from({ length: pairs }, (_, pair) => (
-        <div className="picture-blackjack-pair" key={pair}>
-          <img src="/lib/images/maths/collections/black-jack-cartes.webp" alt="" />
+        <div className="picture-blackjack-pair" key={pair}
+          data-outline={BLACKJACK_OUTLINES[(firstColor + pair) % BLACKJACK_OUTLINES.length]}>
           {activity.values.slice(pair * 2, pair * 2 + 2).map((value, i) => {
             const missing = pair * 2 + i === activity.hidden && !show
-            return <span className="picture-blackjack-face" key={i} aria-label={missing ? 'Carte à compléter' : undefined}>
+            return <span className="picture-blackjack-face" data-solution={show && pair * 2 + i === activity.hidden || undefined} key={i} aria-label={missing ? 'Carte à compléter' : undefined}>
               {missing ? '' : value}
             </span>
           })}
@@ -137,11 +139,10 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
     {activity.values.map((number, i) => <PictureAnswer key={i} className={i !== activity.hidden ? 'is-given' : ''}
       value={i !== activity.hidden || show ? number : undefined} />)}
   </div>
-  if (activity.kind === 'decompose') return <div className="picture-decompose">
-    {activity.example && <p className="picture-example"><strong>{activity.example}</strong></p>}
-    <p>{activity.formula.map((part, i) => activity.missing.includes(i)
-      ? <PictureAnswer key={i} value={show ? part : undefined} /> : <span key={i}>{part}</span>)}</p>
-  </div>
+  if (activity.kind === 'decompose') return <>
+    {activity.example && <DecomposeFormulaExample calculation={activity.example} />}
+    <DecomposeFormula formula={activity.formula} missing={activity.missing} mode={show ? 'answers' : 'student'} />
+  </>
   if (activity.kind === 'keys') return <div className="picture-key-match">
     <div>{activity.keys.map(({ text, result }, i) => <div className="picture-key" key={i}>
       <PictureSprite file="accessoires" index={1} rows={2} /><span>{text}</span>
@@ -151,26 +152,23 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
       {show && activity.keys.map(({ result }, i) => {
         const target = activity.doors.indexOf(result)
         return target < 0 ? null : <line key={i} x1="2" y1={(i + .5) * 110 / activity.keys.length}
-          x2="118" y2={(target + .5) * 110 / activity.doors.length} stroke="#23629a" strokeWidth="1.3" />
+          x2="118" y2={(target + .5) * 110 / activity.doors.length} stroke="var(--math-answer-color, #23629a)" strokeWidth="1.3" />
       })}
     </svg>
     <div>{activity.doors.map((number) => <div className="picture-door" key={number}><span className="picture-link-dot" />
       <PictureSprite file="accessoires" index={2} rows={2} /><strong>{number}</strong></div>)}</div>
   </div>
   if (activity.kind === 'birds') return <div className="picture-feeders">
-    <div className="picture-bird-bags" style={{ '--seed-bag-count': activity.bags.length } as CSSProperties}>
-      {activity.bags.map((number, index) => {
-        const x = 2 * index / Math.max(1, activity.bags.length - 1) - 1
-        return <span key={number} style={{ '--seed-bag-drop': x * x } as CSSProperties}>
-          <SeedBag quantity={number} /><i className="picture-link-dot" aria-hidden="true" />
-        </span>
-      })}
+    <div className="picture-bird-bags" style={{ '--seed-bag-columns': Math.ceil(activity.bags.length / (activity.bags.length > 9 ? 2 : 1)) } as CSSProperties}>
+      {activity.bags.map(number => <span key={number}>
+        <SeedBag quantity={number} /><i className="picture-link-dot" aria-hidden="true" />
+      </span>)}
     </div>
     <div className="picture-feeder-cards">{activity.birds.map(({ name, given, bags, total }, i) => <section key={name} aria-label={name}>
       <i className="picture-link-dot" aria-hidden="true" />
-      <div className="picture-feeder-target" aria-label={`Total demandé pour ${name}`}>
+      <div className="picture-feeder-target">
         <PictureSprite file="accessoires" index={3} rows={2} className={`picture-feeder-bird picture-bird-${i}`} />
-        <SeedBag quantity={total} />
+        <strong className="picture-feeder-total" aria-label={`Total voulu par ${name} : ${total}`}>{total}</strong>
       </div>
       {given.length > 0 && <div className="picture-feeder-given" aria-label="Sacs déjà disponibles">
         {given.map((quantity, index) => <SeedBag key={index} quantity={quantity} />)}

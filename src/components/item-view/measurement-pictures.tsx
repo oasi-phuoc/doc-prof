@@ -105,7 +105,7 @@ export function MeasurementPictureView({ activity, show, answer }: { activity: M
       {(activity.pair ?? [0, 1]).map((figure, i) =>
         <figure key={i}><svg viewBox="-.05 -.05 3.1 3.1" role="img" aria-label={`Forme ${i === 0 ? 'A' : 'B'}`}>
           <polygon points={paperFigures[figure]?.map(([x, y]) => `${x},${y}`).join(' ')} transform={i === 1 && activity.mirror ? 'translate(3) scale(-1 1)' : undefined} fill="#4a9f20" />
-          {show && [1,2].map((x) => <path key={x} d={`M${x} 0v3 M0 ${x}h3`} stroke="#314b24" strokeWidth=".025" strokeDasharray=".05 .04" />)}
+          {show && [1,2].map((x) => <path key={x} d={`M${x} 0v3 M0 ${x}h3`} stroke="var(--math-answer-color, #314b24)" strokeWidth=".025" strokeDasharray=".05 .04" />)}
         </svg><figcaption>{i === 0 ? 'A' : 'B'}</figcaption></figure>)}
     </div>
     <p>{show ? answer : 'Ma réponse et mon explication'}</p>
@@ -132,7 +132,7 @@ export function MeasurementPictureView({ activity, show, answer }: { activity: M
         <rect width="4" height="4" fill="white" stroke="#323038" strokeWidth=".04" />
         {[paintShapes[picture]!, extraPaint[picture]].filter((shape) => shape !== undefined).map((shape, offset) =>
           <polygon key={offset} points={shape.map(([x,y]) => `${x},${y}`).join(' ')} fill="#d72f2b" stroke="#5c2825" strokeWidth=".025" />)}
-        {show && <path d="M2 0v4 M0 2h4" stroke="#34343c" strokeWidth=".025" strokeDasharray=".08 .06" />}
+        {show && <path d="M2 0v4 M0 2h4" stroke="var(--math-answer-color, #34343c)" strokeWidth=".025" strokeDasharray=".08 .06" />}
       </svg><figcaption>Tableau {i + 1}</figcaption>
     </figure>)}</div>
   if (activity.kind === 'seesaw') return <div className="picture-measure">

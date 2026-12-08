@@ -1,3 +1,5 @@
+import { mathInstructionLines } from '@/math/instructions'
+import { FISHING_ADDITION, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { useState } from 'react'
 import type { ExerciseBlock, MathItem, WorksheetPage } from '@/math/types'
 import type { GameTemplate } from '@/jeux/templates'
@@ -275,7 +277,8 @@ export function LibreActivityEditor({
   const schoolVocabulary = isSchoolKind(activeBlock.exerciseType, 'lexique')
   const vocabContent = grammarWordVocab && (schoolVocabulary ? halfEditor?.content ?? grammarWordVocab : grammarWordVocab)
   const editedActivityId = halfEditor?.id ?? arithmeticId
-  const arithmeticItems = liveArithmetic ? identifyItems(halfEditor?.content?.items ??
+  const resizedIllustration = [FISHING_ADDITION, SUM_BUBBLES].includes(activeBlock.exerciseType) ? renderedBlock?.items : undefined
+  const arithmeticItems = liveArithmetic ? identifyItems(halfEditor?.content?.items ?? resizedIllustration ??
     activeBlock.libreItems ?? arithmeticContent?.items ?? activeItems, editedActivityId) : activeItems
   const logicContent = logic && (halfEditor?.content ?? logic)
   const questions = textExercise ? halfEditor?.content ?? textExercise :
@@ -597,7 +600,7 @@ export function LibreActivityEditor({
           fixedTest={isTpmLike && mathAssessment !== 'custom'}
           assessmentPoints={mathAssessment === 'custom' ? activeBlock.pointsPerQuestion ?? assessmentDefaultPoints : undefined}
           exerciseType={activeBlock.exerciseType}
-          instruction={arithmeticInstruction}
+          instruction={isNumberLibreDomain && !activeBlock.libreInstruction ? mathInstructionLines(arithmeticInstruction).join('\n') : arithmeticInstruction}
           items={arithmeticItems}
           givens={renderedBlock?.givens}
           maxQuestions={maxQuestions}

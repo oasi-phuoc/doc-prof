@@ -1,7 +1,8 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { ADDITION_COLUMN, ADDITION_COLUMN_VARIANTS, ADDITION_GRID_MIN, ADDITION_GRID_MAX, additionGridColumns } from '@/math/column-arith'
 import { ADDITION_TABLE, additionTableVariant, ADDITION_TABLE_VARIANTS } from '@/math/op-table'
-import { ADDITION_MENTAL, additionMentalVariant, ADDITION_MENTAL_VARIANTS, BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount } from '@/math/arithmetic-pictures'
-import { bubbleCount, bubbleTarget, FISHING_ADDITION, fishingDecoyCount, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_FISHING_DECOYS, PICTURE_ADDITIONS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
+import { ADDITION_MENTAL, additionMentalVariant, ADDITION_MENTAL_VARIANTS, BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, feederBagCount, feederDecoyCount, FEEDER_BAG_COUNTS, FEEDER_DECOY_COUNTS, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount } from '@/math/arithmetic-pictures'
+import { bubbleCount, bubbleTarget, FISHING_ADDITION, fishingDecoyCount, fishingRodCount, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_FISHING_DECOYS, MAX_FISHING_COUNT, MIN_FISHING_COUNT, PICTURE_ADDITIONS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { isArithmeticTrail, mentalTypes, squirrelDimensions, SQUIRREL_MIN_SIDE } from '@/math/mental-practice'
 import { isWorksheetPractice } from '@/math/worksheet-practice'
 import { isMeasurementWorkshop } from '@/math/measurement-workshop'
@@ -90,9 +91,8 @@ function CountIconTotalField({
     if (!focused) setDraft(value == null ? '' : String(value))
   }, [focused, value])
   return (
-    <input
+    <NumberEntry
       className="pill-input"
-      type="number"
       inputMode="numeric"
       min={12}
       max={80}
@@ -275,6 +275,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const isSquirrel = activeBlock.exerciseType === mentalTypes.squirrel
   const squirrelSize = squirrelDimensions(activeBlock.difficulty ?? 'moyen', activeBlock.numberMax,
     activeBlock.squirrelColumns, activeBlock.squirrelRows)
+  const sizesFeeders = activeBlock.exerciseType === pictureMathTypes.birds
   const countsBubbles = activeBlock.exerciseType === SUM_BUBBLES
   const countsFishingDecoys = activeBlock.exerciseType === FISHING_ADDITION
   const sizesBeeMaze = activeBlock.exerciseType === pictureMathTypes.bee
@@ -496,7 +497,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   </label>
                   {quantityHelp && <FieldHelp label="la quantité" id={`${quantityId}-help`}>{quantityHelp}</FieldHelp>}
                 </div>
-                <input
+                <NumberEntry
                   id={quantityId}
                   aria-describedby={quantityHelp ? `${quantityId}-help` : undefined}
                   className={`pill-input${questionsInputOverflow ? ' is-overflow' : ''}`}
@@ -516,7 +517,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                         ? 'Le contenu dépasse la place disponible. Réduisez le nombre ou ajoutez une page.'
                         : undefined
                   }
-                  type="number"
                   min={questionMin}
                   max={maxQuestions}
                   step={1}
@@ -555,23 +555,40 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               {countsBubbles && <>
                 <div className="select-shell">
                   <label htmlFor={quantityId}>Nombre de bulles</label>
-                  <input id={quantityId} type="number" className="pill-input" min={1} max={MAX_BUBBLE_COUNT} step={1}
+                  <NumberEntry id={quantityId} className="pill-input" min={1} max={MAX_BUBBLE_COUNT} step={1}
                     value={bubbleCount(activeBlock.bubbleCount)}
-                    onChange={event => updatePage({ ...clearLibreContentFreeze(), bubbleCount: bubbleCount(Number(event.target.value)) })} />
+                    onChange={event => updatePage({ bubbleCount: bubbleCount(Number(event.target.value)) })} />
                 </div>
                 <div className="select-shell">
                   <label htmlFor={`${quantityId}-target`}>Total à obtenir</label>
-                  <input id={`${quantityId}-target`} type="number" className="pill-input" min={1} max={MAX_BUBBLE_TARGET} step={1}
+                  <NumberEntry id={`${quantityId}-target`} className="pill-input" min={1} max={MAX_BUBBLE_TARGET} step={1}
                     value={bubbleTarget(activeBlock.bubbleTarget)}
                     onChange={event => updatePage({ ...clearLibreContentFreeze(), bubbleTarget: bubbleTarget(Number(event.target.value)) })} />
                 </div>
               </>}
-              {countsFishingDecoys && <div className="select-shell">
+              {countsFishingDecoys && <>
+                <SelectBox label="Nombre de cannes à pêche" value={String(fishingRodCount(activeBlock.fishingRodCount))}
+                  onChange={value => updatePage({ fishingRodCount: Number(value) })}>
+                  {Array.from({ length: MAX_FISHING_COUNT - MIN_FISHING_COUNT + 1 }, (_, index) => index + MIN_FISHING_COUNT)
+                    .map(value => <option key={value} value={value}>{value}</option>)}
+                </SelectBox>
+                <div className="select-shell">
                 <label htmlFor={quantityId}>Nombre de poissons leurres</label>
-                <input id={quantityId} type="number" className="pill-input" min={0} max={MAX_FISHING_DECOYS} step={1}
+                <NumberEntry id={quantityId} className="pill-input" min={0} max={MAX_FISHING_DECOYS} step={1}
                   value={fishingDecoyCount(activeBlock.fishingDecoyCount)}
                   onChange={event => updatePage({ fishingDecoyCount: fishingDecoyCount(Number(event.target.value)) })} />
-              </div>}
+                </div>
+              </>}
+              {sizesFeeders && <>
+                <SelectBox label="Sacs à relier" value={String(feederBagCount(activeBlock.feederBagCount))}
+                  onChange={value => updatePage({ feederBagCount: Number(value) })}>
+                  {FEEDER_BAG_COUNTS.map(value => <option key={value} value={value}>{value}</option>)}
+                </SelectBox>
+                <SelectBox label="Sacs leurres" value={String(feederDecoyCount(activeBlock.feederDecoyCount))}
+                  onChange={value => updatePage({ feederDecoyCount: Number(value) })}>
+                  {FEEDER_DECOY_COUNTS.map(value => <option key={value} value={value}>{value}</option>)}
+                </SelectBox>
+              </>}
               {isSquirrel && <>
                 <SelectBox label="Colonnes d’arbres" value={String(squirrelSize.width)}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), squirrelColumns: Number(value) })}>
@@ -602,7 +619,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 </SelectBox>
                 <div className="select-shell">
                   <label htmlFor={`${quantityId}-grid-columns`}>Colonnes de la grille</label>
-                  <input id={`${quantityId}-grid-columns`} type="number" className="pill-input" min={ADDITION_GRID_MIN} max={ADDITION_GRID_MAX}
+                  <NumberEntry id={`${quantityId}-grid-columns`} className="pill-input" min={ADDITION_GRID_MIN} max={ADDITION_GRID_MAX}
                     value={additionGridColumns(activeBlock.additionColumnDigits)}
                     onChange={event => updatePage({ additionColumnDigits: additionGridColumns(Number(event.target.value)) })} />
                 </div>
@@ -627,7 +644,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 </SelectBox>
                 <div className="select-shell">
                   <label htmlFor={`${quantityId}-blackjack`}>Total à obtenir</label>
-                  <input id={`${quantityId}-blackjack`} type="number" className="pill-input" min={0} max={BLACKJACK_MAX_TARGET} step={1}
+                  <NumberEntry id={`${quantityId}-blackjack`} className="pill-input" min={0} max={BLACKJACK_MAX_TARGET} step={1}
                     value={blackjackTarget(activeBlock.blackjackTarget)}
                     onChange={event => updatePage({ ...clearLibreContentFreeze(), blackjackTarget: blackjackTarget(Number(event.target.value)) })} />
                 </div>
@@ -651,6 +668,10 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 <SelectBox label="Nombre d’étages" value={String(pyramidLevelCount(activeBlock.pyramidLevels))}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), pyramidLevels: Number(value) })}>
                   {PYRAMID_LEVELS.map(levels => <option key={levels} value={levels}>{levels}</option>)}
+                </SelectBox>
+                <SelectBox label="Colonnes de pyramides" value={String(activeBlock.pyramidColumns ?? (pyramidLevelCount(activeBlock.pyramidLevels) === 3 ? 3 : 1))}
+                  onChange={value => updatePage({ pyramidColumns: Number(value) })}>
+                  {[1, 2, 3].map(columns => <option key={columns} value={columns}>{columns}</option>)}
                 </SelectBox>
               </>}
               {countsDiscs && <SelectBox label="Nombres par disque" value={String(colorBeamsNumberCount(activeBlock.beamNumberCount))}
@@ -689,9 +710,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               ) ? (
                 <label className="select-shell">
                   <span>Points par question</span>
-                  <input
+                  <NumberEntry
                     className="pill-input"
-                    type="number"
                     inputMode="decimal"
                     min={0.5}
                     max={20}
@@ -828,9 +848,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 <div className="tcf-question-points">
                   <label className="select-shell">
                     <span>Points (total de l’exercice)</span>
-                    <input
+                    <NumberEntry
                       className="pill-input"
-                      type="number"
                       inputMode="decimal"
                       min={0.5}
                       max={50}
@@ -964,9 +983,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                             return (
                               <label className="select-shell" key={`q-pts-${i}`}>
                                 <span>{rowLabel}</span>
-                                <input
+                                <NumberEntry
                                   className="pill-input"
-                                  type="number"
                                   inputMode="decimal"
                                   min={0.5}
                                   max={20}
@@ -992,9 +1010,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                         ) : (
                           <label className="select-shell">
                             <span className="visually-hidden">{pointsLabel}</span>
-                            <input
+                            <NumberEntry
                               className="pill-input"
-                              type="number"
                               inputMode="decimal"
                               min={0.5}
                               max={20}
@@ -1025,9 +1042,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               !tcfIsPeTaggedSlot(activeBlock.exerciseType) ? (
                 <label className="select-shell">
                   <span>Points par question</span>
-                  <input
+                  <NumberEntry
                     className="pill-input"
-                    type="number"
                     inputMode="decimal"
                     min={0.5}
                     max={20}

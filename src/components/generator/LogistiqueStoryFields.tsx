@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { useState } from 'react'
 import { logistiqueStoryIntro, logistiqueStoryModules, validLogistiqueStory, type LogistiqueStory, type LogistiqueStoryTemplate } from '@/logistique/evaluation'
 
@@ -114,7 +115,7 @@ export function LogistiqueStoryFields({ story, modules, onChange }: {
       </label>
       {quantities.map(([key, label]) => <label key={key}>
         {label}
-        <input className="pill-input" type="number" min={positive?.includes(key) ? 1 : 0} max={1_000_000} step={1}
+        <NumberEntry className="pill-input" min={positive?.includes(key) ? 1 : 0} max={1_000_000} step={1}
           value={Number.isNaN(value[key]) ? '' : value[key]}
           onChange={(event) => update({ [key]: event.target.valueAsNumber })} />
       </label>)}

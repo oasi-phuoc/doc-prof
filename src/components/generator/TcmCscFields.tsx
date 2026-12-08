@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { useState } from 'react'
 import type { MathItem, Figure } from '@/math/types'
 import { createRng, randomSeed } from '@/math/rng'
@@ -9,8 +10,12 @@ import { recalculateCsc } from '@/tcm-csc/recalculate'
 
 function NumberField({ label, value, min = 0, max = 100, change }: { label: string; value: number; min?: number; max?: number; change: (value: number) => void }) {
   const [draft, setDraft] = useState(String(value))
-  const commit = () => { const n = Number(draft); if (!draft.trim() || !Number.isInteger(n) || n < min || n > max) setDraft(String(value)); else change(n) }
-  return <label>{label}<input aria-label={label} type="number" min={min} max={max} step="1" value={draft} onChange={(e) => setDraft(e.target.value)} onBlur={commit} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); commit() } }} /></label>
+  return <label>{label}<NumberEntry aria-label={label} min={min} max={max} step="1" value={draft}
+    onChange={event => setDraft(event.target.value)} onBlur={event => {
+      const number = event.currentTarget.valueAsNumber
+      if (!Number.isInteger(number) || number < min || number > max) setDraft(String(value))
+      else change(number)
+    }} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur() }} /></label>
 }
 function NumberList({ label, values, change }: { label: string; values: number[]; change: (values: number[]) => void }) {
   const [draft, setDraft] = useState(values.join(' '))

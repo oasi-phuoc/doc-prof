@@ -71,7 +71,7 @@
 .missing-number-options { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #536074; }
 .missing-number-options > span { padding: .2em .1em; text-align: center; }
 .missing-number-options > span + span { border-left: 1px solid #536074; }
-.missing-number-options [data-correct] { color: #164531; background: #bce8cc; font-weight: 750; }
+.missing-number-options [data-correct] { color: var(--math-answer-color, #164531); background: var(--math-answer-fill, #bce8cc); font-weight: 750; }
 .missing-signs { gap: .35em; justify-content: flex-start; }
 .missing-signs strong { display: grid; place-content: center; min-width: 1.7em; min-height: 1.7em; border: 1px solid #60738d; background: #deecf8; }
 .exercise-item:nth-child(3n+2) .missing-signs strong { background: #fff0bd; }
@@ -138,7 +138,7 @@
 .sum-bubble > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .sum-bubble > span { position: relative; }
 .sum-bubble:disabled { opacity: 1; }
-.sum-bubble[data-correct] { background: #bce8cc; color: #164531; box-shadow: inset 0 0 0 1.5px #216843; }
+.sum-bubble[data-correct] { background: var(--math-answer-fill, #bce8cc); color: var(--math-answer-color, #164531); box-shadow: inset 0 0 0 1.5px var(--math-answer-color, #216843); }
 .bubbles-character {
   grid-area: 2 / 2;
   display: block;
@@ -147,25 +147,25 @@
   object-fit: contain;
 }
 .arithmetic-fishing {
+  --fishing-image-width: 28mm;
+  --fishing-image-space: 140mm;
   display: grid;
   grid-template-columns: minmax(0, 34mm) minmax(0, 1fr) minmax(0, 34mm);
   gap: .5em;
   align-items: stretch;
-  min-height: 0;
+  min-height: 90mm;
 }
 .fishing-rods {
   display: grid;
-  grid-template-rows: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--fishing-rows), minmax(0, 1fr));
   gap: .35em;
   padding: .3em 0;
 }
-.fishing-rod { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .15em; text-align: center; }
-.fishing-rods-right .fishing-rod { grid-template-columns: auto 1fr; }
-.fishing-rod img { width: 15mm; height: auto; }
-.fishing-rods-right img { grid-column: 1; grid-row: 1; transform: scaleX(-1); }
-.fishing-rods-right .fishing-calculation { grid-column: 2; grid-row: 1; }
+.fishing-rod { position: relative; display: grid; justify-items: center; align-content: center; gap: .15em; text-align: center; }
+.fishing-rod img { display: block; width: min(100%, var(--fishing-image-width), calc(var(--fishing-image-space) / var(--fishing-rows))); height: auto; }
+.fishing-rods-right img { transform: scaleX(-1); }
 .fishing-calculation { font-size: .85em; line-height: 1.15; white-space: nowrap; }
-.fishing-calculation strong { display: block; color: #215d45; }
+.fishing-calculation strong { display: block; color: var(--math-answer-color, #215d45); }
 .fishing-sums {
   position: relative;
   container-type: size;
@@ -192,9 +192,39 @@
   line-height: 1;
 }
 .fishing-fish[data-mirrored] span { left: 55%; }
-.chain-value { color: #215d45; }
-.dice-comparison { width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .3em; padding: .35em .2em .45em; border: 1px solid #9bbdcb; border-radius: .45em; background: #eaf6fa; }
-.dice-comparison > div { display: grid; justify-items: center; gap: .36em; }
+.fishing-fish[data-correct] span {
+  color: var(--math-answer-color, var(--purple));
+  background: var(--math-answer-fill, var(--lavender));
+  border-radius: .35em;
+  padding: .08em .28em;
+}
+.fishing-point {
+  position: absolute;
+  width: 1.7mm;
+  height: 1.7mm;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  print-color-adjust: exact;
+}
+.fishing-point[data-correct] { border-color: var(--math-answer-color, var(--purple)); background: var(--math-answer-color, var(--purple)); }
+.fishing-rods-left .fishing-point { right: 0; top: calc(50% - .85mm); }
+.fishing-rods-right .fishing-point { left: 0; top: calc(50% - .85mm); }
+.fishing-fish .fishing-point { top: 84%; left: calc(45% - .85mm); }
+.fishing-fish[data-mirrored] .fishing-point { left: calc(55% - .85mm); }
+.chain-value { color: var(--math-answer-color, #215d45); }
+.dice-question { display: grid; gap: .4em; width: 100%; margin: 0; }
+.dice-question figcaption { text-align: center; font-weight: 700; }
+.dice-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55em; }
+.dice-comparison > div {
+  display: grid;
+  justify-items: center;
+  gap: .36em;
+  padding: .35em .2em .45em;
+  border: 1px solid #749bab;
+  border-radius: .45em;
+  background: #eaf6fa;
+}
 .dice-roll {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -218,7 +248,17 @@
   background: #25232b;
   print-color-adjust: exact;
 }
-.number-die[data-correct] { outline: 1px solid #357951; border-radius: .3em; }
+.number-die[data-correct]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--math-answer-color, var(--purple));
+  mask: url('/lib/images/maths/collections/de-a-jouer.webp') center / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  opacity: .26;
+  print-color-adjust: exact;
+}
+.number-die[data-correct] [data-pip] { background: var(--math-answer-color, var(--purple)); }
 .a5-half .bag-art { width: min(100%, 24mm); }
 .a5-half .bag-arithmetic-figure { min-height: 21mm; }
 .a5-half .bag-label .bag-objects > img { width: 2.1mm; height: 2.1mm; }
@@ -229,9 +269,11 @@
   --bubble-character-height: 39mm;
 }
 .a5-half .arithmetic-fishing {
+  --fishing-image-width: 19mm;
+  --fishing-image-space: 95mm;
   grid-template-columns: minmax(0, 27mm) minmax(0, 1fr) minmax(0, 27mm);
   gap: .25em;
+  min-height: 60mm;
 }
 .a5-half .fishing-rods { gap: .2em; }
-.a5-half .fishing-rod img { width: 10mm; }
 .a5-half .fishing-calculation { font-size: .72em; }

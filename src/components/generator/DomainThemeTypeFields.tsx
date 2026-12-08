@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { countingTypes, FRENCH_COUNTING_CASES } from '@/math/counting'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { DEFAULT_NUMBER_DRAWING, numberDrawingTemplates } from '@/math/number-drawing-templates'
@@ -185,7 +186,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     isQuadType,
     quadPool,
   } = p
-  const mathLevel = activePage.domain === 'algèbre' || activePage.domain === 'géométrie'
+  const mathLevel = activePage.domain === 'algèbre'
   const readingQuestionCount = isGrammaireDomain && activeBlock.grammarPresentation === 'document-set'
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items
       .filter(item => item.grammar?.readingPart?.kind === 'question').length
@@ -333,9 +334,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 <div className="mode-toggle-block activity-document-mode">
                   <label>
                     Points par question
-                    <input
+                    <NumberEntry
                       className="pill-input"
-                      type="number"
                       min={1}
                       max={20}
                       value={pointsPerQuestion}
@@ -695,7 +695,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               {writing?.kind === 'ecriture' && (
                 <label className="libre-field is-line">
                   <span>Nombre de lignes</span>
-                  <input className="libre-line-input" type="number" min={1} max={24} step={1}
+                  <NumberEntry className="libre-line-input" min={1} max={24} step={1}
                     value={activeBlock.santePeLines ?? writing.nbLignes}
                     onChange={(event) => {
                       const value = event.currentTarget.valueAsNumber
@@ -881,6 +881,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 />
               ) : null}
               {activePage.domain === 'acm' ||
+              activePage.domain === 'géométrie' ||
               activePage.domain === 'santé' ||
               isReperage ||
               isPhraseDomain ||
@@ -906,8 +907,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               )}
               {activeBlock.exerciseType === mentalTypes.squirrel && <label className="select-shell">
-                <span>Nombre maximal sur les arbres</span>
-                <input className="pill-input" type="number" min={SQUIRREL_MIN} max={SQUIRREL_MAX}
+                <span>Nombre max.</span>
+                <NumberEntry className="pill-input" min={SQUIRREL_MIN} max={SQUIRREL_MAX}
                   key={squirrelLimit(activeBlock.difficulty ?? 'moyen', activeBlock.numberMax)}
                   defaultValue={squirrelLimit(activeBlock.difficulty ?? 'moyen', activeBlock.numberMax)}
                   onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur() }}

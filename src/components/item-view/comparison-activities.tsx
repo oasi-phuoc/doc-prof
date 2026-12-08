@@ -1,10 +1,10 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { comparisonSelectionLayout, COMPARISON_ASSETS, type ComparisonActivity } from '@/math/comparison'
 import comparisonAdolescents from '@/math/media/comparison-adolescents.webp'
 import { ChoiceNumber, PictureAnswer, PictureSprite } from './picture-elements'
 
 export function ComparisonActivityView({ activity, prompt, answer, show }: {
-  activity: ComparisonActivity; prompt?: string; answer: string; show: boolean
+  activity: ComparisonActivity; prompt?: ReactNode; answer: string; show: boolean
 }) {
   if (activity.kind === 'girls' || activity.kind === 'boys') {
     return <div className="picture-teen-comparison" data-comparison-kind={activity.kind} data-alternate={activity.portrait % 2 === 1}>

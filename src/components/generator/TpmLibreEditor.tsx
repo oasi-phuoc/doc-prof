@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { ActivityQuestions, QuestionLockIcon, QuestionRemoveIcon, UnlockedQuestionsRefresh } from './ActivityQuestions'
 import { updateInlineCalculation, type InlineCalculation } from '@/components/generator/libre/arithmetic'
 import { updateColumnCalculation } from '@/components/generator/libre/column-calculation'
@@ -54,9 +55,8 @@ import { opTableAnswer, opTableCell, opTableError } from '@/math/op-table'
 import { mulAudioParts, numberAudioParts } from '@/tcm-cfr/audio-nombres'
 import { clampFracShapeCfr } from '@/math/fraction-shapes'
 import { schoolFigureChoices } from '@/math/figures-school'
-import { FISHING_ADDITION } from '@/math/illustrated-arithmetic'
 import { numericExerciseFields } from '@/math/libre-numeric-exercises'
-import { constructionEditor } from '@/math/libre-constructions'
+import { constructionEditor, type MathEditorModel } from '@/math/libre-constructions'
 import { textExerciseEditor } from '@/math/libre-text-exercises'
 import { spatialExerciseEditor } from '@/math/libre-spatial-exercises'
 import { isSchoolAlgebraExercise, isSharedExpression, updateSchoolAlgebra } from '@/math/libre-algebra'
@@ -216,7 +216,7 @@ function LineInput({
 
 /**
  * Champ nombre : brouillon local (effacement / retour arrière possibles).
- * Au blur / Entrée : si vide ou invalide → restaure la valeur précédente.
+ * Au blur ou à la touche Entrée, une saisie numérique vide prend la valeur 1.
  */
 function NumInput({
   value,
@@ -251,7 +251,7 @@ function NumInput({
     const number = parseFrNumber(text)
     return number === null ? 'Saisissez un nombre.' : validate?.(number)
   }
-  const error = applyWhileTyping && displayed !== value ? invalidity(displayed) : undefined
+  const error = applyWhileTyping && displayed.trim() && displayed !== value ? invalidity(displayed) : undefined
 
   useEffect(() => {
     if (!applyWhileTyping || document.activeElement !== inputRef.current) setDraft(value)
@@ -259,6 +259,13 @@ function NumInput({
   }, [applyWhileTyping, value])
 
   const finish = () => {
+    if (!displayed.trim() && requireNumber) {
+      const error = invalidity('1')
+      setDraft('1')
+      transient?.write(error ? '1' : null)
+      if (!error) onCommit('1')
+      return
+    }
     if (applyWhileTyping) return
     const trimmed = draft.trim()
     if (!trimmed || (requireNumber && parseFrNumber(trimmed) == null)) {
@@ -706,6 +713,21 @@ export function TpmLibreEditor({
     (!groupedProblem || items.every(({ libreLocked }) => !libreLocked))
   const inlineCalculations = items.every((item) => isInlineOperation(item, exerciseType))
 
+  const onlyItem = liveArithmetic && items.length === 1 ? items[0] : undefined
+  const objectModel = onlyItem && mathValueEditor(onlyItem, exerciseType)
+  const objects = objectModel?.objects
+  const sharedFields = objects && objectModel?.controls.flatMap((_, position) =>
+    objects.groups.some(group => group.includes(position)) ? [] : [position])
+  const questionPoints = (item: MathItem, index: number) => canSetPoints && isScoredItem(item) && (
+    <label className="libre-field">
+      <span>Points de la question {index + 1}</span>
+      <NumberEntry className="libre-line-input" min={0} max={100} step={0.5}
+        value={item.points ?? assessmentPoints} onChange={event => {
+          const points = normalizeQuestionPoints(event.currentTarget.valueAsNumber)
+          if (points !== undefined) patch(index, { ...item, points })
+        }} />
+    </label>
+  )
   function selectionActions(selected: readonly MathItem[]) {
     const unlocked = selected.filter(({ libreLocked }) => !libreLocked)
     const scored = canSetPoints ? selected.filter(isScoredItem) : []
@@ -715,7 +737,7 @@ export function TpmLibreEditor({
       <div className="activity-question-batch">
         {scored.length > 0 && <label className="libre-field is-line">
           <span>Points par question notée de la sélection</span>
-          <input className="libre-line-input" type="number" min={0} max={100} step={0.5}
+          <NumberEntry className="libre-line-input" min={0} max={100} step={0.5}
             value={mixedPoints ? '' : pointsValue} placeholder={mixedPoints ? 'Plusieurs valeurs' : undefined}
             onChange={(event) => {
               const points = normalizeQuestionPoints(event.currentTarget.valueAsNumber)
@@ -803,8 +825,36 @@ export function TpmLibreEditor({
           </div>
         </fieldset>
       ) : null}
+      {onlyItem && objectModel && objects && objects.groups.length > 1 ? <>
+        <div className="activity-content-heading">
+          <b>{objects.title}</b>
+          <button type="button" className="libre-item-reroll" aria-label="Verrou de l’exercice"
+            title={onlyItem.libreLocked ? 'Déverrouiller l’exercice' : 'Verrouiller l’exercice'}
+            aria-pressed={Boolean(onlyItem.libreLocked)} onClick={() => patch(0, { ...onlyItem, libreLocked: !onlyItem.libreLocked })}>
+            <QuestionLockIcon locked={Boolean(onlyItem.libreLocked)} />
+          </button>
+        </div>
+        {sharedFields?.length ? <MathValueFields model={objectModel} item={onlyItem} positions={sharedFields}
+          transient={transient} onChange={next => patch(0, next)} /> : null}
+        <ActivityQuestions items={objects.groups} objects={objects}
+          className="libre-item-list is-tpm" question={() => ({})}>
+          {(positions, index) => {
+            const picture = onlyItem.illustratedArithmetic
+            const pair = picture?.kind === 'bubbles' || picture?.kind === 'fishing' ? picture.sums[index] : undefined
+            return <li className="libre-item-card">
+              <div className="libre-item-body">
+                <b>{objects.label} {index + 1}</b>
+                <MathValueFields model={objectModel} item={onlyItem} positions={positions}
+                  transient={transient} onChange={next => patch(0, next)} />
+                {pair ? <Field label="Résultat"><CorrigeBox value={fmt(pair[0] + pair[1])}
+                  ariaLabel={`Résultat du calcul ${index + 1}`} /></Field> : null}
+              </div>
+            </li>
+          }}
+        </ActivityQuestions>
+        {questionPoints(onlyItem, 0)}
+      </> :
       <ActivityQuestions items={items} className={`libre-item-list is-tpm${inlineCalculations ? ' is-inline-calculations' : ''}`}
-        numbered={exerciseType !== FISHING_ADDITION}
         selectionActions={liveArithmetic ? selectionActions : undefined}
         question={(item, index) => ({
           id: item.libreId,
@@ -822,7 +872,7 @@ export function TpmLibreEditor({
         {(item, index) => (
           <li key={item.libreId ?? `tpm-libre-${index}`} data-libre-id={item.libreId} className="libre-item-card is-tpm-row">
             <div className="libre-item-num-col">
-              {item.illustratedArithmetic?.kind !== 'fishing' && <span className="libre-item-num is-accent">{index + 1}.</span>}
+              <span className="libre-item-num is-accent">{index + 1}.</span>
               {!groupedProblem && <button
                 type="button"
                 className="libre-item-reroll no-print"
@@ -836,20 +886,11 @@ export function TpmLibreEditor({
             </div>
             <div className="libre-item-body">
               {renderFields(item, index, patch, withProps, exerciseType, onChangeItems, items, liveArithmetic, transient, fixedTest, givens)}
-              {canSetPoints && isScoredItem(item) && (
-                <label className="libre-field">
-                  <span>Points de la question {index + 1}</span>
-                  <input className="libre-line-input" type="number" min={0} max={100} step={0.5}
-                    value={item.points ?? assessmentPoints} onChange={(event) => {
-                      const points = normalizeQuestionPoints(event.currentTarget.valueAsNumber)
-                      if (points !== undefined) patch(index, { ...item, points })
-                    }} />
-                </label>
-              )}
+              {questionPoints(item, index)}
             </div>
           </li>
         )}
-      </ActivityQuestions>
+      </ActivityQuestions>}
       {items.length === 0 ? (
         <p className="type-hint muted">Aucun item — générez d’abord un contenu.</p>
       ) : null}
@@ -898,6 +939,40 @@ const PCT_OPTS = [10, 20, 25, 40, 60, 75, 80].map((n) => ({
   label: `${n} %`,
 }))
 
+function mathValueEditor(item: MathItem, exerciseType: string) {
+  return constructionEditor(item, exerciseType) ?? textExerciseEditor(item, exerciseType) ?? spatialExerciseEditor(item, exerciseType)
+}
+function MathValueFields({ model, item, transient, onChange, positions = model.controls.map((_, index) => index) }: {
+  model: MathEditorModel; item: MathItem; transient?: TransientArithmeticInputs
+  onChange: (item: MathItem) => void; positions?: readonly number[]
+}) {
+  return <div className="libre-inline-triple">
+    {positions.map(position => {
+      const { label, value, options } = model.controls[position]!
+      return <Field key={position} label={label}>
+        {options ? <LineSelect value={String(value)} ariaLabel={label}
+          options={options.map((label, index) => ({ label, value: String(index) }))}
+          onChange={selected => {
+            const next = model.change(position, Number(selected))
+            if (typeof next !== 'string') onChange(next)
+          }} /> : (
+          <NumInput compact value={fmt(value)} ariaLabel={label} applyWhileTyping
+            transient={transientInput(transient, item, 'tracé-' + position)}
+            validate={number => {
+              const next = model.change(position, number)
+              return typeof next === 'string' ? next : undefined
+            }}
+            onCommit={raw => {
+              const number = parseFrNumber(raw)
+              if (number == null) return
+              const next = model.change(position, number)
+              if (typeof next !== 'string') onChange(next)
+            }} />
+        )}
+      </Field>
+    })}
+  </div>
+}
 function renderFields(
   item: MathItem,
   index: number,
@@ -938,66 +1013,11 @@ function renderFields(
       </>
     )
   }
-  const construction = liveArithmetic ? constructionEditor(item, exerciseType) ??
-    textExerciseEditor(item, exerciseType) ?? spatialExerciseEditor(item, exerciseType) : undefined
-  if (construction && item.illustratedArithmetic?.kind === 'fishing') {
-    const operand = (position: number) => {
-      const { label, value } = construction.controls[position]!
-      return <div className="libre-fishing-operand">
-        <NumInput compact value={fmt(value)} ariaLabel={label} applyWhileTyping
-          transient={transientInput(transient, item, 'tracé-' + position)}
-          validate={(number) => {
-            const next = construction.change(position, number)
-            return typeof next === 'string' ? next : undefined
-          }}
-          onCommit={(raw) => {
-            const number = parseFrNumber(raw)
-            if (number == null) return
-            const next = construction.change(position, number)
-            if (typeof next !== 'string') patch(index, next)
-          }} />
-      </div>
-    }
-    return <ol className="libre-fishing-calculations">
-      {item.illustratedArithmetic.sums.map(([a, b], i) => <li key={i}>
-        <span className="libre-item-num" aria-hidden="true">{i + 1}.</span>
-        {operand(2 * i)}<span>+</span>{operand(2 * i + 1)}<span>=</span>
-        <output aria-label={`Résultat du calcul ${i + 1}`}>{a + b}</output>
-      </li>)}
-    </ol>
-  }
-  if (construction) {
-    return (
-      <>
-        <div className="libre-inline-triple">
-          {construction.controls.map(({ label, value, options }, position) => (
-            <Field key={label} label={label}>
-              {options ? <LineSelect value={String(value)} ariaLabel={label}
-                options={options.map((label, i) => ({ label, value: String(i) }))}
-                onChange={(selected) => {
-                  const next = construction.change(position, Number(selected))
-                  if (typeof next !== 'string') patch(index, next)
-                }} /> : (
-                <NumInput compact value={fmt(value)} ariaLabel={label} applyWhileTyping
-                  transient={transientInput(transient, item, 'tracé-' + position)}
-                  validate={(number) => {
-                    const next = construction.change(position, number)
-                    return typeof next === 'string' ? next : undefined
-                  }}
-                  onCommit={(raw) => {
-                    const number = parseFrNumber(raw)
-                    if (number == null) return
-                    const next = construction.change(position, number)
-                    if (typeof next !== 'string') patch(index, next)
-                  }} />
-              )}
-            </Field>
-          ))}
-        </div>
-        <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={'Corrigé ' + (index + 1)} /></Field>
-      </>
-    )
-  }
+  const construction = liveArithmetic ? mathValueEditor(item, exerciseType) : undefined
+  if (construction) return <>
+    <MathValueFields model={construction} item={item} transient={transient} onChange={next => patch(index, next)} />
+    <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={'Corrigé ' + (index + 1)} /></Field>
+  </>
   if (liveArithmetic && isSchoolAlgebraExercise(exerciseType)) {
     const field = transientInput(transient, item, 'expression')
     const prompt = field?.value ?? item.prompt ?? ''

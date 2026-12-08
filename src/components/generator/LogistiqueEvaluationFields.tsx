@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { useMemo, useState } from 'react'
 import { logistiqueModules, logistiquePresentationFor, logistiquePresentationLabels, type LogistiqueType } from '@/logistique/catalog'
 import { logistiqueModuleCapacities } from '@/logistique/generate'
@@ -234,7 +235,7 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
                 return (
                   <li key={code}>
                     <span>{label}</span>
-                    {quantities && !story && <input className="pill-input" type="number" min={1} max={available}
+                    {quantities && !story && <NumberEntry className="pill-input" min={1} max={available}
                       disabled={!available} aria-label={`Nombre de questions du module ${code}`}
                       value={quantities[code]} onChange={(event) => {
                         const quantity = Math.min(available, Math.max(1, Math.floor(Number(event.target.value) || 1)))
@@ -273,7 +274,7 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
         {items.some(({ libreCorrectionPending }) => libreCorrectionPending) && <p role="status">Des corrigés sont à vérifier.</p>}
         <label>
           Total de points visé
-          <input type="number" className="pill-input" min={0.5} max={1000} step={0.5} value={evaluation.targetPoints ?? ''}
+          <NumberEntry className="pill-input" min={0.5} max={1000} step={0.5} value={evaluation.targetPoints ?? ''}
             onChange={(event) => {
               const targetPoints = event.target.valueAsNumber
               if (!event.target.value || targetPoints > 0 && targetPoints <= 1000 && targetPoints * 2 % 1 === 0) {
@@ -289,7 +290,7 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
           </button>)}
         {timeFields.map(({ key, label, estimate }) => <label key={key}>
           {label}
-          <input type="number" className="pill-input" min={0} max={120} step={0.5} value={evaluation[key] ?? ''}
+          <NumberEntry className="pill-input" min={0} max={120} step={0.5} value={evaluation[key] ?? ''}
             placeholder={String(estimate)} onChange={(event) => {
               const minutes = event.target.valueAsNumber
               if (!event.target.value || Number.isInteger(minutes * 2) && minutes >= 0 && minutes <= 120) {
@@ -299,7 +300,7 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
         </label>)}
         <label>
           Durée visée en minutes
-          <input type="number" className="pill-input" min={1} max={480} step={1} value={evaluation.targetMinutes ?? ''}
+          <NumberEntry className="pill-input" min={1} max={480} step={1} value={evaluation.targetMinutes ?? ''}
             onChange={(event) => {
               const targetMinutes = event.target.valueAsNumber
               if (!event.target.value || Number.isInteger(targetMinutes) && targetMinutes >= 1 && targetMinutes <= 480) {

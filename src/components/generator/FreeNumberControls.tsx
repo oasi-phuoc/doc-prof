@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { SelectBox } from './SelectBox'
 import { freeArithmeticType } from '@/math/free-arithmetic'
 import { freeDecimalPlaces, MAX_FREE_DECIMAL_PLACES } from '@/math/difficulty'
@@ -8,7 +9,9 @@ const decimalPlaceOptions = Array.from({ length: MAX_FREE_DECIMAL_PLACES + 1 }, 
 export function FreeNumberControls({
   activeBlock,
   updatePage,
+  geometry = false,
 }: {
+  geometry?: boolean
   activeBlock: ExerciseBlock
   updatePage: (patch: Partial<ExerciseBlock>) => void
 }) {
@@ -16,22 +19,22 @@ export function FreeNumberControls({
   return (
     <div className="number-libre-fields">
       <label className="select-shell">
-        <span>De</span>
-        <input
+        <span>{geometry ? 'Valeur minimale' : 'De'}</span>
+        <NumberEntry
           className="pill-input"
-          type="number"
           inputMode="decimal"
+          min={geometry ? 0 : undefined}
           step={activeBlock.numberDecimals ? 'any' : 1}
           value={activeBlock.numberMin ?? 1}
           onChange={(event) => updatePage({ numberMin: Number(event.target.value) })}
         />
       </label>
       <label className="select-shell">
-        <span>À</span>
-        <input
+        <span>{geometry ? 'Valeur maximale' : 'À'}</span>
+        <NumberEntry
           className="pill-input"
-          type="number"
           inputMode="decimal"
+          min={geometry ? 0 : undefined}
           step={activeBlock.numberDecimals ? 'any' : 1}
           value={activeBlock.numberMax ?? 100}
           onChange={(event) => updatePage({ numberMax: Number(event.target.value) })}
@@ -43,13 +46,19 @@ export function FreeNumberControls({
           <button
             type="button"
             className={!activeBlock.numberDecimals ? 'active' : ''}
-            onClick={() => updatePage({ numberDecimals: false })}
+            aria-pressed={!activeBlock.numberDecimals}
+            onClick={() => updatePage(geometry ? {
+              numberDecimals: false,
+              numberMin: Math.ceil(activeBlock.numberMin ?? 1),
+              numberMax: Math.floor(activeBlock.numberMax ?? 100),
+            } : { numberDecimals: false })}
           >
             Sans
           </button>
           <button
             type="button"
             className={activeBlock.numberDecimals ? 'active' : ''}
+            aria-pressed={Boolean(activeBlock.numberDecimals)}
             onClick={() => updatePage({ numberDecimals: true })}
           >
             Avec

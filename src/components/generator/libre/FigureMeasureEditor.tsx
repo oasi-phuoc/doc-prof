@@ -76,34 +76,35 @@ export function FigureMeasureEditor({ type, difficulty, items, instruction, fiel
             )}
             {inputs.map(({ key, label, value }) => {
               const field = `${id}:${key}`
-              const error = fields[field] !== undefined
+              const error = Boolean(fields[field]?.trim())
               const read = Number.isFinite(value) ? String(value).replace('.', ',') : ''
+              const apply = (text: string) => {
+                const values: FigureMeasureValues = {}
+                for (const { key: name } of inputs) {
+                  const candidate = (name === key ? text : fields[`${id}:${name}`])?.trim()
+                  if (candidate === undefined) continue
+                  const pattern = name.endsWith('Pi') ? /^\d{1,7}(?:[.,]\d{1,6})?$/ : /^\d{1,12}(?:[.,]\d{1,2})?$/
+                  if (pattern.test(candidate)) values[name] = Number(candidate.replace(',', '.'))
+                }
+                const edited = values[key] === undefined ? undefined : edit(item, values)
+                writeField(field, edited ? null : text)
+                if (!edited) return
+                for (const { key: name } of inputs) {
+                  if (values[name] !== undefined) writeField(`${id}:${name}`, null)
+                }
+                if (inputs.some(({ key: name, value: applied }) => values[name] !== undefined && values[name] !== applied)) {
+                  update(index, edited)
+                }
+              }
               return (
                 <div key={key}>
                   <label className="libre-field is-line">
                     <span>{label}</span>
                     <input className="libre-line-input" type="text" inputMode="decimal" value={fields[field] ?? read}
                       aria-invalid={error} aria-describedby={error ? field : undefined} data-applied-value={read}
-                      onChange={(event) => {
-                        const text = event.target.value
-                        const values: FigureMeasureValues = {}
-                        for (const { key: name } of inputs) {
-                          const candidate = (name === key ? text : fields[`${id}:${name}`])?.trim()
-                          if (candidate === undefined) continue
-                          const pattern = name.endsWith('Pi') ? /^\d{1,7}(?:[.,]\d{1,6})?$/ : /^\d{1,12}(?:[.,]\d{1,2})?$/
-                          if (pattern.test(candidate)) values[name] = Number(candidate.replace(',', '.'))
-                        }
-                        const edited = values[key] === undefined ? undefined : edit(item, values)
-                        writeField(field, edited ? null : text)
-                        if (edited) {
-                          for (const { key: name } of inputs) {
-                            if (values[name] !== undefined) writeField(`${id}:${name}`, null)
-                          }
-                          if (inputs.some(({ key: name, value: applied }) => values[name] !== undefined && values[name] !== applied)) {
-                            update(index, edited)
-                          }
-                        }
-                      }} />
+                      onChange={event => apply(event.target.value)}
+                      onBlur={event => { if (!event.currentTarget.value.trim()) apply('1') }}
+                      onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur() }} />
                   </label>
                   {error && <span id={field} className="libre-field-error" role="alert">
                     {key.endsWith('Pi') ? 'Pour π, saisissez une valeur de 3 à 4.'

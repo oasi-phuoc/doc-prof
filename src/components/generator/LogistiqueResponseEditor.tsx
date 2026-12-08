@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import type { LogistiqueResponseLines } from '@/math/types'
 
 export function LogistiqueResponseEditor({ response, onChange }: {
@@ -7,7 +8,7 @@ export function LogistiqueResponseEditor({ response, onChange }: {
   if (response.kind === 'simple') return (
     <label className="libre-field is-line">
       <span>Lignes de rédaction</span>
-      <input className="libre-line-input" type="number" min={1} max={8} value={response.count} onChange={(event) => {
+      <NumberEntry className="libre-line-input" min={1} max={8} value={response.count} onChange={(event) => {
         const count = event.target.valueAsNumber
         if (Number.isInteger(count) && count >= 1 && count <= 8) onChange({ kind: 'simple', count })
       }} />
@@ -16,7 +17,7 @@ export function LogistiqueResponseEditor({ response, onChange }: {
   return <>
     <label className="libre-field is-line">
       <span>Réponses à numéroter</span>
-      <input className="libre-line-input" type="number" min={2} max={8} value={response.answers.length} onChange={(event) => {
+      <NumberEntry className="libre-line-input" min={2} max={8} value={response.answers.length} onChange={(event) => {
         const count = event.target.valueAsNumber
         if (Number.isInteger(count) && count >= 2 && count <= 8) {
           onChange({ ...response, answers: Array.from({ length: count }, (_, index) => response.answers[index] ?? '') })

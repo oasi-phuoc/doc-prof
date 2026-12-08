@@ -1,7 +1,7 @@
 import { COMPARISON_PORTRAIT_LIMIT, comparisonTypes as c, COMPARISON_TOPIC, portraitComparisonInstruction, REPLACEMENT_DIGITS } from './comparison'
 import { countingTypes as n, COUNTING_TOPIC, ENUMERATION_TOPIC } from './counting'
 import { measurementTypes as g, MEASUREMENT_TOPIC } from './measurement-pictures'
-import { beeMazeInstruction, blackjackInstruction, pictureMathTypes as p } from './arithmetic-pictures'
+import { beeMazeInstruction, blackjackInstruction, feederInstruction, pictureMathTypes as p } from './arithmetic-pictures'
 import type { ExerciseType } from './types'
 
 function practice(id: string, topic: string, label: string, instruction: string, count: number, cap = count, columns = 1): ExerciseType {
@@ -57,16 +57,17 @@ export const legacyPyramidBricksPractice = practice(p.bricks, 'addition', 'Les p
 export const legacyAdditionMazePractice = practice(p.maze, 'addition', 'Les labyrinthes d’addition',
   'Pars de la flèche. Additionne les nombres des cases de ton chemin. Avance en haut, en bas, à gauche ou à droite. Ne passe jamais deux fois par la même case. Arrive à la sortie avec le total indiqué.', 3, 3)
 
+export const legacyTwentyCardsPractice = practice(p.twenty, 'addition', 'Les cartes qui font 20',
+  'Additionne les nombres des trois cartes. Complète la carte vide pour que les quatre cartes donnent 20.', 8, 12, 4)
+
 export const additionPicturePractices = [
   practice(p.bee, 'addition', 'L’abeille et la ruche',
     beeMazeInstruction(), 1),
   practice(p.pyramid, 'addition', 'Les pyramides',
     'Regarde la pyramide complétée. Additionne les deux nombres d’en bas pour remplir la case juste au-dessus.', 9, 12),
   practice(p.thirty, 'addition', 'Black Jack', blackjackInstruction(), 9, 12, 3),
-  practice(p.twenty, 'addition', 'Les cartes qui font 20',
-    'Additionne les nombres des trois cartes. Complète la carte vide pour que les quatre cartes donnent 20.', 8, 12, 4),
   practice(p.birds, 'addition', 'Les mangeoires',
-    'Lis le total dans le grand sac à côté de chaque oiseau. Les petits sacs montrent les graines qu’il a déjà. Relie chaque oiseau aux sacs du haut qui lui manquent. Utilise chaque sac du haut une seule fois.', 1),
+    feederInstruction(), 1),
 ]
 export const subtractionPicturePractices = [
   practice(p.paths, 'soustraction', 'La biche et la renarde',
@@ -109,7 +110,7 @@ const picturePractices = [
   ...additionPicturePractices, legacyAdditionMazePractice, legacyPyramidBricksPractice, ...subtractionPicturePractices, ...multiplicationPicturePractices,
   ...decompositionPractices.addition, decompositionPractices.subtraction,
 ]
-const picturePracticeById = new Map(picturePractices.map((type) => [type.id, type]))
+const picturePracticeById = new Map([...picturePractices, legacyTwentyCardsPractice].map((type) => [type.id, type]))
 const a5Capacity: Readonly<Record<string, number>> = {
   [c.symbol]: 15, [c.girls]: COMPARISON_PORTRAIT_LIMIT, [c.boys]: COMPARISON_PORTRAIT_LIMIT, [c.parcels]: 18, [c.ascending]: 4, [c.descending]: 4,
   [c.digits]: 5, [c.tickets]: 4, [c.bricks]: 3, [c.bags]: 3,

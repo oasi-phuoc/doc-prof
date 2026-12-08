@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { VocabAddWordRow } from '@/components/generator/VocabAddWordRow'
 import {
@@ -72,9 +73,8 @@ export function SoutienVocabFields({
                   {isVocabProd ? (
                     <label className="select-shell">
                       <span>Longueur du trait</span>
-                      <input
+                      <NumberEntry
                         className="pill-input"
-                        type="number"
                         min={4}
                         max={48}
                         value={activeBlock.vocabLineCh ?? 12}

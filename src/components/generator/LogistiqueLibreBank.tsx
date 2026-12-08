@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { useMemo, useState } from 'react'
 import { logistiqueModules, logistiquePresentationLabels, type LogistiqueType } from '@/logistique/catalog'
 import { logistiqueQuestionItems } from '@/logistique/generate'
@@ -113,7 +114,7 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
       <div className="logistique-bank-lot">
         <label className="libre-field is-line">
           <span>Quantité du lot</span>
-          <input type="number" className="pill-input" min={1} max={Math.max(1, maxAdd)} disabled={!maxAdd}
+          <NumberEntry className="pill-input" min={1} max={Math.max(1, maxAdd)} disabled={!maxAdd}
             value={lotSize} onChange={(event) => setQuantity(Math.max(1, Math.floor(Number(event.target.value) || 1)))} />
         </label>
         <button type="button" className="button small secondary" disabled={!maxAdd}

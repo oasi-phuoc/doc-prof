@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { CatalogMenu, CatalogNavigationLinks, SettingsIcon } from './CatalogNavigation'
 import { RangeSetting } from './RangeSetting'
@@ -173,9 +174,8 @@ function ExerciseGapSection({
     <div className="settings-section" role="group" aria-label="Espace entre les exercices">
       <label className="settings-gap-label" htmlFor="exercise-gap">
         <span>Espace entre les exercices</span>
-        <input
+        <NumberEntry
           id="exercise-gap"
-          type="number"
           inputMode="numeric"
           min={0}
           max={80}

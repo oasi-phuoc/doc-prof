@@ -1,3 +1,4 @@
+import { mathColorNames, mathInstructionLines, mathInstructionVerbs } from '@/math/instructions'
 import { Fragment, type ReactNode } from 'react'
 
 /** Icône sonnerie (consignes CO : [[bell]]). */
@@ -49,9 +50,10 @@ export function parseListLine(line: string): ListLine | null {
 }
 
 /** Marqueurs `[[em]]` et `[[bell]]` dans une consigne ou un texte. */
-function renderInline(text: string, boldVerbs = false): ReactNode {
-  const plain = (value: string) => boldVerbs ? value.split(INSTRUCTION_VERBS).map((part, index) =>
-    index % 2 ? <strong key={index}>{part}</strong> : part) : value
+function renderInline(text: string, boldVerbs = false, math = false): ReactNode {
+  const plain = (value: string) => math ? renderMathInstructionWords(value)
+    : boldVerbs ? value.split(INSTRUCTION_VERBS).map((part, index) =>
+      index % 2 ? <strong key={index}>{part}</strong> : part) : value
   if (!text.includes('[[')) return plain(text)
   const parts: ReactNode[] = []
   const re = /\[\[em\]\]([\s\S]*?)\[\[\/em\]\]|\[\[b\]\]([\s\S]*?)\[\[\/b\]\]|\[\[c\]\]([\s\S]*?)\[\[\/c\]\]|\[\[bell\]\]/g
@@ -132,6 +134,22 @@ export function renderSheetCopy(text: string, boldVerbs = false): ReactNode {
     )
   }
   return <Fragment>{out}</Fragment>
+}
+
+export function renderMathInstructionWords(text: string): ReactNode {
+  return text.split(/(\p{L}+)/u).map((part, index) => {
+    const word = part.toLowerCase()
+    const color = Object.hasOwn(mathColorNames, word) ? mathColorNames[word] : undefined
+    return color || mathInstructionVerbs.has(word)
+      ? <strong key={index} data-instruction-color={color}>{part}</strong>
+      : part
+  })
+}
+
+export function renderMathInstruction(text: string): ReactNode {
+  return mathInstructionLines(text).map((line, index) => <Fragment key={index}>
+    {index > 0 && <br />}{renderInline(line, true, true)}
+  </Fragment>)
 }
 
 export function SheetCopy({ text, boldVerbs }: { text: string; boldVerbs?: boolean }) {

@@ -10,10 +10,10 @@ import { ADDITION_MENTAL, ADDITION_MENTAL_VARIANTS, LEGACY_HEXAGON_ADDITION } fr
 import { mentalTypes, TRAIL_MAX_COUNT } from './mental-practice'
 import { COUNTING_TOPIC, ENUMERATION_TOPIC } from './counting'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
-import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyPyramidBricksPractice, measurementPractices, multiplicationPicturePractices, subtractionPicturePractices } from './picture-exercise-catalog'
+import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
 import { LOGISTIQUE_PQ_EXERCISE_TYPES, LOGISTIQUE_PQ_TOPICS } from '@/logistique-pq/catalog'
-import { ADDITION_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, mentalStrategyTheories } from './theory-lessons'
+import { ADDITION_BRIDGE_THEORY, ADDITION_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY, ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, MATH_THEORY_PREFIX, mathTheoryLessons, mathTheoryUnitForType, mathTheoryUnitsByTopic, mentalStrategyTheories } from './theory-lessons'
 import { CONNECT_NUMBERS, CONNECT_INSTRUCTION, NUMBER_DRAWING_COUNT } from './number-reading'
 import { COUNT_COLLECTIONS, COUNTING_CASES } from './counting-collections'
 import { GRID_TRAILS, SNACK_TABLE } from './reperage-games'
@@ -227,6 +227,8 @@ const archivedMathPractices = [
   }),
   legacyAdditionMazePractice,
   legacyPyramidBricksPractice,
+  legacyTwentyCardsPractice,
+  additionTheoryType(ADDITION_THEORY.decomposition),
   ...decompositionPractices.addition,
   ...worksheetPracticeTypes.filter(({ id }) => archivedWorksheetPracticeIds.has(id)),
   ...comparisonPractices.filter(({ id }) => archivedComparisonIds.has(id)),
@@ -624,7 +626,7 @@ export const exerciseTypes: ExerciseType[] = [
   t(DICE_TOTALS, 'addition', 'Compléter les dés', 'Compléter deux lancers pour que Tina gagne ou perde.',
     'Tina joue avec Ali. Elle gagne toujours. Complète les dés.', 'ligne',
     { preferredColumns: 2, preferredCount: 10, maxCount: 24, supportsNumberRange: false }),
-  additionTheoryType(ADDITION_THEORY.decomposition),
+  theoryType(ADDITION_BRIDGE_THEORY, 'addition', 'Passer par la dizaine suivante'),
   t(
     ADDITION_MENTAL,
     'addition',
@@ -1041,7 +1043,7 @@ export const exerciseTypes: ExerciseType[] = [
   ...Object.values(mathTheoryUnitsByTopic).flat().map(({ id, topic, label }) =>
     theoryType(id, topic, label),
   ),
-  ...mentalStrategyTheories.map(({ id, topic, label }) => theoryType(id, topic, label)),
+  ...mentalStrategyTheories.filter(({ id }) => id !== ADDITION_BRIDGE_THEORY).map(({ id, topic, label }) => theoryType(id, topic, label)),
   t(LEGACY_ALGEBRA_GLOSSARY, legacyAlgebraGlossaryTopic.id, 'Mots du glossaire', 'Définitions et schémas des termes d’algèbre (opérations, nombres…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: ALGEBRA_GLOSSARY.length }),
   t(LEGACY_GEOMETRY_GLOSSARY, legacyGeometryGlossaryTopic.id, 'Mots du glossaire', 'Définitions et schémas des termes de géométrie (droite, segment, angle…).', 'Lisez chaque mot, sa définition et son éventuel schéma.', 'texte', { preferredColumns: 2, maxCount: GEOMETRY_GLOSSARY.length }),
 

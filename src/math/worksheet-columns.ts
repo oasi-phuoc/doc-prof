@@ -23,7 +23,7 @@ export function worksheetBlockColumns({ columns, exerciseType, items }: Workshee
   if (exerciseType === NUMBER_LINE || exerciseType === NUMBER_SEQUENCE || exerciseType === MISSING_SIGNS ||
       exerciseType === SORT_NUMBERS || exerciseType === comparisonTypes.bricks || exerciseType === comparisonTypes.bags ||
       exerciseType === measurementTypes.dough) return 1
-  if ([PICTURE_ADDITIONS, SUM_BUBBLES, FISHING_ADDITION, pictureMathTypes.bee, pictureMathTypes.pyramid].includes(exerciseType)) return 1
+  if ([PICTURE_ADDITIONS, SUM_BUBBLES, FISHING_ADDITION, pictureMathTypes.bee].includes(exerciseType)) return 1
   if (exerciseType === pictureMathTypes.thirty &&
     items.some(item => item.pictureMath?.kind === 'thirty' && item.pictureMath.values.length === 4)) return Math.min(columns ?? 2, 2)
   if (exerciseType === UNDERSTAND_PROBLEM ||

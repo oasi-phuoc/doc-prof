@@ -1,3 +1,4 @@
+import { renderMathInstruction } from '@/components/sheet-copy'
 import { MeasurementWorkshopView } from './item-view/measurement-workshop'
 import { AliciaVocaView } from './item-view/alicia-voca'
 import { WorksheetPracticeView } from './item-view/worksheet-practice'
@@ -135,6 +136,8 @@ export function ItemView({
   letterOrder = false,
   santeVocabulary = false,
   schoolVocabulary = false,
+  mathInstructions = false,
+  mathAnswerColor,
   mathStudyLayout = false,
   studyTheory = false,
   mathStudyPage,
@@ -187,6 +190,8 @@ export function ItemView({
   letterOrder?: boolean
   santeVocabulary?: boolean
   schoolVocabulary?: boolean
+  mathInstructions?: boolean
+  mathAnswerColor?: string
   mathStudyLayout?: boolean
   studyTheory?: boolean
   mathStudyPage?: 1 | 2 | 3
@@ -444,7 +449,7 @@ export function ItemView({
         {item.layout === 'op-table' && <OpTableBlock item={item} mode={mode} />}
         {item.layout === 'decompose' && <DecomposeBlock item={item} mode={mode} />}
         {item.layout === 'csc-task' && <CscTaskBlock item={item} mode={mode} />}
-        {item.comparison && <ComparisonActivityView activity={item.comparison} prompt={item.prompt} answer={item.answer} show={mode === 'answers'} />}
+        {item.comparison && <ComparisonActivityView activity={item.comparison} prompt={mathInstructions && item.prompt ? renderMathInstruction(item.prompt) : item.prompt} answer={item.answer} show={mode === 'answers'} />}
         {item.counting && <CountingActivityView activity={item.counting} show={mode === 'answers'} />}
         {item.measurementWorkshop && <MeasurementWorkshopView activity={item.measurementWorkshop} show={mode === 'answers'} />}
         {item.worksheetPractice && <WorksheetPracticeView activity={item.worksheetPractice} show={mode === 'answers'} />}
@@ -457,13 +462,13 @@ export function ItemView({
         {item.trail && <GridTrailView exercise={item.trail} mode={mode} />}
         {item.snackTable && <SnackTableView snack={item.snackTable} mode={mode} />}
         {item.numberWorkshop && <NumberWorkshopView data={item.numberWorkshop} mode={mode} />}
-        {item.geometryWorkshop && <GeometryWorkshopView workshop={item.geometryWorkshop} mode={mode} part={geometryWorkshopPart} />}
+        {item.geometryWorkshop && <GeometryWorkshopView workshop={item.geometryWorkshop} mode={mode} part={geometryWorkshopPart} answerColor={mathAnswerColor} />}
         {item.gridFrieze && <GridFriezeView patterns={item.gridFrieze} mode={mode} />}
         {item.figureConstruction && <FigureConstructionView item={item} exercise={item.figureConstruction} mode={mode} />}
         {item.numberDrawing && <ConnectNumberDrawing drawing={item.numberDrawing} mode={mode} />}
         {item.countingCase && <CountingCollectionsView exercise={item.countingCase} mode={mode} compact={compactMathStudy} />}
         {item.bagObject && <BagArithmeticView item={item} mode={mode} object={bagObject} />}
-        {item.illustratedArithmetic && <IllustratedArithmeticView item={item} exercise={item.illustratedArithmetic} mode={mode} />}
+        {item.illustratedArithmetic && <IllustratedArithmeticView item={item} exercise={item.illustratedArithmetic} mode={mode} number={index + 1} />}
         {item.problemStudy && <ProblemStudyView item={item} study={item.problemStudy} mode={mode} format={problemChoiceFormat} />}
         {item.frise && <LogicFrieze frise={item.frise} mode={mode} palette={frisePalette} />}
         {item.layout === 'select' && !item.problemStudy && <SelectPillsRow item={oralItem} mode={mode} />}
@@ -492,10 +497,10 @@ export function ItemView({
         {item.layout === 'fraction-shape' && <FractionShapeBlock item={item} mode={mode} />}
         {item.layout === 'geo' && (seriesNumber !== undefined && item.geoNameCard ? (
           <ExerciseFrame title={`Forme ${seriesNumber}`} className="cfr-forme-frame">
-            <GeoBlock item={item} mode={mode} draftGrid={draftGrid} stack={stackGeo} showFigure={showGeoFigure} readableGeo={readableGeo} />
+            <GeoBlock item={item} mode={mode} draftGrid={draftGrid} stack={stackGeo} showFigure={showGeoFigure} readableGeo={readableGeo} mathInstructions={mathInstructions} />
           </ExerciseFrame>
         ) : (
-          <GeoBlock item={item} mode={mode} draftGrid={draftGrid} stack={stackGeo} showFigure={showGeoFigure} readableGeo={readableGeo} />
+          <GeoBlock item={item} mode={mode} draftGrid={draftGrid} stack={stackGeo} showFigure={showGeoFigure} readableGeo={readableGeo} mathInstructions={mathInstructions} />
         ))}
         {item.layout === 'coord' && <CoordBlock item={item} mode={mode} coordEdit={coordEdit} />}
         {item.layout === 'algebra' && item.cscTask?.kind === 'problem' && <CscProblemBlock item={item} mode={mode} draftGrid={draftGrid} />}
@@ -578,7 +583,7 @@ export function ItemView({
         {item.layout === 'segment-measure' && <SegmentMeasureBlock item={item} mode={mode} />}
         {item.layout === 'metro-map' && <MetroMapBlock item={item} mode={mode} />}
         {item.menuPrices && <MenuPriceTable prices={item.menuPrices} />}
-        {isProblem && <ProblemBlock item={item} mode={mode} draftGrid={draftGrid} showHelp={problemHelp} />}
+        {isProblem && <ProblemBlock mathInstructions={mathInstructions} item={item} mode={mode} draftGrid={draftGrid} showHelp={problemHelp} />}
         {item.audioSrc && item.layout !== 'audio-dictation' && item.layout !== 'societe-support' ? (
           <audio className="oral-audio" controls preload="none" src={item.audioSrc}>
             Écoutez l’enregistrement.
@@ -612,7 +617,7 @@ export function ItemView({
         {item.numberLine && <NumberLinePractice line={item.numberLine} />}
         {item.graphPractice && <TableAndGraph graph={item.graphPractice} prompt={item.prompt ?? ''} mode={mode} />}
         {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} />}
-        {isStackedText && !(mixedBaseTen && item.baseTen) && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab && <StackedPrompt item={item} mode={mode} showHelp={problemHelp} />}
+        {isStackedText && !(mixedBaseTen && item.baseTen) && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab && <StackedPrompt mathInstructions={mathInstructions} item={item} mode={mode} showHelp={problemHelp} />}
         {!isProblem &&
           !isStackedText &&
           !item.bagObject && !item.illustratedArithmetic && item.layout === 'inline' &&

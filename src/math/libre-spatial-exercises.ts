@@ -1,7 +1,8 @@
 import { fmt } from './column-arith'
 import { CFR_GRID, cfrPrompt, cfrSolution, transformedPoint, type CfrGuidedPractice } from './cfr-guided-practice'
 import { TRANSLATION_GRID, translatePoint } from './guided-practice'
-import type { MathEditorControl, MathEditorModel } from './libre-constructions'
+import type { MathEditorControl, MathEditorModel, MathEditorObjects } from './libre-constructions'
+import { mathObjects } from './libre-question-values'
 import { realMapGrid, realMapPlan } from './real-map-catalog'
 import { mapPracticeItem } from './real-map-practice'
 import {
@@ -33,10 +34,12 @@ const choice = (label: string, value: number, options: readonly string[]): Bound
   ({ ...control(label, value, 0, options.length - 1), options })
 
 export function spatialExerciseEditor(item: MathItem, type: string): MathEditorModel | undefined {
-  function model(controls: Bound[], build: (values: number[], position: number) => Partial<MathItem> | string): MathEditorModel | undefined {
+  function model(controls: Bound[], build: (values: number[], position: number) => Partial<MathItem> | string,
+    objects?: MathEditorObjects): MathEditorModel | undefined {
     if (controls.some(({ value }) => !Number.isFinite(value))) return
     return {
       controls,
+      objects,
       change(position, value) {
         const field = controls[position]
         if (!field || !Number.isFinite(value) || value < field.min || value > field.max ||
@@ -138,7 +141,7 @@ export function spatialExerciseEditor(item: MathItem, type: string): MathEditorM
         return x < 0 || y < 0 || x > CFR_GRID.columns || y > CFR_GRID.rows
       })) return 'L’image des trois sommets doit rester sur le quadrillage.'
       return { cfrGuided: p, prompt: cfrPrompt(p), answer: cfrSolution(p).join('\n') }
-    })
+    }, mathObjects('Sommet', 'Sommets', practice.points.length, 2, orientation ? 1 : 0))
   }
   if (item.sionMap) {
     const map = item.sionMap
@@ -162,7 +165,7 @@ export function spatialExerciseEditor(item: MathItem, type: string): MathEditorM
       const answers = [String(occupied), String(total), occupied + ' cases']
       const next = questions.map((question, i) => ({ ...question, answer: answers[i] ?? question.answer }))
       return { spatial: { ...spatial, stacks: height, questions: next }, answer: next.map(({ answer }) => answer).join(' · ') }
-    })
+    }, mathObjects('Pile', 'Piles', stacks.flat().length))
   }
 
   if (spatial && 'map' in spatial) {
@@ -220,7 +223,7 @@ export function spatialExerciseEditor(item: MathItem, type: string): MathEditorM
       const next = { ...question, read: edited.slice(0, question.read.length), place: edited.slice(question.read.length) }
       return { spatialReasoning: next, answer: edited.map((mark) =>
         symbolNames[mark.symbol] + ' en ' + gridCode(mark)).join(' · ') }
-    })
+    }, mathObjects('Symbole', 'Symboles', marks.length, 2))
   }
   if (question.kind === 'choose-solid') {
     return model([choice('Solide à reconnaître', question.correct, question.boards.map((_, i) => 'Solide ' + choiceLetter(i)))],

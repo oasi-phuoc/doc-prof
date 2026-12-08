@@ -1,5 +1,5 @@
 import { blackjackTarget, mazePaths, pictureMathTypes, pyramidRows, type PictureMathActivity } from './arithmetic-pictures'
-import { control, numericQuestionModel } from './libre-question-values'
+import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 
 const editableTypes = new Set<string>(Object.entries(pictureMathTypes)
@@ -30,13 +30,13 @@ export function pictureMathEditor(item: MathItem) {
         const numbers = [...values]
         numbers.splice(picture.hidden, 0, missing)
         return result({ ...picture, values: numbers }, String(missing))
-      })
+      }, mathObjects('Carte', 'Cartes', positions.length))
     }
     case 'pyramid':
       return model(picture.rows[0]!.map((value, i) => field(`Brique de la base ${i + 1}`, value, 0, 100)), (base) => {
         const rows = pyramidRows(base)
         return result({ ...picture, rows }, rows.flat().join(', '))
-      })
+      }, mathObjects('Brique', 'Briques de la base', picture.rows[0]!.length))
     case 'decompose': {
       const subtract = picture.formula[1] === ' − '
       const compensate = !subtract && picture.formula[7] === ' − '
@@ -62,14 +62,14 @@ export function pictureMathEditor(item: MathItem) {
           return 'Ce changement donne plusieurs chemins possibles pour le même total.'
         }
         return result({ ...picture, cells: values.map((value) => ({ text: String(value) })), target }, String(target))
-      })
+      }, mathObjects('Case', 'Cases', picture.cells.length))
     case 'bee': case 'paths': {
       const subtract = picture.kind === 'paths'
       const offsets = picture.cells.map(({ text }) => terms(text)[subtract ? 1 : 0]!)
       const answers = picture.cells.map(({ text }) => {
         const [a, b] = terms(text)
         return subtract ? a! - b! : a! + b!
-      })
+      }, mathObjects('Case', 'Cases', picture.cells.length))
       return model(offsets.map((value, i) =>
         field(`Case ${i + 1} · ${subtract ? 'nombre retiré' : 'premier terme'}`, value, 0, subtract ? 10 - answers[i]! : answers[i]!)), (values) => {
         const cells = picture.cells.map((cell, i) => ({ ...cell, text: calculation(answers[i]!, values[i]!, subtract).text }))
@@ -93,11 +93,11 @@ export function pictureMathEditor(item: MathItem) {
           return calculation(target, isSub[index] ? offset : Math.min(target, offset), Boolean(isSub[index]))
         })
         return result({ ...picture, doors, keys }, keys.map(({ result }) => doors.includes(result) ? result : '—').join(', '))
-      })
+      }, mathObjects('Étiquette', 'Portes et clés', fields.length))
     }
     case 'birds': {
-      const fields = [...picture.bags.map((value, i) => field(`Sac disponible ${i + 1}`, value, 1, 30)),
-        ...picture.birds.flatMap(({ name, given }) => given.map((count, i) => field(`${name} · sac déjà présent ${i + 1}`, count, 1, 30)))]
+      const fields = [...picture.bags.map((value, i) => field(`Sac en haut ${i + 1}`, value, 1, 10000)),
+        ...picture.birds.flatMap(({ name, given }) => given.map((count, i) => field(`${name} · sac reçu ${i + 1}`, count, 1, 10000)))]
       return model(fields, (values) => {
         const bags = values.slice(0, picture.bags.length)
         if (!unique(bags)) return 'Choisissez un nombre différent sur chaque sac disponible.'
@@ -109,7 +109,7 @@ export function pictureMathEditor(item: MathItem) {
           return { ...bird, given, bags: remaining, total: sum([...given, ...remaining]) }
         })
         return result({ ...picture, bags, birds }, birds.map(({ name, bags }) => `${name} : ${bags.join(' + ')}`).join(' ; '))
-      })
+      }, mathObjects('Sac', 'Sacs', fields.length))
     }
     case 'pirates':
       return model(picture.code.map((value, i) => field(`Nombre ${i + 1} du code`, value, 10, 99)), (code) => {
@@ -126,7 +126,7 @@ export function pictureMathEditor(item: MathItem) {
           return { ...scroll, calculations, valid: code.every((value) => calculations.some(({ result }) => value === result)) }
         })
         return result({ ...picture, code, scrolls }, scrolls.filter(({ valid }) => valid).map(({ name }) => name).join(', '))
-      })
+      }, mathObjects('Nombre', 'Nombres du code', picture.code.length))
     case 'multiply': return undefined
   }
 }

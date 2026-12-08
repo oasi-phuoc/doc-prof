@@ -638,18 +638,20 @@ type MathTheoryUnit = {
   parts: MathTheoryLesson[]
 }
 
+export const ADDITION_BRIDGE_THEORY = `${MATH_THEORY_PREFIX}addition-dizaine-suivante`
+
 export const mentalStrategyTheories: MathTheoryUnit[] = [
   {
-    id: `${MATH_THEORY_PREFIX}addition-dizaine-suivante`, topic: 'addition', label: 'Passer par la dizaine suivante',
+    id: ADDITION_BRIDGE_THEORY, topic: 'addition', label: 'Passer par la dizaine suivante',
     exercises: [], parts: [{
       title: 'Passer par la dizaine suivante', goal: 'Je peux couper un nombre en deux pour additionner de tête.',
       words: [['Dizaine suivante', 'La première dizaine entière au-dessus du nombre. Après 48, c’est 50.'], ['Décomposer', 'Écrire un nombre comme la somme de plusieurs nombres.']],
       visualAlt: 'Deux sauts de 48 à 75, en passant par 50.',
-      steps: ['Pars de 48. Pour atteindre 50, ajoute 2.', 'Décompose 27 en 2 et 25.', 'Tu as déjà ajouté 2. Ajoute les 25 qui restent.'],
+      steps: ['Partez de 48. Pour atteindre 50, ajoutez 2.', 'Séparez 27 en 2 et 25.', 'Vous avez déjà ajouté 2. Ajoutez les 25 qui restent.'],
       example: '48 + 27 = 48 + 2 + 25 = 50 + 25 = 75.',
       studyTakeaway: 'J’ajoute juste assez pour atteindre la dizaine suivante. J’ajoute ensuite ce qu’il reste du nombre.',
       studyPractice: { kind: 'practice', instruction: '', items: [{ prompt: 'Je calcule 39 + 16 en passant par 40.', answer: '55',
-        explanation: 'Ajoute 1 pour atteindre 40, puis les 15 qui restent.' }] },
+        explanation: 'Ajoutez 1 pour atteindre 40. Ajoutez les 15 qui restent.' }] },
       jumps: { start: 48, moves: [2, 25] },
     }],
   },

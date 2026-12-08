@@ -1,3 +1,6 @@
+import { FreeNumberControls } from './FreeNumberControls'
+import { supportsActivityNumberRange } from './activity-settings'
+import { geometryNumberRangeError } from '@/math/difficulty'
 import { PhraseSettings } from './PhraseSettings'
 import type { LogistiqueDiploma } from '@/logistique/catalog'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react'
@@ -222,6 +225,12 @@ export function SettingsPanel({
     onOptionsMenu(keys.size ? 'questions' : null)
   }
 
+  const { activeBlock, activeAsPage, updatePage } = settings
+  const math = activeAsPage.domain === 'algèbre' || activeAsPage.domain === 'géométrie'
+  const hasGeometryRange = activeAsPage.domain === 'géométrie' && supportsActivityNumberRange(activeBlock.exerciseType) &&
+    /^(?:conversions|perimetres|aires|volumes)-/.test(activeBlock.exerciseType)
+  const geometryRangeError = hasGeometryRange && activeBlock.numberLibre ? geometryNumberRangeError(activeBlock) : undefined
+
   function openQuestion(key: string) {
     setSelection({ scope: questionScope, keys: new Set([key]) })
     onOptionsMenu('questions')
@@ -244,6 +253,20 @@ export function SettingsPanel({
           <ActivityQuestionsContext.Provider value={{ target, selected, toggle: toggleQuestion, open: openQuestion, keepQuestions }}>
             {children}
           </ActivityQuestionsContext.Provider>
+          {math && !/(?:theorie|glossaire)/.test(activeBlock.exerciseType) &&
+            <details className="phrase-settings activity-math-content-settings">
+              <summary>{hasGeometryRange ? 'Valeurs et consigne' : 'Présentation de la consigne'}</summary>
+              {hasGeometryRange && <>
+                <FreeNumberControls geometry activeBlock={activeBlock}
+                  updatePage={change => updatePage({ ...change, numberLibre: true })} />
+                {geometryRangeError && <p role="alert" className="libre-field-error">{geometryRangeError}</p>}
+              </>}
+              <label className="activity-instruction-color-setting">
+                <input type="checkbox" checked={!activeBlock.plainInstructionColors}
+                  onChange={event => updatePage({ plainInstructionColors: !event.currentTarget.checked })} />
+                <span>Couleurs dans la consigne</span>
+              </label>
+            </details>}
         </div>
       </aside>
       <ActivityOptionsPanel settings={settings} menu={menu} onClose={() => onOptionsMenu(null)}

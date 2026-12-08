@@ -59,7 +59,7 @@ export const ActivityQuestionsContext = createContext<{
   keepQuestions: (group: string, keys: readonly string[]) => void
 } | null>(null)
 
-export function ActivityQuestions<T>({ items, question, children, as: List = 'ul', className, numbered = true, selectionActions, vocabulary }: {
+export function ActivityQuestions<T>({ items, question, children, as: List = 'ul', className, numbered = true, selectionActions, vocabulary, objects }: {
   items: readonly T[]
   question: (item: T, index: number) => {
     id?: string | number
@@ -74,6 +74,7 @@ export function ActivityQuestions<T>({ items, question, children, as: List = 'ul
   numbered?: boolean
   selectionActions?: (selected: readonly T[]) => ReactNode
   vocabulary?: { add?: () => string }
+  objects?: { label: string; title: string }
 }) {
   const context = useContext(ActivityQuestionsContext)
   const group = `${useId()}/`
@@ -88,7 +89,8 @@ export function ActivityQuestions<T>({ items, question, children, as: List = 'ul
   useEffect(() => () => keepQuestions?.(group, []), [group, keepQuestions])
 
   const render = ({ key, item, index }: typeof rows[number]) => <Fragment key={key}>{children(item, index)}</Fragment>
-  const groupLabel = vocabulary ? 'Mots du vocabulaire' : 'Questions'
+  const groupLabel = objects?.title ?? (vocabulary ? 'Mots du vocabulaire' : 'Questions')
+  const itemLabel = objects?.label ?? (vocabulary ? 'Mot' : 'Question')
   const addWord = vocabulary?.add
   if (!numbered || !context) {
     return <List className={className} aria-label={groupLabel}>{rows.map(render)}</List>
@@ -102,9 +104,9 @@ export function ActivityQuestions<T>({ items, question, children, as: List = 'ul
         {rows.map(({ key, number, locked, toggleLock, actions }) => (
           <div key={key} className="activity-question-control">
             <div className="activity-question-button" data-selected={context.selected.has(key)}>
-              <button type="button" className="activity-question-number" aria-label={`${vocabulary ? 'Mot' : 'Question'} ${number}`}
+              <button type="button" className="activity-question-number" aria-label={`${itemLabel} ${number}`}
                 aria-expanded={context.selected.has(key)} aria-controls="activity-options-panel"
-                onClick={() => vocabulary ? context.open(key) : context.toggle(key)}>{number}</button>
+                onClick={() => objects || vocabulary ? context.open(key) : context.toggle(key)}>{number}</button>
               {toggleLock && (
                 <button type="button" className="activity-question-lock" aria-label={`Verrou de la question ${number}`}
                   aria-pressed={Boolean(locked)} title={locked ? `Déverrouiller la question ${number}` : `Verrouiller la question ${number}`}
@@ -132,7 +134,7 @@ export function ActivityQuestions<T>({ items, question, children, as: List = 'ul
       {context.target && selected.length > 0 && createPortal(
         <>
           {selected.length > 1 && selectionActions?.(selected.map(({ item }) => item))}
-          <List className={className} aria-label={vocabulary ? 'Mot sélectionné' : 'Questions sélectionnées'}>{selected.map(render)}</List>
+          <List className={className} aria-label={objects?.title ?? (vocabulary ? 'Mot sélectionné' : 'Questions sélectionnées')}>{selected.map(render)}</List>
         </>,
         context.target,
       )}

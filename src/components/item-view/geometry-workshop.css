@@ -1,7 +1,7 @@
 .geometry-workshop { width: 100%; }
 .geometry-workshop-panels { display: grid; grid-template-columns: repeat(var(--workshop-columns),minmax(0,1fr)); gap: .32em; }
 .geometry-workshop figure { display: grid; align-content: start; justify-items: center; margin: 0; border: 1px solid #afbfc9; border-radius: .4em; padding: .15em; }
-.geometry-workshop figure[data-selected] { border: 2px solid #208259; background: #e5f4e9; }
+.geometry-workshop figure[data-selected] { border: 2px solid var(--math-answer-color, #208259); background: var(--math-answer-fill, #e5f4e9); }
 .geometry-workshop figcaption { align-self: start; justify-self: start; padding: 0 .3em; font-size: .81em; font-weight: 700; }
 .geometry-workshop img { width: 100%; height: 32mm; display: block; object-fit: contain; }
 .geometry-workshop[data-size="small"] img { height: 19mm; }
@@ -9,7 +9,7 @@
 .geometry-workshop[data-size="large"] img { height: 131mm; }
 .workshop-choices { display: flex; gap: .65em; font-size: .85em; }
 .workshop-choices > span { display: inline-flex; align-items: center; gap: .2em; }
-.workshop-choices i { border: 1px solid #526475; background: white; color: #176649; display: grid; place-items: center; height: 1em; width: 1em; line-height: 1; }
+.workshop-choices i { border: 1px solid #526475; background: white; color: var(--math-answer-color, #176649); display: grid; place-items: center; height: 1em; width: 1em; line-height: 1; }
 .geometry-workshop table { border-collapse: collapse; width: 100%; margin-top: .4em; font-size: .92em; }
 .geometry-workshop th, .geometry-workshop td { border: 1px solid #839aab; padding: .17em .4em; }
 .geometry-workshop th { text-align: left; background: #dceef4; }
@@ -29,7 +29,7 @@
 
 .outline-search { flex: 1; position: relative; min-height: 0; width: 100%; }
 .outline-search-figure { position: absolute; display: block; transform: translate(-50%, -50%); fill: none; stroke-width: 1.6; stroke-linejoin: round; }
-.outline-search-answer { stroke: #16754f; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.outline-search-answer { stroke: var(--math-answer-color, #16754f); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .geometry-workshop[data-fill-page] { display: flex; flex: 1; min-height: 0; }
 .geometry-workshop[data-fill-page] .geometry-workshop-panels {
   width: 100%; min-height: 0; grid-template-rows: repeat(var(--workshop-rows), minmax(0, 1fr)); gap: 2mm;

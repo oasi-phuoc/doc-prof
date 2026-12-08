@@ -1159,6 +1159,7 @@ export type ExerciseBlock = {
   diceOutcome?: import('./illustrated-arithmetic').DiceOutcome
   bubbleCount?: number
   bubbleTarget?: number
+  fishingRodCount?: number
   fishingDecoyCount?: number
   blackjackTarget?: number
   blackjackCards?: 2 | 4
@@ -1167,10 +1168,13 @@ export type ExerciseBlock = {
   additionMentalVariant?: import('./arithmetic-pictures').AdditionMentalVariant
   beeColumns?: number
   beeRows?: number
+  feederBagCount?: number
+  feederDecoyCount?: number
   additionColumnVariant?: import('./column-arith').AdditionColumnVariant
   additionColumnDigits?: number
   additionTableVariant?: OpTableVariant
   pyramidShape?: import('./arithmetic-pictures').PyramidShape
+  pyramidColumns?: number
   pyramidLevels?: number
   pyramidVariant?: import('./arithmetic-pictures').PyramidVariant
   lineTermCount?: import('./line-arithmetic').LineTermCount
@@ -1253,6 +1257,7 @@ export type ExerciseBlock = {
   coordOriginRow?: number
   /** Bornes de nombres libres à la place du niveau. */
   numberLibre?: boolean
+  plainInstructionColors?: boolean
   numberMin?: number
   numberMax?: number
   numberDecimals?: boolean
@@ -1468,6 +1473,7 @@ export type WorksheetBlock = {
   /** Original block index when manual page breaks distribute exercises across sheets. */
   sourceBlockIndex?: number
   sourceQuestionCount?: number
+  plainInstructionColors?: boolean
   exerciseIndex: number
   title: string
   instruction: string

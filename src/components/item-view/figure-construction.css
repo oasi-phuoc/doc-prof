@@ -22,7 +22,7 @@
   width: var(--grid-width); height: var(--grid-height);
   fill: none; stroke: var(--ink); stroke-width: .095;
 }
-.square-completion-dots .square-completion-answer { stroke: #136748; stroke-dasharray: .32 .16; }
+.square-completion-dots .square-completion-answer { stroke: var(--math-answer-color, #136748); stroke-dasharray: .32 .16; }
 
 .sheet-body > :is(
   [data-exercise-type="figures-completer-carres-quadrillage"],

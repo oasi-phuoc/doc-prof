@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { useState } from 'react'
 import { mathObjectQuantityFields } from '@/math/object-quantities'
 import type { CountingCollectionQuantityField } from '@/math/counting-collections'
@@ -17,9 +18,8 @@ function QuantityField({ field, onChange }: { field: CountingCollectionQuantityF
   return (
     <label className="select-shell">
       <span>{field.label}</span>
-      <input
+      <NumberEntry
         className="pill-input"
-        type="number"
         inputMode="numeric"
         min={field.min}
         max={field.max}
@@ -32,7 +32,6 @@ function QuantityField({ field, onChange }: { field: CountingCollectionQuantityF
           event.currentTarget.blur()
         }}
         onBlur={({ currentTarget }) => {
-          if (draft === null) return
           setDraft(null)
           const entered = currentTarget.valueAsNumber
           if (!Number.isFinite(entered)) return

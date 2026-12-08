@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
 import { TheoryInlineContent, theoryTableColumns } from '@/components/item-view/theory-marks'
 
@@ -24,7 +25,7 @@ export function TheoryTableWidthFields({ block, label = 'Largeur des colonnes (%
         return (
           <label key={`${index}:${rounded}`} className="libre-field is-line">
             <span><TheoryInlineContent text={header} /></span>
-            <input className="libre-line-input" type="number" step="any" defaultValue={rounded}
+            <NumberEntry className="libre-line-input" step="any" defaultValue={rounded}
               onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur() }}
               onBlur={event => {
                 const value = event.currentTarget.valueAsNumber

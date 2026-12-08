@@ -1,3 +1,4 @@
+import { NumberEntry } from '@/components/generator/NumberEntry'
 import { grammarOrderHasSentenceFilters, isNegativeGrammarOrder } from '@/grammaire/curriculum/types'
 import type { ExerciseBlock } from '@/math/types'
 import { grammarBanksForType, grammarUsesGradedDefault } from '@/grammaire/curriculum/registry'
@@ -38,7 +39,7 @@ export function GrammarLevelControl({block,readingQuestionCount,onChange}:{
       {block.grammarPresentation==='document-set'?<>
         {!block.grammarSupportId && bank.units.length > 1 && <label className="select-shell">
           <span>Nombre de textes</span>
-          <input className="pill-input" type="number" min={1} max={Math.min(20,bank.units.length)} step={1} value={block.grammarDocumentCount??1}
+          <NumberEntry className="pill-input" min={1} max={Math.min(20,bank.units.length)} step={1} value={block.grammarDocumentCount??1}
             onChange={event=>{
               const count = Math.max(1, Math.min(20, bank.units.length, Math.trunc(event.currentTarget.valueAsNumber) || 1))
               if (count !== block.grammarDocumentCount) onChange({grammarDocumentCount:count})
