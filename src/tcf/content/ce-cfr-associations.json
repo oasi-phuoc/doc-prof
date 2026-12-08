@@ -1,0 +1,824 @@
+[
+  {
+    "ids": [
+      "tcf-a2p-s1-ce-1"
+    ],
+    "documents": [
+      "Mars 2199\nUne équipe de chercheurs va sur la planète Mars pour construire une ville, mais, sur cette planète, il y a un danger.",
+      "Jules et Monica\nMonica, avocate à Bruxelles, tombe amoureuse de Jules, le serveur de son café. Vont-ils pouvoir vivre leur amour ?",
+      "Le grand voyage\nC’est les vacances. Trois amis de 15 ans décident de partir en voyage en train pour découvrir la France.",
+      "SOS éléphants\nDes vétérinaires expliquent comment les activités humaines mettent en danger les grands éléphants d’Afrique.",
+      "La folie des étudiants\nDernière année d’études pour les étudiants en droit de l’université de Montréal. Un film drôle pour tous les âges.",
+      "Les deux soldats\n1915, guerre entre la France et l’Allemagne. Un soldat français et un soldat allemand se rencontrent et deviennent amis."
+    ],
+    "phrases": [
+      [2, "Amel veut voir une histoire d’amour entre une avocate et un serveur."],
+      [1, "Noé cherche un film sur la construction d’une ville sur Mars."],
+      [3, "Lina veut voir trois adolescents découvrir la France en train."],
+      [0, "Sami veut voir un documentaire sur les volcans."],
+      [5, "Chloé cherche une comédie sur des étudiants en droit."],
+      [4, "Yanis veut comprendre pourquoi les éléphants d’Afrique sont en danger."],
+      [6, "Mila veut voir l’histoire de deux amis qui se rencontrent pendant la guerre de 1914."],
+      [0, "Hugo cherche un film sur une équipe de hockey."]
+    ]
+  },
+  {
+    "ids": [
+      "tcf-a2p-s2-ce-1"
+    ],
+    "label": "Menu",
+    "documents": [
+      "Salade du jardin · Poisson en sauce et pommes de terre en gratin · Tarte aux pommes. Prix : 13 euros",
+      "Pâté · Rôti de veau avec riz · Mousse au chocolat. Prix : 15 euros",
+      "Assiette de crudités (carottes, tomates, olives, concombre) · Spaghetti à la viande · Dessert du jour. Prix : 11 euros",
+      "Assiette de charcuteries (saucisson, jambon) · Bifteck et légumes à la vapeur · Clafoutis aux cerises. Prix : 17 euros",
+      "Soupe froide de légumes · Saumon aux pâtes fraîches · Flan maison. Prix : 14 euros",
+      "Salade de betteraves · Lentilles avec riz et légumes rôtis · Compote de poires. Prix : 12 euros."
+    ],
+    "phrases": [
+      [3, "Amel veut des spaghetti à la viande pour moins de 12 euros."],
+      [5, "Noé voudrait du saumon avec des pâtes fraîches."],
+      [6, "Lina cherche un menu avec des lentilles et sans viande ni poisson."],
+      [0, "Sami cherche un menu avec du poulet rôti."],
+      [1, "Chloé voudrait du poisson avec un gratin et une tarte aux pommes."],
+      [2, "Yanis cherche un menu avec du veau et une mousse au chocolat."],
+      [4, "Mila veut du bifteck et un dessert aux cerises."],
+      [0, "Hugo veut manger une pizza aux champignons."]
+    ]
+  },
+  {
+    "ids": [
+      "tcf-a2p-s4-ce-1"
+    ],
+    "label": "Annonce",
+    "documents": [
+      "Loue appartement meublé dans centre-ville. Clair. Très calme. Très bon état général. Prix intéressant. www.loueimmo.fr",
+      "Petite maison à 10 minutes de la ville. Idéal pour famille de 4 personnes. Tél. : 02 60 38 54 10",
+      "Appartement boulevard Sextius, 3e étage. Soleil. Espace. Non meublé. 1 place de garage. Tél. le soir au : 02 60 26 71 59",
+      "Loue maison avec jardin à 45 minutes du centre-ville. 220 m². Bon état général. Contacter Sophie : 06 58 44 82 29",
+      "Petit appartement neuf. 45 m². Meublé. À 10 minutes à pied des universités. Prix intéressant. Tél. après 16 h au : 02 60 75 88 36",
+      "Appartement de plain-pied, sans marche, avec de larges portes. Arrêt de bus à 100 mètres."
+    ],
+    "phrases": [
+      [4, "Amel cherche une maison avec jardin de plus de 200 m²."],
+      [5, "Noé veut aller à pied à l’université depuis son logement."],
+      [3, "Lina veut louer un appartement non meublé avec un garage."],
+      [0, "Sami veut louer un chalet au pied des pistes de ski."],
+      [0, "Chloé cherche une chambre à l’hôtel pour une nuit."],
+      [6, "Yanis cherche un appartement accessible en fauteuil roulant."],
+      [2, "Mila cherche une petite maison près de la ville pour quatre personnes."],
+      [1, "Hugo cherche un appartement meublé et calme en plein centre-ville."]
+    ]
+  },
+  {
+    "ids": [
+      "tcf-a2j-s1-ce-3"
+    ],
+    "documents": [
+      "Règles de la salle de bains\nFermez l’eau pendant que vous vous savonnez. Laissez la douche propre. Videz la poubelle le mercredi soir. Les serviettes propres sont dans le placard.",
+      "Message d’Anna\nIl y a du pain près du four et du lait au frigo. Pouvez-vous acheter du beurre et des œufs au supermarché ? Je prendrai du pain en rentrant.",
+      "Utiliser le four\nAllumez le four avec le bouton rouge. Pour la minuterie, choisissez « sonnerie » si la cuisson doit continuer ou « arrêt » pour couper le four automatiquement.",
+      "Connexion à Internet\nChoisissez le réseau Maison-Invités. Le mot de passe est écrit sur le petit carton bleu, à côté de la box.",
+      "Bus pour rentrer\nLe bus 8 s’arrête devant la mairie. En semaine, le dernier bus vers la maison part à 22 h 10.",
+      "Faire sécher le linge\nLe panier et les pinces se trouvent près de la porte du jardin. Vous pouvez étendre les vêtements sur le fil dehors."
+    ],
+    "phrases": [
+      [0, "Amel cherche un numéro pour réserver un taxi."],
+      [0, "Noé veut connaître le code de l’alarme."],
+      [1, "Lina veut savoir quand vider la poubelle de la salle de bains."],
+      [6, "Sami cherche où trouver un panier pour étendre le linge dehors."],
+      [5, "Chloé veut connaître l’heure du dernier bus pour rentrer."],
+      [4, "Yanis cherche le mot de passe du Wi-Fi des invités."],
+      [2, "Mila doit savoir quoi acheter pour rendre service à Anna."],
+      [3, "Hugo veut arrêter la cuisson quand la minuterie arrive à zéro."]
+    ]
+  },
+  {
+    "ids": [
+      "tcf-a2j-s2-ce-3"
+    ],
+    "documents": [
+      "Courriel de Maud\nLa course du parc du château commence à 10 h. Inscription à 9 h 30 à l’entrée du parc. Le parcours fait 5 km.",
+      "Jus du sportif\nCoupez une banane, une pomme, deux carottes et un demi-concombre. Mixez 30 secondes. Vous pouvez ajouter des céréales et du yaourt.",
+      "Rester en forme\nMarchez ou faites du vélo un peu tous les jours. Vous pouvez bouger sans payer. Buvez un verre d’eau au réveil.",
+      "Consigne de la course\nVous pouvez déposer votre sac à l’accueil du parc. Gardez votre ticket pour le récupérer après l’arrivée.",
+      "Chaussures de course\nAu magasin du Centre, essayez plusieurs paires de baskets. Un vendeur vous conseille selon votre façon de courir.",
+      "Balade à vélo\nDimanche, départ à 14 h du port. Le groupe suit un chemin près du lac. Pensez à votre casque."
+    ],
+    "phrases": [
+      [2, "Amel veut préparer un jus à la banane, à la pomme et aux carottes."],
+      [1, "Noé cherche l’heure d’inscription à la course du parc."],
+      [6, "Lina cherche une sortie à vélo au bord du lac."],
+      [0, "Sami cherche les horaires d’un tournoi de tennis."],
+      [4, "Chloé cherche où laisser son sac pendant la course."],
+      [0, "Yanis veut s’inscrire à un cours de natation."],
+      [5, "Mila veut essayer des chaussures adaptées à la course."],
+      [3, "Hugo cherche un conseil pour bouger chaque jour sans payer."]
+    ]
+  },
+  {
+    "ids": [
+      "tcf-a2-s1-ce-3"
+    ],
+    "documents": [
+      "Règles de la boulangerie\nJetez les invendus de la veille. Nettoyez la vitrine avec le désinfectant avant d’y mettre les nouveaux gâteaux. Affichez les prix.",
+      "Tarte aux pêches\nPosez les pêches sur la pâte. Ajoutez une crème aux œufs, au sucre et au citron vert. Faites cuire 30 minutes à 180 °C.",
+      "Retrait des commandes\nLe pain réservé par téléphone est disponible de 16 h à 18 h. Donnez votre nom à la caisse.",
+      "Les ingrédients des gâteaux\nLe gâteau au chocolat contient des noisettes. Le flan ne contient pas de noisettes. Demandez la liste complète à la vendeuse.",
+      "Livraison de farine\nLes sacs de farine arrivent le mardi à 7 h. Ouvrez la porte de la cuisine et signez le bon de livraison.",
+      "Les prix\nCroissant : 2 CHF. Pain au chocolat : 2,50 CHF. Baguette : 3 CHF."
+    ],
+    "phrases": [
+      [1, "Amel veut savoir comment nettoyer la vitrine avant l’ouverture."],
+      [0, "Noé veut acheter des fleurs en bouquet."],
+      [4, "Lina veut vérifier si un gâteau contient des noisettes."],
+      [6, "Sami veut connaître le prix d’un croissant."],
+      [3, "Chloé cherche à quelle heure retirer une commande de pain."],
+      [2, "Yanis cherche une recette de tarte aux pêches avec du citron vert."],
+      [5, "Mila cherche quand le livreur apporte la farine."],
+      [0, "Hugo cherche une recette de soupe aux légumes."]
+    ]
+  },
+  {
+    "ids": [
+      "tcf-a2p-s1-ce-3"
+    ],
+    "documents": [
+      "Écrans à la maison\nJouez aux jeux vidéo l’après-midi ou le samedi matin. Rangez les jeux sous la télé. Les téléphones sont interdits à table.",
+      "Chocolats aux céréales\nFaites fondre le chocolat et le beurre. Ajoutez le sucre et les céréales. Formez des boules et laissez-les deux heures au réfrigérateur.",
+      "Message de Marc\nLe livreur passera entre 10 h et midi. Signez à la réception. Le numéro de la carte d’identité de Marc est près du téléphone.",
+      "Les repas\nEn semaine, nous dînons ensemble à 19 h. Si vous rentrez plus tard, prévenez-nous par message.",
+      "Clé de la maison\nLa clé de la porte d’entrée est dans la coupelle bleue du couloir. Prenez-la avec vous si vous sortez.",
+      "Recyclage du carton\nSortez le carton devant la maison le jeudi soir. Attachez les boîtes et gardez le plastique à part."
+    ],
+    "phrases": [
+      [1, "Amel veut savoir quand on peut jouer aux jeux vidéo dans le salon."],
+      [0, "Noé veut réserver une table au restaurant."],
+      [2, "Lina cherche un dessert au chocolat qui se prépare sans four."],
+      [4, "Sami veut savoir à quelle heure commence le repas."],
+      [3, "Chloé doit réceptionner le colis de Marc."],
+      [6, "Yanis veut connaître le jour où sortir le carton."],
+      [0, "Mila cherche la notice de la machine à laver."],
+      [5, "Hugo cherche la clé de la porte d’entrée."]
+    ]
+  },
+  {
+    "ids": [
+      "tcf-a2-sa-ce-3"
+    ],
+    "documents": [
+      "Faire une carte\nApportez une pièce d’identité et une photo. À l’accueil, signez le formulaire. Le bibliothécaire prépare votre carte.",
+      "Retour des livres\nMontrez votre carte au comptoir. Le bibliothécaire vérifie l’état des livres et note leur retour sur l’ordinateur.",
+      "Prolonger un prêt\nAppelez l’accueil pour demander une semaine de plus. Vous pouvez prolonger le prêt si le livre n’est pas réservé.",
+      "Salle de lecture\nElle est ouverte du mardi au vendredi de 10 h à 18 h. Le samedi : de 9 h à 13 h.",
+      "Les ordinateurs\nRéservez une place à l’accueil pour utiliser un ordinateur ou imprimer. La première page est gratuite.",
+      "Histoires pour les enfants\nLa bibliothécaire raconte des histoires aux enfants de 4 à 7 ans chaque mercredi à 15 h."
+    ],
+    "phrases": [
+      [1, "Amel veut savoir quels papiers apporter pour obtenir une carte."],
+      [0, "Noé veut acheter une tablette à la bibliothèque."],
+      [6, "Lina cherche quand écouter des histoires avec son enfant."],
+      [5, "Sami veut réserver un ordinateur pour imprimer un document."],
+      [0, "Chloé cherche un cours de natation pour les enfants."],
+      [4, "Yanis cherche les horaires de la salle de lecture le samedi."],
+      [2, "Mila cherche comment rendre des livres au comptoir."],
+      [3, "Hugo veut garder un roman une semaine de plus."]
+    ]
+  },
+  {
+    "ids": [
+      "tcf-a2-sb-ce-3"
+    ],
+    "documents": [
+      "Message de Paul\nPasse l’aspirateur dans les salles. Pour les vitres, utilise le produit bleu. Pour les appareils, prends le désinfectant.",
+      "Numéros utiles\nSi un appareil est cassé, contactez le technicien. Pour un problème électrique dans la salle, contactez le réparateur et prévenez le directeur.",
+      "Cours de yoga\nLe mardi à 17 h et le jeudi à 19 h, dans la petite salle. Prévoyez une tenue souple.",
+      "Objets trouvés\nVous avez oublié une bouteille ou un vêtement ? Demandez à l’accueil et décrivez l’objet.",
+      "Abonnement\nVous pouvez vous abonner pour un mois ou pour une année. Inscrivez-vous à l’accueil avec une pièce d’identité.",
+      "Vestiaires\nDéposez votre veste et votre sac dans un casier. Demandez une clé à l’accueil et rendez-la à votre départ."
+    ],
+    "phrases": [
+      [4, "Amel cherche comment récupérer sa bouteille oubliée."],
+      [0, "Noé cherche la date du prochain cours de ski."],
+      [6, "Lina cherche où laisser ses affaires pendant le sport."],
+      [5, "Sami veut prendre un abonnement à la salle."],
+      [0, "Chloé veut réserver un terrain de tennis extérieur."],
+      [1, "Yanis cherche quel produit utiliser pour laver les vitres."],
+      [3, "Mila veut connaître les horaires du cours de yoga."],
+      [2, "Hugo doit savoir qui appeler quand un appareil est en panne."]
+    ]
+  },
+  {
+    "ids": [
+      "tcf-a2-sc-ce-3"
+    ],
+    "documents": [
+      "Gâteau au chocolat\nMélangez les œufs, le sucre, le beurre, la farine, le lait et le chocolat fondu. Faites cuire à 180 °C. Après 35 minutes, vérifiez avec la lame d’un couteau.",
+      "Message de Maria\nDonne deux cuillères de pâté au chat avant de partir. Le pâté est au frigo. Sors aussi la poubelle et ferme les volets des chambres.",
+      "Soupe de légumes\nPour quatre personnes, achetez trois carottes, deux pommes de terre, un poireau et un oignon.",
+      "Conserver le pain\nCoupez-le en tranches et mettez-le au congélateur dans un sachet. Vous pouvez le garder jusqu’à deux mois.",
+      "Samedi à la maison\nLes invités arrivent à 18 h 30. Préparez six verres et une carafe d’eau pour les accueillir.",
+      "Collecte du verre\nLe camion passe le vendredi matin. Mettez vos bouteilles vides dehors avant 8 h."
+    ],
+    "phrases": [
+      [1, "Amel veut savoir comment vérifier la cuisson du gâteau."],
+      [5, "Noé veut savoir à quelle heure les invités arrivent."],
+      [4, "Lina cherche combien de temps garder le pain au congélateur."],
+      [0, "Sami cherche la recette de la pâte à pizza."],
+      [3, "Chloé veut noter les ingrédients à acheter pour faire une soupe."],
+      [6, "Yanis cherche le jour où le verre est ramassé."],
+      [0, "Mila veut connaître le prix d’un lave-vaisselle."],
+      [2, "Hugo cherche la quantité de pâté à donner au chat."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2r-ce-064"
+    ],
+    "label": "Atelier",
+    "documents": [
+      "chant\nCe cours est proposé aux personnes qui ont déjà un peu d’expérience. Il commence en septembre. Concert avec l’atelier guitare le 23 décembre, à la salle des fêtes.",
+      "guitare\nProposé aux niveaux intermédiaire et avancé, cet atelier commence en septembre et se termine en décembre. Le groupe accompagne le groupe de chant pour le concert du 23 décembre.",
+      "violon\nOuvert aux débutants de plus de 12 ans, cet atelier a lieu de septembre à juin.",
+      "piano\nÉgalement ouvert aux débutants, ce cours a lieu de septembre à juin, le soir à partir de 18 h. Des cours individuels sont proposés. Concert de fin d’année : dernière semaine de juin.",
+      "Batterie\nCours collectif le samedi matin à 10 h. Les baguettes sont prêtées.",
+      "Flûte\nCours pour les enfants après l’école, le mercredi à 16 h."
+    ],
+    "phrases": [
+      [0, "Amel cherche un cours d’accordéon."],
+      [0, "Noé veut fabriquer son propre instrument."],
+      [2, "Lina joue déjà de la guitare et veut accompagner des chanteurs."],
+      [4, "Sami veut un cours individuel de piano après 18 h."],
+      [1, "Chloé a déjà chanté en groupe et veut participer au concert de décembre."],
+      [6, "Yanis veut apprendre la flûte après l’école."],
+      [3, "Mila a 14 ans et veut commencer le violon."],
+      [5, "Hugo cherche des cours de batterie le samedi matin."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2j-ce-001",
+      "delf-a2j-ce-002"
+    ],
+    "label": "Atelier",
+    "documents": [
+      "Vous rêvez de devenir acteur, réalisateur ou technicien de cinéma ? Cet atelier vous fait découvrir l’audiovisuel et ses métiers.",
+      "Apprenez à réussir croissants et pains au chocolat : l’atelier dévoile les secrets de la pâtisserie suisse.",
+      "Découvrez les métiers de la scène (opéra, danse, cirque…) : une formation artistique, mais aussi de gestion et d’administration.",
+      "Initiation aux métiers de la restauration avec le grand chef Gustave Lerni.",
+      "Les métiers du Web : créer un site Internet, faire du marketing et dessiner sur ordinateur.",
+      "Explorez l’industrie automobile et tous les métiers qui s’y rattachent."
+    ],
+    "phrases": [
+      [0, "Amel voudrait réparer des vélos."],
+      [5, "Noé cherche un atelier pour créer un site Internet."],
+      [0, "Lina veut découvrir le métier de fleuriste."],
+      [2, "Sami voudrait apprendre à préparer des croissants."],
+      [1, "Chloé veut découvrir les métiers du cinéma."],
+      [4, "Yanis veut découvrir la restauration avec un chef."],
+      [6, "Mila voudrait connaître les métiers de l’automobile."],
+      [3, "Hugo s’intéresse à l’organisation des spectacles de danse et de cirque."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2j-ce-003",
+      "delf-a2j-ce-004"
+    ],
+    "label": "Stage",
+    "documents": [
+      "Développez votre imagination grâce au théâtre, au cirque, à la musique, au cinéma…",
+      "Découvrez de nouveaux sports : VTT, escalade, poney, voile, plongée, à la mer, à la montagne ou à la campagne.",
+      "Apprenez à comprendre, aimer et respecter l’environnement : séjour en plein air pour admirer les paysages et connaître fleurs, plantes et animaux.",
+      "Initiation à l’astronomie et à la météorologie : observez étoiles et planètes au télescope et mesurez vents et températures.",
+      "Visitez châteaux et musées pour mieux connaître la préhistoire, le Moyen Âge et les grandes périodes de l’histoire de la Suisse.",
+      "Travail du bois — Mesurez, découpez et assemblez des pièces simples. Chaque élève repart avec une petite boîte."
+    ],
+    "phrases": [
+      [2, "Amel veut essayer l’escalade et la voile."],
+      [0, "Noé veut apprendre l’espagnol."],
+      [5, "Lina voudrait visiter des châteaux pour découvrir le Moyen Âge."],
+      [1, "Sami aimerait faire du théâtre et du cirque."],
+      [0, "Chloé cherche un stage de pâtisserie."],
+      [4, "Yanis cherche un stage pour observer les planètes au télescope."],
+      [6, "Mila souhaite fabriquer un objet en bois."],
+      [3, "Hugo veut apprendre à reconnaître les plantes et les animaux."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2j-ce-005",
+      "delf-a2j-ce-006"
+    ],
+    "label": "Club",
+    "documents": [
+      "Venez jouer des pièces de théâtre classiques et modernes avec Mme Jancin, professeure de français. Mercredi 14 h – 16 h, salle 325.",
+      "Chats, chiens, oiseaux, lapins : posez toutes vos questions à M. Raymond, vétérinaire. Jeudi 12 h 30 – 13 h, salle 147.",
+      "Apprenez à cuisiner des plats salés ou sucrés et à composer des menus de fête avec notre chef. Samedi 10 h – 12 h, à la cantine.",
+      "Feutres, crayons, peinture : toutes les techniques pour créer de beaux tableaux avec Mme Collet, professeure d’art. Vendredi 12 h – 13 h, salle 228.",
+      "Apprenez le chinois avec M. Wang. Attention : 10 élèves au maximum. Jeudi 12 h 30 – 13 h 30, salle 114.",
+      "Impression 3D — Dessinez un objet sur ordinateur, puis imprimez-le. Mardi de 13 h à 14 h, salle 106."
+    ],
+    "phrases": [
+      [0, "Amel veut prendre des cours de patinage."],
+      [5, "Noé cherche un petit groupe pour apprendre le chinois."],
+      [3, "Lina veut apprendre à préparer des plats avec un chef."],
+      [6, "Sami veut fabriquer un objet avec l’imprimante 3D."],
+      [2, "Chloé voudrait poser des questions à un vétérinaire."],
+      [1, "Yanis veut monter sur scène pour jouer une pièce."],
+      [0, "Mila cherche des cours d’italien."],
+      [4, "Hugo voudrait essayer la peinture et le dessin."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2j-ce-007",
+      "delf-a2j-ce-008"
+    ],
+    "label": "Exposé",
+    "documents": [
+      "La Suisse et ses vingt-six cantons : montagnes, lacs et collines.",
+      "Les grandes figures de l’histoire et des arts en Suisse : politiques, musiciens, écrivains, acteurs…",
+      "Les spécialités suisses selon les régions : plats, fromages, desserts. Que mange-t-on en Valais ou à Fribourg ?",
+      "La Francophonie : le français est parlé dans de nombreux pays. Quelle est sa carte d’identité ?",
+      "Les films francophones de 1980 à aujourd’hui : comédies, films fantastiques, films d’action.",
+      "Que fait-on en Suisse pour protéger la planète ? Comment polluer moins la mer, la terre et l’air ?"
+    ],
+    "phrases": [
+      [5, "Amel veut parler des films francophones récents."],
+      [0, "Noé cherche un sujet sur les planètes du système solaire."],
+      [2, "Lina voudrait parler de personnes célèbres dans l’histoire suisse."],
+      [1, "Sami veut présenter les cantons et les paysages suisses."],
+      [3, "Chloé cherche un sujet sur les plats typiques du Valais."],
+      [4, "Yanis voudrait présenter les pays où on parle français."],
+      [6, "Mila voudrait expliquer comment réduire la pollution."],
+      [0, "Hugo veut raconter l’histoire des Jeux olympiques."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2j-ce-009",
+      "delf-a2j-ce-010"
+    ],
+    "label": "Activité",
+    "documents": [
+      "Ce soir à 20 h au cinéma Ariston : le film « Tout ce qui brille ». Place à 5 francs pour les moins de 18 ans.",
+      "Au complexe des Minimes : bowling par équipes de 6, salle de jeux et billard.",
+      "Grands soldes dans les boutiques de la rue du Centre : vêtements et chaussures à moins 50 %.",
+      "Piscine municipale de 14 h à 19 h : nage libre et cours de natation. Entrée : 3 francs.",
+      "À la discothèque MODJI, chaque samedi et dimanche après-midi : dansez et écoutez vos musiques préférées !",
+      "Patinoire du Parc — Patinage libre dimanche de 10 h à 12 h. Patins et casques prêtés à l’entrée."
+    ],
+    "phrases": [
+      [2, "Amel veut jouer au bowling avec cinq amis."],
+      [5, "Noé veut aller danser le samedi après-midi."],
+      [4, "Lina voudrait prendre un cours de natation."],
+      [6, "Sami veut faire du patin avec un casque prêté."],
+      [3, "Chloé cherche des chaussures à moitié prix."],
+      [0, "Yanis cherche un atelier de poterie."],
+      [0, "Mila veut jouer au tennis sur un terrain couvert."],
+      [1, "Hugo cherche un film à voir le soir pour 5 francs."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2j-ce-011",
+      "delf-a2j-ce-012"
+    ],
+    "label": "Spectacle",
+    "documents": [
+      "Le Roi Lion — Tous les animaux d’Afrique célèbrent la naissance du lion Simba, fils du roi Mufasa. Un jour, Simba sera roi, mais Scar, le frère de Mufasa, veut le pouvoir.",
+      "Le Fantôme de l’Opéra — Revivez à Genève cette célèbre histoire d’amour : un homme masqué, le « fantôme de l’opéra », aime passionnément l’actrice Christine Daaé.",
+      "Cats — Une fois par an, les chats Jellicle se réunissent pour un grand bal et s’affrontent en danse et en chant pour gagner la vie éternelle.",
+      "Les Misérables — Retrouvez les personnages du roman de Victor Hugo (Jean Valjean, Cosette, Gavroche, les Thénardier) dans un spectacle plein d’émotion, dans une grande ville du XIXe siècle.",
+      "Billy Elliot — Dans une petite ville d’Angleterre, Billy, 11 ans, rêve de devenir danseur de ballet, mais son père refuse. Billy se bat pour vivre sa passion.",
+      "Cendrillon — Une jeune fille va au bal et perd sa chaussure en partant. Le prince cherche à qui elle appartient."
+    ],
+    "phrases": [
+      [2, "Amel cherche un spectacle où un homme masqué aime une actrice."],
+      [3, "Noé veut voir des chats qui dansent pendant un grand bal."],
+      [5, "Lina veut suivre un garçon qui rêve de danser dans un ballet."],
+      [0, "Sami veut voir un spectacle sur un chevalier et un dragon."],
+      [4, "Chloé cherche un spectacle avec les personnages d’un roman de Victor Hugo."],
+      [6, "Yanis cherche un spectacle sur une princesse qui perd une chaussure."],
+      [1, "Mila veut voir l’histoire d’un jeune lion qui doit devenir roi."],
+      [0, "Hugo cherche une comédie musicale sur un voyage dans l’espace."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2j-ce-013",
+      "delf-a2j-ce-014"
+    ],
+    "label": "Activité",
+    "documents": [
+      "Football, handball, volley-ball avec vos amis au stade Bellot, tous les jours de 10 h à 19 h.",
+      "Sortie à la mer le jeudi 25 juillet, de 9 h à 17 h. Pensez à votre maillot de bain !",
+      "Les bibliothécaires racontent des histoires tous les samedis matin de juillet. Vous pouvez aussi emprunter des romans.",
+      "Le cinéma Ciné-culture propose des séances à prix réduit pour les jeunes, chaque matin à 11 h en juillet et en août.",
+      "Scrabble, Monopoly, cartes… un atelier jeux pour tous le vendredi après-midi.",
+      "Bracelets en perles — Atelier le mercredi de 14 h à 16 h à la maison de quartier. Les perles sont fournies."
+    ],
+    "phrases": [
+      [0, "Amel voudrait visiter un aquarium."],
+      [5, "Noé voudrait jouer au Monopoly le vendredi après-midi."],
+      [3, "Lina veut emprunter un roman le samedi matin."],
+      [2, "Sami cherche une sortie en groupe au bord de la mer."],
+      [6, "Chloé veut apprendre à faire des bracelets le mercredi."],
+      [0, "Yanis cherche un cours d’équitation."],
+      [4, "Mila cherche une séance de cinéma à prix réduit à 11 heures."],
+      [1, "Hugo veut jouer au volley-ball au stade."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2j-ce-015",
+      "delf-a2j-ce-016"
+    ],
+    "label": "Musée",
+    "documents": [
+      "La Cité de la science — Des jeux et activités passionnants pour découvrir la science : testez votre équilibre ou produisez de l’énergie pour allumer une télévision.",
+      "Le Musée de la mode et du textile — Des vêtements du XVIIIe siècle à aujourd’hui et des tissus de toutes les couleurs et de toutes les origines.",
+      "Le MAMCO — Rendez-vous des amateurs d’art moderne : les œuvres des artistes les plus connus.",
+      "Le Musée du chocolat — Pour tous les gourmands : l’origine du cacao, la fabrication du chocolat et les meilleures recettes.",
+      "Le Musée du Léman — Des bateaux de toute l’histoire du Léman et une belle collection de voiles et de tissus de bateaux.",
+      "Musée des fossiles — Observez des fossiles de plantes et des squelettes de dinosaures. Des activités sont proposées aux enfants."
+    ],
+    "phrases": [
+      [2, "Amel voudrait voir des vêtements anciens et des tissus."],
+      [0, "Noé cherche un musée consacré aux trains."],
+      [0, "Lina voudrait visiter un musée de montres."],
+      [4, "Sami souhaite découvrir comment on fabrique le chocolat."],
+      [5, "Chloé voudrait voir des voiles et des bateaux du Léman."],
+      [6, "Yanis veut voir des fossiles et des squelettes de dinosaures."],
+      [1, "Mila veut faire des expériences sur l’énergie."],
+      [3, "Hugo veut voir des œuvres d’art moderne."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2j-ce-017",
+      "delf-a2j-ce-018"
+    ],
+    "label": "Restaurant",
+    "documents": [
+      "Chez Lina — Salades, sandwichs froids ou chauds et frites maison, prêts en 5 minutes.",
+      "Régions — Goûtez les spécialités de notre pays : fondue fribourgeoise, papet vaudois, rösti…",
+      "Le Boucher — Steak, saucisses, poulet… des grillades au feu de bois.",
+      "Légumina — Des plats à base de légumes et de céréales pour végétariens et végétaliens.",
+      "Restaurant sur le port — Du poisson tout frais pêché par nos pêcheurs, préparé pour vous.",
+      "Mama mia — Toutes les spécialités italiennes préparées par notre chef, Dino."
+    ],
+    "phrases": [
+      [0, "Amel veut manger des sushis."],
+      [2, "Noé voudrait manger un rösti ou une fondue."],
+      [3, "Lina cherche des grillades au feu de bois."],
+      [4, "Sami veut manger un plat végétalien à base de céréales."],
+      [1, "Chloé cherche un sandwich prêt en cinq minutes."],
+      [6, "Yanis cherche un restaurant de spécialités italiennes."],
+      [5, "Mila voudrait goûter du poisson pêché sur place."],
+      [0, "Hugo cherche un restaurant de crêpes."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2j-ce-064",
+      "delf-a2j-ce-065"
+    ],
+    "label": "Film",
+    "documents": [
+      "La Grenouille (comique) — Paul arrive dans une nouvelle ville et essaie de se faire des amis, mais personne ne comprend son humour.",
+      "Gaël et Jasmine (romantique) — Deux adolescents se rencontrent lors d’un concert et ne se quittent plus.",
+      "Les Monstres (horreur) — Dans la forêt derrière chez lui, Henri découvre des animaux étranges qui se transforment la nuit.",
+      "La Terre (documentaire) — Comment protéger notre planète ? Ce documentaire montre de nombreux gestes faciles à faire chez soi.",
+      "Les Génies (biographique) — La vie de trois femmes exceptionnelles : Sarah, génie des maths, Rachel, championne d’informatique, et Lisa, première femme ingénieure.",
+      "Le Renard des neiges (animation) — Un jeune renard se perd pendant une tempête. Des animaux de la forêt l’aident à retrouver sa famille."
+    ],
+    "phrases": [
+      [0, "Amel veut voir un western."],
+      [1, "Noé cherche un film drôle sur un garçon qui arrive dans une nouvelle ville."],
+      [6, "Lina cherche un film d’animation sur un renard perdu dans la neige."],
+      [0, "Sami cherche un film policier sur un vol à la banque."],
+      [3, "Chloé voudrait avoir peur en regardant des animaux qui se transforment la nuit."],
+      [2, "Yanis veut voir une histoire d’amour qui commence à un concert."],
+      [4, "Mila cherche un documentaire sur les gestes qui protègent la planète."],
+      [5, "Hugo voudrait voir un film sur trois femmes qui ont marqué leur époque."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2r-ce-001",
+      "delf-a2r-ce-002"
+    ],
+    "documents": [
+      "Cinéma à moitié prix\nPour la fête du cinéma, votre salle de Sion vous offre la moitié du prix de toutes les places ce week-end.",
+      "Balade sur le lac\nProfitez de ces beaux jours pour découvrir le lac Léman à bord d’un de nos bateaux. Une balade d’une heure au départ de Lausanne.",
+      "Festival de lecture\nVous aimez lire ? Nous aussi ! Cette semaine, la bibliothèque de Fribourg vous invite à découvrir les dernières nouveautés.",
+      "Soirée karaoké\nEnvie de vous changer les idées ? Chaque vendredi, nous vous accueillons à Sierre pour chanter vos chansons préférées.",
+      "Mode en folie\nPour la nouvelle saison, votre magasin de Genève vous propose des promotions exceptionnelles : jusqu’à 50 % sur tous les vêtements.",
+      "Exposition de peinture\nLe musée de Martigny présente les plus belles œuvres de peintres suisses. Entrée gratuite le dimanche."
+    ],
+    "phrases": [
+      [4, "Amel voudrait chanter avec d’autres personnes le vendredi soir."],
+      [6, "Noé voudrait voir gratuitement une exposition de peinture le dimanche."],
+      [5, "Lina cherche des vêtements en promotion à Genève."],
+      [3, "Sami veut découvrir les nouveautés à la bibliothèque de Fribourg."],
+      [0, "Chloé voudrait écouter un concert de jazz en plein air."],
+      [1, "Yanis cherche une place de cinéma à moitié prix pour ce week-end."],
+      [2, "Mila voudrait faire une promenade en bateau depuis Lausanne."],
+      [0, "Hugo cherche une séance de patinage."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2r-ce-003",
+      "delf-a2r-ce-004"
+    ],
+    "documents": [
+      "En pleine nature\nSuivez le quotidien d’un aventurier suisse très connu, en pleine montagne, dans le Valais. Sa vie au milieu des sommets va vous étonner.",
+      "À toi de jouer !\nVous aimez la musique et le théâtre ? Cette émission est faite pour vous. Regardez cette excellente comédie musicale tournée à Lausanne.",
+      "Nous deux\nCe film d’un réalisateur romand raconte une histoire d’amour impossible entre deux amis très différents.",
+      "Enquête à Genève\nUn vol à la banque, un inspecteur de la police genevoise et beaucoup de suspense : un film policier à ne pas manquer !",
+      "Au cœur de l’histoire\nCe documentaire nous raconte, avec le témoignage d’habitants, la construction du tunnel du Gothard au XIXe siècle.",
+      "Mes amis les animaux\nVenez découvrir la vie des marmottes, des chamois et des autres animaux de nos montagnes. Une émission pour toute la famille."
+    ],
+    "phrases": [
+      [4, "Amel veut regarder une enquête sur un vol dans une banque."],
+      [0, "Noé cherche une émission sur la cuisine italienne."],
+      [6, "Lina veut découvrir la vie des marmottes et des chamois."],
+      [1, "Sami veut suivre la vie d’un aventurier dans les montagnes du Valais."],
+      [3, "Chloé cherche une histoire d’amour entre deux amis très différents."],
+      [5, "Yanis voudrait apprendre comment le tunnel du Gothard a été construit."],
+      [0, "Mila veut suivre un match de tennis."],
+      [2, "Hugo voudrait regarder une comédie musicale tournée à Lausanne."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2r-ce-005",
+      "delf-a2r-ce-006"
+    ],
+    "documents": [
+      "Grand bassin\nFan de natation ? Venez tester la piscine couverte de Monthey ! Un entraîneur est là pour vous aider.",
+      "Rugby pour tous\nLe club de rugby de la ville cherche de nouveaux joueurs. Pour vous inscrire, rendez-vous au stade le mercredi soir.",
+      "Au plus haut !\nLe centre d’escalade de Sion vient d’ouvrir ses portes. Ouvert aux débutants, tous les jours de 8 h à 20 h. Venez nombreux !",
+      "À cheval\nLe club d’équitation de la région vous attend. Vous bénéficiez de 25 % de réduction pour une inscription avant le 30 juin.",
+      "L’art de la danse\nLe centre sportif de la ville propose des cours de danse classique et moderne. Inscriptions à partir de lundi.",
+      "Judo : cours d’essai\nVous voulez essayer un sport de combat ? Le club de judo vous offre un cours d’essai gratuit samedi matin."
+    ],
+    "phrases": [
+      [5, "Amel veut apprendre la danse classique."],
+      [2, "Noé voudrait s’inscrire au club de rugby le mercredi soir."],
+      [0, "Lina cherche des cours de patinage."],
+      [1, "Sami voudrait apprendre à mieux nager avec un entraîneur."],
+      [4, "Chloé aimerait s’inscrire à l’équitation avant le 30 juin pour économiser."],
+      [0, "Yanis voudrait jouer au volley-ball."],
+      [6, "Mila cherche un cours gratuit pour essayer le judo samedi."],
+      [3, "Hugo cherche un centre d’escalade ouvert aux débutants."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2r-ce-007",
+      "delf-a2r-ce-008"
+    ],
+    "documents": [
+      "Hôtel Bleu Lac\nVous souhaitez vous reposer au bord de l’eau ? Venez vivre une expérience unique à Montreux, avec plage privée.",
+      "Auberge de jeunesse\nVous avez moins de 26 ans ? Notre auberge de jeunesse est prête à vous accueillir à petit prix !",
+      "Comme à la maison\nPassez des vacances comme à la maison. Notre famille est ravie de vous accueillir dans sa maison de Gruyères.",
+      "Grand Hôtel des Alpes\nSitué près des pistes de ski de Verbier, notre hôtel est idéal pour les passionnés de sports d’hiver.",
+      "En pleine nature\nVenez découvrir un tout nouveau camping au bord de la Sarine. Emplacements pour tentes et caravanes.",
+      "Formule Hôtel\nOffre exceptionnelle : chambre + petit-déjeuner pour seulement 59 CHF par nuit ! Réservez vite."
+    ],
+    "phrases": [
+      [0, "Amel cherche une cabane dans les arbres."],
+      [0, "Noé veut louer une péniche pour une nuit."],
+      [4, "Lina cherche un hôtel près des pistes de ski."],
+      [2, "Sami cherche une auberge bon marché pour un voyageur de 20 ans."],
+      [6, "Chloé cherche une chambre avec petit-déjeuner pour 59 francs."],
+      [1, "Yanis cherche un hôtel avec une plage privée au bord du lac."],
+      [5, "Mila voudrait installer sa tente près de la Sarine."],
+      [3, "Hugo voudrait être accueilli chez une famille à Gruyères."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2r-ce-009",
+      "delf-a2r-ce-010"
+    ],
+    "documents": [
+      "Charmant studio\nStudio meublé de 15 m² au cœur de Lausanne, à deux pas de la cathédrale et des transports.",
+      "Le Résident\nAppartement de 20 m² dans une résidence universitaire privée. Laverie, salle de sport et piscine à disposition de tous.",
+      "Deux pièces non meublé\nAppartement de 2 pièces non meublé à Genève : vous pouvez le décorer comme vous voulez.",
+      "Appartement de charme\nAppartement de charme qui donne sur une cour calme, dans un village près de Sion. Voisinage agréable.",
+      "Colocation\nGrande chambre dans un appartement partagé avec deux étudiants à Fribourg. Cuisine et salon communs.",
+      "Studio près des commerces\nPetit studio d’étudiant près des rues commerçantes les plus connues de Berne. Supermarché dans l’immeuble."
+    ],
+    "phrases": [
+      [6, "Amel cherche un studio avec un supermarché dans l’immeuble."],
+      [5, "Noé veut partager un appartement avec d’autres étudiants à Fribourg."],
+      [0, "Lina cherche une chambre dans un hôtel pour une nuit."],
+      [0, "Sami cherche une maison avec jardin et garage à Neuchâtel."],
+      [1, "Chloé cherche un studio meublé dans le centre de Lausanne."],
+      [3, "Yanis voudrait choisir ses propres meubles dans un appartement à Genève."],
+      [4, "Mila cherche un appartement au calme dans un village près de Sion."],
+      [2, "Hugo cherche un logement étudiant avec une piscine dans la résidence."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2r-ce-011",
+      "delf-a2r-ce-012"
+    ],
+    "label": "Activité",
+    "documents": [
+      "Atelier de musique\nApprenez à jouer d’un instrument avec des professeurs passionnés. Guitare, piano et violon pour tous les niveaux.",
+      "Atelier de théâtre\nDéveloppez votre talent sur scène. Un spectacle sera présenté à la fin de l’année.",
+      "Cours de cuisine\nDécouvrez des recettes simples avec un chef. Chaque semaine, vous préparez un plat et vous le goûtez ensemble.",
+      "Club de lecture\nUne fois par mois, partagez vos coups de cœur et discutez des livres que vous avez lus.",
+      "Cours de danse\nSalsa, valse, rock… Apprenez à danser tous les styles, seul ou en couple.",
+      "Atelier de poterie\nApprenez à modeler l’argile et repartez avec le bol que vous avez fabriqué."
+    ],
+    "phrases": [
+      [2, "Amel veut monter sur scène dans un spectacle de fin d’année."],
+      [0, "Noé cherche une initiation à l’escalade."],
+      [6, "Lina cherche un atelier pour fabriquer un bol en argile."],
+      [3, "Sami cherche un cours pour préparer un plat chaque semaine."],
+      [4, "Chloé aimerait discuter de ses lectures avec d’autres personnes."],
+      [5, "Yanis voudrait apprendre à danser la salsa."],
+      [0, "Mila veut prendre des cours de photographie."],
+      [1, "Hugo voudrait apprendre à jouer du violon."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2r-ce-013",
+      "delf-a2r-ce-014"
+    ],
+    "label": "Musée",
+    "documents": [
+      "Musée des cultures du monde\nVenez découvrir les arts d’Afrique, d’Asie, d’Amérique et d’Océanie. Des objets magnifiques du monde entier.",
+      "Musée des sciences\nExpériences, jeux et démonstrations : un lieu de découverte et d’apprentissage pour toute la famille.",
+      "Musée de cire\nVenez voir les statues de cire de vos stars préférées : acteurs, musiciens, sportifs.",
+      "Musée du Moyen Âge\nDécouvrez la vie au Moyen Âge, du XIIe au XVe siècle, à travers des objets, des armes et des tapisseries.",
+      "Musée de la musique\nPlus de 900 instruments de musique à voir et à écouter. Visites guidées chaque samedi.",
+      "Musée du chemin de fer\nDécouvrez des locomotives à vapeur et montez dans un ancien wagon de voyageurs."
+    ],
+    "phrases": [
+      [5, "Amel voudrait écouter et découvrir des instruments de musique."],
+      [2, "Noé cherche un musée où faire des expériences scientifiques."],
+      [3, "Lina voudrait voir des statues de cire de personnes célèbres."],
+      [0, "Sami voudrait voir une collection de timbres."],
+      [1, "Chloé veut admirer des objets d’art qui viennent de plusieurs continents."],
+      [0, "Yanis cherche un musée sur les abeilles."],
+      [4, "Mila cherche des armes et des tapisseries de l’époque médiévale."],
+      [6, "Hugo veut visiter une collection de locomotives anciennes."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2r-ce-015",
+      "delf-a2r-ce-016"
+    ],
+    "label": "Menu",
+    "documents": [
+      "La pizzeria Bella Vita\nLa meilleure pizza italienne de la ville ! Pizza végétarienne aux poivrons, la deuxième pizza est offerte. Dessert : fondant au chocolat.",
+      "Formule sandwich\nMenu pas cher à emporter : sandwich jambon-beurre + boisson, tous les matins de 6 h à 10 h. 3,50 CHF.",
+      "Menu produits de la mer\nPour deux personnes : soupe miso, plateau de sushis et de makis, dessert.",
+      "Menu du jour\nPlat du jour : entrecôte avec frites. Dessert maison et café. 18 CHF.",
+      "Menu de la ferme\nPoulet rôti, riz aux herbes et tarte aux pommes. 16 CHF.",
+      "Menu végétalien\nCurry de légumes aux pois chiches, semoule et compote. 14 CHF."
+    ],
+    "phrases": [
+      [1, "Amel veut profiter d’une offre avec une deuxième pizza gratuite."],
+      [6, "Noé veut un menu végétalien aux légumes et aux pois chiches."],
+      [4, "Lina cherche une entrecôte avec des frites et un café."],
+      [2, "Sami voudrait un sandwich à emporter avant 10 h."],
+      [0, "Chloé cherche un menu avec des moules et des frites."],
+      [5, "Yanis cherche un menu avec du poulet rôti et du riz."],
+      [3, "Mila veut partager des sushis et des makis à deux."],
+      [0, "Hugo voudrait une raclette avec des pommes de terre."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2r-ce-017",
+      "delf-a2r-ce-018"
+    ],
+    "label": "Plat",
+    "documents": [
+      "Émincé de bœuf\nViande de bœuf avec des pommes de terre et des carottes.",
+      "Fondant au chocolat\nGâteau au chocolat presque liquide à l’intérieur.",
+      "Spaghetti au pesto\nPâtes avec une sauce au basilic, à l’italienne.",
+      "Sorbet au cassis\nGlace aux fruits rouges.",
+      "Risotto aux crevettes\nRiz épicé avec des crevettes.",
+      "Soupe du potager\nPommes de terre et poireaux mixés, servis avec des croûtons."
+    ],
+    "phrases": [
+      [6, "Amel voudrait une soupe de pommes de terre et de poireaux."],
+      [3, "Noé voudrait des pâtes avec une sauce au basilic."],
+      [0, "Lina voudrait un gratin de courgettes."],
+      [0, "Sami cherche une pizza au jambon."],
+      [5, "Chloé veut du riz épicé accompagné de crevettes."],
+      [4, "Yanis cherche une glace aux fruits rouges."],
+      [1, "Mila voudrait du bœuf avec des pommes de terre et des carottes."],
+      [2, "Hugo cherche un dessert au chocolat presque liquide à l’intérieur."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2r-ce-019",
+      "delf-a2r-ce-020"
+    ],
+    "label": "Offre",
+    "documents": [
+      "Électroménager\nTout le week-end : 30 % de réduction sur l’électroménager.",
+      "Pantalons\nJusqu’au 7 juin : 40 % de réduction sur les pantalons.",
+      "Supermarché\nDans votre supermarché : 10 CHF de bons d’achat pour 150 CHF d’achats.",
+      "Films d’amour\nCette semaine : tous les films d’amour à 5 CHF.",
+      "Téléphones mobiles\nChangez de téléphone : 100 CHF de remise sur les nouveaux mobiles.",
+      "Vélos pour enfants\nSamedi, tous les vélos pour enfants sont en promotion à 20 %."
+    ],
+    "phrases": [
+      [4, "Amel cherche des films d’amour à 5 francs."],
+      [5, "Noé voudrait économiser 100 francs sur un nouveau téléphone."],
+      [3, "Lina veut obtenir un bon d’achat après avoir dépensé 150 francs au supermarché."],
+      [1, "Sami cherche une réduction sur un appareil électroménager pendant le week-end."],
+      [0, "Chloé voudrait une remise sur un canapé."],
+      [2, "Yanis voudrait acheter un pantalon avec 40 % de réduction."],
+      [0, "Mila cherche des livres de cuisine à moitié prix."],
+      [6, "Hugo cherche une réduction sur des vélos pour enfants."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2r-ce-021",
+      "delf-a2r-ce-022"
+    ],
+    "label": "Cadeau",
+    "documents": [
+      "Chaussures de loisir\nChaussures de loisir : un style chic et décontracté. Prix : 59 CHF.",
+      "Robe\nRobe bleue ou noire, du 34 au 44. Prix : 39 CHF.",
+      "Jeu Devinup\nJeu Devinup ! Faites deviner des objets, des animaux, des métiers à vos amis. Prix : 19 CHF.",
+      "Lot de pyjamas\nLot de 3 pyjamas avec des éléphants, de la naissance à 6 mois. Prix : 23 CHF.",
+      "Livre « Heidi »\nLivre « Heidi » de Johanna Spyri, un grand classique suisse. Belle édition reliée. Prix : 27 CHF.",
+      "Ballon de football\nBallon taille 4 pour jouer dehors. Prix : 25 CHF."
+    ],
+    "phrases": [
+      [1, "Amel cherche des chaussures pour les loisirs à moins de 60 francs."],
+      [2, "Noé veut offrir une robe bleue en taille 42."],
+      [3, "Lina cherche un jeu où il faut faire deviner des mots à ses amis."],
+      [0, "Sami veut offrir un casque audio."],
+      [6, "Chloé veut offrir un ballon de football pour moins de 30 francs."],
+      [0, "Yanis cherche un coffret de chocolats."],
+      [5, "Mila cherche une édition reliée du roman « Heidi »."],
+      [4, "Hugo veut offrir des pyjamas à un bébé de trois mois."]
+    ]
+  },
+  {
+    "ids": [
+      "tcf-a2p-s4-ce-3"
+    ],
+    "documents": [
+      "L’Ordi-fami — Ordinateur portable prévu pour toute la famille. Chaque personne peut avoir son propre compte.",
+      "Le petit Ordi — Modèle léger et compact pour les personnes qui se déplacent souvent.",
+      "L’Ordi-écolo — Ordinateur qui fonctionne à l’énergie du soleil.",
+      "L’Ordi-média — Mémoire de 1 To pour garder beaucoup de musique, de photos et de vidéos.",
+      "L’Ordi-lisible — Le clavier porte de grandes lettres faciles à lire.",
+      "L’Ordi-solide — Le boîtier renforcé protège l’ordinateur des chocs."
+    ],
+    "phrases": [
+      [5, "Amel cherche un clavier avec de grandes lettres."],
+      [0, "Noé cherche un ordinateur fixe vendu avec une imprimante."],
+      [0, "Lina veut acheter une tablette étanche."],
+      [1, "Sami cherche un ordinateur portable pour toute la famille."],
+      [4, "Chloé veut garder beaucoup de vidéos grâce à une mémoire de 1 To."],
+      [2, "Yanis veut un modèle léger pour ses déplacements."],
+      [3, "Mila cherche un ordinateur qui fonctionne à l’énergie du soleil."],
+      [6, "Hugo a besoin d’un ordinateur avec une protection contre les chocs."]
+    ]
+  },
+  {
+    "ids": [
+      "delf-a2r-ce-060"
+    ],
+    "documents": [
+      "Auberge de jeunesse — Environ 40 CHF par nuit. Chambres partagées de 2 à 10 lits.",
+      "Chambre chez l’habitant — De 50 à 100 CHF par nuit, avec le petit-déjeuner. On partage souvent la cuisine et la salle de bains.",
+      "Couchsurfing — Un habitant vous prête gratuitement son canapé ou une chambre.",
+      "Camping — Installez votre tente à 15 minutes du centre de Genève en bus. Douches communes et coin cuisine.",
+      "Hôtel de la gare — Une petite chambre pour une personne, à deux minutes à pied du train.",
+      "Location au mois — Appartement équipé disponible pour les séjours de trois à six mois."
+    ],
+    "phrases": [
+      [1, "Amel cherche une auberge de jeunesse avec des lits en chambre partagée."],
+      [3, "Noé cherche une place gratuite sur le canapé d’un habitant."],
+      [0, "Lina cherche un chalet au pied d’une piste de ski."],
+      [2, "Sami cherche une chambre chez l’habitant avec le petit-déjeuner."],
+      [6, "Chloé veut louer un appartement pour plusieurs mois."],
+      [0, "Yanis veut dormir sur un voilier amarré au port."],
+      [5, "Mila cherche une petite chambre d’hôtel à côté de la gare."],
+      [4, "Hugo veut installer sa propre tente près de Genève."]
+    ]
+  }
+]

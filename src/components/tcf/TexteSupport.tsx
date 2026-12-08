@@ -1,6 +1,6 @@
 import { ceArtFor } from '@/tcf/ce-art'
 import { ceFalcTextFor } from '@/tcf/ce-falc'
-import { cfrMatchingFor, cfrNumberedDocuments, cfrReadingPair } from '@/tcf/cfr-ce-documents'
+import { cfrMatchingFor, cfrNumberedDocuments, cfrPreparedMatching, cfrReadingPair } from '@/tcf/cfr-ce-documents'
 import { textFontFamily, type CeTextFontId } from '@/typography/font-families'
 import { CePoster } from './CePoster'
 import { useWorksheetImageSource, useWorksheetImageSources, WorksheetImage } from '@/components/WorksheetImage'
@@ -197,13 +197,19 @@ function MotsBanque({ mots }: { mots?: string[] }) {
 }
 
 /** Support de l’exercice : document à lire, audio, images, consignes de production. */
-export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ceCfrDocument, ceTextFont }: { exercise: TcfExercise; mode: PreviewMode; ceFormat?: TcfCeFormat; ceCfr?: boolean; ceCfrDocument?: number; ceTextFont?: CeTextFontId }) {
+export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ceCfrDocument, ceCfrMatchingPart, ceTextFont }: {
+  exercise: TcfExercise; mode: PreviewMode; ceFormat?: TcfCeFormat; ceCfr?: boolean; ceCfrDocument?: number
+  ceCfrMatchingPart?: 'documents' | 'table'; ceTextFont?: CeTextFontId
+}) {
   const falcText = ceFormat === 'falc' && ex.competence === 'CE' ? ceFalcTextFor(ex) : undefined
   const ceDoc = (children: ReactNode) => <div className={falcText ? 'tcf-ce-doc is-falc' : 'tcf-ce-doc'}
     style={ex.competence === 'CE' && ceTextFont ? { fontFamily: textFontFamily(ceTextFont) } : undefined}>{children}</div>
   const banque = <MotsBanque mots={ex.mots_banque} />
   if (ceCfr && ex.type_exercice === 'annonce') {
-    const documents = cfrNumberedDocuments(falcText ?? ex.support.texte)
+    const prepared = cfrPreparedMatching(ex.id)
+    const numbered = cfrNumberedDocuments(falcText ?? ex.support.texte)
+    const matching = cfrMatchingFor(ex, numbered)
+    const documents = matching?.documents ?? numbered
     if (ceCfrDocument != null) {
       const part = cfrReadingPair(ex)?.find(({ card }) => card.number === ceCfrDocument)
       if (part) {
@@ -216,23 +222,24 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
       }
     }
     if (documents) {
-      const matching = cfrMatchingFor(ex, documents)
-      const showImage = ceFormat === 'image' && ceArtFor(ex, true)
+      const showImage = ceFormat === 'image' && !prepared && ceArtFor(ex, true)
       if (showImage && !matching) return <CePoster exercise={ex} ceCfr />
-      return ceDoc(<div className="tcf-assoc tcf-cfr-documents">
-        {banque}
-        {showImage ? <CePoster exercise={ex} ceCfr /> : <>
-          {!matching && ex.support.titre ? <p className="tcf-annonce-title"><SheetCopy text={ex.support.titre} /></p> : null}
-          {ex.support.image ? <TcfImage src={ex.support.image} alt={ex.support.titre} /> : null}
-          <Paragraphs text={documents.intro} />
-          <div className="tcf-cfr-cards">
-            {documents.cards.map((card, index) => <section className="tcf-cfr-card" key={index}>
-              <p className="tcf-cfr-card-label">{card.heading}</p>
-              <Paragraphs text={card.text} />
-            </section>)}
-          </div>
+      return ceDoc(<div className="tcf-assoc tcf-cfr-documents" data-prepared-matching={prepared ? '' : undefined}>
+        {ceCfrMatchingPart !== 'table' && <>
+          {banque}
+          {showImage && ceCfrMatchingPart !== 'documents' ? <CePoster exercise={ex} ceCfr /> : <>
+            {!matching && ex.support.titre ? <p className="tcf-annonce-title"><SheetCopy text={ex.support.titre} /></p> : null}
+            {!prepared && ex.support.image ? <TcfImage src={ex.support.image} alt={ex.support.titre} /> : null}
+            <Paragraphs text={documents.intro} />
+            <div className="tcf-cfr-cards">
+              {documents.cards.map((card, index) => <section className="tcf-cfr-card" key={index}>
+                <p className="tcf-cfr-card-label">{card.heading}</p>
+                <Paragraphs text={card.text} />
+              </section>)}
+            </div>
+          </>}
         </>}
-        {matching ? <>
+        {matching && ceCfrMatchingPart !== 'documents' ? <>
           <p className="tcf-cfr-people-instruction">
             Pour chaque personne, écrivez le numéro du document qui lui correspond.{' '}
             <strong>Laissez deux lignes sans réponse.</strong>
@@ -247,7 +254,7 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
               </tr>
             })}</tbody>
           </table>
-        </> : documents.profiles.map(({ letter, text }) =>
+        </> : !matching && documents.profiles.map(({ letter, text }) =>
           <p className="tcf-text" key={letter}><strong>{letter}.</strong> <SheetCopy text={text} /></p>
         )}
       </div>)

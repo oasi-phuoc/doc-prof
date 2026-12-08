@@ -23,6 +23,10 @@ export function paginateCePosters(sheet: WorksheetPage): WorksheetPage[] | null 
   }
   const a5 = sheet.worksheetPaper === 'a5'
   const isReglement = (item: MathItem | undefined) => item?.tcf?.kind === 'ce_reglement'
+  const isCfrMatching = (item: MathItem | undefined) => {
+    const tcf = item?.tcf
+    return tcf?.kind === 'support' && tcf.ceCfr && tcf.exercise.competence === 'CE' && cfrMatchingFor(tcf.exercise)
+  }
   const isSocieteReading = (item: MathItem | undefined) =>
     sheet.domain === 'société' && item?.tcf?.kind === 'support' && item.tcf.exercise.competence === 'CE'
   const isExpandedReading = ({ items: [item, ...questions] }: WorksheetBlock) => {
@@ -36,12 +40,24 @@ export function paginateCePosters(sheet: WorksheetPage): WorksheetPage[] | null 
       exercise.questions.length > TCF_CFR_CE_DEFAULT_QUESTIONS && !cfrMatchingFor(exercise)
   }
   if (!['tcf-csc', 'tcf-cfr', 'tcf-b1', 'santé', 'société', 'vie-scolaire'].includes(sheet.domain) ||
-    !sheet.blocks.some(block => isCfrDocument(block.items[0]) || artworkOf(block.items[0]) ||
+    !sheet.blocks.some(block => isCfrMatching(block.items[0]) || isCfrDocument(block.items[0]) || artworkOf(block.items[0]) ||
       isSocieteReading(block.items[0]) || isExpandedReading(block) ||
       isReglement(block.items[0]) && (block.items.length > 1 || sheet.blocks.length > 1))) return null
   const pages: WorksheetPage[] = []
   for (const [sourceIndex, block] of sheet.blocks.entries()) {
     const support = block.items[0], tcf = support?.tcf, artwork = artworkOf(support)
+    if (a5 && tcf?.kind === 'support' && isCfrMatching(support)) {
+      for (const [index, part] of (['documents', 'table'] as const).entries()) {
+        const items: MathItem[] = [{ ...support, tcf: { ...tcf, ceCfrMatchingPart: part }, ...(index > 0 && { points: 0, noPoints: true }) }]
+        pages.push({
+          ...sheet, items, isContinuation: Boolean(sheet.isContinuation) || pages.length > 0,
+          blocks: [{ ...block, ...headingForSlice(block, index, block.items), items,
+            itemOffset: index, sourceBlockIndex: block.sourceBlockIndex ?? sourceIndex,
+            ...(index > 0 && { pointsWeights: undefined }) }],
+        })
+      }
+      continue
+    }
     let fullItems = block.items
     if (artwork && tcf?.kind === 'support' && tcf.exercise.type_exercice === 'annonce' && isAssociationAnnonce(tcf.exercise)) {
       fullItems = [{ ...support, noPoints: true, points: 0 }, { ...support, tcf: { kind: 'ce_association_answers', exercise: tcf.exercise } }]

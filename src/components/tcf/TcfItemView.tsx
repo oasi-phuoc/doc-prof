@@ -138,7 +138,8 @@ export function TcfItemView({
         hideMotsBanque && tcf.exercise.mots_banque
           ? { ...tcf.exercise, mots_banque: undefined }
           : tcf.exercise
-      return <TexteSupport exercise={exercise} mode={mode} ceFormat={tcf.ceFormat} ceCfr={tcf.ceCfr} ceCfrDocument={tcf.ceCfrDocument} ceTextFont={tcf.ceTextFont} />
+      return <TexteSupport exercise={exercise} mode={mode} ceFormat={tcf.ceFormat} ceCfr={tcf.ceCfr} ceCfrDocument={tcf.ceCfrDocument}
+        ceCfrMatchingPart={tcf.ceCfrMatchingPart} ceTextFont={tcf.ceTextFont} />
     }
     case 'qcm':
       return tcf.mode === 'image' ? (

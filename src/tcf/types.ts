@@ -433,7 +433,7 @@ export type TcfCadreQuestion =
 export type TcfSheetItem =
   | { kind: 'ce_reglement'; signs: import('./ce-reglement').ReglementPair[]; descriptions: import('./ce-reglement').ReglementPair[]; reversed: boolean }
   | { kind: 'ce_association_answers'; exercise: TcfCeAnnonce }
-  | { kind: 'support'; exercise: TcfExercise; ceFormat?: TcfCeFormat; ceCfr?: boolean; ceCfrDocument?: number; ceTextFont?: import('@/typography/font-families').CeTextFontId }
+  | { kind: 'support'; exercise: TcfExercise; ceFormat?: TcfCeFormat; ceCfr?: boolean; ceCfrDocument?: number; ceCfrMatchingPart?: 'documents' | 'table'; ceTextFont?: import('@/typography/font-families').CeTextFontId }
   | {
       kind: 'qcm'
       numero: number

@@ -26,7 +26,7 @@ import { UNDERSTAND_PROBLEM } from '@/math/problem-study'
 import { FRISE_PALETTES, FRISE_TYPE, type FrisePalette } from '@/logique/frise'
 import { TcfCeFormatControl, TcfCeTextFontControl } from './TcfCeFormatControl'
 import { ceFalcTextFor } from '@/tcf/ce-falc'
-import { cfrMatchingFor, cfrReadingPair } from '@/tcf/cfr-ce-documents'
+import { cfrMatchingFor, cfrPreparedMatching, cfrReadingPair } from '@/tcf/cfr-ce-documents'
 import { MAX_REGLEMENT_COUNT, reglementCount, TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { PhraseImageLabelControls } from './PhraseImageLabelControls'
 import { GrammarCoLevelControl } from './GrammarCoLevelControl'
@@ -311,11 +311,12 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const isCfrReading = activePage.domain === 'tcf-cfr'
   const isB1Reading = activePage.domain === TCF_B1_DOMAIN
   const isCfrMatching = Boolean(isCfrReading && ceExercise && cfrMatchingFor(ceExercise))
+  const isPreparedTable = isCfrReading && ceExercise && cfrPreparedMatching(ceExercise.id)
   const cfrPair = isCfrReading && ceExercise ? cfrReadingPair(ceExercise) : undefined
-  const ceCanUseImage = Boolean(ceExercise && (cfrPair
+  const ceCanUseImage = Boolean(ceExercise && !isPreparedTable && (cfrPair
     ? cfrPair.every(({ exercise }) => ceArtFor(exercise, true))
     : (isCscReading || isCfrReading || curriculumReading) && ceArtFor(ceExercise, isCfrReading)))
-  const falcLevel = ceExercise && (isCscReading || isCfrReading || isB1Reading) && ceFalcTextFor(ceExercise)
+  const falcLevel = ceExercise && !isPreparedTable && (isCscReading || isCfrReading || isB1Reading) && ceFalcTextFor(ceExercise)
     ? isB1Reading ? 'B1.1' : isCfrReading ? 'A2.1' : 'A1.1'
     : undefined
   const preferredCeFormat = activeBlock.tcfCeFormat ?? (activePage.domain === 'société' ? 'image' : 'texte')

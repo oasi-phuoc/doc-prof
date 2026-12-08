@@ -4706,7 +4706,15 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-cfr-people-instruction{margin:6px 0 3px}
 .tcf-cfr-people-instruction strong{color:var(--purple)}
 .tcf-cfr-people thead th{font-weight:800}
-.tcf-cfr-people tbody :is(th,td){height:calc(2lh + 6px)}
+.tcf-cfr-people tbody :is(th,td){height:calc(1.85lh + 6px)}
+.tcf-cfr-documents[data-prepared-matching] .tcf-cfr-people tbody :is(th,td){height:calc(1.5lh + 5px)}
+.worksheet-sheet:has(> .doc-header) .tcf-cfr-documents:has(.tcf-cfr-people){font-size:.8em;line-height:1.25}
+.a5-half .tcf-cfr-documents{font-size:.85em;line-height:1.25}
+.worksheet-sheet:has(> .doc-header) .tcf-cfr-documents .tcf-cfr-people tbody :is(th,td){
+  height:calc(1.25lh + 5px)
+}
+:is(.a5-half,.worksheet-sheet:has(> .doc-header)) .tcf-cfr-cards{gap:4px}
+:is(.a5-half,.worksheet-sheet:has(> .doc-header)) .tcf-cfr-card{padding:4px 6px}
 .tcf-cfr-people thead th:last-child{width:22%}
 .tcf-cfr-people .tcf-assoc-letter{color:var(--purple)}
 .tcf-cfr-documents .tcf-ce-art img{max-height:none}

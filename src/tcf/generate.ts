@@ -649,6 +649,9 @@ function finishTcfExercise(
 ): TcfExercise | undefined {
   if (!ex) return undefined
   if (config.domain === TCF_CSC_DOMAIN && ex.competence === 'CE') ex = refreshCscCeSupport(ex)
+  if (config.domain === 'tcf-cfr' && ex.competence === 'CE' && cfrMatchingFor(ex)) {
+    return { ...ex, questions: [] }
+  }
   // CE non édité : appliquer le nombre de questions choisi (ordre banque).
   const limited = !edited && ex.competence === 'CE'
     ? (config.domain === 'tcf-cfr' ? limitCfrReadingPair(ex, config.tcfQuestionCount) : undefined) ??

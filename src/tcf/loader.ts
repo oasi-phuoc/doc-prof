@@ -1,5 +1,6 @@
 import { normalizeEditorialBank } from './editorial-json.mjs'
-import { TCF_CSC_DOMAIN, TCF_NIVEAUX, tcfPosition, tcfSlotShownInMenu, type TcfSlotMeta } from './catalog'
+import { TCF_CFR_DOMAIN, TCF_CSC_DOMAIN, TCF_NIVEAUX, tcfPosition, tcfSlotShownInMenu, type TcfSlotMeta } from './catalog'
+import { cfrMatchingPrimaryId, cfrPreparedMatching } from './cfr-ce-documents'
 import CSC_QUESTIONS from './content/ce-csc-questions.json'
 import {
   tcfCeEntriesWithTag,
@@ -64,8 +65,14 @@ const CSC_READING_BANK = new Map(BANK.flatMap((exercise) => {
   return [[exercise.id, expanded] as const]
 }))
 
-const exerciseForDomain = (exercise: TcfExercise, domain?: string): TcfExercise =>
-  domain === TCF_CSC_DOMAIN ? CSC_READING_BANK.get(exercise.id) ?? exercise : exercise
+const exerciseForDomain = (exercise: TcfExercise, domain?: string): TcfExercise => {
+  if (domain === TCF_CSC_DOMAIN) return CSC_READING_BANK.get(exercise.id) ?? exercise
+  if (domain === TCF_CFR_DOMAIN && cfrPreparedMatching(exercise.id)) {
+    const theme = exercise.theme?.replace(/\s+- partie [12]$/u, '')
+    if (theme !== exercise.theme) return { ...exercise, theme }
+  }
+  return exercise
+}
 
 export function tcfBank(
   niveau: TcfNiveau,
@@ -76,6 +83,7 @@ export function tcfBank(
   return BANK.filter(
     (ex) =>
       ex.niveau === niveau &&
+      (domain !== TCF_CFR_DOMAIN || cfrMatchingPrimaryId(ex.id) === ex.id) &&
       (competence == null || ex.competence === competence) &&
       (typeExercice == null || ex.type_exercice === typeExercice),
   ).map((exercise) => exerciseForDomain(exercise, domain))

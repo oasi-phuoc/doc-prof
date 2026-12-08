@@ -1,5 +1,6 @@
 import type { TcfCeExercise } from './types'
 import { TCF_CFR_CE_DEFAULT_QUESTIONS } from './ce-questions'
+import preparedTables from './content/ce-cfr-associations.json'
 
 const numberedHeading = /^(Document|Jeu|Menu|Atelier|Stage|Club|Exposé|Activité|Étape|Musée|Plat|Offre|Cadeau|Annonce|Sortie)\s+(?:n[°ºo]\s*)?(\d+)(?:\s*[-–—:.]\s*|\s*$)/iu
 const profileHeading = /^(Vos amis|Les personnes)\s*:?$/iu
@@ -9,6 +10,9 @@ const questionDocument = /^Document\s+(\d+)\s*[—–.\-:]?\s*/iu
 type Profile = { letter: string; text: string }
 type Card = { label: string; number: number; heading: string; text: string }
 type Documents = { intro: string; cards: Card[]; profileTitle?: string; profiles: Profile[] }
+
+type PreparedTable = { ids: string[]; label?: string; documents: string[]; phrases: [number, string][] }
+const preparedById = new Map((preparedTables as PreparedTable[]).flatMap(table => table.ids.map(id => [id, table] as const)))
 
 export function cfrNumberedDocuments(text: string): Documents | undefined {
   const cards: Card[] = []
@@ -43,7 +47,7 @@ export function cfrNumberedDocuments(text: string): Documents | undefined {
 
 /** Deux documents autonomes, avec des questions rattachées à chacun dans la banque. */
 export function cfrReadingPair(exercise: TcfCeExercise) {
-  if (exercise.type_exercice !== 'annonce') return undefined
+  if (exercise.type_exercice !== 'annonce' || preparedById.has(exercise.id)) return undefined
   const documents = cfrNumberedDocuments(exercise.support.texte)
   if (documents?.cards.length !== 2 || documents.profiles.length) return undefined
   const cardNumbers = new Set(documents.cards.map(card => card.number))
@@ -124,14 +128,36 @@ const associations: Record<string, { answers: Record<string, number>; edits: Par
   },
 }
 
-export function cfrMatchingFor(exercise: TcfCeExercise, documents = cfrNumberedDocuments(exercise.support.texte)) {
+export function cfrPreparedMatching(exerciseId: string) {
+  return preparedById.has(exerciseId)
+}
+
+export function cfrMatchingPrimaryId(exerciseId: string) {
+  return preparedById.get(exerciseId)?.ids[0] ?? exerciseId
+}
+
+export function cfrMatchingFor(exercise: TcfCeExercise, documents?: Documents) {
+  const prepared = preparedById.get(exercise.id)
+  if (prepared) {
+    const label = prepared.label ?? 'Document'
+    const cards = prepared.documents.map((text, index) => ({ label, number: index + 1, heading: `${label} ${index + 1}`, text }))
+    const profiles: Profile[] = []
+    const answers: Record<string, number> = {}
+    for (const [index, [number, text]] of prepared.phrases.entries()) {
+      const letter = 'ABCDEFGH'[index]!
+      profiles.push({ letter, text })
+      if (number > 0) answers[letter] = number
+    }
+    return { label, answers, profiles, documents: { intro: '', cards, profileTitle: 'Les personnes', profiles } }
+  }
   const association = associations[exercise.id]
+  documents ??= association ? cfrNumberedDocuments(exercise.support.texte) : undefined
   if (!association || !documents || documents.cards.length !== 6 || documents.profiles.length !== 8) return undefined
   if (documents.cards.some((card, index) => card.number !== index + 1)
     || documents.profiles.some((profile, index) => profile.letter !== 'ABCDEFGH'[index])) return undefined
   const label = documents.cards[0].label
   return {
-    label, answers: association.answers,
+    label, answers: association.answers, documents,
     profiles: documents.profiles.map(profile => ({ ...profile, text: association.edits[profile.letter] ?? profile.text })),
   }
 }
