@@ -83,23 +83,23 @@
 .calculation-chain li:not(:last-child)::after { content: '→'; position: absolute; right: -.47em; top: .27em; color: #1f526c; font-weight: 800; }
 .calculation-chain li:nth-child(4n)::after { content: '↙'; right: .1em; top: auto; bottom: -.8em; }
 .exercise-item:nth-child(2n) .calculation-chain li { background: #fff7ed; border-color: #c38758; }
-.sheet-body:has(> :is([data-exercise-type="addition-images-iii"], [data-exercise-type="addition-peche-aux-resultats"], [data-exercise-type="addition-images-abeille"])):has(+ .doc-footer) {
+.sheet-body:has(> :is([data-exercise-type="addition-images-iii"], [data-exercise-type="addition-peche-aux-resultats"], [data-exercise-type="addition-images-abeille"], [data-exercise-type="addition-ecureuil"])):has(+ .doc-footer) {
   padding-block-end: 25px;
 }
-.sheet-body > :is([data-exercise-type="addition-images-iii"], [data-exercise-type="addition-peche-aux-resultats"], [data-exercise-type="addition-images-abeille"]),
-.sheet-body :is([data-exercise-type="addition-images-iii"], [data-exercise-type="addition-peche-aux-resultats"], [data-exercise-type="addition-images-abeille"]) .exercise-grid {
+.sheet-body > :is([data-exercise-type="addition-images-iii"], [data-exercise-type="addition-peche-aux-resultats"], [data-exercise-type="addition-images-abeille"], [data-exercise-type="addition-ecureuil"]),
+.sheet-body :is([data-exercise-type="addition-images-iii"], [data-exercise-type="addition-peche-aux-resultats"], [data-exercise-type="addition-images-abeille"], [data-exercise-type="addition-ecureuil"]) .exercise-grid {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
   min-height: 0;
 }
-.sheet-body :is([data-exercise-type="addition-images-iii"], [data-exercise-type="addition-peche-aux-resultats"], [data-exercise-type="addition-images-abeille"]) .exercise-item {
+.sheet-body :is([data-exercise-type="addition-images-iii"], [data-exercise-type="addition-peche-aux-resultats"], [data-exercise-type="addition-images-abeille"], [data-exercise-type="addition-ecureuil"]) .exercise-item {
   flex: 1 1 0;
   align-self: stretch;
   align-items: stretch;
   min-height: 0;
 }
-.sheet-body :is([data-exercise-type="addition-images-iii"], [data-exercise-type="addition-peche-aux-resultats"], [data-exercise-type="addition-images-abeille"]) .item-content { display: flex; }
+.sheet-body :is([data-exercise-type="addition-images-iii"], [data-exercise-type="addition-peche-aux-resultats"], [data-exercise-type="addition-images-abeille"], [data-exercise-type="addition-ecureuil"]) .item-content { display: flex; }
 .bubble-sums {
   --bubble-character-width: 88.5mm;
   --bubble-character-height: 66mm;

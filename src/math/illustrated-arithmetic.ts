@@ -187,8 +187,13 @@ export function illustratedArithmeticItems(type: string, count: number, rng: Rng
   if (op) {
     const pairs = op === '+' ? Array.from({ length: 11 }, (_, a) => [a, 10 - a] as const)
       : Array.from({ length: 10 }, (_, a) => Array.from({ length: 10 }, (_, b) => [a + 1, b + 1] as const)).flat()
-    return shuffle(rng, pairs).slice(0, count).map(([a, b]) => {
-      const [left, missing, result] = op === '+' ? [a, b, 10] : op === '−'
+    const selected = shuffle(rng, pairs).slice(0, count)
+    if (op === '+' && count > selected.length) {
+      const more = [8, 9].flatMap(total => Array.from({ length: total + 1 }, (_, a) => [a, total - a] as const))
+      selected.push(...shuffle(rng, more).slice(0, count - selected.length))
+    }
+    return selected.map(([a, b]) => {
+      const [left, missing, result] = op === '+' ? [a, b, a + b] : op === '−'
         ? [a + b, b, a] : op === '×' ? [a, b, a * b] : [a * b, b, a]
       const first = Math.max(op === '+' ? 0 : 1, missing - int(rng, 0, 3))
       return {

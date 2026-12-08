@@ -204,7 +204,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const santeBodyGame = activeBlock.exerciseType === BODY_GAME_TYPE
   const santeLevel = santeBodyGame ? activeBlock.santeBodyGameLevel ?? 'A1' : santeMenuLevel
   const numeracyVariants = NUMERACY_VARIANTS[activeBlock.exerciseType as NumeracyVariantType]
-  const comparisonFormat = activePage.domain === 'algèbre' && activeBlock.exerciseType === 'nombres-comparer'
+  const compareSums = activeBlock.exerciseType === 'addition-comparer'
+  const comparisonFormat = activePage.domain === 'algèbre' && (compareSums || activeBlock.exerciseType === 'nombres-comparer')
   const workshopVariants = WORKSHOP_VARIANTS[activeBlock.exerciseType as GeometryWorkshopType]
   const hasVariant = Boolean(isCountingCollection || numeracyVariants || comparisonFormat || workshopVariants || activeBlock.exerciseType === BAG_SUBTRACT ||
     [CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, COMPLETE_FIGURES, SHAPE_REASONS,
@@ -603,9 +604,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               )}
               {comparisonFormat && (
-                <SelectBox label="Format de réponse" value={activeBlock.numeracyVariant ?? 'pastilles'}
+                <SelectBox label={compareSums ? 'Variante' : 'Format de réponse'} value={activeBlock.numeracyVariant ?? (compareSums ? 'ligne' : 'pastilles')}
                   onChange={numeracyVariant => updatePage({ numeracyVariant, libreInstruction: undefined })}>
-                  <option value="pastilles">Pastilles à colorier</option>
+                  <option value="pastilles">Symboles à entourer</option>
                   <option value="ligne">Trait pour écrire le symbole</option>
                 </SelectBox>
               )}

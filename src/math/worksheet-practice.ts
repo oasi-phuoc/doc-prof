@@ -470,7 +470,9 @@ export function isWorksheetPractice(type: string): boolean {
 
 export const worksheetPracticeTypes: ExerciseType[] = Object.entries(definitions).map(([id, [topic, label, instruction]]) => ({
   id, topic, label, description: instruction, instruction,
-  visual: 'texte', supportsNumberRange: false, preferredColumns: 1, preferredCount: 1, maxCount: 12,
+  visual: 'texte', supportsNumberRange: false,
+  preferredColumns: id.endsWith('-nombres-prioritaires') ? 2 : 1,
+  preferredCount: id.endsWith('-nombres-prioritaires') ? 2 : 1, maxCount: 12,
 }))
 
 export function worksheetPracticeItems(type: string, count: number, rng: Rng, level: Difficulty): MathItem[] | undefined {

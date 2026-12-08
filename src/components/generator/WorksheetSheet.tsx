@@ -1,4 +1,4 @@
-import { pictureMathTypes } from '@/math/arithmetic-pictures'
+import { ADDITION_MENTAL, ADDITION_MENTAL_VARIANTS, pictureMathTypes } from '@/math/arithmetic-pictures'
 import { MentalTable } from '@/components/item-view/mental-practice'
 import { isMentalTable } from '@/math/mental-practice'
 import { picturePracticeCapacity } from '@/math/picture-exercise-catalog'
@@ -21,6 +21,7 @@ import { StudyTheoryLayout } from './StudyTheoryLayout'
 import '@/logistique-pq/worksheet.css'
 import { ExerciseFrame } from '@/components/math/ExerciseFrame'
 import { renderSheetCopy } from '@/components/sheet-copy'
+import { ADDITION_COLUMN, LEGACY_ADDITION_COLUMN } from '@/math/column-arith'
 import { ItemView, tokenizeAlgebra } from '@/components/ItemView'
 import { WorksheetSettings, WorksheetSettingsScope } from './WorksheetSettings'
 import {
@@ -447,6 +448,7 @@ export function WorksheetSheet({
           )
           const acmActivity = block.items.find((item) => item.acm)?.acm
           const blockHeading = block.title
+          const mentalExample = block.additionMentalVariant && ADDITION_MENTAL_VARIANTS[block.additionMentalVariant].example
           const showBlockTitle = !acmActivity || !showHeader ||
             (institutional.documentTitle.trim() || page.title) !== blockHeading
           const sideProblemInstruction = cfrSideProblemInstruction(block)
@@ -589,7 +591,8 @@ export function WorksheetSheet({
                     <p className="exercise-instruction">{renderSheetCopy(instructionText, true)}</p>
                   ) : null)}
                   {cscCopy?.example ? <p className="csc-decompose-example">{cscCopy.example}</p> : null}
-                  {block.exerciseType === 'addition-decompose' ? <DecomposeExample op="+" /> : null}
+                  {block.exerciseType === ADDITION_MENTAL && (mentalExample
+                    ? <p className="decompose-example" aria-label="Exemple">{mentalExample}</p> : <DecomposeExample op="+" />)}
                   {block.exerciseType === 'soustraction-decompose' ? <DecomposeExample op="−" /> : null}
                   {block.givens && block.givens.length > 0 ? (
                     <p className="sheet-givens" aria-label="Valeurs des variables">
@@ -745,6 +748,7 @@ export function WorksheetSheet({
                         : pyramid ? pyramid.example ? 'Exemple' : `Question ${sourceIndex}` : `Question ${sourceIndex + 1}`}
                       mode={mode}
                       showSolidDrawingExample={!evalMode && sourceIndex === 0}
+                      centerColumnHeading={block.exerciseType === ADDITION_COLUMN || block.exerciseType === LEGACY_ADDITION_COLUMN}
                       itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
                       seriesNumber={/^tcm-csc-ex16$/.test(block.exerciseType)||/^tcm-cfr-ex16$/.test(block.exerciseType)?index+itemOffset+1:undefined}
                       hideNumber={block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS || item.illustratedArithmetic?.kind === 'fishing' || item.pictureMath?.kind === 'bee' || item.pictureMath?.kind === 'thirty' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) || /^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}

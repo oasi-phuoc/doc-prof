@@ -1,6 +1,5 @@
 import { oralRoleInformation, oralSentences, roleLabel, type OralCorrectionExercise } from './interaction-lines'
 import { oralVisualDescription, oralVisualVocabulary } from './oral-visual-description'
-import { threeThemeImageSrc } from './three-themes-images'
 import { tcfImageSrc } from './media'
 
 type Observation = { question: string; answer?: string; steps?: string[]; points?: string[]; habits?: string }
@@ -34,7 +33,7 @@ function numberedActions(captions: string[], description: string, imageCount: nu
 
 export function oralDescription(exercise: OralCorrectionExercise, sourceOverrides: Readonly<Record<string, string>> = {}): {
   images: string[]
-  themes?: { title: string; images: string[]; captions: string[] }[]
+  themeQuestions?: { title: string; questions: string[] }[]
   observations: Observation[]
   vocabulary?: string[]
 } {
@@ -49,17 +48,11 @@ export function oralDescription(exercise: OralCorrectionExercise, sourceOverride
     ] }
   }
   if (exercise.type_exercice === 'trois_themes') {
-    const themes = exercise.support.themes.map(({ theme, images }) => ({ title: theme, images,
-      captions: images.map(src => {
-        const entry = oralVisualDescription(actualImage(threeThemeImageSrc(src)))
-        return entry?.caption ? asSentence(entry.caption) : ''
-      }),
+    const themeQuestions = exercise.support.themes.map(({ theme, exemples_questions }) => ({
+      title: theme,
+      questions: [...new Set(exemples_questions.map(question => question.trim()).filter(Boolean))].slice(0, 8),
     }))
-    return { images: [], themes, observations: [
-      { question: 'Quels thèmes voyez-vous ?', answer: themes.map(({ title }) => roleLabel(title)).join(' · ') },
-      { question: 'Quels détails pouvez-vous décrire ?', answer: 'Décrivez un détail visible dans chaque groupe. Vous pouvez dire « Il y a… » pour nommer un objet et « La personne fait… » pour dire ce qu’elle fait.' },
-      { question: 'Comment commencer le dialogue ?', answer: 'Choisissez une image. Posez une question sur son thème. Écoutez la réponse, puis passez au thème suivant.' },
-    ] }
+    return { images: [], observations: [], themeQuestions }
   }
   if (exercise.type_exercice === 'entretien') {
     const points = exercise.support.questions.filter(question => question.trim()).slice(0, 8)

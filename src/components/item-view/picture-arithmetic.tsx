@@ -90,7 +90,8 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
   if (activity.kind === 'maze' || activity.kind === 'paths') return <SquareMaze activity={activity} show={show} />
   if (activity.kind === 'pyramid') {
     let offset = activity.rows.flat().length
-    return <div className="picture-pyramid">
+    const hexagons = activity.shape === 'hexagone'
+    return <div className="picture-pyramid" data-shape={hexagons ? 'hexagone' : 'carre'}>
       {activity.example && <p><strong>Exemple</strong></p>}
       {[...activity.rows].reverse().map((row) => {
         offset -= row.length
@@ -102,6 +103,13 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
               <span>{below[i]} + {below[i + 1]}</span><span>= {number}</span>
             </span>
           ) : given || show ? number : undefined
+          if (hexagons) return <span key={i} className={`picture-answer pyramid-hexagon${given ? ' is-given' : ''}`}
+            aria-label={value == null ? 'Réponse' : undefined}>
+            <svg viewBox="0 0 40 36" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="20,1 39,9 39,27 20,35 1,27 1,9" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <span className="pyramid-hexagon-value">{value}</span>
+          </span>
           return <PictureAnswer key={i} className={given ? 'is-given' : ''} value={value} />
         })}</div>
       })}

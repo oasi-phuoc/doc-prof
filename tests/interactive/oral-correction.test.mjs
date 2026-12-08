@@ -60,6 +60,11 @@ test('every TPF task with two speakers uses the oral correction and argumentatio
       }
       assert.equal(sources.length, 1, sheet.exerciseType)
       const turns = interactionTurns(sources[0].exercise, true)
+      if (sources[0].exercise.type_exercice === 'trois_themes') {
+        assert.deepEqual(turns, [])
+        assert.equal(oralDescription(sources[0].exercise).themeQuestions.length, 3)
+        continue
+      }
       assert.deepEqual(new Set(turns.map(({ speaker }) => speaker)), new Set(['examinateur', 'eleve']))
       if (sheet.exerciseType === 'tpf-po-argumentation') {
         assert.deepEqual(turns.map(({ speaker }) => speaker), ['examinateur', 'eleve', 'examinateur', 'eleve', 'examinateur', 'eleve'])
@@ -68,7 +73,7 @@ test('every TPF task with two speakers uses the oral correction and argumentatio
   }
 })
 
-test('the three selected themes keep their actual images and their order in CSC, CFR and TPF', () => {
+test('the three selected themes keep their images and get their own possible questions in CSC, CFR and TPF', () => {
   for (const [domain, typeId, difficulty, tcfBankId] of [
     ['tcf-csc', 'tcf-po', 'facile', 'tcf-a0a1-po-trois-themes'],
     ['tcf-cfr', 'tcf-po', 'moyen', 'tcf-a1a2-po-trois-themes'],
@@ -78,17 +83,28 @@ test('the three selected themes keep their actual images and their order in CSC,
       const [sheet] = buildWorksheets([config(domain, typeId, { difficulty, tcfBankId, tcfAudioPickMode: 'libre' })], seed)
       const [{ exercise } = {}] = oralInteractionsOf(sheet)
       assert.equal(exercise?.type_exercice, 'trois_themes', domain)
-      const expected = exercise.support.themes.map(({ theme, images }) => ({ title: theme, images }))
+      const { themes } = exercise.support
       const description = oralDescription(exercise)
-      assert.equal(expected.length, 3)
-      assert.ok(expected.every(({ images }) => images.length === 4))
-      assert.deepEqual(description.themes.map(({ title, images }) => ({ title, images })), expected)
-      assert.ok(description.themes.every(({ captions }) => captions.length === 4 && captions.every(Boolean)))
-      const turns = interactionTurns(exercise, true)
-      assert.deepEqual(turns.map(({ topic }) => topic), expected.flatMap(({ title }) => Array(4).fill(title)))
-      assert.deepEqual(turns.map(({ speaker }) => speaker), Array.from({ length: 12 }, (_, index) => index % 2 ? 'examinateur' : 'eleve'))
+      assert.equal(themes.length, 3)
+      assert.ok(themes.every(({ images }) => images.length === 4))
+      assert.deepEqual(description.observations, [])
+      assert.deepEqual(description.themeQuestions, themes.map(({ theme, exemples_questions }) => ({
+        title: theme, questions: [...new Set(exemples_questions)].slice(0, 8),
+      })))
+      assert.ok(description.themeQuestions.every(({ questions }) => questions.length >= 4))
+      assert.deepEqual(interactionTurns(exercise, true), [])
     }
   }
+})
+
+test('the hospital visit gives the two speaking roles to the people in the room', () => {
+  const exercise = tcfBank('A0-A1', 'PO', 'image_interaction').find(({ id }) => id === 'tcf-a0a1-po-img-visite-hopital')
+  assert.equal(exercise.support.je_suis, 'la patiente hospitalisée')
+  assert.equal(exercise.support.vous_etes, 'la visiteuse qui apporte les fleurs')
+  const turns = interactionTurns(exercise, true)
+  assert.ok(turns.some(turn => turn.speaker === 'eleve' && turn.lines.some(line => line.includes('fleurs'))))
+  assert.ok(turns.some(turn => turn.speaker === 'examinateur' && turn.lines.some(line => line.includes('contente de vous voir'))))
+  assert.ok(turns.every(turn => !turn.lines.some(line => /chambre 12|troisième étage/u.test(line))))
 })
 
 test('the B1 mock oral interviews give a model answer for each listed question', () => {

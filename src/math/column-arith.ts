@@ -1,7 +1,26 @@
 /** Helpers arithmétiques en colonnes / fractions / décimaux (extrait de generate.ts). */
 import { int, type Rng } from './rng'
 import { roundToPlaces, type NumberRange } from './difficulty'
-import type { ArithOp, DivisionStep, MathItem, MissingPos } from './types'
+import type { ArithOp, DivisionStep, ExerciseBlock, MathItem, MissingPos } from './types'
+
+export const ADDITION_COLUMN = 'addition-colonne'
+export const LEGACY_ADDITION_COLUMN = 'addition-colonne-poser'
+export const ADDITION_COLUMN_VARIANTS = {
+  poses: { label: 'Nombres posés', instruction: 'Effectuez les additions en colonnes. Écrivez le résultat et les retenues.' },
+  'a-poser': { label: 'À poser', instruction: 'Posez les nombres dans le tableau, puis calculez.' },
+} as const
+export const ADDITION_GRID_MIN = 2
+export const ADDITION_GRID_MAX = 12
+export type AdditionColumnVariant = keyof typeof ADDITION_COLUMN_VARIANTS
+
+export function additionGridColumns(value = 7) {
+  return Number.isFinite(value) ? Math.max(ADDITION_GRID_MIN, Math.min(ADDITION_GRID_MAX, Math.trunc(value))) : 7
+}
+
+export function normalizeLegacyAdditionColumn<T extends ExerciseBlock>(block: T): T {
+  return block.exerciseType === LEGACY_ADDITION_COLUMN
+    ? { ...block, exerciseType: ADDITION_COLUMN, additionColumnVariant: 'a-poser' } : block
+}
 
 /**
  * Affichage scolaire FR : virgule, sans bruit binaire
@@ -347,6 +366,23 @@ function padDigitRow(row: string[] | undefined, width: number): string[] {
   const src = row ?? []
   if (src.length >= width) return src
   return [...Array.from({ length: width - src.length }, () => ''), ...src]
+}
+
+export function resizeAdditionColumns(items: MathItem[], columns?: number): MathItem[] {
+  const rows = (item: MathItem) => [item.digitsA, item.digitsB, item.digitsResult, item.carries]
+  let width = additionGridColumns(columns)
+  for (const item of items) {
+    width = Math.max(width, (item.decimalPlaces ?? 0) + 1)
+    for (const row of rows(item)) {
+      const first = row?.findIndex(digit => digit.trim() !== '') ?? -1
+      if (row && first >= 0) width = Math.max(width, row.length - first)
+    }
+  }
+  return items.map(item => {
+    if (item.layout !== 'column' && item.layout !== 'column-empty') return item
+    const [digitsA, digitsB, digitsResult, carries] = rows(item).map(row => padDigitRow(row?.slice(-width), width))
+    return { ...item, digitsA, digitsB, digitsResult, carries }
+  })
 }
 
 /** Pad à droite (décimales) puis à gauche (partie entière) pour aligner la virgule. */

@@ -21,7 +21,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.additionObject) return a5 ? 76 : 103
   if (item.pictureMath?.kind === 'thirty') return a5 ? 108 : 130
   if (block.exerciseType === pictureMathTypes.pyramid && item.pictureMath?.kind === 'pyramid') {
-    return item.pictureMath.rows.length * 35.4 + (item.pictureMath.example ? 40 : 15)
+    return item.pictureMath.rows.length * 42.2 + (item.pictureMath.example ? 40 : 15)
   }
   if (item.bagObject && item.op === '+') return a5 ? 118 : 112
   if (item.comparison?.kind === 'parcels') return a5 ? 40 : 90

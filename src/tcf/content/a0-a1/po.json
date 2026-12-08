@@ -1969,18 +1969,11 @@
       "je_suis": "l’électricien",
       "vous_etes": "un ou une locataire",
       "lieu": "au téléphone",
-      "vous_voulez": "signaler une coupure de courant dans votre appartement",
+      "vous_voulez": "expliquer la coupure de courant et faire réparer la lumière",
       "repliques": [
         {
-          "locuteur": "examinateur",
-          "texte": "Électricité Martin, bonjour !"
-        },
-        {
           "locuteur": "eleve",
-          "texte": "Bonjour monsieur. Je n’ai pas d’électricité chez moi.",
-          "variantes": [
-            "Bonjour. Il n’y a plus de courant dans mon appartement."
-          ]
+          "texte": "Allô, bonjour. La lumière ne marche plus dans ma cuisine."
         },
         {
           "locuteur": "examinateur",
@@ -1988,34 +1981,35 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "Depuis ce matin. La lumière ne marche pas."
+          "texte": "Depuis ce matin. Vous pouvez venir ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Et le frigo, il marche ?"
+          "texte": "Oui. Donnez-moi votre adresse, s’il vous plaît."
         },
         {
           "locuteur": "eleve",
-          "texte": "Non, rien ne marche.",
-          "variantes": [
-            "Non, le frigo ne marche pas."
-          ]
+          "texte": "J’habite au 12, rue du Lac. Je suis au deuxième étage."
         },
         {
           "locuteur": "examinateur",
-          "texte": "D’accord. Quelle est votre adresse ?"
+          "texte": "Je suis là. Montrez-moi le tableau électrique."
         },
         {
           "locuteur": "eleve",
-          "texte": "C’est rue du Lac 12, au deuxième étage."
+          "texte": "Il est ici. La lampe est juste au-dessus de nous."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Je viens à quatorze heures."
+          "texte": "Je regarde le tableau. Vous pouvez allumer la lampe maintenant ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Merci beaucoup. À tout à l’heure."
+          "texte": "Oui, elle s’allume ! Merci beaucoup."
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Avec plaisir. Bonne journée !"
         }
       ]
     },
@@ -2433,7 +2427,7 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, une dame âgée est assise à la table de son salon et elle prend le téléphone. Ensuite, elle parle avec la secrétaire du cabinet médical. Puis la dame et la secrétaire écrivent l’heure du rendez-vous. À la fin, la dame raccroche et elle est contente.",
+      "description_modele": "D’abord, une dame âgée prend le téléphone dans son salon. Ensuite, elle appelle le cabinet médical. Puis, elle note l’heure du rendez-vous dans son carnet. À la fin, elle raccroche avec le sourire.",
       "je_suis": "la secrétaire du cabinet médical",
       "vous_etes": "un patient ou une patiente",
       "lieu": "au téléphone",
@@ -2746,56 +2740,48 @@
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une jeune fille arrive dans une chambre d’hôpital avec des fleurs. Ensuite, elle donne le bouquet à la femme dans le lit. Puis la femme tient les fleurs et elle est contente. À la fin, les fleurs sont dans un vase et elles se tiennent la main.",
-      "je_suis": "l’infirmier ou l’infirmière",
-      "vous_etes": "un visiteur ou une visiteuse",
-      "lieu": "à l’hôpital",
-      "vous_voulez": "rendre visite à une personne de votre famille",
+      "je_suis": "la patiente hospitalisée",
+      "vous_etes": "la visiteuse qui apporte les fleurs",
+      "lieu": "dans une chambre d’hôpital",
+      "vous_voulez": "prendre des nouvelles de la patiente et lui offrir les fleurs",
       "repliques": [
         {
-          "locuteur": "examinateur",
-          "texte": "Bonjour ! Je peux vous aider ?"
-        },
-        {
           "locuteur": "eleve",
-          "texte": "Bonjour. Je viens voir ma mère, Madame Costa.",
+          "texte": "Bonjour ! Comment allez-vous aujourd’hui ?",
           "variantes": [
-            "Bonjour, je voudrais voir Madame Costa, c’est ma mère."
+            "Bonjour ! Vous vous sentez mieux ?"
           ]
         },
         {
           "locuteur": "examinateur",
-          "texte": "Elle est dans la chambre 12, au troisième étage."
+          "texte": "Bonjour ! Je vais mieux. Je suis contente de vous voir."
         },
         {
           "locuteur": "eleve",
-          "texte": "Merci. Comment va-t-elle ?"
-        },
-        {
-          "locuteur": "examinateur",
-          "texte": "Elle va mieux aujourd’hui. Elle peut avoir des visites."
-        },
-        {
-          "locuteur": "eleve",
-          "texte": "Je peux lui donner des fleurs ?",
+          "texte": "Je vous ai apporté des fleurs.",
           "variantes": [
-            "J’ai des fleurs pour elle. C’est possible ?"
+            "Ces fleurs sont pour vous."
           ]
         },
         {
           "locuteur": "examinateur",
-          "texte": "Oui, bien sûr. Je vous donne un vase."
+          "texte": "Merci beaucoup ! Elles sont très belles."
         },
         {
           "locuteur": "eleve",
-          "texte": "Merci. Les visites finissent à quelle heure ?"
+          "texte": "Je mets les fleurs dans le vase ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "À vingt heures."
+          "texte": "Oui, merci. Posez le vase près de la fenêtre, s’il vous plaît."
         },
         {
           "locuteur": "eleve",
-          "texte": "D’accord. Merci beaucoup."
+          "texte": "Je peux m’asseoir près de vous ?"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Bien sûr. Restez un moment avec moi."
         }
       ]
     },
@@ -2913,7 +2899,7 @@
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme entre dans une boutique de cadeaux et parle avec la vendeuse. Ensuite, la vendeuse lui montre un grand livre de photos. Puis, l’homme tient une tasse et la vendeuse lui montre une boîte de chocolats. À la fin, l’homme paie par carte et le cadeau est dans un paquet rouge.",
-      "je_suis": "le vendeur",
+      "je_suis": "la vendeuse de la boutique de cadeaux",
       "vous_etes": "un client ou une cliente",
       "lieu": "dans une boutique de cadeaux d’un centre commercial",
       "vous_voulez": "acheter un petit cadeau d’anniversaire pour un collègue",
@@ -3772,8 +3758,8 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, un homme avec un sac de sport parle à l’employée au guichet de la piscine, et son ami attend derrière. Ensuite, l’employée montre l’horloge pour expliquer les heures d’ouverture. Puis, les deux amis sont devant le guichet et l’homme montre deux doigts : il veut deux entrées. À la fin, il donne un billet de banque à l’employée pour payer.",
-      "je_suis": "l’employé de la piscine",
+      "description_modele": "D’abord, deux amis se présentent au guichet de la piscine. Ensuite, l’employée montre l’horloge. Puis, l’homme lève deux doigts pour demander deux entrées. À la fin, il présente sa carte au guichet.",
+      "je_suis": "l’employée de la piscine",
       "vous_etes": "un client ou une cliente",
       "lieu": "à l’entrée de la piscine de Fribourg",
       "vous_voulez": "acheter deux entrées pour vous et votre ami",
@@ -3784,46 +3770,27 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "Bonjour, quelles sont les heures d’ouverture de la piscine ?",
-          "variantes": [
-            "Bonjour, la piscine est ouverte jusqu’à quelle heure ?"
-          ]
+          "texte": "Bonjour, à quelle heure ferme la piscine ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Nous sommes ouverts tous les jours de 9 h à 20 h."
+          "texte": "Nous fermons à 20 h."
         },
         {
           "locuteur": "eleve",
-          "texte": "Combien coûte l’entrée pour un adulte ?"
+          "texte": "Deux entrées pour adultes, s’il vous plaît."
         },
         {
           "locuteur": "examinateur",
-          "texte": "8 francs pour un adulte."
+          "texte": "Bien sûr. C’est 8 francs par personne."
         },
         {
           "locuteur": "eleve",
-          "texte": "Et pour un enfant ?"
+          "texte": "Ça fait 16 francs. Je peux payer par carte ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "4 francs pour un enfant de moins de 16 ans."
-        },
-        {
-          "locuteur": "eleve",
-          "texte": "Mon ami et moi, nous sommes adultes. Deux entrées adulte, s’il vous plaît."
-        },
-        {
-          "locuteur": "examinateur",
-          "texte": "Très bien, ça fait 16 francs."
-        },
-        {
-          "locuteur": "eleve",
-          "texte": "Voilà 20 francs."
-        },
-        {
-          "locuteur": "examinateur",
-          "texte": "Voici 4 francs. Les vestiaires sont à droite."
+          "texte": "Oui, présentez votre carte ici. Les vestiaires sont à droite."
         },
         {
           "locuteur": "eleve",
@@ -3939,7 +3906,7 @@
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme arrive à la billetterie et dit bonjour à la caissière. Ensuite, la caissière montre les affiches des concerts et l’homme réfléchit. Puis, il regarde le plan de la salle sur l’écran et il choisit une place. À la fin, il paie par carte et la caissière lui donne son billet.",
-      "je_suis": "le caissier",
+      "je_suis": "la caissière de la salle de concert",
       "vous_etes": "un client ou une cliente",
       "lieu": "à la billetterie d’un grand magasin à Lausanne",
       "vous_voulez": "acheter un billet pour un concert ce week-end",
@@ -4025,7 +3992,7 @@
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme avec un grand sac à dos arrive à l’accueil du camping et dit bonjour à l’employée. Ensuite, l’employée montre les douches et la prise électrique. Puis, elle montre la piscine du camping et l’homme est content. À la fin, il paie avec des billets de banque.",
-      "je_suis": "l’employé du camping",
+      "je_suis": "l’employée du camping",
       "vous_etes": "un client ou une cliente",
       "lieu": "à l’accueil d’un camping en Valais",
       "vous_voulez": "réserver une place pour votre tente pendant trois nuits",
@@ -4075,7 +4042,7 @@
         },
         {
           "locuteur": "examinateur",
-          "texte": "Oui, 90 francs, s’il vous plaît."
+          "texte": "Oui, 90 francs. Voici le plan du camping."
         },
         {
           "locuteur": "eleve",
@@ -5888,7 +5855,7 @@
       "je_suis": "le serveur",
       "vous_etes": "un client ou une cliente",
       "lieu": "dans un café à Montreux",
-      "vous_voulez": "prendre le petit-déjeuner avec votre famille",
+      "vous_voulez": "prendre le petit-déjeuner au café",
       "repliques": [
         {
           "locuteur": "examinateur",
@@ -5896,56 +5863,39 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "Bonjour, qu’est-ce que vous avez pour le petit-déjeuner ?"
+          "texte": "Bonjour. Qu’est-ce que vous proposez pour le petit-déjeuner ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Nous avons des croissants, des tartines de confiture, des jus de fruits et des boissons chaudes."
+          "texte": "Nous avons des croissants, des tartines, du jus d’orange et des boissons chaudes."
         },
         {
           "locuteur": "eleve",
-          "texte": "Le menu petit-déjeuner coûte combien ?",
-          "variantes": [
-            "Combien coûte un croissant ?"
-          ]
+          "texte": "Vous avez un menu avec une tartine ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Le menu coûte 12 francs : une boisson chaude, un jus d’orange et deux croissants ou une tartine."
+          "texte": "Oui, le menu coûte 12 francs. Il y a une boisson chaude, un jus d’orange et une tartine."
         },
         {
           "locuteur": "eleve",
-          "texte": "Je prends le menu avec un chocolat chaud et une tartine, s’il vous plaît.",
-          "variantes": [
-            "Un café et un croissant, s’il vous plaît."
-          ]
+          "texte": "Je prends le menu avec un chocolat chaud, s’il vous plaît."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Et pour vos parents ?"
+          "texte": "Voilà votre chocolat, votre jus d’orange et votre tartine. Bon appétit !"
         },
         {
           "locuteur": "eleve",
-          "texte": "Deux menus avec un café et des croissants, s’il vous plaît."
+          "texte": "Merci. Je peux payer par carte au comptoir ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Voilà ! Bon appétit."
+          "texte": "Oui, bien sûr. Ça fait 12 francs."
         },
         {
           "locuteur": "eleve",
-          "texte": "Merci. L’addition, s’il vous plaît."
-        },
-        {
-          "locuteur": "examinateur",
-          "texte": "Ça fait 36 francs."
-        },
-        {
-          "locuteur": "eleve",
-          "texte": "Voilà. Merci, au revoir !",
-          "variantes": [
-            "Je peux payer par carte ?"
-          ]
+          "texte": "Voilà. Merci, au revoir !"
         }
       ]
     },
@@ -6226,11 +6176,11 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, une femme en veste jaune entre dans un magasin de vélos, au bord du lac, et elle dit bonjour au loueur. Ensuite, le loueur lui montre les vélos : un vélo de ville, un VTT et un tandem. Puis, la femme et le loueur prennent deux vélos pour la promenade. À la fin, la femme paie avec sa carte et elle donne sa carte d’identité.",
+      "description_modele": "D’abord, une femme entre chez un loueur de vélos près du lac. Il lui montre différents vélos. Ensuite, elle essaie un vélo. Le loueur roule à côté d’elle. À la fin, elle paie au comptoir.",
       "je_suis": "le loueur de vélos",
-      "vous_etes": "un client ou une cliente",
+      "vous_etes": "une cliente qui veut faire le tour du lac",
       "lieu": "dans un magasin de location de vélos, à Neuchâtel",
-      "vous_voulez": "louer des vélos pour faire le tour du lac en famille",
+      "vous_voulez": "essayer et louer un vélo pour faire le tour du lac",
       "repliques": [
         {
           "locuteur": "examinateur",
@@ -6238,49 +6188,35 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "Bonjour, nous voulons faire le tour du lac à vélo. Quels vélos est-ce que vous louez ?"
+          "texte": "Bonjour. Je voudrais louer un vélo pour faire le tour du lac."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Nous avons des vélos de ville, des VTT et des tandems."
+          "texte": "Voici un vélo de ville et un VTT. Vous voulez essayer le vélo de ville ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Combien coûte un vélo de ville ?",
-          "variantes": [
-            "Le tandem, c’est combien ?"
-          ]
+          "texte": "Oui, volontiers. On peut l’essayer dehors ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "10 francs l’heure ou 30 francs la journée."
+          "texte": "Oui, je prends un autre vélo et je viens avec vous."
         },
         {
           "locuteur": "eleve",
-          "texte": "Et le tandem ?"
+          "texte": "Celui-ci est confortable. Il coûte combien pour la journée ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "15 francs l’heure ou 45 francs la journée."
+          "texte": "30 francs. Il faut aussi une pièce d’identité."
         },
         {
           "locuteur": "eleve",
-          "texte": "Nous prenons deux vélos de ville et un tandem pour la journée, s’il vous plaît."
+          "texte": "Voilà ma carte d’identité. Je peux payer par carte ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Très bien. Ça fait 105 francs. Il faut aussi une pièce d’identité."
-        },
-        {
-          "locuteur": "eleve",
-          "texte": "Voilà ma carte d’identité. Je peux payer par carte ?",
-          "variantes": [
-            "Voilà. On rend les vélos à quelle heure ?"
-          ]
-        },
-        {
-          "locuteur": "examinateur",
-          "texte": "Oui. Les vélos sont à rendre avant 19 h. Bonne promenade !"
+          "texte": "Bien sûr. Rapportez le vélo avant 19 h. Bonne promenade !"
         },
         {
           "locuteur": "eleve",
@@ -6457,42 +6393,43 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, un homme arrive à l’arrêt de bus et regarde l’automate. Ensuite, il paie avec sa carte. Puis, il prend son ticket. À la fin, il monte dans le bus avec son billet.",
-      "je_suis": "un passant",
-      "vous_etes": "une personne qui prend le bus",
+      "description_modele": "D’abord, un homme arrive à l’arrêt de bus et regarde l’automate. Ensuite, il utilise l’écran. Puis, il prend son billet. À la fin, il monte dans le bus.",
+      "je_suis": "l’examinateur qui pose des questions sur les images",
+      "vous_etes": "la personne qui explique les étapes de l’achat",
       "lieu": "à l’arrêt de bus",
-      "vous_voulez": "acheter un billet de bus",
+      "vous_voulez": "expliquer comment acheter un billet et monter dans le bus",
       "repliques": [
         {
+          "locuteur": "examinateur",
+          "texte": "Où est le voyageur ?"
+        },
+        {
           "locuteur": "eleve",
-          "texte": "Pardon, comment on achète un billet ?",
-          "variantes": [
-            "Excusez-moi, vous pouvez m’aider avec l’automate ?"
-          ]
+          "texte": "Il est à l’arrêt de bus, devant l’automate."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Appuyez ici, puis payez avec votre carte."
+          "texte": "Que fait-il devant l’automate ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Comme ça ?"
+          "texte": "Il choisit son billet sur l’écran."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Oui. Prenez le ticket."
+          "texte": "Que prend-il dans l’automate ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Merci ! Je dois le valider ?"
+          "texte": "Il prend son billet."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Oui, dans le bus."
+          "texte": "Et sur la dernière image ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Parfait, merci !"
+          "texte": "Il monte dans le bus avec son billet."
         }
       ]
     },
@@ -6520,42 +6457,43 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, une femme arrive devant le distributeur. Ensuite, elle met sa carte. Puis, elle tape son code. À la fin, elle retire des billets et les range dans son portefeuille.",
-      "je_suis": "un agent de la banque",
-      "vous_etes": "un client ou une cliente",
+      "description_modele": "D’abord, la femme arrive devant le distributeur. Ensuite, elle insère sa carte. Puis, elle prend ce que le distributeur lui donne. À la fin, elle range les billets dans son portefeuille.",
+      "je_suis": "l’examinateur qui pose des questions sur les images",
+      "vous_etes": "la personne qui explique les étapes du retrait",
       "lieu": "devant le distributeur",
-      "vous_voulez": "retirer de l’argent",
+      "vous_voulez": "expliquer comment retirer de l’argent et ranger les billets",
       "repliques": [
         {
+          "locuteur": "examinateur",
+          "texte": "Où va la dame ?"
+        },
+        {
           "locuteur": "eleve",
-          "texte": "Pardon, le distributeur ne marche pas.",
-          "variantes": [
-            "Excusez-moi, comment on retire de l’argent ?"
-          ]
+          "texte": "Elle va devant le distributeur de billets."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Mettez votre carte, puis tapez votre code."
+          "texte": "Que fait-elle avec sa carte ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Combien je peux retirer ?"
+          "texte": "Elle la met dans le distributeur."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Choisissez le montant à l’écran."
+          "texte": "Qu’est-ce qu’elle vient chercher ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "D’accord. Merci !"
+          "texte": "Elle veut retirer de l’argent."
         },
         {
           "locuteur": "examinateur",
-          "texte": "N’oubliez pas votre carte."
+          "texte": "Que fait-elle sur la dernière image ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Oui, merci beaucoup."
+          "texte": "Elle range les billets dans son portefeuille."
         }
       ]
     },
@@ -6595,10 +6533,7 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "Bonjour. Je voudrais essayer ce pull.",
-          "variantes": [
-            "Bonjour, où sont les cabines ?"
-          ]
+          "texte": "Bonjour. Je voudrais essayer cette veste jaune."
         },
         {
           "locuteur": "examinateur",

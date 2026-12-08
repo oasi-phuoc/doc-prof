@@ -140,8 +140,8 @@ export const additionTheoryContent = {
     summary: ['Pars du total. Enlève le nombre connu.', 'Vérifie en refaisant l’addition.'],
   },
   colonne: {
-    title: 'Poser une addition',
-    objectives: ['Aligner les chiffres.', 'Calculer avec ou sans retenue.'],
+    title: 'L’addition en colonnes',
+    objectives: ['Placer chaque chiffre dans la bonne colonne.', 'Additionner de droite à gauche, avec ou sans retenue.'],
     legend: ['Dizaines', 'Unités', 'Résultat'],
     reminder: '10 unités font 1 dizaine.',
     scene: {
@@ -156,11 +156,11 @@ export const additionTheoryContent = {
       ],
     },
     words: [
-      { term: 'Colonne', meaning: 'Des chiffres les uns sous les autres.' },
-      { term: 'Retenue', meaning: 'Ici, 1 dizaine à reporter à gauche.' },
+      { term: 'Colonne', meaning: 'Les chiffres de même valeur sont les uns sous les autres.' },
+      { term: 'Retenue', meaning: 'Le nombre que tu reportes dans la colonne de gauche.' },
     ],
     rule: 'Aligne les unités. Commence par les unités.',
-    ruleExample: '4 + 3 = 7',
+    ruleExample: '27 + 15 = 42',
     worked: [
       'Pose 15 sous 27. Aligne les unités et les dizaines.',
       '7 + 5 = 12. Écris 2 dans les unités.',
@@ -192,6 +192,7 @@ export const additionTheoryContent = {
       right: '27 + 15 = 42',
       explanation: 'Ajoute aussi la retenue.',
     },
-    summary: ['Aligne les chiffres. Commence à droite.', 'Si besoin, reporte la retenue à gauche.'],
+    summary: ['Aligne les unités, les dizaines et les centaines. Commence à droite.',
+      'Écris un chiffre sous le trait. Si tu as une retenue, ajoute-la dans la colonne de gauche.'],
   },
 } satisfies Record<'decomposition' | 'trou' | 'colonne', AdditionTheoryContent>

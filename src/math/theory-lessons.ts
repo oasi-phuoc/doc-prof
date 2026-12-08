@@ -173,7 +173,7 @@ const baseTheoryLessons: Record<string, MathTheoryCourse> = {
   addition: {
     ...simple.addition,
     continuation: [simple.additionGap, {
-      title: 'Poser une addition',
+      title: 'L’addition en colonnes',
       heading: 'Comment additionner ?',
       goal: 'Je réunis deux quantités pour trouver le total.',
       words: [['Retenue', 'La dizaine que j’ajoute à gauche, dans cet exemple.', 'step'], ['Somme', 'Le résultat de l’addition.', 'result']],

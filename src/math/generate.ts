@@ -25,7 +25,8 @@ import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
 import { COUNT_COLLECTIONS, countingCollectionPageSize, groupCountingCollectionSupports } from './counting-collections'
-import { beeMazeInstruction, blackjackInstruction, pictureMathTypes, pyramidRows } from './arithmetic-pictures'
+import { ADDITION_MENTAL, additionMentalVariant, ADDITION_MENTAL_VARIANTS,
+  beeMazeInstruction, blackjackInstruction, pictureMathTypes, pyramidRows } from './arithmetic-pictures'
 import { BAG_ADD, BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, fishingInstruction, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagAddition, normalizeFishingAddition, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { GENEVA_MAP_ID } from './real-map-catalog'
@@ -102,7 +103,9 @@ import { isGrammarTheoryType } from '@/francais/grammar-theory'
 import { studyColumnWidths } from '@/francais/study-lesson'
 import { mathStudyWords } from './study-words'
 import { mathStudySummaryOnThirdPage } from './study-pagination'
-import { sanitizeItemNumberNoise } from './column-arith'
+import { ADDITION_COLUMN, ADDITION_COLUMN_VARIANTS, LEGACY_ADDITION_COLUMN,
+  resizeAdditionColumns, sanitizeItemNumberNoise } from './column-arith'
+import { ADDITION_TABLE, additionTableVariant, ADDITION_TABLE_VARIANTS } from './op-table'
 import { BLOCK_SEED_STEP, createRng, shuffle } from './rng'
 import type {
   AlgebraGiven,
@@ -517,18 +520,28 @@ function buildSingleBlock(
       numberDrawingTemplateId: config.numberDrawingTemplateId,
       beeColumns: config.beeColumns, beeRows: config.beeRows,
       blackjackTarget: config.blackjackTarget, blackjackCards: config.blackjackCards,
+      additionMentalVariant: config.additionMentalVariant,
+      additionColumnVariant: config.additionColumnVariant,
+      additionTableVariant: config.additionTableVariant,
       pyramidLevels: config.pyramidLevels, pyramidVariant: config.pyramidVariant,
       targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, bubbleCount: config.bubbleCount, bubbleTarget: config.bubbleTarget, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
       realMap: { planId: config.realMapId, columns: config.realMapColumns, rows: config.realMapRows,
         notation: config.realMapNotation, questionCount: config.realMapQuestionCount } },
   )
   const plainDecomposition = config.exerciseType === NUMBER_DECOMPOSITION && config.numeracyVariant === 'ligne'
-  const compareLine = config.exerciseType === 'nombres-comparer' &&
+  const compareSums = config.exerciseType === 'addition-comparer'
+  const compareLine = compareSums ? config.numeracyVariant !== 'pastilles' : config.exerciseType === 'nombres-comparer' &&
     (config.domain === 'tpm' || config.domain === 'algèbre' && config.numeracyVariant === 'ligne')
+  const additionInstruction = config.exerciseType === ADDITION_TABLE
+    ? ADDITION_TABLE_VARIANTS[additionTableVariant(config.additionTableVariant)].instruction
+    : config.exerciseType === ADDITION_COLUMN ? ADDITION_COLUMN_VARIANTS[config.additionColumnVariant === 'a-poser' ? 'a-poser' : 'poses'].instruction
+    : compareSums ? compareLine ? type?.instruction : 'Comparez les sommes. Entourez le bon symbole.' : undefined
   return {
     title: fallbackTitle,
-    instruction: config.exerciseType === SUM_BUBBLES
+    instruction: additionInstruction ?? (config.exerciseType === SUM_BUBBLES
       ? `Colorie toutes les bulles qui font ${bubbleTarget(config.bubbleTarget)}.`
+      : config.exerciseType === ADDITION_MENTAL
+        ? ADDITION_MENTAL_VARIANTS[additionMentalVariant(config.additionMentalVariant)].instruction
       : config.exerciseType === pictureMathTypes.pyramid && config.pyramidVariant === 'trous'
         ? 'Additionne les deux nombres du dessous pour trouver celui du dessus. Si un nombre du dessous manque, soustrais l’autre nombre. Complète les cases vides.'
       : compareLine
@@ -538,7 +551,7 @@ function buildSingleBlock(
         : config.exerciseType === SHAPE_REASONS
           ? `Cherche les propriétés d’un ${TARGET_SHAPES[config.targetShape ?? 'square']}. Pour chaque figure, écris une propriété qui manque.`
           : plainDecomposition ? 'Décompose chaque nombre.\nExemple : 2 345 = 2 000 + 300 + 40 + 5.'
-          : cfrOrder ?? type?.instruction ?? 'Calculez, complète ou simplifiez chaque expression.',
+          : cfrOrder ?? type?.instruction ?? 'Calculez, complète ou simplifiez chaque expression.'),
     items: compareLine
       ? generated.map((item) => ({ ...item, cscTask: { kind: 'compare-line' as const } }))
       : plainDecomposition ? generated.map(item => ({ ...item, cscTask: { kind: 'place-plain' as const } }))
@@ -626,7 +639,8 @@ export function buildPage(
       Array.isArray(block.libreItems) && (logisticsQuestions || block.libreItems.length > 0)
         ? {
             items: block.libreItems,
-            instruction: block.libreInstruction ?? result.instruction,
+            instruction: block.libreInstruction === 'Coloriez la pastille correcte.' && block.exerciseType.endsWith('-comparer')
+              ? result.instruction : block.libreInstruction ?? result.instruction,
           }
         : null
     const hasStandaloneQuestions = logisticsQuestions && result.items.length === 0 &&
@@ -638,7 +652,8 @@ export function buildPage(
     const combineDigits = comparisonVariant === 'combine'
     const frogColoring = comparisonVariant === 'grenouilles'
     const commonComparisonInstruction = colorBeams || ['entre', 'classer', 'ranger', 'extremes'].includes(comparisonVariant ?? '')
-    const comparisonFormat = page.domain === 'algèbre' && block.exerciseType === 'nombres-comparer'
+    const comparisonFormat = page.domain === 'algèbre' && ['nombres-comparer', 'addition-comparer'].includes(block.exerciseType)
+    const comparisonUsesLine = block.exerciseType === 'addition-comparer' ? block.numeracyVariant !== 'pastilles' : block.numeracyVariant === 'ligne'
     const selectedItems = isLogistiqueDomain(page.domain) && result.items.length === 0 && !hasStandaloneQuestions
       ? result.items : block.exerciseType === COUNT_COLLECTIONS && libre?.items
         ? groupCountingCollectionSupports(libre.items) : colorBeams && libre?.items
@@ -656,7 +671,9 @@ export function buildPage(
           }) : libre?.items ?? result.items
     const needsPyramidExample = block.exerciseType === pictureMathTypes.pyramid &&
       !selectedItems.some(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.example)
-    const rawItems = block.exerciseType === FISHING_ADDITION ? selectedItems.slice(0, 1)
+    const rawItems = block.exerciseType === ADDITION_COLUMN || block.exerciseType === LEGACY_ADDITION_COLUMN
+      ? resizeAdditionColumns(selectedItems, block.additionColumnDigits)
+      : block.exerciseType === FISHING_ADDITION ? selectedItems.slice(0, 1)
       : needsPyramidExample ? [...result.items.slice(0, 1), ...selectedItems] : selectedItems
     const numbered = !isTheory && !isTopicGlossary && !isJeux && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
     const exerciseIndex = numbered ? exerciseCursor : 0
@@ -675,14 +692,18 @@ export function buildPage(
       const sanitized = item.logistiqueWording
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
-      if (block.exerciseType === pictureMathTypes.pyramid && sanitized.pictureMath?.kind === 'pyramid' && sanitized.pictureMath.example) {
-        const pictureMath = sanitized.pictureMath
+      if (block.exerciseType === pictureMathTypes.pyramid && sanitized.pictureMath?.kind === 'pyramid') {
+        const pictureMath = { ...sanitized.pictureMath, shape: block.pyramidShape }
+        if (!pictureMath.example) return { ...sanitized, pictureMath }
         if (pictureMath.rows.length > 3) {
           const rows = pyramidRows(pictureMath.rows[0]!.slice(0, 3))
           return { ...sanitized, pictureMath: { ...pictureMath, rows, given: [0, 1, 2] },
             answer: rows.flat().join(', '), hideItemNumber: true, noPoints: true }
         }
-        return { ...sanitized, hideItemNumber: true, noPoints: true }
+        return { ...sanitized, pictureMath, hideItemNumber: true, noPoints: true }
+      }
+      if (block.exerciseType === ADDITION_MENTAL && sanitized.pictureMath?.kind === 'decompose' && sanitized.pictureMath.example) {
+        return { ...sanitized, pictureMath: { ...sanitized.pictureMath, example: undefined } }
       }
       if (block.exerciseType === 'nombres-position') return normalizeDigitPositionItem(sanitized)
       if (block.exerciseType === comparisonTypes.lotto || block.exerciseType === measurementTypes.dough) return { ...sanitized, hideItemNumber: true }
@@ -709,7 +730,7 @@ export function buildPage(
         }
       }
       if (comparisonFormat && sanitized.layout === 'compare') return { ...sanitized,
-        cscTask: block.numeracyVariant === 'ligne' ? { kind: 'compare-line' as const } : undefined }
+        cscTask: comparisonUsesLine ? { kind: 'compare-line' as const } : undefined }
       const { countingCase } = sanitized
       const drawingQuestions = countingCase?.id === 'dessins' ? countingCase.questions : undefined
       if (countingCase && drawingQuestions && drawingQuestions.length > 1) {
@@ -838,7 +859,8 @@ export function buildPage(
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
       sourceQuestionCount: items.length,
-      columns: isTopicGlossary || combineDigits || config.domain === 'gattegno' || block.exerciseType === COUNT_COLLECTIONS ||
+      columns: items.some(item => item.worksheetPractice?.priority) ? 2
+        : isTopicGlossary || combineDigits || config.domain === 'gattegno' || block.exerciseType === COUNT_COLLECTIONS ||
         items.some(item => item.spatialReasoning || item.worksheetPractice || item.measurementWorkshop || item.mentalPractice || item.readingChart)
         ? 1 : block.columns,
       questionGapPx: block.questionGapPx,
@@ -851,6 +873,7 @@ export function buildPage(
       problemDraftGrids: block.problemDraftGrids,
       problemHelp: isMathProblemHelpType(block.exerciseType) ? block.problemHelp : undefined,
       bagObject: block.exerciseType === BAG_SUBTRACT ? block.bagObject : undefined,
+      additionMentalVariant: block.exerciseType === ADDITION_MENTAL ? additionMentalVariant(block.additionMentalVariant) : undefined,
       problemChoiceFormat: block.exerciseType === UNDERSTAND_PROBLEM ? block.problemChoiceFormat : undefined,
       frisePalette: block.exerciseType === FRISE_TYPE ? block.frisePalette ?? frisePaletteFor(seed + index * BLOCK_SEED_STEP + local) : undefined,
       formulaireLetterGrid: block.formulaireLetterGrid,
@@ -962,6 +985,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   noHeader: boolean, soutienOrder: boolean): number {
   const type = block.exerciseType
   if (type === FORMES_VOCABULARY) return Math.max(1, block.items.length)
+  if (block.items.some(item => item.worksheetPractice?.priority)) return a5 ? 2 : 4
   if (isWorksheetPractice(type) || isMeasurementWorkshop(type)) return 1
   if (isOperationWordProblem(type)) return a5 ? 6 : 10
   if (isFalcProblem(type)) return a5 ? 1 : 2
@@ -1054,7 +1078,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       !isMentalTable(block.exerciseType) && !isWorksheetPractice(block.exerciseType)
     const hasFullPageContent = (block: WorksheetBlock) =>
       (!flowsWithAlgebra(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
-      (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || block.exerciseType === FISHING_ADDITION ||
+      (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || block.exerciseType === FISHING_ADDITION || block.exerciseType === mentalTypes.squirrel ||
       block.exerciseType === pictureMathTypes.bee || block.problemHelp || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
       block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning) ||
       (worksheet.blocks.length > 1 && isGrammaireTheoryType(block.exerciseType))

@@ -1163,8 +1163,13 @@ export type ExerciseBlock = {
   blackjackCards?: 2 | 4
   squirrelColumns?: number
   squirrelRows?: number
+  additionMentalVariant?: import('./arithmetic-pictures').AdditionMentalVariant
   beeColumns?: number
   beeRows?: number
+  additionColumnVariant?: import('./column-arith').AdditionColumnVariant
+  additionColumnDigits?: number
+  additionTableVariant?: OpTableVariant
+  pyramidShape?: import('./arithmetic-pictures').PyramidShape
   pyramidLevels?: number
   pyramidVariant?: import('./arithmetic-pictures').PyramidVariant
   lineTermCount?: import('./line-arithmetic').LineTermCount
@@ -1497,6 +1502,7 @@ export type WorksheetBlock = {
   document?: WorksheetDocument
   problemDraftGrids?: boolean[]
   problemHelp?: boolean
+  additionMentalVariant?: import('./arithmetic-pictures').AdditionMentalVariant
   bagObject?: import('./illustrated-arithmetic').BagObject
   problemChoiceFormat?: import('./problem-study').ProblemChoiceFormat
   frisePalette?: import('@/logique/frise').FrisePalette

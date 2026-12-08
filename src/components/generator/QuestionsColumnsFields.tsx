@@ -1,4 +1,6 @@
-import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount } from '@/math/arithmetic-pictures'
+import { ADDITION_COLUMN, ADDITION_COLUMN_VARIANTS, ADDITION_GRID_MIN, ADDITION_GRID_MAX, additionGridColumns } from '@/math/column-arith'
+import { ADDITION_TABLE, additionTableVariant, ADDITION_TABLE_VARIANTS } from '@/math/op-table'
+import { ADDITION_MENTAL, additionMentalVariant, ADDITION_MENTAL_VARIANTS, BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount } from '@/math/arithmetic-pictures'
 import { bubbleCount, bubbleTarget, FISHING_ADDITION, fishingDecoyCount, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_FISHING_DECOYS, PICTURE_ADDITIONS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { isArithmeticTrail, mentalTypes, squirrelDimensions, SQUIRREL_MIN_SIDE } from '@/math/mental-practice'
 import { isWorksheetPractice } from '@/math/worksheet-practice'
@@ -592,6 +594,31 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   {BEE_ROWS.map(rows => <option key={rows} value={rows}>{rows}</option>)}
                 </SelectBox>
               </>}
+              {activeBlock.exerciseType === ADDITION_COLUMN && <>
+                <SelectBox label="Variante" value={activeBlock.additionColumnVariant ?? 'poses'}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), additionColumnVariant: value === 'a-poser' ? 'a-poser' : 'poses' })}>
+                  {Object.entries(ADDITION_COLUMN_VARIANTS).map(([id, variant]) =>
+                    <option key={id} value={id}>{variant.label}</option>)}
+                </SelectBox>
+                <div className="select-shell">
+                  <label htmlFor={`${quantityId}-grid-columns`}>Colonnes de la grille</label>
+                  <input id={`${quantityId}-grid-columns`} type="number" className="pill-input" min={ADDITION_GRID_MIN} max={ADDITION_GRID_MAX}
+                    value={additionGridColumns(activeBlock.additionColumnDigits)}
+                    onChange={event => updatePage({ additionColumnDigits: additionGridColumns(Number(event.target.value)) })} />
+                </div>
+              </>}
+              {activeBlock.exerciseType === ADDITION_TABLE && <SelectBox label="Variante"
+                value={additionTableVariant(activeBlock.additionTableVariant)}
+                onChange={value => updatePage({ ...clearLibreContentFreeze(), additionTableVariant: additionTableVariant(value) })}>
+                {Object.entries(ADDITION_TABLE_VARIANTS).map(([id, variant]) =>
+                  <option key={id} value={id}>{variant.label}</option>)}
+              </SelectBox>}
+              {activeBlock.exerciseType === ADDITION_MENTAL && <SelectBox label="Variante"
+                value={additionMentalVariant(activeBlock.additionMentalVariant)}
+                onChange={value => updatePage({ ...clearLibreContentFreeze(), additionMentalVariant: additionMentalVariant(value) })}>
+                {Object.entries(ADDITION_MENTAL_VARIANTS).map(([id, variant]) =>
+                  <option key={id} value={id}>{variant.label}</option>)}
+              </SelectBox>}
               {activeBlock.exerciseType === pictureMathTypes.thirty && <>
                 <SelectBox label="Nombre de cartes" value={String(activeBlock.blackjackCards ?? 2)}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), blackjackCards: value === '4' ? 4 : 2 })}>
@@ -611,6 +638,16 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   <option value="base">Base donnée</option>
                   <option value="trous">À trous</option>
                 </SelectBox>
+                <div className="select-shell">
+                  <span className="pyramid-shape-label">Forme des cases</span>
+                  <div className="pyramid-shape-choice">
+                    <span>Carré</span>
+                    <button type="button" role="switch" className="libre-number-generation-switch"
+                      aria-label="Cases hexagonales" aria-checked={activeBlock.pyramidShape === 'hexagone'}
+                      onClick={() => updatePage({ pyramidShape: activeBlock.pyramidShape === 'hexagone' ? 'carre' : 'hexagone' })} />
+                    <span>Hexagone</span>
+                  </div>
+                </div>
                 <SelectBox label="Nombre d’étages" value={String(pyramidLevelCount(activeBlock.pyramidLevels))}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), pyramidLevels: Number(value) })}>
                   {PYRAMID_LEVELS.map(levels => <option key={levels} value={levels}>{levels}</option>)}

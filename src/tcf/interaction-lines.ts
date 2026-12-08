@@ -1,6 +1,5 @@
 import type { MathItem, WorksheetPage } from '@/math/types'
 import CSC_ORAL_VARIANTS from './content/po-csc-variants.json'
-import { threeThemesDialogue } from './three-themes-dialogues'
 import type { TcfExercise, TcfPoDialogue, TcfPoEntretien, TcfPoImageInteraction, TcfPoLecture, TcfPoTroisThemes, TcfReplique, TcfRepliqueLocuteur } from './types'
 
 const cscOralVariants: Readonly<Partial<Record<string, Partial<Record<string, string>>>>> = CSC_ORAL_VARIANTS
@@ -15,7 +14,7 @@ export function oralCorrectionExercise(exercise: TcfExercise | undefined): OralC
     case 'entretien':
       return exercise.support.echanges?.some(({ question, reponse }) => question.trim() && reponse.trim()) ? exercise : undefined
     case 'trois_themes':
-      return exercise.support.themes.some(({ theme }) => threeThemesDialogue(theme)) ? exercise : undefined
+      return exercise.support.themes.some(({ exemples_questions }) => exemples_questions.some(question => question.trim())) ? exercise : undefined
     case 'lecture_progressive':
       return exercise.support.texte.trim() ? exercise : undefined
   }
@@ -137,11 +136,7 @@ export function oralRoleInformation(exercise: OralCorrectionExercise) {
 
 export function oralRepliesOf(exercise: OralCorrectionExercise): (TcfReplique & { topic?: string })[] {
   if (exercise.type_exercice === 'lecture_progressive') return []
-  if (exercise.type_exercice === 'trois_themes') return exercise.support.themes.flatMap(({ theme }) =>
-    (threeThemesDialogue(theme) ?? []).flatMap(([question, answer]) => [
-      { locuteur: 'eleve', texte: question, topic: theme },
-      { locuteur: 'examinateur', texte: answer, topic: theme },
-    ]))
+  if (exercise.type_exercice === 'trois_themes') return []
   if (exercise.type_exercice === 'entretien') return (exercise.support.echanges ?? [])
     .filter(({ question, reponse }) => question.trim() && reponse.trim())
     .flatMap(({ question, reponse }) => [{ locuteur: 'examinateur', texte: question }, { locuteur: 'eleve', texte: reponse }])

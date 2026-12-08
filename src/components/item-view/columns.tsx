@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, type CSSProperties } from 'react'
 import type { MathItem, PreviewMode } from '@/math/types'
 
 const placeLabels = ['Unités', 'Dizaines', 'Centaines']
@@ -46,8 +46,9 @@ function DigitRow({
   )
 }
 
-export function ColumnOp({ item, mode }: { item: MathItem; mode: PreviewMode }) {
+export function ColumnOp({ item, mode, headingNumber }: { item: MathItem; mode: PreviewMode; headingNumber?: number }) {
   const empty = item.blankOperands || item.layout === 'column-empty'
+  const centered = headingNumber !== undefined
   const show = mode === 'answers'
   const carries = item.subtractionExchange?.digits ?? item.carries ?? item.digitsA?.map(() => '') ?? []
   const partials = item.digitsPartials ?? []
@@ -92,9 +93,17 @@ export function ColumnOp({ item, mode }: { item: MathItem; mode: PreviewMode }) 
   lines.push({ kind: 'digits', digits: item.digitsResult, blank: true, comma: decimalPlaces > 0 })
 
   return (
-    <div className={`column-op${hasPartials ? ' has-partials' : ''}${item.strongColumnRule ? ' has-strong-rule' : ''}${item.additionCarryPractice || item.subtractionExchange ? ' has-carry-practice' : ''}`}>
-      {item.prompt && <p className="column-prompt">{item.prompt}</p>}
+    <div className={`column-op${hasPartials ? ' has-partials' : ''}${item.strongColumnRule ? ' has-strong-rule' : ''}${item.additionCarryPractice || item.subtractionExchange ? ' has-carry-practice' : ''}${centered ? ' has-centered-heading' : ''}`}
+      style={centered ? { '--column-digits': item.digitsA?.length ?? 7 } as CSSProperties : undefined}>
+      {!centered && item.prompt && <p className="column-prompt">{item.prompt}</p>}
       <div className="column-grid school">
+        {centered && <div className="column-line column-heading-line">
+          <span className="column-line-sign" aria-hidden />
+          <div className="column-item-heading">
+            <span className="column-item-number">{headingNumber}.</span>
+            {item.prompt && <span>{item.prompt}</span>}
+          </div>
+        </div>}
         {(item.additionCarryPractice === 'guided' || item.subtractionExchange?.guided) && (
           <div className="column-line column-place-labels">
             <span className="column-line-sign" aria-hidden />

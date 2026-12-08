@@ -15,7 +15,6 @@ const memoryMap = {
   introduction: ['2 groupes', 'Le signe +', 'Le total'],
   decomposition: ['Les dizaines', 'Les unités', 'Le total'],
   trou: ['Le total', 'Le nombre connu', 'La case vide'],
-  colonne: ['Les unités', 'Les dizaines', 'La retenue'],
 } as const
 
 function Formula({ text }: { text: string }) {
@@ -133,19 +132,19 @@ function SignReading() {
   )
 }
 
-function ColumnAddition({ left, right }: { left: number; right: number }) {
+function ColumnAddition({ left, right, step = 3 }: { left: number; right: number; step?: 1 | 2 | 3 }) {
   const units = left % 10 + right % 10
   const total = left + right
   return (
-    <table className="addition-theory-columns" aria-label={`${left} plus ${right} en colonnes`}>
+    <table className="addition-theory-columns" aria-label={`${left} plus ${right} en colonnes`} data-column-step={step}>
       <thead>
         <tr><td /><th scope="col">Dizaines</th><th scope="col">Unités</th></tr>
       </thead>
       <tbody>
-        {units >= 10 && <tr className="addition-theory-carry"><td /><td><span aria-label="Retenue 1">1</span></td><td /></tr>}
+        <tr className="addition-theory-carry"><td /><td>{step >= 2 && units >= 10 && <span aria-label="Retenue 1">1</span>}</td><td /></tr>
         <tr><td /><td>{Math.floor(left / 10) || ''}</td><td>{left % 10}</td></tr>
         <tr><td>+</td><td>{Math.floor(right / 10) || ''}</td><td>{right % 10}</td></tr>
-        <tr className="addition-theory-total"><td /><td>{Math.floor(total / 10) || ''}</td><td>{total % 10}</td></tr>
+        <tr className="addition-theory-total"><td /><td>{step === 3 ? Math.floor(total / 10) || '' : ''}</td><td>{step >= 2 ? total % 10 : ''}</td></tr>
       </tbody>
     </table>
   )
@@ -179,7 +178,71 @@ function IllustratedCalculations({ steps, showImages }: { steps: string[]; showI
   )
 }
 
+function ColumnAdditionLesson({ lesson, sheet, page }: { lesson: Lesson; sheet: Sheet; page?: 1 | 2 | 3 }) {
+  const introduction = sheet.page === 1
+  return <StudyTheorySheet data-math-model data-addition-theory="colonne" data-theory-page={sheet.page}>
+    {introduction && page !== 2 && <>
+      <h2>{lesson.title}</h2>
+      <div className="addition-theory-header">
+        <Panel title="Objectif" accent="goal">
+          {lesson.goal.split('\n').filter(Boolean).map(goal => <p key={goal}>{goal}</p>)}
+        </Panel>
+        <Panel title="Mots" accent="words"><MathStudyWords lesson={lesson} /></Panel>
+      </div>
+      <Panel title="1. Place les nombres">
+        <div className="addition-column-lesson-step">
+          <div>
+            <p>Écris les nombres l’un sous l’autre. Aligne les chiffres en partant de la droite.</p>
+            <p>Mets les <strong>unités</strong> sous les unités et les <strong>dizaines</strong> sous les dizaines. Pour les centaines, fais pareil dans la colonne suivante.</p>
+            <p>Écris le signe <strong>+</strong> à gauche. Trace un trait sous les nombres.</p>
+          </div>
+          <ColumnAddition left={27} right={15} step={1} />
+        </div>
+      </Panel>
+    </>}
+    {introduction && page !== 1 && <Panel title="2. Additionne les unités">
+      <div className="addition-column-lesson-step">
+        <div>
+          <p>Commence par la colonne de droite.</p>
+          <p><Formula text="7 + 5 = 12" /></p>
+          <p>12 unités font <strong>1 dizaine et 2 unités</strong>.</p>
+          <p>Écris <strong>2</strong> sous le trait, dans les unités. Écris la retenue <strong>1</strong> en haut de la colonne des dizaines.</p>
+        </div>
+        <ColumnAddition left={27} right={15} step={2} />
+      </div>
+    </Panel>}
+    {!introduction && page !== 3 && <Panel title="3. Continue vers la gauche">
+      <div className="addition-column-lesson-step">
+        <div>
+          <p>Additionne les dizaines. Ajoute aussi la retenue.</p>
+          <p><Formula text="2 + 1 + 1 = 4" /></p>
+          <p>Écris <strong>4</strong> sous le trait, dans les dizaines.</p>
+          <p>Lis le résultat sous le trait. <Formula text="27 + 15 = 42" /></p>
+          <p>S’il y a d’autres colonnes, continue de la même façon. S’il reste une retenue tout à gauche, écris-la sous le trait dans la colonne suivante.</p>
+        </div>
+        <ColumnAddition left={27} right={15} />
+      </div>
+    </Panel>}
+    {!introduction && page !== 2 && <>
+      <Panel title="Sans retenue">
+        <div className="addition-column-lesson-step">
+          <div>
+            <p>Calcule <Formula text="34 + 5" />. Écris 5 sous le 4, dans les unités.</p>
+            <p><Formula text="4 + 5 = 9" />. Écris 9 dans les unités. 9 est plus petit que 10. Tu continues sans retenue.</p>
+            <p>Il y a 3 dizaines. Écris 3 dans les dizaines. <Formula text="34 + 5 = 39" />.</p>
+          </div>
+          <ColumnAddition left={34} right={5} />
+        </div>
+      </Panel>
+      <Panel title="Je retiens" accent="summary">
+        {lesson.goal.split('\n').filter(Boolean).map(rule => <p key={rule}>{rule}</p>)}
+      </Panel>
+    </>}
+  </StudyTheorySheet>
+}
+
 export function AdditionTheoryView({ lesson, sheet, page }: { lesson: Lesson; sheet: Sheet; page?: 1 | 2 | 3 }) {
+  if (sheet.lesson === 'colonne') return <ColumnAdditionLesson lesson={lesson} sheet={sheet} page={page} />
   const content: AdditionTheoryContent = ADDITION_THEORY[sheet.lesson].content
   const { scene } = content
   const intro = sheet.lesson === 'introduction'
@@ -232,7 +295,6 @@ export function AdditionTheoryView({ lesson, sheet, page }: { lesson: Lesson; sh
                 <p><strong>{content.rule}</strong></p>
                 <div className="addition-theory-rule-visual">
                   {sheet.lesson === 'decomposition' && !lesson.hideVisual && <PlaceValue />}
-                  {sheet.lesson === 'colonne' && !lesson.hideVisual && <ColumnAddition left={4} right={3} />}
                   {sheet.lesson === 'trou' && !lesson.hideVisual && <AdditionGroups object="cup" left={2} right={3} />}
                   {example && <p><Formula text={example} /></p>}
                 </div>
@@ -258,7 +320,7 @@ export function AdditionTheoryView({ lesson, sheet, page }: { lesson: Lesson; sh
                   {lesson.steps.length > 0 && <ul role="list">
                     {lesson.steps.map((step, index) => <li key={index}><Formula text={step} /></li>)}
                   </ul>}
-                  {customVisual || (sheet.lesson === 'colonne' && !lesson.hideVisual && <ColumnAddition left={27} right={15} />)}
+                  {customVisual}
                 </div>
               )}
               {!intro && example && <p><Formula text={example} /></p>}

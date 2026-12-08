@@ -47,7 +47,17 @@
   grid-auto-rows: var(--trail-cell-height);
   gap: 1mm;
 }
-.mental-trail.is-squirrel .mental-trail-grid { --trail-cell-height: min(18mm, calc(127mm / var(--trail-rows))); }
+.mental-trail.is-squirrel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: 100%;
+  min-height: 0;
+}
+.mental-trail.is-squirrel .mental-trail-grid {
+  grid-template-rows: repeat(var(--trail-rows), minmax(0, 1fr));
+  min-height: 0;
+}
+.mental-trail.is-squirrel .mental-trail-cell { min-height: 0; }
 .mental-trail.is-pond .mental-trail-grid {
   --trail-cell-height: 13mm;
   width: min(100%, 142mm); padding: 2mm;
@@ -140,7 +150,6 @@
 .mental-tray-grid > .is-missing::after { opacity: .42; outline: .3mm dashed var(--purple); }
 .a5-half .mental-trail-grid { --trail-cell-height: 14mm; }
 .a5-half .mental-trail.is-pond .mental-trail-grid { --trail-cell-height: 10mm; }
-.a5-half .mental-trail.is-squirrel .mental-trail-grid { --trail-cell-height: min(14mm, calc(55mm / var(--trail-rows))); }
 .a5-half .mental-trail-guide .mental-example-tree img { width: 9mm; height: 8mm; }
 .a5-half .mental-crates img { height: 19mm; }
 .a5-half .mental-marble-groups { column-gap: 2mm; }

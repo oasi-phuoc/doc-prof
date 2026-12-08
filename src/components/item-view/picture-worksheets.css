@@ -150,8 +150,15 @@
 [data-exercise-type="addition-images-pyramides"] .picture-pyramid .picture-answer {
   flex: 0 0 10.5mm;
   width: 10.5mm;
-  height: 8.7mm;
+  height: 10.5mm;
 }
+.pyramid-shape-choice { display: flex; align-items: center; gap: .5em; min-height: 2.5em; }
+.pyramid-shape-label { font-weight: 700; font-size: .85em; }
+.picture-pyramid .picture-answer.pyramid-hexagon { border: 0; position: relative; background: transparent; }
+.pyramid-hexagon svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pyramid-hexagon polygon { fill: white; stroke: #af7336; }
+.pyramid-hexagon.is-given polygon { fill: #f9e2a6; }
+.pyramid-hexagon-value { position: relative; z-index: 1; }
 .picture-pyramid-calculation {
   display: grid;
   text-align: center;

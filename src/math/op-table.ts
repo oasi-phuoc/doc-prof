@@ -1,7 +1,30 @@
 import { fmt } from './column-arith'
 import type { NumberRange } from './difficulty'
 import { int, pick, shuffle, type Rng } from './rng'
-import type { Difficulty, MathItem, OpTable, OpTableVariant } from './types'
+import type { Difficulty, ExerciseBlock, MathItem, OpTable, OpTableVariant } from './types'
+
+export const ADDITION_TABLE = 'addition-tableau'
+export const LEGACY_ADDITION_TABLES = {
+  'addition-tableau-entetes': 'headers',
+  'addition-tableau-melange': 'mixed',
+} as const
+
+export const ADDITION_TABLE_VARIANTS = {
+  cells: { label: 'Tableau à compléter', instruction: 'Complétez le tableau. Chaque case est la somme du nombre de la ligne et de celui de la colonne.' },
+  headers: { label: 'En-têtes à trouver', instruction: 'Retrouvez les en-têtes, puis complétez le tableau. Chaque case est la somme du nombre de la ligne et de celui de la colonne.' },
+  mixed: { label: 'Tableau mélangé', instruction: 'Complétez les nombres manquants, dans les cases et dans les en-têtes. Chaque case est la somme du nombre de la ligne et de celui de la colonne.' },
+} satisfies Record<OpTableVariant, { label: string; instruction: string }>
+
+export function additionTableVariant(value?: string): OpTableVariant {
+  return value === 'headers' || value === 'mixed' ? value : 'cells'
+}
+
+export function normalizeLegacyAdditionTable<T extends ExerciseBlock>(block: T): T {
+  if (block.exerciseType === 'addition-tableau-entetes' || block.exerciseType === 'addition-tableau-melange') {
+    return { ...block, exerciseType: ADDITION_TABLE, additionTableVariant: LEGACY_ADDITION_TABLES[block.exerciseType] }
+  }
+  return block
+}
 
 const SIZE = 4
 

@@ -71,12 +71,11 @@ try {
       ['addition-images', 'Additions en images'],
       ['addition-ligne', 'En ligne'],
       ['math-theorie-addition-decomposition', 'Décomposer pour additionner'],
-      ['addition-decompose', 'Calcul mental (décomposition)'],
+      ['addition-decompose', 'Calcul mental'],
       ['math-theorie-addition-trou', 'Compléter une addition à trou'],
       ['addition-trou', 'En ligne avec des trous'],
-      ['math-theorie-addition-colonne', 'Poser une addition'],
-      ['addition-colonne', 'En colonnes (nombres posés)'],
-      ['addition-colonne-poser', 'En colonnes (à poser)'],
+      ['math-theorie-addition-colonne', 'L’addition en colonnes'],
+      ['addition-colonne', 'En colonnes'],
     ]
     const types = typesForTopic('addition')
     const core = new Set(ordered.map(([id]) => id))
@@ -265,6 +264,30 @@ try {
       assert.equal(items.length, 12)
       assert(sheets.every(sheet => sheet.blocks.every(block => worksheetBlockColumns(block) === 2)))
       assert(items.every(item => (item.lineOperands?.length ?? 2) === (terms ?? 2)))
+    }
+  })
+
+  await test('addition variants preserve the operands and use the requested grid widths', async () => {
+    const { exerciseTypeById } = await server.ssrLoadModule('/src/math/catalog.ts')
+    const type = exerciseTypeById['addition-colonne']
+    assert.deepEqual([type.preferredCount, type.preferredColumns], [12, 3])
+    const config = { ...addition, exerciseType: type.id, count: 12, columns: 3 }
+    const build = (patch) => buildWorksheets([{ ...config, ...patch }], 41).flatMap(({ items }) => items)
+    const placed = build({ additionColumnDigits: 7 })
+    const toPlace = build({ additionColumnVariant: 'a-poser', additionColumnDigits: 4 })
+    assert.equal(placed.length, 12)
+    assert.ok(placed.every(({ digitsA, layout }) => digitsA.length === 7 && layout === 'column'))
+    assert.ok(toPlace.every(({ digitsA, layout, prompt }) => digitsA.length === 4 && layout === 'column-empty' && prompt.includes('+')))
+    assert.deepEqual(toPlace.map(({ a, b }) => [a, b]), placed.map(({ a, b }) => [a, b]))
+    const large = build({ count: 1, numberLibre: true, numberMin: 999, numberMax: 999, additionColumnDigits: 2 })[0]
+    assert.equal(large.digitsResult.join(''), String(large.result))
+    assert.ok(large.digitsResult.length >= 4)
+    const table = exerciseTypeById['addition-tableau']
+    assert.deepEqual([table.preferredCount, table.preferredColumns], [4, 2])
+    for (const variant of ['cells', 'headers', 'mixed']) {
+      const items = build({ exerciseType: table.id, count: 4, columns: 2, additionTableVariant: variant })
+      assert.equal(items.length, 4)
+      assert.ok(items.every(({ opTable }) => opTable.variant === variant && opTable.cols.length === opTable.rows.length))
     }
   })
 

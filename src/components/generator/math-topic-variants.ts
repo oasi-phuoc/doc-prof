@@ -1,4 +1,6 @@
-import { pictureMathTypes } from '@/math/arithmetic-pictures'
+import { ADDITION_COLUMN } from '@/math/column-arith'
+import { ADDITION_TABLE } from '@/math/op-table'
+import { ADDITION_MENTAL, pictureMathTypes } from '@/math/arithmetic-pictures'
 import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount } from '@/math/counting-collections'
 import { countingTypes, FRENCH_COUNTING_CASES } from '@/math/counting'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
@@ -27,6 +29,12 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
   switch (type) {
     case COUNT_COLLECTIONS:
       return COUNTING_CASES.map(({ id }) => ({ countingCollectionTemplate: id, count: countingCollectionDefaultCount(id) }))
+    case ADDITION_COLUMN:
+      return [{ additionColumnVariant: 'poses' }, { additionColumnVariant: 'a-poser' }]
+    case ADDITION_TABLE:
+      return [{ additionTableVariant: 'cells' }, { additionTableVariant: 'headers' }, { additionTableVariant: 'mixed' }]
+    case 'addition-comparer':
+      return [{ numeracyVariant: 'ligne' }, { numeracyVariant: 'pastilles' }]
     case 'nombres-comparer':
       return [{ numeracyVariant: 'pastilles' }, { numeracyVariant: 'ligne' }]
     case GRID_TRAILS:
@@ -38,6 +46,8 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
       return [{ figureCompletionVariant: 'classique', count: 3 }, { figureCompletionVariant: 'nuages', count: 4 }]
     case SHAPE_REASONS:
       return (Object.keys(TARGET_SHAPES) as TargetShape[]).map(targetShape => ({ targetShape }))
+    case ADDITION_MENTAL:
+      return [{ additionMentalVariant: 'decomposition' }, { additionMentalVariant: 'compenser' }, { additionMentalVariant: 'dizaine' }]
     case pictureMathTypes.thirty:
       return [{ blackjackCards: 2 }, { blackjackCards: 4 }]
     case pictureMathTypes.pyramid:

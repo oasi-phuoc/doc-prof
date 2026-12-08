@@ -1,9 +1,12 @@
+import { ADDITION_COLUMN, ADDITION_COLUMN_VARIANTS, LEGACY_ADDITION_COLUMN } from './column-arith'
+import { ADDITION_TABLE, ADDITION_TABLE_VARIANTS, LEGACY_ADDITION_TABLES } from './op-table'
 import { NUMBER_RIDDLE_MAX_QUESTIONS } from './number-riddles'
 import { measurementWorkshopTypes } from './measurement-workshop'
 import { worksheetPracticeTypes } from './worksheet-practice'
 import { CHART_TOPIC, chartExerciseTypes } from './reading-charts'
 import { falcProblemTypes } from './falc-problems'
 import { COMPARISON_TOPIC, comparisonTypes } from './comparison'
+import { ADDITION_MENTAL, ADDITION_MENTAL_VARIANTS, LEGACY_HEXAGON_ADDITION } from './arithmetic-pictures'
 import { mentalTypes, TRAIL_MAX_COUNT } from './mental-practice'
 import { COUNTING_TOPIC, ENUMERATION_TOPIC } from './counting'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
@@ -204,19 +207,27 @@ const geometryWorkshopType = (id: string, topic: string, label: string, descript
 const choiceNumberType = (topic: keyof typeof MISSING_NUMBER_TYPES) =>
   t(MISSING_NUMBER_TYPES[topic], topic, 'Choisir le nombre', 'Compléter un calcul en choisissant parmi quatre nombres.',
     'Calcule. Entoure le nombre qui complète le calcul.', 'trou',
-    { preferredColumns: 2, preferredCount: 10, maxCount: topic === 'addition' ? 11 : 25, supportsNumberRange: false })
+    { preferredColumns: topic === 'addition' ? 3 : 2, preferredCount: topic === 'addition' ? 12 : 10,
+      maxCount: 25, supportsNumberRange: false })
 
 const subtractionTheoryTypes = subtractionTheories.map(({ id, lesson }) =>
   theoryType(id, 'soustraction', lesson.title))
 
 // Ces types restent résolus par leur identifiant pour les fiches déjà enregistrées.
-const archivedWorksheetPracticeIds = new Set(['nombres-encadrements-et-intervalles', 'nombres-droite-indice-manquant'])
+const archivedWorksheetPracticeIds = new Set(['nombres-encadrements-et-intervalles', 'nombres-droite-indice-manquant', LEGACY_HEXAGON_ADDITION])
 const archivedComparisonIds = new Set<string>([comparisonTypes.symbol, comparisonTypes.boys,
   comparisonTypes.ascending, comparisonTypes.descending, comparisonTypes.tickets, 'comparaison-balancoires'])
 
 const archivedMathPractices = [
+  t(LEGACY_ADDITION_COLUMN, 'addition', 'En colonnes (à poser)', 'Poser les nombres dans le tableau.',
+    ADDITION_COLUMN_VARIANTS['a-poser'].instruction, 'colonne-vide', { preferredColumns: 3, preferredCount: 12 }),
+  ...Object.entries(LEGACY_ADDITION_TABLES).map(([id, variant]) => {
+    const { label, instruction } = ADDITION_TABLE_VARIANTS[variant]
+    return t(id, 'addition', label, instruction, instruction, 'ligne', { preferredColumns: 2, preferredCount: 4 })
+  }),
   legacyAdditionMazePractice,
   legacyPyramidBricksPractice,
+  ...decompositionPractices.addition,
   ...worksheetPracticeTypes.filter(({ id }) => archivedWorksheetPracticeIds.has(id)),
   ...comparisonPractices.filter(({ id }) => archivedComparisonIds.has(id)),
   t(mentalTypes.pond, COMPARISON_TOPIC, 'Nénuphars · Traverser l’étang', 'Tracer un chemin avec des résultats inférieurs à 50 ou supérieurs à 100.',
@@ -586,7 +597,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('nombres-intercaler', NUMBER_SEQUENCES_TOPIC, 'Intercaler un nombre', 'Trouver un nombre strictement compris entre deux bornes.', 'Écrivez un nombre strictement compris entre les deux bornes.', 'texte', { preferredColumns: 2, preferredCount: 6, maxCount: 10 }),
   t('nombres-position', 'nombres', 'Valeur positionnelle', 'Retrouver le chiffre des unités, dizaines, centaines…', 'Écrivez les chiffres demandés.', 'texte', { preferredColumns: 1 }),
   t('nombres-decompose', 'nombres', 'Décomposer', 'Écrire un nombre en sommes de puissances de 10 (milliers… unités).', 'Décomposez chaque nombre.', 'ligne', { preferredColumns: 1 }),
-  t('nombres-comparer', COMPARISON_TOPIC, 'Comparer', 'Choisir le symbole correct : <, = ou >.', 'Coloriez la pastille correcte.', 'ligne', { preferredColumns: 2 }),
+  t('nombres-comparer', COMPARISON_TOPIC, 'Comparer', 'Choisir le symbole correct : <, = ou >.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
   t('nombres-encadrer-10', NUMBER_SEQUENCES_TOPIC, 'Encadrer (pas de 10)', 'Encadrer un nombre entre deux dizaines consécutives.', 'Complétez l’encadrement par pas de 10.', 'ligne', { preferredColumns: 2 }),
   t('nombres-encadrer-100', NUMBER_SEQUENCES_TOPIC, 'Encadrer (pas de 100)', 'Encadrer un nombre entre deux centaines consécutives.', 'Complétez l’encadrement par pas de 100.', 'ligne', { preferredColumns: 2 }),
   t('nombres-pair', 'nombres', 'Pairs et impairs', 'Reconnaître un nombre pair ou impair.', 'Coloriez la pastille correcte.', 'ligne', { preferredColumns: 2, preferredCount: 10 }),
@@ -615,49 +626,24 @@ export const exerciseTypes: ExerciseType[] = [
     { preferredColumns: 2, preferredCount: 10, maxCount: 24, supportsNumberRange: false }),
   additionTheoryType(ADDITION_THEORY.decomposition),
   t(
-    'addition-decompose',
+    ADDITION_MENTAL,
     'addition',
-    'Calcul mental (décomposition)',
+    'Calcul mental',
     'Séparer dizaines et unités, les regrouper, puis écrire le résultat.',
-    'Effectuez les calculs comme dans l’exemple.',
+    ADDITION_MENTAL_VARIANTS.decomposition.instruction,
     'ligne',
     { preferredColumns: 1 },
   ),
-  ...decompositionPractices.addition,
   additionTheoryType(ADDITION_THEORY.trou),
   choiceNumberType('addition'),
   t('addition-trou', 'addition', 'En ligne avec des trous', 'Compléter 46 + ? = 83 ou ? + 37 = 83.', 'Complétez le nombre manquant.', 'trou'),
   additionTheoryType(ADDITION_THEORY.colonne),
-  t('addition-colonne', 'addition', 'En colonnes (nombres posés)', 'Les nombres sont déjà alignés dans le tableau.', 'Effectuez les additions en colonnes. Écrivez le résultat et les retenues.', 'colonne', { preferredColumns: 2 }),
-  t('addition-colonne-poser', 'addition', 'En colonnes (à poser)', 'Poser soi-même les nombres dans le tableau.', 'Posez les nombres dans le tableau, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
-  t('addition-comparer', 'addition', 'Comparer des sommes', 'Comparer 12 + 8 et 15 + 4.', 'Coloriez la pastille correcte.', 'ligne', { preferredColumns: 2 }),
-  t(
-    'addition-tableau',
-    'addition',
-    'Tableau à compléter',
-    'En-têtes donnés. L’élève écrit chaque somme.',
-    'Complétez le tableau. Chaque case est la somme du nombre de la ligne et de celui de la colonne.',
-    'ligne',
-    { preferredColumns: 2 },
-  ),
-  t(
-    'addition-tableau-entetes',
-    'addition',
-    'En-têtes à trouver',
-    'Une série d’en-têtes est vide. Des résultats permettent de la retrouver.',
-    'Retrouvez les en-têtes, puis complétez le tableau. Chaque case est la somme du nombre de la ligne et de celui de la colonne.',
-    'ligne',
-    { preferredColumns: 2 },
-  ),
-  t(
-    'addition-tableau-melange',
-    'addition',
-    'Tableau mélangé',
-    'Des nombres manquent dans les cases et dans les en-têtes de ligne ou de colonne.',
-    'Complétez les nombres manquants, dans les cases et dans les en-têtes. Chaque case est la somme du nombre de la ligne et de celui de la colonne.',
-    'ligne',
-    { preferredColumns: 2 },
-  ),
+  t(ADDITION_COLUMN, 'addition', 'En colonnes', 'Effectuer des additions en colonnes, avec des nombres posés ou à poser.',
+    ADDITION_COLUMN_VARIANTS.poses.instruction, 'colonne', { preferredColumns: 3, preferredCount: 12 }),
+  t('addition-comparer', 'addition', 'Comparer des sommes', 'Comparer 12 + 8 et 15 + 4.',
+    'Comparez les sommes. Écrivez <, = ou > sur le trait.', 'ligne', { preferredColumns: 2 }),
+  t(ADDITION_TABLE, 'addition', 'Tableau à compléter', 'Compléter les sommes ou les en-têtes.',
+    ADDITION_TABLE_VARIANTS.cells.instruction, 'ligne', { preferredColumns: 2, preferredCount: 4 }),
 
   subtractionTheoryTypes[0]!,
   t(SUBTRACTION_IMAGES, 'soustraction', 'Soustractions en images', 'Compter ce qui reste après avoir enlevé des objets.', 'Regardez les objets barrés. Comptez les objets qui restent. Complétez chaque soustraction.', 'ligne', {
@@ -691,7 +677,7 @@ export const exerciseTypes: ExerciseType[] = [
   subtractionTheoryTypes[3]!,
   t('soustraction-colonne', 'soustraction', 'En colonnes (nombres posés)', 'Les nombres sont déjà alignés dans le tableau.', 'Effectuez les soustractions en colonnes. Écrivez le résultat et les emprunts.', 'colonne', { preferredColumns: 2 }),
   t('soustraction-colonne-poser', 'soustraction', 'En colonnes (à poser)', 'Poser soi-même les nombres dans le tableau.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
-  t('soustraction-comparer', 'soustraction', 'Comparer des différences', 'Comparer 90 − 12 et 88 − 8.', 'Coloriez la pastille correcte.', 'ligne', { preferredColumns: 2 }),
+  t('soustraction-comparer', 'soustraction', 'Comparer des différences', 'Comparer 90 − 12 et 88 − 8.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
   t(
     'soustraction-tableau',
     'soustraction',
@@ -804,12 +790,12 @@ export const exerciseTypes: ExerciseType[] = [
   t('fractions-vers-decimal', 'fractions', 'Passer à l’écriture décimale', 'Passer de l’écriture fractionnaire à l’écriture décimale exacte.', 'Écrivez chaque fraction sous forme décimale.', 'ligne', { preferredColumns: 2, preferredCount: 8 }),
   t('fractions-equivalentes', 'fractions', 'Fractions équivalentes', 'Amplifier ou réduire : 2/5 = ?/10 ou 6/15 = ?/5.', 'Complétez la fraction équivalente.', 'ligne'),
   t('fractions-simplifier', 'fractions', 'Simplifier', 'Réduire une fraction.', 'Simplifiez chaque fraction.', 'ligne'),
-  t('fractions-comparer', 'fractions', 'Comparer', 'Comparer deux fractions.', 'Coloriez la pastille correcte.', 'ligne', { preferredColumns: 2 }),
+  t('fractions-comparer', 'fractions', 'Comparer', 'Comparer deux fractions.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
   t('fractions-add', 'fractions', 'Additionner / soustraire', 'Même dénominateur, puis dénominateurs différents.', 'Calculez et simplifiez si possible.', 'ligne'),
   t('fractions-mul', 'fractions', 'Multiplier', 'Produit de deux fractions.', 'Calculez et simplifiez si possible.', 'ligne'),
   t('fractions-div', 'fractions', 'Diviser', 'Division de deux fractions.', 'Calculez et simplifiez si possible.', 'ligne'),
 
-  t('decimaux-comparer', 'decimaux', 'Comparer', 'Comparer 3,8 et 3,75.', 'Coloriez la pastille correcte.', 'ligne', { preferredColumns: 2 }),
+  t('decimaux-comparer', 'decimaux', 'Comparer', 'Comparer 3,8 et 3,75.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
   t(DECIMAL_LINE_PRACTICE, 'decimaux', 'Lire des décimaux sur une droite', 'Trouver le décimal sous une flèche, avec un pas de 0,1 ou de 0,01.', 'Lisez le nombre indiqué par chaque flèche.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('decimaux-add-colonne', 'decimaux', 'Addition en colonne (nombres posés)', 'Additions de décimaux déjà alignés.', 'Calculez les additions en colonnes.', 'colonne', { preferredColumns: 2 }),
   t('decimaux-add-colonne-poser', 'decimaux', 'Addition en colonne à poser', 'Poser puis additionner des décimaux.', 'Posez les nombres, puis calculez.', 'colonne-vide', { preferredColumns: 2 }),
@@ -827,7 +813,7 @@ export const exerciseTypes: ExerciseType[] = [
   t('proportion-var', 'proportionnalite', 'Augmentation et réduction', 'Augmenter ou diminuer d’un pourcentage.', 'Calculez le nouveau montant.', 'ligne'),
   t('proportion-problemes', 'proportionnalite', 'Problèmes', 'Situations de proportionnalité.', 'Lisez le problème. Écrivez le calcul et la réponse.', 'texte', { preferredColumns: 1 }),
 
-  t('relatifs-comparer', 'relatifs', 'Comparer', 'Comparer −7 et −3.', 'Coloriez la pastille correcte.', 'ligne', { preferredColumns: 2 }),
+  t('relatifs-comparer', 'relatifs', 'Comparer', 'Comparer −7 et −3.', 'Entourez le bon symbole.', 'ligne', { preferredColumns: 2 }),
   t('relatifs-add', 'relatifs', 'Addition et soustraction', 'Calculer (−8) + 5.', 'Calculez.', 'ligne'),
   t('relatifs-mul', 'relatifs', 'Multiplication et division', 'Calculer (−6) × 3.', 'Calculez.', 'ligne'),
 

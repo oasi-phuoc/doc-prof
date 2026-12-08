@@ -22,13 +22,48 @@ export const pictureMathTypes = {
   chocolate: 'multiplication-images-chocolat',
 } as const
 
+export const ADDITION_MENTAL = 'addition-decompose'
+export const ADDITION_MENTAL_VARIANTS = {
+  decomposition: {
+    label: 'Décomposition',
+    instruction: 'Effectue les calculs comme dans l’exemple.',
+    pictureType: undefined,
+    example: undefined,
+  },
+  compenser: {
+    label: 'Ajouter 10 puis soustraire',
+    instruction: 'Ajoute 10. Soustrais ce que tu as ajouté en trop. Complète les traits.',
+    pictureType: pictureMathTypes.addRound,
+    example: '24 + 9 = 24 + 10 − 1 = 33',
+  },
+  dizaine: {
+    label: 'Passer à la dizaine',
+    instruction: 'Ajoute ce qui manque pour atteindre la dizaine. Ajoute ensuite le reste. Complète les traits.',
+    pictureType: pictureMathTypes.addBridge,
+    example: '24 + 9 = 24 + 6 + 3 = 33',
+  },
+} as const
+export type AdditionMentalVariant = keyof typeof ADDITION_MENTAL_VARIANTS
+
+export function additionMentalVariant(value?: string): AdditionMentalVariant {
+  return value === 'compenser' || value === 'dizaine' ? value : 'decomposition'
+}
+
+export function normalizeLegacyAdditionMentalBlock<T extends ExerciseBlock>(block: T): T {
+  if (block.exerciseType !== pictureMathTypes.addRound && block.exerciseType !== pictureMathTypes.addBridge) return block
+  return { ...block, exerciseType: ADDITION_MENTAL,
+    additionMentalVariant: block.exerciseType === pictureMathTypes.addRound ? 'compenser' : 'dizaine' }
+}
+
 export const BEE_COLUMNS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const
 export const BEE_ROWS = [4, 5, 6, 7, 8] as const
 export const PYRAMID_LEVELS = [3, 4, 5] as const
 export const BLACKJACK_MAX_TARGET = 100
 export const BLACKJACK_OUTLINES = ['bleu', 'prune', 'foret', 'ocre', 'sarcelle',
   'rouge', 'indigo', 'ardoise', 'bronze', 'rose'] as const
+export const LEGACY_HEXAGON_ADDITION = 'addition-pyramide-apicole'
 export type PyramidVariant = 'base' | 'trous'
+export type PyramidShape = 'carre' | 'hexagone'
 
 export type PictureMathSettings = {
   beeColumns?: number
@@ -37,6 +72,7 @@ export type PictureMathSettings = {
   pyramidVariant?: PyramidVariant
   blackjackTarget?: number
   blackjackCards?: 2 | 4
+  additionMentalVariant?: AdditionMentalVariant
 }
 
 export function beeMazeSize(columns?: number, rows?: number) {
@@ -79,6 +115,24 @@ export function pyramidLevelCount(value?: number) {
 }
 
 export function normalizeLegacyPyramidBlock<T extends ExerciseBlock>(block: T): T {
+  if (block.exerciseType === LEGACY_HEXAGON_ADDITION) {
+    return {
+      ...block,
+      exerciseType: pictureMathTypes.pyramid,
+      pyramidShape: 'hexagone',
+      pyramidLevels: 4,
+      pyramidVariant: block.difficulty && block.difficulty !== 'facile' ? 'trous' : 'base',
+      libreItems: block.libreItems?.map(item => {
+        const { worksheetPractice, ...rest } = item
+        const previous = worksheetPractice?.pyramid
+        if (!previous) return item
+        const given = previous.visible.map(([row, col]) =>
+          previous.values.slice(0, row).reduce((offset, values) => offset + values.length, col))
+        return { ...rest, hideItemNumber: undefined,
+          pictureMath: { kind: 'pyramid', rows: previous.values, given, example: false, shape: 'hexagone' } }
+      }),
+    }
+  }
   if (block.exerciseType !== pictureMathTypes.bricks) return block
   const first = block.libreItems?.find(item => item.pictureMath?.kind === 'pyramid')?.pictureMath
   return { ...block, exerciseType: pictureMathTypes.pyramid, pyramidVariant: 'trous',
@@ -89,7 +143,7 @@ type Calculation = { text: string; result: number }
 type MazeCell = { text: string; route?: number; color?: number }
 export type PictureMathActivity =
   | { kind: 'bee' | 'paths' | 'maze'; width: number; height: number; cells: MazeCell[]; route: number[]; target?: number; beeTargetMax?: number }
-  | { kind: 'pyramid'; rows: number[][]; given: number[]; example: boolean }
+  | { kind: 'pyramid'; rows: number[][]; given: number[]; example: boolean; shape?: PyramidShape }
   | { kind: 'thirty'; values: number[]; hidden: number; target?: number; outline?: typeof BLACKJACK_OUTLINES[number] }
   | { kind: 'twenty'; values: number[]; hidden: number }
   | { kind: 'decompose'; formula: (number | string)[]; missing: number[]; example?: string }
@@ -240,7 +294,8 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
       const compensating = kind === 'addRound'
       return activity({ kind: 'decompose', formula: [a, ' + ', b, ' = ', a, ' + ', compensating ? 10 : bridge,
         compensating ? ' − ' : ' + ', compensating ? 10 - b : b - bridge, ' = ', a + b], missing: [6, 8, 10],
-        example: i === 0 ? compensating ? '24 + 9 = 24 + 10 − 1 = 33' : '24 + 9 = 24 + 6 + 3 = 33' : undefined }, String(a + b))
+        example: i === 0 && !settings.additionMentalVariant
+          ? ADDITION_MENTAL_VARIANTS[compensating ? 'compenser' : 'dizaine'].example : undefined }, String(a + b))
     }
     if (kind === 'keys') {
       const available = shuffle(rng, Array.from({ length: 60 }, (_, n) => n + 18))

@@ -2322,7 +2322,7 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "Oui, il est sur mon téléphone. Je vous le montre ?"
+          "texte": "Oui, voici mon billet et ma carte d’identité."
         },
         {
           "locuteur": "examinateur",
@@ -2798,11 +2798,11 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "Je peux aller au magasin d’électronique mercredi après l’école. Tu viens avec moi ?"
+          "texte": "On est déjà devant le magasin. On entre pour voir le prix de ce casque ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Oui, mercredi, c’est bon pour moi."
+          "texte": "Oui, allons demander au vendeur si on peut voir le casque."
         },
         {
           "locuteur": "eleve",
@@ -2980,57 +2980,39 @@
       "je_suis": "votre camarade de classe",
       "vous_etes": "son camarade ou sa camarade",
       "lieu": "à l’école",
-      "vous_voulez": "faire l’exercice de maths ensemble",
+      "vous_voulez": "comprendre les fractions et continuer l’exercice ensemble",
       "repliques": [
         {
           "locuteur": "eleve",
-          "texte": "Salut ! Tu as compris l’exercice de maths pour vendredi ?"
+          "texte": "Qu’est-ce que tu fais sur cet exercice ? Je ne comprends pas les fractions."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Oui, c’est sur les fractions. Pourquoi ?"
+          "texte": "Regarde ce cercle. Il est partagé en quatre parts égales."
         },
         {
           "locuteur": "eleve",
-          "texte": "Moi, je n’ai rien compris… Tu peux m’aider ? On peut travailler ensemble.",
-          "variantes": [
-            "Tu veux faire l’exercice avec moi ?"
-          ]
+          "texte": "Si je colorie une part, j’écris un quart ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "D’accord. Quand est-ce que tu es libre ?"
+          "texte": "Oui. Maintenant regarde le cercle avec deux parts coloriées."
         },
         {
           "locuteur": "eleve",
-          "texte": "Mercredi après-midi, ça te va ?"
+          "texte": "Je lis deux quarts. Ça fait aussi une moitié, c’est ça ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Mercredi, j’ai entraînement de foot. Jeudi après l’école ?"
+          "texte": "Exactement ! Une moitié du cercle est coloriée."
         },
         {
           "locuteur": "eleve",
-          "texte": "Jeudi, c’est parfait. À quelle heure ?"
+          "texte": "D’accord. On essaie le dernier dessin ensemble ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Vers 16 h 30 ?"
-        },
-        {
-          "locuteur": "eleve",
-          "texte": "D’accord. On travaille où ? À la bibliothèque de l’école ou chez moi ?",
-          "variantes": [
-            "Tu veux venir chez moi ? Ma mère fait un goûter."
-          ]
-        },
-        {
-          "locuteur": "examinateur",
-          "texte": "À la bibliothèque, c’est calme."
-        },
-        {
-          "locuteur": "eleve",
-          "texte": "Super, merci beaucoup ! À jeudi, 16 h 30, à la bibliothèque."
+          "texte": "Oui, cette fois, je te laisse expliquer ce que tu vois."
         }
       ]
     },
@@ -3154,7 +3136,7 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "On peut demander conseil à la librairie. Ou bien un joli carnet et un stylo."
+          "texte": "On peut lui prendre ce carnet avec un stylo. Regarde, le papier est épais."
         },
         {
           "locuteur": "examinateur",
@@ -3170,15 +3152,15 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "Oui, tout le monde signe la carte. On va à la papeterie samedi matin ?"
+          "texte": "Oui, tout le monde signe la carte. Tu préfères cette carte avec les fleurs ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Samedi matin, je suis libre. À 10 h ?"
+          "texte": "Oui, elle va bien avec le carnet. On prend les trois ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Parfait, rendez-vous à 10 h devant la papeterie !"
+          "texte": "D’accord, allons à la caisse."
         }
       ]
     },
@@ -4585,61 +4567,47 @@
       "je_suis": "votre ami",
       "vous_etes": "son ami ou son amie",
       "lieu": "dans mon village, à la montagne",
-      "vous_voulez": "passer le week-end chez moi",
+      "vous_voulez": "retrouver votre ami à l’arrêt de bus et parler du week-end",
       "repliques": [
         {
           "locuteur": "examinateur",
-          "texte": "Salut ! Ça te dit de venir chez moi à la montagne le week-end prochain ?"
+          "texte": "Salut ! Bienvenue à la montagne. Le voyage s’est bien passé ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Oh, merci, c’est très gentil ! Ça coûte combien, à peu près ?",
-          "variantes": [
-            "Avec plaisir ! Mais est-ce que ça va coûter cher ?"
-          ]
+          "texte": "Oui, j’ai pris le train jusqu’à Martigny, puis ce bus jaune. Il y a de la neige ici !"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Pas grand-chose : tu dors chez moi, tu paies seulement le train et un peu pour les repas."
+          "texte": "Oui, il a neigé hier. Mon chalet est tout près. Tu veux que je prenne ton sac ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Et comment je viens chez toi ? Il y a un train direct ?"
+          "texte": "Merci, je peux le porter. Où est-ce que je vais dormir ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Tu prends le train jusqu’à Martigny, puis le bus. Le voyage dure environ deux heures."
+          "texte": "J’ai préparé la petite chambre d’amis."
         },
         {
           "locuteur": "eleve",
-          "texte": "D’accord. Où est-ce que je vais dormir ?"
+          "texte": "Super ! Qu’est-ce qu’on fait demain ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "J’ai une petite chambre d’amis dans mon chalet, avec un lit et une salle de bains."
+          "texte": "On peut se promener. Tu as des chaussures chaudes ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Super ! Qu’est-ce qu’on va faire pendant le week-end ?",
-          "variantes": [
-            "Et quelles activités on peut faire là-bas ?"
-          ]
+          "texte": "Oui, elles sont dans mon sac. On y va ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Samedi, on peut faire une randonnée, et dimanche, aller aux bains thermaux."
+          "texte": "Oui, suis-moi. Le chalet est à cinq minutes à pied."
         },
         {
           "locuteur": "eleve",
-          "texte": "Génial ! Qu’est-ce que je dois apporter ? Des chaussures de marche ?"
-        },
-        {
-          "locuteur": "examinateur",
-          "texte": "Oui, de bonnes chaussures, une veste chaude et ton maillot de bain."
-        },
-        {
-          "locuteur": "eleve",
-          "texte": "Parfait. Merci encore, j’ai hâte d’y être !"
+          "texte": "Merci d’être venu me chercher !"
         }
       ]
     },
@@ -4832,10 +4800,7 @@
       "repliques": [
         {
           "locuteur": "eleve",
-          "texte": "Salut ! Je pars quelques jours à Genève la semaine prochaine. Est-ce que tu peux garder mon chien ?",
-          "variantes": [
-            "J’ai un service à te demander : tu pourrais garder mon chien du lundi au jeudi ?"
-          ]
+          "texte": "Salut ! Merci de garder mon chien. Voici sa laisse et ses affaires."
         },
         {
           "locuteur": "examinateur",
@@ -4874,7 +4839,7 @@
         },
         {
           "locuteur": "examinateur",
-          "texte": "Très bien. Je viens le chercher quand ?"
+          "texte": "Très bien, je prends la laisse. Tu reviens le chercher quand ?"
         },
         {
           "locuteur": "eleve",
@@ -5128,9 +5093,9 @@
     "niveau": "A1-A2",
     "competence": "PO",
     "type_exercice": "image_interaction",
-    "theme": "Film",
+    "theme": "Choisir un film à la maison",
     "scenario": "loisirs",
-    "scene": "Au cinéma",
+    "scene": "Choisir un film à la maison",
     "support": {
       "images": [
         "/lib/images/tcf/po/a2/a2r-011.webp"
@@ -5148,7 +5113,7 @@
       "repliques": [
         {
           "locuteur": "examinateur",
-          "texte": "Salut ! Demain soir, on regarde le nouveau film « Le Dernier Sommet » ?"
+          "texte": "Regarde, ils montrent la bande-annonce du « Dernier Sommet ». Tu veux regarder ce film ?"
         },
         {
           "locuteur": "eleve",
@@ -5190,11 +5155,11 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "Super ! On le regarde chez moi ? Je prépare du pop-corn."
+          "texte": "Super ! Lance le film. Le pop-corn est déjà sur la table."
         },
         {
           "locuteur": "examinateur",
-          "texte": "D’accord, j’arrive à 20 heures."
+          "texte": "D’accord. Je lance le film."
         }
       ]
     },
@@ -5549,10 +5514,7 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "Bonjour. J’ai commandé deux verres et une lampe sur votre site Internet, mais ils sont arrivés cassés.",
-          "variantes": [
-            "Bonjour, j’ai un problème avec ma commande en ligne : les produits sont arrivés cassés."
-          ]
+          "texte": "Bonjour. J’ai commandé une lampe et deux verres sur votre site Internet. La lampe et un verre sont arrivés cassés."
         },
         {
           "locuteur": "examinateur",
@@ -6255,8 +6217,8 @@
         "Qu’est-ce que le client apporte ?",
         "Que veut-il, à votre avis ?"
       ],
-      "description_modele": "Je vois un magasin d’électroménager. Un client pose un appareil sur le comptoir et parle à un vendeur. Le vendeur regarde l’appareil. Peut-être que l’appareil ne fonctionne pas et que le client veut le rendre ou l’échanger.",
-      "je_suis": "le vendeur",
+      "description_modele": "Dans un magasin d’électroménager, un client a posé une cafetière sur le comptoir. La vendeuse examine la cafetière. Le client lui explique le problème.",
+      "je_suis": "la vendeuse du magasin",
       "vous_etes": "un client ou une cliente",
       "lieu": "dans un magasin d’électroménager",
       "vous_voulez": "rendre un appareil qui ne marche plus",
@@ -6267,10 +6229,7 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "Bonjour. J’ai acheté cet appareil la semaine dernière, mais il ne marche plus.",
-          "variantes": [
-            "Bonjour, je voudrais rendre ce grille-pain : il est cassé."
-          ]
+          "texte": "Bonjour. J’ai acheté cette cafetière la semaine dernière, mais elle ne s’allume plus."
         },
         {
           "locuteur": "examinateur",
@@ -6278,7 +6237,7 @@
         },
         {
           "locuteur": "eleve",
-          "texte": "Il ne s’allume plus. J’ai essayé plusieurs fois."
+          "texte": "Le bouton ne répond pas. Je l’ai branchée et j’ai essayé plusieurs fois."
         },
         {
           "locuteur": "examinateur",
@@ -6389,41 +6348,42 @@
         "Avec quoi paie-t-elle ?"
       ],
       "description_modele": "Je vois un arrêt de bus. Une personne utilise un automate à billets et tient une carte bancaire. Un bus arrive en arrière-plan. Elle achète probablement un ticket de bus.",
-      "je_suis": "un passant qui connaît les transports",
-      "vous_etes": "une personne qui prend le bus",
+      "je_suis": "l’examinateur qui pose des questions sur la scène",
+      "vous_etes": "la personne qui explique comment acheter le billet",
       "lieu": "à l’arrêt de bus, devant l’automate",
-      "vous_voulez": "acheter un billet et demander de l’aide",
+      "vous_voulez": "expliquer comment la voyageuse achète son billet à l’automate",
       "repliques": [
         {
+          "locuteur": "examinateur",
+          "texte": "Où se trouve la voyageuse ?"
+        },
+        {
           "locuteur": "eleve",
-          "texte": "Pardon, vous pouvez m’aider ? Je ne sais pas acheter un billet.",
-          "variantes": [
-            "Excusez-moi, comment on utilise cet automate ?"
-          ]
+          "texte": "Elle attend à l’arrêt de bus, devant l’automate."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Bien sûr. Vous voulez un billet pour une heure ou une carte journalière ?"
+          "texte": "Qu’est-ce qu’elle tient et à quoi cela sert ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Un billet pour une heure, s’il vous plaît."
+          "texte": "Elle tient sa carte bancaire. Elle va l’utiliser pour payer son billet."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Appuyez ici, puis payez avec votre carte."
+          "texte": "Que doit-elle faire avant de payer ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "D’accord… Ça y est. Merci !"
+          "texte": "Elle doit choisir le billet qui correspond à son trajet sur l’écran."
         },
         {
           "locuteur": "examinateur",
-          "texte": "N’oubliez pas de le valider dans le bus."
+          "texte": "Que peut-elle faire quand le paiement est terminé ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Merci pour l’info. Bonne journée !"
+          "texte": "Elle peut prendre le billet et monter dans le bus."
         }
       ]
     },
@@ -6447,7 +6407,7 @@
         "Qu’est-ce que la personne fait ?",
         "Qu’est-ce qu’elle tient dans la main ?"
       ],
-      "description_modele": "Je vois une personne devant un distributeur automatique de billets. Elle tient une carte bancaire. Une autre personne attend derrière. Elle retire de l’argent.",
+      "description_modele": "Une femme utilise un distributeur de billets. Elle présente sa carte. Un homme attend derrière elle et un agent de sécurité se tient près de l’entrée de la banque.",
       "je_suis": "un agent de sécurité de la banque",
       "vous_etes": "un client ou une cliente",
       "lieu": "devant le distributeur de billets",
@@ -6455,34 +6415,35 @@
       "repliques": [
         {
           "locuteur": "eleve",
-          "texte": "Pardon, le distributeur n’accepte pas ma carte. Vous pouvez m’aider ?",
-          "variantes": [
-            "Excusez-moi, je n’arrive pas à retirer de l’argent."
-          ]
+          "texte": "Excusez-moi, je voudrais retirer de l’argent. Je peux utiliser ce distributeur ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "Vous avez tapé votre code ? Attention aux regards autour."
+          "texte": "Oui, vous pouvez insérer votre carte et choisir un montant sur l’écran."
         },
         {
           "locuteur": "eleve",
-          "texte": "Oui, mais l’écran dit que la carte est refusée."
+          "texte": "D’accord. Je choisis cinquante francs."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Essayez un autre distributeur, ou venez au guichet demain matin."
+          "texte": "Très bien. Cachez le clavier avec votre main quand vous tapez le code."
         },
         {
           "locuteur": "eleve",
-          "texte": "D’accord. À quelle heure ouvre le guichet ?"
+          "texte": "Le distributeur me rend la carte. Je dois encore attendre ?"
         },
         {
           "locuteur": "examinateur",
-          "texte": "À 9 heures."
+          "texte": "Oui, prenez vos billets avant de partir."
         },
         {
           "locuteur": "eleve",
-          "texte": "Merci beaucoup !"
+          "texte": "Merci de votre aide. Bonne journée !"
+        },
+        {
+          "locuteur": "examinateur",
+          "texte": "Avec plaisir. Bonne journée !"
         }
       ]
     },
@@ -7061,41 +7022,42 @@
         "Qu’y a-t-il à côté ?"
       ],
       "description_modele": "Je vois une rue. Une personne paie au parcmètre près d’une voiture. Elle tient probablement une carte.",
-      "je_suis": "un agent de police municipale",
-      "vous_etes": "un automobiliste",
+      "je_suis": "l’examinateur qui pose des questions sur l’image",
+      "vous_etes": "la personne qui explique le paiement",
       "lieu": "dans la rue, près du parcmètre",
-      "vous_voulez": "payer le stationnement",
+      "vous_voulez": "expliquer comment la conductrice paie son stationnement au parcmètre",
       "repliques": [
         {
+          "locuteur": "examinateur",
+          "texte": "Où la conductrice a-t-elle garé sa voiture ?"
+        },
+        {
           "locuteur": "eleve",
-          "texte": "Pardon, comment on paie ici ?",
-          "variantes": [
-            "Excusez-moi, le parcmètre n’accepte pas ma carte."
-          ]
+          "texte": "Elle a garé sa voiture le long du trottoir, près d’un parcmètre."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Vous pouvez payer par carte ou avec l’application sur le téléphone."
+          "texte": "Que fait-elle devant le parcmètre ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "C’est combien pour deux heures ?"
+          "texte": "Elle présente sa carte pour payer le stationnement."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Quatre francs."
+          "texte": "Que peut-elle choisir avant de payer ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "Merci. Je dois coller un ticket sur le pare-brise ?"
+          "texte": "Elle peut choisir la durée pendant laquelle elle veut rester."
         },
         {
           "locuteur": "examinateur",
-          "texte": "Oui, bien visible."
+          "texte": "Que peut-elle vérifier avant de partir ?"
         },
         {
           "locuteur": "eleve",
-          "texte": "D’accord, merci !"
+          "texte": "Elle peut vérifier que le paiement est accepté et regarder l’heure de fin du stationnement."
         }
       ]
     },
@@ -7293,7 +7255,7 @@
         "De quoi vont-elles parler, à votre avis ?"
       ],
       "description_modele": "Je vois un palier. Un voisin sonne poliment à la porte d’un autre pour parler. L’autre ouvre.",
-      "je_suis": "le voisin qui fait du bruit",
+      "je_suis": "la voisine à qui on demande de baisser le bruit",
       "vous_etes": "le voisin gêné par le bruit",
       "lieu": "sur le palier",
       "vous_voulez": "demander calmement moins de bruit",
@@ -7307,7 +7269,7 @@
         },
         {
           "locuteur": "examinateur",
-          "texte": "Ah, désolé ! On dérange ?"
+          "texte": "Ah, désolée ! On dérange ?"
         },
         {
           "locuteur": "eleve",
@@ -7353,7 +7315,7 @@
       ],
       "description_modele": "Je vois le hall d’un immeuble. Deux personnes regardent l’ascenseur hors service. L’une tient des sacs de courses.",
       "je_suis": "un voisin",
-      "vous_etes": "un habitant avec des courses",
+      "vous_etes": "une habitante qui porte ses courses",
       "lieu": "dans le hall de l’immeuble",
       "vous_voulez": "demander de l’aide pour monter les courses",
       "repliques": [

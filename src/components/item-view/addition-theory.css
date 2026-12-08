@@ -239,6 +239,26 @@
 .addition-theory-separated-apples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .addition-theory-examples > :nth-child(even) { border-inline-start: 1px solid #cbd0d7; padding-inline-start: var(--addition-gap); }
 .addition-theory-scene > .addition-theory-scene-layout { max-width: 67.5mm; }
+.addition-column-lesson-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3mm;
+}
+.addition-column-lesson-step p + p { margin-top: 1.2mm; }
+.addition-column-lesson-step .addition-theory-columns { align-self: center; }
+.addition-column-lesson-step .addition-theory-columns th { background: #f1f1f1; }
+.addition-column-lesson-step .addition-theory-columns tbody td { height: 6mm; min-width: 7mm; }
+.addition-column-lesson-step .addition-theory-carry span {
+  color: var(--purple);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  width: 1.25em;
+  height: 1.25em;
+  line-height: 1;
+}
 .addition-theory-columns {
   border-collapse: collapse;
   text-align: center;

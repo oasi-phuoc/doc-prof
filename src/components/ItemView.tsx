@@ -129,6 +129,7 @@ export function ItemView({
   assessmentPoints,
   itemLabel,
   seriesNumber,
+  centerColumnHeading = false,
   hideNumber: hideNumberOverride = false,
   grammarTheory = false,
   letterOrder = false,
@@ -180,6 +181,7 @@ export function ItemView({
   itemLabel?: string
   /** Bandeau de série pour le rangement et la logique du TCM CSC. */
   seriesNumber?: number
+  centerColumnHeading?: boolean
   hideNumber?: boolean
   grammarTheory?: boolean
   letterOrder?: boolean
@@ -333,7 +335,7 @@ export function ItemView({
     item.santePractice?.kind === 'line' && Boolean(item.santePractice.image) ||
     item.santePractice?.kind === 'choice' && Boolean(item.santePractice.audio) && !item.santePractice.transcript
   const hideNumber =
-    hideNumberOverride ||
+    hideNumberOverride || centerColumnHeading ||
     Boolean(item.spatialReasoning) ||
     Boolean(item.hideItemNumber) ||
     item.cscTask?.kind === 'large-count' ||
@@ -437,7 +439,7 @@ export function ItemView({
         {assessmentPoints && <p className="logistique-assessment-points">{assessmentPoints}</p>}
         {item.layout === 'acm' && item.acm ? <AcmActivityView activity={item.acm} stepOffset={item.acmStepOffset} /> : null}
         {item.layout==='grammar' ? isGrammarQuestion(item.grammar) ? <GrammarQuestionView question={item.grammar} mode={mode}/> : <p>Question grammaticale à vérifier.</p> : null}
-        {(item.layout === 'column' || item.layout === 'column-empty') && <ColumnOp item={item} mode={mode} />}
+        {(item.layout === 'column' || item.layout === 'column-empty') && <ColumnOp item={item} mode={mode} headingNumber={centerColumnHeading ? index + 1 : undefined} />}
         {item.layout === 'division-column' && <DivisionColumn item={item} mode={mode} />}
         {item.layout === 'op-table' && <OpTableBlock item={item} mode={mode} />}
         {item.layout === 'decompose' && <DecomposeBlock item={item} mode={mode} />}

@@ -1,5 +1,5 @@
 import { measurementPictures } from './measurement-pictures'
-import { pictureMathItems, type PictureMathSettings } from './arithmetic-pictures'
+import { ADDITION_MENTAL, additionMentalVariant, ADDITION_MENTAL_VARIANTS, pictureMathItems, type PictureMathSettings } from './arithmetic-pictures'
 import { countingItems } from './counting'
 import { comparisonItems } from './comparison'
 /** Tirage des items maths purs (nombres, opérations, fractions…) — extrait de generate.ts. */
@@ -29,7 +29,7 @@ import {
 } from './difficulty'
 import { numberToFrench } from '@/francais/french-numbers'
 import { generateDecomposeItem } from './decompose'
-import { generateOpTableItem } from './op-table'
+import { ADDITION_TABLE, additionTableVariant, generateOpTableItem } from './op-table'
 import { generatePerimetreCompose } from './perimetre-compose'
 import { generateLengthConversionBatch, tryGenerateConversion } from './conversions'
 import { tryGenerateTpmItems } from '@/tpm/items'
@@ -69,6 +69,7 @@ import type {
   MathItem,
 } from './types'
 import {
+  ADDITION_COLUMN, LEGACY_ADDITION_COLUMN,
   columnItem,
   dec,
   decStr,
@@ -111,7 +112,7 @@ function equivalentFractionItem(rng: Rng, reducing: boolean): MathItem {
 }
 
 export function generateItems(
-  typeId: string,
+  configuredType: string,
   count: number,
   rng: Rng,
   difficulty: Difficulty,
@@ -120,8 +121,14 @@ export function generateItems(
   worksheetSeed?: number,
   orderAscending?: boolean,
   coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; countingFrenchCase?: number; countingCollectionTemplate?: CountingCollectionTemplate; realMap?: import('./types').RealMapSettings; diceOutcome?: DiceOutcome; bubbleCount?: number; bubbleTarget?: number; targetShape?: TargetShape; figureCompletionVariant?: FigureCompletionVariant } &
-    Pick<ExerciseBlock, 'countingCollectionQuantities' | 'numberDrawingMode' | 'numberDrawingTemplateId'> & LineArithmeticSettings & PictureMathSettings,
+    Pick<ExerciseBlock, 'countingCollectionQuantities' | 'numberDrawingMode' | 'numberDrawingTemplateId' | 'additionColumnVariant' | 'additionTableVariant'> & LineArithmeticSettings & PictureMathSettings,
 ): MathItem[] {
+  const typeId = configuredType === ADDITION_COLUMN && coordOptions?.additionColumnVariant === 'a-poser'
+    ? LEGACY_ADDITION_COLUMN : configuredType
+  if (typeId === ADDITION_TABLE) {
+    const variant = additionTableVariant(coordOptions?.additionTableVariant)
+    return Array.from({ length: count }, () => generateOpTableItem('+', variant, rng, difficulty, range))
+  }
   const line = lineArithmeticItems(typeId, count, rng, difficulty, range, coordOptions)
   if (line) return line
   const illustratedArithmetic = illustratedArithmeticItems(typeId, count, rng, coordOptions?.diceOutcome, coordOptions?.bubbleCount, coordOptions?.bubbleTarget)
@@ -136,7 +143,9 @@ export function generateItems(
   if (isProblemStudyType(typeId)) return problemStudyItems(typeId, count, rng)
   const measurement = measurementPictures(typeId, count, rng)
   if (measurement) return measurement
-  const pictureMath = pictureMathItems(typeId, count, rng, difficulty, coordOptions)
+  const pictureType = typeId === ADDITION_MENTAL
+    ? ADDITION_MENTAL_VARIANTS[additionMentalVariant(coordOptions?.additionMentalVariant)].pictureType ?? typeId : typeId
+  const pictureMath = pictureMathItems(pictureType, count, rng, difficulty, coordOptions)
   if (pictureMath) return pictureMath
   const counting = countingItems(typeId, count, rng, coordOptions?.countingFrenchCase)
   if (counting) return counting
@@ -378,8 +387,6 @@ function generateOne(
     }
     case 'addition-decompose':
       return generateDecomposeItem('+', rng, difficulty, range)
-    case 'addition-tableau':
-      return generateOpTableItem('+', 'cells', rng, difficulty, range)
     case 'addition-tableau-entetes':
       return generateOpTableItem('+', 'headers', rng, difficulty, range)
     case 'addition-tableau-melange':
