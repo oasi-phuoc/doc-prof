@@ -19,7 +19,7 @@ export function GrammarReadingView({question:q,mode}:{question:GrammarQuestion;m
   return <div className={`grammar-question grammar-reading-question${u.responseLines===1?'':' grammar-two-lines'}${child.writingTask?' grammar-reading-writing':''}`} data-reading-question-id={child.id}>
     <p><GrammarSentence text={child.prompt} answer={corrected?child.answers[0]:undefined}/></p>
     {child.response==='choice'?<ul className="grammar-choices" aria-label="Propositions">{options?.map((o,index)=><li key={o.id}>
-      <span className="grammar-choice-box" aria-hidden="true">{corrected&&child.answers.includes(o.text)?'✓':'\u00a0'}</span> <b>{String.fromCharCode(65+index)}.</b> {o.text}
+      <span className="grammar-choice-box" aria-hidden="true" data-worksheet-checked={corrected && child.answers.includes(o.text) || undefined} /> <b>{String.fromCharCode(65+index)}.</b> {o.text}
     </li>)}</ul>:<div className="grammar-written-response"><span className={`answer-line-field${corrected?' filled':''}`}>{corrected?(child.writingTask?'Modèle possible : '+child.answers[0]:child.answers.join(' / ')):'\u00a0'}</span></div>}
     {corrected&&child.writingTask?<><ul className="grammar-rubric">{child.writingTask.rubric.map(r=><li key={r.id}>□ {r.label}</li>)}</ul></>:null}
     {corrected?<p className="grammar-explanation">{child.explanation} Dans le texte : {child.evidence.map(quote=>`« ${quote} »`).join(' ; ')}.</p>:null}

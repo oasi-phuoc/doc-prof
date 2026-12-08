@@ -1,13 +1,17 @@
-.numeracy-sequence{display:flex;gap:.7em;align-items:center;width:100%}
+.numeracy-sequence{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:.5em;align-items:center;width:100%}
+.numeracy-sequence[data-step-display="signe"]{grid-template-columns:2.6em minmax(0,1fr)}
+.numeracy-sequence[data-step-display="aucun"]{grid-template-columns:minmax(0,1fr)}
 .numeracy-sequence strong{white-space:nowrap;font-size:.85em}
-.numeracy-sequence-cells{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:1;gap:2px}
+.numeracy-sequence-cells{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.exercise-item:has(.numeracy-sequence) .item-number{flex-basis:2em}
 .numeracy-sequence-cells>span,.numeracy-blank{border:1px solid #7e90a0;border-radius:.15em;text-align:center;min-height:1.6em;padding:.12em .2em;background:#fff}
 .numeracy-sequence-cells>[data-solution]{background:var(--math-answer-fill, #e6f3ea);color:var(--math-answer-color, #256747)}
 .numeracy-blank{display:inline-block;min-width:14mm;color:var(--math-answer-color, #226b4a)}
 .numeracy-chips{display:flex;align-items:center;flex-wrap:wrap;gap:.35em;margin:.25em 0}
 .numeracy-chips>b{font-size:.9em;min-width:2.4em;text-align:center;padding:.17em .43em;border:1px solid #8b9eb0;border-radius:.7em;background:#e6f1f7;color:#172838}
 .numeracy-chips>[data-match]{background:#cee8d8;border-color:#559373}
-.numeracy-axis{width:100%;padding-bottom:.6em}
+.numeracy-axis{width:100%;padding-bottom:.6em;--axis-number-width:calc(5ch + .86em + 2px)}
+.numeracy-axis .numeracy-chips>b,.numeracy-axis-arrow span{box-sizing:border-box;inline-size:var(--axis-number-width);font-variant-numeric:tabular-nums}
 .numeracy-axis-line{height:13mm;position:relative;margin:.5em 0}
 .numeracy-axis[data-axis="fleches"] .numeracy-axis-line{height:22mm}
 .numeracy-axis-rail{position:absolute;left:2%;right:2%;bottom:6mm;border-top:1px solid #4d7282}
@@ -165,14 +169,48 @@
   padding: .03em .22em;
   print-color-adjust: exact;
 }
-.numeracy-between { display: flex; align-items: center; flex-wrap: wrap; gap: .4em; }
-.numeracy-workshop-example { margin: .65em 0; padding: .5em .65em; border: 1px solid var(--line); }
-.numeracy-workshop-example figcaption { font-weight: 700; margin-block-end: .35em; }
-.numeracy-classification-bubbles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7em; }
-.numeracy-classification-bubbles section {
-  min-height: 31mm; padding: .6em 1em; border: 1px solid #40799a; border-radius: 1.65em; background: #eaf5fb;
+.numeracy-combination-example {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25em .65em;
+  margin: .4em 0 .65em;
+  font-size: .82em;
 }
-.numeracy-classification-bubbles section + section { border-color: #a87334; background: #fff1dc; }
+.numeracy-combination-example figcaption { font-weight: 700; }
+.numeracy-digit-cards { display: flex; flex-wrap: wrap; gap: .27em; }
+.numeracy-digit-card { display: inline-grid; place-items: center; position: relative; width: 10mm; aspect-ratio: 200 / 118; font-size: .9em; }
+.numeracy-digit-card img { position: absolute; width: 100%; height: 100%; inset: 0; }
+.numeracy-digit-card b { position: relative; color: var(--ink); }
+.numeracy-combination-example .numeracy-digit-cards { gap: .16em; }
+.numeracy-combination-example .numeracy-digit-card { width: 6.5mm; font-size: .83em; }
+.numeracy-combination-example > strong { color: var(--purple); white-space: nowrap; }
+.numeracy-classification-bubbles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr)); gap: .7em; }
+.numeracy-classification-bubbles > section {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-areas: "bounds bubble";
+  align-items: center;
+  gap: .45em;
+}
+.numeracy-classification-bubbles > section[data-bounds-side="right"] {
+  grid-template-columns: minmax(0, 1fr) max-content;
+  grid-template-areas: "bubble bounds";
+}
+.numeracy-classification-bounds { grid-area: bounds; font-size: .83em; white-space: nowrap; }
+.numeracy-classification-bounds > span { display: block; }
+.numeracy-classification-bubble {
+  grid-area: bubble;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-width: 0;
+  min-height: 31mm;
+  padding: .6em 12%;
+  border: 1px solid #40799a;
+  background: #eaf5fb;
+}
+.numeracy-classification-bubbles > section + section .numeracy-classification-bubble { border-color: #a87334; background: #fff1dc; }
 .numeracy-classification-bubbles p, .numeracy-classification-outside { margin: .25em 0; }
 .numeracy-classification-outside { font-size: .92em; }
 .numeracy-sort { width: 100%; }

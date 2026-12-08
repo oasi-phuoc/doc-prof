@@ -8,8 +8,19 @@ import './illustrated-arithmetic.css'
 
 const art = '/lib/images/maths/collections/'
 const diePips = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]]
-const fish = ['poisson-clown', 'poisson-ange', 'poisson-papillon', 'poisson-chirurgien', 'poisson-globe',
-  'poisson-coffre', 'poisson-carpe', 'poisson-rouge', 'poisson-sandre', 'poisson-bourse']
+// Position de la bouche dans chaque image, tournée vers la gauche.
+const fish = [
+  { name: 'poisson-clown', mouth: [2.4, 55] },
+  { name: 'poisson-ange', mouth: [15.7, 53.5] },
+  { name: 'poisson-papillon', mouth: [3.1, 62] },
+  { name: 'poisson-chirurgien', mouth: [2.9, 56] },
+  { name: 'poisson-globe', mouth: [2, 51.5] },
+  { name: 'poisson-coffre', mouth: [4.2, 54.5] },
+  { name: 'poisson-carpe', mouth: [1.5, 53] },
+  { name: 'poisson-rouge', mouth: [2.2, 54.5] },
+  { name: 'poisson-sandre', mouth: [2.7, 59] },
+  { name: 'poisson-bourse', mouth: [4, 58] },
+]
 
 export function BagArithmeticView({ item, mode, object }: { item: MathItem; mode: PreviewMode; object?: BagObject }) {
   const start = item.a ?? 0
@@ -165,15 +176,17 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
       return <div className="arithmetic-fishing" style={{ '--fishing-rows': mid } as CSSProperties}>
         {rods(exercise.sums.slice(0, mid), 'left')}
         <div className="fishing-sums" style={{
-          '--fish-width': `${100 * symbolWidth / columns}cqw`,
+          '--fish-width': `calc((100cqw - 4mm) * ${symbolWidth / columns})`,
           '--fish-height': `${100 * symbolWidth / rows}cqh`,
         } as CSSProperties}>
           {totals.map((total, index) => {
             const { x, y } = positions[index]!
             const correct = solved && index < exercise.totals.length
+            const { name, mouth } = fish[index % fish.length]!
             return <div className="fishing-fish" data-correct={correct || undefined} data-mirrored={(mirrored[index] ?? index % 2 === 0) || undefined}
-              key={total} style={{ left: `${100 * x / columns}%`, top: `${100 * y / rows}%` }}>
-              <img src={`${art}peche/${fish[index % fish.length]}.webp`} alt="" />
+              key={total} style={{ left: `calc(2mm + (100% - 4mm) * ${x / columns})`, top: `${100 * y / rows}%`,
+                '--fish-mouth-x': `${mouth[0]}%`, '--fish-mouth-y': `${mouth[1]}%` } as CSSProperties}>
+              <img src={`${art}peche/${name}.webp`} alt="" />
               <span>{total}</span><i className="fishing-point" data-correct={correct || undefined} aria-hidden="true" />
             </div>
           })}

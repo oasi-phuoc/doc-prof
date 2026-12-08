@@ -4,9 +4,7 @@ import type { MathItem, PreviewMode } from '@/math/types'
 
 function CheckBox({ checked }: { checked?: boolean }) {
   return (
-    <span className={`logique-check${checked ? ' is-checked' : ''}`} aria-hidden>
-      {checked ? '✓' : ''}
-    </span>
+    <span className={`logique-check${checked ? ' is-checked' : ''}`} aria-hidden />
   )
 }
 

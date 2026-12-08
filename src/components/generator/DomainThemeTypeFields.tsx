@@ -17,7 +17,7 @@ import { isTransformationExercise } from '@/math/coord-transformations'
 import { isMathProblemHelpType } from '@/math/problem-help'
 import { GRID_TRAILS, SNACK_TABLE } from '@/math/reperage-games'
 import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount, countingCollectionTemplateFor } from '@/math/counting-collections'
-import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, NUMBER_SEQUENCE, sequenceStepLimit, type NumeracyVariantType } from '@/math/numeracy-workshop'
+import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, NUMBER_SEQUENCE, SEQUENCE_STEP_DISPLAYS, sequenceStepLimit, type NumeracyVariantType, type SequenceStepDisplay } from '@/math/numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, workshopFigureCount, type GeometryWorkshopType } from '@/math/geometry-workshop'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
 import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticVariants } from '@/math/arithmetic-pictures'
@@ -949,13 +949,25 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   quantities={activeBlock.countingCollectionQuantities}
                   onChange={(countingCollectionQuantities) => updatePage({ ...(isCountingCollection ? clearLibreContentFreeze() : {}), countingCollectionQuantities })}
                 />}
-              {activeBlock.exerciseType === NUMBER_SEQUENCE && (
+              {activeBlock.exerciseType === NUMBER_SEQUENCE && <>
                 <SelectBox label="Pas de la suite" value={String(activeBlock.sequenceIncrement == null ? 'auto' : Math.min(activeBlock.sequenceIncrement, sequenceStepLimit(activeBlock.difficulty ?? 'moyen')))}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), sequenceIncrement: value === 'auto' ? undefined : Number(value) })}>
                   <option value="auto">Pas variés</option>
                   {Array.from({ length: sequenceStepLimit(activeBlock.difficulty ?? 'moyen') }, (_, index) => index + 1).map(step => <option key={step} value={step}>De {step} en {step}</option>)}
                 </SelectBox>
-              )}
+                <div className="mode-toggle-block">
+                  <b>Affichage du pas</b>
+                  <div className="mode-toggle is-3" role="group" aria-label="Affichage du pas">
+                    {(Object.keys(SEQUENCE_STEP_DISPLAYS) as SequenceStepDisplay[]).map(display => {
+                      const active = (activeBlock.sequenceStepDisplay ?? 'texte') === display
+                      return <button type="button" key={display} className={active ? 'active' : ''}
+                        aria-pressed={active} onClick={() => updatePage({ sequenceStepDisplay: display })}>
+                        {SEQUENCE_STEP_DISPLAYS[display]}
+                      </button>
+                    })}
+                  </div>
+                </div>
+              </>}
               {(activeBlock.exerciseType === CIRCLE_SHAPE_WORKSHOP || activeBlock.exerciseType === MOSAIC_WORKSHOP ||
                 activeBlock.exerciseType === POINT_CLOUD_WORKSHOP) && (
                 <SelectBox label="Nombre de figures"

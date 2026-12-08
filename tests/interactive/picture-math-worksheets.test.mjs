@@ -111,13 +111,17 @@ test('les thèmes et les activités sont placés dans les rubriques demandées',
   assert.equal(exerciseTypeById[measurementTypes.paper].topic, 'comparaison')
 })
 
-test('les exercices de comparaison ont leur propre entrée et les faisceaux partagent leurs couleurs', () => {
+test('les exercices de comparaison restent accessibles après le retrait de Ranger les nombres', () => {
   const visible = new Set(typesForTopic('comparaison').map(({ id }) => id))
   assert(!visible.has(comparisonTypes.symbol))
   assert(!visible.has(COMPARISON_WORKSHOP))
   for (const variant of Object.keys(COMPARISON_WORKSHOP_EXERCISES)) {
-    assert(visible.has(comparisonWorkshopExercise(variant)))
+    assert.equal(visible.has(comparisonWorkshopExercise(variant)), variant !== 'ranger')
   }
+  assert.equal(exerciseTypeById[comparisonTypes.parcels].maxCount, 18)
+})
+
+test('les faisceaux partagent leurs couleurs', () => {
   const result = numeracyItems(comparisonWorkshopExercise('faisceaux'), 12, createRng(63))
   assert.match(result.instruction, /^Relie deux nombres\. .+100.+10.+1 d’écart\.$/)
   assert.equal(result.items.length, 4)
@@ -132,9 +136,14 @@ test('les exercices de comparaison ont leur propre entrée et les faisceaux part
       assert.equal(first.color, result.items[0].numberWorkshop.options.find(option => option.pair === pair).color)
     }
   }
-  assert.equal(read(comparisonTypes.girls, 63, undefined, 9).length, 8)
-  assert.equal(read(comparisonTypes.boys, 63, undefined, 9).length, 8)
-  assert.equal(exerciseTypeById[comparisonTypes.parcels].maxCount, 18)
+})
+
+test('la comparaison en images propose quinze portraits distincts par variante', () => {
+  for (const type of [comparisonTypes.girls, comparisonTypes.boys]) {
+    const items = read(type, 63, undefined, 15)
+    assert.equal(items.length, 15)
+    assert.equal(new Set(items.map(item => item.comparison.portrait)).size, 15)
+  }
 })
 
 test('les 25 grilles ont des listes de mots distinctes et des croisements de lettres cohérents', () => {

@@ -5,18 +5,24 @@ import { formatOperand } from './algebra'
 import { ExerciseFrame } from '../math/ExerciseFrame'
 
 export function EncadrementRow({ item, mode }: { item: MathItem; mode: PreviewMode }) {
-  const show = mode === 'answers'
+  return <NumberIntervalRow values={[formatOperand(item.a), item.prompt, formatOperand(item.b)]} mode={mode} />
+}
+
+export function NumberIntervalRow({ values, mode, missingMiddle = false, sign = '<' }: {
+  values: readonly [string | number, string | number | undefined, string | number]
+  mode: PreviewMode
+  missingMiddle?: boolean
+  sign?: '<' | '>'
+}) {
+  const filled = mode === 'answers'
   return (
-    <div className="encadrement-row" aria-label="Encadrement">
-      <span className={`answer-line-field encadrement-blank ${show ? 'filled' : ''}`}>
-        {show ? formatOperand(item.a) : '\u00a0'}
-      </span>
-      <span className="encadrement-op">&lt;</span>
-      <span className="encadrement-mid">{item.prompt}</span>
-      <span className="encadrement-op">&lt;</span>
-      <span className={`answer-line-field encadrement-blank ${show ? 'filled' : ''}`}>
-        {show ? formatOperand(item.b) : '\u00a0'}
-      </span>
+    <div className="encadrement-row" data-missing-middle={missingMiddle || undefined} aria-label="Encadrement">
+      {values.map((value, index) => <Fragment key={index}>
+        {index > 0 && <span className="encadrement-op">{sign}</span>}
+        {missingMiddle === (index === 1)
+          ? <span className={`answer-line-field encadrement-blank${filled ? ' filled' : ''}`}>{filled ? value : '\u00a0'}</span>
+          : <span className="encadrement-mid">{value}</span>}
+      </Fragment>)}
     </div>
   )
 }

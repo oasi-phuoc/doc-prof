@@ -1,7 +1,7 @@
 import type { MathEditorModel } from './libre-constructions'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
-import { beamConnections, COLOR_BEAMS_MIN_CONNECTIONS, FROG_COLORS, hasNumberWorkshopFields, numberBounds, numberWorkshopAnswer, type NumberWorkshop } from './numeracy-workshop'
+import { beamConnections, COLOR_BEAMS_MIN_CONNECTIONS, FROG_COLORS, hasNumberWorkshopFields, numberBounds, numberWorkshopAnswer, sequenceValues, type NumberWorkshop } from './numeracy-workshop'
 import { buildAngleComparison, buildAreaCutout, buildDrawnSegments, buildMeasuredSegments, buildPointsAtDistance, buildUnitStrip, type MeasurementWorkshop } from './measurement-workshop'
 import { buildHotelChart, buildRailwayChart, buildRainChart, buildSalaryChart, buildSkiChart, chartExerciseTypes, type ReadingChart } from './reading-charts'
 import { numberRiddle } from './number-riddles'
@@ -31,6 +31,23 @@ export function workshopValueEditor(item: MathItem, type: string): MathEditorMod
     numberWorkshop,
     answer: numberWorkshopAnswer(numberWorkshop),
   })
+  if (workshop?.kind === 'sequence') {
+    const { values, step, clues } = workshop
+    const firstClue = clues[0] ?? 0
+    return model([
+      { ...control('Sens de la suite', Number(step < 0), 0, 1), options: ['Croissant', 'Décroissant'] },
+      control('Premier nombre donné', values[firstClue]!, 0, 10_000),
+      control('Pas de la question', Math.abs(step), 1, 100),
+    ], ([direction, given, magnitude], position) => {
+      if (position === 0) return Number(step < 0) === direction ? updateWorkshop(workshop)
+        : updateWorkshop({ ...workshop, step: -step, values: values.toReversed(),
+          clues: clues.toReversed().map(index => values.length - 1 - index) })
+      const signedStep = direction ? -magnitude! : magnitude!
+      const next = sequenceValues(given! - firstClue * signedStep, signedStep, values.length)
+      if (next.some(value => value < 0 || value > 10_000)) return 'Gardez tous les nombres de la suite entre 0 et 10 000.'
+      return updateWorkshop({ ...workshop, step: signedStep, values: next })
+    })
+  }
   if (workshop?.kind === 'group' && workshop.riddle) {
     const number = Number(workshop.options.find(option => option.match)?.text)
     return model([control('Nombre à trouver', number, 10, 999)], ([value]) =>

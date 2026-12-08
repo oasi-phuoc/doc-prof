@@ -10,6 +10,10 @@
 .practice-fill-second { fill: #f1c3ad; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 .practice-empty { fill: #fff; }
 .practice-track { display: block; width: 100%; max-width: 35rem; margin: .15em auto; }
+[data-exercise-type="nombres-placer-entiers"] .worksheet-practice { gap: 0; }
+[data-exercise-type="nombres-placer-entiers"] .practice-answer { display: none; }
+[data-exercise-type="nombres-placer-entiers"] .practice-track { max-width: 27rem; margin-block: 0; }
+.a5-half [data-exercise-type="nombres-placer-entiers"] .exercise-grid > .exercise-item { padding-block: 0; }
 .practice-track path { stroke: #293748; fill: none; }
 .practice-track .practice-other-tick { stroke: #64879e; }
 .practice-track text { font: 14px system-ui, sans-serif; fill: #16283a; }

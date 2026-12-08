@@ -13,7 +13,7 @@ export function GrammarScenarioView({question:q,mode}:{question:GrammarQuestion;
     return <div className="grammar-question grammar-scenario-question" data-scenario-question-id={child.id}>
       <p><b>{role.label} :</b> <GrammarSentence text={turn.text} answer={corrected?child.answers[0]:undefined}/></p>
       {child.response==='choice'?<ul className="grammar-choices" aria-label="Propositions">{q.scenarioOptions?.[child.id]?.map((o,i)=><li key={o.id}>
-        <span className="grammar-choice-box" aria-hidden="true">{corrected&&child.answers.includes(o.text)?'✓':'\u00a0'}</span> <b>{String.fromCharCode(65+i)}.</b> {o.text}
+        <span className="grammar-choice-box" aria-hidden="true" data-worksheet-checked={corrected && child.answers.includes(o.text) || undefined} /> <b>{String.fromCharCode(65+i)}.</b> {o.text}
       </li>)}</ul>:null}
       {corrected?<p className="grammar-explanation">{child.explanation}</p>:null}
     </div>

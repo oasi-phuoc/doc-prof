@@ -756,11 +756,13 @@ try {
     assert.doesNotMatch(await student.innerText(), new RegExp(replacement))
     const firstAnswer = correction.locator('.listen-check-cell, .listen-check-image-cell').first()
     assert.match(await firstAnswer.textContent(), new RegExp(replacement))
-    assert.equal(await firstAnswer.locator('.listen-check-box').textContent(), '✓')
-    await hit.uncheck()
+    assert.equal(await firstAnswer.locator('.listen-check-box.checked').count(), 1)
     assert.equal(await firstAnswer.locator('.listen-check-box').textContent(), '')
+    await hit.uncheck()
+    assert.equal(await firstAnswer.locator('.listen-check-box.checked').count(), 0)
     await button(sounds, 'Annuler').click()
-    assert.equal(await firstAnswer.locator('.listen-check-box').textContent(), '✓')
+    assert.equal(await firstAnswer.locator('.listen-check-box.checked').count(), 1)
+    assert.equal(await firstAnswer.locator('.listen-check-box').textContent(), '')
     if (illustrated) {
       await first.locator('.tcf-image-field input[type=file]').setInputFiles({
         name: 'mot.png', mimeType: 'image/png', buffer: tinyPng,

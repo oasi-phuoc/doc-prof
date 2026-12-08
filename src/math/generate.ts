@@ -3,11 +3,11 @@ import { ALICIA_DOMAIN } from '@/alicia/access'
 import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
 import { isMeasurementWorkshop, measurementWorkshopItems } from './measurement-workshop'
-import { isWorksheetPractice, worksheetPracticeItems } from './worksheet-practice'
+import { isWorksheetPractice, PLACE_LARGE_NUMBERS, worksheetPracticeItems } from './worksheet-practice'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
 import { isMentalTable, mentalPracticeItems, mentalTypes } from './mental-practice'
-import { comparisonItems, comparisonTypes, COMPARISON_TOPIC, isPortraitComparison, portraitComparisonInstruction } from './comparison'
+import { comparisonItems, comparisonTypes, COMPARISON_PORTRAIT_LIMIT, COMPARISON_TOPIC, isPortraitComparison, portraitComparisonInstruction } from './comparison'
 import { measurementPictures, measurementTypes } from './measurement-pictures'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { picturePracticeCapacity } from './picture-exercise-catalog'
@@ -588,7 +588,7 @@ function isInfoPageType(typeId: string): boolean {
 }
 
 function isUnnumberedExercise(typeId: string): boolean {
-  return [REAL_MAP_TYPE, COMPLETE_GRID_SQUARES, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, COPY_FIGURES_WORKSHOP].includes(typeId) ||
+  return [REAL_MAP_TYPE, COMPLETE_GRID_SQUARES, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, COPY_FIGURES_WORKSHOP, measurementTypes.weights].includes(typeId) ||
     isInfoPageType(typeId)
 }
 
@@ -641,6 +641,10 @@ export function buildPage(
     const outdatedInstruction =
       savedInstruction === 'Coloriez la pastille correcte.' && block.exerciseType.endsWith('-comparer') ||
       savedInstruction === 'Entourez le bon symbole.' && block.exerciseType === 'soustraction-comparer' ||
+      savedInstruction === 'Le nombre indique combien de noix contient chaque sac. Lis la phrase. Entoure tous les sacs qui conviennent.' &&
+        block.exerciseType === comparisonTypes.bags ||
+      savedInstruction === 'Lis les nombres proposés. Pour chaque carte, écris les nombres dans les cases qui conviennent. Écris les autres dans la dernière case. Quel joueur place le plus de nombres ?' &&
+        block.exerciseType === comparisonTypes.lotto ||
       savedInstruction === 'Compte les objets au départ. Enlève les objets entourés. Compte les objets qui restent. Écris la soustraction.' &&
         block.exerciseType === BAG_SUBTRACT
     const libre =
@@ -716,7 +720,18 @@ export function buildPage(
         return { ...sanitized, pictureMath: { ...sanitized.pictureMath, example: undefined } }
       }
       if (block.exerciseType === 'nombres-position') return normalizeDigitPositionItem(sanitized)
-      if (block.exerciseType === comparisonTypes.lotto || block.exerciseType === measurementTypes.dough) return { ...sanitized, hideItemNumber: true }
+      if (block.exerciseType === PLACE_LARGE_NUMBERS && sanitized.worksheetPractice?.track) return { ...sanitized,
+        worksheetPractice: { ...sanitized.worksheetPractice, compactTrack: true } }
+      if (sanitized.numberWorkshop?.kind === 'sequence') return { ...sanitized,
+        numberWorkshop: { ...sanitized.numberWorkshop, stepDisplay: block.sequenceStepDisplay ?? 'texte' } }
+      if (block.exerciseType === comparisonTypes.lotto || block.exerciseType === measurementTypes.dough ||
+        block.exerciseType === measurementTypes.weights) return { ...sanitized, hideItemNumber: true }
+      if (sanitized.comparison?.kind === 'bags' && sanitized.prompt?.startsWith('Entoure les nombres ')) {
+        return { ...sanitized, prompt: sanitized.prompt.replace('Entoure les nombres ', 'Colorie les sacs qui portent des nombres ') }
+      }
+      if (isPortraitComparison(block.exerciseType) && (sanitized.comparison?.kind === 'girls' || sanitized.comparison?.kind === 'boys')) {
+        return { ...sanitized, comparison: { ...sanitized.comparison, portrait: index % COMPARISON_PORTRAIT_LIMIT } }
+      }
       if ((comparisonVariant === 'entre' || comparisonVariant === 'classer') &&
           sanitized.numberWorkshop?.kind === 'group' && result.items[index]?.numberWorkshop) {
         const replacement = result.items[index]!
@@ -1000,6 +1015,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   noHeader: boolean, soutienOrder: boolean): number {
   const type = block.exerciseType
   if (type === FORMES_VOCABULARY) return Math.max(1, block.items.length)
+  if (type === PLACE_LARGE_NUMBERS) return a5 ? 4 : largeText ? 5 : 6
   if (block.items.some(item => item.worksheetPractice?.priority)) return a5 ? 2 : 4
   if (isWorksheetPractice(type) || isMeasurementWorkshop(type)) return 1
   if (isOperationWordProblem(type)) return a5 ? 6 : 10

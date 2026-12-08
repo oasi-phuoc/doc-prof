@@ -1,8 +1,9 @@
 import { Fragment, type CSSProperties } from 'react'
 import { beamConnections, classifyNumbers, extremeWorkshopNumber, FROG_COLORS, numberBounds, sortedWorkshopNumbers, type NumberWorkshop } from '@/math/numeracy-workshop'
 import { COUNT_PICTURES } from '@/math/counting-collections'
+import { COMPARISON_ASSETS } from '@/math/comparison'
 import { scatterCountingObjects } from '@/math/counting-scatter'
-import { createRng } from '@/math/rng'
+import { createRng, pick } from '@/math/rng'
 import type { PreviewMode } from '@/math/types'
 import hundredFrancs from '@/math/media/swiss-currency/chf-100.jpg'
 import tenFrancs from '@/math/media/swiss-currency/chf-10.jpg'
@@ -12,7 +13,7 @@ import outlinedFly3 from '@/math/media/fly-coloring/mouche-3.webp'
 import outlinedFly4 from '@/math/media/fly-coloring/mouche-4.webp'
 import outlinedFly5 from '@/math/media/fly-coloring/mouche-5.webp'
 import { BaseTenCollection } from './base-ten'
-import { EncadrementRow } from './compare'
+import { EncadrementRow, NumberIntervalRow } from './compare'
 import './numeracy-workshop.css'
 
 const colors = ['#e9ad20','#d7635b','#329cba','#7aa843','#8877ac']
@@ -71,14 +72,29 @@ function Axis({ data, solved }: { data:Extract<NumberWorkshop,{kind:'axis'}>; so
 }
 
 export function NumberBoundsExample({ step }: { step: 10 | 100 }) {
-  const { number, lower, upper } = numberBounds(step === 10 ? 47 : 243, step)
+  return <NumberIntervalExample {...numberBounds(step === 10 ? 47 : 243, step)} />
+}
+
+export function NumberBetweenExample() {
+  return <NumberIntervalExample lower={124} upper={131} number={128} chooseMiddle />
+}
+
+function NumberIntervalExample({ number, lower, upper, chooseMiddle = false }: {
+  number: number
+  lower: number
+  upper: number
+  chooseMiddle?: boolean
+}) {
+  const step = upper - lower
   const left = 36
   const right = 64
   const position = left + (right - left) * (number - lower) / step
   return (
     <figure className="numeracy-bounds-example">
       <figcaption>Exemple</figcaption>
-      <div className="numeracy-axis-line" role="img" aria-label={`Sur la droite graduée de ${step} en ${step}, ${number} se trouve entre ${lower} et ${upper}.`}>
+      <div className="numeracy-axis-line" role="img" aria-label={chooseMiddle
+        ? `${number} est un nombre possible entre ${lower} et ${upper}.`
+        : `Sur la droite graduée de ${step} en ${step}, ${number} se trouve entre ${lower} et ${upper}.`}>
         <div className="numeracy-axis-rail" />
         <span className="numeracy-axis-band" style={{ left: `${left}%`, width: `${right - left}%` }} />
         {[lower - step, lower, upper, upper + step].map((value, i) =>
@@ -90,7 +106,7 @@ export function NumberBoundsExample({ step }: { step: 10 | 100 }) {
       </div>
       <div className="numeracy-bounds-key">
         <span>Borne inférieure <strong>{lower}</strong></span>
-        <span>Nombre <strong>{number}</strong></span>
+        <span>{chooseMiddle ? 'Nombre choisi' : 'Nombre'} <strong>{number}</strong></span>
         <span>Borne supérieure <strong>{upper}</strong></span>
       </div>
       <strong className="numeracy-bounds-inequality">{lower} &lt; {number} &lt; {upper}</strong>
@@ -98,17 +114,18 @@ export function NumberBoundsExample({ step }: { step: 10 | 100 }) {
   )
 }
 
-function NumberBetween({ data, solved }: { data: Extract<NumberWorkshop, { kind: 'between' }>; solved: boolean }) {
+function NumberBetween({ data, mode }: { data: Extract<NumberWorkshop, { kind: 'between' }>; mode: PreviewMode }) {
   const { lower, upper, ascending, answer } = data
-  const sign = ascending ? '<' : '>'
-  return (
-    <div className="numeracy-between">
-      <span>{ascending ? lower : upper}</span><strong>{sign}</strong>
-      {blank(answer, solved)}
-      <strong>{sign}</strong><span>{ascending ? upper : lower}</span>
-    </div>
-  )
+  return <NumberIntervalRow values={[ascending ? lower : upper, answer, ascending ? upper : lower]}
+    mode={mode} missingMiddle sign={ascending ? '<' : '>'} />
 }
+
+const classificationOutlines = [
+  '57% 43% 51% 49% / 54% 40% 60% 46%',
+  '45% 55% 43% 57% / 46% 53% 47% 54%',
+  '52% 48% 56% 44% / 37% 58% 42% 63%',
+  '60% 40% 44% 56% / 42% 56% 44% 58%',
+]
 
 function NumberClassification({ data, solved }: { data: Extract<NumberWorkshop, { kind: 'classification' }>; solved: boolean }) {
   const { groups, outside } = classifyNumbers(data)
@@ -118,12 +135,19 @@ function NumberClassification({ data, solved }: { data: Extract<NumberWorkshop, 
         {data.numbers.map(number => <b key={number}>{number}</b>)}
       </div>
       <div className="numeracy-classification-bubbles">
-        {data.ranges.map(({ min, max }, index) => (
-          <section key={min} aria-label={`De ${min} à ${max}`}>
-            <p>Minimum <strong>{min}</strong><br />Maximum <strong>{max}</strong></p>
-            {solved && <p>{groups[index]?.join(', ')}</p>}
+        {data.ranges.map(({ min, max }, index) => {
+          const rng = createRng(min * 4099 + max * 7351)
+          const side = rng() < .5 ? 'left' : 'right'
+          return <section key={min} data-bounds-side={side} aria-label={`De ${min} à ${max}`}>
+            <p className="numeracy-classification-bounds">
+              <span>Minimum <strong>{min}</strong></span>
+              <span>Maximum <strong>{max}</strong></span>
+            </p>
+            <div className="numeracy-classification-bubble" style={{ borderRadius: pick(rng, classificationOutlines) }}>
+              {solved && <p>{groups[index]?.join(', ')}</p>}
+            </div>
           </section>
-        ))}
+        })}
       </div>
       {solved && <p className="numeracy-classification-outside">Hors des bulles · {outside.join(', ')}</p>}
     </div>
@@ -161,26 +185,23 @@ function NumberExtreme({ data, solved }: { data: Extract<NumberWorkshop, { kind:
   )
 }
 
-export function NumberBetweenExample() {
+export function NumberCombinationExample() {
   return (
-    <figure className="numeracy-workshop-example">
+    <figure className="numeracy-combination-example">
       <figcaption>Exemple</figcaption>
-      <NumberBetween data={{ kind: 'between', lower: 124, upper: 131, ascending: true, answer: 128 }} solved />
+      <DigitCards digits={[...'061041501']} />
+      <strong><span aria-hidden="true">→ </span>104 &lt; 105 &lt; 106</strong>
     </figure>
   )
 }
 
-export function NumberCombinationExample() {
-  return (
-    <figure className="numeracy-workshop-example">
-      <figcaption>Exemple</figcaption>
-      <Group data={{
-        kind: 'group',
-        consecutiveNumbers: ['104', '105', '106'],
-        options: [...'061041501'].map(text => ({ text })),
-      }} solved />
-    </figure>
-  )
+function DigitCards({ digits }: { digits: string[] }) {
+  return <div className="numeracy-digit-cards" role="group" aria-label="Cartes de chiffres">
+    {digits.map((digit, index) => <span className="numeracy-digit-card" key={index}>
+      <img src={COMPARISON_ASSETS + 'mini-carte-chiffre.webp'} alt="" />
+      <b>{digit}</b>
+    </span>)}
+  </div>
 }
 
 function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>; solved:boolean }) {
@@ -203,7 +224,7 @@ function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>;
   )
   if (data.consecutiveNumbers) return (
     <div className="numeracy-group">
-      <div className="numeracy-chips" aria-label="Cartes de chiffres">{data.options.map(({ text }, i) => <b key={i}>{text}</b>)}</div>
+      <DigitCards digits={data.options.map(({ text }) => text)} />
       <div className="numeracy-digit-assembly" aria-label="Trois nombres qui se suivent">
         {data.consecutiveNumbers.map((number, index) => <Fragment key={number}>
           {index > 0 && <strong>&lt;</strong>}
@@ -254,13 +275,24 @@ function Group({ data, solved }: { data: Extract<NumberWorkshop,{kind:'group'}>;
 export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:PreviewMode }) {
   const solved=mode==='answers'
   switch(data.kind){
-    case 'between': return <NumberBetween data={data} solved={solved} />
+    case 'between': return <NumberBetween data={data} mode={mode} />
     case 'classification': return <NumberClassification data={data} solved={solved} />
     case 'sort': return <NumberSort data={data} solved={solved} />
     case 'extreme': return <NumberExtreme data={data} solved={solved} />
-    case 'sequence':return <div className="numeracy-sequence"><strong>De {data.step} en {data.step}</strong><div className="numeracy-sequence-cells">
-      {data.values.map((value,i)=><span data-solution={solved&&!data.clues.includes(i)||undefined} key={i}>{solved||data.clues.includes(i)?value:' '}</span>)}
-    </div></div>
+    case 'sequence': {
+      const display = data.stepDisplay ?? 'texte'
+      const magnitude = Math.abs(data.step)
+      return <div className="numeracy-sequence" data-step-display={display}>
+        {display !== 'aucun' && <strong>{display === 'signe'
+          ? `${data.step < 0 ? '−' : '+'}${magnitude}` : `De ${magnitude} en ${magnitude}`}</strong>}
+        <div className="numeracy-sequence-cells">
+          {data.values.map((value, index) => {
+            const given = data.clues.includes(index)
+            return <span data-solution={solved && !given || undefined} key={index}>{solved || given ? value : ' '}</span>
+          })}
+        </div>
+      </div>
+    }
     case 'axis':return <Axis data={data} solved={solved}/>
     case 'bounds':return <EncadrementRow item={{ layout: 'encadrement', prompt: String(data.number),
       a: data.lower, b: data.upper, answer: `${data.lower} < ${data.number} < ${data.upper}` }} mode={mode} />
@@ -271,7 +303,7 @@ export function NumberWorkshopView({ data, mode }: { data:NumberWorkshop; mode:P
         <tbody>{data.options.map(({ text, match }, index) => <tr key={text}>
           {index === 0 && <th scope="rowgroup" rowSpan={data.options.length}>{data.number}</th>}
           <td className="numeracy-tag-checkbox" data-solution={solved && match || undefined}>
-            <span>{solved && match ? '✓' : null}</span>
+            <span data-worksheet-checked={solved && match || undefined} />
           </td>
           <td data-solution={solved && match || undefined}>{text}</td>
         </tr>)}</tbody>

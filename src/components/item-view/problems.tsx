@@ -116,9 +116,7 @@ export function SelectPillsRow({ item, mode }: { item: MathItem; mode: PreviewMo
                 <span className="oral-qcm-option-label">{option}</span>
                 <span className="oral-qcm-check">
                   {letters[index] ?? String(index + 1)}{' '}
-                  <span className={`oral-qcm-box ${selected ? 'checked' : ''}`} aria-hidden>
-                    {selected ? '✓' : ''}
-                  </span>
+                  <span className={`oral-qcm-box ${selected ? 'checked' : ''}`} aria-hidden />
                 </span>
               </div>
             )
@@ -148,9 +146,7 @@ export function SelectPillsRow({ item, mode }: { item: MathItem; mode: PreviewMo
                 <span className="oral-qcm-check">
                   {choice?.kind === 'true-false' ? null
                     : isLogistique ? String.fromCharCode(65 + index) : letters[index] ?? String(index + 1)}{' '}
-                  <span className={`oral-qcm-box ${selected ? 'checked' : ''}`} aria-hidden>
-                    {selected ? '✓' : ''}
-                  </span>
+                  <span className={`oral-qcm-box ${selected ? 'checked' : ''}`} aria-hidden />
                 </span>
               </div>
             )
@@ -180,9 +176,7 @@ export function SelectPillsRow({ item, mode }: { item: MathItem; mode: PreviewMo
                 <span className="voc-qcm-card-text">{option}</span>
                 <span className="voc-qcm-card-check">
                   {letters[index] ?? String(index + 1)}{' '}
-                  <span className={`oral-qcm-box ${selected ? 'checked' : ''}`} aria-hidden>
-                    {selected ? '✓' : ''}
-                  </span>
+                  <span className={`oral-qcm-box ${selected ? 'checked' : ''}`} aria-hidden />
                 </span>
               </div>
             )

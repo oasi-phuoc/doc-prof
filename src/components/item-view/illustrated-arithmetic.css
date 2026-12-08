@@ -204,8 +204,12 @@
 .fishing-point[data-correct] { border-color: var(--math-answer-color, var(--purple)); background: var(--math-answer-color, var(--purple)); }
 .fishing-rods-left .fishing-point { right: 0; top: calc(50% - .85mm); }
 .fishing-rods-right .fishing-point { left: 0; top: calc(50% - .85mm); }
-.fishing-fish .fishing-point { top: 84%; left: calc(45% - .85mm); }
-.fishing-fish[data-mirrored] .fishing-point { left: calc(55% - .85mm); }
+.fishing-fish .fishing-point {
+  top: var(--fish-mouth-y);
+  left: calc(var(--fish-mouth-x) - 1.1mm);
+  transform: translate(-50%, -50%);
+}
+.fishing-fish[data-mirrored] .fishing-point { left: calc(100% - var(--fish-mouth-x) + 1.1mm); }
 .chain-value { color: var(--math-answer-color, #215d45); }
 .dice-question { display: grid; gap: .4em; width: 100%; margin: 0; }
 .dice-question figcaption { text-align: center; font-weight: 700; }

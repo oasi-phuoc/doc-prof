@@ -33,6 +33,10 @@ export const NUMBER_SEQUENCE = 'nombres-suite'
 export const NUMBER_SEQUENCES_TOPIC = 'suites-nombres'
 export const NUMBER_DECOMPOSITION = 'nombres-decompose'
 export const sequenceStepLimit = (difficulty: Difficulty) => Math.min(100, Math.floor(calcBound(difficulty) / 6))
+export const SEQUENCE_STEP_DISPLAYS = { texte: 'De 1 en 1', signe: '+1 / −1', aucun: 'Masqué' } as const
+export type SequenceStepDisplay = keyof typeof SEQUENCE_STEP_DISPLAYS
+export const sequenceValues = (first: number, step: number, length = 7) =>
+  Array.from({ length }, (_, index) => first + index * step)
 export const COMPARISON_WORKSHOP_EXERCISES = {
   faisceaux: 'Faisceaux de couleurs', place: 'Chaque nombre à sa place', combine: 'Combiner des chiffres',
   'encadrer-10': 'Encadrer par 10', 'encadrer-100': 'Encadrer par 100',
@@ -55,7 +59,7 @@ export type NumeracyVariantType = keyof typeof NUMERACY_VARIANTS
 type Chip = { text: string; color?: string; match?: boolean; pair?: number }
 type PromptRow = { text: string; answer: string }
 export type NumberWorkshop =
-  | { kind:'sequence'; step:number; values:number[]; clues:number[] }
+  | { kind:'sequence'; step:number; values:number[]; clues:number[]; stepDisplay?: SequenceStepDisplay }
   | { kind:'axis'; variant:string; start:number; step:number; divisions:number; major:number; marks:number[] }
   | { kind:'base-ten'; amount:[number,number,number]; money:boolean; exchange:boolean }
   | { kind:'collection'; subject:'moutons'|'carres'|'billes'|'feuilles'; number:number; goal?:number }
@@ -108,7 +112,7 @@ export function colorBeamsNumberCount(value = COLOR_BEAMS_DEFAULT_NUMBERS) {
 }
 
 const numberWorkshopEditableTypes = new Set([
-  BASE_TEN_EXCHANGES, NUMBER_TAGS, THROWING_GAME, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES,
+  BASE_TEN_EXCHANGES, NUMBER_TAGS, THROWING_GAME, LARGE_COLLECTIONS, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE,
 ])
 const numberWorkshopEditableVariants = new Set(['faisceaux', 'combine', 'encadrer-10', 'encadrer-100', 'grenouilles'])
 export function hasNumberWorkshopFields(type: string) {
@@ -266,16 +270,28 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
   const greatest = variant === 'grand'
   const extremeColor = selected === 'extremes' ? pick(rng, extremeColors) : undefined
   const riddles = type === NUMBER_RIDDLES ? numberRiddleOrder(rng) : undefined
+  const stepLimit = sequenceStepLimit(difficulty)
+  const usualSteps = [1, 2, 3, 4, 5, 6, 10, 25, 50, 100].filter(step => step <= stepLimit)
+  const mixedSteps = type === NUMBER_SEQUENCE && increment == null ? shuffle(rng, [
+    ...shuffle(rng, usualSteps).slice(0, count),
+    ...shuffle(rng, Array.from({ length: stepLimit }, (_, i) => i + 1).filter(step => !usualSteps.includes(step)))
+      .slice(0, Math.max(0, count - usualSteps.length)),
+  ]) : []
+  const firstDirection = type === NUMBER_SEQUENCE && rng() < .5 ? -1 : 1
+  const directions = type === NUMBER_SEQUENCE
+    ? shuffle(rng, Array.from({ length: count }, (_, i) => i % 2 ? -firstDirection : firstDirection)) : []
   const make=(i:number):NumberWorkshop=>{
     if (boundsStep && boundsNumbers) {
       return { kind: 'bounds', step: boundsStep, ...numberBounds(boundsNumbers[i % boundsNumbers.length]!, boundsStep) }
     }
-    if(type===NUMBER_SEQUENCE){
-      const steps = [1, 1, 10, 10, 2, 3, 4, 5, 6, 25, 50, 100].filter(step => step <= sequenceStepLimit(difficulty))
-      const step=typeof increment==='number'?Math.max(1,Math.min(sequenceStepLimit(difficulty),Math.round(increment))):steps[i%steps.length]!
-      const start=int(rng,0,max-6*step)
-      const visible=int(rng,0,5)
-      return {kind:'sequence',step,values:Array.from({length:7},(_,i)=>start+i*step),clues:[visible,visible+1]}
+    if (type === NUMBER_SEQUENCE) {
+      const magnitude = increment == null ? mixedSteps[i % mixedSteps.length]!
+        : Math.max(1, Math.min(stepLimit, Math.round(increment)))
+      const step = magnitude * directions[i]!
+      const low = int(rng, 0, max - 6 * magnitude)
+      const start = step < 0 ? low + 6 * magnitude : low
+      const visible = int(rng, 0, 5)
+      return { kind: 'sequence', step, values: sequenceValues(start, step), clues: [visible, visible + 1] }
     }
     if(type===NUMBER_LINE){
       const divisions=selected==='intervalles'?12:selected==='traits'?50:28

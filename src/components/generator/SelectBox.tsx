@@ -1,8 +1,8 @@
 import {
   Children,
   isValidElement,
-  useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -10,6 +10,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from 'react'
+import { createPortal } from 'react-dom'
 
 export type SelectOption = { value: string; label: string; disabled?: boolean }
 
@@ -25,6 +26,15 @@ export function optionsFromChildren(children: ReactNode): SelectOption[] {
       },
     ]
   })
+}
+
+function focusOption(option: HTMLButtonElement | undefined, menu: HTMLUListElement | null) {
+  if (!option || !menu) return
+  option.focus({ preventScroll: true })
+  const bounds = option.getBoundingClientRect()
+  const viewport = menu.getBoundingClientRect()
+  if (bounds.top < viewport.top) menu.scrollTop -= viewport.top - bounds.top
+  if (bounds.bottom > viewport.bottom) menu.scrollTop += bounds.bottom - viewport.bottom
 }
 
 export function SelectBox({
@@ -54,17 +64,48 @@ export function SelectBox({
     ? `${multipleValues.length} sélectionné${multipleValues.length === 1 ? '' : 's'}`
     : selected?.label ?? '—'
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return
-    const available = Array.from(menu.current?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)') ?? [])
+    const button = trigger.current
+    const list = menu.current
+    if (!button || !list) return
+    const placeMenu = () => {
+      const bounds = button.getBoundingClientRect()
+      const gap = 6
+      const margin = 8
+      const above = bounds.top - gap - margin
+      const below = window.innerHeight - bounds.bottom - gap - margin
+      const width = Math.min(bounds.width, window.innerWidth - 2 * margin)
+      const left = Math.max(margin, Math.min(bounds.left, window.innerWidth - width - margin))
+      list.style.width = `${width}px`
+      list.style.left = `${left}px`
+      list.style.setProperty('--app-font-scale', getComputedStyle(button).getPropertyValue('--app-font-scale').trim() || '1')
+      const height = Math.min(260, list.scrollHeight + 2)
+      const opensAbove = below < height && above > below
+      list.style.top = opensAbove ? 'auto' : `${bounds.bottom + gap}px`
+      list.style.bottom = opensAbove ? `${window.innerHeight - bounds.top + gap}px` : 'auto'
+      list.style.maxHeight = `${Math.max(0, Math.min(260, opensAbove ? above : below))}px`
+    }
+    placeMenu()
+    const available = Array.from(list.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'))
     const active = available.find((option) => option.getAttribute('aria-selected') === 'true')
     const initial = active ?? (openAt.current === 'last' ? available.at(-1) : available[0])
-    initial?.focus()
-    const onPointer = (event: MouseEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
+    focusOption(initial, list)
+    const onPointer = (event: PointerEvent) => {
+      const target = event.target
+      if (target instanceof Node && !rootRef.current?.contains(target) && !list.contains(target)) setOpen(false)
     }
-    document.addEventListener('mousedown', onPointer)
-    return () => document.removeEventListener('mousedown', onPointer)
+    const onScroll = (event: Event) => {
+      if (!(event.target instanceof Node) || !list.contains(event.target)) placeMenu()
+    }
+    document.addEventListener('pointerdown', onPointer)
+    window.addEventListener('resize', placeMenu)
+    window.addEventListener('scroll', onScroll, true)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      window.removeEventListener('resize', placeMenu)
+      window.removeEventListener('scroll', onScroll, true)
+    }
   }, [open])
 
   function closeMenu() {
@@ -96,12 +137,15 @@ export function SelectBox({
     const at = options.indexOf(document.activeElement as HTMLButtonElement)
     const next = key === 'Home' ? 0 : key === 'End' ? options.length - 1
       : key === 'ArrowDown' ? Math.min(options.length - 1, at + 1) : Math.max(0, at - 1)
-    options[next]?.focus()
+    focusOption(options[next], menu.current)
   }
 
   return (
     <div className="select-shell" ref={rootRef} onKeyDown={navigate}
-      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
+      onBlur={(event) => {
+        const target = event.relatedTarget
+        if (target && !event.currentTarget.contains(target) && !menu.current?.contains(target)) setOpen(false)
+      }}>
       <span id={`${listId}-label`}>{label}</span>
       <div className={`select-box ${open ? 'open' : ''}`}>
         <button
@@ -118,8 +162,8 @@ export function SelectBox({
           <span className="select-control-value">{displayValue}</span>
           <span className="select-caret" aria-hidden />
         </button>
-        {open && (
-          <ul ref={menu} className="select-menu" role="listbox" id={listId} aria-labelledby={`${listId}-label`}
+        {open && createPortal(
+          <ul ref={menu} className="select-menu no-print" role="listbox" id={listId} aria-labelledby={`${listId}-label`}
             aria-multiselectable={multipleValues ? true : undefined}>
             {options.map((option) => {
               const checked = multipleValues ? multipleValues.includes(option.value) : option === selected
@@ -143,7 +187,8 @@ export function SelectBox({
                 </li>
               )
             })}
-          </ul>
+          </ul>,
+          document.body,
         )}
       </div>
       {description && <small id={`${listId}-description`}>{description}</small>}

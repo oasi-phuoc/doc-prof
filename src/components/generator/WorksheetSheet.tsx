@@ -640,7 +640,9 @@ export function WorksheetSheet({
               {!evalMode && !block.itemOffset && shortProblem && <ShortProblemExample problem={shortProblem} />}
               {!continuedSlice && numberWorkshop?.kind === 'bounds' && <NumberBoundsExample step={numberWorkshop.step} />}
               {!continuedSlice && numberWorkshop?.kind === 'between' && <NumberBetweenExample />}
+              {!continuedSlice && numberWorkshop?.kind === 'group' && numberWorkshop.consecutiveNumbers && <NumberCombinationExample />}
               {isMentalTable(block.exerciseType) ? <MentalTable items={block.items} offset={block.itemOffset ?? 0} show={mode === 'answers'} evaluation={evalMode} /> : <WorksheetItems
+                data-columns={blockColumns}
                 groupedOperations={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)}
                 study={studyTheory ? { items: block.items, title: exerciseTypeById[block.exerciseType]?.label ?? page.title,
                   opening: (block.itemOffset ?? 0) === 0 } : undefined}
@@ -844,7 +846,6 @@ export function WorksheetSheet({
                   )
                 }))}
               </WorksheetItems>}
-              {!continuedSlice && numberWorkshop?.kind === 'group' && numberWorkshop.consecutiveNumbers && <NumberCombinationExample />}
               {groupQuestion && <CountQuestion question={groupQuestion} solved={mode === 'answers'} />}
             </section>
             </WorksheetSettingsScope>

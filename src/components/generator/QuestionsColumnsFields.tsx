@@ -7,7 +7,7 @@ import { isArithmeticTrail, mentalTypes, squirrelDimensions, SQUIRREL_MIN_SIDE }
 import { isWorksheetPractice } from '@/math/worksheet-practice'
 import { isMeasurementWorkshop } from '@/math/measurement-workshop'
 import { chartExerciseTypes } from '@/math/reading-charts'
-import { comparisonSelectionSize, comparisonTypes, SELECTION_COLUMN_COUNTS, SELECTION_ROW_COUNTS } from '@/math/comparison'
+import { BRICK_ROW_COUNTS, comparisonSelectionSize, comparisonTypes, SELECTION_COLUMN_COUNTS, SELECTION_ROW_COUNTS } from '@/math/comparison'
 import { DOUGH_BALANCE_COUNTS, doughBalanceCount, measurementTypes } from '@/math/measurement-pictures'
 import { COLOR_BEAMS_MAX_NUMBERS, COLOR_BEAMS_MIN_NUMBERS, colorBeamsNumberCount, colorBeamsVariant, COMPARISON_NUMBER_COUNTS, comparisonNumberCount, comparisonWorkshopVariant, NUMBER_RIDDLES, THROWING_GAME } from '@/math/numeracy-workshop'
 import { APPLE_TREE_MIN, COUNT_COLLECTIONS, countingCollectionAppleTreeCount, countingCollectionBowlCount, countingCollectionQuestionLimit, isCountingCollectionSupportTemplate } from '@/math/counting-collections'
@@ -256,7 +256,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const hasBrickWall = activeBlock.exerciseType === comparisonTypes.bricks
   const hasSelectionGrid = hasBrickWall || activeBlock.exerciseType === comparisonTypes.bags
   const usesDoughBalances = activeBlock.exerciseType === measurementTypes.dough
-  const selectionSize = comparisonSelectionSize(activeBlock.comparisonGridRows, activeBlock.comparisonGridColumns)
+  const selectionSize = comparisonSelectionSize(activeBlock.comparisonGridRows, activeBlock.comparisonGridColumns, hasBrickWall)
   const limitsPlacementQuestions = comparisonVariant === 'place'
   const cscQuestionHint = activeBlock.exerciseType === 'tcm-csc-ex03' ? 'Nombres à entourer, 1 point chacun.'
     : activeBlock.exerciseType === 'tcm-csc-ex14' ? 'Segments à mesurer. Le tableau ajoute une colonne par segment.'
@@ -673,7 +673,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               {hasSelectionGrid && <>
                 <SelectBox label={hasBrickWall ? 'Lignes du mur' : 'Lignes de sacs'} value={String(selectionSize.rows)}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), comparisonGridRows: Number(value) })}>
-                  {SELECTION_ROW_COUNTS.map(count => <option key={count} value={count}>{count}</option>)}
+                  {(hasBrickWall ? BRICK_ROW_COUNTS : SELECTION_ROW_COUNTS).map(count => <option key={count} value={count}>{count}</option>)}
                 </SelectBox>
                 <SelectBox label={hasBrickWall ? 'Colonnes du mur' : 'Colonnes de sacs'} value={String(selectionSize.columns)}
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), comparisonGridColumns: Number(value) })}>

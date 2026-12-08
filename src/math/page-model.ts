@@ -68,6 +68,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     comparisonGridColumns: page.comparisonGridColumns,
     doughBalanceCount: page.doughBalanceCount,
     sequenceIncrement: page.sequenceIncrement,
+    sequenceStepDisplay: page.sequenceStepDisplay,
     reperageVariant: page.reperageVariant,
     geometryWorkshopVariant: page.geometryWorkshopVariant,
     geometryWorkshopFigureCount: page.geometryWorkshopFigureCount,

@@ -141,7 +141,7 @@ export function RealMapQuestions({ data, mode, combined }: { data: RealMapItem; 
             </div>}
             {question.kind === 'check' && <ul className="real-map-options">
               {question.choices.map(({ label, correct }) => <li key={label}>
-                <span className="real-map-checkbox" role="img" aria-label={show && correct ? 'Case cochée' : 'Case à cocher'}>{show && correct ? '✓' : ''}</span>
+                <span className="real-map-checkbox" role="img" aria-label={show && correct ? 'Case cochée' : 'Case à cocher'} data-worksheet-checked={show && correct || undefined} />
                 {label}
               </li>)}
             </ul>}

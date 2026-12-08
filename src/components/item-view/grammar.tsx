@@ -28,7 +28,7 @@ export function GrammarQuestionView({ question:q, mode }: {question:GrammarQuest
     {u.kind==='completion'?<>
       <p><Sentence text={u.prompt} answer={corrected?u.answers[0]:undefined} givenVerb={u.givenVerb} countryGender={u.countryGender} agreementHint={u.agreementHint}/></p>
       {q.presentation==='choice'?<ul className="grammar-choices" aria-label="Propositions">
-        {q.options?.map((option,index)=><li key={option.id}><span className="grammar-choice-box" aria-hidden="true">{corrected&&u.answers.includes(option.text)?'✓':'\u00a0'}</span> <b>{String.fromCharCode(65+index)}.</b> {option.text}</li>)}
+        {q.options?.map((option,index)=><li key={option.id}><span className="grammar-choice-box" aria-hidden="true" data-worksheet-checked={corrected && u.answers.includes(option.text) || undefined} /> <b>{String.fromCharCode(65+index)}.</b> {option.text}</li>)}
       </ul>:null}
       {corrected&&u.answers.length>1?<p className="grammar-explanation">Autre forme acceptée : {u.answers.slice(1).join(' / ')}.</p>:null}
     </>:u.kind==='match'?<>

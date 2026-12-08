@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 import type { PracticeGrid, PracticeTrack, WorksheetPractice } from '@/math/worksheet-practice'
 import './worksheet-practice.css'
 
-export function PracticeNumberTrack({ track, show }: { track: PracticeTrack; show: boolean }) {
+export function PracticeNumberTrack({ track, show, compact = false }: { track: PracticeTrack; show: boolean; compact?: boolean }) {
   const width = 610
   const from = 30
   const to = width - from
@@ -10,7 +10,8 @@ export function PracticeNumberTrack({ track, show }: { track: PracticeTrack; sho
   const x = (at: number) => from + (at - track.start) * (to - from) / (track.end - track.start)
   const ticks = Array.from({ length: (track.end - track.start) / step + 1 }, (_, i) => track.start + i * step)
   const points = track.points.filter(({ given }) => given || show).slice().sort((a, b) => a.at - b.at)
-  return <svg className="practice-track" viewBox={`0 0 ${width} 100`} role="img" aria-label="Droite graduée">
+  return <svg className="practice-track" viewBox={compact ? `0 2 ${width} 85` : `0 0 ${width} 100`}
+    role="img" aria-label="Droite graduée">
     <path d={`M17 55H${width - 14}l-7 -4m7 4-7 4`} />
     {ticks.map(at => {
       const major = (at - track.start) % track.labelEvery === 0
@@ -118,7 +119,7 @@ export function WorksheetPracticeView({ activity, show }: { activity: WorksheetP
       {activity.grids?.[index] && <UnitGrid model={activity.grids[index]} show={show} />}
       <span className="practice-answer">{show && <b className="practice-correct">{answer}</b>}</span>
     </div>)}
-    {activity.track && <PracticeNumberTrack track={activity.track} show={show} />}
+    {activity.track && <PracticeNumberTrack track={activity.track} show={show} compact={activity.compactTrack} />}
     {activity.tracks?.map((track, index) => <PracticeNumberTrack key={index} track={track} show={show} />)}
     {activity.partitions && <div className="practice-partitions">
       {activity.partitions.map(({ widths, correct, label, shade }) => <div key={label}>

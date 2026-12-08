@@ -295,6 +295,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     comparisonGridColumns: prev?.exerciseType === type.id ? prev.comparisonGridColumns : undefined,
     doughBalanceCount: prev?.exerciseType === type.id ? prev.doughBalanceCount : undefined,
     sequenceIncrement: prev?.exerciseType === type.id ? prev.sequenceIncrement : undefined,
+    sequenceStepDisplay: prev?.exerciseType === type.id ? prev.sequenceStepDisplay : undefined,
     reperageVariant: prev?.exerciseType === type.id ? prev.reperageVariant : undefined,
     geometryWorkshopVariant: prev?.exerciseType === type.id ? prev.geometryWorkshopVariant : undefined,
     geometryWorkshopFigureCount: prev?.exerciseType === type.id ? prev.geometryWorkshopFigureCount : undefined,

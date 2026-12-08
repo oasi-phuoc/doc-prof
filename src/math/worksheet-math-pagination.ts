@@ -2,7 +2,7 @@ import { pictureMathTypes } from './arithmetic-pictures'
 import { headingForSlice } from './page-break-heading'
 import { worksheetBlockColumns } from './worksheet-columns'
 import { isWrittenProblem } from './problem-help'
-import { comparisonSelectionLayout, isPortraitComparison } from './comparison'
+import { comparisonSelectionLayout, COMPARISON_PORTRAIT_LIMIT, isPortraitComparison } from './comparison'
 import type { MathItem, WorksheetBlock } from './types'
 
 export function usesMathAutoPagination(domain: string | undefined): boolean {
@@ -24,17 +24,16 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
     return item.pictureMath.rows.length * 42.2 + (item.pictureMath.example ? 40 : 15)
   }
   if (item.bagObject) return a5 ? 118 : 112
-  if (item.comparison?.kind === 'parcels') return a5 ? 40 : 90
+  if (item.comparison?.kind === 'parcels') return (a5 ? 50 : 65) * (block.columns === 2 ? 1.5 : 1)
   if (item.comparison?.kind === 'bricks') return 32 + comparisonSelectionLayout(item.comparison).rows.length * 28
   if (item.comparison?.kind === 'bags') return 35 + comparisonSelectionLayout(item.comparison).rows.length * (a5 ? 57 : 80)
-  if (item.comparison?.kind === 'lotto') return a5 ? 400 : 530
+  if (item.comparison?.kind === 'lotto') return a5 ? 400 : 600
   if (item.measurement?.kind === 'dough') return a5 ? 170 : 220
   if (item.measurement?.kind === 'weights') return a5 ? 165 : 190
-  if (isPortraitComparison(block.exerciseType)) return a5 ? 65 : 145
+  if (isPortraitComparison(block.exerciseType)) return a5 ? 96 : 108
   if (item.numberWorkshop?.kind === 'base-ten') return a5 ? 153 : 180
   if (item.numberWorkshop?.kind === 'sequence') return 38
-  if (item.numberWorkshop?.kind === 'bounds') return 46
-  if (item.numberWorkshop?.kind === 'between') return 46
+  if (item.numberWorkshop?.kind === 'bounds' || item.numberWorkshop?.kind === 'between') return 46
   if (item.numberWorkshop?.kind === 'classification') return 175
   if (item.numberWorkshop?.kind === 'sort') return 100
   if (item.numberWorkshop?.kind === 'extreme') return 62
@@ -64,6 +63,7 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
   let pending: WorksheetBlock[] = []
   let used = 0
   let pendingItems = 0
+  let pendingPortraits = 0
   const headingHeight = 80 * Math.max(1, paper.fontScale)
   const pageHeight = () => {
     const measured = hasEarlierPage() ? paper.metrics?.laterBody : paper.metrics?.firstBody
@@ -76,8 +76,10 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
     pending = []
     used = 0
     pendingItems = 0
+    pendingPortraits = 0
   }
   for (const block of blocks) {
+    const portraits = isPortraitComparison(block.exerciseType)
     const fullWidth = block.exerciseType !== 'transformations-tracer-axes' && block.items.some(item => item.layout === 'coord')
     const columns = fullWidth ? 1 : Math.max(1, Math.min(worksheetBlockColumns(block), paper.maxItems ?? Infinity))
     const metrics = block.sourceBlockIndex == null ? undefined : paper.metrics?.blocks[block.sourceBlockIndex]
@@ -87,14 +89,15 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
     while (start < block.items.length) {
       let end = start
       const workshop = block.items[0]?.numberWorkshop
-      const exampleHeight = workshop?.kind === 'bounds' ? 150 : workshop?.kind === 'between' ? 76
-        : workshop?.kind === 'group' && workshop.consecutiveNumbers ? 115 : 0
+      const exampleHeight = workshop?.kind === 'bounds' || workshop?.kind === 'between' ? 150
+        : workshop?.kind === 'group' && workshop.consecutiveNumbers ? 36 * Math.max(1, paper.fontScale) : 0
       let sliceHeight = start === 0 ? metrics?.first ?? headingHeight + exampleHeight : metrics?.continued ?? 16
       while (end < block.items.length) {
         const item = block.items[end]
         const example = item?.pictureMath?.kind === 'pyramid' && item.pictureMath.example
         const row = block.items.slice(end, end + (example ? 1 : columns))
         if (pendingItems + end - start + row.length > (paper.maxItems ?? Infinity)) break
+        if (portraits && pendingPortraits + end - start + row.length > COMPARISON_PORTRAIT_LIMIT) break
         const height = metrics?.rows[end] ?? (Math.max(...row.map(item => questionHeight(item, block, paper.a5))) *
           Math.max(1, paper.fontScale) + gap + answerExtra)
         if ((end > start || pending.length) && used + sliceHeight + height > pageHeight()) break
@@ -116,6 +119,7 @@ export function appendMathExercisePages(blocks: readonly WorksheetBlock[], paper
       })
       used += sliceHeight
       pendingItems += end - start
+      if (portraits) pendingPortraits += end - start
       start = end
       if (start < block.items.length) flush()
     }

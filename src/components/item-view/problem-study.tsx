@@ -4,7 +4,7 @@ import type { MathItem, PreviewMode } from '@/math/types'
 import './problem-study.css'
 
 function ChoiceBox({ checked }: { checked: boolean }) {
-  return <span className="problem-study-box" aria-hidden="true">{checked ? '✓' : null}</span>
+  return <span className="problem-study-box" aria-hidden="true" data-worksheet-checked={checked || undefined} />
 }
 
 export function ProblemStudyView({ item, study, mode, format }: {

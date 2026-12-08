@@ -549,10 +549,7 @@ export function ListenCheckBlock({ item, mode }: { item: MathItem; mode: Preview
                     <span className="listen-check-num">{number}.</span>
                     <span
                       className={`listen-check-box${show && hit ? ' checked' : ''}`}
-                      aria-hidden
-                    >
-                      {show && hit ? '✓' : ''}
-                    </span>
+                      aria-hidden />
                   </div>
                   <span className="listen-check-caption">
                     {show
@@ -578,10 +575,7 @@ export function ListenCheckBlock({ item, mode }: { item: MathItem; mode: Preview
               <span className="listen-check-num">{number}.</span>
               <span
                 className={`listen-check-box${show && hit ? ' checked' : ''}`}
-                aria-hidden
-              >
-                {show && hit ? '✓' : ''}
-              </span>
+                aria-hidden />
               <span className={`listen-check-line${show ? ' filled' : ''}`}>
                 {show
                   ? graphemes.length

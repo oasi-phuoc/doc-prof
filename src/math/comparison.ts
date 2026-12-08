@@ -4,7 +4,7 @@ import type { Difficulty, MathItem } from './types'
 
 export const COMPARISON_TOPIC = 'comparaison'
 export const COMPARISON_THEORY = 'math-theorie-comparaison'
-export const COMPARISON_PORTRAIT_LIMIT = 18
+export const COMPARISON_PORTRAIT_LIMIT = 15
 export const comparisonTypes = {
   symbol: 'comparaison-symbole',
   girls: 'comparaison-ballons-grand',
@@ -22,10 +22,11 @@ export const isPortraitComparison = (type: string) => type === comparisonTypes.g
 export const portraitComparisonVariants = { filles: 'Filles · Le plus grand', garcons: 'Garçons · Le plus petit' } as const
 export const selectionComparisonVariants = { petits: 'Plus petits que', grands: 'Plus grands que', entre: 'Entre deux nombres' } as const
 export const SELECTION_ROW_COUNTS = [1, 2, 3, 4] as const
+export const BRICK_ROW_COUNTS = [...SELECTION_ROW_COUNTS, 5] as const
 export const SELECTION_COLUMN_COUNTS = [2, 3, 4, 5, 6, 7, 8] as const
 
-export function comparisonSelectionSize(rows?: number, columns?: number) {
-  return { rows: SELECTION_ROW_COUNTS.find(count => count === rows) ?? 3,
+export function comparisonSelectionSize(rows?: number, columns?: number, brickWall = false) {
+  return { rows: (brickWall ? BRICK_ROW_COUNTS : SELECTION_ROW_COUNTS).find(count => count === rows) ?? 3,
     columns: SELECTION_COLUMN_COUNTS.find(count => count === columns) ?? 4 }
 }
 
@@ -73,9 +74,9 @@ function missingDigits(rng: Rng, index: number) {
 }
 
 const selectionInstructions = [
-  (low: number) => `Entoure les nombres plus petits que ${low}.`,
-  (low: number) => `Entoure les nombres plus grands que ${low}.`,
-  (low: number, high: number) => `Entoure les nombres plus grands que ${low} et plus petits que ${high}.`,
+  (target: string, low: number) => `${target} plus petits que ${low}.`,
+  (target: string, low: number) => `${target} plus grands que ${low}.`,
+  (target: string, low: number, high: number) => `${target} plus grands que ${low} et plus petits que ${high}.`,
 ]
 function selectionRows(numbers: number[], columns: number, staggered: boolean) {
   const rows: number[][] = []
@@ -93,8 +94,8 @@ export function comparisonSelectionLayout(activity: Selection) {
 }
 
 function comparisonSelection(kind: Selection['kind'], rng: Rng, max: number, variant?: string, gridRows?: number, gridColumns?: number) {
-  const { rows, columns } = comparisonSelectionSize(gridRows, gridColumns)
   const staggered = kind === 'bricks'
+  const { rows, columns } = comparisonSelectionSize(gridRows, gridColumns, staggered)
   const total = rows * columns - (staggered ? Math.floor(rows / 2) : 0)
   const rule = variant === 'grands' ? 1 : variant === 'entre' ? 2 : 0
   const low = int(rng, max * .38, max * .52)
@@ -104,8 +105,9 @@ function comparisonSelection(kind: Selection['kind'], rng: Rng, max: number, var
   const selected = shuffle(rng, pool.filter(matches)).slice(0, Math.ceil(total / 2))
   const others = shuffle(rng, pool.filter(value => !matches(value))).slice(0, total - selected.length)
   const numbers = shuffle(rng, [...selected, ...others])
+  const target = staggered ? 'Entoure les nombres' : 'Colorie les sacs qui portent des nombres'
   return item({ kind, numbers, selected, arrangement: { rows: selectionRows(numbers, columns, staggered), columns } },
-    numbers.filter(matches).join(', '), selectionInstructions[rule]!(low, high))
+    numbers.filter(matches).join(', '), selectionInstructions[rule]!(target, low, high))
 }
 
 const names = ['Natacha', 'Sara', 'Daniel', 'Amira', 'Bao', 'Noé', 'Lina', 'Tiago', 'Noor']
@@ -159,7 +161,7 @@ export function comparisonItems(type: string, count: number, rng: Rng, variant?:
       const [left, right] = kind === 'parcels' ? distinct(rng, 2, max / 10, max) as [number, number]
         : shuffle(rng, portraitPairs[index]!) as [number, number]
       const pickLeft = kind === 'boys' ? left < right : left > right
-      return { ...item({ kind, left, right, selected: pickLeft ? 'left' : 'right', portrait: index % 2 }, String(pickLeft ? left : right)),
+      return { ...item({ kind, left, right, selected: pickLeft ? 'left' : 'right', portrait: portraits ? index : 0 }, String(pickLeft ? left : right)),
         ...(portraits ? { hideItemNumber: true } : {}) }
     }
     if (kind === 'ascending' || kind === 'descending') {

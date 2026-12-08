@@ -271,6 +271,8 @@ export function usePageNavigation({
       comparisonGridRows: fields.comparisonGridRows,
       comparisonGridColumns: fields.comparisonGridColumns,
       doughBalanceCount: fields.doughBalanceCount,
+      sequenceIncrement: fields.sequenceIncrement,
+      sequenceStepDisplay: fields.sequenceStepDisplay,
       difficulty: activeBlock.difficulty,
       count,
       ...spacingForType(nextType.id),

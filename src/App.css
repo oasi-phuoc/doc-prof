@@ -80,7 +80,7 @@ select.select-control{text-overflow:ellipsis}
 }
 .select-box.open .select-caret{margin-top:-2px;transform:rotate(225deg)}
 .select-menu{
-  position:absolute;z-index:50;left:0;right:0;top:calc(100% + 6px);margin:0;padding:8px;list-style:none;
+  position:fixed;z-index:2500;box-sizing:border-box;margin:0;padding:8px;list-style:none;
   background:#fff;border:1px solid #d8dde6;border-radius:18px;box-shadow:0 12px 28px #28252f1a;
   max-height:260px;overflow:auto;
   scrollbar-width:thin;scrollbar-color:var(--muted) transparent
@@ -432,6 +432,9 @@ html,body,#root{
 .encadrement-blank{
   width:100%;min-width:3.5em;text-align:center;margin:0
 }
+.encadrement-row[data-missing-middle]{
+  grid-template-columns:minmax(2em,max-content) 1.6em minmax(3.5em,1fr) 1.6em minmax(2em,max-content)
+}
 .encadrement-op{text-align:center;font-weight:700}
 .encadrement-mid{text-align:center;padding:0 0.2em}
 
@@ -519,9 +522,6 @@ html,body,#root{
   display:inline-flex;align-items:center;justify-content:center;
   width:1.1em;height:1.1em;border:1.5px solid #222;border-radius:2px;
   font-size:calc(10px * var(--app-font-scale, 1));line-height:1;box-sizing:border-box;background:#fff
-}
-.oral-qcm-box.checked{
-  border-color:var(--purple);background:var(--lavender);color:var(--purple)
 }
 .oral-qcm-option.selected .oral-qcm-option-text{
   color:var(--purple)
@@ -2981,11 +2981,6 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   font-size:calc(11px * var(--app-font-scale, 1));font-weight:700;line-height:1;color:var(--ink);
   box-sizing:border-box;background:#fff;
 }
-.listen-check-box.checked{
-  border-color:var(--purple);
-  color:var(--purple);
-  background:color-mix(in srgb,var(--purple) 12%,#fff);
-}
 .listen-check-line{
   display:block;min-width:0;width:100%;
   border-bottom:1.5px solid #c5c9d0;
@@ -4859,9 +4854,9 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-qcm-texte li{display:flex;align-items:center;gap:8px}
 .tcf-case{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;border:1.5px solid var(--ink);font-size:.85em;line-height:1;flex:0 0 auto}
 .tcf-case.is-large{width:7mm;height:7mm;font-size:1.1em}
-/* Une coche tracée reste visible même sans impression des arrière-plans. */
-.tcf-case.is-filled{border-color:var(--ink);color:var(--ink)}
-.tcf-case.is-filled::after{content:"";width:.55em;height:.3em;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-.1em) rotate(-45deg)}
+:is(.tcf-case.is-filled, .oral-qcm-box.checked, .listen-check-box.checked, .logique-check.is-checked, .logique-choice.is-answer .logique-check, [data-worksheet-checked]){
+  background:var(--purple);border-color:var(--purple);print-color-adjust:exact
+}
 .tcf-lettre{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;font-weight:700;border-radius:50%;flex:0 0 auto}
 .tcf-qcm-images{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .tcf-qcm-images.is-4{grid-template-columns:repeat(4,1fr)}
@@ -5449,8 +5444,6 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 }
 .tcf-bank-question-toggle strong{font-variant-numeric:tabular-nums}
 .tcf-field{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
-.tcf-editor .select-box.open{z-index:40}
-.side-tool-panel-body:has(.select-box.open){overflow:visible}
 .tcf-field>span,.tcf-field>.help-field-heading>span{font-size:calc(11px * var(--app-font-scale, 1));font-weight:700;color:var(--muted)}
 .tcf-field.is-number{flex:0 0 auto}
 .tcf-field.is-number .pill-input{width:6.5em}
@@ -6954,7 +6947,6 @@ textarea.pill-input,
   display:flex;flex-direction:column;align-items:center;gap:4px;
   padding:0;border:none;background:none
 }
-.logique-choice.is-answer .logique-check{background:var(--ink);color:#fff}
 .logique-choice-meta{
   display:inline-flex;align-items:center;gap:4px;line-height:1
 }
@@ -6965,7 +6957,6 @@ textarea.pill-input,
   align-items:center;justify-content:center;
   font-size:calc(9px * var(--app-font-scale, 1));line-height:1;font-weight:700
 }
-.logique-check.is-checked{background:var(--ink);color:#fff}
 /* Intrus : 5 colonnes, image puis A. □ */
 .logique-block.is-intrus .logique-choices{
   display:grid;grid-template-columns:repeat(5,minmax(0,1fr));

@@ -1150,6 +1150,7 @@ export type ExerciseBlock = {
   comparisonGridColumns?: number
   doughBalanceCount?: number
   sequenceIncrement?: number
+  sequenceStepDisplay?: import('./numeracy-workshop').SequenceStepDisplay
   reperageVariant?: string
   geometryWorkshopVariant?: string
   geometryWorkshopFigureCount?: number

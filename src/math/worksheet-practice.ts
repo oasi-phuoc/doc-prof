@@ -3,6 +3,8 @@ import { calcBound } from './difficulty'
 import { NUMBER_SEQUENCES_TOPIC } from './numeracy-workshop'
 import type { Difficulty, ExerciseType, MathItem } from './types'
 
+export const PLACE_LARGE_NUMBERS = 'nombres-placer-entiers'
+
 export type PracticeTrack = {
   start: number
   end: number
@@ -18,6 +20,7 @@ export type WorksheetPractice = {
   partitions?: { widths: number[]; correct: boolean; label: string; shade: number }[]
   rows?: ExerciseRow[]
   track?: PracticeTrack
+  compactTrack?: boolean
   tracks?: PracticeTrack[]
   arithmeticGrid?: {
     values: number[][]
@@ -460,7 +463,7 @@ const definitions = {
   'fractions-choisir-le-partage': ['fractions', 'Choisir un partage', 'Vérifie le nombre et la taille des parts.', fractionPartitions],
   'fractions-sur-droite': ['fractions', 'Lire et placer sur une droite', 'Utilise le partage de l’unité pour retrouver le dénominateur.', fractionTrack],
   'fractions-choisir-la-droite': ['fractions', 'Sur quelle droite ?', 'Place chaque fraction exactement. Utilise chaque droite une fois.', chooseFractionTrack],
-  'nombres-placer-entiers': [NUMBER_SEQUENCES_TOPIC, 'Placer les grands nombres', 'Calcule le pas entre deux graduations puis place les lettres.', (rng, level) => placeOnTrack(rng, level, false)],
+  [PLACE_LARGE_NUMBERS]: [NUMBER_SEQUENCES_TOPIC, 'Placer les grands nombres', 'Calcule le pas entre deux graduations puis place les lettres.', (rng, level) => placeOnTrack(rng, level, false)],
   'nombres-encadrements-et-intervalles': ['nombres', 'Encadrements et intervalles', 'Lis les bornes. Les nombres cherchés se trouvent strictement entre les bornes.', numberIntervals],
   'nombres-droite-indice-manquant': ['nombres', 'Une graduation suffit-elle ?', 'Observe le repère déjà écrit sur les deux droites.', trackClues],
   'estimation-remplacer-nombres-ronds': ['estimation', 'Remplacer par des nombres ronds', 'En CSC, arrondis à la dizaine. En CFR, arrondis à la centaine. En CAP, arrondis au millier.', rounding],
@@ -486,7 +489,7 @@ export const worksheetPracticeTypes: ExerciseType[] = Object.entries(definitions
   id, topic, label, description: instruction, instruction,
   visual: 'texte', supportsNumberRange: false,
   preferredColumns: id.endsWith('-nombres-prioritaires') ? 2 : 1,
-  preferredCount: id.endsWith('-nombres-prioritaires') ? 2 : 1, maxCount: 12,
+  preferredCount: id === PLACE_LARGE_NUMBERS ? 4 : id.endsWith('-nombres-prioritaires') ? 2 : 1, maxCount: 12,
 }))
 
 export function worksheetPracticeItems(type: string, count: number, rng: Rng, level: Difficulty): MathItem[] | undefined {

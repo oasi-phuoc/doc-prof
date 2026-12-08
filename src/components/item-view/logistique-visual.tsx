@@ -18,9 +18,7 @@ export function LogistiqueVisualExerciseView({ exercise, mode }: {
               <WorksheetImage src={import.meta.env.BASE_URL + src.slice(1)} alt={alt} editable={false} applyOverrides={false} />
               <span className="logistique-photo-choice-label">
                 <strong>{letters[index]}.</strong>
-                <span className={`oral-qcm-box${correct ? ' checked' : ''}`} aria-label={correct ? 'Bonne réponse' : undefined}>
-                  {correct ? '✓' : null}
-                </span>
+                <span className={`oral-qcm-box${correct ? ' checked' : ''}`} aria-label={correct ? 'Bonne réponse' : undefined} />
               </span>
             </li>
           )

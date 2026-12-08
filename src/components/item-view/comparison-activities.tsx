@@ -1,14 +1,36 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { comparisonSelectionLayout, COMPARISON_ASSETS, type ComparisonActivity } from '@/math/comparison'
-import comparisonAdolescents from '@/math/media/comparison-adolescents.webp'
+import { comparisonSelectionLayout, COMPARISON_ASSETS, COMPARISON_PORTRAIT_LIMIT, type ComparisonActivity } from '@/math/comparison'
 import { ChoiceNumber, PictureAnswer, PictureSprite } from './picture-elements'
+
+const portraitSheets = {
+  girls: {
+    file: 'portraits-filles',
+    ballCenters: [
+      { until: 2, left: 19.2, right: 80.1, top: 63.7 },
+      { until: 11, left: 21.3, right: 78.6, top: 76 },
+      { until: COMPARISON_PORTRAIT_LIMIT, left: 20.6, right: 78.9, top: 73.5 },
+    ],
+  },
+  boys: {
+    file: 'portraits-garcons',
+    ballCenters: [
+      { until: 2, left: 19.2, right: 80.1, top: 63.5 },
+      { until: 10, left: 20.1, right: 80.2, top: 74.2 },
+      { until: COMPARISON_PORTRAIT_LIMIT, left: 18.3, right: 81, top: 73.2 },
+    ],
+  },
+}
 
 export function ComparisonActivityView({ activity, prompt, answer, show }: {
   activity: ComparisonActivity; prompt?: ReactNode; answer: string; show: boolean
 }) {
   if (activity.kind === 'girls' || activity.kind === 'boys') {
-    return <div className="picture-teen-comparison" data-comparison-kind={activity.kind} data-alternate={activity.portrait % 2 === 1}>
-      <span className="picture-sprite" aria-hidden="true"><img src={comparisonAdolescents} alt="" /></span>
+    const portrait = Math.max(0, activity.portrait) % COMPARISON_PORTRAIT_LIMIT
+    const { file, ballCenters } = portraitSheets[activity.kind]
+    const { left, right, top } = ballCenters.find(({ until }) => portrait < until)!
+    return <div className="picture-teen-comparison" data-comparison-kind={activity.kind} data-portrait={portrait}
+      style={{ '--ball-left': `${left}%`, '--ball-right': `${right}%`, '--ball-top': `${top}%` } as CSSProperties}>
+      <PictureSprite file={file} index={portrait} columns={5} rows={3} />
       <ChoiceNumber value={activity.left} selected={show && activity.selected === 'left'} className="picture-teen-ball is-left" />
       <ChoiceNumber value={activity.right} selected={show && activity.selected === 'right'} className="picture-teen-ball is-right" />
     </div>
@@ -19,7 +41,7 @@ export function ComparisonActivityView({ activity, prompt, answer, show }: {
         const selected = show && activity.selected === (index === 0 ? 'left' : 'right')
         return <span key={index} className={`picture-parcel${selected ? ' is-solution' : ''}`}>
           <img src={COMPARISON_ASSETS + 'paquet.webp'} alt="" />
-          <span>{number}</span>
+          <span style={{ '--parcel-label-digits': String(number).length } as CSSProperties}>{number}</span>
         </span>
       })}
     </div>
@@ -86,7 +108,8 @@ export function ComparisonActivityView({ activity, prompt, answer, show }: {
         <div className="picture-lotto-groups">{groups.map(({ label, matches }) =>
           <div key={label}><div>{label}</div><strong>{show && matches.join(' · ')}</strong></div>)}</div>
       </section>)}</div>
-    <p>Qui place le plus de nombres&nbsp;? <PictureAnswer value={show ? answer : undefined} /></p>
+    <p>Qui place le plus de nombres&nbsp;?</p>
+    <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? answer : '\u00a0'}</span>
   </div>
   return null
 }

@@ -316,7 +316,7 @@ export function SpatialReasoningView({ practice, mode, showDrawingExample = fals
       </figure>)}</div>
       <div className="spatial-three-options spatial-solid-options">{practice.boards.map((board, index) => <figure key={index} data-correct-view={answers && index === practice.correct || undefined}>
         <CubeScene board={board} compact />
-        <figcaption><span className="spatial-choice-box" aria-hidden="true">{answers && index === practice.correct ? '✓' : ''}</span> {choiceLetter(index)}</figcaption>
+        <figcaption><span className="spatial-choice-box" aria-hidden="true" data-worksheet-checked={answers && index === practice.correct || undefined} /> {choiceLetter(index)}</figcaption>
       </figure>)}</div>
       {answers && <p className="spatial-answer-note"><strong>Solide {choiceLetter(practice.correct)}</strong>. Comparez la place et la couleur des cubes dans chaque vue.</p>}
     </div>
@@ -325,7 +325,7 @@ export function SpatialReasoningView({ practice, mode, showDrawingExample = fals
     <CubeScene compact board={practice.board} arrow={practice.kind === 'side' ? practice.side : undefined} />
     <div className="spatial-view-options">{practice.choices.map((cells, index) => <figure key={index} data-correct-view={answers && index === practice.correct || undefined}>
       <FlatDiagram cells={cells} top={practice.kind === 'top'} />
-      <figcaption><span className="spatial-choice-box" aria-hidden="true">{answers && index === practice.correct ? '✓' : ''}</span> {choiceLetter(index)}</figcaption>
+      <figcaption><span className="spatial-choice-box" aria-hidden="true" data-worksheet-checked={answers && index === practice.correct || undefined} /> {choiceLetter(index)}</figcaption>
     </figure>)}</div>
     {answers && <p className="spatial-answer-note"><strong>Vue {choiceLetter(practice.correct)}</strong>. {practice.kind === 'side'
       ? 'Une pile proche cache le bas de la pile derrière elle.' : 'Une case par pile. On voit le cube du haut.'}</p>}

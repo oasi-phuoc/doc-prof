@@ -10,6 +10,8 @@ const { normalizeLegacySchoolColumn } = load(root + '/src/math/column-arith.ts')
 const { normalizeLegacyOperationTable } = load(root + '/src/math/op-table.ts')
 const { worksheetBlockColumns } = load(root + '/src/math/worksheet-columns.ts')
 const { normalizeLegacyMentalBlock } = load(root + '/src/math/arithmetic-pictures.ts')
+const { NUMBER_SEQUENCE, numberWorkshopAnswer } = load(root + '/src/math/numeracy-workshop.ts')
+const { workshopValueEditor } = load(root + '/src/math/libre-workshop-values.ts')
 
 const readNumbers = (text = '') => (text.match(/\d+(?:,\d+)?/g) ?? []).map(value => Number(value.replace(',', '.')))
 const worksheet = (domain, exerciseType, difficulty, seed, extra = {}) => buildWorksheets([{
@@ -76,4 +78,37 @@ test('subtraction uses the addition layouts for lines, columns, tables and compa
   assert.deepEqual(mental, { exerciseType: 'soustraction-decompose', additionMentalVariant: 'dizaine' })
   assert.ok(build('decompose', mental).every(({ pictureMath }) => pictureMath?.kind === 'decompose' &&
     pictureMath.formula[1] === ' − ' && !pictureMath.example))
+})
+
+test('mixed suites use distinct magnitudes and both directions, and keep their answers editable', () => {
+  for (const { value: difficulty } of MATH_LEVEL_OPTIONS) {
+    const items = worksheet('algèbre', NUMBER_SEQUENCE, difficulty, 63, { count: 12, sequenceStepDisplay: 'signe' })
+    const steps = items.map(({ numberWorkshop }) => numberWorkshop.step)
+    assert.equal(new Set(steps.map(Math.abs)).size, 12)
+    assert.equal(steps.filter(step => step > 0).length, 6)
+    for (const item of items) {
+      const sequence = item.numberWorkshop
+      assert.equal(sequence.stepDisplay, 'signe')
+      assert(sequence.values.every((value, index) => value === sequence.values[0] + index * sequence.step))
+      const reversed = workshopValueEditor(item, NUMBER_SEQUENCE).change(0, Number(sequence.step > 0))
+      assert.deepEqual(reversed.numberWorkshop.values, sequence.values.toReversed())
+      assert.deepEqual(reversed.numberWorkshop.clues.map(index => reversed.numberWorkshop.values[index]),
+        sequence.clues.map(index => sequence.values[index]).reverse())
+      const shifted = workshopValueEditor(reversed, NUMBER_SEQUENCE).change(1, 1_000)
+      const resized = workshopValueEditor(shifted, NUMBER_SEQUENCE).change(2, 11)
+      assert.equal(resized.numberWorkshop.values[resized.numberWorkshop.clues[0]], 1_000)
+      assert.equal(Math.abs(resized.numberWorkshop.step), 11)
+      assert.equal(resized.answer, numberWorkshopAnswer(resized.numberWorkshop))
+    }
+  }
+})
+
+test('four large-number lines are grouped on one worksheet page', () => {
+  for (const a5 of [false, true]) {
+    const pages = buildWorksheets([{
+      domain: 'algèbre', exerciseType: 'nombres-placer-entiers', topic: 'suites-nombres',
+      difficulty: 'avance', count: 4, columns: 1, worksheetPaper: a5 ? 'a5' : 'a4',
+    }], 63)
+    assert.deepEqual(pages.map(({ items }) => items.filter(item => item.worksheetPractice?.track).length), [4])
+  }
 })
