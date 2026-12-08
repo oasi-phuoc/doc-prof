@@ -16,6 +16,8 @@ import { isGrammarOralVisualType } from '@/grammaire/exercises/communication'
 import { isWordVocabType } from '@/grammaire/exercises/word-vocab'
 import { isProtectedGrammarCo, type GrammarPresentation } from '@/grammaire/curriculum/types'
 import { isLogistiqueReferenceType, logistiqueTypeForDomain } from '@/logistique/catalog'
+import { LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
+import { isFalcProblem } from '@/math/falc-problems'
 import { isVieScolaireTheoryType, isVieScolaireType } from '@/vie-scolaire/types'
 import { isSchoolKind } from '@/vie-scolaire/catalog'
 import { isSocieteTheoryType, isSocieteType, isSocieteVocabType } from '@/societe/types'
@@ -105,7 +107,11 @@ export function liveEditorProfile(domain: Domain, exerciseType: string, format: 
   if (domain === 'santé' && isSanteOrderType(exerciseType)) return 'mots-dans-l-ordre'
   if (domain === 'vie-scolaire' && isSchoolKind(exerciseType, 'ordre')) return 'mots-dans-l-ordre'
   if (domain === 'vie-scolaire' && isSchoolKind(exerciseType, 'relier')) return 'association-sante'
-  if (domain === 'santé' && isSanteExerciseType(exerciseType)) return 'activite-sante'
+  if (domain === 'santé') {
+    const practice = santePracticeForType(exerciseType)
+    if (practice && practice.kind !== 'ecouter') return 'question-simple'
+    if (isSanteExerciseType(exerciseType)) return 'activite-sante'
+  }
   if (domain === 'vie-scolaire' && isSchoolKind(exerciseType, 'lexique')) return 'vocabulaire-illustre'
   if (domain === 'société') {
     if (/^societe-.+-(ce|co|po|pe)$/.test(exerciseType)) return 'activite-societe'
@@ -165,7 +171,8 @@ export function liveEditorProfile(domain: Domain, exerciseType: string, format: 
   if (audioOrderKind(wordKind)) return 'association-audio'
   if (wordKind === 'syllabe-son' || wordKind === 'syllabe-son-qr' || wordKind === 'syllabes-prononcer') return 'syllabes-audio'
   if (wordKind === 'ecouter' || wordKind === 'ecouter-image') return 'ecoute-de-mots'
-  if (logistics || domain === 'société' && isSocieteType(exerciseType) ||
+  if (logistics || domain === LOGISTIQUE_PQ_DOMAIN || domain === 'alicia' && exerciseType === 'alicia-voca-phrase' ||
+    domain === 'algèbre' && isFalcProblem(exerciseType) || domain === 'société' && isSocieteType(exerciseType) ||
     domain === 'vie-scolaire' && isVieScolaireType(exerciseType)) return 'question-simple'
   if (domain === 'grammaire' && isGrammaireExerciseType(exerciseType)) {
     if (isProtectedGrammarCo(exerciseType)) return 'audio-grammaire'

@@ -138,7 +138,7 @@ try {
     const sheets = buildWorksheets([{ ...base, tcfExercise: exercise, tcfPageBreakAfter: [true], tcfQuestionPageBreakBefore: [3] }], 42)
     assert.equal(sheets.length, 3)
     const markup = index => renderToStaticMarkup(createElement(WorksheetSheet, { page: sheets[index], mode: 'student', institutional: DEFAULT_INSTITUTIONAL,
-      pageNumber: index + 1, total: 3, sheetIndex: index, interactiveTcfPageBreaks: true, onToggleTcfPageBreak() {} }))
+      pageNumber: index + 1, total: 3, sheetIndex: index, settingsTarget: null, interactiveTcfPageBreaks: true, onToggleTcfPageBreak() {} }))
     assert.match(markup(1), /Remettre cette question et les suivantes sur la page précédente/)
     const continued = markup(2)
     assert.equal((continued.match(/aria-label="Saut de page avant la question 3/g) ?? []).length, 1)

@@ -14,6 +14,8 @@ import { LogistiqueResponseEditor } from './LogistiqueResponseEditor'
 import { LogistiqueMatchingEditor } from './LogistiqueMatchingEditor'
 import { LogistiqueVisualEditor } from './LogistiqueVisualEditor'
 import { SelectBox } from './SelectBox'
+import { SantePracticeFields, santePracticeAnswer } from './libre/SantePracticeFields'
+import { AudioField, ImageField, TextField as ContentField } from '@/tcf/fields'
 
 /**
  * Éditeur libre générique : consigne + énoncé / réponse / choix pour chaque item.
@@ -68,29 +70,13 @@ export function GenericLibreEditor({
   const addableModules = logistique?.modules.filter(({ code }) => canAddToModule(code))
   const module = addableModules?.some(({ code }) => code === localModule)
     ? localModule : addableModules?.[0]?.code
-  const TextField = logistique ? 'textarea' : 'input'
 
   const patchItem = (index: number, patch: Partial<MathItem>) => {
     const item = items[index]!
-    const task = item.santePractice
-    const next: MathItem = {
+    onChangeItems(items.with(index, {
       ...item, ...patch,
       ...(logistique && patch.libreLocked === undefined ? { logistiqueRetained: true } : {}),
-    }
-    if (item.prompt !== undefined && task?.kind === 'choice') {
-      next.santePractice = { ...task, prompt: next.prompt ?? task.prompt,
-        choices: patch.answer === undefined ? task.choices : task.choices.map((choice) => ({
-          ...choice, correct: choice.value === patch.answer,
-        })) }
-    }
-    if (item.prompt !== undefined && task?.kind === 'gaps' && task.parts.length === 2 && task.parts[0]?.blank !== undefined) {
-      const [before, ...rest] = (next.prompt ?? item.prompt).split('___')
-      next.santePractice = { ...task, parts: [
-        { ...task.parts[0], text: before!, blank: next.answer },
-        { ...task.parts[1], text: rest.join('___') },
-      ] }
-    }
-    onChangeItems(items.with(index, next))
+    }))
   }
 
   function moveItem(index: number, offset: number) {
@@ -175,6 +161,8 @@ export function GenericLibreEditor({
         })}>
         {(item, index) => {
           if (logistiqueEditView && item.libreId !== logistiqueEditView.questionId) return null
+          const multiline = Boolean(logistique) || item.calcAnswer != null || (item.prompt?.includes('\n') ?? false)
+          const TextField = multiline ? 'textarea' : 'input'
           const choice = item.logistiqueChoice
           const response = item.logistiqueResponseLines
           const casePoints = logistiqueCasePoints(item.logistiqueTable)
@@ -190,15 +178,35 @@ export function GenericLibreEditor({
                 Module {item.logistiqueSource?.module ?? item.logistiqueLocalModule ?? logistique.defaultModule}
                 {item.logistiqueSource ? ' · Banque' : ' · Question locale'}
               </small>}
-              {item.logistiqueGaps ? (
+              {item.aliciaVoca ? <>
+                <ContentField label="Mot" value={item.aliciaVoca.noun}
+                  onChange={(noun) => patchItem(index, { aliciaVoca: { ...item.aliciaVoca!, noun } })} />
+                <SelectBox label="Article" value={item.aliciaVoca.article} onChange={(value) =>
+                  patchItem(index, { aliciaVoca: { ...item.aliciaVoca!, article: value === 'une' ? 'une' : 'un' } })}>
+                  <option value="un">Un</option><option value="une">Une</option>
+                </SelectBox>
+                <ImageField durable label="Illustration" value={item.aliciaVoca.image}
+                  onChange={(image) => patchItem(index, { aliciaVoca: { ...item.aliciaVoca!, image } })} />
+              </> : item.vocabEntries ? item.vocabEntries.map((word, position) => <fieldset className="libre-theory-block" key={word.id}>
+                <legend>Mot {position + 1}</legend>
+                <ContentField label="Mot ou expression" value={word.label}
+                  onChange={(label) => patchItem(index, { vocabEntries: item.vocabEntries!.with(position, { ...word, label }) })} />
+                <ImageField durable removable label="Image" value={word.imageSrc ?? ''}
+                  onChange={(imageSrc) => patchItem(index, { vocabEntries: item.vocabEntries!.with(position, { ...word, imageSrc: imageSrc || undefined }) })} />
+                <AudioField label="Prononciation" value={word.audioSrc ?? ''}
+                  onChange={(audioSrc) => patchItem(index, { vocabEntries: item.vocabEntries!.with(position, { ...word, audioSrc: audioSrc || undefined }) })} />
+              </fieldset>) : item.santePractice ? (
+                <SantePracticeFields task={item.santePractice}
+                  onChange={(santePractice) => patchItem(index, { santePractice, answer: santePracticeAnswer(santePractice) })} />
+              ) : item.logistiqueGaps ? (
                 <LogistiqueGapEditor prompt={item.prompt ?? ''} gaps={item.logistiqueGaps}
                   onChange={(patch) => patchItem(index, patch)} />
               ) : <div className="libre-pair">
                 <label className="libre-field is-line">
                   <span>Énoncé</span>
                   <TextField
-                    className={logistique ? 'libre-line-input is-textarea' : 'libre-line-input'}
-                    {...(logistique ? { rows: 3, 'aria-label': 'Énoncé' } : { type: 'text' })}
+                    className={multiline ? 'libre-line-input is-textarea' : 'libre-line-input'}
+                    {...(multiline ? { rows: 3, 'aria-label': 'Énoncé' } : { type: 'text' })}
                     value={item.prompt ?? item.left ?? ''}
                     onChange={(event) =>
                       patchItem(index, {
@@ -209,16 +217,12 @@ export function GenericLibreEditor({
                     }
                   />
                 </label>
-                {item.prompt !== undefined && item.santePractice?.kind === 'choice' ? (
-                  <SelectBox label="Réponse" value={item.answer} onChange={(answer) => patchItem(index, { answer })}>
-                    {item.santePractice.choices.map(({ value }) => <option key={value} value={value}>{value}</option>)}
-                  </SelectBox>
-                ) : !(direct && item.layout === 'select') && item.logistiqueResponseLines?.kind !== 'numbered' &&
+                {!(direct && item.layout === 'select') && item.logistiqueResponseLines?.kind !== 'numbered' &&
                   !item.logistiqueTable?.questions && !item.logistiqueMatching && !item.logistiqueVisualExercise ? <label className="libre-field is-line">
                   <span>Réponse</span>
                   <TextField
-                    className={logistique ? 'libre-line-input is-textarea' : 'libre-line-input'}
-                    {...(logistique ? { rows: 2, 'aria-label': 'Réponse' } : { type: 'text' })}
+                    className={multiline ? 'libre-line-input is-textarea' : 'libre-line-input'}
+                    {...(multiline ? { rows: 2, 'aria-label': 'Réponse' } : { type: 'text' })}
                     value={item.answer ?? ''}
                     onChange={(event) => {
                       const answer = event.target.value

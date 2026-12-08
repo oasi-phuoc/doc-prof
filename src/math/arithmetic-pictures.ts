@@ -81,8 +81,7 @@ function subtractionPaths(rng: Rng) {
   return activity({ kind: 'paths', width, height, cells, route: paths.flat(), target: targets[0] }, targets.join(' et '))
 }
 
-function sumMaze(rng: Rng) {
-  const width = 4, height = 3, finish = 7
+export function mazePaths(width: number, height: number, finish: number): number[][] {
   const paths: number[][] = []
   function walk(position: number, path: number[]) {
     if (position === finish) {
@@ -96,6 +95,12 @@ function sumMaze(rng: Rng) {
     }
   }
   walk(0, [0])
+  return paths
+}
+
+function sumMaze(rng: Rng) {
+  const width = 4, height = 3, finish = 7
+  const paths = mazePaths(width, height, finish)
   for (let attempt = 0; attempt < 80; attempt++) {
     const numbers = Array.from({ length: width * height }, () => int(rng, 1, 18))
     const totals = new Map<number, number[][]>()

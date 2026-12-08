@@ -85,8 +85,8 @@ export type ResultPanelProps = {
     evalMode: boolean
     documentTotalPoints: number
     pointsPerQuestion: number
-    onRegenerateBlock: (targetBlock: number, half?: 'left' | 'right') => void
-    canRegenerateBlock?: (targetBlock: number) => boolean
+    onRegenerateBlock: (targetBlock: number, half: 'left' | 'right' | undefined, page: WorksheetPage) => void
+    canRegenerateBlock?: (targetBlock: number, half: 'left' | 'right' | undefined, page: WorksheetPage) => boolean
     showExerciseRefresh?: boolean
     hideChrome?: boolean
   }
@@ -334,7 +334,8 @@ export function ResultPanel({
       onSelectTcfForm={selectTcfForm}
       onSelectTcfFormForExercise={selectTcfFormForExercise}
       onToggleFormulaireLetterGrid={toggleFormulaireLetterGrid}
-      onToggleTcfPageBreak={(itemIndex, block, question) => toggleTcfPageBreak(itemIndex, block, index, question)}
+      onToggleTcfPageBreak={(itemIndex, block, question, renderedSheet) =>
+        toggleTcfPageBreak(itemIndex, block, index, question, renderedSheet)}
       coordEdit={(sheet.configIndex ?? index) === activeConfig ? coordEdit : undefined}
       {...sheetProps}
     />

@@ -218,8 +218,8 @@ export type WorksheetSheetProps = {
   settingsTarget?: HTMLElement | null
   settingsBlockIndex?: number
   /** Bouton refresh : régénère uniquement cet exercice (et éventuellement une moitié A5). */
-  onRegenerateBlock?: (blockIndex: number, half?: 'left' | 'right') => void
-  canRegenerateBlock?: (blockIndex: number) => boolean
+  onRegenerateBlock?: (blockIndex: number, half: 'left' | 'right' | undefined, page: WorksheetPage) => void
+  canRegenerateBlock?: (blockIndex: number, half: 'left' | 'right' | undefined, page: WorksheetPage) => boolean
   /** Afficher le bouton de régénération à côté du titre dans l’aperçu. */
   showExerciseRefresh?: boolean
   /**
@@ -388,12 +388,23 @@ export function WorksheetSheet({
             '--question-gap': block.questionGapPx == null ? undefined : `${block.questionGapPx}px`,
             '--activity-answer-line-height': block.answerLineHeightPx == null ? undefined : `${block.answerLineHeightPx}px`,
           } as CSSProperties
+          const refreshLabel = asHalf === 'left' ? 'Régénérer la mini-fiche de gauche'
+            : asHalf === 'right' ? 'Régénérer la mini-fiche de droite' : 'Régénérer cet exercice'
+          const refresh = onRegenerateBlock && showExerciseRefresh && !isTcfConsignesType(block.exerciseType) ? (
+            <button type="button" className="no-print exercise-refresh-btn"
+              disabled={canRegenerateBlock?.(blockIndex, asHalf, page) === false}
+              aria-label={refreshLabel} title={refreshLabel}
+              onClick={() => onRegenerateBlock(blockIndex, asHalf, page)}>
+              <RefreshIcon />
+            </button>
+          ) : null
           const map = block.items[0]?.sionMap
           if (block.realMapPart && map) {
             return (
               <section key={`plan-${blockIndex}-${block.realMapPart}`} className={`exercise-block real-map-sheet${inlineBlankClass}`}
                 data-exercise-type={block.exerciseType} data-real-map-part={block.realMapPart}
                 data-source-block-index={blockIndex} style={activityStyle}>
+                {refresh && block.realMapPart !== 'questions' && <div className="no-print exercise-refresh-floating">{refresh}</div>}
                 {block.realMapPart !== 'questions' && <RealMapFigure data={map} mode={mode} />}
                 {block.realMapPart !== 'map' && <RealMapQuestions data={map} mode={mode} combined={block.realMapPart === 'combined'} />}
               </section>
@@ -510,6 +521,9 @@ export function WorksheetSheet({
                   </div>
                 </header>
               ) : null}
+              {(isJeuxSheet || continuedSlice) && !isTheoryBlock && refresh && (
+                <div className="no-print exercise-refresh-floating">{refresh}</div>
+              )}
               {isJeuxSheet || isTheoryBlock || continuedSlice ? null : (
               <header className="exercise-heading">
                 <div className="exercise-heading-main">
@@ -528,30 +542,7 @@ export function WorksheetSheet({
                           </audio>
                         ))
                       : null}
-                    {!acmActivity && !isTcfConsignesType(block.exerciseType) && onRegenerateBlock && showExerciseRefresh ? (
-                      <button
-                        type="button"
-                        className="no-print exercise-refresh-btn"
-                        disabled={canRegenerateBlock?.(blockIndex) === false}
-                        aria-label={
-                          asHalf
-                            ? asHalf === 'left'
-                              ? 'Régénérer la mini-fiche de gauche'
-                              : 'Régénérer la mini-fiche de droite'
-                            : 'Régénérer cet exercice'
-                        }
-                        title={
-                          asHalf
-                            ? asHalf === 'left'
-                              ? 'Régénérer la mini-fiche de gauche'
-                              : 'Régénérer la mini-fiche de droite'
-                            : 'Régénérer cet exercice'
-                        }
-                        onClick={() => onRegenerateBlock(blockIndex, asHalf)}
-                      >
-                        <RefreshIcon />
-                      </button>
-                    ) : null}
+                    {refresh}
                     <WorksheetSettings label="Toute l’activité">
                     {dualForm &&
                     dualFormSelect &&
@@ -796,6 +787,7 @@ export function WorksheetSheet({
                               onSelectTcfForm(modeIndex - itemOffset, form, blockIndex, page)
                           : undefined
                       }
+                      inlineTcfPageBreak={isTpfFamilyDomain(page.domain)}
                       tcfQuestionPageBreakBefore={block.tcfQuestionPageBreakBefore}
                       onToggleTcfQuestionPageBreak={interactiveTcfPageBreaks && isTcfAudioCadre && onToggleTcfPageBreak
                         ? question => onToggleTcfPageBreak(index, blockIndex, question, page) : undefined}

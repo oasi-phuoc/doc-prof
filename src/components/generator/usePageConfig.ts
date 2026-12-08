@@ -635,11 +635,13 @@ export function usePageConfig({
   }
 
   const toggleTcfPageBreak = (itemIndex: number, targetBlock = safeBlockIndex, sheetAt = safeSheetIndex, questionModeIndex?: number, renderedSheet?: WorksheetPage) => {
+    const sheet = renderedSheet ?? worksheets[sheetAt]
+    const configIndex = sheet?.configIndex ?? pageIndex
     setPages((current) =>
       current.map((page, index) => {
-        if (index !== pageIndex) return page
-        const block = pageBlocks(page)[targetBlock] ?? blockFromPage(page)
-        const sheet = renderedSheet ?? worksheets[sheetAt]
+        if (index !== configIndex) return page
+        const block = pageBlocks(page)[targetBlock]
+        if (!block) return page
         const sheetBlock = sheet?.blocks.find((entry, i) => (entry.sourceBlockIndex ?? i) === targetBlock)
         if (questionModeIndex != null && questionModeIndex > 1) {
           const breaks = block.tcfQuestionPageBreakBefore ?? sheetBlock?.tcfQuestionPageBreakBefore ?? []

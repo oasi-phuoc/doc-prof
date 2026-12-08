@@ -413,6 +413,7 @@ export function AudioCadre({
   pageBreakBefore,
   framePageBreakBefore,
   onTogglePageBreak,
+  inlinePageBreak,
 }: {
   blankStyle?: 'line' | 'dots'
   audioLabel: string
@@ -428,6 +429,7 @@ export function AudioCadre({
   pageBreakBefore?: number[]
   framePageBreakBefore?: boolean
   onTogglePageBreak?: (modeIndex: number) => void
+  inlinePageBreak?: boolean
 }) {
   const pageBreakButton = (question: TcfCadreQuestion) => {
     const index = question.formModeIndex
@@ -507,13 +509,15 @@ export function AudioCadre({
                 mode={mode}
               />
             )
+          const pageBreak = questionIndex !== 0 || !framePageBreakBefore ? pageBreakButton(q) : null
           return (
             <div key={q.numero} className="tcf-audio-cadre-q" data-tcf-question-index={q.formModeIndex}>
               {formsOnSheet && forms}
               <WorksheetSettings label={`Question ${q.numeroLabel ?? q.numero} · ${audioLabel}`}>
-              {!formsOnSheet && forms}
-              {questionIndex !== 0 || !framePageBreakBefore ? pageBreakButton(q) : null}
+                {!formsOnSheet && forms}
+                {!inlinePageBreak && pageBreak}
               </WorksheetSettings>
+              {inlinePageBreak && pageBreak}
               {body}
             </div>
           )

@@ -166,3 +166,28 @@ test('les variantes des points à relier et des formes vertes changent aussi le 
   assert.equal(results.size, 3)
   assert(pairs.size >= 25)
 })
+
+test('modifier les données des exercices illustrés recalcule leur corrigé', () => {
+  const { workshopValueEditor } = load(root + '/src/math/libre-workshop-values.ts')
+  const mazeType = pictureMathTypes.maze
+  const maze = read(mazeType, 63, undefined, 1)[0]
+  const model = workshopValueEditor(maze, mazeType)
+  // Toutes les routes commencent par la première case. La changer déplace le total sans créer de deuxième chemin.
+  const edited = model.change(0, model.controls[0].value + 1)
+  assert.equal(edited.pictureMath.target, maze.pictureMath.target + 1)
+  assert.equal(edited.answer, String(edited.pictureMath.target))
+
+  const pyramidType = pictureMathTypes.bricks
+  const pyramid = read(pyramidType, 63, undefined, 1)[0]
+  const pyramidModel = workshopValueEditor(pyramid, pyramidType)
+  const changedPyramid = pyramidModel.change(0, pyramidModel.controls[0].value + 1)
+  assert.equal(changedPyramid.pictureMath.rows.at(-1)[0], pyramid.pictureMath.rows.at(-1)[0] + 1)
+
+  const beachType = measurementTypes.beach
+  const beach = read(beachType, 63, undefined, 1)[0]
+  const beachModel = workshopValueEditor(beach, beachType)
+  const closer = beachModel.change(0, 8)
+  assert.equal(closer.measurement.order[0], 'A')
+  assert.equal(closer.answer, closer.measurement.order.join(' · '))
+  assert.equal(typeof beachModel.change(0, beachModel.controls[1].value), 'string')
+})

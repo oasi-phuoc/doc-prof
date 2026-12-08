@@ -1,0 +1,136 @@
+import { mazePaths, pictureMathTypes, type PictureMathActivity } from './arithmetic-pictures'
+import { control, numericQuestionModel } from './libre-question-values'
+import type { MathItem } from './types'
+
+const editableTypes = new Set<string>(Object.entries(pictureMathTypes)
+  .filter(([kind]) => !['eggs', 'counters', 'grids', 'patio', 'chocolate'].includes(kind)).map(([, type]) => type))
+export const hasPictureMathValues = (type: string) => editableTypes.has(type)
+const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0)
+const unique = (values: number[]) => new Set(values).size === values.length
+const terms = (text: string) => (text.match(/\d+/g) ?? []).map(Number)
+const calculation = (target: number, offset: number, subtract: boolean) => ({
+  text: subtract ? `${target + offset} − ${offset}` : `${offset} + ${target - offset}`,
+  result: target,
+})
+const field = (label: string, value: number, min = 0, max = 99) => control(label, value, min, max)
+
+export function pictureMathEditor(item: MathItem) {
+  const picture = item.pictureMath
+  if (!picture) return
+  const model = numericQuestionModel(item)
+  const result = (pictureMath: PictureMathActivity, answer: string) => ({ pictureMath, answer })
+
+  switch (picture.kind) {
+    case 'thirty': case 'twenty': {
+      const total = picture.kind === 'thirty' ? 30 : 20
+      const positions = picture.values.flatMap((_, index) => index === picture.hidden ? [] : [index])
+      return model(positions.map((pos, index) => field(`Nombre donné ${index + 1}`, picture.values[pos]!, 0, total)), (values) => {
+        const missing = total - sum(values)
+        if (missing < 0) return `Le total des nombres donnés doit être au plus ${total}.`
+        const numbers = [...values]
+        numbers.splice(picture.hidden, 0, missing)
+        return result({ ...picture, values: numbers }, String(missing))
+      })
+    }
+    case 'pyramid':
+      return model(picture.rows[0]!.map((value, i) => field(`Brique de la base ${i + 1}`, value)), (base) => {
+        const rows = [base]
+        while (rows.at(-1)!.length > 1) {
+          const below = rows.at(-1)!
+          rows.push(below.slice(1).map((value, index) => value + below[index]!))
+        }
+        return result({ ...picture, rows }, rows.flat().join(', '))
+      })
+    case 'decompose': {
+      const subtract = picture.formula[1] === ' − '
+      const compensate = !subtract && picture.formula[7] === ' − '
+      return model([field('Premier nombre', Number(picture.formula[0]), 10, 99),
+        field(subtract ? 'Nombre à retirer' : 'Nombre à ajouter', Number(picture.formula[2]), 1, 9)], ([first, second]) => {
+        const a = first!, b = second!
+        const bridge = 10 - a % 10
+        if (subtract && a % 10 !== 0) return 'Choisissez une dizaine entière pour le premier nombre.'
+        if (!subtract && !compensate && b < bridge) return 'Le deuxième nombre doit permettre d’atteindre la dizaine suivante.'
+        const formula = subtract
+          ? [a, ' − ', b, ' = ', a - 10, ' + ', 10, ' − ', b, ' = ', a - 10, ' + ', 10 - b, ' = ', a - b]
+          : [a, ' + ', b, ' = ', a, ' + ', compensate ? 10 : bridge,
+            compensate ? ' − ' : ' + ', compensate ? 10 - b : b - bridge, ' = ', a + b]
+        return result({ ...picture, formula }, String(subtract ? a - b : a + b))
+      })
+    }
+    case 'maze':
+      return model(picture.cells.map(({ text }, i) => field(`Case ${i + 1}`, Number(text), 1, 99)), (values) => {
+        const target = sum(picture.route.map((cell) => values[cell]!))
+        const finish = picture.route.at(-1)!
+        const paths = mazePaths(picture.width, picture.height, finish)
+        if (paths.filter((path) => sum(path.map((cell) => values[cell]!)) === target).length !== 1) {
+          return 'Ce changement donne plusieurs chemins possibles pour le même total.'
+        }
+        return result({ ...picture, cells: values.map((value) => ({ text: String(value) })), target }, String(target))
+      })
+    case 'bee': case 'paths': {
+      const subtract = picture.kind === 'paths'
+      const offsets = picture.cells.map(({ text }) => terms(text)[subtract ? 1 : 0]!)
+      const answers = picture.cells.map(({ text }) => {
+        const [a, b] = terms(text)
+        return subtract ? a! - b! : a! + b!
+      })
+      return model(offsets.map((value, i) =>
+        field(`Case ${i + 1} · ${subtract ? 'nombre retiré' : 'premier terme'}`, value, 0, subtract ? 10 - answers[i]! : answers[i]!)), (values) => {
+        const cells = picture.cells.map((cell, i) => ({ ...cell, text: calculation(answers[i]!, values[i]!, subtract).text }))
+        return result({ ...picture, cells }, item.answer)
+      })
+    }
+    case 'keys': {
+      const isSub = picture.keys.map(({ text }) => text.includes('−'))
+      const fields = [...picture.doors.map((n, i) => field(`Porte ${i + 1}`, n, 10, 99)),
+        ...picture.keys.map(({ text, result }, i) => field(`Clé ${i + 1} · ${isSub[i] ? 'nombre retiré' : 'premier terme'}`,
+          terms(text)[isSub[i] ? 1 : 0]!, 0, isSub[i] ? 99 : result))]
+      return model(fields, (values) => {
+        const doors = values.slice(0, picture.doors.length)
+        if (!unique(doors)) return 'Choisissez un nombre différent pour chaque porte.'
+        const distractors = picture.keys.filter(({ result }) => !picture.doors.includes(result))
+        if (distractors.some(({ result }) => doors.includes(result))) return 'Ce nombre est déjà utilisé sur une clé qui ne doit ouvrir aucune porte.'
+        const keys = picture.keys.map((key, index) => {
+          const door = picture.doors.indexOf(key.result)
+          const target = doors[door] ?? key.result
+          const offset = values[picture.doors.length + index]!
+          return calculation(target, isSub[index] ? offset : Math.min(target, offset), Boolean(isSub[index]))
+        })
+        return result({ ...picture, doors, keys }, keys.map(({ result }) => doors.includes(result) ? result : '—').join(', '))
+      })
+    }
+    case 'birds': {
+      const fields = [...picture.bags.map((value, i) => field(`Sac disponible ${i + 1}`, value, 1, 30)),
+        ...picture.birds.flatMap(({ name, given }) => given.map((count, i) => field(`${name} · sac déjà présent ${i + 1}`, count, 1, 30)))]
+      return model(fields, (values) => {
+        const bags = values.slice(0, picture.bags.length)
+        if (!unique(bags)) return 'Choisissez un nombre différent sur chaque sac disponible.'
+        let offset = bags.length
+        const birds = picture.birds.map((bird) => {
+          const given = values.slice(offset, offset + bird.given.length)
+          offset += given.length
+          const remaining = bird.bags.map((value) => bags[picture.bags.indexOf(value)] ?? value)
+          return { ...bird, given, bags: remaining, total: sum([...given, ...remaining]) }
+        })
+        return result({ ...picture, bags, birds }, birds.map(({ name, bags }) => `${name} : ${bags.join(' + ')}`).join(' ; '))
+      })
+    }
+    case 'pirates':
+      return model(picture.code.map((value, i) => field(`Nombre ${i + 1} du code`, value, 10, 99)), (code) => {
+        if (!unique(code)) return 'Choisissez quatre nombres différents pour le code.'
+        const scrolls = picture.scrolls.map((scroll) => {
+          const calculations = scroll.calculations.map((entry) => {
+            const index = picture.code.indexOf(entry.result)
+            if (index < 0) return entry
+            const target = code[index]!
+            const subtract = entry.text.includes('−')
+            const offset = terms(entry.text)[subtract ? 1 : 0]!
+            return calculation(target, subtract ? offset : Math.min(target, offset), subtract)
+          })
+          return { ...scroll, calculations, valid: code.every((value) => calculations.some(({ result }) => value === result)) }
+        })
+        return result({ ...picture, code, scrolls }, scrolls.filter(({ valid }) => valid).map(({ name }) => name).join(', '))
+      })
+    case 'multiply': return undefined
+  }
+}

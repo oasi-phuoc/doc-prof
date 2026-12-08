@@ -381,7 +381,7 @@ export function LibreActivityEditor({
     })) : undefined
   return (
     <>
-      {santeMatch?.kind === 'match' && (
+      {santeMatch?.kind === 'match' && !textExercise && (
         <div className="quad-libre-block" aria-label="Paires à relier">
           <TextField label="Consigne" value={activeBlock.libreInstruction ?? renderedBlock?.instruction ?? ''} multiline rows={2}
             onChange={(libreInstruction) => updatePage({ libreInstruction, libreItems: undefined })} />
@@ -565,8 +565,9 @@ export function LibreActivityEditor({
           logistiquePhotos={logistiquePhotos}
           fields={transientFields}
           writeField={onTransientField}
-          onChangeInstruction={(instruction) => editActivityItems(identifyItems(questions.items, editedActivityId), instruction)}
-          onChangeItems={(items) => editActivityItems(items, questionInstruction)}
+          onChangeInstruction={(instruction) => editActivityItems(identifyItems(questions.items, editedActivityId), instruction, true)}
+          onChangeItems={(items) => editActivityItems(items, questionInstruction,
+            questions.items.length !== activeBlock.count && questions.items.some(({ santePractice }) => santePractice))}
           onRegenerate={redrawQuestions}
         />
       ) : null}
@@ -589,7 +590,7 @@ export function LibreActivityEditor({
             : { phraseInstruction })}
         />
       ) : null}
-      {!theory && !measuredFigures && (isNumberLibreDomain || isTpmLike) && !isDroites && !isConstruire ? (
+      {!theory && !measuredFigures && !questions && (isNumberLibreDomain || isTpmLike) && !isDroites && !isConstruire ? (
         <TpmLibreEditor
           key={editedActivityId}
           liveArithmetic={liveArithmetic}

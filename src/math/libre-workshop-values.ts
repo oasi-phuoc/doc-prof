@@ -7,6 +7,9 @@ import { buildHotelChart, buildRailwayChart, buildRainChart, buildSalaryChart, b
 import { numberRiddle } from './number-riddles'
 import { createRng } from './rng'
 import { hasIllustratedArithmeticValues, illustratedArithmeticValueEditor } from './libre-illustrated-arithmetic'
+import { hasPictureMathValues, pictureMathEditor } from './libre-picture-math'
+import { measurementPictureEditor } from './libre-measurement-pictures'
+import { measurementTypes as pictureTypes } from './measurement-pictures'
 
 const measurementTypes = new Set([
   'grandeurs-segments-a-mesurer', 'grandeurs-petits-traits', 'grandeurs-trace-et-mesure',
@@ -14,12 +17,13 @@ const measurementTypes = new Set([
 ])
 
 export function hasEditableWorkshop(type: string): boolean {
-  return measurementTypes.has(type) || hasNumberWorkshopFields(type) || hasIllustratedArithmeticValues(type) ||
+  return measurementTypes.has(type) || Object.values(pictureTypes).some((id) => id === type) ||
+    hasNumberWorkshopFields(type) || hasIllustratedArithmeticValues(type) || hasPictureMathValues(type) ||
     chartExerciseTypes.some(({ id }) => id === type)
 }
 
 export function workshopValueEditor(item: MathItem, type: string): MathEditorModel | undefined {
-  const illustrated = illustratedArithmeticValueEditor(item)
+  const illustrated = illustratedArithmeticValueEditor(item) ?? measurementPictureEditor(item) ?? pictureMathEditor(item)
   if (illustrated) return illustrated
   const model = numericQuestionModel(item)
   const workshop = item.numberWorkshop

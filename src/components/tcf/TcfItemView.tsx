@@ -103,6 +103,7 @@ export function TcfItemView({
   tcfQuestionPageBreakBefore,
   tcfPageBreakBefore,
   onToggleTcfQuestionPageBreak,
+  inlineTcfPageBreak,
   onSelectTcfFormAt,
   tcfFormsOnSheet,
   formulaireLetterGrid,
@@ -116,6 +117,7 @@ export function TcfItemView({
   tcfQuestionPageBreakBefore?: number[]
   tcfPageBreakBefore?: boolean
   onToggleTcfQuestionPageBreak?: (modeIndex: number) => void
+  inlineTcfPageBreak?: boolean
   onSelectTcfFormAt?: (modeIndex: number, form: TcfTypeReponse) => void
   tcfFormsOnSheet?: boolean
   formulaireLetterGrid?: boolean
@@ -166,6 +168,7 @@ export function TcfItemView({
           pageBreakBefore={tcfQuestionPageBreakBefore}
           framePageBreakBefore={tcfPageBreakBefore}
           onTogglePageBreak={onToggleTcfQuestionPageBreak}
+          inlinePageBreak={inlineTcfPageBreak}
           formsOnSheet={tcfFormsOnSheet}
           mode={mode}
           onSelectForm={

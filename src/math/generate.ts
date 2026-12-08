@@ -701,10 +701,10 @@ export function buildPage(
           sanitized.santePractice?.kind === 'choice') {
         const task = sanitized.santePractice
         const listening = block.exerciseType === SANTE_PAIN_LISTENING_TYPE
-        const choices = task.choices.map(choice => describePainChoice(choice, listening))
+        const choices = sanitized.libreId ? task.choices : task.choices.map(choice => describePainChoice(choice, listening))
         return { ...sanitized,
           answer: listening ? choices.find(choice => choice.correct)?.value ?? sanitized.answer : sanitized.answer,
-          santePractice: { ...task, prompt: block.exerciseType === SANTE_PAIN_SITUATION_LISTENING_TYPE ? task.prompt : '', stacked: true, display: santePainChoiceFormat(block), choices },
+          santePractice: { ...task, prompt: sanitized.libreId || block.exerciseType === SANTE_PAIN_SITUATION_LISTENING_TYPE ? task.prompt : '', stacked: true, display: santePainChoiceFormat(block), choices },
         }
       }
       if (sanitized.tcf?.kind === 'ecriture' &&

@@ -148,6 +148,7 @@ export function ItemView({
   tcfFormModes,
   tcfQuestionPageBreakBefore,
   onToggleTcfQuestionPageBreak,
+  inlineTcfPageBreak,
   onSelectTcfForm,
   onSelectTcfFormAt,
   tcfFormsOnSheet,
@@ -208,6 +209,7 @@ export function ItemView({
   tcfFormModes?: Array<TcfTypeReponse | undefined>
   tcfQuestionPageBreakBefore?: number[]
   onToggleTcfQuestionPageBreak?: (modeIndex: number) => void
+  inlineTcfPageBreak?: boolean
   onSelectTcfForm?: (form: TcfTypeReponse) => void
   /** TCF : sélection de forme par index global (ex. questions dans un cadre Audio). */
   onSelectTcfFormAt?: (modeIndex: number, form: TcfTypeReponse) => void
@@ -290,6 +292,43 @@ export function ItemView({
     : tcfPageBreakBefore
       ? 'Remettre cette question et les suivantes sur la page précédente'
       : 'Passer cette question et les suivantes sur une nouvelle page'
+  const pageBreakInPreview = inlineTcfPageBreak && !showTheoryPageChip
+  const pageBreakChip = showTcfPageChip || showTheoryPageChip ? (
+    <button
+      type="button"
+      className={`no-print draft-grid-chip draft-grid-chip-margin tcf-page-chip ${
+        (showTheoryPageChip ? theoryPageBreakAfter : tcfPageBreakBefore) ? 'on' : 'off'
+      }`}
+      aria-pressed={Boolean(showTheoryPageChip ? theoryPageBreakAfter : tcfPageBreakBefore)}
+      aria-label={pageBreakChipLabel}
+      title={pageBreakChipLabel}
+      onClick={showTheoryPageChip ? onToggleTheoryPageBreakAfter : onToggleTcfPageBreak}
+    >
+      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden>
+        <path
+          d="M4 2.5h5.2L12 5.3V13.5H4Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M9.2 2.5V5.3H12"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M6 8.2h4M6 10.8h4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+      </svg>
+    </button>
+  ) : null
   const santeNumberInside = item.santePractice?.kind === 'image-phrase' || item.santePractice?.kind === 'draw' ||
     item.santePractice?.kind === 'line' && Boolean(item.santePractice.image) ||
     item.santePractice?.kind === 'choice' && Boolean(item.santePractice.audio) && !item.santePractice.transcript
@@ -387,43 +426,9 @@ export function ItemView({
         </button>
       ) : null}
       {!tcfFormsOnSheet && tcfFormIcons}
-      {showTcfPageChip || showTheoryPageChip ? (
-        <button
-          type="button"
-          className={`no-print draft-grid-chip draft-grid-chip-margin tcf-page-chip ${
-            (showTheoryPageChip ? theoryPageBreakAfter : tcfPageBreakBefore) ? 'on' : 'off'
-          }`}
-          aria-pressed={Boolean(showTheoryPageChip ? theoryPageBreakAfter : tcfPageBreakBefore)}
-          aria-label={pageBreakChipLabel}
-          title={pageBreakChipLabel}
-          onClick={showTheoryPageChip ? onToggleTheoryPageBreakAfter : onToggleTcfPageBreak}
-        >
-          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden>
-            <path
-              d="M4 2.5h5.2L12 5.3V13.5H4Z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M9.2 2.5V5.3H12"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M6 8.2h4M6 10.8h4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
-          </svg>
-        </button>
-      ) : null}
+      {!pageBreakInPreview && pageBreakChip}
       </WorksheetSettings>
+      {pageBreakInPreview && pageBreakChip}
       {tcfFormsOnSheet && tcfFormIcons}
       {item.coordScene || santeNumberInside || (hideNumber && itemLabel===undefined) || seriesNumber!==undefined ? null : <div className="item-number">{itemLabel ?? (grammarPart?.kind==='question'?grammarPart.number:index + 1)}.</div>}
       <div className="item-content">
@@ -557,6 +562,7 @@ export function ItemView({
             tcfPageBreakBefore={tcfPageBreakBefore}
             tcfQuestionPageBreakBefore={tcfQuestionPageBreakBefore}
             onToggleTcfQuestionPageBreak={onToggleTcfQuestionPageBreak}
+            inlineTcfPageBreak={inlineTcfPageBreak}
             onSelectTcfFormAt={onSelectTcfFormAt}
             tcfFormsOnSheet={tcfFormsOnSheet}
             formulaireLetterGrid={formulaireLetterGrid}

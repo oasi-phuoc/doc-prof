@@ -74,7 +74,6 @@ import { arithmeticActivityId, worksheetActivityIds } from '@/components/generat
 import { isCalculationProfile, isFigureMeasureProfile, isTcfLiveProfile, isWordListProfile, liveEditorProfile, usesIndependentHalves } from '@/components/generator/libre/profiles'
 import { readSpacingPreferences, spacingPreferenceKey } from '@/components/generator/libre/preferences'
 import { hasTcfCorrectionsToReview, isTcfSubjectIncomplete } from '@/tcf/libre-questions'
-import { canRerollTcfExercise } from '@/tcf/co-regeneration'
 import { canRerollGrammarSelection, generateGrammarSelection } from '@/grammaire/curriculum/generate'
 import { DraftRecovery } from '@/components/generator/libre/DraftRecovery'
 import { useLibreDraft } from '@/components/generator/libre/useLibreDraft'
@@ -116,6 +115,7 @@ import type {
   ExerciseBlock,
   MathItem,
   PageConfig,
+  WorksheetPage,
   PhraseVerbGroup,
   PreviewMode,
 } from '@/math/types'
@@ -398,12 +398,16 @@ export function GeneratorPage({
         const previous = oldBlocks[index]
         if (liveEditor(block) || previous && liveEditor(previous)) return replacePageBlock(applied, index, block)
         if (previous?.exerciseType !== block.exerciseType) return applied
-        const { inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat, tcfFormModes } = block
+        const { inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat,
+          tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore } = block
         if (previous.inlineBlankPx === inlineBlankPx && previous.questionGapPx === questionGapPx &&
             previous.columnGapPx === columnGapPx && previous.santePainFormat === santePainFormat &&
-            previous.santePainComprehensionFormat === santePainComprehensionFormat && previous.tcfFormModes === tcfFormModes) return applied
+            previous.santePainComprehensionFormat === santePainComprehensionFormat && previous.tcfFormModes === tcfFormModes &&
+            previous.tcfPageBreakAfter === tcfPageBreakAfter &&
+            previous.tcfQuestionPageBreakBefore === tcfQuestionPageBreakBefore) return applied
         return replacePageBlock(applied, index, { ...previous,
-          inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat, tcfFormModes })
+          inlineBlankPx, questionGapPx, columnGapPx, santePainFormat, santePainComprehensionFormat,
+          tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore })
       }, page)
       return live.domain === 'tcm-csc' && live.exerciseGapPx !== page.exerciseGapPx
         ? { ...presentation, exerciseGapPx: live.exerciseGapPx }
@@ -633,6 +637,7 @@ export function GeneratorPage({
     validateManual,
     refreshSheet,
     regenerateBlock,
+    canRegenerateBlock,
     logistiqueDrawUnavailable,
   } = useGenerateActions({
     pages,
@@ -891,8 +896,10 @@ export function GeneratorPage({
     mode,
     ...chromeProps,
     hideChrome,
-    onRegenerateBlock: (index: number, half?: 'left' | 'right') => regenerateBlock(index, half, undefined, true),
-    canRegenerateBlock: (index: number) => canRerollTcfExercise(pageExerciseBlocks[index]?.tcfExercise, ctx.isTcf),
+    onRegenerateBlock: (index: number, half: 'left' | 'right' | undefined, page: WorksheetPage) =>
+      regenerateBlock(index, half, undefined, true, page.configIndex ?? pageIndex),
+    canRegenerateBlock: (index: number, half: 'left' | 'right' | undefined, page: WorksheetPage) =>
+      canRegenerateBlock(index, half, page.configIndex ?? pageIndex),
   } as const
 
   const showModeSwitch = !mathAssessment && !frenchAssessmentStatus && !isLogistiqueDomain(activePage.domain) &&
@@ -1190,17 +1197,17 @@ export function GeneratorPage({
               <FooterFields {...footerFields} />
             </>}
             activityActions={
-              (canInsertTheory || (ctx.isTcf && liveTcf && !frenchAssessment)) && (
+              (canInsertTheory || (activeProfile !== 'theorie' && activeProfile !== 'informations-tcf')) && (
               <div className="worksheet-draw-actions" role="group" aria-label="Actions de l’activité">
                 {canInsertTheory && (
                   <button type="button" className="button small secondary" onClick={() => addTheoryBeforeExercise(safeBlockIndex)}>
                     Ajouter la théorie avant l’exercice
                   </button>
                 )}
-                {ctx.isTcf && liveTcf && !frenchAssessment && (
+                {activeProfile !== 'theorie' && activeProfile !== 'informations-tcf' && (
                   <button type="button" className="button small secondary"
-                    disabled={!canRerollTcfExercise(activeBlock.tcfExercise, true)}
-                    onClick={() => regenerateBlock(safeBlockIndex)}>
+                    disabled={!canRegenerateBlock(safeBlockIndex, doubleA5 ? editableHalf : undefined)}
+                    onClick={() => regenerateBlock(safeBlockIndex, doubleA5 ? editableHalf : undefined, undefined, true)}>
                     Régénérer cet exercice
                   </button>
                 )}
