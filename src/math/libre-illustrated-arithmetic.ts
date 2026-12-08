@@ -1,12 +1,12 @@
 import { inlineOp } from './column-arith'
-import { isBagArithmetic, isIllustratedArithmetic, type IllustratedArithmetic } from './illustrated-arithmetic'
+import { isBagArithmetic, isIllustratedArithmetic, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, type IllustratedArithmetic } from './illustrated-arithmetic'
 import type { MathEditorModel } from './libre-constructions'
 import { control, numericQuestionModel } from './libre-question-values'
 import { SUBTRACTION_IMAGES } from './subtraction-objects'
 import type { MathItem } from './types'
 
 export function hasIllustratedArithmeticValues(type: string) {
-  return type === 'addition-images' || type === SUBTRACTION_IMAGES ||
+  return type === PICTURE_ADDITIONS || type === SUBTRACTION_IMAGES ||
     (isIllustratedArithmetic(type) && !isBagArithmetic(type))
 }
 
@@ -15,8 +15,9 @@ export function illustratedArithmeticValueEditor(item: MathItem): MathEditorMode
   const picture = item.illustratedArithmetic
   const updated = (illustratedArithmetic: IllustratedArithmetic, answer: string): Partial<MathItem> => ({ illustratedArithmetic, answer })
   if (item.additionObject && item.a != null && item.b != null) {
-    return model([control('Premier groupe', item.a, 1, 4), control('Deuxième groupe', item.b, 1, 4)], ([a, b]) =>
-      a! + b! > 5 ? 'Les deux groupes doivent contenir au plus cinq objets en tout.'
+    const maxGroupSize = PICTURE_ADDITION_MAX_TOTAL - 1
+    return model([control('Premier groupe', item.a, 1, maxGroupSize), control('Deuxième groupe', item.b, 1, maxGroupSize)], ([a, b]) =>
+      a! + b! > PICTURE_ADDITION_MAX_TOTAL ? `Les deux groupes doivent contenir au plus ${PICTURE_ADDITION_MAX_TOTAL} objets en tout.`
         : inlineOp('+', a!, b!, a! + b!, item.missing))
   }
   if (item.subtractionObjects) {

@@ -302,6 +302,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     friseMode: prev?.exerciseType === type.id ? prev.friseMode : undefined,
     targetShape: prev?.exerciseType === type.id ? prev.targetShape : undefined,
     diceOutcome: prev?.exerciseType === type.id ? prev.diceOutcome : undefined,
+    bubbleCount: prev?.exerciseType === type.id ? prev.bubbleCount : undefined,
     lineTermCount: prev?.exerciseType === type.id ? prev.lineTermCount : undefined,
     lineRoundPair: prev?.exerciseType === type.id ? prev.lineRoundPair : undefined,
     problemChoiceFormat: undefined,

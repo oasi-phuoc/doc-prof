@@ -4,6 +4,40 @@
 .bag-art { position: relative; width: min(100%, 32mm); aspect-ratio: 1; }
 .bag-art > img { width: 100%; height: 100%; object-fit: fill; }
 .bag-label { position: absolute; inset: 31% 16% 12%; display: grid; place-content: center; font-size: 1.6em; }
+.bag-number {
+  display: grid;
+  place-items: center;
+  width: 2.15em;
+  aspect-ratio: 1;
+  border: 2px solid var(--purple);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.bag-arithmetic[data-bag-addition] .bag-arithmetic-figure {
+  grid-template-columns: minmax(0, .72fr) auto minmax(0, 1fr);
+}
+.bag-sweets {
+  display: grid;
+  grid-template-columns: repeat(var(--bag-sweet-columns), minmax(0, 10mm));
+  justify-content: center;
+  align-content: center;
+  justify-items: center;
+  gap: .15em;
+  min-height: 19mm;
+  padding: .3em;
+  border: 1px solid var(--purple);
+  border-radius: .35em;
+  background: #fff;
+}
+.bag-sweets > img {
+  width: min(100%, 10mm);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.bag-arithmetic[data-bag-addition] .illustrated-blank { min-width: 2.4em; }
 .bag-label-objects { inset: 38% 12% 10%; gap: .08em; grid-template-columns: 1fr; align-items: center; }
 .bag-objects { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1px; }
 .bag-objects > img { width: 6mm; height: 6mm; object-fit: contain; }
@@ -18,7 +52,7 @@
 .missing-number-options { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #536074; }
 .missing-number-options > span { padding: .2em .1em; text-align: center; }
 .missing-number-options > span + span { border-left: 1px solid #536074; }
-.missing-number-options [data-correct], .sum-bubble[data-correct] { color: #164531; background: #bce8cc; font-weight: 750; }
+.missing-number-options [data-correct] { color: #164531; background: #bce8cc; font-weight: 750; }
 .missing-signs { gap: .35em; justify-content: flex-start; }
 .missing-signs strong { display: grid; place-content: center; min-width: 1.7em; min-height: 1.7em; border: 1px solid #60738d; background: #deecf8; }
 .exercise-item:nth-child(3n+2) .missing-signs strong { background: #fff0bd; }
@@ -30,12 +64,37 @@
 .calculation-chain li:not(:last-child)::after { content: '→'; position: absolute; right: -.47em; top: .27em; color: #1f526c; font-weight: 800; }
 .calculation-chain li:nth-child(4n)::after { content: '↙'; right: .1em; top: auto; bottom: -.8em; }
 .exercise-item:nth-child(2n) .calculation-chain li { background: #fff7ed; border-color: #c38758; }
-.bubble-sums { display: grid; justify-items: end; }
-.bubble-field { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .22em; padding: .6em; justify-items: center; background: #e7f5fb; border-radius: 2em .9em 2em .9em; }
-.sum-bubble { width: min(100%, 3.5em); aspect-ratio: 1; min-width: 0; border: 1px solid #617b91; border-radius: 50%; color: #152334; background: #fff; padding: 0; font: inherit; white-space: nowrap; }
+.bubble-sums { display: grid; }
+.bubble-field {
+  position: relative;
+  container-type: size;
+  width: 100%;
+  height: 119mm;
+}
+.sum-bubble {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  --bubble-size: min(28mm, var(--bubble-width), var(--bubble-height));
+  width: var(--bubble-size);
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+  font: inherit;
+  font-size: min(.95em, calc(var(--bubble-size) / 3.9));
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+}
+.sum-bubble > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.sum-bubble > span { position: relative; }
 .sum-bubble:disabled { opacity: 1; }
-.sum-bubble:nth-child(3n) { transform: translateY(.15em); }
-.bubbles-character { display: block; margin: .2em .6em 0 0; width: 31mm; height: 23mm; object-fit: contain; }
+.sum-bubble[data-correct] { background: #bce8cc; color: #164531; box-shadow: inset 0 0 0 1.5px #216843; }
+.bubbles-character { display: block; justify-self: end; width: 59mm; height: 44mm; object-fit: contain; }
 .arithmetic-fishing { display: grid; grid-template-columns: 19mm 1fr; gap: .6em; }
 .fishing-rods { display: grid; grid-template-columns: 1fr; gap: 1px; }
 .fishing-rods > div { display: flex; height: 8mm; align-items: center; }
@@ -56,7 +115,13 @@
 .a5-half .bag-arithmetic-figure { min-height: 21mm; }
 .a5-half .bag-label .bag-objects > img { width: 2.1mm; height: 2.1mm; }
 .a5-half .bag-objects > img { width: 4.2mm; height: 4.2mm; }
-.a5-half .sum-bubble { width: min(100%, 2.7em); font-size: .82em; }
-.a5-half .bubbles-character { width: 20mm; height: 15mm; }
+.a5-half .bag-number { font-size: .78em; }
+.a5-half .bag-sweets {
+  grid-template-columns: repeat(var(--bag-sweet-columns), minmax(0, 6mm));
+  padding: .2em;
+  min-height: 12mm;
+}
+.a5-half .bubble-field { height: 56mm; }
+.a5-half .bubbles-character { width: 35mm; height: 26mm; }
 .a5-half .fishing-rods > div, .a5-half .fishing-rods img { height: 5.7mm; }
 .a5-half .fishing-fish img { height: 5mm; }

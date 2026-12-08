@@ -1,6 +1,7 @@
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { renderEnonceText } from '@/components/tcf/TcfQuestions'
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, type CSSProperties, type ReactNode } from 'react'
+import { PICTURE_ADDITION_MAX_TOTAL } from '@/math/illustrated-arithmetic'
 import { DIGIT_PLACE_LABELS } from '@/math/digit-positions'
 import { logistiqueVisualPath } from '@/logistique/catalog'
 import { validLibreRaster } from '@/fiches/libre-metadata'
@@ -965,12 +966,11 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
   }
 
   if (item.additionObject && item.a != null && item.b != null &&
-      Number.isInteger(item.a) && Number.isInteger(item.b) && item.a > 0 && item.b > 0 && item.a + item.b <= 5) {
+      Number.isInteger(item.a) && Number.isInteger(item.b) && item.a > 0 && item.b > 0 && item.a + item.b <= PICTURE_ADDITION_MAX_TOTAL) {
     return (
-      <div className="addition-picture-exercise flex min-w-0 items-center gap-2" data-addition-object={item.additionObject}>
-        <div className="w-56 min-w-0">
-          <AdditionGroups object={item.additionObject} left={item.a} right={item.b} />
-        </div>
+      <div className="addition-picture-exercise" data-addition-object={item.additionObject}
+        style={{ '--addition-picture-count': item.a + item.b } as CSSProperties}>
+        <AdditionGroups object={item.additionObject} left={item.a} right={item.b} />
         <span>=</span>
         <span className={`answer-line-field compact inline-answer-line${show ? ' filled' : ''}`}>
           {show ? item.answer : '\u00a0'}

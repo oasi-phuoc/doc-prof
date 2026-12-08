@@ -1,6 +1,8 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useState, type CSSProperties } from 'react'
 import { WorksheetImage } from '@/components/WorksheetImage'
-import { BAG_OBJECTS, type BagObject, type IllustratedArithmetic } from '@/math/illustrated-arithmetic'
+import { scatterCountingObjects } from '@/math/counting-scatter'
+import { createRng } from '@/math/rng'
+import { BAG_OBJECTS, bagSweets, type BagObject, type IllustratedArithmetic } from '@/math/illustrated-arithmetic'
 import type { MathItem, PreviewMode } from '@/math/types'
 import './illustrated-arithmetic.css'
 
@@ -20,12 +22,12 @@ export function BagArithmeticView({ item, mode, object }: { item: MathItem; mode
   const result = item.result ?? 0
   const add = item.op === '+'
   const solved = mode === 'answers'
-  return <div className="bag-arithmetic">
+  return <div className="bag-arithmetic" data-bag-addition={add || undefined}>
     <div className="bag-arithmetic-figure">
       <div className="bag-arithmetic-step">
         <div className="bag-art">
           <img src={art + 'sac-a-compter.webp'} alt="" />
-          {add ? <b className="bag-label" aria-label={`Nombre dans le sac ${start}`}>{start}</b>
+          {add ? <span className="bag-label"><b className="bag-number" aria-label={`Nombre dans le sac ${start}`}>{start}</b></span>
             : <span className="bag-label bag-label-objects">
               <Objects count={result} object={selected} />
               <span className="bag-removed"><Objects count={moved} object={selected} /></span>
@@ -34,7 +36,10 @@ export function BagArithmeticView({ item, mode, object }: { item: MathItem; mode
         {!add && <span>Au départ</span>}
       </div>
       <strong className="bag-arithmetic-symbol" aria-label={add ? 'plus' : 'on enlève'}>{add ? '+' : '→'}</strong>
-      {add ? <Objects count={moved} object={selected} />
+      {add ? <div className="bag-sweets" style={{ "--bag-sweet-columns": Math.max(1, Math.min(moved, 5)) } as CSSProperties}
+          role="img" aria-label={`${moved} ${moved === 1 ? 'sucrerie' : 'sucreries'} à ajouter`}>
+          {bagSweets(start, moved).map(src => <img key={src} src={src} alt="" />)}
+        </div>
         : <div className="bag-arithmetic-step">
           <div className="bag-art">
             <img src={art + 'sac-ferme.webp'} alt="" />
@@ -58,7 +63,7 @@ export function IllustratedArithmeticView({ item, exercise, mode }: {
   mode: PreviewMode
 }) {
   const solved = mode === 'answers'
-  const [colored, setColored] = useState<Set<number>>(() => new Set())
+  const [colored, setColored] = useState<Set<string>>(() => new Set())
 
   switch (exercise.kind) {
     case 'dice':
@@ -108,23 +113,36 @@ export function IllustratedArithmeticView({ item, exercise, mode }: {
         <li><span className="chain-value">{solved ? value : ''}</span></li>
       </ol>
     }
-    case 'bubbles':
+    case 'bubbles': {
+      const seed = exercise.sums.reduce((value, [a, b]) => (value * 31 + a * 11 + b) % 2147483647, 19)
+      const rng = createRng(seed)
+      const { positions, columns, rows, symbolWidth } = scatterCountingObjects(exercise.sums.length, 1.55, rng)
       return <div className="bubble-sums">
-        <div className="bubble-field">
+        <div className="bubble-field" style={{
+          '--bubble-width': `${100 * symbolWidth / columns}cqw`,
+          '--bubble-height': `${100 * symbolWidth / rows}cqh`,
+        } as CSSProperties}>
           {exercise.sums.map(([a, b], i) => {
-            const selected = solved ? a + b === 10 : colored.has(i)
-            return <button type="button" className="sum-bubble" key={i} aria-pressed={selected}
+            const { x, y } = positions[i]!
+            const key = `${a}+${b}`
+            const selected = solved ? a + b === 10 : colored.has(key)
+            return <button type="button" className="sum-bubble" key={key} aria-pressed={selected}
+              style={{ left: `${100 * x / columns}%`, top: `${100 * y / rows}%` }}
               disabled={solved} data-correct={selected || undefined}
               onClick={() => setColored(current => {
                 const next = new Set(current)
-                if (next.has(i)) next.delete(i)
-                else next.add(i)
+                if (next.has(key)) next.delete(key)
+                else next.add(key)
                 return next
-              })}>{a} + {b}</button>
+              })}>
+              <img src={art + 'bulle-de-savon.webp'} alt="" />
+              <span>{a} + {b}</span>
+            </button>
           })}
         </div>
-        <WorksheetImage className="bubbles-character" src={art + 'souffler-bulles.webp'} alt="Une enfant souffle des bulles." />
+        <WorksheetImage className="bubbles-character" src={art + 'souffler-bulles.webp'} alt="Une fille souffle des bulles." />
       </div>
+    }
     case 'fishing':
       return <div className="arithmetic-fishing">
         <div className="fishing-rods">

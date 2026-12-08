@@ -75,6 +75,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     friseMode: page.friseMode,
     targetShape: page.targetShape,
     diceOutcome: page.diceOutcome,
+    bubbleCount: page.bubbleCount,
     lineTermCount: page.lineTermCount,
     lineRoundPair: page.lineRoundPair,
     problemChoiceFormat: page.problemChoiceFormat,

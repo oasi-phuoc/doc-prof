@@ -19,7 +19,7 @@ import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount, coun
 import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, NUMBER_SEQUENCE, type NumeracyVariantType } from '@/math/numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, workshopFigureCount, type GeometryWorkshopType } from '@/math/geometry-workshop'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
-import { BAG_OBJECTS, DICE_TOTALS, isBagArithmetic, type BagObject } from '@/math/illustrated-arithmetic'
+import { BAG_OBJECTS, BAG_SUBTRACT, DICE_TOTALS, type BagObject } from '@/math/illustrated-arithmetic'
 import { isConfigurableArithmeticLine, type LineTermCount } from '@/math/line-arithmetic'
 import { UNDERSTAND_PROBLEM } from '@/math/problem-study'
 import { FRISE_PALETTES, FRISE_TYPE, type FrisePalette } from '@/logique/frise'
@@ -205,7 +205,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const numeracyVariants = NUMERACY_VARIANTS[activeBlock.exerciseType as NumeracyVariantType]
   const comparisonFormat = activePage.domain === 'algèbre' && activeBlock.exerciseType === 'nombres-comparer'
   const workshopVariants = WORKSHOP_VARIANTS[activeBlock.exerciseType as GeometryWorkshopType]
-  const hasVariant = Boolean(isCountingCollection || numeracyVariants || comparisonFormat || workshopVariants || isBagArithmetic(activeBlock.exerciseType) ||
+  const hasVariant = Boolean(isCountingCollection || numeracyVariants || comparisonFormat || workshopVariants || activeBlock.exerciseType === BAG_SUBTRACT ||
     [CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, COMPLETE_FIGURES, SHAPE_REASONS,
       DICE_TOTALS, UNDERSTAND_PROBLEM, FRISE_TYPE].includes(activeBlock.exerciseType))
   const TypeFields = hasVariant ? 'div' : Fragment
@@ -650,7 +650,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   <option value="loses">Tina perd toujours</option>
                 </SelectBox>
               )}
-              {isBagArithmetic(activeBlock.exerciseType) && (
+              {activeBlock.exerciseType === BAG_SUBTRACT && (
                 <SelectBox label="Variante" value={activeBlock.bagObject ?? 'auto'}
                   onChange={value => updatePage({ bagObject: Object.hasOwn(BAG_OBJECTS, value) ? value as BagObject : undefined })}>
                   <option value="auto">Mélangés</option>

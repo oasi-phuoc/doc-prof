@@ -25,7 +25,7 @@ import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
 import { COUNT_COLLECTIONS, countingCollectionPageSize, groupCountingCollectionSupports } from './counting-collections'
-import { BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, SUM_BUBBLES } from './illustrated-arithmetic'
+import { BAG_ADD, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagAddition, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { GENEVA_MAP_ID } from './real-map-catalog'
 import { REAL_MAP_TYPE } from './guided-practice'
@@ -514,7 +514,7 @@ function buildSingleBlock(
       countingCollectionQuantities: config.countingCollectionQuantities,
       numberDrawingMode: config.numberDrawingMode,
       numberDrawingTemplateId: config.numberDrawingTemplateId,
-      targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
+      targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, bubbleCount: config.bubbleCount, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
       realMap: { planId: config.realMapId, columns: config.realMapColumns, rows: config.realMapRows,
         notation: config.realMapNotation, questionCount: config.realMapQuestionCount } },
   )
@@ -653,8 +653,9 @@ export function buildPage(
     const alphaKind = page.domain === 'alphabetisation' ? parseAlphaType(block.exerciseType)?.kind : undefined
     const items = rawItems.map<MathItem>((originalItem, index) => {
       const riddle = block.exerciseType === NUMBER_RIDDLES && originalItem.numberWorkshop?.kind === 'group'
-      const sourceItem = riddle && originalItem.numberWorkshop?.kind === 'group' && !originalItem.numberWorkshop.riddle
-        ? { ...originalItem, numberWorkshop: { ...originalItem.numberWorkshop, riddle: true as const } } : originalItem
+      const sourceItem = block.exerciseType === BAG_ADD ? normalizeBagAddition(originalItem)
+        : riddle && originalItem.numberWorkshop?.kind === 'group' && !originalItem.numberWorkshop.riddle
+          ? { ...originalItem, numberWorkshop: { ...originalItem.numberWorkshop, riddle: true as const } } : originalItem
       const item = block.countingCollectionQuantities && (page.domain === 'algèbre' || page.domain === 'géométrie')
         ? withMathObjectQuantities(sourceItem, index, block.countingCollectionQuantities, block.exerciseType) : sourceItem
       // Les formulations relues gardent les décimales des données et la correspondance entre les versions.
@@ -820,7 +821,7 @@ export function buildPage(
       document: result.document,
       problemDraftGrids: block.problemDraftGrids,
       problemHelp: isMathProblemHelpType(block.exerciseType) ? block.problemHelp : undefined,
-      bagObject: isBagArithmetic(block.exerciseType) ? block.bagObject : undefined,
+      bagObject: block.exerciseType === BAG_SUBTRACT ? block.bagObject : undefined,
       problemChoiceFormat: block.exerciseType === UNDERSTAND_PROBLEM ? block.problemChoiceFormat : undefined,
       frisePalette: block.exerciseType === FRISE_TYPE ? block.frisePalette ?? frisePaletteFor(seed + index * BLOCK_SEED_STEP + local) : undefined,
       formulaireLetterGrid: block.formulaireLetterGrid,

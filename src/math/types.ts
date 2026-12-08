@@ -1156,6 +1156,7 @@ export type ExerciseBlock = {
   friseMode?: import('@/logique/frise').FriseMode
   targetShape?: import('./figure-construction').TargetShape
   diceOutcome?: import('./illustrated-arithmetic').DiceOutcome
+  bubbleCount?: number
   lineTermCount?: import('./line-arithmetic').LineTermCount
   lineRoundPair?: boolean
   problemChoiceFormat?: import('./problem-study').ProblemChoiceFormat

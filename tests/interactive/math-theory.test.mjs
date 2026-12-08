@@ -151,27 +151,62 @@ try {
     assert.equal(restored[0].items[0].mathTheory.additionSheet, undefined)
   })
 
-  await test('addition pictures represent distinct sums to 5 and reopen with the same answers', async () => {
+  await test('addition pictures represent two groups totalling up to 10 in one column', async () => {
     const { buildFicheRecipe, parseFicheRecipe } = await server.ssrLoadModule('/src/fiches/recipe.ts')
+    const { worksheetBlockColumns } = await server.ssrLoadModule('/src/math/worksheet-columns.ts')
+    const { withMathObjectQuantities } = await server.ssrLoadModule('/src/math/object-quantities.ts')
     const pages = [{ ...addition, exerciseType: 'addition-images', count: 10, columns: 2 }]
     const seed = 41
-    const [sheet] = buildWorksheets(pages, seed)
-    assert.equal(sheet.blocks[0].instruction, 'Compte les objets. Écris le total.')
-    assert.equal(sheet.items.length, 10)
-    assert.equal(new Set(sheet.items.map(({ a, b }) => `${a}+${b}`)).size, 10)
-    assert.deepEqual(new Set(sheet.items.map(({ additionObject }) => additionObject)), new Set(['apple', 'cup', 'book']))
-    for (const { a, b, op, result, answer } of sheet.items) {
+    const sheets = buildWorksheets(pages, seed)
+    const items = sheets.flatMap(sheet => sheet.items)
+    assert.equal(sheets[0].blocks[0].instruction, 'Compte les objets. Écris le total.')
+    assert(sheets.every(sheet => sheet.blocks.every(block => worksheetBlockColumns(block) === 1)))
+    assert.equal(items.length, 10)
+    assert.equal(new Set(items.map(({ a, b }) => `${a}+${b}`)).size, 10)
+    assert.deepEqual(new Set(items.map(({ additionObject }) => additionObject)), new Set(['apple', 'cup', 'book']))
+    assert(items.some(({ result }) => result === 10))
+    for (const { a, b, op, result, answer } of items) {
       assert.equal(op, '+')
-      assert(a > 0 && b > 0 && a + b <= 5)
+      assert(a > 0 && b > 0 && a + b <= 10)
       assert.equal(result, a + b)
       assert.equal(answer, String(result))
     }
+    const edited = withMathObjectQuantities(items[0], 0, { 'math:0:premier-groupe': 1, 'math:0:deuxieme-groupe': 9 }, 'addition-images')
+    assert.deepEqual([edited.a, edited.b, edited.result], [1, 9, 10])
     const saved = buildFicheRecipe({
       pages, seed, institutional: {}, evalMode: false, pointsPerQuestion: 1, libreMode: false, libreSnapshot: null,
     })
     const reopened = parseFicheRecipe(JSON.parse(JSON.stringify(saved)))
     assert(reopened)
-    assert.deepEqual(buildWorksheets(reopened.pages, reopened.seed)[0].items, sheet.items)
+    assert.deepEqual(buildWorksheets(reopened.pages, reopened.seed).flatMap(sheet => sheet.items), items)
+  })
+
+  await test('picture bags mix ten sweets and bubble count changes a single activity', async () => {
+    const { bagArithmeticItems, bagSweets } = await server.ssrLoadModule('/src/math/illustrated-arithmetic.ts')
+    const { createRng } = await server.ssrLoadModule('/src/math/rng.ts')
+    const { inlineOp } = await server.ssrLoadModule('/src/math/column-arith.ts')
+    const type = 'addition-images-ii'
+    const items = bagArithmeticItems(type, 1000, createRng(41))
+    assert.equal(items.length, 1000)
+    assert(items.every(({ a, b, result }) => a >= 1 && a <= 100 && b >= 1 && b <= 10 && result === a + b))
+    assert(items.some(({ a, b }) => a === 100 && b === 10))
+    const sweets = bagSweets(100, 10)
+    assert.equal(new Set(sweets).size, 10)
+    await Promise.all(sweets.map(src => access(resolve('public' + src))))
+    const [legacy] = buildWorksheets([{ ...addition, exerciseType: type, libreItems: [
+      { ...inlineOp('+', 4, 12, 16), bagObject: 'pomme' },
+    ] }], 41)
+    assert.deepEqual([legacy.items[0].a, legacy.items[0].b, legacy.items[0].result], [4, 10, 14])
+
+    for (const bubbleCount of [1, 14, 24]) {
+      const [sheet] = buildWorksheets([{ ...addition, exerciseType: 'addition-images-iii', count: 4, bubbleCount }], 41)
+      assert.equal(sheet.items.length, 1)
+      const [{ illustratedArithmetic, answer }] = sheet.items
+      assert.equal(illustratedArithmetic.sums.length, bubbleCount)
+      const correct = illustratedArithmetic.sums.filter(([a, b]) => a + b === 10).map(([a, b]) => `${a} + ${b}`)
+      assert(correct.length)
+      assert.deepEqual(new Set(answer.split(', ')), new Set(correct))
+    }
   })
 
   await test('TPM continues to generate the original addition theory', () => {

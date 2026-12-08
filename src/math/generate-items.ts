@@ -43,7 +43,7 @@ import { makeWordProblem } from './problems'
 import { CONNECT_NUMBERS, numberDrawingItems } from './number-reading'
 import { COUNT_COLLECTIONS, countingCollectionItems, type CountingCollectionTemplate } from './counting-collections'
 import { lineArithmeticItems, type LineArithmeticSettings } from './line-arithmetic'
-import { illustratedArithmeticItems, type DiceOutcome } from './illustrated-arithmetic'
+import { illustratedArithmeticItems, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, type DiceOutcome } from './illustrated-arithmetic'
 import { isProblemStudyType, problemStudyItems } from './problem-study'
 import { tryGenerateTcmCfrItems } from '@/tcm-cfr/items'
 import { tryGenerateTcmCscItems } from '@/tcm-csc/items'
@@ -86,9 +86,8 @@ import {
   twoDigitMulItem,
 } from './column-arith'
 
-const PICTURE_ADDITION_PAIRS = [
-  [1, 1], [1, 2], [2, 1], [1, 3], [2, 2], [3, 1], [1, 4], [2, 3], [3, 2], [4, 1],
-] as const
+const PICTURE_ADDITION_PAIRS = Array.from({ length: PICTURE_ADDITION_MAX_TOTAL - 1 }, (_, a) =>
+  Array.from({ length: PICTURE_ADDITION_MAX_TOTAL - a - 1 }, (_, b) => [a + 1, b + 1] as const)).flat()
 
 function generatePictureAdditions(count: number, rng: Rng): MathItem[] {
   const objects = shuffle(rng, ['apple', 'cup', 'book'] as const)
@@ -120,12 +119,12 @@ export function generateItems(
   shapes?: Figure[],
   worksheetSeed?: number,
   orderAscending?: boolean,
-  coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; countingFrenchCase?: number; countingCollectionTemplate?: CountingCollectionTemplate; realMap?: import('./types').RealMapSettings; diceOutcome?: DiceOutcome; targetShape?: TargetShape; figureCompletionVariant?: FigureCompletionVariant } &
+  coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; countingFrenchCase?: number; countingCollectionTemplate?: CountingCollectionTemplate; realMap?: import('./types').RealMapSettings; diceOutcome?: DiceOutcome; bubbleCount?: number; targetShape?: TargetShape; figureCompletionVariant?: FigureCompletionVariant } &
     Pick<ExerciseBlock, 'countingCollectionQuantities' | 'numberDrawingMode' | 'numberDrawingTemplateId'> & LineArithmeticSettings,
 ): MathItem[] {
   const line = lineArithmeticItems(typeId, count, rng, difficulty, range, coordOptions)
   if (line) return line
-  const illustratedArithmetic = illustratedArithmeticItems(typeId, count, rng, coordOptions?.diceOutcome)
+  const illustratedArithmetic = illustratedArithmeticItems(typeId, count, rng, coordOptions?.diceOutcome, coordOptions?.bubbleCount)
   if (illustratedArithmetic) return illustratedArithmetic
   const constructionsForShape = figureConstructionItems(typeId, count, rng, coordOptions?.targetShape, coordOptions?.figureCompletionVariant)
   if (constructionsForShape) return constructionsForShape
@@ -144,7 +143,7 @@ export function generateItems(
   const comparison = comparisonItems(typeId, count, rng)
   if (comparison) return comparison
   if (typeId === SUBTRACTION_IMAGES) return subtractionObjectItems(rng, count)
-  if (typeId === 'addition-images') return generatePictureAdditions(count, rng)
+  if (typeId === PICTURE_ADDITIONS) return generatePictureAdditions(count, rng)
   const tpm = tryGenerateTpmItems(typeId, count, rng)
   if (tpm) return tpm
   const tcmCsc = tryGenerateTcmCscItems(typeId, count, rng, worksheetSeed)

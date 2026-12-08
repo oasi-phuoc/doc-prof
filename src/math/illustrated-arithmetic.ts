@@ -1,10 +1,16 @@
 import { inlineOp } from './column-arith'
-import { int, shuffle, type Rng } from './rng'
+import { createRng, int, shuffle, type Rng } from './rng'
 import type { ArithOp, MathItem } from './types'
 
+export const PICTURE_ADDITIONS = 'addition-images'
+export const PICTURE_ADDITION_MAX_TOTAL = 10
 export const BAG_ADD = 'addition-images-ii'
+export const BAG_ADD_MAX_START = 100
+export const BAG_ADD_MAX_MOVED = 10
 export const BAG_SUBTRACT = 'soustraction-images-ii'
 export const SUM_BUBBLES = 'addition-images-iii'
+export const DEFAULT_BUBBLE_COUNT = 20
+export const MAX_BUBBLE_COUNT = 24
 export const FISHING_ADDITION = 'addition-peche-aux-resultats'
 export const CALCULATION_CHAIN = 'soustraction-chaines-de-calcul'
 export const DICE_TOTALS = 'addition-completer-des'
@@ -26,6 +32,23 @@ export const BAG_OBJECTS = {
 } as const
 
 export type BagObject = keyof typeof BAG_OBJECTS
+
+const BAG_SWEETS = [
+  '/lib/images/maths/collections/bonbon-individuel.webp',
+  '/lib/images/maths/collections/macaron-individuel.webp',
+  '/lib/images/maths/collections/morceau-de-chocolat.webp',
+  ...['sucette', 'caramel', 'biscuit', 'meringue', 'madeleine', 'brownie', 'donut']
+    .map(sweet => `/lib/images/vocabulaire/desserts/${sweet}.webp`),
+]
+
+export function bagSweets(start: number, count: number) {
+  return shuffle(createRng(start), BAG_SWEETS).slice(0, count)
+}
+
+export function bubbleCount(value = DEFAULT_BUBBLE_COUNT) {
+  return Number.isFinite(value) ? Math.max(1, Math.min(MAX_BUBBLE_COUNT, Math.trunc(value))) : DEFAULT_BUBBLE_COUNT
+}
+
 export const isBagArithmetic = (type: string) => type === BAG_ADD || type === BAG_SUBTRACT
 const choiceOperators: Readonly<Record<string, ArithOp>> = {
   [MISSING_NUMBER_TYPES.addition]: '+',
@@ -47,13 +70,28 @@ export function isIllustratedArithmetic(type: string) {
     [SUM_BUBBLES, DICE_TOTALS, FISHING_ADDITION, CALCULATION_CHAIN, MISSING_SIGNS].includes(type)
 }
 
+export function normalizeBagAddition(item: MathItem): MathItem {
+  if (item.op !== '+' || item.a == null || item.b == null) return item
+  const a = Math.max(1, Math.min(BAG_ADD_MAX_START, Math.trunc(item.a)))
+  const b = Math.max(1, Math.min(BAG_ADD_MAX_MOVED, Math.trunc(item.b)))
+  if (a === item.a && b === item.b) return item
+  return { ...item, ...inlineOp('+', a, b, a + b, item.missing) }
+}
+
 export function bagArithmeticItems(type: string, count: number, rng: Rng): MathItem[] {
-  const add = type === BAG_ADD
+  if (type === BAG_ADD) {
+    const pairs = Array.from({ length: BAG_ADD_MAX_START }, (_, a) =>
+      Array.from({ length: BAG_ADD_MAX_MOVED }, (_, b) => [a + 1, b + 1] as const)).flat()
+    return shuffle(rng, pairs).slice(0, count).map(([a, b]) => ({
+      ...inlineOp('+', a, b, a + b),
+      bagObject: 'bonbon',
+    }))
+  }
   const objects = shuffle(rng, Object.keys(BAG_OBJECTS) as BagObject[])
-  const pairs = Array.from({ length: 13 }, (_, index) => index + (add ? 4 : 3))
-    .flatMap(a => Array.from({ length: Math.min(a - 1, add ? 8 : 6) }, (_, index) => [a, index + 1] as const))
+  const pairs = Array.from({ length: 13 }, (_, index) => index + 3)
+    .flatMap(a => Array.from({ length: Math.min(a - 1, 6) }, (_, index) => [a, index + 1] as const))
   return shuffle(rng, pairs).slice(0, count).map(([a, b], index) => ({
-    ...inlineOp(add ? '+' : '−', a, b, add ? a + b : a - b),
+    ...inlineOp('−', a, b, a - b),
     bagObject: objects[index % objects.length]!,
   }))
 }
@@ -74,7 +112,7 @@ const SIGN_ROWS = [
   [[5, 8, 3], ['=', '−']],
 ] satisfies [number[], string[]][]
 
-export function illustratedArithmeticItems(type: string, count: number, rng: Rng, diceOutcome: DiceOutcome = 'wins'): MathItem[] | undefined {
+export function illustratedArithmeticItems(type: string, count: number, rng: Rng, diceOutcome: DiceOutcome = 'wins', requestedBubbles?: number): MathItem[] | undefined {
   if (isBagArithmetic(type)) return bagArithmeticItems(type, count, rng)
   const op = choiceOperators[type]
   if (op) {
@@ -115,11 +153,14 @@ export function illustratedArithmeticItems(type: string, count: number, rng: Rng
     const other = Array.from({ length: 11 }, (_, a) =>
       Array.from({ length: 11 }, (_, b) => [a, b] as [number, number])).flat()
       .filter(([a, b]) => a + b !== 10 && a + b >= 6 && a + b <= 14)
-    return Array.from({ length: count }, () => {
-      const sums = shuffle(rng, [...good, ...shuffle(rng, other).slice(0, 9)])
-      return { layout: 'text', illustratedArithmetic: { kind: 'bubbles', sums },
-        answer: good.map(([a, b]) => `${a} + ${b}`).join(', ') }
-    })
+    const total = bubbleCount(requestedBubbles)
+    const correctCount = total >= DEFAULT_BUBBLE_COUNT ? good.length : Math.ceil(total / 2)
+    const correct = shuffle(rng, good).slice(0, correctCount)
+    const sums = shuffle(rng, [...correct, ...shuffle(rng, other).slice(0, total - correctCount)])
+    return [{
+      layout: 'text', illustratedArithmetic: { kind: 'bubbles', sums },
+      answer: correct.map(([a, b]) => `${a} + ${b}`).join(', '),
+    }]
   }
   if (type === FISHING_ADDITION) {
     return Array.from({ length: count }, () => {

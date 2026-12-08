@@ -68,3 +68,22 @@
   min-width: 0;
   --addition-object-size: .65em;
 }
+
+.addition-picture-exercise {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  --addition-object-size: min(15mm, calc((100cqi - 8em) / var(--addition-picture-count)));
+}
+
+.addition-picture-exercise .addition-theory-group {
+  width: auto;
+  padding: .18em .3em;
+}
+
+.addition-picture-exercise .addition-theory-object {
+  flex: none;
+}

@@ -1,3 +1,4 @@
+import { bubbleCount, MAX_BUBBLE_COUNT, PICTURE_ADDITIONS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { isArithmeticTrail, mentalTypes } from '@/math/mental-practice'
 import { isWorksheetPractice } from '@/math/worksheet-practice'
 import { isMeasurementWorkshop } from '@/math/measurement-workshop'
@@ -268,7 +269,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const hideTcmCscColumns = activeBlock.exerciseType.startsWith('tcm-csc-') && !['tcm-csc-ex07', 'tcm-csc-ex10', 'tcm-csc-ex11'].includes(activeBlock.exerciseType)
   const grammarSituations=activeBlock.grammarPresentation==='scenario-set'
   const isTrail = isArithmeticTrail(activeBlock.exerciseType)
-  const hasFixedMathColumns = hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
+  const countsBubbles = activeBlock.exerciseType === SUM_BUBBLES
+  const hasFixedMathColumns = countsBubbles || activeBlock.exerciseType === PICTURE_ADDITIONS || hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
     isWorksheetPractice(activeBlock.exerciseType) || isMeasurementWorkshop(activeBlock.exerciseType) ||
     Object.values<string>(mentalTypes).includes(activeBlock.exerciseType) ||
     chartExerciseTypes.some(({ id }) => id === activeBlock.exerciseType)
@@ -449,7 +451,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 <option value="normal">Normal</option>
                 <option value="falc">FALC</option>
               </SelectBox>}
-              {mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
+              {countsBubbles || mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
               (activeBlock.exerciseType === SANTE_BODY_LISTEN_TYPE ? activeBlock.santeListeningTrack === 'phrases'
                 : santePracticeForType(activeBlock.exerciseType)?.kind === 'ecouter') && Boolean(activeBlock.santeListeningPhrases?.length) ||
               activeBlock.grammarPresentation==='document-set' || activeBlock.grammarSupportId || grammarAudioOnly || isPhraseChart ||
@@ -539,6 +541,11 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 ) : null}
               </div>
               )}
+              {countsBubbles && <SelectBox label="Nombre de bulles" value={String(bubbleCount(activeBlock.bubbleCount))}
+                onChange={value => updatePage({ ...clearLibreContentFreeze(), bubbleCount: Number(value) })}>
+                {Array.from({ length: MAX_BUBBLE_COUNT }, (_, index) => index + 1)
+                  .map(count => <option key={count} value={count}>{count}</option>)}
+              </SelectBox>}
               {countsDiscs && <SelectBox label="Nombres par disque" value={String(colorBeamsNumberCount(activeBlock.beamNumberCount))}
                 onChange={value => updatePage({ ...clearLibreContentFreeze(), beamNumberCount: Number(value) })}>
                 {beamNumberCounts.map(count => <option key={count} value={count}>{count}</option>)}

@@ -1,4 +1,4 @@
-import { BAG_ADD, BAG_SUBTRACT } from './illustrated-arithmetic'
+import { BAG_ADD, BAG_ADD_MAX_MOVED, BAG_ADD_MAX_START, BAG_SUBTRACT, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL } from './illustrated-arithmetic'
 import { inlineOp } from './column-arith'
 import type { CountingCollectionQuantityField } from './counting-collections'
 import { spatialExerciseEditor } from './libre-spatial-exercises'
@@ -105,18 +105,18 @@ function editableQuantities(item: MathItem, index: number, exerciseType?: string
     }
   }
 
-  if ((item.bagObject || exerciseType === BAG_ADD || exerciseType === BAG_SUBTRACT || exerciseType === 'addition-images') && item.a !== undefined && item.b !== undefined && (item.op === '+' || item.op === '−')) {
+  if ((item.bagObject || exerciseType === BAG_ADD || exerciseType === BAG_SUBTRACT || item.additionObject || exerciseType === PICTURE_ADDITIONS) && item.a !== undefined && item.b !== undefined && (item.op === '+' || item.op === '−')) {
     const add = item.op === '+'
-    const small = exerciseType === 'addition-images'
+    const small = Boolean(item.additionObject) || exerciseType === PICTURE_ADDITIONS
     const labels = small ? ['Objets du premier groupe', 'Objets du deuxième groupe'] :
       [add ? 'Objets dans le sac' : 'Objets au départ', add ? 'Objets à ajouter' : 'Objets retirés']
     return {
       fields: [
-        field('premier-groupe', labels[0]!, item.a, small ? 5 - item.b : 20, small ? 1 : add ? 0 : item.b),
-        field('deuxieme-groupe', labels[1]!, item.b, small ? 5 - item.a : add ? 12 : item.a, small ? 1 : 0),
+        field('premier-groupe', labels[0]!, item.a, small ? PICTURE_ADDITION_MAX_TOTAL - item.b : add ? BAG_ADD_MAX_START : 20, add ? 1 : item.b),
+        field('deuxieme-groupe', labels[1]!, item.b, small ? PICTURE_ADDITION_MAX_TOTAL - item.a : add ? BAG_ADD_MAX_MOVED : item.a, add ? 1 : 0),
       ],
       update: ([a, b]) => {
-        const second = small ? Math.min(b!, 5 - a!) : add ? b! : Math.min(a!, b!)
+        const second = small ? Math.min(b!, PICTURE_ADDITION_MAX_TOTAL - a!) : add ? b! : Math.min(a!, b!)
         return { ...item, ...inlineOp(add ? '+' : '−', a!, second, add ? a! + second : a! - second) }
       },
     }
@@ -167,8 +167,9 @@ export function withMathObjectQuantities(item: MathItem, index: number, quantiti
   const { fields, update } = editable
   const values = fields.map(({ key, value, min, max, step = 1 }) => {
     const override = quantities[key]
+    const limit = item.additionObject ? PICTURE_ADDITION_MAX_TOTAL - 1 : max
     return typeof override === 'number' && Number.isFinite(override)
-      ? Math.max(min, Math.min(max, Number((min + step * Math.round((override - min) / step)).toFixed(6)))) : value
+      ? Math.max(min, Math.min(limit, Number((min + step * Math.round((override - min) / step)).toFixed(6)))) : value
   })
   return values.some((value, i) => value !== fields[i]?.value) ? update(values) : item
 }

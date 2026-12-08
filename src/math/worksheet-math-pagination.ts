@@ -17,6 +17,9 @@ export type AlgebraPageMetrics = {
 type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
+  if (item.additionObject) return a5 ? 52 : 72
+  if (item.bagObject && item.op === '+') return a5 ? 122 : 150
+  if (item.illustratedArithmetic?.kind === 'bubbles') return a5 ? 312 : 620
   if (item.comparison?.kind === 'parcels') return a5 ? 40 : 90
   if (item.comparison?.kind === 'bricks') return 32 + comparisonSelectionLayout(item.comparison).rows.length * 28
   if (item.comparison?.kind === 'bags') return 35 + comparisonSelectionLayout(item.comparison).rows.length * (a5 ? 57 : 80)

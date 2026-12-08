@@ -3,7 +3,7 @@ import { countingTypes, FRENCH_COUNTING_CASES } from '@/math/counting'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
 import { FRISE_TYPE } from '@/logique/frise'
 import { SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, type GeometryWorkshopType } from '@/math/geometry-workshop'
-import { BAG_OBJECTS, DICE_TOTALS, isBagArithmetic, type BagObject } from '@/math/illustrated-arithmetic'
+import { BAG_OBJECTS, BAG_SUBTRACT, DICE_TOTALS, type BagObject } from '@/math/illustrated-arithmetic'
 import { numberDrawingTemplates } from '@/math/number-drawing-templates'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { NUMERACY_VARIANTS, type NumeracyVariantType } from '@/math/numeracy-workshop'
@@ -19,7 +19,7 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
     geometryWorkshopVariant,
     ...(type === SUPERPOSITION_WORKSHOP ? { count: geometryWorkshopVariant === 'retourner' ? 3 : 4 } : {}),
   }))
-  if (isBagArithmetic(type)) return [
+  if (type === BAG_SUBTRACT) return [
     { bagObject: undefined },
     ...(Object.keys(BAG_OBJECTS) as BagObject[]).map(bagObject => ({ bagObject })),
   ]
