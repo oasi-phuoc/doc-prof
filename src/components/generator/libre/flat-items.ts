@@ -6,6 +6,8 @@ import { isSharedExpression, updateSchoolAlgebra } from '@/math/libre-algebra'
 import { isCfrProblemExercise } from '@/tcm-cfr/problems'
 import { hasTcfLockedQuestions } from '@/tcf/libre-questions'
 import { buildPage } from '@/math/generate'
+import { countingTypes, nextFrenchCountingCase } from '@/math/counting'
+import { createRng } from '@/math/rng'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
 import type { ExerciseBlock, MathItem, PageConfig } from '@/math/types'
 
@@ -86,8 +88,13 @@ export function rerollFlatActivity(
   if (!items.some(eligible)) return page
 
   const groupedProblem = isCfrProblemExercise(block.exerciseType)
+  const countingPuzzle = items[0]?.counting
+  const wholePuzzle = groupedProblem || block.exerciseType === countingTypes.matching || block.exerciseType === countingTypes.french
   const template = pageAsConfig(page, {
-    ...block, count: groupedProblem ? block.count : Math.max(items.length * 2, 6), libreItems: undefined, libreInstruction: undefined,
+    ...block, count: wholePuzzle ? rightLibre?.count ?? block.count : Math.max(items.length * 2, 6),
+    countingFrenchCase: countingPuzzle?.kind === 'french'
+      ? nextFrenchCountingCase(createRng(pageSeed + newSeed), countingPuzzle.caseIndex) : block.countingFrenchCase,
+    libreItems: undefined, libreInstruction: undefined,
   })
   const vocab = profile === 'vocabulaire-illustre'
   const raw = vocab ? undefined : buildPage(template, pageSeed + newSeed, 1, seed)
@@ -116,14 +123,14 @@ export function rerollFlatActivity(
     symmetryFigure, gridRotation, cscTask, audioSrc, audioParts, metroMap, metroQuestions, compositeScene,
     baseTen, numberLine, functionPairs, cfrGuided, graphPractice, menuPrices, shapePractice, exerciseImage,
     spatialReasoning, spatial, sionMap, rulerSegment, lengthPractice, measureScale, lengthUnits, areaFigures, rectangleMeasures,
-    translationPractice, numberWorkshop, measurementWorkshop, readingChart, illustratedArithmetic, measurement, santePractice, pictureMath, aliciaVoca, vocabEntries, labels, result,
+    translationPractice, numberWorkshop, measurementWorkshop, readingChart, illustratedArithmetic, measurement, santePractice, pictureMath, aliciaVoca, vocabEntries, labels, result, counting,
   }: MathItem) => JSON.stringify([layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer,
     logique?.id, figure, dims, grammarWordVocab?.id, fracShape, opTable, countIcons,
     segments?.map(({ mm, unit }) => [mm, unit]), coordScene, symmetryFigure, gridRotation, cscTask,
     audioSrc, audioParts, metroMap?.id, metroQuestions, compositeScene, baseTen, numberLine,
     functionPairs, cfrGuided, graphPractice, menuPrices, shapePractice, exerciseImage, spatialReasoning, spatial,
     sionMap, rulerSegment, lengthPractice, measureScale, lengthUnits, areaFigures, rectangleMeasures, translationPractice,
-    numberWorkshop, measurementWorkshop, readingChart, illustratedArithmetic, measurement, santePractice, pictureMath, aliciaVoca, vocabEntries, labels, result])
+    numberWorkshop, measurementWorkshop, readingChart, illustratedArithmetic, measurement, santePractice, pictureMath, aliciaVoca, vocabEntries, labels, result, counting])
   const signatures = new Set(items.map(signature))
   const sources = new Set(items.flatMap((item) => item.logistiqueSource ? [item.logistiqueSource.id] : []))
   const alreadyPresent = (item: MathItem) => signatures.has(signature(item)) ||

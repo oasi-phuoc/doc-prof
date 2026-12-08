@@ -2,7 +2,6 @@ import { ADDITION_COLUMN, SUBTRACTION_COLUMN } from '@/math/column-arith'
 import { ADDITION_TABLE, SUBTRACTION_TABLE } from '@/math/op-table'
 import { ADDITION_MENTAL, SUBTRACTION_MENTAL, pictureMathTypes } from '@/math/arithmetic-pictures'
 import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount } from '@/math/counting-collections'
-import { countingTypes, FRENCH_COUNTING_CASES } from '@/math/counting'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
 import { FRISE_TYPE } from '@/logique/frise'
 import { SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, type GeometryWorkshopType } from '@/math/geometry-workshop'
@@ -64,8 +63,6 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
       return [{ friseMode: 'formes', count: 7 }, { friseMode: 'quadrillage', count: 1 }]
     case CONNECT_NUMBERS:
       return numberDrawingTemplates.map(({ id }) => ({ numberDrawingTemplateId: id }))
-    case countingTypes.french:
-      return Array.from({ length: FRENCH_COUNTING_CASES }, (_, countingFrenchCase) => ({ countingFrenchCase }))
     default:
       return [{}]
   }

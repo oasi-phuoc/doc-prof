@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { numberToFrench } from '@/francais/french-numbers'
 import { countingDotPattern, type CountingActivity } from '@/math/counting'
 import { BaseTenPieces } from './base-ten'
@@ -11,9 +12,9 @@ function NumberLine({ activity, show }: { activity: NumberLineActivity; show: bo
   const first = form === 'interval' ? 42 : 20, last = 412
   const x = (i: number) => first + (last - first) * i / (graduations - 1)
   const y = (i: number) => 47 + slope * i / (graduations - 1)
-  return <svg className="picture-number-line" viewBox="0 0 432 73" role="img"
+  return <svg className="picture-number-line" viewBox="0 -4 432 77" role="img"
     aria-label={`Droite graduée : repères ${known.map((i) => start + i * step).join(', ')}`}>
-    {form === 'interval' && <g><circle cx="18" cy="47" r="12" fill="white" stroke="#ad3433" />
+    {form === 'interval' && <g><circle cx="18" cy="47" r="12" />
       {show && <text x="18" y="47" className="picture-svg-solution">{step}</text>}</g>}
     <line x1={first - 7} y1="47" x2={last + 7} y2={47 + slope} />
     {Array.from({ length: graduations }, (_, i) => <g key={i}>
@@ -40,7 +41,7 @@ function FrenchCrossword({ activity, show }: { activity: FrenchActivity; show: b
   const maxX = Math.max(...[...cells.values()].map(({ x }) => x))
   const maxY = Math.max(...[...cells.values()].map(({ y }) => y))
   return <div className="picture-crossword" data-crossword-case={activity.caseIndex + 1}>
-    <svg viewBox={`0 0 ${(maxX + 2) * 18 + 9} ${(maxY + 2) * 18 + 6}`} aria-label={`Grille ${activity.caseIndex + 1}`} role="img">
+    <svg viewBox={`0 0 ${(maxX + 2) * 18 + 9} ${(maxY + 2) * 18 + 6}`} aria-label="Grille de mots croisés" role="img">
       {[...cells].map(([key, { x, y, letter }]) => <g key={key}><rect x={25 + x * 18} y={23 + y * 18} width="18" height="18" />
         {show && <text className="picture-svg-solution" x={34 + x * 18} y={32 + y * 18}>{letter}</text>}</g>)}
       {activity.words.map(({ number, x, y, dx }) =>
@@ -88,8 +89,8 @@ export function CountingActivityView({ activity, show }: { activity: CountingAct
         </div>
       })}</div>
     }
-    return <div className="picture-match">{side(left)}
-      <svg viewBox="0 0 160 300" preserveAspectRatio="none" aria-hidden="true">
+    return <div className="picture-match" style={{ '--matching-pairs': left.length } as CSSProperties}>{side(left)}
+      <svg viewBox={`0 0 160 ${left.length * 50}`} preserveAspectRatio="none" aria-hidden="true">
         {left.map(({ value }, i) => {
           const y = 25 + i * 50, target = 25 + right.findIndex((n) => n.value === value) * 50
           return <g key={value}>{show && <line x1="8" y1={y} x2="152" y2={target} stroke="var(--math-answer-color, #2663a0)" strokeWidth="2" />}
@@ -99,6 +100,20 @@ export function CountingActivityView({ activity, show }: { activity: CountingAct
   }
   const { value, form, reversed, hideParts, candidates, showExample } = activity
   const tens = Math.floor(value / 10), units = value % 10
+  if (activity.writingVariant === 'completer') return <p className="picture-place-aligned" data-writing-variant="completer">
+    <strong>{value}</strong>
+    <span><PictureAnswer value={show ? tens : undefined} label="Dizaines" /> dizaines</span>
+    <span>et</span>
+    <span><PictureAnswer value={show ? units : undefined} label="Unités" /> unités</span>
+  </p>
+  if (activity.writingVariant) return <p className="picture-place-aligned" data-writing-variant={activity.writingVariant}>
+    <span><strong>{tens}</strong> dizaine{tens > 1 ? 's' : ''}</span>
+    <span>et</span>
+    <span><strong>{units}</strong> unité{units > 1 ? 's' : ''}</span>
+    {activity.writingVariant === 'entourer'
+      ? <span className="picture-place-choices">{candidates.map(number => <ChoiceNumber key={number} value={number} selected={show && number === value} />)}</span>
+      : <PictureAnswer value={show ? value : undefined} label="Nombre représenté" />}
+  </p>
   const parts = <Decomposition tens={tens} units={units} reverse={reversed} hide={hideParts} show={show} />
   if (form === 'tiles') return <div className="picture-tile-activity">
     {showExample && <div className="picture-tile-example"><TileGrid rows={4} columns={9} />

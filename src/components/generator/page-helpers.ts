@@ -230,6 +230,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
   const coordSize = coordSizeFor('moyen')
   return {
     countingFrenchCase: prev?.exerciseType === type.id ? prev?.countingFrenchCase : undefined,
+    countingChoiceCount: prev?.exerciseType === type.id ? prev.countingChoiceCount : undefined,
     countingCollectionTemplate: type.id === COUNT_COLLECTIONS
       ? prev?.exerciseType === type.id ? prev.countingCollectionTemplate : DEFAULT_COUNTING_COLLECTION_TEMPLATE
       : undefined,

@@ -1059,6 +1059,7 @@ export type RealMapSettings = {
 
 export type ExerciseBlock = {
   countingFrenchCase?: number
+  countingChoiceCount?: number
   countingCollectionTemplate?: import('./counting-collections').CountingCollectionTemplate
   countingCollectionQuantities?: Record<string, number>
   numberDrawingMode?: import('./number-reading').NumberDrawingMode

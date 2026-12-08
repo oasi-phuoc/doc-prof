@@ -3,6 +3,7 @@ import { CHART_TOPIC, type ReadingChart } from './reading-charts'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { FRENCH_NUMBER_THEORY } from './number-reading'
 import { COUNT_COLLECTIONS } from './counting-collections'
+import { countingTypes } from './counting'
 import { mathGlossaryBank } from './glossary-banks'
 import { mathTheorySupplements as extra } from './theory-supplements'
 import { simpleArithmeticTheory as simple } from './simple-arithmetic-theory'
@@ -763,7 +764,7 @@ mathTheoryUnitsByTopic.nombres?.unshift({
   id: FRENCH_NUMBER_THEORY,
   topic: 'nombres',
   label: 'Nombre en français',
-  exercises: [COUNT_COLLECTIONS, 'nombres-chiffres', 'nombres-lettres'],
+  exercises: [countingTypes.french, COUNT_COLLECTIONS, 'nombres-chiffres', 'nombres-lettres'],
   parts: [
     { title: 'Nombre en français', goal: '', words: [], steps: [], example: '', visualAlt: '', numberWords: 'discovery' },
     {

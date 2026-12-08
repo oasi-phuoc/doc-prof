@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'
 import test from 'node:test'
 
 const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-loader.cjs')
-const { COUNT_COLLECTIONS, COUNTING_CASES, countPictureSource, countingCollectionDefaultCount, countingCollectionItems,
+const { COUNT_COLLECTIONS, COUNTING_CASES, countPictureSource, countingCollectionDefaultCount, countingCollectionItems, countingCollectionPageSize,
   countingInstructionParts, matchingPaintPots } = load(root + '/src/math/counting-collections.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 
@@ -33,8 +33,7 @@ function checkDrawingAndCorrection(item) {
   assert.equal(item.answer, answers.join(' · '))
 }
 
-test('les 25 modèles exposent des quantités et gardent le tirage sans réglage', () => {
-  assert.equal(COUNTING_CASES.length, 25)
+test('les modèles exposent des quantités et gardent le tirage sans réglage', () => {
   for (const { id } of COUNTING_CASES) {
     const items = generate(id)
     const [item] = items
@@ -49,6 +48,31 @@ test('les 25 modèles exposent des quantités et gardent le tirage sans réglage
     }
     assert.deepEqual(generate(id, { quantities: {} }), items, id)
     items.forEach(checkDrawingAndCorrection)
+  }
+})
+
+test('le pré mélange dix moutons et garde tous les animaux à l’intérieur, sans recouvrement', () => {
+  assert.deepEqual(COUNTING_CASES.slice(0, 2).map(({ id }) => id), ['moutons', 'espace'])
+  assert.equal(countingCollectionPageSize('moutons'), 1)
+  assert.equal(countingCollectionPageSize('moutons', true), 1)
+  for (const quantity of [1, 10, 57, 200]) {
+    const [item] = generate('moutons', { quantities: { '1:moutons:moutons': quantity } })
+    const { panels: [pasture], questions: [question], instructions } = item.countingCase
+    assert.equal(panelTotal(pasture), quantity)
+    assert.equal(question.answer, quantity)
+    assert.equal(item.answer, String(quantity))
+    assert(countingInstructionParts(instructions[0]).some(part => part.bold && part.text === 'Comptez'))
+    assert(countingInstructionParts(instructions[0]).some(part => part.icon === 'mouton-1'))
+    const images = new Set(pasture.contents.map(({ icon }) => countPictureSource(icon)))
+    assert.equal(images.size, Math.min(10, quantity))
+    for (const src of images) assert(existsSync(root + '/public' + src), src)
+    const { positions, symbolWidth, symbolHeight = symbolWidth, columns, rows } = pasture.scatterLayout
+    assert.equal(positions.length, quantity)
+    positions.forEach(({ x, y }, index) => {
+      assert(x >= symbolWidth / 2 && x <= columns - symbolWidth / 2)
+      assert(y >= symbolHeight / 2 && y <= rows - symbolHeight / 2)
+      assert(positions.slice(0, index).every(other => Math.abs(x - other.x) >= symbolWidth || Math.abs(y - other.y) >= symbolHeight))
+    })
   }
 })
 

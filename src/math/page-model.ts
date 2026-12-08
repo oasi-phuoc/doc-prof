@@ -1,9 +1,11 @@
 import { BLOCK_SEED_STEP } from './rng'
+import { countingTypes } from './counting'
 import type { ExerciseBlock, PageConfig } from './types'
 
 export function blockFromPage(page: PageConfig): ExerciseBlock {
   return {
     countingFrenchCase: page.countingFrenchCase,
+    countingChoiceCount: page.countingChoiceCount,
     countingCollectionTemplate: page.countingCollectionTemplate,
     countingCollectionQuantities: page.countingCollectionQuantities,
     numberDrawingMode: page.numberDrawingMode,
@@ -203,7 +205,14 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
 }
 
 export function pageBlocks(page: PageConfig): ExerciseBlock[] {
-  return [blockFromPage(page), ...(page.extraBlocks ?? [])]
+  const blocks = [blockFromPage(page), ...(page.extraBlocks ?? [])]
+  if (page.domain !== 'algèbre') return blocks
+  return blocks.map(block => {
+    if (block.topic === 'denombrement') return { ...block, topic: 'nombres' }
+    if (block.topic !== 'compter') return block
+    const isNumberLine = block.exerciseType === countingTypes.bubbles || block.exerciseType === countingTypes.interval || block.exerciseType === countingTypes.arrow
+    return { ...block, topic: isNumberLine ? 'suites-nombres' : 'nombres' }
+  })
 }
 
 export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig {
@@ -218,6 +227,7 @@ export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig
     grammarDocumentCount:block.grammarDocumentCount,grammarPageBreakAfterQuestionIds:block.grammarPageBreakAfterQuestionIds,
     grammarScenarioExercises: block.grammarScenarioExercises,
     countingCollectionQuantities: block.countingCollectionQuantities,
+    countingChoiceCount: block.countingChoiceCount,
     numberDrawingMode: block.numberDrawingMode,
     numberDrawingTemplateId: block.numberDrawingTemplateId,
     etreTheoryLayout: block.etreTheoryLayout,

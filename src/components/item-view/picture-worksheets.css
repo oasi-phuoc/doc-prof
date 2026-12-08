@@ -116,20 +116,35 @@
 .picture-lotto-groups strong { color: var(--picture-answer); }
 .picture-number-line, .picture-dot-scene { display: block; width: 100%; }
 .picture-number-line { max-height: 27mm; }
-.picture-number-line :is(line, path, rect, circle), .picture-crossword rect { stroke: #343039; stroke-width: 1; fill: white; }
+.picture-number-line line { stroke: var(--number-line-rail); stroke-width: 1; }
+.picture-number-line path { stroke: var(--number-line-mark); stroke-width: 1; fill: none; }
+.picture-number-line :is(rect, circle) { stroke: var(--number-line-box); fill: var(--number-line-fill); }
+.picture-crossword rect { stroke: #343039; stroke-width: 1; fill: white; }
 .picture-number-line :is(text), .picture-crossword text { text-anchor: middle; dominant-baseline: central; font-family: 'ClairFLE Lecture', Arial, sans-serif; }
 .picture-number-line text { font-size: 10px; }
 .picture-dot-scene text { font-size: 7.5px; font-weight: 700; }
 .picture-svg-solution { color: var(--math-answer-color, #154e84); fill: currentColor; font-weight: 700; }
-.picture-crossword { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); align-items: start; gap: 2mm; }
+.picture-crossword { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 4mm; }
 .picture-crossword svg { width: 100%; max-height: 126mm; }
 .picture-crossword text { font-size: 11px; }
 .picture-crossword text.picture-crossword-clue { font-size: 8.4px; font-weight: 700; }
-.picture-word-bank { margin: 0; padding: 1.5mm; list-style: none; border: 1px solid #837389; border-radius: 2mm; font-size: .89em; }
-.picture-match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(21mm, .95fr) minmax(0, 1fr); }
-.picture-match-column { display: grid; grid-template-rows: repeat(6, 17mm); gap: 1mm; }
+.picture-word-bank { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr;
+  gap: 1.5mm; margin: 0; padding: 0; list-style: none; font-size: .89em; }
+.picture-word-bank li { display: grid; place-items: center; min-height: 8mm; padding: 1mm 1.5mm;
+  border: 1px solid var(--purple); border-radius: 2mm; text-align: center; overflow-wrap: anywhere; }
+.picture-match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(21mm, .95fr) minmax(0, 1fr);
+  --matching-height: min(180mm, calc(var(--matching-pairs) * 18mm)); }
+.a5-half .picture-match { --matching-height: min(132mm, calc(var(--matching-pairs) * 18mm)); }
+.picture-match-column { display: grid; grid-template-rows: repeat(var(--matching-pairs), minmax(0, 1fr)); height: var(--matching-height); }
 .picture-match-card { display: grid; align-content: center; border: 1px solid #85778a; border-radius: 1mm; padding: .8mm; text-align: center; font-size: .87em; }
-.picture-match svg { width: 100%; height: 107mm; }
+.picture-match-card + .picture-match-card { margin-top: 1mm; }
+.picture-match > svg { width: 100%; height: var(--matching-height); }
+.picture-place-aligned { display: grid; grid-template-columns: 10ch 2ch 9ch minmax(0, 1fr); align-items: center;
+  column-gap: .6ch; min-height: 9mm; margin: 0; }
+.picture-place-aligned[data-writing-variant="completer"] { grid-template-columns: 5ch 13ch 2ch minmax(0, 1fr); }
+.picture-place-aligned .picture-answer { width: 12mm; min-height: 7mm; border: 1px solid var(--purple); border-radius: .7mm; }
+.picture-place-aligned[data-writing-variant="completer"] .picture-answer { width: 7mm; margin-right: .3ch; }
+.picture-place-aligned .picture-place-choices { display: flex; flex-wrap: wrap; gap: .55ch; }
 .picture-base-ten {
   --base-ten-rod-width: 7.5mm;
   --base-ten-cube-width: 2.6mm;

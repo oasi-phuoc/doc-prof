@@ -3,6 +3,22 @@ import { geometryGlossaryAdditions } from './geometry-glossary-content'
 /** Mots des glossaires classés dans l’ordre de découverte de chaque thème. */
 export type IllustratedGlossaryEntry = readonly [id: string, term: string, definition: string, imageDescription: string, image?: string]
 
+const countingGlossary = [
+  ["comptine", "Suite des nombres", "Ordre dans lequel on dit les nombres en comptant : un, deux, trois, quatre…", "Une flèche indique l’ordre 1, 2, 3, 4, 5."],
+  ["pointer", "Pointer", "Désigner un objet à la fois tout en disant le nombre suivant.", "Chaque pomme porte son numéro dans l’ordre du comptage."],
+  ["collection", "Collection", "Ensemble d’objets que l’on observe ou que l’on compte.", "Une collection de six pommes."],
+  ["cardinal", "Nombre total", "Quantité d’objets dans un groupe. Quand on compte sans erreur, le dernier nombre dit donne le total.", "La cinquième pomme est la dernière : il y en a cinq."],
+  ["paire", "Paire", "Groupe de deux objets. On peut compter une collection en formant des paires.", "Trois groupes de deux pommes."],
+] as const satisfies readonly IllustratedGlossaryEntry[]
+
+const enumerationGlossary = [
+  ["denombrer", "Dénombrer", "Trouver combien d’objets contient un ensemble.", "Les pommes sont comptées et le total indiqué."],
+  ["deplacer", "Mettre de côté", "Séparer les objets déjà comptés pour éviter de les compter deux fois.", "Une boîte contient les trois pommes déjà comptées."],
+  ["regrouper", "Regrouper", "Former des groupes pour compter une grande collection plus vite.", "Dix objets sont rangés en deux rangées de cinq."],
+  ["compter-par", "Compter de deux en deux", "Ajouter 2 à chaque étape. On obtient par exemple 2, 4, 6, 8.", "Quatre groupes de deux pommes portent les totaux 2, 4, 6 et 8."],
+  ["correspondance", "Correspondance un à un", "Associer un objet du premier groupe à un objet du second pour comparer les quantités.", "Trois paires rouge-vert et une pomme rouge qui reste seule."],
+] as const satisfies readonly IllustratedGlossaryEntry[]
+
 export const MATH_GLOSSARY_TOPICS = {
   nombres: [
     ["nombre-naturel", "Nombre naturel", "Nombre entier qui sert à compter. Les nombres naturels commencent à 0.", "Les nombres naturels commencent par 0, 1, 2 et 3."],
@@ -11,6 +27,8 @@ export const MATH_GLOSSARY_TOPICS = {
     ["dizaine", "Dizaine", "Groupe de dix unités.", "Une barre bleue contient dix cubes alignés."],
     ["centaine", "Centaine", "Groupe de cent unités ou de dix dizaines.", "Une plaque contient 10 rangées de 10 cubes."],
     ["valeur-position", "Valeur de position", "Valeur que prend un chiffre selon sa place. Dans 352, le 5 vaut 50.", "Dans 352, le 5 est celui des dizaines."],
+    ...countingGlossary.map(([id, term, definition, description]): IllustratedGlossaryEntry => [id, term, definition, description, `compter/${id}`]),
+    ...enumerationGlossary.map(([id, term, definition, description]): IllustratedGlossaryEntry => [id, term, definition, description, `denombrement/${id}`]),
   ],
   addition: [
     ["addition", "Addition", "Calcul qui réunit plusieurs quantités.", "Trois pommes rouges et deux vertes donnent cinq pommes."],
@@ -33,20 +51,8 @@ export const MATH_GLOSSARY_TOPICS = {
     ["autant", "Autant de", "Il y a le même nombre d’éléments dans chaque groupe.", "Trois pommes rouges sont mises en correspondance avec trois vertes."],
     ["ranger", "Ranger", "Mettre des nombres dans un ordre, par exemple du plus petit au plus grand.", "Les nombres 2, 5 et 8 sont placés de gauche à droite dans l’ordre croissant."],
   ],
-  compter: [
-    ["comptine", "Suite des nombres", "Ordre dans lequel on dit les nombres en comptant : un, deux, trois, quatre…", "Une flèche indique l’ordre 1, 2, 3, 4, 5."],
-    ["pointer", "Pointer", "Désigner un objet à la fois tout en disant le nombre suivant.", "Chaque pomme porte son numéro dans l’ordre du comptage."],
-    ["collection", "Collection", "Ensemble d’objets que l’on observe ou que l’on compte.", "Une collection de six pommes."],
-    ["cardinal", "Nombre total", "Quantité d’objets dans un groupe. Quand on compte sans erreur, le dernier nombre dit donne le total.", "La cinquième pomme est la dernière : il y en a cinq."],
-    ["paire", "Paire", "Groupe de deux objets. On peut compter une collection en formant des paires.", "Trois groupes de deux pommes."],
-  ],
-  denombrement: [
-    ["denombrer", "Dénombrer", "Trouver combien d’objets contient un ensemble.", "Les pommes sont comptées et le total indiqué."],
-    ["deplacer", "Mettre de côté", "Séparer les objets déjà comptés pour éviter de les compter deux fois.", "Une boîte contient les trois pommes déjà comptées."],
-    ["regrouper", "Regrouper", "Former des groupes pour compter une grande collection plus vite.", "Dix objets sont rangés en deux rangées de cinq."],
-    ["compter-par", "Compter de deux en deux", "Ajouter 2 à chaque étape. On obtient par exemple 2, 4, 6, 8.", "Quatre groupes de deux pommes portent les totaux 2, 4, 6 et 8."],
-    ["correspondance", "Correspondance un à un", "Associer un objet du premier groupe à un objet du second pour comparer les quantités.", "Trois paires rouge-vert et une pomme rouge qui reste seule."],
-  ],
+  compter: countingGlossary,
+  denombrement: enumerationGlossary,
   estimation: [
     ["estimer", "Estimer", "Chercher une valeur suffisamment proche du résultat pour répondre rapidement.", "52 + 19 est proche de 50 + 20, soit 70."],
     ["arrondir", "Arrondir", "Remplacer un nombre par la valeur la plus proche à l’unité, à la dizaine ou à la centaine demandée.", "47 est plus près de 50 que de 40."],

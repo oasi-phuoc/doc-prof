@@ -1,6 +1,6 @@
 import { numberToFrench } from '@/francais/french-numbers'
 import { countingDotPattern, countingTypes, type CountingActivity } from './counting'
-import { control, numericQuestionModel } from './libre-question-values'
+import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 
 const types = new Set<string>(Object.values(countingTypes))
@@ -21,7 +21,8 @@ export function countingValueEditor(item: MathItem) {
     ([start, step, ...positions]) => {
       const blanks = positions.map(n => n - 1).sort((a, b) => a - b)
       if (new Set(blanks).size !== blanks.length || blanks.some(position => data.known.includes(position))) return 'Choisissez des positions libres et distinctes.'
-      return update({ ...data, start: start!, step: step!, blanks }, blanks.map(position => start! + position * step!).join(' ; '))
+      return update({ ...data, start: start!, step: step!, blanks },
+        [...(data.form === 'interval' ? [step!] : []), ...blanks.map(position => start! + position * step!)].join(' ; '))
     })
   }
   if (data.kind === 'place') {
@@ -31,7 +32,8 @@ export function countingValueEditor(item: MathItem) {
       if (new Set([value, ...wrong]).size !== wrong.length + 1) return 'Utilisez des nombres distincts pour les choix.'
       let i = 0
       return update({ ...data, value: value!, candidates: data.form === 'choice'
-        ? data.candidates.map(n => n === data.value ? value! : wrong[i++]!) : data.candidates }, String(value))
+        ? data.candidates.map(n => n === data.value ? value! : wrong[i++]!) : data.candidates },
+        data.writingVariant === 'completer' ? `${Math.floor(value! / 10)} dizaines · ${value! % 10} unités` : String(value))
     })
   }
   if (data.kind === 'matching') {
@@ -39,7 +41,7 @@ export function countingValueEditor(item: MathItem) {
       if (new Set(numbers).size !== numbers.length) return 'Utilisez des nombres distincts.'
       return update({ ...data, left: data.left.map((entry, i) => ({ ...entry, value: numbers[i]! })),
         right: data.right.map(entry => ({ ...entry, value: numbers[data.left.findIndex(left => left.value === entry.value)] ?? entry.value })) }, numbers.join(' ; '))
-    })
+    }, mathObjects('Paire', 'Paires à relier', data.left.length))
   }
   const wordNumbers = data.words.map(word => word.number)
   const extras = data.bank.filter(value => !wordNumbers.includes(value))

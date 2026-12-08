@@ -60,6 +60,13 @@
 .count-panels { display: grid; flex: 1; grid-template-columns: repeat(var(--count-panels), minmax(0,1fr)); grid-auto-rows: 1fr; gap: .55em; }
 .count-panels[data-sequential] { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
 .count-panel { flex: 1 1 auto; padding: 20px; border: 1px solid #8a9bad; border-radius: .38em; background: #f5f9fc; text-align: center; }
+.count-collections[data-counting-template="moutons"] .count-panel {
+  padding: min(2.5%, 4mm);
+  border-color: #9cae82;
+  background: radial-gradient(ellipse at 25% 20%, #f2f6dc, transparent 65%),
+    radial-gradient(ellipse at 70% 75%, #dfebc1, transparent 60%), #e7efce;
+  print-color-adjust: exact;
+}
 .count-panel-step:nth-child(3n+2) .count-panel,
 :is([data-collection-grid="formes"], [data-collection-grid="confettis"], [data-collection-grid="verger"]) .exercise-item:nth-child(3n+2) .count-panel { background: #fff8e9; }
 .count-panel-step:nth-child(3n) .count-panel,

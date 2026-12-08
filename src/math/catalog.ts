@@ -8,7 +8,7 @@ import { falcProblemTypes } from './falc-problems'
 import { COMPARISON_TOPIC, comparisonTypes } from './comparison'
 import { ADDITION_MENTAL, ADDITION_MENTAL_VARIANTS, SUBTRACTION_MENTAL, LEGACY_HEXAGON_ADDITION } from './arithmetic-pictures'
 import { mentalTypes, squirrelInstruction, TRAIL_MAX_COUNT } from './mental-practice'
-import { COUNTING_TOPIC, ENUMERATION_TOPIC } from './counting'
+import { countingTypes } from './counting'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
 import { additionPicturePractices, comparisonPractices, countingPractices, decompositionPractices, legacyAdditionMazePractice, legacyPyramidBricksPractice, legacyTwentyCardsPractice, measurementPractices, multiplicationPicturePractices, subtractionPicturePractices } from './picture-exercise-catalog'
 import { LOGISTIQUE_EVALUATION_DOMAIN, LOGISTIQUE_PQ_DOMAIN } from '@/logistique/domains'
@@ -87,8 +87,6 @@ export const topics: Topic[] = [
   { id: NUMBER_SEQUENCES_TOPIC, label: 'Suite de nombres', domain: 'algèbre' },
   { id: 'addition', label: 'Additions', domain: 'algèbre' },
   { id: 'soustraction', label: 'Soustractions', domain: 'algèbre' },
-  { id: COUNTING_TOPIC, label: 'Compter', domain: 'algèbre' },
-  { id: ENUMERATION_TOPIC, label: 'Dénombrement', domain: 'algèbre' },
   { id: 'estimation', label: 'Estimation et arrondi', domain: 'algèbre' },
   { id: 'multiplication', label: 'Multiplications', domain: 'algèbre' },
   { id: 'division', label: 'Divisions', domain: 'algèbre' },
@@ -231,6 +229,13 @@ const comparisonWorkshopPractices = Object.entries(COMPARISON_WORKSHOP_EXERCISES
 
 const archivedMathPractices = [
   ...comparisonWorkshopPractices.filter(({ id }) => id === SORT_NUMBERS),
+  ...countingPractices.filter(({ id }) => id === countingTypes.bubbles || id === countingTypes.interval || id === countingTypes.choice),
+  ...['compter', 'denombrement'].map(topic => {
+    const id = MATH_TOPIC_GLOSSARY_PREFIX + topic
+    const count = mathGlossaryBank(id)!.length
+    return t(id, 'nombres', 'Glossaire', 'Notions du thème avec des définitions et des illustrations.', '', 'texte',
+      { preferredCount: count, maxCount: count, preferredColumns: 1, supportsNumberRange: false })
+  }),
   t(LEGACY_ADDITION_COLUMN, 'addition', 'En colonnes (à poser)', 'Poser les nombres dans le tableau.',
     ADDITION_COLUMN_VARIANTS['a-poser'].instruction, 'colonne-vide', { preferredColumns: 3, preferredCount: 12 }),
   ...Object.entries(LEGACY_ADDITION_TABLES).map(([id, variant]) => {
@@ -595,9 +600,10 @@ export const exerciseTypes: ExerciseType[] = [
     'texte',
     { preferredColumns: 1 },
   ),
+  countingPractices.find(({ id }) => id === countingTypes.french)!,
   t(COUNT_COLLECTIONS, 'nombres', 'Dénombrer des collections', 'Compter, dessiner, entourer et comparer des collections illustrées.',
     '', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: COUNTING_CASES.length, supportsNumberRange: false }),
-  geometryWorkshopType(LARGE_COLLECTIONS, COUNTING_TOPIC, 'Compter en images', 'Dénombrer des moutons, des petits carrés, des billes et des feuilles.', 4, 24),
+  geometryWorkshopType(LARGE_COLLECTIONS, 'nombres', 'Compter en images', 'Dénombrer des petits carrés, des billes et des feuilles.', 3, 24),
   geometryWorkshopType(BASE_TEN_EXCHANGES, 'nombres', 'Échanges et groupements', 'Compter des blocs et de l’argent ou faire des échanges.', 4, 24),
   geometryWorkshopType(NUMBER_TAGS, 'nombres', 'Relier les étiquettes', 'Associer des écritures différentes du même nombre.', 8, 24),
   geometryWorkshopType(THROWING_GAME, 'nombres', 'Jeu de lancers', 'Calculer les points obtenus dans des cases de 1, 10 et 100 points.', 1, THROWING_GAME_MAX_QUESTIONS),
@@ -697,7 +703,7 @@ export const exerciseTypes: ExerciseType[] = [
   t(mentalTypes.sums, COMPARISON_TOPIC, 'Estimer des sommes · Vrai ou faux', 'Comparer et estimer des sommes.',
     'Coche Vrai ou Faux pour chaque phrase. Fais-le sans poser les calculs.',
     'texte', { preferredColumns: 1, preferredCount: 5, maxCount: 25, supportsNumberRange: false }),
-  ...countingPractices,
+  ...countingPractices.filter(({ id }) => id !== countingTypes.french && id !== countingTypes.bubbles && id !== countingTypes.interval && id !== countingTypes.choice),
   ...measurementPractices,
   ...worksheetPracticeTypes.filter(({ id }) => !archivedWorksheetPracticeIds.has(id)),
   ...measurementWorkshopTypes,

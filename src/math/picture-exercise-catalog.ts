@@ -1,5 +1,7 @@
 import { COMPARISON_PORTRAIT_LIMIT, comparisonTypes as c, COMPARISON_TOPIC, portraitComparisonInstruction, REPLACEMENT_DIGITS } from './comparison'
-import { countingTypes as n, COUNTING_TOPIC, ENUMERATION_TOPIC } from './counting'
+import { countingTypes as n, FRENCH_COUNTING_INSTRUCTION, MATCHING_PAIRS_DEFAULT, MATCHING_PAIRS_MAX,
+  NUMBER_LINE_COUNTING_VARIANTS, NUMBER_WRITING_INSTRUCTIONS } from './counting'
+import { NUMBER_SEQUENCES_TOPIC } from './numeracy-workshop'
 import { measurementTypes as g, MEASUREMENT_TOPIC } from './measurement-pictures'
 import { beeMazeInstruction, blackjackInstruction, feederInstruction, pictureMathTypes as p } from './arithmetic-pictures'
 import type { ExerciseType } from './types'
@@ -38,16 +40,16 @@ export const comparisonPractices = [
 ]
 
 export const countingPractices = [
-  practice(n.dots, COUNTING_TOPIC, 'Les nombres à relier', 'Commence par le plus petit nombre. Relie les points dans l’ordre. Relie le dernier point au premier.', 1, 3),
-  practice(n.bubbles, COUNTING_TOPIC, 'Complète les bulles', 'Chaque graduation vaut 1. Observe les nombres déjà écrits. Complète les bulles vides.', 4, 6),
-  practice(n.arrow, COUNTING_TOPIC, 'La bonne place', 'Lis les nombres sur la droite. Compte les graduations une par une. Écris dans la case le nombre indiqué par la flèche.', 6, 7),
-  practice(n.interval, COUNTING_TOPIC, 'L’écart entre les graduations', 'Observe les nombres déjà écrits. Écris le pas dans le rond. Puis complète les étiquettes.', 4, 6),
-  practice(n.french, COUNTING_TOPIC, 'Compter en français', 'Écris chaque nombre en lettres dans la grille. Suis les flèches. Mets une lettre par case. Tu peux t’aider de la liste de mots. Certains mots ne servent pas.', 1),
-  practice(n.matching, ENUMERATION_TOPIC, 'Relier le même nombre', 'Lis les cases. Relie les deux cases qui montrent le même nombre.', 1),
-  practice(n.write, ENUMERATION_TOPIC, 'Écrire les nombres', 'Lis les dizaines et les unités. Écris le nombre en chiffres.', 8, 12),
-  practice(n.choice, ENUMERATION_TOPIC, 'Entourer le bon nombre et compléter',
+  practice(n.dots, 'nombres', 'Les nombres à relier', 'Commence par le plus petit nombre. Relie les points dans l’ordre. Relie le dernier point au premier.', 1, 3),
+  practice(n.bubbles, NUMBER_SEQUENCES_TOPIC, 'Complète les bulles', NUMBER_LINE_COUNTING_VARIANTS.bulles.instruction, 4, 6),
+  practice(n.arrow, NUMBER_SEQUENCES_TOPIC, 'La bonne place', 'Lis les nombres sur la droite. Compte les graduations une par une. Écris dans la case le nombre indiqué par la flèche.', 6, 7),
+  practice(n.interval, NUMBER_SEQUENCES_TOPIC, 'L’écart entre les graduations', NUMBER_LINE_COUNTING_VARIANTS.ecart.instruction, 4, 6),
+  practice(n.french, 'nombres', 'Compter en français', FRENCH_COUNTING_INSTRUCTION, 1),
+  practice(n.matching, 'nombres', 'Relier le même nombre', 'Lis les cases. Relie les deux cases qui montrent le même nombre.', MATCHING_PAIRS_DEFAULT, MATCHING_PAIRS_MAX),
+  practice(n.write, 'nombres', 'Écrire les nombres', NUMBER_WRITING_INSTRUCTIONS.ecrire, 8, 12),
+  practice(n.choice, 'nombres', 'Entourer le bon nombre et compléter',
     'Quand les dizaines et les unités sont données, entoure le bon nombre. Quand un nombre est déjà entouré, écris ses dizaines et ses unités.', 8, 12),
-  practice(n.tiles, ENUMERATION_TOPIC, 'Les carrelages',
+  practice(n.tiles, 'nombres', 'Les carrelages',
     'Un groupe de 10 catelles fait une dizaine. Lis chaque phrase. Écris les dizaines et les unités, ou écris le nombre total de catelles.', 6, 8),
 ]
 

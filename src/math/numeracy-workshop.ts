@@ -1,6 +1,7 @@
 import { comparisonTypes, portraitComparisonVariants, selectionComparisonVariants } from './comparison'
 import { calcBound, distinctRangeValues, noWorksheetValues, roundToPlaces, type NumberRange } from './difficulty'
 import { fmt } from './column-arith'
+import { countingItems, countingTypes, NUMBER_LINE_COUNTING_VARIANTS, NUMBER_WRITING_VARIANTS } from './counting'
 import { doughVariants, measurementTypes } from './measurement-pictures'
 import { NUMBER_RIDDLE_INSTRUCTION, NUMBER_RIDDLE_MAX_QUESTIONS, numberRiddle, numberRiddleOrder } from './number-riddles'
 import { int, pick, shuffle, type Rng } from './rng'
@@ -49,7 +50,9 @@ export const COMPARISON_WORKSHOP_EXERCISES = {
 export const NUMERACY_VARIANTS = {
   [BASE_TEN_EXCHANGES]: { blocs: 'Compter les pièces', argent: 'Échanger des billets et des pièces', somme: 'Somme des billets et des pièces' },
   [NUMBER_DECOMPOSITION]: { guidee: 'Aide sous les nombres', ligne: 'Exemple puis un seul trait' },
-  [NUMBER_LINE]: { fleches: 'Lire les flèches', intervalles: 'Colorier les intervalles', traits: 'Colorier les graduations' },
+  [NUMBER_LINE]: { bulles: 'Complète les bulles', ecart: 'L’écart entre les graduations', fleches: 'Lire les flèches',
+    intervalles: 'Colorier les intervalles', traits: 'Colorier les graduations' },
+  [countingTypes.write]: NUMBER_WRITING_VARIANTS,
   [SORT_NUMBERS]: { croissant: 'Du plus petit au plus grand', decroissant: 'Du plus grand au plus petit' },
   [FIND_EXTREME]: { petit: 'Le plus petit', grand: 'Le plus grand' },
   [comparisonTypes.girls]: portraitComparisonVariants,
@@ -262,6 +265,10 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
   configuredComparisonNumberCount?: number, comparisonPlainNumbers?: boolean, difficulty: Difficulty = 'moyen',
   range?: NumberRange): { instruction:string; items:MathItem[] } | undefined {
   if(!isNumberWorkshop(type))return undefined
+  if (type === NUMBER_LINE && (variant === 'bulles' || variant === 'ecart')) {
+    const { type: countingType, instruction } = NUMBER_LINE_COUNTING_VARIANTS[variant]
+    return { instruction, items: countingItems(countingType, count, rng, undefined, range) ?? [] }
+  }
   const max = range?.max ?? calcBound(difficulty)
   const min = range?.min ?? 0
   const selected = comparisonWorkshopVariant(type, variant) ?? variant ?? (type === NUMBER_LINE ? 'fleches' : 'blocs')
@@ -320,7 +327,7 @@ export function numeracyItems(type:string,count:number,rng:Rng,variant?:string,i
       return {kind:'axis',variant:selected,start,step,divisions,major:selected==='traits'?10:selected==='intervalles'?2:10,marks}
     }
     if(type===LARGE_COLLECTIONS){
-      const subject=(['moutons','carres','billes','feuilles'] as const)[i%4]!
+      const subject=(['carres','billes','feuilles'] as const)[i%3]!
       return {kind:'collection',subject,number:subject==='billes'?int(rng,165,192):int(rng,113,194),...(subject==='billes'?{goal:203}:{})}
     }
     if(type===BASE_TEN_EXCHANGES){

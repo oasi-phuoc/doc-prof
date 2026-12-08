@@ -456,8 +456,9 @@ export function WorksheetSheet({
           const blockHeading = block.title
           const mentalExample = isMentalArithmetic(block.exerciseType)
             ? mentalArithmeticSettings(block.exerciseType, block.additionMentalVariant).example : undefined
-          const showBlockTitle = !acmActivity || !showHeader ||
-            (institutional.documentTitle.trim() || page.title) !== blockHeading
+          const onlySheep = block.items.length > 0 && block.items.every(item => item.countingCase?.id === 'moutons')
+          const showBlockTitle = !onlySheep &&
+            (!acmActivity || !showHeader || (institutional.documentTitle.trim() || page.title) !== blockHeading)
           const sideProblemInstruction = cfrSideProblemInstruction(block)
           const cscCopy = sideProblemInstruction == null && block.instruction && (/^tcm-c(?:sc|fr)-/.test(block.exerciseType) || block.exerciseType.startsWith('tpm-decompose')) ? cscSheetCopy(block.exerciseType, block.instruction) : null
           const collection = block.items[0]?.countingCase

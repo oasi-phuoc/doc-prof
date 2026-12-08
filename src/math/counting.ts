@@ -1,9 +1,8 @@
 import { numberToFrench } from '@/francais/french-numbers'
+import { noWorksheetValues, type NumberRange } from './difficulty'
 import { createRng, int, shuffle, type Rng } from './rng'
 import type { MathItem } from './types'
 
-export const COUNTING_TOPIC = 'compter'
-export const ENUMERATION_TOPIC = 'denombrement'
 export const countingTypes = {
   dots: 'compter-points-a-relier',
   bubbles: 'compter-bulles',
@@ -16,6 +15,32 @@ export const countingTypes = {
   tiles: 'denombrement-carrelages',
 } as const
 export const FRENCH_COUNTING_CASES = 25
+export const FRENCH_COUNTING_INSTRUCTION = 'Écrivez les nombres en lettres dans la grille. Suivez les flèches. Mettez une lettre par case. Aidez-vous des mots proposés sous la grille.'
+export const NUMBER_LINE_COUNTING_VARIANTS = {
+  bulles: { type: countingTypes.bubbles, instruction: 'Chaque graduation vaut 1. Observez les nombres déjà écrits. Complétez les bulles vides.' },
+  ecart: { type: countingTypes.interval, instruction: 'Observez les nombres déjà écrits. Écrivez le pas dans le rond, puis complétez les étiquettes.' },
+} as const
+export const MATCHING_PAIRS_DEFAULT = 6
+export const MATCHING_PAIRS_MAX = 12
+export const NUMBER_WRITING_VARIANTS = {
+  ecrire: 'Écrire le nombre', entourer: 'Entourer le nombre', completer: 'Compléter les dizaines et les unités',
+} as const
+export type NumberWritingVariant = keyof typeof NUMBER_WRITING_VARIANTS
+export const NUMBER_WRITING_INSTRUCTIONS: Record<NumberWritingVariant, string> = {
+  ecrire: 'Lisez les dizaines et les unités. Écrivez le nombre dans le cadre.',
+  entourer: 'Lisez les dizaines et les unités. Entourez le nombre qui correspond.',
+  completer: 'Lisez le nombre. Complétez les cases des dizaines et des unités.',
+}
+export const NUMBER_CHOICE_COUNTS = [3, 4, 5] as const
+export const countingChoices = (count?: number) => NUMBER_CHOICE_COUNTS.find(option => option === count) ?? 5
+
+export function numberWritingVariant(variant?: string): NumberWritingVariant {
+  return variant === 'entourer' || variant === 'completer' ? variant : 'ecrire'
+}
+
+export function matchingPairCount(count: number) {
+  return count < 2 ? MATCHING_PAIRS_DEFAULT : Math.min(MATCHING_PAIRS_MAX, count)
+}
 
 export type CrosswordWord = { number: number; word: string; x: number; y: number; dx: 0 | 1; dy: 0 | 1 }
 const key = (x: number, y: number) => `${x},${y}`
@@ -25,7 +50,8 @@ export type CountingActivity =
   | { kind: 'line'; form: 'bubbles' | 'arrow' | 'interval'; start: number; step: number; graduations: number; known: number[]; blanks: number[]; slope: number }
   | { kind: 'french'; caseIndex: number; words: CrosswordWord[]; bank: number[] }
   | { kind: 'matching'; left: NumberReading[]; right: NumberReading[] }
-  | { kind: 'place'; form: 'write' | 'choice' | 'tiles'; value: number; reversed: boolean; hideParts: boolean; candidates: number[]; showExample: boolean }
+  | { kind: 'place'; form: 'write' | 'choice' | 'tiles'; value: number; reversed: boolean; hideParts: boolean; candidates: number[];
+      showExample: boolean; writingVariant?: NumberWritingVariant }
 
 type NumberReading = { value: number; display: 'number' | 'words' | 'parts' | 'blocks' }
 type Point = readonly [number, number]
@@ -118,17 +144,59 @@ export function frenchCountingCase(caseIndex: number) {
   return result
 }
 
+export function nextFrenchCountingCase(rng: Rng, previous: number) {
+  const candidate = int(rng, 0, FRENCH_COUNTING_CASES - 2)
+  return candidate < previous ? candidate : candidate + 1
+}
+
+export function resizeCountingPairs(item: MathItem, fresh?: MathItem): MathItem {
+  const previous = item.counting
+  const next = fresh?.counting
+  if (previous?.kind !== 'matching' || next?.kind !== 'matching' || previous.left.length === next.left.length) return item
+  const kept = previous.left.slice(0, next.left.length)
+  const keptValues = new Set(kept.map(({ value }) => value))
+  const extra = next.left.filter(({ value }) => !keptValues.has(value)).slice(0, next.left.length - kept.length)
+  const extraValues = new Set(extra.map(({ value }) => value))
+  const left = [...kept, ...extra]
+  const right = previous.right.filter(({ value }) => keptValues.has(value))
+  for (const entry of next.right.filter(({ value }) => extraValues.has(value))) {
+    right.splice(entry.value % (right.length + 1), 0, entry)
+  }
+  return { ...item, counting: { kind: 'matching', left, right }, answer: left.map(({ value }) => value).join(' ; ') }
+}
+
+export function resizeCountingChoices(item: MathItem, fresh?: MathItem): MathItem {
+  const previous = item.counting
+  const next = fresh?.counting
+  if (previous?.kind !== 'place' || next?.kind !== 'place' || !next.writingVariant) return item
+  const writing = { ...previous, form: next.form, writingVariant: next.writingVariant, hideParts: next.hideParts, reversed: false }
+  if (next.form === 'choice' && previous.candidates.length !== next.candidates.length) {
+    const kept = new Set([previous.value, ...previous.candidates.filter(value => value !== previous.value).slice(0, next.candidates.length - 1)])
+    for (const value of next.candidates) {
+      if (kept.size >= next.candidates.length) break
+      kept.add(value)
+    }
+    const retained = previous.candidates.filter(value => kept.has(value))
+    const additions = [...kept].filter(value => !retained.includes(value))
+    writing.candidates = [...retained, ...additions]
+  }
+  const answer = writing.hideParts ? `${Math.floor(writing.value / 10)} dizaines · ${writing.value % 10} unités` : String(writing.value)
+  return { ...item, counting: writing, answer }
+}
+
 function activity(counting: CountingActivity, answer: string): MathItem {
   return { layout: 'counting-activity', counting, answer }
 }
 
-export function countingItems(type: string, count: number, rng: Rng, caseIndex?: number): MathItem[] | undefined {
+export function countingItems(type: string, count: number, rng: Rng, caseIndex?: number, range?: NumberRange,
+  writingVariant?: NumberWritingVariant, choiceCount?: number): MathItem[] | undefined {
   const entry = Object.entries(countingTypes).find(([, id]) => id === type)
   if (!entry) return
   const kind = entry[0] as keyof typeof countingTypes
   const intervalOffset = kind === 'interval' ? int(rng, 0, 3) : 0
   const variants = kind === 'dots' ? shuffle(rng, Array.from({ length: DOT_COUNTING_CASES }, (_, i) => i)) : []
-  return Array.from({ length: count }, (_, index) => {
+  const singlePuzzle = kind === 'french' || kind === 'matching'
+  return Array.from({ length: singlePuzzle ? Math.min(1, count) : count }, (_, index) => {
     if (kind === 'dots') {
       const variant = variants[index % variants.length]!
       const scene = variant % dotScenes.length
@@ -137,20 +205,27 @@ export function countingItems(type: string, count: number, rng: Rng, caseIndex?:
     if (kind === 'french') {
       const selected = caseIndex ?? int(rng, 0, FRENCH_COUNTING_CASES - 1)
       const { words, bank } = frenchCountingCase(selected)
-      return activity({ kind, caseIndex: selected, words, bank }, words.map(({ number }) => numberToFrench(number)).join(', '))
+      return { ...activity({ kind, caseIndex: selected, words, bank }, words.map(({ number }) => numberToFrench(number)).join(', ')), hideItemNumber: true }
     }
     if (kind === 'matching') {
-      const numbers = shuffle(rng, Array.from({ length: 90 }, (_, i) => i + 10)).slice(0, 6)
+      const pairs = matchingPairCount(count)
+      const numbers = shuffle(rng, Array.from({ length: 90 }, (_, i) => i + 10)).slice(0, pairs)
       const forms = [['words', 'parts'], ['number', 'blocks'], ['parts', 'number'], ['number', 'parts'], ['words', 'number'], ['blocks', 'number']] as const
-      const left = numbers.map((value, i) => ({ value, display: forms[i]![0] }))
-      const right = shuffle(rng, numbers.map((value, i) => ({ value, display: forms[i]![1] })))
-      return activity({ kind, left, right }, numbers.join(' ; '))
+      const left = numbers.map((value, i) => ({ value, display: forms[i % forms.length]![0] }))
+      const right = shuffle(rng, numbers.map((value, i) => ({ value, display: forms[i % forms.length]![1] })))
+      return { ...activity({ kind, left, right }, numbers.join(' ; ')), hideItemNumber: true }
     }
     if (kind === 'bubbles' || kind === 'arrow' || kind === 'interval') {
       const slope = kind === 'arrow' ? 0 : [0, 0, -18, 15][index % 4]!
-      const step = kind === 'interval' ? [10, 2, 5, 10][(index + intervalOffset) % 4]! : 1
-      const start = kind === 'arrow' ? int(rng, 1, 8) * 10 - 3 : kind === 'interval' ? int(rng, 0, 16) * step : int(rng, 0, 41)
+      const preferredStep = kind === 'interval' ? [10, 2, 5, 10][(index + intervalOffset) % 4]! : 1
       const graduations = kind === 'arrow' ? 26 : kind === 'interval' ? 9 : index % 2 ? 19 : 15
+      const min = range ? Math.ceil(range.min) : 0
+      const max = range ? Math.floor(range.max) : Infinity
+      const step = preferredStep * (graduations - 1) <= max - min ? preferredStep
+        : [5, 2, 1].find(candidate => candidate < preferredStep && candidate * (graduations - 1) <= max - min)
+      if (!step) return noWorksheetValues()
+      const start = range ? int(rng, min, max - step * (graduations - 1))
+        : kind === 'arrow' ? int(rng, 1, 8) * 10 - 3 : kind === 'interval' ? int(rng, 0, 16) * step : int(rng, 0, 41)
       const known = kind === 'arrow' ? [3, 13, 23] : kind === 'interval' ? [2, 3, ...(index % 2 ? [4] : [])] :
         index % 4 === 0 ? [0, 2, 4, 5, 6, 7, 9, 10, 12, 13] : [4, 10]
       const blankOptions = Array.from({ length: graduations - 2 }, (_, i) => i + 1).filter((i) => !known.includes(i))
@@ -158,12 +233,20 @@ export function countingItems(type: string, count: number, rng: Rng, caseIndex?:
         kind === 'interval' ? [0, 1, 5, 6, 8] :
         index % 4 === 0 ? [1, 3, 8, 11, 14] : [0, 7, 14, graduations - 1].filter((i, n, all) => all.indexOf(i) === n)
       return activity({ kind: 'line', form: kind, start, step, graduations, known, blanks, slope },
-        blanks.map((at) => start + at * step).join(' ; '))
+        [...(kind === 'interval' ? [step] : []), ...blanks.map((at) => start + at * step)].join(' ; '))
     }
     const value = int(rng, 1, 99)
     const swapped = value % 10 * 10 + Math.floor(value / 10)
     const fillers = shuffle(rng, Array.from({ length: 99 }, (_, i) => i + 1)).filter((n) => n !== value && n !== swapped)
-    const candidates = shuffle(rng, swapped === value ? [value, ...fillers.slice(0, 3)] : [value, swapped, ...fillers.slice(0, 2)])
+    const size = writingVariant === 'entourer' ? countingChoices(choiceCount) : 4
+    const near = swapped === value ? [] : [swapped]
+    const candidates = shuffle(rng, [value, ...near, ...fillers.slice(0, size - 1 - near.length)])
+    if (writingVariant) {
+      const form = writingVariant === 'entourer' ? 'choice' : 'write'
+      const hideParts = writingVariant === 'completer'
+      return activity({ kind: 'place', form, value, reversed: false, hideParts, candidates, showExample: false, writingVariant },
+        hideParts ? `${Math.floor(value / 10)} dizaines · ${value % 10} unités` : String(value))
+    }
     return activity({ kind: 'place', form: kind, value, reversed: index % 2 === 1,
       hideParts: kind === 'choice' ? index % 3 === 2 : kind === 'tiles' && index % 2 === 0, candidates, showExample: index === 0 }, String(value))
   })

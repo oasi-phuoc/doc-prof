@@ -15,6 +15,7 @@ import { isGrammarCoType } from '@/grammaire/exercises/co-themes'
 import { isTpfFamilyDomain, tcfNiveauForConfig, TCF_B1_DOMAIN } from '@/tcf/catalog'
 import { buildTpfFamilyTestPages, nextLastPoExercise } from '@/tcf/generate'
 import { buildPage, buildWorksheets } from '@/math/generate'
+import { countingTypes } from '@/math/counting'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
 import { createRng, pick, randomSeed } from '@/math/rng'
 import { tpfPlacementExercises } from '@/tcf/tpf-content'
@@ -346,6 +347,12 @@ export function useGenerateActions({
     const profile = liveEditorProfile(page.domain, block.exerciseType, half ? 'a5-double-landscape' : 'a4-portrait', block.grammarPresentation)
     if (hasLockedItems(block) && profile !== 'grammaire-graduee' && !hasFlatRegeneration(profile)) return page
     if (wholeSheet && block.a5RightLibre?.items.some(({ libreLocked }) => libreLocked)) return page
+    if (block.exerciseType === countingTypes.french) {
+      const ids = reserved ?? worksheetActivityIds(current)
+      const updated = rerollFlatActivity(page, index, targetBlock, seed, nextSeed, ids, target, half)
+      return wholeSheet && a5Worksheets
+        ? rerollFlatActivity(updated, index, targetBlock, seed, nextSeed, ids, undefined, 'right') : updated
+    }
     if (profile === 'grammaire-graduee') {
       const base = seed + index * 7919 + targetBlock * 10007
       try {

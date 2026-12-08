@@ -24,6 +24,8 @@ import { COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, geometryWorkshopItems, isG
 import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
+import { countingItems, countingTypes, NUMBER_WRITING_INSTRUCTIONS, numberWritingVariant, resizeCountingPairs,
+  resizeCountingChoices } from './counting'
 import { COUNT_COLLECTIONS, countingCollectionPageSize, groupCountingCollectionSupports } from './counting-collections'
 import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticSettings,
   beeMazeInstruction, blackjackInstruction, feederDecoyCount, feederInstruction, isFeederDefaultInstruction, pictureMathTypes, pyramidRows } from './arithmetic-pictures'
@@ -186,6 +188,12 @@ function buildSingleBlock(
   const values = math ? worksheetValueRange(config) : undefined
   const range = values ?? numberRangeFrom(config)
   const fallbackTitle = type?.label ?? topic?.label ?? 'Exercices'
+  if (config.exerciseType === countingTypes.write) {
+    const variant = numberWritingVariant(config.numeracyVariant)
+    return { title: fallbackTitle, instruction: NUMBER_WRITING_INSTRUCTIONS[variant],
+      items: countingItems(config.exerciseType, Math.min(config.count, type?.maxCount ?? config.count), rng,
+        undefined, undefined, variant, config.countingChoiceCount) ?? [] }
+  }
   if (values && config.numberLibre && worksheetValueError(config)) return {
     title: fallbackTitle, instruction: '', items: [noWorksheetValues()],
   }
@@ -595,7 +603,8 @@ function isInfoPageType(typeId: string): boolean {
 }
 
 function isUnnumberedExercise(typeId: string): boolean {
-  return [REAL_MAP_TYPE, COMPLETE_GRID_SQUARES, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, COPY_FIGURES_WORKSHOP, measurementTypes.weights].includes(typeId) ||
+  return [REAL_MAP_TYPE, COMPLETE_GRID_SQUARES, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, COPY_FIGURES_WORKSHOP,
+    measurementTypes.weights, countingTypes.french, countingTypes.matching].includes(typeId) ||
     isInfoPageType(typeId)
 }
 
@@ -695,12 +704,15 @@ export function buildPage(
       ? resizeSchoolColumns(selectedItems, block.additionColumnDigits)
       : block.exerciseType === FISHING_ADDITION ? selectedItems.slice(0, 1)
       : needsPyramidExample ? [...result.items.slice(0, 1), ...selectedItems] : selectedItems
-    const numbered = !isTheory && !isTopicGlossary && !isJeux && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
+    const sheepOnly = rawItems.length > 0 && rawItems.every(item => item.countingCase?.id === 'moutons')
+    const numbered = !isTheory && !isTopicGlossary && !isJeux && !sheepOnly && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
     const exerciseIndex = numbered ? block.exerciseNo ?? exerciseCursor : 0
     if (numbered) exerciseCursor = Math.max(exerciseCursor, exerciseIndex + activityNumberSpan(block.exerciseType, rawItems))
     const glossaryBank = mathGlossaryBank(block.exerciseType)
     const alphaKind = page.domain === 'alphabetisation' ? parseAlphaType(block.exerciseType)?.kind : undefined
     const items = rawItems.map<MathItem>((originalItem, index) => {
+      if (block.exerciseType === countingTypes.matching) originalItem = resizeCountingPairs(originalItem, result.items[index])
+      if (block.exerciseType === countingTypes.write) originalItem = resizeCountingChoices(originalItem, result.items[index])
       const riddle = block.exerciseType === NUMBER_RIDDLES && originalItem.numberWorkshop?.kind === 'group'
       const sourceItem = block.exerciseType === BAG_ADD ? normalizeBagAddition(originalItem)
         : block.exerciseType === FISHING_ADDITION ? normalizeFishingAddition(originalItem, block.fishingDecoyCount, block.fishingRodCount, result.items[index]?.illustratedArithmetic)

@@ -12,6 +12,8 @@ export const CONFETTI_BOWL_LETTERS = 'ABCDEFGHI'
 export const CONFETTI_BOWL_DEFAULT = 4
 export const COUNT_TEN_GROUP_MAX = 8
 export const NARROW_COUNTING_SYMBOL_HEIGHT = .36
+const SHEEP_MIN = 1
+const SHEEP_MAX = 200
 
 export function scatterPaintPots(count: number, rng: Rng) {
   return scatterCountingObjects(count, 3.5, rng, .9)
@@ -51,7 +53,7 @@ export const COUNT_PICTURES = {
 } as const
 
 type CollectionPictureSet = 'classroom-house' | 'classroom-fish' | 'winter-hat' | 'winter-mitten' | 'completion-star' |
-  'pair-shoe' | 'egg-group' | 'basket-apple' | 'basket-fruit' | 'paint-pot' | 'paint-brush' | 'space-star' | 'space-moon'
+  'pair-shoe' | 'egg-group' | 'basket-apple' | 'basket-fruit' | 'paint-pot' | 'paint-brush' | 'space-star' | 'space-moon' | 'mouton'
 type CollectionPictureVariant = `${CollectionPictureSet}-${number}`
 type PaintPotColor = 'red' | 'green' | 'blue'
 type PaintPotPicture = `paint-pot-${'empty' | 'filled'}-${PaintPotColor}`
@@ -73,7 +75,7 @@ export function matchingPaintPots(original: CountIcon = 'pot'): { pot: PaintPotP
 }
 
 export function countPictureSource(icon: CountIcon) {
-  if (/^(classroom|winter|pair-shoe|egg-group|basket|paint|space|completion-star|enfant)-/u.test(icon)) return `${COLLECTION_ART}${icon}.webp`
+  if (/^(classroom|winter|pair-shoe|egg-group|basket|paint|space|completion-star|enfant|mouton)-/u.test(icon)) return `${COLLECTION_ART}${icon}.webp`
   return COUNT_PICTURES[icon as keyof typeof COUNT_PICTURES]
 }
 type Tiles = { icon: CountIcon; count: number }
@@ -160,6 +162,7 @@ const INSTRUCTION_PICTURES = new Map<string, CountIcon>([
   ['pinceaux', 'brush'], ['carré', 'square'], ['cœur', 'heart'], ['triangle', 'triangle'],
   ['pomme', 'apple'], ['pommier', 'tree'], ['poisson', 'fish'], ['maison', 'house'],
   ['mouche', 'fly'], ['grenouille', 'frog'],
+  ['mouton', 'mouton-1'],
   ['bonnet', 'hat'], ['moufle', 'mitten'], ['dauphin', 'dolphin'], ['orque', 'orca'],
   ['requin', 'shark'], ['otarie', 'seal'], ['chaussure', 'pair-shoe-1'], ['œuf', 'egg-group-1'],
   ...BASKET_FRUITS.map(([fruit], index): [string, CountIcon] => [fruit, `basket-fruit-${index + 1}`]),
@@ -196,6 +199,13 @@ function pictureVariants(set: CollectionPictureSet, count: number, rng: Rng) {
 export const CONFETTI_INSTRUCTION = 'Dessinez les confettis dans les cadres vides et comptez les confettis.'
 
 export const COUNTING_CASES = [
+  {
+    id: 'moutons',
+    title: 'Les moutons dans le pré',
+    instructions: ['Comptez les moutons dans le pré.'],
+    panels: [panel('Le pré', 'mouton-1', 120)],
+    questions: [{ text: 'Combien y a-t-il de moutons ?', answer: 120 }],
+  },
   {
     id: 'espace',
     title: 'Dans l’espace',
@@ -418,7 +428,7 @@ export function countingCollectionQuestionLimit(id?: string): number | undefined
 }
 
 export function countingCollectionPageSize(id?: string, a5 = false) {
-  if (id === 'pommes-a-partager' || id === 'dessins' || id === 'pommier-le-plus-charge' || isCountingCollectionSupportTemplate(id)) return 1
+  if (id === 'moutons' || id === 'pommes-a-partager' || id === 'dessins' || id === 'pommier-le-plus-charge' || isCountingCollectionSupportTemplate(id)) return 1
   if (id === 'tableau-de-formes') return 2
   if (id === 'groupes-de-dix') return COUNT_TEN_GROUP_MAX
   if (isCountingCollectionCardTemplate(id)) return 8
@@ -477,6 +487,10 @@ function varyCountingCase(entry: CountingCase, rng: Rng, index: number, quantity
   const answers = (counts: readonly (number | string)[]) =>
     entry.questions?.map((question, i) => ({ ...question, answer: counts[i] ?? question.answer }))
   switch (entry.id) {
+    case 'moutons': {
+      const count = quantity('moutons', 'Nombre de moutons', int(rng, 113, 194), SHEEP_MIN, SHEEP_MAX)
+      return { ...entry, panels: [{ ...entry.panels[0]!, contents: pictureVariants('mouton', count, rng) }], questions: answers([count]) }
+    }
     case 'espace': {
       const world = pick(rng, SPACE_WORLDS)
       const planetTotal = quantity('planetes', `Images de ${world.name}`, withExtras(a + b), 1, 40)
@@ -884,6 +898,7 @@ export function countingCollectionItems(count: number, rng: Rng, templateId?: st
     const panels = exercise.panels.map(part => {
       if (part.base || part.basket || part.circle || part.draw || part.shelf) return part
       const count = part.contents.reduce((sum, group) => sum + group.count, 0)
+      if (exercise.id === 'moutons') return { ...part, scatterLayout: scatterCountingObjects(count, .83, rng, .53) }
       if (exercise.id === 'pinceaux') return { ...part, scatterLayout: scatterPaintPots(count, rng) }
       const scatterHeight = wide ? undefined : NARROW_COUNTING_SYMBOL_HEIGHT
       return count > 1 ? { ...part, scatterLayout: scatterCountingObjects(count, wide ? 3 : 1.6, rng, scatterHeight) } : part

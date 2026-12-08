@@ -6,10 +6,12 @@ const { load, root } = createRequire(import.meta.url)('../../scripts/gattegno-lo
 const { exerciseTypeById, topics, typesForTopic } = load(root + '/src/math/catalog.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 const { comparisonTypes, COMPARISON_THEORY, compareSign, comparisonItems } = load(root + '/src/math/comparison.ts')
-const { COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, numeracyItems } = load(root + '/src/math/numeracy-workshop.ts')
-const { countingTypes, frenchCountingCase, FRENCH_COUNTING_CASES, countingItems, countingDotPattern, DOT_COUNTING_CASES } = load(root + '/src/math/counting.ts')
+const { COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopExercise, NUMBER_LINE, NUMERACY_VARIANTS, numeracyItems } = load(root + '/src/math/numeracy-workshop.ts')
+const { countingTypes, frenchCountingCase, FRENCH_COUNTING_CASES, countingItems, countingDotPattern, DOT_COUNTING_CASES, resizeCountingPairs } = load(root + '/src/math/counting.ts')
 const { measurementTypes, measurementPictures, paperFigureArea } = load(root + '/src/math/measurement-pictures.ts')
 const { pictureMathTypes, pictureMathItems } = load(root + '/src/math/arithmetic-pictures.ts')
+const { pageBlocks } = load(root + '/src/math/page-model.ts')
+const { mathTopicVariants } = load(root + '/src/components/generator/math-topic-variants.ts')
 function read(type, seed, caseIndex, count = exerciseTypeById[type].preferredCount) {
   const rng = createRng(seed)
   return comparisonItems(type, count, rng) ?? countingItems(type, count, rng, caseIndex)
@@ -22,7 +24,8 @@ test('les nouvelles activités ont une consigne et un corrigé pour chaque quest
     const { instruction, preferredCount } = exerciseTypeById[type]
     assert(instruction.endsWith('.') || instruction.endsWith('?'), type)
     const items = read(type, 63)
-    assert.equal(items.filter(item => !(item.pictureMath?.kind === 'pyramid' && item.pictureMath.example)).length, preferredCount, type)
+    assert.equal(items.filter(item => !(item.pictureMath?.kind === 'pyramid' && item.pictureMath.example)).length,
+      type === countingTypes.matching ? 1 : preferredCount, type)
     assert(items.every((item) => item.answer), type)
   }
 })
@@ -171,6 +174,42 @@ test('les 25 grilles ont des listes de mots distinctes et des croisements de let
   }
   assert.equal(inventories.size, 25)
   assert.equal(read(countingTypes.french, 13, 24)[0].counting.caseIndex, 24)
+  assert.equal(read(countingTypes.french, 13, undefined, 25).length, 1)
+  assert.deepEqual(mathTopicVariants(countingTypes.french), [{}])
+})
+
+test('les exercices déplacés sont accessibles dans leur nouveau thème', () => {
+  const natural = typesForTopic('nombres').map(({ id }) => id)
+  assert.equal(natural[natural.indexOf('nombres-denombrer-collections') - 1], countingTypes.french)
+  const position = natural.indexOf('nombres-position')
+  assert.equal(natural[position - 1], countingTypes.matching)
+  assert.equal(natural[position + 1], countingTypes.write)
+  assert(natural.includes(countingTypes.tiles))
+  assert(natural.includes('math-glossaire-nombres'))
+  assert(!topics.some(({ id }) => id === 'compter' || id === 'denombrement'))
+  const previous = { domain: 'algèbre', topic: 'compter', exerciseType: countingTypes.bubbles, extraBlocks: [
+    { topic: 'denombrement', exerciseType: countingTypes.choice },
+  ] }
+  assert.deepEqual(pageBlocks(previous).map(({ topic }) => topic), ['suites-nombres', 'nombres'])
+  assert.deepEqual(Object.keys(NUMERACY_VARIANTS[NUMBER_LINE]).slice(0, 3), ['bulles', 'ecart', 'fleches'])
+  for (const [variant, form] of [['bulles', 'bubbles'], ['ecart', 'interval']]) {
+    const { items } = numeracyItems(NUMBER_LINE, 4, createRng(87), variant, undefined, undefined, undefined, undefined,
+      'facile', { min: 10, max: 100, decimals: false })
+    assert(items.every(({ counting }) => counting.form === form && counting.start >= 10 && counting.start + (counting.graduations - 1) * counting.step <= 100))
+  }
+})
+
+test('le nombre de paires et le nombre de choix sont réglables indépendamment', () => {
+  const [short] = read(countingTypes.matching, 31, undefined, 3)
+  const [long] = read(countingTypes.matching, 32, undefined, 12)
+  const resized = resizeCountingPairs(short, long).counting
+  assert.equal(resized.left.length, 12)
+  assert.deepEqual(resized.left.slice(0, 3), short.counting.left)
+  assert.deepEqual(new Set(resized.left.map(({ value }) => value)), new Set(resized.right.map(({ value }) => value)))
+  for (const count of [3, 4, 5]) {
+    const items = countingItems(countingTypes.write, 10, createRng(15), undefined, undefined, 'entourer', count)
+    assert(items.every(({ counting }) => new Set(counting.candidates).size === count && counting.candidates.includes(counting.value)))
+  }
 })
 
 test('les solutions restent cohérentes quand le tirage change', () => {
