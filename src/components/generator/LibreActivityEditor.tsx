@@ -15,6 +15,8 @@ import {
 import { GameContentPanel } from '@/jeux/GameContentPanel'
 import { DEFAULT_GAME_FONT_SIZE } from '@/jeux/font-size'
 import { TcfExerciseEditor } from '@/tcf/TcfExerciseEditor'
+import { TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
+import { cfrMatchingFor } from '@/tcf/cfr-ce-documents'
 import type { TcfExercise, TcfNiveau } from '@/tcf/types'
 import { isLogistiqueReferenceType, logistiqueModules, logistiquePresentationFor, logistiqueType } from '@/logistique/catalog'
 import { logistiqueQuestionItems, logistiqueQuestionPhotos } from '@/logistique/generate'
@@ -310,6 +312,10 @@ export function LibreActivityEditor({
   const societeTrueFalse = Boolean(societySource?.statements?.length) && activeBlock.grammarCoFormat === 'true-false'
   const statements = societeTrueFalse ? activeBlock.societeCoStatements ?? societySource?.statements : undefined
   const tcfInformation = liveTcfInformation && activeItems.find(({ tcf }) => tcf?.kind === 'informations')
+  const reglement = activeBlock.exerciseType === TCF_REGLEMENT_TYPE
+    ? renderedBlock?.items.find(({ tcf }) => tcf?.kind === 'ce_reglement')?.tcf : undefined
+  const tcfReading = renderedExercise ?? tcfSupportExercise(renderedBlock?.items)
+  const cfrMatching = activeSheet?.domain === 'tcf-cfr' && tcfReading?.competence === 'CE' && cfrMatchingFor(tcfReading)
   const scenario = liveGrammarScenario ? grammarScenarioFor(activeBlock.exerciseType) : undefined
   const grammarAudioTheme = isGrammaireExercise ? grammarCoThemeForType(activeBlock.exerciseType) : undefined
   const grammarAudioEntries = grammarAudioTheme
@@ -727,7 +733,17 @@ export function LibreActivityEditor({
           })}
         </section>
       )}
-      {isTcf && !liveTcfInformation ? (
+      {reglement?.kind === 'ce_reglement' ? (
+        <section className="quad-libre-block" aria-label="Panneaux et phrases du règlement">
+          {reglement.signs.map((sign, index) => <div className="tcf-editor-card" key={sign.id}>
+            <ImageField label={`Panneau ${index + 1}`} value={sign.src} durable
+              onChange={src => updatePage({ tcfReglementImages: { ...activeBlock.tcfReglementImages, [sign.id]: src } })} />
+            <TextField label={`Phrase du panneau ${index + 1}`} value={sign.text}
+              onChange={text => updatePage({ tcfReglementTexts: { ...activeBlock.tcfReglementTexts, [sign.id]: text } })} />
+          </div>)}
+        </section>
+      ) : null}
+      {isTcf && !liveTcfInformation && activeBlock.exerciseType !== TCF_REGLEMENT_TYPE ? (
         <TcfExerciseEditor
           live={liveTcf}
           scored={evalMode}
@@ -737,6 +753,7 @@ export function LibreActivityEditor({
           bankId={activeBlock.tcfBankId}
           shownId={activeSheet?.blocks[safeBlockIndex]?.items.find((item) => item.tcfExerciseId)?.tcfExerciseId}
           questionCount={activeBlock.tcfQuestionCount}
+          hideQuestions={Boolean(cfrMatching)}
           assessment={frenchAssessment ?? undefined}
           questionPoints={frenchAssessment ? undefined : activeBlock.tcfQuestionPoints}
           assessmentFormModes={activeBlock.tcfFormModes}

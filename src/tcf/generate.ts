@@ -3,6 +3,7 @@ import type { MathItem, PageConfig } from '@/math/types'
 import {
   TCF_COMPETENCES,
   TCF_B1_DOMAIN,
+  TCF_CSC_DOMAIN,
   TCF_CONSIGNES_TYPE,
   TCF_INFO_TOPIC,
   TCF_SLOTS,
@@ -21,6 +22,9 @@ import {
   type TcfSlotMeta,
 } from './catalog'
 import { isAssociationAnnonce } from './association-documents'
+import { cfrMatchingFor } from './cfr-ce-documents'
+import { refreshCscCeSupport } from './ce-falc'
+import { reglementExercise, TCF_REGLEMENT_INSTRUCTION, TCF_REGLEMENT_TYPE } from './ce-reglement'
 import { tcfAudioSrc } from './media'
 import { threeThemeImageSrc } from './three-themes-images'
 import { limitTcfCeQuestions } from './ce-questions'
@@ -642,6 +646,7 @@ function finishTcfExercise(
   edited: boolean,
 ): TcfExercise | undefined {
   if (!ex) return undefined
+  if (config.domain === TCF_CSC_DOMAIN && ex.competence === 'CE') ex = refreshCscCeSupport(ex)
   // CE non édité : appliquer le nombre de questions choisi (ordre banque).
   const limited =
     !edited && ex.competence === 'CE'
@@ -654,7 +659,7 @@ function finishTcfExercise(
 export function resolveTcfExercise(config: PageConfig, rng: Rng): TcfExercise | undefined {
   const niveau = tcfNiveauForConfig(config.domain, config.difficulty)
   const sameLevel = config.domain === TCF_B1_DOMAIN
-  if (isTcfConsignesType(config.exerciseType)) return undefined
+  if (isTcfConsignesType(config.exerciseType) || config.exerciseType === TCF_REGLEMENT_TYPE) return undefined
   const slot = tcfSlotByTypeId[config.exerciseType]
   const legacy = slot ? undefined : tcfTypeByTypeId[config.exerciseType]
   if (!slot && !legacy) return undefined
@@ -745,6 +750,17 @@ export function tryGenerateTcfBlock(
   rng: Rng,
 ): { instruction: string; items: MathItem[] } | null {
   const niveau = tcfNiveauForConfig(config.domain, config.difficulty)
+  if (config.exerciseType === TCF_REGLEMENT_TYPE) {
+    const { signs, descriptions } = reglementExercise(rng, config.tcfReglementCount, config.tcfReglementTexts, config.tcfReglementImages)
+    const reversed = Boolean(config.tcfReglementReversed)
+    const [left, right] = reversed ? [descriptions, signs] : [signs, descriptions]
+    const answer = left.map((entry, index) => `${index + 1} → ${right.findIndex(({ id }) => id === entry.id) + 1}`).join(' · ')
+    return {
+      instruction: TCF_REGLEMENT_INSTRUCTION,
+      items: [{ ...tcfItem({ kind: 'ce_reglement', signs, descriptions, reversed },
+        true, answer, signs.length * (config.pointsPerQuestion ?? 1)), hideItemNumber: true }],
+    }
+  }
   if (isTcfConsignesType(config.exerciseType)) {
     return {
       instruction: '',
@@ -785,18 +801,25 @@ export function tryGenerateTcfBlock(
     : undefined
   // PE : la situation (« Vous allez en vacances… ») est le texte élève, pas la grille.
   const peConsigne = tcfPeConsigne(ex)
+  const ceCfr = config.domain === 'tcf-cfr' && ex.competence === 'CE'
+  const matching = config.domain === 'tcf-cfr' && ex.competence === 'CE' ? cfrMatchingFor(ex) : undefined
   const instruction =
+    matching?.instruction ||
     peConsigne ||
     customConsigne ||
     typeConsigne ||
     tcfTypeMeta(ex.competence, ex.type_exercice)?.instruction ||
     fallbackInstruction
-  let items = tcfExerciseItems(ex, rng, config.tcfFormModes).map((item) => ({
+  const sourceItems = matching ? [tcfItem({ kind: 'support', exercise: ex }, true,
+    Object.entries(matching.answers).map(([letter, number]) => `${letter} → ${number}`).join(' · '), 6)]
+    : tcfExerciseItems(ex, rng, config.tcfFormModes)
+  let items = sourceItems.map((item) => ({
     ...item,
     tcfExerciseId: ex.id,
     ...(ex.competence === 'CE' && item.tcf?.kind === 'support'
-      ? { tcf: { ...item.tcf, ceTextFont: config.tcfCeTextFont,
-          ceFormat: config.domain === 'tcf-csc' ? config.tcfCeFormat ?? 'texte' : undefined } } : {}),
+      ? { tcf: { ...item.tcf, ceTextFont: config.tcfCeTextFont, ceCfr,
+          ceFormat: ceCfr ? (config.tcfCeFormat === 'image' ? 'image' : 'texte')
+            : config.domain === 'tcf-csc' ? config.tcfCeFormat ?? 'texte' : undefined } } : {}),
   }))
   // PE : points = total de l’exercice (un seul barème), pas par question.
   if (ex.competence === 'PE' && config.pointsPerQuestion != null) {
@@ -842,6 +865,10 @@ export function tcfPage(
   extra: Partial<PageConfig> = {},
   domain: TpfFamilyDomain = TPF_DOMAIN,
 ): PageConfig {
+  if (typeId === TCF_REGLEMENT_TYPE) return {
+    domain, topic: TCF_COMPETENCES.find(({ id }) => id === 'CE')!.topic,
+    exerciseType: typeId, difficulty: tcfDifficultyFromNiveau(niveau), count: 1, columns: 1, ...extra,
+  }
   const slot = tcfSlotByTypeId[typeId] ?? TCF_SLOTS[0]!
   const topic = TCF_COMPETENCES.find((c) => c.id === slot.competence)!.topic
   // CO : une question par ligne (ex. 1 inclus).
@@ -987,6 +1014,10 @@ function appendNiveauExercisePages(
     if (pool.length > 0) pages.push(page(slot.typeId, pick(rng, pool)))
   }
   for (const slot of TCF_SLOTS.filter((s) => s.competence === 'CE' && s.numero != null)) {
+    if (slot.numero === 1 && domain === TCF_CSC_DOMAIN) {
+      pages.push(tcfPage(TCF_REGLEMENT_TYPE, niveau, { pointsPerQuestion: 1 }, domain))
+      continue
+    }
     const all = numberedBank(niveau, slot)
     const tagged = all.filter((ex) => /-ex\d+-/.test(ex.id))
     const pool = tagged.length > 0 ? tagged : all

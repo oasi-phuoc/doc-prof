@@ -7,7 +7,7 @@ import { chromium } from 'playwright'
 const base = 'http://127.0.0.1:5182'
 const server = await createServer({ cacheDir: '/tmp/clairfle-tcf-formats-vite', server: { host: '127.0.0.1', port: 5182, strictPort: true } })
 await server.listen()
-const { buildTcfRandomTestPages, buildTpfFamilyTestPages } = await server.ssrLoadModule('/src/tcf/generate.ts')
+const { buildTcfRandomTestPages, buildTpfFamilyTestPages, tcfPage } = await server.ssrLoadModule('/src/tcf/generate.ts')
 const template = JSON.parse(await readFile('docs/interactive/demo-source-recipe.json', 'utf8'))
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] })
 const results = [], errors = []
@@ -26,8 +26,17 @@ try {
     // Le TPF enregistré avant la refonte utilise encore les anciens emplacements CO/CE.
     const configPages = domain === 'tpf' ? buildTcfRandomTestPages('A2-B1', 42) : buildTpfFamilyTestPages(domain, 42)
     const all = configPages.filter((config) => config.difficulty === difficulty)
+    const reading = all.filter((config) => /^tcf-ce-ex-[12]$/.test(config.exerciseType))
+    if (domain === 'tcf-csc') {
+      assert.equal(all.find((config) => config.topic === 'tcf-ce')?.exerciseType, 'tcf-ce-reglement')
+      reading.unshift(tcfPage('tcf-ce-ex-1', 'A0-A1', { tcfBankId: 'tcf-a1-s1-ce-1', tcfAudioPickMode: 'libre' }, domain))
+    }
+    if (domain === 'tcf-cfr') {
+      // Un support numéroté sans tableau de profils permet de vérifier les corrections QCM.
+      reading[0] = tcfPage('tcf-ce-ex-1', 'A1-A2', { tcfBankId: 'tcf-a2p-s1-ce-1', tcfAudioPickMode: 'libre' }, domain)
+    }
     const pages = all.filter((config) => /^tcf-co-ex-[123]$/.test(config.exerciseType))
-      .concat(all.filter((config) => /^tcf-ce-ex-[12]$/.test(config.exerciseType)).map((config) => ({ ...config, tcfQuestionCount: 3 })))
+      .concat(reading.map((config) => ({ ...config, tcfQuestionCount: 3 })))
     assert.equal(pages.length, 5)
     const context = await browser.newContext({ viewport: { width: 1440, height: 1100 } })
     await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: base }])

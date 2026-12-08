@@ -10,9 +10,12 @@
     "support": {
       "expediteur": "Léa",
       "texte": [
-        "Salut ! Mon train arrive à 18 h à la gare. Tu peux venir me",
-        " chercher ? Après, on va à la boulangerie acheter du pain pour le",
-        " souper. Merci !"
+        "Salut !",
+        "",
+        "Je t’écris pour te dire que mon train arrive à la gare à 18 h. Est-ce que tu peux venir me chercher à la gare ? Après mon arrivée, j’aimerais passer avec toi à la boulangerie pour acheter du pain pour le souper.",
+        "",
+        "Merci et à tout à l’heure !",
+        "Léa"
       ]
     },
     "questions": [
@@ -7507,9 +7510,14 @@
     "support": {
       "titre": "Vacances chez ma tante",
       "texte": [
-        "Aujourd’hui : je vais à la piscine.\nDemain : je marche dans la",
-        " forêt.\nJeudi : je vais au restaurant.\n\nJe t’appelle après mes",
-        " vacances !\nBisous,\nCélia"
+        "Salut !",
+        "",
+        "Je passe mes vacances chez ma tante. Aujourd’hui, je vais à la piscine pour me baigner. Demain, je vais faire une promenade dans la forêt. Jeudi, je vais manger au restaurant.",
+        "",
+        "Je t’appelle après mes vacances pour te raconter ma semaine !",
+        "",
+        "Bisous,",
+        "Célia"
       ],
       "image": null
     },
@@ -12103,11 +12111,9 @@
     "support": {
       "titre": "Modifications de lignes pour cause de travaux",
       "texte": [
-        "Ligne 12 – du lundi au vendredi, du 5 au 30 octobre :\nGare : 07.00",
-        " et 07.10\nLac : 07.08 et 07.18\nUniversité : 07.22 et 07.32\n\nLigne",
-        " 15 – le samedi :\nGare : 09.05\nLac : 09.15\nUniversité : 09.30\n",
-        "\nLigne 15 – le dimanche :\nGare : 10.00\nLac : 10.10\nUniversité :",
-        " 10.20"
+        "Les horaires changent du 5 au 30 octobre parce qu’il y a des travaux. Du lundi au vendredi, prenez la ligne 12. Le premier bus part de la gare à 7 h, passe au Lac à 7 h 08 et arrive à l’Université à 7 h 22. Le deuxième part à 7 h 10, passe au Lac à 7 h 18 et arrive à l’Université à 7 h 32.",
+        "",
+        "Le week-end, c’est la ligne 15. Le samedi, le bus part de la gare à 9 h 05, passe au Lac à 9 h 15 et arrive à l’Université à 9 h 30. Le dimanche, il part de la gare à 10 h, passe au Lac à 10 h 10 et arrive à l’Université à 10 h 20."
       ],
       "image": null
     },
@@ -12593,13 +12599,13 @@
     "support": {
       "titre": "Cinéma Le Rex – Programme du 3 au 9 novembre",
       "texte": [
-        "Lundi 3 novembre — « La Maison du lac » (drame), 18 h 15, film en",
-        " français, 14 CHF\nDu 4 au 6 novembre — « Tempête » (aventure), 20 h",
-        " 00, film en anglais sous-titré en français, 16 CHF\nVendredi 7",
-        " novembre — « Le Chat perché » (film d’animation), 15 h 00, film en",
-        " français, 10 CHF\nDu 8 au 9 novembre — « Notre dernière valse »",
-        " (comédie musicale), 19 h 45, chansons en italien et dialogues en",
-        " français, 18 à 22 CHF"
+        "Lundi 3 novembre, venez voir « La Maison du lac ». Ce drame en français commence à 18 h 15 et la place coûte 14 CHF.",
+        "",
+        "Du 4 au 6 novembre à 20 h, nous proposons « Tempête », un film d’aventure. Les personnages parlent anglais et les sous-titres sont en français. La place coûte 16 CHF.",
+        "",
+        "Vendredi 7 novembre à 15 h, découvrez « Le Chat perché », un film d’animation en français. La place coûte 10 CHF.",
+        "",
+        "Les 8 et 9 novembre à 19 h 45, regardez « Notre dernière valse ». Dans cette comédie musicale, les personnages chantent en italien et parlent en français. Les places coûtent de 18 à 22 CHF."
       ],
       "image": null
     },
@@ -12912,10 +12918,14 @@
     "support": {
       "titre": "Panneau d’affichage de l’école",
       "texte": [
-        "Annonce 1 — Club de lecture\nTous les jeudis à 18 h\nInscription :",
-        " lecture@club.ch\n\nAnnonce 2 — Cours de cuisine\nLe samedi de 9 h à",
-        " 12 h\n60 CHF\ncuisine@ecole.ch\n\nAnnonce 3 — Cours de guitare\nTous",
-        " les lundis soir\n45 minutes = 35 CHF\nguitare@musique.ch"
+        "Annonce 1 — Club de lecture",
+        "Vous aimez lire et parler de vos livres ? Notre club se réunit tous les jeudis à 18 h. Pour vous inscrire, écrivez à lecture@club.ch.",
+        "",
+        "Annonce 2 — Cours de cuisine",
+        "Venez préparer des plats ensemble le samedi, de 9 h à 12 h. Le cours coûte 60 CHF. Pour vous inscrire, contactez cuisine@ecole.ch.",
+        "",
+        "Annonce 3 — Cours de guitare",
+        "Vous pouvez apprendre à jouer de la guitare tous les lundis soir. Chaque cours dure 45 minutes et coûte 35 CHF. Écrivez à guitare@musique.ch."
       ],
       "image": null
     },
@@ -13072,10 +13082,11 @@
     "support": {
       "titre": "Panneau d’affichage de l’école",
       "texte": [
-        "Annonce 1 — Studio à louer\nVisites le mardi de 17 h à 19 h (10",
-        " minutes par visite)\nstudio@agence.ch\n\nAnnonce 2 — Hôtel « Les",
-        " Mouettes »\nPetit-déjeuner buffet servi de 7 h à 10 h\n12 CHF",
-        "\nRéservation conseillée"
+        "Annonce 1 — Studio à louer",
+        "Vous cherchez un studio ? Vous pouvez le visiter le mardi de 17 h à 19 h. Chaque visite dure 10 minutes. Pour prendre rendez-vous, écrivez à studio@agence.ch.",
+        "",
+        "Annonce 2 — Hôtel « Les Mouettes »",
+        "À l’hôtel, nous servons le petit-déjeuner sous forme de buffet de 7 h à 10 h. Il coûte 12 CHF. Nous vous conseillons de réserver à l’avance."
       ],
       "image": null
     },
@@ -13224,11 +13235,14 @@
     "support": {
       "titre": "Petites annonces",
       "texte": [
-        "Annonce 1 — Pharmacie de garde\nCe week-end, la pharmacie du Lac est",
-        " ouverte de 9 h à 20 h.\n\nAnnonce 2 — Promotion sur les fruits\n2",
-        " kilos de pommes achetés = 1 kilo offert\nJusqu’à dimanche seulement",
-        "\n\nAnnonce 3 — Réparation express de téléphones\nEn 30 minutes",
-        " seulement !\n60 CHF\nAppelez le 078 555 12 12"
+        "Annonce 1 — Pharmacie de garde",
+        "Si vous avez besoin de médicaments ce week-end, la pharmacie du Lac est ouverte de 9 h à 20 h.",
+        "",
+        "Annonce 2 — Promotion sur les fruits",
+        "Achetez 2 kilos de pommes et recevez 1 kilo gratuit. Vous pouvez profiter de cette offre jusqu’à dimanche seulement.",
+        "",
+        "Annonce 3 — Réparation express de téléphones",
+        "Votre téléphone est cassé ? Nous le réparons en 30 minutes pour 60 CHF. Pour nous contacter, appelez le 078 555 12 12."
       ],
       "image": null
     },
@@ -13381,9 +13395,11 @@
     "support": {
       "titre": "Petites annonces",
       "texte": [
-        "Annonce 1 — Cours de théâtre pour les 8-12 ans\nLe mercredi",
-        " après-midi\nInscriptions : theatre@jeunes.ch\n\nAnnonce 2 — Cherche",
-        " serveur/serveuse\n22 CHF de l’heure\nCV à resto@lac.ch"
+        "Annonce 1 — Cours de théâtre",
+        "Les enfants de 8 à 12 ans peuvent apprendre à jouer au théâtre le mercredi après-midi. Pour inscrire votre enfant, envoyez un message à theatre@jeunes.ch.",
+        "",
+        "Annonce 2 — Travail au restaurant",
+        "Notre restaurant cherche un serveur ou une serveuse. Le salaire est de 22 CHF de l’heure. Si ce travail vous intéresse, envoyez votre CV à resto@lac.ch."
       ],
       "image": null
     },
@@ -13529,10 +13545,14 @@
     "support": {
       "titre": "Annonces du supermarché",
       "texte": [
-        "Annonce 1 — Vend scooter\n2019 – 12 000 km\n1 200 CHF\n078 111 22 33",
-        " – Vevey\n\nAnnonce 2 — Adoption\nChaton de 3 mois, vacciné\nAppelez",
-        " le 079 888 77 66\n\nAnnonce 3 — Cours de piano\n28 CHF de l’heure",
-        "\npiano@sophie.ch"
+        "Annonce 1 — Scooter à vendre",
+        "Je vends à Vevey mon scooter de 2019. Il a 12 000 km et coûte 1 200 CHF. Si vous voulez le voir, appelez le 078 111 22 33.",
+        "",
+        "Annonce 2 — Un chaton à adopter",
+        "Nous cherchons une famille pour un chaton de 3 mois. Il est déjà vacciné. Appelez le 079 888 77 66 pour en savoir plus.",
+        "",
+        "Annonce 3 — Cours de piano",
+        "Vous voulez apprendre le piano ? Je donne des cours à 28 CHF de l’heure. Vous pouvez m’écrire à piano@sophie.ch."
       ],
       "image": null
     },
@@ -13675,9 +13695,11 @@
     "support": {
       "titre": "Annonces du supermarché",
       "texte": [
-        "Annonce 1 — Cours de peinture\nTous les dimanches de 14 h à 16 h 30",
-        "\npeinture@atelier.ch\n\nAnnonce 2 — Atelier d’écriture en français",
-        "\nLe mardi de 18 h à 19 h 30"
+        "Annonce 1 — Cours de peinture",
+        "Vous aimez peindre ? Nous nous retrouvons tous les dimanches de 14 h à 16 h 30 pour un cours de peinture. Pour en savoir plus, écrivez à peinture@atelier.ch.",
+        "",
+        "Annonce 2 — Atelier d’écriture en français",
+        "Vous voulez vous entraîner à écrire en français ? Venez à notre atelier le mardi de 18 h à 19 h 30."
       ],
       "image": null
     },
@@ -13831,11 +13853,14 @@
     "support": {
       "titre": "Petites annonces",
       "texte": [
-        "Annonce 1 — Cinéma Lido\n« Le Grand Voyage »\nVendredi à 21 h",
-        "\nRéservation sur Internet\n\nAnnonce 2 — Visite gratuite de la",
-        " vieille ville de Berne\nSamedi et dimanche à 10 h\nRéservation sur",
-        " Internet\n\nAnnonce 3 — La librairie ouvre samedi de 20 h à 23 h",
-        "\nSoirée de lecture. Venez gagner un livre !"
+        "Annonce 1 — Cinéma Lido",
+        "Vendredi à 21 h, le cinéma Lido présente « Le Grand Voyage ». Vous pouvez réserver votre place sur Internet.",
+        "",
+        "Annonce 2 — Visite de Berne",
+        "Venez découvrir la vieille ville de Berne avec nous. La visite est gratuite et commence à 10 h le samedi et le dimanche. Inscrivez-vous sur Internet.",
+        "",
+        "Annonce 3 — Soirée à la librairie",
+        "Samedi, la librairie ouvre de 20 h à 23 h pour une soirée de lecture. Pendant la soirée, vous pouvez gagner un livre."
       ],
       "image": null
     },
@@ -13981,10 +14006,11 @@
     "support": {
       "titre": "Petites annonces",
       "texte": [
-        "Annonce 1 — Cherche personne pour promener un chien\nLausanne – 20",
-        " CHF de l’heure\n079 100 20 30\n\nAnnonce 2 — Votre supermarché",
-        "\nFermé exceptionnellement lundi pour inventaire.\nRéouverture mardi",
-        " à 8 h"
+        "Annonce 1 — Promener un chien",
+        "Je cherche une personne à Lausanne pour promener mon chien. Je paie 20 CHF de l’heure. Si vous êtes intéressé, appelez le 079 100 20 30.",
+        "",
+        "Annonce 2 — Horaires du supermarché",
+        "Le supermarché est fermé exceptionnellement lundi parce que nous devons compter les produits en magasin. Nous rouvrons mardi à 8 h."
       ],
       "image": null
     },
@@ -14136,11 +14162,14 @@
     "support": {
       "titre": "Panneau d’affichage de l’immeuble",
       "texte": [
-        "Annonce 1 — Appartement à vendre\n95 m² – balcon – 450 000 CHF",
-        "\nVisites uniquement le mercredi (20 minutes)\nTél. : 079 400 50 60\n",
-        "\nAnnonce 2 — Cherche baby-sitter\n25 CHF la soirée\nSMS au 078 321",
-        " 12 34\n\nAnnonce 3 — Atelier de réparation de jouets\nLe dernier",
-        " samedi du mois\n5 CHF par jouet\njouets@atelier.ch"
+        "Annonce 1 — Appartement à vendre",
+        "Notre appartement de 95 m² avec balcon est à vendre pour 450 000 CHF. Les visites durent 20 minutes et ont lieu uniquement le mercredi. Appelez le 079 400 50 60.",
+        "",
+        "Annonce 2 — Garde d’enfants",
+        "Nous cherchons une personne pour garder nos enfants le soir. Nous payons 25 CHF la soirée. Envoyez un SMS au 078 321 12 34.",
+        "",
+        "Annonce 3 — Réparer ses jouets",
+        "Apportez vos jouets à notre atelier le dernier samedi du mois. La réparation coûte 5 CHF par jouet."
       ],
       "image": null
     },
@@ -14284,9 +14313,11 @@
     "support": {
       "titre": "Panneau d’affichage de l’immeuble",
       "texte": [
-        "Annonce 1 — Cours de danse\nTous les jeudis soir de 19 h à 21 h",
-        "\ndanse@salle.ch\n\nAnnonce 2 — Ouverture d’une boucherie\nJeudi 9",
-        " mai\n8 h – 17 h\nCommandes sur Internet"
+        "Annonce 1 — Cours de danse",
+        "Venez danser avec nous tous les jeudis soir, de 19 h à 21 h. Pour vous inscrire au cours, écrivez à danse@salle.ch.",
+        "",
+        "Annonce 2 — Ouverture d’une boucherie",
+        "La nouvelle boucherie ouvre le jeudi 9 mai. Ce jour-là, vous pouvez venir de 8 h à 17 h. Vous pouvez également passer votre commande sur Internet."
       ],
       "image": null
     },
@@ -14444,11 +14475,11 @@
     "support": {
       "titre": "Petites annonces",
       "texte": [
-        "Annonce 1 — Concert : « Les Marmottes » (musique folk)\nSamedi 12",
-        " septembre à partir de 20 h\nPlace : 18 CHF\nRéservation :",
-        " folk@concert.ch\n\nAnnonce 2 — Restaurant « Le Chalet »\nOuvert de",
-        " 11 h 30 à 22 h, tous les jours sauf le mardi\nRéservations : 026 555",
-        " 11 22"
+        "Annonce 1 — Les Marmottes en concert",
+        "Le groupe « Les Marmottes » joue de la musique folk le samedi 12 septembre à partir de 20 h. Une place coûte 18 CHF. Pour la réserver, écrivez à folk@concert.ch.",
+        "",
+        "Annonce 2 — Restaurant « Le Chalet »",
+        "Le restaurant vous accueille de 11 h 30 à 22 h. Il est ouvert tous les jours sauf le mardi. Pour réserver une table, appelez le 026 555 11 22."
       ],
       "image": null
     },
@@ -14592,11 +14623,14 @@
     "support": {
       "titre": "Petites annonces",
       "texte": [
-        "Annonce 1 — Cours d’allemand\n18 h – 19 h 30, les mardis et vendredis",
-        "\n20 CHF de l’heure\nallemand@langues.ch\n\nAnnonce 2 — Balades en",
-        " bateau gratuites\nSur le lac de Neuchâtel\nLe 20 août\n\nAnnonce 3 —",
-        " Ouverture du nouvel aquarium\nLe 15/10\n12 CHF le billet",
-        "\nRéservation en ligne uniquement"
+        "Annonce 1 — Cours d’allemand",
+        "Vous pouvez suivre un cours d’allemand les mardis et vendredis de 18 h à 19 h 30. Le tarif est de 20 CHF de l’heure. Écrivez à allemand@langues.ch.",
+        "",
+        "Annonce 2 — Balades sur le lac",
+        "Le 20 août, venez faire une balade en bateau sur le lac de Neuchâtel. Les balades sont gratuites.",
+        "",
+        "Annonce 3 — Un nouvel aquarium",
+        "L’aquarium ouvre le 15 octobre. Le billet coûte 12 CHF. Vous devez réserver votre billet en ligne, car les réservations se font uniquement sur Internet."
       ],
       "image": null
     },
@@ -14736,11 +14770,14 @@
     "support": {
       "titre": "Petites annonces",
       "texte": [
-        "Annonce 1 — Nuit du conte\nSamedi soir, 15 conteurs dans toute la",
-        " ville\nGratuit\n\nAnnonce 2 — Match de hockey\nFribourg – Genève",
-        "\nDimanche à 18 h\n30 CHF l’entrée\nRéservation sur Internet\n",
-        "\nAnnonce 3 — Cours d’informatique\nTous les jeudis de 9 h à 11 h",
-        "\nGratuit\nInfos : cours@commune.ch"
+        "Annonce 1 — La Nuit du conte",
+        "Samedi soir, 15 conteurs racontent des histoires dans toute la ville. Vous pouvez les écouter gratuitement.",
+        "",
+        "Annonce 2 — Match de hockey",
+        "Les équipes de Fribourg et de Genève jouent dimanche à 18 h. L’entrée coûte 30 CHF. Réservez votre place sur Internet.",
+        "",
+        "Annonce 3 — Cours d’informatique",
+        "Apprenez à utiliser un ordinateur tous les jeudis de 9 h à 11 h. Les cours sont gratuits. Pour plus d’informations, écrivez à cours@commune.ch."
       ],
       "image": null
     },
@@ -14879,9 +14916,11 @@
     "support": {
       "titre": "Petites annonces",
       "texte": [
-        "Annonce 1 — Cantine « Bon appétit »\nMenu complet 16 CHF\nPlat seul",
-        " 12 CHF\nDessert 4 CHF\n\nAnnonce 2 — Série télévisée\n« Les Alpes en",
-        " hiver »\n20 h 15 sur la chaîne 3"
+        "Annonce 1 — Cantine « Bon appétit »",
+        "Vous pouvez prendre le menu complet pour 16 CHF. Si vous préférez commander seulement un plat, il coûte 12 CHF. Le dessert seul coûte 4 CHF.",
+        "",
+        "Annonce 2 — Série télévisée",
+        "Vous aimez les histoires de montagne ? Regardez la série « Les Alpes en hiver ». Elle passe à 20 h 15 sur la chaîne 3."
       ],
       "image": null
     },
@@ -15019,9 +15058,11 @@
     "support": {
       "titre": "Annonces du supermarché",
       "texte": [
-        "Annonce 1 — Annonce n° 2210 : chalet à louer\nWeek-end à la montagne",
-        "\n4 personnes = 480 CHF\n\nAnnonce 2 — Vend canapé et 2 fauteuils",
-        "\nBon état\n300 CHF\nSMS au 079 777 66 55"
+        "Annonce 1 — Annonce n° 2210 : chalet à louer",
+        "Vous cherchez un chalet pour passer le week-end à la montagne ? Le prix du séjour pour quatre personnes est de 480 CHF.",
+        "",
+        "Annonce 2 — Canapé et fauteuils à vendre",
+        "Je vends un canapé et deux fauteuils pour 300 CHF. Les trois meubles sont en bon état. Si vous voulez les voir, envoyez un SMS au 079 777 66 55."
       ],
       "image": null
     },
@@ -15176,11 +15217,14 @@
     "support": {
       "titre": "Annonces du supermarché",
       "texte": [
-        "Annonce 1 — Votre magasin de chaussures\nFermé aujourd’hui pour",
-        " travaux\nRéouverture le 2 juin\n\nAnnonce 2 — Ouverture de la",
-        " patinoire\nLe 10 octobre\nEntrées : 8 CHF par adulte, 4 CHF par",
-        " enfant\n\nAnnonce 3 — Nouvelle crêperie au centre-ville\nOuverture",
-        " le 3 septembre\nMenu spécial à 13 CHF !"
+        "Annonce 1 — Magasin de chaussures",
+        "Le magasin est fermé aujourd’hui parce que nous faisons des travaux. Vous pourrez revenir à partir du 2 juin.",
+        "",
+        "Annonce 2 — Patinoire",
+        "La patinoire ouvre le 10 octobre. L’entrée coûte 8 CHF pour un adulte et 4 CHF pour un enfant.",
+        "",
+        "Annonce 3 — Nouvelle crêperie",
+        "La crêperie du centre-ville ouvre le 3 septembre. Pour l’ouverture, nous proposons un menu spécial à 13 CHF."
       ],
       "image": null
     },
@@ -15318,10 +15362,14 @@
     "support": {
       "titre": "Petites annonces",
       "texte": [
-        "Annonce 1 — Coupure d’eau\nMardi de 9 h à 14 h\n\nAnnonce 2 — Cours",
-        " de yoga\nTous les mardis\nMatin : 9 h – 10 h\nSoir : 18 h – 19 h 30",
-        "\n\nAnnonce 3 — Atelier de conversation en français\nSamedi à 10 h (1",
-        " h 30)\nInfos : conversation@atelier.ch"
+        "Annonce 1 — Coupure d’eau",
+        "Mardi, il n’y aura pas d’eau de 9 h à 14 h. Pensez à prendre de l’eau avant 9 h.",
+        "",
+        "Annonce 2 — Cours de yoga",
+        "Nous proposons des cours de yoga tous les mardis. Vous pouvez venir le matin de 9 h à 10 h ou le soir de 18 h à 19 h 30.",
+        "",
+        "Annonce 3 — Atelier de conversation",
+        "Vous voulez parler français avec d’autres personnes ? L’atelier commence samedi à 10 h et dure 1 h 30. Pour plus d’informations, écrivez à conversation@atelier.ch."
       ],
       "image": null
     },
@@ -15482,9 +15530,11 @@
     "support": {
       "titre": "Petites annonces",
       "texte": [
-        "Annonce 1 — Fromages et miel à la ferme\nPrix spéciaux !\nÀ 10",
-        " minutes de Fribourg\n\nAnnonce 2 — Tombola de la bibliothèque\nDes",
-        " bons d’achat de 30 CHF à gagner\nInscrivez-vous avant le 20"
+        "Annonce 1 — Vente à la ferme",
+        "Nous vendons du fromage et du miel à prix spéciaux. Pour acheter nos produits, venez à la ferme, à 10 minutes de Fribourg.",
+        "",
+        "Annonce 2 — Tombola de la bibliothèque",
+        "La bibliothèque organise une tombola. Vous pouvez gagner des bons d’achat de 30 CHF. Si vous voulez participer, inscrivez-vous avant le 20."
       ],
       "image": null
     },
@@ -15634,11 +15684,14 @@
     "support": {
       "titre": "Petites annonces du journal",
       "texte": [
-        "Annonce 1 — Le restaurant « Rive » cherche des serveurs\nDe juillet à",
-        " octobre\nCandidature : rive@resto.ch\n\nAnnonce 2 — Pharmacie :",
-        " cherche employé(e)\n2 ans d’expérience\nLundi – vendredi, 8 h – 12 h",
-        "\n079 222 33 44\n\nAnnonce 3 — Guichet de la commune\nNouveaux",
-        " horaires : 8 h – 11 h\nTéléphone : 032 555 12 12"
+        "Annonce 1 — Emploi au restaurant « Rive »",
+        "Le restaurant « Rive » cherche des serveurs de juillet à octobre. Pour présenter votre candidature, écrivez à rive@resto.ch.",
+        "",
+        "Annonce 2 — Emploi en pharmacie",
+        "La pharmacie recherche un employé ou une employée avec deux ans d’expérience. Le travail se fait du lundi au vendredi, de 8 h à 12 h. Appelez le 079 222 33 44.",
+        "",
+        "Annonce 3 — Guichet de la commune",
+        "Les horaires du guichet changent. Vous pouvez maintenant venir de 8 h à 11 h. Pour nous joindre, appelez le 032 555 12 12."
       ],
       "image": null
     },
@@ -15793,9 +15846,11 @@
     "support": {
       "titre": "Petites annonces du journal",
       "texte": [
-        "Annonce 1 — Vend tablette comme neuve\n200 CHF\nContact :",
-        " leo@vente.ch\n\nAnnonce 2 — Perdu : chat gris « Minou »\n2 ans",
-        "\nAppelez Nina : 078 456 78 90\nRécompense !"
+        "Annonce 1 — Tablette à vendre",
+        "Je vends ma tablette pour 200 CHF. Elle est comme neuve. Pour poser une question ou la voir, écrivez à leo@vente.ch.",
+        "",
+        "Annonce 2 — Chat perdu",
+        "Je cherche Minou, mon chat gris de deux ans. Si vous le trouvez, appelez-moi au 078 456 78 90. Une récompense est prévue. Nina"
       ],
       "image": null
     },
@@ -20332,10 +20387,11 @@
     "support": {
       "titre": "Panneau d’information",
       "texte": [
-        "Atelier cinéma : les lundis et les vendredis de 17 h à 18 h avec Mme",
-        " Boyer, salle 230.\n\nHip-hop ! Nouvel atelier au gymnase, de 14 h à",
-        " 16 h, avec Mme Collin.\n\nThéâtre : « Bonjour Lundi ! », mardi 25",
-        " mai à 18 h dans l’aula."
+        "Vous aimez le cinéma ? Mme Boyer vous attend en salle 230 pour son atelier les lundis et les vendredis, de 17 h à 18 h.",
+        "",
+        "Si vous préférez danser, essayez le nouvel atelier de hip-hop avec Mme Collin. L’atelier se passe au gymnase de 14 h à 16 h.",
+        "",
+        "Mardi 25 mai à 18 h, venez voir la pièce « Bonjour Lundi ! ». Le spectacle a lieu dans l’aula."
       ],
       "image": null
     },
@@ -20529,9 +20585,9 @@
     "support": {
       "titre": "Panneau d’information",
       "texte": [
-        "On cherche un chanteur disponible le soir pour un groupe de rock du",
-        " collège, dès le mois de mars.\n\nCantine : de mai à juin, le repas",
-        " est servi de 12 h 15 à 14 h 15."
+        "Le groupe de rock du collège cherche une personne pour chanter avec lui. Si vous aimez le rock et si vous êtes libre le soir à partir de mars, vous pouvez rejoindre le groupe.",
+        "",
+        "Les horaires de la cantine changent pour les mois de mai et juin. Pendant ces deux mois, vous pouvez prendre votre repas de 12 h 15 à 14 h 15."
       ],
       "image": null
     },
@@ -21036,10 +21092,11 @@
     "support": {
       "titre": "Journée portes ouvertes – École des Chênes",
       "texte": [
-        "Samedi 21 novembre\n8 h 15 : accueil des élèves\n9 h : visite de",
-        " l’école\n12 h : repas de fête à la cantine\n14 h : présentation des",
-        " ateliers (théâtre, danse, photographie)\nRenseignements et",
-        " inscriptions au secrétariat : 021 346 28 65."
+        "L’École des Chênes organise sa journée portes ouvertes le samedi 21 novembre. Nous accueillons les élèves à 8 h 15, puis nous commençons la visite de l’école à 9 h.",
+        "",
+        "À midi, venez prendre le repas de fête à la cantine. L’après-midi, à 14 h, nous présentons les ateliers de théâtre, de danse et de photographie.",
+        "",
+        "Pour poser une question ou pour vous inscrire, téléphonez au secrétariat au 021 346 28 65."
       ],
       "image": null
     },
@@ -21812,10 +21869,11 @@
     "support": {
       "titre": "Annonces des magasins",
       "texte": [
-        "Boulangerie Au bon pain : ouverte du mardi au vendredi de 8 h à 18 h,",
-        " le week-end de 9 h à 14 h.\n\nMedia Plus : cet été, notre magasin",
-        " sera ouvert jusqu’à 22 h 30 le samedi !\n\nCentre commercial Cap",
-        " 3000 : ouverture exceptionnelle le 24 décembre de 19 h à 22 h 30 !"
+        "La boulangerie « Au bon pain » vous accueille du mardi au vendredi de 8 h à 18 h. Si vous venez le samedi ou le dimanche, elle est ouverte de 9 h à 14 h.",
+        "",
+        "Si vous faites vos achats chez Media Plus, le magasin reste ouvert jusqu’à 22 h 30 le samedi pendant l’été.",
+        "",
+        "Le 24 décembre, le centre commercial Cap 3000 ouvre exceptionnellement le soir. Vous pouvez venir de 19 h à 22 h 30."
       ],
       "image": null
     },
@@ -22011,9 +22069,9 @@
     "support": {
       "titre": "Annonces des magasins",
       "texte": [
-        "Soldes : du 12 janvier au 8 février, quatre semaines de réductions !",
-        "\n\nBicyLoc, location de vélos : 1 heure 8 CHF, 1 jour 25 CHF, 1",
-        " semaine 150 CHF."
+        "Les soldes commencent le 12 janvier et se terminent le 8 février. Vous pouvez profiter des réductions pendant quatre semaines.",
+        "",
+        "Chez BicyLoc, vous pouvez louer un vélo pour une heure, un jour ou une semaine. Pour une heure, vous payez 8 CHF. La journée coûte 25 CHF et la semaine coûte 150 CHF."
       ],
       "image": null
     },
@@ -22493,9 +22551,9 @@
     "support": {
       "titre": "Magasin « Au plaisir d’offrir »",
       "texte": [
-        "22, rue du Mont-Blanc, 1201 Genève\nDu mardi au vendredi : 9 h – 12 h",
-        " 30 et 14 h – 18 h 30\nSamedi : 9 h – 12 h 30\nFermé le lundi",
-        "\nOuverture exceptionnelle le 24 décembre jusqu’à 22 h."
+        "Le magasin « Au plaisir d’offrir » se trouve au 22, rue du Mont-Blanc, 1201 Genève. Du mardi au vendredi, vous pouvez venir le matin de 9 h à 12 h 30 et l’après-midi de 14 h à 18 h 30.",
+        "",
+        "Le samedi, nous sommes ouverts uniquement de 9 h à 12 h 30. Le lundi, le magasin est fermé. Pour vos achats du 24 décembre, le magasin reste exceptionnellement ouvert jusqu’à 22 h."
       ],
       "image": null
     },
@@ -22692,16 +22750,28 @@
     "support": {
       "titre": "Car postal 330 : de Martigny à Verbier",
       "texte": [
-        "EN SEMAINE, TOUTE L’ANNÉE\nMartigny gare : 9 h et 15 h",
-        "\nMartigny-Croix : 9 h 35 et 15 h 35\nSembrancher : 9 h 52 et 15 h 52",
-        "\nLe Châble : 10 h 05 et 16 h 05\nMédran : 10 h 26 et 16 h 26",
-        "\nVerbier centre : 10 h 58 et 16 h 58\n\nWEEK-END, HIVER\nMartigny",
-        " gare : 12 h 30\nMartigny-Croix : 13 h 05\nSembrancher : 13 h 28\nLe",
-        " Châble : 13 h 40\nMédran : 13 h 56\nVerbier centre : 14 h 28\n",
-        "\nWEEK-END, ÉTÉ\nMartigny gare : 12 h 30 et 18 h\nMartigny-Croix : 13",
-        " h 05 et 18 h 35\nSembrancher : 13 h 28 et 18 h 52\nLe Châble : 13 h",
-        " 40 et 19 h 05\nMédran : 13 h 56 et 19 h 26\nVerbier centre : 14 h 28",
-        " et 19 h 58"
+        "Pour aller de Martigny à Verbier, prenez le car postal 330. Les horaires changent selon le jour et la saison.",
+        "",
+        "En semaine, les deux cars partent de la gare de Martigny à 9 h et à 15 h, toute l’année.",
+        "Martigny-Croix : 9 h 35 et 15 h 35",
+        "Sembrancher : 9 h 52 et 15 h 52",
+        "Le Châble : 10 h 05 et 16 h 05",
+        "Médran : 10 h 26 et 16 h 26",
+        "Les cars arrivent à Verbier centre à 10 h 58 et à 16 h 58.",
+        "",
+        "Le week-end en hiver, le car part de la gare de Martigny à 12 h 30.",
+        "Martigny-Croix : 13 h 05",
+        "Sembrancher : 13 h 28",
+        "Le Châble : 13 h 40",
+        "Médran : 13 h 56",
+        "Le car arrive à Verbier centre à 14 h 28.",
+        "",
+        "Le week-end en été, le car de 12 h 30 suit les mêmes horaires et il y a un car de plus à 18 h.",
+        "Martigny-Croix : 18 h 35",
+        "Sembrancher : 18 h 52",
+        "Le Châble : 19 h 05",
+        "Médran : 19 h 26",
+        "Le dernier car arrive à Verbier centre à 19 h 58."
       ],
       "image": null
     },
@@ -22879,10 +22949,11 @@
     "support": {
       "titre": "Informations voyageurs",
       "texte": [
-        "Bus : la ligne 72 est remplacée par la ligne 72 A à partir du 1er",
-        " mars.\n\nTram : prochains arrêts du tram 15 : Plainpalais 10 h 58,",
-        " Cité universitaire 11 h 04, Stade de Genève 11 h 09.\n\nBus 68 B :",
-        " départ 12 h 05, retard de 15 minutes, arrivée prévue à 12 h 20."
+        "Si vous prenez le bus 72, attention : à partir du 1er mars, il faut prendre le bus 72 A. Cette ligne remplace l’ancienne.",
+        "",
+        "Voici les prochains passages du tram 15 : à Plainpalais à 10 h 58, à Cité universitaire à 11 h 04 et au Stade de Genève à 11 h 09.",
+        "",
+        "Le départ du bus 68 B était prévu à 12 h 05. Le retard est de 15 minutes. Le bus devrait arriver à 12 h 20."
       ],
       "image": null
     },
@@ -23038,9 +23109,9 @@
     "support": {
       "titre": "Informations",
       "texte": [
-        "Trains : travaux à la gare de Genève-Cornavin le 12 février,",
-        " fermeture de 20 h à minuit.\n\nParc des Bastions : ouvert de 7 h à",
-        " 21 h en été, fermeture à 20 h en hiver."
+        "Le 12 février, il y a des travaux à la gare de Genève-Cornavin. La gare sera fermée de 20 h à minuit.",
+        "",
+        "Si vous allez au parc des Bastions, regardez l’heure : en été, le parc ouvre à 7 h et ferme à 21 h. En hiver, il ferme à 20 h."
       ],
       "image": null
     },
@@ -23357,11 +23428,11 @@
     "support": {
       "titre": "Départs",
       "texte": [
-        "07 h 47 — Genève-Aéroport — voie 2 — retard : 15 minutes\n07 h 54 —",
-        " Bâle — voie A — retard : 25 minutes\n07 h 56 — Lausanne — voie 4 — à",
-        " l’heure\n08 h 15 — Lugano — voie A — retard : 45 minutes\n08 h 45 —",
-        " Genève-Cornavin — voie 4 — à l’heure\n08 h 47 — Lausanne — voie 3 —",
-        " à l’heure\n09 h 52 — Zurich — voie 1 — à l’heure"
+        "Le train de 7 h 47 pour Genève-Aéroport part de la voie 2 avec 15 minutes de retard. Celui de 7 h 54 pour Bâle part de la voie A avec 25 minutes de retard.",
+        "",
+        "Le train de 7 h 56 pour Lausanne part à l’heure de la voie 4. À 8 h 15, le train pour Lugano est annoncé voie A avec 45 minutes de retard.",
+        "",
+        "Les trois départs suivants sont à l’heure : à 8 h 45 pour Genève-Cornavin, voie 4, à 8 h 47 pour Lausanne, voie 3, et à 8 h 52 pour Zurich, voie 1."
       ],
       "image": null
     },
@@ -23522,10 +23593,11 @@
     "support": {
       "titre": "À vendre : livres et fournitures d’occasion",
       "texte": [
-        "• trois livres de mathématiques (7e et 8e années) : 6 CHF\n• un livre",
-        " de sciences (8e année) : 10 CHF\n• un livre d’histoire (9e année) :",
-        " 6 CHF\n• une trousse bleue et rose\n• des stylos rouges, verts et",
-        " bleus\nContactez Fabien au 079 362 90 42."
+        "Je vends des livres et du matériel que j’ai déjà utilisés. Les trois livres de mathématiques pour les 7e et 8e années sont à 6 CHF. Le livre de sciences de 8e année coûte 10 CHF et le livre d’histoire de 9e année coûte 6 CHF.",
+        "",
+        "J’ai aussi une trousse bleue et rose et des stylos rouges, verts et bleus. Si quelque chose vous intéresse, appelez-moi au 079 362 90 42.",
+        "",
+        "Fabien"
       ],
       "image": null
     },

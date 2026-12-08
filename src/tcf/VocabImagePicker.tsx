@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { VOCAB_IMAGE_THEMES } from '@/jeux/vocab-images'
 import { tcfImageSrc } from './media'
 import {GATTEGNO_PICTOGRAMS} from '@/francais/phrase-pictograms'
+import { REGLEMENT_SIGNS } from './ce-reglement'
 
 type VocabHit = { label: string; src: string; theme: string }
 
@@ -17,6 +18,7 @@ function norm(s: string) {
 const ALL_WORDS: VocabHit[] = [
   ...VOCAB_IMAGE_THEMES.flatMap((theme) => theme.words.map((word) => ({ label: word.label, src: word.src, theme: theme.label }))),
   ...CE_ARTWORKS.map((poster) => ({ label: poster.label, src: poster.src, theme: 'Affiches CE — TCF CSC' })),
+  ...REGLEMENT_SIGNS.map(({ text, src }) => ({ label: text, src, theme: 'Panneaux — Règlement' })),
   ...GATTEGNO_PICTOGRAMS.map(image=>({...image,theme:'Gattegno — pronoms et actions'})),
 ]
 const uniquePictures=(images:readonly VocabHit[])=>{const seen=new Set<string>();return images.filter(image=>{if(seen.has(image.src))return false;seen.add(image.src);return true})}

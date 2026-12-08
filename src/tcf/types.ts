@@ -8,6 +8,7 @@
 export type TcfNiveau = 'A0-A1' | 'A1-A2' | 'A2-B1'
 export type TcfCompetence = 'CE' | 'CO' | 'PE' | 'PO'
 export type TcfTypeReponse = 'qcm_texte' | 'qcm_image' | 'lignes'
+export type TcfCeFormat = 'texte' | 'image' | 'falc'
 
 // —— Questions (CE / CO) ——
 
@@ -423,8 +424,9 @@ export type TcfCadreQuestion =
     }
 
 export type TcfSheetItem =
+  | { kind: 'ce_reglement'; signs: import('./ce-reglement').ReglementPair[]; descriptions: import('./ce-reglement').ReglementPair[]; reversed: boolean }
   | { kind: 'ce_association_answers'; exercise: TcfCeAnnonce }
-  | { kind: 'support'; exercise: TcfExercise; ceFormat?: 'texte' | 'image'; ceTextFont?: import('@/typography/font-families').CeTextFontId }
+  | { kind: 'support'; exercise: TcfExercise; ceFormat?: TcfCeFormat; ceCfr?: boolean; ceTextFont?: import('@/typography/font-families').CeTextFontId }
   | {
       kind: 'qcm'
       numero: number

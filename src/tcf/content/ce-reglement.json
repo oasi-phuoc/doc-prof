@@ -1,0 +1,252 @@
+[
+  {
+    "id": "manger-classe",
+    "src": "/lib/images/tcf/reglement/manger-classe.webp",
+    "text": "Ne pas manger en classe."
+  },
+  {
+    "id": "telephone",
+    "src": "/lib/images/tcf/reglement/telephone.webp",
+    "text": "Ne pas utiliser son téléphone en classe."
+  },
+  {
+    "id": "courir",
+    "src": "/lib/images/tcf/reglement/courir.webp",
+    "text": "Ne pas courir dans les couloirs."
+  },
+  {
+    "id": "fumer",
+    "src": "/lib/images/tcf/reglement/fumer.webp",
+    "text": "Ne pas fumer dans l’école."
+  },
+  {
+    "id": "photo",
+    "src": "/lib/images/tcf/reglement/photo.webp",
+    "text": "Ne pas prendre de photos sans autorisation."
+  },
+  {
+    "id": "chewing-gum",
+    "src": "/lib/images/tcf/reglement/chewing-gum.webp",
+    "text": "Ne pas mâcher de chewing-gum en classe."
+  },
+  {
+    "id": "chien",
+    "src": "/lib/images/tcf/reglement/chien.webp",
+    "text": "Ne pas entrer avec un chien."
+  },
+  {
+    "id": "velo-interieur",
+    "src": "/lib/images/tcf/reglement/velo-interieur.webp",
+    "text": "Ne pas faire de vélo dans la cour."
+  },
+  {
+    "id": "trottinette",
+    "src": "/lib/images/tcf/reglement/trottinette.webp",
+    "text": "Ne pas faire de trottinette dans les couloirs."
+  },
+  {
+    "id": "boisson-sucree",
+    "src": "/lib/images/tcf/reglement/boisson-sucree.webp",
+    "text": "Ne pas apporter de boisson sucrée en classe."
+  },
+  {
+    "id": "haut-parleur",
+    "src": "/lib/images/tcf/reglement/haut-parleur.webp",
+    "text": "Ne pas mettre la musique sur haut-parleur."
+  },
+  {
+    "id": "jouer-ballon",
+    "src": "/lib/images/tcf/reglement/jouer-ballon.webp",
+    "text": "Ne pas jouer au ballon dans le couloir."
+  },
+  {
+    "id": "ecrire-mur",
+    "src": "/lib/images/tcf/reglement/ecrire-mur.webp",
+    "text": "Ne pas écrire sur les murs."
+  },
+  {
+    "id": "jeux-video",
+    "src": "/lib/images/tcf/reglement/jeux-video.webp",
+    "text": "Ne pas jouer aux jeux vidéo pendant les cours."
+  },
+  {
+    "id": "visiteur",
+    "src": "/lib/images/tcf/reglement/visiteur.webp",
+    "text": "Ne pas entrer dans les zones réservées au personnel."
+  },
+  {
+    "id": "marcher-gazon",
+    "src": "/lib/images/tcf/reglement/marcher-gazon.webp",
+    "text": "Ne pas marcher sur le gazon."
+  },
+  {
+    "id": "jeter-papier",
+    "src": "/lib/images/tcf/reglement/jeter-papier.webp",
+    "text": "Ne pas jeter de déchets par terre."
+  },
+  {
+    "id": "sac-passage",
+    "src": "/lib/images/tcf/reglement/sac-passage.webp",
+    "text": "Ne pas laisser de sac devant la porte."
+  },
+  {
+    "id": "filmer",
+    "src": "/lib/images/tcf/reglement/filmer.webp",
+    "text": "Ne pas filmer les autres sans autorisation."
+  },
+  {
+    "id": "ciseaux-course",
+    "src": "/lib/images/tcf/reglement/ciseaux-course.webp",
+    "text": "Ne pas courir avec des ciseaux."
+  },
+  {
+    "id": "casquette",
+    "src": "/lib/images/tcf/reglement/casquette.webp",
+    "text": "Ne pas porter de casquette en classe."
+  },
+  {
+    "id": "pousser",
+    "src": "/lib/images/tcf/reglement/pousser.webp",
+    "text": "Ne pas pousser les autres élèves."
+  },
+  {
+    "id": "bruit-bibliotheque",
+    "src": "/lib/images/tcf/reglement/bruit-bibliotheque.webp",
+    "text": "Ne pas parler dans la bibliothèque."
+  },
+  {
+    "id": "toucher-prises",
+    "src": "/lib/images/tcf/reglement/toucher-prises.webp",
+    "text": "Ne pas toucher aux prises électriques."
+  },
+  {
+    "id": "manger-laboratoire",
+    "src": "/lib/images/tcf/reglement/manger-laboratoire.webp",
+    "text": "Ne pas manger dans la salle de sciences."
+  },
+  {
+    "id": "laver-mains",
+    "src": "/lib/images/tcf/reglement/laver-mains.webp",
+    "text": "Se laver les mains avant de manger."
+  },
+  {
+    "id": "lever-main",
+    "src": "/lib/images/tcf/reglement/lever-main.webp",
+    "text": "Lever la main avant de parler."
+  },
+  {
+    "id": "poubelle",
+    "src": "/lib/images/tcf/reglement/poubelle.webp",
+    "text": "Mettre les déchets à la poubelle."
+  },
+  {
+    "id": "recyclage",
+    "src": "/lib/images/tcf/reglement/recyclage.webp",
+    "text": "Trier les déchets dans les bacs de recyclage."
+  },
+  {
+    "id": "heure",
+    "src": "/lib/images/tcf/reglement/heure.webp",
+    "text": "Arriver à l’heure en classe."
+  },
+  {
+    "id": "porte",
+    "src": "/lib/images/tcf/reglement/porte.webp",
+    "text": "Frapper à la porte avant d’entrer."
+  },
+  {
+    "id": "cahier",
+    "src": "/lib/images/tcf/reglement/cahier.webp",
+    "text": "Apporter son cahier en classe."
+  },
+  {
+    "id": "mouchoir",
+    "src": "/lib/images/tcf/reglement/mouchoir.webp",
+    "text": "Utiliser un mouchoir quand on éternue."
+  },
+  {
+    "id": "file",
+    "src": "/lib/images/tcf/reglement/file.webp",
+    "text": "Faire la queue à la cantine."
+  },
+  {
+    "id": "tenue-sport",
+    "src": "/lib/images/tcf/reglement/tenue-sport.webp",
+    "text": "Mettre des baskets pour le cours de sport."
+  },
+  {
+    "id": "casque",
+    "src": "/lib/images/tcf/reglement/casque.webp",
+    "text": "Porter un casque pour les activités à vélo."
+  },
+  {
+    "id": "lunettes",
+    "src": "/lib/images/tcf/reglement/lunettes.webp",
+    "text": "Porter des lunettes de protection pendant les expériences."
+  },
+  {
+    "id": "gants",
+    "src": "/lib/images/tcf/reglement/gants.webp",
+    "text": "Porter des gants pour les travaux au jardin."
+  },
+  {
+    "id": "ranger-balai",
+    "src": "/lib/images/tcf/reglement/ranger-balai.webp",
+    "text": "Nettoyer sa place après une activité."
+  },
+  {
+    "id": "sac-casier",
+    "src": "/lib/images/tcf/reglement/sac-casier.webp",
+    "text": "Ranger son sac dans le casier."
+  },
+  {
+    "id": "bibliotheque",
+    "src": "/lib/images/tcf/reglement/bibliotheque.webp",
+    "text": "On peut emprunter des livres à la bibliothèque."
+  },
+  {
+    "id": "gourde",
+    "src": "/lib/images/tcf/reglement/gourde.webp",
+    "text": "On peut boire de l’eau en classe."
+  },
+  {
+    "id": "cantine",
+    "src": "/lib/images/tcf/reglement/cantine.webp",
+    "text": "On peut manger à la cantine."
+  },
+  {
+    "id": "ping-pong",
+    "src": "/lib/images/tcf/reglement/ping-pong.webp",
+    "text": "On peut jouer au ping-pong pendant la récréation."
+  },
+  {
+    "id": "jouer-musique",
+    "src": "/lib/images/tcf/reglement/jouer-musique.webp",
+    "text": "On peut faire de la musique dans la salle de musique."
+  },
+  {
+    "id": "ordinateur",
+    "src": "/lib/images/tcf/reglement/ordinateur.webp",
+    "text": "On peut utiliser les ordinateurs avec l’accord de l’enseignant."
+  },
+  {
+    "id": "velo-parking",
+    "src": "/lib/images/tcf/reglement/velo-parking.webp",
+    "text": "On peut garer son vélo à l’endroit prévu."
+  },
+  {
+    "id": "aider",
+    "src": "/lib/images/tcf/reglement/aider.webp",
+    "text": "Aider un camarade qui en a besoin."
+  },
+  {
+    "id": "premiers-secours",
+    "src": "/lib/images/tcf/reglement/premiers-secours.webp",
+    "text": "Aller à l’infirmerie si on est blessé."
+  },
+  {
+    "id": "sortie-secours",
+    "src": "/lib/images/tcf/reglement/sortie-secours.webp",
+    "text": "Suivre les flèches vers la sortie de secours."
+  }
+]

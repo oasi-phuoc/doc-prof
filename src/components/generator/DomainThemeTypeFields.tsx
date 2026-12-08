@@ -24,6 +24,9 @@ import { isConfigurableArithmeticLine, type LineTermCount } from '@/math/line-ar
 import { UNDERSTAND_PROBLEM } from '@/math/problem-study'
 import { FRISE_PALETTES, FRISE_TYPE, type FrisePalette } from '@/logique/frise'
 import { TcfCeFormatControl, TcfCeTextFontControl } from './TcfCeFormatControl'
+import { ceFalcTextFor } from '@/tcf/ce-falc'
+import { cfrMatchingFor } from '@/tcf/cfr-ce-documents'
+import { MAX_REGLEMENT_COUNT, reglementCount, TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { PhraseImageLabelControls } from './PhraseImageLabelControls'
 import { GrammarCoLevelControl } from './GrammarCoLevelControl'
 import { GrammarLevelControl } from './GrammarLevelControl'
@@ -221,6 +224,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const listeningTopic = santeBodyListen && listeningTrack === 'phrases' ? 'corps'
     : santePractice?.kind === 'ecouter' ? santePractice.anatomy : undefined
   const showTcfBank = isTcf && frenchAssessment !== 'standard'
+  const isReglement = activeBlock.exerciseType === TCF_REGLEMENT_TYPE
+  const hasReglement = activePage.domain === 'tcf-csc' || activePage.domain === 'tcf-cfr'
   const tcfAudioSlotCount = tcfCoAudioSlotCount(activeBlock.exerciseType)
   const shownTcf = isTcf ? tcfExerciseOnConfig(worksheets, pageIndex, safeBlockIndex) ?? activeBlock.tcfExercise : undefined
   function changeTcfSource(patch: Partial<ExerciseBlock>) {
@@ -298,10 +303,18 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const ceSupport = curriculumReading || isTcf && activeBlock.exerciseType.startsWith('tcf-ce')
     ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items.find((item) => item.tcf?.kind === 'support')?.tcf
     : undefined
-  const ceCanUseImage = ceSupport?.kind === 'support' && ceSupport.exercise.competence === 'CE' && Boolean(ceArtFor(ceSupport.exercise))
-  const canToggleCeFormat = (activePage.domain === 'tcf-csc' || curriculumReading) && ceCanUseImage
-  const ceFormat = activeBlock.tcfCeFormat ?? (activePage.domain === 'société' ? 'image' : 'texte')
-  const ceShowsImage = canToggleCeFormat && ceFormat === 'image'
+  const ceExercise = ceSupport?.kind === 'support' && ceSupport.exercise.competence === 'CE' ? ceSupport.exercise : undefined
+  const isCscReading = activePage.domain === 'tcf-csc'
+  const isCfrMatching = Boolean(activePage.domain === 'tcf-cfr' && ceExercise && cfrMatchingFor(ceExercise))
+  const ceCanUseImage = Boolean(ceExercise && (isCscReading || activePage.domain === 'tcf-cfr' || curriculumReading)
+    && ceArtFor(ceExercise, activePage.domain === 'tcf-cfr'))
+  const ceCanUseFalc = Boolean(ceExercise && isCscReading && ceFalcTextFor(ceExercise))
+  const cfrReglement = activePage.domain === 'tcf-cfr' ? visibleTypeChoices.find(type => type.id === TCF_REGLEMENT_TYPE) : undefined
+  const menuChoices = cfrReglement ? visibleTypeChoices.flatMap(type => type.id === TCF_REGLEMENT_TYPE ? []
+    : type.id === 'tcf-ce-ex-3' ? [cfrReglement, type] : [type]) : visibleTypeChoices
+  const preferredCeFormat = activeBlock.tcfCeFormat ?? (activePage.domain === 'société' ? 'image' : 'texte')
+  const ceShowsImage = preferredCeFormat === 'image' && ceCanUseImage
+  const ceFormat = ceShowsImage ? 'image' : preferredCeFormat === 'falc' && ceCanUseFalc ? 'falc' : 'texte'
   const showDocumentPoints = (showModeSwitch || logisticsDomain) && evalMode && !isTpmLike && !isTcf && worksheets.some(({ blocks }) =>
     blocks.some(({ items, pointsPerQuestion }) => pointsPerQuestion == null && items.some((item) =>
       item.layout !== 'theory' && !item.noPoints && item.points == null)))
@@ -341,10 +354,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   ),
                 )}
               </SelectBox>}
-              {isTcf && (showTcfBank || onChooseAssessmentActivity) && <TcfActivityPicker
+              {isTcf && !isReglement && (showTcfBank || onChooseAssessmentActivity) && <TcfActivityPicker
                 typeId={activeBlock.exerciseType} niveau={tcfNiveau} sameLevel={activePage.domain === TCF_B1_DOMAIN}
                 placement={Boolean(placementTask)} bankId={activeBlock.tcfBankId}
                 firstAudio={activeBlock.tcfAudioSlots?.[0]} exercise={shownTcf}
+                hideQuestionCount={isCfrMatching}
                 normalSettings={!libreMode && showTcfBank && !placementTask ? {
                   scenario: activeBlock.tcfScenario,
                   questionCount: activeBlock.tcfQuestionCount,
@@ -543,8 +557,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   updatePage(patch)
                 }}
               >
-                {(interviewPost?.subjects ?? visibleTypeChoices)
-                  .filter((type) => !isTcf || tcfSlotShownInMenu(type.id, tcfNiveau))
+                {(interviewPost?.subjects ?? menuChoices)
+                  .filter((type) => (type.id !== TCF_REGLEMENT_TYPE || hasReglement) &&
+                    (!isTcf || tcfSlotShownInMenu(type.id, tcfNiveau)))
                   .map((type) => {
                     const pending = logisticsDomain && logistiqueEligibleCount(type.id) === 0
                     return (
@@ -555,6 +570,17 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   })}
               </SelectBox>
               )}
+              {isReglement ? <>
+                <SelectBox label="Nombre de panneaux" value={String(reglementCount(activeBlock.tcfReglementCount))}
+                  onChange={value => updatePage({ tcfReglementCount: Number(value) })}>
+                  {Array.from({ length: MAX_REGLEMENT_COUNT }, (_, index) => <option key={index + 1}>{index + 1}</option>)}
+                </SelectBox>
+                <SelectBox label="Position des panneaux" value={activeBlock.tcfReglementReversed ? 'droite' : 'gauche'}
+                  onChange={value => updatePage({ tcfReglementReversed: value === 'droite' })}>
+                  <option value="gauche">Images à gauche</option>
+                  <option value="droite">Images à droite</option>
+                </SelectBox>
+              </> : null}
               {isCountingCollection && (
                 <SelectBox label="Variante" value={collectionTemplate?.id ?? ''}
                   onChange={value => {
@@ -833,9 +859,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               ) : null}
               {(libreMode && ceSupport?.kind === 'support' && ceSupport.exercise.competence === 'CE' && !ceShowsImage) || placementTask?.competence === 'CE' ? <TcfCeTextFontControl value={activeBlock.tcfCeTextFont} onChange={tcfCeTextFont => updatePage({ tcfCeTextFont })} /> : null}
-              {canToggleCeFormat ? (
-                <TcfCeFormatControl value={ceFormat}
-                  onChange={(tcfCeFormat) => updatePage(curriculumReading ? { tcfCeFormat } : { tcfCeFormat, libreItems: undefined })} />
+              {ceCanUseImage || ceCanUseFalc ? (
+                <TcfCeFormatControl value={ceFormat} canUseImage={ceCanUseImage} canUseFalc={ceCanUseFalc}
+                  hasMatchingTable={isCfrMatching}
+                  onChange={(tcfCeFormat) => updatePage({ tcfCeFormat })} />
               ) : null}
               {showTcfBank && tcfAudioSlotCount != null && tcfAudioSlotCount > 1 ? (
                 <TcfCoAudioSlotsPicker

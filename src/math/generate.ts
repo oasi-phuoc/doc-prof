@@ -69,6 +69,9 @@ import { generateTpmInformations, isTpmFamilyConsignesType, withCustomMathAssess
 import { resolveTcfExercise, tryGenerateTcfBlock } from '@/tcf/generate'
 import { isTcfAudioDomain, isTcfConsignesType, isTpfFamilyDomain } from '@/tcf/catalog'
 import { splitMultiDocumentAnnonce } from '@/tcf/split-documents'
+import { cfrMatchingFor, cfrNumberedDocuments } from '@/tcf/cfr-ce-documents'
+import { refreshCscCeSupport } from '@/tcf/ce-falc'
+import { TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { collectCorrigeAudioSrcs } from '@/tcf/download-audios'
 import { grammarScenarioFor, paginateGrammarScenario } from '@/grammaire/exercises/parcours'
 import { tryGenerateGrammaireBlock } from '@/grammaire/generate'
@@ -120,7 +123,10 @@ function expandTcfInstructionDocuments(page: PageConfig, seed: number): PageConf
     const local = block.contentSeed ?? 0
     const rng = createRng(seed + index * BLOCK_SEED_STEP + local)
     const ex = resolveTcfExercise(pageAsConfig(page, block), rng)
-    if (page.domain === 'tcf-csc' && block.tcfCeFormat === 'image' && ex?.competence === 'CE' && ceArtFor(ex)) {
+    if (ex?.competence === 'CE' && (
+      (page.domain === 'tcf-csc' || page.domain === 'tcf-cfr') && block.tcfCeFormat === 'image' && ceArtFor(ex, page.domain === 'tcf-cfr')
+      || page.domain === 'tcf-cfr' && cfrNumberedDocuments(ex.support.texte)
+    )) {
       out.push(block)
       return
     }
@@ -574,6 +580,9 @@ export function buildPage(
     const isTheory = isMathTheory || isLogistiqueReferenceType(block.exerciseType) || isGrammarTheoryType(block.exerciseType) || isGrammaireTheoryType(block.exerciseType) || isSocieteTheoryType(block.exerciseType) || isVieScolaireTheoryType(block.exerciseType) || isSanteTheoryType(block.exerciseType)
     const isJeux = block.exerciseType.startsWith('jeux-')
     const isTpmConsignes = isInfoPageType(block.exerciseType)
+    const cfrSupport = result.items[0]?.tcf
+    const cfrMatching = page.domain === 'tcf-cfr' && cfrSupport?.kind === 'support' &&
+      cfrSupport.exercise.competence === 'CE' && cfrMatchingFor(cfrSupport.exercise)
     // Une feuille « suite » ne doit pas figer seulement sa tranche : sinon le mode
     // libre efface la page des premières questions.
     const libreIsPartialSlice =
@@ -583,7 +592,8 @@ export function buildPage(
       block.libreItems.length > 0 &&
       block.libreItems.length < result.items.length
     const libre =
-      !libreIsPartialSlice && Array.isArray(block.libreItems) && (logisticsQuestions || block.libreItems.length > 0)
+      !cfrMatching && block.exerciseType !== TCF_REGLEMENT_TYPE && !libreIsPartialSlice &&
+      Array.isArray(block.libreItems) && (logisticsQuestions || block.libreItems.length > 0)
         ? {
             items: block.libreItems,
             instruction: block.libreInstruction ?? result.instruction,
@@ -615,7 +625,7 @@ export function buildPage(
     if (numbered) exerciseCursor += activityNumberSpan(block.exerciseType, rawItems)
     const glossaryBank = mathGlossaryBank(block.exerciseType)
     const alphaKind = page.domain === 'alphabetisation' ? parseAlphaType(block.exerciseType)?.kind : undefined
-    const items = rawItems.map((originalItem, index) => {
+    const items = rawItems.map<MathItem>((originalItem, index) => {
       const riddle = block.exerciseType === NUMBER_RIDDLES && originalItem.numberWorkshop?.kind === 'group'
       const sourceItem = riddle && originalItem.numberWorkshop?.kind === 'group' && !originalItem.numberWorkshop.riddle
         ? { ...originalItem, numberWorkshop: { ...originalItem.numberWorkshop, riddle: true as const } } : originalItem
@@ -714,8 +724,12 @@ export function buildPage(
         return { ...clean, glossary: { ...entry, sourceId }, noPoints: true }
       }
       if (clean.tcf?.kind === 'support' && clean.tcf.exercise.competence === 'CE') {
-        if (page.domain === 'santé' || page.domain === 'société' || page.domain === 'vie-scolaire') return { ...clean, tcf: {
-          ...clean.tcf, ceFormat: block.tcfCeFormat ?? (page.domain === 'société' ? 'image' : undefined), ceTextFont: block.tcfCeTextFont,
+        if (page.domain === 'tcf-cfr') return { ...clean, tcf: {
+          ...clean.tcf, ceCfr: true, ceFormat: block.tcfCeFormat === 'image' ? 'image' : 'texte', ceTextFont: block.tcfCeTextFont,
+        } }
+        if (page.domain === 'tcf-csc' || page.domain === 'santé' || page.domain === 'société' || page.domain === 'vie-scolaire') return { ...clean, tcf: {
+          ...clean.tcf, ceFormat: block.tcfCeFormat ?? (page.domain === 'société' ? 'image' : 'texte'), ceTextFont: block.tcfCeTextFont,
+          exercise: page.domain === 'tcf-csc' ? refreshCscCeSupport(clean.tcf.exercise) : clean.tcf.exercise,
         } }
         if (block.tcfCeTextFont) return { ...clean, tcf: { ...clean.tcf, ceTextFont: block.tcfCeTextFont } }
       }

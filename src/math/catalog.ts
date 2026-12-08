@@ -52,6 +52,7 @@ import { entriesToText } from '@/jeux/parse'
 import { JEUX_LIBRE_TOPIC, isJeuxTopicId, jeuxTopicsFromFr } from '@/jeux/topics'
 import { ACM_EXERCISE_TYPES, ACM_TOPICS } from '@/acm/catalog'
 import { TPF_PLACEMENT_TYPES, tpfPlacementTask } from '@/tcf/tpf-placement'
+import { TCF_REGLEMENT_TYPE } from '@/tcf/ce-reglement'
 import { logistiqueEligibleCount } from '@/logistique/generate'
 import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueTopics, logistiqueType, logistiqueTypeForDomain, logistiqueTypes } from '@/logistique/catalog'
 import { LOGIQUE_EXERCISE_TYPES, LOGIQUE_TOPICS } from '@/logique/catalog'
@@ -1334,7 +1335,7 @@ export function firstTypeFor(domain: Domain, topic?: string, track?: FrenchTrack
     return types.find((type) => logistiqueEligibleCount(type.id) > 0)
       ?? types[0] ?? logistiqueTypes.find((type) => type.domain === domain)!
   }
-  const list = typesForTopic(selectedTopic, track)
+  const list = typesForTopic(selectedTopic, track).filter(type => domain === 'tcf-csc' || type.id !== TCF_REGLEMENT_TYPE)
   const tpfType = domain === 'tpf' ? list.find((type) => tpfPlacementTask(type.id)) : undefined
   return tpfType ?? list[0] ?? typesForTopic(selectedTopic)[0] ?? typesForTopic(firstTopic)[0]!
 }

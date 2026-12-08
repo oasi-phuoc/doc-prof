@@ -1,11 +1,27 @@
 import type { TcfCeExercise } from '@/tcf/types'
+import { cfrNumberedDocuments } from '@/tcf/cfr-ce-documents'
 
 /** Modèles de correspondance : uniquement le support de communication et le texte original. */
-export function CeMessageImage({ exercise, genre, title }: { exercise: TcfCeExercise; genre: string; title?: string }) {
+export function CeMessageImage({ exercise, genre, title, illustration }: { exercise: TcfCeExercise; genre: string; title?: string; illustration?: string }) {
   const support = exercise.support
   const text = support.texte
   const contact = 'expediteur' in support ? support.expediteur : text.trim().split('\n').at(-1)
   const medium = genre || exercise.type_exercice
+  if (medium === 'numbered') {
+    const documents = cfrNumberedDocuments(text)
+    if (documents) return <div className="ce-message-export ce-numbered-export">
+      <article className="ce-numbered-paper">
+        {title ? <header className="ce-numbered-title">{title}</header> : null}
+        {documents.intro ? <p className="ce-numbered-intro">{documents.intro}</p> : null}
+        <div className="ce-numbered-grid">
+          {documents.cards.map((card, index) => <section className="ce-numbered-card" key={index}>
+            <h2>{card.heading}</h2>
+            <div className="ce-message-source">{card.text}</div>
+          </section>)}
+        </div>
+      </article>
+    </div>
+  }
   if (medium === 'whatsapp' || medium === 'sms') return <div className="ce-message-export"><div className="ce-phone">
     <div className="ce-phone-camera" />
     <div className="ce-phone-screen">
@@ -27,8 +43,11 @@ export function CeMessageImage({ exercise, genre, title }: { exercise: TcfCeExer
   const layouts: Partial<Record<string, string>> = { affiche: '', publicite: 'ce-ad-paper', panneau: 'ce-notice-paper', annonce: 'ce-annonce-paper' }
   if (Object.hasOwn(layouts, medium)) return <div className="ce-message-export"><article
     className={`ce-poster-paper ${layouts[medium]}`.trim()}>
-    <header className="ce-poster-title">{title}</header>
-    <div className="ce-message-source ce-poster-text">{text}</div>
+    {title ? <header className="ce-poster-title">{title}</header> : null}
+    <div className="ce-poster-text">
+      {illustration ? <img className="ce-poster-illustration" src={illustration} alt="" /> : null}
+      <div className="ce-message-source">{text}</div>
+    </div>
   </article></div>
   return <div className="ce-message-export"><div className="ce-letter-paper"><div className="ce-message-source ce-letter-text">{text}</div></div></div>
 }

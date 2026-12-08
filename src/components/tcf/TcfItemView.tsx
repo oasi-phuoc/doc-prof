@@ -1,4 +1,5 @@
 import { CeAssociationAnswers } from './CeAssociationAnswers'
+import { CeReglement } from './CeReglement'
 import { GrammarCoTrueFalse } from '@/components/item-view/grammar-co-true-false'
 import type { MathItem, PreviewMode } from '@/math/types'
 import type { TcfCadreQuestion, TcfSheetItem, TcfTypeReponse } from '@/tcf/types'
@@ -125,12 +126,14 @@ export function TcfItemView({
   const blankStyle = intro ? 'line' as const : 'dots' as const
   const points = item.points
   switch (tcf.kind) {
+    case 'ce_reglement':
+      return <CeReglement {...tcf} mode={mode} />
     case 'support': {
       const exercise =
         hideMotsBanque && tcf.exercise.mots_banque
           ? { ...tcf.exercise, mots_banque: undefined }
           : tcf.exercise
-      return <TexteSupport exercise={exercise} mode={mode} ceFormat={tcf.ceFormat} ceTextFont={tcf.ceTextFont} />
+      return <TexteSupport exercise={exercise} mode={mode} ceFormat={tcf.ceFormat} ceCfr={tcf.ceCfr} ceTextFont={tcf.ceTextFont} />
     }
     case 'qcm':
       return tcf.mode === 'image' ? (

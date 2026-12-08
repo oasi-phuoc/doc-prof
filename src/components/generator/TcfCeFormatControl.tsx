@@ -1,3 +1,4 @@
+import type { TcfCeFormat } from '@/tcf/types'
 import { CE_TEXT_FONTS, type CeTextFontId } from '@/typography/font-families'
 
 export function TcfCeTextFontControl({ value, onChange }: { value?: CeTextFontId; onChange: (font: CeTextFontId | undefined) => void }) {
@@ -7,26 +8,36 @@ export function TcfCeTextFontControl({ value, onChange }: { value?: CeTextFontId
       <option value="">Police de la fiche</option>
       {CE_TEXT_FONTS.map(font => <option key={font.id} value={font.id}>{font.label}</option>)}
     </select>
-    <small>Modifie le document au format Texte. Le titre de l’exercice et les questions gardent la police de la fiche.</small>
+    <small>Modifie la police du texte à lire. Le titre de l’exercice et les questions gardent la police de la fiche.</small>
   </label>
 }
 
-export function TcfCeFormatControl({ value, onChange }: {
-  value: 'texte' | 'image'
-  onChange: (format: 'texte' | 'image') => void
+const formats = [
+  { id: 'texte', label: 'Texte' },
+  { id: 'image', label: 'Image' },
+  { id: 'falc', label: 'FALC' },
+] as const
+
+export function TcfCeFormatControl({ value, canUseImage, canUseFalc, hasMatchingTable, onChange }: {
+  value: TcfCeFormat
+  canUseImage: boolean
+  canUseFalc: boolean
+  hasMatchingTable?: boolean
+  onChange: (format: TcfCeFormat) => void
 }) {
+  const choices = formats.filter(({ id }) => id === 'texte' || (id === 'image' ? canUseImage : canUseFalc))
   return (
     <div className="mode-toggle-block">
       <b>Format du document</b>
-      <div className="mode-toggle" role="group" aria-label="Format du document de compréhension écrite">
-        {(['texte', 'image'] as const).map((format) => (
-          <button key={format} type="button" className={value === format ? 'active' : ''} aria-pressed={value === format} onClick={() => onChange(format)}>
-            {format === 'texte' ? 'Texte' : 'Image'}
+      <div className={`mode-toggle${choices.length === 3 ? ' is-3' : ''}`} role="group" aria-label="Format du document de compréhension écrite">
+        {choices.map(({ id, label }) => (
+          <button key={id} type="button" className={value === id ? 'active' : ''} aria-pressed={value === id} onClick={() => onChange(id)}>
+            {label}
           </button>
         ))}
       </div>
-      <small>Image : affiche, message, lettre ou autre document adapté au texte. Si son image n’est pas encore disponible, le texte est conservé.</small>
-      {value === 'image' ? <small>Les boutons de saut de page permettent de choisir où commencent les questions.</small> : null}
+      {canUseFalc ? <small>Le format FALC propose un texte simplifié vers A1.1 avec les mêmes questions.</small> : null}
+      {value === 'image' && !hasMatchingTable ? <small>Les boutons de saut de page permettent de choisir où commencent les questions.</small> : null}
     </div>
   )
 }

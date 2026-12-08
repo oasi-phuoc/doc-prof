@@ -9,6 +9,7 @@ import {
 } from './consignes'
 import type { TcfCompetence, TcfNiveau, TcfTypeExercice, TcfTypeReponse } from './types'
 import { TPF_PLACEMENT_TASKS } from './tpf-placement'
+import { TCF_REGLEMENT_INSTRUCTION, TCF_REGLEMENT_TYPE } from './ce-reglement'
 
 /** TPF — Test de placement de français (tous les niveaux, y compris A2-B1). */
 export const TPF_DOMAIN = 'tpf' as const
@@ -474,6 +475,11 @@ export const tcfSlotByTypeId: Readonly<Record<string, TcfSlotMeta>> = {
   ...Object.fromEntries(TCF_SLOTS.map((slot) => [slot.typeId, slot])),
   ...Object.fromEntries(TPF_PLACEMENT_TASKS.map((task) => [task.typeId, { ...task, description: task.label }])),
   [TCF_CE_LEGACY.typeId]: TCF_CE_LEGACY,
+  [TCF_REGLEMENT_TYPE]: {
+    typeId: TCF_REGLEMENT_TYPE, competence: 'CE', label: 'Règlement',
+    description: 'Relier les panneaux du règlement de l’école aux phrases.',
+    instruction: TCF_REGLEMENT_INSTRUCTION,
+  },
 }
 
 /**
@@ -560,6 +566,15 @@ export const TCF_EXERCISE_TYPES: ExerciseType[] = [
     label: 'Informations du test',
     description: 'Page d’informations : les quatre compétences (CE, CO, PE, PO) et leurs points.',
     instruction: '',
+    visual: 'texte',
+    preferredColumns: 1,
+  },
+  {
+    id: TCF_REGLEMENT_TYPE,
+    topic: TCF_COMPETENCES.find(({ id }) => id === 'CE')!.topic,
+    label: tcfSlotByTypeId[TCF_REGLEMENT_TYPE].label,
+    description: tcfSlotByTypeId[TCF_REGLEMENT_TYPE].description,
+    instruction: tcfSlotByTypeId[TCF_REGLEMENT_TYPE].instruction,
     visual: 'texte',
     preferredColumns: 1,
   },

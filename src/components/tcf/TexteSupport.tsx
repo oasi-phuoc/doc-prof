@@ -1,4 +1,6 @@
 import { ceArtFor } from '@/tcf/ce-art'
+import { ceFalcTextFor } from '@/tcf/ce-falc'
+import { cfrMatchingFor, cfrNumberedDocuments } from '@/tcf/cfr-ce-documents'
 import { textFontFamily, type CeTextFontId } from '@/typography/font-families'
 import { CePoster } from './CePoster'
 import { useWorksheetImageSource, WorksheetImage } from '@/components/WorksheetImage'
@@ -11,7 +13,7 @@ import {
 } from '@/tcf/association-documents'
 import { tcfImageSrc } from '@/tcf/media'
 import { threeThemeImageSrc } from '@/tcf/three-themes-images'
-import type { TcfCeAnnonce, TcfExercise } from '@/tcf/types'
+import type { TcfCeAnnonce, TcfCeFormat, TcfExercise } from '@/tcf/types'
 
 /** Paragraphes : une ligne vide sépare deux paragraphes. */
 function Paragraphs({ text }: { text: string }) {
@@ -143,23 +145,59 @@ function MotsBanque({ mots }: { mots?: string[] }) {
 }
 
 /** Support de l’exercice : document à lire, audio, images, consignes de production. */
-export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceTextFont }: { exercise: TcfExercise; mode: PreviewMode; ceFormat?: 'texte' | 'image'; ceTextFont?: CeTextFontId }) {
-  const ceDoc = (children: ReactNode) => <div className="tcf-ce-doc" style={ex.competence === 'CE' && ceTextFont ? { fontFamily: textFontFamily(ceTextFont) } : undefined}>{children}</div>
+export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ceTextFont }: { exercise: TcfExercise; mode: PreviewMode; ceFormat?: TcfCeFormat; ceCfr?: boolean; ceTextFont?: CeTextFontId }) {
+  const falcText = ceFormat === 'falc' && ex.competence === 'CE' ? ceFalcTextFor(ex) : undefined
+  const ceDoc = (children: ReactNode) => <div className={falcText ? 'tcf-ce-doc is-falc' : 'tcf-ce-doc'}
+    style={ex.competence === 'CE' && ceTextFont ? { fontFamily: textFontFamily(ceTextFont) } : undefined}>{children}</div>
   const banque = <MotsBanque mots={ex.mots_banque} />
-  if (ceFormat === 'image' && ex.competence === 'CE' && ceArtFor(ex)) return <CePoster exercise={ex} />
+  if (ceCfr && ex.type_exercice === 'annonce') {
+    const documents = cfrNumberedDocuments(ex.support.texte)
+    if (documents) {
+      const matching = cfrMatchingFor(ex, documents)
+      const showImage = ceFormat === 'image' && ceArtFor(ex, true)
+      if (showImage && !matching) return <CePoster exercise={ex} ceCfr />
+      return ceDoc(<div className="tcf-assoc tcf-cfr-documents">
+        {banque}
+        {showImage ? <CePoster exercise={ex} ceCfr /> : <>
+          {ex.support.titre ? <p className="tcf-annonce-title"><SheetCopy text={ex.support.titre} /></p> : null}
+          {ex.support.image ? <TcfImage src={ex.support.image} alt={ex.support.titre} /> : null}
+          <Paragraphs text={documents.intro} />
+          <div className="tcf-cfr-cards">
+            {documents.cards.map((card, index) => <section className="tcf-cfr-card" key={index}>
+              <p className="tcf-cfr-card-label">{card.heading}</p>
+              <Paragraphs text={card.text} />
+            </section>)}
+          </div>
+        </>}
+        {matching ? <table className="tcf-assoc-people tcf-cfr-people">
+          <thead><tr><th scope="col">{documents.profileTitle}</th><th scope="col">{matching.label}</th></tr></thead>
+          <tbody>{matching.profiles.map(({ letter, text }) => {
+            const fill = mode === 'answers' ? matching.answers[letter] ?? '—' : null
+            return <tr key={letter}>
+              <th scope="row"><strong className="tcf-assoc-letter">{letter}.</strong> <SheetCopy text={text} /></th>
+              <td><span className="tcf-assoc-answer">N° : <span className="answer-line-field tcf-assoc-num-line">{fill ?? '\u00a0'}</span></span></td>
+            </tr>
+          })}</tbody>
+        </table> : documents.profiles.map(({ letter, text }) =>
+          <p className="tcf-text" key={letter}><strong>{letter}.</strong> <SheetCopy text={text} /></p>
+        )}
+      </div>)
+    }
+  }
+  if (ceFormat === 'image' && ex.competence === 'CE' && ceArtFor(ex, ceCfr)) return <CePoster exercise={ex} ceCfr={ceCfr} />
   switch (ex.type_exercice) {
     case 'sms':
       return ceDoc(
         <>
           {banque}
-          <SmsBubble from={ex.support.expediteur} text={ex.support.texte} />
+          <SmsBubble from={ex.support.expediteur} text={falcText ?? ex.support.texte} />
         </>,
       )
     case 'email':
       return ceDoc(
         <>
           {banque}
-          <EmailBox {...ex.support} />
+          <EmailBox {...ex.support} texte={falcText ?? ex.support.texte} />
         </>,
       )
     case 'annonce': {
@@ -213,7 +251,8 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceTextFon
           </>
         )
       }
-      const association = parseAssociationDocuments(ex.support.texte)
+      const text = falcText ?? ex.support.texte
+      const association = parseAssociationDocuments(text)
       if (association) {
         const answers = associationAnswersFromExercise(ex as TcfCeAnnonce)
         const show = mode === 'answers'
@@ -275,10 +314,10 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceTextFon
               {ex.support.image ? <TcfImage src={ex.support.image} alt={ex.support.titre} /> : null}
               {ex.support.presentation === 'image-bullets' ? (
                 <ul className="tcf-annonce-points">
-                  {ex.support.texte.split('\n').filter(Boolean).map((line, index) => <li key={index}>{line}</li>)}
+                  {text.split('\n').filter(Boolean).map((line, index) => <li key={index}>{line}</li>)}
                 </ul>
               ) : (
-                <div><Paragraphs text={ex.support.texte} /></div>
+                <div><Paragraphs text={text} /></div>
               )}
             </div>
           </div>

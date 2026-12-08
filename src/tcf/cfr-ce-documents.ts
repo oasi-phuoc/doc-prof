@@ -1,0 +1,95 @@
+import type { TcfCeExercise } from './types'
+
+const numberedHeading = /^(Document|Jeu|Menu|Atelier|Stage|Club|Exposé|Activité|Étape|Musée|Plat|Offre|Cadeau|Annonce|Sortie)\s+(?:n[°ºo]\s*)?(\d+)(?:\s*[-–—:.]\s*|\s*$)/iu
+const profileHeading = /^(Vos amis|Les personnes)\s*:?$/iu
+const profileLine = /^([A-H])[.)]\s+(.+)$/
+
+type Profile = { letter: string; text: string }
+type Card = { label: string; number: number; heading: string; text: string }
+type Documents = { intro: string; cards: Card[]; profileTitle?: string; profiles: Profile[] }
+
+export function cfrNumberedDocuments(text: string): Documents | undefined {
+  const cards: Card[] = []
+  const profiles: Profile[] = []
+  const intro: string[] = []
+  let profileTitle: string | undefined
+
+  for (const line of text.split('\n')) {
+    const trimmed = line.trim()
+    const heading = numberedHeading.exec(trimmed)
+    const people = profileHeading.exec(trimmed)
+    if (people && cards.length > 0) {
+      profileTitle = people[1]
+    } else if (profileTitle) {
+      const profile = profileLine.exec(trimmed)
+      const previous = profiles.at(-1)
+      if (profile) profiles.push({ letter: profile[1], text: profile[2] })
+      else if (trimmed && previous) previous.text += ' ' + trimmed
+    } else if (heading) {
+      const label = heading[1]
+      const number = Number(heading[2])
+      cards.push({ label, number, heading: label + ' ' + heading[2], text: trimmed.slice(heading[0].length) })
+    } else {
+      const last = cards.at(-1)
+      if (last) last.text += (last.text ? '\n' : '') + line
+      else intro.push(line)
+    }
+  }
+  if (cards.length < 2) return undefined
+  return { intro: intro.join('\n').trim(), cards: cards.map(card => ({ ...card, text: card.text.trim() })), profileTitle, profiles }
+}
+
+const associations: Record<string, { answers: Record<string, number>; edits: Partial<Record<string, string>> }> = {
+  'tcf-a2j-s1-ce-1': {
+    answers: { A: 4, C: 2, D: 1, E: 5, F: 6, G: 3 },
+    edits: { C: 'Charles veut découvrir l’époque de Louis XIV.' },
+  },
+  'tcf-a2j-s2-ce-1': {
+    answers: { A: 6, B: 3, C: 4, E: 1, F: 5, H: 2 },
+    edits: {
+      B: 'Paul cherche un ordinateur pour aller sur Internet.',
+      F: 'Simon veut prendre des cours de langue pendant les vacances.',
+      G: 'Gaspard cherche un club pour faire du dessin.',
+    },
+  },
+  'tcf-a2-s1-ce-1': {
+    answers: { A: 5, B: 4, C: 6, E: 3, G: 2, H: 1 },
+    edits: { F: 'Bastien veut visiter un aquarium.' },
+  },
+  'tcf-a2-sa-ce-1': {
+    answers: { A: 5, B: 6, D: 3, F: 1, G: 2, H: 4 },
+    edits: { B: 'Paul veut apprendre le chinois avant son voyage.' },
+  },
+  'tcf-a2-sb-ce-1': {
+    answers: { B: 1, C: 2, E: 4, F: 3, G: 6, H: 5 },
+    edits: {
+      B: 'Myriam veut faire un atelier d’art le matin en semaine.',
+      C: 'Frank veut faire de la musique le week-end.',
+      E: 'Alessio cherche un cours de chant l’après-midi.',
+      F: 'Nicole veut inscrire son fils de 10 ans à un atelier de peinture le mercredi.',
+      G: 'Pablo aime les longues marches en forêt tôt le matin.',
+      H: 'Marcello veut suivre un atelier de relaxation le dimanche soir.',
+    },
+  },
+  'tcf-a2-sc-ce-1': {
+    answers: { A: 3, B: 5, C: 1, D: 2, E: 4, H: 6 },
+    edits: {
+      B: 'Jordan veut participer à une compétition de basket-ball.',
+      F: 'Chris cherche une randonnée en forêt.',
+      G: 'Natalia veut apprendre à jouer du piano.',
+    },
+  },
+}
+
+export function cfrMatchingFor(exercise: TcfCeExercise, documents = cfrNumberedDocuments(exercise.support.texte)) {
+  const association = associations[exercise.id]
+  if (!association || !documents || documents.cards.length !== 6 || documents.profiles.length !== 8) return undefined
+  if (documents.cards.some((card, index) => card.number !== index + 1)
+    || documents.profiles.some((profile, index) => profile.letter !== 'ABCDEFGH'[index])) return undefined
+  const label = documents.cards[0].label
+  const instruction = `Pour chaque personne, écrivez le numéro du ${label.toLowerCase()} qui lui correspond. Laissez deux lignes sans réponse.`
+  return {
+    label, instruction, answers: association.answers,
+    profiles: documents.profiles.map(profile => ({ ...profile, text: association.edits[profile.letter] ?? profile.text })),
+  }
+}

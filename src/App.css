@@ -4518,6 +4518,7 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-text{margin:0 0 6px;text-align:justify;line-height:1.4;max-width:100%;overflow-wrap:break-word;word-wrap:break-word}
 /* CE : fond blanc, texte noir et cadre dans la couleur du thème. */
 .tcf-ce-doc{color:var(--ink);--ce-frame:var(--purple)}
+.tcf-ce-doc.is-falc .tcf-text{text-align:left;line-height:1.5}
 .tcf-ce-doc .tcf-text,
 .tcf-ce-doc .tcf-annonce,
 .tcf-ce-doc .tcf-annonce-title,
@@ -4600,6 +4601,28 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
   -webkit-print-color-adjust:exact;print-color-adjust:exact
 }
 .tcf-assoc-num-line.filled{color:var(--purple)}
+.tcf-cfr-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.tcf-cfr-card{padding:5px 8px;border:1.5px solid var(--ce-frame,var(--ink));border-radius:4px;break-inside:avoid}
+.tcf-cfr-card-label{margin:0 0 2px;font-weight:800;color:var(--purple)}
+.tcf-cfr-card .tcf-text{margin:0;text-align:left;font-size:.9em;line-height:1.32}
+.tcf-cfr-people{margin-top:3px}
+.tcf-cfr-people thead th{font-weight:800}
+.tcf-cfr-people thead th:last-child{width:22%}
+.tcf-cfr-people .tcf-assoc-letter{color:var(--purple)}
+.tcf-cfr-documents .tcf-ce-art img{max-height:none}
+.tcf-reglement{width:100%;position:relative}
+.tcf-reglement-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:1em;line-height:1.25}
+.tcf-reglement-outer{width:32%}
+.tcf-reglement-table tr{height:13mm}
+.tcf-reglement-table td{padding:2px 8px;vertical-align:middle}
+.tcf-reglement-table .tcf-reglement-left{text-align:right}
+.tcf-reglement-sign{width:12mm;height:12mm;object-fit:contain;vertical-align:middle}
+.tcf-reglement-point{position:relative}
+.tcf-reglement-point span{position:absolute;top:50%;z-index:1;line-height:1;transform:translate(-50%,-50%)}
+.tcf-reglement-point.is-start span{left:0}
+.tcf-reglement-point.is-end span{left:100%}
+.tcf-reglement-lines{position:absolute;inset:0 auto 0 32%;width:36%;height:100%;overflow:visible;pointer-events:none}
+.tcf-reglement-lines line{stroke:var(--purple);stroke-width:1.6px}
 .tcf-image{display:block;width:100%;height:28mm;object-fit:contain;object-position:center;background:#fff}
 .tcf-image.is-large{height:90mm}
 .tcf-image.is-empty{border:1px dashed var(--muted)}

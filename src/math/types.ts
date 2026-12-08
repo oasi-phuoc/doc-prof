@@ -1354,9 +1354,13 @@ export type ExerciseBlock = {
   /** TCF : exercice choisi dans la banque (sinon tirage selon la graine). */
   tcfBankId?: string
   /** TCF CSC CE : présentation du document à lire. */
-  tcfCeFormat?: 'texte' | 'image'
+  tcfCeFormat?: import('@/tcf/types').TcfCeFormat
   /** Police du document CE uniquement ; titres d’exercice et questions suivent la fiche. */
   tcfCeTextFont?: import('@/typography/font-families').CeTextFontId
+  tcfReglementCount?: number
+  tcfReglementReversed?: boolean
+  tcfReglementTexts?: Record<string, string>
+  tcfReglementImages?: Record<string, string>
   /** TCF : scénario qui limite la banque (id de `TCF_SCENARIOS`). */
   tcfScenario?: string
   /**
