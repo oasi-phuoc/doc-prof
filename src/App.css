@@ -5126,7 +5126,8 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-entretien-questions li{padding-left:.35em;margin-bottom:2mm;break-inside:avoid}
 .tcf-entretien-questions li::marker{font-weight:800;color:var(--purple);font-variant-numeric:tabular-nums}
 .tcf-interaction .tcf-text{margin:2px 0}
-.tcf-oral-description{max-width:100%;font-size:calc(13pt * var(--app-font-scale,1));line-height:1.35}
+.tcf-oral-description-sheet > .sheet-body{--app-font-scale:min(var(--sheet-font-scale,1),1.15)}
+.tcf-oral-description{max-width:100%;font-size:calc(13pt * var(--app-font-scale,1));line-height:1.3}
 .tcf-oral-description-scene{margin:0 0 3mm;font-size:1.2em;font-weight:700}
 .tcf-oral-description > h2{margin:0 0 2mm;color:var(--purple);font-size:1.15em;text-align:left}
 .tcf-oral-description-images{
