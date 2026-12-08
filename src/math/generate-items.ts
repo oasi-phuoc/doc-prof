@@ -1,5 +1,5 @@
 import { measurementPictures } from './measurement-pictures'
-import { pictureMathItems } from './arithmetic-pictures'
+import { pictureMathItems, type PictureMathSettings } from './arithmetic-pictures'
 import { countingItems } from './counting'
 import { comparisonItems } from './comparison'
 /** Tirage des items maths purs (nombres, opérations, fractions…) — extrait de generate.ts. */
@@ -119,12 +119,12 @@ export function generateItems(
   shapes?: Figure[],
   worksheetSeed?: number,
   orderAscending?: boolean,
-  coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; countingFrenchCase?: number; countingCollectionTemplate?: CountingCollectionTemplate; realMap?: import('./types').RealMapSettings; diceOutcome?: DiceOutcome; bubbleCount?: number; targetShape?: TargetShape; figureCompletionVariant?: FigureCompletionVariant } &
-    Pick<ExerciseBlock, 'countingCollectionQuantities' | 'numberDrawingMode' | 'numberDrawingTemplateId'> & LineArithmeticSettings,
+  coordOptions?: { coordRange?: number; coordUnitSquares?: 1 | 2; countingFrenchCase?: number; countingCollectionTemplate?: CountingCollectionTemplate; realMap?: import('./types').RealMapSettings; diceOutcome?: DiceOutcome; bubbleCount?: number; bubbleTarget?: number; targetShape?: TargetShape; figureCompletionVariant?: FigureCompletionVariant } &
+    Pick<ExerciseBlock, 'countingCollectionQuantities' | 'numberDrawingMode' | 'numberDrawingTemplateId'> & LineArithmeticSettings & PictureMathSettings,
 ): MathItem[] {
   const line = lineArithmeticItems(typeId, count, rng, difficulty, range, coordOptions)
   if (line) return line
-  const illustratedArithmetic = illustratedArithmeticItems(typeId, count, rng, coordOptions?.diceOutcome, coordOptions?.bubbleCount)
+  const illustratedArithmetic = illustratedArithmeticItems(typeId, count, rng, coordOptions?.diceOutcome, coordOptions?.bubbleCount, coordOptions?.bubbleTarget)
   if (illustratedArithmetic) return illustratedArithmetic
   const constructionsForShape = figureConstructionItems(typeId, count, rng, coordOptions?.targetShape, coordOptions?.figureCompletionVariant)
   if (constructionsForShape) return constructionsForShape
@@ -136,7 +136,7 @@ export function generateItems(
   if (isProblemStudyType(typeId)) return problemStudyItems(typeId, count, rng)
   const measurement = measurementPictures(typeId, count, rng)
   if (measurement) return measurement
-  const pictureMath = pictureMathItems(typeId, count, rng)
+  const pictureMath = pictureMathItems(typeId, count, rng, difficulty, coordOptions)
   if (pictureMath) return pictureMath
   const counting = countingItems(typeId, count, rng, coordOptions?.countingFrenchCase)
   if (counting) return counting

@@ -147,6 +147,12 @@
 .picture-pyramid { display: grid; justify-items: center; gap: .65mm; }
 .picture-pyramid p { margin: 0; }
 .picture-pyramid .picture-answer { width: clamp(4mm, 2em, 7mm); height: 5.8mm; border-color: #af7336; }
+[data-exercise-type="addition-images-pyramides"] .picture-pyramid .picture-answer {
+  flex: 0 0 21mm;
+  width: 21mm;
+  height: 17.4mm;
+  font-size: 1.15em;
+}
 .picture-pyramid .picture-answer.is-given { background: #f9e2a6; }
 .picture-complement { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm; max-width: 20mm; margin: auto; }
 .picture-complement .picture-answer { min-width: 6mm; }
@@ -155,9 +161,10 @@
 .picture-example { display: inline-block; border: 1px solid #8a7477; padding: .5mm 1mm; }
 .picture-decompose p { margin: .5mm 0; }
 .picture-decompose .picture-answer { min-width: 4.7mm; }
-.picture-bee { width: min(100%, 77mm); margin-inline: auto; }
+.picture-bee { width: min(100%, calc(16mm * var(--bee-columns))); margin-inline: auto; }
 .picture-honeycomb { width: 100%; max-height: 110mm; display: block; }
 .picture-honeycomb text { font-size: 7.6px; }
+.picture-honeycomb[data-large-numbers] text { font-size: 6.2px; }
 .picture-maze-icon { display: flex; align-items: center; justify-content: center; gap: 1mm; font-weight: 700; }
 .picture-maze-icon .picture-sprite { width: 14mm; }
 .picture-square-maze { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1mm; margin: 1mm auto; max-width: 112mm; }

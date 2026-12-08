@@ -9,6 +9,7 @@ import {hasRetiredGrammarRecipe} from '@/grammaire/curriculum/retirement'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import { isSheetFontId, type SheetFontId } from '@/typography/font-ids'
 import type { SheetFormat } from '@/components/generator/sheet-format'
+import { normalizeLegacyPyramidBlock } from '@/math/arithmetic-pictures'
 import type { Domain, PageConfig } from '@/math/types'
 import { normalizeLegacyPhraseBlock } from '@/francais/phrase-themes'
 import { normalizeGrammarCoBlock } from '@/grammaire/exercises/co-themes'
@@ -119,6 +120,7 @@ function migratePage(page: PageConfig): PageConfig {
       topic: migrateDomainToken(block.topic),
       exerciseType: migrateDomainToken(block.exerciseType),
     }
+    if (page.domain === 'algèbre') return normalizeLegacyPyramidBlock(migrated)
     if (page.domain === 'santé') return normalizeLegacySanteBlock(migrated)
     return page.domain === 'gattegno' ? normalizeLegacyPhraseBlock(migrated)
       : page.domain === 'grammaire' ? normalizeGrammarCoBlock(migrated)
@@ -132,6 +134,7 @@ function migratePage(page: PageConfig): PageConfig {
     exerciseType: migrateDomainToken(page.exerciseType),
     extraBlocks: extra,
   }
+  if (migrated.domain === 'algèbre') return normalizeLegacyPyramidBlock(migrated)
   if (migrated.domain === 'vie-scolaire') return normalizeSchoolPage(migrated)
   if (migrated.domain === 'santé') return normalizeLegacySanteBlock(migrated)
   return migrated.domain === 'gattegno' ? normalizeLegacyPhraseBlock(migrated)

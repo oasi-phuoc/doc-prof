@@ -1,3 +1,4 @@
+import { pictureMathTypes } from '@/math/arithmetic-pictures'
 import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount } from '@/math/counting-collections'
 import { countingTypes, FRENCH_COUNTING_CASES } from '@/math/counting'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
@@ -37,6 +38,8 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
       return [{ figureCompletionVariant: 'classique', count: 3 }, { figureCompletionVariant: 'nuages', count: 4 }]
     case SHAPE_REASONS:
       return (Object.keys(TARGET_SHAPES) as TargetShape[]).map(targetShape => ({ targetShape }))
+    case pictureMathTypes.pyramid:
+      return [{ pyramidVariant: 'base' }, { pyramidVariant: 'trous' }]
     case DICE_TOTALS:
       return [{ diceOutcome: 'wins' }, { diceOutcome: 'loses' }]
     case UNDERSTAND_PROBLEM:

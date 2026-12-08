@@ -186,27 +186,52 @@ try {
     const { createRng } = await server.ssrLoadModule('/src/math/rng.ts')
     const { inlineOp } = await server.ssrLoadModule('/src/math/column-arith.ts')
     const type = 'addition-images-ii'
-    const items = bagArithmeticItems(type, 1000, createRng(41))
-    assert.equal(items.length, 1000)
-    assert(items.every(({ a, b, result }) => a >= 1 && a <= 100 && b >= 1 && b <= 10 && result === a + b))
-    assert(items.some(({ a, b }) => a === 100 && b === 10))
-    const sweets = bagSweets(100, 10)
+    const items = bagArithmeticItems(type, 2000, createRng(41))
+    assert.equal(items.length, 2000)
+    assert(items.every(({ a, b, result }) => a >= 1 && a <= 100 && b >= 1 && b <= 20 && result === a + b))
+    assert(items.some(({ a, b }) => a === 100 && b === 20))
+    assert.equal(typesForTopic('addition').find(({ id }) => id === type).preferredColumns, 1)
+    const sweets = bagSweets(100, 20)
+    assert.equal(sweets.length, 20)
     assert.equal(new Set(sweets).size, 10)
-    await Promise.all(sweets.map(src => access(resolve('public' + src))))
+    await Promise.all([...new Set(sweets)].map(src => access(resolve('public' + src))))
     const [legacy] = buildWorksheets([{ ...addition, exerciseType: type, libreItems: [
-      { ...inlineOp('+', 4, 12, 16), bagObject: 'pomme' },
+      { ...inlineOp('+', 4, 25, 29), bagObject: 'pomme' },
     ] }], 41)
-    assert.deepEqual([legacy.items[0].a, legacy.items[0].b, legacy.items[0].result], [4, 10, 14])
+    assert.deepEqual([legacy.items[0].a, legacy.items[0].b, legacy.items[0].result], [4, 20, 24])
 
-    for (const bubbleCount of [1, 14, 24]) {
-      const [sheet] = buildWorksheets([{ ...addition, exerciseType: 'addition-images-iii', count: 4, bubbleCount }], 41)
+    for (const [bubbleCount, bubbleTarget] of [[1, undefined], [14, 10], [24, 1], [24, 100]]) {
+      const [sheet] = buildWorksheets([{ ...addition, exerciseType: 'addition-images-iii', count: 4, bubbleCount, bubbleTarget }], 41)
+      const target = bubbleTarget ?? 10
       assert.equal(sheet.items.length, 1)
+      assert.equal(sheet.blocks[0].instruction, `Colorie toutes les bulles qui font ${target}.`)
       const [{ illustratedArithmetic, answer }] = sheet.items
+      assert.equal(illustratedArithmetic.target, target)
       assert.equal(illustratedArithmetic.sums.length, bubbleCount)
-      const correct = illustratedArithmetic.sums.filter(([a, b]) => a + b === 10).map(([a, b]) => `${a} + ${b}`)
+      assert.equal(new Set(illustratedArithmetic.sums.map(pair => pair.join('+'))).size, bubbleCount)
+      const correct = illustratedArithmetic.sums.filter(([a, b]) => a + b === target).map(([a, b]) => `${a} + ${b}`)
       assert(correct.length)
       assert.deepEqual(new Set(answer.split(', ')), new Set(correct))
     }
+  })
+
+  await test('fishing pairs one adjustable addition with each of ten different results', async () => {
+    const { illustratedArithmeticValueEditor } = await server.ssrLoadModule('/src/math/libre-illustrated-arithmetic.ts')
+    const [sheet] = buildWorksheets([{ ...addition, exerciseType: 'addition-peche-aux-resultats', count: 1 }], 41)
+    const [item] = sheet.items
+    const { sums, totals, mirroredFish } = item.illustratedArithmetic
+    assert.equal(sums.length, 10)
+    assert.equal(new Set(totals).size, 10)
+    assert.deepEqual(new Set(sums.map(([a, b]) => a + b)), new Set(totals))
+    assert(totals.every(total => total >= 0 && total <= 100))
+    assert.equal(mirroredFish.filter(Boolean).length, 5)
+    const model = illustratedArithmeticValueEditor(item)
+    assert(model.controls.every(field => field.min === 0 && field.max === 100))
+    const next = Array.from({ length: 101 - sums[0][1] }, (_, a) => a)
+      .find(a => !totals.includes(a + sums[0][1]))
+    const changed = model.change(0, next)
+    assert.equal(changed.illustratedArithmetic.sums[0][0], next)
+    assert(changed.illustratedArithmetic.totals.includes(next + sums[0][1]))
   })
 
   await test('TPM continues to generate the original addition theory', () => {

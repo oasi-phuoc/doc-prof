@@ -33,7 +33,7 @@ export function pictureMathEditor(item: MathItem) {
       })
     }
     case 'pyramid':
-      return model(picture.rows[0]!.map((value, i) => field(`Brique de la base ${i + 1}`, value)), (base) => {
+      return model(picture.rows[0]!.map((value, i) => field(`Brique de la base ${i + 1}`, value, 0, 100)), (base) => {
         const rows = [base]
         while (rows.at(-1)!.length > 1) {
           const below = rows.at(-1)!

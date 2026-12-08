@@ -1157,6 +1157,11 @@ export type ExerciseBlock = {
   targetShape?: import('./figure-construction').TargetShape
   diceOutcome?: import('./illustrated-arithmetic').DiceOutcome
   bubbleCount?: number
+  bubbleTarget?: number
+  beeColumns?: number
+  beeRows?: number
+  pyramidLevels?: number
+  pyramidVariant?: import('./arithmetic-pictures').PyramidVariant
   lineTermCount?: import('./line-arithmetic').LineTermCount
   lineRoundPair?: boolean
   problemChoiceFormat?: import('./problem-study').ProblemChoiceFormat

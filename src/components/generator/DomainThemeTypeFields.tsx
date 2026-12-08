@@ -19,6 +19,7 @@ import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount, coun
 import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, NUMBER_SEQUENCE, type NumeracyVariantType } from '@/math/numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, workshopFigureCount, type GeometryWorkshopType } from '@/math/geometry-workshop'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
+import { pictureMathTypes } from '@/math/arithmetic-pictures'
 import { BAG_OBJECTS, BAG_SUBTRACT, DICE_TOTALS, type BagObject } from '@/math/illustrated-arithmetic'
 import { isConfigurableArithmeticLine, type LineTermCount } from '@/math/line-arithmetic'
 import { UNDERSTAND_PROBLEM } from '@/math/problem-study'
@@ -899,7 +900,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               !supportsActivityDifficulty(activeBlock.exerciseType, activeBlock.count) ? null : (
                 <SelectBox label={activeBlock.libreItems?.length ? 'Niveau du prochain tirage' : 'Niveau'} value={activeBlock.difficulty ?? 'moyen'}
                   onChange={(value) => updatePage({ difficulty: value as Difficulty })}>
-                  {DIFFICULTY_OPTIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+                  {DIFFICULTY_OPTIONS.map(({ value, label }) => <option key={value} value={value}>
+                    {activeBlock.exerciseType === pictureMathTypes.bee && value === 'avance' ? 'Difficile' : label}
+                  </option>)}
                 </SelectBox>
               )}
               {activeBlock.exerciseType === mentalTypes.squirrel && <label className="select-shell">

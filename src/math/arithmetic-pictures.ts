@@ -1,5 +1,5 @@
 import { int, shuffle, type Rng } from './rng'
-import type { MathItem } from './types'
+import type { Difficulty, ExerciseBlock, MathItem } from './types'
 
 export const pictureMathTypes = {
   bee: 'addition-images-abeille',
@@ -22,10 +22,47 @@ export const pictureMathTypes = {
   chocolate: 'multiplication-images-chocolat',
 } as const
 
+export const BEE_COLUMNS = [3, 4, 5, 6, 7] as const
+export const BEE_ROWS = [4, 5, 6, 7, 8, 9, 10, 11, 12] as const
+export const PYRAMID_LEVELS = [3, 4, 5] as const
+export type PyramidVariant = 'base' | 'trous'
+
+export type PictureMathSettings = {
+  beeColumns?: number
+  beeRows?: number
+  pyramidLevels?: number
+  pyramidVariant?: PyramidVariant
+}
+
+export function beeMazeSize(columns?: number, rows?: number) {
+  return {
+    width: BEE_COLUMNS.find(value => value === columns) ?? 5,
+    height: BEE_ROWS.find(value => value === rows) ?? 9,
+  }
+}
+
+const beeMaximum = { facile: 10, moyen: 100, avance: 1000 } satisfies Record<Difficulty, number>
+export const beeColorTargets = (max: number) => [max - 2, max - 1, max]
+export function beeMazeInstruction(max = 10) {
+  const [green, yellow, blue] = beeColorTargets(max)
+  return `Calcule les additions. Entoure en vert les résultats ${green}, en jaune les résultats ${yellow} et en bleu les résultats ${blue}. Trace le chemin de l’abeille à sa ruche en passant par les cases entourées.`
+}
+
+export function pyramidLevelCount(value?: number) {
+  return PYRAMID_LEVELS.find(level => level === value) ?? 3
+}
+
+export function normalizeLegacyPyramidBlock<T extends ExerciseBlock>(block: T): T {
+  if (block.exerciseType !== pictureMathTypes.bricks) return block
+  const first = block.libreItems?.find(item => item.pictureMath?.kind === 'pyramid')?.pictureMath
+  return { ...block, exerciseType: pictureMathTypes.pyramid, pyramidVariant: 'trous',
+    pyramidLevels: block.pyramidLevels ?? (first?.kind === 'pyramid' ? first.rows.length : 4) }
+}
+
 type Calculation = { text: string; result: number }
 type MazeCell = { text: string; route?: number; color?: number }
 export type PictureMathActivity =
-  | { kind: 'bee' | 'paths' | 'maze'; width: number; height: number; cells: MazeCell[]; route: number[]; target?: number }
+  | { kind: 'bee' | 'paths' | 'maze'; width: number; height: number; cells: MazeCell[]; route: number[]; target?: number; beeTargetMax?: number }
   | { kind: 'pyramid'; rows: number[][]; given: number[]; example: boolean }
   | { kind: 'thirty' | 'twenty'; values: number[]; hidden: number }
   | { kind: 'decompose'; formula: (number | string)[]; missing: number[]; example?: string }
@@ -47,20 +84,24 @@ function calculation(rng: Rng, result: number, minus: boolean, small = false): C
   return { text: minus ? `${first} − ${extra}` : `${first} + ${result - first}`, result }
 }
 
-function bee(rng: Rng) {
-  const width = 5, height = 9
-  let column = 2
+function bee(rng: Rng, difficulty: Difficulty, settings: PictureMathSettings) {
+  const { width, height } = beeMazeSize(settings.beeColumns, settings.beeRows)
+  const max = beeMaximum[difficulty]
+  let column = Math.floor(width / 2)
   const route = Array.from({ length: height }, (_, row) => {
-    if (row > 0) column = Math.max(1, Math.min(3, column + (row % 2 ? -int(rng, 0, 1) : int(rng, 0, 1))))
+    if (row > 0) column = Math.max(1, Math.min(width - 2, column + (row % 2 ? -int(rng, 0, 1) : int(rng, 0, 1))))
     return row * width + column
   })
-  const colors = shuffle(rng, [8, 9, 10, 8, 9, 10, 8, 9, 10])
+  const targets = beeColorTargets(max)
+  const colors = shuffle(rng, Array.from({ length: height }, (_, row) => targets[row % targets.length]!))
   const cells = Array.from({ length: width * height }, (_, index) => {
     const onPath = route.indexOf(index)
     const color = onPath >= 0 ? colors[onPath] : undefined
-    return { text: calculation(rng, color ?? int(rng, 3, 7), false, true).text, color }
+    const total = color ?? int(rng, 0, max - targets.length)
+    const first = int(rng, 0, total)
+    return { text: `${first} + ${total - first}`, color }
   })
-  return activity({ kind: 'bee', width, height, cells, route }, colors.join(' → '))
+  return activity({ kind: 'bee', width, height, cells, route, beeTargetMax: max }, colors.join(' → '))
 }
 
 function subtractionPaths(rng: Rng) {
@@ -119,26 +160,31 @@ function sumMaze(rng: Rng) {
   return activity({ kind: 'maze', width, height, cells: numbers.map(String).map((text) => ({ text })), route: [0, 4, 5, 6, 7], target: 49 }, '49')
 }
 
-export function pictureMathItems(type: string, count: number, rng: Rng): MathItem[] | undefined {
+export function pictureMathItems(type: string, count: number, rng: Rng,
+  difficulty: Difficulty = 'moyen', settings: PictureMathSettings = {}): MathItem[] | undefined {
   const entry = Object.entries(pictureMathTypes).find(([, id]) => id === type)
   if (!entry) return
   const kind = entry[0] as keyof typeof pictureMathTypes
   const eggCase = kind === 'eggs' ? int(rng, 0, 29) : 0
-  return Array.from({ length: count }, (_, i) => {
-    if (kind === 'bee') return bee(rng)
+  return Array.from({ length: count + (kind === 'pyramid' ? 1 : 0) }, (_, i) => {
+    if (kind === 'bee') return bee(rng, difficulty, settings)
     if (kind === 'paths') return subtractionPaths(rng)
     if (kind === 'maze') return sumMaze(rng)
     if (kind === 'pyramid' || kind === 'bricks') {
-      const size = kind === 'bricks' && i % 2 === 0 ? 4 : 3
+      const example = kind === 'pyramid' && i === 0
+      const size = kind === 'pyramid' ? pyramidLevelCount(settings.pyramidLevels) : i % 2 === 0 ? 4 : 3
       const rows = [Array.from({ length: size }, () => int(rng, 0, 9))]
       while (rows.at(-1)!.length > 1) rows.push(rows.at(-1)!.slice(1).map((n, at) => n + rows.at(-1)![at]!))
       const given = rows[0]!.map((_, at) => at)
-      if (kind === 'bricks' && i % 3 !== 0) {
+      if (kind === 'bricks' ? i % 3 !== 0 : !example && settings.pyramidVariant === 'trous') {
         const missing = int(rng, 0, size - 1)
         given.splice(missing, 1)
         given.push(size + Math.max(0, missing - 1))
       }
-      return activity({ kind: 'pyramid', rows, given, example: kind === 'pyramid' && i === 0 }, rows.flat().join(', '))
+      return {
+        ...activity({ kind: 'pyramid', rows, given, example }, rows.flat().join(', ')),
+        ...(example && { hideItemNumber: true, noPoints: true }),
+      }
     }
     if (kind === 'thirty' || kind === 'twenty') {
       const target = kind === 'thirty' ? 30 : 20

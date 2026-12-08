@@ -1,3 +1,4 @@
+import { pictureMathTypes } from '@/math/arithmetic-pictures'
 import { MentalTable } from '@/components/item-view/mental-practice'
 import { isMentalTable } from '@/math/mental-practice'
 import { picturePracticeCapacity } from '@/math/picture-exercise-catalog'
@@ -721,6 +722,8 @@ export function WorksheetSheet({
                     (marginForm || !parseGramExerciseType(block.exerciseType))
                   const isFormulaireItem = item.layout === 'tcf' && item.tcf?.kind === 'formulaire'
                   const itemOffset = block.itemOffset ?? 0
+                  const pyramid = block.exerciseType === pictureMathTypes.pyramid && item.pictureMath?.kind === 'pyramid'
+                    ? item.pictureMath : undefined
                   return (
                     <ItemView
                       grammarTheory={item.layout === 'theory' && isGrammaireTheoryType(block.exerciseType)}
@@ -738,14 +741,15 @@ export function WorksheetSheet({
                       settingsLabel={page.domain === 'vie-scolaire' && item.grammarWordVocab ? `Mot ${sourceIndex + 1}`
                         : item.layout === 'theory' ? `Section ${sourceIndex + 1}`
                         : item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes' ? `Question ${item.tcf.numeroLabel ?? item.tcf.numero}`
-                        : item.tcf?.kind === 'audio_cadre' ? item.tcf.audioLabel : `Question ${sourceIndex + 1}`}
+                        : item.tcf?.kind === 'audio_cadre' ? item.tcf.audioLabel
+                        : pyramid ? pyramid.example ? 'Exemple' : `Question ${sourceIndex}` : `Question ${sourceIndex + 1}`}
                       mode={mode}
                       showSolidDrawingExample={!evalMode && sourceIndex === 0}
                       itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
                       seriesNumber={/^tcm-csc-ex16$/.test(block.exerciseType)||/^tcm-cfr-ex16$/.test(block.exerciseType)?index+itemOffset+1:undefined}
                       hideNumber={block.exerciseType === CONNECT_NUMBERS || block.exerciseType === COUNT_COLLECTIONS || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) || /^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}
                       mixedBaseTen={block.exerciseType === 'nombres-groupements'}
-                      index={block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(page.domain) || interview || page.domain === 'grammaire' ||
+                      index={pyramid ? Math.max(0, sourceIndex - 1) : block.problemHelp || item.problemStudy || item.frise || item.numberDrawing || item.countingCase || item.bagObject || item.illustratedArithmetic || item.lineOperands || item.figureAppearance || shortProblem || isLogistiqueDomain(page.domain) || interview || page.domain === 'grammaire' ||
                         page.domain === 'santé' || page.domain === 'algèbre' || /^tcm-csc-ex(?:10|11)$/.test(block.exerciseType) ? sourceIndex : index}
                       algebraPadLeft={padLeft}
                       draftGrid={draftGrid}

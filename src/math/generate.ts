@@ -25,7 +25,8 @@ import { SIDE_VIEW, TOP_VIEW, upgradeLegacySolid } from './spatial-reasoning'
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, isFigureConstructionType, SHAPE_REASONS, TARGET_SHAPES } from './figure-construction'
 import { CONNECT_NUMBERS } from './number-reading'
 import { COUNT_COLLECTIONS, countingCollectionPageSize, groupCountingCollectionSupports } from './counting-collections'
-import { BAG_ADD, BAG_SUBTRACT, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagAddition, SUM_BUBBLES } from './illustrated-arithmetic'
+import { beeMazeInstruction, pictureMathTypes } from './arithmetic-pictures'
+import { BAG_ADD, BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagAddition, normalizeFishingAddition, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { GENEVA_MAP_ID } from './real-map-catalog'
 import { REAL_MAP_TYPE } from './guided-practice'
@@ -514,7 +515,9 @@ function buildSingleBlock(
       countingCollectionQuantities: config.countingCollectionQuantities,
       numberDrawingMode: config.numberDrawingMode,
       numberDrawingTemplateId: config.numberDrawingTemplateId,
-      targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, bubbleCount: config.bubbleCount, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
+      beeColumns: config.beeColumns, beeRows: config.beeRows,
+      pyramidLevels: config.pyramidLevels, pyramidVariant: config.pyramidVariant,
+      targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, bubbleCount: config.bubbleCount, bubbleTarget: config.bubbleTarget, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
       realMap: { planId: config.realMapId, columns: config.realMapColumns, rows: config.realMapRows,
         notation: config.realMapNotation, questionCount: config.realMapQuestionCount } },
   )
@@ -523,7 +526,11 @@ function buildSingleBlock(
     (config.domain === 'tpm' || config.domain === 'algèbre' && config.numeracyVariant === 'ligne')
   return {
     title: fallbackTitle,
-    instruction: compareLine
+    instruction: config.exerciseType === SUM_BUBBLES
+      ? `Colorie toutes les bulles qui font ${bubbleTarget(config.bubbleTarget)}.`
+      : config.exerciseType === pictureMathTypes.pyramid && config.pyramidVariant === 'trous'
+        ? 'Additionne les deux nombres du dessous pour trouver celui du dessus. Si un nombre du dessous manque, soustrais l’autre nombre. Complète les cases vides.'
+      : compareLine
       ? config.domain === 'tpm' ? 'Comparez les nombres. Écrivez <, = ou >.' : 'Comparez les nombres et écrivez <, > ou =.'
       : config.exerciseType === DICE_TOTALS && config.diceOutcome === 'loses'
         ? 'Tina joue avec Ali. Elle perd toujours. Complète les dés.'
@@ -631,7 +638,7 @@ export function buildPage(
     const frogColoring = comparisonVariant === 'grenouilles'
     const commonComparisonInstruction = colorBeams || ['entre', 'classer', 'ranger', 'extremes'].includes(comparisonVariant ?? '')
     const comparisonFormat = page.domain === 'algèbre' && block.exerciseType === 'nombres-comparer'
-    const rawItems = isLogistiqueDomain(page.domain) && result.items.length === 0 && !hasStandaloneQuestions
+    const selectedItems = isLogistiqueDomain(page.domain) && result.items.length === 0 && !hasStandaloneQuestions
       ? result.items : block.exerciseType === COUNT_COLLECTIONS && libre?.items
         ? groupCountingCollectionSupports(libre.items) : colorBeams && libre?.items
           ? result.items.map((item, index) => {
@@ -646,6 +653,9 @@ export function buildPage(
             }
             return { ...frozen, hideItemNumber: true, numberWorkshop }
           }) : libre?.items ?? result.items
+    const needsPyramidExample = block.exerciseType === pictureMathTypes.pyramid &&
+      !selectedItems.some(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.example)
+    const rawItems = needsPyramidExample ? [...result.items.slice(0, 1), ...selectedItems] : selectedItems
     const numbered = !isTheory && !isTopicGlossary && !isJeux && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
     const exerciseIndex = numbered ? exerciseCursor : 0
     if (numbered) exerciseCursor += activityNumberSpan(block.exerciseType, rawItems)
@@ -654,6 +664,7 @@ export function buildPage(
     const items = rawItems.map<MathItem>((originalItem, index) => {
       const riddle = block.exerciseType === NUMBER_RIDDLES && originalItem.numberWorkshop?.kind === 'group'
       const sourceItem = block.exerciseType === BAG_ADD ? normalizeBagAddition(originalItem)
+        : block.exerciseType === FISHING_ADDITION ? normalizeFishingAddition(originalItem)
         : riddle && originalItem.numberWorkshop?.kind === 'group' && !originalItem.numberWorkshop.riddle
           ? { ...originalItem, numberWorkshop: { ...originalItem.numberWorkshop, riddle: true as const } } : originalItem
       const item = block.countingCollectionQuantities && (page.domain === 'algèbre' || page.domain === 'géométrie')
@@ -662,6 +673,9 @@ export function buildPage(
       const sanitized = item.logistiqueWording
         ? item
         : sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
+      if (block.exerciseType === pictureMathTypes.pyramid && sanitized.pictureMath?.kind === 'pyramid' && sanitized.pictureMath.example) {
+        return { ...sanitized, hideItemNumber: true, noPoints: true }
+      }
       if (block.exerciseType === 'nombres-position') return normalizeDigitPositionItem(sanitized)
       if (block.exerciseType === comparisonTypes.lotto || block.exerciseType === measurementTypes.dough) return { ...sanitized, hideItemNumber: true }
       if ((comparisonVariant === 'entre' || comparisonVariant === 'classer') &&
@@ -803,7 +817,9 @@ export function buildPage(
           : isTheory
             ? ((libre?.instruction ?? result.instruction)?.replace(/^Théorie — /, '') || `Théorie`)
             : block.sheetTitle?.trim() || (frogColoring ? COMPARISON_WORKSHOP_EXERCISES.grenouilles : numbered ? `Exercice ${exerciseIndex}` : result.title),
-      instruction: commonComparisonInstruction ? result.instruction : frogColoring || combineDigits || block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
+      instruction: block.exerciseType === pictureMathTypes.bee && items[0]?.pictureMath?.kind === 'bee'
+        ? block.libreInstruction ?? beeMazeInstruction(items[0].pictureMath.beeTargetMax)
+        : commonComparisonInstruction ? result.instruction : frogColoring || combineDigits || block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
         ? libre?.instruction.trim() || result.instruction : libre?.instruction ?? result.instruction,
       answerLineHeightPx: block.answerLineHeightPx,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
@@ -1025,8 +1041,8 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
       !isMentalTable(block.exerciseType) && !isWorksheetPractice(block.exerciseType)
     const hasFullPageContent = (block: WorksheetBlock) =>
       (!flowsWithAlgebra(block) && worksheetActivityCanContinue(block.exerciseType)) || soutienOrders.has(block) ||
-      (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) ||
-      block.problemHelp || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
+      (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) || block.exerciseType === SUM_BUBBLES || block.exerciseType === FISHING_ADDITION ||
+      block.exerciseType === pictureMathTypes.bee || block.problemHelp || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
       block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning) ||
       (worksheet.blocks.length > 1 && isGrammaireTheoryType(block.exerciseType))
     const mathPagination = usesMathAutoPagination(page.domain)

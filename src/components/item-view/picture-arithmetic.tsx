@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react'
-import type { PictureMathActivity } from '@/math/arithmetic-pictures'
+import { beeColorTargets, type PictureMathActivity } from '@/math/arithmetic-pictures'
 import { PictureAnswer, PictureSprite, TileGrid } from './picture-elements'
 
-const fillColor: Record<number, string> = { 8: '#b8e8b1', 9: '#ffe78d', 10: '#aad8ef' }
+const beeColors = ['#b8e8b1', '#ffe78d', '#aad8ef']
 type Maze = Extract<PictureMathActivity, { cells: unknown }>
 type Multiplication = Extract<PictureMathActivity, { kind: 'multiply' }>
 
@@ -13,14 +13,17 @@ function BeeMaze({ activity, show }: { activity: Maze; show: boolean }) {
     return [22 + (index % width + (row % 2) * .5) * 31.17, 19 + row * 27] as const
   }
   const solution = new Set(route)
-  return <div className="picture-bee">
+  const max = activity.beeTargetMax ?? 10
+  const targets = beeColorTargets(max)
+  return <div className="picture-bee" style={{ '--bee-columns': width } as CSSProperties}>
     <div className="picture-maze-icon"><PictureSprite file="animaux-calcul" index={0} rows={2} /><span>Abeille</span></div>
-    <svg className="picture-honeycomb" viewBox={`0 0 183 ${height * 27 + 12}`} role="img" aria-label="Cases hexagonales avec des additions">
+    <svg className="picture-honeycomb" viewBox={`0 0 ${width * 31.17 + 27.15} ${height * 27 + 12}`}
+      data-large-numbers={max > 100 || undefined} role="img" aria-label="Cases hexagonales avec des additions">
       {cells.map(({ text, color }, i) => {
         const [x, y] = pos(i)
         return <g key={i} transform={`translate(${x} ${y})`}>
           <polygon points="0,-18 15.59,-9 15.59,9 0,18 -15.59,9 -15.59,-9" stroke="#67583a"
-            strokeWidth=".55" fill={show && color ? fillColor[color] : '#fff'} />
+            strokeWidth=".55" fill={show && color != null ? beeColors[targets.indexOf(color)] ?? '#fff' : '#fff'} />
           <text className={show && solution.has(i) ? 'picture-svg-solution' : ''}>{text}</text>
         </g>
       })}

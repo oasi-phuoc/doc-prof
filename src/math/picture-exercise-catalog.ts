@@ -51,13 +51,14 @@ export const countingPractices = [
     'Un groupe de 10 catelles fait une dizaine. Lis chaque phrase. Écris les dizaines et les unités, ou écris le nombre total de catelles.', 6, 8),
 ]
 
+export const legacyPyramidBricksPractice = practice(p.bricks, 'addition', 'Les pyramides à trous',
+  'Chaque brique est posée sur deux autres briques. Additionne les nombres des deux briques du dessous pour trouver celui du dessus. Complète les cases vides.', 6, 9, 3)
+
 export const additionPicturePractices = [
   practice(p.bee, 'addition', 'L’abeille et la ruche',
     'Calcule les additions. Entoure en vert les résultats 8, en jaune les résultats 9 et en bleu les résultats 10. Trace le chemin de l’abeille à sa ruche en passant par les cases entourées.', 1),
   practice(p.pyramid, 'addition', 'Les pyramides',
-    'Regarde la pyramide complétée. Additionne les deux nombres d’en bas pour remplir la case juste au-dessus.', 9, 12, 3),
-  practice(p.bricks, 'addition', 'Les pyramides à trous',
-    'Chaque brique est posée sur deux autres briques. Additionne les nombres des deux briques du dessous pour trouver celui du dessus. Complète les cases vides.', 6, 9, 3),
+    'Regarde la pyramide complétée. Additionne les deux nombres d’en bas pour remplir la case juste au-dessus.', 9, 12),
   practice(p.thirty, 'addition', 'Les étiquettes qui font 30',
     'Lis le premier nombre. Écris dans le rond vide le nombre qui manque pour faire 30.', 9, 12, 3),
   practice(p.twenty, 'addition', 'Les cartes qui font 20',
@@ -105,7 +106,7 @@ export const measurementPractices = [
 
 const picturePractices = [
   ...comparisonPractices, ...countingPractices, ...measurementPractices,
-  ...additionPicturePractices, ...subtractionPicturePractices, ...multiplicationPicturePractices,
+  ...additionPicturePractices, legacyPyramidBricksPractice, ...subtractionPicturePractices, ...multiplicationPicturePractices,
   ...decompositionPractices.addition, decompositionPractices.subtraction,
 ]
 const picturePracticeById = new Map(picturePractices.map((type) => [type.id, type]))

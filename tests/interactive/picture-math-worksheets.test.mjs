@@ -22,8 +22,42 @@ test('les nouvelles activités ont une consigne et un corrigé pour chaque quest
     const { instruction, preferredCount } = exerciseTypeById[type]
     assert(instruction.endsWith('.') || instruction.endsWith('?'), type)
     const items = read(type, 63)
-    assert.equal(items.length, preferredCount, type)
+    assert.equal(items.filter(item => !(item.pictureMath?.kind === 'pyramid' && item.pictureMath.example)).length, preferredCount, type)
     assert(items.every((item) => item.answer), type)
+  }
+})
+
+test('la ruche respecte le niveau, la taille et les cases du chemin', () => {
+  for (const [difficulty, max] of [['facile', 10], ['moyen', 100], ['avance', 1000]]) {
+    const [item] = pictureMathItems(pictureMathTypes.bee, 1, createRng(41), difficulty, { beeColumns: 7, beeRows: 12 })
+    const { cells, route, width, height, beeTargetMax } = item.pictureMath
+    assert.deepEqual([width, height, beeTargetMax], [7, 12, max])
+    assert.equal(cells.length, 84)
+    assert.equal(route.length, height)
+    for (const [index, { text, color }] of cells.entries()) {
+      const [a, b] = text.split('+').map(Number)
+      assert(a >= 0 && b >= 0 && a + b <= max)
+      assert.equal(a + b >= max - 2, route.includes(index))
+      if (route.includes(index)) assert.equal(color, a + b)
+    }
+  }
+})
+
+test('les pyramides proposent deux variantes, avec un exemple séparé du nombre de questions', () => {
+  const visible = typesForTopic('addition').map(({ id }) => id)
+  assert(visible.includes(pictureMathTypes.pyramid))
+  assert(!visible.includes(pictureMathTypes.bricks))
+  for (const pyramidLevels of [3, 4, 5]) for (const pyramidVariant of ['base', 'trous']) {
+    const [example, ...questions] = pictureMathItems(pictureMathTypes.pyramid, 2, createRng(19), 'moyen',
+      { pyramidLevels, pyramidVariant })
+    assert(example.hideItemNumber && example.noPoints && example.pictureMath.example)
+    assert.equal(questions.length, 2)
+    for (const { pictureMath } of questions) {
+      assert.equal(pictureMath.rows.length, pyramidLevels)
+      assert.equal(pictureMath.example, false)
+      const shownBase = pictureMath.given.filter(i => i < pyramidLevels)
+      assert.equal(shownBase.length, pyramidLevels - (pyramidVariant === 'base' ? 0 : 1))
+    }
   }
 })
 

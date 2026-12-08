@@ -1,4 +1,5 @@
-import { bubbleCount, MAX_BUBBLE_COUNT, PICTURE_ADDITIONS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
+import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount } from '@/math/arithmetic-pictures'
+import { bubbleCount, bubbleTarget, FISHING_ADDITION, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, PICTURE_ADDITIONS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
 import { isArithmeticTrail, mentalTypes } from '@/math/mental-practice'
 import { isWorksheetPractice } from '@/math/worksheet-practice'
 import { isMeasurementWorkshop } from '@/math/measurement-workshop'
@@ -270,7 +271,11 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const grammarSituations=activeBlock.grammarPresentation==='scenario-set'
   const isTrail = isArithmeticTrail(activeBlock.exerciseType)
   const countsBubbles = activeBlock.exerciseType === SUM_BUBBLES
-  const hasFixedMathColumns = countsBubbles || activeBlock.exerciseType === PICTURE_ADDITIONS || hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
+  const sizesBeeMaze = activeBlock.exerciseType === pictureMathTypes.bee
+  const sizesPyramid = activeBlock.exerciseType === pictureMathTypes.pyramid
+  const beeSize = beeMazeSize(activeBlock.beeColumns, activeBlock.beeRows)
+  const hasFixedMathColumns = countsBubbles || sizesBeeMaze || sizesPyramid ||
+    [PICTURE_ADDITIONS, FISHING_ADDITION].includes(activeBlock.exerciseType) || hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
     isWorksheetPractice(activeBlock.exerciseType) || isMeasurementWorkshop(activeBlock.exerciseType) ||
     Object.values<string>(mentalTypes).includes(activeBlock.exerciseType) ||
     chartExerciseTypes.some(({ id }) => id === activeBlock.exerciseType)
@@ -541,11 +546,41 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 ) : null}
               </div>
               )}
-              {countsBubbles && <SelectBox label="Nombre de bulles" value={String(bubbleCount(activeBlock.bubbleCount))}
-                onChange={value => updatePage({ ...clearLibreContentFreeze(), bubbleCount: Number(value) })}>
-                {Array.from({ length: MAX_BUBBLE_COUNT }, (_, index) => index + 1)
-                  .map(count => <option key={count} value={count}>{count}</option>)}
-              </SelectBox>}
+              {countsBubbles && <>
+                <div className="select-shell">
+                  <label htmlFor={quantityId}>Nombre de bulles</label>
+                  <input id={quantityId} type="number" className="pill-input" min={1} max={MAX_BUBBLE_COUNT} step={1}
+                    value={bubbleCount(activeBlock.bubbleCount)}
+                    onChange={event => updatePage({ ...clearLibreContentFreeze(), bubbleCount: bubbleCount(Number(event.target.value)) })} />
+                </div>
+                <div className="select-shell">
+                  <label htmlFor={`${quantityId}-target`}>Total à obtenir</label>
+                  <input id={`${quantityId}-target`} type="number" className="pill-input" min={1} max={MAX_BUBBLE_TARGET} step={1}
+                    value={bubbleTarget(activeBlock.bubbleTarget)}
+                    onChange={event => updatePage({ ...clearLibreContentFreeze(), bubbleTarget: bubbleTarget(Number(event.target.value)) })} />
+                </div>
+              </>}
+              {sizesBeeMaze && <>
+                <SelectBox label="Colonnes de la ruche" value={String(beeSize.width)}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), beeColumns: Number(value) })}>
+                  {BEE_COLUMNS.map(columns => <option key={columns} value={columns}>{columns}</option>)}
+                </SelectBox>
+                <SelectBox label="Rangées de la ruche" value={String(beeSize.height)}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), beeRows: Number(value) })}>
+                  {BEE_ROWS.map(rows => <option key={rows} value={rows}>{rows}</option>)}
+                </SelectBox>
+              </>}
+              {sizesPyramid && <>
+                <SelectBox label="Variante" value={activeBlock.pyramidVariant ?? 'base'}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), pyramidVariant: value === 'trous' ? 'trous' : 'base' })}>
+                  <option value="base">Base donnée</option>
+                  <option value="trous">À trous</option>
+                </SelectBox>
+                <SelectBox label="Nombre d’étages" value={String(pyramidLevelCount(activeBlock.pyramidLevels))}
+                  onChange={value => updatePage({ ...clearLibreContentFreeze(), pyramidLevels: Number(value) })}>
+                  {PYRAMID_LEVELS.map(levels => <option key={levels} value={levels}>{levels}</option>)}
+                </SelectBox>
+              </>}
               {countsDiscs && <SelectBox label="Nombres par disque" value={String(colorBeamsNumberCount(activeBlock.beamNumberCount))}
                 onChange={value => updatePage({ ...clearLibreContentFreeze(), beamNumberCount: Number(value) })}>
                 {beamNumberCounts.map(count => <option key={count} value={count}>{count}</option>)}
