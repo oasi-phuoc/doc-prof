@@ -44,7 +44,8 @@ export function mentalValueEditor(item: MathItem) {
         const [unit, distractor] = values.slice(operands.length) as [number, number]
         const target = Math.round(value / unit) * unit
         if (target === distractor) return 'Choisissez un résultat distracteur différent de la bonne réponse.'
-        return update({ ...data, calculation, unit, target, distractor }, String(target))
+        const distractors = [distractor, ...(data.distractors?.slice(1) ?? [])]
+        return update({ ...data, calculation, unit, target, distractor, distractors }, String(target))
       }
       let position = operands.length
       const next = statements.map(statement => {

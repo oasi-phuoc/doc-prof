@@ -2,6 +2,7 @@ import { pictureMathTypes } from './arithmetic-pictures'
 import { headingForSlice } from './page-break-heading'
 import { worksheetBlockColumns } from './worksheet-columns'
 import { isWrittenProblem } from './problem-help'
+import { calculationChainColumns } from './illustrated-arithmetic'
 import { comparisonSelectionLayout, COMPARISON_PORTRAIT_LIMIT, isPortraitComparison } from './comparison'
 import type { MathItem, WorksheetBlock } from './types'
 
@@ -18,6 +19,12 @@ export type AlgebraPageMetrics = {
 type MathPaper = { a5: boolean; hideChrome: boolean; fontScale: number; maxItems?: number; metrics?: AlgebraPageMetrics }
 
 function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): number {
+  if (item.illustratedArithmetic?.kind === 'chain') {
+    const loops = item.illustratedArithmetic.changes.length + 1
+    const rows = Math.ceil(loops / calculationChainColumns(loops))
+    return (a5 ? 72 : 98) * rows + (a5 ? 30 : 34) * (rows - 1)
+  }
+  if (item.pictureMath?.kind === 'paths' || item.pictureMath?.kind === 'keys') return a5 ? 370 : 545
   if (item.additionObject || item.subtractionObjects) return a5 ? 76 : 103
   if (item.pictureMath?.kind === 'thirty') return a5 ? 108 : 130
   if (block.exerciseType === pictureMathTypes.pyramid && item.pictureMath?.kind === 'pyramid') {
@@ -47,6 +54,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   if (item.layout === 'segment-measure' || item.solidViews || item.translationPractice || item.exerciseImage ||
       item.measureScale || item.layout === 'symmetry-grid' || item.figureConstruction || item.geometryWorkshop ||
       item.numberLine || item.graphPractice || item.areaFigures || item.rectangleMeasures) return 215
+  if (item.layout === 'op-table') return a5 ? 216 : 246
   if (item.layout === 'geo' || item.layout === 'fraction-shape') return 145
   if (item.layout === 'column' || item.layout === 'column-empty') return 117
   if (item.layout === 'division-column') return 175

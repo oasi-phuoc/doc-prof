@@ -278,7 +278,7 @@ html,body,#root{
 .decompose-line:not(.is-example) .decompose-term{display:contents}
 .decompose-line:not(.is-example) .decompose-slot{width:100%;min-width:0;min-height:1.5em;text-align:center}
 .decompose-line:not(.is-example) .decompose-num{text-align:center}
-:is([data-exercise-type="addition-decompose"], [data-exercise-type="addition-decompose-dizaine"], [data-exercise-type="addition-decompose-compenser"]) .decompose-line:not(.is-example){
+:is([data-exercise-type^="addition-decompose"], [data-exercise-type^="soustraction-decompose"]) .decompose-line:not(.is-example){
   --mental-answer-width:10.5mm;
   --mental-symbol-width:.95em;
   --mental-given-width:3.2ch;
@@ -286,18 +286,18 @@ html,body,#root{
   grid-template-columns:max-content var(--mental-answer-width) repeat(var(--decompose-pairs),var(--mental-symbol-width) var(--mental-answer-width));
   justify-content:start;column-gap:var(--mental-formula-gap);font-variant-numeric:tabular-nums
 }
-:is([data-exercise-type="addition-decompose"], [data-exercise-type="addition-decompose-dizaine"], [data-exercise-type="addition-decompose-compenser"]) .decompose-line:not(.is-example) .decompose-given{
+:is([data-exercise-type^="addition-decompose"], [data-exercise-type^="soustraction-decompose"]) .decompose-line:not(.is-example) .decompose-given{
   grid-template-columns:var(--mental-given-width) var(--mental-symbol-width) var(--mental-given-width) var(--mental-symbol-width);
   text-align:center;column-gap:var(--mental-formula-gap)
 }
-.a5-half :is([data-exercise-type="addition-decompose"], [data-exercise-type="addition-decompose-dizaine"], [data-exercise-type="addition-decompose-compenser"]) .decompose-line:not(.is-example){
+.a5-half :is([data-exercise-type^="addition-decompose"], [data-exercise-type^="soustraction-decompose"]) .decompose-line:not(.is-example){
   --mental-answer-width:8mm;--mental-symbol-width:.74em;--mental-given-width:3ch;--mental-formula-gap:.18em
 }
-:is([data-exercise-type="addition-decompose"], [data-exercise-type="addition-decompose-dizaine"], [data-exercise-type="addition-decompose-compenser"]) .decompose-line:not(.is-example) .decompose-given > :first-child{text-align:start}
-:is([data-exercise-type="addition-decompose"], [data-exercise-type="addition-decompose-dizaine"], [data-exercise-type="addition-decompose-compenser"]) .decompose-line:not(.is-example) .decompose-slot{width:var(--mental-answer-width);margin-inline:0}
-:is([data-exercise-type="addition-decompose"], [data-exercise-type="addition-decompose-dizaine"], [data-exercise-type="addition-decompose-compenser"]) .decompose-line:not(.is-example) .decompose-op{text-align:center}
-:is([data-exercise-type="addition-decompose"], [data-exercise-type="addition-decompose-dizaine"], [data-exercise-type="addition-decompose-compenser"]) .exercise-grid:is([data-columns="2"],[data-columns="3"]) .decompose-line:not(.is-example){display:flex}
-:is([data-exercise-type="addition-decompose"], [data-exercise-type="addition-decompose-dizaine"], [data-exercise-type="addition-decompose-compenser"]) .exercise-item:has(.decompose-line){column-gap:.35em}
+:is([data-exercise-type^="addition-decompose"], [data-exercise-type^="soustraction-decompose"]) .decompose-line:not(.is-example) .decompose-given > :first-child{text-align:start}
+:is([data-exercise-type^="addition-decompose"], [data-exercise-type^="soustraction-decompose"]) .decompose-line:not(.is-example) .decompose-slot{width:var(--mental-answer-width);margin-inline:0}
+:is([data-exercise-type^="addition-decompose"], [data-exercise-type^="soustraction-decompose"]) .decompose-line:not(.is-example) .decompose-op{text-align:center}
+:is([data-exercise-type^="addition-decompose"], [data-exercise-type^="soustraction-decompose"]) .exercise-grid:is([data-columns="2"],[data-columns="3"]) .decompose-line:not(.is-example){display:flex}
+:is([data-exercise-type^="addition-decompose"], [data-exercise-type^="soustraction-decompose"]) .exercise-item:has(.decompose-line){column-gap:.35em}
 .problem-sketch{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0 0 8px}
 .problem-sketch div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:4.2em}
 .problem-sketch b{font-size:calc(10pt * var(--app-font-scale, 1));font-weight:600;text-align:center}
@@ -1284,6 +1284,16 @@ html.is-margin-facing .worksheet-sheet.is-jeux.sheet-even{padding:10mm 12mm 8mm}
 .inline-prompt.equation.aligned-eq .answer-line-field{
   flex:none;display:block;width:100%;min-width:3em;margin:0
 }
+.inline-prompt.equation.aligned-eq.is-approximation{
+  grid-template-columns:minmax(0,1fr) max-content minmax(2em,.85fr);
+  column-gap:.32em
+}
+.inline-prompt.equation.aligned-eq.is-approximation .answer-line-field{min-width:0}
+.inline-prompt.equation.aligned-eq.is-approximation.is-binary{
+  grid-template-columns:minmax(0,1fr) 1ch minmax(0,1fr) 1ch minmax(1.7em,1fr)
+}
+.inline-prompt.equation.aligned-eq.is-approximation .eq-sign{text-align:center}
+.a5-half .inline-prompt.equation.aligned-eq.is-approximation.is-binary{font-size:.88em;column-gap:.22em}
 .inline-prompt.equation.aligned-eq.is-multi-arithmetic {
   grid-template-columns:minmax(0,1fr) auto 3em;
 }

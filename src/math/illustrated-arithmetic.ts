@@ -5,9 +5,9 @@ import type { ArithOp, MathItem } from './types'
 export const PICTURE_ADDITIONS = 'addition-images'
 export const PICTURE_ADDITION_MAX_TOTAL = 10
 export const BAG_ADD = 'addition-images-ii'
-export const BAG_ADD_MAX_START = 100
-export const BAG_ADD_MAX_MOVED = 20
 export const BAG_SUBTRACT = 'soustraction-images-ii'
+export const BAG_MAX_START = 100
+export const BAG_MAX_MOVED = 20
 export const SUM_BUBBLES = 'addition-images-iii'
 export const DEFAULT_BUBBLE_COUNT = 20
 export const MAX_BUBBLE_COUNT = 24
@@ -33,6 +33,9 @@ export const FISHING_MAX_TOTAL = 100
 export const MAX_FISHING_DECOYS = 10
 const DEFAULT_FISHING_DECOYS = 4
 export const CALCULATION_CHAIN = 'soustraction-chaines-de-calcul'
+export const MIN_CHAIN_LOOPS = 2
+export const MAX_CHAIN_LOOPS = 12
+const DEFAULT_CHAIN_LOOPS = 9
 export const DICE_TOTALS = 'addition-completer-des'
 export type DiceOutcome = 'wins' | 'loses'
 export const MISSING_SIGNS = 'soustraction-signes-manquants'
@@ -44,14 +47,8 @@ export const MISSING_NUMBER_TYPES = {
   division: 'division-choisir-nombre',
 } as const
 
-export const BAG_OBJECTS = {
-  bonbon: { label: 'Bonbons', src: '/lib/images/vocabulaire/desserts/bonbon.webp' },
-  bille: { label: 'Billes', src: '/lib/images/vocabulaire/loisirs/bille.webp' },
-  pomme: { label: 'Pommes', src: '/lib/images/vocabulaire/fruits/pomme.webp' },
-  bouton: { label: 'Boutons', src: '/lib/images/vocabulaire/vetements/bouton.webp' },
-} as const
-
-export type BagObject = keyof typeof BAG_OBJECTS
+/** Les anciennes fiches peuvent aussi contenir un autre objet. */
+export type BagObject = 'bonbon' | 'bille' | 'pomme' | 'bouton'
 
 const BAG_SWEETS = [
   '/lib/images/maths/collections/bonbon-individuel.webp',
@@ -95,12 +92,39 @@ export function isIllustratedArithmetic(type: string) {
     [SUM_BUBBLES, DICE_TOTALS, FISHING_ADDITION, CALCULATION_CHAIN, MISSING_SIGNS].includes(type)
 }
 
-export function normalizeBagAddition(item: MathItem): MathItem {
-  if (item.op !== '+' || item.a == null || item.b == null) return item
-  const a = Math.max(1, Math.min(BAG_ADD_MAX_START, Math.trunc(item.a)))
-  const b = Math.max(1, Math.min(BAG_ADD_MAX_MOVED, Math.trunc(item.b)))
-  if (a === item.a && b === item.b) return item
-  return { ...item, ...inlineOp('+', a, b, a + b, item.missing) }
+export function normalizeBagArithmetic(item: MathItem): MathItem {
+  if ((item.op !== '+' && item.op !== '−') || item.a == null || item.b == null) return item
+  const a = Math.max(1, Math.min(BAG_MAX_START, Math.trunc(item.a)))
+  const maxMoved = item.op === '−' ? Math.min(a, BAG_MAX_MOVED) : BAG_MAX_MOVED
+  const b = Math.max(1, Math.min(maxMoved, Math.trunc(item.b)))
+  if (a === item.a && b === item.b && item.bagObject === 'bonbon') return item
+  return { ...item, ...inlineOp(item.op, a, b, item.op === '+' ? a + b : a - b, item.missing), bagObject: 'bonbon' }
+}
+
+export function chainLoopCount(value = DEFAULT_CHAIN_LOOPS) {
+  return Number.isFinite(value) ? Math.max(MIN_CHAIN_LOOPS, Math.min(MAX_CHAIN_LOOPS, Math.trunc(value))) : DEFAULT_CHAIN_LOOPS
+}
+
+export function calculationChainColumns(loops: number) {
+  return Math.ceil(loops / Math.ceil(loops / 4))
+}
+
+function calculationChain(start: number, loops: number, rng: Rng, phase: number, savedChanges: readonly number[] = []) {
+  let current = start
+  const changes = Array.from({ length: loops - 1 }, (_, step) => {
+    const subtract = current > 0 && (current >= 14 || (step + phase) % 3 !== 0)
+    const change = savedChanges[step] ?? (subtract ? -int(rng, 1, Math.min(7, current)) : int(rng, 1, Math.min(7, 20 - current)))
+    current += change
+    return change
+  })
+  return { illustratedArithmetic: { kind: 'chain' as const, start, changes }, answer: String(current) }
+}
+
+export function resizeCalculationChain(item: MathItem, requestedLoops: number, rng: Rng, phase: number): MathItem {
+  const chain = item.illustratedArithmetic
+  const loops = chainLoopCount(requestedLoops)
+  if (chain?.kind !== 'chain' || chain.changes.length === loops - 1) return item
+  return { ...item, ...calculationChain(chain.start, loops, rng, phase, chain.changes) }
 }
 
 export function normalizeBubbles(item: MathItem, requestedCount?: number, generated?: IllustratedArithmetic): MathItem {
@@ -176,20 +200,13 @@ export function normalizeFishingAddition(item: MathItem, requestedDecoys?: numbe
 }
 
 export function bagArithmeticItems(type: string, count: number, rng: Rng): MathItem[] {
-  if (type === BAG_ADD) {
-    const pairs = Array.from({ length: BAG_ADD_MAX_START }, (_, a) =>
-      Array.from({ length: BAG_ADD_MAX_MOVED }, (_, b) => [a + 1, b + 1] as const)).flat()
-    return shuffle(rng, pairs).slice(0, count).map(([a, b]) => ({
-      ...inlineOp('+', a, b, a + b),
-      bagObject: 'bonbon',
-    }))
-  }
-  const objects = shuffle(rng, Object.keys(BAG_OBJECTS) as BagObject[])
-  const pairs = Array.from({ length: 13 }, (_, index) => index + 3)
-    .flatMap(a => Array.from({ length: Math.min(a - 1, 6) }, (_, index) => [a, index + 1] as const))
-  return shuffle(rng, pairs).slice(0, count).map(([a, b], index) => ({
-    ...inlineOp('−', a, b, a - b),
-    bagObject: objects[index % objects.length]!,
+  const subtract = type === BAG_SUBTRACT
+  const pairs = Array.from({ length: BAG_MAX_START }, (_, index) => index + 1)
+    .flatMap(a => Array.from({ length: subtract ? Math.min(a, BAG_MAX_MOVED) : BAG_MAX_MOVED },
+      (_, index) => [a, index + 1] as const))
+  return shuffle(rng, pairs).slice(0, count).map(([a, b]) => ({
+    ...inlineOp(subtract ? '−' : '+', a, b, subtract ? a - b : a + b),
+    bagObject: 'bonbon',
   }))
 }
 
@@ -210,7 +227,7 @@ const SIGN_ROWS = [
 ] satisfies [number[], string[]][]
 
 export function illustratedArithmeticItems(type: string, count: number, rng: Rng, diceOutcome: DiceOutcome = 'wins',
-  requestedBubbles?: number, requestedTarget?: number, requestedRods?: number): MathItem[] | undefined {
+  requestedBubbles?: number, requestedTarget?: number, requestedRods?: number, requestedLoops?: number): MathItem[] | undefined {
   if (isBagArithmetic(type)) return bagArithmeticItems(type, count, rng)
   const op = choiceOperators[type]
   if (op) {
@@ -284,16 +301,8 @@ export function illustratedArithmeticItems(type: string, count: number, rng: Rng
     })
   }
   if (type === CALCULATION_CHAIN) {
-    return Array.from({ length: count }, (_, index) => {
-      const start = int(rng, 3, 12)
-      let current = start
-      const changes = Array.from({ length: 8 }, (_, step) => {
-        const subtract = current > 0 && (current >= 14 || (step + index) % 3 !== 0)
-        const change = subtract ? -int(rng, 1, Math.min(7, current)) : int(rng, 1, Math.min(7, 20 - current))
-        current += change
-        return change
-      })
-      return { layout: 'text', illustratedArithmetic: { kind: 'chain', start, changes }, answer: String(current) }
-    })
+    return Array.from({ length: count }, (_, index) => ({
+      layout: 'text', ...calculationChain(int(rng, 3, 12), chainLoopCount(requestedLoops), rng, index),
+    }))
   }
 }

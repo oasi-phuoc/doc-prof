@@ -5,7 +5,7 @@ import { COUNT_COLLECTIONS, COUNTING_CASES, countingCollectionDefaultCount } fro
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
 import { FRISE_TYPE } from '@/logique/frise'
 import { SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, type GeometryWorkshopType } from '@/math/geometry-workshop'
-import { BAG_OBJECTS, BAG_SUBTRACT, DICE_TOTALS, type BagObject } from '@/math/illustrated-arithmetic'
+import { DICE_TOTALS } from '@/math/illustrated-arithmetic'
 import { numberDrawingTemplates } from '@/math/number-drawing-templates'
 import { CONNECT_NUMBERS } from '@/math/number-reading'
 import { NUMERACY_VARIANTS, type NumeracyVariantType } from '@/math/numeracy-workshop'
@@ -21,10 +21,6 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
     geometryWorkshopVariant,
     ...(type === SUPERPOSITION_WORKSHOP ? { count: geometryWorkshopVariant === 'retourner' ? 3 : 4 } : {}),
   }))
-  if (type === BAG_SUBTRACT) return [
-    { bagObject: undefined },
-    ...(Object.keys(BAG_OBJECTS) as BagObject[]).map(bagObject => ({ bagObject })),
-  ]
   switch (type) {
     case COUNT_COLLECTIONS:
       return COUNTING_CASES.map(({ id }) => ({ countingCollectionTemplate: id, count: countingCollectionDefaultCount(id) }))
@@ -48,9 +44,8 @@ export function mathTopicVariants(type: string): Partial<ExerciseBlock>[] {
     case SHAPE_REASONS:
       return (Object.keys(TARGET_SHAPES) as TargetShape[]).map(targetShape => ({ targetShape }))
     case ADDITION_MENTAL:
-      return [{ additionMentalVariant: 'decomposition' }, { additionMentalVariant: 'compenser' }, { additionMentalVariant: 'dizaine' }]
     case SUBTRACTION_MENTAL:
-      return [{ additionMentalVariant: 'decomposition' }, { additionMentalVariant: 'dizaine' }]
+      return [{ additionMentalVariant: 'decomposition' }, { additionMentalVariant: 'compenser' }, { additionMentalVariant: 'dizaine' }]
     case pictureMathTypes.thirty:
       return [{ blackjackCards: 2 }, { blackjackCards: 4 }]
     case pictureMathTypes.pyramid:

@@ -1015,11 +1015,11 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
     )
   }
 
-  const endsWithEq = prompt.trimEnd().endsWith('=')
-  const hasEq = prompt.includes('=')
+  const trailingSymbol = prompt.trimEnd().match(/[=≈]$/u)?.[0]
+  const hasEq = trailingSymbol || prompt.includes('=')
   // Fraction dans l’énoncé sans « = » final (ou avec □) : rendu empilé + éventuel trou.
   // « n/d = » (réponse décimale ou fraction) passe par le bloc aligned-eq plus bas.
-  if (prompt.includes('□') || (/[-−]?\d+\/[-−]?\d+/.test(prompt) && !endsWithEq)) {
+  if (prompt.includes('□') || (/[-−]?\d+\/[-−]?\d+/.test(prompt) && !trailingSymbol)) {
     const filledFrac = show ? (
       <span className="filled-answer">
         <FractionView value={item.answer} />
@@ -1052,8 +1052,10 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
   }
 
   // « expr = » : expression à droite d’une colonne commune → = et traits alignés entre questions.
-  if (endsWithEq) {
-    const expr = prompt.trimEnd().replace(/=\s*$/, '').trimEnd()
+  if (trailingSymbol) {
+    const expr = prompt.trimEnd().slice(0, -1).trimEnd()
+    const approximation = trailingSymbol === '≈'
+    const estimatedTerms = approximation ? /^([−-]?\d+(?:[.,]\d+)?)\s*([+−-])\s*([−-]?\d+(?:[.,]\d+)?)$/u.exec(expr) : null
     // Sans opérateur binaire (ex. 2³, √144) : même largeur de trait que eq-row (× / ÷).
     const unaryEq = !/[+\-−×÷]/.test(expr)
     const fracAnswer = looksLikeFraction(item.answer)
@@ -1065,7 +1067,7 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
           <span className="frac-eq-lhs">
             <FractionView value={expr.trim()} />
           </span>
-          <span className="eq-sign">=</span>
+          <span className="eq-sign">{trailingSymbol}</span>
           <span className={`answer-line-field ${show ? 'filled' : ''}`}>
             {show ? item.answer : '\u00a0'}
           </span>
@@ -1074,10 +1076,14 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
     }
     return (
       <div
-        className={`inline-prompt equation aligned-eq${unaryEq ? ' fixed-ans' : ''}${fracAnswer ? ' frac-ans' : ''}`}
+        className={`inline-prompt equation aligned-eq${approximation ? ' is-approximation' : unaryEq ? ' fixed-ans' : ''}${estimatedTerms ? ' is-binary' : ''}${fracAnswer ? ' frac-ans' : ''}`}
       >
-        <span className="eq-text">{renderMathText(expr)}</span>
-        <span className="eq-sign">=</span>
+        {estimatedTerms ? <>
+          <span className="eq-text">{renderMathText(estimatedTerms[1]!)}</span>
+          <span className="eq-sign">{estimatedTerms[2] === '-' ? '−' : estimatedTerms[2]}</span>
+          <span className="eq-text">{renderMathText(estimatedTerms[3]!)}</span>
+        </> : <span className="eq-text">{renderMathText(expr)}</span>}
+        <span className="eq-sign">{trailingSymbol}</span>
         {fracAnswer ? (
           <FractionResultSlot answer={item.answer} show={show} />
         ) : (

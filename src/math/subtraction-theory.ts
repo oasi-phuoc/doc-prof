@@ -30,7 +30,7 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
   {
     id: 'math-theorie-soustraction',
     lesson: {
-      title: 'La soustraction jusqu’à 5',
+      title: 'La soustraction jusqu’à 10',
       goal: 'Soustraire, c’est enlever une quantité.',
       visualAlt: 'Cinq pommes au départ. Deux pommes sont barrées.',
       words: [
@@ -44,7 +44,7 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
       subtraction: {
         numeral: 'I',
         objectives: ['Enlever des objets.', 'Compter les objets qui restent.'],
-        recall: 'Je sais compter de 0 à 5. Zéro veut dire qu’il ne reste aucun objet.',
+        recall: 'Je sais compter de 0 à 10. Zéro veut dire qu’il ne reste aucun objet.',
         context: 'Inès a 5 pommes. Elle donne 2 pommes à Samir. Combien de pommes lui reste-t-il ?',
         objects: { object: 'pomme', start: 5, removed: 2 },
         examples: [
@@ -100,7 +100,7 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
       steps: ['Je lis le calcul et je repère où se trouve le trou.', 'Je trouve la quantité enlevée avec une soustraction. Je retrouve le nombre au départ avec une addition.', 'Je remplace le trou et je vérifie le calcul.'],
       example: '8 − □ = 5 → 8 − 5 = 3 → 8 − 3 = 5',
       subtraction: {
-        numeral: 'III',
+        numeral: 'IV',
         objectives: ['Trouver la quantité enlevée.', 'Retrouver la quantité de départ.'],
         recall: 'Le signe = dit que les deux côtés ont la même valeur. Si 5 + 3 = 8, alors 8 − 3 = 5 et 8 − 5 = 3.',
         context: 'Il y a 8 cahiers sur la table. À la fin, il en reste 5. Combien de cahiers a-t-on rangés ?',
@@ -129,7 +129,7 @@ export const subtractionTheories: readonly SubtractionTheory[] = [
       steps: ['J’écris les unités sous les unités et les dizaines sous les dizaines.', 'Si je manque d’unités, je change 1 dizaine en 10 unités.', 'Je calcule les unités, puis les dizaines.'],
       example: '42 − 17 = 25',
       subtraction: {
-        numeral: 'IV',
+        numeral: 'V',
         objectives: ['Aligner les chiffres dans les bonnes colonnes.', 'Faire un échange si nécessaire.'],
         recall: 'D veut dire dizaines et U veut dire unités. 42 vaut 4 dizaines et 2 unités, ou 3 dizaines et 12 unités.',
         context: 'Il y a 42 cartons au dépôt. On en expédie 17. Combien de cartons restent au dépôt ?',

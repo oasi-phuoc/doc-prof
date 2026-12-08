@@ -6,7 +6,7 @@ import { isMeasurementWorkshop, measurementWorkshopItems } from './measurement-w
 import { isWorksheetPractice, PLACE_LARGE_NUMBERS, worksheetPracticeItems } from './worksheet-practice'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
-import { isMentalTable, mentalPracticeItems, mentalTypes, previousSquirrelInstruction, squirrelInstruction } from './mental-practice'
+import { closestResultItems, isMentalTable, MAX_CLOSEST_QUESTIONS, mentalPracticeItems, mentalTypes, previousSquirrelInstruction, squirrelInstruction } from './mental-practice'
 import { comparisonItems, comparisonTypes, COMPARISON_PORTRAIT_LIMIT, COMPARISON_TOPIC, isPortraitComparison, portraitComparisonInstruction } from './comparison'
 import { measurementPictures, measurementTypes } from './measurement-pictures'
 import { MEASUREMENT_TOPIC } from './measurement-pictures'
@@ -27,9 +27,10 @@ import { CONNECT_NUMBERS } from './number-reading'
 import { countingItems, countingTypes, NUMBER_WRITING_INSTRUCTIONS, numberWritingVariant, resizeCountingPairs,
   resizeCountingChoices } from './counting'
 import { COUNT_COLLECTIONS, countingCollectionPageSize, groupCountingCollectionSupports } from './counting-collections'
-import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticSettings,
-  beeMazeInstruction, blackjackInstruction, feederDecoyCount, feederInstruction, isFeederDefaultInstruction, pictureMathTypes, pyramidRows } from './arithmetic-pictures'
-import { BAG_ADD, BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, fishingInstruction, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagAddition, normalizeBubbles, normalizeFishingAddition, SUM_BUBBLES } from './illustrated-arithmetic'
+import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticSettings, normalizeMentalStrategy,
+  beeMazeInstruction, blackjackInstruction, feederDecoyCount, feederInstruction, isFeederDefaultInstruction, limitPirateScrolls, pictureMathTypes, pyramidRows, resizeKeyDoorPuzzle, resizeSubtractionPaths } from './arithmetic-pictures'
+import { keyDoorCounts, keyDoorInstruction } from './key-doors'
+import { BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, fishingInstruction, isBagArithmetic, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagArithmetic, normalizeBubbles, normalizeFishingAddition, resizeCalculationChain, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { GENEVA_MAP_ID } from './real-map-catalog'
 import { REAL_MAP_TYPE } from './guided-practice'
@@ -532,13 +533,15 @@ function buildSingleBlock(
       numberDrawingMode: config.numberDrawingMode,
       numberDrawingTemplateId: config.numberDrawingTemplateId,
       beeColumns: config.beeColumns, beeRows: config.beeRows,
+      subtractionPathColumns: config.subtractionPathColumns, subtractionPathRows: config.subtractionPathRows,
+      keyCount: config.keyCount, doorCount: config.doorCount, doorDecoyCount: config.doorDecoyCount,
       feederBagCount: config.feederBagCount, feederDecoyCount: config.feederDecoyCount,
       blackjackTarget: config.blackjackTarget, blackjackCards: config.blackjackCards,
       additionMentalVariant: config.additionMentalVariant,
       additionColumnVariant: config.additionColumnVariant,
       additionTableVariant: config.additionTableVariant,
       pyramidLevels: config.pyramidLevels, pyramidVariant: config.pyramidVariant,
-      targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, bubbleCount: config.bubbleCount, bubbleTarget: config.bubbleTarget, fishingRodCount: config.fishingRodCount, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
+      targetShape: config.targetShape, figureCompletionVariant: config.figureCompletionVariant, diceOutcome: config.diceOutcome, chainLoopCount: config.chainLoopCount, bubbleCount: config.bubbleCount, bubbleTarget: config.bubbleTarget, fishingRodCount: config.fishingRodCount, lineTermCount: config.lineTermCount, lineRoundPair: config.lineRoundPair,
       realMap: { planId: config.realMapId, columns: config.realMapColumns, rows: config.realMapRows,
         notation: config.realMapNotation, questionCount: config.realMapQuestionCount } },
   )
@@ -664,8 +667,13 @@ export function buildPage(
         block.exerciseType === comparisonTypes.bags ||
       savedInstruction === 'Lis les nombres proposés. Pour chaque carte, écris les nombres dans les cases qui conviennent. Écris les autres dans la dernière case. Quel joueur place le plus de nombres ?' &&
         block.exerciseType === comparisonTypes.lotto ||
-      savedInstruction === 'Compte les objets au départ. Enlève les objets entourés. Compte les objets qui restent. Écris la soustraction.' &&
-        block.exerciseType === BAG_SUBTRACT
+      block.exerciseType === BAG_SUBTRACT && (
+        savedInstruction === 'Compte les objets au départ. Enlève les objets entourés. Compte les objets qui restent. Écris la soustraction.' ||
+        savedInstruction === 'Lisez le nombre dans le sac. Comptez les objets dans le cadre. Soustrayez-les du total. Écrivez le résultat.'
+      ) ||
+      block.exerciseType === CALCULATION_CHAIN && savedInstruction === 'Suis les flèches. Fais le calcul. Écris chaque résultat dans la case suivante.' ||
+      block.exerciseType === pictureMathTypes.paths &&
+        savedInstruction === 'Calcule les soustractions. Lis le nombre sous chaque animal. Colorie son chemin jusqu’à son petit. Utilise une couleur différente pour chaque animal.'
     const libre =
       !structuredCfrReading && block.exerciseType !== TCF_REGLEMENT_TYPE && !libreIsPartialSlice &&
       Array.isArray(block.libreItems) && (logisticsQuestions || block.libreItems.length > 0)
@@ -703,6 +711,7 @@ export function buildPage(
     const rawItems = isSchoolColumnLayout(block.exerciseType)
       ? resizeSchoolColumns(selectedItems, block.additionColumnDigits)
       : block.exerciseType === FISHING_ADDITION ? selectedItems.slice(0, 1)
+      : block.exerciseType === mentalTypes.closest ? closestResultItems(selectedItems, result.items, block.count, block.closestDecoyCount)
       : needsPyramidExample ? [...result.items.slice(0, 1), ...selectedItems] : selectedItems
     const sheepOnly = rawItems.length > 0 && rawItems.every(item => item.countingCase?.id === 'moutons')
     const numbered = !isTheory && !isTopicGlossary && !isJeux && !sheepOnly && !isUnnumberedExercise(block.exerciseType) && block.exerciseNo !== 0
@@ -710,11 +719,19 @@ export function buildPage(
     if (numbered) exerciseCursor = Math.max(exerciseCursor, exerciseIndex + activityNumberSpan(block.exerciseType, rawItems))
     const glossaryBank = mathGlossaryBank(block.exerciseType)
     const alphaKind = page.domain === 'alphabetisation' ? parseAlphaType(block.exerciseType)?.kind : undefined
+    const blockGenerationSeed = seed + index * BLOCK_SEED_STEP + local
     const items = rawItems.map<MathItem>((originalItem, index) => {
       if (block.exerciseType === countingTypes.matching) originalItem = resizeCountingPairs(originalItem, result.items[index])
       if (block.exerciseType === countingTypes.write) originalItem = resizeCountingChoices(originalItem, result.items[index])
       const riddle = block.exerciseType === NUMBER_RIDDLES && originalItem.numberWorkshop?.kind === 'group'
-      const sourceItem = block.exerciseType === BAG_ADD ? normalizeBagAddition(originalItem)
+      const sourceItem = isBagArithmetic(block.exerciseType) ? normalizeBagArithmetic(originalItem)
+        : block.exerciseType === CALCULATION_CHAIN && block.chainLoopCount != null
+          ? resizeCalculationChain(originalItem, block.chainLoopCount, createRng(blockGenerationSeed + index * 7919), index)
+        : block.exerciseType === pictureMathTypes.paths
+          ? resizeSubtractionPaths(originalItem, createRng(blockGenerationSeed + index * 7919), block)
+        : block.exerciseType === pictureMathTypes.keys
+          ? resizeKeyDoorPuzzle(originalItem, createRng(blockGenerationSeed + index * 7919), block)
+        : block.exerciseType === pictureMathTypes.pirates ? limitPirateScrolls(originalItem)
         : block.exerciseType === FISHING_ADDITION ? normalizeFishingAddition(originalItem, block.fishingDecoyCount, block.fishingRodCount, result.items[index]?.illustratedArithmetic)
         : block.exerciseType === SUM_BUBBLES ? normalizeBubbles(originalItem, block.bubbleCount, result.items[index]?.illustratedArithmetic)
         : riddle && originalItem.numberWorkshop?.kind === 'group' && !originalItem.numberWorkshop.riddle
@@ -735,9 +752,7 @@ export function buildPage(
         }
         return { ...sanitized, pictureMath, hideItemNumber: true, noPoints: true }
       }
-      if (isMentalArithmetic(block.exerciseType) && sanitized.pictureMath?.kind === 'decompose' && sanitized.pictureMath.example) {
-        return { ...sanitized, pictureMath: { ...sanitized.pictureMath, example: undefined } }
-      }
+      if (isMentalArithmetic(block.exerciseType) && sanitized.pictureMath?.kind === 'decompose') return normalizeMentalStrategy(sanitized, block.exerciseType)
       if (block.exerciseType === 'nombres-position') return normalizeDigitPositionItem(sanitized)
       if (isOperationTable(block.exerciseType) && sanitized.layout === 'op-table') return { ...sanitized, hideItemNumber: true }
       if (block.exerciseType === PLACE_LARGE_NUMBERS && sanitized.worksheetPractice?.track) return { ...sanitized, hideItemNumber: false,
@@ -901,6 +916,10 @@ export function buildPage(
         : block.exerciseType === FISHING_ADDITION && items[0]?.illustratedArithmetic?.kind === 'fishing'
           ? block.libreInstruction && block.libreInstruction !== fishingInstruction() && block.libreInstruction !== fishingInstruction(0)
             ? block.libreInstruction : fishingInstruction(items[0].illustratedArithmetic.decoyCount)
+        : block.exerciseType === pictureMathTypes.keys
+          ? savedInstruction && ![keyDoorInstruction(0), keyDoorInstruction(1),
+              'Calcule le résultat sur chaque clé. Relie la clé à la porte qui porte ce nombre. Certaines clés n’ouvrent aucune porte.'].includes(savedInstruction)
+            ? savedInstruction : keyDoorInstruction(keyDoorCounts(block).decoys)
         : block.exerciseType === pictureMathTypes.thirty && items[0]?.pictureMath?.kind === 'thirty'
           ? blackjackInstruction(items[0].pictureMath.target)
         : commonComparisonInstruction ? result.instruction : frogColoring || combineDigits || block.exerciseType === NUMBER_RIDDLES || block.exerciseType === 'nombres-groupements'
@@ -925,8 +944,7 @@ export function buildPage(
       document: result.document,
       problemDraftGrids: block.problemDraftGrids,
       problemHelp: isMathProblemHelpType(block.exerciseType) ? block.problemHelp : undefined,
-      bagObject: block.exerciseType === BAG_SUBTRACT ? block.bagObject : undefined,
-      additionMentalVariant: isMentalArithmetic(block.exerciseType) ? mentalArithmeticVariant(block.exerciseType, block.additionMentalVariant) : undefined,
+      additionMentalVariant: isMentalArithmetic(block.exerciseType) ? mentalArithmeticVariant(block.additionMentalVariant) : undefined,
       problemChoiceFormat: block.exerciseType === UNDERSTAND_PROBLEM ? block.problemChoiceFormat : undefined,
       frisePalette: block.exerciseType === FRISE_TYPE ? block.frisePalette ?? frisePaletteFor(seed + index * BLOCK_SEED_STEP + local) : undefined,
       formulaireLetterGrid: block.formulaireLetterGrid,
@@ -1046,7 +1064,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
   const gap = Math.max(0, (block.questionGapPx ?? 4) - 4)
   if (type === mentalTypes.sums) return Math.max(2, Math.floor((a5 ? 5 : largeText ? 7 : 10) * 60 / (60 + gap)))
   if (type === mentalTypes.differences) return Math.max(3, Math.floor((a5 ? 9 : largeText ? 12 : 16) * 31 / (31 + gap)))
-  if (type === mentalTypes.closest) return 8
+  if (type === mentalTypes.closest) return MAX_CLOSEST_QUESTIONS
   if (type === mentalTypes.pastries || type === mentalTypes.chocolates) return a5 ? 1 : 2
   if (Object.values<string>(mentalTypes).includes(type)) return 1
   if (isMathTopicGlossary(type)) return a5 ? (largeText ? 3 : 4) : (largeText ? 6 : 8)

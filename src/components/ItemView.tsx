@@ -58,7 +58,6 @@ import { FigureConstructionView } from './item-view/figure-construction'
 import { ConnectNumberDrawing } from './item-view/number-reading'
 import { CountingCollectionsView } from './item-view/counting-collections'
 import { BagArithmeticView, IllustratedArithmeticView } from './item-view/illustrated-arithmetic'
-import type { BagObject } from '@/math/illustrated-arithmetic'
 import { ProblemStudyView } from './item-view/problem-study'
 import { LogicFrieze } from './item-view/logic-frieze'
 import type { FrisePalette } from '@/logique/frise'
@@ -171,7 +170,6 @@ export function ItemView({
   problemChoiceFormat,
   geometryWorkshopPart,
   mixedBaseTen = false,
-  bagObject,
   frisePalette,
   coordEdit,
 }: {
@@ -200,7 +198,6 @@ export function ItemView({
   /** Zone de brouillon avec grille 4×4 mm (problèmes). */
   draftGrid?: boolean
   problemHelp?: boolean
-  bagObject?: BagObject
   geometryWorkshopPart?: 'figures' | 'clues'
   mixedBaseTen?: boolean
   problemChoiceFormat?: ProblemChoiceFormat
@@ -466,7 +463,7 @@ export function ItemView({
         {item.figureConstruction && <FigureConstructionView item={item} exercise={item.figureConstruction} mode={mode} />}
         {item.numberDrawing && <ConnectNumberDrawing drawing={item.numberDrawing} mode={mode} />}
         {item.countingCase && <CountingCollectionsView exercise={item.countingCase} mode={mode} compact={compactMathStudy} />}
-        {item.bagObject && <BagArithmeticView item={item} mode={mode} object={bagObject} />}
+        {item.bagObject && <BagArithmeticView item={item} mode={mode} />}
         {item.illustratedArithmetic && <IllustratedArithmeticView item={item} exercise={item.illustratedArithmetic} mode={mode} number={index + 1} />}
         {item.problemStudy && <ProblemStudyView item={item} study={item.problemStudy} mode={mode} format={problemChoiceFormat} />}
         {item.frise && <LogicFrieze frise={item.frise} mode={mode} palette={frisePalette} />}

@@ -45,7 +45,6 @@ export function OpTableBlock({ item, mode }: { item: MathItem; mode: PreviewMode
       </tbody>
     </table>
   )
-  if (table.op !== '+') return grid
   return <div className="op-table-square"
     style={{ '--op-table-columns': table.cols.length + 1 } as CSSProperties}>{grid}</div>
 }

@@ -43,10 +43,8 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Compte les intervalles entre deux repères connus pour trouver le pas.', 'Je pars d’un repère et j’avance d’un pas pour chaque intervalle.', NUMBER_SEQUENCES_TOPIC),
   ],
   estimation: [
-    unit('dizaine', ['estimation'], ['estimation-dizaine'],
-      '49 est à 1 pas de 50 et à 9 pas de 40.', 'J’arrondis à la dizaine la plus proche.'),
-    unit('centaine', ['arrondi-centaine'], ['estimation-centaine'],
-      'Repère d’abord les deux centaines qui entourent le nombre.', 'J’arrondis à la centaine la plus proche.'),
+    unit('dizaine', ['arrondir-dizaine-centaine'], ['estimation-dizaine', 'estimation-centaine'],
+      'À mi-chemin, choisissez le multiple supérieur. Ainsi 45 ≈ 50 et 350 ≈ 400.', 'Je choisis le multiple de 10 ou de 100 le plus proche, selon la consigne.'),
     unit('calculs', ['estimer-calcul'], ['estimation-somme', 'estimation-difference'],
       'Le signe ≈ indique une valeur approchée.', 'J’arrondis les nombres pour prévoir l’ordre de grandeur du résultat.'),
   ],

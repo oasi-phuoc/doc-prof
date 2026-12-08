@@ -23,7 +23,7 @@ import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from
 import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticVariants } from '@/math/arithmetic-pictures'
 import { isSchoolColumn, schoolColumnVariants } from '@/math/column-arith'
 import { isOperationTable, additionTableVariant, operationTableVariants } from '@/math/op-table'
-import { BAG_OBJECTS, BAG_SUBTRACT, DICE_TOTALS, type BagObject } from '@/math/illustrated-arithmetic'
+import { DICE_TOTALS } from '@/math/illustrated-arithmetic'
 import { comparisonOperations, isConfigurableArithmeticLine, type LineTermCount } from '@/math/line-arithmetic'
 import { UNDERSTAND_PROBLEM } from '@/math/problem-study'
 import { FRISE_PALETTES, FRISE_TYPE, type FrisePalette } from '@/logique/frise'
@@ -217,7 +217,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const schoolColumn = isSchoolColumn(activeBlock.exerciseType)
   const operationTable = isOperationTable(activeBlock.exerciseType)
   const mentalArithmetic = isMentalArithmetic(activeBlock.exerciseType)
-  const hasVariant = Boolean(mentalArithmetic || schoolColumn || operationTable || isCountingCollection || numeracyVariants || comparisonFormat || workshopVariants || activeBlock.exerciseType === BAG_SUBTRACT ||
+  const hasVariant = Boolean(mentalArithmetic || schoolColumn || operationTable || isCountingCollection || numeracyVariants || comparisonFormat || workshopVariants ||
     [CONNECT_NUMBERS, countingTypes.french, GRID_TRAILS, SNACK_TABLE, COMPLETE_FIGURES, SHAPE_REASONS,
       DICE_TOTALS, UNDERSTAND_PROBLEM, FRISE_TYPE].includes(activeBlock.exerciseType))
   const TypeFields = hasVariant ? 'div' : Fragment
@@ -619,8 +619,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {NUMBER_CHOICE_COUNTS.map(count => <option key={count} value={count}>{count}</option>)}
                 </SelectBox>
               )}
-              {mentalArithmetic && <SelectBox label="Variante" value={mentalArithmeticVariant(activeBlock.exerciseType, activeBlock.additionMentalVariant)}
-                onChange={value => updatePage({ ...clearLibreContentFreeze(), additionMentalVariant: mentalArithmeticVariant(activeBlock.exerciseType, value) })}>
+              {mentalArithmetic && <SelectBox label="Variante" value={mentalArithmeticVariant(activeBlock.additionMentalVariant)}
+                onChange={value => updatePage({ ...clearLibreContentFreeze(), additionMentalVariant: mentalArithmeticVariant(value) })}>
                 {Object.entries(mentalArithmeticVariants(activeBlock.exerciseType)).map(([id, variant]) =>
                   <option key={id} value={id}>{variant.label}</option>)}
               </SelectBox>}
@@ -681,13 +681,6 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), diceOutcome: value === 'loses' ? 'loses' : 'wins' })}>
                   <option value="wins">Tina gagne toujours</option>
                   <option value="loses">Tina perd toujours</option>
-                </SelectBox>
-              )}
-              {activeBlock.exerciseType === BAG_SUBTRACT && (
-                <SelectBox label="Variante" value={activeBlock.bagObject ?? 'auto'}
-                  onChange={value => updatePage({ bagObject: Object.hasOwn(BAG_OBJECTS, value) ? value as BagObject : undefined })}>
-                  <option value="auto">Mélangés</option>
-                  {Object.entries(BAG_OBJECTS).map(([value, { label }]) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>
               )}
               {activeBlock.exerciseType === UNDERSTAND_PROBLEM && (

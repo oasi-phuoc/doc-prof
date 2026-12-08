@@ -1,4 +1,4 @@
-import { blackjackTarget, mazePaths, pictureMathTypes, pyramidRows, type PictureMathActivity } from './arithmetic-pictures'
+import { blackjackTarget, mazePaths, pictureMathTypes, pyramidRows, SUBTRACTION_PATH_MAX_TARGET, subtractionPathTargets, type PictureMathActivity } from './arithmetic-pictures'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import type { MathItem } from './types'
 
@@ -62,16 +62,34 @@ export function pictureMathEditor(item: MathItem) {
         }
         return result({ ...picture, cells: values.map((value) => ({ text: String(value) })), target }, String(target))
       }, mathObjects('Case', 'Cases', picture.cells.length))
-    case 'bee': case 'paths': {
-      const subtract = picture.kind === 'paths'
-      const offsets = picture.cells.map(({ text }) => terms(text)[subtract ? 1 : 0]!)
+    case 'paths': {
+      const [biche, renarde] = subtractionPathTargets(picture)
+      return model([field('Résultat de la biche', biche, 0, SUBTRACTION_PATH_MAX_TARGET),
+        field('Résultat de la renarde', renarde, 0, SUBTRACTION_PATH_MAX_TARGET)], ([first, second]) => {
+        if (first === second) return 'Choisissez deux résultats différents.'
+        const targets: [number, number] = [first!, second!]
+        const distractors = Array.from({ length: SUBTRACTION_PATH_MAX_TARGET + 1 }, (_, value) => value)
+          .filter(value => !targets.includes(value))
+        const cells = picture.cells.map((cell, index) => {
+          const [left, right] = terms(cell.text)
+          const previous = left! - right!
+          const target = cell.route !== undefined ? targets[cell.route]!
+            : targets.includes(previous) ? distractors[index % distractors.length]! : previous
+          const offset = Math.min(right!, SUBTRACTION_PATH_MAX_TARGET - target)
+          return { ...cell, text: calculation(target, offset, true).text }
+        })
+        return result({ ...picture, cells, target: targets[0], pathTargets: targets }, targets.join(' et '))
+      })
+    }
+    case 'bee': {
+      const offsets = picture.cells.map(({ text }) => terms(text)[0]!)
       const answers = picture.cells.map(({ text }) => {
         const [a, b] = terms(text)
-        return subtract ? a! - b! : a! + b!
+        return a! + b!
       }, mathObjects('Case', 'Cases', picture.cells.length))
       return model(offsets.map((value, i) =>
-        field(`Case ${i + 1} · ${subtract ? 'nombre retiré' : 'premier terme'}`, value, 0, subtract ? 10 - answers[i]! : answers[i]!)), (values) => {
-        const cells = picture.cells.map((cell, i) => ({ ...cell, text: calculation(answers[i]!, values[i]!, subtract).text }))
+        field(`Case ${i + 1} · premier terme`, value, 0, answers[i]!)), (values) => {
+        const cells = picture.cells.map((cell, i) => ({ ...cell, text: calculation(answers[i]!, values[i]!, false).text }))
         return result({ ...picture, cells }, item.answer)
       })
     }

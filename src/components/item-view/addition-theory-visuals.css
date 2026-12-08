@@ -120,8 +120,9 @@
 }
 
 .addition-picture-exercise .subtraction-object-row {
+  align-content: center;
   justify-content: center;
-  flex-wrap: nowrap;
+  max-width: 65mm;
   min-height: 22mm;
   margin: 0;
 }

@@ -1,8 +1,9 @@
-import { BAG_ADD, BAG_ADD_MAX_MOVED, BAG_ADD_MAX_START, BAG_SUBTRACT, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL } from './illustrated-arithmetic'
+import { BAG_MAX_MOVED, BAG_MAX_START, isBagArithmetic, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL } from './illustrated-arithmetic'
 import { inlineOp } from './column-arith'
 import type { CountingCollectionQuantityField } from './counting-collections'
 import { spatialExerciseEditor } from './libre-spatial-exercises'
 import { textExerciseEditor } from './libre-text-exercises'
+import { SUBTRACTION_IMAGE_MAX_TOTAL } from './subtraction-objects'
 import type { MathItem } from './types'
 
 type Fields = readonly CountingCollectionQuantityField[]
@@ -95,7 +96,7 @@ function editableQuantities(item: MathItem, index: number, exerciseType?: string
   if (subtraction) {
     return {
       fields: [
-        field('total', 'Objets au départ', subtraction.start, 10, subtraction.removed),
+        field('total', 'Objets au départ', subtraction.start, SUBTRACTION_IMAGE_MAX_TOTAL, subtraction.removed),
         field('enleves', 'Objets retirés', subtraction.removed, subtraction.start),
       ],
       update: ([start, removed]) => {
@@ -105,15 +106,16 @@ function editableQuantities(item: MathItem, index: number, exerciseType?: string
     }
   }
 
-  if ((item.bagObject || exerciseType === BAG_ADD || exerciseType === BAG_SUBTRACT || item.additionObject || exerciseType === PICTURE_ADDITIONS) && item.a !== undefined && item.b !== undefined && (item.op === '+' || item.op === '−')) {
+  if ((item.bagObject || exerciseType && isBagArithmetic(exerciseType) || item.additionObject || exerciseType === PICTURE_ADDITIONS) &&
+    item.a !== undefined && item.b !== undefined && (item.op === '+' || item.op === '−')) {
     const add = item.op === '+'
     const small = Boolean(item.additionObject) || exerciseType === PICTURE_ADDITIONS
     const labels = small ? ['Objets du premier groupe', 'Objets du deuxième groupe'] :
-      [add ? 'Objets dans le sac' : 'Objets au départ', add ? 'Objets à ajouter' : 'Objets retirés']
+      ['Objets dans le sac', add ? 'Objets à ajouter' : 'Objets à retirer']
     return {
       fields: [
-        field('premier-groupe', labels[0]!, item.a, small ? PICTURE_ADDITION_MAX_TOTAL - item.b : add ? BAG_ADD_MAX_START : 20, add ? 1 : item.b),
-        field('deuxieme-groupe', labels[1]!, item.b, small ? PICTURE_ADDITION_MAX_TOTAL - item.a : add ? BAG_ADD_MAX_MOVED : item.a, add ? 1 : 0),
+        field('premier-groupe', labels[0]!, item.a, small ? PICTURE_ADDITION_MAX_TOTAL - item.b : BAG_MAX_START, add ? 1 : item.b),
+        field('deuxieme-groupe', labels[1]!, item.b, small ? PICTURE_ADDITION_MAX_TOTAL - item.a : add ? BAG_MAX_MOVED : Math.min(item.a, BAG_MAX_MOVED), 1),
       ],
       update: ([a, b]) => {
         const second = small ? Math.min(b!, PICTURE_ADDITION_MAX_TOTAL - a!) : add ? b! : Math.min(a!, b!)
@@ -165,11 +167,16 @@ export function withMathObjectQuantities(item: MathItem, index: number, quantiti
   const editable = editableQuantities(item, index, exerciseType)
   if (!editable) return item
   const { fields, update } = editable
-  const values = fields.map(({ key, value, min, max, step = 1 }) => {
+  const subtractionLimits = item.subtractionObjects ? [SUBTRACTION_IMAGE_MAX_TOTAL, SUBTRACTION_IMAGE_MAX_TOTAL]
+    : item.bagObject && item.op === '−' ? [BAG_MAX_START, BAG_MAX_MOVED] : undefined
+  const subtractionMin = item.subtractionObjects ? 0 : 1
+  // Valider les deux valeurs enregistrées ensemble, indépendamment des nombres tirés.
+  const values = fields.map(({ key, value, min, max, step = 1 }, position) => {
     const override = quantities[key]
-    const limit = item.additionObject ? PICTURE_ADDITION_MAX_TOTAL - 1 : max
+    const lower = subtractionLimits ? subtractionMin : min
+    const limit = subtractionLimits?.[position] ?? (item.additionObject ? PICTURE_ADDITION_MAX_TOTAL - 1 : max)
     return typeof override === 'number' && Number.isFinite(override)
-      ? Math.max(min, Math.min(limit, Number((min + step * Math.round((override - min) / step)).toFixed(6)))) : value
+      ? Math.max(lower, Math.min(limit, Number((lower + step * Math.round((override - lower) / step)).toFixed(6)))) : value
   })
   return values.some((value, i) => value !== fields[i]?.value) ? update(values) : item
 }

@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react'
-import { beeColorTargets, BLACKJACK_OUTLINES, type PictureMathActivity } from '@/math/arithmetic-pictures'
+import { beeColorTargets, BLACKJACK_OUTLINES, subtractionPathTargets, type PictureMathActivity } from '@/math/arithmetic-pictures'
 import { PictureAnswer, PictureSprite, TileGrid } from './picture-elements'
 import { DecomposeFormula, DecomposeFormulaExample } from './decompose'
+import { KeyDoorView } from './key-doors'
 
 const beeColors = ['#b8e8b1', '#ffe78d', '#aad8ef']
 type Maze = Extract<PictureMathActivity, { cells: unknown }>
@@ -47,22 +48,26 @@ function BeeMaze({ activity, show }: { activity: Maze; show: boolean }) {
 }
 
 function SquareMaze({ activity, show }: { activity: Maze; show: boolean }) {
-  const { cells, width, route, kind, target } = activity
+  const { cells, width, height, route, kind, target } = activity
   const isPaths = kind === 'paths'
   const paths = [0, 1].map((branch) => route.filter((i) => cells[i]?.route === branch))
   const starts = paths.map((path) => path[0] ?? 0)
   const ends = paths.map((path) => path.at(-1) ?? 0)
   const solutions = new Set(route)
-  const iconRow = (positions: number[], footer: boolean) => <div className="picture-maze-animals" style={{ gridTemplateColumns: `repeat(${width}, minmax(0, 1fr))` }}>
-    {positions.map((position, i) =>
-      <div key={i} style={{ gridColumn: position % width + 1 }}>
+  const targets = subtractionPathTargets(activity)
+  const iconRow = (positions: number[], footer: boolean) => <div className="picture-maze-animals">
+    {positions.map((position, i) => {
+      const label = footer ? ['Faon', 'Renardeau'][i] : ['Biche', 'Renarde'][i] + `, résultat ${targets[i]}`
+      return <div key={i} style={{ gridColumn: position % width + 1 }} role="img" aria-label={label}>
+        {!footer && <strong className="picture-path-target" aria-hidden="true">{targets[i]}</strong>}
         <PictureSprite file="animaux-calcul" index={footer ? i === 0 ? 5 : 3 : i === 0 ? 4 : 2} rows={2} />
-        <strong>{footer ? i === 0 ? 'Faon' : 'Renardeau' : i === 0 ? `Biche · ${target}` : `Renarde · ${target === 3 ? 5 : 3}`}</strong>
-      </div>)}
+      </div>
+    })}
   </div>
-  return <div className={`picture-square-maze${isPaths ? ' is-animal-maze' : ''}`}>
+  return <div className={`picture-square-maze${isPaths ? ' is-animal-maze' : ''}`}
+    style={{ '--maze-columns': width, '--maze-rows': height } as CSSProperties}>
     {isPaths ? iconRow(starts, false) : <strong className="picture-maze-start">→</strong>}
-    <div className="picture-maze-grid" style={{ '--maze-columns': width } as CSSProperties}>
+    <div className="picture-maze-grid">
       {cells.map(({ text, route: branch }, i) => <span key={i}
         className={show && solutions.has(i) ? branch === 1 ? 'picture-route-two' : 'picture-route-one' : ''}>{text}</span>)}
     </div>
@@ -150,21 +155,7 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
     {activity.example && <DecomposeFormulaExample calculation={activity.example} />}
     <DecomposeFormula formula={activity.formula} missing={activity.missing} mode={show ? 'answers' : 'student'} />
   </>
-  if (activity.kind === 'keys') return <div className="picture-key-match">
-    <div>{activity.keys.map(({ text, result }, i) => <div className="picture-key" key={i}>
-      <PictureSprite file="accessoires" index={1} rows={2} /><span>{text}</span>
-      <span className="picture-link-dot" title={show && !activity.doors.includes(result) ? 'Aucune porte' : undefined} />
-    </div>)}</div>
-    <svg viewBox="0 0 120 110" preserveAspectRatio="none" aria-hidden="true">
-      {show && activity.keys.map(({ result }, i) => {
-        const target = activity.doors.indexOf(result)
-        return target < 0 ? null : <line key={i} x1="2" y1={(i + .5) * 110 / activity.keys.length}
-          x2="118" y2={(target + .5) * 110 / activity.doors.length} stroke="var(--math-answer-color, #23629a)" strokeWidth="1.3" />
-      })}
-    </svg>
-    <div>{activity.doors.map((number) => <div className="picture-door" key={number}><span className="picture-link-dot" />
-      <PictureSprite file="accessoires" index={2} rows={2} /><strong>{number}</strong></div>)}</div>
-  </div>
+  if (activity.kind === 'keys') return <KeyDoorView activity={activity} show={show} />
   if (activity.kind === 'birds') {
     const half = Math.ceil(activity.bags.length / 2)
     const bagRow = (bags: readonly number[], below = false) => <div className={`picture-bird-bags${below ? ' is-below' : ''}`}
@@ -193,12 +184,20 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
     </div>
   }
   if (activity.kind === 'pirates') return <div className="picture-pirates">
-    <div className="picture-pirate-chest"><PictureSprite file="accessoires" index={4} rows={2} />
-      <strong>Code du coffre&nbsp;: {activity.code.join(' · ')}</strong></div>
+    <div className="picture-pirate-chest">
+      <img src="/lib/images/maths/collections/coffre-code-pirates.webp" alt="" />
+      <div className="picture-pirate-code" aria-label="Code du coffre">
+        {activity.code.map((number, index) => <strong key={index}>{number}</strong>)}
+      </div>
+    </div>
     <div className="picture-pirate-scrolls">{activity.scrolls.map(({ name, calculations, valid }) => <section key={name}>
-      <strong className={show && valid ? 'is-solution' : ''}>{name}</strong>
-      <PictureSprite file="accessoires" index={5} rows={2} />
-      <ul>{calculations.map(({ text, result }, i) => <li key={i}>{text}{show && ` = ${result}`}</li>)}</ul>
+      <img src="/lib/images/maths/collections/parchemin-pirates.webp" alt="" />
+      <div className="picture-pirate-scroll-content">
+        <strong className={show && valid ? 'is-solution' : ''}>{name}</strong>
+        <ul>{calculations.map(({ text, result }, i) => <li key={i}>{text}
+          {show && <span className="picture-pirate-result"> = {result}</span>}
+        </li>)}</ul>
+      </div>
     </section>)}</div>
   </div>
   if (activity.kind === 'multiply') return <Multiply activity={activity} show={show} answer={answer} />

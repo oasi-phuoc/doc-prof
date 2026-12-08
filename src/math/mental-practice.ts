@@ -16,6 +16,17 @@ export const mentalTypes = {
 } as const
 
 export const TRAIL_MAX_COUNT = 25
+export const MIN_CLOSEST_QUESTIONS = 5
+export const MAX_CLOSEST_QUESTIONS = 10
+export const MAX_CLOSEST_DECOYS = 5
+
+export function closestQuestionCount(value = MIN_CLOSEST_QUESTIONS) {
+  return Number.isFinite(value) ? Math.min(MAX_CLOSEST_QUESTIONS, Math.max(MIN_CLOSEST_QUESTIONS, Math.trunc(value))) : MIN_CLOSEST_QUESTIONS
+}
+
+export function closestDecoyCount(value = 3) {
+  return Number.isFinite(value) ? Math.min(MAX_CLOSEST_DECOYS, Math.max(1, Math.trunc(value))) : 3
+}
 export const SQUIRREL_MIN = 20
 export const SQUIRREL_MAX = 9999
 export const SQUIRREL_MIN_SIDE = 3
@@ -38,7 +49,7 @@ type Marbles = { name: string; groups: number; size: number; pattern: number }
 
 export type MentalPractice =
   | { kind: 'truth'; calculation: string; statements: Statement[]; result: number }
-  | { kind: 'closest'; calculation: string; target: number; distractor: number; unit?: number }
+  | { kind: 'closest'; calculation: string; target: number; distractor: number; distractors?: number[]; unit?: number }
   | { kind: 'squirrel' | 'pond'; trail: Trail }
   | { kind: 'move'; limit: number; weights: number[]; trips: number[][]; total: number }
   | { kind: 'marbles'; colors: Marbles[] }
@@ -120,14 +131,50 @@ function truthQuestions(type: string, count: number, difficulty: Difficulty, rng
   })
 }
 
-function closestDifferences(count: number, difficulty: Difficulty, rng: Rng): MathItem[] {
+function closestDifferences(count: number, decoyCount: number, difficulty: Difficulty, rng: Rng): MathItem[] {
   const unit = difficulty === 'facile' ? 10 : difficulty === 'avance' ? 500 : 100
-  const [distractor, ...targets] = shuffle(rng, Array.from({ length: 9 }, (_, i) => (i + 1) * unit))
-  return targets.slice(0, count).map(target => {
+  const pool = shuffle(rng, Array.from({ length: Math.max(9, count + decoyCount) }, (_, i) => (i + 1) * unit))
+  const distractors = pool.slice(0, decoyCount)
+  return pool.slice(decoyCount, count + decoyCount).map(target => {
     const actual = target + int(rng, -Math.floor(unit / 2) + 1, Math.floor(unit / 2) - 1)
     const subtract = int(rng, 4, unit * 3)
-    return item({ kind: 'closest', calculation: `${actual + subtract} − ${subtract}`, target, distractor: distractor!, unit }, String(target))
+    return item({ kind: 'closest', calculation: `${actual + subtract} − ${subtract}`, target,
+      distractor: distractors[0]!, distractors, unit }, String(target))
   })
+}
+
+export function closestResultItems(saved: MathItem[], generated: MathItem[], count: number, requestedDecoys?: number): MathItem[] {
+  const questionCount = closestQuestionCount(count)
+  const items = saved.slice(0, questionCount)
+  const targets = new Set(items.flatMap(({ mentalPractice }) => mentalPractice?.kind === 'closest' ? [mentalPractice.target] : []))
+  for (const next of generated) {
+    if (items.length >= questionCount) break
+    const value = next.mentalPractice
+    if (value?.kind !== 'closest' || targets.has(value.target)) continue
+    targets.add(value.target)
+    items.push(next)
+  }
+  const choices = items.flatMap(({ mentalPractice }) => mentalPractice?.kind === 'closest' ? [mentalPractice] : [])
+  const first = choices[0]
+  if (!first) return items
+  const check = choices.map(({ calculation, target }) => {
+    const [a, b] = calculation.split(' − ').map(value => Number(value.replace(',', '.')))
+    const actual = a! - b!
+    return { actual, distance: Math.abs(actual - target) }
+  })
+  const unit = first.unit || 10
+  const size = closestDecoyCount(requestedDecoys)
+  const distractors = [...new Set([...(first.distractors ?? [first.distractor]),
+    ...generated.flatMap(({ mentalPractice }) => mentalPractice?.kind === 'closest' ? mentalPractice.distractors ?? [] : [])])]
+    .filter(value => !targets.has(value) && check.every(({ actual, distance }) => Math.abs(actual - value) > distance))
+    .slice(0, size)
+  const last = Math.ceil(Math.max(0, ...targets, ...check.map(({ actual, distance }) => actual + distance)) / unit)
+  for (let i = 1; distractors.length < size; i++) {
+    const value = (last + i) * unit
+    if (!distractors.includes(value)) distractors.push(value)
+  }
+  return items.map(entry => entry.mentalPractice?.kind === 'closest'
+    ? { ...entry, mentalPractice: { ...entry.mentalPractice, distractor: distractors[0]!, distractors } } : entry)
 }
 
 function adjacent(cell: number, width: number, height: number): number[] {
@@ -320,7 +367,7 @@ export function mentalPracticeItems(config: PageConfig, difficulty: Difficulty, 
   if (!Object.values<string>(mentalTypes).includes(type)) return undefined
   const count = type === mentalTypes.squirrel ? 1 : Math.max(1, Math.min(config.count, TRAIL_MAX_COUNT))
   if (type === mentalTypes.sums || type === mentalTypes.differences) return truthQuestions(type, count, difficulty, rng)
-  if (type === mentalTypes.closest) return closestDifferences(count, difficulty, rng)
+  if (type === mentalTypes.closest) return closestDifferences(closestQuestionCount(count), closestDecoyCount(config.closestDecoyCount), difficulty, rng)
   const used = new Set<string>()
   return Array.from({ length: count }, (_, index) => {
     const make = () => {

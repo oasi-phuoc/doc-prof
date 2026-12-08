@@ -4,8 +4,8 @@ import type { MentalPractice } from '@/math/mental-practice'
 import './mental-practice.css'
 
 const directory = '/lib/images/maths/parcours/'
-const markers = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']
-const colors = ['#f3ab9c', '#ecc557', '#8cd8e8', '#a7d275', '#cdbfe8', '#f4ba78', '#b1cebf', '#abc5ec', '#e9b4d3']
+const markers = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J']
+const colors = ['#f3ab9c', '#ecc557', '#8cd8e8', '#a7d275', '#cdbfe8', '#f4ba78', '#b1cebf', '#abc5ec', '#e9b4d3', '#bca3e2']
 function markerStyle(index: number) {
   return { '--marker-color': colors[index] } as CSSProperties
 }
@@ -24,7 +24,7 @@ export function MentalTable({ items, offset, show, evaluation }: {
   const first = items[0]?.mentalPractice
   if (first?.kind === 'closest') {
     const choices = items.flatMap(({ mentalPractice }) => mentalPractice?.kind === 'closest' ? [mentalPractice] : [])
-    const results = [...choices.map(({ target }) => target), first.distractor].sort((a, b) => a - b)
+    const results = [...new Set([...choices.map(({ target }) => target), ...(first.distractors ?? [first.distractor])])].sort((a, b) => a - b)
     return <div className="mental-closest">
       <div className="mental-color-key">
         {choices.map(({ calculation }, index) => <div className="mental-key-chip" key={calculation} style={markerStyle(index)}>

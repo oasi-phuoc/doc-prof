@@ -1,6 +1,6 @@
 import { inlineOp, fmt, frac, gcd, lcm, roundTo, simplify } from './column-arith'
 import { roundToPlaces } from './difficulty'
-import { BAG_ADD_MAX_MOVED, BAG_ADD_MAX_START, isBagArithmetic } from './illustrated-arithmetic'
+import { BAG_MAX_MOVED, BAG_MAX_START, isBagArithmetic } from './illustrated-arithmetic'
 import { lineArithmeticItem } from './line-arithmetic'
 import type { MathItem } from './types'
 import { parseFrNumber } from '@/tpm/libre-parse'
@@ -67,8 +67,8 @@ export function numericExerciseFields(item: MathItem, type: string): ExerciseFie
 
   if (isBagArithmetic(type) && item.a != null && item.b != null) {
     const add = item.op === '+'
-    return editor([field('Objets dans le sac', item.a, 1, add ? BAG_ADD_MAX_START : 15),
-      field(add ? 'Objets ajoutés' : 'Objets enlevés', item.b, add ? 1 : 0, add ? BAG_ADD_MAX_MOVED : 8)],
+    return editor([field('Objets dans le sac', item.a, 1, BAG_MAX_START),
+      field(add ? 'Objets à ajouter' : 'Objets à retirer', item.b, 1, BAG_MAX_MOVED)],
     ([a, b]) => !add && b! > a! ? 'Le sac doit contenir assez d’objets à enlever.'
       : inlineOp(add ? '+' : '−', a!, b!, add ? a! + b! : a! - b!))
   }

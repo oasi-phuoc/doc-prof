@@ -2,9 +2,10 @@ import { NumberEntry } from '@/components/generator/NumberEntry'
 import { countingTypes, matchingPairCount } from '@/math/counting'
 import { isSchoolColumn, ADDITION_GRID_MIN, ADDITION_GRID_MAX, additionGridColumns } from '@/math/column-arith'
 import { SUBTRACTION_IMAGES } from '@/math/subtraction-objects'
-import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, feederBagCount, feederDecoyCount, FEEDER_BAG_COUNTS, FEEDER_DECOY_COUNTS, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount } from '@/math/arithmetic-pictures'
-import { bubbleCount, bubbleTarget, FISHING_ADDITION, fishingDecoyCount, fishingRodCount, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_FISHING_DECOYS, MAX_FISHING_COUNT, MIN_FISHING_COUNT, PICTURE_ADDITIONS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
-import { isArithmeticTrail, mentalTypes, squirrelDimensions, SQUIRREL_MIN_SIDE } from '@/math/mental-practice'
+import { BEE_COLUMNS, BEE_ROWS, beeMazeSize, BLACKJACK_MAX_TARGET, blackjackTarget, feederBagCount, feederDecoyCount, FEEDER_BAG_COUNTS, FEEDER_DECOY_COUNTS, pictureMathTypes, PYRAMID_LEVELS, pyramidLevelCount, SUBTRACTION_PATH_COLUMNS, SUBTRACTION_PATH_ROWS, subtractionPathSize } from '@/math/arithmetic-pictures'
+import { bubbleCount, bubbleTarget, CALCULATION_CHAIN, chainLoopCount, FISHING_ADDITION, fishingDecoyCount, fishingRodCount, MAX_BUBBLE_COUNT, MAX_BUBBLE_TARGET, MAX_CHAIN_LOOPS, MAX_FISHING_DECOYS, MAX_FISHING_COUNT, MIN_CHAIN_LOOPS, MIN_FISHING_COUNT, MISSING_SIGNS, PICTURE_ADDITIONS, SUM_BUBBLES } from '@/math/illustrated-arithmetic'
+import { keyDoorCounts, MAX_DECOY_DOORS, MAX_KEYS, MIN_KEYS } from '@/math/key-doors'
+import { closestDecoyCount, closestQuestionCount, isArithmeticTrail, MAX_CLOSEST_DECOYS, mentalTypes, MIN_CLOSEST_QUESTIONS, squirrelDimensions, SQUIRREL_MIN_SIDE } from '@/math/mental-practice'
 import { isWorksheetPractice } from '@/math/worksheet-practice'
 import { isMeasurementWorkshop } from '@/math/measurement-workshop'
 import { chartExerciseTypes } from '@/math/reading-charts'
@@ -259,7 +260,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const countsAppleTrees = activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'pommier-le-plus-charge'
   const countsBowls = activeBlock.exerciseType === COUNT_COLLECTIONS && activeBlock.countingCollectionTemplate === 'bols-de-confettis'
   const countsPairs = activeBlock.exerciseType === countingTypes.matching
-  const questionMin = countsAppleTrees ? APPLE_TREE_MIN : isTransform ? 3 : activeBlock.exerciseType === 'tcm-csc-ex14' || countsGroups || countsBowls || countsPairs ? 2 : 1
+  const isClosest = activeBlock.exerciseType === mentalTypes.closest
+  const questionMin = isClosest ? MIN_CLOSEST_QUESTIONS : countsAppleTrees ? APPLE_TREE_MIN : isTransform ? 3 : activeBlock.exerciseType === 'tcm-csc-ex14' || countsGroups || countsBowls || countsPairs ? 2 : 1
   const countsSupports = activeBlock.exerciseType === COUNT_COLLECTIONS && isCountingCollectionSupportTemplate(activeBlock.countingCollectionTemplate)
   const limitsCollectionQuestions = activeBlock.exerciseType === COUNT_COLLECTIONS &&
     countingCollectionQuestionLimit(activeBlock.countingCollectionTemplate) !== undefined
@@ -291,12 +293,17 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     activeBlock.squirrelColumns, activeBlock.squirrelRows)
   const sizesFeeders = activeBlock.exerciseType === pictureMathTypes.birds
   const countsBubbles = activeBlock.exerciseType === SUM_BUBBLES
+  const countsChainLoops = activeBlock.exerciseType === CALCULATION_CHAIN
   const countsFishingDecoys = activeBlock.exerciseType === FISHING_ADDITION
   const sizesBeeMaze = activeBlock.exerciseType === pictureMathTypes.bee
+  const sizesSubtractionPath = activeBlock.exerciseType === pictureMathTypes.paths
+  const countsKeysAndDoors = activeBlock.exerciseType === pictureMathTypes.keys
+  const keyCounts = keyDoorCounts(activeBlock)
   const sizesPyramid = activeBlock.exerciseType === pictureMathTypes.pyramid
   const beeSize = beeMazeSize(activeBlock.beeColumns, activeBlock.beeRows)
-  const hasFixedMathColumns = countsBubbles || sizesBeeMaze || sizesPyramid ||
-    [PICTURE_ADDITIONS, SUBTRACTION_IMAGES, FISHING_ADDITION].includes(activeBlock.exerciseType) || hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
+  const pathSize = subtractionPathSize(activeBlock.subtractionPathColumns, activeBlock.subtractionPathRows)
+  const hasFixedMathColumns = countsBubbles || countsChainLoops || countsKeysAndDoors || sizesBeeMaze || sizesSubtractionPath || sizesPyramid ||
+    [PICTURE_ADDITIONS, SUBTRACTION_IMAGES, FISHING_ADDITION, MISSING_SIGNS].includes(activeBlock.exerciseType) || hasSelectionGrid || usesDoughBalances || countsDiscs || comparisonVariant === 'combine' || comparisonVariant === 'ranger' ||
     isWorksheetPractice(activeBlock.exerciseType) || isMeasurementWorkshop(activeBlock.exerciseType) ||
     Object.values<string>(mentalTypes).includes(activeBlock.exerciseType) ||
     chartExerciseTypes.some(({ id }) => id === activeBlock.exerciseType)
@@ -532,7 +539,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   min={questionMin}
                   max={maxQuestions}
                   step={1}
-                  value={countsPairs ? matchingPairCount(activeBlock.count) : santeReading ? Math.min(activeBlock.tcfExercise?.questions.length ?? activeBlock.count, maxQuestions)
+                  value={isClosest ? closestQuestionCount(activeBlock.count)
+                    : countsPairs ? matchingPairCount(activeBlock.count) : santeReading ? Math.min(activeBlock.tcfExercise?.questions.length ?? activeBlock.count, maxQuestions)
                     : countsBowls ? countingCollectionBowlCount(activeBlock.count)
                     : countsAppleTrees ? countingCollectionAppleTreeCount(activeBlock.count, activeBlock.countingCollectionQuantities)
                       : countsDiscs || countsGroups || countsSupports || limitsCollectionQuestions || limitsPlacementQuestions ||
@@ -564,6 +572,16 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 ) : null}
               </div>
               )}
+              {isClosest && <SelectBox label="Leurres" value={String(closestDecoyCount(activeBlock.closestDecoyCount))}
+                onChange={value => updatePage({ closestDecoyCount: Number(value) })}>
+                {Array.from({ length: MAX_CLOSEST_DECOYS }, (_, index) => index + 1)
+                  .map(value => <option key={value} value={value}>{value}</option>)}
+              </SelectBox>}
+              {countsChainLoops && <SelectBox label="Nombre de boucles" value={String(chainLoopCount(activeBlock.chainLoopCount))}
+                onChange={value => updatePage({ chainLoopCount: chainLoopCount(Number(value)) })}>
+                {Array.from({ length: MAX_CHAIN_LOOPS - MIN_CHAIN_LOOPS + 1 }, (_, index) => index + MIN_CHAIN_LOOPS)
+                  .map(value => <option key={value} value={value}>{value}</option>)}
+              </SelectBox>}
               {countsBubbles && <>
                 <div className="select-shell">
                   <label htmlFor={quantityId}>Nombre de bulles</label>
@@ -609,6 +627,30 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   onChange={value => updatePage({ ...clearLibreContentFreeze(), squirrelRows: Number(value) })}>
                   {Array.from({ length: squirrelSize.maxHeight - SQUIRREL_MIN_SIDE + 1 }, (_, i) => i + SQUIRREL_MIN_SIDE)
                     .map(value => <option key={value} value={value}>{value}</option>)}
+                </SelectBox>
+              </>}
+              {countsKeysAndDoors && <>
+                <SelectBox label="Clés" value={String(keyCounts.keys)} onChange={value => updatePage({ keyCount: Number(value) })}>
+                  {Array.from({ length: MAX_KEYS - MIN_KEYS + 1 }, (_, index) => index + MIN_KEYS)
+                    .map(value => <option key={value} value={value}>{value}</option>)}
+                </SelectBox>
+                <SelectBox label="Portes" value={String(keyCounts.doors)} onChange={value => updatePage({ doorCount: Number(value) })}>
+                  {Array.from({ length: keyCounts.keys }, (_, index) => index + 1)
+                    .map(value => <option key={value} value={value}>{value}</option>)}
+                </SelectBox>
+                <SelectBox label="Portes leurres" value={String(keyCounts.decoys)} onChange={value => updatePage({ doorDecoyCount: Number(value) })}>
+                  {Array.from({ length: MAX_DECOY_DOORS + 1 }, (_, value) =>
+                    <option key={value} value={value}>{value}</option>)}
+                </SelectBox>
+              </>}
+              {sizesSubtractionPath && <>
+                <SelectBox label="Colonnes de la grille" value={String(pathSize.width)}
+                  onChange={value => updatePage({ subtractionPathColumns: Number(value) })}>
+                  {SUBTRACTION_PATH_COLUMNS.map(value => <option key={value} value={value}>{value}</option>)}
+                </SelectBox>
+                <SelectBox label="Lignes de la grille" value={String(pathSize.height)}
+                  onChange={value => updatePage({ subtractionPathRows: Number(value) })}>
+                  {SUBTRACTION_PATH_ROWS.map(value => <option key={value} value={value}>{value}</option>)}
                 </SelectBox>
               </>}
               {sizesBeeMaze && <>

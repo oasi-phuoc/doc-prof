@@ -48,6 +48,7 @@ export type MathTheoryLesson = {
   visualSrc?: string
   hideVisual?: boolean
   illustration?: string
+  illustrations?: readonly { key: string; title: string; alt: string }[]
   guideFigure?: { type: Figure; dims?: FigureDims }
   guide?: MathTheoryGuideDetails
   subtraction?: SubtractionTheoryDetails
@@ -67,6 +68,7 @@ export const ARCHIVED_WRITE_NUMBERS_THEORY = `${MATH_THEORY_PREFIX}nombres-ecrir
 export const ARCHIVED_COUNT_SHAPES_THEORY = `${MATH_THEORY_PREFIX}nombres-compter`
 export const ARCHIVED_NUMBER_COMPARISON_THEORY = `${MATH_THEORY_PREFIX}nombres-comparer`
 export const ARCHIVED_TURNED_SHAPES_THEORY = `${MATH_THEORY_PREFIX}figures-formes-tournees`
+export const ARCHIVED_ROUNDING_HUNDRED_THEORY = `${MATH_THEORY_PREFIX}estimation-centaine`
 
 export const ADDITION_THEORY = {
   introduction: { id: `${MATH_THEORY_PREFIX}addition`, content: additionIntroduction },
@@ -640,6 +642,8 @@ type MathTheoryUnit = {
 }
 
 export const ADDITION_BRIDGE_THEORY = `${MATH_THEORY_PREFIX}addition-dizaine-suivante`
+export const SUBTRACTION_JUMPS_THEORY = `${MATH_THEORY_PREFIX}soustraction-en-deux-sauts`
+export const ARCHIVED_SUBTRACTION_FORWARD_THEORY = `${MATH_THEORY_PREFIX}soustraction-compter-en-avant`
 
 export const mentalStrategyTheories: MathTheoryUnit[] = [
   {
@@ -657,7 +661,7 @@ export const mentalStrategyTheories: MathTheoryUnit[] = [
     }],
   },
   {
-    id: `${MATH_THEORY_PREFIX}soustraction-en-deux-sauts`, topic: 'soustraction', label: 'Enlever les dizaines puis les unités',
+    id: SUBTRACTION_JUMPS_THEORY, topic: 'soustraction', label: 'Enlever les dizaines puis les unités',
     exercises: [], parts: [{
       title: 'Enlever les dizaines puis les unités', goal: 'Je sépare le nombre que je retire en dizaines et unités.',
       words: [['Dizaine', 'Un groupe de dix unités.'], ['Unité', 'Un objet ou un pas de 1.']],
@@ -671,7 +675,7 @@ export const mentalStrategyTheories: MathTheoryUnit[] = [
     }],
   },
   {
-    id: `${MATH_THEORY_PREFIX}soustraction-compter-en-avant`, topic: 'soustraction', label: 'Trouver l’écart en avançant',
+    id: ARCHIVED_SUBTRACTION_FORWARD_THEORY, topic: 'soustraction', label: 'Trouver l’écart en avançant',
     exercises: [], parts: [{
       title: 'Trouver l’écart en avançant', goal: 'J’additionne les sauts pour mesurer l’écart entre deux nombres.',
       words: [['Écart', 'La distance entre deux nombres.'], ['Saut', 'Un déplacement qui fait avancer ou reculer sur la droite des nombres.']],
@@ -718,6 +722,24 @@ const numberStudyIntroductions = {
   },
 } satisfies Record<NonNullable<MathTheoryLesson['numberStudy']>['kind'], Pick<MathTheoryLesson, 'goal' | 'words'>>
 
+lessonsByIllustration.set('arrondir-dizaine-centaine', {
+  title: 'Arrondir à la dizaine et à la centaine',
+  goal: 'Je cherche la dizaine ou la centaine la plus proche.',
+  words: [['Dizaine', 'Un groupe de 10 unités.'], ['Centaine', 'Un groupe de 100 unités.'], ['≈', 'À peu près égal à.']],
+  steps: [
+    'À la dizaine, regardez le chiffre des unités. De 0 à 4, gardez la dizaine. De 5 à 9, passez à la dizaine suivante.',
+    'À la centaine, regardez le chiffre des dizaines. De 0 à 4, gardez la centaine. De 5 à 9, passez à la centaine suivante.',
+    'Remplacez par des zéros les chiffres à droite de la dizaine ou de la centaine choisie.',
+  ],
+  example: '47 ≈ 50 à la dizaine. 382 ≈ 400 à la centaine.',
+  visualAlt: '',
+  illustrations: [
+    { key: 'estimation', title: 'À la dizaine', alt: '47 est entre 40 et 50, plus près de 50.' },
+    { key: 'arrondi-centaine', title: 'À la centaine', alt: '382 est entre 300 et 400, plus près de 400.' },
+  ],
+  singleStudyPage: true,
+})
+
 const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEntries(Object.entries(mathTheorySequence).map(([topic, plan]) => [
   topic,
   plan.map(({ id, lessons, exercises, warning, takeaway, targetTopic }, index) => {
@@ -743,7 +765,17 @@ const theoryUnitsBySourceTopic: Record<string, MathTheoryUnit[]> = Object.fromEn
 const archivedTheoryIds = new Set([
   ARCHIVED_TURNED_SHAPES_THEORY, ARCHIVED_COUNT_SHAPES_THEORY, ARCHIVED_WRITE_NUMBERS_THEORY, ARCHIVED_NUMBER_COMPARISON_THEORY,
 ])
-const archivedTheoryUnits = Object.values(theoryUnitsBySourceTopic).flat().filter(({ id }) => archivedTheoryIds.has(id))
+const archivedTheoryUnits: MathTheoryUnit[] = [
+  ...Object.values(theoryUnitsBySourceTopic).flat().filter(({ id }) => archivedTheoryIds.has(id)),
+  {
+    id: ARCHIVED_ROUNDING_HUNDRED_THEORY, topic: 'estimation', label: extra.roundHundred.title, exercises: [],
+    parts: [geometryTheoryPart(extra.roundHundred, {
+      numeral: 'II',
+      warning: 'Repère d’abord les deux centaines qui entourent le nombre.',
+      takeaway: 'J’arrondis à la centaine la plus proche.',
+    })],
+  },
+]
 export const mathTheoryUnitsByTopic: Record<string, MathTheoryUnit[]> = Object.fromEntries(
   Object.entries(theoryUnitsBySourceTopic).map(([sourceTopic, units]) =>
     [sourceTopic, units.filter(unit => unit.topic === sourceTopic && !archivedTheoryIds.has(unit.id))]),

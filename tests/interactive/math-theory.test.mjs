@@ -309,7 +309,7 @@ try {
     const sheets = buildWorksheets(subtraction.map(({ id }) => ({
       ...defaultPage('algèbre'), topic: 'soustraction', exerciseType: id, count: 1, columns: 1,
     })), 41)
-    assert.deepEqual(openings(sheets).map(({ items }) => items[0].mathTheory.subtraction.numeral), ['I', 'II', 'III', 'IV'])
+    assert.deepEqual(openings(sheets).map(({ items }) => items[0].mathTheory.subtraction.numeral), ['I', 'II', 'IV', 'V'])
     assert.deepEqual(sheets.map(({ blocks }) => blocks[0].mathStudyPage), [1, 2, 1, 2, 1, 2, 1, 2])
     assert.deepEqual(parts('multiplication').map(({ illustration }) => illustration), ['multiplication-en-ligne', 'multiplication', 'multiplication-a-trou', 'multiplication-colonne', 'multiplication-deux-chiffres'])
     assert.deepEqual(parts('division').slice(0, 5).map(({ illustration }) => illustration), ['division-en-ligne', 'division-a-trou', 'division', 'division-posee', 'division-zero-quotient'])

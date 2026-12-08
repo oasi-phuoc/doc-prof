@@ -4,6 +4,7 @@ import { countingTypes as n, FRENCH_COUNTING_INSTRUCTION, MATCHING_PAIRS_DEFAULT
 import { NUMBER_SEQUENCES_TOPIC } from './numeracy-workshop'
 import { measurementTypes as g, MEASUREMENT_TOPIC } from './measurement-pictures'
 import { beeMazeInstruction, blackjackInstruction, feederInstruction, pictureMathTypes as p } from './arithmetic-pictures'
+import { keyDoorInstruction } from './key-doors'
 import type { ExerciseType } from './types'
 
 function practice(id: string, topic: string, label: string, instruction: string, count: number, cap = count, columns = 1): ExerciseType {
@@ -73,9 +74,9 @@ export const additionPicturePractices = [
 ]
 export const subtractionPicturePractices = [
   practice(p.paths, 'soustraction', 'La biche et la renarde',
-    'Calcule les soustractions. Lis le nombre sous chaque animal. Colorie son chemin jusqu’à son petit. Utilise une couleur différente pour chaque animal.', 1),
+    'Lisez le nombre dans chaque bulle. Calculez les soustractions. Coloriez le chemin jusqu’au petit en suivant les cases qui donnent ce nombre. Utilisez deux couleurs différentes.', 1),
   practice(p.keys, 'soustraction', 'Les clés et les portes',
-    'Calcule le résultat sur chaque clé. Relie la clé à la porte qui porte ce nombre. Certaines clés n’ouvrent aucune porte.', 1),
+    keyDoorInstruction(3), 1),
   practice(p.pirates, 'soustraction', 'Le coffre des pirates',
     'Regarde les quatre nombres du coffre. Calcule les opérations sur les parchemins. Entoure les noms des pirates qui trouvent les quatre bons nombres, dans n’importe quel ordre.', 1),
 ]
@@ -88,6 +89,8 @@ export const decompositionPractices = {
   ],
   subtraction: practice(p.subBridge, 'soustraction', 'Décomposer · Échanger une dizaine',
     'Regarde l’exemple. Sépare une dizaine du nombre de départ. Enlève les unités à cette dizaine. Complète les traits.', 6, 8),
+  subtractionRound: practice(p.subRound, 'soustraction', 'Soustraire 10 puis ajouter',
+    'Soustrayez 10. Ajoutez ce que vous avez enlevé en trop. Complétez les traits.', 6, 8),
 }
 export const multiplicationPicturePractices = [
   practice(p.eggs, 'multiplication', 'Œufs par 4, 5 ou 6', 'Compte les boîtes. Compte les œufs dans une boîte. Écris la multiplication et le nombre total d’œufs. Tu peux utiliser la calculatrice.', 3, 4),
@@ -110,7 +113,7 @@ export const measurementPractices = [
 const picturePractices = [
   ...comparisonPractices, ...countingPractices, ...measurementPractices,
   ...additionPicturePractices, legacyAdditionMazePractice, legacyPyramidBricksPractice, ...subtractionPicturePractices, ...multiplicationPicturePractices,
-  ...decompositionPractices.addition, decompositionPractices.subtraction,
+  ...decompositionPractices.addition, decompositionPractices.subtraction, decompositionPractices.subtractionRound,
 ]
 const picturePracticeById = new Map([...picturePractices, legacyTwentyCardsPractice].map((type) => [type.id, type]))
 const a5Capacity: Readonly<Record<string, number>> = {
@@ -119,7 +122,7 @@ const a5Capacity: Readonly<Record<string, number>> = {
   [g.dough]: 6,
   [n.dots]: 1, [n.bubbles]: 5, [n.arrow]: 5, [n.interval]: 5, [n.write]: 10, [n.choice]: 8, [n.tiles]: 6,
   [p.pyramid]: 9, [p.bricks]: 9, [p.thirty]: 12, [p.twenty]: 12, [p.maze]: 3,
-  [p.addBridge]: 8, [p.addRound]: 8, [p.subBridge]: 8, [p.eggs]: 4, [p.counters]: 4,
+  [p.addBridge]: 8, [p.addRound]: 8, [p.subBridge]: 8, [p.subRound]: 8, [p.eggs]: 4, [p.counters]: 4,
   [p.grids]: 4, [p.patio]: 3, [p.chocolate]: 3,
 }
 

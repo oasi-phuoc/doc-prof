@@ -72,7 +72,7 @@ export function DecomposeView({
     <span className={`decompose-line${example ? ' is-example' : ''}`}
       style={{ '--decompose-pairs': calc.parts.length + calc.partials.length } as CSSProperties}>
       <Given a={calc.a} op={calc.op} b={calc.b} />
-      <Terms terms={calc.parts} show={show} example={example} grouped={example} colorPlaces={example && calc.op === '+'} />
+      <Terms terms={calc.parts} show={show} example={example} grouped={example} colorPlaces={example} />
       <span className="decompose-op">=</span>
       <Terms terms={calc.partials} show={show} example={example} />
       <span className="decompose-op">=</span>

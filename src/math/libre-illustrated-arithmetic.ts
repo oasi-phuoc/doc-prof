@@ -2,7 +2,7 @@ import { inlineOp } from './column-arith'
 import { bubbleTarget, DEFAULT_BUBBLE_TARGET, FISHING_MAX_TOTAL, isBagArithmetic, isIllustratedArithmetic, MAX_BUBBLE_TARGET, PICTURE_ADDITIONS, PICTURE_ADDITION_MAX_TOTAL, type IllustratedArithmetic } from './illustrated-arithmetic'
 import type { MathEditorModel } from './libre-constructions'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
-import { SUBTRACTION_IMAGES } from './subtraction-objects'
+import { SUBTRACTION_IMAGES, SUBTRACTION_IMAGE_MAX_TOTAL } from './subtraction-objects'
 import type { MathItem } from './types'
 
 export function hasIllustratedArithmeticValues(type: string) {
@@ -22,7 +22,8 @@ export function illustratedArithmeticValueEditor(item: MathItem): MathEditorMode
   }
   if (item.subtractionObjects) {
     const { object, start, removed } = item.subtractionObjects
-    return model([control('Objets au départ', start, 1, 5), control('Objets enlevés', removed, 0, 5)], ([a, b]) =>
+    return model([control('Objets au départ', start, 0, SUBTRACTION_IMAGE_MAX_TOTAL),
+      control('Objets enlevés', removed, 0, SUBTRACTION_IMAGE_MAX_TOTAL)], ([a, b]) =>
       b! > a! ? 'Le nombre enlevé ne peut pas dépasser le nombre d’objets au départ.' : {
         ...inlineOp('−', a!, b!, a! - b!, item.missing),
         subtractionObjects: { object, start: a!, removed: b! },
@@ -37,7 +38,7 @@ export function illustratedArithmeticValueEditor(item: MathItem): MathEditorMode
         if (total < 0 || total > 20) return 'Chaque résultat de la chaîne doit rester entre 0 et 20.'
       }
       return updated({ ...picture, start: start!, changes }, String(total))
-    }, mathObjects('Étape', 'Étapes', picture.changes.length, 1, 1))
+    }, { label: 'Boucle', title: 'Boucles', groups: picture.changes.map((_, index) => index === 0 ? [0, 1] : [index + 1]) })
   }
   if (picture?.kind === 'dice') {
     const sum = (values: number[]) => values.reduce((total, value) => total + value, 0)

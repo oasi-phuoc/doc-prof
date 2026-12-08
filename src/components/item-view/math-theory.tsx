@@ -39,6 +39,14 @@ export function MathTheoryView({ lesson, studyLayout, studyPage, compact }: {
   if (lesson.numberWords) return <FrenchNumberChart title={lesson.title} withSummary={lesson.numberWords === true} />
   if (lesson.numberStudy) return <NumberStudy lesson={lesson} {...lesson.numberStudy} />
   if (lesson.placeValueWithZero) return <PlaceValueWithZero lesson={lesson} />
+  if (lesson.illustrations && !lesson.visualSrc) return <MathStudySheet lesson={lesson} page={page}
+    visual={<div className="math-study-side-illustrations">
+      {lesson.illustrations.map(({ key, title, alt }) => <div key={key}>
+        <strong>{title}</strong>
+        {visuals[`../../math/media/theory/falc/${key}.png`] &&
+          <WorksheetImage src={visuals[`../../math/media/theory/falc/${key}.png`]!} alt={alt} />}
+      </div>)}
+    </div>} />
   if (lesson.chart || lesson.jumps) return <MathStudySheet lesson={lesson} page={page}
     stepsOnSecondPage={Boolean(page)} visual={lesson.chart ? <ReadingChartView chart={lesson.chart} show={false} />
       : <JumpDiagram jumps={lesson.jumps!} />} />

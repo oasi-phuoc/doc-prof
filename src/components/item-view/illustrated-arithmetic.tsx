@@ -2,7 +2,7 @@ import { Fragment, useState, type CSSProperties } from 'react'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { scatterCountingObjects } from '@/math/counting-scatter'
 import { createRng } from '@/math/rng'
-import { BAG_OBJECTS, bagSweets, BUBBLE_CHARACTERS, bubbleTarget, fishingDecoys, fishingOrientations, type BagObject, type IllustratedArithmetic } from '@/math/illustrated-arithmetic'
+import { bagSweets, BUBBLE_CHARACTERS, bubbleTarget, calculationChainColumns, fishingDecoys, fishingOrientations, type IllustratedArithmetic } from '@/math/illustrated-arithmetic'
 import type { MathItem, PreviewMode } from '@/math/types'
 import './illustrated-arithmetic.css'
 
@@ -22,15 +22,13 @@ const fish = [
   { name: 'poisson-bourse', mouth: [4, 58] },
 ]
 
-export function BagArithmeticView({ item, mode, object }: { item: MathItem; mode: PreviewMode; object?: BagObject }) {
+export function BagArithmeticView({ item, mode }: { item: MathItem; mode: PreviewMode }) {
   const start = item.a ?? 0
   const moved = item.b ?? 0
   const add = item.op === '+'
   const solved = mode === 'answers'
-  const selected = BAG_OBJECTS[object ?? item.bagObject ?? 'bille']
-  const images = add ? bagSweets(start, moved) : Array.from({ length: moved }, () => selected.src)
-  const objectsLabel = add ? `${moved} ${moved === 1 ? 'sucrerie' : 'sucreries'} à ajouter`
-    : `${moved} ${selected.label.toLowerCase()} à retirer`
+  const images = bagSweets(start, moved)
+  const objectsLabel = `${moved} ${moved === 1 ? 'sucrerie' : 'sucreries'} à ${add ? 'ajouter' : 'retirer'}`
   return <div className="bag-arithmetic">
     <div className="bag-arithmetic-figure">
       <div className="bag-arithmetic-step">
@@ -100,17 +98,34 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
         </Fragment>)}
       </div>
     case 'chain': {
+      const loops = exercise.changes.length + 1
+      const columns = calculationChainColumns(loops)
       let value = exercise.start
-      return <ol className="calculation-chain">
-        {exercise.changes.map((step, i) => {
+      return <ol className="calculation-chain" style={{ '--chain-columns': columns } as CSSProperties}>
+        {Array.from({ length: loops }, (_, i) => {
           const previous = value
-          value += step
-          return <li key={i}>
-            <span className="chain-value">{i === 0 || solved ? previous : ''}</span>
-            <b>{step < 0 ? '−' : '+'}{Math.abs(step)}</b>
+          const step = exercise.changes[i]
+          const final = step === undefined
+          value += step ?? 0
+          const row = Math.floor(i / columns)
+          const offset = i % columns
+          const reversed = row % 2 === 1
+          const direction = offset === columns - 1 ? 'down' : reversed ? 'left' : 'right'
+          return <li key={i} style={{ gridRow: row + 1, gridColumn: reversed ? columns - offset : offset + 1 }}>
+            <div className="chain-loop">
+              <img src={art + 'boucle-chaine-calcul.webp'} alt="" />
+              <div className={`chain-loop-content${final ? '' : ' is-divided'}`}>
+                <span className={`chain-value${i === 0 ? '' : ' answer-line-field compact'}${solved && i > 0 ? ' filled' : ''}`}>
+                  {i === 0 || solved ? previous : '\u00a0'}
+                </span>
+                {!final && <strong className="chain-operation">{step < 0 ? '−' : '+'}{Math.abs(step)}</strong>}
+              </div>
+            </div>
+            {!final && <span className={`chain-arrow is-${direction}`} aria-hidden="true">
+              {direction === 'down' ? '↓' : direction === 'left' ? '←' : '→'}
+            </span>}
           </li>
         })}
-        <li><span className="chain-value">{solved ? value : ''}</span></li>
       </ol>
     }
     case 'bubbles': {

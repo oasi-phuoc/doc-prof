@@ -3,7 +3,7 @@ import { isGuidedColumnType, isSingleColumnPractice } from './guided-practice'
 import { isFundamentalPractice, SHAPE_PRACTICE } from './fundamental-practice'
 import { BASE_TEN_EXCHANGES, isComparisonWorkshop, NUMBER_LINE, NUMBER_RIDDLES, NUMBER_SEQUENCE, NUMBER_TAGS, SORT_NUMBERS } from './numeracy-workshop'
 import { pictureMathTypes } from './arithmetic-pictures'
-import { FISHING_ADDITION, MISSING_SIGNS, PICTURE_ADDITIONS, SUM_BUBBLES } from './illustrated-arithmetic'
+import { CALCULATION_CHAIN, FISHING_ADDITION, MISSING_SIGNS, PICTURE_ADDITIONS, SUM_BUBBLES } from './illustrated-arithmetic'
 import { SUBTRACTION_IMAGES } from './subtraction-objects'
 import { isConfigurableArithmeticLine } from './line-arithmetic'
 import { READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
@@ -25,7 +25,8 @@ export function worksheetBlockColumns({ columns, exerciseType, items }: Workshee
   if (exerciseType === NUMBER_LINE || exerciseType === NUMBER_SEQUENCE || exerciseType === MISSING_SIGNS ||
       exerciseType === SORT_NUMBERS || exerciseType === comparisonTypes.bricks || exerciseType === comparisonTypes.bags ||
       exerciseType === measurementTypes.dough) return 1
-  if ([PICTURE_ADDITIONS, SUBTRACTION_IMAGES, SUM_BUBBLES, FISHING_ADDITION, pictureMathTypes.bee].includes(exerciseType)) return 1
+  if ([PICTURE_ADDITIONS, SUBTRACTION_IMAGES, SUM_BUBBLES, FISHING_ADDITION, CALCULATION_CHAIN,
+    pictureMathTypes.bee, pictureMathTypes.paths, pictureMathTypes.keys].includes(exerciseType)) return 1
   if (exerciseType === pictureMathTypes.thirty &&
     items.some(item => item.pictureMath?.kind === 'thirty' && item.pictureMath.values.length === 4)) return Math.min(columns ?? 2, 2)
   if (exerciseType === UNDERSTAND_PROBLEM ||

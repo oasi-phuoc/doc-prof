@@ -1,5 +1,6 @@
-import { int, shuffle, type Rng } from './rng'
+import { int, pick, shuffle, type Rng } from './rng'
 import { calcBound } from './difficulty'
+import { keyDoorAnswer, keyDoorPuzzle, type KeyDoorPuzzle, type KeyDoorSettings } from './key-doors'
 import type { Difficulty, ExerciseBlock, MathItem } from './types'
 
 export const pictureMathTypes = {
@@ -16,6 +17,7 @@ export const pictureMathTypes = {
   addBridge: 'addition-decompose-dizaine',
   addRound: 'addition-decompose-compenser',
   subBridge: 'soustraction-decompose-dizaine',
+  subRound: 'soustraction-decompose-compenser',
   eggs: 'multiplication-images-oeufs',
   counters: 'multiplication-images-jetons',
   grids: 'multiplication-images-quadrillages',
@@ -49,11 +51,17 @@ export type AdditionMentalVariant = keyof typeof ADDITION_MENTAL_VARIANTS
 
 const SUBTRACTION_MENTAL_VARIANTS = {
   decomposition: ADDITION_MENTAL_VARIANTS.decomposition,
+  compenser: {
+    label: 'Soustraire 10 puis ajouter',
+    instruction: 'Soustrayez 10. Ajoutez ce que vous avez enlevé en trop. Complétez les traits.',
+    pictureType: pictureMathTypes.subRound,
+    example: '36 − 9 = 36 − 10 + 1 = 27',
+  },
   dizaine: {
-    label: 'Échanger une dizaine',
-    instruction: 'Séparez une dizaine du nombre de départ. Enlevez les unités à cette dizaine. Complétez les traits.',
+    label: 'Passer à la dizaine précédente',
+    instruction: 'Soustrayez d’abord les unités pour arriver sur une dizaine. Soustrayez ensuite le reste. Complétez les traits.',
     pictureType: pictureMathTypes.subBridge,
-    example: '50 − 7 = 40 + 10 − 7 = 40 + 3 = 43',
+    example: '34 − 9 = 34 − 4 − 5 = 25',
   },
 } as const
 
@@ -63,14 +71,12 @@ export function mentalArithmeticVariants(type: string) {
   return type === SUBTRACTION_MENTAL ? SUBTRACTION_MENTAL_VARIANTS : ADDITION_MENTAL_VARIANTS
 }
 
-export function mentalArithmeticVariant(type: string, value?: string): AdditionMentalVariant {
-  return value === 'dizaine' || type === ADDITION_MENTAL && value === 'compenser' ? value : 'decomposition'
+export function mentalArithmeticVariant(value?: string): AdditionMentalVariant {
+  return value === 'dizaine' || value === 'compenser' ? value : 'decomposition'
 }
 
 export function mentalArithmeticSettings(type: string, value?: string) {
-  const variant = mentalArithmeticVariant(type, value)
-  if (variant === 'compenser') return ADDITION_MENTAL_VARIANTS.compenser
-  return mentalArithmeticVariants(type)[variant]
+  return mentalArithmeticVariants(type)[mentalArithmeticVariant(value)]
 }
 
 export function normalizeLegacyMentalBlock<T extends ExerciseBlock>(block: T): T {
@@ -84,6 +90,9 @@ export function normalizeLegacyMentalBlock<T extends ExerciseBlock>(block: T): T
 
 export const BEE_COLUMNS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const
 export const BEE_ROWS = [4, 5, 6, 7, 8] as const
+export const SUBTRACTION_PATH_COLUMNS = [4, 5, 6, 7, 8, 9, 10, 11, 12] as const
+export const SUBTRACTION_PATH_ROWS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const
+export const SUBTRACTION_PATH_MAX_TARGET = 10
 export const PYRAMID_LEVELS = [3, 4, 5] as const
 export const BLACKJACK_MAX_TARGET = 100
 export const BLACKJACK_OUTLINES = ['bleu', 'prune', 'foret', 'ocre', 'sarcelle',
@@ -92,9 +101,11 @@ export const LEGACY_HEXAGON_ADDITION = 'addition-pyramide-apicole'
 export type PyramidVariant = 'base' | 'trous'
 export type PyramidShape = 'carre' | 'hexagone'
 
-export type PictureMathSettings = {
+export type PictureMathSettings = KeyDoorSettings & {
   beeColumns?: number
   beeRows?: number
+  subtractionPathColumns?: number
+  subtractionPathRows?: number
   feederBagCount?: number
   feederDecoyCount?: number
   pyramidLevels?: number
@@ -112,6 +123,13 @@ export function beeMazeSize(columns?: number, rows?: number) {
 }
 
 export const beeColorTargets = (max: number) => [max - 2, max - 1, max]
+export function subtractionPathSize(columns = 8, rows = 6) {
+  return {
+    width: Number.isFinite(columns) ? Math.max(SUBTRACTION_PATH_COLUMNS[0], Math.min(12, Math.trunc(columns))) : 8,
+    height: Number.isFinite(rows) ? Math.max(SUBTRACTION_PATH_ROWS[0], Math.min(12, Math.trunc(rows))) : 6,
+  }
+}
+
 export function beeMazeInstruction(max = 10) {
   const [green, yellow, blue] = beeColorTargets(max)
   return [
@@ -200,12 +218,13 @@ export function normalizeLegacyPyramidBlock<T extends ExerciseBlock>(block: T): 
 type Calculation = { text: string; result: number }
 type MazeCell = { text: string; route?: number; color?: number }
 export type PictureMathActivity =
-  | { kind: 'bee' | 'paths' | 'maze'; width: number; height: number; cells: MazeCell[]; route: number[]; target?: number; beeTargetMax?: number }
+  | { kind: 'bee' | 'paths' | 'maze'; width: number; height: number; cells: MazeCell[]; route: number[];
+      target?: number; beeTargetMax?: number; pathTargets?: [number, number] }
   | { kind: 'pyramid'; rows: number[][]; given: number[]; example: boolean; shape?: PyramidShape }
   | { kind: 'thirty'; values: number[]; hidden: number; target?: number; outline?: typeof BLACKJACK_OUTLINES[number] }
   | { kind: 'twenty'; values: number[]; hidden: number }
   | { kind: 'decompose'; formula: (number | string)[]; missing: number[]; example?: string }
-  | { kind: 'keys'; doors: number[]; keys: Calculation[] }
+  | KeyDoorPuzzle
   | { kind: 'birds'; bags: number[]; birds: { name: string; given: number[]; bags: number[]; total: number }[] }
   | { kind: 'pirates'; code: number[]; scrolls: { name: string; calculations: Calculation[]; valid: boolean }[] }
   | { kind: 'multiply'; form: 'eggs' | 'counters' | 'grids' | 'patio' | 'chocolate'; rows: number; columns: number; groups: number; groupSize?: number }
@@ -215,6 +234,27 @@ const sum = (numbers: readonly number[]) => numbers.reduce((total, n) => total +
 
 function activity(pictureMath: PictureMathActivity, answer: string): MathItem {
   return { layout: 'picture-math', pictureMath, answer }
+}
+
+function mentalStrategy(a: number, b: number, subtract: boolean, round: boolean, example?: string) {
+  const op = subtract ? ' − ' : ' + '
+  const bridge = subtract ? a % 10 : 10 - a % 10
+  const result = subtract ? a - b : a + b
+  const secondOp = round ? subtract ? ' + ' : ' − ' : op
+  return activity({ kind: 'decompose',
+    formula: [a, op, b, ' = ', a, op, round ? 10 : bridge, secondOp, round ? 10 - b : b - bridge, ' = ', result],
+    missing: [6, 8, 10], example,
+  }, String(result))
+}
+
+export function normalizeMentalStrategy(item: MathItem, exerciseType: string): MathItem {
+  const picture = item.pictureMath
+  if (picture?.kind !== 'decompose') return item
+  const [a, , b] = picture.formula
+  if (exerciseType === SUBTRACTION_MENTAL && picture.formula.length === 15 && typeof a === 'number' && typeof b === 'number') {
+    return { ...item, ...mentalStrategy(a, b, true, false) }
+  }
+  return picture.example ? { ...item, pictureMath: { ...picture, example: undefined } } : item
 }
 
 function calculation(rng: Rng, result: number, minus: boolean, small = false): Calculation {
@@ -243,22 +283,66 @@ function bee(rng: Rng, difficulty: Difficulty, settings: PictureMathSettings) {
   return activity({ kind: 'bee', width, height, cells, route, beeTargetMax: max }, colors.join(' → '))
 }
 
-function subtractionPaths(rng: Rng) {
-  const width = 8, height = 6
-  const paths = [[1, 2, 2, 1, 1, 2], [6, 5, 5, 6, 6, 5]].map((columns) => {
-    const startShift = int(rng, -1, 1)
-    const cells = columns.map((column, row) => row * width + column + startShift)
-    return cells.flatMap((cell, row) => row && Math.abs(cell - cells[row - 1]! - width) === 1
-      ? [cells[row - 1]! + width, cell] : [cell])
+export function subtractionPathTargets({ target = 3, pathTargets }: { target?: number; pathTargets?: [number, number] }): [number, number] {
+  return pathTargets ?? [target, target === 3 ? 5 : 3]
+}
+
+function subtractionPaths(rng: Rng, width: number, height: number, targets: [number, number]) {
+  const middle = Math.floor(width / 2)
+  const paths = ([[0, middle - 1], [middle, width - 1]] as const).map(([left, right]) => {
+    let column = int(rng, left, right)
+    let previousMove = 0
+    const path: number[] = []
+    for (let row = 0; row < height; row++) {
+      path.push(row * width + column)
+      if (row === 0 || row === height - 1) continue
+      // Éviter deux virages inverses d’affilée, qui ouvriraient un raccourci.
+      const moves = [0]
+      if (column > left && previousMove !== 1) moves.push(-1)
+      if (column < right && previousMove !== -1) moves.push(1)
+      const move = pick(rng, moves)
+      column += move
+      if (move !== 0) path.push(row * width + column)
+      previousMove = move
+    }
+    return path
   })
-  const other = [1, 2, 4, 6, 7, 8, 9]
-  const targets = shuffle(rng, [3, 5])
+  const other = Array.from({ length: SUBTRACTION_PATH_MAX_TARGET + 1 }, (_, value) => value)
+    .filter(value => !targets.includes(value))
   const cells = Array.from({ length: width * height }, (_, index) => {
     const route = paths.findIndex((path) => path.includes(index))
     const target = targets[route] ?? other[int(rng, 0, other.length - 1)]!
     return { text: calculation(rng, target, true, true).text, route: route >= 0 ? route : undefined }
   })
-  return activity({ kind: 'paths', width, height, cells, route: paths.flat(), target: targets[0] }, targets.join(' et '))
+  return { ...activity({ kind: 'paths', width, height, cells, route: paths.flat(), target: targets[0], pathTargets: targets },
+    targets.join(' et ')), hideItemNumber: true }
+}
+
+export function resizeSubtractionPaths(item: MathItem, rng: Rng, settings: PictureMathSettings): MathItem {
+  const picture = item.pictureMath
+  if (picture?.kind !== 'paths') return item
+  const { width, height } = subtractionPathSize(settings.subtractionPathColumns ?? picture.width, settings.subtractionPathRows ?? picture.height)
+  if (width === picture.width && height === picture.height) return item.hideItemNumber ? item : { ...item, hideItemNumber: true }
+  return { ...item, ...subtractionPaths(rng, width, height, subtractionPathTargets(picture)) }
+}
+
+export function resizeKeyDoorPuzzle(item: MathItem, rng: Rng, settings: KeyDoorSettings): MathItem {
+  const picture = item.pictureMath
+  if (picture?.kind !== 'keys') return item
+  const next = keyDoorPuzzle(rng, settings, picture)
+  return next === picture && item.hideItemNumber ? item : {
+    ...item, pictureMath: next, answer: keyDoorAnswer(next), hideItemNumber: true,
+  }
+}
+
+export function limitPirateScrolls(item: MathItem): MathItem {
+  const picture = item.pictureMath
+  if (picture?.kind !== 'pirates' || picture.scrolls.length <= 3) return item
+  const winners = picture.scrolls.filter(({ valid }) => valid).slice(0, 2)
+  const preferred = [...winners, ...picture.scrolls.filter(({ valid }) => !valid)]
+  const selected = new Set([...new Set([...preferred, ...picture.scrolls])].slice(0, 3))
+  const scrolls = picture.scrolls.filter(scroll => selected.has(scroll))
+  return { ...item, pictureMath: { ...picture, scrolls }, answer: scrolls.filter(({ valid }) => valid).map(({ name }) => name).join(', ') }
 }
 
 export function mazePaths(width: number, height: number, finish: number): number[][] {
@@ -310,7 +394,11 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
   const outlines = kind === 'thirty' ? shuffle(rng, BLACKJACK_OUTLINES) : BLACKJACK_OUTLINES
   return Array.from({ length: count + (kind === 'pyramid' ? 1 : 0) }, (_, i) => {
     if (kind === 'bee') return bee(rng, difficulty, settings)
-    if (kind === 'paths') return subtractionPaths(rng)
+    if (kind === 'paths') {
+      const { width, height } = subtractionPathSize(settings.subtractionPathColumns, settings.subtractionPathRows)
+      const first = rng() < .5 ? 3 : 5
+      return subtractionPaths(rng, width, height, [first, first === 3 ? 5 : 3])
+    }
     if (kind === 'maze') return sumMaze(rng, max)
     if (kind === 'pyramid' || kind === 'bricks') {
       const example = kind === 'pyramid' && i === 0
@@ -344,27 +432,19 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
       numbers.splice(hidden, 0, missing)
       return activity({ kind, values: numbers, hidden }, String(missing))
     }
-    if (kind === 'addBridge' || kind === 'addRound' || kind === 'subBridge') {
-      const tens = int(rng, 2, max / 10 - (kind === 'subBridge' ? 0 : 2)) * 10
-      const a = kind === 'subBridge' ? tens : tens + int(rng, 4, 9)
-      const b = kind === 'subBridge' ? int(rng, 2, 9) : int(rng, Math.max(7, 11 - a % 10), 9)
-      const bridge = 10 - a % 10
-      if (kind === 'subBridge') return activity({ kind: 'decompose',
-        formula: [a, ' − ', b, ' = ', a - 10, ' + ', 10, ' − ', b, ' = ', a - 10, ' + ', 10 - b, ' = ', a - b],
-        missing: [4, 6, 8, 10, 12, 14], example: i === 0 && !settings.additionMentalVariant
-          ? SUBTRACTION_MENTAL_VARIANTS.dizaine.example : undefined }, String(a - b))
-      const compensating = kind === 'addRound'
-      return activity({ kind: 'decompose', formula: [a, ' + ', b, ' = ', a, ' + ', compensating ? 10 : bridge,
-        compensating ? ' − ' : ' + ', compensating ? 10 - b : b - bridge, ' = ', a + b], missing: [6, 8, 10],
-        example: i === 0 && !settings.additionMentalVariant
-          ? ADDITION_MENTAL_VARIANTS[compensating ? 'compenser' : 'dizaine'].example : undefined }, String(a + b))
+    if (kind === 'addBridge' || kind === 'addRound' || kind === 'subBridge' || kind === 'subRound') {
+      const subtract = kind === 'subBridge' || kind === 'subRound'
+      const round = kind === 'addRound' || kind === 'subRound'
+      const tens = int(rng, 2, max / 10 - (subtract ? 1 : 2)) * 10
+      const a = tens + (subtract ? int(rng, 2, 8) : int(rng, 4, 9))
+      const b = int(rng, subtract ? round ? 7 : a % 10 + 1 : Math.max(7, 11 - a % 10), 9)
+      const variants = mentalArithmeticVariants(subtract ? SUBTRACTION_MENTAL : ADDITION_MENTAL)
+      const example = i === 0 && !settings.additionMentalVariant ? variants[round ? 'compenser' : 'dizaine'].example : undefined
+      return mentalStrategy(a, b, subtract, round, example)
     }
     if (kind === 'keys') {
-      const available = shuffle(rng, Array.from({ length: max - 27 }, (_, n) => n + 18))
-      const doors = available.slice(0, 5)
-      const keys = shuffle(rng, [...doors, ...doors.slice(0, 3), ...available.slice(5, 8)]
-        .map((n, index) => calculation(rng, n, index >= 5)))
-      return activity({ kind, doors, keys }, keys.map(({ result }) => doors.includes(result) ? result : '—').join(', '))
+      const picture = keyDoorPuzzle(rng, settings)
+      return { ...activity(picture, keyDoorAnswer(picture)), hideItemNumber: true }
     }
     if (kind === 'birds') {
       const neededCount = feederBagCount(settings.feederBagCount)
@@ -383,8 +463,8 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
     if (kind === 'pirates') {
       const numbers = shuffle(rng, Array.from({ length: max - 24 }, (_, n) => n + 15))
       const code = numbers.slice(0, 4)
-      const winners = new Set(shuffle(rng, [0, 1, 2, 3, 4]).slice(0, 2))
-      const scrolls = shuffle(rng, names).slice(0, 5).map((name, at) => {
+      const winners = new Set(shuffle(rng, [0, 1, 2]).slice(0, 2))
+      const scrolls = shuffle(rng, names).slice(0, 3).map((name, at) => {
         const valid = winners.has(at)
         const values = valid ? code : [...code.slice(0, 3), numbers[4 + at]!]
         return { name, valid, calculations: shuffle(rng, values.map((n, j) => calculation(rng, n, (j + at) % 2 === 0))) }

@@ -3,6 +3,7 @@ import { shuffle, type Rng } from './rng'
 import type { MathItem } from './types'
 
 export const SUBTRACTION_IMAGES = 'soustraction-images'
+export const SUBTRACTION_IMAGE_MAX_TOTAL = 10
 
 export const subtractionObjects = {
   pomme: { src: '/lib/images/vocabulaire/fruits/pomme.webp', singular: 'pomme', plural: 'pommes' },
@@ -18,7 +19,7 @@ export type SubtractionObjectGroup = {
 
 export function subtractionObjectItems(rng: Rng, count: number): MathItem[] {
   const objects = shuffle(rng, ['pomme', 'cahier', 'tasse'] as const)
-  const pairs = Array.from({ length: 5 }, (_, index) => index + 1).flatMap((start) =>
+  const pairs = Array.from({ length: SUBTRACTION_IMAGE_MAX_TOTAL + 1 }, (_, start) => start).flatMap((start) =>
     Array.from({ length: start + 1 }, (_, removed) => ({ start, removed })))
   return shuffle(rng, pairs).slice(0, count).map(({ start, removed }, index) => ({
     ...inlineOp('−', start, removed, start - removed),

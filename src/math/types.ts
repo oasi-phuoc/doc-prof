@@ -1142,7 +1142,6 @@ export type ExerciseBlock = {
    */
   problemDraftGrids?: boolean[]
   problemHelp?: boolean
-  bagObject?: import('./illustrated-arithmetic').BagObject
   numeracyVariant?: string
   beamNumberCount?: number
   comparisonNumberCount?: number
@@ -1159,6 +1158,7 @@ export type ExerciseBlock = {
   friseMode?: import('@/logique/frise').FriseMode
   targetShape?: import('./figure-construction').TargetShape
   diceOutcome?: import('./illustrated-arithmetic').DiceOutcome
+  chainLoopCount?: number
   bubbleCount?: number
   bubbleTarget?: number
   fishingRodCount?: number
@@ -1170,6 +1170,12 @@ export type ExerciseBlock = {
   additionMentalVariant?: import('./arithmetic-pictures').AdditionMentalVariant
   beeColumns?: number
   beeRows?: number
+  subtractionPathColumns?: number
+  subtractionPathRows?: number
+  keyCount?: number
+  doorCount?: number
+  doorDecoyCount?: number
+  closestDecoyCount?: number
   feederBagCount?: number
   feederDecoyCount?: number
   additionColumnVariant?: import('./column-arith').AdditionColumnVariant
@@ -1513,7 +1519,6 @@ export type WorksheetBlock = {
   problemDraftGrids?: boolean[]
   problemHelp?: boolean
   additionMentalVariant?: import('./arithmetic-pictures').AdditionMentalVariant
-  bagObject?: import('./illustrated-arithmetic').BagObject
   problemChoiceFormat?: import('./problem-study').ProblemChoiceFormat
   frisePalette?: import('@/logique/frise').FrisePalette
   formulaireLetterGrid?: boolean
