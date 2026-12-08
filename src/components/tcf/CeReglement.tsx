@@ -5,11 +5,8 @@ import { REGLEMENT_IMAGE_CHOICES, type ReglementPair } from '@/tcf/ce-reglement'
 import type { TcfSheetItem } from '@/tcf/types'
 
 function ReglementImage({ entry }: { entry: ReglementPair }) {
-  const showsSign = entry.src.startsWith('/lib/images/tcf/reglement/panneau-')
-  const restricted = /^Ne pas\b/.test(entry.text) && !showsSign
   return <span className="tcf-reglement-illustration">
     <WorksheetImage className="tcf-reglement-sign" src={entry.src} alt={entry.text} imageChoices={REGLEMENT_IMAGE_CHOICES} />
-    {restricted ? <span className="tcf-reglement-restriction" aria-hidden="true" /> : null}
   </span>
 }
 

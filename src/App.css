@@ -4625,15 +4625,9 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-reglement-table td{padding:1mm 2mm;vertical-align:middle;overflow-wrap:anywhere}
 .tcf-reglement-table .tcf-reglement-left{text-align:right}
 .tcf-reglement-table td:has(.tcf-reglement-illustration){padding-inline:1.2mm}
-.tcf-reglement-illustration{position:relative;display:block}
+.tcf-reglement-illustration{display:block}
 .tcf-reglement-sign{display:block;width:100%;height:var(--reglement-height);object-fit:contain;object-position:left center}
 .tcf-reglement-left .tcf-reglement-sign{object-position:right center}
-.tcf-reglement-restriction{
-  position:absolute;top:.1em;right:0;pointer-events:none;width:1.12em;height:1.12em;
-  border:2px solid #b62630;border-radius:50%;background:#fffd;color:#b62630
-}
-.tcf-reglement-left .tcf-reglement-restriction{right:auto;left:0}
-.tcf-reglement-restriction::after{content:'';position:absolute;inset:50% 0 auto;border-top:2px solid currentColor;transform:rotate(-45deg)}
 .tcf-reglement-point{position:relative}
 .tcf-reglement-point span{position:absolute;top:50%;z-index:1;line-height:1;transform:translate(-50%,-50%)}
 .tcf-reglement-point.is-start span{left:0}
