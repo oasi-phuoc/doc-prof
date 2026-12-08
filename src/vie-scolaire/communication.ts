@@ -2,7 +2,7 @@ import { buildGrammarCommunication } from '@/grammaire/exercises/communication'
 import { grammarBankFor } from '@/grammaire/curriculum/registry'
 import { createRng } from '@/math/rng'
 import { tcfExerciseById } from '@/tcf/loader'
-import type { TcfCeExercise, TcfExercise, TcfPeExercise, TcfPoImageInteraction } from '@/tcf/types'
+import type { TcfCeExercise, TcfExercise, TcfPeExercise, TcfPoImageInteraction, TcfReplique } from '@/tcf/types'
 import { SCHOOL_LESSONS, schoolLessonSources } from './lecons'
 import { schoolTcfLevels } from './listening'
 import { schoolQuestion } from './questions'
@@ -44,6 +44,8 @@ type OralCase = {
   task: string
   model: string
   reply: string
+  captions?: string[]
+  dialogue?: TcfReplique[]
 }
 
 export type SchoolCommunicationKind = 'ce' | 'pe' | 'po'
@@ -122,8 +124,9 @@ function authoredSpeaking(lesson: SchoolLesson, entry: OralCase): SchoolCommunic
     consigne: `${observation}\n${entry.task}`,
     support: {
       images: entry.images, description_modele: entry.description, questions: entry.questions,
+      descriptions_images: entry.captions,
       je_suis: entry.partner, vous_etes: entry.learner, lieu: entry.place, vous_voulez: entry.task,
-      repliques: [{ locuteur: 'eleve', texte: entry.model }, { locuteur: 'examinateur', texte: entry.reply }],
+      repliques: entry.dialogue ?? [{ locuteur: 'eleve', texte: entry.model }, { locuteur: 'examinateur', texte: entry.reply }],
     },
   }
   return { exercise, label: entry.title }

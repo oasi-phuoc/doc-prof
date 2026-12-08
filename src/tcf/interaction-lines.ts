@@ -1,19 +1,38 @@
-import type { WorksheetPage } from '@/math/types'
+import type { MathItem, WorksheetPage } from '@/math/types'
 import CSC_ORAL_VARIANTS from './content/po-csc-variants.json'
-import type { TcfPoImageInteraction, TcfRepliqueLocuteur } from './types'
+import type { TcfExercise, TcfPoDialogue, TcfPoEntretien, TcfPoImageInteraction, TcfReplique, TcfRepliqueLocuteur } from './types'
 
 const cscOralVariants: Readonly<Partial<Record<string, Partial<Record<string, string>>>>> = CSC_ORAL_VARIANTS
 
-/** Interactions d’une feuille, pour le corrigé sur page séparée. */
-export function imageInteractionsOf(page: WorksheetPage | undefined): TcfPoImageInteraction[] {
-  if (!page) return []
-  const items = page.blocks?.length ? page.blocks.flatMap((b) => b.items) : page.items
-  const out: TcfPoImageInteraction[] = []
-  for (const item of items) {
-    const t = item.tcf
-    if (t?.kind === 'support' && t.exercise.type_exercice === 'image_interaction') out.push(t.exercise)
+export type OralCorrectionExercise = TcfPoImageInteraction | TcfPoDialogue | TcfPoEntretien
+
+export function oralCorrectionExercise(exercise: TcfExercise | undefined): OralCorrectionExercise | undefined {
+  switch (exercise?.type_exercice) {
+    case 'image_interaction':
+    case 'dialogue':
+      return exercise.support.repliques.some(({ texte, variantes }) => texte.trim() || variantes?.some(line => line.trim())) ? exercise : undefined
+    case 'entretien':
+      return exercise.support.echanges?.some(({ question, reponse }) => question.trim() && reponse.trim()) ? exercise : undefined
   }
-  return out
+}
+
+/** Interactions d’une feuille, avec une seule occurrence par exercice. */
+export function oralInteractionsOf(page: WorksheetPage): OralCorrectionExercise[] {
+  const items = page.blocks?.length ? page.blocks.flatMap((b) => b.items) : page.items
+  const exercises = new Map<string, OralCorrectionExercise>()
+  for (const item of items) {
+    const exercise = oralExerciseOf(item)
+    if (exercise) exercises.set(exercise.id, exercise)
+  }
+  return [...exercises.values()]
+}
+
+export function isOralOnlyWorksheet(page: WorksheetPage): boolean {
+  return page.items.length > 0 && page.items.every(oralExerciseOf)
+}
+
+function oralExerciseOf({ tcf }: MathItem): OralCorrectionExercise | undefined {
+  return oralCorrectionExercise(tcf?.kind === 'support' ? tcf.exercise : tcf?.kind === 'dialogue' ? tcf.oralExercise : undefined)
 }
 
 /** Première lettre en majuscule, pour le nom du rôle. */
@@ -63,11 +82,33 @@ const simplePhrases = new Map<string, string[]>([
     ['On commence entre 8 h et 9 h.', 'On finit entre 17 h et 18 h.']],
 ])
 
+export function oralSentences(text: string): string[] {
+  return [...frenchSentences.segment(text.replace(/\s+/g, ' '))].map(({ segment }) => segment.trim()).filter(Boolean)
+}
+
 function simpleLines(text: string): string[] {
-  return [...frenchSentences.segment(text.replace(/\s+/g, ' '))].flatMap(({ segment }) => {
-    const sentence = segment.trim()
-    return simplePhrases.get(sentence) ?? [sentence]
-  })
+  return oralSentences(text).flatMap(sentence => simplePhrases.get(sentence) ?? [sentence])
+}
+
+export function oralRoleInformation(exercise: OralCorrectionExercise) {
+  if (exercise.type_exercice === 'image_interaction') {
+    const { je_suis, vous_etes, lieu, vous_voulez } = exercise.support
+    return { examinateur: je_suis, eleve: vous_etes, place: lieu, goal: vous_voulez }
+  }
+  const situation = exercise.type_exercice === 'dialogue' ? exercise.support.situation : ''
+  const partner = situation.match(/(?:joue le rôle de |joue |jouez avec )(.+?)(?:[.!?]|$)/iu)?.[1]
+  return { examinateur: partner || 'La personne qui pose les questions', eleve: 'La personne qui répond', place: '', goal: '' }
+}
+
+export function oralRepliesOf(exercise: OralCorrectionExercise): TcfReplique[] {
+  if (exercise.type_exercice === 'entretien') return (exercise.support.echanges ?? [])
+    .filter(({ question, reponse }) => question.trim() && reponse.trim())
+    .flatMap(({ question, reponse }) => [{ locuteur: 'examinateur', texte: question }, { locuteur: 'eleve', texte: reponse }])
+  const replies = exercise.support.repliques.filter(({ texte, variantes }) => texte.trim() || variantes?.some(line => line.trim()))
+  if (!replies.length || replies.some(turn => turn.locuteur !== replies[0]!.locuteur)) return replies
+  return replies[0]!.locuteur === 'eleve'
+    ? [{ locuteur: 'examinateur', texte: 'Qu’est-ce que vous pouvez dire dans cette situation ?' }, ...replies]
+    : [...replies, { locuteur: 'eleve', texte: 'Vous pouvez répéter la question, s’il vous plaît ?' }]
 }
 
 export type InteractionTurn = {
@@ -78,10 +119,10 @@ export type InteractionTurn = {
 }
 
 /** Un numéro par tour de parole, commun aux deux rôles. */
-export function interactionTurns(exercise: TcfPoImageInteraction, includeAlternatives = false): InteractionTurn[] {
+export function interactionTurns(exercise: OralCorrectionExercise, includeAlternatives = false): InteractionTurn[] {
   const cscVariants = includeAlternatives ? cscOralVariants[exercise.id] : undefined
   const turns: InteractionTurn[] = []
-  for (const { locuteur, texte, variantes } of exercise.support.repliques) {
+  for (const { locuteur, texte, variantes } of oralRepliesOf(exercise)) {
     const text = texte.trim() || variantes?.find(variant => variant.trim())?.trim()
     if (!text) continue
     const lines = simpleLines(text)
@@ -100,9 +141,8 @@ export function interactionTurns(exercise: TcfPoImageInteraction, includeAlterna
   return turns
 }
 
-export function interactionCorrectionPages(exercise: TcfPoImageInteraction, speaker: TcfRepliqueLocuteur, csc: boolean, fontScale = 1): InteractionTurn[][] {
-  const turns = interactionTurns(exercise, csc).filter((turn) => turn.speaker === speaker)
-  if (!csc) return [turns]
+export function interactionCorrectionPages(exercise: OralCorrectionExercise, speaker: TcfRepliqueLocuteur, includeAlternatives: boolean, fontScale = 1): InteractionTurn[][] {
+  const turns = interactionTurns(exercise, includeAlternatives).filter((turn) => turn.speaker === speaker)
   const pages: InteractionTurn[][] = [[]]
   const scale = Math.max(1, fontScale)
   const pageBudget = Math.floor(24 / scale)

@@ -1,3 +1,57 @@
+import type { TcfReplique } from '@/tcf/types'
+
+export const santeOralDialogues: Readonly<Partial<Record<string, TcfReplique[]>>> = {
+  'ss-po-corps-01': [
+    { locuteur: 'examinateur', texte: 'Quelles parties du bras est-ce que tu vois sur le mannequin ?' },
+    { locuteur: 'eleve', texte: 'Je vois le bras, le coude et la main.' },
+    { locuteur: 'examinateur', texte: 'Tu peux me montrer le coude sur le dessin ?' },
+    { locuteur: 'eleve', texte: 'Oui. Le coude est ici. On peut vérifier sur notre dessin.' },
+  ],
+  'ss-po-douleurs-01': [
+    { locuteur: 'examinateur', texte: 'Allô ? Ça va ?', variantes: ['Allô, qu’est-ce qui se passe ?'] },
+    { locuteur: 'eleve', texte: 'Je suis tombée à vélo. Je suis dans le parc.' },
+    { locuteur: 'examinateur', texte: 'Tu as mal où ?' },
+    { locuteur: 'eleve', texte: 'J’ai mal au genou depuis ma chute. Tu peux venir ?' },
+    { locuteur: 'examinateur', texte: 'Oui, je viens. Où es-tu dans le parc ?' },
+    { locuteur: 'eleve', texte: 'Je suis assise près de mon vélo. Merci, maman.' },
+  ],
+  'ss-po-rdv-01': [
+    { locuteur: 'examinateur', texte: 'Bonjour, le cabinet vous écoute.' },
+    { locuteur: 'eleve', texte: 'Bonjour. Je voudrais un rendez-vous pour un contrôle.' },
+    { locuteur: 'examinateur', texte: 'Quel est votre nom, s’il vous plaît ?' },
+    { locuteur: 'eleve', texte: 'Je m’appelle Maria Lopes.' },
+    { locuteur: 'examinateur', texte: 'Est-ce que jeudi à neuf heures vous convient ?' },
+    { locuteur: 'eleve', texte: 'Oui, jeudi à neuf heures. Je note le rendez-vous. Merci.' },
+  ],
+  'ss-po-accueil-02': [
+    { locuteur: 'examinateur', texte: 'Bonjour. Quel est votre nom ?' },
+    { locuteur: 'eleve', texte: 'Mon nom est Morel.' },
+    { locuteur: 'examinateur', texte: 'Vous pouvez me dire les lettres, s’il vous plaît ?' },
+    { locuteur: 'eleve', texte: 'Oui. M, O, R, E, L.' },
+    { locuteur: 'examinateur', texte: 'La dernière lettre, c’est un L ?' },
+    { locuteur: 'eleve', texte: 'Oui, la dernière lettre est bien un L.' },
+  ],
+  'ss-po-dentiste-03': [
+    { locuteur: 'examinateur', texte: 'Cabinet dentaire, bonjour.' },
+    { locuteur: 'eleve', texte: 'Bonjour. J’ai mal à une dent à droite. Vous avez une place demain ?' },
+    { locuteur: 'examinateur', texte: 'Oui, à 15 h. Vous pouvez venir ?' },
+    { locuteur: 'eleve', texte: 'Oui, 15 h me convient. Je note le rendez-vous. Merci.' },
+  ],
+  'ss-po-hygiene-01': [
+    { locuteur: 'examinateur', texte: 'Que fait la personne après être rentrée ?' },
+    { locuteur: 'eleve', texte: 'Elle se mouille les mains.' },
+    { locuteur: 'examinateur', texte: 'Et ensuite, qu’est-ce qu’elle fait ?' },
+    { locuteur: 'eleve', texte: 'Elle se lave les mains avec du savon. Puis elle se les sèche.' },
+  ],
+  'ss-po-alimentation-02': [
+    { locuteur: 'examinateur', texte: 'Bonjour. Qu’est-ce que vous prenez ?' },
+    { locuteur: 'eleve', texte: 'Je prends le plat du jour, s’il vous plaît.' },
+    { locuteur: 'examinateur', texte: 'Et comme boisson ?' },
+    { locuteur: 'eleve', texte: 'Je peux avoir un verre d’eau, s’il vous plaît ?' },
+    { locuteur: 'examinateur', texte: 'Oui. Voici votre verre. Bon appétit !' },
+  ],
+}
+
 /** Répliques proposées à l’élève, dans l’ordre des sujets de chaque thème. */
 export const oralModels: Readonly<Record<string, readonly string[]>> = {
   corps: [

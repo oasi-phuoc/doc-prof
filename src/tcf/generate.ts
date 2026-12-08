@@ -549,6 +549,7 @@ export function tcfExerciseItems(
           situation: ex.support.situation,
           repliques: ex.support.repliques,
           auCorrige: ex.support.repliques_au_corrige,
+          oralExercise: ex,
         }),
         ...(grille ? [tcfItem({ kind: 'grille', grille }, true, '', grille.points)] : []),
       ]

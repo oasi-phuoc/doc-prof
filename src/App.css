@@ -1089,7 +1089,7 @@ html.is-margin-facing .worksheet-sheet.is-jeux.sheet-even{padding:10mm 12mm 8mm}
   flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;
   font-size:calc(13pt * var(--app-font-scale, 1));
 }
-[data-worksheet-domain="tcf-csc"] > .sheet-body:has(+ .doc-footer){margin-block-end:25px}
+:is([data-worksheet-domain="tcf-csc"], .tcf-interaction-sheet, .tcf-oral-description-sheet) > .sheet-body:has(+ .doc-footer){margin-block-end:25px}
 /* Aperçu : chips dans la marge (overflow visible) ; le cadre .a4-frame clippe le surplus. */
 .a4-frame .sheet-body{overflow:visible;max-width:100%;min-width:0}
 .sheet-body .exercise-grid{
@@ -5126,6 +5126,21 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-entretien-questions li{padding-left:.35em;margin-bottom:2mm;break-inside:avoid}
 .tcf-entretien-questions li::marker{font-weight:800;color:var(--purple);font-variant-numeric:tabular-nums}
 .tcf-interaction .tcf-text{margin:2px 0}
+.tcf-oral-description{max-width:100%;font-size:calc(13pt * var(--app-font-scale,1));line-height:1.35}
+.tcf-oral-description-scene{margin:0 0 3mm;font-size:1.2em;font-weight:700}
+.tcf-oral-description > h2{margin:0 0 2mm;color:var(--purple);font-size:1.15em;text-align:left}
+.tcf-oral-description-images{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2mm;margin:0 0 3mm;padding:0;list-style:none
+}
+.tcf-oral-description-images li{min-width:0;text-align:center;font-size:.82em}
+.tcf-oral-description-images .tcf-image{width:100%;height:32mm;object-fit:contain;margin:0 0 1mm}
+.tcf-oral-description-images.is-single{display:block;max-width:min(100%,108mm);margin-inline:auto}
+.tcf-oral-description-images.is-single .tcf-image{height:48mm}
+.tcf-oral-description-answers{margin:0;padding-inline-start:1.65em;list-style:decimal}
+.tcf-oral-description-answers > li{padding-inline-start:.2em;margin-block:0 2.5mm;break-inside:avoid}
+.tcf-oral-description-answers > li::marker{color:var(--purple);font-weight:700}
+.tcf-oral-description-answers p{margin:0}
+.tcf-oral-description-steps{list-style:none;margin:0;padding:0}
 .tcf-interaction-sheet .sheet-body{display:flex;flex-direction:column;gap:4mm;min-height:0}
 .tcf-interaction-heading{padding-bottom:3mm;border-bottom:1px solid var(--purple)}
 .tcf-interaction-heading .tcf-po-theme{margin:0 0 3mm;text-align:left}

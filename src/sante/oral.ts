@@ -1,7 +1,7 @@
 import { pick, type Rng } from '@/math/rng'
 import type { TcfPoImageInteraction } from '@/tcf/types'
 import scenes from './oral-scenes.json'
-import { oralModels } from './oral-models'
+import { oralModels, santeOralDialogues } from './oral-models'
 import type { SanteActivity } from './types'
 import { dentalOralId, isPharmacyOralId } from './soins-topics'
 
@@ -71,11 +71,12 @@ function createOralBank(topic: string, subjects: OralSubject[]): readonly TcfPoI
             ? ['Quel problème les personnes essaient-elles de résoudre ?', 'Quelles options peuvent-elles envisager ?', 'Quelle solution proposeriez-vous ? Expliquez votre choix.']
             : ['Qu’est-ce que vous voyez ?', 'Où se passe la scène ?', 'Que fait la personne ?'],
         description_modele: descriptionOf(images),
+        descriptions_images: images.map(image => image.alt),
         je_suis, vous_etes,
         lieu: id === 'ss-po-douleurs-01' ? 'au téléphone' : 'dans la situation de la fiche',
         vous_voulez: 'prendre la parole dans la situation proposée',
-        repliques: [
-          { locuteur: 'examinateur', texte: 'Que pouvez-vous dire dans cette situation ?' },
+        repliques: santeOralDialogues[id] ?? [
+          { locuteur: 'examinateur', texte: topic === 'soins' || topic === 'dentiste' ? 'Bonjour. Je vous écoute.' : 'Que pouvez-vous dire dans cette situation ?' },
           { locuteur: 'eleve', texte: model ?? oralModels[topic]![index]! },
         ],
       },

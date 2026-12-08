@@ -13,10 +13,10 @@ import { A4Frame } from '@/components/generator/A4Frame'
 import { GrammarTheoryReading } from '@/components/generator/GrammarTheoryReading'
 import type { A5WorksheetPair } from '@/components/generator/sheet-format'
 import { DualA5Sheet, WorksheetSheet } from '@/components/generator/WorksheetSheet'
-import { InteractionCorrigeSheet } from '@/components/tcf/InteractionCorrigeSheet'
+import { InteractionCorrigeSheet, OralDescriptionCorrigeSheet } from '@/components/tcf/InteractionCorrigeSheet'
 import { TranscriptionAppendixSheet } from '@/components/tcf/TranscriptionAppendixSheet'
-import { imageInteractionsOf, interactionCorrectionPages, type InteractionTurn } from '@/tcf/interaction-lines'
-import type { TcfPoImageInteraction, TcfRepliqueLocuteur } from '@/tcf/types'
+import { interactionCorrectionPages, isOralOnlyWorksheet, oralInteractionsOf, oralRepliesOf, type InteractionTurn, type OralCorrectionExercise } from '@/tcf/interaction-lines'
+import type { TcfRepliqueLocuteur } from '@/tcf/types'
 import {
   collectWorksheetTranscriptions,
   paginateTranscriptions,
@@ -33,10 +33,11 @@ import type { TcfTypeReponse } from '@/tcf/types'
 
 type PdfExportProgress = 'preparing' | 'browser-print' | { page: number; total: number }
 
-type CorrectionAppendix =
-  | { kind: 'pe'; evaluation: PeEvaluation; afterSheet: number }
-  | { kind: 'po'; exercise: TcfPoImageInteraction; speaker: TcfRepliqueLocuteur; turns: InteractionTurn[]
-      csc: boolean; part: number; afterSheet: number }
+type OralCorrectionAppendix = { exercise: OralCorrectionExercise; domain: string; afterSheet: number } & (
+  { kind: 'po-description' } | { kind: 'po'; speaker: TcfRepliqueLocuteur; turns: InteractionTurn[]; part: number }
+)
+
+type CorrectionAppendix = { kind: 'pe'; evaluation: PeEvaluation; afterSheet: number } | OralCorrectionAppendix
 
 type PreviewAppendix = CorrectionAppendix | { kind: 'transcription'; index: number }
 
@@ -227,13 +228,16 @@ export function ResultPanel({
         for (const evaluation of peEvaluationsOf(sheet)) {
           pages.set(`pe:${evaluation.id}:${evaluation.title}`, { kind: 'pe', evaluation, afterSheet })
         }
-        for (const exercise of imageInteractionsOf(sheet)) {
-          const csc = sheet.domain === 'tcf-csc'
-          for (const speaker of ['examinateur', 'eleve'] as const) {
+        for (const exercise of oralInteractionsOf(sheet)) {
+          const descriptionKey = `po-description:${exercise.id}`
+          if (pages.has(descriptionKey)) continue
+          const common = { exercise, domain: sheet.domain, afterSheet }
+          pages.set(descriptionKey, { ...common, kind: 'po-description' })
+          const roles = [...new Set(oralRepliesOf(exercise).map(({ locuteur }) => locuteur))]
+          for (const speaker of roles) {
             const key = `po:${exercise.id}:${speaker}`
-            if (pages.has(`${key}:0`)) continue
-            interactionCorrectionPages(exercise, speaker, csc, correctionFontScale).forEach((turns, part) =>
-              pages.set(`${key}:${part}`, { kind: 'po', exercise, speaker, turns, csc, part, afterSheet }))
+            interactionCorrectionPages(exercise, speaker, true, correctionFontScale).forEach((turns, part) =>
+              pages.set(`${key}:${part}`, { ...common, kind: 'po', speaker, turns, part }))
           }
         }
       }
@@ -347,6 +351,19 @@ export function ResultPanel({
     />
   )
 
+  function renderOralAppendix(appendix: OralCorrectionAppendix, pageNumber: number, total: number) {
+    const props = { exercise: appendix.exercise, domain: appendix.domain, pageNumber, totalPages: total,
+      reference: chromeProps.institutional.reference, hideChrome: chromeProps.hideChrome }
+    if (appendix.kind === 'po-description') return <OralDescriptionCorrigeSheet key={`${appendix.exercise.id}:description`} {...props} />
+    return <InteractionCorrigeSheet
+      key={`${appendix.exercise.id}:${appendix.speaker}:${appendix.part}`}
+      {...props}
+      speaker={appendix.speaker}
+      turns={appendix.turns}
+      continuation={appendix.part > 0}
+    />
+  }
+
   function renderPreviewAppendices(index: number) {
     const group = previewCorrections?.[index]
     return group?.appendices.map((appendix, offset) => (
@@ -362,18 +379,7 @@ export function ResultPanel({
           />
         ) : appendix.kind === 'pe' ? (
           <PeEvaluationSheet evaluation={appendix.evaluation} />
-        ) : (
-          <InteractionCorrigeSheet
-            exercise={appendix.exercise}
-            speaker={appendix.speaker}
-            turns={appendix.turns}
-            csc={appendix.csc}
-            continuation={appendix.part > 0}
-            pageNumber={group.pageNumber + offset + 1}
-            totalPages={corrigeTotalPages}
-            reference={chromeProps.institutional.reference}
-          />
-        )}
+        ) : renderOralAppendix(appendix, group.pageNumber + offset + 1, corrigeTotalPages)}
       </A4Frame>
     ))
   }
@@ -381,7 +387,26 @@ export function ResultPanel({
   function renderPrintSheets(withCorrections: boolean, style?: CSSProperties,
     worksheets = printWorksheets, pairs = printA5Pairs) {
     const total = pairs?.length ?? worksheets.length
-    const correctionTotal = total + correctionFollow.length + transcriptionPacks.length
+    const regularCorrectionCount = pairs
+      ? pairs.filter(({ left, right }) => [left, right].some(page => page && !isOralOnlyWorksheet(page))).length
+      : worksheets.filter(page => !isOralOnlyWorksheet(page)).length
+    const correctionTotal = regularCorrectionCount + correctionFollow.length + transcriptionPacks.length
+    const correctionByExercise = new Map<string, OralCorrectionAppendix[]>()
+    for (const appendix of correctionFollow) {
+      if (appendix.kind === 'pe') continue
+      const existing = correctionByExercise.get(appendix.exercise.id) ?? []
+      existing.push(appendix)
+      correctionByExercise.set(appendix.exercise.id, existing)
+    }
+    let answerPageNumber = 0
+    const printOralAppendices = (sheets: (WorksheetPage | undefined)[]) => sheets.flatMap((sheet) => {
+      if (!sheet) return []
+      return oralInteractionsOf(sheet).flatMap(({ id }) => {
+        const appendices = correctionByExercise.get(id) ?? []
+        correctionByExercise.delete(id)
+        return appendices.map(appendix => renderOralAppendix(appendix, ++answerPageNumber, correctionTotal))
+      })
+    })
     return (
       <div ref={printRoot} className="sheet-stage print-only-sheets" style={style} aria-hidden>
         {pairs
@@ -411,52 +436,34 @@ export function ResultPanel({
         {withCorrections ? (
           <>
             {pairs
-              ? pairs.map(({ left, right }, index) => (
-                  <DualA5Sheet
-                    key={`print-answers-a5-${seed}-${index}`}
-                    leftPage={left}
-                    rightPage={right}
-                    pageNumber={index + 1}
-                    sheetIndex={style ? index + 1 : total + index + 1}
-                    total={correctionTotal}
-                    {...chromeProps}
-                    mode="answers"
-                  />
-                ))
-              : worksheets.map((page, index) => (
-                <Fragment key={`print-answers-${page.exerciseType}-${seed}-${index}`}>
-                  <WorksheetSheet
-                    page={page}
-                    pageNumber={index + 1}
-                    sheetIndex={style ? index + 1 : total + index + 1}
-                    total={correctionTotal}
-                    {...chromeProps}
-                    mode="answers"
-                  />
-                </Fragment>
-                ))}
-            {correctionFollow.map((page, i) =>
-              page.kind === 'pe' ? (
-                <PeEvaluationSheet key={`print-pe-${page.evaluation.id}-${i}`} evaluation={page.evaluation} />
-              ) : (
-                <InteractionCorrigeSheet
-                  key={`print-po-${page.exercise.id}-${page.speaker}-${page.part}`}
-                  exercise={page.exercise}
-                  speaker={page.speaker}
-                  turns={page.turns}
-                  csc={page.csc}
-                  continuation={page.part > 0}
-                  pageNumber={total + i + 1}
-                  totalPages={correctionTotal}
-                  reference={chromeProps.institutional.reference}
-                />
-              ),
-            )}
+              ? pairs.map(({ left, right }, index) => {
+                  const regularCorrection = [left, right].some(page => page && !isOralOnlyWorksheet(page))
+                  const pageNumber = regularCorrection ? ++answerPageNumber : 0
+                  return <Fragment key={`print-answers-a5-${seed}-${index}`}>
+                    {regularCorrection && <DualA5Sheet leftPage={left} rightPage={right} pageNumber={pageNumber}
+                      sheetIndex={style ? pageNumber : total + pageNumber} total={correctionTotal}
+                      {...chromeProps} mode="answers" />}
+                    {printOralAppendices([left, right])}
+                  </Fragment>
+                })
+              : worksheets.map((page, index) => {
+                  const regularCorrection = !isOralOnlyWorksheet(page)
+                  const pageNumber = regularCorrection ? ++answerPageNumber : 0
+                  return <Fragment key={`print-answers-${page.exerciseType}-${seed}-${index}`}>
+                    {regularCorrection && <WorksheetSheet page={page} pageNumber={pageNumber}
+                      sheetIndex={style ? pageNumber : total + pageNumber} total={correctionTotal}
+                      {...chromeProps} mode="answers" />}
+                    {printOralAppendices([page])}
+                  </Fragment>
+                })}
+            {correctionFollow.flatMap((page, i) => page.kind === 'pe'
+              ? [<PeEvaluationSheet key={`print-pe-${page.evaluation.id}-${i}`} evaluation={page.evaluation} />]
+              : [])}
             {transcriptionPacks.map((entries, i) => (
               <TranscriptionAppendixSheet
                 key={`print-transcription-${i}`}
                 entries={entries}
-                pageNumber={total + correctionFollow.length + i + 1}
+                pageNumber={regularCorrectionCount + correctionFollow.length + i + 1}
                 totalPages={correctionTotal}
                 institutional={chromeProps.institutional}
                 appendixIndex={i + 1}

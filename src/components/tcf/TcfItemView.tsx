@@ -3,6 +3,7 @@ import { CeReglement } from './CeReglement'
 import { GrammarCoTrueFalse } from '@/components/item-view/grammar-co-true-false'
 import type { MathItem, PreviewMode } from '@/math/types'
 import type { TcfCadreQuestion, TcfSheetItem, TcfTypeReponse } from '@/tcf/types'
+import { oralCorrectionExercise } from '@/tcf/interaction-lines'
 import { TcfInformations } from './TcfInformations'
 import { TexteSupport } from './TexteSupport'
 import { DialoguePO, FormulairePE, TexteImagesPE, ZoneEcriture } from './TcfProduction'
@@ -199,7 +200,7 @@ export function TcfItemView({
     case 'ecriture':
       return <ZoneEcriture {...tcf} mode={mode} />
     case 'dialogue':
-      return <DialoguePO {...tcf} mode={mode} />
+      return <DialoguePO {...tcf} mode={oralCorrectionExercise(tcf.oralExercise) ? 'student' : mode} />
     case 'grille':
       return <GrilleOral grille={tcf.grille} />
     case 'vide':

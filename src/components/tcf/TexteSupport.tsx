@@ -12,6 +12,8 @@ import {
   parseAssociationDocuments,
 } from '@/tcf/association-documents'
 import { tcfImageSrc } from '@/tcf/media'
+import { oralCorrectionExercise, type OralCorrectionExercise } from '@/tcf/interaction-lines'
+import { oralDescription } from '@/tcf/oral-description'
 import { threeThemeImageSrc } from '@/tcf/three-themes-images'
 import type { TcfCeAnnonce, TcfCeFormat, TcfExercise } from '@/tcf/types'
 
@@ -127,6 +129,31 @@ function Modele({ text, mode, title = 'Réponse possible' }: { text?: string; mo
       <b>{title} :</b>
       <Paragraphs text={text} />
     </div>
+  )
+}
+
+export function OralDescriptionPanel({ exercise }: { exercise: OralCorrectionExercise }) {
+  const { images, observations } = oralDescription(exercise)
+  return (
+    <section className="tcf-oral-description" aria-label="Description de la situation">
+      <h2>Description de la situation</h2>
+      {images.length > 0 && <ol className={`tcf-oral-description-images${images.length === 1 ? ' is-single' : ''}`}>
+        {images.map((src, index) => <li key={`${index}:${src}`}>
+          <TcfImage src={src} alt={`Image ${index + 1}`} />
+          {images.length > 1 && <span>Image {index + 1}</span>}
+        </li>)}
+      </ol>}
+      <ol className="tcf-oral-description-answers">
+        {observations.map(({ question, answer, steps, habits }) => <li key={question}>
+          <strong>{question}</strong>
+          {answer && <p>{answer}</p>}
+          {habits && <p>{habits}</p>}
+          {Boolean(steps?.length) && <ol className="tcf-oral-description-steps">
+            {steps!.map((step, index) => <li key={index}><b>Image {index + 1}.</b> {step}</li>)}
+          </ol>}
+        </li>)}
+      </ol>
+    </section>
   )
 }
 
@@ -535,7 +562,7 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
           ) : (
             <TcfImage src={s.images[0]} alt="Image à décrire" className="tcf-image is-large" />
           )}
-          <Modele text={s.description_modele} mode={mode} title="Description possible" />
+          {!oralCorrectionExercise(ex) && <Modele text={s.description_modele} mode={mode} title="Description possible" />}
         </div>
       )
     }

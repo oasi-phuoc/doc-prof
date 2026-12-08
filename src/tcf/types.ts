@@ -350,6 +350,8 @@ export type TcfPoImageInteraction = TcfBase<
     images: string[]
     questions: string[]
     description_modele: string
+    /** Légendes relues, dans l’ordre des images. */
+    descriptions_images?: string[]
     je_suis: string
     vous_etes: string
     lieu: string
@@ -519,6 +521,7 @@ export type TcfSheetItem =
       situation: string
       repliques: TcfReplique[]
       auCorrige?: boolean
+      oralExercise?: TcfPoDialogue
       interlocuteur?: string
       /** Échange de messages en bulles (PE). */
       bulles?: boolean

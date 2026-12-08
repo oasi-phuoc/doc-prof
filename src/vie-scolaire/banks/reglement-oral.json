@@ -9,6 +9,12 @@
       "/lib/images/vie-scolaire/po/a1/vs-po-rapporter-une-echarpe-04.webp"
     ],
     "description": "Nisa voit une écharpe verte à deux rayures claires dans le vestiaire. Elle la ramasse et la rapporte à la personne de l’accueil. Une autre élève récupère son écharpe.",
+    "captions": [
+      "Nisa voit une écharpe verte dans le vestiaire.",
+      "Elle ramasse l’écharpe sur le banc.",
+      "Elle apporte l’écharpe à la personne de l’accueil.",
+      "Une autre élève récupère son écharpe."
+    ],
     "questions": [
       "Où est l’écharpe au début ?",
       "Où Nisa apporte-t-elle l’écharpe ?",
@@ -19,7 +25,14 @@
     "place": "le hall de l’école",
     "task": "Dites ce que vous avez trouvé et où. Demandez si vous pouvez le laisser à l’accueil.",
     "model": "Bonjour, j’ai trouvé cette écharpe verte sur le banc du vestiaire. Je peux la laisser ici ?",
-    "reply": "Oui, merci. On va la rendre à la personne qui la cherche."
+    "reply": "Oui, merci. On va la rendre à la personne qui la cherche.",
+    "dialogue": [
+      { "locuteur": "eleve", "texte": "Bonjour, j’ai trouvé cette écharpe verte sur le banc du vestiaire. Je peux la laisser ici ?" },
+      { "locuteur": "examinateur", "texte": "Oui, merci. Elle est facile à reconnaître ?" },
+      { "locuteur": "eleve", "texte": "Oui. Elle est verte avec deux rayures claires." },
+      { "locuteur": "examinateur", "texte": "D’accord. On va la rendre à la personne qui la cherche." },
+      { "locuteur": "eleve", "texte": "Merci. Bonne journée !" }
+    ]
   },
   {
     "id": "ranger-son-telephone-en-classe",
@@ -41,6 +54,12 @@
     "place": "la salle de classe",
     "task": "Demandez où ranger le téléphone. Dites que vous êtes prête.",
     "model": "Bonjour, où est-ce que je mets mon téléphone ? Dans cette case ? C’est fait, je suis prête.",
-    "reply": "Oui, dans cette case. Merci. Tu peux t’asseoir et ouvrir ton cahier."
+    "reply": "Oui, dans cette case. Merci. Tu peux t’asseoir et ouvrir ton cahier.",
+    "dialogue": [
+      { "locuteur": "eleve", "texte": "Bonjour. Où est-ce que je mets mon téléphone ?" },
+      { "locuteur": "examinateur", "texte": "Tu peux le mettre ici, dans cette case." },
+      { "locuteur": "eleve", "texte": "D’accord. C’est fait. Je suis prête." },
+      { "locuteur": "examinateur", "texte": "Merci. Tu peux t’asseoir et ouvrir ton cahier." }
+    ]
   }
 ]
