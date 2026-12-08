@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9890,
-    "visually_reviewed": 6346,
+    "total": 9930,
+    "visually_reviewed": 6386,
     "pending": 0,
     "not_started": 3544,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 179,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 6081,
+      "TCF": 6121,
       "Vocabulaire": 2226,
       "Vie scolaire": 108
     }
@@ -173449,6 +173449,812 @@
         "bleu"
       ],
       "review_note": "Image WebP détourée contrôlée sur la planche du règlement. Le titre et les mots-clés décrivent la scène ou le panneau visible."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/bouchons-tri.webp",
+      "sha256": "ca92ef93027388b3b82989f54131f32fc1a47dd17cb35fdcc8e34512a5e89cf2",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Bouchons en plastique bleus, verts et blancs",
+      "current_keywords": "bouchons plastique bouteille vissage bleu vert blanc objets fond ivoire",
+      "visual_label": "Bouchons en plastique bleus, verts et blancs",
+      "visual_keywords": [
+        "bouchons",
+        "plastique",
+        "bouteille",
+        "vissage",
+        "bleu",
+        "vert",
+        "blanc",
+        "objets",
+        "fond",
+        "ivoire"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/sacs-ecole.webp",
+      "sha256": "c94b542d12b7e9f9a0415341413ee86591e456841820b7feee8cfd967306a0bd",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Trois sacs de collecte bleus",
+      "current_keywords": "sacs collecte bleu tissu cordon trois fond ivoire",
+      "visual_label": "Trois sacs de collecte bleus",
+      "visual_keywords": [
+        "sacs",
+        "collecte",
+        "bleu",
+        "tissu",
+        "cordon",
+        "trois",
+        "fond",
+        "ivoire"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/papiers-inscription.webp",
+      "sha256": "a105733d979e9092f33aff532b32c646c4e48164fdc259afb3b1f0d2d60c4fbd",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Formulaires en papier à remplir",
+      "current_keywords": "formulaires papier champs cases documents administration sur papier fond ivoire",
+      "visual_label": "Formulaires en papier à remplir",
+      "visual_keywords": [
+        "formulaires",
+        "papier",
+        "champs",
+        "cases",
+        "documents",
+        "administration",
+        "sur",
+        "papier",
+        "fond",
+        "ivoire"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/lycee-casier-collecte.webp",
+      "sha256": "c9352668f3bfc84d8e65fe16f0e92262c2d2c8310dbc789704fa46675ef4a11a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Bac bleu en haut d’un escalier",
+      "current_keywords": "bac bleu escalier étage palier couloir école",
+      "visual_label": "Bac bleu en haut d’un escalier",
+      "visual_keywords": [
+        "bac",
+        "bleu",
+        "escalier",
+        "étage",
+        "palier",
+        "couloir",
+        "école"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/gare-bac-collecte.webp",
+      "sha256": "ee56d392553838f293465001cc27429d9c458c2addf74bbf90dcb9f8e781889a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Bac bleu devant l’entrée d’une gare",
+      "current_keywords": "bac bleu gare entrée bâtiment quais façade collecte",
+      "visual_label": "Bac bleu devant l’entrée d’une gare",
+      "visual_keywords": [
+        "bac",
+        "bleu",
+        "gare",
+        "entrée",
+        "bâtiment",
+        "quais",
+        "façade",
+        "collecte"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/cour-bac-collecte.webp",
+      "sha256": "9131e1d99c1f9c55fd1d49624dc512f29d69c3dff8a7d87915f4a714d28da614",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Bac bleu dans une cour d’école",
+      "current_keywords": "bac bleu collecte cour école façade banc extérieur",
+      "visual_label": "Bac bleu dans une cour d’école",
+      "visual_keywords": [
+        "bac",
+        "bleu",
+        "collecte",
+        "cour",
+        "école",
+        "façade",
+        "banc",
+        "extérieur"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/chien-guide-entrainement.webp",
+      "sha256": "fba3e3ad2790c564c964d6b2a11529649a07569ea40c989518958cbfb0c4d3d7",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Deux personnes marchent avec un chien guide",
+      "current_keywords": "chien guide labrador harnais marche piétonne personnes place extérieur",
+      "visual_label": "Deux personnes marchent avec un chien guide",
+      "visual_keywords": [
+        "chien",
+        "guide",
+        "labrador",
+        "harnais",
+        "marche",
+        "piétonne",
+        "personnes",
+        "place",
+        "extérieur"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/jeux-cour-ecole.webp",
+      "sha256": "83c80073923a6e7eeac867ca56b2bfdcfdd68e2009b649201f3c4eb8b810c7f5",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Aire de jeux neuve dans une cour",
+      "current_keywords": "aire jeux toboggan cour école banc personnes extérieur",
+      "visual_label": "Aire de jeux neuve dans une cour",
+      "visual_keywords": [
+        "aire",
+        "jeux",
+        "toboggan",
+        "cour",
+        "école",
+        "banc",
+        "personnes",
+        "extérieur"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/sortie-ecole-autocar.webp",
+      "sha256": "2f53b5dfcdddac600a7f57182e48f96b558483f98db5e80d7394049c7a5270cb",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Groupe d’élèves devant un autocar",
+      "current_keywords": "autocar bus élèves groupe porte montée transport école",
+      "visual_label": "Groupe d’élèves devant un autocar",
+      "visual_keywords": [
+        "autocar",
+        "bus",
+        "élèves",
+        "groupe",
+        "porte",
+        "montée",
+        "transport",
+        "école"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/ski-station-neutre.webp",
+      "sha256": "5ee13e848fa66c5f2b02affc57d6b0341079c777e52259305f1dabf8260ef44e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Rue enneigée dans une station de montagne",
+      "current_keywords": "station montagne village rue neige chalets hiver crépuscule",
+      "visual_label": "Rue enneigée dans une station de montagne",
+      "visual_keywords": [
+        "station",
+        "montagne",
+        "village",
+        "rue",
+        "neige",
+        "chalets",
+        "hiver",
+        "crépuscule"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/hiver-station-amis.webp",
+      "sha256": "a090e643ceb4981c197ca12c199fc3f38dec474b19448a12861f989cc6b08cf3",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Trois personnes skient sur une piste enneigée",
+      "current_keywords": "ski neige skieurs piste montagne bâtons hiver extérieur",
+      "visual_label": "Trois personnes skient sur une piste enneigée",
+      "visual_keywords": [
+        "ski",
+        "neige",
+        "skieurs",
+        "piste",
+        "montagne",
+        "bâtons",
+        "hiver",
+        "extérieur"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/restaurant-station-amis.webp",
+      "sha256": "9ee190ca90467358331423b4684e698cf5b22dd1f70c608259653cf6dfdd2e4f",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Trois personnes à table dans un restaurant de montagne",
+      "current_keywords": "restaurant montagne table convives assiettes manteaux intérieur",
+      "visual_label": "Trois personnes à table dans un restaurant de montagne",
+      "visual_keywords": [
+        "restaurant",
+        "montagne",
+        "table",
+        "convives",
+        "assiettes",
+        "manteaux",
+        "intérieur"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/nouvelle-station-amis.webp",
+      "sha256": "b760467cd37aa4965245b7c3cb6b812daeaa3884ddcb7fbe900941579249815b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Des skieurs montent dans une navette",
+      "current_keywords": "ski navette bus montée skieurs neige station porte",
+      "visual_label": "Des skieurs montent dans une navette",
+      "visual_keywords": [
+        "ski",
+        "navette",
+        "bus",
+        "montée",
+        "skieurs",
+        "neige",
+        "station",
+        "porte"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/auberge-chambre-individuelle.webp",
+      "sha256": "311f0d86d315e2b1365bbc033a85a8c9869be4cfb26c8ccfa4384533c9fb87bd",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Chambre avec un lit simple et un bureau",
+      "current_keywords": "chambre lit simple bureau chaise fenêtre intérieur logement",
+      "visual_label": "Chambre avec un lit simple et un bureau",
+      "visual_keywords": [
+        "chambre",
+        "lit",
+        "simple",
+        "bureau",
+        "chaise",
+        "fenêtre",
+        "intérieur",
+        "logement"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/restaurant-salle-animee.webp",
+      "sha256": "65850ac27a68f62015dc44a22ef8ac654327a2f579a6b498af8a991b05fbb5b6",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Restaurant animé avec plusieurs tables occupées",
+      "current_keywords": "restaurant animé tables convives repas salle intérieur sociabilité",
+      "visual_label": "Restaurant animé avec plusieurs tables occupées",
+      "visual_keywords": [
+        "restaurant",
+        "animé",
+        "tables",
+        "convives",
+        "repas",
+        "salle",
+        "intérieur",
+        "sociabilité"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/restaurant-salle-calme.webp",
+      "sha256": "b5a16f2a852f19c348600ca779f3be548c0f3ca16c4ff82a9d8c533e11d906ce",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Deux convives dans une salle de restaurant calme",
+      "current_keywords": "restaurant calme salle deux convives tables espacées intérieur",
+      "visual_label": "Deux convives dans une salle de restaurant calme",
+      "visual_keywords": [
+        "restaurant",
+        "calme",
+        "salle",
+        "deux",
+        "convives",
+        "tables",
+        "espacées",
+        "intérieur"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/restaurant-terrasse-exterieure.webp",
+      "sha256": "d97f1ba86233ea1af947f9ff63c0dee8d1dd86b7e4b7e246faab3982822de11d",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Terrasse de restaurant sous des parasols",
+      "current_keywords": "restaurant extérieur terrasse parasols tables plantes place",
+      "visual_label": "Terrasse de restaurant sous des parasols",
+      "visual_keywords": [
+        "restaurant",
+        "extérieur",
+        "terrasse",
+        "parasols",
+        "tables",
+        "plantes",
+        "place"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/origami-salle-atelier.webp",
+      "sha256": "b542135a3604231f3755027b7600bbd178ec3e5401e4f896980e2f6b5e9d0dc3",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Salle d’atelier avec tables et matériel",
+      "current_keywords": "atelier tables chaises papiers étagères étuis intérieur",
+      "visual_label": "Salle d’atelier avec tables et matériel",
+      "visual_keywords": [
+        "atelier",
+        "tables",
+        "chaises",
+        "papiers",
+        "étagères",
+        "étuis",
+        "intérieur"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/habitat-vue-cour.webp",
+      "sha256": "b636bb11722a2ee267f93e1664b3d641d74e25f5760fb42faefd359900055d7b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Passage piéton entre des maisons",
+      "current_keywords": "quartier passage piéton maison jardin façade extérieur",
+      "visual_label": "Passage piéton entre des maisons",
+      "visual_keywords": [
+        "quartier",
+        "passage",
+        "piéton",
+        "maison",
+        "jardin",
+        "façade",
+        "extérieur"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/epicerie-cooperative.webp",
+      "sha256": "2a730d1d3dfe75b86d443fa6f616a6945103e01ce54d01d3247864ad094430c5",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Épicerie avec un îlot de fruits et légumes",
+      "current_keywords": "épicerie fruits légumes îlot rayons panier magasin intérieur",
+      "visual_label": "Épicerie avec un îlot de fruits et légumes",
+      "visual_keywords": [
+        "épicerie",
+        "fruits",
+        "légumes",
+        "îlot",
+        "rayons",
+        "panier",
+        "magasin",
+        "intérieur"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/mesange-bleue.webp",
+      "sha256": "11c9c1bfce6e4fec4b43aa5859c4402a951cd193f393e6c8c72f27c61f409ba8",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Mésange bleue perchée sur une branche",
+      "current_keywords": "mésange bleue oiseau branche plumage bleu jaune fond ivoire",
+      "visual_label": "Mésange bleue perchée sur une branche",
+      "visual_keywords": [
+        "mésange",
+        "bleue",
+        "oiseau",
+        "branche",
+        "plumage",
+        "bleu",
+        "jaune",
+        "fond",
+        "ivoire"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/plantes-chimpanze.webp",
+      "sha256": "0008ae4dacf2a11340a81b60a44ffcb632429fefd3813df7baffb9ca3e9973b7",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Assortiment de feuilles vertes",
+      "current_keywords": "feuilles vertes plantes rameau tiges végétaux fond ivoire",
+      "visual_label": "Assortiment de feuilles vertes",
+      "visual_keywords": [
+        "feuilles",
+        "vertes",
+        "plantes",
+        "rameau",
+        "tiges",
+        "végétaux",
+        "fond",
+        "ivoire"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/pierres-chauffees.webp",
+      "sha256": "322eb487538c871ba0c4695cb74f504676d304bd33796c81d214902d9d95dc36",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Galets lisses posés sur une assiette",
+      "current_keywords": "galets pierres lisses assiette chaleur gris jaune fond ivoire",
+      "visual_label": "Galets lisses posés sur une assiette",
+      "visual_keywords": [
+        "galets",
+        "pierres",
+        "lisses",
+        "assiette",
+        "chaleur",
+        "gris",
+        "jaune",
+        "fond",
+        "ivoire"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/eau-mer.webp",
+      "sha256": "b8c59ea84b5bce064893735fd8e5cc588c16ceb0b592154ad2494393f66e4f80",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Coupelle d’eau avec du sel et un coquillage",
+      "current_keywords": "eau sel mer coupelle verre coquillage fond ivoire",
+      "visual_label": "Coupelle d’eau avec du sel et un coquillage",
+      "visual_keywords": [
+        "eau",
+        "sel",
+        "mer",
+        "coupelle",
+        "verre",
+        "coquillage",
+        "fond",
+        "ivoire"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/velo-cargo-livraison.webp",
+      "sha256": "ad3acacbc3542afbfe7694aed285b345bdc14562f471d765caac98918bebc7eb",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Vélo cargo à caisse avant",
+      "current_keywords": "vélo vélo cargo caisse avant roues transport sans personne",
+      "visual_label": "Vélo cargo à caisse avant",
+      "visual_keywords": [
+        "vélo",
+        "vélo",
+        "cargo",
+        "caisse",
+        "avant",
+        "roues",
+        "transport",
+        "sans",
+        "personne"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/parc-quartier.webp",
+      "sha256": "c785167a1b8dd62007f4c9fc5c083b924348d95186e7c501f574132d04a4ecb1",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Allée d’un parc avec arbres et bancs",
+      "current_keywords": "parc allée arbres bancs pelouse promenade quartier piéton chien",
+      "visual_label": "Allée d’un parc avec arbres et bancs",
+      "visual_keywords": [
+        "parc",
+        "allée",
+        "arbres",
+        "bancs",
+        "pelouse",
+        "promenade",
+        "quartier",
+        "piéton",
+        "chien"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/cour-ecole-activite.webp",
+      "sha256": "8680c461eba70a302cfad147f83f976093dcc0fe168438cef01ea39b01742fbb",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Cour d’école avec deux plots",
+      "current_keywords": "cour école plots banc arbre bâtiment extérieur terrain",
+      "visual_label": "Cour d’école avec deux plots",
+      "visual_keywords": [
+        "cour",
+        "école",
+        "plots",
+        "banc",
+        "arbre",
+        "bâtiment",
+        "extérieur",
+        "terrain"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/atelier-cordes.webp",
+      "sha256": "35a889d5451c608418ed0b51055c24e9684533197aa54280d9e14a5f45c7ae65",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Salle avec des pupitres et des chaises vides",
+      "current_keywords": "pupitres chaises étui salle répétition fenêtre intérieur vide",
+      "visual_label": "Salle avec des pupitres et des chaises vides",
+      "visual_keywords": [
+        "pupitres",
+        "chaises",
+        "étui",
+        "salle",
+        "répétition",
+        "fenêtre",
+        "intérieur",
+        "vide"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/doggy-sac-boite.webp",
+      "sha256": "8fb74756b489184deda2407dfe768ec5b7725c5ee72d5ce0793158120efd1f4e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Sac et boîte en carton pour emporter un repas",
+      "current_keywords": "sac kraft boîte carton emballage nourriture emporter fond ivoire",
+      "visual_label": "Sac et boîte en carton pour emporter un repas",
+      "visual_keywords": [
+        "sac",
+        "kraft",
+        "boîte",
+        "carton",
+        "emballage",
+        "nourriture",
+        "emporter",
+        "fond",
+        "ivoire"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/assiette-et-plateau.webp",
+      "sha256": "58439fddf2e9beeceabd4bffd47f0d4f591d63a0e286f9210a036461dc8279a7",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Assiette blanche et plateau rectangulaire",
+      "current_keywords": "assiette blanche plateau rectangulaire vaisselle service fond ivoire",
+      "visual_label": "Assiette blanche et plateau rectangulaire",
+      "visual_keywords": [
+        "assiette",
+        "blanche",
+        "plateau",
+        "rectangulaire",
+        "vaisselle",
+        "service",
+        "fond",
+        "ivoire"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/facture-menu-restauration.webp",
+      "sha256": "dfc4355b9ec99d2bb8d902b2f3247b695f92b5c81e6b39de75e211324060dee8",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Facture et menu de restaurant en papier",
+      "current_keywords": "facture menu restaurant papier addition documents fond ivoire",
+      "visual_label": "Facture et menu de restaurant en papier",
+      "visual_keywords": [
+        "facture",
+        "menu",
+        "restaurant",
+        "papier",
+        "addition",
+        "documents",
+        "fond",
+        "ivoire"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/simulateur-conduite.webp",
+      "sha256": "7afc14d4545fb616158e45f6c7e36ae44baf288456e7c1ee0f7d335662efcb24",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Simulateur de conduite à trois écrans",
+      "current_keywords": "simulateur conduite volant écrans siège pédales route fond ivoire",
+      "visual_label": "Simulateur de conduite à trois écrans",
+      "visual_keywords": [
+        "simulateur",
+        "conduite",
+        "volant",
+        "écrans",
+        "siège",
+        "pédales",
+        "route",
+        "fond",
+        "ivoire"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/carte-routiere-pliee.webp",
+      "sha256": "66003035fe39378224b8fcd24fcf703a9f4804b53c902c88b8333226ef72bc6c",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Carte routière pliée en papier",
+      "current_keywords": "carte routière papier routes carte pliante fond ivoire",
+      "visual_label": "Carte routière pliée en papier",
+      "visual_keywords": [
+        "carte",
+        "routière",
+        "papier",
+        "routes",
+        "carte",
+        "pliante",
+        "fond",
+        "ivoire"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/voitures-miniature.webp",
+      "sha256": "5cc1da5194ee009b77020d64468f59954e9b3f9ad2e42210a09960cfe04d3d0e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Trois voitures miniatures alignées",
+      "current_keywords": "voitures miniatures jouets modèles automobile trois fond ivoire",
+      "visual_label": "Trois voitures miniatures alignées",
+      "visual_keywords": [
+        "voitures",
+        "miniatures",
+        "jouets",
+        "modèles",
+        "automobile",
+        "trois",
+        "fond",
+        "ivoire"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/journal-cartes-medias.webp",
+      "sha256": "8352dad4f951e64446095283bf7805eb537d76b7cbc64b63d9a4291a4238be19",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Petit journal couleur plié",
+      "current_keywords": "journal plié papier articles images publication médias",
+      "visual_label": "Petit journal couleur plié",
+      "visual_keywords": [
+        "journal",
+        "plié",
+        "papier",
+        "articles",
+        "images",
+        "publication",
+        "médias"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/micro-emission-radio.webp",
+      "sha256": "64c00c27b6f8a482ff623c560c8c878c8080c19019d0003fc7238d6a708182da",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Microphone sur trépied de table",
+      "current_keywords": "micro microphone trépied radio audio appareil fond ivoire",
+      "visual_label": "Microphone sur trépied de table",
+      "visual_keywords": [
+        "micro",
+        "microphone",
+        "trépied",
+        "radio",
+        "audio",
+        "appareil",
+        "fond",
+        "ivoire"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/ecran-blog-elections.webp",
+      "sha256": "230fd334b6d6c3aff64616f3daecd4c23375def4facb49b91f8d9978448f3beb",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Ordinateur portable ouvert sur une page web",
+      "current_keywords": "ordinateur portable écran page web article blog clavier",
+      "visual_label": "Ordinateur portable ouvert sur une page web",
+      "visual_keywords": [
+        "ordinateur",
+        "portable",
+        "écran",
+        "page",
+        "web",
+        "article",
+        "blog",
+        "clavier"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/chambre-famille-accueil.webp",
+      "sha256": "a65d196819659cb71f491cc9cf7a6e04230d9dc5363d92fb43e458e79f1e590e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Accueil d’un jeune dans une chambre de maison",
+      "current_keywords": "chambre maison accueil jeune adulte sac fenêtre lit intérieur",
+      "visual_label": "Accueil d’un jeune dans une chambre de maison",
+      "visual_keywords": [
+        "chambre",
+        "maison",
+        "accueil",
+        "jeune",
+        "adulte",
+        "sac",
+        "fenêtre",
+        "lit",
+        "intérieur"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/dortoir-lycee.webp",
+      "sha256": "ec633e3539c2cb021bd53f01af7f8e0b4362a7ad2fdf9496e1ed1cfca69125df",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Dortoir avec des lits simples",
+      "current_keywords": "dortoir chambre lits simples casiers intérieur fenêtre",
+      "visual_label": "Dortoir avec des lits simples",
+      "visual_keywords": [
+        "dortoir",
+        "chambre",
+        "lits",
+        "simples",
+        "casiers",
+        "intérieur",
+        "fenêtre"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/b1-lecture/prepare-voyage-classe.webp",
+      "sha256": "8fd32a577abcefa9250943a00df6d5644b923ccca704855adffa018165f4ee45",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "current_label": "Élèves devant une carte du monde",
+      "current_keywords": "élèves carte monde école table salle de classe groupe",
+      "visual_label": "Élèves devant une carte du monde",
+      "visual_keywords": [
+        "élèves",
+        "carte",
+        "monde",
+        "école",
+        "table",
+        "salle",
+        "de",
+        "classe",
+        "groupe"
+      ],
+      "review_note": "Illustration individuelle générée pour Doc-Prof dans le style TCF. Fichier contrôlé visuellement."
     }
   ]
 }

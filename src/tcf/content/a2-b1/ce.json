@@ -45,7 +45,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Trois paires de documents présentées à un guichet, dont fiche d’inscription et pièce d’identité fictive."
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/ecole.webp"
       },
       {
         "enonce": "Quand faut-il signer la feuille ?",
@@ -169,7 +170,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Trois scènes distinctes de l’oral, entretien, jeu de rôle et présentation d’un point de vue."
-        }
+        },
+        "image": "/lib/images/tcf/qcm-audit/qcm-a1-couloir-ecole.png"
       },
       {
         "sourceKey": "tcf-b1-ce-preparer-evaluation-orale-lecture-01",
@@ -264,6 +266,24 @@
           "lignes": {
             "nb_lignes": 2,
             "reponse_modele": "Une feuille blanche."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/vocabulaire/ecole-bureau/feuille-de-papier.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-cahier-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-ordinateur-dessine.webp"
+              }
+            ]
           }
         }
       },
@@ -367,6 +387,24 @@
           "lignes": {
             "nb_lignes": 2,
             "reponse_modele": "Les bouchons en plastique."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/bouchons-tri.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/sacs-ecole.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/papiers-inscription.webp"
+              }
+            ]
           }
         },
         "lecture": {
@@ -398,6 +436,24 @@
           "lignes": {
             "nb_lignes": 2,
             "reponse_modele": "À l’étage."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/lycee-casier-collecte.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/gare-bac-collecte.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/cour-bac-collecte.webp"
+              }
+            ]
           }
         },
         "lecture": {
@@ -429,6 +485,24 @@
           "lignes": {
             "nb_lignes": 2,
             "reponse_modele": "À aider à financer l’éducation d’un chien guide."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/chien-guide-entrainement.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/jeux-cour-ecole.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/sortie-ecole-autocar.webp"
+              }
+            ]
           }
         },
         "lecture": {
@@ -560,7 +634,8 @@
             "nb_lignes": 2,
             "reponse_modele": "Dans l’entrée principale."
           }
-        }
+        },
+        "image": "/lib/images/tcf/qcm-audit/qcm-delf2-lycee-exterieur.png"
       },
       {
         "sourceKey": "tcf-b1-ce-collecte-bouchons-lecture-03",
@@ -660,7 +735,8 @@
         "lecture": {
           "competence": "reformuler",
           "illustration": "Candidater auprès d’un hôtel, réserver une chambre et publier une annonce de formation."
-        }
+        },
+        "image": "/lib/images/tcf/qcm-audit/qcm-a1-hotel-facade.png"
       },
       {
         "enonce": "Quelle est la période du stage ?",
@@ -753,7 +829,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Trois paires de pièces jointes schématisées avec de courts titres pour distinguer les documents."
-        }
+        },
+        "image": "/lib/images/vocabulaire/argent-administration/dossier-administratif.webp"
       },
       {
         "enonce": "Que propose Camille pour la suite ?",
@@ -784,7 +861,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Entretien sur place, entretien à distance et début d’un stage."
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/hotel.webp"
       },
       {
         "sourceKey": "tcf-b1-ce-candidature-hotel-lecture-01",
@@ -1011,7 +1089,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Cours de ski et repas au restaurant, comparés aux activités des autres choix."
-        }
+        },
+        "image": "/lib/images/tcf/qcm-audit/b1-lecture/ski-station-neutre.webp"
       },
       {
         "enonce": "Pourquoi a-t-il annulé les activités ?",
@@ -1068,6 +1147,24 @@
           "lignes": {
             "nb_lignes": 2,
             "reponse_modele": "Ils skiaient."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/hiver-station-amis.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/restaurant-station-amis.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/nouvelle-station-amis.webp"
+              }
+            ]
           }
         },
         "lecture": {
@@ -1299,7 +1396,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Chambre individuelle et chambres à plusieurs lits si la question porte sur le type de chambre."
-        }
+        },
+        "image": "/lib/images/tcf/qcm-audit/b1-lecture/auberge-chambre-individuelle.webp"
       },
       {
         "enonce": "Quelles formules proposent à la fois du sport et des chambres partagées ?",
@@ -1670,7 +1768,8 @@
         "lecture": {
           "competence": "relier",
           "illustration": "Repas en terrasse et plats végétariens, à rattacher aux descriptions des restaurants."
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/restaurant.webp"
       },
       {
         "enonce": "Quel restaurant est calme mais demande un budget élevé ?",
@@ -1857,6 +1956,24 @@
           "lignes": {
             "nb_lignes": 2,
             "reponse_modele": "Une salle animée."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/restaurant-salle-animee.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/restaurant-salle-calme.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/restaurant-terrasse-exterieure.webp"
+              }
+            ]
           }
         }
       },
@@ -2040,7 +2157,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Grand puzzle en bois représentant l’Europe et deux autres projets d’ateliers."
-        }
+        },
+        "image": "/lib/images/tcf/qcm-audit/b1-lecture/origami-salle-atelier.webp"
       },
       {
         "enonce": "Qui accompagne les jeunes pendant l’atelier ?",
@@ -2102,7 +2220,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Bons d’achat et départ en court séjour, comparés aux récompenses des autres choix."
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/bureau-information.webp"
       },
       {
         "enonce": "Où faut-il s’adresser pour participer ?",
@@ -2177,7 +2296,8 @@
             "nb_lignes": 2,
             "reponse_modele": "Les bancs fabriqués et peints par les jeunes."
           }
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/atelier.webp"
       },
       {
         "sourceKey": "tcf-b1-ce-ateliers-citoyens-lecture-03",
@@ -10828,7 +10948,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Logements de centre-ville et de pleine nature, à comparer avec les lieux proposés."
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/chambre-hotes.webp"
       },
       {
         "enonce": "Quand quelqu’un accueille une famille, la plateforme lui verse un loyer.",
@@ -11419,7 +11540,8 @@
             "nb_lignes": 2,
             "reponse_modele": "Ce qu’il fait ou l’endroit où il se trouve."
           }
-        }
+        },
+        "image": "/lib/images/vocabulaire/technologie/telephone-portable.webp"
       },
       {
         "sourceKey": "tcf-abc-b1-ce-informer-02-lecture-05",
@@ -11578,7 +11700,8 @@
         "lecture": {
           "competence": "reformuler",
           "illustration": "Logements regroupés autour d’une maison commune, comparés à deux autres plans d’habitation."
-        }
+        },
+        "image": "/lib/images/tcf/qcm-audit/b1-lecture/habitat-vue-cour.webp"
       },
       {
         "enonce": "Le chantier s’est terminé en moins d’un an.",
@@ -11876,7 +11999,8 @@
             "nb_lignes": 2,
             "reponse_modele": "Un potager et un poulailler."
           }
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/maison.webp"
       },
       {
         "sourceKey": "tcf-abc-b1-ce-informer-03-lecture-06",
@@ -12245,7 +12369,8 @@
         },
         "type_reponse": "lignes",
         "nb_lignes": 2,
-        "reponse_modele": "Il peut encaisser les achats, ranger les rayons ou poser des étiquettes. Deux exemples suffisent."
+        "reponse_modele": "Il peut encaisser les achats, ranger les rayons ou poser des étiquettes. Deux exemples suffisent.",
+        "image": "/lib/images/tcf/qcm-audit/b1-lecture/epicerie-cooperative.webp"
       },
       {
         "sourceKey": "tcf-abc-b1-ce-informer-04-lecture-03",
@@ -13020,7 +13145,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Appel et rencontre, comparés à des échanges écrits."
-        }
+        },
+        "image": "/lib/images/vocabulaire/technologie/telephone-portable.webp"
       },
       {
         "enonce": "Dans quelle situation un message peut-il faire particulièrement plaisir ?",
@@ -13376,7 +13502,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Trois situations de voisinage, dont un bruit gênant dans un logement."
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/entree-maison.webp"
       },
       {
         "enonce": "Que remarque la sociologue chez les voisins qui échangent souvent ?",
@@ -13552,7 +13679,8 @@
             "nb_lignes": 2,
             "reponse_modele": "Un café ou un repas partagé."
           }
-        }
+        },
+        "image": "/lib/images/tcf/qcm-audit/qcm-hist1-discussion-boites-voisins.png"
       },
       {
         "sourceKey": "tcf-abc-b1-ce-informer-07-lecture-04",
@@ -13699,7 +13827,8 @@
         "lecture": {
           "competence": "reformuler",
           "illustration": "Un atelier de cuisine, un objet-cadeau et un achat matériel."
-        }
+        },
+        "image": "/lib/images/vocabulaire/actions/cafe-entre-amis.webp"
       },
       {
         "enonce": "Quel effet personnel peut avoir une nouvelle expérience ?",
@@ -13889,7 +14018,8 @@
         },
         "type_reponse": "lignes",
         "nb_lignes": 2,
-        "reponse_modele": "Une sortie, un atelier ou un voyage."
+        "reponse_modele": "Une sortie, un atelier ou un voyage.",
+        "image": "/lib/images/tcf/qcm-audit/extension573-carte-cadeau.webp"
       },
       {
         "sourceKey": "tcf-abc-b1-ce-informer-08-lecture-02",
@@ -14048,7 +14178,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Recherche de terrain sur des chimpanzés, comparée à deux autres situations de recherche."
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/foret.webp"
       },
       {
         "enonce": "Ces comportements étaient déjà observés dans l’Antiquité.",
@@ -14106,7 +14237,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Mésange qui apporte des herbes dans son nid et deux autres emplacements."
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/jardin.webp"
       },
       {
         "enonce": "Sur quoi porte la discipline présentée ?",
@@ -14221,6 +14353,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "Des éléphants."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "1",
+                "image": "/lib/images/tcf/qcm-audit/vocab-elephant.webp",
+                "correct": true
+              },
+              {
+                "id": "2",
+                "image": "/lib/images/tcf/qcm-audit/vocab-dauphin.webp"
+              },
+              {
+                "id": "3",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/mesange-bleue.webp"
+              }
+            ]
           }
         },
         "lecture": {
@@ -14301,6 +14451,24 @@
           "lignes": {
             "nb_lignes": 2,
             "reponse_modele": "Certaines plantes."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/plantes-chimpanze.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/pierres-chauffees.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/eau-mer.webp"
+              }
+            ]
           }
         }
       },
@@ -14718,6 +14886,24 @@
           "lignes": {
             "nb_lignes": 2,
             "reponse_modele": "L’avion."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-avion-ivoire.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/velo-cargo-livraison.webp"
+              }
+            ]
           }
         }
       },
@@ -15075,6 +15261,24 @@
           "lignes": {
             "nb_lignes": 2,
             "reponse_modele": "Un vélo."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-vtt-ivoire.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/vocabulaire/transports/voiture.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-scooter-ivoire.png"
+              }
+            ]
           }
         }
       },
@@ -15329,7 +15533,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Comparaison d’un sol arboré qui absorbe l’eau et d’un sol imperméable."
-        }
+        },
+        "image": "/lib/images/tcf/qcm-audit/co834-pluie-dessinee.webp"
       },
       {
         "enonce": "Quel rôle social jouent les parcs ?",
@@ -15505,7 +15710,8 @@
         },
         "type_reponse": "lignes",
         "nb_lignes": 2,
-        "reponse_modele": "On peut s’y promener et s’y reposer."
+        "reponse_modele": "On peut s’y promener et s’y reposer.",
+        "image": "/lib/images/tcf/qcm-audit/b1-lecture/parc-quartier.webp"
       },
       {
         "sourceKey": "tcf-abc-b1-ce-informer-12-lecture-04",
@@ -15676,7 +15882,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Une illustratrice au travail et les autres métiers proposés."
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/cinema.webp"
       },
       {
         "enonce": "Comment son père cache-t-il ses émotions ?",
@@ -15918,7 +16125,8 @@
             "nb_lignes": 2,
             "reponse_modele": "Elle peint."
           }
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/musee.webp"
       },
       {
         "sourceKey": "tcf-abc-b1-ce-informer-13-lecture-03",
@@ -16626,7 +16834,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Une promenade de détente et deux activités différentes."
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/salle-de-pause.webp"
       },
       {
         "enonce": "D’après l’article, un rythme régulier peut faciliter le sommeil.",
@@ -17679,7 +17888,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Croquis exposés au mur et deux autres façons d’aménager une pièce."
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/salon.webp"
       },
       {
         "enonce": "Que veut montrer l’auteur avec les exemples de dessin et de musique ?",
@@ -17842,6 +18052,24 @@
           "lignes": {
             "nb_lignes": 2,
             "reponse_modele": "Son instrument."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/vocabulaire/musique/violon.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/vocabulaire/vetements/tablier.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/vocabulaire/vetements/baskets.webp"
+              }
+            ]
           }
         }
       },
@@ -18440,7 +18668,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Mangas et deux autres types de lecture, avec des couvertures originales."
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/librairie.webp"
       },
       {
         "enonce": "Que fait au moins la moitié des jeunes interrogés pendant certaines lectures ?",
@@ -18950,7 +19179,8 @@
         },
         "type_reponse": "lignes",
         "nb_lignes": 2,
-        "reponse_modele": "Courir, sauter, lancer ou danser. Deux exemples suffisent."
+        "reponse_modele": "Courir, sauter, lancer ou danser. Deux exemples suffisent.",
+        "image": "/lib/images/tcf/qcm-audit/b1-lecture/cour-ecole-activite.webp"
       },
       {
         "sourceKey": "tcf-abc-b1-ce-discuter-08-lecture-04",
@@ -19335,7 +19565,8 @@
         },
         "type_reponse": "lignes",
         "nb_lignes": 2,
-        "reponse_modele": "Quelques instruments à cordes."
+        "reponse_modele": "Quelques instruments à cordes.",
+        "image": "/lib/images/tcf/qcm-audit/b1-lecture/atelier-cordes.webp"
       },
       {
         "sourceKey": "tcf-abc-b1-ce-discuter-09-lecture-04",
@@ -19652,6 +19883,24 @@
           "lignes": {
             "nb_lignes": 1,
             "reponse_modele": "La planche à roulettes."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "1",
+                "image": "/lib/images/vocabulaire/sports/skateboard.webp",
+                "correct": true
+              },
+              {
+                "id": "2",
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-tramway-ivoire.png"
+              },
+              {
+                "id": "3",
+                "image": "/lib/images/tcf/qcm-audit/qcm-a1-velo-electrique.png"
+              }
+            ]
           }
         },
         "lecture": {
@@ -19732,7 +19981,8 @@
         },
         "type_reponse": "lignes",
         "nb_lignes": 2,
-        "reponse_modele": "La trottinette et la planche à roulettes."
+        "reponse_modele": "La trottinette et la planche à roulettes.",
+        "image": "/lib/images/tcf/co/bg/bureau.webp"
       },
       {
         "sourceKey": "tcf-abc-b1-ce-discuter-10-lecture-05",
@@ -20296,7 +20546,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Client emportant une boîte de restes et deux autres gestes à la fin du repas."
-        }
+        },
+        "image": "/lib/images/tcf/qcm-audit/qcm-delf100-table-restaurant-milieu.png"
       },
       {
         "enonce": "On peut adapter certains plats pour les réchauffer à la maison.",
@@ -20505,6 +20756,24 @@
           "lignes": {
             "nb_lignes": 2,
             "reponse_modele": "Un sac ou une boîte."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/doggy-sac-boite.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/assiette-et-plateau.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/facture-menu-restauration.webp"
+              }
+            ]
           }
         }
       },
@@ -21236,7 +21505,8 @@
         },
         "type_reponse": "lignes",
         "nb_lignes": 2,
-        "reponse_modele": "Apporter un petit cadeau."
+        "reponse_modele": "Apporter un petit cadeau.",
+        "image": "/lib/images/tcf/co/bg/apero.webp"
       },
       {
         "sourceKey": "tcf-abc-b1-ce-blanc-1-texte-3-lecture-03",
@@ -21640,6 +21910,24 @@
           "lignes": {
             "nb_lignes": 2,
             "reponse_modele": "Des simulateurs."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/simulateur-conduite.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/carte-routiere-pliee.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/voitures-miniature.webp"
+              }
+            ]
           }
         }
       },
@@ -22383,7 +22671,8 @@
         },
         "type_reponse": "lignes",
         "nb_lignes": 2,
-        "reponse_modele": "Des lectures, des ateliers ou des rencontres avec des auteurs. Deux exemples suffisent."
+        "reponse_modele": "Des lectures, des ateliers ou des rencontres avec des auteurs. Deux exemples suffisent.",
+        "image": "/lib/images/tcf/co/bg/bibliotheque.webp"
       },
       {
         "sourceKey": "tcf-abc-b1-ce-blanc-3-texte-2-lecture-06",
@@ -23516,6 +23805,24 @@
           "lignes": {
             "nb_lignes": 2,
             "reponse_modele": "Un petit journal."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/journal-cartes-medias.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/micro-emission-radio.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/ecran-blog-elections.webp"
+              }
+            ]
           }
         }
       },
@@ -23828,7 +24135,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Préparatifs du voyage et autres tâches distinctes, représentés en trois scènes."
-        }
+        },
+        "image": "/lib/images/vocabulaire/voyage/valise.webp"
       },
       {
         "enonce": "Les élèves prévoient de faire partir un groupe plus petit si la somme ne suffit pas.",
@@ -23953,6 +24261,24 @@
           "lignes": {
             "nb_lignes": 2,
             "reponse_modele": "Dans les familles de leurs correspondants."
+          },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/chambre-famille-accueil.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-chambre-hotel-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/b1-lecture/dortoir-lycee.webp"
+              }
+            ]
           }
         }
       },
@@ -23978,7 +24304,8 @@
         },
         "type_reponse": "lignes",
         "nb_lignes": 2,
-        "reponse_modele": "Des spectacles et des ventes de pâtisseries."
+        "reponse_modele": "Des spectacles et des ventes de pâtisseries.",
+        "image": "/lib/images/tcf/qcm-audit/b1-lecture/prepare-voyage-classe.webp"
       },
       {
         "sourceKey": "tcf-delf-b1-scolaire-web-ce-voyage-scolaire-etats-unis-lecture-07",
@@ -24238,7 +24565,8 @@
         "lecture": {
           "competence": "reperer",
           "illustration": "Offre réunissant plusieurs produits d’une même marque et autres formes de réduction."
-        }
+        },
+        "image": "/lib/images/tcf/co/bg/supermarche.webp"
       },
       {
         "enonce": "Un programme de fidélité peut proposer des offres différentes selon les achats de chaque client.",
@@ -24371,7 +24699,8 @@
         },
         "type_reponse": "lignes",
         "nb_lignes": 2,
-        "reponse_modele": "Le client paie un produit et reçoit un deuxième produit gratuitement."
+        "reponse_modele": "Le client paie un produit et reçoit un deuxième produit gratuitement.",
+        "image": "/lib/images/tcf/co/bg/magasin.webp"
       },
       {
         "sourceKey": "tcf-abc-b1-ce-controle-promotions-lecture-05",
