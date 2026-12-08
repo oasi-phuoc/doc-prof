@@ -754,7 +754,7 @@ export function LibreActivityEditor({
           bankId={activeBlock.tcfBankId}
           shownId={activeSheet?.blocks[safeBlockIndex]?.items.find((item) => item.tcfExerciseId)?.tcfExerciseId}
           questionCount={activeBlock.tcfQuestionCount}
-          cfr={activeSheet?.domain === 'tcf-cfr'}
+          domain={activeSheet?.domain}
           hideQuestions={Boolean(cfrMatching)}
           assessment={frenchAssessment ?? undefined}
           questionPoints={frenchAssessment ? undefined : activeBlock.tcfQuestionPoints}

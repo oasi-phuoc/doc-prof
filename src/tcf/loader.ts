@@ -1,13 +1,15 @@
 import { normalizeEditorialBank } from './editorial-json.mjs'
-import { TCF_NIVEAUX, tcfPosition, tcfSlotShownInMenu, type TcfSlotMeta } from './catalog'
+import { TCF_CSC_DOMAIN, TCF_NIVEAUX, tcfPosition, tcfSlotShownInMenu, type TcfSlotMeta } from './catalog'
+import CSC_QUESTIONS from './content/ce-csc-questions.json'
 import {
   tcfCeEntriesWithTag,
   tcfCeTagForSlot,
   tcfPeEntriesWithAnyTag,
   tcfPeTagsForSlot,
+  type TcfCeTag,
 } from './content-tags'
 import { isTcfExerciseShape, validateTcfExercise } from './validate'
-import type { TcfCompetence, TcfExercise, TcfNiveau, TcfTypeExercice } from './types'
+import type { TcfCompetence, TcfExercise, TcfNiveau, TcfQuestion, TcfTypeExercice } from './types'
 
 /**
  * Banques TCF : `src/tcf/content/{a0-a1,a1-a2,a2-b1}/{ce,co,pe,po}.json`.
@@ -45,18 +47,38 @@ function loadAll(): TcfExercise[] {
 }
 
 const BANK: readonly TcfExercise[] = loadAll()
+const cscQuestions = CSC_QUESTIONS as Readonly<Partial<Record<string, {
+  tag?: TcfCeTag
+  questions: TcfQuestion[]
+}>>>
+const CSC_READING_BANK = new Map(BANK.flatMap((exercise) => {
+  const additions = cscQuestions[exercise.id]
+  if (exercise.competence !== 'CE' || exercise.niveau !== 'A0-A1' || !additions?.questions.length) return []
+  const expanded = { ...exercise, questions: [...exercise.questions, ...additions.questions],
+    ...(additions.tag ? { tags: [...exercise.tags ?? [], additions.tag] } : {}) }
+  const { errors } = validateTcfExercise(expanded)
+  if (errors.length) {
+    console.warn(`[TCF CSC] ${exercise.id} : ${errors.join(' ')}`)
+    return []
+  }
+  return [[exercise.id, expanded] as const]
+}))
+
+const exerciseForDomain = (exercise: TcfExercise, domain?: string): TcfExercise =>
+  domain === TCF_CSC_DOMAIN ? CSC_READING_BANK.get(exercise.id) ?? exercise : exercise
 
 export function tcfBank(
   niveau: TcfNiveau,
   competence?: TcfCompetence,
   typeExercice?: TcfTypeExercice,
+  domain?: string,
 ): TcfExercise[] {
   return BANK.filter(
     (ex) =>
       ex.niveau === niveau &&
       (competence == null || ex.competence === competence) &&
       (typeExercice == null || ex.type_exercice === typeExercice),
-  )
+  ).map((exercise) => exerciseForDomain(exercise, domain))
 }
 
 /** Tous niveaux confondus (A0-A1, A1-A2, A2-B1), dans l’ordre des niveaux. */
@@ -76,6 +98,7 @@ export function tcfCoBankForLevel(niveau: TcfNiveau, sameLevel = false): TcfExer
 export function tcfSlotBank(
   niveau: TcfNiveau | readonly TcfNiveau[],
   slot: TcfSlotMeta,
+  domain?: string,
 ): TcfExercise[] {
   const niveaux = typeof niveau === 'string' ? [niveau] : niveau
   if (slot.competence === 'PE' && slot.numero != null) {
@@ -83,7 +106,7 @@ export function tcfSlotBank(
       .filter((n) => tcfSlotShownInMenu(slot.typeId, n))
       .flatMap((n) => tcfPeEntriesWithAnyTag(tcfBank(n, 'PE'), tcfPeTagsForSlot(slot.numero, n)))
   }
-  const pool = niveaux.flatMap((n) => tcfBank(n, slot.competence))
+  const pool = niveaux.flatMap((n) => tcfBank(n, slot.competence, undefined, domain))
   if (slot.competence === 'CE') {
     const tag = tcfCeTagForSlot(slot.numero)
     return tag ? tcfCeEntriesWithTag(pool, tag) : pool
@@ -94,6 +117,7 @@ export function tcfSlotBank(
   return pool
 }
 
-export function tcfExerciseById(id: string | undefined): TcfExercise | undefined {
-  return id ? BANK.find((ex) => ex.id === id) : undefined
+export function tcfExerciseById(id: string | undefined, domain?: string): TcfExercise | undefined {
+  const exercise = id ? BANK.find((ex) => ex.id === id) : undefined
+  return exercise && exerciseForDomain(exercise, domain)
 }

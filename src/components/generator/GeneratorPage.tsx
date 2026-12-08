@@ -1056,6 +1056,7 @@ export function GeneratorPage({
     printName: ficheRef?.name ?? openedFiche?.name,
     pageOverflow: usesWorksheetPageLimit(activePage.domain) && questionsOverflow,
     printCorrections,
+    correctionFontScale: fontSizes.default / DEFAULT_BASE_FONT_SIZE,
     documentActionsTarget,
     pdfFeedbackTarget,
     onSaveFiche: () => {

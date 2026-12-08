@@ -9,6 +9,7 @@ import {
 } from './audio-bank'
 import { associationThemedDecoyImages } from './association-image-themes'
 import { resolveTcfAudioReference } from './audio-replacements'
+import { TCF_NIVEAUX } from './catalog'
 import {
   tcfCoConsigneForType,
 } from './consignes'
@@ -425,6 +426,7 @@ export function drawTcfSeries(
   niveau: TcfNiveau,
   competence: TcfCompetence,
   typeExercice: TcfTypeExercice,
+  domain?: string,
 ): TcfExercise {
   const rng = createRng(randomSeed())
   const blank = () =>
@@ -454,8 +456,8 @@ export function drawTcfSeries(
     return source ? withNiveau(source, niveau) : blank()
   }
 
-  const here = tcfBank(niveau, competence, typeExercice)
-  const any = tcfBankAllLevels(competence).filter((ex) => ex.type_exercice === typeExercice)
-  const source = shuffle(rng, here.length ? here : any)[0]
+  const here = tcfBank(niveau, competence, typeExercice, domain)
+  const pool = here.length ? here : TCF_NIVEAUX.flatMap(({ id }) => tcfBank(id, competence, typeExercice, domain))
+  const source = shuffle(rng, pool)[0]
   return source ? withNiveau(source, niveau) : blank()
 }

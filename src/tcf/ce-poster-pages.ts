@@ -1,7 +1,7 @@
 import type { MathItem, WorksheetBlock, WorksheetPage } from '@/math/types'
 import { headingForSlice } from '@/math/page-break-heading'
 import { ceArtFor } from './ce-art'
-import { TCF_CE_DEFAULT_QUESTIONS, TCF_CFR_CE_DEFAULT_QUESTIONS } from './ce-questions'
+import { TCF_CE_DEFAULT_QUESTIONS, TCF_CFR_CE_DEFAULT_QUESTIONS, TCF_CSC_CE_DEFAULT_QUESTIONS } from './ce-questions'
 import { isAssociationAnnonce } from './association-documents'
 import { cfrMatchingFor } from './cfr-ce-documents'
 
@@ -28,6 +28,8 @@ export function paginateCePosters(sheet: WorksheetPage): WorksheetPage[] | null 
   const isExpandedReading = ({ items: [item, ...questions] }: WorksheetBlock) => {
     if (item?.tcf?.kind !== 'support' || item.tcf.exercise.competence !== 'CE') return false
     const { exercise, ceCfrDocument } = item.tcf
+    if (sheet.domain === 'tcf-csc') return exercise.questions.length > TCF_CSC_CE_DEFAULT_QUESTIONS &&
+      !(exercise.type_exercice === 'annonce' && isAssociationAnnonce(exercise))
     return sheet.domain === 'tcf-b1' && (item.tcf.ceFormat === 'falc' || questions.some(question => b1QuestionWeight(question) > 2) ||
       exercise.questions.length > TCF_CE_DEFAULT_QUESTIONS && exercise.questions.some(question => question.lecture)) ||
       sheet.domain === 'tcf-cfr' && ceCfrDocument == null &&

@@ -1,5 +1,8 @@
 import type { WorksheetPage } from '@/math/types'
+import CSC_ORAL_VARIANTS from './content/po-csc-variants.json'
 import type { TcfPoImageInteraction, TcfRepliqueLocuteur } from './types'
+
+const cscOralVariants: Readonly<Partial<Record<string, Partial<Record<string, string>>>>> = CSC_ORAL_VARIANTS
 
 /** Interactions d’une feuille, pour le corrigé sur page séparée. */
 export function imageInteractionsOf(page: WorksheetPage | undefined): TcfPoImageInteraction[] {
@@ -60,17 +63,59 @@ const simplePhrases = new Map<string, string[]>([
     ['On commence entre 8 h et 9 h.', 'On finit entre 17 h et 18 h.']],
 ])
 
+function simpleLines(text: string): string[] {
+  return [...frenchSentences.segment(text.replace(/\s+/g, ' '))].flatMap(({ segment }) => {
+    const sentence = segment.trim()
+    return simplePhrases.get(sentence) ?? [sentence]
+  })
+}
+
+export type InteractionTurn = {
+  number: number
+  speaker: TcfRepliqueLocuteur
+  lines: string[]
+  alternatives?: string[][]
+}
+
 /** Un numéro par tour de parole, commun aux deux rôles. */
-export function interactionTurns(exercise: TcfPoImageInteraction) {
-  const turns: { number: number; speaker: TcfRepliqueLocuteur; lines: string[] }[] = []
+export function interactionTurns(exercise: TcfPoImageInteraction, includeAlternatives = false): InteractionTurn[] {
+  const cscVariants = includeAlternatives ? cscOralVariants[exercise.id] : undefined
+  const turns: InteractionTurn[] = []
   for (const { locuteur, texte, variantes } of exercise.support.repliques) {
     const text = texte.trim() || variantes?.find(variant => variant.trim())?.trim()
     if (!text) continue
-    const lines = [...frenchSentences.segment(text.replace(/\s+/g, ' '))].flatMap(({ segment }) => {
-      const sentence = segment.trim()
-      return simplePhrases.get(sentence) ?? [sentence]
-    })
-    turns.push({ number: turns.length + 1, speaker: locuteur, lines })
+    const lines = simpleLines(text)
+    const seen = new Set<string>([lines.join(' ')])
+    const cscVariant = cscVariants?.[text] ?? ''
+    const alternatives = includeAlternatives ? [cscVariant, ...variantes ?? []].flatMap((variant) => {
+      if (!variant.trim()) return []
+      const phrases = simpleLines(variant.trim())
+      const key = phrases.join(' ')
+      if (seen.has(key)) return []
+      seen.add(key)
+      return [phrases]
+    }) : undefined
+    turns.push({ number: turns.length + 1, speaker: locuteur, lines, alternatives })
   }
   return turns
+}
+
+export function interactionCorrectionPages(exercise: TcfPoImageInteraction, speaker: TcfRepliqueLocuteur, csc: boolean, fontScale = 1): InteractionTurn[][] {
+  const turns = interactionTurns(exercise, csc).filter((turn) => turn.speaker === speaker)
+  if (!csc) return [turns]
+  const pages: InteractionTurn[][] = [[]]
+  const scale = Math.max(1, fontScale)
+  const pageBudget = Math.floor(24 / scale)
+  let remaining = pageBudget
+  for (const turn of turns) {
+    const cost = 1 + (turn.alternatives?.length ? 1 : 0) + [...turn.lines, ...(turn.alternatives?.flat() ?? [])]
+      .reduce((lines, phrase) => lines + Math.max(1, Math.ceil(phrase.length * scale / 55)), 0)
+    if (cost > remaining && pages.at(-1)!.length) {
+      pages.push([])
+      remaining = pageBudget
+    }
+    pages.at(-1)!.push(turn)
+    remaining -= cost
+  }
+  return pages
 }

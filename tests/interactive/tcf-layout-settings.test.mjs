@@ -53,14 +53,14 @@ try {
     assert.ok(sheets[0].items.find(item => item.tcf?.kind === 'informations').tcf.pointsByCompetence.PO > 0)
   })
 
-  await test('CE defaults to five questions, with an explicit choice up to the full source', () => {
+  await test('CE defaults to six questions for CSC and CFR and five for TPF', () => {
     const slot = tcfSlotByTypeId['tcf-ce-ex-4']
     for (const [domain, difficulty, level] of [['tcf-csc', 'facile', 'A0-A1'], ['tcf-cfr', 'moyen', 'A1-A2'], ['tpf', 'moyen', 'A1-A2']]) {
-      const full = tcfSlotBank(level, slot).find(ex => ex.questions.length > 5)
+      const full = tcfSlotBank(level, slot, domain).find(ex => ex.questions.length > 6)
       assert(full)
       const snapshot = structuredClone(full)
-      const config = { ...base, domain, difficulty, topic: 'tcf-ce', exerciseType: slot.typeId, tcfBankId: full.id }
-      assert.equal(resolveTcfExercise(config, createRng(42)).questions.length, 5)
+      const config = { ...base, domain, difficulty, topic: 'tcf-ce', exerciseType: slot.typeId, tcfBankId: full.id, tcfAudioPickMode: 'libre' }
+      assert.equal(resolveTcfExercise(config, createRng(42)).questions.length, domain === 'tpf' ? 5 : 6)
       assert.equal(resolveTcfExercise({ ...config, tcfQuestionCount: full.questions.length }, createRng(42)).questions.length, full.questions.length)
       assert.equal(limitTcfCeQuestions(full, 2).questions.length, 2)
       assert.deepEqual(full, snapshot)

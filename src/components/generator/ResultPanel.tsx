@@ -15,7 +15,7 @@ import type { A5WorksheetPair } from '@/components/generator/sheet-format'
 import { DualA5Sheet, WorksheetSheet } from '@/components/generator/WorksheetSheet'
 import { InteractionCorrigeSheet } from '@/components/tcf/InteractionCorrigeSheet'
 import { TranscriptionAppendixSheet } from '@/components/tcf/TranscriptionAppendixSheet'
-import { imageInteractionsOf } from '@/tcf/interaction-lines'
+import { imageInteractionsOf, interactionCorrectionPages, type InteractionTurn } from '@/tcf/interaction-lines'
 import type { TcfPoImageInteraction, TcfRepliqueLocuteur } from '@/tcf/types'
 import {
   collectWorksheetTranscriptions,
@@ -35,7 +35,8 @@ type PdfExportProgress = 'preparing' | 'browser-print' | { page: number; total: 
 
 type CorrectionAppendix =
   | { kind: 'pe'; evaluation: PeEvaluation; afterSheet: number }
-  | { kind: 'po'; exercise: TcfPoImageInteraction; speaker: TcfRepliqueLocuteur; afterSheet: number }
+  | { kind: 'po'; exercise: TcfPoImageInteraction; speaker: TcfRepliqueLocuteur; turns: InteractionTurn[]
+      csc: boolean; part: number; afterSheet: number }
 
 type PreviewAppendix = CorrectionAppendix | { kind: 'transcription'; index: number }
 
@@ -68,6 +69,7 @@ export type ResultPanelProps = {
   printName?: string
   pageOverflow?: boolean
   printCorrections: boolean
+  correctionFontScale: number
   documentActionsTarget: HTMLDivElement | null
   documentMode?: ReactNode
   pdfFeedbackTarget: HTMLDivElement | null
@@ -150,6 +152,7 @@ export function ResultPanel({
   printName,
   pageOverflow,
   printCorrections,
+  correctionFontScale,
   documentActionsTarget,
   documentMode,
   pdfFeedbackTarget,
@@ -225,15 +228,18 @@ export function ResultPanel({
           pages.set(`pe:${evaluation.id}:${evaluation.title}`, { kind: 'pe', evaluation, afterSheet })
         }
         for (const exercise of imageInteractionsOf(sheet)) {
+          const csc = sheet.domain === 'tcf-csc'
           for (const speaker of ['examinateur', 'eleve'] as const) {
             const key = `po:${exercise.id}:${speaker}`
-            if (!pages.has(key)) pages.set(key, { kind: 'po', exercise, speaker, afterSheet })
+            if (pages.has(`${key}:0`)) continue
+            interactionCorrectionPages(exercise, speaker, csc, correctionFontScale).forEach((turns, part) =>
+              pages.set(`${key}:${part}`, { kind: 'po', exercise, speaker, turns, csc, part, afterSheet }))
           }
         }
       }
     })
     return [...pages.values()]
-  }, [physicalSheets])
+  }, [physicalSheets, correctionFontScale])
   const previewCorrections = useMemo(() => {
     if (sheetProps.mode !== 'answers') return null
     const groups: PreviewAppendix[][] = physicalSheets.map(() => [])
@@ -360,6 +366,9 @@ export function ResultPanel({
           <InteractionCorrigeSheet
             exercise={appendix.exercise}
             speaker={appendix.speaker}
+            turns={appendix.turns}
+            csc={appendix.csc}
+            continuation={appendix.part > 0}
             pageNumber={group.pageNumber + offset + 1}
             totalPages={corrigeTotalPages}
             reference={chromeProps.institutional.reference}
@@ -431,9 +440,12 @@ export function ResultPanel({
                 <PeEvaluationSheet key={`print-pe-${page.evaluation.id}-${i}`} evaluation={page.evaluation} />
               ) : (
                 <InteractionCorrigeSheet
-                  key={`print-po-${page.exercise.id}-${page.speaker}`}
+                  key={`print-po-${page.exercise.id}-${page.speaker}-${page.part}`}
                   exercise={page.exercise}
                   speaker={page.speaker}
+                  turns={page.turns}
+                  csc={page.csc}
+                  continuation={page.part > 0}
                   pageNumber={total + i + 1}
                   totalPages={correctionTotal}
                   reference={chromeProps.institutional.reference}

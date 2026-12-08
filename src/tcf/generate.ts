@@ -27,7 +27,7 @@ import { refreshCscCeSupport } from './ce-falc'
 import { reglementExercise, TCF_REGLEMENT_INSTRUCTION, TCF_REGLEMENT_TYPE } from './ce-reglement'
 import { tcfAudioSrc } from './media'
 import { threeThemeImageSrc } from './three-themes-images'
-import { limitTcfCeQuestions, TCF_CFR_CE_DEFAULT_QUESTIONS } from './ce-questions'
+import { limitTcfCeQuestions, tcfCeDefaultQuestionCount } from './ce-questions'
 import { drawTpfPlacementExercise } from './tpf-content'
 import { TPF_PLACEMENT_TASKS, tpfPlacementTask } from './tpf-placement'
 import { tcfCoConsigneForExercise, tcfCoConsigneForSlot, tcfCoConsigneForType, tcfPeConsigne } from './consignes'
@@ -650,10 +650,8 @@ function finishTcfExercise(
   if (config.domain === TCF_CSC_DOMAIN && ex.competence === 'CE') ex = refreshCscCeSupport(ex)
   // CE non édité : appliquer le nombre de questions choisi (ordre banque).
   const limited = !edited && ex.competence === 'CE'
-    ? config.domain === 'tcf-cfr'
-      ? limitCfrReadingPair(ex, config.tcfQuestionCount) ??
-        limitTcfCeQuestions(ex, config.tcfQuestionCount, TCF_CFR_CE_DEFAULT_QUESTIONS)
-      : limitTcfCeQuestions(ex, config.tcfQuestionCount)
+    ? (config.domain === 'tcf-cfr' ? limitCfrReadingPair(ex, config.tcfQuestionCount) : undefined) ??
+      limitTcfCeQuestions(ex, config.tcfQuestionCount, tcfCeDefaultQuestionCount(config.domain))
     : ex
   return withQuestionPoints(limited, config.tcfQuestionPoints)
 }
@@ -717,7 +715,7 @@ export function resolveTcfExercise(config: PageConfig, rng: Rng): TcfExercise | 
       emptyTcfExercise(niveau, 'CO', 'images_a_reconnaitre', tcfExerciseId(niveau, 'CO', 5))
     return withQuestionPoints(composed, config.tcfQuestionPoints)
   }
-  const bank = slot ? tcfSlotBank(niveau, slot) : tcfBank(niveau, competence, legacy!.typeExercice)
+  const bank = slot ? tcfSlotBank(niveau, slot, config.domain) : tcfBank(niveau, competence, legacy!.typeExercice, config.domain)
   // CE / PE tagués : pas de filtre scénario. Libre = id épinglé ; Aléatoire = tirage dans le pool tagué.
   const taggedSlot =
     competence === 'CE' || (competence === 'PE' && slot?.numero != null)
@@ -735,7 +733,7 @@ export function resolveTcfExercise(config: PageConfig, rng: Rng): TcfExercise | 
     return finishTcfExercise(source, config, false)
   }
 
-  const pinned = tcfExerciseById(config.tcfBankId)
+  const pinned = tcfExerciseById(config.tcfBankId, config.domain)
   if (pinned?.competence === competence && tcfExerciseAllowedAtLevel(pinned, niveau, sameLevel)) {
     return finishTcfExercise(pinned, config, false)
   }

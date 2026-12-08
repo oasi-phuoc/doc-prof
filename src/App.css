@@ -1089,6 +1089,7 @@ html.is-margin-facing .worksheet-sheet.is-jeux.sheet-even{padding:10mm 12mm 8mm}
   flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;
   font-size:calc(13pt * var(--app-font-scale, 1));
 }
+[data-worksheet-domain="tcf-csc"] > .sheet-body:has(+ .doc-footer){margin-block-end:25px}
 /* Aperçu : chips dans la marge (overflow visible) ; le cadre .a4-frame clippe le surplus. */
 .a4-frame .sheet-body{overflow:visible;max-width:100%;min-width:0}
 .sheet-body .exercise-grid{
@@ -5138,9 +5139,11 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-interaction-turns{
   margin:0;padding-inline-start:2em;font-size:calc(16pt * var(--app-font-scale,1));line-height:1.4
 }
-.tcf-interaction-turns li{margin-bottom:3mm;padding-inline-start:.25em;break-inside:avoid}
-.tcf-interaction-turns li::marker{font-weight:700;color:var(--purple)}
+.tcf-interaction-turns > li{margin-bottom:3mm;padding-inline-start:.25em;break-inside:avoid}
+.tcf-interaction-turns > li::marker{font-weight:700;color:var(--purple)}
 .tcf-interaction-turns p{margin:0}
+.tcf-interaction-alternatives{margin-block-start:2mm;font-size:.82em}
+.tcf-interaction-alternatives ul{margin:1mm 0 0;padding-inline-start:1.25em}
 .tcf-entretien-dialogue{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
 .tcf-entretien-dialogue ol{
   list-style:none;margin:4mm 0 0;padding:0;flex:1 1 auto;

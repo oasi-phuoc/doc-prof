@@ -33,7 +33,7 @@ import { AudioField, ImageField, LinesField, NumberField, TextField } from './fi
 import {
   limitTcfCeQuestions,
   tcfCeQuestionGroups,
-  TCF_CFR_CE_DEFAULT_QUESTIONS,
+  tcfCeDefaultQuestionCount,
   tcfFreeQuestions,
   tcfQuestionKey,
   tcfSelectedBankQuestions,
@@ -1122,7 +1122,7 @@ export function TcfExerciseEditor({
   bankId,
   shownId,
   questionCount,
-  cfr,
+  domain,
   fallbackExercise,
   questionBank,
   fixedSource = false,
@@ -1146,7 +1146,7 @@ export function TcfExerciseEditor({
   shownId?: string
   /** CE : nombre de questions choisi dans le panneau (si pas encore édité). */
   questionCount?: number
-  cfr?: boolean
+  domain?: string
   /** Grammaire : exercice généré (support TCF) si le panneau n’a pas encore d’édition. */
   fallbackExercise?: TcfExercise
   questionBank?: TcfExercise
@@ -1173,9 +1173,9 @@ export function TcfExerciseEditor({
   const competence = (slot ?? legacy)?.competence
   const placement = Boolean(tpfPlacementTask(typeId))
   const bank = useMemo(
-    () => placement ? tpfPlacementExercises(typeId) : slot ? tcfSlotBank(niveau, slot)
-      : legacy ? tcfBank(niveau, legacy.competence, legacy.typeExercice) : [],
-    [placement, typeId, slot, legacy, niveau],
+    () => placement ? tpfPlacementExercises(typeId) : slot ? tcfSlotBank(niveau, slot, domain)
+      : legacy ? tcfBank(niveau, legacy.competence, legacy.typeExercice, domain) : [],
+    [placement, typeId, slot, legacy, niveau, domain],
   )
   const types = useMemo(
     () =>
@@ -1195,18 +1195,18 @@ export function TcfExerciseEditor({
         : drawTpfPlacementExercise(typeId, createRng(0), bankId ?? shownId)
     }
     if (!competence) return undefined
-    const source = [fallbackExercise, tcfExerciseById(bankId), tcfExerciseById(shownId), bank[0]].find(
+    const source = [fallbackExercise, tcfExerciseById(bankId, domain), tcfExerciseById(shownId, domain), bank[0]].find(
       (ex) => ex != null && ex.competence === competence,
     )
     if (source) {
       const clone = structuredClone(source)
       if (clone.competence !== 'CE' || fallbackExercise) return clone
-      return cfr ? limitCfrReadingPair(clone, questionCount) ??
-        limitTcfCeQuestions(clone, questionCount, TCF_CFR_CE_DEFAULT_QUESTIONS) : limitTcfCeQuestions(clone, questionCount)
+      return (domain === 'tcf-cfr' ? limitCfrReadingPair(clone, questionCount) : undefined) ??
+        limitTcfCeQuestions(clone, questionCount, tcfCeDefaultQuestionCount(domain))
     }
     const first = legacy ?? TCF_TYPES.find((t) => t.competence === competence)!
     return emptyTcfExercise(niveau, competence, first.typeExercice, tcfExerciseId(niveau, competence, 1))
-  }, [placement, typeId, competence, legacy, bankId, shownId, bank, niveau, hasNativeSource, fallbackExercise, questionCount, cfr])
+  }, [placement, typeId, competence, legacy, bankId, shownId, bank, niveau, hasNativeSource, fallbackExercise, questionCount, domain])
   const selected = assessment ? fallbackExercise : edited ? edits : fallback
   /** Choisir un audio recharge ses questions et sa transcription. */
   const coAudioEntries = useMemo(
@@ -1221,9 +1221,9 @@ export function TcfExerciseEditor({
       return source?.id === selected.id && source.type_exercice === selected.type_exercice ? source : undefined
     }
     if (selected.competence === 'CO') return tcfCoQuestionBank(selected, coAudioEntries) ?? bank.find(({ id }) => id === selected.id)
-    const source = tcfExerciseById(selected.id) ?? bank.find(({ id }) => id === selected.id)
+    const source = tcfExerciseById(selected.id, domain) ?? bank.find(({ id }) => id === selected.id)
     return source?.competence === 'CE' ? source : undefined
-  }, [selected, fixedStructure, hasNativeSource, questionBank, fallbackExercise, coAudioEntries, bank])
+  }, [selected, fixedStructure, hasNativeSource, questionBank, fallbackExercise, coAudioEntries, bank, domain])
   const current = useMemo(
     () => live && selected ? identifyTcfQuestions(selected, bankSource) : selected,
     [selected, live, bankSource],
@@ -1346,6 +1346,14 @@ export function TcfExerciseEditor({
     exercise.type_exercice === 'email_reponse' ||
     exercise.type_exercice === 'question_texte'
 
+  function drawForEditor(type: TcfTypeExercice) {
+    if (!competence) return
+    const drawn = drawTcfSeries(niveau, competence, type, domain)
+    set(domain === 'tcf-csc' && competence === 'CE'
+      ? limitTcfCeQuestions(drawn, questionCount, tcfCeDefaultQuestionCount(domain))
+      : drawn)
+  }
+
   return (
     <div className={`quad-libre-block tcf-editor${isSixCourts ? ' is-six-courts' : ''}`}>
       <div className="libre-item-num-col" style={{ alignItems: 'flex-start', marginBottom: 8 }}>
@@ -1371,7 +1379,7 @@ export function TcfExerciseEditor({
               if (next) set(next)
               return
             }
-            if (competence) set(drawTcfSeries(niveau, competence, exercise.type_exercice))
+            drawForEditor(exercise.type_exercice)
           }}
         >
           <RefreshIcon />
@@ -1412,7 +1420,7 @@ export function TcfExerciseEditor({
                 set({ ...blank, consigne: exercise.consigne, questions: exercise.questions })
                 return
               }
-              if (competence) set(drawTcfSeries(niveau, competence, nextType))
+              drawForEditor(nextType)
             }}
           >
             {selectableTypes.map((t) => (

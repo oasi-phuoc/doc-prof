@@ -27,7 +27,7 @@ const statements = (page) => panel(page).getByRole('textbox', { name: 'Énoncé'
 const values = (locator) => locator.evaluateAll((fields) => fields.map(({ value }) => value))
 const questions = (page) => panel(page).getByRole('list', { name: 'Questions de la banque', exact: true }).getByRole('checkbox')
 const mainAudioPicker = (page) => panel(page).getByLabel('Audio principal de la banque', { exact: true })
-const oralScenarioPicker = (page) => panel(page).getByLabel('Scénario de production orale', { exact: true })
+const oralScenarioPicker = (page) => panel(page).getByLabel('Scénario', { exact: true })
 const bankLabels = { CO: 'Audio principal de la banque', CE: 'Texte de la banque',
   PE: 'Sujet de production écrite', PO: 'Scénario de production orale' }
 
@@ -283,12 +283,12 @@ try {
   for (const [type, topic, label] of [
     ['tcf-ce-ex-4', 'tcf-ce', 'Texte de la banque'],
     ['tcf-pe-ex-4', 'tcf-pe', 'Sujet de production écrite'],
-    ['tcf-po', 'tcf-po', 'Scénario de production orale'],
+    ['tcf-po', 'tcf-po', 'Scénario'],
   ]) {
     const { page, save } = await openTcf(type, topic)
     const picker = panel(page).getByLabel(label, { exact: true })
     const current = await picker.inputValue()
-    const source = tcfSlotBank('A0-A1', tcfSlotByTypeId[type]).find((entry) =>
+    const source = tcfSlotBank('A0-A1', tcfSlotByTypeId[type], 'tcf-csc').find((entry) =>
       entry.id !== current && (topic !== 'tcf-ce' || entry.questions.length >= 2))
     assert(source, type)
     const before = await printed(page).textContent()
@@ -297,12 +297,14 @@ try {
     assert.notEqual(await printed(page).textContent(), before, type)
     assert.equal(await panel(page).getByLabel(label, { exact: true }).inputValue(), source.id)
     if (topic === 'tcf-ce') {
-      assert.deepEqual(await values(statements(page)), source.questions.map(({ enonce }) => enonce))
-      await panel(page).getByText(/^Questions de la banque \(/).click()
-      const ceChecks = questions(page)
+      const selected = source.questions.slice(0, 6)
+      for (const { enonce } of selected) assert.equal(await printed(page).getByText(enonce, { exact: true }).count(), 1)
+      const bankDetails = panel(page).locator('details').filter({ hasText: /^Questions de la banque \(/ })
+      await bankDetails.locator('summary').click()
+      const ceChecks = bankDetails.getByRole('checkbox')
       assert.equal(await ceChecks.count(), source.questions.length)
-      await ceChecks.first().uncheck()
-      assert(!(await values(statements(page))).includes(source.questions[0].enonce))
+      await bankDetails.getByRole('checkbox', { checked: true }).first().uncheck()
+      assert.equal(await printed(page).getByText(source.questions[0].enonce, { exact: true }).count(), 0)
     }
     assert.equal(resolveTcfExercise(await save(), createRng(42)).id, source.id)
     await page.close()
@@ -345,7 +347,7 @@ try {
     config('tcf-csc', 'tcf-consignes', 'tcf-info'),
     config('tcf-csc', 'tcf-po', 'tcf-po', { tcfBankId: train.id }),
   ], true, false)
-  const normalScenario = panel(standard.page).getByLabel(bankLabels.PO, { exact: true })
+  const normalScenario = oralScenarioPicker(standard.page)
   await normalScenario.selectOption(doctor.id)
   await panel(standard.page).getByRole('status').filter({ hasText: /^Évaluation personnalisée/ }).waitFor()
   assert.equal(await normalScenario.inputValue(), doctor.id)

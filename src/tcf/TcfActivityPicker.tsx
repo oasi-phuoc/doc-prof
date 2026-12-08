@@ -10,7 +10,7 @@ import { tcfExerciseAudios } from './audio-bank'
 import { resolveTcfAudioReference } from './audio-replacements'
 import { tcfScenarioGroups } from './sources'
 import { tpfPlacementExercises } from './tpf-content'
-import { TCF_CE_DEFAULT_QUESTIONS, TCF_CFR_CE_DEFAULT_QUESTIONS } from './ce-questions'
+import { tcfCeDefaultQuestionCount } from './ce-questions'
 import { TCF_LONG_DEFAULT_QUESTIONS } from './draw-series'
 import type { TcfExercise, TcfNiveau } from './types'
 
@@ -20,7 +20,7 @@ type ActivityGroup = {
   options: Array<{ value: string; label: string; patch: Pick<ExerciseBlock, 'tcfAudioSlots' | 'tcfBankId' | 'tcfQuestionCount'> }>
 }
 
-function activityOptions(typeId: string, niveau: TcfNiveau, sameLevel: boolean, placement: boolean): ActivityGroup[] {
+function activityOptions(typeId: string, niveau: TcfNiveau, sameLevel: boolean, placement: boolean, domain?: string): ActivityGroup[] {
   const slot = tcfSlotByTypeId[typeId]
   const kind = placement ? null : tcfCoAudioKind(typeId)
   if (kind) {
@@ -49,9 +49,9 @@ function activityOptions(typeId: string, niveau: TcfNiveau, sameLevel: boolean, 
 
   const legacy = tcfTypeByTypeId[typeId]
   let pool = placement ? tpfPlacementExercises(typeId)
-    : slot ? tcfSlotBank(niveau, slot)
-    : legacy ? tcfBank(niveau, legacy.competence, legacy.typeExercice) : []
-  if (!pool.length && slot && !sameLevel && !placement) pool = tcfSlotBank(TCF_NIVEAUX.map(({ id }) => id), slot)
+    : slot ? tcfSlotBank(niveau, slot, domain)
+    : legacy ? tcfBank(niveau, legacy.competence, legacy.typeExercice, domain) : []
+  if (!pool.length && slot && !sameLevel && !placement) pool = tcfSlotBank(TCF_NIVEAUX.map(({ id }) => id), slot, domain)
   return tcfScenarioGroups(pool).map(({ id, label, items }) => ({
     id, label, options: items.map(({ exercise, label: optionLabel }) => ({
       value: exercise.id, label: optionLabel, patch: {
@@ -63,7 +63,7 @@ function activityOptions(typeId: string, niveau: TcfNiveau, sameLevel: boolean, 
 }
 
 export function TcfActivityPicker({ typeId, niveau, sameLevel, placement, bankId, firstAudio, exercise,
-  normalSettings, hideQuestionCount, cfr, onChange }: {
+  normalSettings, hideQuestionCount, domain, onChange }: {
   typeId: string
   niveau: TcfNiveau
   sameLevel: boolean
@@ -73,10 +73,10 @@ export function TcfActivityPicker({ typeId, niveau, sameLevel, placement, bankId
   exercise?: TcfExercise
   normalSettings?: { questionCount?: number; scenario?: string; filterThemes: boolean; onQuestionCount: (count: number) => void }
   hideQuestionCount?: boolean
-  cfr?: boolean
+  domain?: string
   onChange: (patch: Partial<ExerciseBlock>) => void
 }) {
-  const groups = useMemo(() => activityOptions(typeId, niveau, sameLevel, placement), [typeId, niveau, sameLevel, placement])
+  const groups = useMemo(() => activityOptions(typeId, niveau, sameLevel, placement, domain), [typeId, niveau, sameLevel, placement, domain])
   const theme = normalSettings?.filterThemes ? groups.find(({ id }) => id === normalSettings.scenario) : undefined
   const visibleGroups = theme ? [theme] : groups
   const options = visibleGroups.flatMap(({ options }) => options)
@@ -84,13 +84,12 @@ export function TcfActivityPicker({ typeId, niveau, sameLevel, placement, bankId
   if (!options.length || !competence) return null
   const audioCount = placement ? null : tcfCoAudioSlotCount(typeId)
   const multipleTracks = (audioCount ?? 0) > 1
-  const label = multipleTracks ? 'Premier audio de la série' : supportBankLabels[competence]
+  const label = multipleTracks ? 'Premier audio de la série'
+    : domain === 'tcf-csc' && competence === 'PO' ? 'Scénario' : supportBankLabels[competence]
   const audio = exercise?.competence === 'CO' ? tcfExerciseAudios(exercise)[0] : undefined
   const candidates = exercise ? [exercise.id, resolveTcfAudioReference(audio)] : [resolveTcfAudioReference(firstAudio), bankId]
   const selected = options.find((option) => candidates.includes(option.value))
-  const defaultCount = competence === 'CE'
-    ? cfr ? TCF_CFR_CE_DEFAULT_QUESTIONS : TCF_CE_DEFAULT_QUESTIONS
-    : TCF_LONG_DEFAULT_QUESTIONS
+  const defaultCount = competence === 'CE' ? tcfCeDefaultQuestionCount(domain) : TCF_LONG_DEFAULT_QUESTIONS
   const questionCount = exercise?.questions.length || normalSettings?.questionCount || defaultCount
   const maxCount = selected?.patch.tcfQuestionCount ?? Math.max(...options.map(({ patch }) => patch.tcfQuestionCount ?? 0))
   function draw(scenario = theme?.id) {
@@ -109,7 +108,8 @@ export function TcfActivityPicker({ typeId, niveau, sameLevel, placement, bankId
       if (value === 'random') draw()
       const activity = options.find((option) => option.value === value)
       if (activity) onChange({ tcfAudioPickMode: 'libre', tcfScenario: theme?.id, ...activity.patch,
-        ...(cfr && competence === 'CE' ? { tcfQuestionCount: normalSettings?.questionCount } : {}),
+        ...(competence === 'CE' && (domain === 'tcf-cfr' || domain === 'tcf-csc')
+          ? { tcfQuestionCount: normalSettings?.questionCount } : {}),
       })
     }}>
       {!selected && <option value="" disabled>Choisir dans la banque</option>}

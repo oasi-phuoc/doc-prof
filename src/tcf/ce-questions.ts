@@ -2,6 +2,13 @@ import type { TcfExercise, TcfQuestion, TcfReadingSkill } from './types'
 
 export const TCF_CE_DEFAULT_QUESTIONS = 5
 export const TCF_CFR_CE_DEFAULT_QUESTIONS = 6
+export const TCF_CSC_CE_DEFAULT_QUESTIONS = 6
+
+export function tcfCeDefaultQuestionCount(domain?: string): number {
+  if (domain === 'tcf-csc') return TCF_CSC_CE_DEFAULT_QUESTIONS
+  if (domain === 'tcf-cfr') return TCF_CFR_CE_DEFAULT_QUESTIONS
+  return TCF_CE_DEFAULT_QUESTIONS
+}
 
 const readingSkills: ReadonlyArray<[TcfReadingSkill, string]> = [
   ['reperer', 'Repérer une information'],

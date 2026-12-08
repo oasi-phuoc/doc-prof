@@ -32,7 +32,6 @@ import {
   isTpmConsignesType,
 } from '@/tpm/test'
 import { isAudioOnlyGrammarCo } from '@/grammaire/exercises/co-bank'
-import { TCF_CFR_CE_DEFAULT_QUESTIONS } from '@/tcf/ce-questions'
 import { isTcmCfrConsignesType } from '@/tcm-cfr/test'
 import { isTcmCscConsignesType } from '@/tcm-csc/test'
 import { logiqueBankOptions } from '@/logique/generate'
@@ -774,7 +773,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                           activeBlock.tcfBankId,
                           activeBlock.tcfExercise,
                           activeBlock.tcfQuestionCount,
-                          activeSheet?.domain === 'tcf-cfr' ? TCF_CFR_CE_DEFAULT_QUESTIONS : undefined,
+                          activeSheet?.domain,
                         )
                     const canDiff = isCo
                       ? tcfCoCanDifferentiatePoints(typeId)

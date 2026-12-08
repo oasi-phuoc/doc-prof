@@ -1,0 +1,259 @@
+{
+  "tcf-a0a1-po-img-a-l-ecole": {
+    "Pourquoi est-ce que vous êtes en retard ?": "Qu’est-ce qui s’est passé ? Le cours a déjà commencé.",
+    "Ah bon ? Vous avez une preuve ?": "Vous pouvez me montrer un message de la compagnie de bus ?",
+    "Oui, bien sûr. Entrez et asseyez-vous.": "D’accord. Vous pouvez entrer et vous asseoir."
+  },
+  "tcf-a0a1-po-img-a-l-hotel": {
+    "C’est ça. Le petit-déjeuner est compris ?": "Est-ce que je dois payer le petit-déjeuner en plus ?",
+    "Au rez-de-chaussée, à gauche. Voici un plan de l’hôtel.": "La salle est à gauche, au niveau de l’entrée. Voici le plan."
+  },
+  "tcf-a0a1-po-img-a-la-bibliotheque": {
+    "Trois semaines. Vous les rendez le 30 octobre.": "Vous pouvez les garder trois semaines. Rapportez-les le 30 octobre.",
+    "D’accord. C’est gratuit ?": "Est-ce que je dois payer pour emprunter les livres ?"
+  },
+  "tcf-a0a1-po-img-a-la-boucherie": {
+    "Alors, environ six cents grammes. Je le coupe ?": "Je vous propose 600 grammes. Vous voulez des tranches ?"
+  },
+  "tcf-a0a1-po-img-a-la-boulangerie": {
+    "Oui, aussi six petits pains pour les enfants.": "Je prends aussi six petits pains. C’est pour les enfants.",
+    "Ça fait huit francs nonante.": "Le pain et les petits pains coûtent 8 francs 90 en tout."
+  },
+  "tcf-a0a1-po-img-a-la-gare": {
+    "Un aller simple ou un aller-retour ?": "Vous voulez un billet pour aller à Lausanne ? Ou un billet pour aller et revenir ?",
+    "À dix heures quinze, voie 3. Voici votre billet. Bon voyage !": "Le train part à 10 h 15. Allez à la voie 3. Voici votre billet."
+  },
+  "tcf-a0a1-po-img-a-la-poste": {
+    "Je le pèse… Deux kilos. En courrier normal ou rapide ?": "Votre colis pèse 2 kilos. Vous voulez un envoi normal ou rapide ?",
+    "Merci. Voici votre monnaie et votre reçu.": "Voici votre monnaie. Voici aussi le papier qui montre que vous avez payé."
+  },
+  "tcf-a0a1-po-img-accident-velo": {
+    "Je suis près du parc, à côté de l’école.": "Je suis à côté de l’école. Le parc est tout près.",
+    "Ne bouge pas. J’arrive dans cinq minutes.": "Reste là. Je serai avec toi dans cinq minutes."
+  },
+  "tcf-a0a1-po-img-arret-de-bus": {
+    "Non, l’arrêt est là-bas, de l’autre côté de la rue.": "Non, l’arrêt est en face. Il faut traverser la rue.",
+    "Non, c’est à quatre arrêts.": "La gare est toute proche. Descendez au quatrième arrêt."
+  },
+  "tcf-a0a1-po-img-au-cafe": {
+    "Oui, une coupe de glace. Vous avez quels parfums ?": "Je voudrais aussi une glace. Qu’est-ce que je peux choisir ?",
+    "Non merci. L’addition, s’il vous plaît.": "Non, merci. Je voudrais payer, s’il vous plaît."
+  },
+  "tcf-a0a1-po-img-au-cinema": {
+    "Salle 2, à droite. Bon film !": "Votre film est dans la salle 2. La salle est à droite."
+  },
+  "tcf-a0a1-po-img-au-commissariat": {
+    "Il est petit et noir. Il y a ma carte d’identité dedans.": "Mon portemonnaie est noir et petit. Ma carte d’identité est à l’intérieur.",
+    "Merci. Si on le trouve, on vous téléphone.": "Si on retrouve votre portemonnaie, on vous appelle."
+  },
+  "tcf-a0a1-po-img-au-marche": {
+    "Voilà, un kilo. Et avec ça ?": "Voici vos pommes. Vous voulez aussi autre chose ?",
+    "Ça fait sept francs septante.": "Les pommes et les carottes coûtent 7 francs 70 en tout."
+  },
+  "tcf-a0a1-po-img-au-restaurant": {
+    "Très bien. La cuisson, s’il vous plaît ?": "Vous voulez votre steak bien cuit ou un peu rouge ?",
+    "Une carafe d’eau, s’il vous plaît.": "On voudrait de l’eau, dans une carafe, s’il vous plaît."
+  },
+  "tcf-a0a1-po-img-aux-urgences": {
+    "Merci. Vous avez mal, de un à dix ?": "Donnez un nombre entre 1 et 10. 10, c’est quand la douleur est très forte.",
+    "Environ trente minutes. Allez dans la salle d’attente, là-bas.": "Vous devez attendre environ 30 minutes. La salle d’attente est là-bas."
+  },
+  "tcf-a0a1-po-img-chez-le-coiffeur": {
+    "Courts, s’il vous plaît. Jusqu’ici, au menton.": "Je veux les cheveux courts. Coupez jusqu’à mon menton, s’il vous plaît.",
+    "Très bien. Je fais aussi un shampooing ?": "Je vous lave aussi les cheveux ?"
+  },
+  "tcf-a0a1-po-img-chez-le-docteur": {
+    "Depuis quand ?": "Vous avez mal à la tête depuis quel jour ?",
+    "Je vous donne une ordonnance. Prenez un comprimé le matin et un le soir.": "Voici le papier pour la pharmacie. Prenez un comprimé le matin. Prenez un autre comprimé le soir."
+  },
+  "tcf-a0a1-po-img-chez-le-pediatre": {
+    "Non, elle ne mange pas beaucoup.": "Non. En ce moment, elle mange peu.",
+    "Oui, après-demain. Aujourd’hui et demain, elle reste à la maison.": "Aujourd’hui et demain, elle reste à la maison. Elle peut retourner à l’école après-demain."
+  },
+  "tcf-a0a1-po-img-controle-train": {
+    "Nous arrivons à dix heures et quart.": "Le train arrive à 10 h 15.",
+    "Non, c’est un train direct.": "Vous pouvez rester dans ce train. Vous n’avez pas besoin de changer."
+  },
+  "tcf-a0a1-po-img-coupure-courant": {
+    "D’accord. Quelle est votre adresse ?": "Pour venir chez vous, j’ai besoin de votre adresse.",
+    "C’est rue du Lac 12, au deuxième étage.": "J’habite au numéro 12, rue du Lac. Mon appartement est au deuxième étage."
+  },
+  "tcf-a0a1-po-img-fuite-d-eau": {
+    "Je regarde… C’est le tuyau. Je peux le réparer.": "L’eau sort de ce tuyau. Je peux réparer le tuyau.",
+    "Une demi-heure, pas plus.": "La réparation prend 30 minutes au maximum."
+  },
+  "tcf-a0a1-po-img-inscription-club": {
+    "Le cours pour débutants, c’est le mardi et le jeudi à dix-neuf heures.": "Si vous commencez le karaté, venez le mardi et le jeudi à 19 h.",
+    "Remplissez ce formulaire, s’il vous plaît.": "Écrivez vos informations sur cette fiche, s’il vous plaît."
+  },
+  "tcf-a0a1-po-img-magasin-chaussure": {
+    "Vous faites quelle pointure ?": "Vous prenez quelle taille de chaussures ?",
+    "Elles sont un peu petites. Vous avez du 44 ?": "Ces chaussures sont trop petites pour moi. Je peux essayer la taille 44 ?"
+  },
+  "tcf-a0a1-po-img-pause-cafe-travail": {
+    "Je m’appelle Amina. Je travaille à la comptabilité.": "Moi, c’est Amina. Je travaille dans le service qui s’occupe des comptes.",
+    "À midi. On peut manger ensemble, si vous voulez.": "On déjeune à midi. Vous voulez manger avec moi ?"
+  },
+  "tcf-a0a1-po-img-mot-de-passe-oublie": {
+    "Bien. Maintenant, écrivez un nouveau mot de passe, ici.": "Choisissez un nouveau mot de passe. Écrivez-le ici.",
+    "Oui, ça marche ! Notez bien votre mot de passe.": "Oui, le nouveau mot de passe marche. Écrivez-le pour vous en souvenir."
+  },
+  "tcf-a0a1-po-img-prendre-rendez-vous": {
+    "Non, ce n’est pas urgent. C’est pour un contrôle.": "Je peux attendre. C’est juste pour un contrôle.",
+    "Très bien. N’oubliez pas votre carte d’assurance.": "Le rendez-vous est noté. Pensez à prendre votre carte d’assurance."
+  },
+  "tcf-a0a1-po-img-recherche-logement": {
+    "C’est 1600 francs par mois, charges comprises.": "Vous payez 1 600 francs par mois. Les charges sont déjà dans le prix.",
+    "D’accord. Je peux le visiter ?": "Je peux voir l’appartement ?"
+  },
+  "tcf-a0a1-po-img-renouveler-permis": {
+    "Bonjour. Je voudrais renouveler mon permis.": "Bonjour. Mon permis arrive à la fin. Je voudrais un nouveau permis.",
+    "Oui. Vous recevez le nouveau permis par la poste dans trois semaines.": "Oui, vous pouvez payer par carte. Le nouveau permis arrive par la poste dans trois semaines."
+  },
+  "tcf-a0a1-po-img-telephone-docteur": {
+    "J’ai mal à la gorge et je tousse.": "J’ai mal à la gorge. Et je tousse.",
+    "D’accord, je note. Je dois venir au cabinet ?": "J’ai compris. Est-ce que je dois venir vous voir ?"
+  },
+  "tcf-a0a1-po-img-visite-hopital": {
+    "Elle est dans la chambre 12, au troisième étage.": "Madame Costa est au troisième étage. C’est la chambre 12.",
+    "Merci. Les visites finissent à quelle heure ?": "Jusqu’à quelle heure je peux rester pour la visite ?"
+  },
+  "delf-a1v-po-001": {
+    "D’accord. Je prends un litre de lait, un pain et 200 grammes de gruyère. Vous avez aussi de la confiture ?": "Je prends le lait, le pain et le gruyère. Un litre de lait et 200 grammes de gruyère, s’il vous plaît. Vous vendez de la confiture ?"
+  },
+  "delf-a1v-po-002": {
+    "Très bien. Je vous fais un paquet cadeau ?": "Vous voulez un paquet pour offrir ces cadeaux ?"
+  },
+  "delf-a1v-po-003": {
+    "Oui, en noir, en gris et en rouge. Ils coûtent 25 francs.": "Nous avons trois couleurs. Noir, gris ou rouge. Une paire coûte 25 francs."
+  },
+  "delf-a1v-po-004": {
+    "Alors, un demi-kilo de poires. Ça fait combien en tout ?": "Je prends 500 grammes de poires. Quel est le prix pour tout ?"
+  },
+  "delf-a1v-po-005": {
+    "Oui, celui-ci à 550 francs. Il est très bien pour Internet et les courriels.": "J’ai un ordinateur à 550 francs. Vous pouvez l’utiliser pour aller sur Internet et lire vos e-mails."
+  },
+  "delf-a1v-po-006": {
+    "Bien sûr. Les bandes dessinées sont faciles : il y a beaucoup d’images.": "Je vous propose une bande dessinée. Les images aident à comprendre l’histoire."
+  },
+  "delf-a1v-po-007": {
+    "Oui, en 90 centimètres, en blanc ou en marron. Elle coûte 180 francs.": "Oui, cette table fait 90 centimètres. Vous pouvez la choisir en blanc ou en marron. Elle coûte 180 francs."
+  },
+  "delf-a1v-po-008": {
+    "Les cahiers coûtent 2 francs 50 pièce.": "Chaque cahier coûte 2 francs 50."
+  },
+  "delf-a1v-po-009": {
+    "Bien sûr. Quelle pointure faites-vous ?": "Oui, bien sûr. Quelle taille de chaussures portez-vous ?"
+  },
+  "delf-a1v-po-010": {
+    "Non, la fondue, c’est pour deux personnes minimum.": "Il faut être au moins deux pour commander la fondue."
+  },
+  "delf-a1v-po-011": {
+    "Oui. Une chambre double coûte 140 francs la nuit, avec le petit-déjeuner.": "Une chambre pour deux coûte 140 francs par nuit. Le petit-déjeuner est dans ce prix."
+  },
+  "delf-a1v-po-012": {
+    "Mon ami et moi, nous sommes adultes. Deux entrées adulte, s’il vous plaît.": "Deux billets pour adultes, s’il vous plaît. C’est pour mon ami et moi."
+  },
+  "delf-a1v-po-013": {
+    "120 francs pour dix cours. Le matériel est compris.": "Les dix cours coûtent 120 francs. Vous ne payez rien en plus pour le matériel."
+  },
+  "delf-a1v-po-014": {
+    "45 francs. Il y a aussi des places à 30 francs, mais elles sont loin de la scène.": "Les places à 45 francs sont plus près de la scène. Les places à 30 francs sont plus loin."
+  },
+  "delf-a1v-po-015": {
+    "Je réserve trois nuits avec l’électricité. Ça fait 90 francs, c’est ça ?": "Je prends l’emplacement pour trois nuits. Je veux aussi l’électricité. C’est bien 90 francs en tout ?"
+  },
+  "delf-a1v-po-016": {
+    "Mardi, nous avons une comédie, « Le Dîner », et un drame, « La Lettre ».": "Mardi, vous avez deux pièces au choix. La comédie s’appelle « Le Dîner ». Le drame s’appelle « La Lettre »."
+  },
+  "delf-a1v-po-017": {
+    "Voilà. Je peux payer par carte ? Mon cours commence dans dix minutes !": "Je voudrais payer par carte. Je dois partir en cours dans dix minutes."
+  },
+  "delf-a1s-po-001": {
+    "C’est un peu cher. Je prends le grand poster, s’il vous plaît.": "La lampe est un peu chère pour moi. Je prends seulement le grand poster."
+  },
+  "delf-a1s-po-002": {
+    "Celui-ci est en tissu. Il est léger et solide.": "Ce sac est en tissu. Il ne pèse pas lourd. Il est solide."
+  },
+  "delf-a1s-po-003": {
+    "Alors 500 grammes de tomates et deux kilos de pommes de terre, s’il vous plaît.": "Je voudrais un demi-kilo de tomates et deux kilos de pommes de terre, s’il vous plaît."
+  },
+  "delf-a1s-po-004": {
+    "Oui, le menu coûte 12 francs 50.": "Oui, le sandwich, la boisson et le dessert coûtent 12 francs 50 en tout."
+  },
+  "delf-a1s-po-005": {
+    "Les pinceaux sont à 4 francs pièce. Je vous conseille d’en prendre trois.": "Chaque pinceau coûte 4 francs. À mon avis, trois pinceaux suffisent."
+  },
+  "delf-a1s-po-006": {
+    "Il est à 32 francs. Ce sont des recettes suisses.": "Ce livre coûte 32 francs. Il explique comment préparer des plats suisses."
+  },
+  "delf-a1s-po-007": {
+    "La tarte pour six personnes coûte 28 francs. Le gâteau au chocolat coûte 32 francs.": "La tarte est pour six personnes. Elle coûte 28 francs. Le gâteau au chocolat coûte 32 francs."
+  },
+  "delf-a1s-po-008": {
+    "Merci. Voici votre monnaie, 5 francs. Bonne journée !": "Vous avez donné 50 francs. Je vous rends 5 francs. Bonne journée !"
+  },
+  "delf-a1s-po-009": {
+    "Je prends le stylo bleu, s’il vous plaît. Vous pouvez faire un paquet cadeau ?": "Je choisis le stylo bleu. Vous pouvez l’emballer pour l’offrir ?"
+  },
+  "delf-a1s-po-010": {
+    "Voilà un pantalon noir en M. Il existe aussi en bleu.": "Voici le pantalon de taille M en noir. Nous avons le même en bleu."
+  },
+  "delf-a1s-po-011": {
+    "De deux à six joueurs. C’est très amusant.": "On peut jouer à deux, trois, quatre, cinq ou six. Le jeu est très amusant."
+  },
+  "delf-a1s-po-012": {
+    "Oui, il coûte 20 francs. Quelle taille ?": "Oui, nous avons des polos à 20 francs. Vous voulez quelle taille ?"
+  },
+  "delf-a1s-po-013": {
+    "Un petit bouquet coûte 25 francs, un grand bouquet 40 francs.": "Le petit bouquet de roses jaunes coûte 25 francs. Le grand coûte 40 francs."
+  },
+  "delf-a1s-po-014": {
+    "De 10 h à 18 h, tous les jours sauf le lundi.": "Nous ouvrons à 10 h. Nous fermons à 18 h. Le lundi, le musée est fermé."
+  },
+  "delf-a1s-po-015": {
+    "Entre 25 et 60 francs. Les places à 25 francs sont derrière les buts.": "Les billets coûtent de 25 à 60 francs. Avec le billet à 25 francs, vous êtes derrière un but."
+  },
+  "delf-a1s-po-016": {
+    "Très bien. Le rendez-vous est devant la cathédrale. Ça fait 20 francs.": "On se retrouve devant la cathédrale. La visite coûte 20 francs."
+  },
+  "delf-a1s-po-017": {
+    "45 francs, et 35 francs pour les étudiants.": "Le prix normal est de 45 francs. Les étudiants paient 35 francs."
+  },
+  "delf-a1s-po-018": {
+    "C’est 200 francs pour l’année, ou 30 francs par mois.": "Vous pouvez payer 200 francs pour un an. Vous pouvez aussi payer 30 francs chaque mois."
+  },
+  "delf-a1s-po-019": {
+    "On apprend à jouer de petites pièces et on fait un spectacle en juin.": "On joue de petites pièces de théâtre. En juin, on présente un spectacle."
+  },
+  "delf-a1s-po-020": {
+    "Deux menus avec un café et des croissants, s’il vous plaît.": "Pour mes parents, deux menus, s’il vous plaît. Pour chacun, un café et des croissants."
+  },
+  "delf-a1s-po-021": {
+    "Oui, un morceau de gâteau au chocolat, s’il vous plaît. C’est combien ?": "Je voudrais une part de gâteau au chocolat. Elle coûte combien ?"
+  },
+  "delf-a1s-po-022": {
+    "50 centimes. Ça fait 13 francs 40 en tout.": "L’enveloppe coûte 50 centimes. Vous payez 13 francs 40 en tout."
+  },
+  "delf-a1s-po-023": {
+    "Elle coûte 9 francs 30 pour une journée entière.": "Avec la carte à 9 francs 30, vous pouvez prendre les transports toute la journée."
+  },
+  "delf-a1s-po-024": {
+    "Oui. Les vélos sont à rendre avant 19 h. Bonne promenade !": "Oui, vous pouvez payer par carte. Rapportez les vélos avant 19 h. Bonne promenade !"
+  },
+  "delf-a1s-po-025": {
+    "Des livres, des DVD et des magazines. Six documents au maximum, pendant trois semaines.": "Vous pouvez prendre des livres, des DVD ou des magazines. Maximum six en même temps. Vous pouvez les garder trois semaines."
+  },
+  "tcf-a0a1-po-img-formulaire-admin": {
+    "D’accord. Et l’adresse ?": "J’ai écrit mon nom. Où est-ce que j’écris mon adresse ?"
+  },
+  "tcf-a0a1-po-img-billet-bus-automate": {
+    "Merci ! Je dois le valider ?": "Merci. Est-ce que je dois passer mon ticket dans une machine ?"
+  },
+  "tcf-a0a1-po-img-distributeur-billets": {
+    "Choisissez le montant à l’écran.": "Sur l’écran, choisissez combien d’argent vous voulez."
+  },
+  "tcf-a0a1-po-img-cabine-essayage": {
+    "Parfait, je vous attends à la caisse.": "Très bien. Venez à la caisse pour payer."
+  }
+}
