@@ -32,6 +32,7 @@ import {
 import { AudioField, ImageField, LinesField, NumberField, TextField } from './fields'
 import {
   limitTcfCeQuestions,
+  tcfCeQuestionGroups,
   tcfFreeQuestions,
   tcfQuestionKey,
   tcfSelectedBankQuestions,
@@ -1477,31 +1478,41 @@ export function TcfExerciseEditor({
                 <summary>
                   Questions de la banque ({tcfSelectedBankQuestions(exercise, bankSource).length} / {bankSource.questions.length})
                 </summary>
-                <ul className="tcf-bank-question-list" aria-label="Questions de la banque">
-                  {bankSource.questions.map((q, i) => {
-                    const key = tcfQuestionKey(q)
-                    const selected = exercise.questions.find((eq) => tcfQuestionKey(eq) === key)
-                    const checked = selected != null
-                    const lastInTrack = checked && !exercise.questions.some((eq) => eq !== selected && eq.audio === selected.audio)
-                    const preview = q.enonce.trim() || `Question ${i + 1}`
-                    return (
-                      <li key={`${key}-${i}`}>
-                        <label className="tcf-bank-question-toggle">
-                          <input
-                            type="checkbox"
-                            checked={checked}
-                            disabled={checked && (Boolean(selected.libreLocked) || lastInTrack)}
-                            onChange={() => set({
-                              ...exercise,
-                              questions: toggleTcfBankQuestion(exercise, bankSource, q, !checked),
-                            })}
-                          />
-                          <span>{q.audio && (audioCount ?? 0) > 1 ? `Audio ${q.audio} · ` : ''}{preview}</span>
-                        </label>
-                      </li>
-                    )
-                  })}
-                </ul>
+                {tcfCeQuestionGroups(bankSource.questions).map(({ label, questions }) => (
+                  <div key={label} className="tcf-bank-question-group">
+                    {label && <b>{label} ({questions.length})</b>}
+                    <ul className="tcf-bank-question-list" aria-label={label || 'Questions de la banque'}>
+                      {questions.map((q, i) => {
+                        const key = tcfQuestionKey(q)
+                        const selected = exercise.questions.find((eq) => tcfQuestionKey(eq) === key)
+                        const checked = selected != null
+                        const lastInTrack = checked && !exercise.questions.some((eq) => eq !== selected && eq.audio === selected.audio)
+                        const preview = q.enonce.trim() || `Question ${i + 1}`
+                        return (
+                          <li key={`${key}-${i}`}>
+                            <label className="tcf-bank-question-toggle">
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                disabled={checked && (Boolean(selected.libreLocked) || lastInTrack)}
+                                onChange={() => set({
+                                  ...exercise,
+                                  questions: toggleTcfBankQuestion(exercise, bankSource, q, !checked),
+                                })}
+                              />
+                              <span>
+                                {q.audio && (audioCount ?? 0) > 1 ? `Audio ${q.audio} · ` : ''}{preview}
+                                {q.lecture?.illustration && <small className="tcf-bank-image-note">
+                                  Illustration possible — {q.lecture.illustration}
+                                </small>}
+                              </span>
+                            </label>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </div>
+                ))}
               </details>
               {!live && <>
               <b>Questions libres ({tcfFreeQuestions(exercise, bankSource).length})</b>

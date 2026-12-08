@@ -4518,6 +4518,9 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-text{margin:0 0 6px;text-align:justify;line-height:1.4;max-width:100%;overflow-wrap:break-word;word-wrap:break-word}
 /* CE : fond blanc, texte noir et cadre dans la couleur du thème. */
 .tcf-ce-doc{color:var(--ink);--ce-frame:var(--purple)}
+.a5-half[data-worksheet-domain="tcf-b1"] .tcf-ce-doc .tcf-text{
+  font-size:min(1em,11pt);line-height:1.3
+}
 .tcf-ce-doc.is-falc .tcf-text{text-align:left;line-height:1.5}
 .tcf-ce-doc .tcf-text,
 .tcf-ce-doc .tcf-annonce,
@@ -5299,6 +5302,9 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-bank-question-list{
   list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px
 }
+.tcf-bank-question-group + .tcf-bank-question-group{margin-top:12px}
+.tcf-bank-question-group > b{display:block;margin-bottom:6px}
+.tcf-bank-image-note{display:block;margin-top:3px;color:var(--muted)}
 .tcf-bank-question-toggle{
   display:flex;align-items:flex-start;gap:8px;margin:0;padding:8px 10px;
   border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer

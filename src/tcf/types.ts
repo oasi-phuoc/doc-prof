@@ -9,6 +9,7 @@ export type TcfNiveau = 'A0-A1' | 'A1-A2' | 'A2-B1'
 export type TcfCompetence = 'CE' | 'CO' | 'PE' | 'PO'
 export type TcfTypeReponse = 'qcm_texte' | 'qcm_image' | 'lignes'
 export type TcfCeFormat = 'texte' | 'image' | 'falc'
+export type TcfReadingSkill = 'reperer' | 'reformuler' | 'relier' | 'inferer'
 
 // —— Questions (CE / CO) ——
 
@@ -40,6 +41,8 @@ type TcfQuestionBase = {
   libreSourceKey?: string
   libreLocked?: boolean
   correctionARevoir?: boolean
+  /** Métadonnées de la banque CE. Une illustration est décrite si elle se prête à la question. */
+  lecture?: { competence: TcfReadingSkill; illustration: string | null }
   /** Énoncé affiché au-dessus de la réponse. */
   enonce: string
   /** CO multi-pistes (six_courts / trois_moyens / complet découpé) : n° d’audio 1-based. */

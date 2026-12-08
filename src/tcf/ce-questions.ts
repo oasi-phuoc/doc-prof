@@ -1,6 +1,21 @@
-import type { TcfExercise, TcfQuestion } from './types'
+import type { TcfExercise, TcfQuestion, TcfReadingSkill } from './types'
 
 export const TCF_CE_DEFAULT_QUESTIONS = 5
+
+const readingSkills: ReadonlyArray<[TcfReadingSkill, string]> = [
+  ['reperer', 'Repérer une information'],
+  ['reformuler', 'Comprendre et reformuler'],
+  ['relier', 'Relier et comparer les informations'],
+  ['inferer', 'Déduire à partir du texte'],
+]
+
+export function tcfCeQuestionGroups(questions: TcfQuestion[]) {
+  if (!questions.some(question => question.lecture)) return [{ label: '', questions }]
+  return [
+    ...readingSkills.map(([skill, label]) => ({ label, questions: questions.filter(question => question.lecture?.competence === skill) })),
+    { label: 'Autres questions', questions: questions.filter(question => !question.lecture) },
+  ].filter(group => group.questions.length > 0)
+}
 
 /** Empreinte de la question, conservée quand son énoncé ou sa piste change. */
 export function tcfBankQuestionKey(q: TcfQuestion): string {

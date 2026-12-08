@@ -1,6 +1,7 @@
 import type { MathItem, WorksheetPage } from '@/math/types'
 import { headingForSlice } from '@/math/page-break-heading'
 import { ceArtFor } from './ce-art'
+import { TCF_CE_DEFAULT_QUESTIONS } from './ce-questions'
 import { isAssociationAnnonce } from './association-documents'
 import { cfrMatchingFor } from './cfr-ce-documents'
 
@@ -17,9 +18,13 @@ export function paginateCePosters(sheet: WorksheetPage): WorksheetPage[] | null 
   const isReglement = (item: MathItem | undefined) => item?.tcf?.kind === 'ce_reglement'
   const isSocieteReading = (item: MathItem | undefined) =>
     sheet.domain === 'société' && item?.tcf?.kind === 'support' && item.tcf.exercise.competence === 'CE'
-  if (!['tcf-csc', 'tcf-cfr', 'santé', 'société', 'vie-scolaire'].includes(sheet.domain) ||
+  const isExpandedB1Reading = (item: MathItem | undefined) =>
+    sheet.domain === 'tcf-b1' && item?.tcf?.kind === 'support' && item.tcf.exercise.competence === 'CE' &&
+    item.tcf.exercise.questions.length > TCF_CE_DEFAULT_QUESTIONS &&
+    item.tcf.exercise.questions.some(question => question.lecture)
+  if (!['tcf-csc', 'tcf-cfr', 'tcf-b1', 'santé', 'société', 'vie-scolaire'].includes(sheet.domain) ||
     !sheet.blocks.some(block => isCfrDocument(block.items[0]) || artworkOf(block.items[0]) ||
-      isSocieteReading(block.items[0]) ||
+      isSocieteReading(block.items[0]) || isExpandedB1Reading(block.items[0]) ||
       isReglement(block.items[0]) && (block.items.length > 1 || sheet.blocks.length > 1))) return null
   const pages: WorksheetPage[] = []
   for (const [sourceIndex, block] of sheet.blocks.entries()) {
@@ -29,16 +34,17 @@ export function paginateCePosters(sheet: WorksheetPage): WorksheetPage[] | null 
       fullItems = [{ ...support, noPoints: true, points: 0 }, { ...support, tcf: { kind: 'ce_association_answers', exercise: tcf.exercise } }]
     }
     const offset = block.itemOffset ?? 0
-    const societyReading = isSocieteReading(support)
+    const expandedB1Reading = isExpandedB1Reading(support)
+    const paginateReading = isSocieteReading(support) || expandedB1Reading
     const textHasImage = tcf?.kind === 'support' && tcf.exercise.type_exercice === 'annonce' && Boolean(tcf.exercise.support.image)
-    const firstReadingQuestions = artwork || a5 || textHasImage ? 0 : 4
-    const followingReadingQuestions = a5 ? 2 : 4
+    const firstReadingQuestions = artwork || a5 || textHasImage || expandedB1Reading ? 0 : 4
+    const followingReadingQuestions = expandedB1Reading ? (a5 ? 3 : 6) : a5 ? 2 : 4
     const breaks = Array.from(
       { length: Math.max(offset + fullItems.length, block.tcfPageBreakAfter?.length ?? 0) },
       (_, i) => {
         if (isCfrDocument(support)) return isCfrDocument(fullItems[i - offset + 1])
         if (isReglement(support)) return true
-        return block.tcfPageBreakAfter?.[i] ?? (societyReading
+        return block.tcfPageBreakAfter?.[i] ?? (paginateReading
           ? i >= firstReadingQuestions && (i - firstReadingQuestions) % followingReadingQuestions === 0
           : sheet.domain !== 'santé' && i === 0 && artwork != null && fullItems.length > 1)
       },
