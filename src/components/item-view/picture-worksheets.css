@@ -614,6 +614,7 @@
   grid-template-columns: max-content minmax(0, 1fr);
   align-items: baseline;
   gap: calc(1mm + 15px) 2mm;
+  padding-block-start: 20px;
   width: 100%;
 }
 .picture-multiply-answers .picture-answer { justify-content: flex-start; min-width: 0; white-space: nowrap; }
