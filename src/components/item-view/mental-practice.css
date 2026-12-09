@@ -117,8 +117,7 @@
   width: 3mm; height: 3mm; border: .18mm solid #252830; border-radius: 50%;
   background: radial-gradient(circle at 32% 31%, white, var(--marble) 47%, color-mix(in srgb, var(--marble) 70%, black));
 }
-.mental-marble-answer { display: flex; gap: 2mm; align-items: baseline; min-width: 0; }
-.mental-marble-answer .answer-line-field { flex: 1; }
+.mental-marble-answer { display: grid; gap: 1mm; }
 .mental-match { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 4mm; }
 .mental-match > div { display: grid; gap: var(--question-gap, 5mm); }
 .mental-match > div > span { display: flex; gap: 1.2mm; align-items: center; min-width: 0; }
@@ -135,7 +134,7 @@
   border-radius: 48%; background: var(--marker-color, #fff);
 }
 .mental-flower small { font-size: .68em; }
-.mental-tray { max-width: 110mm; margin: 0 auto; }
+.mental-tray { display: grid; justify-items: center; gap: 1mm; }
 .mental-tray-grid {
   display: grid; grid-template-columns: repeat(var(--tray-cols), minmax(0, 1fr)); gap: .7mm; padding: 2mm;
   border: 1mm solid #8493a0; border-radius: 3mm; background: #f2f5f7;

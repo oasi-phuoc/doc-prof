@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { beeColorTargets, BLACKJACK_OUTLINES, CHOCOLATE_BAR_MIN_SIDE, subtractionPathTargets, type PictureMathActivity } from '@/math/arithmetic-pictures'
-import { PictureAnswer, PictureSprite, TileGrid } from './picture-elements'
+import { MultiplicationAnswerLines, PictureAnswer, PictureSprite, TileGrid } from './picture-elements'
 import { DecomposeFormula, DecomposeFormulaExample } from './decompose'
 import { KeyDoorView } from './key-doors'
 import { COLLECTION_ART } from '@/math/counting-collections'
@@ -167,11 +167,9 @@ function ChocolateStack({ rows, columns, groups }: { rows: number; columns: numb
 function Multiply({ activity, show, answer }: { activity: Multiplication; show: boolean; answer: string }) {
   const { form, groups, rows, columns } = activity
   const grouped = form === 'eggs' || form === 'counters' || form === 'marbles'
-  const grid = form === 'grids' || form === 'patio'
   const dessert = form === 'pastries' || form === 'chocolates'
   const chocolate = form === 'chocolate'
   const illustratedChocolate = chocolate && rows >= CHOCOLATE_BAR_MIN_SIDE && columns >= CHOCOLATE_BAR_MIN_SIDE
-  const stackedAnswers = grid || dessert || chocolate
   const total = activity.groupSize ?? rows * columns
   const calculation = grouped || dessert ? `${groups} × ${total}` : groups === 1 ? `${rows} × ${columns}` : `${groups} × (${rows} × ${columns})`
   return <div className={`picture-multiply is-${form}`}>
@@ -182,10 +180,7 @@ function Multiply({ activity, show, answer }: { activity: Multiplication; show: 
     : <div className="picture-multiply-grids">
       {Array.from({ length: groups }, (_, i) => <TileGrid key={i} rows={rows} columns={columns} className={form === 'chocolate' ? 'is-chocolate' : ''} covered={form === 'patio'} />)}
     </div>}
-    <div className={`picture-multiply-answers${stackedAnswers ? ' is-stacked' : ''}`}>
-      <span>{stackedAnswers ? 'Calcul :' : 'Calcul'} <PictureAnswer value={show ? calculation : undefined} /></span>
-      <span>{stackedAnswers ? 'Total :' : 'Total'} <PictureAnswer value={show ? answer : undefined} /></span>
-    </div>
+    <MultiplicationAnswerLines calculation={show ? calculation : undefined} total={show ? answer : undefined} />
   </div>
 }
 

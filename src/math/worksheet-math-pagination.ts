@@ -28,15 +28,18 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   }
   if (item.pictureMath?.kind === 'paths' || item.pictureMath?.kind === 'keys') return a5 ? 370 : 545
   if (item.additionObject || item.subtractionObjects) return a5 ? 76 : 103
+  if (item.repeatedAdditionCards) return a5 ? 95 : 108
   if (item.pictureMath?.kind === 'thirty') return a5 ? 108 : 130
   if (item.pictureMath?.kind === 'multiply') {
     const { form, rows, columns, groups } = item.pictureMath
-    if (form === 'grids' || form === 'patio') return 55 + (a5 ? 7.6 : 11.4) * rows
+    const answerLines = a5 ? 64 : 75
+    if (form === 'grids' || form === 'patio') return answerLines + (a5 ? 95 : 140)
     if (form === 'chocolate') return rows >= CHOCOLATE_BAR_MIN_SIDE && columns >= CHOCOLATE_BAR_MIN_SIDE
-      ? 56 + Math.ceil(groups / 5) * ((rows * 4.5 + 14) * 96 / 25.4) : 87 + rows * 11.4
-    if (form === 'pastries' || form === 'chocolates') return a5 ? 120 : 155
-    if (form === 'counters') return 30 + Math.ceil(groups / 4) * (a5 ? 85 : 132)
-    return 30 + Math.ceil(groups / 4) * 78
+      ? answerLines + Math.ceil(groups / 5) * ((rows * 4.5 + 14) * 96 / 25.4) : answerLines + 31 + rows * 11.4
+    if (form === 'pastries' || form === 'chocolates') return a5 ? 135 : 170
+    if (form === 'eggs') return answerLines + Math.ceil(groups / 4) * (a5 ? 65 : 85)
+    if (form === 'counters') return answerLines + Math.ceil(groups / 4) * (a5 ? 85 : 132)
+    return answerLines + Math.ceil(groups / 4) * 78
   }
   if (isPicturePyramid(block.exerciseType) && item.pictureMath?.kind === 'pyramid') {
     return item.pictureMath.rows.length * 42.2 + (item.pictureMath.example ? 40 : 15)

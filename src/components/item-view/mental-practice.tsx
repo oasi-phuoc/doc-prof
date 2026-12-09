@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { MathItem } from '@/math/types'
 import { closestResultGroups, type MentalPractice } from '@/math/mental-practice'
+import { MultiplicationAnswerLines } from './picture-elements'
 import './mental-practice.css'
 
 const directory = '/lib/images/maths/parcours/'
@@ -140,7 +141,7 @@ function MarbleView({ activity, show }: { activity: Extract<MentalPractice, { ki
         </span>)}
       </div>
       <div className="mental-marble-answer"><b>{name[0]!.toUpperCase() + name.slice(1)}</b>
-        <AnswerLine value={show ? `${groups} × ${size} = ${groups * size}` : undefined} />
+        <MultiplicationAnswerLines calculation={show ? `${groups} × ${size}` : undefined} total={show ? groups * size : undefined} />
       </div>
     </div>)}
   </div>
@@ -185,7 +186,7 @@ function TrayView({ activity, show }: { activity: Extract<MentalPractice, { rows
       aria-label={chocolates ? 'Boîte de chocolats avec des cases' : 'Plateau avec les gâteaux restants'}>
       {Array.from({ length: rows * columns }, (_, index) => <span key={index} className={visible.has(index) ? 'is-filled' : show ? 'is-missing' : ''} />)}
     </div>
-    <AnswerLine value={show ? `${rows} × ${columns} = ${rows * columns}` : undefined} />
+    <MultiplicationAnswerLines calculation={show ? `${rows} × ${columns}` : undefined} total={show ? rows * columns : undefined} />
   </div>
 }
 

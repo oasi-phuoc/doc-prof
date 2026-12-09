@@ -582,13 +582,13 @@
 }
 .picture-multiply-grids { display: flex; flex-wrap: wrap; gap: 1.1mm; align-items: center; }
 .multiply-carton, .multiply-counter-bag, .multiply-letter { position: relative; display: block; width: 100%; }
-.picture-multiply.is-counters .picture-multiply-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.picture-multiply:is(.is-eggs, .is-counters) .picture-multiply-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .multiply-container { display: block; width: 100%; }
 .multiply-egg, .multiply-letter i { position: absolute; translate: -50% -50%; }
-.multiply-egg { width: 8.3%; }
+.multiply-egg { width: 9%; }
 .multiply-counter-area {
   position: absolute;
-  inset: 25% 18% 23%;
+  inset: 30% 22% 24%;
   display: grid;
   grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
   place-items: center;
@@ -610,10 +610,15 @@
   background: radial-gradient(circle at 32% 30%, #ffffffbf, transparent 42%), var(--marble-color);
   outline: .4px solid var(--marble-color);
 }
-.picture-multiply-answers { display: flex; flex-wrap: wrap; gap: 2mm; }
-.picture-multiply-answers .picture-answer { min-width: 13mm; white-space: nowrap; }
-.picture-multiply-answers.is-stacked { display: grid; grid-template-columns: max-content minmax(0, 32mm); gap: 1mm 2mm; }
-.picture-multiply-answers.is-stacked > span { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: baseline; white-space: nowrap; }
+.picture-multiply-answers {
+  --picture-answer: var(--math-answer-color, var(--purple));
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: calc(1mm + 15px) 2mm;
+  width: 100%;
+}
+.picture-multiply-answers .picture-answer { justify-content: flex-start; min-width: 0; white-space: nowrap; }
 .multiply-dessert-trays {
   display: grid;
   grid-template-columns: repeat(var(--tray-count), minmax(0, 42mm));
@@ -640,8 +645,13 @@
   box-shadow: inset 0 0 0 1px #d3b497;
 }
 .multiply-dessert-tray img { width: 74%; max-height: 100%; object-fit: contain; }
-.picture-multiply:is(.is-grids, .is-patio) > .picture-multiply-grids { justify-content: center; }
-.picture-multiply:is(.is-grids, .is-patio) > .picture-multiply-answers { justify-self: start; text-align: left; }
+.picture-multiply:is(.is-grids, .is-patio) > .picture-multiply-grids {
+  block-size: 37mm;
+  justify-content: center;
+  align-items: flex-start;
+  align-content: flex-start;
+}
+:is(.a5-half, .a5-preview-half) .picture-multiply:is(.is-grids, .is-patio) > .picture-multiply-grids { block-size: 25mm; }
 .exercise-block:is([data-exercise-type="multiplication-images-quadrillages"], [data-exercise-type="multiplication-images-terrasses"])
   .exercise-grid[data-columns="2"] > :nth-child(even) { padding-inline-start: 25px; }
 .multiply-chocolate-stacks { display: grid; gap: 2mm; }
@@ -652,6 +662,7 @@
   translate: 0 -50%;
   filter: drop-shadow(0 .6mm .7mm #26110254);
 }
+.repeated-addition-exercise { display: grid; gap: 1mm; width: 100%; min-width: 0; }
 .repeated-addition {
   display: flex;
   align-items: baseline;
@@ -672,7 +683,6 @@
 }
 .repeated-addition.is-dense { gap: .16em; font-size: .86em; }
 .repeated-addition.is-dense .repeated-addition-card { min-width: 1.42em; padding-inline: .14em; }
-.repeated-addition .answer-line-field { flex: 0 1 25mm; min-width: 14mm; }
 .picture-tile-grid.is-chocolate { --tile-side: 1.9mm; border-color: #533317; background-color: #b7743f; background-image: repeating-linear-gradient(to right, transparent 0 calc(var(--tile-side) - 1px), #59391a calc(var(--tile-side) - 1px) var(--tile-side)), repeating-linear-gradient(to bottom, transparent 0 calc(var(--tile-side) - 1px), #59391a calc(var(--tile-side) - 1px) var(--tile-side)); }
 .picture-parasol { width: calc(min(var(--tile-columns), var(--tile-rows)) * var(--tile-side) * .63); aspect-ratio: 1; position: absolute; top: 50%; left: 50%; translate: -50% -50%; background: conic-gradient(#fcd42e 0 45deg, #4da881 45deg 90deg, #fcd42e 90deg 135deg, #4da881 135deg 180deg, #fcd42e 180deg 225deg, #4da881 225deg 270deg, #fcd42e 270deg 315deg, #4da881 315deg); border: 1px solid #654d44; clip-path: polygon(50% 0,85% 15%,100% 50%,85% 85%,50% 100%,15% 85%,0 50%,15% 15%); }
 .picture-measure { display: grid; justify-items: start; gap: 2mm; }

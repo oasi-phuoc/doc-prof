@@ -10,6 +10,7 @@ const { COMPARISON_WORKSHOP, COMPARISON_WORKSHOP_EXERCISES, comparisonWorkshopEx
 const { countingTypes, frenchCountingCase, FRENCH_COUNTING_CASES, countingItems, countingDotPattern, DOT_COUNTING_CASES, resizeCountingPairs } = load(root + '/src/math/counting.ts')
 const { measurementTypes, measurementPictures, paperFigureArea } = load(root + '/src/math/measurement-pictures.ts')
 const { pictureMathTypes, pictureMathItems } = load(root + '/src/math/arithmetic-pictures.ts')
+const { buildWorksheets } = load(root + '/src/math/generate.ts')
 const { pageBlocks } = load(root + '/src/math/page-model.ts')
 const { mathTopicVariants } = load(root + '/src/components/generator/math-topic-variants.ts')
 const { pictureMathEditor } = load(root + '/src/math/libre-picture-math.ts')
@@ -43,6 +44,14 @@ test('les exercices de multiplication illustrée apparaissent une fois dans l’
   }
   assert.equal(exerciseTypeById[grids].preferredCount, 4)
   assert.equal(exerciseTypeById[chocolate].preferredColumns, 1)
+  for (const exerciseType of [multiplicationImages, grids, dessertTrays, chocolate]) {
+    assert.equal(exerciseTypeById[exerciseType].maxCount, 6)
+    const libreItems = pictureMathItems(exerciseType, 8, createRng(42))
+    const sheets = buildWorksheets([{ domain: 'algèbre', topic: 'multiplication', exerciseType,
+      count: 8, columns: 1, libreItems }], 42)
+    assert.equal(sheets.flatMap(sheet => sheet.items).length, 6)
+    assert(sheets.every(sheet => sheet.blocks.every(block => block.questionGapPx === 25)))
+  }
   for (const [id, variants] of [[multiplicationImages, ['eggs', 'counters', 'marbles']],
     [grids, ['grids', 'patio']], [dessertTrays, ['pastries', 'chocolates']]]) {
     assert.deepEqual(mathTopicVariants(id).map(({ numeracyVariant }) => numeracyVariant), variants)
