@@ -599,7 +599,7 @@ test('birds match unique net products and butterfly targets keep the selected fl
   assert.equal(exerciseTypeById[butterfly].label, 'Papillons et fleurs')
   const types = typesForTopic('multiplication').map(type => type.id)
   const at = types.indexOf('multiplication-ligne')
-  assert.deepEqual(types.slice(at - 3, at), ['multiplication-pyramide-apicole', FISHING_MULTIPLICATION, butterfly])
+  assert.deepEqual(types.slice(at - 2, at), [FISHING_MULTIPLICATION, butterfly])
   for (const [rods, requested, decoys] of [[10, undefined, 5], [20, 10, 10]]) {
     const [item] = worksheet('algèbre', FISHING_MULTIPLICATION, 'facile', 63, {
       count: 1, fishingRodCount: rods, fishingDecoyCount: requested,

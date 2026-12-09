@@ -56,14 +56,15 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
   multiplication: [
     unit('groupes', ['multiplication-en-ligne', 'tables-de-multiplication'],
       [pictureMathTypes.multiplicationImages, mentalTypes.closestProducts, pictureMathTypes.grids, pictureMathTypes.dessertTrays, pictureMathTypes.chocolate,
-        ESTIMATE_PRODUCTS_ON_TRACK, PRODUCT_MOSAIC, CROSSED_NUMBERS, pictureMathTypes.productPyramid,
+        ESTIMATE_PRODUCTS_ON_TRACK, PRODUCT_MOSAIC, CROSSED_NUMBERS,
         FISHING_MULTIPLICATION, mentalTypes.butterfly, 'multiplication-ligne', 'multiplication-addition-iteree'],
       'Vérifie que tous les groupes contiennent la même quantité.', 'Je multiplie le nombre de groupes par le nombre d’objets par groupe.'),
     unit('trous', ['multiplication-a-trou'], [MISSING_NUMBER_TYPES.multiplication, 'multiplication-trou'],
       'Le trou représente un facteur dans 3 × □ = 12.', 'Pour trouver un facteur manquant, je divise le produit par le facteur connu.'),
     unit('colonnes', ['multiplication-colonne'], ['multiplication-colonne', 'multiplication-colonne-poser'],
       'Reporte les retenues dans la bonne colonne.', 'J’aligne les unités et je multiplie en commençant à droite.'),
-    unit('deux-chiffres', ['multiplication-deux-chiffres'], [SPLIT_PRODUCTS, 'multiplication-2chiffres', 'multiplication-2chiffres-poser'],
+    unit('deux-chiffres', ['multiplication-deux-chiffres'],
+      [SPLIT_PRODUCTS, 'multiplication-2chiffres', 'multiplication-2chiffres-poser', pictureMathTypes.productPyramid],
       'Dans 14, le chiffre 1 vaut 10. Son produit occupe la ligne des dizaines.', 'Je multiplie par les unités, puis par les dizaines, et j’additionne les résultats.'),
   ],
   division: [

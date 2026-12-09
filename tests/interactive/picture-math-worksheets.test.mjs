@@ -38,9 +38,11 @@ test('les nouvelles activités ont une consigne et un corrigé pour chaque quest
 test('les exercices de multiplication illustrée apparaissent une fois dans l’ordre demandé', () => {
   const { multiplicationImages, grids, dessertTrays, chocolate, eggs, counters, patio } = pictureMathTypes
   const ids = typesForTopic('multiplication').map(({ id }) => id)
-  assert.deepEqual(ids.slice(1, 13), [multiplicationImages, 'multiplication-produits-decomposer', grids, dessertTrays, chocolate,
-    'multiplication-placer-produits', 'multiplication-produits-motifs', 'multiplication-nombres-croises', pictureMathTypes.productPyramid,
+  assert.deepEqual(ids.slice(1, 12), [multiplicationImages, 'multiplication-produits-decomposer', grids, dessertTrays, chocolate,
+    'multiplication-placer-produits', 'multiplication-produits-motifs', 'multiplication-nombres-croises',
     'multiplication-relier-dizaines', 'multiplication-papillon', 'multiplication-ligne'])
+  assert.equal(ids[ids.indexOf('multiplication-2chiffres-poser') + 1], pictureMathTypes.productPyramid)
+  assert.equal(ids.filter(id => id === pictureMathTypes.productPyramid).length, 1)
   for (const archived of [eggs, counters, patio, 'multiplication-billes-couleur', 'multiplication-petits-gateaux', 'multiplication-boite-chocolats']) {
     assert(!ids.includes(archived))
     assert(exerciseTypeById[archived])
