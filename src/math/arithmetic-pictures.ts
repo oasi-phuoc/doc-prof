@@ -1,4 +1,4 @@
-import { int, pick, shuffle, type Rng } from './rng'
+import { createRng, int, pick, shuffle, type Rng } from './rng'
 import { calcBound, MULTIPLICATION_TABLE_RANGE, noWorksheetValues, valuesInRange, type NumberRange } from './difficulty'
 import { keyDoorAnswer, keyDoorPuzzle, type KeyDoorPuzzle, type KeyDoorSettings } from './key-doors'
 import { FISHING_MULTIPLICATION, SUBTRACTION_TARGETS } from './illustrated-arithmetic'

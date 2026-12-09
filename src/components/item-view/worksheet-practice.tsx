@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, type CSSProperties } from 'react'
 import { integerTrackLabels, PRIORITY_SUMS, type PracticeGrid, type PracticeTrack, type WorksheetPractice } from '@/math/worksheet-practice'
 import './worksheet-practice.css'
 
@@ -63,9 +63,14 @@ function UnitGrid({ model, show }: { model: PracticeGrid; show: boolean }) {
 
 function CrossedNumbers({ grid, show }: { grid: NonNullable<WorksheetPractice['arithmeticGrid']>; show: boolean }) {
   const numbers = grid.values.flat().sort((a, b) => a - b)
+  const cardRows = Array.from({ length: 3 }, (_, row) =>
+    numbers.slice(Math.ceil(row * numbers.length / 3), Math.ceil((row + 1) * numbers.length / 3)))
   return <div className="practice-crossed-frame">
-    <div className="practice-crossed-values" role="group" aria-label="Nombres à placer">
-      {numbers.map((value, index) => <span key={index}>{value}</span>)}
+    <div className="practice-crossed-values" role="group" aria-label="Nombres à placer"
+      style={{ '--crossed-card-columns': Math.ceil(numbers.length / 3) } as CSSProperties}>
+      {cardRows.map((row, index) => <div key={index} className="practice-crossed-card-row">
+        {row.map((value, column) => <span key={column}>{value}</span>)}
+      </div>)}
     </div>
     <table className="practice-crossed" aria-label="Produits en lignes et en colonnes">
     <tbody>
@@ -157,10 +162,6 @@ function Mosaic({ mosaic, show }: { mosaic: NonNullable<WorksheetPractice['mosai
   if ('legend' in mosaic) {
     return <div className="practice-mosaic-activity">
       <ul className="practice-mosaic-legend" aria-label="Couleurs à utiliser">
-        {mosaic.middle !== undefined && <li>
-          <span className="practice-mosaic-swatch" aria-hidden />
-          <span><strong>Blanc</strong> · Plus petit que {mosaic.low}</span>
-        </li>}
         {mosaic.legend.map(({ name, color, rule }) => <li key={name}>
           <span className="practice-mosaic-swatch" style={{ backgroundColor: color }} aria-hidden />
           <span><strong>{name}</strong> · {rule}</span>

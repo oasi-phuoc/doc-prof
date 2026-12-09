@@ -29,7 +29,7 @@ function questionHeight(item: MathItem, block: WorksheetBlock, a5: boolean): num
   }
   if (item.pictureMath?.kind === 'paths' || item.pictureMath?.kind === 'keys') return a5 ? 370 : 545
   if (item.additionObject || item.subtractionObjects) return a5 ? 76 : 103
-  if (item.repeatedAdditionCards) return a5 ? 95 : 108
+  if (item.repeatedAdditionCards) return a5 ? 105 : 118
   if (item.pictureMath?.kind === 'thirty') return a5 ? 108 : 130
   if (item.pictureMath?.kind === 'multiply') {
     const { form, rows, columns, groups } = item.pictureMath

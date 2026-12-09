@@ -543,7 +543,7 @@ const definitions = {
   'estimation-remplacer-nombres-ronds': ['estimation', 'Remplacer par des nombres ronds', 'En CSC, arrondis à la dizaine. En CFR, arrondis à la centaine. En CAP, arrondis au millier.', rounding],
   'estimation-nombres-cibles': ['estimation', 'Atteindre un nombre cible', 'Complète chaque calcul pour atteindre le résultat indiqué.', targets],
   'estimation-placer-resultats': ['estimation', 'Estimer et placer les résultats', 'Place chaque lettre près de la valeur du résultat. Vérifie ensuite par le calcul.', estimateOnTrack],
-  [ESTIMATE_PRODUCTS_ON_TRACK]: ['multiplication', 'Estime les produits sur une droite', 'Place chaque lettre près de la valeur du produit. Vérifie ensuite par le calcul.', (rng, _level, range) => placeProductsOnTrack(rng, range)],
+  [ESTIMATE_PRODUCTS_ON_TRACK]: ['multiplication', 'Estime les produits sur une droite', 'Coloriez l’intervalle où se trouve chaque produit.', (rng, _level, range) => placeProductsOnTrack(rng, range)],
   [PRODUCT_MOSAIC]: ['multiplication', 'Motif caché dans les produits', 'Calculez chaque produit. Coloriez les cases selon la légende.'],
   'multiplication-multiples-et-trous': ['multiplication', 'Bouts de tables et multiples', 'Vérifie les produits et les multiples.', multiplicativePractice],
   [CROSSED_NUMBERS]: ['multiplication', 'Nombres croisés', 'Utilisez une fois chacun des nombres proposés.', arithmeticGrid],

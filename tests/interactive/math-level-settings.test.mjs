@@ -613,13 +613,18 @@ test('birds match unique net products and butterfly targets keep the selected fl
     assert(wrong.every(value => !totals.includes(value)))
   }
   for (const [flowerCount, decoyCount] of [[undefined, undefined], [24, 16]]) {
-    const [item] = worksheet('algèbre', butterfly, 'facile', 63, {
-      count: 1, butterflyFlowerCount: flowerCount, butterflyDecoyCount: decoyCount,
-    })
+    const page = { domain: 'algèbre', topic: 'multiplication', exerciseType: butterfly, difficulty: 'facile',
+      count: 1, butterflyFlowerCount: flowerCount, butterflyDecoyCount: decoyCount }
+    const [item] = buildWorksheets([page], 63).flatMap(sheet => sheet.items)
     const { targets, flowers } = item.mentalPractice
     assert.equal(new Set(targets).size, 4)
     assert.equal(flowers.filter(value => targets.includes(value)).length, flowerCount ?? 12)
     assert.equal(flowers.filter(value => !targets.includes(value)).length, decoyCount ?? 8)
+    const rerolled = rerollFlatActivity({ ...page, libreItems: [item] }, 0, 0, 63, 510873, new Set())
+    const next = rerolled.libreItems[0].mentalPractice
+    assert.notDeepEqual(next, item.mentalPractice)
+    assert.equal(next.flowers.filter(value => next.targets.includes(value)).length, flowerCount ?? 12)
+    assert.equal(next.flowers.filter(value => !next.targets.includes(value)).length, decoyCount ?? 8)
   }
 })
 

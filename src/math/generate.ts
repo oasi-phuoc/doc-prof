@@ -3,7 +3,7 @@ import { ALICIA_DOMAIN } from '@/alicia/access'
 import { ALICIA_VOCA_TYPE, aliciaVocaItems } from '@/alicia/voca'
 import { normalizeDigitPositionItem } from './digit-positions'
 import { buildSplitProducts, isMeasurementWorkshop, measurementWorkshopItems, SPLIT_PRODUCTS, splitProductSize } from './measurement-workshop'
-import { CROSSED_NUMBERS, isIntegerTrackPractice, isWorksheetPractice, worksheetPracticeItems } from './worksheet-practice'
+import { CROSSED_NUMBERS, ESTIMATE_PRODUCTS_ON_TRACK, isIntegerTrackPractice, isWorksheetPractice, worksheetPracticeItems } from './worksheet-practice'
 import { PRODUCT_MOSAIC } from './product-mosaic'
 import { chartExerciseTypes, readingChartItems } from './reading-charts'
 import { falcProblemItems, isFalcProblem, isOperationWordProblem } from './falc-problems'
@@ -670,6 +670,8 @@ export function buildPage(
     const outdatedInstruction =
       block.exerciseType === pictureMathTypes.productPyramid && /^Écri(?:s|vez) dans chaque alvéole le produit des deux nombres juste en dessous\.$/.test(savedInstruction ?? '') ||
       block.exerciseType === CROSSED_NUMBERS && savedInstruction === 'Le produit de chaque ligne se lit à droite. Le produit de chaque colonne se lit en bas.' ||
+      block.exerciseType === ESTIMATE_PRODUCTS_ON_TRACK &&
+        /^Place(?:z)? chaque lettre près de la valeur du produit\. Vérifie(?:z)? ensuite par le calcul\.$/u.test(savedInstruction ?? '') ||
       block.exerciseType === mentalTypes.closestProducts && savedInstruction === PREVIOUS_ORGANISED_PRODUCTS_INSTRUCTION ||
       block.exerciseType === PRODUCT_MOSAIC && ['Calcule dans chaque case. Respecte la limite donnée pour colorier.',
         'Calcule chaque produit. Colorie la case selon la légende.'].includes(savedInstruction ?? '') ||

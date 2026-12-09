@@ -669,25 +669,29 @@
 .multiply-chocolate-bar img { display: block; width: 100%; }
 .repeated-addition-exercise { display: grid; gap: 1mm; width: 100%; min-width: 0; }
 .repeated-addition {
+  --repeated-card-width: 9mm;
   display: flex;
-  align-items: baseline;
-  flex-wrap: nowrap;
-  gap: .35em;
+  align-items: center;
+  gap: .5mm;
   white-space: nowrap;
 }
+:is(.a5-half, .a5-preview-half) .repeated-addition { --repeated-card-width: 7mm; }
+.repeated-addition-plus { flex: 0 0 2mm; text-align: center; font-size: 8pt; }
 .repeated-addition-card {
-  min-width: 2.1em;
-  padding: .1em .32em;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--repeated-card-width);
+  height: 8.5mm;
   box-sizing: border-box;
   border: 1px solid #697990;
   border-radius: .26em;
   background: #f6f8fc;
-  text-align: center;
+  font-size: min(1em, calc((var(--repeated-card-width) - 1mm) * 1.45 / var(--repeated-term-length)));
+  line-height: 1;
   font-variant-numeric: tabular-nums;
   print-color-adjust: exact;
 }
-.repeated-addition.is-dense { gap: .16em; font-size: .86em; }
-.repeated-addition.is-dense .repeated-addition-card { min-width: 1.42em; padding-inline: .14em; }
 .picture-tile-grid.is-chocolate {
   display: block;
   box-sizing: border-box;

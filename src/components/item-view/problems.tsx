@@ -1,7 +1,7 @@
 import { renderMathInstruction } from '@/components/sheet-copy'
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { renderEnonceText } from '@/components/tcf/TcfQuestions'
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import { PICTURE_ADDITION_MAX_TOTAL } from '@/math/illustrated-arithmetic'
 import { DIGIT_PLACE_LABELS } from '@/math/digit-positions'
 import { logistiqueVisualPath } from '@/logistique/catalog'
@@ -957,10 +957,11 @@ export function InlinePrompt({ item, mode }: { item: MathItem; mode: PreviewMode
     const terms = prompt.replace(/\s*=\s*$/u, '').split(' + ')
     const [calculation, total] = item.answer.split(/\s*=\s*/u)
     return <div className="repeated-addition-exercise">
-      <div className={`repeated-addition${terms.length > 8 ? ' is-dense' : ''}`}>
+      <div className="repeated-addition">
         {terms.map((term, index) => <Fragment key={index}>
-          {index > 0 && <span>+</span>}
-          <span className="repeated-addition-card">{renderMathText(term)}</span>
+          {index > 0 && <span className="repeated-addition-plus">+</span>}
+          <span className="repeated-addition-card"
+            style={{ '--repeated-term-length': Math.max(1, term.length) } as CSSProperties}>{renderMathText(term)}</span>
         </Fragment>)}
       </div>
       <MultiplicationAnswerLines calculation={show ? total === undefined ? `${terms.length} × ${terms[0]}` : calculation : undefined}

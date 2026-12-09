@@ -10,6 +10,8 @@ import { FISHING_MULTIPLICATION, MISSING_NUMBER_TYPES } from './illustrated-arit
 import { pictureMathTypes } from './arithmetic-pictures'
 import { mentalTypes } from './mental-practice'
 import { SPLIT_PRODUCTS } from './measurement-workshop'
+import { ESTIMATE_PRODUCTS_ON_TRACK } from './worksheet-practice'
+import { PRODUCT_MOSAIC } from './product-mosaic'
 
 type TheoryUnitPlan = {
   id: string
@@ -54,7 +56,8 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
   multiplication: [
     unit('groupes', ['multiplication-en-ligne', 'tables-de-multiplication'],
       [pictureMathTypes.multiplicationImages, pictureMathTypes.grids, pictureMathTypes.dessertTrays, pictureMathTypes.chocolate,
-        pictureMathTypes.productPyramid, FISHING_MULTIPLICATION, mentalTypes.butterfly, 'multiplication-ligne', 'multiplication-addition-iteree'],
+        ESTIMATE_PRODUCTS_ON_TRACK, PRODUCT_MOSAIC, pictureMathTypes.productPyramid, FISHING_MULTIPLICATION, mentalTypes.butterfly,
+        'multiplication-ligne', 'multiplication-addition-iteree'],
       'Vérifie que tous les groupes contiennent la même quantité.', 'Je multiplie le nombre de groupes par le nombre d’objets par groupe.'),
     unit('trous', ['multiplication-a-trou'], [MISSING_NUMBER_TYPES.multiplication, 'multiplication-trou'],
       'Le trou représente un facteur dans 3 × □ = 12.', 'Pour trouver un facteur manquant, je divise le produit par le facteur connu.'),
