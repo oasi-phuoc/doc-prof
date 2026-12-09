@@ -17,13 +17,13 @@ Le recensement utilise les banques chargées par l’application, les documents 
 
 - **PO CFR**. Les 28 reprises du premier lot font partie de cette livraison. Les scènes conservent les rôles et gestes du jeu de rôle. [Audit PO CFR](audit-images-po-cfr-20261209.md)
 - **PO CSC et TPF**. La cafétéria, le magasin de chaussures et la visite à l’hôpital ont été recréés en séries de quatre étapes, avec les mêmes personnes d’une image à l’autre. Chaque description suit le geste visible.
-- **Règlement CSC**. 50 scènes ont été revues contre leur consigne et recréées dans le style TCF. Les 50 scènes de règlement ont été refaites. Les 10 pictogrammes signalétiques restent distincts des scènes.
+- **Règlement CSC**. Les 50 scènes ont été recréées dans le style TCF et vérifiées par rapport à leur consigne. Le catalogue propose aussi 10 pictogrammes de signalétique.
 - **CE B1**. L’invitée remet un cadeau à son hôte à la porte, comme dans la consigne d’illustration. La scène d’apéritif reste disponible sous un autre fichier pour ses usages de vocabulaire.
 - **CE, CO et PO**. Les images du balcon et de la terrasse ont été harmonisées en distinguant balcon vitré, petit-déjeuner sur un balcon, terrasse de logement et terrasse de restaurant.
 - **PE CSC**. La leçon de natation montre un vrai maillot de bain, des lunettes de natation et une douche. Le texte sur la pizza utilise une illustration de four dans le style TCF. La scène à la montagne conserve des lunettes de soleil.
 - **Fichiers retirés**. 20 anciens chemins ont été supprimés du dépôt. Les références enregistrées sont redirigées. Les scènes redessinées au même chemin remplacent les anciens fichiers sans créer de copie publique supplémentaire.
 
-La cohérence graphique suit le [référentiel validé](style-images.md). 256 illustrations des anciennes séries CSC utilisent encore le format 3:2. Elles sont identifiées dans l’inventaire pour une reprise en séries complètes. Le contrôle du catalogue complet ne constitue pas une nouvelle relecture visuelle individuelle de chaque image.
+La revue visuelle suit les critères du référentiel validé. Elle couvre les lots précisés dans la méthode. L’inventaire identifie 256 illustrations des anciennes séries CSC au format 3:2 qui restent à reprendre en séries complètes. [Référentiel graphique TCF](style-images.md)
 
 ## Audio et TPM
 
