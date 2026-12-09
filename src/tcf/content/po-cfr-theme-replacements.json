@@ -1,0 +1,116 @@
+{
+  "/lib/images/tcf/po/a1/a1v-017-1.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/ecole-cantine.webp",
+    "sha256": "38e3f943da763cec3a3d0d6cbc2e191aab607b36568f216984d65a8eec769894",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/po/a1/magasin-chaussure-1.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/courses-magasin-chaussures.webp",
+    "sha256": "fb879fffdde9550dba64c5090f7c619fa99b357f84f8784fc147343aa69089cb",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/audit-context-cadeau-recu.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/famille-cadeau.webp",
+    "sha256": "0277558dc7476f649047ecf24effd04aef1ec0c3e9ab2f657fef0a02ddbc535d",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/co306-arret-bus-dessine.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/transports-arret-bus.webp",
+    "sha256": "01e731c3d0067ec5f81430c593b6b68a1f80ae5151b225ad38f6712fe925b353",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/co306-balcon-ferme-dessine.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/maison-balcon.webp",
+    "sha256": "994bf5c95dc73a6fd123166acb74cf10d97c70ec137e1edea1e0d2e9110da81e",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/co306-chambre-hotel-dessine.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/vacances-chambre-hotel.webp",
+    "sha256": "6c273255d9aa6f040ad4350fc323fe1592921ed9e0dcb0cbd56b9d8944727c27",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp",
+    "sha256": "1193681fcf0869cfab82e28d08e6730e9c1e3942af273e53dc0fad5d64ee5161",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/co306-terrasse-dessine.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/restaurant-terrasse.webp",
+    "sha256": "6e4d2736ce7ae8174f878ab0350ef1fb8234f6cb7b95638359b50447ad75d2de",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/co57-appartement-calme.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/maison-salon.webp",
+    "sha256": "02b4d66c138d94e33f7e1a22834f4839e3cf346e63a98bb918c59da74b051c68",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/vocab-appartements.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/maison-immeuble.webp",
+    "sha256": "21c02abaa95291b13c2bcbbf1261f518fefc0df9cac79cebf5cdc3b2d7681f5b",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/vocab-boulanger.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/travail-boulanger.webp",
+    "sha256": "07688ccf389c2e3773dc6b74c86539f6cb13c2702d60b1e893d50d115c442743",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp",
+    "sha256": "93838c54d37c42b88dfb0f1f02cddfce38ec7c9842128ff3f948246b6290f207",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp",
+    "sha256": "1d765c3e82b7c16cd2ba3421b16f9e6cd2ea26f7a5466268cad432b479eaaa6f",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/vocab-fievre.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/sante-temperature.webp",
+    "sha256": "3f21ed6a820ca1043d8fd1a8fc100b635422f8b0e033ea74396f3f980fd6e4f6",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/vocab-mecanicien.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/travail-mecanicien.webp",
+    "sha256": "7f2174d5d12068a37dc099b7e5f1a2ac492bf039b2f481a11d5945d34ea18425",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/vocab-salle-bains.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/maison-salle-de-bains.webp",
+    "sha256": "97048acf6250a975d8c19fc6024735b3551e91678eeff668a4e8995fd4286d7b",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/sport-salle.webp",
+    "sha256": "00fa796b4eee11dad58f5c58db60044519d4b3b3d4010b4766e25bb6cc6e7dba",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/vocab-serveur.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp",
+    "sha256": "314ceb9d04d8a3aaa43f0cb5e1a68f631a65fa113a6cf20987051fb124197198",
+    "width": 1448,
+    "height": 1086
+  },
+  "/lib/images/tcf/qcm-audit/vocab-tramway.webp": {
+    "path": "/lib/images/tcf/po/cfr-themes/transports-tramway.webp",
+    "sha256": "ad37c20bdf19706be57cd5f977a1cd27b39b1a45eb4273ee208c026d3e0cef0b",
+    "width": 1448,
+    "height": 1086
+  }
+}

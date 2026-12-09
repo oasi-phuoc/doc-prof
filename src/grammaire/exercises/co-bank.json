@@ -2824,7 +2824,7 @@
               "choix": [
                 {
                   "id": "a",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp",
+                  "image": "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp",
                   "correct": true
                 },
                 {
@@ -4108,12 +4108,12 @@
               "choix": [
                 {
                   "id": "a",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-serveur.webp",
+                  "image": "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp",
                   "correct": true
                 },
                 {
                   "id": "b",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp"
+                  "image": "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp"
                 },
                 {
                   "id": "c",
@@ -5247,7 +5247,7 @@
               "choix": [
                 {
                   "id": "a",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp",
+                  "image": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp",
                   "correct": true
                 },
                 {
@@ -5256,7 +5256,7 @@
                 },
                 {
                   "id": "c",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-salle-bains.webp"
+                  "image": "/lib/images/tcf/po/cfr-themes/maison-salle-de-bains.webp"
                 }
               ]
             }
@@ -5925,7 +5925,7 @@
                 },
                 {
                   "id": "b",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp"
+                  "image": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp"
                 },
                 {
                   "id": "c",
@@ -6067,7 +6067,7 @@
                 },
                 {
                   "id": "c",
-                  "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp"
+                  "image": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp"
                 }
               ]
             }
@@ -6113,7 +6113,7 @@
                 },
                 {
                   "id": "c",
-                  "image": "/lib/images/tcf/qcm-audit/co57-appartement-calme.webp"
+                  "image": "/lib/images/tcf/po/cfr-themes/maison-salon.webp"
                 }
               ]
             }
@@ -7343,7 +7343,7 @@
                 },
                 {
                   "id": "b",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp"
+                  "image": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp"
                 },
                 {
                   "id": "c",
@@ -11069,7 +11069,7 @@
                 },
                 {
                   "id": "c",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp"
+                  "image": "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp"
                 }
               ]
             }
@@ -11707,7 +11707,7 @@
                 },
                 {
                   "id": "c",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp"
+                  "image": "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp"
                 }
               ]
             }
@@ -14794,7 +14794,7 @@
               "choix": [
                 {
                   "id": "a",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-fievre.webp",
+                  "image": "/lib/images/tcf/po/cfr-themes/sante-temperature.webp",
                   "correct": true
                 },
                 {
@@ -20226,7 +20226,7 @@
                 },
                 {
                   "id": "b",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp"
+                  "image": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp"
                 },
                 {
                   "id": "c",
@@ -25508,7 +25508,7 @@
                 },
                 {
                   "id": "c",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp"
+                  "image": "/lib/images/tcf/po/cfr-themes/sport-salle.webp"
                 }
               ]
             }
@@ -29013,7 +29013,7 @@
               "choix": [
                 {
                   "id": "a",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-boulanger.webp",
+                  "image": "/lib/images/tcf/po/cfr-themes/travail-boulanger.webp",
                   "correct": true
                 },
                 {
@@ -30237,7 +30237,7 @@
                 },
                 {
                   "id": "b",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp"
+                  "image": "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp"
                 },
                 {
                   "id": "c",
@@ -30323,7 +30323,7 @@
               "choix": [
                 {
                   "id": "a",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp",
+                  "image": "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp",
                   "correct": true
                 },
                 {
@@ -30590,7 +30590,7 @@
                 },
                 {
                   "id": "b",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-serveur.webp"
+                  "image": "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp"
                 },
                 {
                   "id": "c",
@@ -31165,7 +31165,7 @@
                 },
                 {
                   "id": "c",
-                  "image": "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp"
+                  "image": "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp"
                 }
               ]
             }

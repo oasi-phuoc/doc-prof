@@ -3675,7 +3675,7 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Un supermarché" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp", "correct": true },
+              { "id": "a", "image": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co834-pharmacie-dessinee.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-librairie.webp" }
             ] }
@@ -6440,7 +6440,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/audit-context-cour-ecole.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/sport-salle.webp" }
             ] }
         }
       },
@@ -11692,7 +11692,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/co/bg/salon.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-cuisiner.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp" }
             ] }
         }
       },
@@ -16943,7 +16943,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "Une chambre double" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-chambre-double.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp" },
               { "id": "c", "image": "/lib/images/tcf/co/bg/suite-hotel.webp" }
             ] }
         }
@@ -17718,7 +17718,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "Au cinéma" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/co834-seance-cinema-dessinee.webp", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co834-boulangerie-dessinee.webp" }
             ] }
         }
@@ -25471,7 +25471,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "Au restaurant" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co834-boulangerie-dessinee.webp" }
             ] }
         }
@@ -32526,7 +32526,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "La salle de réunion" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/co/bg/salle-de-reunion.webp", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/sport-salle.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-professeure-musique-dessine.webp" }
             ] }
         }
@@ -42023,7 +42023,7 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Au supermarché" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp", "correct": true },
+              { "id": "a", "image": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/qcm-a1-pharmacie-facade.png" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/qcm-a2-rayon-papeterie.png" }
             ] }

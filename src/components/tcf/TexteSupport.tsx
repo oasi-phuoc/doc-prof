@@ -557,7 +557,7 @@ export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceCfr, ce
                 <ul className="tcf-po-images is-4">
                   {t.images.map((src, k) => (
                     <li key={k}>
-                      <TcfImage src={threeThemeImageSrc(src)} alt="" />
+                      <TcfImage src={threeThemeImageSrc(src, ex.niveau)} alt="" />
                     </li>
                   ))}
                 </ul>

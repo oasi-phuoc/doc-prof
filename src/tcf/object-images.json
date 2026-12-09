@@ -1353,14 +1353,14 @@
   {
     "id": "tramway",
     "label": "Un tramway",
-    "image": "/lib/images/tcf/qcm-audit/vocab-tramway.webp",
+    "image": "/lib/images/tcf/po/cfr-themes/transports-tramway.webp",
     "aliases": [
       "tram",
       "tramway",
       "tramways"
     ],
     "family": "vehicule",
-    "sha256": "1bd163ec73ed18626b1d9a6f44beffd6589feb8d0dfa23469dedf95d66bb2abf"
+    "sha256": "ad37c20bdf19706be57cd5f977a1cd27b39b1a45eb4273ee208c026d3e0cef0b"
   },
   {
     "id": "voiture",

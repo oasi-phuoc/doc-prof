@@ -344,7 +344,7 @@ export const exerciseTypes: ExerciseType[] = [
     'Compléter une suite de 5 nombres (maximum 100).',
     'Complétez les termes manquants.',
     'suite',
-    { preferredColumns: 2 },
+    { preferredColumns: 1 },
   ),
   t(
     'tpm-operations',

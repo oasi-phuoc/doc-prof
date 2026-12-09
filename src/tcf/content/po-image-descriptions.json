@@ -2608,10 +2608,9 @@
     "caption": "Un employé remet des billets à une cliente au théâtre"
   },
   "/lib/images/tcf/po/a1/a1v-017-1.webp": {
-    "caption": "Un jeune homme regarde sa montre devant un comptoir de restauration",
-    "people": "L’étudiant a des cheveux en mèches longues. Il porte un sweat jaune et un sac à dos bleu. Le caissier a les cheveux gris et porte un tablier violet.",
-    "setting": "Les plats sont sous une vitre. On voit une caisse et des plateaux au comptoir. Au fond, des personnes mangent près des grandes fenêtres.",
-    "place": "Les deux personnes sont à la caisse de la cafétéria."
+    "caption": "Un étudiant avec un sac à dos regarde sa montre devant la caisse de la cafétéria.",
+    "people": "Un étudiant en pull ocre et avec un sac à dos bleu. Un caissier en tablier bordeaux, avec des lunettes.",
+    "setting": "La cafétéria de l’école, près du comptoir et de la vitrine des sandwichs."
   },
   "/lib/images/tcf/po/a1/accident-velo-1.webp": {
     "caption": "Une adolescente tient son genou près d’un vélo couché",
@@ -2884,19 +2883,24 @@
     "caption": "Une employée remet un document à un client dans un club sportif"
   },
   "/lib/images/tcf/po/a1/magasin-chaussure-1.webp": {
-    "caption": "Le client est assis sur le banc. La vendeuse lui présente une chaussure noire.",
-    "people": "Le client a la tête rasée et porte un pull bleu-vert. La vendeuse a des cheveux courts et bouclés. Elle porte un haut jaune.",
-    "setting": "Il y a un banc gris au milieu du magasin. Une boîte à chaussures est ouverte au sol. Les chaussures sont alignées sur les étagères derrière les deux personnes.",
-    "place": "Le client et la vendeuse sont dans un magasin de chaussures."
+    "caption": "Dans un magasin, une vendeuse montre une chaussure noire à un client assis.",
+    "people": "Un client en pull rouge et pantalon beige. Une vendeuse en gilet beige et chemisier bleu-vert.",
+    "setting": "Le magasin de chaussures, près du banc d’essayage et d’étagères."
   },
   "/lib/images/tcf/po/a1/magasin-chaussure-2.webp": {
-    "caption": "Le client met une chaussure noire. La vendeuse tient l’autre chaussure et regarde son pied."
+    "caption": "Le client essaie une chaussure noire. La vendeuse regarde la boîte.",
+    "people": "Un client en pull rouge et pantalon beige. Une vendeuse en gilet beige et chemisier bleu-vert.",
+    "setting": "Le magasin de chaussures, près du banc d’essayage et d’étagères."
   },
   "/lib/images/tcf/po/a1/magasin-chaussure-3.webp": {
-    "caption": "Le client se lève et fait quelques pas avec les chaussures noires. La vendeuse le regarde marcher."
+    "caption": "Le client marche avec les deux chaussures noires. La vendeuse lève le pouce.",
+    "people": "Un client en pull rouge et pantalon beige. Une vendeuse en gilet beige et chemisier bleu-vert.",
+    "setting": "Le magasin de chaussures, près du banc d’essayage et d’étagères."
   },
   "/lib/images/tcf/po/a1/magasin-chaussure-4.webp": {
-    "caption": "Ils se retrouvent à la caisse. La vendeuse tend la boîte de chaussures au client."
+    "caption": "La vendeuse donne la boîte de chaussures au client près de la caisse.",
+    "people": "Un client en pull rouge et pantalon beige. Une vendeuse en gilet beige et chemisier bleu-vert.",
+    "setting": "Le magasin de chaussures, près du banc d’essayage et d’étagères."
   },
   "/lib/images/tcf/po/a1/mot-de-passe-oublie-1.webp": {
     "caption": "Un jeune homme réfléchit devant un ordinateur verrouillé",
@@ -2985,18 +2989,24 @@
     "caption": "Un jeune homme lit ses notes en téléphonant"
   },
   "/lib/images/tcf/po/a1/visite-hopital-1.webp": {
-    "caption": "Une femme apporte un bouquet à une patiente hospitalisée",
-    "people": "La visiteuse a les cheveux attachés. Elle porte un haut orange et tient un bouquet jaune. La dame dans le lit a les cheveux gris et bouclés.",
-    "setting": "Il y a un lit d’hôpital, une chaise et une table. On voit des montagnes par la grande fenêtre."
+    "caption": "Une visiteuse entre dans la chambre d’hôpital. Elle tient un bouquet de fleurs.",
+    "people": "La visiteuse porte un gilet vert. La patiente porte une chemise d’hôpital lavande.",
+    "setting": "Une chambre d’hôpital, avec un lit et une table de chevet."
   },
   "/lib/images/tcf/po/a1/visite-hopital-2.webp": {
-    "caption": "Une visiteuse remet des fleurs à une patiente dans un lit d’hôpital"
+    "caption": "La visiteuse donne le bouquet à la patiente dans le lit.",
+    "people": "La visiteuse porte un gilet vert. La patiente porte une chemise d’hôpital lavande.",
+    "setting": "Une chambre d’hôpital, avec un lit et une table de chevet."
   },
   "/lib/images/tcf/po/a1/visite-hopital-3.webp": {
-    "caption": "Une visiteuse discute avec une patiente tenant un bouquet"
+    "caption": "La patiente regarde les fleurs et sourit. La visiteuse est assise à côté d’elle.",
+    "people": "La visiteuse porte un gilet vert. La patiente porte une chemise d’hôpital lavande.",
+    "setting": "Une chambre d’hôpital, avec un lit et une table de chevet."
   },
   "/lib/images/tcf/po/a1/visite-hopital-4.webp": {
-    "caption": "Une visiteuse et une patiente se tiennent la main"
+    "caption": "Le bouquet est dans un vase. Les deux femmes se tiennent la main.",
+    "people": "La visiteuse porte un gilet vert. La patiente porte une chemise d’hôpital lavande.",
+    "setting": "Une chambre d’hôpital, avec un lit et une table de chevet."
   },
   "/lib/images/tcf/po/a2/a2j-001.webp": {
     "caption": "Deux jeunes regardent des affiches au cinéma",
@@ -3239,9 +3249,9 @@
     "setting": "Il y a un vélo et un casque au sol. Derrière, on voit une barrière blanche, des arbres et des fleurs."
   },
   "/lib/images/tcf/po/a2/appareil-defectueux.webp": {
-    "caption": "Une vendeuse examine une cafetière avec un client",
-    "people": "Le client a une barbe et une veste verte. La vendeuse a les cheveux attachés. Elle porte un haut bleu et un gilet noir.",
-    "setting": "Une cafetière est posée sur le comptoir. Au fond, il y a des appareils ménagers sur des étagères et des machines à laver."
+    "caption": "Une vendeuse examine la cafetière apportée par un client.",
+    "people": "Le client a une barbe et une veste verte. La vendeuse a les cheveux attachés et porte une chemise bleue.",
+    "setting": "Une cafetière est posée sur le comptoir. On voit des machines à laver et d’autres appareils derrière la vendeuse."
   },
   "/lib/images/tcf/po/a2/assurance.webp": {
     "caption": "Un conseiller montre un dossier d’assurance à un client",
@@ -3270,9 +3280,9 @@
     "setting": "On voit des pains dans la vitrine, des baguettes au fond et un gâteau aux fraises sur un présentoir."
   },
   "/lib/images/tcf/po/a2/bruit-voisin.webp": {
-    "caption": "Un homme et une femme discutent sur un palier",
-    "people": "Le visiteur a les cheveux bruns et porte une veste verte. La voisine a les cheveux relevés. Elle porte un pull beige et un pantalon à motifs.",
-    "setting": "Il y a une sonnette près de la porte. La porte est ouverte sur un appartement. L’escalier du hall est à gauche."
+    "caption": "Un voisin parle à une femme qui a ouvert la porte de son appartement.",
+    "people": "L’homme porte une veste verte et un sac à dos. La femme porte un gilet clair et un pantalon violet.",
+    "setting": "La porte est ouverte sur l’appartement. On voit un escalier et une petite enceinte."
   },
   "/lib/images/tcf/po/a2/bus.webp": {
     "caption": "Un jeune homme montre le chemin à un voyageur qui tient un plan",
@@ -3290,9 +3300,9 @@
     "setting": "Il y a un parasol au-dessus d’une table ronde. Sur la table, on voit des verres et des fleurs."
   },
   "/lib/images/tcf/po/a2/chaussure.webp": {
-    "caption": "Un vendeur accroupi conseille un jeune homme avec des chaussures",
-    "people": "Le client a les cheveux foncés et porte un pull bleu et un pantalon vert. Le vendeur a une barbe et porte un gilet sombre sur une chemise blanche.",
-    "setting": "Il y a un banc et un tapis. Des chaussures sont rangées sur des étagères et sur une table."
+    "caption": "Un vendeur conseille un client qui tient une chaussure marron.",
+    "people": "Le client porte un pull rouille et un pantalon vert. Le vendeur porte des lunettes et une chemise bleu-vert.",
+    "setting": "Il y a un banc, une boîte ouverte et des chaussures sur les étagères."
   },
   "/lib/images/tcf/po/a2/cinema.webp": {
     "caption": "Une jeune femme tend une carte à la caisse du cinéma",
@@ -3315,9 +3325,9 @@
     "setting": "On voit des flacons, des fauteuils et un grand miroir dans le salon."
   },
   "/lib/images/tcf/po/a2/controle-technique.webp": {
-    "caption": "Un garagiste et une cliente regardent le moteur d’une voiture",
-    "people": "La femme porte une veste beige et tient un sac brun. Le technicien a une barbe et une combinaison bleue.",
-    "setting": "Il y a une voiture grise avec le capot ouvert. Dans le garage, on voit des lignes jaunes au sol et un pont élévateur."
+    "caption": "Un technicien montre le moteur à une conductrice dans un centre de contrôle.",
+    "people": "La conductrice porte une veste beige et un sac marron. Le technicien a une barbe et une combinaison bleue.",
+    "setting": "Le capot de la voiture grise est ouvert. Il y a un pont élévateur et des lignes jaunes au sol."
   },
   "/lib/images/tcf/po/a2/courses-supermarche.webp": {
     "caption": "Deux femmes font leurs courses dans un rayon de supermarché",
@@ -3325,9 +3335,9 @@
     "setting": "Il y a un chariot de fruits et de légumes. Les étagères du rayon sont pleines de boîtes et de bouteilles."
   },
   "/lib/images/tcf/po/a2/demenagement.webp": {
-    "caption": "Deux personnes portent un carton près d’une camionnette",
-    "people": "La femme a les cheveux attachés. Elle porte un haut bordeaux et un jean. L’homme a une barbe et porte une chemise bleue.",
-    "setting": "Il y a des cartons près d’un camion ouvert. On voit la porte de l’immeuble et des boîtes aux lettres."
+    "caption": "Deux personnes portent un grand carton entre un immeuble et une camionnette.",
+    "people": "La femme porte un haut bordeaux et un jean. L’homme porte une chemise bleue.",
+    "setting": "La camionnette est ouverte et contient des cartons. D’autres cartons sont posés près de l’entrée."
   },
   "/lib/images/tcf/po/a2/dentiste.webp": {
     "caption": "Une dentiste parle à un patient assis sur le fauteuil",
@@ -3335,9 +3345,9 @@
     "setting": "Il y a un fauteuil inclinable, une lampe et des instruments sur un plateau."
   },
   "/lib/images/tcf/po/a2/distributeur-billets.webp": {
-    "caption": "Une femme utilise un distributeur sous le regard de deux hommes",
-    "people": "La femme a les cheveux bruns et longs. Elle porte une veste beige et un sac noir. L’homme derrière elle a une barbe et une veste verte.",
-    "setting": "Il y a un distributeur de billets dans le mur. La banque a une entrée vitrée."
+    "caption": "Une femme présente une carte au distributeur de billets.",
+    "people": "La femme a les cheveux bruns et longs et porte une veste beige. Derrière elle, un homme en veste verte attend.",
+    "setting": "Le distributeur est dans le mur de la banque. Un agent de sécurité se tient près de l’entrée vitrée."
   },
   "/lib/images/tcf/po/a2/ecole.webp": {
     "caption": "Un élève parle à une enseignante à la porte d’une classe",
@@ -3380,9 +3390,9 @@
     "setting": "Il y a un plan sur le bureau et des photos d’immeubles dans la vitrine. La pièce est lumineuse."
   },
   "/lib/images/tcf/po/a2/inscription-cours-langue.webp": {
-    "caption": "Deux femmes regardent des documents à un bureau d’accueil",
-    "people": "La personne devant le bureau a les cheveux attachés. Elle porte un haut vert et une écharpe rouge. L’employée a des cheveux châtains bouclés et une veste bleue.",
-    "setting": "Il y a des brochures et un formulaire sur le bureau. Au fond, on voit une salle avec des tables et des chaises."
+    "caption": "Une secrétaire aide une femme à remplir un formulaire à l’école de langues.",
+    "people": "La femme porte une écharpe rouge et un haut vert. La secrétaire porte une veste bleue.",
+    "setting": "Il y a des brochures sur le bureau. On voit les tables et les chaises d’une salle de classe au fond."
   },
   "/lib/images/tcf/po/a2/inscription-creche.webp": {
     "caption": "Un parent et un enfant parlent à une employée à l’accueil d’une crèche",
@@ -3420,9 +3430,9 @@
     "setting": "Des lunettes sont rangées en lignes sur le mur. Un miroir rond et des montures sont posés sur le comptoir."
   },
   "/lib/images/tcf/po/a2/panne-ascenseur.webp": {
-    "caption": "Deux personnes regardent un ascenseur fermé près d’un escalier",
-    "people": "La femme porte un manteau beige et une écharpe orange. L’homme a une barbe et porte une veste sombre et un pantalon beige.",
-    "setting": "Les portes de l’ascenseur sont fermées. On voit des boîtes aux lettres et un escalier."
+    "caption": "Une femme avec des courses parle à un voisin près d’un ascenseur en panne.",
+    "people": "La femme porte un gilet beige et une écharpe rouille. L’homme porte des lunettes et un gilet bleu foncé.",
+    "setting": "L’ascenseur est fermé et porte un pictogramme barré. On voit des boîtes aux lettres et un escalier."
   },
   "/lib/images/tcf/po/a2/parcmetre.webp": {
     "caption": "Une femme présente une carte bleue au parcmètre",
@@ -3461,9 +3471,9 @@
     "setting": "Il y a des verres, des assiettes et une petite bougie sur la table. Des tableaux sont accrochés au mur."
   },
   "/lib/images/tcf/po/a2/retrait-colis-poste.webp": {
-    "caption": "Un employé remet un colis à une cliente",
-    "people": "La cliente porte une veste verte et une écharpe rouge. Le guichetier a une barbe et une tenue noire et jaune.",
-    "setting": "Il y a un colis sur le guichet et des casiers derrière l’employé. Le jaune est présent sur les panneaux."
+    "caption": "Un employé remet un colis à une cliente.",
+    "people": "La cliente porte une veste verte et une écharpe rouge. Le guichetier a une barbe et porte un gilet sombre avec du jaune.",
+    "setting": "On voit un guichet jaune et des étagères portant des colis."
   },
   "/lib/images/tcf/po/a2/supermarche-caisse.webp": {
     "caption": "Un client approche sa carte du terminal pendant que la caissière scanne un article",
@@ -3496,23 +3506,103 @@
     "people": "La cliente a les cheveux courts et bouclés et porte un haut rayé. La vétérinaire a les cheveux attachés et une blouse blanche.",
     "setting": "Un chat est près de sa caisse de transport sur la table. Des dessins d’animaux sont accrochés au mur."
   },
+  "/lib/images/tcf/po/cfr-themes/courses-magasin-chaussures.webp": {
+    "caption": "Une vendeuse montre une chaussure noire à un client assis sur un banc.",
+    "people": "La vendeuse porte un pull moutarde. Le client a une barbe et porte un pull bleu-vert.",
+    "setting": "Il y a une boîte ouverte et des chaussures sur les étagères."
+  },
+  "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp": {
+    "caption": "Une cliente pousse un chariot dans un supermarché.",
+    "people": "Une femme en veste rouge pousse le chariot. Un homme choisit un légume.",
+    "setting": "On voit un rayon de fruits et légumes, des rayonnages et les caisses."
+  },
+  "/lib/images/tcf/po/cfr-themes/ecole-cantine.webp": {
+    "caption": "Un étudiant consulte sa montre devant le comptoir de la cantine.",
+    "people": "L’étudiant porte un pull jaune et un sac bleu. Le serveur a une barbe grise et un tablier sombre.",
+    "setting": "On voit un plateau, des plats et des tables de cantine."
+  },
+  "/lib/images/tcf/po/cfr-themes/famille-cadeau.webp": {
+    "caption": "Un homme tend un cadeau rouge à une femme assise près de lui sur un canapé.",
+    "people": "Deux adultes.",
+    "setting": "Un salon."
+  },
+  "/lib/images/tcf/po/cfr-themes/maison-balcon.webp": {
+    "caption": "Un balcon vitré avec deux fauteuils et une petite table.",
+    "setting": "La façade d’un immeuble."
+  },
+  "/lib/images/tcf/po/cfr-themes/maison-chambre.webp": {
+    "caption": "Une chambre avec un lit et une table de chevet.",
+    "setting": "Le lit a un couvre-lit bleu. Il y a une lampe et une grande armoire près de la fenêtre."
+  },
+  "/lib/images/tcf/po/cfr-themes/maison-immeuble.webp": {
+    "caption": "Un immeuble d’appartements aux balcons fleuris.",
+    "setting": "Un chemin traverse un jardin devant l’entrée. Plusieurs logements donnent sur des balcons."
+  },
+  "/lib/images/tcf/po/cfr-themes/maison-salle-de-bains.webp": {
+    "caption": "Une salle de bains avec une baignoire, un lavabo et un miroir.",
+    "setting": "La baignoire est à gauche. Il y a un tapis bleu au sol et des serviettes."
+  },
+  "/lib/images/tcf/po/cfr-themes/maison-salon.webp": {
+    "caption": "Un salon avec un canapé bleu, un fauteuil et une table basse.",
+    "setting": "Le salon a une grande fenêtre et une bibliothèque."
+  },
+  "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp": {
+    "caption": "Un serveur apporte deux verres à une cliente dans un restaurant.",
+    "people": "Un serveur et des clients.",
+    "setting": "Un restaurant."
+  },
+  "/lib/images/tcf/po/cfr-themes/restaurant-terrasse.webp": {
+    "caption": "Un serveur apporte un plat sur la terrasse d’un restaurant. Deux personnes sont à table.",
+    "people": "Un serveur et deux clients.",
+    "setting": "La terrasse d’un restaurant."
+  },
+  "/lib/images/tcf/po/cfr-themes/sante-temperature.webp": {
+    "caption": "Une femme prend la température d’un enfant dans son lit, avec un thermomètre frontal.",
+    "people": "Une femme et un enfant.",
+    "setting": "Une chambre."
+  },
+  "/lib/images/tcf/po/cfr-themes/sport-salle.webp": {
+    "caption": "Une personne soulève un haltère et une autre pédale dans une salle de sport.",
+    "people": "Trois adultes.",
+    "setting": "Une salle de sport."
+  },
+  "/lib/images/tcf/po/cfr-themes/transports-arret-bus.webp": {
+    "caption": "Deux personnes attendent à un arrêt de bus, près d’un abri vitré.",
+    "people": "Deux voyageurs.",
+    "setting": "Un arrêt de bus."
+  },
+  "/lib/images/tcf/po/cfr-themes/transports-tramway.webp": {
+    "caption": "Un tram vert et blanc circule dans une rue. Deux personnes marchent sur le trottoir.",
+    "people": "Des voyageurs et deux piétons.",
+    "setting": "Une rue avec des rails de tramway."
+  },
+  "/lib/images/tcf/po/cfr-themes/travail-boulanger.webp": {
+    "caption": "Un boulanger tient une pelle avec deux pains devant le four.",
+    "people": "Un boulanger.",
+    "setting": "Une boulangerie."
+  },
+  "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp": {
+    "caption": "Un cuisinier découpe des carottes.",
+    "people": "Le cuisinier porte une veste blanche et une toque.",
+    "setting": "On voit une planche, des légumes et du matériel de cuisine."
+  },
+  "/lib/images/tcf/po/cfr-themes/travail-mecanicien.webp": {
+    "caption": "Un mécanicien tient un outil devant le capot ouvert d’une voiture.",
+    "people": "Un mécanicien.",
+    "setting": "Un garage."
+  },
+  "/lib/images/tcf/po/cfr-themes/vacances-chambre-hotel.webp": {
+    "caption": "Une chambre d’hôtel avec un grand lit et une valise.",
+    "setting": "La fenêtre donne sur un jardin. Une serviette est pliée sur la table."
+  },
   "/lib/images/tcf/qcm-audit/26876e2318ce.webp": {
     "caption": "Deux personnes jouent au tennis"
-  },
-  "/lib/images/tcf/qcm-audit/audit-context-cadeau-recu.webp": {
-    "caption": "Une femme reçoit un cadeau rouge avec un ruban doré"
   },
   "/lib/images/tcf/qcm-audit/audit-context-echecs-puzzle.webp": {
     "caption": "Un jeu d’échecs avec un puzzle"
   },
   "/lib/images/tcf/qcm-audit/audit-context-examen-reussi.webp": {
     "caption": "Une femme lève le poing en tenant une feuille avec des coches vertes"
-  },
-  "/lib/images/tcf/qcm-audit/co306-arret-bus-dessine.webp": {
-    "caption": "Un autobus bleu à côté d’un abri d’arrêt de bus"
-  },
-  "/lib/images/tcf/qcm-audit/co306-balcon-ferme-dessine.webp": {
-    "caption": "Un balcon fermé par des baies vitrées"
   },
   "/lib/images/tcf/qcm-audit/co306-batiment-theatre-dessine.webp": {
     "caption": "Une façade de théâtre"
@@ -3525,9 +3615,6 @@
   },
   "/lib/images/tcf/qcm-audit/co306-cartes-postales-dessine.webp": {
     "caption": "Des cartes postales illustrées de paysages et un verso vierge"
-  },
-  "/lib/images/tcf/qcm-audit/co306-chambre-hotel-dessine.webp": {
-    "caption": "Une chambre avec un grand lit et une vue sur un jardin"
   },
   "/lib/images/tcf/qcm-audit/co306-cours-expression-orale-dessine.webp": {
     "caption": "Trois adultes discutent devant un tableau avec des phrases en français"
@@ -3542,7 +3629,7 @@
     "caption": "Dans les escaliers"
   },
   "/lib/images/tcf/qcm-audit/co306-faire-promenade-dessine.webp": {
-    "caption": "Deux femmes marchent dans un parc"
+    "caption": "Deux personnes marchent dans un parc."
   },
   "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp": {
     "caption": "Une femme avec un casque roule à vélo en ville"
@@ -3592,20 +3679,15 @@
   "/lib/images/tcf/qcm-audit/co306-salade-italienne-dessine.webp": {
     "caption": "Une salade de tomates et de mozzarella avec du basilic"
   },
-  "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp": {
-    "caption": "Un supermarché vide avec des caisses et des rayonnages"
-  },
   "/lib/images/tcf/qcm-audit/co306-terrasse-dessine.webp": {
-    "caption": "Une terrasse avec une table et des chaises près d’une maison"
+    "caption": "Une terrasse privée avec une petite table et deux chaises devant un appartement.",
+    "setting": "Au rez-de-chaussée, devant les portes vitrées du logement."
   },
   "/lib/images/tcf/qcm-audit/co57-aeroport.webp": {
     "caption": "Deux voyageurs à un comptoir d’aéroport avec une valise"
   },
   "/lib/images/tcf/qcm-audit/co57-aide-devoirs.webp": {
     "caption": "Un homme aide une jeune femme à travailler dans un cahier"
-  },
-  "/lib/images/tcf/qcm-audit/co57-appartement-calme.webp": {
-    "caption": "Un salon clair avec un canapé et un fauteuil"
   },
   "/lib/images/tcf/qcm-audit/co57-fete-meres.webp": {
     "caption": "Une enfant offre des fleurs à une femme avec une carte de fête des mères"
@@ -3700,23 +3782,14 @@
   "/lib/images/tcf/qcm-audit/eb82d6d99458.webp": {
     "caption": "Un moniteur au bord d’une piscine parle à un nageur avec une planche"
   },
-  "/lib/images/tcf/qcm-audit/vocab-appartements.webp": {
-    "caption": "Un immeuble d’appartements avec des balcons"
-  },
   "/lib/images/tcf/qcm-audit/vocab-assiette.webp": {
     "caption": "Une assiette blanche bordée de bleu"
-  },
-  "/lib/images/tcf/qcm-audit/vocab-boulanger.webp": {
-    "caption": "Un boulanger sort du pain d’un four avec une pelle"
   },
   "/lib/images/tcf/qcm-audit/vocab-brouillard.webp": {
     "caption": "Un chemin de campagne dans le brouillard"
   },
   "/lib/images/tcf/qcm-audit/vocab-cartable.webp": {
     "caption": "Un cartable bleu"
-  },
-  "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp": {
-    "caption": "Une chambre avec un lit simple et une table de chevet"
   },
   "/lib/images/tcf/qcm-audit/vocab-chat.webp": {
     "caption": "Un chat tigré assis"
@@ -3732,9 +3805,6 @@
   },
   "/lib/images/tcf/qcm-audit/vocab-cuisiner.webp": {
     "caption": "Un homme remue des légumes dans une poêle"
-  },
-  "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp": {
-    "caption": "Un cuisinier découpe des carottes dans une cuisine"
   },
   "/lib/images/tcf/qcm-audit/vocab-danse.webp": {
     "caption": "Deux adultes dansent ensemble dans un salon"
@@ -3754,9 +3824,6 @@
   "/lib/images/tcf/qcm-audit/vocab-faire-devoirs-seul.webp": {
     "caption": "Un jeune homme dessine des formes dans un cahier"
   },
-  "/lib/images/tcf/qcm-audit/vocab-fievre.webp": {
-    "caption": "Une femme prend la température d’un enfant alité"
-  },
   "/lib/images/tcf/qcm-audit/vocab-infirmiere.webp": {
     "caption": "Une infirmière prend la tension d’un patient"
   },
@@ -3765,9 +3832,6 @@
   },
   "/lib/images/tcf/qcm-audit/vocab-lecture.webp": {
     "caption": "Un homme lit un livre dans un fauteuil"
-  },
-  "/lib/images/tcf/qcm-audit/vocab-mecanicien.webp": {
-    "caption": "Un mécanicien travaille sous le capot ouvert d’une voiture"
   },
   "/lib/images/tcf/qcm-audit/vocab-medicament.webp": {
     "caption": "Un flacon blanc avec des comprimés"
@@ -3781,26 +3845,14 @@
   "/lib/images/tcf/qcm-audit/vocab-randonnee.webp": {
     "caption": "Deux adultes avec des sacs à dos randonnent en montagne"
   },
-  "/lib/images/tcf/qcm-audit/vocab-salle-bains.webp": {
-    "caption": "Une salle de bains avec une baignoire et un lavabo"
-  },
-  "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp": {
-    "caption": "Une salle de sport avec des haltères et des appareils"
-  },
   "/lib/images/tcf/qcm-audit/vocab-secretaire.webp": {
     "caption": "Un employé au téléphone remet un dossier à une visiteuse"
-  },
-  "/lib/images/tcf/qcm-audit/vocab-serveur.webp": {
-    "caption": "Un serveur porte un plateau de verres dans un restaurant"
   },
   "/lib/images/tcf/qcm-audit/vocab-tente.webp": {
     "caption": "Une tente verte ouverte"
   },
   "/lib/images/tcf/qcm-audit/vocab-thermometre.webp": {
     "caption": "Un thermomètre numérique bleu et blanc"
-  },
-  "/lib/images/tcf/qcm-audit/vocab-tramway.webp": {
-    "caption": "Un tramway gris dans une rue"
   },
   "/lib/images/tcf/qcm-audit/vocab-trottinette.webp": {
     "caption": "Une trottinette bleue"
@@ -4135,5 +4187,26 @@
   "/lib/images/vie-scolaire/po/b1/vs-po-trouver-une-autre-visite-pour-la-classe.webp": {
     "people": "Le garçon porte un pull jaune. La jeune femme porte un gilet violet. L’employé a les cheveux gris et porte un gilet bleu foncé.",
     "setting": "On voit un comptoir, des brochures et un pot de fleurs. Une carte ouverte est visible devant l’employé."
+  },
+  "/lib/images/tcf/po/a1/a1v-017-2.webp": {
+    "caption": "Le caissier présente deux sandwichs à l’étudiant, qui montre la vitrine.",
+    "people": "Un étudiant en pull ocre et avec un sac à dos bleu. Un caissier en tablier bordeaux, avec des lunettes.",
+    "setting": "La cafétéria de l’école, près du comptoir et de la vitrine des sandwichs."
+  },
+  "/lib/images/tcf/po/a1/a1v-017-3.webp": {
+    "caption": "L’étudiant met un sandwich, un jus d’orange et un muffin sur son plateau.",
+    "people": "Un étudiant en pull ocre et avec un sac à dos bleu. Un caissier en tablier bordeaux, avec des lunettes.",
+    "setting": "La cafétéria de l’école, près du comptoir et de la vitrine des sandwichs."
+  },
+  "/lib/images/tcf/po/a1/a1v-017-4.webp": {
+    "caption": "L’étudiant part avec son plateau et le caissier lui fait un signe de la main.",
+    "people": "Un étudiant en pull ocre et avec un sac à dos bleu. Un caissier en tablier bordeaux, avec des lunettes.",
+    "setting": "La cafétéria de l’école, près du comptoir et de la vitrine des sandwichs."
+  },
+  "/lib/images/tcf/qcm-audit/20261209-balcon-petit-dejeuner.webp": {
+    "caption": "Une table de petit-déjeuner sur un balcon donnant sur le lac Léman."
+  },
+  "/lib/images/tcf/qcm-audit/b1-lecture/20261209-cadeau-invitation.webp": {
+    "caption": "Une invitée remet un petit cadeau à la personne qui l’accueille."
   }
 }

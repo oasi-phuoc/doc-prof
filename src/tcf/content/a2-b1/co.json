@@ -72,7 +72,7 @@
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Un hypermarché" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp", "correct": true },
+              { "id": "a", "image": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co834-boulangerie-dessinee.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co834-pharmacie-dessinee.webp" }
             ] }
@@ -12260,7 +12260,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "Dans un jardin" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-jardin-dessine.webp", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/sport-salle.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp" }
             ] }
         }
@@ -21680,7 +21680,7 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Un appartement" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/vocab-appartements.webp", "correct": true },
+              { "id": "a", "image": "/lib/images/tcf/po/cfr-themes/maison-immeuble.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-ferme-isolee-dessine.webp" },
               { "id": "c", "image": "/lib/images/tcf/co/bg/chalet.webp" }
             ] }

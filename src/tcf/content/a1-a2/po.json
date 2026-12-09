@@ -98,7 +98,7 @@
           "images": [
             "/lib/images/tcf/qcm-audit/vocab-cartable.webp",
             "/lib/images/tcf/qcm-audit/co306-cours-expression-orale-dessine.webp",
-            "/lib/images/tcf/po/a1/a1v-017-1.webp",
+            "/lib/images/tcf/po/cfr-themes/ecole-cantine.webp",
             "/lib/images/tcf/qcm-audit/vocab-faire-devoirs-seul.webp",
             "/lib/images/tcf/qcm-audit/vocab-trousse.webp",
             "/lib/images/tcf/qcm-audit/vocab-eleves.webp",
@@ -142,13 +142,13 @@
         {
           "theme": "La maison",
           "images": [
-            "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp",
+            "/lib/images/tcf/po/cfr-themes/maison-chambre.webp",
             "/lib/images/tcf/qcm-audit/vocab-cuisiner.webp",
             "/lib/images/tcf/qcm-audit/co306-jardin-dessine.webp",
-            "/lib/images/tcf/qcm-audit/vocab-appartements.webp",
-            "/lib/images/tcf/qcm-audit/co306-balcon-ferme-dessine.webp",
-            "/lib/images/tcf/qcm-audit/co57-appartement-calme.webp",
-            "/lib/images/tcf/qcm-audit/vocab-salle-bains.webp",
+            "/lib/images/tcf/po/cfr-themes/maison-immeuble.webp",
+            "/lib/images/tcf/po/cfr-themes/maison-balcon.webp",
+            "/lib/images/tcf/po/cfr-themes/maison-salon.webp",
+            "/lib/images/tcf/po/cfr-themes/maison-salle-de-bains.webp",
             "/lib/images/tcf/qcm-audit/co306-escaliers-dessine.webp"
           ],
           "exemples_questions": [
@@ -167,12 +167,12 @@
           "images": [
             "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
             "/lib/images/tcf/qcm-audit/co306-menu-servi-table-dessine.webp",
-            "/lib/images/tcf/qcm-audit/vocab-serveur.webp",
+            "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp",
             "/lib/images/tcf/qcm-audit/co834-pizza-dessinee.webp",
             "/lib/images/tcf/qcm-audit/co306-salade-italienne-dessine.webp",
             "/lib/images/tcf/qcm-audit/vocab-assiette.webp",
             "/lib/images/tcf/qcm-audit/co306-frites-dessine.webp",
-            "/lib/images/tcf/qcm-audit/co306-terrasse-dessine.webp"
+            "/lib/images/tcf/po/cfr-themes/restaurant-terrasse.webp"
           ],
           "exemples_questions": [
             "Est-ce qu’il reste une table pour deux personnes ?",
@@ -193,7 +193,7 @@
             "/lib/images/tcf/qcm-audit/co57-aeroport.webp",
             "/lib/images/tcf/qcm-audit/vocab-tente.webp",
             "/lib/images/tcf/qcm-audit/co306-cartes-postales-dessine.webp",
-            "/lib/images/tcf/qcm-audit/co306-chambre-hotel-dessine.webp",
+            "/lib/images/tcf/po/cfr-themes/vacances-chambre-hotel.webp",
             "/lib/images/tcf/qcm-audit/co834-train-dessine.webp",
             "/lib/images/tcf/qcm-audit/vocab-randonnee.webp"
           ],
@@ -217,7 +217,7 @@
             "/lib/images/tcf/qcm-audit/26876e2318ce.webp",
             "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp",
             "/lib/images/tcf/qcm-audit/co834-basketball-dessine.webp",
-            "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp",
+            "/lib/images/tcf/po/cfr-themes/sport-salle.webp",
             "/lib/images/tcf/qcm-audit/vocab-course.webp"
           ],
           "exemples_questions": [
@@ -237,7 +237,7 @@
             "/lib/images/tcf/qcm-audit/co57-fete-meres.webp",
             "/lib/images/tcf/qcm-audit/co57-fete-peres.webp",
             "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-4.webp",
-            "/lib/images/tcf/qcm-audit/audit-context-cadeau-recu.webp",
+            "/lib/images/tcf/po/cfr-themes/famille-cadeau.webp",
             "/lib/images/tcf/qcm-audit/co57-aide-devoirs.webp",
             "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-2.webp",
             "/lib/images/tcf/qcm-audit/co306-ecole-dessine.webp",
@@ -260,11 +260,11 @@
             "/lib/images/tcf/qcm-audit/co834-bus-dessine.webp",
             "/lib/images/tcf/qcm-audit/co834-train-dessine.webp",
             "/lib/images/tcf/qcm-audit/co834-velo-dessine.webp",
-            "/lib/images/tcf/qcm-audit/vocab-tramway.webp",
+            "/lib/images/tcf/po/cfr-themes/transports-tramway.webp",
             "/lib/images/tcf/qcm-audit/co834-voiture-dessinee.webp",
             "/lib/images/tcf/qcm-audit/vocab-trottinette.webp",
             "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp",
-            "/lib/images/tcf/qcm-audit/co306-arret-bus-dessine.webp"
+            "/lib/images/tcf/po/cfr-themes/transports-arret-bus.webp"
           ],
           "exemples_questions": [
             "Où est l’arrêt de bus le plus proche ?",
@@ -303,14 +303,14 @@
         {
           "theme": "Les courses",
           "images": [
-            "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp",
+            "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp",
             "/lib/images/tcf/qcm-audit/co834-boulangerie-dessinee.webp",
             "/lib/images/tcf/qcm-audit/co834-caisse-dessinee.webp",
             "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-leurre-1.webp",
             "/lib/images/tcf/qcm-audit/co834-boucherie-dessinee.webp",
             "/lib/images/tcf/qcm-audit/co834-pain-dessine.webp",
             "/lib/images/tcf/qcm-audit/co834-rayon-vetements-dessine.webp",
-            "/lib/images/tcf/po/a1/magasin-chaussure-1.webp"
+            "/lib/images/tcf/po/cfr-themes/courses-magasin-chaussures.webp"
           ],
           "exemples_questions": [
             "Est-ce que vous faites vos courses au marché ou au supermarché ?",
@@ -351,12 +351,12 @@
           "images": [
             "/lib/images/tcf/qcm-audit/co306-entreprise-service-dessine.webp",
             "/lib/images/tcf/qcm-audit/vocab-infirmiere.webp",
-            "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp",
+            "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp",
             "/lib/images/tcf/qcm-audit/vocab-vendeuse.webp",
-            "/lib/images/tcf/qcm-audit/vocab-mecanicien.webp",
+            "/lib/images/tcf/po/cfr-themes/travail-mecanicien.webp",
             "/lib/images/tcf/qcm-audit/vocab-secretaire.webp",
             "/lib/images/tcf/qcm-audit/co834-medecin-dessine.webp",
-            "/lib/images/tcf/qcm-audit/vocab-boulanger.webp"
+            "/lib/images/tcf/po/cfr-themes/travail-boulanger.webp"
           ],
           "exemples_questions": [
             "Quel métier faites-vous ?",
@@ -374,7 +374,7 @@
           "images": [
             "/lib/images/tcf/qcm-audit/co834-medecin-dessine.webp",
             "/lib/images/tcf/qcm-audit/co834-pharmacie-dessinee.webp",
-            "/lib/images/tcf/qcm-audit/vocab-fievre.webp",
+            "/lib/images/tcf/po/cfr-themes/sante-temperature.webp",
             "/lib/images/tcf/qcm-audit/co306-mal-tete-dessine.webp",
             "/lib/images/tcf/qcm-audit/vocab-medicament.webp",
             "/lib/images/tcf/qcm-audit/co306-hopital-dessine.webp",
@@ -424,7 +424,7 @@
             "/lib/images/tcf/qcm-audit/co834-spectacle-danse-dessine.webp",
             "/lib/images/tcf/qcm-audit/co834-concert-dessine.webp",
             "/lib/images/tcf/qcm-audit/vocab-danse.webp",
-            "/lib/images/tcf/qcm-audit/audit-context-cadeau-recu.webp"
+            "/lib/images/tcf/po/cfr-themes/famille-cadeau.webp"
           ],
           "exemples_questions": [
             "Quand est votre anniversaire ?",
@@ -900,7 +900,7 @@
         "Qu’est-ce que le client fait ?",
         "Qu’est-ce que le vendeur lui dit, à votre avis ?"
       ],
-      "description_modele": "Je vois un magasin de chaussures. Sur les étagères, il y a beaucoup de chaussures et quelques sacs. Un jeune homme est assis sur un banc et il regarde une chaussure en cuir marron. Le vendeur est accroupi devant lui, il porte un badge et il explique quelque chose. Par terre, il y a d’autres paires de chaussures. Peut-être que le client essaie des chaussures pour une occasion spéciale.",
+      "description_modele": "Je vois deux hommes dans un magasin de chaussures. Le client est assis sur un banc et tient une chaussure marron. Le vendeur est à genoux à côté du banc. Il montre la chaussure de la main. Il y a une boîte ouverte au sol et des chaussures sur les étagères.",
       "je_suis": "le vendeur",
       "vous_etes": "un client ou une cliente",
       "lieu": "dans un magasin de chaussures",
@@ -1412,7 +1412,7 @@
       ],
       "questions": [
         "Qu’est-ce que vous voyez ?",
-        "Où est la femme ?",
+        "Où se trouve la patiente ?",
         "Qu’est-ce que la visiteuse apporte ?"
       ],
       "description_modele": "Je vois une chambre d’hôpital. Une femme est assise dans son lit, elle porte une chemise d’hôpital. Sur la table de nuit, il y a un verre d’eau et un petit vase de fleurs. Une jeune femme aux cheveux bouclés, en pull beige, est debout à côté du lit et elle tient un grand bouquet de fleurs. La femme dans le lit met la main sur son cœur, elle est touchée. Peut-être que c’est une amie qui vient lui rendre visite.",
@@ -6217,7 +6217,7 @@
         "Qu’est-ce que le client apporte ?",
         "Que veut-il, à votre avis ?"
       ],
-      "description_modele": "Dans un magasin d’électroménager, un client a posé une cafetière sur le comptoir. La vendeuse examine la cafetière. Le client lui explique le problème.",
+      "description_modele": "Dans un magasin d’électroménager, un client a posé une cafetière sur le comptoir. La vendeuse se penche pour regarder la cafetière. Le client lui explique son problème.",
       "je_suis": "la vendeuse du magasin",
       "vous_etes": "un client ou une cliente",
       "lieu": "dans un magasin d’électroménager",
@@ -6407,7 +6407,7 @@
         "Qu’est-ce que la personne fait ?",
         "Qu’est-ce qu’elle tient dans la main ?"
       ],
-      "description_modele": "Une femme utilise un distributeur de billets. Elle présente sa carte. Un homme attend derrière elle et un agent de sécurité se tient près de l’entrée de la banque.",
+      "description_modele": "Une femme présente sa carte à un distributeur de billets. Un homme attend derrière elle. Un agent de sécurité en uniforme se tient près de l’entrée vitrée de la banque.",
       "je_suis": "un agent de sécurité de la banque",
       "vous_etes": "un client ou une cliente",
       "lieu": "devant le distributeur de billets",
@@ -7142,9 +7142,9 @@
         "Qu’est-ce que vous voyez ?",
         "Où est la scène ?",
         "Qu’est-ce que l’employé donne ?",
-        "Que veut le client ?"
+        "Que veut la cliente ?"
       ],
-      "description_modele": "Je vois un guichet de poste. Un employé remet un colis à un client. Le client vient retirer son colis.",
+      "description_modele": "Je vois le guichet d’un bureau de poste. Un employé remet un colis à une cliente qui tend les mains pour le prendre. Derrière l’employé, il y a des étagères avec des cartons.",
       "je_suis": "l’employé de la poste",
       "vous_etes": "un client ou une cliente",
       "lieu": "à la poste",
@@ -7251,10 +7251,10 @@
       "questions": [
         "Qu’est-ce que vous voyez ?",
         "Où est la scène ?",
-        "Que fait la personne ?",
-        "De quoi vont-elles parler, à votre avis ?"
+        "Que fait l’homme sur le palier ?",
+        "Pourquoi parle-t-il à sa voisine, à votre avis ?"
       ],
-      "description_modele": "Je vois un palier. Un voisin sonne poliment à la porte d’un autre pour parler. L’autre ouvre.",
+      "description_modele": "Je vois un homme et une femme sur le palier d’un immeuble. La femme ouvre la porte de son appartement et écoute l’homme. Ils se parlent calmement. Derrière la femme, il y a une petite enceinte sur une étagère.",
       "je_suis": "la voisine à qui on demande de baisser le bruit",
       "vous_etes": "le voisin gêné par le bruit",
       "lieu": "sur le palier",
@@ -7310,10 +7310,10 @@
       "questions": [
         "Qu’est-ce que vous voyez ?",
         "Où sont les personnes ?",
-        "Quel est le problème ?",
-        "Que portent-elles ?"
+        "Quel indice montre que l’ascenseur est en panne ?",
+        "Qu’est-ce que la femme porte ?"
       ],
-      "description_modele": "Je vois le hall d’un immeuble. Deux personnes regardent l’ascenseur hors service. L’une tient des sacs de courses.",
+      "description_modele": "Je vois le hall d’un immeuble. Une femme avec deux sacs de courses parle à un homme près d’un ascenseur fermé. Il tend une main vers elle. Sur la porte de l’ascenseur, il y a un pictogramme barré. Derrière eux, il y a un escalier.",
       "je_suis": "un voisin",
       "vous_etes": "une habitante qui porte ses courses",
       "lieu": "dans le hall de l’immeuble",
@@ -7431,7 +7431,7 @@
         "Qui sont les personnes ?",
         "Que font-elles ?"
       ],
-      "description_modele": "Je vois un hangar. Un agent discute avec un conducteur près d’une voiture. Ils parlent du contrôle du véhicule.",
+      "description_modele": "Je vois une conductrice et un technicien dans un centre de contrôle. Le technicien tient un porte-documents et montre le moteur. La conductrice l’écoute près de sa voiture, dont le capot est ouvert.",
       "je_suis": "l’agent du contrôle",
       "vous_etes": "un conducteur ou une conductrice",
       "lieu": "au contrôle technique",
@@ -7486,7 +7486,7 @@
         "Qu’est-ce qu’elles font ?",
         "Que veut la personne, à votre avis ?"
       ],
-      "description_modele": "Je vois le secrétariat d’une école. Une secrétaire aide une adulte à s’inscrire avec un dossier sur le bureau.",
+      "description_modele": "Je vois le secrétariat d’une école de langues. Une femme écrit sur un formulaire. La secrétaire lui montre une ligne du formulaire. Derrière elles, on voit une salle de classe.",
       "je_suis": "la secrétaire",
       "vous_etes": "un apprenant ou une apprenante",
       "lieu": "à l’accueil de l’école de langues",
@@ -7549,7 +7549,7 @@
         "Que portent les personnes ?",
         "Que se passe-t-il ?"
       ],
-      "description_modele": "Je vois deux adultes qui portent un carton devant un immeuble. Un véhicule est ouvert en arrière-plan. Ils déménagent.",
+      "description_modele": "Je vois deux adultes qui portent ensemble un grand carton devant un immeuble. Les portes d’une camionnette sont ouvertes. D’autres cartons sont posés près du véhicule. Les deux personnes déménagent.",
       "je_suis": "un voisin qui aide",
       "vous_etes": "la personne qui déménage",
       "lieu": "devant l’immeuble",

@@ -26,7 +26,7 @@ export function nounPicture(word:string):string|undefined {
   const key=pictureKey(word)
   return nouns.get(key)??(key.endsWith('s')||key.endsWith('x')?nouns.get(key.slice(0,-1)):undefined)??(key.endsWith('aux')?nouns.get(key.slice(0,-3)+'al'):undefined)
 }
-for(const [label,src]of Object.entries({hommes:'qcm-audit/vocab-hommes.webp',femmes:'qcm-audit/vocab-femmes.webp',enfants:'qcm-audit/vocab-enfants.webp',cuisinier:'qcm-audit/vocab-cuisinier.webp',médecin:'qcm-audit/co834-medecin-dessine.webp',jardinier:'catalogue/metiers/jardinier.webp',secrétaire:'qcm-audit/vocab-secretaire-femme.webp',route:'qcm-audit/co306-autoroutes-dessine.webp'}))nouns.set(label,'/lib/images/tcf/'+src)
+for(const [label,src]of Object.entries({hommes:'qcm-audit/vocab-hommes.webp',femmes:'qcm-audit/vocab-femmes.webp',enfants:'qcm-audit/vocab-enfants.webp',cuisinier:'po/cfr-themes/travail-cuisinier.webp',médecin:'qcm-audit/co834-medecin-dessine.webp',jardinier:'catalogue/metiers/jardinier.webp',secrétaire:'qcm-audit/vocab-secretaire-femme.webp',route:'qcm-audit/co306-autoroutes-dessine.webp'}))nouns.set(label,'/lib/images/tcf/'+src)
 const colour=/^(?:rouges?|bleus?|bleues?|verts?|vertes?|jaunes?|oranges?|roses?|violets?|violettes?|noirs?|noires?|blancs?|blanches?|bruns?|brunes?|marron|gris|grise|grises)$/i
 function nounPictures(tokens:readonly PhraseToken[]):Map<number,string>|undefined {
   const result=new Map<number,string>()

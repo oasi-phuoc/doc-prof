@@ -162,13 +162,13 @@
         {
           "theme": "La maison",
           "images": [
-            "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp",
+            "/lib/images/tcf/po/cfr-themes/maison-chambre.webp",
             "/lib/images/tcf/qcm-audit/vocab-cuisiner.webp",
             "/lib/images/tcf/qcm-audit/co306-jardin-dessine.webp",
-            "/lib/images/tcf/qcm-audit/vocab-appartements.webp",
-            "/lib/images/tcf/qcm-audit/co306-balcon-ferme-dessine.webp",
-            "/lib/images/tcf/qcm-audit/co57-appartement-calme.webp",
-            "/lib/images/tcf/qcm-audit/vocab-salle-bains.webp",
+            "/lib/images/tcf/po/cfr-themes/maison-immeuble.webp",
+            "/lib/images/tcf/po/cfr-themes/maison-balcon.webp",
+            "/lib/images/tcf/po/cfr-themes/maison-salon.webp",
+            "/lib/images/tcf/po/cfr-themes/maison-salle-de-bains.webp",
             "/lib/images/tcf/qcm-audit/co306-escaliers-dessine.webp"
           ],
           "exemples_questions": [
@@ -187,7 +187,7 @@
           "images": [
             "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
             "/lib/images/tcf/qcm-audit/co306-menu-servi-table-dessine.webp",
-            "/lib/images/tcf/qcm-audit/vocab-serveur.webp",
+            "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp",
             "/lib/images/tcf/qcm-audit/co834-pizza-dessinee.webp",
             "/lib/images/tcf/qcm-audit/co306-salade-italienne-dessine.webp",
             "/lib/images/tcf/qcm-audit/vocab-assiette.webp",
@@ -213,7 +213,7 @@
             "/lib/images/tcf/qcm-audit/co57-aeroport.webp",
             "/lib/images/tcf/qcm-audit/vocab-tente.webp",
             "/lib/images/tcf/qcm-audit/co306-cartes-postales-dessine.webp",
-            "/lib/images/tcf/qcm-audit/co306-chambre-hotel-dessine.webp",
+            "/lib/images/tcf/po/cfr-themes/vacances-chambre-hotel.webp",
             "/lib/images/tcf/qcm-audit/co834-train-dessine.webp",
             "/lib/images/tcf/qcm-audit/vocab-randonnee.webp"
           ],
@@ -237,7 +237,7 @@
             "/lib/images/tcf/qcm-audit/26876e2318ce.webp",
             "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp",
             "/lib/images/tcf/qcm-audit/co834-basketball-dessine.webp",
-            "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp",
+            "/lib/images/tcf/po/cfr-themes/sport-salle.webp",
             "/lib/images/tcf/qcm-audit/vocab-course.webp"
           ],
           "exemples_questions": [
@@ -257,7 +257,7 @@
             "/lib/images/tcf/qcm-audit/co57-fete-meres.webp",
             "/lib/images/tcf/qcm-audit/co57-fete-peres.webp",
             "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-4.webp",
-            "/lib/images/tcf/qcm-audit/audit-context-cadeau-recu.webp",
+            "/lib/images/tcf/po/cfr-themes/famille-cadeau.webp",
             "/lib/images/tcf/qcm-audit/co57-aide-devoirs.webp",
             "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-2.webp",
             "/lib/images/tcf/qcm-audit/co306-ecole-dessine.webp",
@@ -280,11 +280,11 @@
             "/lib/images/tcf/qcm-audit/co834-bus-dessine.webp",
             "/lib/images/tcf/qcm-audit/co834-train-dessine.webp",
             "/lib/images/tcf/qcm-audit/co834-velo-dessine.webp",
-            "/lib/images/tcf/qcm-audit/vocab-tramway.webp",
+            "/lib/images/tcf/po/cfr-themes/transports-tramway.webp",
             "/lib/images/tcf/qcm-audit/co834-voiture-dessinee.webp",
             "/lib/images/tcf/qcm-audit/vocab-trottinette.webp",
             "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp",
-            "/lib/images/tcf/qcm-audit/co306-arret-bus-dessine.webp"
+            "/lib/images/tcf/po/cfr-themes/transports-arret-bus.webp"
           ],
           "exemples_questions": [
             "Est-ce que vous prenez le bus ?",
@@ -323,7 +323,7 @@
         {
           "theme": "Les courses",
           "images": [
-            "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp",
+            "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp",
             "/lib/images/tcf/qcm-audit/co834-boulangerie-dessinee.webp",
             "/lib/images/tcf/qcm-audit/co834-caisse-dessinee.webp",
             "/lib/images/tcf/co/scenes/vie-quotidienne/la-famille-2-leurre-1.webp",
@@ -371,12 +371,12 @@
           "images": [
             "/lib/images/tcf/qcm-audit/co306-entreprise-service-dessine.webp",
             "/lib/images/tcf/qcm-audit/vocab-infirmiere.webp",
-            "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp",
+            "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp",
             "/lib/images/tcf/qcm-audit/vocab-vendeuse.webp",
-            "/lib/images/tcf/qcm-audit/vocab-mecanicien.webp",
+            "/lib/images/tcf/po/cfr-themes/travail-mecanicien.webp",
             "/lib/images/tcf/qcm-audit/vocab-secretaire.webp",
             "/lib/images/tcf/qcm-audit/co834-medecin-dessine.webp",
-            "/lib/images/tcf/qcm-audit/vocab-boulanger.webp"
+            "/lib/images/tcf/po/cfr-themes/travail-boulanger.webp"
           ],
           "exemples_questions": [
             "Quel est votre travail ?",
@@ -394,7 +394,7 @@
           "images": [
             "/lib/images/tcf/qcm-audit/co834-medecin-dessine.webp",
             "/lib/images/tcf/qcm-audit/co834-pharmacie-dessinee.webp",
-            "/lib/images/tcf/qcm-audit/vocab-fievre.webp",
+            "/lib/images/tcf/po/cfr-themes/sante-temperature.webp",
             "/lib/images/tcf/qcm-audit/co306-mal-tete-dessine.webp",
             "/lib/images/tcf/qcm-audit/vocab-medicament.webp",
             "/lib/images/tcf/qcm-audit/co306-hopital-dessine.webp",
@@ -444,7 +444,7 @@
             "/lib/images/tcf/qcm-audit/co834-spectacle-danse-dessine.webp",
             "/lib/images/tcf/qcm-audit/co834-concert-dessine.webp",
             "/lib/images/tcf/qcm-audit/vocab-danse.webp",
-            "/lib/images/tcf/qcm-audit/audit-context-cadeau-recu.webp"
+            "/lib/images/tcf/po/cfr-themes/famille-cadeau.webp"
           ],
           "exemples_questions": [
             "Quand est votre anniversaire ?",
@@ -2193,7 +2193,7 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, un homme est assis dans un magasin de chaussures et la vendeuse lui montre des chaussures noires. Ensuite, il essaie une chaussure et la vendeuse regarde la taille. Puis il marche avec les chaussures et la vendeuse lève le pouce. À la fin, la vendeuse lui donne la boîte : il achète les chaussures.",
+      "description_modele": "D’abord, dans un magasin, une vendeuse montre une chaussure noire à un client assis. Ensuite, le client essaie une chaussure noire. La vendeuse regarde la boîte. Puis, le client marche avec les deux chaussures noires. La vendeuse lève le pouce. À la fin, la vendeuse donne la boîte de chaussures au client près de la caisse.",
       "je_suis": "la vendeuse",
       "vous_etes": "un client ou une cliente",
       "lieu": "dans un magasin de chaussures",
@@ -2245,6 +2245,12 @@
           "locuteur": "eleve",
           "texte": "D’accord, je les prends."
         }
+      ],
+      "descriptions_images": [
+        "Dans un magasin, une vendeuse montre une chaussure noire à un client assis.",
+        "Le client essaie une chaussure noire. La vendeuse regarde la boîte.",
+        "Le client marche avec les deux chaussures noires. La vendeuse lève le pouce.",
+        "La vendeuse donne la boîte de chaussures au client près de la caisse."
       ]
     },
     "questions": []
@@ -2735,11 +2741,11 @@
       "questions": [
         "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
-        "Qu’est-ce que la jeune fille apporte ?",
+        "Qu’est-ce que la visiteuse apporte ?",
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, une jeune fille arrive dans une chambre d’hôpital avec des fleurs. Ensuite, elle donne le bouquet à la femme dans le lit. Puis la femme tient les fleurs et elle est contente. À la fin, les fleurs sont dans un vase et elles se tiennent la main.",
+      "description_modele": "D’abord, une visiteuse entre dans la chambre d’hôpital. Elle tient un bouquet de fleurs. Ensuite, la visiteuse donne le bouquet à la patiente dans le lit. Puis, la patiente regarde les fleurs et sourit. La visiteuse est assise à côté d’elle. À la fin, le bouquet est dans un vase. Les deux femmes se tiennent la main.",
       "je_suis": "la patiente hospitalisée",
       "vous_etes": "la visiteuse qui apporte les fleurs",
       "lieu": "dans une chambre d’hôpital",
@@ -2783,6 +2789,12 @@
           "locuteur": "examinateur",
           "texte": "Bien sûr. Restez un moment avec moi."
         }
+      ],
+      "descriptions_images": [
+        "Une visiteuse entre dans la chambre d’hôpital. Elle tient un bouquet de fleurs.",
+        "La visiteuse donne le bouquet à la patiente dans le lit.",
+        "La patiente regarde les fleurs et sourit. La visiteuse est assise à côté d’elle.",
+        "Le bouquet est dans un vase. Les deux femmes se tiennent la main."
       ]
     },
     "questions": []
@@ -4157,7 +4169,7 @@
         "Qu’est-ce qui se passe sur la première image ?",
         "Qu’est-ce qui se passe sur la dernière image ?"
       ],
-      "description_modele": "D’abord, un étudiant arrive à la caisse de la cafétéria et il regarde sa montre. Ensuite, il montre les sandwichs et le caissier lui présente deux sandwichs. Puis, il met un sandwich, un jus d’orange et un muffin sur le plateau. À la fin, l’étudiant est pressé et le caissier lui dit au revoir.",
+      "description_modele": "D’abord, un étudiant avec un sac à dos regarde sa montre devant la caisse de la cafétéria. Ensuite, le caissier présente deux sandwichs à l’étudiant, qui montre la vitrine. Puis, l’étudiant met un sandwich, un jus d’orange et un muffin sur son plateau. À la fin, l’étudiant part avec son plateau et le caissier lui fait un signe de la main.",
       "je_suis": "le caissier de la cafétéria",
       "vous_etes": "un étudiant ou une étudiante",
       "lieu": "à la cafétéria de l’Université de Neuchâtel",
@@ -4214,6 +4226,12 @@
           "locuteur": "eleve",
           "texte": "Merci, bonne journée !"
         }
+      ],
+      "descriptions_images": [
+        "Un étudiant avec un sac à dos regarde sa montre devant la caisse de la cafétéria.",
+        "Le caissier présente deux sandwichs à l’étudiant, qui montre la vitrine.",
+        "L’étudiant met un sandwich, un jus d’orange et un muffin sur son plateau.",
+        "L’étudiant part avec son plateau et le caissier lui fait un signe de la main."
       ]
     },
     "questions": []

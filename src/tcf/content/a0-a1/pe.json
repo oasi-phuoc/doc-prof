@@ -6114,7 +6114,7 @@
         },
         {
           "mot": "four",
-          "image": "/lib/images/vocabulaire/electromenager/four.webp"
+          "image": "/lib/images/tcf/qcm-audit/edito-harmonisation/four-electrique.png"
         },
         {
           "mot": "assiette",
@@ -6233,11 +6233,11 @@
         },
         {
           "mot": "maillot",
-          "image": "/lib/images/vocabulaire/vetements/debardeur.webp"
+          "image": "/lib/images/tcf/catalogue/quotidien/vetements/maillot-de-bain-une-piece.webp"
         },
         {
           "mot": "lunettes",
-          "image": "/lib/images/vocabulaire/accessoires/lunettes.webp"
+          "image": "/lib/images/tcf/qcm-audit/edito-b1/lunettes-natation.png"
         },
         {
           "mot": "guide",
@@ -6245,7 +6245,7 @@
         },
         {
           "mot": "douche",
-          "image": "/lib/images/vocabulaire/maison/salle-de-bain.webp"
+          "image": "/lib/images/vocabulaire/hygiene/douche.webp"
         }
       ]
     },
@@ -6606,7 +6606,7 @@
         },
         {
           "mot": "lunettes",
-          "image": "/lib/images/vocabulaire/accessoires/lunettes.webp"
+          "image": "/lib/images/tcf/qcm-audit/vocab-lunettes-soleil.webp"
         },
         {
           "mot": "gants",

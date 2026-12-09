@@ -43,7 +43,7 @@ export const TPM_STEPS: readonly TpmStepSpec[] = [
     label: 'Comparer (10–100)',
     blocks: [{ exerciseType: 'tpm-comparer', count: 2, columns: 2, pointsPerQuestion: 1 }],
   },
-  { id: 3, label: 'Suites numériques', blocks: [{ exerciseType: 'tpm-suite', count: 2, columns: 2 }] },
+  { id: 3, label: 'Suites numériques', blocks: [{ exerciseType: 'tpm-suite', count: 2, columns: 1 }] },
   {
     id: 4,
     label: 'Additions et soustractions',
@@ -228,25 +228,24 @@ export function computeTpmMaxScore(steps: readonly TpmStepSpec[] = TPM_STEPS): n
 export const TPM_MAX_SCORE = computeTpmMaxScore()
 
 /**
- * Étapes regroupées sur une même feuille A4 (après la page consignes).
- * Page 2 : 1–4 · Page 3 : 5–8 · Page 4 : 9–11 · Page 5 : 12+13+14 ·
- * Page 6 : 15+16+17 · Page 7 : 18+19+20 · Page 8 : 21+22+23 ·
- * Page 9 : 24+25+26 · Page 10 : 27+28+29 · Page 11 : 30+31 ·
- * Page 12 : 32+33 · Page 13 : 34+35+36.
+ * Étapes regroupées sur une même feuille A4, après la page de consignes.
  */
 const TPM_PACKED_PAGES: readonly (readonly number[])[] = [
   [1, 2, 3, 4],
   [5, 6, 7, 8],
   [9, 10, 11],
-  [12, 13, 14],
-  [15, 16, 17],
-  [18, 19, 20],
-  [21, 22, 23],
-  [24, 25, 26],
-  [27, 28, 29],
-  [30, 31],
-  [32, 33],
-  [34, 35, 36],
+  [12, 13],
+  [14, 15, 16],
+  [17, 18, 19],
+  [20, 21, 22],
+  [23, 24],
+  [25, 26],
+  [27],
+  [28, 29],
+  [30],
+  [31, 32],
+  [33, 34],
+  [35, 36],
 ]
 
 function blockFromSpec(

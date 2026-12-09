@@ -26,6 +26,7 @@ export function worksheetBlockColumns({ columns, exerciseType, items }: Workshee
     return items.length > 1 ? 2 : 1
   }
   if (exerciseType === NUMBER_LINE || exerciseType === NUMBER_SEQUENCE ||
+      ['tpm-suite', 'tpm-grandes-suites', 'tpm-suites-6'].includes(exerciseType) ||
       exerciseType === SORT_NUMBERS || exerciseType === comparisonTypes.bricks || exerciseType === comparisonTypes.bags ||
       exerciseType === measurementTypes.dough) return 1
   if (fillsPictureActivityPage(exerciseType) || [PICTURE_ADDITIONS, SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, SUM_BUBBLES,

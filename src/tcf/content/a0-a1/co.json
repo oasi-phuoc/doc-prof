@@ -1551,7 +1551,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/audit-context-depart-vacances.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/audit-context-examen-reussi.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/audit-context-cadeau-recu.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/famille-cadeau.webp" }
             ] }
         }
       },
@@ -3973,7 +3973,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "À la maison" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-maison-dessine.webp", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/sport-salle.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co834-aller-stade-dessine.webp" }
             ] }
         }
@@ -4074,7 +4074,7 @@
       },
       {
         "id": "i4",
-        "image": "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp",
+        "image": "/lib/images/tcf/po/cfr-themes/sport-salle.webp",
         "correct": true
       },
       {
@@ -5190,7 +5190,7 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Serveur" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-serveur.webp" },
+              { "id": "a", "correct": true, "image": "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-vendeur.webp" },
               { "id": "c", "image": "/lib/images/tcf/co/personnes/directeurs.webp" }
             ] }
@@ -9627,7 +9627,7 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Cuisinier" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp" },
+              { "id": "a", "correct": true, "image": "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-professeur.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co834-medecin-dessine.webp" }
             ] }
@@ -11798,7 +11798,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "Une terrasse" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co306-terrasse-dessine.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-balcon-ferme-dessine.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/maison-balcon.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-piscine-dessine.webp" }
             ] }
         }
@@ -14472,7 +14472,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/vocab-cuisiner.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/co/bg/salon.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp" }
             ] }
         }
       },
@@ -17107,7 +17107,7 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "De la fièvre" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-fievre.webp" },
+              { "id": "a", "correct": true, "image": "/lib/images/tcf/po/cfr-themes/sante-temperature.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-fracture.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-brulure.webp" }
             ] }
@@ -18480,9 +18480,9 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "La chambre" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp" },
+              { "id": "a", "correct": true, "image": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-cuisiner.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-salle-bains.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/maison-salle-de-bains.webp" }
             ] }
         }
       }
@@ -18665,7 +18665,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "La cuisine" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/vocab-cuisiner.webp", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp" },
               { "id": "c", "image": "/lib/images/tcf/co/bg/salon.webp" }
             ] }
         }
@@ -18912,7 +18912,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co306-couloirs-dessine.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/revue-20261107-944d67d242.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-appartements.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/maison-immeuble.webp" }
             ] }
         },
         "audio": 2
@@ -20020,7 +20020,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-informaticien.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-comptable.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp" }
             ] }
         }
       },
@@ -23041,7 +23041,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "Une chambre double" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-chambre-double.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp" },
               { "id": "c", "image": "/lib/images/tcf/co/bg/suite-hotel.webp" }
             ] }
         }
@@ -25270,7 +25270,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "La cuisine" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/vocab-cuisiner.webp", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp" },
               { "id": "c", "image": "/lib/images/tcf/co/bg/salon.webp" }
             ] }
         }
@@ -27030,7 +27030,7 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Un appartement calme" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co57-appartement-calme.webp" },
+              { "id": "a", "correct": true, "image": "/lib/images/tcf/po/cfr-themes/maison-salon.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co57-maison-isolee.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-studio-dessine.webp" }
             ] }
@@ -30456,7 +30456,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/vocab-cuisiner.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/co/bg/entree-maison.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp" }
             ] }
         },
         "audio": 2
@@ -38585,7 +38585,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co306-foret-dessine.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-musee-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp" }
             ] }
         },
         "audio": 2
@@ -40351,7 +40351,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/co/bg/bar.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/sport-salle.webp" }
             ] }
         },
         "audio": 2
@@ -40514,7 +40514,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "Une maison" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co306-maison-dessine.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co57-appartement-calme.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/maison-salon.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-studio-dessine.webp" }
             ] }
         },
@@ -40550,7 +40550,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "Une maison" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co306-maison-dessine.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co57-appartement-calme.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/maison-salon.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-studio-dessine.webp" }
             ] }
         },
@@ -40585,7 +40585,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "Une maison" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co306-maison-dessine.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co57-appartement-calme.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/maison-salon.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-studio-dessine.webp" }
             ] }
         },
@@ -41862,7 +41862,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "Pompier" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-pompier.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-serveur.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-vendeur.webp" }
             ] }
         },
@@ -41979,7 +41979,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "Vendeur" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-vendeur.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-serveur.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-pompier.webp" }
             ] }
         },
@@ -42045,7 +42045,7 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Serveur" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-serveur.webp" },
+              { "id": "a", "correct": true, "image": "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-pompier.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-secretaire.webp" }
             ] }
@@ -43804,7 +43804,7 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Serveur" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-serveur.webp" },
+              { "id": "a", "correct": true, "image": "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-pompier.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-vendeur.webp" }
             ] }
@@ -46188,7 +46188,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "À la bibliothèque" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/sport-salle.webp" },
               { "id": "c", "image": "/lib/images/tcf/co/bg/salon.webp" }
             ] }
         },
@@ -46225,7 +46225,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "Chez lui" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/co/bg/salon.webp", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/sport-salle.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/extension573-cinema-facade.webp" }
             ] }
         },
@@ -46263,7 +46263,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/co/bg/salon.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/sport-salle.webp" }
             ] }
         },
         "audio": 3
@@ -47807,7 +47807,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-secretaire.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-vendeur.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-serveur.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp" }
             ] }
         }
       },
@@ -48380,7 +48380,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/co/bg/cantine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/sport-salle.webp" }
             ] }
         },
         "audio": 4
@@ -50925,7 +50925,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "Une maison" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co306-maison-dessine.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co57-appartement-calme.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/maison-salon.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-studio-dessine.webp" }
             ] }
         }
@@ -50944,7 +50944,7 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Un appartement" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co57-appartement-calme.webp" },
+              { "id": "a", "correct": true, "image": "/lib/images/tcf/po/cfr-themes/maison-salon.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-maison-dessine.webp" },
               { "id": "c", "image": "/lib/images/tcf/co/bg/hotel.webp" }
             ] }
@@ -52872,7 +52872,7 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "La chambre" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp", "correct": true },
+              { "id": "a", "image": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/co/bg/salon.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-bureau.webp" }
             ] }
@@ -54045,9 +54045,9 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "La salle de bains" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-salle-bains.webp" },
+              { "id": "a", "correct": true, "image": "/lib/images/tcf/po/cfr-themes/maison-salle-de-bains.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-cuisiner.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp" }
             ] }
         }
       },
@@ -57291,7 +57291,7 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "À l’arrêt de bus" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-arret-bus-dessine.webp", "correct": true },
+              { "id": "a", "image": "/lib/images/tcf/po/cfr-themes/transports-arret-bus.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/qcm-a1-gare-facade.png" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/qcm-a1-college-facade.png" }
             ] }
@@ -58138,7 +58138,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co57-aeroport.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-arret-bus-dessine.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/transports-arret-bus.webp" }
             ] }
         }
       },
@@ -58453,7 +58453,7 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Le supermarché" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp", "correct": true },
+              { "id": "a", "image": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-bureau-poste-dessine.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-musee-dessine.webp" }
             ] }
@@ -60647,7 +60647,7 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Dans la salle de sport" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp", "correct": true },
+              { "id": "a", "image": "/lib/images/tcf/po/cfr-themes/sport-salle.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/extension573-cinema-facade.webp" }
             ] }
@@ -61149,7 +61149,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/co/bg/salle-spectacle.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-salle-sport.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/sport-salle.webp" }
             ] }
         }
       },
@@ -62531,7 +62531,7 @@
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Au supermarché" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp", "correct": true },
+              { "id": "a", "image": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/co/bg/marche.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co834-boulangerie-dessinee.webp" }
             ] }
@@ -62806,7 +62806,7 @@
           "lignes": { "nb_lignes": 1, "reponse_modele": "À la gare" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/qcm-a1-gare-facade.png", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-arret-bus-dessine.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/transports-arret-bus.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/qcm-a1-college-facade.png" }
             ] }
         }
@@ -72323,7 +72323,7 @@
             "choix": [
               {
                 "id": "a",
-                "image": "/lib/images/tcf/qcm-audit/vocab-mecanicien.webp",
+                "image": "/lib/images/tcf/po/cfr-themes/travail-mecanicien.webp",
                 "correct": true
               },
               {

@@ -21506,7 +21506,7 @@
         "type_reponse": "lignes",
         "nb_lignes": 2,
         "reponse_modele": "Apporter un petit cadeau.",
-        "image": "/lib/images/tcf/co/bg/apero.webp"
+        "image": "/lib/images/tcf/qcm-audit/b1-lecture/20261209-cadeau-invitation.webp"
       },
       {
         "sourceKey": "tcf-abc-b1-ce-blanc-1-texte-3-lecture-03",
@@ -24272,7 +24272,7 @@
               },
               {
                 "id": "b",
-                "image": "/lib/images/tcf/qcm-audit/co306-chambre-hotel-dessine.webp"
+                "image": "/lib/images/tcf/po/cfr-themes/vacances-chambre-hotel.webp"
               },
               {
                 "id": "c",

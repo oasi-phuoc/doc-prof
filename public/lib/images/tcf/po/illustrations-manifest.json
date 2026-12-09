@@ -2294,19 +2294,25 @@
       "title": "Au magasin de chaussures",
       "original": "/lib/images/comprehension/po-a1/magasin-chaussure-1.webp",
       "path": "/lib/images/tcf/po/a1/magasin-chaussure-1.webp",
-      "story": "D’abord, un homme est assis dans un magasin de chaussures et la vendeuse lui montre des chaussures noires. Ensuite, il essaie une chaussure et la vendeuse regarde la taille. Puis il marche avec les chaussures et la vendeuse lève le pouce. À la fin, la vendeuse lui donne la boîte : il achète les chaussures.",
-      "action": "un homme est assis dans un magasin de chaussures et la vendeuse lui montre des chaussures noires. ",
+      "story": "D’abord, dans un magasin, une vendeuse montre une chaussure noire à un client assis. Ensuite, le client essaie une chaussure noire. La vendeuse regarde la boîte. Puis, le client marche avec les deux chaussures noires. La vendeuse lève le pouce. À la fin, la vendeuse donne la boîte de chaussures au client près de la caisse.",
+      "action": "Dans un magasin, une vendeuse montre une chaussure noire à un client assis.",
       "casting": "Male customer 47 fair freckled skin bald red beard teal sweater grey trousers. Saleswoman 36 deep brown skin short natural afro mustard blouse charcoal trousers.",
       "prompt": "ONE large landscape 1536x1024 colour semi-realistic bande dessinée illustration, refined thin ink outlines, realistic proportions, expressive original faces, carefully painted light and shadows, detailed contemporary Swiss everyday setting. Natural inclusive casting without stereotypes. Not photography, not 3D. One continuous scene, NO panels, inset, montage, collage, speech bubbles, caption, watermark, signature, logo or readable writing. Numbers only when strictly necessary. Correct hands and meaningful clear gestures. TCF CSC oral production. Story: Au magasin de chaussures. NEW CAST, completely replace former identities and clothes: Male customer 47 fair freckled skin bald red beard teal sweater grey trousers. Saleswoman 36 deep brown skin short natural afro mustard blouse charcoal trousers. Keep all identities, ages, facial features, hairstyles, clothes and key props identical through the four-scene sequence; intentional actions such as a haircut or trying on a garment are the only changes. Full story for continuity ONLY: D’abord, un homme est assis dans un magasin de chaussures et la vendeuse lui montre des chaussures noires. Ensuite, il essaie une chaussure et la vendeuse regarde la taille. Puis il marche avec les chaussures et la vendeuse lève le pouce. À la fin, la vendeuse lui donne la boîte : il achète les chaussures. NOW DRAW ONLY SCENE 1 OF 4: un homme est assis dans un magasin de chaussures et la vendeuse lui montre des chaussures noires.  Make this particular action unmistakable; do not show future steps. A person speaking remotely by telephone is not physically present: show the caller in their own location, no split scene. Any photograph, brochure or screen belongs naturally in the scene, never as a floating inset.",
       "mode": "new-story",
       "status": "generated",
       "original_sha256": "c761875becda134e0302cdb4fe7d3ccd8b6c7a1a0a0162ac6a226b2d83eb2217",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "c6e45f04c16f9f3258ea53ced05806b93ec3f3581b5bf0a9ca1d8d1ba76fadc8",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "213180f85b70f39778ddbcb3ca82a69b2654281cd403077cf1f853169677aaf0",
       "sequence_reviewed": true,
-      "style_reviewed": true
+      "style_reviewed": true,
+      "remplace_sha256": "c6e45f04c16f9f3258ea53ced05806b93ec3f3581b5bf0a9ca1d8d1ba76fadc8",
+      "style_revision": "20261209-tcf-tpf",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a1-22-2",
@@ -2317,19 +2323,25 @@
       "title": "Au magasin de chaussures",
       "original": "/lib/images/comprehension/po-a1/magasin-chaussure-2.webp",
       "path": "/lib/images/tcf/po/a1/magasin-chaussure-2.webp",
-      "story": "D’abord, un homme est assis dans un magasin de chaussures et la vendeuse lui montre des chaussures noires. Ensuite, il essaie une chaussure et la vendeuse regarde la taille. Puis il marche avec les chaussures et la vendeuse lève le pouce. À la fin, la vendeuse lui donne la boîte : il achète les chaussures.",
-      "action": "il essaie une chaussure et la vendeuse regarde la taille. ",
+      "story": "D’abord, dans un magasin, une vendeuse montre une chaussure noire à un client assis. Ensuite, le client essaie une chaussure noire. La vendeuse regarde la boîte. Puis, le client marche avec les deux chaussures noires. La vendeuse lève le pouce. À la fin, la vendeuse donne la boîte de chaussures au client près de la caisse.",
+      "action": "Le client essaie une chaussure noire. La vendeuse regarde la boîte.",
       "casting": "Male customer 47 fair freckled skin bald red beard teal sweater grey trousers. Saleswoman 36 deep brown skin short natural afro mustard blouse charcoal trousers.",
       "prompt": "ONE large landscape 1536x1024 colour semi-realistic bande dessinée illustration, refined thin ink outlines, realistic proportions, expressive original faces, carefully painted light and shadows, detailed contemporary Swiss everyday setting. Natural inclusive casting without stereotypes. Not photography, not 3D. One continuous scene, NO panels, inset, montage, collage, speech bubbles, caption, watermark, signature, logo or readable writing. Numbers only when strictly necessary. Correct hands and meaningful clear gestures. TCF CSC oral production. Story: Au magasin de chaussures. NEW CAST, completely replace former identities and clothes: Male customer 47 fair freckled skin bald red beard teal sweater grey trousers. Saleswoman 36 deep brown skin short natural afro mustard blouse charcoal trousers. Keep all identities, ages, facial features, hairstyles, clothes and key props identical through the four-scene sequence; intentional actions such as a haircut or trying on a garment are the only changes. Full story for continuity ONLY: D’abord, un homme est assis dans un magasin de chaussures et la vendeuse lui montre des chaussures noires. Ensuite, il essaie une chaussure et la vendeuse regarde la taille. Puis il marche avec les chaussures et la vendeuse lève le pouce. À la fin, la vendeuse lui donne la boîte : il achète les chaussures. NOW DRAW ONLY SCENE 2 OF 4: il essaie une chaussure et la vendeuse regarde la taille.  Make this particular action unmistakable; do not show future steps. A person speaking remotely by telephone is not physically present: show the caller in their own location, no split scene. Any photograph, brochure or screen belongs naturally in the scene, never as a floating inset. The supplied image is scene 1 of this NEW series: preserve EXACTLY its cast, costume details, colour palette, props, geography, architectural layout and drawing style. Advance the action to the requested later scene, do not merely restyle or repeat scene 1.",
       "mode": "new-story",
       "status": "generated",
       "original_sha256": "4699b9b0954bf6d85b1d3da1d547e454a3760bbae8411f622404136e1de2c20f",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "1ac097c00c8949961a575550ea868b654c39ab551d65038589fa04e0dee59641",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "ec627d8a2e9d6d5ba860ffe17970c640d7a379802d8bec8a8dd6f4e7daab0a06",
       "sequence_reviewed": true,
-      "style_reviewed": true
+      "style_reviewed": true,
+      "remplace_sha256": "1ac097c00c8949961a575550ea868b654c39ab551d65038589fa04e0dee59641",
+      "style_revision": "20261209-tcf-tpf",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a1-22-3",
@@ -2340,19 +2352,25 @@
       "title": "Au magasin de chaussures",
       "original": "/lib/images/comprehension/po-a1/magasin-chaussure-3.webp",
       "path": "/lib/images/tcf/po/a1/magasin-chaussure-3.webp",
-      "story": "D’abord, un homme est assis dans un magasin de chaussures et la vendeuse lui montre des chaussures noires. Ensuite, il essaie une chaussure et la vendeuse regarde la taille. Puis il marche avec les chaussures et la vendeuse lève le pouce. À la fin, la vendeuse lui donne la boîte : il achète les chaussures.",
-      "action": "il marche avec les chaussures et la vendeuse lève le pouce. ",
+      "story": "D’abord, dans un magasin, une vendeuse montre une chaussure noire à un client assis. Ensuite, le client essaie une chaussure noire. La vendeuse regarde la boîte. Puis, le client marche avec les deux chaussures noires. La vendeuse lève le pouce. À la fin, la vendeuse donne la boîte de chaussures au client près de la caisse.",
+      "action": "Le client marche avec les deux chaussures noires. La vendeuse lève le pouce.",
       "casting": "Male customer 47 fair freckled skin bald red beard teal sweater grey trousers. Saleswoman 36 deep brown skin short natural afro mustard blouse charcoal trousers.",
       "prompt": "ONE large landscape 1536x1024 colour semi-realistic bande dessinée illustration, refined thin ink outlines, realistic proportions, expressive original faces, carefully painted light and shadows, detailed contemporary Swiss everyday setting. Natural inclusive casting without stereotypes. Not photography, not 3D. One continuous scene, NO panels, inset, montage, collage, speech bubbles, caption, watermark, signature, logo or readable writing. Numbers only when strictly necessary. Correct hands and meaningful clear gestures. TCF CSC oral production. Story: Au magasin de chaussures. NEW CAST, completely replace former identities and clothes: Male customer 47 fair freckled skin bald red beard teal sweater grey trousers. Saleswoman 36 deep brown skin short natural afro mustard blouse charcoal trousers. Keep all identities, ages, facial features, hairstyles, clothes and key props identical through the four-scene sequence; intentional actions such as a haircut or trying on a garment are the only changes. Full story for continuity ONLY: D’abord, un homme est assis dans un magasin de chaussures et la vendeuse lui montre des chaussures noires. Ensuite, il essaie une chaussure et la vendeuse regarde la taille. Puis il marche avec les chaussures et la vendeuse lève le pouce. À la fin, la vendeuse lui donne la boîte : il achète les chaussures. NOW DRAW ONLY SCENE 3 OF 4: il marche avec les chaussures et la vendeuse lève le pouce.  Make this particular action unmistakable; do not show future steps. A person speaking remotely by telephone is not physically present: show the caller in their own location, no split scene. Any photograph, brochure or screen belongs naturally in the scene, never as a floating inset. The supplied image is scene 1 of this NEW series: preserve EXACTLY its cast, costume details, colour palette, props, geography, architectural layout and drawing style. Advance the action to the requested later scene, do not merely restyle or repeat scene 1.",
       "mode": "new-story",
       "status": "generated",
       "original_sha256": "8b64a18c121e3116494d0b0817511ebd65af60a02f6bf179d6323b31e560fdf1",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "4306f2a1be032ac15ff3327e0c789b81ad8a362227d3d86467b7dbf986c9c39a",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "49052db7639e749d452e2b6180c06c46f63e0f97c03800ab205a516cd6fa26e4",
       "sequence_reviewed": true,
-      "style_reviewed": true
+      "style_reviewed": true,
+      "remplace_sha256": "4306f2a1be032ac15ff3327e0c789b81ad8a362227d3d86467b7dbf986c9c39a",
+      "style_revision": "20261209-tcf-tpf",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a1-22-4",
@@ -2363,19 +2381,25 @@
       "title": "Au magasin de chaussures",
       "original": "/lib/images/comprehension/po-a1/magasin-chaussure-4.webp",
       "path": "/lib/images/tcf/po/a1/magasin-chaussure-4.webp",
-      "story": "D’abord, un homme est assis dans un magasin de chaussures et la vendeuse lui montre des chaussures noires. Ensuite, il essaie une chaussure et la vendeuse regarde la taille. Puis il marche avec les chaussures et la vendeuse lève le pouce. À la fin, la vendeuse lui donne la boîte : il achète les chaussures.",
-      "action": "la vendeuse lui donne la boîte : il achète les chaussures.",
+      "story": "D’abord, dans un magasin, une vendeuse montre une chaussure noire à un client assis. Ensuite, le client essaie une chaussure noire. La vendeuse regarde la boîte. Puis, le client marche avec les deux chaussures noires. La vendeuse lève le pouce. À la fin, la vendeuse donne la boîte de chaussures au client près de la caisse.",
+      "action": "La vendeuse donne la boîte de chaussures au client près de la caisse.",
       "casting": "Male customer 47 fair freckled skin bald red beard teal sweater grey trousers. Saleswoman 36 deep brown skin short natural afro mustard blouse charcoal trousers.",
       "prompt": "ONE large landscape 1536x1024 colour semi-realistic bande dessinée illustration, refined thin ink outlines, realistic proportions, expressive original faces, carefully painted light and shadows, detailed contemporary Swiss everyday setting. Natural inclusive casting without stereotypes. Not photography, not 3D. One continuous scene, NO panels, inset, montage, collage, speech bubbles, caption, watermark, signature, logo or readable writing. Numbers only when strictly necessary. Correct hands and meaningful clear gestures. TCF CSC oral production. Story: Au magasin de chaussures. NEW CAST, completely replace former identities and clothes: Male customer 47 fair freckled skin bald red beard teal sweater grey trousers. Saleswoman 36 deep brown skin short natural afro mustard blouse charcoal trousers. Keep all identities, ages, facial features, hairstyles, clothes and key props identical through the four-scene sequence; intentional actions such as a haircut or trying on a garment are the only changes. Full story for continuity ONLY: D’abord, un homme est assis dans un magasin de chaussures et la vendeuse lui montre des chaussures noires. Ensuite, il essaie une chaussure et la vendeuse regarde la taille. Puis il marche avec les chaussures et la vendeuse lève le pouce. À la fin, la vendeuse lui donne la boîte : il achète les chaussures. NOW DRAW ONLY SCENE 4 OF 4: la vendeuse lui donne la boîte : il achète les chaussures. Make this particular action unmistakable; do not show future steps. A person speaking remotely by telephone is not physically present: show the caller in their own location, no split scene. Any photograph, brochure or screen belongs naturally in the scene, never as a floating inset. The supplied image is scene 1 of this NEW series: preserve EXACTLY its cast, costume details, colour palette, props, geography, architectural layout and drawing style. Advance the action to the requested later scene, do not merely restyle or repeat scene 1.",
       "mode": "new-story",
       "status": "generated",
       "original_sha256": "f35d69adceb7c52f137d5f59f6adf660d972b0557e48b20ada508dbad84c66d0",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "5c7414e244fa0902d3c23372b6471f906359b6175e24670cdd8a917a977a6179",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "06517973eb5095dbd2955a09d905f431d52f02200528c9e478d4d49367619d22",
       "sequence_reviewed": true,
-      "style_reviewed": true
+      "style_reviewed": true,
+      "remplace_sha256": "5c7414e244fa0902d3c23372b6471f906359b6175e24670cdd8a917a977a6179",
+      "style_revision": "20261209-tcf-tpf",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a1-23-1",
@@ -2938,19 +2962,25 @@
       "title": "La visite à l’hôpital",
       "original": "/lib/images/comprehension/po-a1/visite-hopital-1.webp",
       "path": "/lib/images/tcf/po/a1/visite-hopital-1.webp",
-      "story": "D’abord, une jeune fille arrive dans une chambre d’hôpital avec des fleurs. Ensuite, elle donne le bouquet à la femme dans le lit. Puis la femme tient les fleurs et elle est contente. À la fin, les fleurs sont dans un vase et elles se tiennent la main.",
-      "action": "une jeune fille arrive dans une chambre d’hôpital avec des fleurs. ",
+      "story": "D’abord, une visiteuse entre dans la chambre d’hôpital. Elle tient un bouquet de fleurs. Ensuite, la visiteuse donne le bouquet à la patiente dans le lit. Puis, la patiente regarde les fleurs et sourit. La visiteuse est assise à côté d’elle. À la fin, le bouquet est dans un vase. Les deux femmes se tiennent la main.",
+      "action": "Une visiteuse entre dans la chambre d’hôpital. Elle tient un bouquet de fleurs.",
       "casting": "Teen visitor girl 17 deep brown skin black braided crown rust sweater teal trousers. Hospital patient woman 49 deep brown skin short curly silver hair pale lavender hospital gown. Bouquet consistently yellow daisies and pink tulips.",
       "prompt": "ONE large landscape 1536x1024 colour semi-realistic bande dessinée illustration, refined thin ink outlines, realistic proportions, expressive original faces, carefully painted light and shadows, detailed contemporary Swiss everyday setting. Natural inclusive casting without stereotypes. Not photography, not 3D. One continuous scene, NO panels, inset, montage, collage, speech bubbles, caption, watermark, signature, logo or readable writing. Numbers only when strictly necessary. Correct hands and meaningful clear gestures. TCF CSC oral production. Story: La visite à l’hôpital. NEW CAST, completely replace former identities and clothes: Teen visitor girl 17 deep brown skin black braided crown rust sweater teal trousers. Hospital patient woman 49 deep brown skin short curly silver hair pale lavender hospital gown. Bouquet consistently yellow daisies and pink tulips. Keep all identities, ages, facial features, hairstyles, clothes and key props identical through the four-scene sequence; intentional actions such as a haircut or trying on a garment are the only changes. Full story for continuity ONLY: D’abord, une jeune fille arrive dans une chambre d’hôpital avec des fleurs. Ensuite, elle donne le bouquet à la femme dans le lit. Puis la femme tient les fleurs et elle est contente. À la fin, les fleurs sont dans un vase et elles se tiennent la main. NOW DRAW ONLY SCENE 1 OF 4: une jeune fille arrive dans une chambre d’hôpital avec des fleurs.  Make this particular action unmistakable; do not show future steps. A person speaking remotely by telephone is not physically present: show the caller in their own location, no split scene. Any photograph, brochure or screen belongs naturally in the scene, never as a floating inset.",
       "mode": "new-story",
       "status": "generated",
       "original_sha256": "a300d9a41f175bdb0ac9a6bc5210e09dbe76a56ee97951d61f163df23282d505",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "ea224465d4386936a25b69b7754f4eb8f4fa8a8844831c65c6d3ed575d40a684",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "d66694d209c71e6268f7e6c717f48c603d4bdd15944b5cca372a1e15e1e4bfc2",
       "sequence_reviewed": true,
-      "style_reviewed": true
+      "style_reviewed": true,
+      "remplace_sha256": "ea224465d4386936a25b69b7754f4eb8f4fa8a8844831c65c6d3ed575d40a684",
+      "style_revision": "20261209-tcf-tpf",
+      "style_references": [
+        "/lib/images/tcf/po/a2/hopital.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ]
     },
     {
       "key": "a1-29-2",
@@ -2961,19 +2991,25 @@
       "title": "La visite à l’hôpital",
       "original": "/lib/images/comprehension/po-a1/visite-hopital-2.webp",
       "path": "/lib/images/tcf/po/a1/visite-hopital-2.webp",
-      "story": "D’abord, une jeune fille arrive dans une chambre d’hôpital avec des fleurs. Ensuite, elle donne le bouquet à la femme dans le lit. Puis la femme tient les fleurs et elle est contente. À la fin, les fleurs sont dans un vase et elles se tiennent la main.",
-      "action": "elle donne le bouquet à la femme dans le lit. ",
+      "story": "D’abord, une visiteuse entre dans la chambre d’hôpital. Elle tient un bouquet de fleurs. Ensuite, la visiteuse donne le bouquet à la patiente dans le lit. Puis, la patiente regarde les fleurs et sourit. La visiteuse est assise à côté d’elle. À la fin, le bouquet est dans un vase. Les deux femmes se tiennent la main.",
+      "action": "La visiteuse donne le bouquet à la patiente dans le lit.",
       "casting": "Teen visitor girl 17 deep brown skin black braided crown rust sweater teal trousers. Hospital patient woman 49 deep brown skin short curly silver hair pale lavender hospital gown. Bouquet consistently yellow daisies and pink tulips.",
       "prompt": "ONE large landscape 1536x1024 colour semi-realistic bande dessinée illustration, refined thin ink outlines, realistic proportions, expressive original faces, carefully painted light and shadows, detailed contemporary Swiss everyday setting. Natural inclusive casting without stereotypes. Not photography, not 3D. One continuous scene, NO panels, inset, montage, collage, speech bubbles, caption, watermark, signature, logo or readable writing. Numbers only when strictly necessary. Correct hands and meaningful clear gestures. TCF CSC oral production. Story: La visite à l’hôpital. NEW CAST, completely replace former identities and clothes: Teen visitor girl 17 deep brown skin black braided crown rust sweater teal trousers. Hospital patient woman 49 deep brown skin short curly silver hair pale lavender hospital gown. Bouquet consistently yellow daisies and pink tulips. Keep all identities, ages, facial features, hairstyles, clothes and key props identical through the four-scene sequence; intentional actions such as a haircut or trying on a garment are the only changes. Full story for continuity ONLY: D’abord, une jeune fille arrive dans une chambre d’hôpital avec des fleurs. Ensuite, elle donne le bouquet à la femme dans le lit. Puis la femme tient les fleurs et elle est contente. À la fin, les fleurs sont dans un vase et elles se tiennent la main. NOW DRAW ONLY SCENE 2 OF 4: elle donne le bouquet à la femme dans le lit.  Make this particular action unmistakable; do not show future steps. A person speaking remotely by telephone is not physically present: show the caller in their own location, no split scene. Any photograph, brochure or screen belongs naturally in the scene, never as a floating inset. The supplied image is scene 1 of this NEW series: preserve EXACTLY its cast, costume details, colour palette, props, geography, architectural layout and drawing style. Advance the action to the requested later scene, do not merely restyle or repeat scene 1.",
       "mode": "new-story",
       "status": "generated",
       "original_sha256": "7dcb9d62f4d5922aab5b84aa094c802f3d90b06347d7fc6522630744b7a4eb58",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "5ae5c7977b49157ae0b5a78644a7e049d1f31bca9328493060f6c4b9a1087007",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "03bd4e69db31e6f35609eaee6ae38864fe6970ae7eabc3d8f20e00c6d3311b7a",
       "sequence_reviewed": true,
-      "style_reviewed": true
+      "style_reviewed": true,
+      "remplace_sha256": "5ae5c7977b49157ae0b5a78644a7e049d1f31bca9328493060f6c4b9a1087007",
+      "style_revision": "20261209-tcf-tpf",
+      "style_references": [
+        "/lib/images/tcf/po/a2/hopital.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ]
     },
     {
       "key": "a1-29-3",
@@ -2984,19 +3020,25 @@
       "title": "La visite à l’hôpital",
       "original": "/lib/images/comprehension/po-a1/visite-hopital-3.webp",
       "path": "/lib/images/tcf/po/a1/visite-hopital-3.webp",
-      "story": "D’abord, une jeune fille arrive dans une chambre d’hôpital avec des fleurs. Ensuite, elle donne le bouquet à la femme dans le lit. Puis la femme tient les fleurs et elle est contente. À la fin, les fleurs sont dans un vase et elles se tiennent la main.",
-      "action": "la femme tient les fleurs et elle est contente. ",
+      "story": "D’abord, une visiteuse entre dans la chambre d’hôpital. Elle tient un bouquet de fleurs. Ensuite, la visiteuse donne le bouquet à la patiente dans le lit. Puis, la patiente regarde les fleurs et sourit. La visiteuse est assise à côté d’elle. À la fin, le bouquet est dans un vase. Les deux femmes se tiennent la main.",
+      "action": "La patiente regarde les fleurs et sourit. La visiteuse est assise à côté d’elle.",
       "casting": "Teen visitor girl 17 deep brown skin black braided crown rust sweater teal trousers. Hospital patient woman 49 deep brown skin short curly silver hair pale lavender hospital gown. Bouquet consistently yellow daisies and pink tulips.",
       "prompt": "ONE large landscape 1536x1024 colour semi-realistic bande dessinée illustration, refined thin ink outlines, realistic proportions, expressive original faces, carefully painted light and shadows, detailed contemporary Swiss everyday setting. Natural inclusive casting without stereotypes. Not photography, not 3D. One continuous scene, NO panels, inset, montage, collage, speech bubbles, caption, watermark, signature, logo or readable writing. Numbers only when strictly necessary. Correct hands and meaningful clear gestures. TCF CSC oral production. Story: La visite à l’hôpital. NEW CAST, completely replace former identities and clothes: Teen visitor girl 17 deep brown skin black braided crown rust sweater teal trousers. Hospital patient woman 49 deep brown skin short curly silver hair pale lavender hospital gown. Bouquet consistently yellow daisies and pink tulips. Keep all identities, ages, facial features, hairstyles, clothes and key props identical through the four-scene sequence; intentional actions such as a haircut or trying on a garment are the only changes. Full story for continuity ONLY: D’abord, une jeune fille arrive dans une chambre d’hôpital avec des fleurs. Ensuite, elle donne le bouquet à la femme dans le lit. Puis la femme tient les fleurs et elle est contente. À la fin, les fleurs sont dans un vase et elles se tiennent la main. NOW DRAW ONLY SCENE 3 OF 4: la femme tient les fleurs et elle est contente.  Make this particular action unmistakable; do not show future steps. A person speaking remotely by telephone is not physically present: show the caller in their own location, no split scene. Any photograph, brochure or screen belongs naturally in the scene, never as a floating inset. The supplied image is scene 1 of this NEW series: preserve EXACTLY its cast, costume details, colour palette, props, geography, architectural layout and drawing style. Advance the action to the requested later scene, do not merely restyle or repeat scene 1.",
       "mode": "new-story",
       "status": "generated",
       "original_sha256": "7b81b17d21e6688052d894887c90009dad2b7e5ca451ee8bc6d3d2aa8adb9c53",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "bc185d94b6ad58cb81b0e674c5089f2a3151a1165fa4522c18e78294986225ba",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "903076af024a6193ae66c3335646025661d8f9aef27e8b71a580afb706335205",
       "sequence_reviewed": true,
-      "style_reviewed": true
+      "style_reviewed": true,
+      "remplace_sha256": "bc185d94b6ad58cb81b0e674c5089f2a3151a1165fa4522c18e78294986225ba",
+      "style_revision": "20261209-tcf-tpf",
+      "style_references": [
+        "/lib/images/tcf/po/a2/hopital.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ]
     },
     {
       "key": "a1-29-4",
@@ -3007,19 +3049,25 @@
       "title": "La visite à l’hôpital",
       "original": "/lib/images/comprehension/po-a1/visite-hopital-4.webp",
       "path": "/lib/images/tcf/po/a1/visite-hopital-4.webp",
-      "story": "D’abord, une jeune fille arrive dans une chambre d’hôpital avec des fleurs. Ensuite, elle donne le bouquet à la femme dans le lit. Puis la femme tient les fleurs et elle est contente. À la fin, les fleurs sont dans un vase et elles se tiennent la main.",
-      "action": "les fleurs sont dans un vase et elles se tiennent la main.",
+      "story": "D’abord, une visiteuse entre dans la chambre d’hôpital. Elle tient un bouquet de fleurs. Ensuite, la visiteuse donne le bouquet à la patiente dans le lit. Puis, la patiente regarde les fleurs et sourit. La visiteuse est assise à côté d’elle. À la fin, le bouquet est dans un vase. Les deux femmes se tiennent la main.",
+      "action": "Le bouquet est dans un vase. Les deux femmes se tiennent la main.",
       "casting": "Teen visitor girl 17 deep brown skin black braided crown rust sweater teal trousers. Hospital patient woman 49 deep brown skin short curly silver hair pale lavender hospital gown. Bouquet consistently yellow daisies and pink tulips.",
       "prompt": "ONE large landscape 1536x1024 colour semi-realistic bande dessinée illustration, refined thin ink outlines, realistic proportions, expressive original faces, carefully painted light and shadows, detailed contemporary Swiss everyday setting. Natural inclusive casting without stereotypes. Not photography, not 3D. One continuous scene, NO panels, inset, montage, collage, speech bubbles, caption, watermark, signature, logo or readable writing. Numbers only when strictly necessary. Correct hands and meaningful clear gestures. TCF CSC oral production. Story: La visite à l’hôpital. NEW CAST, completely replace former identities and clothes: Teen visitor girl 17 deep brown skin black braided crown rust sweater teal trousers. Hospital patient woman 49 deep brown skin short curly silver hair pale lavender hospital gown. Bouquet consistently yellow daisies and pink tulips. Keep all identities, ages, facial features, hairstyles, clothes and key props identical through the four-scene sequence; intentional actions such as a haircut or trying on a garment are the only changes. Full story for continuity ONLY: D’abord, une jeune fille arrive dans une chambre d’hôpital avec des fleurs. Ensuite, elle donne le bouquet à la femme dans le lit. Puis la femme tient les fleurs et elle est contente. À la fin, les fleurs sont dans un vase et elles se tiennent la main. NOW DRAW ONLY SCENE 4 OF 4: les fleurs sont dans un vase et elles se tiennent la main. Make this particular action unmistakable; do not show future steps. A person speaking remotely by telephone is not physically present: show the caller in their own location, no split scene. Any photograph, brochure or screen belongs naturally in the scene, never as a floating inset. The supplied image is scene 1 of this NEW series: preserve EXACTLY its cast, costume details, colour palette, props, geography, architectural layout and drawing style. Advance the action to the requested later scene, do not merely restyle or repeat scene 1.",
       "mode": "new-story",
       "status": "generated",
       "original_sha256": "3d2ed868c062fe324ebd625eaf35f5f4973c6eacd5b9c7c65b3413a591eac43e",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "205f651e13d533930cdd46ec206e1f1334c9f218bf73cb733baacde283379217",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "0fd7cf21af96777c06ca8dceee6232ad2ff53965c3798ac48d2c4ef5185c4a57",
       "sequence_reviewed": true,
-      "style_reviewed": true
+      "style_reviewed": true,
+      "remplace_sha256": "205f651e13d533930cdd46ec206e1f1334c9f218bf73cb733baacde283379217",
+      "style_revision": "20261209-tcf-tpf",
+      "style_references": [
+        "/lib/images/tcf/po/a2/hopital.webp",
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+      ]
     },
     {
       "key": "a1-30-1",
@@ -4502,19 +4550,25 @@
       "title": "À la cantine",
       "original": "/lib/images/comprehension/po-a1/a1v-017-1.webp",
       "path": "/lib/images/tcf/po/a1/a1v-017-1.webp",
-      "story": "D’abord, un étudiant arrive à la caisse de la cafétéria et il regarde sa montre. Ensuite, il montre les sandwichs et le caissier lui présente deux sandwichs. Puis, il met un sandwich, un jus d’orange et un muffin sur le plateau. À la fin, l’étudiant est pressé et le caissier lui dit au revoir.",
-      "action": "un étudiant arrive à la caisse de la cafétéria et il regarde sa montre. ",
+      "story": "D’abord, un étudiant avec un sac à dos regarde sa montre devant la caisse de la cafétéria. Ensuite, le caissier présente deux sandwichs à l’étudiant, qui montre la vitrine. Puis, l’étudiant met un sandwich, un jus d’orange et un muffin sur son plateau. À la fin, l’étudiant part avec son plateau et le caissier lui fait un signe de la main.",
+      "action": "Un étudiant avec un sac à dos regarde sa montre devant la caisse de la cafétéria.",
       "casting": "Male student 21 deep brown skin shoulder-length twists ochre hoodie teal backpack wristwatch. Male cafeteria cashier 56 fair skin silver buzz cut copper moustache white shirt plum apron.",
       "prompt": "ONE large landscape 1536x1024 colour semi-realistic bande dessinée illustration, refined thin ink outlines, realistic proportions, expressive original faces, carefully painted light and shadows, detailed contemporary Swiss everyday setting. Natural inclusive casting without stereotypes. Not photography, not 3D. One continuous scene, NO panels, inset, montage, collage, speech bubbles, caption, watermark, signature, logo or readable writing. Numbers only when strictly necessary. Correct hands and meaningful clear gestures. TCF CSC oral production. Story: À la cantine. NEW CAST, completely replace former identities and clothes: Male student 21 deep brown skin shoulder-length twists ochre hoodie teal backpack wristwatch. Male cafeteria cashier 56 fair skin silver buzz cut copper moustache white shirt plum apron. Keep all identities, ages, facial features, hairstyles, clothes and key props identical through the four-scene sequence; intentional actions such as a haircut or trying on a garment are the only changes. Full story for continuity ONLY: D’abord, un étudiant arrive à la caisse de la cafétéria et il regarde sa montre. Ensuite, il montre les sandwichs et le caissier lui présente deux sandwichs. Puis, il met un sandwich, un jus d’orange et un muffin sur le plateau. À la fin, l’étudiant est pressé et le caissier lui dit au revoir. NOW DRAW ONLY SCENE 1 OF 4: un étudiant arrive à la caisse de la cafétéria et il regarde sa montre.  Make this particular action unmistakable; do not show future steps. A person speaking remotely by telephone is not physically present: show the caller in their own location, no split scene. Any photograph, brochure or screen belongs naturally in the scene, never as a floating inset.",
       "mode": "new-story",
       "status": "generated",
       "original_sha256": "0e2a7a4a69c0428cd1db4c4fe1029399cf4e6c19fb47465a1826f49b845f8278",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "4af73696d8b8a7d19df5de7ba4d5bd0852582486edd90cc35e2b5c4df2fa1381",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "e4cac1e7a4d955011c33da3f55533dd3076b97c1d7697a6847dfb10dcbe01bf4",
       "sequence_reviewed": true,
-      "style_reviewed": true
+      "style_reviewed": true,
+      "remplace_sha256": "4af73696d8b8a7d19df5de7ba4d5bd0852582486edd90cc35e2b5c4df2fa1381",
+      "style_revision": "20261209-tcf-tpf",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a1-46-2",
@@ -4525,19 +4579,25 @@
       "title": "À la cantine",
       "original": "/lib/images/comprehension/po-a1/a1v-017-2.webp",
       "path": "/lib/images/tcf/po/a1/a1v-017-2.webp",
-      "story": "D’abord, un étudiant arrive à la caisse de la cafétéria et il regarde sa montre. Ensuite, il montre les sandwichs et le caissier lui présente deux sandwichs. Puis, il met un sandwich, un jus d’orange et un muffin sur le plateau. À la fin, l’étudiant est pressé et le caissier lui dit au revoir.",
-      "action": "il montre les sandwichs et le caissier lui présente deux sandwichs. ",
+      "story": "D’abord, un étudiant avec un sac à dos regarde sa montre devant la caisse de la cafétéria. Ensuite, le caissier présente deux sandwichs à l’étudiant, qui montre la vitrine. Puis, l’étudiant met un sandwich, un jus d’orange et un muffin sur son plateau. À la fin, l’étudiant part avec son plateau et le caissier lui fait un signe de la main.",
+      "action": "Le caissier présente deux sandwichs à l’étudiant, qui montre la vitrine.",
       "casting": "Male student 21 deep brown skin shoulder-length twists ochre hoodie teal backpack wristwatch. Male cafeteria cashier 56 fair skin silver buzz cut copper moustache white shirt plum apron.",
       "prompt": "ONE large landscape 1536x1024 colour semi-realistic bande dessinée illustration, refined thin ink outlines, realistic proportions, expressive original faces, carefully painted light and shadows, detailed contemporary Swiss everyday setting. Natural inclusive casting without stereotypes. Not photography, not 3D. One continuous scene, NO panels, inset, montage, collage, speech bubbles, caption, watermark, signature, logo or readable writing. Numbers only when strictly necessary. Correct hands and meaningful clear gestures. TCF CSC oral production. Story: À la cantine. NEW CAST, completely replace former identities and clothes: Male student 21 deep brown skin shoulder-length twists ochre hoodie teal backpack wristwatch. Male cafeteria cashier 56 fair skin silver buzz cut copper moustache white shirt plum apron. Keep all identities, ages, facial features, hairstyles, clothes and key props identical through the four-scene sequence; intentional actions such as a haircut or trying on a garment are the only changes. Full story for continuity ONLY: D’abord, un étudiant arrive à la caisse de la cafétéria et il regarde sa montre. Ensuite, il montre les sandwichs et le caissier lui présente deux sandwichs. Puis, il met un sandwich, un jus d’orange et un muffin sur le plateau. À la fin, l’étudiant est pressé et le caissier lui dit au revoir. NOW DRAW ONLY SCENE 2 OF 4: il montre les sandwichs et le caissier lui présente deux sandwichs.  Make this particular action unmistakable; do not show future steps. A person speaking remotely by telephone is not physically present: show the caller in their own location, no split scene. Any photograph, brochure or screen belongs naturally in the scene, never as a floating inset. The supplied image is scene 1 of this NEW series: preserve EXACTLY its cast, costume details, colour palette, props, geography, architectural layout and drawing style. Advance the action to the requested later scene, do not merely restyle or repeat scene 1.",
       "mode": "new-story",
       "status": "generated",
       "original_sha256": "e2dc2377a05f2f65ed6a7aab659cb47b7f0bd26ddcb80ad0f69ec27f244bd2df",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "6501f6ce8417b981e04303a0aad2374f700aca5f21ded69be531b236083cb4d0",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "798e8f0a3940a35bed3647fc06800899e1a04ad989df4f8a0e8de7b38e9ce2bd",
       "sequence_reviewed": true,
-      "style_reviewed": true
+      "style_reviewed": true,
+      "remplace_sha256": "6501f6ce8417b981e04303a0aad2374f700aca5f21ded69be531b236083cb4d0",
+      "style_revision": "20261209-tcf-tpf",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a1-46-3",
@@ -4548,19 +4608,25 @@
       "title": "À la cantine",
       "original": "/lib/images/comprehension/po-a1/a1v-017-3.webp",
       "path": "/lib/images/tcf/po/a1/a1v-017-3.webp",
-      "story": "D’abord, un étudiant arrive à la caisse de la cafétéria et il regarde sa montre. Ensuite, il montre les sandwichs et le caissier lui présente deux sandwichs. Puis, il met un sandwich, un jus d’orange et un muffin sur le plateau. À la fin, l’étudiant est pressé et le caissier lui dit au revoir.",
-      "action": "il met un sandwich, un jus d’orange et un muffin sur le plateau. ",
+      "story": "D’abord, un étudiant avec un sac à dos regarde sa montre devant la caisse de la cafétéria. Ensuite, le caissier présente deux sandwichs à l’étudiant, qui montre la vitrine. Puis, l’étudiant met un sandwich, un jus d’orange et un muffin sur son plateau. À la fin, l’étudiant part avec son plateau et le caissier lui fait un signe de la main.",
+      "action": "L’étudiant met un sandwich, un jus d’orange et un muffin sur son plateau.",
       "casting": "Male student 21 deep brown skin shoulder-length twists ochre hoodie teal backpack wristwatch. Male cafeteria cashier 56 fair skin silver buzz cut copper moustache white shirt plum apron.",
       "prompt": "ONE large landscape 1536x1024 colour semi-realistic bande dessinée illustration, refined thin ink outlines, realistic proportions, expressive original faces, carefully painted light and shadows, detailed contemporary Swiss everyday setting. Natural inclusive casting without stereotypes. Not photography, not 3D. One continuous scene, NO panels, inset, montage, collage, speech bubbles, caption, watermark, signature, logo or readable writing. Numbers only when strictly necessary. Correct hands and meaningful clear gestures. TCF CSC oral production. Story: À la cantine. NEW CAST, completely replace former identities and clothes: Male student 21 deep brown skin shoulder-length twists ochre hoodie teal backpack wristwatch. Male cafeteria cashier 56 fair skin silver buzz cut copper moustache white shirt plum apron. Keep all identities, ages, facial features, hairstyles, clothes and key props identical through the four-scene sequence; intentional actions such as a haircut or trying on a garment are the only changes. Full story for continuity ONLY: D’abord, un étudiant arrive à la caisse de la cafétéria et il regarde sa montre. Ensuite, il montre les sandwichs et le caissier lui présente deux sandwichs. Puis, il met un sandwich, un jus d’orange et un muffin sur le plateau. À la fin, l’étudiant est pressé et le caissier lui dit au revoir. NOW DRAW ONLY SCENE 3 OF 4: il met un sandwich, un jus d’orange et un muffin sur le plateau.  Make this particular action unmistakable; do not show future steps. A person speaking remotely by telephone is not physically present: show the caller in their own location, no split scene. Any photograph, brochure or screen belongs naturally in the scene, never as a floating inset. The supplied image is scene 1 of this NEW series: preserve EXACTLY its cast, costume details, colour palette, props, geography, architectural layout and drawing style. Advance the action to the requested later scene, do not merely restyle or repeat scene 1.",
       "mode": "new-story",
       "status": "generated",
       "original_sha256": "1e7058013da84c69ece3b3cb5155f1952865e4bd3e7e9ef803cd5120989c37d5",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "301d0c1dea172b226f13a882214d64219b73bfd8c1b11e42119727243961f1e6",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "8db736ad7bb98cd81ca516826155778afa5e6636de31b99fac4cea728fd37dab",
       "sequence_reviewed": true,
-      "style_reviewed": true
+      "style_reviewed": true,
+      "remplace_sha256": "301d0c1dea172b226f13a882214d64219b73bfd8c1b11e42119727243961f1e6",
+      "style_revision": "20261209-tcf-tpf",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a1-46-4",
@@ -4571,19 +4637,25 @@
       "title": "À la cantine",
       "original": "/lib/images/comprehension/po-a1/a1v-017-4.webp",
       "path": "/lib/images/tcf/po/a1/a1v-017-4.webp",
-      "story": "D’abord, un étudiant arrive à la caisse de la cafétéria et il regarde sa montre. Ensuite, il montre les sandwichs et le caissier lui présente deux sandwichs. Puis, il met un sandwich, un jus d’orange et un muffin sur le plateau. À la fin, l’étudiant est pressé et le caissier lui dit au revoir.",
-      "action": "l’étudiant est pressé et le caissier lui dit au revoir.",
+      "story": "D’abord, un étudiant avec un sac à dos regarde sa montre devant la caisse de la cafétéria. Ensuite, le caissier présente deux sandwichs à l’étudiant, qui montre la vitrine. Puis, l’étudiant met un sandwich, un jus d’orange et un muffin sur son plateau. À la fin, l’étudiant part avec son plateau et le caissier lui fait un signe de la main.",
+      "action": "L’étudiant part avec son plateau et le caissier lui fait un signe de la main.",
       "casting": "Male student 21 deep brown skin shoulder-length twists ochre hoodie teal backpack wristwatch. Male cafeteria cashier 56 fair skin silver buzz cut copper moustache white shirt plum apron.",
       "prompt": "ONE large landscape 1536x1024 colour semi-realistic bande dessinée illustration, refined thin ink outlines, realistic proportions, expressive original faces, carefully painted light and shadows, detailed contemporary Swiss everyday setting. Natural inclusive casting without stereotypes. Not photography, not 3D. One continuous scene, NO panels, inset, montage, collage, speech bubbles, caption, watermark, signature, logo or readable writing. Numbers only when strictly necessary. Correct hands and meaningful clear gestures. TCF CSC oral production. Story: À la cantine. NEW CAST, completely replace former identities and clothes: Male student 21 deep brown skin shoulder-length twists ochre hoodie teal backpack wristwatch. Male cafeteria cashier 56 fair skin silver buzz cut copper moustache white shirt plum apron. Keep all identities, ages, facial features, hairstyles, clothes and key props identical through the four-scene sequence; intentional actions such as a haircut or trying on a garment are the only changes. Full story for continuity ONLY: D’abord, un étudiant arrive à la caisse de la cafétéria et il regarde sa montre. Ensuite, il montre les sandwichs et le caissier lui présente deux sandwichs. Puis, il met un sandwich, un jus d’orange et un muffin sur le plateau. À la fin, l’étudiant est pressé et le caissier lui dit au revoir. NOW DRAW ONLY SCENE 4 OF 4: l’étudiant est pressé et le caissier lui dit au revoir. Make this particular action unmistakable; do not show future steps. A person speaking remotely by telephone is not physically present: show the caller in their own location, no split scene. Any photograph, brochure or screen belongs naturally in the scene, never as a floating inset. The supplied image is scene 1 of this NEW series: preserve EXACTLY its cast, costume details, colour palette, props, geography, architectural layout and drawing style. Advance the action to the requested later scene, do not merely restyle or repeat scene 1.",
       "mode": "new-story",
       "status": "generated",
       "original_sha256": "ffb000dd7b39a798cdaa17c99880caf46de205436c5783639ee44573c2b34be9",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "7a45d2c5bcd4badcede0760bb36102a8ab7a002281af05611256a182cc8fd687",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "7350f333654349409d0540650cf28e3cd9814c2b366a9b3dbdb8796e1f15b46c",
       "sequence_reviewed": true,
-      "style_reviewed": true
+      "style_reviewed": true,
+      "remplace_sha256": "7a45d2c5bcd4badcede0760bb36102a8ab7a002281af05611256a182cc8fd687",
+      "style_revision": "20261209-tcf-tpf",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a1-47-1",
@@ -7558,16 +7630,22 @@
       "title": "Au magasin de chaussures",
       "original": "/lib/images/comprehension/po-a2/chaussure.webp",
       "path": "/lib/images/tcf/po/a2/chaussure.webp",
-      "story": "Je vois un magasin de chaussures. Sur les étagères, il y a beaucoup de chaussures et quelques sacs. Un jeune homme est assis sur un banc et il regarde une chaussure en cuir marron. Le vendeur est accroupi devant lui, il porte un badge et il explique quelque chose. Par terre, il y a d’autres paires de chaussures. Peut-être que le client essaie des chaussures pour une occasion spéciale.",
+      "story": "Je vois deux hommes dans un magasin de chaussures. Le client est assis sur un banc et tient une chaussure marron. Le vendeur est à genoux à côté du banc. Il montre la chaussure de la main. Il y a une boîte ouverte au sol et des chaussures sur les étagères.",
       "prompt": "Create ONE entirely NEW large horizontal 1536x1024 educational illustration from scratch: coloured semi-realistic bande dessinée, fine clean ink contours, expressive original faces, accurate human anatomy and carefully painted natural light. Fully redraw the scene with a new composition, original character faces, a fresh camera viewpoint and newly designed realistic setting. NO photographic filter, NO copying a previous illustration. No panels, split scenes, floating inset, montage, collage, speech bubbles, captions, watermark, logos or decorative writing. Contemporary everyday life in Switzerland unless another city is explicitly stated. Respect ages, genders, roles and meaningful props described below, represent diversity naturally without stereotypes. TCF CFR oral production scene: Au magasin de chaussures. Main pedagogical situation: essayer et acheter des chaussures en cuir. Location: dans un magasin de chaussures. Roles: le vendeur and un client ou une cliente. Draw these visible facts accurately: Je vois un magasin de chaussures. Sur les étagères, il y a beaucoup de chaussures et quelques sacs. Un jeune homme est assis sur un banc et il regarde une chaussure en cuir marron. Le vendeur est accroupi devant lui, il porte un badge et il explique quelque chose. Par terre, il y a d’autres paires de chaussures. Peut-être que le client essaie des chaussures pour une occasion spéciale. The scene must support these oral questions: Qu’est-ce que vous voyez ?; Où sont les deux hommes ?; Qu’est-ce que le client fait ?; Qu’est-ce que le vendeur lui dit, à votre avis ?. New unique faces and new spatial arrangement rather than a style transformation. A person called remotely on the telephone must NOT appear physically in the caller’s room. A phone, brochure, photograph or screen is always a real object within this one scene. No people posed at the camera.",
       "mode": "new-scene",
       "status": "generated",
       "original_sha256": "26a0938926f3cd1e98af0dd4bb8a92145c950c69f05f53bb01b60bae3b226a5e",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "cf3397710ef30072d1b98c4aac4e66b3b936f2e87633a17067fa55210ee0d386",
-      "style_reviewed": true
+      "width": 1448,
+      "height": 1086,
+      "sha256": "baf643610c782d7fd531153b3da86fdb8b384d368149f8a8fc9adc998bcff78e",
+      "style_reviewed": true,
+      "remplace_sha256": "cf3397710ef30072d1b98c4aac4e66b3b936f2e87633a17067fa55210ee0d386",
+      "style_revision": "20261209-cfr-po",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a2-07",
@@ -9559,22 +9637,22 @@
       "title": "Au magasin d’électroménager",
       "original": "/lib/images/comprehension/po-a2/appareil-defectueux.webp",
       "path": "/lib/images/tcf/po/a2/appareil-defectueux.webp",
-      "story": "Je vois un magasin d’électroménager. Un client pose un appareil sur le comptoir et parle à un vendeur. Le vendeur regarde l’appareil. Peut-être que l’appareil ne fonctionne pas et que le client veut le rendre ou l’échanger.",
+      "story": "Dans un magasin d’électroménager, un client a posé une cafetière sur le comptoir. La vendeuse se penche pour regarder la cafetière. Le client lui explique son problème.",
       "prompt": "Create ONE entirely NEW large horizontal 1536x1024 educational illustration from scratch: coloured semi-realistic bande dessinée, fine clean ink contours, expressive original faces, accurate human anatomy and carefully painted natural light. Fully redraw the scene with a new composition, original character faces, a fresh camera viewpoint and newly designed realistic setting. NO photographic filter, NO copying a previous illustration. No panels, split scenes, floating inset, montage, collage, speech bubbles, captions, watermark, logos or decorative writing. Contemporary everyday life in Switzerland unless another city is explicitly stated. Respect ages, genders, roles and meaningful props described below, represent diversity naturally without stereotypes. TCF CFR oral production scene: Au magasin d’électroménager. Main pedagogical situation: rendre un appareil qui ne marche plus. Location: dans un magasin d’électroménager. Roles: le vendeur and un client ou une cliente. Draw these visible facts accurately: Je vois un magasin d’électroménager. Un client pose un appareil sur le comptoir et parle à un vendeur. Le vendeur regarde l’appareil. Peut-être que l’appareil ne fonctionne pas et que le client veut le rendre ou l’échanger. The scene must support these oral questions: Qu’est-ce que vous voyez ?; Où est la scène ?; Qu’est-ce que le client apporte ?; Que veut-il, à votre avis ?. New unique faces and new spatial arrangement rather than a style transformation. A person called remotely on the telephone must NOT appear physically in the caller’s room. A phone, brochure, photograph or screen is always a real object within this one scene. No people posed at the camera.",
       "mode": "new-scene",
       "status": "generated",
       "original_sha256": "eabe9be36e76578a65b2b1617269803a1f9f611cb23bdb87c4e37ab8ddef7220",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "616d234f56ebcb48bf7810442afa5f6b68521c01601592f48cb5c07340464723",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "c580747c2e8ef985f4c620f9d5ed88c94162a36e6110b51492a307479baa5b50",
       "style_reviewed": true,
-      "style_revision": {
-        "reference": "/lib/images/comprehension/_style-ref-bd-realiste.webp",
-        "previous_sha256": "3a935972ad590e80ac05c01e099008daf7a61ecc49d823003114b1f7cc177094",
-        "reviewed": true,
-        "method": "Recréation BD 2D avec contours encrés visibles ; référence de contenu distincte de la référence de style."
-      }
+      "style_revision": "20261209-cfr-po",
+      "remplace_sha256": "616d234f56ebcb48bf7810442afa5f6b68521c01601592f48cb5c07340464723",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a2-77",
@@ -9643,22 +9721,22 @@
       "title": "Au distributeur de billets",
       "original": "/lib/images/comprehension/po-a2/distributeur-billets.webp",
       "path": "/lib/images/tcf/po/a2/distributeur-billets.webp",
-      "story": "Je vois une personne devant un distributeur automatique de billets. Elle tient une carte bancaire. Une autre personne attend derrière. Elle retire de l’argent.",
+      "story": "Une femme présente sa carte à un distributeur de billets. Un homme attend derrière elle. Un agent de sécurité en uniforme se tient près de l’entrée vitrée de la banque.",
       "prompt": "Create ONE entirely NEW large horizontal 1536x1024 educational illustration from scratch: coloured semi-realistic bande dessinée, fine clean ink contours, expressive original faces, accurate human anatomy and carefully painted natural light. Fully redraw the scene with a new composition, original character faces, a fresh camera viewpoint and newly designed realistic setting. NO photographic filter, NO copying a previous illustration. No panels, split scenes, floating inset, montage, collage, speech bubbles, captions, watermark, logos or decorative writing. Contemporary everyday life in Switzerland unless another city is explicitly stated. Respect ages, genders, roles and meaningful props described below, represent diversity naturally without stereotypes. TCF CFR oral production scene: Au distributeur de billets. Main pedagogical situation: retirer de l’argent et demander de l’aide si besoin. Location: devant le distributeur de billets. Roles: un agent de sécurité de la banque and un client ou une cliente. Draw these visible facts accurately: Je vois une personne devant un distributeur automatique de billets. Elle tient une carte bancaire. Une autre personne attend derrière. Elle retire de l’argent. The scene must support these oral questions: Qu’est-ce que vous voyez ?; Où est la scène ?; Qu’est-ce que la personne fait ?; Qu’est-ce qu’elle tient dans la main ?. New unique faces and new spatial arrangement rather than a style transformation. A person called remotely on the telephone must NOT appear physically in the caller’s room. A phone, brochure, photograph or screen is always a real object within this one scene. No people posed at the camera.",
       "mode": "new-scene",
       "status": "generated",
       "original_sha256": "b81788d9571f0c862dd57fed144527704a8f84fb1a1bad3ef3935c2759137243",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "c2dc749061803baa90bef89f721d0dfda81562ed07f3cf6b20393c0c8b4a7e15",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "e36792128ec2e738ebe4406412994b4709b9dde21984263feee58217646c80f9",
       "style_reviewed": true,
-      "style_revision": {
-        "reference": "/lib/images/comprehension/_style-ref-bd-realiste.webp",
-        "previous_sha256": "ef4af102b77a8e81f93401647f4310024ebdfa896e4bedb0a66c34b707d172f2",
-        "reviewed": true,
-        "method": "Recréation BD 2D avec contours encrés visibles ; référence de contenu distincte de la référence de style."
-      }
+      "style_revision": "20261209-cfr-po",
+      "remplace_sha256": "c2dc749061803baa90bef89f721d0dfda81562ed07f3cf6b20393c0c8b4a7e15",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a2-80",
@@ -9988,22 +10066,22 @@
       "title": "À la poste",
       "original": "/lib/images/comprehension/po-a2/retrait-colis-poste.webp",
       "path": "/lib/images/tcf/po/a2/retrait-colis-poste.webp",
-      "story": "Je vois un guichet de poste. Un employé remet un colis à un client. Le client vient retirer son colis.",
+      "story": "Je vois le guichet d’un bureau de poste. Un employé remet un colis à une cliente qui tend les mains pour le prendre. Derrière l’employé, il y a des étagères avec des cartons.",
       "prompt": "Create ONE entirely NEW large horizontal 1536x1024 educational illustration from scratch: coloured semi-realistic bande dessinée, fine clean ink contours, expressive original faces, accurate human anatomy and carefully painted natural light. Fully redraw the scene with a new composition, original character faces, a fresh camera viewpoint and newly designed realistic setting. NO photographic filter, NO copying a previous illustration. No panels, split scenes, floating inset, montage, collage, speech bubbles, captions, watermark, logos or decorative writing. Contemporary everyday life in Switzerland unless another city is explicitly stated. Respect ages, genders, roles and meaningful props described below, represent diversity naturally without stereotypes. TCF CFR oral production scene: À la poste. Main pedagogical situation: retirer votre colis. Location: à la poste. Roles: l’employé de la poste and un client ou une cliente. Draw these visible facts accurately: Je vois un guichet de poste. Un employé remet un colis à un client. Le client vient retirer son colis. The scene must support these oral questions: Qu’est-ce que vous voyez ?; Où est la scène ?; Qu’est-ce que l’employé donne ?; Que veut le client ?. New unique faces and new spatial arrangement rather than a style transformation. A person called remotely on the telephone must NOT appear physically in the caller’s room. A phone, brochure, photograph or screen is always a real object within this one scene. No people posed at the camera.",
       "mode": "new-scene",
       "status": "generated",
       "original_sha256": "b5f5e311976716b93e1effc88973e0c841a542bfc25644c6d52b6b590bd3b951",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "1a791a9f4461e217c9747c1174eed399dd866e98ed28024a4e5a56f0b13279b5",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "acdb67f957c294f87f09c410afbfe7f9ee28c171e08c22500bca20b1574d403e",
       "style_reviewed": true,
-      "style_revision": {
-        "reference": "/lib/images/comprehension/_style-ref-bd-realiste.webp",
-        "previous_sha256": "f6eba94a5978c2bc4cac1c93d4e24045cb1710911157961975dddb4ce6280983",
-        "reviewed": true,
-        "method": "Recréation BD 2D avec contours encrés visibles ; référence de contenu distincte de la référence de style."
-      }
+      "style_revision": "20261209-cfr-po",
+      "remplace_sha256": "1a791a9f4461e217c9747c1174eed399dd866e98ed28024a4e5a56f0b13279b5",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a2-92",
@@ -10043,16 +10121,22 @@
       "title": "Chez le voisin",
       "original": "/lib/images/comprehension/po-a2/bruit-voisin.webp",
       "path": "/lib/images/tcf/po/a2/bruit-voisin.webp",
-      "story": "Je vois un palier. Un voisin sonne poliment à la porte d’un autre pour parler. L’autre ouvre.",
+      "story": "Je vois un homme et une femme sur le palier d’un immeuble. La femme ouvre la porte de son appartement et écoute l’homme. Ils se parlent calmement. Derrière la femme, il y a une petite enceinte sur une étagère.",
       "prompt": "Create ONE entirely NEW large horizontal 1536x1024 educational illustration from scratch: coloured semi-realistic bande dessinée, fine clean ink contours, expressive original faces, accurate human anatomy and carefully painted natural light. Fully redraw the scene with a new composition, original character faces, a fresh camera viewpoint and newly designed realistic setting. NO photographic filter, NO copying a previous illustration. No panels, split scenes, floating inset, montage, collage, speech bubbles, captions, watermark, logos or decorative writing. Contemporary everyday life in Switzerland unless another city is explicitly stated. Respect ages, genders, roles and meaningful props described below, represent diversity naturally without stereotypes. TCF CFR oral production scene: Chez le voisin. Main pedagogical situation: demander calmement moins de bruit. Location: sur le palier. Roles: le voisin qui fait du bruit and le voisin gêné par le bruit. Draw these visible facts accurately: Je vois un palier. Un voisin sonne poliment à la porte d’un autre pour parler. L’autre ouvre. The scene must support these oral questions: Qu’est-ce que vous voyez ?; Où est la scène ?; Que fait la personne ?; De quoi vont-elles parler, à votre avis ?. New unique faces and new spatial arrangement rather than a style transformation. A person called remotely on the telephone must NOT appear physically in the caller’s room. A phone, brochure, photograph or screen is always a real object within this one scene. No people posed at the camera.",
       "mode": "new-scene",
       "status": "generated",
       "original_sha256": "ab797800f1d541700761437cf9822472521c6a3fdd99f9ee7a69988c7d1d6e4a",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "aa211acfb0ca36bc8c16a871e540a6831a076798480fba7d13633c50483591fd",
-      "style_reviewed": true
+      "width": 1448,
+      "height": 1086,
+      "sha256": "2dee51eda8c2c6549c360ec1908ca27c804d9f30a65ab0b46cab6608dc28bbb9",
+      "style_reviewed": true,
+      "remplace_sha256": "aa211acfb0ca36bc8c16a871e540a6831a076798480fba7d13633c50483591fd",
+      "style_revision": "20261209-cfr-po",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a2-94",
@@ -10063,16 +10147,22 @@
       "title": "Dans le hall",
       "original": "/lib/images/comprehension/po-a2/panne-ascenseur.webp",
       "path": "/lib/images/tcf/po/a2/panne-ascenseur.webp",
-      "story": "Je vois le hall d’un immeuble. Deux personnes regardent l’ascenseur hors service. L’une tient des sacs de courses.",
+      "story": "Je vois le hall d’un immeuble. Une femme avec deux sacs de courses parle à un homme près d’un ascenseur fermé. Il tend une main vers elle. Sur la porte de l’ascenseur, il y a un pictogramme barré. Derrière eux, il y a un escalier.",
       "prompt": "Create ONE entirely NEW large horizontal 1536x1024 educational illustration from scratch: coloured semi-realistic bande dessinée, fine clean ink contours, expressive original faces, accurate human anatomy and carefully painted natural light. Fully redraw the scene with a new composition, original character faces, a fresh camera viewpoint and newly designed realistic setting. NO photographic filter, NO copying a previous illustration. No panels, split scenes, floating inset, montage, collage, speech bubbles, captions, watermark, logos or decorative writing. Contemporary everyday life in Switzerland unless another city is explicitly stated. Respect ages, genders, roles and meaningful props described below, represent diversity naturally without stereotypes. TCF CFR oral production scene: Dans le hall. Main pedagogical situation: demander de l’aide pour monter les courses. Location: dans le hall de l’immeuble. Roles: un voisin and un habitant avec des courses. Draw these visible facts accurately: Je vois le hall d’un immeuble. Deux personnes regardent l’ascenseur hors service. L’une tient des sacs de courses. The scene must support these oral questions: Qu’est-ce que vous voyez ?; Où sont les personnes ?; Quel est le problème ?; Que portent-elles ?. New unique faces and new spatial arrangement rather than a style transformation. A person called remotely on the telephone must NOT appear physically in the caller’s room. A phone, brochure, photograph or screen is always a real object within this one scene. No people posed at the camera.",
       "mode": "new-scene",
       "status": "generated",
       "original_sha256": "29f438f9ce9f9110e4152ec1889585a9ca94eb69ff2c57750231a65464fce934",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "d42341b1022ef135081c667e7c41f20e2959ee720f953b322da15754d76d0465",
-      "style_reviewed": true
+      "width": 1448,
+      "height": 1086,
+      "sha256": "78fd36131d0271b882f34eeecbcf48869915b18da0d69efa53cae9c26ed1764e",
+      "style_reviewed": true,
+      "remplace_sha256": "d42341b1022ef135081c667e7c41f20e2959ee720f953b322da15754d76d0465",
+      "style_revision": "20261209-cfr-po",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a2-95",
@@ -10112,22 +10202,22 @@
       "title": "Au contrôle technique",
       "original": "/lib/images/comprehension/po-a2/controle-technique.webp",
       "path": "/lib/images/tcf/po/a2/controle-technique.webp",
-      "story": "Je vois un hangar. Un agent discute avec un conducteur près d’une voiture. Ils parlent du contrôle du véhicule.",
+      "story": "Je vois une conductrice et un technicien dans un centre de contrôle. Le technicien tient un porte-documents et montre le moteur. La conductrice l’écoute près de sa voiture, dont le capot est ouvert.",
       "prompt": "Create ONE entirely NEW large horizontal 1536x1024 educational illustration from scratch: coloured semi-realistic bande dessinée, fine clean ink contours, expressive original faces, accurate human anatomy and carefully painted natural light. Fully redraw the scene with a new composition, original character faces, a fresh camera viewpoint and newly designed realistic setting. NO photographic filter, NO copying a previous illustration. No panels, split scenes, floating inset, montage, collage, speech bubbles, captions, watermark, logos or decorative writing. Contemporary everyday life in Switzerland unless another city is explicitly stated. Respect ages, genders, roles and meaningful props described below, represent diversity naturally without stereotypes. TCF CFR oral production scene: Au contrôle technique. Main pedagogical situation: passer le contrôle de votre voiture. Location: au contrôle technique. Roles: l’agent du contrôle and un conducteur ou une conductrice. Draw these visible facts accurately: Je vois un hangar. Un agent discute avec un conducteur près d’une voiture. Ils parlent du contrôle du véhicule. The scene must support these oral questions: Qu’est-ce que vous voyez ?; Où est la scène ?; Qui sont les personnes ?; Que font-elles ?. New unique faces and new spatial arrangement rather than a style transformation. A person called remotely on the telephone must NOT appear physically in the caller’s room. A phone, brochure, photograph or screen is always a real object within this one scene. No people posed at the camera.",
       "mode": "new-scene",
       "status": "generated",
       "original_sha256": "4c027a6404d32f2e918f8bc3c3f889ee82d2e61a1b4cffc8ec93417513d0d005",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "df5fa4176058e074840084971d9e0160f2fd8bf33073765d67601b79dd5e7b5f",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "5d9dbb5302891648691855842c73f95b9b6e54923a6598d529500dfa6f36cda3",
       "style_reviewed": true,
-      "style_revision": {
-        "reference": "/lib/images/comprehension/_style-ref-bd-realiste.webp",
-        "previous_sha256": "32960ce0bab8d73e6e25eef4fb0b798ff61d69b338e897aa38a7c2ff61b5cec6",
-        "reviewed": true,
-        "method": "Recréation BD 2D avec contours encrés visibles ; référence de contenu distincte de la référence de style."
-      }
+      "style_revision": "20261209-cfr-po",
+      "remplace_sha256": "df5fa4176058e074840084971d9e0160f2fd8bf33073765d67601b79dd5e7b5f",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a2-97",
@@ -10138,22 +10228,22 @@
       "title": "À l’école de langues",
       "original": "/lib/images/comprehension/po-a2/inscription-cours-langue.webp",
       "path": "/lib/images/tcf/po/a2/inscription-cours-langue.webp",
-      "story": "Je vois le secrétariat d’une école. Une secrétaire aide une adulte à s’inscrire avec un dossier sur le bureau.",
+      "story": "Je vois le secrétariat d’une école de langues. Une femme écrit sur un formulaire. La secrétaire lui montre une ligne du formulaire. Derrière elles, on voit une salle de classe.",
       "prompt": "Create ONE entirely NEW large horizontal 1536x1024 educational illustration from scratch: coloured semi-realistic bande dessinée, fine clean ink contours, expressive original faces, accurate human anatomy and carefully painted natural light. Fully redraw the scene with a new composition, original character faces, a fresh camera viewpoint and newly designed realistic setting. NO photographic filter, NO copying a previous illustration. No panels, split scenes, floating inset, montage, collage, speech bubbles, captions, watermark, logos or decorative writing. Contemporary everyday life in Switzerland unless another city is explicitly stated. Respect ages, genders, roles and meaningful props described below, represent diversity naturally without stereotypes. TCF CFR oral production scene: À l’école de langues. Main pedagogical situation: vous inscrire à un cours de français. Location: à l’accueil de l’école de langues. Roles: la secrétaire and un apprenant ou une apprenante. Draw these visible facts accurately: Je vois le secrétariat d’une école. Une secrétaire aide une adulte à s’inscrire avec un dossier sur le bureau. The scene must support these oral questions: Qu’est-ce que vous voyez ?; Où sont les personnes ?; Qu’est-ce qu’elles font ?; Que veut la personne, à votre avis ?. New unique faces and new spatial arrangement rather than a style transformation. A person called remotely on the telephone must NOT appear physically in the caller’s room. A phone, brochure, photograph or screen is always a real object within this one scene. No people posed at the camera.",
       "mode": "new-scene",
       "status": "generated",
       "original_sha256": "c2f592dcc56600b870b06e09454c242f83389eb574946d384767002f99104ed9",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "d6d0e5a32b2e694c806c4d245a934d8208d893cdd40ea6e97aae26fe6e8f1a54",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "31b40ad25318d7b8304571f6b5c5b318be40c6094610f0d851a37215a28108e0",
       "style_reviewed": true,
-      "style_revision": {
-        "reference": "/lib/images/comprehension/_style-ref-bd-realiste.webp",
-        "previous_sha256": "b62ed6654e58d8683e9ae99a2944b6a323d2ef3b9c449f05c9cc977efe1e137b",
-        "reviewed": true,
-        "method": "Recréation BD 2D avec contours encrés visibles ; référence de contenu distincte de la référence de style."
-      }
+      "style_revision": "20261209-cfr-po",
+      "remplace_sha256": "d6d0e5a32b2e694c806c4d245a934d8208d893cdd40ea6e97aae26fe6e8f1a54",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     },
     {
       "key": "a2-98",
@@ -10164,22 +10254,22 @@
       "title": "Devant l’immeuble",
       "original": "/lib/images/comprehension/po-a2/demenagement.webp",
       "path": "/lib/images/tcf/po/a2/demenagement.webp",
-      "story": "Je vois deux adultes qui portent un carton devant un immeuble. Un véhicule est ouvert en arrière-plan. Ils déménagent.",
+      "story": "Je vois deux adultes qui portent ensemble un grand carton devant un immeuble. Les portes d’une camionnette sont ouvertes. D’autres cartons sont posés près du véhicule. Les deux personnes déménagent.",
       "prompt": "Create ONE entirely NEW large horizontal 1536x1024 educational illustration from scratch: coloured semi-realistic bande dessinée, fine clean ink contours, expressive original faces, accurate human anatomy and carefully painted natural light. Fully redraw the scene with a new composition, original character faces, a fresh camera viewpoint and newly designed realistic setting. NO photographic filter, NO copying a previous illustration. No panels, split scenes, floating inset, montage, collage, speech bubbles, captions, watermark, logos or decorative writing. Contemporary everyday life in Switzerland unless another city is explicitly stated. Respect ages, genders, roles and meaningful props described below, represent diversity naturally without stereotypes. TCF CFR oral production scene: Devant l’immeuble. Main pedagogical situation: demander de l’aide pour porter un carton. Location: devant l’immeuble. Roles: un voisin qui aide and la personne qui déménage. Draw these visible facts accurately: Je vois deux adultes qui portent un carton devant un immeuble. Un véhicule est ouvert en arrière-plan. Ils déménagent. The scene must support these oral questions: Qu’est-ce que vous voyez ?; Où est la scène ?; Que portent les personnes ?; Que se passe-t-il ?. New unique faces and new spatial arrangement rather than a style transformation. A person called remotely on the telephone must NOT appear physically in the caller’s room. A phone, brochure, photograph or screen is always a real object within this one scene. No people posed at the camera.",
       "mode": "new-scene",
       "status": "generated",
       "original_sha256": "90bfd6fa7dd7011431ccb4fc3813eb38e4f867fc65ff795026663af4a31a5996",
       "visual_reviewed": true,
-      "width": 1536,
-      "height": 1024,
-      "sha256": "01ddaf8434be2ef11d3fdff8cac1144d0082076abb73ff4f8d842491e128e583",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "d60cb46dbfa0324a8a1ddde9a4de8cc576d330fb37ed4d54c7e10d234f7bf44e",
       "style_reviewed": true,
-      "style_revision": {
-        "reference": "/lib/images/comprehension/_style-ref-bd-realiste.webp",
-        "previous_sha256": "bffda544a8f7d635cf16a5c28c9ed3cf2bc86b46f5a4f8b92add1cd418877ec4",
-        "reviewed": true,
-        "method": "Recréation BD 2D avec contours encrés visibles ; référence de contenu distincte de la référence de style."
-      }
+      "style_revision": "20261209-cfr-po",
+      "remplace_sha256": "01ddaf8434be2ef11d3fdff8cac1144d0082076abb73ff4f8d842491e128e583",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp",
+        "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp"
+      ]
     }
   ],
   "style_reference": "/lib/images/tcf/co/scenes/vie-quotidienne/les-nouvelles-1.webp",

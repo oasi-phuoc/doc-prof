@@ -341,7 +341,7 @@
   },
   {
     "label": "apero",
-    "src": "/lib/images/tcf/co/bg/apero.webp",
+    "src": "/lib/images/tcf/qcm-audit/grammaire-aperitif-entre-amis.webp",
     "sourceLabel": "Apero"
   },
   {
@@ -676,7 +676,7 @@
   },
   {
     "label": "balcon",
-    "src": "/lib/images/tcf/co/bg/balcon.webp",
+    "src": "/lib/images/tcf/qcm-audit/20261209-balcon-petit-dejeuner.webp",
     "sourceLabel": "Balcon"
   },
   {
@@ -8731,12 +8731,12 @@
   },
   {
     "label": "tram",
-    "src": "/lib/images/tcf/qcm-audit/vocab-tramway.webp",
+    "src": "/lib/images/tcf/po/cfr-themes/transports-tramway.webp",
     "sourceLabel": "Un tramway"
   },
   {
     "label": "tramway",
-    "src": "/lib/images/tcf/qcm-audit/vocab-tramway.webp",
+    "src": "/lib/images/tcf/po/cfr-themes/transports-tramway.webp",
     "sourceLabel": "Un tramway"
   },
   {

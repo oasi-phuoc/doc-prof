@@ -101,7 +101,7 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       },
       {
         "label": "lunettes",
-        "src": "/lib/images/vocabulaire/accessoires/lunettes.webp"
+        "src": "/lib/images/tcf/qcm-audit/vocab-lunettes-soleil.webp"
       },
       {
         "label": "luxe",
@@ -8005,7 +8005,7 @@ export const VOCAB_IMAGE_THEMES: VocabImageTheme[] = [
       },
       {
         "label": "four",
-        "src": "/lib/images/vocabulaire/electromenager/four.webp"
+        "src": "/lib/images/tcf/qcm-audit/edito-harmonisation/four-electrique.png"
       },
       {
         "label": "frigo",
@@ -8178,7 +8178,7 @@ export const VOCAB_IMAGE_BY_LABEL: Record<string, string> = {
   "joyau": "/lib/images/vocabulaire/accessoires/joyau.webp",
   "lunettes de soleil": "/lib/images/vocabulaire/accessoires/lunettes-de-soleil.webp",
   "lunettes-de-soleil": "/lib/images/vocabulaire/accessoires/lunettes-de-soleil.webp",
-  "lunettes": "/lib/images/vocabulaire/accessoires/lunettes.webp",
+  "lunettes": "/lib/images/tcf/qcm-audit/vocab-lunettes-soleil.webp",
   "luxe": "/lib/images/vocabulaire/accessoires/luxe.webp",
   "montre": "/lib/images/vocabulaire/accessoires/montre.webp",
   "noeud papillon": "/lib/images/vocabulaire/accessoires/noeud-papillon.webp",
@@ -8852,7 +8852,7 @@ export const VOCAB_IMAGE_BY_LABEL: Record<string, string> = {
   "cuisiniere": "/lib/images/vocabulaire/electromenager/cuisiniere.webp",
   "fer à repasser": "/lib/images/vocabulaire/electromenager/fer-a-repasser.webp",
   "fer-a-repasser": "/lib/images/vocabulaire/electromenager/fer-a-repasser.webp",
-  "four": "/lib/images/vocabulaire/electromenager/four.webp",
+  "four": "/lib/images/tcf/qcm-audit/edito-harmonisation/four-electrique.png",
   "frigo": "/lib/images/vocabulaire/electromenager/frigo.webp",
   "grille pain": "/lib/images/vocabulaire/electromenager/grille-pain.webp",
   "grille-pain": "/lib/images/vocabulaire/electromenager/grille-pain.webp",

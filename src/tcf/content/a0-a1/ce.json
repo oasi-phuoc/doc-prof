@@ -5866,8 +5866,8 @@
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Serveur" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-serveur.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp" },
+              { "id": "a", "correct": true, "image": "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-livreur.webp" }
             ] }
         }
@@ -6434,8 +6434,8 @@
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Serveur" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-serveur.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp" },
+              { "id": "a", "correct": true, "image": "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-livreur.webp" }
             ] }
         }
@@ -8918,7 +8918,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/co/bg/salon.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-cuisiner.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-chambre-simple.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/maison-chambre.webp" }
             ] }
         }
       },
@@ -14091,7 +14091,7 @@
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Le supermarché" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp", "correct": true },
+              { "id": "a", "image": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co834-pharmacie-dessinee.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co834-boulangerie-dessinee.webp" }
             ] }
@@ -15082,7 +15082,7 @@
           "lignes": { "nb_lignes": 2, "reponse_modele": "Un chalet" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/co/bg/chalet.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co57-appartement-calme.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/maison-salon.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-studio-dessine.webp" }
             ] }
         }
@@ -15621,7 +15621,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/co/bg/ferme.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp" }
             ] }
         }
       },
@@ -24403,9 +24403,9 @@
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Boulanger" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-boulanger.webp" },
+              { "id": "a", "correct": true, "image": "/lib/images/tcf/po/cfr-themes/travail-boulanger.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co834-medecin-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-mecanicien.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/travail-mecanicien.webp" }
             ] }
         }
       },
@@ -25188,7 +25188,7 @@
           "lignes": { "nb_lignes": 2, "reponse_modele": "Le camping" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/co/bg/camping.webp", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-chambre-hotel-dessine.webp", "correct": false },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/vacances-chambre-hotel.webp", "correct": false },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/revue-20261107-858a37fe20.webp", "correct": false }
             ] }
         }

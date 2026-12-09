@@ -5,9 +5,17 @@
  * Les anciens chemins PO et objets CO sont redirigés vers leur nouveau dossier.
  */
 import scenarioImageReplacements from './scenario-image-replacements.json'
+import { resolveTcfAudioReference } from './audio-replacements'
 
 export const TCF_IMAGE_DIR = '/lib/images/'
 export const TCF_AUDIO_DIR = '/lib/audio/'
+
+export function tcfRedirectImageSrc(src: string): string {
+  if (!src.startsWith(TCF_IMAGE_DIR)) return src
+  return src.replace(/^([^?#]+)([?#].*)?$/, (_match, path: string, suffix = '') =>
+    `${(scenarioImageReplacements as Record<string, string>)[path] ?? path}${suffix}`,
+  )
+}
 
 function resolve(src: string, dir: string): string {
   const s = src.trim()
@@ -44,13 +52,15 @@ export function tcfImageSrc(src: string | null | undefined): string {
   )
   // Les corrections de cadrage s'appliquent aussi aux anciennes recettes,
   // sans modifier les paramètres ni l'ancre de leur adresse image.
-  return resolved.replace(/^([^?#]+)([?#].*)?$/, (_match, path: string, suffix = '') =>
-    `${(scenarioImageReplacements as Record<string, string>)[path] ?? path}${suffix}`,
-  )
+  return tcfRedirectImageSrc(resolved)
 }
 
 export function tcfAudioSrc(src: string | null | undefined): string {
-  return src ? resolve(src, TCF_AUDIO_DIR) : ''
+  const resolved = src ? resolve(src, TCF_AUDIO_DIR) : ''
+  if (!resolved.startsWith(TCF_AUDIO_DIR)) return resolved
+  return resolved.replace(/^([^?#]+)([?#].*)?$/, (_match, path: string, suffix = '') =>
+    `${resolveTcfAudioReference(path) ?? path}${suffix}`,
+  )
 }
 
 /** Audios des nombres : `public/lib/audio/nombre/{n}.mp3` (1 à 100, centaines, 1000). */

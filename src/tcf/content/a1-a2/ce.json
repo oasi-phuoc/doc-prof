@@ -3309,7 +3309,7 @@
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Serveur" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/vocab-serveur.webp", "correct": true },
+              { "id": "a", "image": "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-professeur.webp" },
               { "id": "c", "image": "/lib/images/tcf/catalogue/metiers/chauffeur-de-bus.webp" }
             ] }
@@ -8712,7 +8712,7 @@
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Serveur" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-serveur.webp" },
+              { "id": "a", "correct": true, "image": "/lib/images/tcf/po/cfr-themes/restaurant-serveur.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-infirmier.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-pompier.webp" }
             ] }
@@ -9541,7 +9541,7 @@
           "lignes": { "nb_lignes": 2, "reponse_modele": "Technicien de cinéma" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/extension573-technicien-cinema.png", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-mecanicien.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/travail-mecanicien.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/extension573-technicien-laboratoire.png" }
             ] }
         }
@@ -10157,7 +10157,7 @@
           "lignes": { "nb_lignes": 2, "reponse_modele": "Vétérinaire" },
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-veterinaire.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/vocab-cuisinier.webp" },
+              { "id": "b", "image": "/lib/images/tcf/po/cfr-themes/travail-cuisinier.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-professeur.webp" }
             ] }
         }
@@ -24653,7 +24653,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/revue-20261107-858a37fe20.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/co/bg/camping.webp", "correct": false },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-chambre-hotel-dessine.webp", "correct": false }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/vacances-chambre-hotel.webp", "correct": false }
             ] }
         }
       },
@@ -25188,7 +25188,7 @@
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Un supermarché" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp", "correct": true },
+              { "id": "a", "image": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-piscine-dessine.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp" }
             ] }
@@ -26747,7 +26747,7 @@
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Le supermarché" },
           "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp", "correct": true },
+              { "id": "a", "image": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co834-seance-cinema-dessinee.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/revue-20261107-0acf53ad48.webp" }
             ] }
@@ -28192,7 +28192,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "image": "/lib/images/tcf/qcm-audit/co834-pharmacie-dessinee.webp", "correct": true },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co834-boulangerie-dessinee.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp" }
             ] }
         }
       },
@@ -28286,7 +28286,7 @@
           "qcm_image": {
             "melanger": true,
             "choix": [
-              {"id": "a", "correct": true, "image": "/lib/images/tcf/co/bg/balcon.webp"},
+              {"id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/20261209-balcon-petit-dejeuner.webp"},
               {"id": "b", "image": "/lib/images/tcf/co/bg/jardin.webp"},
               {"id": "c", "image": "/lib/images/tcf/co/bg/cuisine.webp"}
             ]
@@ -31906,7 +31906,7 @@
           "qcm_image": { "melanger": true, "choix": [
               { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-reception.webp" },
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-salle-bains.webp" }
+              { "id": "c", "image": "/lib/images/tcf/po/cfr-themes/maison-salle-de-bains.webp" }
             ] }
         }
       }
@@ -34597,7 +34597,7 @@
               },
               {
                 "id": "c",
-                "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp"
+                "image": "/lib/images/tcf/po/cfr-themes/courses-supermarche.webp"
               }
             ]
           }

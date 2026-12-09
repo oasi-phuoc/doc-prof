@@ -1,5 +1,6 @@
 import { createContext, useContext, useRef, useState, type Dispatch, type ImgHTMLAttributes, type ReactNode, type SetStateAction } from 'react'
 import { VocabImagePicker, type ImagePickerChoice } from '@/tcf/VocabImagePicker'
+import { tcfRedirectImageSrc } from '@/tcf/media'
 import { LIBRE_IMAGE_ACCEPT, readLibreImage } from '@/fiches/libre-media'
 import { WorksheetSettings } from '@/components/generator/WorksheetSettings'
 import { logistiqueArchiveImageAlias, logistiqueRasterImagePath } from '@/logistique/archive-images'
@@ -16,14 +17,16 @@ export function useWorksheetImageSources(): Record<string, string> {
 }
 
 function imageOverrideKey(src: string, replacements: Record<string, string>) {
+  if (Object.hasOwn(replacements, src)) return src
   const alias = logistiqueArchiveImageAlias(src)
-  return alias && !Object.hasOwn(replacements, src) && Object.hasOwn(replacements, alias) ? alias : src
+  if (alias && Object.hasOwn(replacements, alias)) return alias
+  return Object.keys(replacements).find(previous => tcfRedirectImageSrc(previous) === src) ?? src
 }
 
 export function useWorksheetImageSource(src: string): string {
   const sources = useWorksheetImageSources()
   const key = src && imageOverrideKey(src, sources)
-  return key ? logistiqueRasterImagePath(sources[key] ?? key) : ''
+  return key ? logistiqueRasterImagePath(tcfRedirectImageSrc(sources[key] ?? key)) : ''
 }
 
 export function WorksheetPrintImages({ sources, children }: { sources: Record<string, string>; children: ReactNode }) {
@@ -96,7 +99,7 @@ export function WorksheetImage({ editable = true, applyOverrides = true, imageCh
   const canEdit = editor.enabled && editable && Boolean(src) && !/^Audio\b/i.test(alt ?? '') && !/qr|game-card-border/.test(className ?? '')
   const overrideKey = src && applyOverrides ? imageOverrideKey(src, editor.replacements) : src
   const imageSource = overrideKey && applyOverrides ? editor.replacements[overrideKey] ?? overrideKey : src
-  return <><img {...props} src={imageSource && logistiqueRasterImagePath(imageSource)} alt={alt}
+  return <><img {...props} src={imageSource && logistiqueRasterImagePath(tcfRedirectImageSrc(imageSource))} alt={alt}
     className={`${className ?? ''}${canEdit ? ' is-editable-word-image' : ''}`.trim() || undefined}
     tabIndex={canEdit ? 0 : props.tabIndex} role={canEdit ? 'button' : props.role}
     aria-label={canEdit ? `Modifier l’image${alt ? ` : ${alt}` : ''}` : props['aria-label']}
