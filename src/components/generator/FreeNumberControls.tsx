@@ -3,6 +3,7 @@ import { NumberEntry } from './NumberEntry'
 import { SelectBox } from './SelectBox'
 import { freeDecimalPlaces, MAX_FREE_DECIMAL_PLACES } from '@/math/difficulty'
 import { COUNT_COLLECTIONS, COUNTING_COLLECTION_MAX } from '@/math/counting-collections'
+import { pictureMathTypes } from '@/math/arithmetic-pictures'
 import { DIVISION_PICTURE_MAX_TOTAL, divisionPictureForm, divisionPictureStyle, ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import type { ExerciseBlock } from '@/math/types'
 import { worksheetHasResultMax, worksheetOperandOperation, worksheetValueError, worksheetValueKind, worksheetValueRange, type WorksheetValueFields } from '@/math/worksheet-values'
@@ -24,7 +25,8 @@ export function MathValuesSettings({ block, onApply }: {
   const capacity = divisionPicture ? divisionPictureStyle(form) : undefined
   const operands = divisionPicture ? {
     crayons: ['Crayons', 'Places'], glaces: ['Boules', 'Par coupe'], billes: ['Billes', 'Par lettre'],
-  }[form] : operation === '÷' ? ['Dividende', 'Diviseur'] : ['Facteur 1', 'Facteur 2']
+  }[form] : block.exerciseType === pictureMathTypes.chocolateDivision ? ['Carrés', 'Par plaque']
+    : operation === '÷' ? ['Dividende', 'Diviseur'] : ['Facteur 1', 'Facteur 2']
   const allowsDecimals = kind !== 'integer' && kind !== 'bounded-activity'
   const collection = block.exerciseType === COUNT_COLLECTIONS
   const inputBounds = collection || divisionPicture ? {

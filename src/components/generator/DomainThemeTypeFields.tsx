@@ -21,7 +21,7 @@ import { ILLUSTRATED_DIVISION } from '@/math/illustrated-division'
 import { BASE_TEN_EXCHANGES, NUMERACY_VARIANTS, NUMBER_LINE, NUMBER_SEQUENCE, SEQUENCE_STEP_DISPLAYS, sequenceStepLimit, type NumeracyVariantType, type SequenceStepDisplay } from '@/math/numeracy-workshop'
 import { CIRCLE_SHAPE_WORKSHOP, MOSAIC_WORKSHOP, POINT_CLOUD_WORKSHOP, SUPERPOSITION_WORKSHOP, WORKSHOP_VARIANTS, workshopFigureCount, type GeometryWorkshopType } from '@/math/geometry-workshop'
 import { COMPLETE_FIGURES, SHAPE_REASONS, TARGET_SHAPES, type TargetShape } from '@/math/figure-construction'
-import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticVariants } from '@/math/arithmetic-pictures'
+import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticVariants, pictureMathTypes } from '@/math/arithmetic-pictures'
 import { isSchoolColumn, schoolColumnVariants } from '@/math/column-arith'
 import { isOperationTable, additionTableVariant, operationTableVariants } from '@/math/op-table'
 import { DICE_TOTALS } from '@/math/illustrated-arithmetic'
@@ -609,7 +609,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {Object.entries(numeracyVariants).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                 </SelectBox>
               )}
-              {activeBlock.exerciseType === ILLUSTRATED_DIVISION && <SelectBox label="Reste"
+              {(activeBlock.exerciseType === ILLUSTRATED_DIVISION || activeBlock.exerciseType === pictureMathTypes.chocolateDivision) && <SelectBox label="Reste"
                 value={activeBlock.divisionWithRemainder ? 'possible' : 'sans'}
                 onChange={value => updatePage({ ...clearLibreContentFreeze(), divisionWithRemainder: value === 'possible' })}>
                 <option value="sans">Sans reste</option>

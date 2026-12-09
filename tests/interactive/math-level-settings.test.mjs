@@ -9,14 +9,14 @@ const { worksheetValueError, worksheetValueKind, worksheetValueRange } = load(ro
 const { normalizeLegacyArithmeticVariant, normalizeLegacySchoolColumn } = load(root + '/src/math/column-arith.ts')
 const { normalizeLegacyOperationTable } = load(root + '/src/math/op-table.ts')
 const { worksheetBlockColumns } = load(root + '/src/math/worksheet-columns.ts')
-const { normalizeLegacyMentalBlock } = load(root + '/src/math/arithmetic-pictures.ts')
+const { chocolateDivisionResult, normalizeLegacyMentalBlock, pictureMathTypes } = load(root + '/src/math/arithmetic-pictures.ts')
 const { NUMBER_SEQUENCE, numberWorkshopAnswer } = load(root + '/src/math/numeracy-workshop.ts')
 const { workshopValueEditor } = load(root + '/src/math/libre-workshop-values.ts')
 const { numberSequence } = load(root + '/src/components/generator/libre/number-sequence.ts')
 const { textExerciseEditor } = load(root + '/src/math/libre-text-exercises.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 const { SHEEP_PEN_SUBTRACTION, SUBTRACTION_IMAGES, sheepPenItems, subtractionObjectItems } = load(root + '/src/math/subtraction-objects.ts')
-const { BAG_ADD, BAG_SUBTRACT, bagArithmeticItems, bagSweets, CALCULATION_CHAIN, FISHING_MULTIPLICATION, fishingDecoys, MISSING_SIGNS, SUBTRACTION_TARGETS } = load(root + '/src/math/illustrated-arithmetic.ts')
+const { BAG_ADD, BAG_SUBTRACT, bagArithmeticItems, bagSweets, CALCULATION_CHAIN, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingDecoys, MISSING_SIGNS, SUBTRACTION_TARGETS } = load(root + '/src/math/illustrated-arithmetic.ts')
 const { illustratedArithmeticValueEditor } = load(root + '/src/math/libre-illustrated-arithmetic.ts')
 const { numericExerciseFields } = load(root + '/src/math/libre-numeric-exercises.ts')
 const { withMathObjectQuantities } = load(root + '/src/math/object-quantities.ts')
@@ -72,6 +72,50 @@ test('illustrated division shares pencils, ice cream and marbles with independen
   assert.equal(typeof pictureMathEditor(exact).change(0, 31), 'string')
   assert(worksheetValueError({ exerciseType, numberMin: 0 }))
   assert(worksheetValueError({ exerciseType, numeracyVariant: 'glaces', numberSecondMax: 7 }))
+})
+
+test('the hunt and the chocolate bars precede line division and both have exact corrections', () => {
+  const chocolate = pictureMathTypes.chocolateDivision
+  const types = typesForTopic('division').map(type => type.id)
+  const next = types.indexOf('division-ligne')
+  assert.deepEqual(types.slice(next - 3, next), [ILLUSTRATED_DIVISION, FISHING_DIVISION, chocolate])
+  assert.equal(exerciseTypeById[FISHING_DIVISION].label, 'La grande chasse')
+
+  const [hunt] = worksheet('algèbre', FISHING_DIVISION, 'facile', 19, {
+    count: 1, fishingRodCount: 20, fishingDecoyCount: 10,
+  })
+  const { operation, sums, totals, decoyCount } = hunt.illustratedArithmetic
+  assert.equal(operation, '÷')
+  assert.equal(sums.length, 20)
+  assert.equal(new Set(totals).size, 20)
+  assert(sums.every(([a, b]) => b >= 2 && a % b === 0 && totals.includes(a / b)))
+  assert.equal(decoyCount, 10)
+  const wrong = fishingDecoys(totals, createRng(63), decoyCount)
+  assert.equal(new Set(wrong).size, 10)
+  assert(wrong.every(total => !totals.includes(total)))
+  const huntEditor = illustratedArithmeticValueEditor(hunt)
+  assert.equal(huntEditor.objects.label, 'Fusil')
+  assert.equal(typeof huntEditor.change(0, sums[0][0] - 1), 'string')
+
+  const portraits = new Set()
+  for (let seed = 101; seed < 111; seed++) {
+    const bars = worksheet('algèbre', chocolate, 'facile', seed, { count: 6 })
+    assert.equal(new Set(bars.map(({ pictureMath }) => pictureMath.portrait)).size, 6)
+    for (const item of bars) {
+      const { squares, rows, columns, groups, portrait } = item.pictureMath
+      const size = rows * columns
+      assert(squares % size === 0 && squares <= size * groups)
+      assert.equal(item.answer, chocolateDivisionResult(item.pictureMath).answer)
+      portraits.add(portrait)
+    }
+  }
+  assert.equal(portraits.size, 10)
+  const [withRemainder] = worksheet('algèbre', chocolate, 'facile', 19, {
+    count: 1, divisionWithRemainder: true, numberLibre: true, numberMin: 79, numberMax: 79,
+    numberSecondMin: 36, numberSecondMax: 36,
+  })
+  assert.equal(withRemainder.answer, '2 plaques entières et 7 carrés')
+  assert.equal(pictureMathEditor(withRemainder).change(0, 75).answer, '2 plaques entières et 3 carrés')
 })
 
 test('picture subtraction numbers run from zero to ten in the draw and the editors', () => {

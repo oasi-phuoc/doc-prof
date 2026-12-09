@@ -7,7 +7,7 @@ import { CIRCLE_SHAPE_WORKSHOP, COPY_FIGURES_WORKSHOP, DESCRIPTION_WORKSHOP, MOS
 import { COMPLETE_FIGURES, COMPLETE_GRID_SQUARES, SHAPE_REASONS } from './figure-construction'
 import { SHAPE_PROPERTIES_TOPIC } from './shape-properties'
 import { READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
-import { FISHING_MULTIPLICATION, MISSING_NUMBER_TYPES } from './illustrated-arithmetic'
+import { FISHING_DIVISION, FISHING_MULTIPLICATION, MISSING_NUMBER_TYPES } from './illustrated-arithmetic'
 import { pictureMathTypes } from './arithmetic-pictures'
 import { mentalTypes } from './mental-practice'
 import { SPLIT_PRODUCTS } from './measurement-workshop'
@@ -69,7 +69,7 @@ export const mathTheorySequence: Readonly<Record<string, readonly TheoryUnitPlan
       'Dans 14, le chiffre 1 vaut 10. Son produit occupe la ligne des dizaines.', 'Je multiplie par les unités, puis par les dizaines, et j’additionne les résultats.'),
   ],
   division: [
-    unit('partager', ['division-en-ligne', 'division'], [ILLUSTRATED_DIVISION, 'division-ligne'],
+    unit('partager', ['division-en-ligne', 'division'], [ILLUSTRATED_DIVISION, FISHING_DIVISION, pictureMathTypes.chocolateDivision, 'division-ligne'],
       'Le reste est plus petit que le nombre par lequel tu divises.', 'Je vérifie le partage avec quotient × diviseur + reste.'),
     unit('trous', ['division-a-trou', 'division-depart-manquant'], [MISSING_NUMBER_TYPES.division],
       'Repère quel nombre manque. Le nombre à partager et le diviseur ont des rôles différents.', 'Je remplace le trou par le nombre trouvé et je refais la division.'),

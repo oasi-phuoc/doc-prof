@@ -11,8 +11,9 @@ const art = '/lib/images/maths/collections/'
 const diePips = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]]
 const chainLinkColors = ['#3869a8', '#b76724', '#2c806a', '#a44a7e', '#5b813a',
   '#a83c47', '#208294', '#7654aa', '#89721e', '#556779']
+type FishingAnimal = { name: string; mouth: [number, number]; center?: [number, number]; label?: string }
 // Position de la bouche ou du bec dans chaque image, tournée vers la gauche.
-const fish = [
+const fish: FishingAnimal[] = [
   { name: 'poisson-clown', mouth: [2.4, 55] },
   { name: 'poisson-ange', mouth: [15.7, 53.5] },
   { name: 'poisson-papillon', mouth: [3.1, 62] },
@@ -24,7 +25,7 @@ const fish = [
   { name: 'poisson-sandre', mouth: [2.7, 59] },
   { name: 'poisson-bourse', mouth: [4, 58] },
 ]
-const birds = [
+const birds: FishingAnimal[] = [
   { name: 'rouge-gorge', mouth: [8.8, 17.8] },
   { name: 'mesange', mouth: [7.7, 22.4] },
   { name: 'moineau', mouth: [3.5, 17.8] },
@@ -35,6 +36,13 @@ const birds = [
   { name: 'geai', mouth: [4.6, 22] },
   { name: 'pic', mouth: [14.6, 13.8] },
   { name: 'sittelle', mouth: [2.9, 31] },
+]
+const forestAnimals: FishingAnimal[] = [
+  { name: 'cerf', mouth: [6, 64], center: [46, 55], label: 'Cerf' },
+  { name: 'sanglier', mouth: [6, 64], center: [46, 47], label: 'Sanglier' },
+  { name: 'chevreuil', mouth: [9, 60], center: [46, 50], label: 'Chevreuil' },
+  { name: 'renard', mouth: [5, 64], center: [52, 49], label: 'Renard' },
+  { name: 'lievre', mouth: [16, 72], center: [51, 64], label: 'Lièvre' },
 ]
 
 export function BagArithmeticView({ item, mode }: { item: MathItem; mode: PreviewMode }) {
@@ -225,26 +233,28 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
     }
     case 'fishing': {
       const multiplication = exercise.operation === '×'
+      const hunting = exercise.operation === '÷'
       const mid = Math.ceil(exercise.sums.length / 2)
       const seed = exercise.totals.reduce((value, total) => (value * 31 + total) % 2147483647, 1)
       const rng = createRng(seed)
       const mirrored = exercise.mirroredFish ?? fishingOrientations(rng, exercise.totals.length)
       const totals = [...exercise.totals, ...fishingDecoys(exercise.totals, rng, exercise.decoyCount, multiplication)]
       const { positions, columns, rows, symbolWidth } = scatterCountingObjects(totals.length, .62, rng)
-      const animals = multiplication ? birds : fish
-      const animalFolder = multiplication ? 'chasse-oiseaux' : 'peche'
-      const tool = multiplication ? 'chasse-oiseaux/filet.webp' : 'canne-a-peche.webp'
+      const animals = hunting ? forestAnimals : multiplication ? birds : fish
+      const animalFolder = hunting ? 'grande-chasse' : multiplication ? 'chasse-oiseaux' : 'peche'
+      const tool = hunting ? 'grande-chasse/fusil.webp' : multiplication ? 'chasse-oiseaux/filet.webp' : 'canne-a-peche.webp'
       const rods = (sums: [number, number][], side: 'left' | 'right') => (
         <div className={`fishing-rods fishing-rods-${side}`}>
           {sums.map(([a, b], index) => <div className="fishing-rod" key={index}>
             <i className="fishing-point" data-correct={solved || undefined} aria-hidden="true" />
-            <img src={art + tool} alt="" />
+            <img src={art + tool} alt={hunting ? 'Fusil' : ''} />
             <span className="fishing-calculation">{a} {exercise.operation ?? '+'} {b}
               {solved && <strong>= {matchingArithmeticTotal(a, b, exercise.operation)}</strong>}</span>
           </div>)}
         </div>
       )
-      return <div className={`arithmetic-fishing${multiplication ? ' is-bird-catching' : ''}`} style={{ '--fishing-rows': mid } as CSSProperties}>
+      return <div className={`arithmetic-fishing${hunting ? ' is-great-hunt' : multiplication ? ' is-bird-catching' : ''}`}
+        style={{ '--fishing-rows': mid } as CSSProperties}>
         {rods(exercise.sums.slice(0, mid), 'left')}
         <div className="fishing-sums" style={{
           '--fish-width': `calc((100cqw - 4mm) * ${symbolWidth / columns})`,
@@ -253,11 +263,14 @@ export function IllustratedArithmeticView({ item, exercise, mode, number }: {
           {totals.map((total, index) => {
             const { x, y } = positions[index]!
             const correct = solved && index < exercise.totals.length
-            const { name, mouth } = animals[index % animals.length]!
-            return <div className={`fishing-fish${multiplication ? ' fishing-bird' : ''}`} data-correct={correct || undefined} data-mirrored={(mirrored[index] ?? index % 2 === 0) || undefined}
+            const { name, mouth, center, label } = animals[index % animals.length]!
+            return <div className={`fishing-fish${hunting ? ' fishing-forest-animal' : multiplication ? ' fishing-bird' : ''}`}
+              data-correct={correct || undefined} data-mirrored={(mirrored[index] ?? index % 2 === 0) || undefined}
               key={total} style={{ left: `calc(2mm + (100% - 4mm) * ${x / columns})`, top: `${100 * y / rows}%`,
-                '--fish-mouth-x': `${mouth[0]}%`, '--fish-mouth-y': `${mouth[1]}%` } as CSSProperties}>
-              <img src={`${art}${animalFolder}/${name}.webp`} alt="" />
+                '--fish-mouth-x': `${mouth[0]}%`, '--fish-mouth-y': `${mouth[1]}%`,
+                ...(center && { '--forest-label-x': `${center[0]}%`, '--forest-label-y': `${center[1]}%` }),
+              } as CSSProperties}>
+              <img src={`${art}${animalFolder}/${name}.webp`} alt={label ?? ''} />
               <span>{total}</span><i className="fishing-point" data-correct={correct || undefined} aria-hidden="true" />
             </div>
           })}

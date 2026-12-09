@@ -731,6 +731,44 @@
   filter: drop-shadow(0 .6mm .7mm #26110254);
 }
 .multiply-chocolate-bar img { display: block; width: 100%; }
+.picture-chocolate-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(34mm, 34%);
+  align-items: center;
+  gap: 5mm;
+}
+.picture-chocolate-person {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 2mm;
+}
+.picture-chocolate-bubble {
+  position: relative;
+  z-index: 1;
+  padding: .3em .55em;
+  border: 1px solid var(--ink);
+  border-radius: .65em;
+  background: white;
+  text-align: center;
+  line-height: 1.2;
+}
+.picture-chocolate-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -.31em;
+  left: 59%;
+  width: .52em;
+  height: .52em;
+  background: inherit;
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  transform: rotate(45deg);
+}
+.picture-chocolate-person img { display: block; width: 100%; height: 31mm; object-fit: contain; }
+.a5-half .picture-chocolate-scene { gap: 2mm; }
+.a5-half .picture-chocolate-person img { height: 25mm; }
 .repeated-addition-exercise { display: grid; gap: 1mm; width: 100%; min-width: 0; }
 .repeated-addition {
   --repeated-card-width: 9mm;

@@ -1,4 +1,4 @@
-import { BLACKJACK_MAX_START, blackjackTarget, CHOCOLATE_BAR_MAX_STACK, CHOCOLATE_BAR_MIN_SIDE, DESSERT_TRAY_MAX_COLUMNS, DESSERT_TRAY_MAX_ROWS, mazePaths, MULTIPLICATION_PICTURE_LIMIT, multiplicationImageMinObjects, pictureMathTypes, productPyramidBaseMax, pyramidRows, SUBTRACTION_PATH_MAX_TARGET, subtractionPathTargets, type PictureMathActivity } from './arithmetic-pictures'
+import { BLACKJACK_MAX_START, blackjackTarget, CHOCOLATE_BAR_MAX_STACK, CHOCOLATE_BAR_MIN_SIDE, CHOCOLATE_DIVISION_PORTRAITS, chocolateDivisionResult, DESSERT_TRAY_MAX_COLUMNS, DESSERT_TRAY_MAX_ROWS, mazePaths, MULTIPLICATION_PICTURE_LIMIT, multiplicationImageMinObjects, pictureMathTypes, productPyramidBaseMax, pyramidRows, SUBTRACTION_PATH_MAX_TARGET, subtractionPathTargets, type PictureMathActivity } from './arithmetic-pictures'
 import { control, mathObjects, numericQuestionModel } from './libre-question-values'
 import { DIVISION_PICTURE_MAX_TOTAL, divisionPictureResult, divisionPictureStyle, ILLUSTRATED_DIVISION } from './illustrated-division'
 import type { MathItem } from './types'
@@ -21,6 +21,22 @@ export function pictureMathEditor(item: MathItem) {
   const result = (pictureMath: PictureMathActivity, answer: string) => ({ pictureMath, answer })
 
   switch (picture.kind) {
+    case 'chocolate-division':
+      return model([
+        field('Carrés voulus', picture.squares, 1, DIVISION_PICTURE_MAX_TOTAL),
+        field('Lignes par plaque', picture.rows, CHOCOLATE_BAR_MIN_SIDE, MULTIPLICATION_PICTURE_LIMIT),
+        field('Colonnes par plaque', picture.columns, CHOCOLATE_BAR_MIN_SIDE, MULTIPLICATION_PICTURE_LIMIT),
+        field('Nombre de plaques', picture.groups, 1, CHOCOLATE_BAR_MAX_STACK),
+        field('Illustration', picture.portrait, 1, CHOCOLATE_DIVISION_PORTRAITS),
+      ], ([squares, rows, columns, groups, portrait]) => {
+        const perBar = rows! * columns!
+        if (squares! > groups! * perBar) return 'Les plaques doivent contenir assez de carrés.'
+        if (!picture.allowRemainder && squares! % perBar !== 0) {
+          return `Choisissez un nombre de carrés multiple de ${perBar}, ou autorisez le reste.`
+        }
+        const division = { ...picture, squares: squares!, rows: rows!, columns: columns!, groups: groups!, portrait: portrait! }
+        return result(division, chocolateDivisionResult(division).answer)
+      })
     case 'divide': {
       const { capacityMin, capacityMax } = divisionPictureStyle(picture.form)
       const labels = picture.form === 'glaces' ? ['Boules de glace', 'Boules par coupe']

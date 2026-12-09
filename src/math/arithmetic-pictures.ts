@@ -1,7 +1,7 @@
 import { createRng, int, pick, shuffle, type Rng } from './rng'
 import { calcBound, MULTIPLICATION_TABLE_RANGE, noWorksheetValues, valuesInRange, type NumberRange } from './difficulty'
 import { keyDoorAnswer, keyDoorPuzzle, type KeyDoorPuzzle, type KeyDoorSettings } from './key-doors'
-import { FISHING_MULTIPLICATION, SUBTRACTION_TARGETS } from './illustrated-arithmetic'
+import { FISHING_DIVISION, FISHING_MULTIPLICATION, SUBTRACTION_TARGETS } from './illustrated-arithmetic'
 import { mentalTypes } from './mental-practice'
 import { SHEEP_PEN_SUBTRACTION } from './subtraction-objects'
 import type { DivisionPicture } from './illustrated-division'
@@ -31,6 +31,7 @@ export const pictureMathTypes = {
   grids: 'multiplication-images-quadrillages',
   patio: 'multiplication-images-terrasses',
   chocolate: 'multiplication-images-chocolat',
+  chocolateDivision: 'division-plaques-chocolat',
 } as const
 
 export const MULTIPLICATION_IMAGE_VARIANTS = {
@@ -55,6 +56,7 @@ export const DESSERT_TRAY_MAX_ROWS = 6
 export const DESSERT_TRAY_MAX_COLUMNS = 24
 export const CHOCOLATE_BAR_MIN_SIDE = 6
 export const CHOCOLATE_BAR_MAX_STACK = 10
+export const CHOCOLATE_DIVISION_PORTRAITS = 10
 const chocolateBarSides = Array.from({ length: MULTIPLICATION_PICTURE_LIMIT - CHOCOLATE_BAR_MIN_SIDE + 1 },
   (_, i) => CHOCOLATE_BAR_MIN_SIDE + i)
 const chocolateStacks = [2, 3].flatMap(groups => chocolateBarSides.flatMap(rows => chocolateBarSides.map(columns => ({
@@ -67,7 +69,7 @@ export const multiplicationImageForm = (variant?: string): MultiplicationImageFo
 export function fillsPictureActivityPage(type: string): boolean {
   return type === pictureMathTypes.paths || type === pictureMathTypes.keys || type === pictureMathTypes.pirates ||
     type === SUBTRACTION_TARGETS || type === SHEEP_PEN_SUBTRACTION ||
-    type === FISHING_MULTIPLICATION || type === mentalTypes.butterfly
+    type === FISHING_MULTIPLICATION || type === FISHING_DIVISION || type === mentalTypes.butterfly
 }
 
 export const ADDITION_MENTAL = 'addition-decompose'
@@ -160,6 +162,7 @@ export type PictureMathSettings = KeyDoorSettings & {
   blackjackCards?: 2 | 4
   additionMentalVariant?: AdditionMentalVariant
   numeracyVariant?: string
+  divisionWithRemainder?: boolean
 }
 
 export function beeMazeSize(columns?: number, rows?: number) {
@@ -316,6 +319,7 @@ export type PictureMathActivity =
   | { kind: 'multiply'; form: MultiplicationImageForm | MultiplicationDessertForm | 'grids' | 'patio' | 'chocolate';
       rows: number; columns: number; groups: number; groupSize?: number; bagStyle?: number;
       marbleLetter?: number; scatterSeed?: number }
+  | { kind: 'chocolate-division'; rows: number; columns: number; groups: number; squares: number; portrait: number; allowRemainder: boolean }
   | DivisionPicture
 
 const names = ['Iris', 'Yanis', 'Mina', 'Noham', 'Lina', 'Sam', 'Awa', 'Nina']
@@ -323,6 +327,26 @@ const sum = (numbers: readonly number[]) => numbers.reduce((total, n) => total +
 
 function activity(pictureMath: PictureMathActivity, answer: string): MathItem {
   return { layout: 'picture-math', pictureMath, answer }
+}
+
+export function chocolateDivisionInstruction(allowRemainder = false) {
+  return [
+    'Lisez combien de carrés de chocolat l’adolescente veut manger.',
+    'Comptez les carrés d’une plaque.',
+    'Calculez combien de plaques entières elle peut prendre.',
+    ...(allowRemainder ? ['Indiquez combien de carrés elle doit prendre en plus.'] : []),
+  ].join('\n')
+}
+
+export function chocolateDivisionResult({ rows, columns, squares, allowRemainder }: Extract<PictureMathActivity, { kind: 'chocolate-division' }>) {
+  const perBar = rows * columns
+  const whole = Math.floor(squares / perBar)
+  const remainder = squares % perBar
+  return {
+    calculation: `${squares} ÷ ${perBar} = ${whole}${remainder ? ` (reste ${remainder})` : ''}`,
+    answer: `${whole} plaque${whole > 1 ? 's entières' : ' entière'}${allowRemainder && remainder
+      ? ` et ${remainder} carré${remainder > 1 ? 's' : ''}` : ''}`,
+  }
 }
 
 function mentalStrategy(a: number, b: number, subtract: boolean, round: boolean, example?: string) {
@@ -577,6 +601,26 @@ export function pictureMathItems(type: string, count: number, rng: Rng,
     return Array.from({ length: count }, () => {
       const { rows, columns, groups, total } = pick(rng, available)
       return activity({ kind: 'multiply', form: 'chocolate', rows, columns, groups }, String(total))
+    })
+  }
+  if (kind === 'chocolateDivision') {
+    const allowRemainder = settings.divisionWithRemainder ?? false
+    const candidates = chocolateStacks.flatMap(({ rows, columns, groups, total }) => {
+      const perBar = rows * columns
+      return Array.from({ length: allowRemainder ? total : groups },
+        (_, i) => allowRemainder ? i + 1 : (i + 1) * perBar)
+        .filter(squares => valuesInRange(range, [squares, perBar], [Math.floor(squares / perBar)]))
+        .map(squares => ({ rows, columns, groups, squares }))
+    })
+    if (!candidates.length) return [noWorksheetValues()]
+    const withRemainder = allowRemainder ? candidates.filter(({ squares, rows, columns }) => squares % (rows * columns) !== 0) : []
+    const choices = shuffle(rng, withRemainder.length ? withRemainder : candidates)
+    const portraits = shuffle(rng, Array.from({ length: CHOCOLATE_DIVISION_PORTRAITS }, (_, i) => i + 1))
+    return Array.from({ length: count }, (_, index) => {
+      const picture: Extract<PictureMathActivity, { kind: 'chocolate-division' }> = {
+        kind: 'chocolate-division', ...choices[index % choices.length]!, portrait: portraits[index % portraits.length]!, allowRemainder,
+      }
+      return { ...activity(picture, chocolateDivisionResult(picture).answer), hideItemNumber: true }
     })
   }
   const max = calcBound(difficulty)

@@ -9,8 +9,8 @@ import { COUNT_COLLECTIONS, COUNTING_COLLECTION_MAX, COUNTING_COLLECTION_RANGE }
 import { DIVISION_PICTURE_DEFAULT_MIN, DIVISION_PICTURE_MAX_TOTAL, divisionPictureStyle, ILLUSTRATED_DIVISION } from './illustrated-division'
 import { CROSSED_NUMBERS, INTEGER_TRACK_RANGES } from './worksheet-practice'
 import { isAreaExercise, isPerimeterExercise, isVolumeExercise } from './mesures'
-import { DESSERT_TRAY_MAX_COLUMNS, DESSERT_TRAY_MAX_ROWS, pictureMathTypes } from './arithmetic-pictures'
-import { FISHING_ADDITION, FISHING_MULTIPLICATION, MISSING_NUMBER_TYPES } from './illustrated-arithmetic'
+import { CHOCOLATE_BAR_MIN_SIDE, DESSERT_TRAY_MAX_COLUMNS, DESSERT_TRAY_MAX_ROWS, pictureMathTypes } from './arithmetic-pictures'
+import { FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, HUNT_DIVIDEND_MAX, HUNT_DIVISOR_MAX, MISSING_NUMBER_TYPES } from './illustrated-arithmetic'
 import { mentalTypes } from './mental-practice'
 import { PRODUCT_MOSAIC } from './product-mosaic'
 import { REPEATED_ADDITION } from './number-representations'
@@ -32,9 +32,11 @@ const activityBounds: Readonly<Partial<Record<string, readonly [number, number]>
   'addition-nombres-prioritaires': [2, 23], 'decimaux-nombres-prioritaires': [0, 1],
   [REPEATED_ADDITION]: [1, 12],
   [FISHING_ADDITION]: [0, 100], [FISHING_MULTIPLICATION]: [2, 90],
+  [FISHING_DIVISION]: [4, HUNT_DIVIDEND_MAX],
   [pictureMathTypes.pyramid]: [0, 25], [pictureMathTypes.productPyramid]: [1, 5],
   [pictureMathTypes.multiplicationImages]: [1, 12], [pictureMathTypes.grids]: [2, 12],
   [pictureMathTypes.dessertTrays]: [1, DESSERT_TRAY_MAX_ROWS], [pictureMathTypes.chocolate]: [1, 12],
+  [pictureMathTypes.chocolateDivision]: [1, DIVISION_PICTURE_MAX_TOTAL],
   [MISSING_NUMBER_TYPES.multiplication]: [1, 12], [MISSING_NUMBER_TYPES.division]: [1, 100],
   [mentalTypes.butterfly]: [1, 12], [mentalTypes.closestProducts]: [1, 12],
   [CROSSED_NUMBERS]: [2, 12], [PRODUCT_MOSAIC]: [1, 12],
@@ -65,7 +67,8 @@ const binaryProductActivities = new Set<string>([pictureMathTypes.multiplication
 export function worksheetOperandOperation(type: string): '×' | '÷' | undefined {
   const op = freeArithmeticType(type)
   if (op === '×' || binaryProductActivities.has(type)) return '×'
-  if (op === '÷' || type === MISSING_NUMBER_TYPES.division || type === ILLUSTRATED_DIVISION) return '÷'
+  if (op === '÷' || type === MISSING_NUMBER_TYPES.division || type === ILLUSTRATED_DIVISION ||
+    type === FISHING_DIVISION || type === pictureMathTypes.chocolateDivision) return '÷'
 }
 
 export function worksheetValueKind(config: ValueConfig) {
@@ -132,11 +135,13 @@ export function worksheetValueRange(config: ValueConfig, includeActivityDefaults
     const [defaultMin, defaultMax] = activityBounds[type]!
     const min = config.numberMin ?? defaultMin
     const max = config.numberMax ?? defaultMax
-    const secondMax = type === pictureMathTypes.dessertTrays ? DESSERT_TRAY_MAX_COLUMNS
+    const secondMin = type === FISHING_DIVISION ? 2 : type === pictureMathTypes.chocolateDivision ? CHOCOLATE_BAR_MIN_SIDE ** 2 : min
+    const secondMax = type === FISHING_DIVISION ? HUNT_DIVISOR_MAX : type === pictureMathTypes.chocolateDivision ? DIVISION_PICTURE_MAX_TOTAL / 2
+      : type === pictureMathTypes.dessertTrays ? DESSERT_TRAY_MAX_COLUMNS
       : type === MISSING_NUMBER_TYPES.division ? 10 : max
     return { min, max, decimals: false, resultMax: config.numberResultMax,
-      ...(operation && (includeActivityDefaults || independent) &&
-        { secondMin: config.numberSecondMin ?? min, secondMax: config.numberSecondMax ?? secondMax }) }
+      ...(operation && (includeActivityDefaults || independent || type === FISHING_DIVISION || type === pictureMathTypes.chocolateDivision) &&
+        { secondMin: config.numberSecondMin ?? secondMin, secondMax: config.numberSecondMax ?? secondMax }) }
   }
   const saved = numberRangeFrom(config)
   if (!saved && isTableMultiplication(config.exerciseType)) return MULTIPLICATION_TABLE_RANGE

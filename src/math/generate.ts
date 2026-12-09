@@ -31,9 +31,9 @@ import { countingItems, countingTypes, NUMBER_WRITING_INSTRUCTIONS, numberWritin
 import { COUNT_COLLECTIONS, countingCollectionPageSize, groupCountingCollectionSupports } from './counting-collections'
 import { divisionPictureInstruction, illustratedDivisionItems, ILLUSTRATED_DIVISION } from './illustrated-division'
 import { isMentalArithmetic, mentalArithmeticVariant, mentalArithmeticSettings, normalizeMentalStrategy,
-  beeMazeInstruction, blackjackInstruction, completePirateScrolls, feederDecoyCount, feederInstruction, fillsPictureActivityPage, isFeederDefaultInstruction, isPicturePyramid, pictureMathTypes, pyramidRows, resizeKeyDoorPuzzle, resizeSubtractionPaths } from './arithmetic-pictures'
+  beeMazeInstruction, blackjackInstruction, chocolateDivisionInstruction, completePirateScrolls, feederDecoyCount, feederInstruction, fillsPictureActivityPage, isFeederDefaultInstruction, isPicturePyramid, pictureMathTypes, pyramidRows, resizeKeyDoorPuzzle, resizeSubtractionPaths } from './arithmetic-pictures'
 import { keyDoorCounts, keyDoorInstruction } from './key-doors'
-import { BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, FISHING_MULTIPLICATION, fishingInstruction, isBagArithmetic, isFishingPractice, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagArithmetic, normalizeBubbles, normalizeFishingPractice, resizeCalculationChain, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
+import { BAG_SUBTRACT, bubbleTarget, CALCULATION_CHAIN, DICE_TOTALS, FISHING_ADDITION, FISHING_DIVISION, FISHING_MULTIPLICATION, fishingInstruction, isBagArithmetic, isFishingPractice, isIllustratedArithmetic, MISSING_SIGNS, normalizeBagArithmetic, normalizeBubbles, normalizeFishingPractice, resizeCalculationChain, subtractionTargetInstruction, SUM_BUBBLES } from './illustrated-arithmetic'
 import { isProblemStudyType, READ_PROBLEM, UNDERSTAND_PROBLEM } from './problem-study'
 import { GENEVA_MAP_ID } from './real-map-catalog'
 import { REAL_MAP_TYPE } from './guided-practice'
@@ -549,6 +549,7 @@ function buildSingleBlock(
       blackjackTarget: config.blackjackTarget, blackjackCards: config.blackjackCards,
       additionMentalVariant: config.additionMentalVariant,
       numeracyVariant: config.numeracyVariant,
+      divisionWithRemainder: config.divisionWithRemainder,
       repeatedAdditionCardCount: config.repeatedAdditionCardCount,
       additionColumnVariant: config.additionColumnVariant,
       additionTableVariant: config.additionTableVariant,
@@ -561,7 +562,9 @@ function buildSingleBlock(
   const compareOperations = comparisonOperations(config.exerciseType)
   const compareLine = compareOperations ? config.numeracyVariant !== 'pastilles' : config.exerciseType === 'nombres-comparer' &&
     (config.domain === 'tpm' || config.domain === 'algèbre' && config.numeracyVariant !== 'pastilles')
-  const arithmeticInstruction = isOperationTable(config.exerciseType)
+  const arithmeticInstruction = config.exerciseType === pictureMathTypes.chocolateDivision
+    ? chocolateDivisionInstruction(config.divisionWithRemainder)
+    : isOperationTable(config.exerciseType)
     ? operationTableVariants(config.exerciseType)[additionTableVariant(config.additionTableVariant)].instruction
     : generationType !== config.exerciseType ? exerciseTypeById[generationType]?.instruction
     : isSchoolColumn(config.exerciseType)
@@ -997,9 +1000,9 @@ export function buildPage(
             ? block.libreInstruction : feederInstruction(feederDecoyCount(block.feederDecoyCount))
         : isFishingPractice(block.exerciseType) && items[0]?.illustratedArithmetic?.kind === 'fishing'
           ? (() => {
-            const multiplication = block.exerciseType === FISHING_MULTIPLICATION
-            return libre?.instruction && ![fishingInstruction(undefined, multiplication), fishingInstruction(0, multiplication)].includes(libre.instruction)
-              ? libre.instruction : fishingInstruction(items[0].illustratedArithmetic.decoyCount, multiplication)
+            const { operation, decoyCount } = items[0].illustratedArithmetic
+            return libre?.instruction && ![fishingInstruction(undefined, operation), fishingInstruction(0, operation)].includes(libre.instruction)
+              ? libre.instruction : fishingInstruction(decoyCount, operation)
           })()
         : items[0]?.illustratedArithmetic?.kind === 'subtraction-targets'
           ? subtractionTargetInstruction(items[0].illustratedArithmetic.target, libre?.instruction)
@@ -1022,7 +1025,8 @@ export function buildPage(
         ? 1 : isPicturePyramid(block.exerciseType)
           ? block.pyramidColumns ?? (items.every(item => item.pictureMath?.kind === 'pyramid' && item.pictureMath.rows.length === 3) ? 3 : 1)
           : block.columns,
-      questionGapPx: block.questionGapPx ?? (multiplicationPictures || block.exerciseType === ILLUSTRATED_DIVISION ? 25 : undefined),
+      questionGapPx: block.questionGapPx ?? (multiplicationPictures ||
+        block.exerciseType === ILLUSTRATED_DIVISION || block.exerciseType === pictureMathTypes.chocolateDivision ? 25 : undefined),
       columnGapPx: block.columnGapPx,
       exerciseType: block.exerciseType,
       soutienSourceWords,
@@ -1185,6 +1189,7 @@ function worksheetActivityCapacity(block: WorksheetBlock, a5: boolean, largeText
     }
     case COMPLETE_GRID_SQUARES:
     case FISHING_ADDITION:
+    case FISHING_DIVISION:
     case FISHING_MULTIPLICATION:
     case SUM_BUBBLES:
     case LARGE_COLLECTIONS:

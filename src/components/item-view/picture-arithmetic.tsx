@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { beeColorTargets, BLACKJACK_OUTLINES, CHOCOLATE_BAR_MIN_SIDE, dessertTrayRowsByColumn, subtractionPathTargets, type PictureMathActivity } from '@/math/arithmetic-pictures'
+import { beeColorTargets, BLACKJACK_OUTLINES, CHOCOLATE_BAR_MIN_SIDE, chocolateDivisionResult, dessertTrayRowsByColumn, subtractionPathTargets, type PictureMathActivity } from '@/math/arithmetic-pictures'
 import { PictureCalculationLines, PictureAnswer, PictureSprite, TileGrid } from './picture-elements'
 import { DecomposeFormula, DecomposeFormulaExample } from './decompose'
 import { KeyDoorView } from './key-doors'
@@ -146,7 +146,9 @@ function DessertTray({ chocolate, rows, columns, seed }: {
   </div>
 }
 
-function ChocolateStack({ rows, columns, groups }: { rows: number; columns: number; groups: number }) {
+function ChocolateStack({ rows, columns, groups, label = 'Plaques de chocolat superposées' }: {
+  rows: number; columns: number; groups: number; label?: string
+}) {
   const illustrated = rows >= CHOCOLATE_BAR_MIN_SIDE && columns >= CHOCOLATE_BAR_MIN_SIDE
   const cellSize = illustrated ? 4.5 : 1.9
   const barWidth = columns * cellSize
@@ -155,7 +157,7 @@ function ChocolateStack({ rows, columns, groups }: { rows: number; columns: numb
   const fullWidth = groups > 5
   const angle = fullWidth ? [5, -5, 2] : [11, -13, 4]
   const width = barWidth + (groups - 1) * offset + 12
-  return <div className="multiply-chocolate-stack" role="img" aria-label="Plaques de chocolat superposées"
+  return <div className="multiply-chocolate-stack" role="img" aria-label={label}
     style={{ width: fullWidth ? '100%' : `${width}mm`, height: `${barHeight + 12}mm`,
       '--chocolate-bar-width': `min(${barWidth}mm, ${barWidth / width * 100}%)` } as CSSProperties}>
     {Array.from({ length: groups }, (_, i) => <div className="multiply-chocolate-bar" key={i}
@@ -164,6 +166,23 @@ function ChocolateStack({ rows, columns, groups }: { rows: number; columns: numb
       {illustrated ? <img alt="" src={`${COLLECTION_ART}plaques-de-chocolat/${rows}x${columns}.webp`} />
         : <TileGrid rows={rows} columns={columns} className="is-chocolate" />}
     </div>)}
+  </div>
+}
+
+function ChocolateDivision({ activity, show }: {
+  activity: Extract<PictureMathActivity, { kind: 'chocolate-division' }>; show: boolean
+}) {
+  const { rows, columns, groups, squares, portrait } = activity
+  const { calculation, answer } = chocolateDivisionResult(activity)
+  return <div className="picture-chocolate-division">
+    <div className="picture-chocolate-scene">
+      <ChocolateStack rows={rows} columns={columns} groups={groups} label={`${groups} plaques de ${rows} rangées de ${columns} carrés`} />
+      <div className="picture-chocolate-person">
+        <span className="picture-chocolate-bubble">Je veux <strong>{squares}</strong> carré{squares > 1 ? 's' : ''}.</span>
+        <img src={`${COLLECTION_ART}division-chocolat/adolescente-${portrait}.webp`} alt="Une adolescente" />
+      </div>
+    </div>
+    <PictureCalculationLines calculation={show ? calculation : undefined} result={show ? answer : undefined} resultLabel="Résultat" />
   </div>
 }
 
@@ -345,5 +364,6 @@ export function ArithmeticPictureView({ activity, show, answer }: { activity: Pi
   </div>
   if (activity.kind === 'multiply') return <Multiply activity={activity} show={show} answer={answer} />
   if (activity.kind === 'divide') return <DivisionPictureView activity={activity} show={show} />
+  if (activity.kind === 'chocolate-division') return <ChocolateDivision activity={activity} show={show} />
   return null
 }
